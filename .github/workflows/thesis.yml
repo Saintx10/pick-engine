@@ -1,0 +1,39 @@
+name: Lineup thesis check
+
+on:
+  schedule:
+    - cron: "7 9-21 * * *"   # hourly, 10:07 to 22:07 Lagos
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: machine
+  cancel-in-progress: false
+
+jobs:
+  thesis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/cache@v4
+        with:
+          path: data/history
+          key: history-${{ github.run_id }}
+          restore-keys: history-
+      - run: pip install -r requirements.txt
+      - run: python -m machine.thesis
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+      - run: |
+          git config user.name "the-machine"
+          git config user.email "the-machine@users.noreply.github.com"
+          git add data/picks
+          git diff --cached --quiet || git commit -m "Machine: thesis check $(TZ=Africa/Lagos date +%H:%M)"
+          git pull --rebase && git push

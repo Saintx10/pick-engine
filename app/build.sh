@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Build the phone app for hosting. Only the app and today's public output are
+# copied: the engine, dossiers and brain stay private.
+set -e
+rm -rf dist && mkdir -p dist
+cp app/index.html app/manifest.webmanifest app/sw.js app/icon.svg dist/
+cp data/picks/latest.json dist/ 2>/dev/null || true
+cp data/journal/summary.json dist/ 2>/dev/null || true

@@ -91,7 +91,7 @@ def form_from(fixtures: list, team_id: int) -> dict | None:
         gf += a; ga += b
         rec += "W" if a > b else "D" if a == b else "L"
     return {"n": len(rec), "gf": gf, "ga": ga, "record": rec,
-            "last_date": rows[0]["fixture"]["date"]}
+            "last_date": rows[0]["fixture"]["date"], "last_fixture_id": rows[0]["fixture"]["id"]}
 
 
 def pressure(table: list, row: dict) -> str | None:
@@ -192,16 +192,67 @@ def gather(api: ApiFootball, day: str, now: datetime, models: dict, history: pd.
 
 
 # ---------------------------------------------------------- understand+decide
+def catalog_for(state: dict) -> list[dict]:
+    """The catalog with licences the Machine has earned since."""
+    granted = state.get("licences", {})
+    return [{**e, "licence": granted[e["market"]]} if e["market"] in granted and "rule" in e
+            and not e.get("assumed") else e for e in CATALOG]
+
+
 def analyse(dossiers: list[dict], state: dict) -> list[dict]:
     out = []
+    catalog = catalog_for(state)
     for d in dossiers:
         if not d.get("anchored"):
             out.append({"verdict": "NO BET", "reasons": ["Not enough data was gathered for this fixture"]})
             continue
         results = {name: (fn(d, state.get("performance_shrink", 0.15)) if name == "performance" else fn(d))
                    for name, fn in P.ALL.items()}
-        out.append(evaluate_fixture(d, results, CATALOG, state["weights"], state["gates"]))
+        out.append(evaluate_fixture(d, results, catalog, state["weights"], state["gates"]))
     return out
+
+
+def _exp_to_dict(e):
+    return None if e is None else {"lam_h": e.lam_h, "lam_a": e.lam_a, "rho": e.rho,
+                                   "goal_1h_share": e.goal_1h_share, "stats": e.stats}
+
+
+def _exp_from_dict(x):
+    from .simulate import MatchExpectation
+    if not x:
+        return None
+    return MatchExpectation(x["lam_h"], x["lam_a"], x["rho"], x["goal_1h_share"],
+                            {k: tuple(v) for k, v in x["stats"].items()})
+
+
+def save_dossiers(day: str, dossiers: list[dict]) -> None:
+    out = []
+    for d in dossiers:
+        x = {k: v for k, v in d.items() if k not in ("league_model", "base", "anchored")}
+        x["base"], x["anchored"] = _exp_to_dict(d.get("base")), _exp_to_dict(d.get("anchored"))
+        out.append(x)
+    path = ROOT / "data" / "dossiers"
+    path.mkdir(parents=True, exist_ok=True)
+    (path / f"{day}.json").write_text(json.dumps(out, default=float))
+
+
+def load_dossiers(day: str, models: dict | None = None) -> list[dict]:
+    path = ROOT / "data" / "dossiers" / f"{day}.json"
+    if not path.exists():
+        return []
+    out = []
+    for d in json.loads(path.read_text()):
+        d["base"], d["anchored"] = _exp_from_dict(d.get("base")), _exp_from_dict(d.get("anchored"))
+        code = COMPETITIONS.get(d["competition"]["id"], (None, None, None))[2]
+        if models and code in models:
+            d["league_model"] = models[code]
+        out.append(d)
+    return out
+
+
+def load_challenger() -> dict | None:
+    path = STATE / "challenger.json"
+    return json.loads(path.read_text()) if path.exists() else None
 
 
 def publish(day: str, dossiers: list[dict], decisions: list[dict], used: int, state: dict) -> Path:
@@ -237,8 +288,16 @@ def main():
               for code in {c[2] for c in COMPETITIONS.values() if c[2]}}
     api = ApiFootball(day=day)
     dossiers = gather(api, day, now, models, history)
+    save_dossiers(day, dossiers)
     decisions = analyse(dossiers, state)
     path = publish(day, dossiers, decisions, api.used, state)
+    challenger = load_challenger()
+    if challenger:  # the challenger brain decides in the shadows, same data
+        shadow = analyse(dossiers, challenger)
+        cdir = ROOT / "data" / "journal" / "challenger"
+        cdir.mkdir(parents=True, exist_ok=True)
+        (cdir / f"{day}.json").write_text(json.dumps(
+            [{"fixture_id": d["fixture_id"], **x} for d, x in zip(dossiers, shadow)], default=float))
     n = sum(1 for x in decisions if x["verdict"] == "PICK")
     print(f"{day}: {len(dossiers)} fixtures, {n} picks, {api.used} requests -> {path}")
 

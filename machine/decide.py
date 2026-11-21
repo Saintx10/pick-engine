@@ -132,7 +132,8 @@ def evaluate_fixture(dossier: dict, results: dict, catalog: list[dict], weights:
         fair_odds = (1 - best["push"]) / best["p"]
         best["min_odds"] = round(fair_odds * (1 + gates["odds_safety_margin"]) * (1 + gates["min_edge"]), 2)
         decision.update(verdict="PICK", pick=best,
-                        thesis=[r for r in sum((results[n].evidence for n, s in best["drivers"] if s > 0.15), [])][:4])
+                        thesis=[r for r in sum((results[n].evidence for n, s in best["drivers"] if s > 0.15), [])
+                                if not r.startswith(("Weather is no factor", "Lineups not confirmed"))][:4])
     return decision
 
 

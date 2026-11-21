@@ -25,8 +25,18 @@ and delivers one evidence-backed pick per fixture (or **NO BET**), plus a
 | Historical memory (top 5 leagues, 2019/20 onward) | `machine/history.py` | ✅ |
 | Base team models (goals, corners, shots, SOT, fouls, cards) | `machine/models.py` | ✅ |
 | Walk-forward backtest vs closing odds | `machine/backtest.py` | ✅ |
-| Live data (API-Football), six parameters, decision gates | | next |
-| Learning loop, daily scheduler, phone app | | next |
+| Live data (API-Football) with daily request budget | `machine/apifootball.py`, `machine/daily.py` | ✅ |
+| Six parameters, market anchoring, devil's advocate, gates | `machine/parameters.py`, `machine/market.py`, `machine/decide.py` | ✅ |
+| Lineup thesis check (hourly) | `machine/thesis.py` | ✅ |
+| Grading, ledger, learning, champion vs challenger | `machine/grade.py`, `machine/learn.py` | ✅ |
+| Phone app (installable web app) | `app/` | ✅ |
+| Scheduler (06:17 morning run, hourly thesis checks) | `.github/workflows/` | ✅ |
+
+## Daily rhythm (Lagos time)
+- **06:17**: grade the last 3 days, learn, research up to 12 fixtures, publish.
+- **Hourly 10:07–22:07**: for picks kicking off within ~100 minutes, read the
+  confirmed lineups and mark the pick CONFIRMED, WEAKENED or BROKEN.
+- Request budget per day: about 55 for research, 22 held back for checks and grading.
 
 ## Market licences
 - **licensed** (955): goal markets with clear rules. Can be recommended.
