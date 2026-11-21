@@ -29,8 +29,8 @@ and delivers one evidence-backed pick per fixture (or **NO BET**), plus a
 | Learning loop, daily scheduler, phone app | | next |
 
 ## Market licences
-- **licensed** (900): goal markets with clear rules. Can be recommended.
-- **probation** (566): corners, cards, shots, fouls, offsides, and any rule we
+- **licensed** (955): goal markets with clear rules. Can be recommended.
+- **probation** (511): corners, cards, shots, fouls, offsides, and any rule we
   assumed. Practice predictions only, until proven.
 - **locked** (604): player props, throw-ins, goal kicks, tackles, posts,
   in-play markets, and markets whose line or rule isn't stated.

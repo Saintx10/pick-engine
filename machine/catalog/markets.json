@@ -34,72 +34,60 @@
   "market": "1X2 - 1UP",
   "selection": "Home",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "((mlh >= 1) | (hg > ag))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "1x2-1up-draw",
   "market": "1X2 - 1UP",
   "selection": "Draw",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "(hg == ag)"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "1x2-1up-away",
   "market": "1X2 - 1UP",
   "selection": "Away",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "((mla >= 1) | (hg < ag))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "1x2-2up-home",
   "market": "1X2 - 2UP",
   "selection": "Home",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "((mlh >= 2) | (hg > ag))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "1x2-2up-draw",
   "market": "1X2 - 2UP",
   "selection": "Draw",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "(hg == ag)"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "1x2-2up-away",
   "market": "1X2 - 2UP",
   "selection": "Away",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "((mla >= 2) | (hg < ag))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "1x2-never-down-home",
@@ -587,72 +575,60 @@
   "market": "Double Chance - 1UP",
   "selection": "Home or Draw",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "(((mlh >= 1) | (hg > ag)) | (hg == ag))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "double-chance-1up-home-or-away",
   "market": "Double Chance - 1UP",
   "selection": "Home or Away",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "(((mlh >= 1) | (hg > ag)) | ((mla >= 1) | (hg < ag)))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "double-chance-1up-draw-or-away",
   "market": "Double Chance - 1UP",
   "selection": "Draw or Away",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "((hg == ag) | ((mla >= 1) | (hg < ag)))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "next-goal-home",
   "market": "Next Goal",
   "selection": "Home",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "(fg == 1)"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "next-goal-none",
   "market": "Next Goal",
   "selection": "None",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "(fg == 0)"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "next-goal-away",
   "market": "Next Goal",
   "selection": "Away",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "(fg == 2)"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "handicap-home-0-1",
@@ -1938,168 +1914,140 @@
   "market": "Excluded Goals",
   "selection": "0",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "(~(tg == 0))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "excluded-goals-1",
   "market": "Excluded Goals",
   "selection": "1",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "(~(tg == 1))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "excluded-goals-2",
   "market": "Excluded Goals",
   "selection": "2",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "(~(tg == 2))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "excluded-goals-3",
   "market": "Excluded Goals",
   "selection": "3",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "(~(tg == 3))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "excluded-goals-4",
   "market": "Excluded Goals",
   "selection": "4",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "(~(tg == 4))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "excluded-goals-5",
   "market": "Excluded Goals",
   "selection": "5+",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "(~(tg >= 5))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "excluded-goals-home-0",
   "market": "Excluded Goals - Home",
   "selection": "0",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "(~(hg == 0))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "excluded-goals-home-1",
   "market": "Excluded Goals - Home",
   "selection": "1",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "(~(hg == 1))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "excluded-goals-home-2",
   "market": "Excluded Goals - Home",
   "selection": "2",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "(~(hg == 2))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "excluded-goals-home-3",
   "market": "Excluded Goals - Home",
   "selection": "3+",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "(~(hg >= 3))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "excluded-goals-away-0",
   "market": "Excluded Goals - Away",
   "selection": "0",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "(~(ag == 0))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "excluded-goals-away-1",
   "market": "Excluded Goals - Away",
   "selection": "1",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "(~(ag == 1))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "excluded-goals-away-2",
   "market": "Excluded Goals - Away",
   "selection": "2",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "(~(ag == 2))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "excluded-goals-away-3",
   "market": "Excluded Goals - Away",
   "selection": "3+",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "(~(ag >= 3))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "draw-no-bet-home",
@@ -3527,36 +3475,30 @@
   "market": "1st Half - Next Goal",
   "selection": "Home",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "(fg1 == 1)"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "1st-half-next-goal-none",
   "market": "1st Half - Next Goal",
   "selection": "None",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "(fg1 == 0)"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "1st-half-next-goal-away",
   "market": "1st Half - Next Goal",
   "selection": "Away",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "(fg1 == 2)"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "1st-half-handicap-home-0-1",
@@ -3990,48 +3932,40 @@
   "market": "Excluded Goals - 1st Half",
   "selection": "0",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "(~(tg1 == 0))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "excluded-goals-1st-half-1",
   "market": "Excluded Goals - 1st Half",
   "selection": "1",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "(~(tg1 == 1))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "excluded-goals-1st-half-2",
   "market": "Excluded Goals - 1st Half",
   "selection": "2",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "(~(tg1 == 2))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "excluded-goals-1st-half-3",
   "market": "Excluded Goals - 1st Half",
   "selection": "3+",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "(~(tg1 >= 3))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "1st-half-correct-score-0-0",
@@ -4922,36 +4856,30 @@
   "market": "2nd Half - Xth Goal",
   "selection": "Home",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "(fg2 == 1)"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "2nd-half-xth-goal-none",
   "market": "2nd Half - Xth Goal",
   "selection": "None",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "(fg2 == 0)"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "2nd-half-xth-goal-away",
   "market": "2nd Half - Xth Goal",
   "selection": "Away",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "(fg2 == 2)"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "2nd-half-handicap-x-y-home-0-1",
@@ -8429,192 +8357,160 @@
   "market": "Xth Goal Scored (10 Min)",
   "selection": "1-10",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "((fg > 0) & (fgm >= 1) & (fgm <= 10))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "xth-goal-scored-10-min-11-20",
   "market": "Xth Goal Scored (10 Min)",
   "selection": "11-20",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "((fg > 0) & (fgm >= 11) & (fgm <= 20))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "xth-goal-scored-10-min-21-30",
   "market": "Xth Goal Scored (10 Min)",
   "selection": "21-30",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "((fg > 0) & (fgm >= 21) & (fgm <= 30))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "xth-goal-scored-10-min-31-40",
   "market": "Xth Goal Scored (10 Min)",
   "selection": "31-40",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "((fg > 0) & (fgm >= 31) & (fgm <= 40))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "xth-goal-scored-10-min-41-50",
   "market": "Xth Goal Scored (10 Min)",
   "selection": "41-50",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "((fg > 0) & (fgm >= 41) & (fgm <= 50))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "xth-goal-scored-10-min-51-60",
   "market": "Xth Goal Scored (10 Min)",
   "selection": "51-60",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "((fg > 0) & (fgm >= 51) & (fgm <= 60))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "xth-goal-scored-10-min-61-70",
   "market": "Xth Goal Scored (10 Min)",
   "selection": "61-70",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "((fg > 0) & (fgm >= 61) & (fgm <= 70))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "xth-goal-scored-10-min-71-80",
   "market": "Xth Goal Scored (10 Min)",
   "selection": "71-80",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "((fg > 0) & (fgm >= 71) & (fgm <= 80))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "xth-goal-scored-10-min-81-90",
   "market": "Xth Goal Scored (10 Min)",
   "selection": "81-90",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "((fg > 0) & (fgm >= 81) & (fgm <= 90))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "xth-goal-scored-10-min-none",
   "market": "Xth Goal Scored (10 Min)",
   "selection": "None",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "(fg == 0)"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "xth-goal-scored-15-min-1-15",
   "market": "Xth Goal Scored (15 Min)",
   "selection": "1-15",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "((fg > 0) & (fgm >= 1) & (fgm <= 15))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "xth-goal-scored-15-min-16-30",
   "market": "Xth Goal Scored (15 Min)",
   "selection": "16-30",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "((fg > 0) & (fgm >= 16) & (fgm <= 30))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "xth-goal-scored-15-min-31-45",
   "market": "Xth Goal Scored (15 Min)",
   "selection": "31-45",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "((fg > 0) & (fgm >= 31) & (fgm <= 45))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "xth-goal-scored-15-min-46-60",
   "market": "Xth Goal Scored (15 Min)",
   "selection": "46-60",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "((fg > 0) & (fgm >= 46) & (fgm <= 60))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "xth-goal-scored-15-min-76-90",
   "market": "Xth Goal Scored (15 Min)",
   "selection": "76-90",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "((fg > 0) & (fgm >= 76) & (fgm <= 90))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "xth-goal-scored-15-min-none",
   "market": "Xth Goal Scored (15 Min)",
   "selection": "None",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "(fg == 0)"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "bookings-over-under-over-1-5",
@@ -8784,9 +8680,7 @@
   "licence": "probation",
   "rule": {
    "win": "(fb == 0)"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "xth-booking-away",
@@ -8796,9 +8690,7 @@
   "licence": "probation",
   "rule": {
    "win": "(fb == 2)"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "total-booking-points-over-15-5",
@@ -9668,9 +9560,7 @@
   "licence": "probation",
   "rule": {
    "win": "(fb1 == 1)"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "1st-half-xth-booking-none",
@@ -9680,9 +9570,7 @@
   "licence": "probation",
   "rule": {
    "win": "(fb1 == 0)"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "1st-half-xth-booking-away",
@@ -9692,9 +9580,7 @@
   "licence": "probation",
   "rule": {
    "win": "(fb1 == 2)"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "1st-half-total-booking-points-over-5-5",
@@ -11557,9 +11443,7 @@
   "rule": {
    "win": "(hs1 > as1)",
    "push": "(hs1 == as1)"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "1st-half-shots-1x2-away",
@@ -11570,9 +11454,7 @@
   "rule": {
    "win": "(hs1 < as1)",
    "push": "(hs1 == as1)"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "1st-half-shots-over-under-over-12-5",
@@ -18339,36 +18221,30 @@
   "market": "1x2 (2up)",
   "selection": "Home",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "((mlh >= 2) | (hg > ag))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "1x2-2up-draw",
   "market": "1x2 (2up)",
   "selection": "Draw",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "(hg == ag)"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "1x2-2up-away",
   "market": "1x2 (2up)",
   "selection": "Away",
   "group": "goals",
-  "licence": "probation",
+  "licence": "licensed",
   "rule": {
    "win": "((mla >= 2) | (hg < ag))"
-  },
-  "assumed": true,
-  "reason": "settlement rule assumed: confirm before licensing"
+  }
  },
  {
   "id": "match-cards-2",

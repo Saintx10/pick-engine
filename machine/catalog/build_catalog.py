@@ -570,6 +570,19 @@ def make_rule(market: str, sel: str, siblings: list[str]):
     return None, "no rule written for this market yet", None
 
 
+# Rules the owner confirmed from SportyBet's own rules (21 Nov 2026):
+# bookings count yellow=1/red=2; "Excluded Goals N" = total is not N;
+# 1UP/2UP pay if the team ever leads by 1/2; pre-match "Next/Xth Goal" =
+# first goal; "1st Half Shots 1X2" refunds when level.
+CONFIRMED = {
+    "Excluded Goals", "Excluded Goals - Home", "Excluded Goals - Away",
+    "Excluded Goals - 1st Half", "1X2 - 1UP", "1X2 - 2UP", "1x2 (2up)",
+    "Double Chance - 1UP", "Next Goal", "1st Half - Next Goal",
+    "2nd Half - Xth Goal", "Xth Goal Scored (10 Min)", "Xth Goal Scored (15 Min)",
+    "1st Half Shots 1X2", "Xth Booking", "1st Half - Xth Booking",
+}
+
+
 # ------------------------------------------------------------------- build ---
 def read_raw():
     """Yield (market, [selections]) with merged rows split apart."""
@@ -617,6 +630,8 @@ def build():
                 continue
             seen.add(key)
             rule, group_or_reason, assumed = make_rule(market, sel, sels)
+            if assumed and market in CONFIRMED:
+                assumed = False
             if rule is None or rule.get("win") is None:
                 entries.append({"id": slug(market, sel), "market": market, "selection": sel,
                                 "licence": "locked", "reason": group_or_reason})
