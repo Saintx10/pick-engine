@@ -279,6 +279,23 @@ export async function messiStats(env, ctx) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/probe") {  // temporary: which news sources answer Cloudflare?
+      const urls = {
+        bing: "https://www.bing.com/news/search?q=%22Liverpool+FC%22&format=rss",
+        bbc: "https://feeds.bbci.co.uk/sport/football/teams/liverpool/rss.xml",
+        sky: "https://www.skysports.com/rss/11669",
+        guardian: "https://www.theguardian.com/football/liverpool/rss",
+        espn_news: "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/news?team=364&limit=50",
+        gnews_en_us: "https://news.google.com/rss/search?q=Liverpool&hl=en-US&gl=US&ceid=US:en",
+      };
+      const out = {};
+      await Promise.all(Object.entries(urls).map(async ([k, u]) => {
+        try { const r = await fetch(u, { headers: { "User-Agent": "Mozilla/5.0 (Vigil app)" } }); const t = await r.text();
+          out[k] = { status: r.status, bytes: t.length, items: (t.match(/<item>/g) || []).length, sample: (t.match(/<item>[\s\S]*?<title>([^<]{0,90})/) || [])[1] };
+        } catch (e) { out[k] = { error: String(e) }; }
+      }));
+      return respond(out, 0);
+    }
     const m = url.pathname.match(/^\/api\/hub\/(liverpool|barcelona|messi)\/(news|matches|info|stats)$/);
     if (!m) {
       if (url.pathname.startsWith("/api/")) return respond({ error: "unknown endpoint" }, 0);
