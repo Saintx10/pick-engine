@@ -211,6 +211,9 @@ def grade_day(day: str, api: ApiFootball) -> int:
     if latest.exists() and json.loads(latest.read_text()).get("date") == day:
         latest.write_text(json.dumps(doc, indent=1))
         (ROOT / "app" / "latest.json").write_text(json.dumps(doc, indent=1))
+    if LEDGER == ROOT / "data" / "journal" / "ledger.csv":  # never from tests
+        from .feed import build_history
+        build_history()
     return len(rows)
 
 

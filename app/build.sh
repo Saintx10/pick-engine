@@ -3,6 +3,7 @@
 # copied: the engine, dossiers and brain stay private.
 set -e
 rm -rf dist && mkdir -p dist
-cp app/index.html app/manifest.webmanifest app/sw.js app/icon.svg dist/
+cp -r app/index.html app/manifest.webmanifest app/sw.js app/icon.svg app/icons dist/
+cp app/history.json dist/ 2>/dev/null || true
 cp data/picks/latest.json dist/ 2>/dev/null || true
 cp data/journal/summary.json dist/ 2>/dev/null || true

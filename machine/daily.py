@@ -416,6 +416,8 @@ def publish(day: str, dossiers: list[dict], decisions: list[dict], used: int, st
     (PICKS / "latest.json").write_text(text)
     if PICKS == ROOT / "data" / "picks":  # never from tests or previews
         APP_LATEST.write_text(text)  # served by the app host
+        from .feed import build_history
+        build_history()
     return path
 
 

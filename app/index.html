@@ -3,53 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Machine</title>
-<meta name="theme-color" content="#D5DBDC">
+<title>Vigil</title>
+<meta name="theme-color" content="#1D2528">
+<meta name="description" content="Vigil watches the football and makes one pick per match.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --footage:#D5DBDC; --paper:#F7F9F9; --ink:#1D2528; --muted:#5F6B6E;
-  --yellow:#F2C300; --red:#C8332B; --white:#FFFFFF; --rule:#B8C1C3;
+  --yellow:#F2C300; --red:#C8332B; --green:#2E6B3A; --white:#FFFFFF; --rule:#B8C1C3;
   --display:"Saira Condensed", "Arial Narrow", sans-serif;
   --body:"Public Sans", system-ui, sans-serif;
+  --nav:64px;
 }
 *{box-sizing:border-box}
 html{background:var(--footage);color:var(--ink);font:400 16px/1.5 var(--body);-webkit-text-size-adjust:100%}
-body{margin:0;padding:max(16px,env(safe-area-inset-top)) 16px 48px;max-width:640px;margin-inline:auto}
-button{font:inherit;color:inherit}
+body{margin:0;padding:max(14px,env(safe-area-inset-top)) 16px calc(var(--nav) + 28px + env(safe-area-inset-bottom));max-width:640px;margin-inline:auto}
+button,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+[hidden]{display:none !important}
 
-/* The Machine's bracket: four corners, no box. Colour says what the Machine thinks. */
+/* The bracket: four corners, no box. Colour says what Vigil thinks. */
 .bracket{position:relative;padding:18px 18px 16px;--c:var(--white);--len:22px;--w:3px}
 .bracket::before,.bracket::after,.bracket>.c1,.bracket>.c2{content:"";position:absolute;width:var(--len);height:var(--len);border:var(--w) solid var(--c);pointer-events:none}
 .bracket::before{top:0;left:0;border-right:0;border-bottom:0}
 .bracket::after{top:0;right:0;border-left:0;border-bottom:0}
 .bracket>.c1{bottom:0;left:0;border-right:0;border-top:0}
 .bracket>.c2{bottom:0;right:0;border-left:0;border-top:0}
-.relevant{--c:var(--yellow)}
-.threat{--c:var(--red)}
-.quiet{--c:var(--white)}
+.relevant{--c:var(--yellow)} .threat{--c:var(--red)} .quiet{--c:var(--white)}
 
-header{display:flex;justify-content:space-between;align-items:baseline;margin:4px 0 18px}
-h1{font:700 1.6rem/1 var(--display);letter-spacing:.02em;margin:0}
-.date{color:var(--muted);font-size:.875rem}
+/* opening screen */
+#splash{position:fixed;inset:0;background:var(--ink);display:grid;place-items:center;z-index:50;transition:opacity .35s ease}
+#splash.gone{opacity:0;pointer-events:none}
+#splash .lock{width:132px;height:132px;--c:var(--yellow);--w:6px;--len:40px;display:grid;place-items:center}
+#splash img{width:84px;height:84px}
+@media (prefers-reduced-motion:no-preference){
+  #splash .lock{animation:lockon .8s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes lockon{from{transform:scale(1.9);opacity:.15}to{transform:scale(1);opacity:1}}
+}
 
-/* Hero: the Pick of the Day */
+/* first run */
+#hello{position:fixed;inset:0;background:var(--ink);color:var(--paper);z-index:40;display:grid;place-items:center;padding:24px}
+#hello .card{--c:var(--yellow);--len:34px;--w:4px;max-width:420px;width:100%;padding:30px 26px}
+#hello h2{font:700 2.4rem/1 var(--display);margin:0 0 12px;color:var(--white)}
+#hello p{margin:0 0 20px;color:#C9D1D3}
+#hello label{display:block;font-weight:600;margin-bottom:8px}
+#hello input{width:100%;padding:12px 14px;border:2px solid var(--yellow);background:transparent;color:var(--white);font-size:1.125rem;border-radius:0}
+#hello input::placeholder{color:#7D898C}
+.btn{display:inline-block;margin-top:16px;padding:12px 18px;border:0;background:var(--yellow);color:var(--ink);font:700 1.125rem/1 var(--display);cursor:pointer}
+.btn.ghost{background:transparent;border:2px solid var(--ink);color:var(--ink)}
+
+header{margin:6px 0 18px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:30px;height:30px}
+.brand b{font:700 1.5rem/1 var(--display);letter-spacing:.02em}
+.greet{font:700 clamp(1.6rem,7vw,2.1rem)/1.05 var(--display);margin:16px 0 4px}
+.status{font-size:.875rem;color:var(--muted);margin:0}
+
+/* hero */
 .hero{--len:44px;--w:5px;padding:26px 24px 24px;margin-bottom:28px}
 .hero .who{font-size:.9375rem;color:var(--muted);margin:0 0 6px}
-.hero .sel{font:700 clamp(2.4rem,11vw,3.6rem)/.95 var(--display);margin:0 0 4px;letter-spacing:-.005em}
+.hero .sel{font:700 clamp(2.4rem,11vw,3.6rem)/.95 var(--display);margin:0 0 4px}
 .hero .mk{margin:0 0 18px;font-size:1rem}
+.hero-label{font:500 1rem/1 var(--display);background:var(--yellow);display:inline-block;padding:4px 8px 3px;margin:0 0 14px}
 .figures{display:flex;gap:22px;flex-wrap:wrap;margin:0 0 16px}
 .fig b{display:block;font:700 1.75rem/1 var(--display)}
 .fig span{font-size:.8125rem;color:var(--muted)}
 .thesis{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
 .thesis li{padding:8px 0;border-bottom:1px solid var(--rule);font-size:.9375rem}
-.hero-label{font:500 1rem/1 var(--display);color:var(--ink);background:var(--yellow);display:inline-block;padding:4px 8px 3px;margin:0 0 14px}
 
 h2{font:700 1.25rem/1.1 var(--display);margin:30px 0 12px}
 .list{display:grid;gap:14px}
@@ -57,51 +82,77 @@ h2{font:700 1.25rem/1.1 var(--display);margin:30px 0 12px}
 .fx-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 .teams{font-weight:600}
 .meta{color:var(--muted);font-size:.8125rem}
-.verdict{font:700 1.125rem/1.1 var(--display);margin-top:6px}
-.verdict.nobet{color:var(--muted)}
+.verdict{font:700 1.125rem/1.15 var(--display);margin-top:6px}
 .tier{font:600 .75rem/1 var(--body);padding:3px 6px;margin-right:6px;vertical-align:2px;border:1.5px solid var(--ink)}
 .tier.Strong{background:var(--yellow);border-color:var(--yellow)}
-.status.SWITCHED{font-weight:600}
-.status{font-size:.8125rem;margin-top:4px}
-.status.BROKEN{color:var(--red);font-weight:600}
 .detail{display:none;margin-top:14px;border-top:1px solid var(--rule);padding-top:12px}
 .open .detail{display:block}
-.param{display:grid;grid-template-columns:128px 1fr 30px;font-size:.875rem;line-height:1.25;gap:10px;align-items:center;margin:6px 0}
+.param{display:grid;grid-template-columns:128px 1fr 30px;gap:10px;align-items:center;margin:6px 0;font-size:.875rem;line-height:1.25}
 .param .bar{height:6px;background:var(--rule);position:relative}
 .param .bar i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
 .param small{text-align:right;font-weight:600}
-.ev{margin:2px 0 10px 0;padding-left:0;list-style:none;font-size:.875rem;color:var(--ink)}
+.ev{margin:2px 0 10px;padding-left:0;list-style:none;font-size:.875rem}
 .ev li{margin:2px 0}
 .against li{color:var(--red)}
 .sub{font:600 .875rem/1.4 var(--body);margin:14px 0 4px}
 .result{font-weight:600}
-.result.win{color:#2E6B3A}.result.lose{color:var(--red)}
-
-.record{display:flex;gap:22px;flex-wrap:wrap}
+.result.win{color:var(--green)} .result.lose{color:var(--red)} .result.push{color:var(--muted)}
 .predict{margin-top:8px;font-size:.875rem}
 .predict b{font:700 1.05rem/1 var(--display);margin-right:4px}
 .scorers{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;margin:6px 0 2px;font-size:.8125rem}
 .scorers span{color:var(--muted)}
 .why{font-size:.9375rem;margin:10px 0 14px}
-.acca li{padding:8px 0;border-bottom:1px solid var(--rule);font-size:.9375rem;list-style:none}
-.acca ul{margin:12px 0 0;padding:0;border-top:1px solid var(--rule)}
-.journal{white-space:pre-wrap;font-size:.875rem;color:var(--ink);margin:10px 0 0}
+.acca ul,.days{margin:12px 0 0;padding:0;border-top:1px solid var(--rule)}
+.acca li,.days li{padding:10px 0;border-bottom:1px solid var(--rule);font-size:.9375rem;list-style:none}
+.days li{display:grid;grid-template-columns:1fr auto;gap:2px 12px}
+.days .d{font-weight:600}
 .empty{padding:22px}
 .note{font-size:.8125rem;color:var(--muted);margin-top:28px}
-@media (prefers-reduced-motion:no-preference){
-  .hero{animation:lock .5s ease-out both}
-  @keyframes lock{from{--len:90px;opacity:.2}to{--len:44px;opacity:1}}
-}
+.you p{margin:0 0 12px}
+
+/* bottom tabs */
+nav{position:fixed;left:0;right:0;bottom:0;height:calc(var(--nav) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);
+    background:var(--ink);display:grid;grid-template-columns:repeat(5,1fr);z-index:20}
+nav button{background:none;border:0;color:#9AA6A9;display:grid;place-items:center;gap:2px;font-size:.6875rem;padding:8px 0 6px;cursor:pointer}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
+nav button[aria-current="page"]{color:var(--yellow)}
 @property --len{syntax:"<length>";inherits:true;initial-value:22px}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><div class="lock bracket"><span class="c1"></span><span class="c2"></span><img src="icon.svg" alt=""></div></div>
+
+<section id="hello" hidden aria-labelledby="hello-title">
+  <form class="card bracket" id="hello-form"><span class="c1"></span><span class="c2"></span>
+    <h2 id="hello-title">I'm Vigil.</h2>
+    <p>I watch the football, study every match and give you one pick for each. What should I call you?</p>
+    <label for="name">Your name</label>
+    <input id="name" name="name" autocomplete="given-name" maxlength="30" placeholder="e.g. Michael" required>
+    <button class="btn" type="submit">Start watching</button>
+  </form>
+</section>
+
 <header>
-  <h1>The Machine</h1>
-  <span class="date" id="date"></span>
+  <div class="brand"><img src="icon.svg" alt=""><b>Vigil</b></div>
+  <p class="greet" id="greet"></p>
+  <p class="status" id="status"></p>
 </header>
-<main id="app"><p class="empty bracket quiet"><span class="c1"></span><span class="c2"></span>Loading today's research…</p></main>
-<p class="note">Only bet at or above the minimum odds shown. If SportyBet offers less, skip it. Picks are research, not guarantees.</p>
+
+<main>
+  <section data-tab="today" id="tab-today"><p class="empty bracket quiet"><span class="c1"></span><span class="c2"></span>Loading today's research…</p></section>
+  <section data-tab="acca" id="tab-acca" hidden></section>
+  <section data-tab="mls" id="tab-mls" hidden></section>
+  <section data-tab="record" id="tab-record" hidden></section>
+  <section data-tab="you" id="tab-you" class="you" hidden></section>
+</main>
+
+<nav aria-label="Sections">
+  <button data-go="today" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><circle cx="12" cy="12" r="3"/></svg>Today</button>
+  <button data-go="acca"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h14"/><circle cx="3" cy="6" r=".6"/><circle cx="3" cy="12" r=".6"/><circle cx="3" cy="18" r=".6"/></svg>Acca</button>
+  <button data-go="mls"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7l3.5 2.5-1.3 4h-4.4l-1.3-4z"/></svg>MLS</button>
+  <button data-go="record"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Record</button>
+  <button data-go="you"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>You</button>
+</nav>
 
 <script>
 const $ = s => document.querySelector(s);
@@ -110,14 +161,21 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;
 const time = iso => new Date(iso).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
 const NAMES = {context:"Fixture context", performance:"Team performance", squad:"Squad intelligence",
   tactical:"Tactical matchup", external:"External factors", market:"Stats & market"};
-// Keep SportyBet's own wording (so you can find it) but name the team.
+// Keep SportyBet's wording (so you can find it) but name the team.
 const label = (sel, f) => sel === "Home" ? `${f.home} (Home)` : sel === "Away" ? `${f.away} (Away)` : sel;
 const mlabel = (m, f) => m.replace(/^Home\b/, `Home (${f.home})`).replace(/^Away\b/, `Away (${f.away})`);
 const corners = '<span class="c1"></span><span class="c2"></span>';
+const RESULT = {win: "Won", lose: "Lost", push: "Refunded"};
+
+// name lives only on this phone
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v){ try { localStorage.setItem(k, v); } catch {} }
+};
+let NAME = store.get("vigil.name");
 
 function frame(f){
-  const tc = f.thesis_check?.status;
-  if (tc === "BROKEN") return "threat";
+  if (f.thesis_check?.status === "BROKEN") return "threat";
   return f.verdict === "PICK" && f.tier !== "Lean" ? "relevant" : "quiet";
 }
 
@@ -128,30 +186,30 @@ function params(f){
 }
 
 function pickLine(f){
-  if (f.verdict !== "PICK") return `<div class="verdict nobet">No bet</div>` +
-    (f.nearest ? `<div class="meta">Closest: ${esc(f.nearest.market)}, ${esc(label(f.nearest.selection, f))} (+${pct(f.nearest.edge)} edge)</div>` : "");
+  if (f.verdict !== "PICK") return `<div class="verdict" style="color:var(--muted)">No bet</div>`;
   const p = f.pick;
-  const res = p.result ? ` <span class="result ${p.result}">${p.result === "win" ? "Won" : p.result === "lose" ? "Lost" : "Refunded"}</span>` : "";
-  return `<div class="verdict"><span class="tier ${f.tier || "Strong"}">${f.tier || "Strong"}</span> ${esc(mlabel(p.market, f))}: ${esc(label(p.selection, f))}${res}</div>
+  const res = p.result ? ` <span class="result ${p.result}">${RESULT[p.result]}</span>` : "";
+  return `<div class="verdict"><span class="tier ${f.tier || "Strong"}">${f.tier || "Strong"}</span>${esc(mlabel(p.market, f))}: ${esc(label(p.selection, f))}${res}</div>
           <div class="meta">${pct(p.p)} chance, take at ${p.min_odds} or better</div>`;
 }
 
 function prediction(f){
   const pr = f.prediction; if (!pr) return "";
   const [top, ...rest] = pr.scores || [];
-  return `<div class="predict"><b>${top ? top.score : ""}</b> most likely (${top ? pct(top.p) : ""})${rest.length ? ", then " + rest.map(r => `${r.score} (${pct(r.p)})`).join(", ") : ""}.
-    Expected goals ${pr.expected_goals[0]} – ${pr.expected_goals[1]}</div>`;
+  if (!top) return "";
+  return `<div class="predict"><b>${top.score}</b>most likely (${pct(top.p)})${rest.length ? ", then " + rest.map(r => `${r.score} (${pct(r.p)})`).join(", ") : ""}.
+    Expected goals ${pr.expected_goals[0]} to ${pr.expected_goals[1]}.</div>`;
 }
 
 function scorers(f){
   const sc = f.prediction?.scorers || {};
   if (!sc.home && !sc.away) return "";
-  const col = (list, team) => list ? `<div><strong>${esc(team)}</strong>${list.map(p => `<div>${esc(p.name)} ${pct(p.p)}${p.penalties ? " (pens)" : ""}${p.starts ? "" : " <span>(sub)</span>"}</div>`).join("")}</div>` : "<div></div>";
+  const col = (list, team) => list ? `<div><strong>${esc(team)}</strong>${list.map(p =>
+    `<div>${esc(p.name)} ${pct(p.p)}${p.penalties ? " (pens)" : ""}${p.starts ? "" : " <span>(sub)</span>"}</div>`).join("")}</div>` : "<div></div>";
   return `<p class="sub">Likely scorers</p><div class="scorers">${col(sc.home, f.home)}${col(sc.away, f.away)}</div>`;
 }
 
 function fixtureCard(f){
-  const tc = f.thesis_check;
   const why = f.verdict === "PICK"
     ? (f.reasons?.length ? `<p class="sub">Why it's only a lean</p><ul class="ev">${f.reasons.map(r => `<li>${esc(r)}</li>`).join("")}</ul>` : "") +
       `<p class="sub">Case against</p><ul class="ev against">${(f.pick.against || []).map(a => `<li>${esc(a)}</li>`).join("")}</ul>`
@@ -161,79 +219,164 @@ function fixtureCard(f){
     <div class="meta">${esc(f.competition)}, research score ${Math.round(f.research_score)}</div>
     ${pickLine(f)}
     ${prediction(f)}
-    ${tc ? `<div class="status ${tc.status}">${esc(tc.note)}</div>` : ""}
     <div class="detail">${f.pick?.why ? `<p class="why">${esc(f.pick.why)}</p>` : ""}${scorers(f)}${params(f)}${why}</div>
   </button>`;
 }
 
 function hero(f){
-  const p = f.pick, tc = f.thesis_check;
+  const p = f.pick;
+  const res = p.result ? ` <span class="result ${p.result}">${RESULT[p.result]}</span>` : "";
   return `<section class="hero bracket ${frame(f)}" aria-label="Pick of the day">${corners}
     <p class="hero-label">Pick of the day${f.tier === "Lean" ? ", a lean" : ""}</p>
-    <p class="who">${esc(f.home)} v ${esc(f.away)}, ${esc(f.competition)}, ${time(f.kickoff)}</p>
-    <p class="sel">${esc(label(p.selection, f))}</p>
+    <p class="who">${esc(f.home)} v ${esc(f.away)}, ${esc(f.competition)}, ${time(f.kickoff)}${f.final_score ? ", " + f.final_score : ""}</p>
+    <p class="sel">${esc(label(p.selection, f))}${res}</p>
     <p class="mk">${esc(mlabel(p.market, f))}</p>
     <div class="figures">
       <div class="fig"><b>${p.min_odds}</b><span>minimum odds</span></div>
       <div class="fig"><b>${pct(p.p)}</b><span>chance</span></div>
-      <div class="fig"><b>+${pct(p.edge)}</b><span>edge on market</span></div>
+      <div class="fig"><b>${p.edge >= 0 ? "+" : ""}${pct(p.edge)}</b><span>edge on market</span></div>
       <div class="fig"><b>${Math.round(f.research_score)}</b><span>research score</span></div>
     </div>
-    ${tc ? `<p class="status ${tc.status}">${esc(tc.note)}</p>` : ""}
     ${p.why ? `<p class="why">${esc(p.why)}</p>` : ""}
     ${prediction(f)}
-    <ul class="thesis">${(f.thesis || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+    ${scorers(f)}
   </section>`;
+}
+
+function bindCards(root){
+  root.querySelectorAll(".fx").forEach(b => b.addEventListener("click", () => {
+    b.classList.toggle("open"); b.setAttribute("aria-expanded", b.classList.contains("open"));
+  }));
+}
+
+function greeting(){
+  const h = new Date().getHours();
+  const part = h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
+  $("#greet").textContent = NAME ? `${part}, ${NAME}.` : `${part}.`;
 }
 
 async function getJSON(u){ const r = await fetch(u, {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
 
-async function render(){
-  let doc, sum = null;
-  try { doc = await getJSON("latest.json"); }
-  catch { $("#app").innerHTML = `<p class="empty bracket quiet">${corners}No picks published yet. The Machine publishes every morning before 9:00.</p>`; return; }
-  try { sum = await getJSON("summary.json"); } catch {}
-  $("#date").textContent = new Date(doc.date + "T12:00").toLocaleDateString([], {weekday:"long", day:"numeric", month:"long"});
+function renderToday(doc){
   const all = doc.fixtures || [];
   const fx = all.filter(f => (f.corner || "main") === "main");
-  const mls = all.filter(f => f.corner === "mls");
   const potd = fx.find(f => f.pick_of_the_day);
-  const picks = fx.filter(f => f.verdict === "PICK").length;
   const strong = fx.filter(f => f.tier === "Strong").length;
-  const lean = potd ? null : fx.filter(f => f.nearest).sort((a, b) =>
-      (b.nearest.edge * b.research_score) - (a.nearest.edge * a.research_score))[0];
+  const picks = fx.filter(f => f.verdict === "PICK").length;
   let html = potd ? hero(potd)
-    : `<section class="hero bracket quiet">${corners}<p class="sel">No bet today</p>
-       <p class="mk">The Machine studied ${fx.length} fixtures and none met its standard.</p>
-       ${lean ? `<p class="sub">Strongest lean, below the bar</p>
-       <p class="mk"><b>${esc(lean.home)} v ${esc(lean.away)}</b>: ${esc(lean.nearest.market)}, ${esc(label(lean.nearest.selection, lean))}.
-       ${pct(lean.nearest.p)} chance, +${pct(lean.nearest.edge)} edge, research score ${Math.round(lean.research_score)}.
-       Fair odds ${(1 / lean.nearest.p).toFixed(2)}. ${esc((lean.reasons || [])[0] || "")}.</p>` : ""}</section>`;
-  html += `<h2>${fx.length} fixtures, ${strong} strong, ${picks - strong} ${picks - strong === 1 ? "lean" : "leans"}</h2><div class="list">${fx.map(fixtureCard).join("")}</div>`;
+    : `<section class="hero bracket quiet">${corners}<p class="sel">No picks yet</p><p class="mk">Vigil publishes every morning before 9:00.</p></section>`;
+  html += `<h2>${fx.length} matches, ${strong} strong, ${picks - strong} ${picks - strong === 1 ? "lean" : "leans"}</h2>
+    <div class="list">${fx.map(fixtureCard).join("")}</div>
+    <p class="note">Only bet at or above the minimum odds. If SportyBet offers less, skip it. Picks are research, not guarantees.</p>`;
+  $("#tab-today").innerHTML = html;
+  bindCards($("#tab-today"));
+}
+
+function renderAcca(doc){
+  const all = doc.fixtures || [];
   const ac = doc.accumulator;
-  if (ac && ac.legs?.length){
-    const legs = ac.legs.map(id => all.find(f => f.fixture_id === id)).filter(Boolean);
-    html += `<h2>Accumulator, ${legs.length} legs</h2><section class="bracket quiet acca">${corners}
+  if (!ac || !ac.legs?.length){
+    $("#tab-acca").innerHTML = `<h2>Accumulator</h2><p class="empty bracket quiet">${corners}Not enough picks today with a real edge and a good chance to build one. Vigil won't force it.</p>`;
+    return;
+  }
+  const legs = ac.legs.map(id => all.find(f => f.fixture_id === id)).filter(Boolean);
+  const settled = legs.filter(f => f.pick.result);
+  const lost = settled.some(f => f.pick.result === "lose");
+  const state = lost ? `<span class="result lose">Lost</span>` : settled.length === legs.length ? `<span class="result win">Won</span>` : "";
+  $("#tab-acca").innerHTML = `<h2>Accumulator, ${legs.length} legs ${state}</h2>
+    <section class="bracket ${lost ? "threat" : "relevant"} acca">${corners}
       <div class="figures"><div class="fig"><b>${ac.min_odds}</b><span>take at or above</span></div>
       <div class="fig"><b>${pct(ac.chance)}</b><span>chance all land</span></div></div>
-      <ul>${legs.map(f => `<li><b>${esc(f.home)} v ${esc(f.away)}</b>: ${esc(mlabel(f.pick.market, f))}, ${esc(label(f.pick.selection, f))} (${f.pick.min_odds}+)</li>`).join("")}</ul></section>`;
-  }
-  if (mls.length){
-    html += `<h2>MLS corner, ${mls.length} ${mls.length === 1 ? "match" : "matches"}</h2><div class="list">${mls.map(fixtureCard).join("")}</div>`;
-  }
-  if (sum?.record?.graded){
-    const r = sum.record;
-    html += `<h2>The Machine's record</h2><div class="record">
+      <ul>${legs.map(f => `<li><b>${esc(f.home)} v ${esc(f.away)}</b>, ${time(f.kickoff)}<br>${esc(mlabel(f.pick.market, f))}: ${esc(label(f.pick.selection, f))} (${f.pick.min_odds}+)
+        ${f.pick.result ? ` <span class="result ${f.pick.result}">${RESULT[f.pick.result]}</span>` : ""}</li>`).join("")}</ul>
+    </section>
+    <p class="note">One leg per match, so no two legs depend on each other. Strong picks go in first.</p>`;
+}
+
+function renderMLS(doc){
+  const mls = (doc.fixtures || []).filter(f => f.corner === "mls");
+  $("#tab-mls").innerHTML = mls.length
+    ? `<h2>MLS corner, ${mls.length} ${mls.length === 1 ? "match" : "matches"}</h2><div class="list">${mls.map(fixtureCard).join("")}</div>
+       <p class="note">MLS kicks off late at night in Lagos. These are in today's window up to 6:00 tomorrow.</p>`
+    : `<h2>MLS corner</h2><p class="empty bracket quiet">${corners}No MLS matches in today's window. MLS rests from mid-December to late February.</p>`;
+  bindCards($("#tab-mls"));
+}
+
+function renderRecord(sum, hist){
+  let html = `<h2>Vigil's record</h2>`;
+  const r = sum?.all_picks?.graded ? sum.all_picks : sum?.record;
+  if (r?.graded){
+    html += `<div class="figures">
       <div class="fig"><b>${r.wins}/${r.graded}</b><span>picks won</span></div>
       <div class="fig"><b>${r.expected_wins}</b><span>wins expected</span></div>
-      <div class="fig"><b>${r.units > 0 ? "+" : ""}${r.units}</b><span>units at minimum odds</span></div></div>`;
+      <div class="fig"><b>${r.units > 0 ? "+" : ""}${r.units}</b><span>units at minimum odds</span></div>
+      ${r.clv != null ? `<div class="fig"><b>${r.clv > 0 ? "+" : ""}${pct(r.clv)}</b><span>price moved our way</span></div>` : ""}
+    </div>`;
+  } else {
+    html += `<p class="empty bracket quiet">${corners}No graded picks yet. Vigil grades itself every morning at 6:17.</p>`;
   }
-  $("#app").innerHTML = html;
-  document.querySelectorAll(".fx").forEach(b => b.addEventListener("click", () => {
-    b.classList.toggle("open"); b.setAttribute("aria-expanded", b.classList.contains("open"));
-  }));
+  const days = hist?.days || [];
+  if (days.length){
+    html += `<h2>Day by day</h2><ul class="days">${days.map(d => `<li>
+      <span class="d">${new Date(d.date + "T12:00").toLocaleDateString([], {weekday:"short", day:"numeric", month:"short"})}</span>
+      <span>${d.settled ? `${d.wins}/${d.settled} won` : "pending"}</span>
+      <span class="meta">${d.potd ? `Pick of the day: ${esc(d.potd.match)}, ${esc(d.potd.selection)}` : ""}</span>
+      <span>${d.potd?.result ? `<span class="result ${d.potd.result}">${RESULT[d.potd.result]}</span>` : ""}</span></li>`).join("")}</ul>`;
+  }
+  $("#tab-record").innerHTML = html;
 }
-render();
+
+function renderYou(doc){
+  $("#tab-you").innerHTML = `<h2>${NAME ? esc(NAME) : "You"}</h2>
+    <p>Vigil studies up to 12 matches every morning, plus an MLS corner, and gives each one pick. Strong picks beat every one of its checks. Leans are its best option when nothing does.</p>
+    <p><b>The one rule:</b> each pick has a minimum odds. If SportyBet's price is lower, the bet isn't worth it.</p>
+    <p class="meta">Picks published ${doc ? new Date(doc.generated_at).toLocaleString([], {weekday:"short", hour:"2-digit", minute:"2-digit"}) : "not yet"}. Brain version ${doc?.brain_version ?? 0}.</p>
+    <button class="btn ghost" id="rename">Change my name</button>
+    <button class="btn ghost" id="reload" style="margin-left:8px">Refresh now</button>`;
+  $("#rename").onclick = () => { $("#hello").hidden = false; $("#name").value = NAME || ""; $("#name").focus(); };
+  $("#reload").onclick = () => location.reload();
+}
+
+function show(tab){
+  document.querySelectorAll("main > section").forEach(s => s.hidden = s.dataset.tab !== tab);
+  document.querySelectorAll("nav button").forEach(b => {
+    if (b.dataset.go === tab) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+  });
+  window.scrollTo({top: 0});
+  store.set("vigil.tab", tab);
+}
+
+let DOC = null;
+async function boot(){
+  greeting();
+  let doc = null, sum = null, hist = null;
+  try { doc = await getJSON("latest.json"); } catch {}
+  try { sum = await getJSON("summary.json"); } catch {}
+  try { hist = await getJSON("history.json"); } catch {}
+  if (doc){
+    const n = (doc.fixtures || []).length;
+    const when = new Date(doc.generated_at).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
+    $("#status").textContent = `${n} matches watched, updated ${when}.`;
+    renderToday(doc); renderAcca(doc); renderMLS(doc);
+  } else {
+    $("#status").textContent = "Couldn't reach today's picks. Check your connection and pull down to refresh.";
+  }
+  DOC = doc;
+  renderRecord(sum, hist);
+  renderYou(doc);
+  setTimeout(() => $("#splash").classList.add("gone"), 650);
+}
+
+document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => show(b.dataset.go)));
+$("#hello-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = $("#name").value.trim();
+  if (!v) return;
+  NAME = v.slice(0, 30); store.set("vigil.name", NAME);
+  $("#hello").hidden = true; greeting(); renderYou(DOC);
+});
+if (!NAME) $("#hello").hidden = false;
+boot();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 </script>
 </body>

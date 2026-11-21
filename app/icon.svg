@@ -1,1 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#D5DBDC"/><g fill="none" stroke="#F2C300" stroke-width="34"><path d="M96 190V96h94M322 96h94v94M416 322v94h-94M190 416H96v-94"/></g><circle cx="256" cy="256" r="44" fill="#1D2528"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Vigil</title>
+  <rect width="512" height="512" fill="#1D2528"/>
+  <!-- target-lock brackets -->
+  <g fill="none" stroke="#F2C300" stroke-width="30" stroke-linecap="square">
+    <path d="M118 196V118h78M316 118h78v78M394 316v78h-78M196 394h-78v-78"/>
+  </g>
+  <!-- the lens that watches: an open eye, pupil set like a ball's panel -->
+  <path d="M146 256c32-46 70-69 110-69s78 23 110 69c-32 46-70 69-110 69s-78-23-110-69z" fill="#F7F9F9"/>
+  <circle cx="256" cy="256" r="42" fill="#1D2528"/>
+  <path d="M256 236l19 14-7 22h-24l-7-22z" fill="#F2C300"/>
+</svg>
