@@ -105,6 +105,7 @@ const NAMES = {context:"Fixture context", performance:"Team performance", squad:
   tactical:"Tactical matchup", external:"External factors", market:"Stats & market"};
 // Keep SportyBet's own wording (so you can find it) but name the team.
 const label = (sel, f) => sel === "Home" ? `${f.home} (Home)` : sel === "Away" ? `${f.away} (Away)` : sel;
+const mlabel = (m, f) => m.replace(/^Home\b/, `Home (${f.home})`).replace(/^Away\b/, `Away (${f.away})`);
 const corners = '<span class="c1"></span><span class="c2"></span>';
 
 function frame(f){
@@ -124,7 +125,7 @@ function pickLine(f){
     (f.nearest ? `<div class="meta">Closest: ${esc(f.nearest.market)}, ${esc(label(f.nearest.selection, f))} (+${pct(f.nearest.edge)} edge)</div>` : "");
   const p = f.pick;
   const res = p.result ? ` <span class="result ${p.result}">${p.result === "win" ? "Won" : p.result === "lose" ? "Lost" : "Refunded"}</span>` : "";
-  return `<div class="verdict"><span class="tier ${f.tier || "Strong"}">${f.tier || "Strong"}</span> ${esc(p.market)}: ${esc(label(p.selection, f))}${res}</div>
+  return `<div class="verdict"><span class="tier ${f.tier || "Strong"}">${f.tier || "Strong"}</span> ${esc(mlabel(p.market, f))}: ${esc(label(p.selection, f))}${res}</div>
           <div class="meta">${pct(p.p)} chance, take at ${p.min_odds} or better</div>`;
 }
 
@@ -149,7 +150,7 @@ function hero(f){
     <p class="hero-label">Pick of the day${f.tier === "Lean" ? ", a lean" : ""}</p>
     <p class="who">${esc(f.home)} v ${esc(f.away)}, ${esc(f.competition)}, ${time(f.kickoff)}</p>
     <p class="sel">${esc(label(p.selection, f))}</p>
-    <p class="mk">${esc(p.market)}</p>
+    <p class="mk">${esc(mlabel(p.market, f))}</p>
     <div class="figures">
       <div class="fig"><b>${p.min_odds}</b><span>minimum odds</span></div>
       <div class="fig"><b>${pct(p.p)}</b><span>chance</span></div>
