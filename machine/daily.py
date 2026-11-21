@@ -18,8 +18,10 @@ import pandas as pd
 
 from . import parameters as P
 from .apifootball import ApiFootball, BudgetExceeded
-from .config import COMPETITIONS, GATES, MAX_FIXTURES, RESERVED_REQUESTS, TIMEZONE, WEIGHTS
-from .decide import evaluate_fixture, pick_of_the_day
+from .config import (COMPETITIONS, GATES, MAX_FIXTURES, MLS, MLS_MAX, MLS_MIN, OVERNIGHT_UNTIL,
+                     RESERVED_REQUESTS, TIMEZONE, WEIGHTS)
+from . import players as PL
+from .decide import accumulator, evaluate_fixture, pick_of_the_day
 from .history import load
 from .market import anchor_goals, market_probs, parse_odds
 from .models import fit_league
@@ -42,18 +44,27 @@ def load_state() -> dict:
 
 
 # ------------------------------------------------------------------ observe
-def choose_fixtures(all_fixtures: list, now: datetime) -> list:
-    keep = []
+ALL_COMPS = {**COMPETITIONS, **MLS}
+
+
+def window_end(day: str) -> datetime:
+    h, m = map(int, OVERNIGHT_UNTIL.split(":"))
+    return datetime.fromisoformat(day).replace(hour=h, minute=m, tzinfo=TZ) + timedelta(days=1)
+
+
+def choose_fixtures(all_fixtures: list, now: datetime, until: datetime, comps: dict, limit: int) -> list:
+    keep, seen = [], set()
     for f in all_fixtures:
         lid = f["league"]["id"]
-        if lid not in COMPETITIONS or f["fixture"]["status"]["short"] != "NS":
+        if lid not in comps or f["fixture"]["status"]["short"] != "NS" or f["fixture"]["id"] in seen:
             continue
         ko = datetime.fromisoformat(f["fixture"]["date"])
-        if ko <= now:
+        if not (now < ko <= until):
             continue
-        keep.append((COMPETITIONS[lid][1], ko, f))
+        seen.add(f["fixture"]["id"])
+        keep.append((comps[lid][1], ko, f))
     keep.sort(key=lambda x: (x[0], x[1]))
-    return [f for _, _, f in keep[:MAX_FIXTURES]]
+    return [f for _, _, f in keep[:limit]]
 
 
 def weather(city: str | None, country: str | None, kickoff: datetime) -> dict | None:
@@ -148,7 +159,7 @@ def archive_results(api: ApiFootball, day: str, days_back: int = 1) -> list[dict
                      "home_name": f["teams"]["home"]["name"], "away_name": f["teams"]["away"]["name"],
                      "hg": f["goals"]["home"], "ag": f["goals"]["away"],
                      "hg1": f["score"]["halftime"]["home"], "ag1": f["score"]["halftime"]["away"]}
-                    for f in fx if f["league"]["id"] in COMPETITIONS]
+                    for f in fx if f["league"]["id"] in ALL_COMPS]
             path.write_text(json.dumps(keep))
         out += json.loads(path.read_text())
     return out
@@ -168,18 +179,28 @@ def pressure(table: list, row: dict) -> str | None:
 
 
 def gather(api: ApiFootball, day: str, now: datetime, models: dict, history: pd.DataFrame) -> list[dict]:
-    fixtures = choose_fixtures(api.get("fixtures", date=day, timezone=TIMEZONE), now)
+    until = window_end(day)
+    pool = api.get("fixtures", date=day, timezone=TIMEZONE)
+    try:  # matches after midnight up to 06:00 (e.g. MLS) live on tomorrow's list
+        pool = pool + api.get("fixtures", date=(until.date()).isoformat(), timezone=TIMEZONE)
+    except Exception as exc:
+        print("tomorrow's fixtures:", exc)
+    main = choose_fixtures(pool, now, until, COMPETITIONS, MAX_FIXTURES)
+    mls = choose_fixtures(pool, now, until, MLS, MLS_MAX)
     recent = archive_results(api, day)
     dossiers, tables = [], {}
-    for f in fixtures:
+    for f in main + mls:
+        corner = "mls" if f["league"]["id"] in MLS else "main"
+        # MLS research is skipped only if the budget can't cover its minimum
         if api.remaining <= RESERVED_REQUESTS:
             print("Budget reserve reached: stopping research early")
             break
         lid, season = f["league"]["id"], f["league"]["season"]
-        name, _, fd_code = COMPETITIONS[lid]
+        name, _, fd_code = ALL_COMPS[lid]
         home, away = f["teams"]["home"], f["teams"]["away"]
         ko = datetime.fromisoformat(f["fixture"]["date"])
-        d = {"fixture_id": f["fixture"]["id"], "kickoff": f["fixture"]["date"],
+        d = {"fixture_id": f["fixture"]["id"], "kickoff": f["fixture"]["date"], "corner": corner,
+             "league_code": fd_code,
              "competition": {"id": lid, "name": name,
                              "knockout": any(w in (f["league"].get("round") or "") for w in ("Final", "Round of", "Play-off"))},
              "round": f["league"].get("round"), "venue": f["fixture"].get("venue", {}),
@@ -264,6 +285,25 @@ def gather(api: ApiFootball, day: str, now: datetime, models: dict, history: pd.
                         d["rest_days"][side] = (ko - datetime.fromisoformat(fm["last_date"])).days
             attempt("form", form)
 
+            def lineups():
+                d["lineup"] = {}
+                for side, t in (("home", home), ("away", away)):
+                    last = (d.get("form", {}).get(side) or {}).get("last_fixture_id")
+                    if last:
+                        PL.remember_match(api, last)
+                    out_names = {p["name"] for p in d.get("injuries", {}).get(side, [])
+                                 if p["type"] == "Missing Fixture"}
+                    pred = PL.predicted_xi(t["id"], out_names)
+                    keep = ("name", "pos", "share90", "avg_minutes", "pens", "apps", "starts", "w", "id")
+                    slim = lambda ps: [{k: p[k] for k in keep} for p in ps]
+                    d["lineup"][side] = {
+                        "known": pred["known"], "matches": pred["profile"]["matches"],
+                        "xi": slim(pred["xi"]), "out": slim(pred["out"]), "in": slim(pred["in"]),
+                        "bench": slim([p for p in pred["profile"]["players"].values()
+                                       if p["id"] not in {x["id"] for x in pred["xi"]} and p["apps"] > p["starts"]]),
+                        "importance_out": PL.importance_out(pred) if pred["known"] else 0.0}
+            attempt("lineups", lineups)
+
             def ext():
                 d["weather"] = weather(d["venue"].get("city"), None, ko)
                 ref = f["fixture"].get("referee")
@@ -300,7 +340,8 @@ def analyse(dossiers: list[dict], state: dict) -> list[dict]:
             continue
         results = {name: (fn(d, state.get("performance_shrink")) if name == "performance" else fn(d))
                    for name, fn in P.ALL.items()}
-        out.append(evaluate_fixture(d, results, catalog, state["weights"], state["gates"]))
+        out.append(evaluate_fixture(d, results, catalog, state["weights"], state["gates"],
+                                    focus=state.get("focus")))
     return out
 
 
@@ -335,7 +376,7 @@ def load_dossiers(day: str, models: dict | None = None) -> list[dict]:
     out = []
     for d in json.loads(path.read_text()):
         d["base"], d["anchored"] = _exp_from_dict(d.get("base")), _exp_from_dict(d.get("anchored"))
-        code = COMPETITIONS.get(d["competition"]["id"], (None, None, None))[2]
+        code = ALL_COMPS.get(d["competition"]["id"], (None, None, None))[2]
         if models and code in models:
             d["league_model"] = models[code]
         out.append(d)
@@ -348,17 +389,26 @@ def load_challenger() -> dict | None:
 
 
 def publish(day: str, dossiers: list[dict], decisions: list[dict], used: int, state: dict) -> Path:
-    potd = pick_of_the_day(decisions)
-    fixtures = []
-    for i, (d, dec) in enumerate(zip(dossiers, decisions)):
-        fixtures.append({"fixture_id": d["fixture_id"], "kickoff": d["kickoff"],
-                         "competition": d["competition"]["name"], "round": d.get("round"),
-                         "home": d["home"]["name"], "away": d["away"]["name"],
-                         "home_logo": d["home"].get("logo"), "away_logo": d["away"].get("logo"),
-                         "pick_of_the_day": i == potd, **dec})
+    rows = []
+    for d, dec in zip(dossiers, decisions):
+        rows.append({"fixture_id": d["fixture_id"], "kickoff": d["kickoff"],
+                     "corner": d.get("corner", "main"), "league_code": d.get("league_code"),
+                     "competition": d["competition"]["name"], "round": d.get("round"),
+                     "home": d["home"]["name"], "away": d["away"]["name"],
+                     "home_fd": d["home"].get("fd_name"), "away_fd": d["away"].get("fd_name"),
+                     "home_logo": d["home"].get("logo"), "away_logo": d["away"].get("logo"), **dec})
+    main = [r for r in rows if r["corner"] == "main"]
+    mls = [r for r in rows if r["corner"] == "mls"]
+    potd = pick_of_the_day(main)
+    for i, r in enumerate(main):
+        r["pick_of_the_day"] = i == potd
+    acca = accumulator(main)
+    if acca:
+        acca["legs"] = [main[i]["fixture_id"] for i in acca["legs"]]
+    fixtures = main + mls
     doc = {"date": day, "generated_at": datetime.now(TZ).isoformat(timespec="minutes"),
            "brain_version": state.get("version", 0), "requests_used": used,
-           "pick_of_the_day": potd, "fixtures": fixtures}
+           "pick_of_the_day": potd, "accumulator": acca, "fixtures": fixtures}
     PICKS.mkdir(parents=True, exist_ok=True)
     path = PICKS / f"{day}.json"
     text = json.dumps(doc, indent=1, default=float)
@@ -381,7 +431,7 @@ def main():
     history = load(refresh_current=True)
     as_of = pd.Timestamp(day)
     models = {code: fit_league(history, code, as_of)
-              for code in {c[2] for c in COMPETITIONS.values() if c[2]}}
+              for code in {c[2] for c in ALL_COMPS.values() if c[2]}}
     if a.replay:
         dossiers = load_dossiers(day, models)
         old = json.loads((PICKS / f"{day}.json").read_text()) if (PICKS / f"{day}.json").exists() else {}

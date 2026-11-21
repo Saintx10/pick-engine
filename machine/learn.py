@@ -60,6 +60,7 @@ def record(df: pd.DataFrame) -> dict:
     d = df[df["result"] != "push"]
     if d.empty:
         return {"graded": 0}
+    clv = pd.to_numeric(d["clv"], errors="coerce").dropna() if "clv" in d else pd.Series(dtype=float)
     won = (d["result"] == "win").astype(float)
     odds = d["min_odds"].astype(float).fillna(1 / d["p"].astype(float))
     pnl = np.where(won == 1, odds - 1, -1.0)
@@ -67,7 +68,19 @@ def record(df: pd.DataFrame) -> dict:
     z = (won.sum() - exp.sum()) / math.sqrt(max((exp * (1 - exp)).sum(), 1e-9))
     return {"graded": int(len(d)), "wins": int(won.sum()), "expected_wins": round(float(exp.sum()), 1),
             "luck_z": round(float(z), 2), "units": round(float(pnl.sum()), 2),
-            "roi": round(float(pnl.mean()), 4)}
+            "roi": round(float(pnl.mean()), 4),
+            "clv_n": int(len(clv)), "clv": round(float(clv.mean()), 4) if len(clv) else None,
+            "clv_positive": round(float((clv > 0).mean()), 3) if len(clv) else None}
+
+
+def quality(r: dict) -> float | None:
+    """One number for 'is this working': closing line value when there is
+    enough of it (fast and low-noise), otherwise ROI scaled down."""
+    if r.get("clv_n", 0) >= 15:
+        return r["clv"]
+    if r.get("graded", 0) >= 25:
+        return r["roi"] * 0.3
+    return None
 
 
 def learn():
@@ -76,6 +89,9 @@ def learn():
         print("Nothing graded yet")
         return
     df = pd.read_csv(ledger)
+    for col in ("league_code", "market", "clv", "corner"):  # older ledgers
+        if col not in df:
+            df[col] = np.nan
     brain = _brain()
     g, start = brain["gates"], GATES
     notes = []
@@ -85,7 +101,13 @@ def learn():
 
     # 2. humility mode on the last 25 picks
     recent = record(picks.tail(25))
-    if recent.get("graded", 0) >= 15:
+    if recent.get("clv_n", 0) >= 20 and recent["clv"] < -0.02:
+        new = min(round(g["min_edge"] + 0.01, 3), 0.08)
+        if new != g["min_edge"]:
+            notes.append(f"Humility mode: the market moved against the last {recent['clv_n']} picks "
+                         f"(average {recent['clv']:+.1%}). Edge bar {g['min_edge']:.0%} -> {new:.0%}")
+            g["min_edge"] = new
+    elif recent.get("graded", 0) >= 15:
         if recent["luck_z"] < -2:
             new = min(round(g["min_edge"] + 0.01, 3), 0.08)
             if new != g["min_edge"]:
@@ -136,15 +158,16 @@ def learn():
         cp = df[(df["brain"] == "challenger") & (df["kind"] == "pick") & (df["date"] >= since)]
         ra, rb = record(a), record(cp)
         n_days = df[df["date"] >= since]["date"].nunique()
-        if min(ra.get("graded", 0), rb.get("graded", 0)) >= PROMOTE_AFTER // 2 and n_days >= 14:
-            if rb["roi"] > ra["roi"] + 0.02:
+        qa, qb = quality(ra), quality(rb)
+        if qa is not None and qb is not None and n_days >= 14:
+            if qb > qa + 0.01:
                 ch["version"] = brain["version"] + 1
                 ch["gates"], ch["licences"] = g, brain["licences"]
                 brain = ch
-                notes.append(f"Challenger promoted to champion (v{ch['version']}): ROI {rb['roi']:.1%} vs "
-                             f"{ra['roi']:.1%}. New weights: " + ", ".join(f"{k} {v:.0%}" for k, v in ch['weights'].items()))
+                notes.append(f"Challenger promoted to champion (v{ch['version']}): score {qb:+.1%} vs "
+                             f"{qa:+.1%}. New weights: " + ", ".join(f"{k} {v:.0%}" for k, v in ch['weights'].items()))
             else:
-                notes.append(f"Challenger retired: ROI {rb.get('roi', 0):.1%} did not beat champion {ra.get('roi', 0):.1%}")
+                notes.append(f"Challenger retired: score {qb:+.1%} did not beat the champion's {qa:+.1%}")
             challenger_path.unlink()
     if not challenger_path.exists() and len(picks) + len(near) >= 20:
         brain_w = brain["weights"]
@@ -163,13 +186,32 @@ def learn():
         notes.append("New challenger running in the shadows: " +
                      ", ".join(f"{k} {brain_w[k]:.0%}->{new_w[k]:.0%}" for k in brain_w if abs(new_w[k] - brain_w[k]) >= 0.005))
 
+    # focus: lean into the leagues and markets the Machine actually beats
+    played = champ[champ["kind"].isin(["pick", "lean"])]
+    focus = {"league": {}, "market": {}}
+    old_focus = brain.get("focus", {"league": {}, "market": {}})
+    for dim, col in (("league", "league_code"), ("market", "market")):
+        for key, x in played.assign(**{col: played[col].fillna("EUR")}).groupby(col):
+            r = record(x)
+            q = quality(r)
+            if q is None:
+                continue
+            n = r["clv_n"] if r.get("clv_n", 0) >= 15 else r["graded"]
+            mult = float(np.clip(1 + 3 * q * n / (n + 30), 0.7, 1.3))
+            focus[dim][str(key)] = round(mult, 3)
+            before = old_focus.get(dim, {}).get(str(key), 1.0)
+            if abs(mult - before) >= 0.1:
+                notes.append(f"Focus on {dim} '{key}': {before:.2f} -> {mult:.2f} "
+                             f"({r['graded']} picks, quality {q:+.1%})")
+    brain["focus"] = focus
     brain["gates"] = g
     _save("brain.json", brain)
     # public summary for the app: results only, the brain stays private
     summary = {"record": rec, "recent": recent, "leans": nr, "all_picks": record(champ[champ["kind"].isin(["pick", "lean"])]), "brain_version": brain.get("version", 0),
                "updated": datetime.now(ZoneInfo(TIMEZONE)).isoformat(timespec="minutes")}
     (JOURNAL / "summary.json").write_text(json.dumps(summary, indent=1, default=float))
-    (ROOT / "app" / "summary.json").write_text(json.dumps(summary, indent=1, default=float))
+    if JOURNAL == ROOT / "data" / "journal":  # never from tests
+        (ROOT / "app" / "summary.json").write_text(json.dumps(summary, indent=1, default=float))
     _log(notes)
     print(json.dumps(rec), *notes, sep="\n")
 

@@ -53,3 +53,5 @@ def test_learn_runs(tmp_path, monkeypatch):
     assert brain["gates"]["min_edge"] > 0.03          # humility mode kicked in
     assert (tmp_path / "state" / "challenger.json").exists()
     assert "Humility" in (tmp_path / "journal.md").read_text()
+    # focus: 60 picks in one market with losing results lowers its multiplier
+    assert brain["focus"]["market"]["1X2"] < 1.0

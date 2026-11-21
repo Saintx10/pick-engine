@@ -24,10 +24,11 @@ STATS = {  # stat -> (home column, away column)
     "goals": ("hg", "ag"), "corners": ("hc", "ac"), "shots": ("hs", "as_"),
     "sot": ("hst", "ast"), "fouls": ("hf", "af"), "yellows": ("hy", "ay"),
     "reds": ("hr", "ar"),
+    "xg": ("hxg", "axg"),
 }
 HALF_LIFE_DAYS = 365
 RIDGE = {"goals": 3.0, "corners": 3.0, "shots": 3.0, "sot": 3.0, "fouls": 3.0,
-         "yellows": 4.0, "reds": 50.0}
+         "yellows": 4.0, "reds": 50.0, "xg": 3.0}
 # Promoted / unseen teams start below average rather than at average.
 NEW_TEAM_PRIOR = {"goals": (-0.20, 0.20), "shots": (-0.12, 0.12), "sot": (-0.15, 0.15),
                   "corners": (-0.10, 0.10)}
@@ -60,9 +61,11 @@ class StatModel:
 
 def fit_stat(df: pd.DataFrame, stat: str, as_of: pd.Timestamp) -> StatModel | None:
     hc, ac = STATS[stat]
+    if hc not in df.columns or ac not in df.columns:
+        return None
     d = df[(df["date"] < as_of)].dropna(subset=[hc, ac])
     d = d[d["date"] >= as_of - pd.Timedelta(days=3 * 365)]
-    if len(d) < 100:
+    if len(d) < (60 if stat == "xg" else 100):
         return None
     teams = sorted(set(d["home"]) | set(d["away"]))
     ti = {t: i for i, t in enumerate(teams)}
@@ -95,7 +98,7 @@ def fit_stat(df: pd.DataFrame, stat: str, as_of: pd.Timestamp) -> StatModel | No
     mu = np.concatenate([mh, ma]); y = np.concatenate([yh, ya]); ww = np.concatenate([w, w])
     excess = np.sum(ww * ((y - mu) ** 2 - mu)) / ww.sum()
     m.k = float(np.clip(np.sum(ww * mu ** 2) / ww.sum() / max(excess, 1e-6), 2.0, 200.0))
-    if stat == "goals" and "hg1" in d:
+    if stat == "goals" and "hg1" in d and d["hg1"].notna().any():
         dd = d.dropna(subset=["hg1", "ag1"])
         tot = (dd["hg"] + dd["ag"]).sum()
         m.half1 = float((dd["hg1"] + dd["ag1"]).sum() / tot) if tot else 0.45
@@ -129,6 +132,12 @@ class LeagueModel:
     as_of: pd.Timestamp
     stats: dict
     rho: float
+
+    def xg_means(self, home: str, away: str):
+        m = self.stats.get("xg")
+        if m is None or m.idx(home) is None or m.idx(away) is None:
+            return None
+        return m.means(home, away, "goals")
 
     def expectation(self, home: str, away: str) -> MatchExpectation:
         g = self.stats["goals"]

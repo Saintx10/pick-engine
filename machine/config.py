@@ -4,8 +4,10 @@ values stored in data/state/, never the starting beliefs written here."""
 TIMEZONE = "Africa/Lagos"
 PICKS_READY_BY = "09:00"
 MAX_FIXTURES = 12
+MLS_MIN, MLS_MAX = 3, 6           # the MLS corner, separate from the 12
+OVERNIGHT_UNTIL = "06:00"         # research runs from now to 06:00 next day
 DAILY_REQUEST_BUDGET = 100        # API-Football free plan
-RESERVED_REQUESTS = 22            # kept back for thesis checks and grading
+RESERVED_REQUESTS = 4             # small safety margin (no lineup checks)
 
 # API-Football league ids -> (name, priority: lower = picked first,
 # football-data.co.uk code for history, or None)
@@ -16,6 +18,8 @@ COMPETITIONS = {
     135: ("Serie A", 2, "I1"),
     78: ("Bundesliga", 2, "D1"),
     61: ("Ligue 1", 2, "F1"),
+    88: ("Eredivisie", 2, "N1"),
+    94: ("Primeira Liga", 2, "P1"),
     3: ("UEFA Europa League", 3, None),
     848: ("UEFA Conference League", 4, None),
     # International breaks
@@ -27,7 +31,11 @@ COMPETITIONS = {
     32: ("World Cup Qualifiers - Europe", 3, None),
     29: ("World Cup Qualifiers - Africa", 3, None),
     34: ("World Cup Qualifiers - South America", 3, None),
+    10: ("International Friendlies", 5, None),
 }
+
+# MLS lives in its own corner, not in the 12
+MLS = {253: ("MLS", 1, "USA")}
 
 # Your starting weights (sum to 1)
 WEIGHTS = {"context": 0.10, "performance": 0.25, "squad": 0.20,
@@ -43,6 +51,7 @@ GATES = {
     "min_probability": 0.25,      # avoid long shots where models are weakest
     "max_probability": 0.92,      # tiny-odds picks carry no real edge
     "odds_safety_margin": 0.02,   # minimum odds = fair odds x (1 + margin)
+    "min_pick_odds": 1.30,        # no near-certainties at tiny prices
 }
 
 SIMULATIONS = 20000

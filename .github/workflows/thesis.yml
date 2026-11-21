@@ -1,8 +1,8 @@
 name: Lineup thesis check
 
+# Switched off by the owner (21 Nov 2026): lineups are now predicted in the
+# morning run instead. Kept for manual use only.
 on:
-  schedule:
-    - cron: "7 9-21 * * *"   # hourly, 10:07 to 22:07 Lagos
   workflow_dispatch:
 
 permissions:

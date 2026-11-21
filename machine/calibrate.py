@@ -24,7 +24,9 @@ from .market import anchor_goals
 from .models import fit_league
 
 OUT = Path(__file__).resolve().parents[1] / "data" / "backtest"
-SIGNALS = ["perf_gap", "form_gap", "finishing_gap", "late_pressure", "late_nothing"]
+SIGNALS = ["perf_gap", "form_gap", "finishing_gap", "late_pressure", "late_nothing", "xg_gap"]
+STATE = Path(__file__).resolve().parents[1] / "data" / "state"
+JOURNAL = Path(__file__).resolve().parents[1] / "data" / "journal"
 
 
 def demargin(*odds):
@@ -67,9 +69,11 @@ def rows_for_season(df: pd.DataFrame, season: str) -> list[dict]:
                     mk, _ = anchor_goals(fair, -0.05, 0.45, (base.lam_h, base.lam_a))
                     row = {"league": lg, "date": r.date, "hg": r.hg, "ag": r.ag,
                            "mk_h": mk.lam_h, "mk_a": mk.lam_a}
-                    for side, team, opp, lb, lm in (("h", r.home, r.away, base.lam_h, mk.lam_h),
-                                                    ("a", r.away, r.home, base.lam_a, mk.lam_a)):
+                    xgm = m.xg_means(r.home, r.away)
+                    for k, (side, team, opp, lb, lm) in enumerate((("h", r.home, r.away, base.lam_h, mk.lam_h),
+                                                                   ("a", r.away, r.home, base.lam_a, mk.lam_a))):
                         row[f"perf_gap_{side}"] = np.log(lb / lm)
+                        row[f"xg_gap_{side}"] = np.log(xgm[k] / lm) if xgm else 0.0
                         last = lg_hist[(lg_hist["home"] == team) | (lg_hist["away"] == team)].tail(5)
                         if len(last) >= 3:
                             gf = np.where(last["home"] == team, last["hg"], last["ag"]).sum()
@@ -92,22 +96,56 @@ def rows_for_season(df: pd.DataFrame, season: str) -> list[dict]:
 def fit(res: pd.DataFrame) -> dict:
     y = np.concatenate([res["hg"], res["ag"]]).astype(float)
     base = np.concatenate([res["mk_h"], res["mk_a"]])
-    X = np.column_stack([np.concatenate([res[f"{s}_h"], res[f"{s}_a"]]) for s in SIGNALS])
+    cols = [np.concatenate([res[f"{s}_h"], res[f"{s}_a"]]) for s in SIGNALS]
+    # a signal with (almost) no data this window can't be estimated
+    live = [i for i, c in enumerate(cols) if np.count_nonzero(c) >= 300]
+    X = np.column_stack([cols[i] for i in live])
 
     def nll(b):
         mu = base * np.exp(X @ b)
         return np.sum(mu - y * np.log(mu))
 
-    b = minimize(nll, np.zeros(len(SIGNALS)), method="BFGS")
-    # standard errors from the Fisher information
+    b = minimize(nll, np.zeros(len(live)), method="BFGS")
     mu = base * np.exp(X @ b.x)
     info = (X * mu[:, None]).T @ X
     se = np.sqrt(np.diag(np.linalg.inv(info)))
-    ll0, ll1 = nll(np.zeros(len(SIGNALS))), b.fun
+    ll0, ll1 = nll(np.zeros(len(live))), b.fun
+    sig = {s: {"beta": 0.0, "se": None, "z": 0.0, "estimated": False} for s in SIGNALS}
+    for j, i in enumerate(live):
+        sig[SIGNALS[i]] = {"beta": round(float(b.x[j]), 4), "se": round(float(se[j]), 4),
+                           "z": round(float(b.x[j] / se[j]), 2), "estimated": True}
     return {"n_team_games": int(len(y)),
-            "loglik_gain_per_game": round(float((ll0 - ll1) / len(y)), 5),
-            "signals": {s: {"beta": round(float(v), 4), "se": round(float(e), 4),
-                            "z": round(float(v / e), 2)} for s, v, e in zip(SIGNALS, b.x, se)}}
+            "loglik_gain_per_game": round(float((ll0 - ll1) / len(y)), 5), "signals": sig}
+
+
+def dream():
+    """Weekly: re-test every signal on the last three seasons plus this one
+    and update the coefficients the Machine uses. Only signals with solid
+    evidence (|z| >= 2) get a coefficient, halved for safety."""
+    from datetime import date
+    from .history import season_codes
+    y = date.today().year if date.today().month >= 7 else date.today().year - 1
+    seasons = season_codes(y - 3, y)
+    df = load()
+    rows = []
+    for s in seasons:
+        rows += rows_for_season(df, s)
+    res = pd.DataFrame(rows)
+    out = fit(res)
+    coef = {}
+    for name, v in out["signals"].items():
+        coef[name] = round(float(np.clip(v["beta"] / 2, -0.15, 0.15)), 4) if abs(v["z"]) >= 2 else 0.0
+    STATE.mkdir(parents=True, exist_ok=True)
+    path = STATE / "coef.json"
+    old = json.loads(path.read_text())["coef"] if path.exists() else {}
+    path.write_text(json.dumps({"coef": coef, "seasons": seasons, "fit": out,
+                                "updated": date.today().isoformat()}, indent=1))
+    changes = [f"{k}: {old.get(k, 'none')} -> {v}" for k, v in coef.items() if old.get(k) != v]
+    JOURNAL.mkdir(parents=True, exist_ok=True)
+    with open(JOURNAL / "journal.md", "a") as fh:
+        fh.write(f"\n## {date.today().isoformat()} dream\n- Replayed {out['n_team_games'] // 2} matches "
+                 f"({', '.join(seasons)}). " + ("Changed: " + "; ".join(changes) if changes else "No changes.") + "\n")
+    print(json.dumps(coef), *changes, sep="\n")
 
 
 def main(seasons):
@@ -124,4 +162,7 @@ def main(seasons):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:] or ["2425", "2526"])
+    if sys.argv[1:] == ["--dream"]:
+        dream()
+    else:
+        main(sys.argv[1:] or ["2425", "2526"])

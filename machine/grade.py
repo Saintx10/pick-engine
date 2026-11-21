@@ -25,8 +25,9 @@ GRADE_RESERVE = 45 + RESERVED_REQUESTS
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = ROOT / "data" / "journal" / "ledger.csv"
 CATALOG = {e["id"]: e for e in json.loads((ROOT / "machine/catalog/markets.json").read_text())}
-FIELDS = ["date", "fixture_id", "match", "kind", "brain", "selection_id", "market", "selection",
-          "licence", "p", "p_market", "edge", "research_score", "min_odds", "drivers", "result"]
+FIELDS = ["date", "fixture_id", "match", "kind", "brain", "corner", "league_code", "home_fd", "away_fd",
+          "selection_id", "market", "selection", "licence", "p", "p_market", "p_market_sim", "edge",
+          "research_score", "min_odds", "drivers", "result", "clv"]
 STAT_NAMES = {"Corner Kicks": ("hc", "ac"), "Total Shots": ("hs", "as_"),
               "Shots on Goal": ("hst", "ast"), "Fouls": ("hf", "af"), "Offsides": ("ho", "ao")}
 
@@ -137,7 +138,10 @@ def rows_for(day: str, doc: dict, brain: str, results: dict) -> list[dict]:
             if res is None:
                 continue
             rows.append({"date": day, "fixture_id": fid, "match": f"{f.get('home', '')} v {f.get('away', '')}",
-                         "kind": kind, "brain": brain, "selection_id": c["id"], "market": e["market"],
+                         "kind": kind, "brain": brain, "corner": f.get("corner", "main"),
+                         "league_code": f.get("league_code"), "home_fd": f.get("home_fd"), "away_fd": f.get("away_fd"),
+                         "p_market_sim": c.get("p_market_sim"), "clv": None,
+                         "selection_id": c["id"], "market": e["market"],
                          "selection": e["selection"], "licence": e["licence"], "p": c["p"],
                          "p_market": c["p_market"], "edge": c["edge"],
                          "research_score": f.get("research_score"), "min_odds": c.get("min_odds"),
@@ -153,7 +157,12 @@ def grade_day(day: str, api: ApiFootball) -> int:
         return 0  # already graded
     doc = json.loads(picks_path.read_text())
     # free plan: one request gives the day's scores; events/stats are per fixture
-    day_fx = {f["fixture"]["id"]: f for f in api.get("fixtures", date=day, timezone=TIMEZONE)}
+    # matches after midnight (e.g. MLS) sit on the next day's list
+    dates = sorted({f["kickoff"][:10] for f in doc["fixtures"]} | {day})
+    day_fx = {}
+    for dd in dates:
+        for f in api.get("fixtures", reserve=GRADE_RESERVE, date=dd, timezone=TIMEZONE):
+            day_fx[f["fixture"]["id"]] = f
     results, need = {}, {}
     for f in doc["fixtures"]:
         fx = day_fx.get(f["fixture_id"])
@@ -179,7 +188,9 @@ def grade_day(day: str, api: ApiFootball) -> int:
         shadow = json.loads(ch.read_text())
         names = {f["fixture_id"]: f for f in doc["fixtures"]}
         for s in shadow:
-            s["home"], s["away"] = names[s["fixture_id"]]["home"], names[s["fixture_id"]]["away"]
+            src = names.get(s["fixture_id"], {})
+            for k in ("home", "away", "corner", "league_code", "home_fd", "away_fd"):
+                s[k] = src.get(k)
         rows += rows_for(day, shadow, "challenger", results)
     LEDGER.parent.mkdir(parents=True, exist_ok=True)
     new = not LEDGER.exists()

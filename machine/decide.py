@@ -44,8 +44,53 @@ def apply_adj(base: MatchExpectation, adj: dict, scale: float = 1.0) -> MatchExp
     return e
 
 
+def predicted_scores(F: dict, top: int = 3) -> list[dict]:
+    hg, ag = F["hg"], F["ag"]
+    key = hg * 100 + ag
+    vals, counts = np.unique(key, return_counts=True)
+    order = np.argsort(-counts)[:top]
+    n = len(key)
+    return [{"score": f"{int(vals[i] // 100)}-{int(vals[i] % 100)}", "p": round(counts[i] / n, 3)} for i in order]
+
+
+def goalscorers(dossier: dict, lam_h: float, lam_a: float) -> dict:
+    """Top anytime-scorer chances per side from the predicted lineups."""
+    from . import players as PL
+    out = {}
+    for side, lam in (("home", lam_h), ("away", lam_a)):
+        L = (dossier.get("lineup") or {}).get(side) or {}
+        if not L.get("known"):
+            continue
+        roster = {p["id"]: p for p in L.get("xi", []) + L.get("bench", [])}
+        pred = {"known": True, "xi": L["xi"], "profile": {"players": roster}}
+        out[side] = PL.scorers(pred, lam)
+    return out
+
+
+def plain_why(best: dict, results: dict, dossier: dict, anchored: MatchExpectation, total: dict) -> str:
+    """One or two sentences a person would actually use."""
+    home, away = dossier["home"]["name"], dossier["away"]["name"]
+    adj_h, adj_a = total.get("goals_h", 0.0), total.get("goals_a", 0.0)
+    lines = [f"Bookmakers expect about {anchored.lam_h:.1f} goals for {home} and {anchored.lam_a:.1f} for {away}."]
+    moves = []
+    for team, a in ((home, adj_h), (away, adj_a)):
+        if abs(a) >= 0.01:
+            moves.append(f"{'more' if a > 0 else 'fewer'} goals for {team} ({math.exp(a) - 1:+.0%})")
+    top = [n for n, sh in best.get("drivers", []) if sh > 0.15][:2]
+    why = {"context": "where the teams are in the season", "performance": "how the teams have really been playing",
+           "squad": "who is missing", "tactical": "how the two styles meet", "external": "rest, weather and the referee",
+           "market": "the betting market"}
+    if moves:
+        lines.append("The Machine's research points to " + " and ".join(moves) +
+                     (", mostly because of " + " and ".join(why[t] for t in top) if top else "") + ".")
+    else:
+        lines.append("The research finds nothing the market has missed, so this is the closest to fair value.")
+    lines.append(f"It wins about {best['p']:.0%} of the time; only worth it at {best['min_odds']} or better.")
+    return " ".join(lines)
+
+
 def evaluate_fixture(dossier: dict, results: dict, catalog: list[dict], weights: dict,
-                     gates: dict = GATES, licences=("licensed",)) -> dict:
+                     gates: dict = GATES, licences=("licensed",), focus: dict | None = None) -> dict:
     S = research_score(results, weights)
     total, contrib = combine(results)
     anchored: MatchExpectation = dossier["anchored"]
@@ -73,8 +118,10 @@ def evaluate_fixture(dossier: dict, results: dict, catalog: list[dict], weights:
         row = {"id": e["id"], "market": e["market"], "selection": e["selection"],
                "licence": e["licence"], "p": round(p_adj, 4), "p_market": round(p_mkt, 4),
                "push": round(push, 4), "edge": round(edge, 4),
-               "priced": e["id"] in quotes}
-        in_band = gates["min_probability"] <= p_adj <= gates["max_probability"]
+               "p_market_sim": round(p_mkt_sim, 4), "priced": e["id"] in quotes}
+        fair_odds_row = (1 - push) / p_adj if p_adj > 0 else 99
+        in_band = (gates["min_probability"] <= p_adj <= gates["max_probability"]
+                   and fair_odds_row >= gates.get("min_pick_odds", 1.30))
         if in_band and row["priced"] and e["licence"] in licences:
             fallback.append(row)
         if in_band and edge > 0:
@@ -83,9 +130,15 @@ def evaluate_fixture(dossier: dict, results: dict, catalog: list[dict], weights:
             playable = e["licence"] in licences and row["priced"]
             (cands if playable else ghosts).append(row)
 
-    # rank by a provisional conviction, then challenge the top few
+    # rank by a provisional conviction, then challenge the top few. The
+    # Machine's own track record per league and market scales conviction,
+    # so it leans into what it actually beats.
+    focus = focus or {}
+    f_league = focus.get("league", {}).get(dossier.get("league_code") or "EUR", 1.0)
+    f_market = focus.get("market", {})
     for c in cands:
-        c["conviction"] = c["edge"] * math.sqrt(c["p"]) * (1.1 if c["priced"] else 1.0)
+        c["focus"] = round(f_league * f_market.get(c["market"], 1.0), 3)
+        c["conviction"] = c["edge"] * math.sqrt(c["p"]) * (1.1 if c["priced"] else 1.0) * c["focus"]
     cands.sort(key=lambda c: c["conviction"], reverse=True)
     if not cands and fallback:  # always pick: closest to fair value
         best_fb = max(fallback, key=lambda c: (c["edge"], c["p"]))
@@ -126,7 +179,12 @@ def evaluate_fixture(dossier: dict, results: dict, catalog: list[dict], weights:
         challenged.append(c)
     challenged.sort(key=lambda c: c["conviction"], reverse=True)
 
+    lam_h_adj = anchored.lam_h * math.exp(total.get("goals_h", 0.0))
+    lam_a_adj = anchored.lam_a * math.exp(total.get("goals_a", 0.0))
     decision = {"research_score": round(S, 1),
+                "prediction": {"expected_goals": [round(lam_h_adj, 2), round(lam_a_adj, 2)],
+                               "scores": predicted_scores(F_adj),
+                               "scorers": goalscorers(dossier, lam_h_adj, lam_a_adj)},
                 "parameters": {n: {"score": round(r.score, 1), "coverage": round(r.coverage, 2),
                                    "evidence": r.evidence} for n, r in results.items()},
                 "adjustments": {k: round(v, 4) for k, v in total.items()},
@@ -150,10 +208,33 @@ def evaluate_fixture(dossier: dict, results: dict, catalog: list[dict], weights:
     fair_odds = (1 - best["push"]) / best["p"]
     best["min_odds"] = round(fair_odds * (1 + gates["odds_safety_margin"]), 2)
     tier = "Lean" if reasons else "Strong"
+    best["why"] = plain_why(best, results, dossier, anchored, total)
     decision.update(verdict="PICK", tier=tier, pick=best, reasons=reasons,
                     thesis=[r for r in sum((results[n].evidence for n, s in best.get("drivers", []) if s > 0.15), [])
                             if not r.startswith(("Weather is no factor", "Lineups not confirmed"))][:4])
     return decision
+
+
+def accumulator(decisions: list[dict], max_legs: int = 6, min_legs: int = 2) -> dict | None:
+    """Accumulator from the day's picks: one leg per match (so legs are
+    independent), Strong picks first, only legs with a real edge and a
+    reasonable chance, at most six."""
+    legs = []
+    for i, d in enumerate(decisions):
+        if d.get("verdict") != "PICK":
+            continue
+        p = d["pick"]
+        if p["edge"] > 0 and p["p"] >= 0.45:
+            legs.append((d.get("tier") == "Strong", p["conviction"], i))
+    legs.sort(reverse=True)
+    legs = legs[:max_legs]
+    if len(legs) < min_legs:
+        return None
+    idx = [i for _, _, i in legs]
+    chance = float(np.prod([decisions[i]["pick"]["p"] for i in idx]))
+    min_odds = float(np.prod([decisions[i]["pick"]["min_odds"] for i in idx]))
+    return {"legs": idx, "chance": round(chance, 4), "min_odds": round(min_odds, 2),
+            "fair_odds": round(1 / chance, 2) if chance else None}
 
 
 def pick_of_the_day(decisions: list[dict]) -> int | None:

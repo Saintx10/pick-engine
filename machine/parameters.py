@@ -9,8 +9,10 @@ parameter keeps full weight, while a lone signal is halved.
 """
 from __future__ import annotations
 
+import json
 import math
 from dataclasses import dataclass, field
+from pathlib import Path
 
 import numpy as np
 
@@ -19,7 +21,11 @@ import numpy as np
 # (2023/24-2025/26, see data/backtest/signal_calibration.json), halved for
 # safety. Signals with no reliable effect are 0: the market already has them.
 COEF = {"perf_gap": -0.06, "form_gap": 0.0, "finishing_gap": -0.11,
-        "late_nothing": -0.04}
+        "late_nothing": -0.04, "late_pressure": 0.0, "xg_gap": 0.0}
+# The weekly 'dream' re-estimates these on history and saves them here.
+_COEF_FILE = Path(__file__).resolve().parents[1] / "data" / "state" / "coef.json"
+if _COEF_FILE.exists():
+    COEF.update(json.loads(_COEF_FILE.read_text()).get("coef", {}))
 
 
 @dataclass
@@ -86,8 +92,20 @@ def performance(d: dict, shrink: float | None = None) -> ParamResult:
             adj[key] = _clip(shrink * delta)
             signals.append(delta)
             if abs(delta) > 0.12:
-                ev.append(f"Season-long numbers rate {d[side]['name']}'s scoring {'higher' if delta > 0 else 'lower'} "
-                          f"than the market ({lb:.2f} vs {lm:.2f} expected goals); history says trust the market")
+                ev.append(f"Season stats rate {d[side]['name']} {'higher' if delta > 0 else 'lower'} than the bookmakers do "
+                          f"({lb:.2f} vs {lm:.2f} goals). In past seasons the bookmakers were right in cases like this, "
+                          f"and teams went even {'further below' if delta > 0 else 'further beyond'} the stats")
+    lm_ = d.get("league_model")
+    if lm_ and mkt and d["home"].get("fd_name") and d["away"].get("fd_name"):
+        xgm = lm_.xg_means(d["home"]["fd_name"], d["away"]["fd_name"])
+        if xgm:
+            for side, key, xv, lmk in (("home", "goals_h", xgm[0], mkt.lam_h), ("away", "goals_a", xgm[1], mkt.lam_a)):
+                delta = math.log(xv / lmk)
+                adj[key] = _clip(adj.get(key, 0) + COEF["xg_gap"] * delta)
+                signals.append(delta)
+                if abs(delta) > 0.15:
+                    ev.append(f"{d[side]['name']}'s chances created (xG) point to {xv:.2f} goals here, "
+                              f"vs {lmk:.2f} in the odds")
     for side, key in (("home", "goals_h"), ("away", "goals_a")):
         f = form.get(side)
         if f and f["n"] >= 3 and mkt:
@@ -104,31 +122,44 @@ def performance(d: dict, shrink: float | None = None) -> ParamResult:
 
 # ----------------------------------------------------------------- 3. Squad
 def squad(d: dict) -> ParamResult:
+    """Absences weighted by how much of the team's goal threat each player
+    carries (from the Machine's own player memory), plus the predicted XI."""
     ev, adj = [], {}
     inj = d.get("injuries")
-    if inj is None:
-        return ParamResult("squad", 15.0, 0.1, {}, ["No injury data available"])
-    for side, att, opp in (("home", "goals_h", "goals_a"), ("away", "goals_a", "goals_h")):
-        out = [p for p in inj.get(side, []) if p["type"] == "Missing Fixture"]
-        doubt = [p for p in inj.get(side, []) if p["type"] != "Missing Fixture"]
-        # importance-weighted when we know a player's share of team output
-        w_out = sum(p.get("importance", 0.5) for p in out)
-        w_doubt = sum(p.get("importance", 0.5) for p in doubt) * 0.5
-        # Most teams have a couple of absences and the market prices known
-        # ones, so only an unusually long list counts.
-        hit = min(max(w_out + w_doubt - 1.5, 0), 4.0)
-        if hit:
-            adj[att] = adj.get(att, 0) - 0.02 * hit
-            adj[opp] = adj.get(opp, 0) + 0.01 * hit
-            names = ", ".join(p["name"] for p in out[:4])
-            ev.append(f"{d[side]['name']}: {len(out)} out{(' (' + names + ')') if names else ''}"
-                      f"{f', {len(doubt)} doubtful' if doubt else ''}")
-    lineup_known = d.get("lineups_confirmed", False)
-    cov = 0.55 + (0.35 if lineup_known else 0) + (0.1 if d.get("player_importance") else 0)
-    score = 100 * cov
-    if not lineup_known:
-        ev.append("Lineups not confirmed yet: the thesis check re-tests this an hour before kickoff")
-    return ParamResult("squad", score, cov, {k: _clip(v) for k, v in adj.items()}, ev)
+    lu = d.get("lineup") or {}
+    if inj is None and not lu:
+        return ParamResult("squad", 15.0, 0.1, {}, ["No squad data available"])
+    known_sides = 0
+    for side, att in (("home", "goals_h"), ("away", "goals_a")):
+        team = d[side]["name"]
+        L = lu.get(side) or {}
+        out = [p for p in (inj or {}).get(side, []) if p["type"] == "Missing Fixture"]
+        doubt = [p for p in (inj or {}).get(side, []) if p["type"] != "Missing Fixture"]
+        if L.get("known"):
+            known_sides += 1
+            lost = L.get("importance_out", 0.0)
+            if lost > 0.04:
+                # replacements already credited, and the market prices most
+                # known absences: untested, so deliberately small
+                adj[att] = adj.get(att, 0) - min(0.35 * lost, 0.08)
+            key_out = sorted(L.get("out", []), key=lambda p: -p["share90"])
+            if key_out:
+                names = ", ".join(f"{p['name']} ({p['share90']:.0%} of the attack)" for p in key_out[:3])
+                ev.append(f"{team} without {names}")
+            if L.get("in"):
+                ev.append(f"{team} likely to bring in " + ", ".join(p["name"] for p in L["in"][:3]))
+            if not key_out and not doubt:
+                ev.append(f"{team}: no regular starter ruled out")
+        elif out:
+            # no player memory yet: fall back to a count above the usual
+            hit = min(max(0.5 * len(out) + 0.25 * len(doubt) - 1.5, 0), 4.0)
+            if hit:
+                adj[att] = adj.get(att, 0) - 0.02 * hit
+            ev.append(f"{team}: {len(out)} ruled out ({', '.join(p['name'] for p in out[:4])})")
+        if doubt:
+            ev.append(f"{team} doubts: " + ", ".join(p["name"] for p in doubt[:3]))
+    cov = 0.45 + 0.2 * known_sides + (0.1 if inj is not None else 0)
+    return ParamResult("squad", 100 * min(cov, 0.95), min(cov, 0.95), {k: _clip(v) for k, v in adj.items()}, ev)
 
 
 # -------------------------------------------------------------- 4. Tactical
@@ -151,8 +182,8 @@ def tactical(d: dict) -> ParamResult:
         gap = s.att[isot] - g.att[ig]
         adj[key] = _clip(COEF["finishing_gap"] * gap, -0.05, 0.05)
         if abs(gap) > 0.12:
-            ev.append(f"{d[side]['name']} {'create more than they score' if gap > 0 else 'score more than their chances suggest'}"
-                      f": history says the market {'over' if gap > 0 else 'under'}rates that")
+            ev.append(f"{d[side]['name']} {'create lots of shots but score fewer goals' if gap > 0 else 'score more goals than their shots suggest'}"
+                      f". In past seasons teams like this {'kept underperforming' if gap > 0 else 'kept it up'} against the odds")
     for stat in ("corners", "fouls"):
         m = lm.stats.get(stat)
         if m and m.idx(h) is not None and m.idx(a) is not None:

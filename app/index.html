@@ -78,6 +78,13 @@ h2{font:700 1.25rem/1.1 var(--display);margin:30px 0 12px}
 .result.win{color:#2E6B3A}.result.lose{color:var(--red)}
 
 .record{display:flex;gap:22px;flex-wrap:wrap}
+.predict{margin-top:8px;font-size:.875rem}
+.predict b{font:700 1.05rem/1 var(--display);margin-right:4px}
+.scorers{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;margin:6px 0 2px;font-size:.8125rem}
+.scorers span{color:var(--muted)}
+.why{font-size:.9375rem;margin:10px 0 14px}
+.acca li{padding:8px 0;border-bottom:1px solid var(--rule);font-size:.9375rem;list-style:none}
+.acca ul{margin:12px 0 0;padding:0;border-top:1px solid var(--rule)}
 .journal{white-space:pre-wrap;font-size:.875rem;color:var(--ink);margin:10px 0 0}
 .empty{padding:22px}
 .note{font-size:.8125rem;color:var(--muted);margin-top:28px}
@@ -129,6 +136,20 @@ function pickLine(f){
           <div class="meta">${pct(p.p)} chance, take at ${p.min_odds} or better</div>`;
 }
 
+function prediction(f){
+  const pr = f.prediction; if (!pr) return "";
+  const [top, ...rest] = pr.scores || [];
+  return `<div class="predict"><b>${top ? top.score : ""}</b> most likely (${top ? pct(top.p) : ""})${rest.length ? ", then " + rest.map(r => `${r.score} (${pct(r.p)})`).join(", ") : ""}.
+    Expected goals ${pr.expected_goals[0]} – ${pr.expected_goals[1]}</div>`;
+}
+
+function scorers(f){
+  const sc = f.prediction?.scorers || {};
+  if (!sc.home && !sc.away) return "";
+  const col = (list, team) => list ? `<div><strong>${esc(team)}</strong>${list.map(p => `<div>${esc(p.name)} ${pct(p.p)}${p.penalties ? " (pens)" : ""}${p.starts ? "" : " <span>(sub)</span>"}</div>`).join("")}</div>` : "<div></div>";
+  return `<p class="sub">Likely scorers</p><div class="scorers">${col(sc.home, f.home)}${col(sc.away, f.away)}</div>`;
+}
+
 function fixtureCard(f){
   const tc = f.thesis_check;
   const why = f.verdict === "PICK"
@@ -139,8 +160,9 @@ function fixtureCard(f){
     <div class="fx-top"><span class="teams">${esc(f.home)} v ${esc(f.away)}${f.final_score ? " " + f.final_score : ""}</span><span class="meta">${time(f.kickoff)}</span></div>
     <div class="meta">${esc(f.competition)}, research score ${Math.round(f.research_score)}</div>
     ${pickLine(f)}
+    ${prediction(f)}
     ${tc ? `<div class="status ${tc.status}">${esc(tc.note)}</div>` : ""}
-    <div class="detail">${params(f)}${why}</div>
+    <div class="detail">${f.pick?.why ? `<p class="why">${esc(f.pick.why)}</p>` : ""}${scorers(f)}${params(f)}${why}</div>
   </button>`;
 }
 
@@ -158,6 +180,8 @@ function hero(f){
       <div class="fig"><b>${Math.round(f.research_score)}</b><span>research score</span></div>
     </div>
     ${tc ? `<p class="status ${tc.status}">${esc(tc.note)}</p>` : ""}
+    ${p.why ? `<p class="why">${esc(p.why)}</p>` : ""}
+    ${prediction(f)}
     <ul class="thesis">${(f.thesis || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul>
   </section>`;
 }
@@ -170,7 +194,9 @@ async function render(){
   catch { $("#app").innerHTML = `<p class="empty bracket quiet">${corners}No picks published yet. The Machine publishes every morning before 9:00.</p>`; return; }
   try { sum = await getJSON("summary.json"); } catch {}
   $("#date").textContent = new Date(doc.date + "T12:00").toLocaleDateString([], {weekday:"long", day:"numeric", month:"long"});
-  const fx = doc.fixtures || [];
+  const all = doc.fixtures || [];
+  const fx = all.filter(f => (f.corner || "main") === "main");
+  const mls = all.filter(f => f.corner === "mls");
   const potd = fx.find(f => f.pick_of_the_day);
   const picks = fx.filter(f => f.verdict === "PICK").length;
   const strong = fx.filter(f => f.tier === "Strong").length;
@@ -184,6 +210,17 @@ async function render(){
        ${pct(lean.nearest.p)} chance, +${pct(lean.nearest.edge)} edge, research score ${Math.round(lean.research_score)}.
        Fair odds ${(1 / lean.nearest.p).toFixed(2)}. ${esc((lean.reasons || [])[0] || "")}.</p>` : ""}</section>`;
   html += `<h2>${fx.length} fixtures, ${strong} strong, ${picks - strong} ${picks - strong === 1 ? "lean" : "leans"}</h2><div class="list">${fx.map(fixtureCard).join("")}</div>`;
+  const ac = doc.accumulator;
+  if (ac && ac.legs?.length){
+    const legs = ac.legs.map(id => all.find(f => f.fixture_id === id)).filter(Boolean);
+    html += `<h2>Accumulator, ${legs.length} legs</h2><section class="bracket quiet acca">${corners}
+      <div class="figures"><div class="fig"><b>${ac.min_odds}</b><span>take at or above</span></div>
+      <div class="fig"><b>${pct(ac.chance)}</b><span>chance all land</span></div></div>
+      <ul>${legs.map(f => `<li><b>${esc(f.home)} v ${esc(f.away)}</b>: ${esc(mlabel(f.pick.market, f))}, ${esc(label(f.pick.selection, f))} (${f.pick.min_odds}+)</li>`).join("")}</ul></section>`;
+  }
+  if (mls.length){
+    html += `<h2>MLS corner, ${mls.length} ${mls.length === 1 ? "match" : "matches"}</h2><div class="list">${mls.map(fixtureCard).join("")}</div>`;
+  }
   if (sum?.record?.graded){
     const r = sum.record;
     html += `<h2>The Machine's record</h2><div class="record">

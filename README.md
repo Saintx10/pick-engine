@@ -32,11 +32,25 @@ and delivers one evidence-backed pick per fixture (or **NO BET**), plus a
 | Phone app (installable web app) | `app/` | ✅ |
 | Scheduler (06:17 morning run, hourly thesis checks) | `.github/workflows/` | ✅ |
 
+## Added 21 Nov 2026 (v1)
+- Top 7 leagues (+ Eredivisie, Primeira Liga), European competitions, internationals
+- MLS corner (3-6 matches), research window runs to 06:00 next day
+- Predicted lineups for every league from the Machine's own player memory
+  (`machine/players.py`), importance-weighted absences, likely goalscorers
+- Predicted score (top 3) and expected goals for every fixture
+- Accumulator (up to 6 legs, one per match), 1.30 minimum odds floor,
+  plain-language reasons on each pick
+- Learning: closing-line value (`machine/clv.py`), weekly dream that re-tests
+  every signal on history and updates coefficients (`calibrate --dream`),
+  focus multipliers per league and market from the track record
+- Free xG for all 7 leagues this season (football-data HxG/AxG)
+- Hourly lineup check switched off (manual only)
+
 ## Daily rhythm (Lagos time)
 - **06:17**: grade the last 3 days, learn, research up to 12 fixtures, publish.
-- **Hourly 10:07–22:07**: for picks kicking off within ~100 minutes, read the
-  confirmed lineups and mark the pick CONFIRMED, WEAKENED or BROKEN.
-- Request budget per day: about 55 for research, 22 held back for checks and grading.
+- **Mondays 03:41**: the weekly dream re-tests every signal on four seasons.
+- Request budget per day: about 15 for grading, up to about 75 for research
+  (12 main + up to 6 MLS fixtures), a small reserve.
 
 ## Market licences
 - **licensed** (955): goal markets with clear rules. Can be recommended.
