@@ -74,11 +74,16 @@ async function cachedFetch(url, ttl, ctx, as = "json") {
   return as === "json" ? JSON.parse(body) : body;
 }
 
-const settle = async (promises) => (await Promise.allSettled(promises)).map(p => p.status === "fulfilled" ? p.value : null);
+const ERRORS = [];
+const settle = async (promises) => (await Promise.allSettled(promises)).map(p => {
+  if (p.status === "fulfilled") return p.value;
+  ERRORS.push(String(p.reason?.message || p.reason).slice(0, 160));
+  return null;
+});
 const decode = s => (s || "").replace(/<!\[CDATA\[|\]\]>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
   .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n)).trim();
 const fold = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-const json = (data, maxAge = 60) => new Response(JSON.stringify(data), {
+const respond = (data, maxAge = 60) => new Response(JSON.stringify(data), {
   headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": `public, max-age=${maxAge}`, "Access-Control-Allow-Origin": "*" } });
 
 async function assetJSON(env, path) {
@@ -276,11 +281,14 @@ export default {
     const url = new URL(request.url);
     const m = url.pathname.match(/^\/api\/hub\/(liverpool|barcelona|messi)\/(news|matches|info|stats)$/);
     if (!m) {
-      if (url.pathname.startsWith("/api/")) return json({ error: "unknown endpoint" }, 0);
+      if (url.pathname.startsWith("/api/")) return respond({ error: "unknown endpoint" }, 0);
       return env.ASSETS.fetch(request);
     }
     const [, id, what] = m;
     const hub = HUBS[id];
+    ERRORS.length = 0;
+    const debug = url.searchParams.has("debug");
+    const json = (data, age) => respond(debug ? { ...data, errors: ERRORS.slice(0, 20) } : data, debug ? 0 : age);
     try {
       if (what === "news") return json(await news(hub, env, ctx), 120);
       if (what === "matches") return json(await matches(hub, env, ctx), 30);
