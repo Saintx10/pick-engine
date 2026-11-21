@@ -169,6 +169,7 @@ def learn():
     summary = {"record": rec, "recent": recent, "leans": nr, "all_picks": record(champ[champ["kind"].isin(["pick", "lean"])]), "brain_version": brain.get("version", 0),
                "updated": datetime.now(ZoneInfo(TIMEZONE)).isoformat(timespec="minutes")}
     (JOURNAL / "summary.json").write_text(json.dumps(summary, indent=1, default=float))
+    (ROOT / "app" / "summary.json").write_text(json.dumps(summary, indent=1, default=float))
     _log(notes)
     print(json.dumps(rec), *notes, sep="\n")
 

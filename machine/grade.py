@@ -196,6 +196,10 @@ def grade_day(day: str, api: ApiFootball) -> int:
             if f.get("verdict") == "PICK":
                 f["pick"]["result"] = grade_rule(F, CATALOG[f["pick"]["id"]]["rule"])
     picks_path.write_text(json.dumps(doc, indent=1))
+    latest = ROOT / "data" / "picks" / "latest.json"
+    if latest.exists() and json.loads(latest.read_text()).get("date") == day:
+        latest.write_text(json.dumps(doc, indent=1))
+        (ROOT / "app" / "latest.json").write_text(json.dumps(doc, indent=1))
     return len(rows)
 
 

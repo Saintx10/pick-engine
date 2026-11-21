@@ -111,6 +111,7 @@ def check(day: str | None = None, now: datetime | None = None) -> int:
         done += 1
     path.write_text(json.dumps(doc, indent=1))
     (ROOT / "data" / "picks" / "latest.json").write_text(json.dumps(doc, indent=1))
+    (ROOT / "app" / "latest.json").write_text(json.dumps(doc, indent=1))
     return done
 
 

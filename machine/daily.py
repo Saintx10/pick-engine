@@ -363,6 +363,7 @@ def publish(day: str, dossiers: list[dict], decisions: list[dict], used: int, st
     text = json.dumps(doc, indent=1, default=float)
     path.write_text(text)
     (PICKS / "latest.json").write_text(text)
+    (ROOT / "app" / "latest.json").write_text(text)  # served by the app host
     return path
 
 

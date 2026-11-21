@@ -1,0 +1,490 @@
+{
+ "date": "2026-11-21",
+ "generated_at": "2026-11-21T11:32+01:00",
+ "brain_version": 0,
+ "requests_used": 0,
+ "pick_of_the_day": 0,
+ "fixtures": [
+  {
+   "fixture_id": 1000,
+   "kickoff": "2026-11-21T15:00:00+00:00",
+   "competition": "Premier League",
+   "round": "Regular Season - 12",
+   "home": "Arsenal",
+   "away": "Leeds",
+   "home_logo": null,
+   "away_logo": null,
+   "pick_of_the_day": true,
+   "research_score": 68.8,
+   "parameters": {
+    "context": {
+     "score": 92.5,
+     "coverage": 0.9,
+     "evidence": [
+      "Premier League, Regular Season - 12"
+     ]
+    },
+    "performance": {
+     "score": 85.0,
+     "coverage": 1.0,
+     "evidence": [
+      "Arsenal last 5: WWDWW (11 scored, 3 conceded)",
+      "Leeds last 5: LDLLW (4 scored, 9 conceded)"
+     ]
+    },
+    "squad": {
+     "score": 55.0,
+     "coverage": 0.55,
+     "evidence": [
+      "Lineups not confirmed yet: the thesis check re-tests this an hour before kickoff"
+     ]
+    },
+    "tactical": {
+     "score": 58.0,
+     "coverage": 0.6,
+     "evidence": []
+    },
+    "external": {
+     "score": 73.3,
+     "coverage": 0.67,
+     "evidence": [
+      "Weather is no factor (8\u00b0C, 18 km/h wind)",
+      "Leeds on 3 days' rest vs 6 for the opponent"
+     ]
+    },
+    "market": {
+     "score": 56.2,
+     "coverage": 0.56,
+     "evidence": [
+      "7 selections priced by up to 8 bookmakers",
+      "Market expects 1.65 - 0.67 goals"
+     ]
+    }
+   },
+   "adjustments": {
+    "goals_a": -0.0434,
+    "goals_h": 0.0407
+   },
+   "candidates_considered": 3,
+   "ghost_picks": [
+    {
+     "id": "home-team-shots-over-under-over-18-5",
+     "market": "Home Team Shots Over/Under",
+     "selection": "Over 18.5",
+     "licence": "probation",
+     "p": 0.2516,
+     "p_market": 0.2284,
+     "push": 0.0,
+     "edge": 0.1018,
+     "priced": false
+    },
+    {
+     "id": "home-team-total-corners-over-7-5",
+     "market": "Home Team Total Corners",
+     "selection": "Over 7.5",
+     "licence": "probation",
+     "p": 0.2956,
+     "p_market": 0.2702,
+     "push": 0.0,
+     "edge": 0.0939,
+     "priced": false
+    },
+    {
+     "id": "corner-handicap-home-4-5",
+     "market": "Corner Handicap",
+     "selection": "Home (-4.5)",
+     "licence": "probation",
+     "p": 0.3513,
+     "p_market": 0.3227,
+     "push": 0.0,
+     "edge": 0.0883,
+     "priced": false
+    },
+    {
+     "id": "2nd-half-home-team-total-over-1-5",
+     "market": "2nd Half - Home Team Total",
+     "selection": "Over 1.5",
+     "licence": "licensed",
+     "p": 0.2532,
+     "p_market": 0.2331,
+     "push": 0.0,
+     "edge": 0.0863,
+     "priced": false
+    },
+    {
+     "id": "handicap-home-0-1",
+     "market": "Handicap",
+     "selection": "Home (0:1)",
+     "licence": "licensed",
+     "p": 0.3676,
+     "p_market": 0.3396,
+     "push": 0.0,
+     "edge": 0.0824,
+     "priced": false
+    }
+   ],
+   "verdict": "PICK",
+   "tier": "Lean",
+   "pick": {
+    "id": "1x2-home",
+    "market": "1X2",
+    "selection": "Home",
+    "licence": "licensed",
+    "p": 0.6442,
+    "p_market": 0.6143,
+    "push": 0.0,
+    "edge": 0.0486,
+    "priced": true,
+    "conviction": 0.02951,
+    "drivers": [
+     [
+      "external",
+      0.814823427678641
+     ],
+     [
+      "tactical",
+      0.18177793625447175
+     ],
+     [
+      "performance",
+      -0.037850091382487336
+     ]
+    ],
+    "against": [
+     "Even if everything is right, it loses about 36% of the time"
+    ],
+    "survives": true,
+    "min_odds": 1.58
+   },
+   "reasons": [
+    "Research strength 69 is below the bar of 70",
+    "Best edge is only 4.9% (needs 6%)"
+   ],
+   "thesis": [
+    "Leeds on 3 days' rest vs 6 for the opponent"
+   ]
+  },
+  {
+   "fixture_id": 1001,
+   "kickoff": "2026-11-21T15:00:00+00:00",
+   "competition": "Premier League",
+   "round": "Regular Season - 12",
+   "home": "Man City",
+   "away": "Liverpool",
+   "home_logo": null,
+   "away_logo": null,
+   "pick_of_the_day": false,
+   "research_score": 65.3,
+   "parameters": {
+    "context": {
+     "score": 92.5,
+     "coverage": 0.9,
+     "evidence": [
+      "Premier League, Regular Season - 12"
+     ]
+    },
+    "performance": {
+     "score": 70.0,
+     "coverage": 1.0,
+     "evidence": [
+      "Man City last 5: WWDWW (11 scored, 3 conceded)",
+      "Liverpool last 5: LDLLW (4 scored, 9 conceded)"
+     ]
+    },
+    "squad": {
+     "score": 55.0,
+     "coverage": 0.55,
+     "evidence": [
+      "Lineups not confirmed yet: the thesis check re-tests this an hour before kickoff"
+     ]
+    },
+    "tactical": {
+     "score": 58.0,
+     "coverage": 0.6,
+     "evidence": []
+    },
+    "external": {
+     "score": 73.3,
+     "coverage": 0.67,
+     "evidence": [
+      "Weather is no factor (8\u00b0C, 18 km/h wind)",
+      "Liverpool on 3 days' rest vs 6 for the opponent"
+     ]
+    },
+    "market": {
+     "score": 57.7,
+     "coverage": 0.58,
+     "evidence": [
+      "7 selections priced by up to 8 bookmakers",
+      "Market expects 1.77 - 1.33 goals"
+     ]
+    }
+   },
+   "adjustments": {
+    "goals_a": -0.0118,
+    "goals_h": 0.0366
+   },
+   "candidates_considered": 3,
+   "ghost_picks": [
+    {
+     "id": "handicap-home-0-1",
+     "market": "Handicap",
+     "selection": "Home (0:1)",
+     "licence": "licensed",
+     "p": 0.2761,
+     "p_market": 0.2551,
+     "push": 0.0,
+     "edge": 0.0823,
+     "priced": false
+    },
+    {
+     "id": "handicap-home-1-5",
+     "market": "Handicap",
+     "selection": "Home (-1.5)",
+     "licence": "licensed",
+     "p": 0.2761,
+     "p_market": 0.2551,
+     "push": 0.0,
+     "edge": 0.0823,
+     "priced": false
+    },
+    {
+     "id": "handicap-home-1-0",
+     "market": "Handicap",
+     "selection": "Home (-1.0)",
+     "licence": "licensed",
+     "p": 0.2761,
+     "p_market": 0.2551,
+     "push": 0.211,
+     "edge": 0.0823,
+     "priced": false
+    },
+    {
+     "id": "home-o-u-over-2-5",
+     "market": "Home O/U",
+     "selection": "Over 2.5",
+     "licence": "licensed",
+     "p": 0.2804,
+     "p_market": 0.2595,
+     "push": 0.0,
+     "edge": 0.0804,
+     "priced": false
+    },
+    {
+     "id": "goal-bounds-home-3",
+     "market": "Goal Bounds - Home",
+     "selection": "3+",
+     "licence": "licensed",
+     "p": 0.2804,
+     "p_market": 0.2595,
+     "push": 0.0,
+     "edge": 0.0804,
+     "priced": false
+    }
+   ],
+   "verdict": "PICK",
+   "tier": "Lean",
+   "pick": {
+    "id": "1x2-home",
+    "market": "1X2",
+    "selection": "Home",
+    "licence": "licensed",
+    "p": 0.4962,
+    "p_market": 0.4761,
+    "push": 0.0,
+    "edge": 0.0423,
+    "priced": true,
+    "conviction": 0.02141,
+    "drivers": [
+     [
+      "external",
+      1.0316136158578944
+     ],
+     [
+      "tactical",
+      0.2286277730673463
+     ],
+     [
+      "performance",
+      -0.055894769653713
+     ]
+    ],
+    "against": [
+     "Even if everything is right, it loses about 50% of the time"
+    ],
+    "survives": true,
+    "min_odds": 2.06
+   },
+   "reasons": [
+    "Research strength 65 is below the bar of 70",
+    "Best edge is only 4.2% (needs 6%)"
+   ],
+   "thesis": [
+    "Liverpool on 3 days' rest vs 6 for the opponent"
+   ]
+  },
+  {
+   "fixture_id": 1002,
+   "kickoff": "2026-11-21T15:00:00+00:00",
+   "competition": "Premier League",
+   "round": "Regular Season - 12",
+   "home": "Sunderland",
+   "away": "Coventry",
+   "home_logo": null,
+   "away_logo": null,
+   "pick_of_the_day": false,
+   "research_score": 57.7,
+   "parameters": {
+    "context": {
+     "score": 92.5,
+     "coverage": 0.9,
+     "evidence": [
+      "Premier League, Regular Season - 12"
+     ]
+    },
+    "performance": {
+     "score": 39.1,
+     "coverage": 0.56,
+     "evidence": [
+      "Sunderland last 5: WWDWW (11 scored, 3 conceded)",
+      "Coventry last 5: LDLLW (4 scored, 9 conceded)"
+     ]
+    },
+    "squad": {
+     "score": 55.0,
+     "coverage": 0.55,
+     "evidence": [
+      "Lineups not confirmed yet: the thesis check re-tests this an hour before kickoff"
+     ]
+    },
+    "tactical": {
+     "score": 58.0,
+     "coverage": 0.6,
+     "evidence": [
+      "Styles point to a low corners count (7.2 expected)"
+     ]
+    },
+    "external": {
+     "score": 73.3,
+     "coverage": 0.67,
+     "evidence": [
+      "Weather is no factor (8\u00b0C, 18 km/h wind)",
+      "Coventry on 3 days' rest vs 6 for the opponent"
+     ]
+    },
+    "market": {
+     "score": 58.4,
+     "coverage": 0.58,
+     "evidence": [
+      "7 selections priced by up to 8 bookmakers",
+      "Market expects 1.39 - 1.14 goals"
+     ]
+    }
+   },
+   "adjustments": {
+    "goals_a": -0.0125,
+    "goals_h": 0.0051
+   },
+   "candidates_considered": 4,
+   "ghost_picks": [
+    {
+     "id": "away-team-exact-bookings-2",
+     "market": "Away Team Exact Bookings",
+     "selection": "2",
+     "licence": "probation",
+     "p": 0.2619,
+     "p_market": 0.2461,
+     "push": 0.0,
+     "edge": 0.064,
+     "priced": false
+    },
+    {
+     "id": "home-team-corner-range-3-4",
+     "market": "Home Team Corner Range",
+     "selection": "3-4",
+     "licence": "probation",
+     "p": 0.3892,
+     "p_market": 0.3741,
+     "push": 0.0,
+     "edge": 0.0404,
+     "priced": false
+    },
+    {
+     "id": "1st-half-shots-over-under-under-12-5",
+     "market": "1st Half Shots Over/Under",
+     "selection": "Under 12.5",
+     "licence": "probation",
+     "p": 0.5487,
+     "p_market": 0.5336,
+     "push": 0.0,
+     "edge": 0.0283,
+     "priced": false
+    },
+    {
+     "id": "1st-half-odd-even-even",
+     "market": "1st Half - Odd/Even",
+     "selection": "Even",
+     "licence": "licensed",
+     "p": 0.5715,
+     "p_market": 0.556,
+     "push": 0.0,
+     "edge": 0.0279,
+     "priced": false
+    },
+    {
+     "id": "first-half-offsides-1x2-draw",
+     "market": "First Half Offsides 1X2",
+     "selection": "Draw",
+     "licence": "probation",
+     "p": 0.3342,
+     "p_market": 0.3254,
+     "push": 0.0,
+     "edge": 0.0273,
+     "priced": false
+    }
+   ],
+   "verdict": "PICK",
+   "tier": "Lean",
+   "pick": {
+    "id": "1x2-home",
+    "market": "1X2",
+    "selection": "Home",
+    "licence": "licensed",
+    "p": 0.4279,
+    "p_market": 0.4212,
+    "push": 0.0,
+    "edge": 0.0159,
+    "priced": true,
+    "conviction": 0.0066,
+    "drivers": [
+     [
+      "external",
+      1.760205292512164
+     ],
+     [
+      "performance",
+      -0.4833274000237363
+     ],
+     [
+      "tactical",
+      -0.6872849175269994
+     ]
+    ],
+    "against": [
+     "Performance points the other way",
+     "Tactical points the other way",
+     "Even if everything is right, it loses about 57% of the time"
+    ],
+    "survives": true,
+    "min_odds": 2.38
+   },
+   "reasons": [
+    "Research strength 58 is below the bar of 70",
+    "Best edge is only 1.6% (needs 6%)"
+   ],
+   "thesis": [
+    "Coventry on 3 days' rest vs 6 for the opponent"
+   ]
+  }
+ ]
+}
