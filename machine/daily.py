@@ -37,7 +37,7 @@ def load_state() -> dict:
     path = STATE / "brain.json"
     if path.exists():
         return json.loads(path.read_text())
-    return {"weights": WEIGHTS, "gates": GATES, "performance_shrink": 0.05, "version": 0}
+    return {"weights": WEIGHTS, "gates": GATES, "performance_shrink": None, "version": 0}
 
 
 # ------------------------------------------------------------------ observe
@@ -297,7 +297,7 @@ def analyse(dossiers: list[dict], state: dict) -> list[dict]:
         if not d.get("anchored"):
             out.append({"verdict": "NO BET", "reasons": ["Not enough data was gathered for this fixture"]})
             continue
-        results = {name: (fn(d, state.get("performance_shrink", 0.05)) if name == "performance" else fn(d))
+        results = {name: (fn(d, state.get("performance_shrink")) if name == "performance" else fn(d))
                    for name, fn in P.ALL.items()}
         out.append(evaluate_fixture(d, results, catalog, state["weights"], state["gates"]))
     return out
@@ -369,6 +369,8 @@ def publish(day: str, dossiers: list[dict], decisions: list[dict], used: int, st
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date")
+    ap.add_argument("--replay", action="store_true",
+                    help="re-decide from saved research without using API requests")
     a = ap.parse_args()
     now = datetime.now(TZ)
     day = a.date or now.date().isoformat()
@@ -377,6 +379,13 @@ def main():
     as_of = pd.Timestamp(day)
     models = {code: fit_league(history, code, as_of)
               for code in {c[2] for c in COMPETITIONS.values() if c[2]}}
+    if a.replay:
+        dossiers = load_dossiers(day, models)
+        old = json.loads((PICKS / f"{day}.json").read_text()) if (PICKS / f"{day}.json").exists() else {}
+        decisions = analyse(dossiers, state)
+        path = publish(day, dossiers, decisions, old.get("requests_used", 0), state)
+        print(f"{day}: replayed {len(dossiers)} fixtures -> {path}")
+        return
     api = ApiFootball(day=day)
     dossiers = gather(api, day, now, models, history)
     save_dossiers(day, dossiers)

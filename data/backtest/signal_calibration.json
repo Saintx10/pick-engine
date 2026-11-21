@@ -1,0 +1,31 @@
+{
+  "n_team_games": 10512,
+  "loglik_gain_per_game": 0.00067,
+  "signals": {
+    "perf_gap": {
+      "beta": -0.124,
+      "se": 0.0585,
+      "z": -2.12
+    },
+    "form_gap": {
+      "beta": -0.0363,
+      "se": 0.0275,
+      "z": -1.32
+    },
+    "finishing_gap": {
+      "beta": -0.2237,
+      "se": 0.0789,
+      "z": -2.84
+    },
+    "late_pressure": {
+      "beta": -0.0227,
+      "se": 0.0289,
+      "z": -0.79
+    },
+    "late_nothing": {
+      "beta": -0.04,
+      "se": 0.0184,
+      "z": -2.17
+    }
+  }
+}

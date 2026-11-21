@@ -15,6 +15,13 @@ from dataclasses import dataclass, field
 import numpy as np
 
 
+# Signal coefficients measured against closing odds on 5,256 matches
+# (2023/24-2025/26, see data/backtest/signal_calibration.json), halved for
+# safety. Signals with no reliable effect are 0: the market already has them.
+COEF = {"perf_gap": -0.06, "form_gap": 0.0, "finishing_gap": -0.11,
+        "late_nothing": -0.04}
+
+
 @dataclass
 class ParamResult:
     name: str
@@ -50,22 +57,23 @@ def context(d: dict) -> ParamResult:
                 continue
             progress = t["played"] / max(st["games_per_team"], 1)
             target = t.get("pressure")  # e.g. 'title', 'europe', 'relegation', None
+            # Calibrated on 5,256 matches: late-season sides with nothing to
+            # play for score ~4% less than the market expects; pressure itself
+            # is already priced, so it only appears as evidence.
             if progress >= 0.7 and target is None:
-                adj[key] = adj.get(key, 0) - 0.04
+                adj[key] = adj.get(key, 0) + COEF["late_nothing"]
                 ev.append(f"{d[side]['name']}: little left to play for ({t['rank']}th, {progress:.0%} of season played)")
-            elif target:
-                adj[key] = adj.get(key, 0) + 0.02
+            elif target and progress >= 0.5:
                 ev.append(f"{d[side]['name']}: in a {target} fight ({t['rank']}th)")
     if comp.get("knockout"):
         ev.append("Knockout tie: game state and caution matter more")
-        adj["goals_h"] = adj.get("goals_h", 0) - 0.02
-        adj["goals_a"] = adj.get("goals_a", 0) - 0.02
     score = 100 * (0.75 * cov + 0.25 * (1 if st else 0.4))
     return ParamResult("context", score, cov, adj, ev)
 
 
 # ----------------------------------------------------------- 2. Performance
-def performance(d: dict, shrink: float = 0.05) -> ParamResult:
+def performance(d: dict, shrink: float | None = None) -> ParamResult:
+    shrink = COEF["perf_gap"] if shrink is None else shrink
     ev, adj = [], {}
     base, mkt = d.get("base"), d.get("anchored")
     form = d.get("form", {})
@@ -79,13 +87,13 @@ def performance(d: dict, shrink: float = 0.05) -> ParamResult:
             signals.append(delta)
             if abs(delta) > 0.12:
                 ev.append(f"Season-long numbers rate {d[side]['name']}'s scoring {'higher' if delta > 0 else 'lower'} "
-                          f"than the market ({lb:.2f} vs {lm:.2f} expected goals)")
+                          f"than the market ({lb:.2f} vs {lm:.2f} expected goals); history says trust the market")
     for side, key in (("home", "goals_h"), ("away", "goals_a")):
         f = form.get(side)
         if f and f["n"] >= 3 and mkt:
             exp_for = mkt.lam_h if side == "home" else mkt.lam_a
             delta = math.log((f["gf"] / f["n"] + 0.5) / (exp_for + 0.5))
-            adj[key] = _clip(adj.get(key, 0) + 0.05 * delta)
+            adj[key] = _clip(adj.get(key, 0) + COEF["form_gap"] * delta)
             signals.append(delta)
             ev.append(f"{d[side]['name']} last {f['n']}: {f['record']} "
                       f"({f['gf']} scored, {f['ga']} conceded)")
@@ -106,11 +114,12 @@ def squad(d: dict) -> ParamResult:
         # importance-weighted when we know a player's share of team output
         w_out = sum(p.get("importance", 0.5) for p in out)
         w_doubt = sum(p.get("importance", 0.5) for p in doubt) * 0.5
-        hit = min(w_out + w_doubt, 4.0)
+        # Most teams have a couple of absences and the market prices known
+        # ones, so only an unusually long list counts.
+        hit = min(max(w_out + w_doubt - 1.5, 0), 4.0)
         if hit:
-            # the market usually prices well-known absences, so this is modest
-            adj[att] = adj.get(att, 0) - 0.025 * hit
-            adj[opp] = adj.get(opp, 0) + 0.012 * hit
+            adj[att] = adj.get(att, 0) - 0.02 * hit
+            adj[opp] = adj.get(opp, 0) + 0.01 * hit
             names = ", ".join(p["name"] for p in out[:4])
             ev.append(f"{d[side]['name']}: {len(out)} out{(' (' + names + ')') if names else ''}"
                       f"{f', {len(doubt)} doubtful' if doubt else ''}")
@@ -136,12 +145,14 @@ def tactical(d: dict) -> ParamResult:
         ig, isot = g.idx(team), s.idx(team)
         if ig is None or isot is None:
             continue
-        # finishing above what chance creation supports tends to regress
+        # Calibrated: sides creating more on-target shots than their goals
+        # suggest score LESS than the market expects (the market over-reads
+        # shot volume), and clinical sides keep scoring.
         gap = s.att[isot] - g.att[ig]
-        adj[key] = _clip(0.25 * gap, -0.06, 0.06)
+        adj[key] = _clip(COEF["finishing_gap"] * gap, -0.05, 0.05)
         if abs(gap) > 0.12:
             ev.append(f"{d[side]['name']} {'create more than they score' if gap > 0 else 'score more than their chances suggest'}"
-                      f" (finishing {'should improve' if gap > 0 else 'likely to cool'})")
+                      f": history says the market {'over' if gap > 0 else 'under'}rates that")
     for stat in ("corners", "fouls"):
         m = lm.stats.get(stat)
         if m and m.idx(h) is not None and m.idx(a) is not None:

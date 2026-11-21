@@ -36,7 +36,10 @@ WEIGHTS = {"context": 0.10, "performance": 0.25, "squad": 0.20,
 # Decision gates (starting values; the learning loop retunes them)
 GATES = {
     "min_research_score": 70.0,   # S must reach this
-    "min_edge": 0.03,             # model probability vs market, relative
+    # Starts strict: the parameters' adjustments are untested guesses until
+    # the ledger proves them, and choosing the best of ~900 selections
+    # flatters small edges (the winner's curse).
+    "min_edge": 0.06,             # evidence-driven shift vs market, relative
     "min_probability": 0.25,      # avoid long shots where models are weakest
     "max_probability": 0.92,      # tiny-odds picks carry no real edge
     "odds_safety_margin": 0.02,   # minimum odds = fair odds x (1 + margin)

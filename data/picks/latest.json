@@ -1,9 +1,9 @@
 {
  "date": "2026-11-21",
- "generated_at": "2026-11-21T11:03+01:00",
+ "generated_at": "2026-11-21T11:08+01:00",
  "brain_version": 0,
  "requests_used": 59,
- "pick_of_the_day": 7,
+ "pick_of_the_day": null,
  "fixtures": [
   {
    "fixture_id": 1557474,
@@ -21,17 +21,15 @@
      "score": 92.5,
      "coverage": 0.9,
      "evidence": [
-      "Premier League, Regular Season - 11",
-      "Manchester City: in a title fight (3th)",
-      "Fulham: in a relegation fight (15th)"
+      "Premier League, Regular Season - 11"
      ]
     },
     "performance": {
      "score": 100.0,
      "coverage": 1.0,
      "evidence": [
-      "Season-long numbers rate Manchester City's scoring lower than the market (2.02 vs 2.50 expected goals)",
-      "Season-long numbers rate Fulham's scoring lower than the market (0.88 vs 1.02 expected goals)",
+      "Season-long numbers rate Manchester City's scoring lower than the market (2.02 vs 2.50 expected goals); history says trust the market",
+      "Season-long numbers rate Fulham's scoring lower than the market (0.88 vs 1.02 expected goals); history says trust the market",
       "Manchester City last 5: WWLLL (8 scored, 8 conceded)",
       "Fulham last 5: LWWDD (5 scored, 4 conceded)"
      ]
@@ -40,8 +38,6 @@
      "score": 55.0,
      "coverage": 0.55,
      "evidence": [
-      "Manchester City: 1 out (A. Semenyo), 2 doubtful",
-      "Fulham: 2 out (B. Lecomte, E. Smith Rowe)",
       "Lineups not confirmed yet: the thesis check re-tests this an hour before kickoff"
      ]
     },
@@ -70,114 +66,102 @@
     }
    },
    "adjustments": {
-    "goals_a": 0.0154,
-    "goals_h": -0.0509,
-    "yellows": 0.0074
+    "yellows": 0.0074,
+    "goals_h": 0.0213,
+    "goals_a": 0.0009
    },
-   "candidates_considered": 172,
+   "candidates_considered": 28,
    "ghost_picks": [
     {
-     "id": "home-team-shots-over-under-under-14-5",
+     "id": "home-team-shots-over-under-over-19-5",
      "market": "Home Team Shots Over/Under",
-     "selection": "Under 14.5",
+     "selection": "Over 19.5",
      "licence": "probation",
-     "p": 0.3929,
-     "p_market": 0.3599,
+     "p": 0.2535,
+     "p_market": 0.2395,
      "push": 0.0,
-     "edge": 0.0917,
+     "edge": 0.0585,
      "priced": false
     },
     {
-     "id": "home-team-shots-over-under-under-15-5",
-     "market": "Home Team Shots Over/Under",
-     "selection": "Under 15.5",
-     "licence": "probation",
-     "p": 0.4845,
-     "p_market": 0.4481,
+     "id": "home-team-multigoals-4",
+     "market": "Home Team Multigoals",
+     "selection": "4+",
+     "licence": "licensed",
+     "p": 0.2528,
+     "p_market": 0.241,
      "push": 0.0,
-     "edge": 0.0814,
+     "edge": 0.0487,
      "priced": false
     },
     {
-     "id": "last-corner-away",
-     "market": "Last Corner",
-     "selection": "Away",
-     "licence": "probation",
-     "p": 0.3665,
-     "p_market": 0.3415,
+     "id": "home-team-to-score-3-or-more-goals-in-a-row-yes",
+     "market": "Home Team To Score 3 or More Goals in a Row",
+     "selection": "Yes",
+     "licence": "licensed",
+     "p": 0.3576,
+     "p_market": 0.3419,
      "push": 0.0,
-     "edge": 0.0732,
+     "edge": 0.0459,
      "priced": false
     },
     {
-     "id": "home-team-shots-over-under-under-16-5",
-     "market": "Home Team Shots Over/Under",
-     "selection": "Under 16.5",
+     "id": "1st-h-home-shots-on-target-o-u-over-3-5",
+     "market": "1st H Home Shots on Target O/U",
+     "selection": "Over 3.5",
      "licence": "probation",
-     "p": 0.5724,
-     "p_market": 0.5333,
+     "p": 0.253,
+     "p_market": 0.2419,
      "push": 0.0,
-     "edge": 0.0732,
+     "edge": 0.0457,
      "priced": false
     },
     {
-     "id": "home-team-total-corners-under-5-5",
-     "market": "Home Team Total Corners",
-     "selection": "Under 5.5",
-     "licence": "probation",
-     "p": 0.34,
-     "p_market": 0.3184,
+     "id": "double-chance-total-home-draw-over-4-5",
+     "market": "Double Chance & Total",
+     "selection": "Home/Draw & Over 4.5",
+     "licence": "licensed",
+     "p": 0.2576,
+     "p_market": 0.2465,
      "push": 0.0,
-     "edge": 0.0678,
+     "edge": 0.0452,
      "priced": false
     }
    ],
-   "verdict": "PICK",
-   "pick": {
-    "id": "double-chance-draw-or-away",
-    "market": "Double Chance",
-    "selection": "Draw or Away",
+   "verdict": "NO BET",
+   "reasons": [
+    "Best edge is only 4.9% (needs 6%)"
+   ],
+   "nearest": {
+    "id": "home-o-u-over-3-5",
+    "market": "Home O/U",
+    "selection": "Over 3.5",
     "licence": "licensed",
-    "p": 0.3421,
-    "p_market": 0.3111,
+    "p": 0.2703,
+    "p_market": 0.2577,
     "push": 0.0,
-    "edge": 0.0995,
+    "edge": 0.0487,
     "priced": true,
-    "conviction": 0.0513,
+    "conviction": 0.02232,
     "drivers": [
      [
-      "tactical",
-      0.5073406246920874
-     ],
-     [
       "performance",
-      0.48472675172713314
+      0.5868520125205106
      ],
      [
-      "squad",
-      0.16005614701601714
+      "tactical",
+      0.39518542039085336
      ],
      [
       "external",
-      0.00014375962098997093
-     ],
-     [
-      "context",
-      -0.017624283422900452
+      -0.0009255366771087372
      ]
     ],
     "against": [
-     "Even if everything is right, it loses about 66% of the time"
+     "Even if everything is right, it loses about 73% of the time"
     ],
-    "survives": true,
-    "min_odds": 3.07
-   },
-   "thesis": [
-    "Styles point to a high corners count (10.8 expected)",
-    "Styles point to a low fouls count (19.3 expected)",
-    "Season-long numbers rate Manchester City's scoring lower than the market (2.02 vs 2.50 expected goals)",
-    "Season-long numbers rate Fulham's scoring lower than the market (0.88 vs 1.02 expected goals)"
-   ]
+    "survives": true
+   }
   },
   {
    "fixture_id": 1570453,
@@ -209,8 +193,6 @@
      "score": 55.0,
      "coverage": 0.55,
      "evidence": [
-      "Alaves: 2 out (F. Garces, M. Rodriguez)",
-      "Deportivo La Coruna: 0 out, 3 doubtful",
       "Lineups not confirmed yet: the thesis check re-tests this an hour before kickoff"
      ]
     },
@@ -235,98 +217,15 @@
      ]
     }
    },
-   "adjustments": {
-    "goals_a": -0.0034,
-    "goals_h": -0.0332
-   },
-   "candidates_considered": 211,
-   "ghost_picks": [
-    {
-     "id": "home-team-shots-on-target-o-u-over-5-5",
-     "market": "Home Team Shots on Target O/U",
-     "selection": "Over 5.5",
-     "licence": "probation",
-     "p": 0.2854,
-     "p_market": 0.278,
-     "push": 0.0,
-     "edge": 0.0268,
-     "priced": false
-    },
-    {
-     "id": "ht-dc-and-over-under-draw-away-under-1-5",
-     "market": "HT DC and Over/Under",
-     "selection": "Draw/Away & Under 1.5",
-     "licence": "probation",
-     "p": 0.5253,
-     "p_market": 0.5124,
-     "push": 0.0,
-     "edge": 0.0252,
-     "priced": false
-    },
-    {
-     "id": "away-team-exact-bookings-2",
-     "market": "Away Team Exact Bookings",
-     "selection": "2",
-     "licence": "probation",
-     "p": 0.2504,
-     "p_market": 0.2461,
-     "push": 0.0,
-     "edge": 0.0175,
-     "priced": false
-    },
-    {
-     "id": "away-team-total-corners-over-5-5",
-     "market": "Away Team Total Corners",
-     "selection": "Over 5.5",
-     "licence": "probation",
-     "p": 0.3053,
-     "p_market": 0.3008,
-     "push": 0.0,
-     "edge": 0.015,
-     "priced": false
-    },
-    {
-     "id": "fouls-over-under-over-22-5",
-     "market": "Fouls Over/Under",
-     "selection": "Over 22.5",
-     "licence": "probation",
-     "p": 0.4809,
-     "p_market": 0.474,
-     "push": 0.0,
-     "edge": 0.0146,
-     "priced": false
-    }
-   ],
+   "adjustments": {},
+   "candidates_considered": 0,
+   "ghost_picks": [],
    "verdict": "NO BET",
    "reasons": [
-    "Research strength 49 is below the bar of 70"
+    "Research strength 49 is below the bar of 70",
+    "No selection where the Machine disagrees with the market in a playable odds range"
    ],
-   "nearest": {
-    "id": "over-under-under-1-5",
-    "market": "Over/Under",
-    "selection": "Under 1.5",
-    "licence": "licensed",
-    "p": 0.3232,
-    "p_market": 0.31,
-    "push": 0.0,
-    "edge": 0.0427,
-    "priced": true,
-    "conviction": 0.01313,
-    "drivers": [
-     [
-      "squad",
-      0.5037302939570896
-     ],
-     [
-      "performance",
-      0.476159754732484
-     ]
-    ],
-    "against": [
-     "Even if everything is right, it loses about 68% of the time"
-    ],
-    "survives": true
-   }
+   "nearest": null
   },
   {
    "fixture_id": 1550200,
@@ -344,15 +243,14 @@
      "score": 92.5,
      "coverage": 0.9,
      "evidence": [
-      "Serie A, Regular Season - 12",
-      "Como: in a European places fight (5th)"
+      "Serie A, Regular Season - 12"
      ]
     },
     "performance": {
      "score": 85.0,
      "coverage": 1.0,
      "evidence": [
-      "Season-long numbers rate Como's scoring lower than the market (1.75 vs 2.43 expected goals)",
+      "Season-long numbers rate Como's scoring lower than the market (1.75 vs 2.43 expected goals); history says trust the market",
       "Como last 5: WWWWL (9 scored, 4 conceded)",
       "Cagliari last 5: LLLLW (4 scored, 12 conceded)"
      ]
@@ -388,109 +286,101 @@
     }
    },
    "adjustments": {
-    "goals_a": -0.01,
-    "goals_h": -0.0476
+    "goals_h": 0.0186,
+    "goals_a": -0.0071
    },
-   "candidates_considered": 189,
+   "candidates_considered": 27,
    "ghost_picks": [
     {
-     "id": "shots-over-under-under-22-5",
-     "market": "Shots Over/Under",
-     "selection": "Under 22.5",
-     "licence": "probation",
-     "p": 0.313,
-     "p_market": 0.2824,
+     "id": "halftime-fulltime-total-home-home-over-3-5",
+     "market": "Halftime/Fulltime & Total",
+     "selection": "Home/Home & Over 3.5",
+     "licence": "licensed",
+     "p": 0.2623,
+     "p_market": 0.2514,
      "push": 0.0,
-     "edge": 0.108,
+     "edge": 0.0434,
      "priced": false
     },
     {
-     "id": "home-team-shots-over-under-under-14-5",
-     "market": "Home Team Shots Over/Under",
-     "selection": "Under 14.5",
-     "licence": "probation",
-     "p": 0.279,
-     "p_market": 0.2534,
+     "id": "ht-ft-1st-half-total-home-home-over-1-5",
+     "market": "HT/FT & 1st Half Total",
+     "selection": "Home/Home & Over 1.5",
+     "licence": "licensed",
+     "p": 0.2767,
+     "p_market": 0.2656,
      "push": 0.0,
-     "edge": 0.1012,
+     "edge": 0.042,
      "priced": false
     },
     {
-     "id": "home-team-shots-over-under-under-15-5",
-     "market": "Home Team Shots Over/Under",
-     "selection": "Under 15.5",
-     "licence": "probation",
-     "p": 0.356,
-     "p_market": 0.3235,
+     "id": "1x2-over-under-home-over-3-5",
+     "market": "1X2 & Over/Under",
+     "selection": "Home & Over 3.5",
+     "licence": "licensed",
+     "p": 0.3473,
+     "p_market": 0.3343,
      "push": 0.0,
-     "edge": 0.1008,
+     "edge": 0.0387,
      "priced": false
     },
     {
-     "id": "shots-over-under-under-23-5",
-     "market": "Shots Over/Under",
-     "selection": "Under 23.5",
-     "licence": "probation",
-     "p": 0.3776,
-     "p_market": 0.3464,
+     "id": "1st-half-1x2-total-home-over-1-5",
+     "market": "1st Half - 1X2 & Total",
+     "selection": "Home & Over 1.5",
+     "licence": "licensed",
+     "p": 0.2857,
+     "p_market": 0.2756,
      "push": 0.0,
-     "edge": 0.0902,
+     "edge": 0.0366,
      "priced": false
     },
     {
-     "id": "home-team-shots-over-under-under-16-5",
-     "market": "Home Team Shots Over/Under",
-     "selection": "Under 16.5",
-     "licence": "probation",
-     "p": 0.436,
-     "p_market": 0.4022,
+     "id": "home-to-win-both-halves-yes",
+     "market": "Home To Win Both Halves",
+     "selection": "Yes",
+     "licence": "licensed",
+     "p": 0.3375,
+     "p_market": 0.3257,
      "push": 0.0,
-     "edge": 0.0839,
+     "edge": 0.0361,
      "priced": false
     }
    ],
-   "verdict": "PICK",
-   "pick": {
-    "id": "home-o-u-under-1-5",
+   "verdict": "NO BET",
+   "reasons": [
+    "Best edge is only 4.4% (needs 6%)"
+   ],
+   "nearest": {
+    "id": "home-o-u-over-3-5",
     "market": "Home O/U",
-    "selection": "Under 1.5",
+    "selection": "Over 3.5",
     "licence": "licensed",
-    "p": 0.3179,
-    "p_market": 0.2936,
+    "p": 0.261,
+    "p_market": 0.25,
     "push": 0.0,
-    "edge": 0.0827,
+    "edge": 0.0438,
     "priced": true,
-    "conviction": 0.03783,
+    "conviction": 0.01816,
     "drivers": [
      [
       "performance",
-      0.5899339490653532
-     ],
-     [
-      "squad",
-      0.5293330548385581
+      1.0348337732341246
      ],
      [
       "tactical",
-      0.058666109677116086
+      0.07441688263606
      ],
      [
-      "context",
-      -0.22009800376614289
+      "squad",
+      -0.1495145167261851
      ]
     ],
     "against": [
-     "Even if everything is right, it loses about 68% of the time"
+     "Even if everything is right, it loses about 74% of the time"
     ],
-    "survives": true,
-    "min_odds": 3.3
-   },
-   "thesis": [
-    "Season-long numbers rate Como's scoring lower than the market (1.75 vs 2.43 expected goals)",
-    "Como last 5: WWWWL (9 scored, 4 conceded)",
-    "Cagliari last 5: LLLLW (4 scored, 12 conceded)",
-    "Como: 4 out (J. Addai, A. Diao, M. Kean, J. Rodriguez)"
-   ]
+    "survives": true
+   }
   },
   {
    "fixture_id": 1550202,
@@ -508,16 +398,15 @@
      "score": 92.5,
      "coverage": 0.9,
      "evidence": [
-      "Serie A, Regular Season - 12",
-      "Lazio: in a title fight (1th)"
+      "Serie A, Regular Season - 12"
      ]
     },
     "performance": {
      "score": 70.0,
      "coverage": 1.0,
      "evidence": [
-      "Season-long numbers rate Lazio's scoring lower than the market (1.71 vs 2.16 expected goals)",
-      "Season-long numbers rate Lecce's scoring lower than the market (0.70 vs 0.88 expected goals)",
+      "Season-long numbers rate Lazio's scoring lower than the market (1.71 vs 2.16 expected goals); history says trust the market",
+      "Season-long numbers rate Lecce's scoring lower than the market (0.70 vs 0.88 expected goals); history says trust the market",
       "Lazio last 5: WWWWD (14 scored, 5 conceded)",
       "Lecce last 5: WLLLD (6 scored, 10 conceded)"
      ]
@@ -527,7 +416,6 @@
      "coverage": 0.55,
      "evidence": [
       "Lazio: 5 out (A. Furlanetto, A. Marusic, J. Sutalo, N. Tavares)",
-      "Lecce: 2 out (I. Ilic, S. Pierotti)",
       "Lineups not confirmed yet: the thesis check re-tests this an hour before kickoff"
      ]
     },
@@ -535,7 +423,7 @@
      "score": 58.0,
      "coverage": 0.6,
      "evidence": [
-      "Lecce create more than they score (finishing should improve)"
+      "Lecce create more than they score: history says the market overrates that"
      ]
     },
     "external": {
@@ -555,108 +443,102 @@
     }
    },
    "adjustments": {
-    "goals_a": 0.0449,
-    "goals_h": -0.0568
+    "goals_h": 0.0107,
+    "goals_a": 0.0151
    },
-   "candidates_considered": 180,
+   "candidates_considered": 24,
    "ghost_picks": [
     {
-     "id": "1st-half-shots-1x2-away",
-     "market": "1st Half Shots 1X2",
-     "selection": "Away",
+     "id": "shots-over-under-over-27-5",
+     "market": "Shots Over/Under",
+     "selection": "Over 27.5",
      "licence": "probation",
-     "p": 0.2779,
-     "p_market": 0.2506,
-     "push": 0.0983,
-     "edge": 0.1089,
-     "priced": false
-    },
-    {
-     "id": "home-team-shots-on-target-o-u-under-3-5",
-     "market": "Home Team Shots on Target O/U",
-     "selection": "Under 3.5",
-     "licence": "probation",
-     "p": 0.2637,
-     "p_market": 0.2396,
+     "p": 0.2691,
+     "p_market": 0.258,
      "push": 0.0,
-     "edge": 0.1006,
+     "edge": 0.043,
      "priced": false
     },
     {
-     "id": "away-team-shots-over-under-over-11-5",
-     "market": "Away Team Shots Over/Under",
+     "id": "shots-over-under-over-26-5",
+     "market": "Shots Over/Under",
+     "selection": "Over 26.5",
+     "licence": "probation",
+     "p": 0.3275,
+     "p_market": 0.316,
+     "push": 0.0,
+     "edge": 0.0364,
+     "priced": false
+    },
+    {
+     "id": "1st-half-shots-over-under-over-12-5",
+     "market": "1st Half Shots Over/Under",
+     "selection": "Over 12.5",
+     "licence": "probation",
+     "p": 0.3364,
+     "p_market": 0.3246,
+     "push": 0.0,
+     "edge": 0.0362,
+     "priced": false
+    },
+    {
+     "id": "home-team-shots-over-under-over-16-5",
+     "market": "Home Team Shots Over/Under",
+     "selection": "Over 16.5",
+     "licence": "probation",
+     "p": 0.2894,
+     "p_market": 0.2796,
+     "push": 0.0,
+     "edge": 0.0354,
+     "priced": false
+    },
+    {
+     "id": "corners-over-under-over-11-5",
+     "market": "Corners - Over/Under",
      "selection": "Over 11.5",
      "licence": "probation",
-     "p": 0.3281,
-     "p_market": 0.2994,
+     "p": 0.2986,
+     "p_market": 0.2888,
      "push": 0.0,
-     "edge": 0.0957,
-     "priced": false
-    },
-    {
-     "id": "away-team-shots-over-under-over-10-5",
-     "market": "Away Team Shots Over/Under",
-     "selection": "Over 10.5",
-     "licence": "probation",
-     "p": 0.4302,
-     "p_market": 0.3968,
-     "push": 0.0,
-     "edge": 0.0842,
-     "priced": false
-    },
-    {
-     "id": "corners-1x2-away",
-     "market": "Corners 1X2",
-     "selection": "Away",
-     "licence": "probation",
-     "p": 0.256,
-     "p_market": 0.2369,
-     "push": 0.0,
-     "edge": 0.0804,
-     "priced": false
+     "edge": 0.0341,
+     "priced": true
     }
    ],
-   "verdict": "PICK",
-   "pick": {
-    "id": "home-o-u-under-1-5",
-    "market": "Home O/U",
-    "selection": "Under 1.5",
+   "verdict": "NO BET",
+   "reasons": [
+    "Best edge is only 1.8% (needs 6%)"
+   ],
+   "nearest": {
+    "id": "1st-half-over-under-over-1-5",
+    "market": "1st Half - Over/Under",
+    "selection": "Over 1.5",
     "licence": "licensed",
-    "p": 0.3897,
-    "p_market": 0.3578,
+    "p": 0.4174,
+    "p_market": 0.4099,
     "push": 0.0,
-    "edge": 0.0892,
+    "edge": 0.0183,
     "priced": true,
-    "conviction": 0.04289,
+    "conviction": 0.00911,
     "drivers": [
      [
-      "squad",
-      0.916064262421574
+      "performance",
+      0.8012916045703039
      ],
      [
       "tactical",
-      0.2842570741039648
+      0.40387481371087547
      ],
      [
-      "performance",
-      0.011084400894176743
-     ],
-     [
-      "context",
-      -0.13084330082934542
+      "squad",
+      -0.41303747861124607
      ]
     ],
     "against": [
-     "Even if everything is right, it loses about 61% of the time"
+     "Squad points the other way",
+     "Even if everything is right, it loses about 58% of the time"
     ],
-    "survives": true,
-    "min_odds": 2.7
-   },
-   "thesis": [
-    "Lazio: 5 out (A. Furlanetto, A. Marusic, J. Sutalo, N. Tavares)",
-    "Lecce: 2 out (I. Ilic, S. Pierotti)",
-    "Lecce create more than they score (finishing should improve)"
-   ]
+    "survives": true
+   }
   },
   {
    "fixture_id": 1575222,
@@ -674,16 +556,14 @@
      "score": 92.5,
      "coverage": 0.9,
      "evidence": [
-      "Bundesliga, Regular Season - 10",
-      "Bayer Leverkusen: in a European places fight (5th)",
-      "SC Paderborn 07: in a relegation fight (13th)"
+      "Bundesliga, Regular Season - 10"
      ]
     },
     "performance": {
      "score": 52.9,
      "coverage": 0.54,
      "evidence": [
-      "Season-long numbers rate Bayer Leverkusen's scoring lower than the market (1.92 vs 2.77 expected goals)",
+      "Season-long numbers rate Bayer Leverkusen's scoring lower than the market (1.92 vs 2.77 expected goals); history says trust the market",
       "Bayer Leverkusen last 5: WWLLW (10 scored, 12 conceded)",
       "SC Paderborn 07 last 5: LDWDD (5 scored, 6 conceded)"
      ]
@@ -692,7 +572,6 @@
      "score": 55.0,
      "coverage": 0.55,
      "evidence": [
-      "Bayer Leverkusen: 2 out (K. Eichhorn, M. Terrier)",
       "SC Paderborn 07: 3 out (N. Awortwie-Grant, T. Gayret, M. Hoffmeier), 1 doubtful",
       "Lineups not confirmed yet: the thesis check re-tests this an hour before kickoff"
      ]
@@ -719,64 +598,64 @@
     }
    },
    "adjustments": {
-    "goals_a": -0.0032,
-    "goals_h": -0.0537
+    "goals_h": 0.0368,
+    "goals_a": -0.0072
    },
-   "candidates_considered": 175,
+   "candidates_considered": 27,
    "ghost_picks": [
     {
-     "id": "home-team-shots-over-under-under-17-5",
-     "market": "Home Team Shots Over/Under",
-     "selection": "Under 17.5",
-     "licence": "probation",
-     "p": 0.2868,
-     "p_market": 0.2493,
+     "id": "home-team-multigoals-4",
+     "market": "Home Team Multigoals",
+     "selection": "4+",
+     "licence": "licensed",
+     "p": 0.324,
+     "p_market": 0.3005,
      "push": 0.0,
-     "edge": 0.1504,
+     "edge": 0.0779,
      "priced": false
     },
     {
-     "id": "home-team-shots-over-under-under-18-5",
-     "market": "Home Team Shots Over/Under",
-     "selection": "Under 18.5",
-     "licence": "probation",
-     "p": 0.3544,
-     "p_market": 0.3185,
+     "id": "double-chance-total-home-away-over-4-5",
+     "market": "Double Chance & Total",
+     "selection": "Home/Away & Over 4.5",
+     "licence": "licensed",
+     "p": 0.3235,
+     "p_market": 0.3003,
      "push": 0.0,
-     "edge": 0.1125,
+     "edge": 0.0771,
      "priced": false
     },
     {
-     "id": "shots-over-under-under-27-5",
-     "market": "Shots Over/Under",
-     "selection": "Under 27.5",
-     "licence": "probation",
-     "p": 0.2939,
-     "p_market": 0.2676,
+     "id": "1x2-over-under-home-over-4-5",
+     "market": "1X2 & Over/Under",
+     "selection": "Home & Over 4.5",
+     "licence": "licensed",
+     "p": 0.2978,
+     "p_market": 0.2769,
      "push": 0.0,
-     "edge": 0.0983,
+     "edge": 0.0753,
      "priced": false
     },
     {
-     "id": "home-team-shots-over-under-under-19-5",
-     "market": "Home Team Shots Over/Under",
-     "selection": "Under 19.5",
-     "licence": "probation",
-     "p": 0.4321,
-     "p_market": 0.3937,
-     "push": 0.0,
-     "edge": 0.0974,
+     "id": "over-under-over-4",
+     "market": "Over/Under",
+     "selection": "Over 4",
+     "licence": "licensed",
+     "p": 0.3385,
+     "p_market": 0.3155,
+     "push": 0.1916,
+     "edge": 0.0727,
      "priced": false
     },
     {
-     "id": "home-team-shots-over-under-under-20-5",
-     "market": "Home Team Shots Over/Under",
-     "selection": "Under 20.5",
-     "licence": "probation",
-     "p": 0.5067,
-     "p_market": 0.4674,
+     "id": "goal-bounds-5",
+     "market": "Goal Bounds",
+     "selection": "5+",
+     "licence": "licensed",
+     "p": 0.3385,
+     "p_market": 0.3155,
      "push": 0.0,
-     "edge": 0.0839,
+     "edge": 0.0727,
      "priced": false
     }
    ],
@@ -785,36 +664,32 @@
     "Research strength 63 is below the bar of 70"
    ],
    "nearest": {
-    "id": "home-o-u-under-1-5",
+    "id": "home-o-u-over-3-5",
     "market": "Home O/U",
-    "selection": "Under 1.5",
+    "selection": "Over 3.5",
     "licence": "licensed",
-    "p": 0.2531,
-    "p_market": 0.2279,
+    "p": 0.3526,
+    "p_market": 0.3271,
     "push": 0.0,
-    "edge": 0.1106,
+    "edge": 0.0779,
     "priced": true,
-    "conviction": 0.03837,
+    "conviction": 0.0319,
     "drivers": [
      [
       "performance",
-      0.6002983933510865
+      0.5536638114675946
      ],
      [
       "tactical",
-      0.5302085381567271
+      0.3080721287822989
      ],
      [
       "squad",
-      0.09451484370530581
-     ],
-     [
-      "context",
-      -0.17826729542949654
+      0.06034486624756577
      ]
     ],
     "against": [
-     "Even if everything is right, it loses about 75% of the time"
+     "Even if everything is right, it loses about 65% of the time"
     ],
     "survives": true
    }
@@ -842,7 +717,7 @@
      "score": 85.0,
      "coverage": 1.0,
      "evidence": [
-      "Season-long numbers rate Eintracht Frankfurt's scoring higher than the market (2.16 vs 1.86 expected goals)",
+      "Season-long numbers rate Eintracht Frankfurt's scoring higher than the market (2.16 vs 1.86 expected goals); history says trust the market",
       "Eintracht Frankfurt last 5: LWLWD (6 scored, 10 conceded)",
       "1899 Hoffenheim last 5: LWWLW (9 scored, 7 conceded)"
      ]
@@ -851,7 +726,6 @@
      "score": 55.0,
      "coverage": 0.55,
      "evidence": [
-      "Eintracht Frankfurt: 2 out (E. Baum, J. Ngankam), 1 doubtful",
       "1899 Hoffenheim: 4 out (N. De Cat, V. Gendrey, A. Hajdari, R. Hranac)",
       "Lineups not confirmed yet: the thesis check re-tests this an hour before kickoff"
      ]
@@ -880,104 +754,101 @@
     }
    },
    "adjustments": {
-    "goals_a": -0.0585,
-    "goals_h": -0.035
+    "goals_h": 0.0088,
+    "goals_a": 0.007
    },
-   "candidates_considered": 206,
+   "candidates_considered": 28,
    "ghost_picks": [
     {
-     "id": "shots-over-under-under-23-5",
-     "market": "Shots Over/Under",
-     "selection": "Under 23.5",
+     "id": "total-booking-points-under-22-5",
+     "market": "Total Booking Points",
+     "selection": "Under 22.5",
      "licence": "probation",
-     "p": 0.3058,
-     "p_market": 0.2683,
+     "p": 0.2834,
+     "p_market": 0.2702,
      "push": 0.0,
-     "edge": 0.1396,
+     "edge": 0.049,
      "priced": false
     },
     {
-     "id": "shots-over-under-under-24-5",
-     "market": "Shots Over/Under",
-     "selection": "Under 24.5",
+     "id": "bookings-over-under-under-2-5",
+     "market": "Bookings - Over/Under",
+     "selection": "Under 2.5",
      "licence": "probation",
-     "p": 0.373,
-     "p_market": 0.3292,
+     "p": 0.3071,
+     "p_market": 0.2931,
      "push": 0.0,
-     "edge": 0.1329,
-     "priced": false
+     "edge": 0.0475,
+     "priced": true
     },
     {
-     "id": "shots-over-under-under-25-5",
-     "market": "Shots Over/Under",
+     "id": "total-booking-points-under-25-5",
+     "market": "Total Booking Points",
      "selection": "Under 25.5",
      "licence": "probation",
-     "p": 0.4454,
-     "p_market": 0.3991,
+     "p": 0.2888,
+     "p_market": 0.2757,
      "push": 0.0,
-     "edge": 0.1162,
+     "edge": 0.0475,
      "priced": false
     },
     {
-     "id": "shots-over-under-under-26-5",
-     "market": "Shots Over/Under",
-     "selection": "Under 26.5",
+     "id": "total-booking-points-under-27-5",
+     "market": "Total Booking Points",
+     "selection": "Under 27.5",
      "licence": "probation",
-     "p": 0.5148,
-     "p_market": 0.4691,
+     "p": 0.2888,
+     "p_market": 0.2757,
      "push": 0.0,
-     "edge": 0.0974,
+     "edge": 0.0475,
      "priced": false
     },
     {
-     "id": "away-team-shots-over-under-under-10-5",
-     "market": "Away Team Shots Over/Under",
-     "selection": "Under 10.5",
-     "licence": "probation",
-     "p": 0.3143,
-     "p_market": 0.287,
+     "id": "1st-2nd-half-gg-ng-no-yes",
+     "market": "1st/2nd Half GG/NG",
+     "selection": "No/Yes",
+     "licence": "licensed",
+     "p": 0.2795,
+     "p_market": 0.269,
      "push": 0.0,
-     "edge": 0.0951,
+     "edge": 0.039,
      "priced": false
     }
    ],
-   "verdict": "PICK",
-   "pick": {
-    "id": "over-under-under-2-5",
-    "market": "Over/Under",
-    "selection": "Under 2.5",
+   "verdict": "NO BET",
+   "reasons": [
+    "Best edge is only 2.8% (needs 6%)"
+   ],
+   "nearest": {
+    "id": "2nd-half-gg-ng-yes",
+    "market": "2nd Half - GG/NG",
+    "selection": "Yes",
     "licence": "licensed",
-    "p": 0.3196,
-    "p_market": 0.291,
+    "p": 0.4073,
+    "p_market": 0.3962,
     "push": 0.0,
-    "edge": 0.0982,
+    "edge": 0.0281,
     "priced": true,
-    "conviction": 0.04503,
+    "conviction": 0.01455,
     "drivers": [
      [
-      "squad",
-      0.47220704386269996
-     ],
-     [
       "tactical",
-      0.4273618907268502
+      0.6721523512514831
      ],
      [
       "performance",
-      0.14104283609027646
+      0.04340343584335773
+     ],
+     [
+      "squad",
+      -0.06438209251232316
      ]
     ],
     "against": [
-     "Even if everything is right, it loses about 68% of the time"
+     "Even if everything is right, it loses about 59% of the time"
     ],
-    "survives": true,
-    "min_odds": 3.29
-   },
-   "thesis": [
-    "Eintracht Frankfurt: 2 out (E. Baum, J. Ngankam), 1 doubtful",
-    "1899 Hoffenheim: 4 out (N. De Cat, V. Gendrey, A. Hajdari, R. Hranac)",
-    "Styles point to a high corners count (10.3 expected)"
-   ]
+    "survives": true
+   }
   },
   {
    "fixture_id": 1575225,
@@ -995,16 +866,14 @@
      "score": 92.5,
      "coverage": 0.9,
      "evidence": [
-      "Bundesliga, Regular Season - 10",
-      "Union Berlin: in a relegation fight (16th)",
-      "RB Leipzig: in a European places fight (4th)"
+      "Bundesliga, Regular Season - 10"
      ]
     },
     "performance": {
      "score": 70.0,
      "coverage": 1.0,
      "evidence": [
-      "Season-long numbers rate RB Leipzig's scoring lower than the market (1.88 vs 2.32 expected goals)",
+      "Season-long numbers rate RB Leipzig's scoring lower than the market (1.88 vs 2.32 expected goals); history says trust the market",
       "Union Berlin last 5: WDDDL (3 scored, 4 conceded)",
       "RB Leipzig last 5: WLWWW (18 scored, 8 conceded)"
      ]
@@ -1014,7 +883,6 @@
      "coverage": 0.55,
      "evidence": [
       "Union Berlin: 5 out (J. Juranovic, A. Markgraf, S. Nsoki, R. Skov), 1 doubtful",
-      "RB Leipzig: 2 out (M. Guiu, A. Ouedraogo)",
       "Lineups not confirmed yet: the thesis check re-tests this an hour before kickoff"
      ]
     },
@@ -1040,110 +908,101 @@
     }
    },
    "adjustments": {
-    "goals_a": 0.0265,
-    "goals_h": -0.0396
+    "goals_h": -0.0331,
+    "goals_a": 0.0336
    },
-   "candidates_considered": 204,
+   "candidates_considered": 28,
    "ghost_picks": [
     {
-     "id": "home-team-shots-on-target-o-u-under-3-5",
-     "market": "Home Team Shots on Target O/U",
-     "selection": "Under 3.5",
-     "licence": "probation",
-     "p": 0.4641,
-     "p_market": 0.4437,
+     "id": "2nd-half-handicap-x-y-away-1-0",
+     "market": "2nd Half - Handicap X:Y",
+     "selection": "Away (1:0)",
+     "licence": "licensed",
+     "p": 0.2591,
+     "p_market": 0.2427,
      "push": 0.0,
-     "edge": 0.0459,
+     "edge": 0.0678,
      "priced": false
     },
     {
-     "id": "away-team-total-corners-over-5-5",
-     "market": "Away Team Total Corners",
-     "selection": "Over 5.5",
-     "licence": "probation",
-     "p": 0.3276,
-     "p_market": 0.314,
+     "id": "away-team-to-score-3-or-more-goals-in-a-row-yes",
+     "market": "Away Team To Score 3 or More Goals in a Row",
+     "selection": "Yes",
+     "licence": "licensed",
+     "p": 0.316,
+     "p_market": 0.2968,
      "push": 0.0,
-     "edge": 0.0435,
+     "edge": 0.0649,
      "priced": false
     },
     {
-     "id": "home-team-corner-range-3-4",
-     "market": "Home Team Corner Range",
-     "selection": "3-4",
-     "licence": "probation",
-     "p": 0.3274,
-     "p_market": 0.3139,
+     "id": "away-team-to-lead-by-3-goals-yes",
+     "market": "Away Team to lead by 3 Goals",
+     "selection": "Yes",
+     "licence": "licensed",
+     "p": 0.2855,
+     "p_market": 0.2686,
      "push": 0.0,
-     "edge": 0.0432,
+     "edge": 0.0629,
      "priced": false
     },
     {
-     "id": "shots-1x2-away",
-     "market": "Shots 1X2",
-     "selection": "Away",
-     "licence": "probation",
-     "p": 0.5594,
-     "p_market": 0.5368,
+     "id": "away-to-win-both-halves-yes",
+     "market": "Away To Win Both Halves",
+     "selection": "Yes",
+     "licence": "licensed",
+     "p": 0.2714,
+     "p_market": 0.2561,
      "push": 0.0,
-     "edge": 0.0421,
+     "edge": 0.0597,
      "priced": false
     },
     {
-     "id": "1st-half-shots-1x2-away",
-     "market": "1st Half Shots 1X2",
-     "selection": "Away",
-     "licence": "probation",
-     "p": 0.5135,
-     "p_market": 0.494,
-     "push": 0.106,
-     "edge": 0.0394,
+     "id": "handicap-away-1-0",
+     "market": "Handicap",
+     "selection": "Away (1:0)",
+     "licence": "licensed",
+     "p": 0.442,
+     "p_market": 0.418,
+     "push": 0.0,
+     "edge": 0.0573,
      "priced": false
     }
    ],
-   "verdict": "PICK",
-   "pick": {
-    "id": "handicap-away-1-0",
-    "market": "Handicap",
-    "selection": "Away (1:0)",
+   "verdict": "NO BET",
+   "reasons": [
+    "Best edge is only 5.2% (needs 6%)"
+   ],
+   "nearest": {
+    "id": "away-o-u-over-2-5",
+    "market": "Away O/U",
+    "selection": "Over 2.5",
     "licence": "licensed",
-    "p": 0.44,
-    "p_market": 0.418,
+    "p": 0.4461,
+    "p_market": 0.4241,
     "push": 0.0,
-    "edge": 0.0524,
-    "priced": false,
-    "conviction": 0.02434,
+    "edge": 0.052,
+    "priced": true,
+    "conviction": 0.02675,
     "drivers": [
      [
       "squad",
-      0.9557163795346992
-     ],
-     [
-      "context",
-      0.8342202926170806
+      0.4104881440006006
      ],
      [
       "performance",
-      0.8194590857953151
+      0.35177182368193444
      ],
      [
       "tactical",
-      0.6684405852341614
+      0.24608244710833876
      ]
     ],
     "against": [
-     "No bookmaker price for this exact selection: compared against the Machine's market-anchored estimate",
-     "Even if everything is right, it loses about 56% of the time"
+     "Even if everything is right, it loses about 55% of the time"
     ],
-    "survives": true,
-    "min_odds": 2.39
-   },
-   "thesis": [
-    "Union Berlin: 5 out (J. Juranovic, A. Markgraf, S. Nsoki, R. Skov), 1 doubtful",
-    "RB Leipzig: 2 out (M. Guiu, A. Ouedraogo)",
-    "Bundesliga, Regular Season - 10",
-    "Union Berlin: in a relegation fight (16th)"
-   ]
+    "survives": true
+   }
   },
   {
    "fixture_id": 1575226,
@@ -1154,16 +1013,14 @@
    "away": "Borussia Dortmund",
    "home_logo": "https://media.api-sports.io/football/teams/163.png",
    "away_logo": "https://media.api-sports.io/football/teams/165.png",
-   "pick_of_the_day": true,
+   "pick_of_the_day": false,
    "research_score": 73.8,
    "parameters": {
     "context": {
      "score": 92.5,
      "coverage": 0.9,
      "evidence": [
-      "Bundesliga, Regular Season - 10",
-      "Borussia M\u00f6nchengladbach: in a relegation fight (18th)",
-      "Borussia Dortmund: in a title fight (2th)"
+      "Bundesliga, Regular Season - 10"
      ]
     },
     "performance": {
@@ -1187,7 +1044,7 @@
      "score": 58.0,
      "coverage": 0.6,
      "evidence": [
-      "Borussia Dortmund score more than their chances suggest (finishing likely to cool)"
+      "Borussia Dortmund score more than their chances suggest: history says the market underrates that"
      ]
     },
     "external": {
@@ -1207,109 +1064,101 @@
     }
    },
    "adjustments": {
-    "goals_a": -0.094,
-    "goals_h": -0.0052
+    "goals_h": -0.016,
+    "goals_a": 0.0205
    },
-   "candidates_considered": 173,
+   "candidates_considered": 26,
    "ghost_picks": [
     {
-     "id": "away-team-shots-over-under-under-11-5",
-     "market": "Away Team Shots Over/Under",
-     "selection": "Under 11.5",
-     "licence": "probation",
-     "p": 0.3293,
-     "p_market": 0.2807,
+     "id": "halftime-fulltime-total-away-away-over-2-5",
+     "market": "Halftime/Fulltime & Total",
+     "selection": "Away/Away & Over 2.5",
+     "licence": "licensed",
+     "p": 0.3099,
+     "p_market": 0.2966,
      "push": 0.0,
-     "edge": 0.1733,
+     "edge": 0.0448,
      "priced": false
     },
     {
-     "id": "away-team-shots-over-under-under-12-5",
-     "market": "Away Team Shots Over/Under",
-     "selection": "Under 12.5",
-     "licence": "probation",
-     "p": 0.4244,
-     "p_market": 0.37,
+     "id": "away-team-to-score-3-or-more-goals-in-a-row-yes",
+     "market": "Away Team To Score 3 or More Goals in a Row",
+     "selection": "Yes",
+     "licence": "licensed",
+     "p": 0.2702,
+     "p_market": 0.2588,
      "push": 0.0,
-     "edge": 0.147,
+     "edge": 0.0439,
      "priced": false
     },
     {
-     "id": "away-team-shots-on-target-o-u-under-3-5",
-     "market": "Away Team Shots on Target O/U",
-     "selection": "Under 3.5",
-     "licence": "probation",
-     "p": 0.2581,
-     "p_market": 0.2266,
+     "id": "halftime-fulltime-total-away-away-over-1-5",
+     "market": "Halftime/Fulltime & Total",
+     "selection": "Away/Away & Over 1.5",
+     "licence": "licensed",
+     "p": 0.3718,
+     "p_market": 0.3563,
      "push": 0.0,
-     "edge": 0.1392,
+     "edge": 0.0436,
      "priced": false
     },
     {
-     "id": "away-team-shots-over-under-under-13-5",
-     "market": "Away Team Shots Over/Under",
-     "selection": "Under 13.5",
-     "licence": "probation",
-     "p": 0.5195,
-     "p_market": 0.4611,
+     "id": "ht-ft-1st-half-total-away-away-over-0-5",
+     "market": "HT/FT & 1st Half Total",
+     "selection": "Away/Away & Over 0.5",
+     "licence": "licensed",
+     "p": 0.4039,
+     "p_market": 0.3875,
      "push": 0.0,
-     "edge": 0.1267,
+     "edge": 0.0423,
      "priced": false
     },
     {
-     "id": "shots-1x2-home",
-     "market": "Shots 1X2",
-     "selection": "Home",
-     "licence": "probation",
-     "p": 0.3317,
-     "p_market": 0.2954,
+     "id": "any-team-to-lead-by-3-goals-yes",
+     "market": "Any Team to lead by 3 Goals",
+     "selection": "Yes",
+     "licence": "licensed",
+     "p": 0.2752,
+     "p_market": 0.2643,
      "push": 0.0,
-     "edge": 0.1229,
+     "edge": 0.0414,
      "priced": false
     }
    ],
-   "verdict": "PICK",
-   "pick": {
-    "id": "away-o-u-under-1-5",
-    "market": "Away O/U",
-    "selection": "Under 1.5",
+   "verdict": "NO BET",
+   "reasons": [
+    "Best edge is only 4.2% (needs 6%)"
+   ],
+   "nearest": {
+    "id": "halftime-fulltime-away-away",
+    "market": "Halftime/Fulltime",
+    "selection": "Away/Away",
     "licence": "licensed",
-    "p": 0.4121,
-    "p_market": 0.3598,
+    "p": 0.4039,
+    "p_market": 0.3875,
     "push": 0.0,
-    "edge": 0.1452,
+    "edge": 0.0423,
     "priced": true,
-    "conviction": 0.07564,
+    "conviction": 0.02182,
     "drivers": [
      [
       "tactical",
-      0.49803655432554045
-     ],
-     [
-      "squad",
-      0.3699362421023784
+      0.6094973895815777
      ],
      [
       "performance",
-      0.23709147387095192
+      0.20374077094367826
      ],
      [
-      "context",
-      -0.13297609477373493
+      "squad",
+      0.1915375643680996
      ]
     ],
     "against": [
-     "Even if everything is right, it loses about 59% of the time"
+     "Even if everything is right, it loses about 60% of the time"
     ],
-    "survives": true,
-    "min_odds": 2.55
-   },
-   "thesis": [
-    "Borussia Dortmund score more than their chances suggest (finishing likely to cool)",
-    "Borussia M\u00f6nchengladbach: 4 out (K. Itakura, T. Kleindienst, E. Leopold, L. Ullrich), 3 doubtful",
-    "Borussia Dortmund: 4 out (E. Can, S. Inacio, G. Konstantelias, J. Lerma), 3 doubtful",
-    "Borussia M\u00f6nchengladbach last 5: LLWDL (6 scored, 9 conceded)"
-   ]
+    "survives": true
+   }
   },
   {
    "fixture_id": 1575229,
@@ -1327,16 +1176,15 @@
      "score": 92.5,
      "coverage": 0.9,
      "evidence": [
-      "Bundesliga, Regular Season - 10",
-      "SC Freiburg: in a title fight (3th)"
+      "Bundesliga, Regular Season - 10"
      ]
     },
     "performance": {
      "score": 37.9,
      "coverage": 0.54,
      "evidence": [
-      "Season-long numbers rate SV Elversberg's scoring higher than the market (2.01 vs 1.33 expected goals)",
-      "Season-long numbers rate SC Freiburg's scoring lower than the market (1.59 vs 1.82 expected goals)",
+      "Season-long numbers rate SV Elversberg's scoring higher than the market (2.01 vs 1.33 expected goals); history says trust the market",
+      "Season-long numbers rate SC Freiburg's scoring lower than the market (1.59 vs 1.82 expected goals); history says trust the market",
       "SV Elversberg last 5: LWLWL (9 scored, 11 conceded)",
       "SC Freiburg last 5: WLLWW (8 scored, 7 conceded)"
      ]
@@ -1345,8 +1193,6 @@
      "score": 55.0,
      "coverage": 0.55,
      "evidence": [
-      "SV Elversberg: 3 out (N. Mickelson, L. Pinckert, L. Seifert)",
-      "SC Freiburg: 1 out (B. Yilmaz)",
       "Lineups not confirmed yet: the thesis check re-tests this an hour before kickoff"
      ]
     },
@@ -1354,8 +1200,8 @@
      "score": 58.0,
      "coverage": 0.6,
      "evidence": [
-      "SV Elversberg score more than their chances suggest (finishing likely to cool)",
-      "SC Freiburg score more than their chances suggest (finishing likely to cool)",
+      "SV Elversberg score more than their chances suggest: history says the market underrates that",
+      "SC Freiburg score more than their chances suggest: history says the market underrates that",
       "Styles point to a high fouls count (26.0 expected)"
      ]
     },
@@ -1376,102 +1222,95 @@
     }
    },
    "adjustments": {
-    "goals_a": -0.0193,
-    "goals_h": -0.0665
+    "goals_h": -0.0012,
+    "goals_a": 0.0225
    },
-   "candidates_considered": 214,
+   "candidates_considered": 29,
    "ghost_picks": [
     {
-     "id": "shots-over-under-under-23-5",
-     "market": "Shots Over/Under",
-     "selection": "Under 23.5",
-     "licence": "probation",
-     "p": 0.2576,
-     "p_market": 0.2246,
+     "id": "goal-bounds-away-3",
+     "market": "Goal Bounds - Away",
+     "selection": "3+",
+     "licence": "licensed",
+     "p": 0.2823,
+     "p_market": 0.2712,
      "push": 0.0,
-     "edge": 0.1467,
+     "edge": 0.0411,
      "priced": false
     },
     {
-     "id": "shots-over-under-under-24-5",
-     "market": "Shots Over/Under",
-     "selection": "Under 24.5",
-     "licence": "probation",
-     "p": 0.3196,
-     "p_market": 0.2848,
-     "push": 0.0,
-     "edge": 0.1224,
+     "id": "2nd-half-total-over-2",
+     "market": "2nd Half - Total",
+     "selection": "Over 2",
+     "licence": "licensed",
+     "p": 0.256,
+     "p_market": 0.247,
+     "push": 0.264,
+     "edge": 0.0364,
      "priced": false
     },
     {
-     "id": "shots-over-under-under-25-5",
-     "market": "Shots Over/Under",
-     "selection": "Under 25.5",
+     "id": "team-2nd-half-shots-on-target-away-3",
+     "market": "Team 2nd half shots on target",
+     "selection": "Away 3+",
      "licence": "probation",
-     "p": 0.3837,
-     "p_market": 0.3468,
+     "p": 0.3393,
+     "p_market": 0.3275,
      "push": 0.0,
-     "edge": 0.1064,
+     "edge": 0.0362,
      "priced": false
     },
     {
-     "id": "home-team-shots-on-target-o-u-under-3-5",
-     "market": "Home Team Shots on Target O/U",
-     "selection": "Under 3.5",
-     "licence": "probation",
-     "p": 0.3524,
-     "p_market": 0.3202,
+     "id": "halftime-fulltime-total-away-away-over-1-5",
+     "market": "Halftime/Fulltime & Total",
+     "selection": "Away/Away & Over 1.5",
+     "licence": "licensed",
+     "p": 0.2735,
+     "p_market": 0.264,
      "push": 0.0,
-     "edge": 0.1006,
+     "edge": 0.036,
      "priced": false
     },
     {
-     "id": "shots-on-target-over-under-under-6-5",
-     "market": "Shots on Target Over/Under",
-     "selection": "Under 6.5",
-     "licence": "probation",
-     "p": 0.2992,
-     "p_market": 0.2726,
+     "id": "double-chance-total-draw-away-over-3-5",
+     "market": "Double Chance & Total",
+     "selection": "Draw/Away & Over 3.5",
+     "licence": "licensed",
+     "p": 0.2923,
+     "p_market": 0.2822,
      "push": 0.0,
-     "edge": 0.0976,
+     "edge": 0.036,
      "priced": false
     }
    ],
    "verdict": "NO BET",
    "reasons": [
-    "Research strength 62 is below the bar of 70"
+    "Research strength 62 is below the bar of 70",
+    "Best edge is only 4.1% (needs 6%)"
    ],
    "nearest": {
-    "id": "away-team-clean-sheet-yes",
-    "market": "Away Team Clean Sheet",
-    "selection": "Yes",
+    "id": "away-o-u-over-2-5",
+    "market": "Away O/U",
+    "selection": "Over 2.5",
     "licence": "licensed",
-    "p": 0.2936,
-    "p_market": 0.2678,
+    "p": 0.2991,
+    "p_market": 0.2873,
     "push": 0.0,
-    "edge": 0.0964,
+    "edge": 0.0411,
     "priced": true,
-    "conviction": 0.03561,
+    "conviction": 0.01533,
     "drivers": [
      [
       "tactical",
-      0.7832652110042434
-     ],
-     [
-      "squad",
-      0.47307597170755983
-     ],
-     [
-      "context",
-      -0.00016145747583809315
+      0.6142224518944338
      ],
      [
       "performance",
-      -0.24075695718672507
+      0.4751631031587102
      ]
     ],
     "against": [
-     "Even if everything is right, it loses about 71% of the time"
+     "Even if everything is right, it loses about 70% of the time"
     ],
     "survives": true
    }
@@ -1492,8 +1331,7 @@
      "score": 92.5,
      "coverage": 0.9,
      "evidence": [
-      "Premier League, Regular Season - 11",
-      "Sunderland: in a relegation fight (19th)"
+      "Premier League, Regular Season - 11"
      ]
     },
     "performance": {
@@ -1508,7 +1346,6 @@
      "score": 55.0,
      "coverage": 0.55,
      "evidence": [
-      "Aston Villa: 3 out (M. Cash, A. Onana, M. Ruggeri)",
       "Sunderland: 5 out (D. Ballard, B. Brobbey, H. Diarra, R. Mundle)",
       "Lineups not confirmed yet: the thesis check re-tests this an hour before kickoff"
      ]
@@ -1535,114 +1372,106 @@
     }
    },
    "adjustments": {
-    "goals_a": -0.0411,
-    "goals_h": -0.0284,
-    "yellows": -0.0136
+    "yellows": -0.0136,
+    "goals_h": 0.0244,
+    "goals_a": -0.0241
    },
-   "candidates_considered": 207,
+   "candidates_considered": 29,
    "ghost_picks": [
     {
-     "id": "shots-over-under-under-22-5",
-     "market": "Shots Over/Under",
-     "selection": "Under 22.5",
+     "id": "home-team-shots-over-under-over-17-5",
+     "market": "Home Team Shots Over/Under",
+     "selection": "Over 17.5",
      "licence": "probation",
-     "p": 0.3382,
-     "p_market": 0.3132,
+     "p": 0.2805,
+     "p_market": 0.2625,
      "push": 0.0,
-     "edge": 0.0797,
+     "edge": 0.0688,
      "priced": false
     },
     {
-     "id": "shots-on-target-over-under-under-6-5",
-     "market": "Shots on Target Over/Under",
-     "selection": "Under 6.5",
+     "id": "home-team-shots-over-under-over-16-5",
+     "market": "Home Team Shots Over/Under",
+     "selection": "Over 16.5",
      "licence": "probation",
-     "p": 0.3836,
-     "p_market": 0.3593,
+     "p": 0.3592,
+     "p_market": 0.3367,
      "push": 0.0,
-     "edge": 0.0678,
+     "edge": 0.0667,
      "priced": false
     },
     {
-     "id": "shots-over-under-under-23-5",
-     "market": "Shots Over/Under",
-     "selection": "Under 23.5",
+     "id": "home-team-shots-over-under-over-15-5",
+     "market": "Home Team Shots Over/Under",
+     "selection": "Over 15.5",
      "licence": "probation",
-     "p": 0.4081,
-     "p_market": 0.383,
+     "p": 0.4397,
+     "p_market": 0.4172,
      "push": 0.0,
-     "edge": 0.0655,
+     "edge": 0.0539,
      "priced": false
     },
     {
-     "id": "shots-over-under-under-24-5",
-     "market": "Shots Over/Under",
-     "selection": "Under 24.5",
-     "licence": "probation",
-     "p": 0.4803,
-     "p_market": 0.4534,
+     "id": "handicap-home-0-1",
+     "market": "Handicap",
+     "selection": "Home (0:1)",
+     "licence": "licensed",
+     "p": 0.3226,
+     "p_market": 0.3066,
      "push": 0.0,
-     "edge": 0.0592,
+     "edge": 0.0523,
      "priced": false
     },
     {
-     "id": "shots-over-under-under-25-5",
-     "market": "Shots Over/Under",
-     "selection": "Under 25.5",
-     "licence": "probation",
-     "p": 0.5541,
-     "p_market": 0.5233,
+     "id": "handicap-home-1-5",
+     "market": "Handicap",
+     "selection": "Home (-1.5)",
+     "licence": "licensed",
+     "p": 0.3226,
+     "p_market": 0.3066,
      "push": 0.0,
-     "edge": 0.0587,
+     "edge": 0.0523,
      "priced": false
     }
    ],
-   "verdict": "PICK",
-   "pick": {
-    "id": "over-under-under-1-5",
-    "market": "Over/Under",
-    "selection": "Under 1.5",
+   "verdict": "NO BET",
+   "reasons": [
+    "Best edge is only 3.4% (needs 6%)"
+   ],
+   "nearest": {
+    "id": "1x2-home",
+    "market": "1X2",
+    "selection": "Home",
     "licence": "licensed",
-    "p": 0.2505,
-    "p_market": 0.2323,
+    "p": 0.5613,
+    "p_market": 0.5426,
     "push": 0.0,
-    "edge": 0.0783,
+    "edge": 0.0343,
     "priced": true,
-    "conviction": 0.03294,
+    "conviction": 0.0216,
     "drivers": [
      [
       "squad",
-      0.630664355680778
-     ],
-     [
-      "performance",
-      0.3228846520814251
+      0.42834276567769514
      ],
      [
       "tactical",
-      0.2554662408168038
+      0.2180160473892992
+     ],
+     [
+      "performance",
+      0.013082321877539547
      ],
      [
       "external",
-      0.00044877212019964663
-     ],
-     [
-      "context",
-      -0.1724941089499136
+      -0.0004001600640286126
      ]
     ],
     "against": [
-     "Even if everything is right, it loses about 75% of the time"
+     "Even if everything is right, it loses about 44% of the time"
     ],
-    "survives": true,
-    "min_odds": 4.19
-   },
-   "thesis": [
-    "Aston Villa: 3 out (M. Cash, A. Onana, M. Ruggeri)",
-    "Sunderland: 5 out (D. Ballard, B. Brobbey, H. Diarra, R. Mundle)",
-    "Aston Villa last 5: DWWDD (10 scored, 8 conceded)",
-    "Sunderland last 5: LLDLW (2 scored, 7 conceded)"
-   ]
+    "survives": true
+   }
   },
   {
    "fixture_id": 1557468,
@@ -1660,9 +1489,7 @@
      "score": 92.5,
      "coverage": 0.9,
      "evidence": [
-      "Premier League, Regular Season - 11",
-      "Bournemouth: in a European places fight (7th)",
-      "Nottingham Forest: in a relegation fight (16th)"
+      "Premier League, Regular Season - 11"
      ]
     },
     "performance": {
@@ -1677,7 +1504,6 @@
      "score": 55.0,
      "coverage": 0.55,
      "evidence": [
-      "Bournemouth: 2 out (J. Araujo, A. Toth), 1 doubtful",
       "Nottingham Forest: 2 out (N. Dominguez, C. Hudson-Odoi), 3 doubtful",
       "Lineups not confirmed yet: the thesis check re-tests this an hour before kickoff"
      ]
@@ -1706,110 +1532,102 @@
     }
    },
    "adjustments": {
-    "goals_a": 0.0155,
-    "goals_h": 0.0295
+    "goals_h": 0.0021,
+    "goals_a": -0.0131
    },
-   "candidates_considered": 171,
+   "candidates_considered": 28,
    "ghost_picks": [
     {
-     "id": "home-team-shots-over-under-over-18-5",
-     "market": "Home Team Shots Over/Under",
-     "selection": "Over 18.5",
+     "id": "bookings-over-under-under-2-5",
+     "market": "Bookings - Over/Under",
+     "selection": "Under 2.5",
      "licence": "probation",
-     "p": 0.2601,
-     "p_market": 0.245,
+     "p": 0.2844,
+     "p_market": 0.2751,
      "push": 0.0,
-     "edge": 0.0618,
+     "edge": 0.0341,
+     "priced": true
+    },
+    {
+     "id": "away-team-shots-over-under-under-9-5",
+     "market": "Away Team Shots Over/Under",
+     "selection": "Under 9.5",
+     "licence": "probation",
+     "p": 0.3413,
+     "p_market": 0.3325,
+     "push": 0.0,
+     "edge": 0.0266,
      "priced": false
     },
     {
-     "id": "shots-over-under-over-30-5",
-     "market": "Shots Over/Under",
-     "selection": "Over 30.5",
-     "licence": "probation",
-     "p": 0.2698,
-     "p_market": 0.2545,
+     "id": "1st-half-handicap-draw-0-1",
+     "market": "1st Half - Handicap",
+     "selection": "Draw (0:1)",
+     "licence": "licensed",
+     "p": 0.2621,
+     "p_market": 0.2557,
      "push": 0.0,
-     "edge": 0.0603,
+     "edge": 0.025,
      "priced": false
     },
     {
-     "id": "shots-over-under-over-29-5",
-     "market": "Shots Over/Under",
-     "selection": "Over 29.5",
-     "licence": "probation",
-     "p": 0.3256,
-     "p_market": 0.3089,
+     "id": "goal-bounds-1st-half-1",
+     "market": "Goal Bounds - 1st Half",
+     "selection": "1",
+     "licence": "licensed",
+     "p": 0.3674,
+     "p_market": 0.3588,
      "push": 0.0,
-     "edge": 0.0541,
+     "edge": 0.0241,
      "priced": false
     },
     {
-     "id": "home-team-shots-over-under-over-17-5",
-     "market": "Home Team Shots Over/Under",
-     "selection": "Over 17.5",
-     "licence": "probation",
-     "p": 0.3309,
-     "p_market": 0.3145,
+     "id": "1st-half-exact-goals-1",
+     "market": "1st Half - Exact Goals",
+     "selection": "1",
+     "licence": "licensed",
+     "p": 0.3674,
+     "p_market": 0.3588,
      "push": 0.0,
-     "edge": 0.0521,
-     "priced": false
-    },
-    {
-     "id": "home-team-shots-on-target-o-u-over-5-5",
-     "market": "Home Team Shots on Target O/U",
-     "selection": "Over 5.5",
-     "licence": "probation",
-     "p": 0.3635,
-     "p_market": 0.348,
-     "push": 0.0,
-     "edge": 0.0447,
+     "edge": 0.0241,
      "priced": false
     }
    ],
-   "verdict": "PICK",
-   "pick": {
-    "id": "home-team-to-score-2-or-more-goals-in-a-row-yes",
-    "market": "Home Team To Score 2 or More Goals in a Row",
-    "selection": "Yes",
+   "verdict": "NO BET",
+   "reasons": [
+    "Best edge is only 1.8% (needs 6%)"
+   ],
+   "nearest": {
+    "id": "2nd-half-total-under-0-5",
+    "market": "2nd Half - Total",
+    "selection": "Under 0.5",
     "licence": "licensed",
-    "p": 0.4122,
-    "p_market": 0.394,
+    "p": 0.255,
+    "p_market": 0.2505,
     "push": 0.0,
-    "edge": 0.0462,
-    "priced": false,
-    "conviction": 0.02077,
+    "edge": 0.0182,
+    "priced": true,
+    "conviction": 0.00708,
     "drivers": [
      [
-      "context",
-      0.7747599270441912
-     ],
-     [
       "tactical",
-      0.3709758938185341
-     ],
-     [
-      "performance",
-      0.23912804623464645
+      0.4833506751284952
      ],
      [
       "squad",
-      -0.12345353462104454
+      0.45932047397168696
+     ],
+     [
+      "performance",
+      -0.3697214659383979
      ]
     ],
     "against": [
-     "No bookmaker price for this exact selection: compared against the Machine's market-anchored estimate",
-     "Even if everything is right, it loses about 59% of the time"
+     "Performance points the other way",
+     "Even if everything is right, it loses about 74% of the time"
     ],
-    "survives": true,
-    "min_odds": 2.55
-   },
-   "thesis": [
-    "Premier League, Regular Season - 11",
-    "Bournemouth: in a European places fight (7th)",
-    "Nottingham Forest: in a relegation fight (16th)",
-    "Styles point to a high corners count (10.5 expected)"
-   ]
+    "survives": true
+   }
   },
   {
    "fixture_id": 1557470,
@@ -1827,8 +1645,7 @@
      "score": 92.5,
      "coverage": 0.9,
      "evidence": [
-      "Premier League, Regular Season - 11",
-      "Chelsea: in a European places fight (5th)"
+      "Premier League, Regular Season - 11"
      ]
     },
     "performance": {
@@ -1844,7 +1661,6 @@
      "coverage": 0.55,
      "evidence": [
       "Chelsea: 5 out (J. Gittens, J. Hato, R. James, Joao Pedro)",
-      "Leeds: 1 out (M. Joseph)",
       "Lineups not confirmed yet: the thesis check re-tests this an hour before kickoff"
      ]
     },
@@ -1870,32 +1686,32 @@
     }
    },
    "adjustments": {
-    "goals_a": 0.0198,
-    "goals_h": -0.0337,
-    "yellows": -0.0233
+    "yellows": -0.0233,
+    "goals_h": -0.0201,
+    "goals_a": -0.0013
    },
-   "candidates_considered": 202,
+   "candidates_considered": 25,
    "ghost_picks": [
     {
      "id": "bookings-over-under-under-2-5",
      "market": "Bookings - Over/Under",
      "selection": "Under 2.5",
      "licence": "probation",
-     "p": 0.2751,
+     "p": 0.2754,
      "p_market": 0.2593,
      "push": 0.0,
-     "edge": 0.0612,
+     "edge": 0.0621,
      "priced": true
     },
     {
-     "id": "1st-half-shots-1x2-away",
-     "market": "1st Half Shots 1X2",
-     "selection": "Away",
+     "id": "total-booking-points-under-32-5",
+     "market": "Total Booking Points",
+     "selection": "Under 32.5",
      "licence": "probation",
-     "p": 0.2516,
-     "p_market": 0.2382,
-     "push": 0.0933,
-     "edge": 0.056,
+     "p": 0.3261,
+     "p_market": 0.3099,
+     "push": 0.0,
+     "edge": 0.0526,
      "priced": false
     },
     {
@@ -1903,10 +1719,10 @@
      "market": "Bookings - Over/Under",
      "selection": "Under 3.5",
      "licence": "probation",
-     "p": 0.4092,
+     "p": 0.4065,
      "p_market": 0.3887,
      "push": 0.0,
-     "edge": 0.0527,
+     "edge": 0.0458,
      "priced": true
     },
     {
@@ -1914,10 +1730,10 @@
      "market": "Total Booking Points",
      "selection": "Under 35.5",
      "licence": "probation",
-     "p": 0.3335,
+     "p": 0.3312,
      "p_market": 0.3167,
      "push": 0.0,
-     "edge": 0.0527,
+     "edge": 0.0458,
      "priced": false
     },
     {
@@ -1925,59 +1741,51 @@
      "market": "Total Booking Points",
      "selection": "Under 37.5",
      "licence": "probation",
-     "p": 0.3335,
+     "p": 0.3312,
      "p_market": 0.3167,
      "push": 0.0,
-     "edge": 0.0527,
+     "edge": 0.0458,
      "priced": false
     }
    ],
-   "verdict": "PICK",
-   "pick": {
-    "id": "1x2-away",
-    "market": "1X2",
-    "selection": "Away",
+   "verdict": "NO BET",
+   "reasons": [
+    "Best edge is only 1.8% (needs 6%)"
+   ],
+   "nearest": {
+    "id": "home-o-u-under-1-5",
+    "market": "Home O/U",
+    "selection": "Under 1.5",
     "licence": "licensed",
-    "p": 0.2695,
-    "p_market": 0.2558,
+    "p": 0.5361,
+    "p_market": 0.5265,
     "push": 0.0,
-    "edge": 0.0535,
+    "edge": 0.0183,
     "priced": true,
-    "conviction": 0.02313,
+    "conviction": 0.01116,
     "drivers": [
      [
       "squad",
-      1.573203823563455
-     ],
-     [
-      "tactical",
-      0.2908439875144443
-     ],
-     [
-      "external",
-      0.0005676922483357505
-     ],
-     [
-      "context",
-      -0.27133668559586555
+      0.9948414227562339
      ],
      [
       "performance",
-      -0.2970573699865349
+      0.04050463266028374
+     ],
+     [
+      "external",
+      -0.0007639852898085804
+     ],
+     [
+      "tactical",
+      -0.021398294264848676
      ]
     ],
     "against": [
-     "Performance points the other way",
-     "Context points the other way",
-     "Even if everything is right, it loses about 73% of the time"
+     "Even if everything is right, it loses about 46% of the time"
     ],
-    "survives": true,
-    "min_odds": 3.9
-   },
-   "thesis": [
-    "Chelsea: 5 out (J. Gittens, J. Hato, R. James, Joao Pedro)",
-    "Leeds: 1 out (M. Joseph)"
-   ]
+    "survives": true
+   }
   }
  ]
 }

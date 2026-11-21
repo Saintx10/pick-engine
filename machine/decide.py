@@ -75,7 +75,10 @@ def evaluate_fixture(dossier: dict, results: dict, catalog: list[dict], weights:
                "push": round(push, 4), "edge": round(edge, 4),
                "priced": e["id"] in quotes}
         if gates["min_probability"] <= p_adj <= gates["max_probability"] and edge > 0:
-            (cands if e["licence"] in licences else ghosts).append(row)
+            # only selections the bookmakers actually price can be picked;
+            # the rest are tracked as ghost picks to learn from
+            playable = e["licence"] in licences and row["priced"]
+            (cands if playable else ghosts).append(row)
 
     # rank by a provisional conviction, then challenge the top few
     for c in cands:

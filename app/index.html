@@ -117,7 +117,8 @@ function params(f){
 }
 
 function pickLine(f){
-  if (f.verdict !== "PICK") return `<div class="verdict nobet">No bet</div>`;
+  if (f.verdict !== "PICK") return `<div class="verdict nobet">No bet</div>` +
+    (f.nearest ? `<div class="meta">Closest: ${esc(f.nearest.market)}, ${esc(label(f.nearest.selection, f))} (+${pct(f.nearest.edge)} edge)</div>` : "");
   const p = f.pick;
   const res = p.result ? ` <span class="result ${p.result}">${p.result === "win" ? "Won" : p.result === "lose" ? "Lost" : "Refunded"}</span>` : "";
   return `<div class="verdict">${esc(p.market)}: ${esc(label(p.selection, f))}${res}</div>
@@ -167,8 +168,15 @@ async function render(){
   const fx = doc.fixtures || [];
   const potd = fx.find(f => f.pick_of_the_day);
   const picks = fx.filter(f => f.verdict === "PICK").length;
+  const lean = potd ? null : fx.filter(f => f.nearest).sort((a, b) =>
+      (b.nearest.edge * b.research_score) - (a.nearest.edge * a.research_score))[0];
   let html = potd ? hero(potd)
-    : `<section class="hero bracket quiet">${corners}<p class="sel">No bet today</p><p class="mk">The Machine studied ${fx.length} fixtures and found nothing that meets its standard.</p></section>`;
+    : `<section class="hero bracket quiet">${corners}<p class="sel">No bet today</p>
+       <p class="mk">The Machine studied ${fx.length} fixtures and none met its standard.</p>
+       ${lean ? `<p class="sub">Strongest lean, below the bar</p>
+       <p class="mk"><b>${esc(lean.home)} v ${esc(lean.away)}</b>: ${esc(lean.nearest.market)}, ${esc(label(lean.nearest.selection, lean))}.
+       ${pct(lean.nearest.p)} chance, +${pct(lean.nearest.edge)} edge, research score ${Math.round(lean.research_score)}.
+       Fair odds ${(1 / lean.nearest.p).toFixed(2)}. ${esc((lean.reasons || [])[0] || "")}.</p>` : ""}</section>`;
   html += `<h2>${fx.length} fixtures studied, ${picks} ${picks === 1 ? "pick" : "picks"}</h2><div class="list">${fx.map(fixtureCard).join("")}</div>`;
   if (sum?.record?.graded){
     const r = sum.record;
