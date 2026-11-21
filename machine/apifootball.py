@@ -30,6 +30,22 @@ class ApiFootball:
         self.ledger = self.cache / "_requests.json"
         self.used = json.loads(self.ledger.read_text())["used"] if self.ledger.exists() else 0
         self.budget = budget
+        self._sync_with_server()
+
+    def _sync_with_server(self):
+        """Ask API-Football how many requests today has used (this call is
+        free), so separate runs in one day share the budget correctly."""
+        if not self.key:
+            return
+        try:
+            req = urllib.request.Request(f"{BASE}/status", headers={"x-apisports-key": self.key})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                body = json.loads(r.read())
+            reqs = body["response"]["requests"]
+            self.used = max(self.used, int(reqs["current"]))
+            self.budget = min(self.budget, int(reqs["limit_day"]))
+        except Exception as exc:
+            print("Could not read request count from API-Football:", exc)
 
     @property
     def remaining(self) -> int:
@@ -38,6 +54,7 @@ class ApiFootball:
     def get(self, endpoint: str, reserve: int = 0, **params) -> list:
         name = endpoint.strip("/").replace("/", "_") + "_" + "_".join(
             f"{k}-{v}" for k, v in sorted(params.items()))
+        name = "".join(c if c.isalnum() or c in "-_." else "_" for c in name)
         path = self.cache / f"{name}.json"
         if path.exists():
             return json.loads(path.read_text())
