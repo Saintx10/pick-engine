@@ -1,0 +1,67 @@
+"""API-Football (v3) client with a hard daily request budget and a
+per-day disk cache, so a re-run never spends requests twice."""
+from __future__ import annotations
+
+import json
+import os
+import time
+import urllib.parse
+import urllib.request
+from datetime import date
+from pathlib import Path
+
+from .config import DAILY_REQUEST_BUDGET
+
+BASE = "https://v3.football.api-sports.io"
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class BudgetExceeded(RuntimeError):
+    pass
+
+
+class ApiFootball:
+    def __init__(self, key: str | None = None, day: str | None = None,
+                 budget: int = DAILY_REQUEST_BUDGET):
+        self.key = key or os.environ.get("API_FOOTBALL_KEY", "")
+        self.day = day or date.today().isoformat()
+        self.cache = ROOT / "data" / "cache" / self.day
+        self.cache.mkdir(parents=True, exist_ok=True)
+        self.ledger = self.cache / "_requests.json"
+        self.used = json.loads(self.ledger.read_text())["used"] if self.ledger.exists() else 0
+        self.budget = budget
+
+    @property
+    def remaining(self) -> int:
+        return self.budget - self.used
+
+    def get(self, endpoint: str, reserve: int = 0, **params) -> list:
+        name = endpoint.strip("/").replace("/", "_") + "_" + "_".join(
+            f"{k}-{v}" for k, v in sorted(params.items()))
+        path = self.cache / f"{name}.json"
+        if path.exists():
+            return json.loads(path.read_text())
+        if self.remaining - reserve <= 0:
+            raise BudgetExceeded(f"{endpoint} {params}: {self.used}/{self.budget} used")
+        if not self.key:
+            raise RuntimeError("API_FOOTBALL_KEY is not set")
+        url = f"{BASE}/{endpoint.strip('/')}?{urllib.parse.urlencode(params)}"
+        req = urllib.request.Request(url, headers={"x-apisports-key": self.key})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            body = json.loads(r.read())
+        self.used += 1
+        self.ledger.write_text(json.dumps({"used": self.used}))
+        if body.get("errors"):
+            raise RuntimeError(f"API-Football error on {endpoint}: {body['errors']}")
+        out = body.get("response", [])
+        # follow pagination (each page costs a request)
+        paging = body.get("paging") or {}
+        page, total = paging.get("current", 1), paging.get("total", 1)
+        while page < total and self.remaining - reserve > 0:
+            page += 1
+            time.sleep(6.5)  # free plan: 10 requests per minute
+            more = self.get(endpoint, reserve=reserve, **{**params, "page": page})
+            out.extend(more)
+        path.write_text(json.dumps(out))
+        time.sleep(6.5)
+        return out

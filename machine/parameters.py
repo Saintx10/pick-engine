@@ -1,0 +1,238 @@
+"""The six parameters. Each one researches the fixture and returns:
+  score      R_i, 0-100: strength of the research (data coverage and how
+             well the sources agree), NOT the chance of a bet winning
+  coverage   0-1: how much of the data this parameter wanted it actually had
+  adj        log-multipliers on expectations, e.g. {"goals_h": -0.04}
+  evidence   plain-language findings
+Parameters inform one another in combine(): a signal backed by another
+parameter keeps full weight, while a lone signal is halved.
+"""
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass, field
+
+import numpy as np
+
+
+@dataclass
+class ParamResult:
+    name: str
+    score: float
+    coverage: float
+    adj: dict = field(default_factory=dict)
+    evidence: list = field(default_factory=list)
+
+
+def _clip(x, lo=-0.15, hi=0.15):
+    return float(max(lo, min(hi, x)))
+
+
+def _agreement(signs: list[float]) -> float:
+    s = [np.sign(x) for x in signs if abs(x) > 1e-3]
+    if len(s) < 2:
+        return 0.5
+    return abs(sum(s)) / len(s)
+
+
+# ---------------------------------------------------------------- 1. Context
+def context(d: dict) -> ParamResult:
+    ev, adj = [], {}
+    comp = d["competition"]
+    ev.append(f"{comp['name']}, {d.get('round', '')}".strip(", "))
+    cov = 0.4
+    st = d.get("standings")
+    if st:
+        cov = 0.9
+        for side, key in (("home", "goals_h"), ("away", "goals_a")):
+            t = st.get(side)
+            if not t:
+                continue
+            progress = t["played"] / max(st["games_per_team"], 1)
+            target = t.get("pressure")  # e.g. 'title', 'europe', 'relegation', None
+            if progress >= 0.7 and target is None:
+                adj[key] = adj.get(key, 0) - 0.04
+                ev.append(f"{d[side]['name']}: little left to play for ({t['rank']}th, {progress:.0%} of season played)")
+            elif target:
+                adj[key] = adj.get(key, 0) + 0.02
+                ev.append(f"{d[side]['name']}: in a {target} fight ({t['rank']}th)")
+    if comp.get("knockout"):
+        ev.append("Knockout tie: game state and caution matter more")
+        adj["goals_h"] = adj.get("goals_h", 0) - 0.02
+        adj["goals_a"] = adj.get("goals_a", 0) - 0.02
+    score = 100 * (0.75 * cov + 0.25 * (1 if st else 0.4))
+    return ParamResult("context", score, cov, adj, ev)
+
+
+# ----------------------------------------------------------- 2. Performance
+def performance(d: dict, shrink: float = 0.15) -> ParamResult:
+    ev, adj = [], {}
+    base, mkt = d.get("base"), d.get("anchored")
+    form = d.get("form", {})
+    cov_hist = d.get("history_coverage", 0.0)
+    signals = []
+    if base and mkt:
+        for side, key, lb, lm in (("home", "goals_h", base.lam_h, mkt.lam_h),
+                                  ("away", "goals_a", base.lam_a, mkt.lam_a)):
+            delta = math.log(lb / lm)
+            adj[key] = _clip(shrink * delta)
+            signals.append(delta)
+            if abs(delta) > 0.12:
+                ev.append(f"Season-long numbers rate {d[side]['name']}'s scoring {'higher' if delta > 0 else 'lower'} "
+                          f"than the market ({lb:.2f} vs {lm:.2f} expected goals)")
+    for side, key in (("home", "goals_h"), ("away", "goals_a")):
+        f = form.get(side)
+        if f and f["n"] >= 3 and mkt:
+            exp_for = mkt.lam_h if side == "home" else mkt.lam_a
+            delta = math.log((f["gf"] / f["n"] + 0.5) / (exp_for + 0.5))
+            adj[key] = _clip(adj.get(key, 0) + 0.05 * delta)
+            signals.append(delta)
+            ev.append(f"{d[side]['name']} last {f['n']}: {f['record']} "
+                      f"({f['gf']} scored, {f['ga']} conceded)")
+    cov = 0.6 * cov_hist + 0.4 * (1 if form.get("home") and form.get("away") else 0.3)
+    score = 100 * (0.7 * cov + 0.3 * _agreement(signals))
+    return ParamResult("performance", score, cov, adj, ev)
+
+
+# ----------------------------------------------------------------- 3. Squad
+def squad(d: dict) -> ParamResult:
+    ev, adj = [], {}
+    inj = d.get("injuries")
+    if inj is None:
+        return ParamResult("squad", 15.0, 0.1, {}, ["No injury data available"])
+    for side, att, opp in (("home", "goals_h", "goals_a"), ("away", "goals_a", "goals_h")):
+        out = [p for p in inj.get(side, []) if p["type"] == "Missing Fixture"]
+        doubt = [p for p in inj.get(side, []) if p["type"] != "Missing Fixture"]
+        # importance-weighted when we know a player's share of team output
+        w_out = sum(p.get("importance", 0.5) for p in out)
+        w_doubt = sum(p.get("importance", 0.5) for p in doubt) * 0.5
+        hit = min(w_out + w_doubt, 4.0)
+        if hit:
+            # the market usually prices well-known absences, so this is modest
+            adj[att] = adj.get(att, 0) - 0.025 * hit
+            adj[opp] = adj.get(opp, 0) + 0.012 * hit
+            names = ", ".join(p["name"] for p in out[:4])
+            ev.append(f"{d[side]['name']}: {len(out)} out{(' (' + names + ')') if names else ''}"
+                      f"{f', {len(doubt)} doubtful' if doubt else ''}")
+    lineup_known = d.get("lineups_confirmed", False)
+    cov = 0.55 + (0.35 if lineup_known else 0) + (0.1 if d.get("player_importance") else 0)
+    score = 100 * cov
+    if not lineup_known:
+        ev.append("Lineups not confirmed yet: the thesis check re-tests this an hour before kickoff")
+    return ParamResult("squad", score, cov, {k: _clip(v) for k, v in adj.items()}, ev)
+
+
+# -------------------------------------------------------------- 4. Tactical
+def tactical(d: dict) -> ParamResult:
+    """Style proxies from the stat models: chance creation vs finishing,
+    and how each side's style feeds corners and fouls."""
+    ev, adj = [], {}
+    lm = d.get("league_model")
+    h, a = d["home"].get("fd_name"), d["away"].get("fd_name")
+    if not lm or not h or not a or "sot" not in lm.stats:
+        return ParamResult("tactical", 20.0, 0.15, {}, ["Not enough style data for this matchup"])
+    g, s = lm.stats["goals"], lm.stats["sot"]
+    for side, team, key in (("home", h, "goals_h"), ("away", a, "goals_a")):
+        ig, isot = g.idx(team), s.idx(team)
+        if ig is None or isot is None:
+            continue
+        # finishing above what chance creation supports tends to regress
+        gap = s.att[isot] - g.att[ig]
+        adj[key] = _clip(0.25 * gap, -0.06, 0.06)
+        if abs(gap) > 0.12:
+            ev.append(f"{d[side]['name']} {'create more than they score' if gap > 0 else 'score more than their chances suggest'}"
+                      f" (finishing {'should improve' if gap > 0 else 'likely to cool'})")
+    for stat in ("corners", "fouls"):
+        m = lm.stats.get(stat)
+        if m and m.idx(h) is not None and m.idx(a) is not None:
+            mh, ma = m.means(h, a, stat)
+            lg_avg = math.exp(m.base) * 2
+            if (mh + ma) / lg_avg > 1.15:
+                ev.append(f"Styles point to a high {stat} count ({mh + ma:.1f} expected)")
+            elif (mh + ma) / lg_avg < 0.87:
+                ev.append(f"Styles point to a low {stat} count ({mh + ma:.1f} expected)")
+    cov = 0.6  # formations and pressing data are not in the free tier
+    score = 100 * (0.8 * cov + 0.2 * 0.5)
+    return ParamResult("tactical", score, cov, adj, ev)
+
+
+# -------------------------------------------------------------- 5. External
+def external(d: dict) -> ParamResult:
+    ev, adj, parts = [], {}, 0
+    w = d.get("weather")
+    if w:
+        parts += 1
+        if w["rain_mm"] >= 2:
+            adj["goals_h"] = adj.get("goals_h", 0) - 0.03
+            adj["goals_a"] = adj.get("goals_a", 0) - 0.03
+            ev.append(f"Heavy rain forecast ({w['rain_mm']:.1f} mm/h)")
+        if w["wind_kmh"] >= 35:
+            adj["goals_h"] = adj.get("goals_h", 0) - 0.03
+            adj["goals_a"] = adj.get("goals_a", 0) - 0.03
+            ev.append(f"Strong wind ({w['wind_kmh']:.0f} km/h)")
+        if not ev:
+            ev.append(f"Weather is no factor ({w['temp_c']:.0f}°C, {w['wind_kmh']:.0f} km/h wind)")
+    rest = d.get("rest_days")
+    if rest:
+        parts += 1
+        for side, att, opp in (("home", "goals_h", "goals_a"), ("away", "goals_a", "goals_h")):
+            other = "away" if side == "home" else "home"
+            if rest.get(side) is not None and rest.get(other) is not None:
+                if rest[side] <= 3 and rest[other] >= 5:
+                    adj[att] = adj.get(att, 0) - 0.04
+                    adj[opp] = adj.get(opp, 0) + 0.03
+                    ev.append(f"{d[side]['name']} on {rest[side]} days' rest vs {rest[other]} for the opponent")
+    ref = d.get("referee")
+    if ref and ref.get("cards_ratio"):
+        parts += 1
+        adj["yellows"] = _clip(math.log(ref["cards_ratio"]) * 0.6, -0.2, 0.2)
+        if abs(ref["cards_ratio"] - 1) > 0.12:
+            ev.append(f"Referee {ref['name']} shows {'more' if ref['cards_ratio'] > 1 else 'fewer'} cards than average "
+                      f"({ref['cards_ratio']:.2f}x over {ref['games']} games)")
+    if d.get("manager_change"):
+        ev.append(d["manager_change"])
+    cov = parts / 3
+    score = 100 * (0.8 * cov + 0.2)
+    return ParamResult("external", score, cov, {k: _clip(v, -0.2, 0.2) for k, v in adj.items()}, ev)
+
+
+# ---------------------------------------------------- 6. Statistical & Market
+def market(d: dict) -> ParamResult:
+    q = d.get("quotes") or {}
+    if not q:
+        return ParamResult("market", 10.0, 0.0, {}, ["No odds available: the Machine cannot anchor to a market"])
+    n_markets = len(q)
+    books = np.median([v["books"] for v in q.values()])
+    err = d.get("anchor_error", 1.0)
+    fit = 1.0 if err != err else max(0.0, 1 - err * 20)  # nan -> treat as fine
+    cov = min(1, n_markets / 40) * 0.5 + min(1, books / 8) * 0.3 + fit * 0.2
+    ev = [f"{n_markets} selections priced by up to {int(books)} bookmakers"]
+    mk = d.get("anchored")
+    if mk:
+        ev.append(f"Market expects {mk.lam_h:.2f} - {mk.lam_a:.2f} goals")
+    return ParamResult("market", 100 * cov, cov, {}, ev)
+
+
+ALL = {"context": context, "performance": performance, "squad": squad,
+       "tactical": tactical, "external": external, "market": market}
+
+
+def research_score(results: dict, weights: dict) -> float:
+    """S = sum_i W_i * R_i"""
+    return float(sum(weights[k] * results[k].score for k in weights))
+
+
+def combine(results: dict) -> tuple[dict, dict]:
+    """Add the parameters' adjustments together. A signal that at least one
+    other parameter backs (same direction, same quantity) keeps full
+    weight; a lone signal is halved. Returns (total adj, contributions)."""
+    keys = {k for r in results.values() for k in r.adj}
+    total, contrib = {}, {}
+    for key in keys:
+        vals = {n: r.adj.get(key, 0.0) for n, r in results.items() if abs(r.adj.get(key, 0.0)) > 1e-4}
+        for n, v in vals.items():
+            backed = any(np.sign(v2) == np.sign(v) for n2, v2 in vals.items() if n2 != n)
+            eff = v if backed else v * 0.5
+            contrib.setdefault(n, {})[key] = eff
+            total[key] = total.get(key, 0.0) + eff
+    return total, contrib
