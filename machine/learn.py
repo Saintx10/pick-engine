@@ -109,16 +109,16 @@ def learn():
                 notes.append(f"Picks start paying from research score {target:.0f}: bar "
                              f"{g['min_research_score']:.0f} -> {g['min_research_score'] + step:.0f}")
                 g["min_research_score"] = float(np.clip(g["min_research_score"] + step, 55, 90))
-    near = champ[champ["kind"] == "nobet_nearest"].tail(60)
+    near = champ[champ["kind"].isin(["nobet_nearest", "lean"])].tail(60)
     nr = record(near)
     if nr.get("graded", 0) >= 40 and nr["roi"] > 0.05 and nr["roi"] > rec.get("roi", -1):
         new = max(55.0, g["min_research_score"] - 1)
-        notes.append(f"Ghost picks the Machine rejected returned {nr['roi']:.0%} over {nr['graded']}: "
+        notes.append(f"Leans below the bar returned {nr['roi']:.0%} over {nr['graded']}: "
                      f"too cautious, research bar -> {new:.0f}")
         g["min_research_score"] = new
 
     # 5. market licences
-    ghosts = champ[champ["kind"].isin(["ghost", "nobet_nearest"]) & (champ["licence"] == "probation")]
+    ghosts = champ[champ["kind"].isin(["ghost", "nobet_nearest", "lean"]) & (champ["licence"] == "probation")]
     for market, x in ghosts.groupby("market"):
         r = record(x)
         if r.get("graded", 0) >= 40 and abs(r["wins"] / max(r["expected_wins"], 1) - 1) < 0.15 and r["roi"] >= 0:
@@ -166,7 +166,7 @@ def learn():
     brain["gates"] = g
     _save("brain.json", brain)
     # public summary for the app: results only, the brain stays private
-    summary = {"record": rec, "recent": recent, "nobet_nearest": nr, "brain_version": brain.get("version", 0),
+    summary = {"record": rec, "recent": recent, "leans": nr, "all_picks": record(champ[champ["kind"].isin(["pick", "lean"])]), "brain_version": brain.get("version", 0),
                "updated": datetime.now(ZoneInfo(TIMEZONE)).isoformat(timespec="minutes")}
     (JOURNAL / "summary.json").write_text(json.dumps(summary, indent=1, default=float))
     _log(notes)

@@ -55,7 +55,7 @@ def evaluate_fixture(dossier: dict, results: dict, catalog: list[dict], weights:
     fair = dossier.get("fair", {})
     quotes = dossier.get("quotes", {})
 
-    cands, ghosts = [], []
+    cands, ghosts, fallback = [], [], []
     for e in catalog:
         if "rule" not in e or e["licence"] == "locked":
             continue
@@ -74,7 +74,10 @@ def evaluate_fixture(dossier: dict, results: dict, catalog: list[dict], weights:
                "licence": e["licence"], "p": round(p_adj, 4), "p_market": round(p_mkt, 4),
                "push": round(push, 4), "edge": round(edge, 4),
                "priced": e["id"] in quotes}
-        if gates["min_probability"] <= p_adj <= gates["max_probability"] and edge > 0:
+        in_band = gates["min_probability"] <= p_adj <= gates["max_probability"]
+        if in_band and row["priced"] and e["licence"] in licences:
+            fallback.append(row)
+        if in_band and edge > 0:
             # only selections the bookmakers actually price can be picked;
             # the rest are tracked as ghost picks to learn from
             playable = e["licence"] in licences and row["priced"]
@@ -84,6 +87,10 @@ def evaluate_fixture(dossier: dict, results: dict, catalog: list[dict], weights:
     for c in cands:
         c["conviction"] = c["edge"] * math.sqrt(c["p"]) * (1.1 if c["priced"] else 1.0)
     cands.sort(key=lambda c: c["conviction"], reverse=True)
+    if not cands and fallback:  # always pick: closest to fair value
+        best_fb = max(fallback, key=lambda c: (c["edge"], c["p"]))
+        best_fb["conviction"] = best_fb["edge"] * math.sqrt(best_fb["p"])
+        cands = [best_fb]
     top = cands[:5]
     rules = {e["id"]: e["rule"] for e in catalog if "rule" in e}
 
@@ -135,17 +142,22 @@ def evaluate_fixture(dossier: dict, results: dict, catalog: list[dict], weights:
             reasons.append(f"Best edge is only {best['edge']:.1%} (needs {gates['min_edge']:.0%})")
         if not best["survives"]:
             reasons.append("The strongest candidate did not survive the devil's advocate")
-    if reasons:
-        decision.update(verdict="NO BET", reasons=reasons, nearest=best)
-    else:
-        fair_odds = (1 - best["push"]) / best["p"]
-        best["min_odds"] = round(fair_odds * (1 + gates["odds_safety_margin"]) * (1 + gates["min_edge"]), 2)
-        decision.update(verdict="PICK", pick=best,
-                        thesis=[r for r in sum((results[n].evidence for n, s in best["drivers"] if s > 0.15), [])
-                                if not r.startswith(("Weather is no factor", "Lineups not confirmed"))][:4])
+    if not best:
+        decision.update(verdict="NO BET", reasons=reasons)
+        return decision
+    # The owner wants a pick for every fixture. Picks that clear every gate
+    # are "Strong"; the rest are "Lean", with the reasons kept visible.
+    fair_odds = (1 - best["push"]) / best["p"]
+    best["min_odds"] = round(fair_odds * (1 + gates["odds_safety_margin"]), 2)
+    tier = "Lean" if reasons else "Strong"
+    decision.update(verdict="PICK", tier=tier, pick=best, reasons=reasons,
+                    thesis=[r for r in sum((results[n].evidence for n, s in best.get("drivers", []) if s > 0.15), [])
+                            if not r.startswith(("Weather is no factor", "Lineups not confirmed"))][:4])
     return decision
 
 
 def pick_of_the_day(decisions: list[dict]) -> int | None:
-    picks = [(i, d["pick"]["conviction"]) for i, d in enumerate(decisions) if d["verdict"] == "PICK"]
-    return max(picks, key=lambda x: x[1])[0] if picks else None
+    """Strongest Strong pick; if none, the strongest Lean."""
+    picks = [(d.get("tier") == "Strong", d["pick"]["conviction"], i)
+             for i, d in enumerate(decisions) if d["verdict"] == "PICK"]
+    return max(picks)[2] if picks else None

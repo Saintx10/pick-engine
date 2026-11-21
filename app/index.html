@@ -59,6 +59,9 @@ h2{font:700 1.25rem/1.1 var(--display);margin:30px 0 12px}
 .meta{color:var(--muted);font-size:.8125rem}
 .verdict{font:700 1.125rem/1.1 var(--display);margin-top:6px}
 .verdict.nobet{color:var(--muted)}
+.tier{font:600 .75rem/1 var(--body);padding:3px 6px;margin-right:6px;vertical-align:2px;border:1.5px solid var(--ink)}
+.tier.Strong{background:var(--yellow);border-color:var(--yellow)}
+.status.SWITCHED{font-weight:600}
 .status{font-size:.8125rem;margin-top:4px}
 .status.BROKEN{color:var(--red);font-weight:600}
 .detail{display:none;margin-top:14px;border-top:1px solid var(--rule);padding-top:12px}
@@ -107,7 +110,7 @@ const corners = '<span class="c1"></span><span class="c2"></span>';
 function frame(f){
   const tc = f.thesis_check?.status;
   if (tc === "BROKEN") return "threat";
-  return f.verdict === "PICK" ? "relevant" : "quiet";
+  return f.verdict === "PICK" && f.tier !== "Lean" ? "relevant" : "quiet";
 }
 
 function params(f){
@@ -121,14 +124,15 @@ function pickLine(f){
     (f.nearest ? `<div class="meta">Closest: ${esc(f.nearest.market)}, ${esc(label(f.nearest.selection, f))} (+${pct(f.nearest.edge)} edge)</div>` : "");
   const p = f.pick;
   const res = p.result ? ` <span class="result ${p.result}">${p.result === "win" ? "Won" : p.result === "lose" ? "Lost" : "Refunded"}</span>` : "";
-  return `<div class="verdict">${esc(p.market)}: ${esc(label(p.selection, f))}${res}</div>
+  return `<div class="verdict"><span class="tier ${f.tier || "Strong"}">${f.tier || "Strong"}</span> ${esc(p.market)}: ${esc(label(p.selection, f))}${res}</div>
           <div class="meta">${pct(p.p)} chance, take at ${p.min_odds} or better</div>`;
 }
 
 function fixtureCard(f){
   const tc = f.thesis_check;
   const why = f.verdict === "PICK"
-    ? `<p class="sub">Case against</p><ul class="ev against">${(f.pick.against || []).map(a => `<li>${esc(a)}</li>`).join("")}</ul>`
+    ? (f.reasons?.length ? `<p class="sub">Why it's only a lean</p><ul class="ev">${f.reasons.map(r => `<li>${esc(r)}</li>`).join("")}</ul>` : "") +
+      `<p class="sub">Case against</p><ul class="ev against">${(f.pick.against || []).map(a => `<li>${esc(a)}</li>`).join("")}</ul>`
     : `<p class="sub">Why no bet</p><ul class="ev">${(f.reasons || []).map(r => `<li>${esc(r)}</li>`).join("")}</ul>`;
   return `<button class="fx bracket ${frame(f)}" aria-expanded="false">${corners}
     <div class="fx-top"><span class="teams">${esc(f.home)} v ${esc(f.away)}${f.final_score ? " " + f.final_score : ""}</span><span class="meta">${time(f.kickoff)}</span></div>
@@ -142,7 +146,7 @@ function fixtureCard(f){
 function hero(f){
   const p = f.pick, tc = f.thesis_check;
   return `<section class="hero bracket ${frame(f)}" aria-label="Pick of the day">${corners}
-    <p class="hero-label">Pick of the day</p>
+    <p class="hero-label">Pick of the day${f.tier === "Lean" ? ", a lean" : ""}</p>
     <p class="who">${esc(f.home)} v ${esc(f.away)}, ${esc(f.competition)}, ${time(f.kickoff)}</p>
     <p class="sel">${esc(label(p.selection, f))}</p>
     <p class="mk">${esc(p.market)}</p>
@@ -168,6 +172,7 @@ async function render(){
   const fx = doc.fixtures || [];
   const potd = fx.find(f => f.pick_of_the_day);
   const picks = fx.filter(f => f.verdict === "PICK").length;
+  const strong = fx.filter(f => f.tier === "Strong").length;
   const lean = potd ? null : fx.filter(f => f.nearest).sort((a, b) =>
       (b.nearest.edge * b.research_score) - (a.nearest.edge * a.research_score))[0];
   let html = potd ? hero(potd)
@@ -177,7 +182,7 @@ async function render(){
        <p class="mk"><b>${esc(lean.home)} v ${esc(lean.away)}</b>: ${esc(lean.nearest.market)}, ${esc(label(lean.nearest.selection, lean))}.
        ${pct(lean.nearest.p)} chance, +${pct(lean.nearest.edge)} edge, research score ${Math.round(lean.research_score)}.
        Fair odds ${(1 / lean.nearest.p).toFixed(2)}. ${esc((lean.reasons || [])[0] || "")}.</p>` : ""}</section>`;
-  html += `<h2>${fx.length} fixtures studied, ${picks} ${picks === 1 ? "pick" : "picks"}</h2><div class="list">${fx.map(fixtureCard).join("")}</div>`;
+  html += `<h2>${fx.length} fixtures, ${strong} strong, ${picks - strong} ${picks - strong === 1 ? "lean" : "leans"}</h2><div class="list">${fx.map(fixtureCard).join("")}</div>`;
   if (sum?.record?.graded){
     const r = sum.record;
     html += `<h2>The Machine's record</h2><div class="record">

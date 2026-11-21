@@ -1,9 +1,9 @@
 {
  "date": "2026-11-21",
- "generated_at": "2026-11-21T11:08+01:00",
+ "generated_at": "2026-11-21T11:30+01:00",
  "brain_version": 0,
  "requests_used": 59,
- "pick_of_the_day": null,
+ "pick_of_the_day": 4,
  "fixtures": [
   {
    "fixture_id": 1557474,
@@ -128,11 +128,9 @@
      "priced": false
     }
    ],
-   "verdict": "NO BET",
-   "reasons": [
-    "Best edge is only 4.9% (needs 6%)"
-   ],
-   "nearest": {
+   "verdict": "PICK",
+   "tier": "Lean",
+   "pick": {
     "id": "home-o-u-over-3-5",
     "market": "Home O/U",
     "selection": "Over 3.5",
@@ -160,8 +158,18 @@
     "against": [
      "Even if everything is right, it loses about 73% of the time"
     ],
-    "survives": true
-   }
+    "survives": true,
+    "min_odds": 3.77
+   },
+   "reasons": [
+    "Best edge is only 4.9% (needs 6%)"
+   ],
+   "thesis": [
+    "Season-long numbers rate Manchester City's scoring lower than the market (2.02 vs 2.50 expected goals); history says trust the market",
+    "Season-long numbers rate Fulham's scoring lower than the market (0.88 vs 1.02 expected goals); history says trust the market",
+    "Manchester City last 5: WWLLL (8 scored, 8 conceded)",
+    "Fulham last 5: LWWDD (5 scored, 4 conceded)"
+   ]
   },
   {
    "fixture_id": 1570453,
@@ -218,14 +226,35 @@
     }
    },
    "adjustments": {},
-   "candidates_considered": 0,
+   "candidates_considered": 1,
    "ghost_picks": [],
-   "verdict": "NO BET",
+   "verdict": "PICK",
+   "tier": "Lean",
+   "pick": {
+    "id": "over-under-over-0-5",
+    "market": "Over/Under",
+    "selection": "Over 0.5",
+    "licence": "licensed",
+    "p": 0.8852,
+    "p_market": 0.8852,
+    "push": 0.0,
+    "edge": 0.0,
+    "priced": true,
+    "conviction": 0.0,
+    "drivers": [],
+    "against": [
+     "The edge disappears if the evidence is only half as strong as the Machine thinks",
+     "Even if everything is right, it loses about 11% of the time"
+    ],
+    "survives": false,
+    "min_odds": 1.15
+   },
    "reasons": [
     "Research strength 49 is below the bar of 70",
-    "No selection where the Machine disagrees with the market in a playable odds range"
+    "Best edge is only 0.0% (needs 6%)",
+    "The strongest candidate did not survive the devil's advocate"
    ],
-   "nearest": null
+   "thesis": []
   },
   {
    "fixture_id": 1550200,
@@ -347,11 +376,9 @@
      "priced": false
     }
    ],
-   "verdict": "NO BET",
-   "reasons": [
-    "Best edge is only 4.4% (needs 6%)"
-   ],
-   "nearest": {
+   "verdict": "PICK",
+   "tier": "Lean",
+   "pick": {
     "id": "home-o-u-over-3-5",
     "market": "Home O/U",
     "selection": "Over 3.5",
@@ -379,8 +406,17 @@
     "against": [
      "Even if everything is right, it loses about 74% of the time"
     ],
-    "survives": true
-   }
+    "survives": true,
+    "min_odds": 3.91
+   },
+   "reasons": [
+    "Best edge is only 4.4% (needs 6%)"
+   ],
+   "thesis": [
+    "Season-long numbers rate Como's scoring lower than the market (1.75 vs 2.43 expected goals); history says trust the market",
+    "Como last 5: WWWWL (9 scored, 4 conceded)",
+    "Cagliari last 5: LLLLW (4 scored, 12 conceded)"
+   ]
   },
   {
    "fixture_id": 1550202,
@@ -504,11 +540,9 @@
      "priced": true
     }
    ],
-   "verdict": "NO BET",
-   "reasons": [
-    "Best edge is only 1.8% (needs 6%)"
-   ],
-   "nearest": {
+   "verdict": "PICK",
+   "tier": "Lean",
+   "pick": {
     "id": "1st-half-over-under-over-1-5",
     "market": "1st Half - Over/Under",
     "selection": "Over 1.5",
@@ -537,8 +571,18 @@
      "Squad points the other way",
      "Even if everything is right, it loses about 58% of the time"
     ],
-    "survives": true
-   }
+    "survives": true,
+    "min_odds": 2.44
+   },
+   "reasons": [
+    "Best edge is only 1.8% (needs 6%)"
+   ],
+   "thesis": [
+    "Season-long numbers rate Lazio's scoring lower than the market (1.71 vs 2.16 expected goals); history says trust the market",
+    "Season-long numbers rate Lecce's scoring lower than the market (0.70 vs 0.88 expected goals); history says trust the market",
+    "Lazio last 5: WWWWD (14 scored, 5 conceded)",
+    "Lecce last 5: WLLLD (6 scored, 10 conceded)"
+   ]
   },
   {
    "fixture_id": 1575222,
@@ -549,7 +593,7 @@
    "away": "SC Paderborn 07",
    "home_logo": "https://media.api-sports.io/football/teams/168.png",
    "away_logo": "https://media.api-sports.io/football/teams/185.png",
-   "pick_of_the_day": false,
+   "pick_of_the_day": true,
    "research_score": 62.7,
    "parameters": {
     "context": {
@@ -659,11 +703,9 @@
      "priced": false
     }
    ],
-   "verdict": "NO BET",
-   "reasons": [
-    "Research strength 63 is below the bar of 70"
-   ],
-   "nearest": {
+   "verdict": "PICK",
+   "tier": "Lean",
+   "pick": {
     "id": "home-o-u-over-3-5",
     "market": "Home O/U",
     "selection": "Over 3.5",
@@ -691,8 +733,18 @@
     "against": [
      "Even if everything is right, it loses about 65% of the time"
     ],
-    "survives": true
-   }
+    "survives": true,
+    "min_odds": 2.89
+   },
+   "reasons": [
+    "Research strength 63 is below the bar of 70"
+   ],
+   "thesis": [
+    "Season-long numbers rate Bayer Leverkusen's scoring lower than the market (1.92 vs 2.77 expected goals); history says trust the market",
+    "Bayer Leverkusen last 5: WWLLW (10 scored, 12 conceded)",
+    "SC Paderborn 07 last 5: LDWDD (5 scored, 6 conceded)",
+    "Styles point to a high corners count (11.0 expected)"
+   ]
   },
   {
    "fixture_id": 1575223,
@@ -815,11 +867,9 @@
      "priced": false
     }
    ],
-   "verdict": "NO BET",
-   "reasons": [
-    "Best edge is only 2.8% (needs 6%)"
-   ],
-   "nearest": {
+   "verdict": "PICK",
+   "tier": "Lean",
+   "pick": {
     "id": "2nd-half-gg-ng-yes",
     "market": "2nd Half - GG/NG",
     "selection": "Yes",
@@ -847,8 +897,15 @@
     "against": [
      "Even if everything is right, it loses about 59% of the time"
     ],
-    "survives": true
-   }
+    "survives": true,
+    "min_odds": 2.5
+   },
+   "reasons": [
+    "Best edge is only 2.8% (needs 6%)"
+   ],
+   "thesis": [
+    "Styles point to a high corners count (10.3 expected)"
+   ]
   },
   {
    "fixture_id": 1575225,
@@ -969,11 +1026,9 @@
      "priced": false
     }
    ],
-   "verdict": "NO BET",
-   "reasons": [
-    "Best edge is only 5.2% (needs 6%)"
-   ],
-   "nearest": {
+   "verdict": "PICK",
+   "tier": "Lean",
+   "pick": {
     "id": "away-o-u-over-2-5",
     "market": "Away O/U",
     "selection": "Over 2.5",
@@ -1001,8 +1056,18 @@
     "against": [
      "Even if everything is right, it loses about 55% of the time"
     ],
-    "survives": true
-   }
+    "survives": true,
+    "min_odds": 2.29
+   },
+   "reasons": [
+    "Best edge is only 5.2% (needs 6%)"
+   ],
+   "thesis": [
+    "Union Berlin: 5 out (J. Juranovic, A. Markgraf, S. Nsoki, R. Skov), 1 doubtful",
+    "Season-long numbers rate RB Leipzig's scoring lower than the market (1.88 vs 2.32 expected goals); history says trust the market",
+    "Union Berlin last 5: WDDDL (3 scored, 4 conceded)",
+    "RB Leipzig last 5: WLWWW (18 scored, 8 conceded)"
+   ]
   },
   {
    "fixture_id": 1575226,
@@ -1125,11 +1190,9 @@
      "priced": false
     }
    ],
-   "verdict": "NO BET",
-   "reasons": [
-    "Best edge is only 4.2% (needs 6%)"
-   ],
-   "nearest": {
+   "verdict": "PICK",
+   "tier": "Lean",
+   "pick": {
     "id": "halftime-fulltime-away-away",
     "market": "Halftime/Fulltime",
     "selection": "Away/Away",
@@ -1157,8 +1220,18 @@
     "against": [
      "Even if everything is right, it loses about 60% of the time"
     ],
-    "survives": true
-   }
+    "survives": true,
+    "min_odds": 2.53
+   },
+   "reasons": [
+    "Best edge is only 4.2% (needs 6%)"
+   ],
+   "thesis": [
+    "Borussia Dortmund score more than their chances suggest: history says the market underrates that",
+    "Borussia M\u00f6nchengladbach last 5: LLWDL (6 scored, 9 conceded)",
+    "Borussia Dortmund last 5: DDWDW (7 scored, 5 conceded)",
+    "Borussia M\u00f6nchengladbach: 4 out (K. Itakura, T. Kleindienst, E. Leopold, L. Ullrich), 3 doubtful"
+   ]
   },
   {
    "fixture_id": 1575229,
@@ -1283,12 +1356,9 @@
      "priced": false
     }
    ],
-   "verdict": "NO BET",
-   "reasons": [
-    "Research strength 62 is below the bar of 70",
-    "Best edge is only 4.1% (needs 6%)"
-   ],
-   "nearest": {
+   "verdict": "PICK",
+   "tier": "Lean",
+   "pick": {
     "id": "away-o-u-over-2-5",
     "market": "Away O/U",
     "selection": "Over 2.5",
@@ -1312,8 +1382,19 @@
     "against": [
      "Even if everything is right, it loses about 70% of the time"
     ],
-    "survives": true
-   }
+    "survives": true,
+    "min_odds": 3.41
+   },
+   "reasons": [
+    "Research strength 62 is below the bar of 70",
+    "Best edge is only 4.1% (needs 6%)"
+   ],
+   "thesis": [
+    "SV Elversberg score more than their chances suggest: history says the market underrates that",
+    "SC Freiburg score more than their chances suggest: history says the market underrates that",
+    "Styles point to a high fouls count (26.0 expected)",
+    "Season-long numbers rate SV Elversberg's scoring higher than the market (2.01 vs 1.33 expected goals); history says trust the market"
+   ]
   },
   {
    "fixture_id": 1557467,
@@ -1434,11 +1515,9 @@
      "priced": false
     }
    ],
-   "verdict": "NO BET",
-   "reasons": [
-    "Best edge is only 3.4% (needs 6%)"
-   ],
-   "nearest": {
+   "verdict": "PICK",
+   "tier": "Lean",
+   "pick": {
     "id": "1x2-home",
     "market": "1X2",
     "selection": "Home",
@@ -1470,8 +1549,15 @@
     "against": [
      "Even if everything is right, it loses about 44% of the time"
     ],
-    "survives": true
-   }
+    "survives": true,
+    "min_odds": 1.82
+   },
+   "reasons": [
+    "Best edge is only 3.4% (needs 6%)"
+   ],
+   "thesis": [
+    "Sunderland: 5 out (D. Ballard, B. Brobbey, H. Diarra, R. Mundle)"
+   ]
   },
   {
    "fixture_id": 1557468,
@@ -1593,11 +1679,9 @@
      "priced": false
     }
    ],
-   "verdict": "NO BET",
-   "reasons": [
-    "Best edge is only 1.8% (needs 6%)"
-   ],
-   "nearest": {
+   "verdict": "PICK",
+   "tier": "Lean",
+   "pick": {
     "id": "2nd-half-total-under-0-5",
     "market": "2nd Half - Total",
     "selection": "Under 0.5",
@@ -1626,8 +1710,16 @@
      "Performance points the other way",
      "Even if everything is right, it loses about 74% of the time"
     ],
-    "survives": true
-   }
+    "survives": true,
+    "min_odds": 4.0
+   },
+   "reasons": [
+    "Best edge is only 1.8% (needs 6%)"
+   ],
+   "thesis": [
+    "Styles point to a high corners count (10.5 expected)",
+    "Nottingham Forest: 2 out (N. Dominguez, C. Hudson-Odoi), 3 doubtful"
+   ]
   },
   {
    "fixture_id": 1557470,
@@ -1748,11 +1840,9 @@
      "priced": false
     }
    ],
-   "verdict": "NO BET",
-   "reasons": [
-    "Best edge is only 1.8% (needs 6%)"
-   ],
-   "nearest": {
+   "verdict": "PICK",
+   "tier": "Lean",
+   "pick": {
     "id": "home-o-u-under-1-5",
     "market": "Home O/U",
     "selection": "Under 1.5",
@@ -1784,8 +1874,15 @@
     "against": [
      "Even if everything is right, it loses about 46% of the time"
     ],
-    "survives": true
-   }
+    "survives": true,
+    "min_odds": 1.9
+   },
+   "reasons": [
+    "Best edge is only 1.8% (needs 6%)"
+   ],
+   "thesis": [
+    "Chelsea: 5 out (J. Gittens, J. Hato, R. James, Joao Pedro)"
+   ]
   }
  ]
 }

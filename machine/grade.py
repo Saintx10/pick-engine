@@ -121,7 +121,7 @@ def rows_for(day: str, doc: dict, brain: str, results: dict) -> list[dict]:
             continue
         items = []
         if f.get("verdict") == "PICK":
-            kind = "pick"
+            kind = "pick" if f.get("tier", "Strong") == "Strong" else "lean"
             if (f.get("thesis_check") or {}).get("status") == "BROKEN":
                 kind = "pick_withdrawn"
             items.append((kind, f["pick"]))

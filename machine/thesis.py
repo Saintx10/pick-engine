@@ -92,11 +92,19 @@ def check(day: str | None = None, now: datetime | None = None) -> int:
         # how does the original selection look now?
         cand = next((c for c in [new.get("pick"), new.get("nearest")] if c and c["id"] == old_id), None)
         if same:
-            status, note = "CONFIRMED", "Lineups confirm the thesis"
-        elif cand and cand["edge"] >= state["gates"]["min_edge"] / 2 and cand.get("survives", True):
+            status, note = "CONFIRMED", "Lineups confirm the pick"
+        elif cand and cand["edge"] > 0:
             status, note = "WEAKENED", f"Edge fell to {cand['edge']:.1%}: still playable at the minimum odds"
+        elif new.get("verdict") == "PICK":
+            # always-pick mode: switch to the best selection given the lineups
+            f["original_pick"] = f["pick"]
+            f["pick"], f["tier"] = new["pick"], new.get("tier")
+            f["research_score"] = new["research_score"]
+            status = "SWITCHED"
+            note = (f"Lineups broke the original pick ({f['original_pick']['market']}: "
+                    f"{f['original_pick']['selection']}). New pick: {new['pick']['market']}: {new['pick']['selection']}")
         else:
-            status, note = "BROKEN", "Lineups broke the thesis: treat as NO BET"
+            status, note = "BROKEN", "Lineups broke the pick: skip it"
         f["thesis_check"] = {"status": status, "note": note, "lineup_changes": changes,
                              "checked_at": now.isoformat(timespec="minutes"),
                              "research_score_now": new["research_score"]}

@@ -92,4 +92,5 @@ def test_no_evidence_means_no_edge(monkeypatch):
             d["fair"][f"correct-score-{h}-{a}"] = pr
     neutral = {n: ParamResult(n, 90, 0.9, {}, []) for n in daily.load_state()["weights"]}
     out = dec.evaluate_fixture(d, neutral, daily.CATALOG, daily.load_state()["weights"])
-    assert out["verdict"] == "NO BET"
+    # always-pick mode: still a pick, but never a Strong one without evidence
+    assert out["verdict"] == "NO BET" or out["tier"] == "Lean"
