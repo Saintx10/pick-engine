@@ -59,11 +59,17 @@ def evaluate_fixture(dossier: dict, results: dict, catalog: list[dict], weights:
     for e in catalog:
         if "rule" not in e or e["licence"] == "locked":
             continue
-        p_adj, push = settle(F_adj, e["rule"])
-        p_mkt = fair.get(e["id"]) or settle(F_mkt, e["rule"])[0]
-        if p_mkt <= 0.01 or p_adj <= 0:
+        p_adj_sim, push = settle(F_adj, e["rule"])
+        p_mkt_sim = settle(F_mkt, e["rule"])[0]
+        if p_mkt_sim <= 0.01 or p_adj_sim <= 0:
             continue
-        edge = p_adj / p_mkt - 1
+        # The edge is ONLY what the evidence changes: same simulation with and
+        # without the parameters' adjustments. It is then applied to the
+        # bookmakers' own fair price where one exists, so differences between
+        # our model and the market's structure never count as an edge.
+        edge = p_adj_sim / p_mkt_sim - 1
+        p_mkt = fair.get(e["id"], p_mkt_sim)
+        p_adj = min(p_mkt * (1 + edge), 0.995)
         row = {"id": e["id"], "market": e["market"], "selection": e["selection"],
                "licence": e["licence"], "p": round(p_adj, 4), "p_market": round(p_mkt, 4),
                "push": round(push, 4), "edge": round(edge, 4),
@@ -78,6 +84,7 @@ def evaluate_fixture(dossier: dict, results: dict, catalog: list[dict], weights:
     top = cands[:5]
     rules = {e["id"]: e["rule"] for e in catalog if "rule" in e}
 
+    mkt_sim = {c["id"]: settle(F_mkt, rules[c["id"]])[0] for c in top}
     challenged = []
     for c in top:
         rule = rules[c["id"]]
@@ -85,8 +92,7 @@ def evaluate_fixture(dossier: dict, results: dict, catalog: list[dict], weights:
         for name in contrib:
             reduced = {k: total[k] - contrib[name].get(k, 0) for k in total}
             F = simulate(apply_adj(anchored, reduced), SIMULATIONS, seed)
-            p = settle(F, rule)[0]
-            e_wo = p / c["p_market"] - 1
+            e_wo = settle(F, rule)[0] / mkt_sim[c["id"]] - 1
             share = (c["edge"] - e_wo) / c["edge"] if c["edge"] else 0
             drivers.append((name, share))
             if e_wo <= 0 and results[name].coverage < 0.5:
@@ -95,7 +101,7 @@ def evaluate_fixture(dossier: dict, results: dict, catalog: list[dict], weights:
             if share < -0.25:
                 against.append(f"{name.capitalize()} points the other way")
         F_half = simulate(apply_adj(anchored, total, 0.5), SIMULATIONS, seed)
-        e_half = settle(F_half, rule)[0] / c["p_market"] - 1
+        e_half = settle(F_half, rule)[0] / mkt_sim[c["id"]] - 1
         if e_half <= 0:
             against.append("The edge disappears if the evidence is only half as strong as the Machine thinks")
         if not c["priced"]:

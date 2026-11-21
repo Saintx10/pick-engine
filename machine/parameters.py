@@ -65,7 +65,7 @@ def context(d: dict) -> ParamResult:
 
 
 # ----------------------------------------------------------- 2. Performance
-def performance(d: dict, shrink: float = 0.15) -> ParamResult:
+def performance(d: dict, shrink: float = 0.05) -> ParamResult:
     ev, adj = [], {}
     base, mkt = d.get("base"), d.get("anchored")
     form = d.get("form", {})

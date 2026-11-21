@@ -73,3 +73,23 @@ def test_end_to_end(tmp_path, monkeypatch):
         assert 0 <= f["research_score"] <= 100
         print(f["home"], "v", f["away"], f["verdict"], f["research_score"],
               (f.get("pick") or f.get("nearest") or {}).get("id"), f.get("reasons"))
+
+
+def test_no_evidence_means_no_edge(monkeypatch):
+    """If every parameter is neutral, structural differences between our
+    simulation and richer bookmaker prices must not create picks."""
+    import machine.decide as dec
+    from machine.parameters import ParamResult
+    monkeypatch.setattr(dec, "SIMULATIONS", 8000)
+    d = build_dossiers()[0]
+    # price correct scores from a plain Poisson model (no Dixon-Coles) so
+    # they disagree with our simulation's structure
+    from scipy.stats import poisson
+    for h in range(4):
+        for a in range(4):
+            pr = poisson.pmf(h, 1.9) * poisson.pmf(a, 0.8)
+            d["quotes"][f"correct-score-{h}-{a}"] = {"best": 1 / pr, "median": 1 / pr / 1.1, "books": 8}
+            d["fair"][f"correct-score-{h}-{a}"] = pr
+    neutral = {n: ParamResult(n, 90, 0.9, {}, []) for n in daily.load_state()["weights"]}
+    out = dec.evaluate_fixture(d, neutral, daily.CATALOG, daily.load_state()["weights"])
+    assert out["verdict"] == "NO BET"

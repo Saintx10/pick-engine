@@ -84,7 +84,7 @@ def check(day: str | None = None, now: datetime | None = None) -> int:
         if code:
             models.setdefault(code, fit_league(history, code, pd.Timestamp(day)))
             d["league_model"] = models[code]
-        results = {n: (fn(d, state.get("performance_shrink", 0.15)) if n == "performance" else fn(d))
+        results = {n: (fn(d, state.get("performance_shrink", 0.05)) if n == "performance" else fn(d))
                    for n, fn in P.ALL.items()}
         new = evaluate_fixture(d, results, catalog_for(state), state["weights"], state["gates"])
         old_id = f["pick"]["id"]

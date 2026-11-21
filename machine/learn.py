@@ -38,7 +38,7 @@ PROMOTE_AFTER = 40      # graded fixtures before a challenger can take over
 def _brain() -> dict:
     p = STATE / "brain.json"
     return json.loads(p.read_text()) if p.exists() else {
-        "weights": dict(WEIGHTS), "gates": dict(GATES), "performance_shrink": 0.15,
+        "weights": dict(WEIGHTS), "gates": dict(GATES), "performance_shrink": 0.05,
         "version": 0, "licences": {}}
 
 

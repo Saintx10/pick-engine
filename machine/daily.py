@@ -37,7 +37,7 @@ def load_state() -> dict:
     path = STATE / "brain.json"
     if path.exists():
         return json.loads(path.read_text())
-    return {"weights": WEIGHTS, "gates": GATES, "performance_shrink": 0.15, "version": 0}
+    return {"weights": WEIGHTS, "gates": GATES, "performance_shrink": 0.05, "version": 0}
 
 
 # ------------------------------------------------------------------ observe
@@ -126,7 +126,7 @@ def form_from_history(history: pd.DataFrame, code: str, team: str, day: str) -> 
 RESULTS = ROOT / "data" / "results"
 
 
-def archive_results(api: ApiFootball, day: str, days_back: int = 4) -> list[dict]:
+def archive_results(api: ApiFootball, day: str, days_back: int = 1) -> list[dict]:
     """Keep a compact archive of finished top-competition fixtures (all
     competitions, including Europe and internationals). One request per day
     not yet archived; later runs reuse the archive."""
@@ -297,7 +297,7 @@ def analyse(dossiers: list[dict], state: dict) -> list[dict]:
         if not d.get("anchored"):
             out.append({"verdict": "NO BET", "reasons": ["Not enough data was gathered for this fixture"]})
             continue
-        results = {name: (fn(d, state.get("performance_shrink", 0.15)) if name == "performance" else fn(d))
+        results = {name: (fn(d, state.get("performance_shrink", 0.05)) if name == "performance" else fn(d))
                    for name, fn in P.ALL.items()}
         out.append(evaluate_fixture(d, results, catalog, state["weights"], state["gates"]))
     return out
