@@ -46,6 +46,15 @@ and delivers one evidence-backed pick per fixture (or **NO BET**), plus a
 - Free xG for all 7 leagues this season (football-data HxG/AxG)
 - Hourly lineup check switched off (manual only)
 
+## Vigil app and Clubs tab (21 Nov 2026)
+- App renamed **Vigil**: name prompt, tabs (Today, Acca, Clubs, MLS, Record, You),
+  Android APK built by `.github/workflows/android.yml` (WebView shell over the live site)
+- **Clubs tab** served by the Cloudflare hub program `worker/index.js` (`wrangler.jsonc`):
+  Liverpool, Barcelona and Messi hubs with people-tagged news (BBC, Guardian, Sky,
+  ESPN, Bing News per person), live match centre (ESPN), table, YouTube videos,
+  Wikipedia summary, squad, Messi per-match stats. No API-Football budget used
+  except a weekly coach refresh (`machine/hubs.py`, 4 requests).
+
 ## Daily rhythm (Lagos time)
 - **06:17**: grade the last 3 days, learn, research up to 12 fixtures, publish.
 - **Mondays 03:41**: the weekly dream re-tests every signal on four seasons.
