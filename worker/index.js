@@ -13,9 +13,11 @@ const ESPN_V2 = "https://site.api.espn.com/apis/v2/sports/soccer";
 export const HUBS = {
   liverpool: {
     name: "Liverpool", match: ["Liverpool"],
-    teams: [{ id: "364", label: "Liverpool", leagues: ["eng.1", "uefa.champions", "eng.fa", "eng.league_cup"], roster: "eng.1" }],
+    teams: [{ id: "364", label: "Liverpool", leagues: ["eng.1", "uefa.champions", "eng.fa:board", "eng.league_cup:board"], roster: "eng.1" }],
     table: "eng.1", wiki: "Liverpool_F.C.", youtube: "UC9LQwHZoucFT94I2h6JOcjw",
-    club: ['"Liverpool FC"', '"Liverpool" Anfield', '"Liverpool" transfer'],
+    feeds: ["https://feeds.bbci.co.uk/sport/football/teams/liverpool/rss.xml", "https://www.theguardian.com/football/liverpool/rss",
+      "https://www.skysports.com/rss/11669", "espn:eng.1:364"],
+    club: ['"Liverpool FC"', 'Liverpool Anfield'],
     legends: ["Jürgen Klopp", "Steven Gerrard", "Jamie Carragher", "Kenny Dalglish", "Ian Rush", "Robbie Fowler",
       "Michael Owen", "Fernando Torres", "Luis Suárez", "Philippe Coutinho", "Sadio Mané", "Roberto Firmino",
       "Jordan Henderson", "Trent Alexander-Arnold", "Xabi Alonso", "Javier Mascherano", "Rafael Benítez",
@@ -24,9 +26,10 @@ export const HUBS = {
   },
   barcelona: {
     name: "Barcelona", match: ["Barcelona"],
-    teams: [{ id: "83", label: "Barcelona", leagues: ["esp.1", "uefa.champions", "esp.copa_del_rey", "esp.super_cup"], roster: "esp.1" }],
+    teams: [{ id: "83", label: "Barcelona", leagues: ["esp.1", "uefa.champions", "esp.copa_del_rey:board", "esp.super_cup:board"], roster: "esp.1" }],
     table: "esp.1", wiki: "FC_Barcelona", youtube: "UC14UlmYlSNiQCBe9Eookf_A",
-    club: ['"FC Barcelona"', '"Barça"', '"Barcelona" Camp Nou'],
+    feeds: ["https://feeds.bbci.co.uk/sport/football/teams/barcelona/rss.xml", "espn:esp.1:83"],
+    club: ['"FC Barcelona"', 'Barça LaLiga'],
     legends: ["Xavi Hernández", "Andrés Iniesta", "Carles Puyol", "Ronaldinho", "Samuel Eto'o", "Neymar",
       "Luis Suárez", "Gerard Piqué", "Sergio Busquets", "Jordi Alba", "Pep Guardiola", "Rivaldo", "Thierry Henry",
       "Dani Alves", "Hristo Stoichkov", "Luis Enrique", "Ronald Koeman", "Víctor Valdés", "Ivan Rakitić",
@@ -35,11 +38,12 @@ export const HUBS = {
   messi: {
     name: "Messi", match: ["Inter Miami", "Argentina"], player: "Lionel Messi",
     teams: [
-      { id: "20232", label: "Inter Miami", leagues: ["usa.1", "concacaf.champions", "concacaf.leagues.cup", "usa.open"], roster: "usa.1" },
-      { id: "202", label: "Argentina", leagues: ["fifa.friendly", "fifa.worldq.conmebol", "fifa.world", "conmebol.america"], roster: "fifa.friendly" },
+      { id: "20232", label: "Inter Miami", leagues: ["usa.1", "concacaf.champions:board", "concacaf.leagues.cup:board"], roster: "usa.1" },
+      { id: "202", label: "Argentina", leagues: ["fifa.friendly", "fifa.worldq.conmebol", "fifa.world:board", "conmebol.america:board"], roster: "fifa.friendly" },
     ],
     table: "usa.1", wiki: "Lionel_Messi", youtube: "UCcFuqX01k0dCBULXl1YvCsA",
-    club: ['"Lionel Messi"', '"Leo Messi"', '"Inter Miami"', '"Argentina" Scaloni'],
+    feeds: ["espn:usa.1:20232"],
+    club: ['"Inter Miami"', 'Argentina Scaloni', '"Leo Messi"'],
     legends: ["Luis Suárez", "Sergio Busquets", "Jordi Alba", "Javier Mascherano", "Lionel Scaloni", "David Beckham",
       "Ángel Di María", "Sergio Agüero", "Rodrigo De Paul"],
   },
@@ -119,35 +123,63 @@ function parseRSS(xml) {
     const it = m[1];
     const get = tag => decode((it.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`)) || [])[1]);
     let title = get("title");
-    const source = get("source");
+    const source = get("source") || get("News:Source");
     if (source && title.endsWith(" - " + source)) title = title.slice(0, -(source.length + 3));
     items.push({ title, link: get("link"), source, date: new Date(get("pubDate")).toISOString() });
   }
   return items;
 }
 
-const gnews = q => `https://news.google.com/rss/search?q=${encodeURIComponent(q + " when:3d")}&hl=en-GB&gl=GB&ceid=GB:en`;
+// Google News refuses Cloudflare's servers, so: club feeds (BBC, Guardian,
+// Sky, ESPN) plus one Bing News search per person, split into parts so each
+// request stays inside the free plan's limit of 50 outside calls.
+const bing = q => `https://www.bing.com/news/search?q=${encodeURIComponent(q)}&format=rss&count=20`;
+const FIRST = 8, PER_PART = 12;
 
-export async function news(hub, env, ctx) {
+function bingLink(u) {
+  const m = u.match(/[?&]url=([^&]+)/);
+  return m ? decodeURIComponent(m[1]) : u;
+}
+
+async function espnNews(spec, ctx) {
+  const [, lg, team] = spec.split(":");
+  const d = await cachedFetch(`${ESPN}/${lg}/news?team=${team}&limit=40`, TTL.news, ctx);
+  return (d.articles || []).filter(a => a.type !== "Media").map(a => ({
+    title: a.headline, link: a.links?.web?.href, source: "ESPN", date: a.published }));
+}
+
+export async function news(hub, env, ctx, part = 0) {
   const ppl = await people(hub, env, ctx);
-  const names = ppl.filter(p => p.role !== "star").map(p => p.name);
-  const queries = [hub.club.join(" OR ")];
-  if (hub.player) queries.unshift(`"${hub.player}"`);
-  for (let i = 0; i < names.length; i += 8) queries.push(names.slice(i, i + 8).map(n => `"${n}"`).join(" OR "));
-  const feeds = await settle(queries.slice(0, 14).map(q => cachedFetch(gnews(q), TTL.news, ctx, "text")));
+  // most newsworthy first: the star, coaches, then current players, then former
+  const order = { star: 0, coach: 1, player: 2, ex: 3 };
+  const names = ppl.slice().sort((a, b) => order[a.role] - order[b.role]).map(p => p.name);
+  const parts = 1 + Math.ceil(Math.max(0, names.length - FIRST) / PER_PART);
+  const slice = part === 0 ? names.slice(0, FIRST) : names.slice(FIRST + (part - 1) * PER_PART, FIRST + part * PER_PART);
+  const jobs = slice.map(n => cachedFetch(bing(n.includes(" ") ? `"${n}"` : `"${n}" football`), TTL.news * 2, ctx, "text")
+    .then(x => parseRSS(x).map(it => ({ ...it, link: bingLink(it.link) }))));
+  if (part === 0) for (const q of hub.club || [])
+    jobs.push(cachedFetch(bing(q), TTL.news, ctx, "text").then(x => parseRSS(x).map(it => ({ ...it, link: bingLink(it.link) }))));
+  if (part === 0) for (const f of hub.feeds || [])
+    jobs.push(f.startsWith("espn:") ? espnNews(f, ctx) : cachedFetch(f, TTL.news, ctx, "text").then(x => parseRSS(x).map(it => ({
+      ...it, source: it.source || (f.includes("bbc") ? "BBC Sport" : f.includes("guardian") ? "The Guardian" : f.includes("skysports") ? "Sky Sports" : "") }))));
+  const lists = await settle(jobs);
   const seen = new Set(), out = [];
   const byName = ppl.map(p => ({ ...p, keys: [fold(p.name), fold(p.name.split(" ").slice(-1)[0])].filter(k => k.length > 3) }));
-  feeds.forEach(xml => xml && parseRSS(xml).forEach(item => {
+  const cutoff = Date.now() - 6 * 86400e3;
+  lists.forEach(list => (list || []).forEach(item => {
+    if (!item.title || !item.date || new Date(item.date) < cutoff) return;
     const k = fold(item.title).replace(/[^a-z0-9 ]/g, "").slice(0, 70);
-    if (!item.title || seen.has(k)) return;
+    if (seen.has(k)) return;
     seen.add(k);
     const t = fold(item.title);
     const tags = byName.filter(p => p.keys.some(key => new RegExp(`\\b${key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(t)))
-      .slice(0, 3).map(p => ({ name: p.name, role: p.role }));
-    out.push({ ...item, tags });
+      .map(p => ({ name: p.name, role: p.role }))
+      .filter((p, i, a) => a.findIndex(q => q.name === p.name) === i).slice(0, 3);
+    out.push({ ...item, date: new Date(item.date).toISOString(), tags });
   }));
   out.sort((a, b) => b.date.localeCompare(a.date));
-  return { updated: new Date().toISOString(), people: ppl.filter(p => p.role !== "player" || true).map(({ name, role }) => ({ name, role })), items: out.slice(0, 100) };
+  return { updated: new Date().toISOString(), part, parts, people: part === 0 ? ppl.map(({ name, role }) => ({ name, role })) : undefined,
+    items: out.slice(0, 120) };
 }
 
 // ------------------------------------------------------------------- matches
@@ -174,9 +206,12 @@ function vigilFor(doc, ev, hub) {
 
 export async function matches(hub, env, ctx) {
   const jobs = [];
-  hub.teams.forEach(t => t.leagues.forEach(lg => {
-    jobs.push(cachedFetch(`${ESPN}/${lg}/teams/${t.id}/schedule`, TTL.schedule, ctx).then(d => ({ d, lg, t })));
-    jobs.push(cachedFetch(`${ESPN}/${lg}/teams/${t.id}/schedule?fixture=true`, TTL.schedule, ctx).then(d => ({ d, lg, t })));
+  hub.teams.forEach(t => t.leagues.forEach(spec => {
+    const [lg, mode] = spec.split(":");
+    if (mode !== "board") {
+      jobs.push(cachedFetch(`${ESPN}/${lg}/teams/${t.id}/schedule`, TTL.schedule, ctx).then(d => ({ d, lg, t })));
+      jobs.push(cachedFetch(`${ESPN}/${lg}/teams/${t.id}/schedule?fixture=true`, TTL.schedule, ctx).then(d => ({ d, lg, t })));
+    }
     // the scoreboard is the live source, and also lists play-offs that the
     // season schedule leaves out
     jobs.push(cachedFetch(`${ESPN}/${lg}/scoreboard`, TTL.live, ctx).then(d => ({ d, lg, t, board: true })));
@@ -256,8 +291,9 @@ export async function info(hub, env, ctx) {
 // ------------------------------------------------------------- Messi numbers
 export async function messiStats(env, ctx) {
   const hub = HUBS.messi;
-  const m = await matches(hub, env, ctx);
-  const recent = (m.results || []).slice(0, 8);
+  const lists = await settle(hub.teams.flatMap(t => t.leagues.filter(l => !l.includes(":")).map(lg =>
+    cachedFetch(`${ESPN}/${lg}/teams/${t.id}/schedule`, TTL.schedule, ctx).then(d => (d.events || []).map(e => eventRow(e, lg, t.label))))));
+  const recent = lists.flat().filter(e => e && e.state === "post").sort((a, b) => b.date.localeCompare(a.date)).slice(0, 8);
   const sums = await settle(recent.map(e => cachedFetch(`${ESPN}/${e.league}/summary?event=${e.id}`, TTL.summary, ctx)));
   const games = [];
   sums.forEach((s, i) => {
@@ -279,23 +315,6 @@ export async function messiStats(env, ctx) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    if (url.pathname === "/api/probe") {  // temporary: which news sources answer Cloudflare?
-      const urls = {
-        bing: "https://www.bing.com/news/search?q=%22Liverpool+FC%22&format=rss",
-        bbc: "https://feeds.bbci.co.uk/sport/football/teams/liverpool/rss.xml",
-        sky: "https://www.skysports.com/rss/11669",
-        guardian: "https://www.theguardian.com/football/liverpool/rss",
-        espn_news: "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/news?team=364&limit=50",
-        gnews_en_us: "https://news.google.com/rss/search?q=Liverpool&hl=en-US&gl=US&ceid=US:en",
-      };
-      const out = {};
-      await Promise.all(Object.entries(urls).map(async ([k, u]) => {
-        try { const r = await fetch(u, { headers: { "User-Agent": "Mozilla/5.0 (Vigil app)" } }); const t = await r.text();
-          out[k] = { status: r.status, bytes: t.length, items: (t.match(/<item>/g) || []).length, sample: (t.match(/<item>[\s\S]*?<title>([^<]{0,90})/) || [])[1] };
-        } catch (e) { out[k] = { error: String(e) }; }
-      }));
-      return respond(out, 0);
-    }
     const m = url.pathname.match(/^\/api\/hub\/(liverpool|barcelona|messi)\/(news|matches|info|stats)$/);
     if (!m) {
       if (url.pathname.startsWith("/api/")) return respond({ error: "unknown endpoint" }, 0);
@@ -307,7 +326,7 @@ export default {
     const debug = url.searchParams.has("debug");
     const json = (data, age) => respond(debug ? { ...data, errors: ERRORS.slice(0, 20) } : data, debug ? 0 : age);
     try {
-      if (what === "news") return json(await news(hub, env, ctx), 120);
+      if (what === "news") return json(await news(hub, env, ctx, Math.max(0, +url.searchParams.get("part") || 0)), 120);
       if (what === "matches") return json(await matches(hub, env, ctx), 30);
       if (what === "info") return json(await info(hub, env, ctx), 600);
       if (what === "stats" && id === "messi") return json(await messiStats(env, ctx), 1800);

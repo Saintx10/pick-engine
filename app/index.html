@@ -469,8 +469,11 @@ async function loadHub(id, quiet){
   const get = what => getJSON(`/api/hub/${id}/${what}`).catch(() => null);
   const [m, n, i, st] = await Promise.all([get("matches"), get("news"), quiet ? Promise.resolve(HUBDATA[id]?.i) : get("info"), id === "messi" && !quiet ? get("stats") : Promise.resolve(HUBDATA[id]?.st)]);
   if (HUB !== id) return;
-  HUBDATA[id] = {m, n, i, st};
+  const prev = HUBDATA[id]?.n;
+  HUBDATA[id] = {m, n: quiet && prev ? prev : n, i, st};
+  if (n && !(quiet && prev)) n.loaded = 1;
   renderHub();
+  if (n && !(quiet && prev)) moreNews(id);
   clearTimeout(hubTimer);
   if (m?.live) hubTimer = setTimeout(() => !$("#tab-clubs").hidden && loadHub(id, true), 45000);
 }
@@ -482,8 +485,29 @@ function renderHub(){
     return;
   }
   $("#hub").innerHTML = (d.m ? matchCentre(d.m) + resultsList(d.m) : "") + messiHTML(d.st) +
-    `<h2>Latest news</h2>${newsHTML(d.n)}` + infoHTML(d.i);
-  $("#hub").querySelectorAll("[data-nf]").forEach(b => b.onclick = () => { NEWSFILTER = b.dataset.nf; renderHub(); });
+    `<h2>Latest news</h2><div id="newsbox"></div>` + infoHTML(d.i);
+  renderNews();
+}
+
+function renderNews(){
+  const box = $("#newsbox"); if (!box) return;
+  const n = HUBDATA[HUB]?.n;
+  box.innerHTML = newsHTML(n) + (n && n.loaded < n.parts ? `<p class="loading">Searching news on everyone connected to the club…</p>` : "");
+  box.querySelectorAll("[data-nf]").forEach(b => b.onclick = () => { NEWSFILTER = b.dataset.nf; renderNews(); });
+}
+
+// news arrives in parts: club feeds and key people first, everyone else after
+async function moreNews(id){
+  const n = HUBDATA[id]?.n; if (!n?.parts) return;
+  n.loaded = 1;
+  const seen = new Set(n.items.map(i => i.title));
+  await Promise.all(Array.from({length: n.parts - 1}, (_, k) => getJSON(`/api/hub/${id}/news?part=${k + 1}`).then(p => {
+    (p.items || []).forEach(it => { if (!seen.has(it.title)) { seen.add(it.title); n.items.push(it); } });
+  }).catch(() => {}).finally(() => {
+    n.loaded++;
+    n.items.sort((a, b) => b.date.localeCompare(a.date));
+    if (HUB === id) renderNews();
+  })));
 }
 
 document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => { NEWSFILTER = "all"; loadHub(b.dataset.hub); }));
