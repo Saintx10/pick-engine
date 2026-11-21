@@ -1,0 +1,65 @@
+{
+  "matches": 898,
+  "logloss_1x2_model": 0.9854273127486601,
+  "logloss_1x2_pinnacle_close": 0.9640742189637539,
+  "logloss_1x2_uniform": 1.0986122886681098,
+  "logloss_1x2_blend_0.3_model": 0.967693727094783,
+  "logloss_1x2_blend_0.5_model": 0.9714413007075089,
+  "logloss_1x2_blend_0.7_model": 0.9762329180386575,
+  "logloss_o25_model": 0.6874013389401861,
+  "logloss_o25_market_avg": 0.6742516716800194,
+  "o25_calibration": {
+    "(0.0, 0.35]": {
+      "predicted": 0.312,
+      "actual": 0.459,
+      "n": 61
+    },
+    "(0.35, 0.45]": {
+      "predicted": 0.404,
+      "actual": 0.431,
+      "n": 195
+    },
+    "(0.45, 0.55]": {
+      "predicted": 0.501,
+      "actual": 0.493,
+      "n": 272
+    },
+    "(0.55, 0.65]": {
+      "predicted": 0.596,
+      "actual": 0.569,
+      "n": 260
+    },
+    "(0.65, 1.0]": {
+      "predicted": 0.693,
+      "actual": 0.627,
+      "n": 110
+    }
+  },
+  "naive_value_bets": 718,
+  "naive_value_roi": -0.2625,
+  "corners_mean_pred_vs_actual": [
+    9.57,
+    9.56
+  ],
+  "corners_loglik_gain_vs_league_avg": -0.0022,
+  "yellows_mean_pred_vs_actual": [
+    3.98,
+    3.89
+  ],
+  "yellows_loglik_gain_vs_league_avg": 0.0061,
+  "shots_mean_pred_vs_actual": [
+    25.01,
+    25.16
+  ],
+  "shots_loglik_gain_vs_league_avg": 0.0065,
+  "sot_mean_pred_vs_actual": [
+    8.7,
+    8.62
+  ],
+  "sot_loglik_gain_vs_league_avg": 0.0015,
+  "fouls_mean_pred_vs_actual": [
+    23.54,
+    23.5
+  ],
+  "fouls_loglik_gain_vs_league_avg": 0.0553
+}
