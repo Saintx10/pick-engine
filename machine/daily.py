@@ -28,6 +28,7 @@ from .teams import match
 ROOT = Path(__file__).resolve().parents[1]
 STATE = ROOT / "data" / "state"
 PICKS = ROOT / "data" / "picks"
+APP_LATEST = ROOT / "app" / "latest.json"
 CATALOG = json.loads((ROOT / "machine" / "catalog" / "markets.json").read_text())
 TZ = ZoneInfo(TIMEZONE)
 
@@ -363,7 +364,8 @@ def publish(day: str, dossiers: list[dict], decisions: list[dict], used: int, st
     text = json.dumps(doc, indent=1, default=float)
     path.write_text(text)
     (PICKS / "latest.json").write_text(text)
-    (ROOT / "app" / "latest.json").write_text(text)  # served by the app host
+    if PICKS == ROOT / "data" / "picks":  # never from tests or previews
+        APP_LATEST.write_text(text)  # served by the app host
     return path
 
 
