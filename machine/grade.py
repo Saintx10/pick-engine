@@ -17,7 +17,10 @@ from zoneinfo import ZoneInfo
 import numpy as np
 
 from .apifootball import ApiFootball
-from .config import TIMEZONE
+from .config import RESERVED_REQUESTS, TIMEZONE
+
+# grading must leave enough requests for the morning research and checks
+GRADE_RESERVE = 45 + RESERVED_REQUESTS
 
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = ROOT / "data" / "journal" / "ledger.csv"
@@ -36,6 +39,8 @@ def actual_features(fx: dict) -> dict:
     ht = fx["score"]["halftime"]
     F.update(hg=hg, ag=ag, tg=hg + ag, hg1=ht["home"], ag1=ht["away"], tg1=ht["home"] + ht["away"])
     F.update(hg2=hg - F["hg1"], ag2=ag - F["ag1"], tg2=F["tg"] - F["tg1"])
+    if fx.get("events") is None:
+        return {k: np.array([v]) for k, v in F.items()}
     goals, cards = [], []
     for ev in fx.get("events", []):
         half1 = (ev["time"]["elapsed"] or 0) <= 45
@@ -84,7 +89,7 @@ def actual_features(fx: dict) -> dict:
     else:
         F["fb"] = F["fb1"] = 0
     # full-match team stats (half splits are not available)
-    for block in fx.get("statistics", []):
+    for block in fx.get("statistics") or []:
         side = "h" if block["team"]["id"] == hid else "a"
         for s in block.get("statistics", []):
             if s["type"] in STAT_NAMES:
@@ -147,12 +152,27 @@ def grade_day(day: str, api: ApiFootball) -> int:
     if LEDGER.exists() and any(r["date"] == day for r in csv.DictReader(open(LEDGER))):
         return 0  # already graded
     doc = json.loads(picks_path.read_text())
-    ids = [f["fixture_id"] for f in doc["fixtures"]]
-    results = {}
-    for i in range(0, len(ids), 20):
-        for fx in api.get("fixtures", ids="-".join(map(str, ids[i:i + 20]))):
-            if fx["fixture"]["status"]["short"] in ("FT", "AET", "PEN") and fx["goals"]["home"] is not None:
-                results[fx["fixture"]["id"]] = actual_features(fx)
+    # free plan: one request gives the day's scores; events/stats are per fixture
+    day_fx = {f["fixture"]["id"]: f for f in api.get("fixtures", date=day, timezone=TIMEZONE)}
+    results, need = {}, {}
+    for f in doc["fixtures"]:
+        fx = day_fx.get(f["fixture_id"])
+        if not fx or fx["fixture"]["status"]["short"] not in ("FT", "AET", "PEN") or fx["goals"]["home"] is None:
+            continue
+        ids = [x["id"] for x in [f.get("pick"), f.get("nearest"), *f.get("ghost_picks", [])[:3]] if x]
+        groups = {CATALOG[i].get("group", "goals") for i in ids if i in CATALOG}
+        fx = dict(fx)
+        try:
+            fx["events"] = api.get("fixtures/events", reserve=GRADE_RESERVE, fixture=f["fixture_id"])
+        except Exception as exc:
+            print("events", f["fixture_id"], exc)
+            fx["events"] = None
+        if groups - {"goals", "cards", "cards_half"}:
+            try:
+                fx["statistics"] = api.get("fixtures/statistics", reserve=GRADE_RESERVE, fixture=f["fixture_id"])
+            except Exception as exc:
+                print("statistics", f["fixture_id"], exc)
+        results[f["fixture_id"]] = actual_features(fx)
     rows = rows_for(day, doc, "champion", results)
     ch = ROOT / "data" / "journal" / "challenger" / f"{day}.json"
     if ch.exists():

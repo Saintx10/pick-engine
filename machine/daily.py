@@ -94,6 +94,65 @@ def form_from(fixtures: list, team_id: int) -> dict | None:
             "last_date": rows[0]["fixture"]["date"], "last_fixture_id": rows[0]["fixture"]["id"]}
 
 
+def table_from_history(history: pd.DataFrame, code: str, day: str) -> list[dict]:
+    """League table computed from this season's results (football-data)."""
+    d = history[(history["league"] == code) & (history["date"] < pd.Timestamp(day))]
+    if d.empty:
+        return []
+    d = d[d["season"] == d["season"].max()]
+    pts, gp, gd = {}, {}, {}
+    for r in d.itertuples():
+        for t, f, a in ((r.home, r.hg, r.ag), (r.away, r.ag, r.hg)):
+            pts[t] = pts.get(t, 0) + (3 if f > a else 1 if f == a else 0)
+            gp[t] = gp.get(t, 0) + 1
+            gd[t] = gd.get(t, 0) + f - a
+    order = sorted(pts, key=lambda t: (-pts[t], -gd[t]))
+    return [{"rank": i + 1, "team": t, "points": pts[t], "played": gp[t]} for i, t in enumerate(order)]
+
+
+def form_from_history(history: pd.DataFrame, code: str, team: str, day: str) -> dict | None:
+    d = history[(history["league"] == code) & (history["date"] < pd.Timestamp(day)) &
+                ((history["home"] == team) | (history["away"] == team))].tail(5)
+    if d.empty:
+        return None
+    gf = ga = 0; rec = ""
+    for r in d.itertuples():
+        f, a = (r.hg, r.ag) if r.home == team else (r.ag, r.hg)
+        gf += int(f); ga += int(a); rec += "W" if f > a else "D" if f == a else "L"
+    return {"n": len(rec), "gf": gf, "ga": ga, "record": rec,
+            "last_date": d["date"].iloc[-1].strftime("%Y-%m-%dT%H:%M:%S+00:00")}
+
+
+RESULTS = ROOT / "data" / "results"
+
+
+def archive_results(api: ApiFootball, day: str, days_back: int = 4) -> list[dict]:
+    """Keep a compact archive of finished top-competition fixtures (all
+    competitions, including Europe and internationals). One request per day
+    not yet archived; later runs reuse the archive."""
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    out = []
+    for k in range(1, days_back + 1):
+        dd = (datetime.fromisoformat(day) - timedelta(days=k)).date().isoformat()
+        path = RESULTS / f"{dd}.json"
+        if not path.exists():
+            try:
+                fx = api.get("fixtures", date=dd, timezone=TIMEZONE)
+            except Exception as exc:
+                print("results archive:", dd, exc)
+                continue
+            keep = [{"id": f["fixture"]["id"], "date": f["fixture"]["date"], "league": f["league"]["id"],
+                     "status": f["fixture"]["status"]["short"],
+                     "home": f["teams"]["home"]["id"], "away": f["teams"]["away"]["id"],
+                     "home_name": f["teams"]["home"]["name"], "away_name": f["teams"]["away"]["name"],
+                     "hg": f["goals"]["home"], "ag": f["goals"]["away"],
+                     "hg1": f["score"]["halftime"]["home"], "ag1": f["score"]["halftime"]["away"]}
+                    for f in fx if f["league"]["id"] in COMPETITIONS]
+            path.write_text(json.dumps(keep))
+        out += json.loads(path.read_text())
+    return out
+
+
 def pressure(table: list, row: dict) -> str | None:
     n = len(table)
     pts = {r["rank"]: r["points"] for r in table}
@@ -109,6 +168,7 @@ def pressure(table: list, row: dict) -> str | None:
 
 def gather(api: ApiFootball, day: str, now: datetime, models: dict, history: pd.DataFrame) -> list[dict]:
     fixtures = choose_fixtures(api.get("fixtures", date=day, timezone=TIMEZONE), now)
+    recent = archive_results(api, day)
     dossiers, tables = [], {}
     for f in fixtures:
         if api.remaining <= RESERVED_REQUESTS:
@@ -124,69 +184,100 @@ def gather(api: ApiFootball, day: str, now: datetime, models: dict, history: pd.
              "round": f["league"].get("round"), "venue": f["fixture"].get("venue", {}),
              "home": {"id": home["id"], "name": home["name"], "logo": home.get("logo")},
              "away": {"id": away["id"], "name": away["name"], "logo": away.get("logo")}}
+        gaps = []
+        def attempt(label, fn):
+            try:
+                fn()
+            except BudgetExceeded as exc:
+                gaps.append(f"{label}: request budget reached"); raise
+            except Exception as exc:
+                gaps.append(f"{label}: {exc}"); print(d["home"]["name"], "v", d["away"]["name"], label, exc)
+        lm = models.get(fd_code) if fd_code else None
         try:
-            # --- league model and history names
-            lm = models.get(fd_code) if fd_code else None
-            if lm:
-                teams = lm.stats["goals"].teams
-                d["home"]["fd_name"] = match(home["name"], teams)
-                d["away"]["fd_name"] = match(away["name"], teams)
-                d["league_model"] = lm
-                if d["home"]["fd_name"] and d["away"]["fd_name"]:
-                    d["base"] = lm.expectation(d["home"]["fd_name"], d["away"]["fd_name"])
-                    d["history_coverage"] = lm.coverage(d["home"]["fd_name"], d["away"]["fd_name"])
-            # --- market
-            d["quotes"] = parse_odds(api.get("odds", fixture=d["fixture_id"]))
-            d["fair"] = market_probs(d["quotes"])
-            rho = lm.rho if lm else -0.05
-            half1 = lm.stats["goals"].half1 if lm else 0.45
-            prior = (d["base"].lam_h, d["base"].lam_a) if d.get("base") else (1.45, 1.15)
-            d["anchored"], d["anchor_error"] = anchor_goals(d["fair"], rho, half1, prior)
-            d["anchored"].stats = d["base"].stats if d.get("base") else {}
-            # --- standings (one request per league, shared)
-            if fd_code:
-                if lid not in tables:
-                    st = api.get("standings", league=lid, season=season)
-                    tables[lid] = st[0]["league"]["standings"][0] if st else []
-                table = tables[lid]
-                if table:
-                    by_id = {r["team"]["id"]: r for r in table}
-                    gpt = 2 * (len(table) - 1)
-                    d["standings"] = {"games_per_team": gpt}
+            def names():
+                if lm:
+                    teams = lm.stats["goals"].teams
+                    d["home"]["fd_name"] = match(home["name"], teams)
+                    d["away"]["fd_name"] = match(away["name"], teams)
+                    d["league_model"] = lm
+                    if d["home"]["fd_name"] and d["away"]["fd_name"]:
+                        d["base"] = lm.expectation(d["home"]["fd_name"], d["away"]["fd_name"])
+                        d["history_coverage"] = lm.coverage(d["home"]["fd_name"], d["away"]["fd_name"])
+                else:  # Europe/internationals: look each team up in every domestic model
                     for side, t in (("home", home), ("away", away)):
-                        r = by_id.get(t["id"])
-                        if r:
-                            d["standings"][side] = {"rank": r["rank"], "points": r["points"],
-                                                    "played": r["all"]["played"], "pressure": pressure(table, r)}
-            # --- squad
-            inj = api.get("injuries", fixture=d["fixture_id"])
-            d["injuries"] = {"home": [], "away": []}
-            for i in inj:
-                side = "home" if i["team"]["id"] == home["id"] else "away"
-                d["injuries"][side].append({"name": i["player"]["name"], "type": i["player"].get("type", ""),
-                                            "reason": i["player"].get("reason", "")})
-            # --- form and rest
-            d["form"], d["rest_days"] = {}, {}
-            for side, t in (("home", home), ("away", away)):
-                recent = api.get("fixtures", team=t["id"], last=5)
-                fm = form_from(recent, t["id"])
-                if fm:
-                    d["form"][side] = fm
-                    d["rest_days"][side] = (ko - datetime.fromisoformat(fm["last_date"])).days
-            # --- external
-            d["weather"] = weather(d["venue"].get("city"), None, ko)
-            ref = f["fixture"].get("referee")
-            if ref and fd_code == "E0":
-                surname = ref.split(",")[0].split()[-1]
-                h = history[(history["league"] == "E0") & history["referee"].fillna("").str.contains(surname)]
-                lg = history[history["league"] == "E0"]
-                if len(h) >= 10:
-                    ratio = (h["hy"] + h["ay"]).mean() / (lg["hy"] + lg["ay"]).mean()
-                    shrunk = 1 + (ratio - 1) * len(h) / (len(h) + 30)
-                    d["referee"] = {"name": ref, "cards_ratio": shrunk, "games": len(h)}
-        except BudgetExceeded as exc:
-            print("Budget:", exc)
+                        for code, m in models.items():
+                            nm = match(t["name"], m.stats["goals"].teams)
+                            if nm:
+                                d[side]["fd_name"], d[side]["fd_league"] = nm, code
+                                break
+            attempt("history", names)
+
+            def mkt():
+                d["quotes"] = parse_odds(api.get("odds", fixture=d["fixture_id"]))
+                d["fair"] = market_probs(d["quotes"])
+                rho = lm.rho if lm else -0.05
+                half1 = lm.stats["goals"].half1 if lm else 0.45
+                prior = (d["base"].lam_h, d["base"].lam_a) if d.get("base") else (1.45, 1.15)
+                d["anchored"], d["anchor_error"] = anchor_goals(d["fair"], rho, half1, prior)
+                d["anchored"].stats = d["base"].stats if d.get("base") else {}
+            attempt("odds", mkt)
+
+            def standings():
+                if not (fd_code and d["home"].get("fd_name")):
+                    return
+                if fd_code not in tables:
+                    tables[fd_code] = table_from_history(history, fd_code, day)
+                table = tables[fd_code]
+                by = {r["team"]: r for r in table}
+                d["standings"] = {"games_per_team": 2 * (len(table) - 1)}
+                for side in ("home", "away"):
+                    r = by.get(d[side].get("fd_name"))
+                    if r:
+                        d["standings"][side] = {**r, "pressure": pressure(table, r)}
+            attempt("standings", standings)
+
+            def squad():
+                inj = api.get("injuries", fixture=d["fixture_id"])
+                d["injuries"] = {"home": [], "away": []}
+                for i in inj:
+                    side = "home" if i["team"]["id"] == home["id"] else "away"
+                    d["injuries"][side].append({"name": i["player"]["name"], "type": i["player"].get("type", ""),
+                                                "reason": i["player"].get("reason", "")})
+            attempt("injuries", squad)
+
+            def form():
+                d["form"], d["rest_days"] = {}, {}
+                for side, t in (("home", home), ("away", away)):
+                    code = fd_code or d[side].get("fd_league")
+                    fm = form_from_history(history, code, d[side]["fd_name"], day) if code and d[side].get("fd_name") else None
+                    # the results archive also sees cup, European and international games
+                    played = [r for r in recent if t["id"] in (r["home"], r["away"]) and r["status"] in ("FT", "AET", "PEN")]
+                    if played:
+                        last = max(played, key=lambda r: r["date"])
+                        if not fm or last["date"] > fm["last_date"]:
+                            fm = dict(fm or {"n": 0, "gf": 0, "ga": 0, "record": ""})
+                            fm["last_date"] = last["date"]
+                        fm["last_fixture_id"] = last["id"]
+                    if fm:
+                        d["form"][side] = fm
+                        d["rest_days"][side] = (ko - datetime.fromisoformat(fm["last_date"])).days
+            attempt("form", form)
+
+            def ext():
+                d["weather"] = weather(d["venue"].get("city"), None, ko)
+                ref = f["fixture"].get("referee")
+                if ref and fd_code == "E0":
+                    surname = ref.split(",")[0].split()[-1]
+                    h = history[(history["league"] == "E0") & history["referee"].fillna("").str.contains(surname)]
+                    lg = history[history["league"] == "E0"]
+                    if len(h) >= 10:
+                        ratio = (h["hy"] + h["ay"]).mean() / (lg["hy"] + lg["ay"]).mean()
+                        shrunk = 1 + (ratio - 1) * len(h) / (len(h) + 30)
+                        d["referee"] = {"name": ref, "cards_ratio": shrunk, "games": len(h)}
+            attempt("external", ext)
+        except BudgetExceeded:
             d["incomplete"] = True
+        d["data_gaps"] = gaps
         dossiers.append(d)
     return dossiers
 
