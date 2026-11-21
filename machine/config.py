@@ -1,0 +1,45 @@
+"""Settings the Machine starts with. The learning loop may change the
+values stored in data/state/, never the starting beliefs written here."""
+
+TIMEZONE = "Africa/Lagos"
+PICKS_READY_BY = "09:00"
+MAX_FIXTURES = 12
+DAILY_REQUEST_BUDGET = 100        # API-Football free plan
+RESERVED_REQUESTS = 22            # kept back for thesis checks and grading
+
+# API-Football league ids -> (name, priority: lower = picked first,
+# football-data.co.uk code for history, or None)
+COMPETITIONS = {
+    2: ("UEFA Champions League", 1, None),
+    39: ("Premier League", 2, "E0"),
+    140: ("La Liga", 2, "SP1"),
+    135: ("Serie A", 2, "I1"),
+    78: ("Bundesliga", 2, "D1"),
+    61: ("Ligue 1", 2, "F1"),
+    3: ("UEFA Europa League", 3, None),
+    848: ("UEFA Conference League", 4, None),
+    # International breaks
+    1: ("FIFA World Cup", 1, None),
+    4: ("UEFA Euro", 1, None),
+    6: ("Africa Cup of Nations", 1, None),
+    9: ("Copa America", 1, None),
+    5: ("UEFA Nations League", 3, None),
+    32: ("World Cup Qualifiers - Europe", 3, None),
+    29: ("World Cup Qualifiers - Africa", 3, None),
+    34: ("World Cup Qualifiers - South America", 3, None),
+}
+
+# Your starting weights (sum to 1)
+WEIGHTS = {"context": 0.10, "performance": 0.25, "squad": 0.20,
+           "tactical": 0.15, "external": 0.10, "market": 0.20}
+
+# Decision gates (starting values; the learning loop retunes them)
+GATES = {
+    "min_research_score": 70.0,   # S must reach this
+    "min_edge": 0.03,             # model probability vs market, relative
+    "min_probability": 0.25,      # avoid long shots where models are weakest
+    "max_probability": 0.92,      # tiny-odds picks carry no real edge
+    "odds_safety_margin": 0.02,   # minimum odds = fair odds x (1 + margin)
+}
+
+SIMULATIONS = 20000

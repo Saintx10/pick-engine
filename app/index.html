@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Machine</title>
+<meta name="theme-color" content="#D5DBDC">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --footage:#D5DBDC; --paper:#F7F9F9; --ink:#1D2528; --muted:#5F6B6E;
+  --yellow:#F2C300; --red:#C8332B; --white:#FFFFFF; --rule:#B8C1C3;
+  --display:"Saira Condensed", "Arial Narrow", sans-serif;
+  --body:"Public Sans", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--footage);color:var(--ink);font:400 16px/1.5 var(--body);-webkit-text-size-adjust:100%}
+body{margin:0;padding:max(16px,env(safe-area-inset-top)) 16px 48px;max-width:640px;margin-inline:auto}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+/* The Machine's bracket: four corners, no box. Colour says what the Machine thinks. */
+.bracket{position:relative;padding:18px 18px 16px;--c:var(--white);--len:22px;--w:3px}
+.bracket::before,.bracket::after,.bracket>.c1,.bracket>.c2{content:"";position:absolute;width:var(--len);height:var(--len);border:var(--w) solid var(--c);pointer-events:none}
+.bracket::before{top:0;left:0;border-right:0;border-bottom:0}
+.bracket::after{top:0;right:0;border-left:0;border-bottom:0}
+.bracket>.c1{bottom:0;left:0;border-right:0;border-top:0}
+.bracket>.c2{bottom:0;right:0;border-left:0;border-top:0}
+.relevant{--c:var(--yellow)}
+.threat{--c:var(--red)}
+.quiet{--c:var(--white)}
+
+header{display:flex;justify-content:space-between;align-items:baseline;margin:4px 0 18px}
+h1{font:700 1.6rem/1 var(--display);letter-spacing:.02em;margin:0}
+.date{color:var(--muted);font-size:.875rem}
+
+/* Hero: the Pick of the Day */
+.hero{--len:44px;--w:5px;padding:26px 24px 24px;margin-bottom:28px}
+.hero .who{font-size:.9375rem;color:var(--muted);margin:0 0 6px}
+.hero .sel{font:700 clamp(2.4rem,11vw,3.6rem)/.95 var(--display);margin:0 0 4px;letter-spacing:-.005em}
+.hero .mk{margin:0 0 18px;font-size:1rem}
+.figures{display:flex;gap:22px;flex-wrap:wrap;margin:0 0 16px}
+.fig b{display:block;font:700 1.75rem/1 var(--display)}
+.fig span{font-size:.8125rem;color:var(--muted)}
+.thesis{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.thesis li{padding:8px 0;border-bottom:1px solid var(--rule);font-size:.9375rem}
+.hero-label{font:500 1rem/1 var(--display);color:var(--ink);background:var(--yellow);display:inline-block;padding:4px 8px 3px;margin:0 0 14px}
+
+h2{font:700 1.25rem/1.1 var(--display);margin:30px 0 12px}
+.list{display:grid;gap:14px}
+.fx{background:transparent;border:0;text-align:left;width:100%;cursor:pointer;display:block}
+.fx-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.teams{font-weight:600}
+.meta{color:var(--muted);font-size:.8125rem}
+.verdict{font:700 1.125rem/1.1 var(--display);margin-top:6px}
+.verdict.nobet{color:var(--muted)}
+.status{font-size:.8125rem;margin-top:4px}
+.status.BROKEN{color:var(--red);font-weight:600}
+.detail{display:none;margin-top:14px;border-top:1px solid var(--rule);padding-top:12px}
+.open .detail{display:block}
+.param{display:grid;grid-template-columns:128px 1fr 30px;font-size:.875rem;line-height:1.25;gap:10px;align-items:center;margin:6px 0}
+.param .bar{height:6px;background:var(--rule);position:relative}
+.param .bar i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.param small{text-align:right;font-weight:600}
+.ev{margin:2px 0 10px 0;padding-left:0;list-style:none;font-size:.875rem;color:var(--ink)}
+.ev li{margin:2px 0}
+.against li{color:var(--red)}
+.sub{font:600 .875rem/1.4 var(--body);margin:14px 0 4px}
+.result{font-weight:600}
+.result.win{color:#2E6B3A}.result.lose{color:var(--red)}
+
+.record{display:flex;gap:22px;flex-wrap:wrap}
+.journal{white-space:pre-wrap;font-size:.875rem;color:var(--ink);margin:10px 0 0}
+.empty{padding:22px}
+.note{font-size:.8125rem;color:var(--muted);margin-top:28px}
+@media (prefers-reduced-motion:no-preference){
+  .hero{animation:lock .5s ease-out both}
+  @keyframes lock{from{--len:90px;opacity:.2}to{--len:44px;opacity:1}}
+}
+@property --len{syntax:"<length>";inherits:true;initial-value:22px}
+</style>
+</head>
+<body>
+<header>
+  <h1>The Machine</h1>
+  <span class="date" id="date"></span>
+</header>
+<main id="app"><p class="empty bracket quiet"><span class="c1"></span><span class="c2"></span>Loading today's research…</p></main>
+<p class="note">Only bet at or above the minimum odds shown. If SportyBet offers less, skip it. Picks are research, not guarantees.</p>
+
+<script>
+const $ = s => document.querySelector(s);
+const pct = x => Math.round(x * 100) + "%";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const time = iso => new Date(iso).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
+const NAMES = {context:"Fixture context", performance:"Team performance", squad:"Squad intelligence",
+  tactical:"Tactical matchup", external:"External factors", market:"Stats & market"};
+// Keep SportyBet's own wording (so you can find it) but name the team.
+const label = (sel, f) => sel === "Home" ? `${f.home} (Home)` : sel === "Away" ? `${f.away} (Away)` : sel;
+const corners = '<span class="c1"></span><span class="c2"></span>';
+
+function frame(f){
+  const tc = f.thesis_check?.status;
+  if (tc === "BROKEN") return "threat";
+  return f.verdict === "PICK" ? "relevant" : "quiet";
+}
+
+function params(f){
+  return Object.entries(f.parameters || {}).map(([k, p]) => `
+    <div class="param"><span>${NAMES[k] || k}</span><span class="bar"><i style="width:${p.score}%"></i></span><small>${Math.round(p.score)}</small></div>
+    <ul class="ev">${p.evidence.map(e => `<li>${esc(e)}</li>`).join("")}</ul>`).join("");
+}
+
+function pickLine(f){
+  if (f.verdict !== "PICK") return `<div class="verdict nobet">No bet</div>`;
+  const p = f.pick;
+  const res = p.result ? ` <span class="result ${p.result}">${p.result === "win" ? "Won" : p.result === "lose" ? "Lost" : "Refunded"}</span>` : "";
+  return `<div class="verdict">${esc(p.market)}: ${esc(label(p.selection, f))}${res}</div>
+          <div class="meta">${pct(p.p)} chance, take at ${p.min_odds} or better</div>`;
+}
+
+function fixtureCard(f){
+  const tc = f.thesis_check;
+  const why = f.verdict === "PICK"
+    ? `<p class="sub">Case against</p><ul class="ev against">${(f.pick.against || []).map(a => `<li>${esc(a)}</li>`).join("")}</ul>`
+    : `<p class="sub">Why no bet</p><ul class="ev">${(f.reasons || []).map(r => `<li>${esc(r)}</li>`).join("")}</ul>`;
+  return `<button class="fx bracket ${frame(f)}" aria-expanded="false">${corners}
+    <div class="fx-top"><span class="teams">${esc(f.home)} v ${esc(f.away)}${f.final_score ? " " + f.final_score : ""}</span><span class="meta">${time(f.kickoff)}</span></div>
+    <div class="meta">${esc(f.competition)}, research score ${Math.round(f.research_score)}</div>
+    ${pickLine(f)}
+    ${tc ? `<div class="status ${tc.status}">${esc(tc.note)}</div>` : ""}
+    <div class="detail">${params(f)}${why}</div>
+  </button>`;
+}
+
+function hero(f){
+  const p = f.pick, tc = f.thesis_check;
+  return `<section class="hero bracket ${frame(f)}" aria-label="Pick of the day">${corners}
+    <p class="hero-label">Pick of the day</p>
+    <p class="who">${esc(f.home)} v ${esc(f.away)}, ${esc(f.competition)}, ${time(f.kickoff)}</p>
+    <p class="sel">${esc(label(p.selection, f))}</p>
+    <p class="mk">${esc(p.market)}</p>
+    <div class="figures">
+      <div class="fig"><b>${p.min_odds}</b><span>minimum odds</span></div>
+      <div class="fig"><b>${pct(p.p)}</b><span>chance</span></div>
+      <div class="fig"><b>+${pct(p.edge)}</b><span>edge on market</span></div>
+      <div class="fig"><b>${Math.round(f.research_score)}</b><span>research score</span></div>
+    </div>
+    ${tc ? `<p class="status ${tc.status}">${esc(tc.note)}</p>` : ""}
+    <ul class="thesis">${(f.thesis || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+  </section>`;
+}
+
+async function getJSON(u){ const r = await fetch(u, {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
+
+async function render(){
+  let doc, sum = null;
+  try { doc = await getJSON("latest.json"); }
+  catch { $("#app").innerHTML = `<p class="empty bracket quiet">${corners}No picks published yet. The Machine publishes every morning before 9:00.</p>`; return; }
+  try { sum = await getJSON("summary.json"); } catch {}
+  $("#date").textContent = new Date(doc.date + "T12:00").toLocaleDateString([], {weekday:"long", day:"numeric", month:"long"});
+  const fx = doc.fixtures || [];
+  const potd = fx.find(f => f.pick_of_the_day);
+  const picks = fx.filter(f => f.verdict === "PICK").length;
+  let html = potd ? hero(potd)
+    : `<section class="hero bracket quiet">${corners}<p class="sel">No bet today</p><p class="mk">The Machine studied ${fx.length} fixtures and found nothing that meets its standard.</p></section>`;
+  html += `<h2>${fx.length} fixtures studied, ${picks} ${picks === 1 ? "pick" : "picks"}</h2><div class="list">${fx.map(fixtureCard).join("")}</div>`;
+  if (sum?.record?.graded){
+    const r = sum.record;
+    html += `<h2>The Machine's record</h2><div class="record">
+      <div class="fig"><b>${r.wins}/${r.graded}</b><span>picks won</span></div>
+      <div class="fig"><b>${r.expected_wins}</b><span>wins expected</span></div>
+      <div class="fig"><b>${r.units > 0 ? "+" : ""}${r.units}</b><span>units at minimum odds</span></div></div>`;
+  }
+  $("#app").innerHTML = html;
+  document.querySelectorAll(".fx").forEach(b => b.addEventListener("click", () => {
+    b.classList.toggle("open"); b.setAttribute("aria-expanded", b.classList.contains("open"));
+  }));
+}
+render();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>

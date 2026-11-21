@@ -1,0 +1,49 @@
+name: Morning run (grade, learn, research, publish)
+
+on:
+  schedule:
+    - cron: "17 5 * * *"   # 06:17 Lagos: picks ready well before 9:00
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: machine
+  cancel-in-progress: false
+
+jobs:
+  machine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/cache@v4
+        with:
+          path: data/history
+          key: history-${{ github.run_id }}
+          restore-keys: history-
+      - run: pip install -r requirements.txt
+      - name: Grade the last few days
+        run: python -m machine.grade
+        continue-on-error: true
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+      - name: Learn from the results
+        run: python -m machine.learn
+        continue-on-error: true
+      - name: Research today and publish picks
+        run: python -m machine.daily
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+      - name: Save the Machine's memory
+        run: |
+          git config user.name "the-machine"
+          git config user.email "the-machine@users.noreply.github.com"
+          git add data/picks data/dossiers data/journal data/state
+          git diff --cached --quiet || git commit -m "Machine: picks for $(TZ=Africa/Lagos date +%F)"
+          git pull --rebase && git push
