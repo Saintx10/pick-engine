@@ -1,0 +1,294 @@
+// Vigil hub program (Cloudflare Worker).
+// Serves the app's static files and four live endpoints for the Clubs tab:
+//   /api/hub/<id>/news     headlines about the club and everyone tied to it
+//   /api/hub/<id>/matches  next / live / last matches, form, Vigil's pick
+//   /api/hub/<id>/info     league table, squad, videos, club summary
+//   /api/hub/messi/stats   Messi's numbers from his recent matches
+// Sources are free and public: Google News RSS, ESPN's public JSON,
+// YouTube channel RSS and Wikipedia. Everything is cached for a few minutes.
+
+const ESPN = "https://site.api.espn.com/apis/site/v2/sports/soccer";
+const ESPN_V2 = "https://site.api.espn.com/apis/v2/sports/soccer";
+
+export const HUBS = {
+  liverpool: {
+    name: "Liverpool", match: ["Liverpool"],
+    teams: [{ id: "364", label: "Liverpool", leagues: ["eng.1", "uefa.champions", "eng.fa", "eng.league_cup"], roster: "eng.1" }],
+    table: "eng.1", wiki: "Liverpool_F.C.", youtube: "UC9LQwHZoucFT94I2h6JOcjw",
+    club: ['"Liverpool FC"', '"Liverpool" Anfield', '"Liverpool" transfer'],
+    legends: ["Jürgen Klopp", "Steven Gerrard", "Jamie Carragher", "Kenny Dalglish", "Ian Rush", "Robbie Fowler",
+      "Michael Owen", "Fernando Torres", "Luis Suárez", "Philippe Coutinho", "Sadio Mané", "Roberto Firmino",
+      "Jordan Henderson", "Trent Alexander-Arnold", "Xabi Alonso", "Javier Mascherano", "Rafael Benítez",
+      "Daniel Sturridge", "Raheem Sterling", "Fabinho", "Georginio Wijnaldum", "James Milner", "Divock Origi",
+      "Dirk Kuyt", "Pepe Reina", "John Barnes", "Graeme Souness", "Sami Hyypiä", "Joel Matip", "Thiago Alcântara"],
+  },
+  barcelona: {
+    name: "Barcelona", match: ["Barcelona"],
+    teams: [{ id: "83", label: "Barcelona", leagues: ["esp.1", "uefa.champions", "esp.copa_del_rey", "esp.super_cup"], roster: "esp.1" }],
+    table: "esp.1", wiki: "FC_Barcelona", youtube: "UC14UlmYlSNiQCBe9Eookf_A",
+    club: ['"FC Barcelona"', '"Barça"', '"Barcelona" Camp Nou'],
+    legends: ["Xavi Hernández", "Andrés Iniesta", "Carles Puyol", "Ronaldinho", "Samuel Eto'o", "Neymar",
+      "Luis Suárez", "Gerard Piqué", "Sergio Busquets", "Jordi Alba", "Pep Guardiola", "Rivaldo", "Thierry Henry",
+      "Dani Alves", "Hristo Stoichkov", "Luis Enrique", "Ronald Koeman", "Víctor Valdés", "Ivan Rakitić",
+      "Lionel Messi", "Johan Cruyff", "Ronaldo Nazário", "Patrick Kluivert", "Deco", "Javier Mascherano"],
+  },
+  messi: {
+    name: "Messi", match: ["Inter Miami", "Argentina"], player: "Lionel Messi",
+    teams: [
+      { id: "20232", label: "Inter Miami", leagues: ["usa.1", "concacaf.champions", "concacaf.leagues.cup", "usa.open"], roster: "usa.1" },
+      { id: "202", label: "Argentina", leagues: ["fifa.friendly", "fifa.worldq.conmebol", "fifa.world", "conmebol.america"], roster: "fifa.friendly" },
+    ],
+    table: "usa.1", wiki: "Lionel_Messi", youtube: "UCcFuqX01k0dCBULXl1YvCsA",
+    club: ['"Lionel Messi"', '"Leo Messi"', '"Inter Miami"', '"Argentina" Scaloni'],
+    legends: ["Luis Suárez", "Sergio Busquets", "Jordi Alba", "Javier Mascherano", "Lionel Scaloni", "David Beckham",
+      "Ángel Di María", "Sergio Agüero", "Rodrigo De Paul"],
+  },
+};
+
+const LEAGUE_NAMES = {
+  "eng.1": "Premier League", "uefa.champions": "Champions League", "eng.fa": "FA Cup", "eng.league_cup": "League Cup",
+  "esp.1": "LaLiga", "esp.copa_del_rey": "Copa del Rey", "esp.super_cup": "Supercopa", "usa.1": "MLS",
+  "concacaf.champions": "CONCACAF Champions Cup", "concacaf.leagues.cup": "Leagues Cup", "usa.open": "US Open Cup",
+  "fifa.friendly": "International friendly", "fifa.worldq.conmebol": "World Cup qualifier", "fifa.world": "World Cup",
+  "conmebol.america": "Copa América",
+};
+
+const TTL = { news: 600, schedule: 600, live: 45, table: 1800, roster: 43200, videos: 1800, wiki: 86400, summary: 21600 };
+
+// ------------------------------------------------------------------ helpers
+async function cachedFetch(url, ttl, ctx, as = "json") {
+  const key = new Request("https://vigil-cache.internal/" + encodeURIComponent(url));
+  const cache = typeof caches !== "undefined" ? caches.default : null;
+  if (cache) {
+    const hit = await cache.match(key);
+    if (hit) return as === "json" ? hit.json() : hit.text();
+  }
+  const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (Vigil app)", "Accept-Language": "en" }, redirect: "follow" });
+  if (!r.ok) throw new Error(`${r.status} ${url}`);
+  const body = await r.text();
+  if (cache) {
+    const res = new Response(body, { headers: { "Cache-Control": `public, max-age=${ttl}` } });
+    const put = cache.put(key, res);
+    if (ctx?.waitUntil) ctx.waitUntil(put); else await put;
+  }
+  return as === "json" ? JSON.parse(body) : body;
+}
+
+const settle = async (promises) => (await Promise.allSettled(promises)).map(p => p.status === "fulfilled" ? p.value : null);
+const decode = s => (s || "").replace(/<!\[CDATA\[|\]\]>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+  .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n)).trim();
+const fold = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const json = (data, maxAge = 60) => new Response(JSON.stringify(data), {
+  headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": `public, max-age=${maxAge}`, "Access-Control-Allow-Origin": "*" } });
+
+async function assetJSON(env, path) {
+  try {
+    const r = await env.ASSETS.fetch(new Request("https://assets.local" + path));
+    return r.ok ? await r.json() : null;
+  } catch { return null; }
+}
+
+// ------------------------------------------------------------------- people
+async function people(hub, env, ctx) {
+  const rosters = await settle(hub.teams.map(t => cachedFetch(`${ESPN}/${t.roster}/teams/${t.id}/roster`, TTL.roster, ctx)));
+  const players = [];
+  rosters.forEach((r, i) => (r?.athletes || []).forEach(a => players.push({
+    name: a.displayName, role: "player", team: hub.teams[i].label,
+    pos: a.position?.abbreviation || "", number: a.jersey || "",
+    injury: a.injuries?.[0]?.status || null,
+  })));
+  const coachFile = await assetJSON(env, "/hubs/coaches.json");
+  const coaches = (coachFile?.[hub === HUBS.messi ? "messi" : hub.name.toLowerCase()] || [])
+    .map(c => ({ name: c.name, role: "coach", team: c.team }));
+  const current = new Set(players.concat(coaches).map(p => fold(p.name)));
+  const legends = hub.legends.filter(n => !current.has(fold(n))).map(n => ({ name: n, role: "ex" }));
+  const out = [...players, ...coaches, ...legends];
+  if (hub.player) out.unshift({ name: hub.player, role: "star" });
+  return out;
+}
+
+// ---------------------------------------------------------------------- news
+function parseRSS(xml) {
+  const items = [];
+  for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+    const it = m[1];
+    const get = tag => decode((it.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`)) || [])[1]);
+    let title = get("title");
+    const source = get("source");
+    if (source && title.endsWith(" - " + source)) title = title.slice(0, -(source.length + 3));
+    items.push({ title, link: get("link"), source, date: new Date(get("pubDate")).toISOString() });
+  }
+  return items;
+}
+
+const gnews = q => `https://news.google.com/rss/search?q=${encodeURIComponent(q + " when:3d")}&hl=en-GB&gl=GB&ceid=GB:en`;
+
+export async function news(hub, env, ctx) {
+  const ppl = await people(hub, env, ctx);
+  const names = ppl.filter(p => p.role !== "star").map(p => p.name);
+  const queries = [hub.club.join(" OR ")];
+  if (hub.player) queries.unshift(`"${hub.player}"`);
+  for (let i = 0; i < names.length; i += 8) queries.push(names.slice(i, i + 8).map(n => `"${n}"`).join(" OR "));
+  const feeds = await settle(queries.slice(0, 14).map(q => cachedFetch(gnews(q), TTL.news, ctx, "text")));
+  const seen = new Set(), out = [];
+  const byName = ppl.map(p => ({ ...p, keys: [fold(p.name), fold(p.name.split(" ").slice(-1)[0])].filter(k => k.length > 3) }));
+  feeds.forEach(xml => xml && parseRSS(xml).forEach(item => {
+    const k = fold(item.title).replace(/[^a-z0-9 ]/g, "").slice(0, 70);
+    if (!item.title || seen.has(k)) return;
+    seen.add(k);
+    const t = fold(item.title);
+    const tags = byName.filter(p => p.keys.some(key => new RegExp(`\\b${key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(t)))
+      .slice(0, 3).map(p => ({ name: p.name, role: p.role }));
+    out.push({ ...item, tags });
+  }));
+  out.sort((a, b) => b.date.localeCompare(a.date));
+  return { updated: new Date().toISOString(), people: ppl.filter(p => p.role !== "player" || true).map(({ name, role }) => ({ name, role })), items: out.slice(0, 100) };
+}
+
+// ------------------------------------------------------------------- matches
+function eventRow(e, league, teamLabel) {
+  const c = e.competitions?.[0] || {};
+  const st = c.status?.type || {};
+  const side = x => ({ name: x.team?.displayName, short: x.team?.abbreviation, logo: x.team?.logos?.[0]?.href || x.team?.logo,
+    score: typeof x.score === "object" ? x.score?.displayValue : x.score, home: x.homeAway === "home" });
+  const comp = (c.competitors || []).map(side);
+  return { id: e.id, league, date: e.date, name: e.name, competition: LEAGUE_NAMES[league] || e.league?.abbreviation || league,
+    state: st.state, detail: st.shortDetail || st.description, clock: c.status?.displayClock,
+    home: comp.find(x => x.home), away: comp.find(x => !x.home), team: teamLabel };
+}
+
+function vigilFor(doc, ev, hub) {
+  if (!doc) return null;
+  const hit = (doc.fixtures || []).find(f => hub.match.some(m => (f.home + " " + f.away).includes(m)) &&
+    Math.abs(new Date(f.kickoff) - new Date(ev.date)) < 6 * 3600e3);
+  if (!hit) return null;
+  return { tier: hit.tier, pick: hit.pick && { market: hit.pick.market, selection: hit.pick.selection, p: hit.pick.p,
+    min_odds: hit.pick.min_odds, why: hit.pick.why, result: hit.pick.result }, home: hit.home, away: hit.away,
+    prediction: hit.prediction, research_score: hit.research_score };
+}
+
+export async function matches(hub, env, ctx) {
+  const jobs = [];
+  hub.teams.forEach(t => t.leagues.forEach(lg => {
+    jobs.push(cachedFetch(`${ESPN}/${lg}/teams/${t.id}/schedule`, TTL.schedule, ctx).then(d => ({ d, lg, t })));
+    jobs.push(cachedFetch(`${ESPN}/${lg}/teams/${t.id}/schedule?fixture=true`, TTL.schedule, ctx).then(d => ({ d, lg, t })));
+    // the scoreboard is the live source, and also lists play-offs that the
+    // season schedule leaves out
+    jobs.push(cachedFetch(`${ESPN}/${lg}/scoreboard`, TTL.live, ctx).then(d => ({ d, lg, t, board: true })));
+  }));
+  const res = await settle(jobs);
+  const all = new Map();
+  res.forEach(r => (r?.d?.events || []).forEach(e => {
+    if (r.board && !(e.competitions?.[0]?.competitors || []).some(c => c.team?.id === r.t.id)) return;
+    all.set(e.id, eventRow(e, r.lg, r.t.label));
+  }));
+  const evs = [...all.values()].sort((a, b) => a.date.localeCompare(b.date));
+  const now = Date.now();
+  const done = evs.filter(e => e.state === "post");
+  const upcoming = evs.filter(e => e.state !== "post" && new Date(e.date) > now - 4 * 3600e3);
+  let live = upcoming.find(e => e.state === "in") || null;
+  const next = upcoming.find(e => e.state === "pre") || null;
+  // live detail: score, clock and goals
+  const focus = live || (done.length && now - new Date(done.at(-1).date) < 3 * 3600e3 ? done.at(-1) : null);
+  let detail = null;
+  if (focus) {
+    try {
+      const s = await cachedFetch(`${ESPN}/${focus.league}/summary?event=${focus.id}`, focus.state === "in" ? TTL.live : TTL.schedule, ctx);
+      const c = s.header?.competitions?.[0];
+      const sc = Object.fromEntries((c?.competitors || []).map(x => [x.homeAway, x.score]));
+      focus.home.score = sc.home ?? focus.home.score; focus.away.score = sc.away ?? focus.away.score;
+      focus.clock = c?.status?.displayClock || focus.clock; focus.detail = c?.status?.type?.shortDetail || focus.detail;
+      focus.state = c?.status?.type?.state || focus.state;
+      detail = (s.keyEvents || []).filter(k => k.scoringPlay || /Red Card/.test(k.type?.text || "")).map(k => ({
+        minute: k.clock?.displayValue, type: k.type?.text, team: k.team?.displayName,
+        player: k.participants?.[0]?.athlete?.displayName }));
+      if (focus.state === "in") live = focus;
+    } catch {}
+  }
+  const label = hub.teams[0].label;
+  const form = done.filter(e => e.team === label).slice(-5).map(e => {
+    const us = e.home?.name?.includes(label) ? e.home : e.away, them = us === e.home ? e.away : e.home;
+    const a = +us?.score, b = +them?.score;
+    return { r: a > b ? "W" : a === b ? "D" : "L", score: `${a}-${b}`, opp: them?.name, date: e.date };
+  });
+  const doc = await assetJSON(env, "/latest.json");
+  return { updated: new Date().toISOString(), live, next, last: done.at(-1) || null, events: detail,
+    form, results: done.slice(-8).reverse(), fixtures: upcoming.filter(e => e !== live).slice(0, 8),
+    vigil: next ? vigilFor(doc, next, hub) : null, vigil_live: live ? vigilFor(doc, live, hub) : null };
+}
+
+// ----------------------------------------------------------------------- info
+export async function info(hub, env, ctx) {
+  const [table, yt, wiki, ppl] = await settle([
+    cachedFetch(`${ESPN_V2}/${hub.table}/standings`, TTL.table, ctx),
+    cachedFetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${hub.youtube}`, TTL.videos, ctx, "text"),
+    cachedFetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${hub.wiki}`, TTL.wiki, ctx),
+    people(hub, env, ctx),
+  ]);
+  let rows = [];
+  for (const group of table?.children || [{ standings: table?.standings }]) {
+    const entries = group?.standings?.entries || [];
+    if (!entries.some(en => hub.match.some(m => en.team?.displayName?.includes(m))) && rows.length) continue;
+    rows = entries.map(en => {
+      const s = Object.fromEntries((en.stats || []).map(x => [x.name, x.displayValue]));
+      return { rank: +s.rank, team: en.team.displayName, logo: en.team.logos?.[0]?.href, played: s.gamesPlayed,
+        points: s.points, gd: s.pointDifferential, mine: hub.match.some(m => en.team.displayName.includes(m)) };
+    }).sort((a, b) => a.rank - b.rank);
+    if (rows.some(r => r.mine)) break;
+  }
+  const videos = yt ? [...yt.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].slice(0, 12).map(m => {
+    const e = m[1], id = (e.match(/<yt:videoId>([^<]+)/) || [])[1];
+    return { id, title: decode((e.match(/<title>([^<]*)/) || [])[1]), date: (e.match(/<published>([^<]+)/) || [])[1],
+      thumb: `https://i.ytimg.com/vi/${id}/mqdefault.jpg`, url: `https://www.youtube.com/watch?v=${id}` };
+  }) : [];
+  const squad = (ppl || []).filter(p => p.role === "player");
+  return { updated: new Date().toISOString(), table: rows,
+    about: wiki ? { title: wiki.title, text: wiki.extract, image: wiki.thumbnail?.source, url: wiki.content_urls?.mobile?.page } : null,
+    videos, squad, coaches: (ppl || []).filter(p => p.role === "coach"),
+    injured: squad.filter(p => p.injury) };
+}
+
+// ------------------------------------------------------------- Messi numbers
+export async function messiStats(env, ctx) {
+  const hub = HUBS.messi;
+  const m = await matches(hub, env, ctx);
+  const recent = (m.results || []).slice(0, 8);
+  const sums = await settle(recent.map(e => cachedFetch(`${ESPN}/${e.league}/summary?event=${e.id}`, TTL.summary, ctx)));
+  const games = [];
+  sums.forEach((s, i) => {
+    for (const team of s?.rosters || []) for (const p of team.roster || []) {
+      if (!/Messi/.test(p.athlete?.displayName || "")) continue;
+      const st = Object.fromEntries((p.stats || []).map(x => [x.name, +x.displayValue || 0]));
+      const ev = recent[i];
+      games.push({ date: ev.date, match: `${ev.home?.name} ${ev.home?.score}-${ev.away?.score} ${ev.away?.name}`,
+        competition: ev.competition, started: !!p.starter, goals: st.totalGoals || 0, assists: st.goalAssists || 0,
+        shots: st.totalShots || 0, on_target: st.shotsOnTarget || 0, fouled: st.foulsSuffered || 0 });
+    }
+  });
+  const tot = k => games.reduce((a, g) => a + g[k], 0);
+  return { updated: new Date().toISOString(), games,
+    totals: { matches: games.length, goals: tot("goals"), assists: tot("assists"), shots: tot("shots") } };
+}
+
+// ---------------------------------------------------------------------- route
+export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    const m = url.pathname.match(/^\/api\/hub\/(liverpool|barcelona|messi)\/(news|matches|info|stats)$/);
+    if (!m) {
+      if (url.pathname.startsWith("/api/")) return json({ error: "unknown endpoint" }, 0);
+      return env.ASSETS.fetch(request);
+    }
+    const [, id, what] = m;
+    const hub = HUBS[id];
+    try {
+      if (what === "news") return json(await news(hub, env, ctx), 120);
+      if (what === "matches") return json(await matches(hub, env, ctx), 30);
+      if (what === "info") return json(await info(hub, env, ctx), 600);
+      if (what === "stats" && id === "messi") return json(await messiStats(env, ctx), 1800);
+      return json({ error: "not available for this hub" }, 0);
+    } catch (err) {
+      return json({ error: String(err?.message || err) }, 0);
+    }
+  },
+};

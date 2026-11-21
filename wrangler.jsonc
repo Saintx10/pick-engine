@@ -1,0 +1,12 @@
+// Cloudflare config for the Vigil app: static files from app/, plus the hub
+// program (worker/index.js) answering /api/* for the Clubs tab.
+{
+  "name": "the-machine",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./app",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  }
+}

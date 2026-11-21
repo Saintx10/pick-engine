@@ -110,9 +110,50 @@ h2{font:700 1.25rem/1.1 var(--display);margin:30px 0 12px}
 .note{font-size:.8125rem;color:var(--muted);margin-top:28px}
 .you p{margin:0 0 12px}
 
+/* clubs */
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--ink);margin:4px 0 18px}
+.seg button{background:none;border:0;padding:10px 4px;font:700 1.05rem/1 var(--display);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--yellow)}
+.mc{--len:30px;--w:4px;padding:20px 18px}
+.mc .row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;text-align:center;margin:10px 0}
+.mc .side img{width:44px;height:44px;object-fit:contain;display:block;margin:0 auto 4px}
+.mc .side span{font-weight:600;font-size:.9375rem}
+.mc .score{font:700 2.6rem/1 var(--display)}
+.mc .vs{font:700 1.4rem/1 var(--display);color:var(--muted)}
+.live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:6px;vertical-align:1px}
+@media (prefers-reduced-motion:no-preference){.live-dot{animation:pulse 1.4s infinite}@keyframes pulse{50%{opacity:.25}}}
+.goals{margin:6px 0 0;padding:0;list-style:none;font-size:.875rem}
+.goals li{padding:2px 0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chips button{flex:none;border:1.5px solid var(--ink);background:none;padding:6px 10px;font-size:.8125rem;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.form{display:flex;gap:6px;margin:10px 0 0}
+.form span{width:26px;height:26px;display:grid;place-items:center;font:700 .875rem/1 var(--display);color:var(--white)}
+.form .W{background:var(--green)} .form .D{background:var(--muted)} .form .L{background:var(--red)}
+.news{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.news li{padding:11px 0;border-bottom:1px solid var(--rule)}
+.news a{color:var(--ink);text-decoration:none;font-weight:600;line-height:1.35;display:block}
+.news .meta{margin-top:3px}
+.tag{display:inline-block;font-size:.6875rem;padding:1px 6px;margin:4px 4px 0 0;border:1px solid var(--muted);color:var(--ink)}
+.tag.ex{border-color:var(--ink);background:var(--paper)} .tag.coach{background:var(--yellow);border-color:var(--yellow)}
+.tag.star{background:var(--ink);color:var(--yellow);border-color:var(--ink)}
+.vids{display:grid;grid-auto-flow:column;grid-auto-columns:72%;gap:12px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.vids a{scroll-snap-align:start;color:var(--ink);text-decoration:none;font-size:.8125rem;line-height:1.3}
+.vids img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;margin-bottom:6px;background:var(--rule)}
+.table{width:100%;border-collapse:collapse;font-size:.875rem}
+.table td{padding:6px 4px;border-bottom:1px solid var(--rule)}
+.table td:first-child{width:28px;color:var(--muted)} .table td.n{text-align:right;width:38px}
+.table tr.mine td{font-weight:700;background:rgba(242,195,0,.28)}
+.squad{columns:2;column-gap:16px;font-size:.875rem}
+.squad div{break-inside:avoid;padding:2px 0}
+.about{font-size:.9375rem}
+.about img{float:right;width:84px;margin:0 0 8px 12px}
+details summary{cursor:pointer;font-weight:600;padding:6px 0}
+.loading{color:var(--muted);font-size:.875rem;padding:6px 0}
+
 /* bottom tabs */
 nav{position:fixed;left:0;right:0;bottom:0;height:calc(var(--nav) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);
-    background:var(--ink);display:grid;grid-template-columns:repeat(5,1fr);z-index:20}
+    background:var(--ink);display:grid;grid-template-columns:repeat(6,1fr);z-index:20}
 nav button{background:none;border:0;color:#9AA6A9;display:grid;place-items:center;gap:2px;font-size:.6875rem;padding:8px 0 6px;cursor:pointer}
 nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
 nav button[aria-current="page"]{color:var(--yellow)}
@@ -141,6 +182,12 @@ nav button[aria-current="page"]{color:var(--yellow)}
 <main>
   <section data-tab="today" id="tab-today"><p class="empty bracket quiet"><span class="c1"></span><span class="c2"></span>Loading today's research…</p></section>
   <section data-tab="acca" id="tab-acca" hidden></section>
+  <section data-tab="clubs" id="tab-clubs" hidden>
+    <div class="seg" role="group" aria-label="Choose a hub">
+      <button data-hub="liverpool">Liverpool</button><button data-hub="barcelona">Barça</button><button data-hub="messi">Messi</button>
+    </div>
+    <div id="hub"></div>
+  </section>
   <section data-tab="mls" id="tab-mls" hidden></section>
   <section data-tab="record" id="tab-record" hidden></section>
   <section data-tab="you" id="tab-you" class="you" hidden></section>
@@ -149,6 +196,7 @@ nav button[aria-current="page"]{color:var(--yellow)}
 <nav aria-label="Sections">
   <button data-go="today" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><circle cx="12" cy="12" r="3"/></svg>Today</button>
   <button data-go="acca"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h14"/><circle cx="3" cy="6" r=".6"/><circle cx="3" cy="12" r=".6"/><circle cx="3" cy="18" r=".6"/></svg>Acca</button>
+  <button data-go="clubs"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg>Clubs</button>
   <button data-go="mls"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7l3.5 2.5-1.3 4h-4.4l-1.3-4z"/></svg>MLS</button>
   <button data-go="record"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Record</button>
   <button data-go="you"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>You</button>
@@ -337,7 +385,111 @@ function renderYou(doc){
   $("#reload").onclick = () => location.reload();
 }
 
+// ------------------------------------------------------------------ clubs
+const ago = iso => { const m = Math.round((Date.now() - new Date(iso)) / 60000);
+  return m < 60 ? `${Math.max(m, 1)}m ago` : m < 1440 ? `${Math.round(m / 60)}h ago` : `${Math.round(m / 1440)}d ago`; };
+const when = iso => new Date(iso).toLocaleString([], {weekday:"short", day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"});
+const until = iso => { const m = Math.round((new Date(iso) - Date.now()) / 60000); if (m <= 0) return "kicking off";
+  const d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60), mm = m % 60; return d ? `in ${d}d ${h}h` : h ? `in ${h}h ${mm}m` : `in ${mm}m`; };
+const ROLE = {player: "", coach: "coach", ex: "former", star: ""};
+let HUB = store.get("vigil.hub") || "liverpool", hubTimer = null, NEWSFILTER = "all";
+
+function sideHTML(s){ return `<div class="side">${s?.logo ? `<img src="${esc(s.logo)}" alt="">` : ""}<span>${esc(s?.name || "")}</span></div>`; }
+
+function matchCentre(m){
+  const ev = m.live || m.next;
+  if (!ev) return `<p class="empty bracket quiet">${corners}No upcoming match found.</p>`;
+  const live = !!m.live;
+  const v = live ? m.vigil_live : m.vigil;
+  const mid = live || ev.state === "post" ? `<div class="score">${esc(ev.home?.score ?? 0)}-${esc(ev.away?.score ?? 0)}</div>` : `<div class="vs">v</div>`;
+  const goals = live && m.events?.length ? `<ul class="goals">${m.events.map(g => `<li>${esc(g.minute || "")} ${esc(g.player || "")} (${esc(g.team || "")})${/Red/.test(g.type || "") ? " red card" : ""}</li>`).join("")}</ul>` : "";
+  const pick = v?.pick ? `<p class="sub">Vigil's pick${v.tier ? `, ${v.tier.toLowerCase()}` : ""}</p>
+      <div class="verdict">${esc(v.pick.market)}: ${esc(label(v.pick.selection, v))}</div>
+      <div class="meta">${pct(v.pick.p)} chance, take at ${v.pick.min_odds} or better${v.prediction?.scores?.[0] ? `. Predicted ${v.prediction.scores[0].score}` : ""}</div>`
+    : `<p class="meta" style="margin-top:12px">Vigil studies this match on its morning run${live ? "" : " if it falls in that day's window"}.</p>`;
+  return `<section class="bracket mc ${live ? "threat" : "relevant"}">${corners}
+    <div class="meta">${live ? `<span class="live-dot"></span><b>Live ${esc(ev.clock || "")}</b> ${esc(ev.detail || "")}` : `${esc(ev.competition)}, ${when(ev.date)}, ${until(ev.date)}`}</div>
+    <div class="row">${sideHTML(ev.home)}${mid}${sideHTML(ev.away)}</div>${goals}${pick}
+    ${m.form?.length ? `<div class="form" aria-label="Last five">${m.form.map(f => `<span class="${f.r}" title="${esc(f.score)} v ${esc(f.opp)}">${f.r}</span>`).join("")}</div>` : ""}
+  </section>`;
+}
+
+function resultsList(m){
+  const rows = (m.results || []).slice(0, 5).map(e => `<li><span class="d">${esc(e.home?.name)} ${esc(e.home?.score)}-${esc(e.away?.score)} ${esc(e.away?.name)}</span><span class="meta">${new Date(e.date).toLocaleDateString([], {day:"numeric", month:"short"})}</span><span class="meta">${esc(e.competition)}</span><span></span></li>`).join("");
+  const fx = (m.fixtures || []).filter(e => e !== m.next).slice(0, 4).map(e => `<li><span class="d">${esc(e.home?.name)} v ${esc(e.away?.name)}</span><span class="meta">${when(e.date)}</span><span class="meta">${esc(e.competition)}</span><span></span></li>`).join("");
+  return (rows ? `<details open><summary>Recent results</summary><ul class="days">${rows}</ul></details>` : "") +
+         (fx ? `<details><summary>Coming up</summary><ul class="days">${fx}</ul></details>` : "");
+}
+
+function newsHTML(n){
+  if (!n?.items?.length) return `<p class="loading">No headlines right now.</p>`;
+  const counts = {};
+  n.items.forEach(it => it.tags.forEach(t => { counts[t.name] = (counts[t.name] || 0) + 1; }));
+  const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([k]) => k);
+  const filters = [["all", "All"], ["role:coach", "Coaches"], ["role:ex", "Former"], ...top.map(t => [`p:${t}`, t])];
+  const keep = it => NEWSFILTER === "all" ? true
+    : NEWSFILTER.startsWith("role:") ? it.tags.some(t => t.role === NEWSFILTER.slice(5))
+    : it.tags.some(t => t.name === NEWSFILTER.slice(2));
+  const items = n.items.filter(keep).slice(0, 50);
+  return `<div class="chips">${filters.map(([k, l]) => `<button data-nf="${esc(k)}" aria-pressed="${NEWSFILTER === k}">${esc(l)}</button>`).join("")}</div>
+    <ul class="news">${items.map(it => `<li><a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.title)}</a>
+      <div class="meta">${esc(it.source)}, ${ago(it.date)}</div>
+      ${it.tags.map(t => `<span class="tag ${t.role}">${esc(t.name)}${ROLE[t.role] ? " (" + ROLE[t.role] + ")" : ""}</span>`).join("")}</li>`).join("") || `<li class="meta">Nothing for this filter in the last few days.</li>`}</ul>`;
+}
+
+function infoHTML(i){
+  if (!i) return "";
+  const t = i.table || [];
+  const me = t.findIndex(r => r.mine);
+  const show = t.filter((r, k) => k < 4 || Math.abs(k - me) <= 2);
+  const table = t.length ? `<h2>League table</h2><table class="table">${show.map(r => `<tr class="${r.mine ? "mine" : ""}"><td>${r.rank}</td><td>${esc(r.team)}</td><td class="n">${esc(r.played)}</td><td class="n">${esc(r.gd)}</td><td class="n"><b>${esc(r.points)}</b></td></tr>`).join("")}</table>` : "";
+  const vids = i.videos?.length ? `<h2>Latest videos</h2><div class="vids">${i.videos.map(v => `<a href="${esc(v.url)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(v.thumb)}" alt="">${esc(v.title)}</a>`).join("")}</div>` : "";
+  const coaches = i.coaches?.length ? `<p><b>Coach:</b> ${i.coaches.map(c => esc(c.name)).join(", ")}</p>` : "";
+  const inj = i.injured?.length ? `<p><b>Injured:</b> ${i.injured.map(p => `${esc(p.name)} (${esc(p.injury)})`).join(", ")}</p>` : "";
+  const squad = i.squad?.length ? `<details><summary>Squad (${i.squad.length})</summary>${coaches}${inj}<div class="squad">${i.squad.map(p => `<div>${p.number ? esc(p.number) + ". " : ""}${esc(p.name)} <span class="meta">${esc(p.pos)}${p.team && i.squad.some(q => q.team !== p.team) ? ", " + esc(p.team) : ""}</span></div>`).join("")}</div></details>` : "";
+  const about = i.about ? `<h2>About</h2><div class="about">${i.about.image ? `<img src="${esc(i.about.image)}" alt="">` : ""}${esc(i.about.text)} <a href="${esc(i.about.url)}" target="_blank" rel="noopener">Read more</a></div>` : "";
+  return table + vids + `<h2>Squad</h2>` + squad + about;
+}
+
+function messiHTML(st){
+  if (!st?.games?.length) return "";
+  const t = st.totals;
+  return `<h2>Messi, last ${t.matches} matches</h2>
+    <div class="figures"><div class="fig"><b>${t.goals}</b><span>goals</span></div><div class="fig"><b>${t.assists}</b><span>assists</span></div><div class="fig"><b>${t.shots}</b><span>shots</span></div></div>
+    <ul class="days">${st.games.map(g => `<li><span class="d">${esc(g.match)}</span><span>${g.goals ? "⚽".repeat(g.goals) : ""}${g.assists ? " 🅰️".repeat(g.assists) : ""}</span>
+      <span class="meta">${new Date(g.date).toLocaleDateString([], {day:"numeric", month:"short"})}, ${esc(g.competition)}${g.started ? "" : ", off the bench"}</span><span class="meta">${g.shots} shots, ${g.on_target} on target</span></li>`).join("")}</ul>`;
+}
+
+const HUBDATA = {};
+async function loadHub(id, quiet){
+  HUB = id; store.set("vigil.hub", id);
+  document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.hub === id));
+  const box = $("#hub");
+  if (!quiet) box.innerHTML = `<p class="loading">Watching ${id === "messi" ? "Messi" : id === "barcelona" ? "Barça" : "Liverpool"}…</p>`;
+  const get = what => getJSON(`/api/hub/${id}/${what}`).catch(() => null);
+  const [m, n, i, st] = await Promise.all([get("matches"), get("news"), quiet ? Promise.resolve(HUBDATA[id]?.i) : get("info"), id === "messi" && !quiet ? get("stats") : Promise.resolve(HUBDATA[id]?.st)]);
+  if (HUB !== id) return;
+  HUBDATA[id] = {m, n, i, st};
+  renderHub();
+  clearTimeout(hubTimer);
+  if (m?.live) hubTimer = setTimeout(() => !$("#tab-clubs").hidden && loadHub(id, true), 45000);
+}
+
+function renderHub(){
+  const d = HUBDATA[HUB] || {};
+  if (!d.m && !d.n && !d.i){
+    $("#hub").innerHTML = `<p class="empty bracket quiet">${corners}Couldn't reach the club feeds. Check your connection and try again.</p>`;
+    return;
+  }
+  $("#hub").innerHTML = (d.m ? matchCentre(d.m) + resultsList(d.m) : "") + messiHTML(d.st) +
+    `<h2>Latest news</h2>${newsHTML(d.n)}` + infoHTML(d.i);
+  $("#hub").querySelectorAll("[data-nf]").forEach(b => b.onclick = () => { NEWSFILTER = b.dataset.nf; renderHub(); });
+}
+
+document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => { NEWSFILTER = "all"; loadHub(b.dataset.hub); }));
+
 function show(tab){
+  if (tab === "clubs" && !HUBDATA[HUB]) loadHub(HUB);
   document.querySelectorAll("main > section").forEach(s => s.hidden = s.dataset.tab !== tab);
   document.querySelectorAll("nav button").forEach(b => {
     if (b.dataset.go === tab) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
