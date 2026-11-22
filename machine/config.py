@@ -18,8 +18,8 @@ COMPETITIONS = {
     135: ("Serie A", 2, "I1"),
     78: ("Bundesliga", 2, "D1"),
     61: ("Ligue 1", 2, "F1"),
-    88: ("Eredivisie", 2, "N1"),
-    94: ("Primeira Liga", 2, "P1"),
+    88: ("Eredivisie", 3, "N1"),
+    94: ("Primeira Liga", 3, "P1"),
     3: ("UEFA Europa League", 3, None),
     848: ("UEFA Conference League", 4, None),
     # International breaks
@@ -33,6 +33,12 @@ COMPETITIONS = {
     34: ("World Cup Qualifiers - South America", 3, None),
     10: ("International Friendlies", 5, None),
 }
+
+# The owner's clubs: their matches always make the list when in the window
+# (API-Football team ids: Liverpool, Barcelona, Inter Miami, Argentina)
+FOLLOWED_TEAMS = {40, 529, 9568, 26}
+# Signals tested on history; edges built mostly on anything else stay "Lean"
+PROVEN_PARAMETERS = {"performance", "tactical", "context", "market"}
 
 # MLS lives in its own corner, not in the 12
 MLS = {253: ("MLS", 1, "USA")}

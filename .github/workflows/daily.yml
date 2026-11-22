@@ -10,6 +10,10 @@ on:
     - cron: "37 6 * * *"   # 07:37
     - cron: "3 7 * * *"    # 08:03
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "full (default) or refresh (re-select, research only new matches)"
+        default: full
 
 permissions:
   contents: write
@@ -58,7 +62,7 @@ jobs:
         continue-on-error: true
       - name: Research today and publish picks
         if: env.SKIP != 'true'
-        run: python -m machine.daily
+        run: python -m machine.daily ${{ github.event.inputs.mode == 'refresh' && '--refresh' || '' }}
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
       - name: Save the Machine's memory

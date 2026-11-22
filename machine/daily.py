@@ -53,6 +53,10 @@ def window_end(day: str) -> datetime:
 
 
 def choose_fixtures(all_fixtures: list, now: datetime, until: datetime, comps: dict, limit: int) -> list:
+    """Followed clubs first, then by competition priority, spreading the
+    slots across leagues (round-robin) instead of taking the earliest
+    kickoffs from one league."""
+    from .config import FOLLOWED_TEAMS
     keep, seen = [], set()
     for f in all_fixtures:
         lid = f["league"]["id"]
@@ -63,8 +67,20 @@ def choose_fixtures(all_fixtures: list, now: datetime, until: datetime, comps: d
             continue
         seen.add(f["fixture"]["id"])
         keep.append((comps[lid][1], ko, f))
-    keep.sort(key=lambda x: (x[0], x[1]))
-    return [f for _, _, f in keep[:limit]]
+    followed = [x for x in keep if {x[2]["teams"]["home"]["id"], x[2]["teams"]["away"]["id"]} & FOLLOWED_TEAMS]
+    rest = [x for x in keep if x not in followed]
+    chosen = [x[2] for x in sorted(followed, key=lambda x: x[1])]
+    for prio in sorted({x[0] for x in rest}):
+        by_league = {}
+        for x in sorted((x for x in rest if x[0] == prio), key=lambda x: x[1]):
+            by_league.setdefault(x[2]["league"]["id"], []).append(x[2])
+        while any(by_league.values()) and len(chosen) < limit:
+            for lid in list(by_league):
+                if by_league[lid] and len(chosen) < limit:
+                    chosen.append(by_league[lid].pop(0))
+        if len(chosen) >= limit:
+            break
+    return chosen[:limit]
 
 
 def weather(city: str | None, country: str | None, kickoff: datetime) -> dict | None:
@@ -178,7 +194,8 @@ def pressure(table: list, row: dict) -> str | None:
     return None
 
 
-def gather(api: ApiFootball, day: str, now: datetime, models: dict, history: pd.DataFrame) -> list[dict]:
+def gather(api: ApiFootball, day: str, now: datetime, models: dict, history: pd.DataFrame,
+           existing: dict | None = None) -> list[dict]:
     until = window_end(day)
     pool = api.get("fixtures", date=day, timezone=TIMEZONE)
     try:  # matches after midnight up to 06:00 (e.g. MLS) live on tomorrow's list
@@ -189,8 +206,12 @@ def gather(api: ApiFootball, day: str, now: datetime, models: dict, history: pd.
     mls = choose_fixtures(pool, now, until, MLS, MLS_MAX)
     recent = archive_results(api, day)
     dossiers, tables = [], {}
+    existing = existing or {}
     for f in main + mls:
         corner = "mls" if f["league"]["id"] in MLS else "main"
+        if f["fixture"]["id"] in existing:  # already researched today: reuse
+            dossiers.append(existing[f["fixture"]["id"]])
+            continue
         # MLS research is skipped only if the budget can't cover its minimum
         if api.remaining <= RESERVED_REQUESTS:
             print("Budget reserve reached: stopping research early")
@@ -426,6 +447,8 @@ def main():
     ap.add_argument("--date")
     ap.add_argument("--replay", action="store_true",
                     help="re-decide from saved research without using API requests")
+    ap.add_argument("--refresh", action="store_true",
+                    help="re-select today's matches; research only the ones not done yet")
     a = ap.parse_args()
     now = datetime.now(TZ)
     day = a.date or now.date().isoformat()
@@ -442,7 +465,8 @@ def main():
         print(f"{day}: replayed {len(dossiers)} fixtures -> {path}")
         return
     api = ApiFootball(day=day)
-    dossiers = gather(api, day, now, models, history)
+    existing = {d["fixture_id"]: d for d in load_dossiers(day, models)} if a.refresh else None
+    dossiers = gather(api, day, now, models, history, existing)
     save_dossiers(day, dossiers)
     decisions = analyse(dossiers, state)
     path = publish(day, dossiers, decisions, api.used, state)

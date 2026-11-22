@@ -200,6 +200,12 @@ def evaluate_fixture(dossier: dict, results: dict, catalog: list[dict], weights:
             reasons.append(f"Best edge is only {best['edge']:.1%} (needs {gates['min_edge']:.0%})")
         if not best["survives"]:
             reasons.append("The strongest candidate did not survive the devil's advocate")
+        from .config import PROVEN_PARAMETERS
+        unproven = sum(max(sh, 0) for n, sh in best.get("drivers", []) if n not in PROVEN_PARAMETERS)
+        proven = sum(max(sh, 0) for n, sh in best.get("drivers", []) if n in PROVEN_PARAMETERS)
+        if unproven > proven:
+            reasons.append("Most of the edge comes from injuries, weather or rest, signals not yet proven on "
+                           "history (and the bookmakers already price known injuries)")
     if not best:
         decision.update(verdict="NO BET", reasons=reasons)
         return decision
