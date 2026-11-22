@@ -1,413 +1,11 @@
 {
  "date": "2026-11-22",
- "generated_at": "2026-11-22T06:58+01:00",
+ "generated_at": "2026-11-22T07:02+01:00",
  "brain_version": 0,
- "requests_used": 50,
- "pick_of_the_day": 1,
+ "requests_used": 64,
+ "pick_of_the_day": 2,
  "accumulator": null,
  "fixtures": [
-  {
-   "fixture_id": 1552232,
-   "kickoff": "2026-11-22T12:15:00+01:00",
-   "corner": "main",
-   "league_code": "N1",
-   "competition": "Eredivisie",
-   "round": "Regular Season - 13",
-   "home": "Twente",
-   "away": "Willem II",
-   "home_fd": "Twente",
-   "away_fd": "Willem II",
-   "home_logo": "https://media.api-sports.io/football/teams/415.png",
-   "away_logo": "https://media.api-sports.io/football/teams/195.png",
-   "research_score": 68.9,
-   "prediction": {
-    "expected_goals": [
-     3.39,
-     0.68
-    ],
-    "scores": [
-     {
-      "score": "3-0",
-      "p": 0.113
-     },
-     {
-      "score": "2-0",
-      "p": 0.098
-     },
-     {
-      "score": "4-0",
-      "p": 0.098
-     }
-    ],
-    "scorers": {}
-   },
-   "parameters": {
-    "context": {
-     "score": 92.5,
-     "coverage": 0.9,
-     "evidence": [
-      "Eredivisie, Regular Season - 13"
-     ]
-    },
-    "performance": {
-     "score": 70.0,
-     "coverage": 1.0,
-     "evidence": [
-      "Twente's chances created (xG) point to 2.85 goals here, vs 3.41 in the odds",
-      "Willem II's chances created (xG) point to 0.81 goals here, vs 0.68 in the odds",
-      "Twente last 5: DLWWD (15 scored, 5 conceded)",
-      "Willem II last 5: LLLLD (5 scored, 20 conceded)"
-     ]
-    },
-    "squad": {
-     "score": 55.0,
-     "coverage": 0.55,
-     "evidence": [
-      "Twente: 3 ruled out (M. Bruns, F. Thorvaldsen, L. Unnerstall)",
-      "Twente doubts: S. Lemkin",
-      "Willem II: 3 ruled out (T. Didillon Hodl, J. Hoogma, A. Lachkar)"
-     ]
-    },
-    "tactical": {
-     "score": 58.0,
-     "coverage": 0.6,
-     "evidence": [
-      "Styles point to a high corners count (11.3 expected)",
-      "Styles point to a low fouls count (18.3 expected)"
-     ]
-    },
-    "external": {
-     "score": 73.3,
-     "coverage": 0.67,
-     "evidence": [
-      "Weather is no factor (7\u00b0C, 4 km/h wind)"
-     ]
-    },
-    "market": {
-     "score": 75.7,
-     "coverage": 0.76,
-     "evidence": [
-      "329 selections priced by up to 3 bookmakers",
-      "Market expects 3.41 - 0.68 goals"
-     ]
-    }
-   },
-   "adjustments": {
-    "goals_a": -0.0006,
-    "goals_h": -0.0038
-   },
-   "candidates_considered": 15,
-   "ghost_picks": [
-    {
-     "id": "home-team-fouls-over-under-over-10-5",
-     "market": "Home Team Fouls Over/Under",
-     "selection": "Over 10.5",
-     "licence": "probation",
-     "p": 0.2689,
-     "p_market": 0.2614,
-     "push": 0.0,
-     "edge": 0.0289,
-     "p_market_sim": 0.2614,
-     "priced": false
-    },
-    {
-     "id": "1x2-offsides-away",
-     "market": "1X2 Offsides",
-     "selection": "Away",
-     "licence": "probation",
-     "p": 0.3617,
-     "p_market": 0.3542,
-     "push": 0.0,
-     "edge": 0.0212,
-     "p_market_sim": 0.3542,
-     "priced": false
-    },
-    {
-     "id": "1st-half-fouls-1x2-home",
-     "market": "1st Half Fouls 1X2",
-     "selection": "Home",
-     "licence": "probation",
-     "p": 0.3903,
-     "p_market": 0.3826,
-     "push": 0.0,
-     "edge": 0.0203,
-     "p_market_sim": 0.3826,
-     "priced": false
-    },
-    {
-     "id": "away-team-total-corners-under-2-5",
-     "market": "Away Team Total Corners",
-     "selection": "Under 2.5",
-     "licence": "probation",
-     "p": 0.475,
-     "p_market": 0.4666,
-     "push": 0.0,
-     "edge": 0.0181,
-     "p_market_sim": 0.4666,
-     "priced": false
-    },
-    {
-     "id": "away-team-corner-range-0-2",
-     "market": "Away Team Corner Range",
-     "selection": "0-2",
-     "licence": "probation",
-     "p": 0.475,
-     "p_market": 0.4666,
-     "push": 0.0,
-     "edge": 0.0181,
-     "p_market_sim": 0.4666,
-     "priced": false
-    }
-   ],
-   "verdict": "PICK",
-   "tier": "Lean",
-   "pick": {
-    "id": "2nd-half-total-under-1-5",
-    "market": "2nd Half - Total",
-    "selection": "Under 1.5",
-    "licence": "licensed",
-    "p": 0.3405,
-    "p_market": 0.3373,
-    "push": 0.0,
-    "edge": 0.0094,
-    "p_market_sim": 0.3301,
-    "priced": true,
-    "focus": 1.0,
-    "conviction": 0.00416,
-    "drivers": [
-     [
-      "squad",
-      0.8710899985175383
-     ],
-     [
-      "tactical",
-      0.5488149948113722
-     ],
-     [
-      "performance",
-      -0.5308062676042535
-     ]
-    ],
-    "against": [
-     "Performance points the other way",
-     "Even if everything is right, it loses about 66% of the time"
-    ],
-    "survives": true,
-    "min_odds": 3.0,
-    "why": "Bookmakers expect about 3.4 goals for Twente and 0.7 for Willem II. The research finds nothing the market has missed, so this is the closest to fair value. It wins about 34% of the time; only worth it at 3.0 or better."
-   },
-   "reasons": [
-    "Research strength 69 is below the bar of 70",
-    "Best edge is only 0.9% (needs 6%)"
-   ],
-   "thesis": [
-    "Twente: 3 ruled out (M. Bruns, F. Thorvaldsen, L. Unnerstall)",
-    "Twente doubts: S. Lemkin",
-    "Willem II: 3 ruled out (T. Didillon Hodl, J. Hoogma, A. Lachkar)",
-    "Styles point to a high corners count (11.3 expected)"
-   ],
-   "pick_of_the_day": false
-  },
-  {
-   "fixture_id": 1550201,
-   "kickoff": "2026-11-22T12:30:00+01:00",
-   "corner": "main",
-   "league_code": "I1",
-   "competition": "Serie A",
-   "round": "Regular Season - 12",
-   "home": "Juventus",
-   "away": "Venezia",
-   "home_fd": "Juventus",
-   "away_fd": "Venezia",
-   "home_logo": "https://media.api-sports.io/football/teams/496.png",
-   "away_logo": "https://media.api-sports.io/football/teams/517.png",
-   "research_score": 75.0,
-   "prediction": {
-    "expected_goals": [
-     2.16,
-     0.76
-    ],
-    "scores": [
-     {
-      "score": "2-0",
-      "p": 0.126
-     },
-     {
-      "score": "1-0",
-      "p": 0.115
-     },
-     {
-      "score": "2-1",
-      "p": 0.094
-     }
-    ],
-    "scorers": {}
-   },
-   "parameters": {
-    "context": {
-     "score": 92.5,
-     "coverage": 0.9,
-     "evidence": [
-      "Serie A, Regular Season - 12"
-     ]
-    },
-    "performance": {
-     "score": 90.0,
-     "coverage": 1.0,
-     "evidence": [
-      "Season stats rate Juventus lower than the bookmakers do (1.80 vs 2.25 goals). In past seasons the bookmakers were right in cases like this, and teams went even further beyond the stats",
-      "Season stats rate Venezia lower than the bookmakers do (0.66 vs 0.79 goals). In past seasons the bookmakers were right in cases like this, and teams went even further beyond the stats",
-      "Juventus's chances created (xG) point to 1.72 goals here, vs 2.25 in the odds",
-      "Venezia's chances created (xG) point to 0.96 goals here, vs 0.79 in the odds",
-      "Juventus last 5: LWLWD (6 scored, 7 conceded)",
-      "Venezia last 5: WLLLW (3 scored, 5 conceded)"
-     ]
-    },
-    "squad": {
-     "score": 55.0,
-     "coverage": 0.55,
-     "evidence": [
-      "Juventus: 7 ruled out (N. Gonzalez, K. Grabara, P. Kalulu, M. Locatelli)",
-      "Venezia: 6 ruled out (A. Adorante, T. Basic, T. Correia, B. Franjic)"
-     ]
-    },
-    "tactical": {
-     "score": 58.0,
-     "coverage": 0.6,
-     "evidence": [
-      "Venezia create lots of shots but score fewer goals. In past seasons teams like this kept underperforming against the odds",
-      "Styles point to a high corners count (10.8 expected)",
-      "Styles point to a low fouls count (21.2 expected)"
-     ]
-    },
-    "external": {
-     "score": 73.3,
-     "coverage": 0.67,
-     "evidence": [
-      "Weather is no factor (8\u00b0C, 6 km/h wind)"
-     ]
-    },
-    "market": {
-     "score": 81.2,
-     "coverage": 0.81,
-     "evidence": [
-      "339 selections priced by up to 3 bookmakers",
-      "Market expects 2.25 - 0.79 goals"
-     ]
-    }
-   },
-   "adjustments": {
-    "goals_a": -0.0416,
-    "goals_h": -0.0392
-   },
-   "candidates_considered": 16,
-   "ghost_picks": [
-    {
-     "id": "shots-over-under-under-25-5",
-     "market": "Shots Over/Under",
-     "selection": "Under 25.5",
-     "licence": "probation",
-     "p": 0.351,
-     "p_market": 0.3236,
-     "push": 0.0,
-     "edge": 0.0848,
-     "p_market_sim": 0.3236,
-     "priced": false
-    },
-    {
-     "id": "shots-on-target-over-under-under-7-5",
-     "market": "Shots on Target Over/Under",
-     "selection": "Under 7.5",
-     "licence": "probation",
-     "p": 0.3251,
-     "p_market": 0.3004,
-     "push": 0.0,
-     "edge": 0.0819,
-     "p_market_sim": 0.3004,
-     "priced": false
-    },
-    {
-     "id": "shots-over-under-under-24-5",
-     "market": "Shots Over/Under",
-     "selection": "Under 24.5",
-     "licence": "probation",
-     "p": 0.29,
-     "p_market": 0.2683,
-     "push": 0.0,
-     "edge": 0.0809,
-     "p_market_sim": 0.2683,
-     "priced": false
-    },
-    {
-     "id": "over-under-gg-ng-under-2-5-no",
-     "market": "Over/Under & GG/NG",
-     "selection": "Under 2.5 & No",
-     "licence": "licensed",
-     "p": 0.3467,
-     "p_market": 0.321,
-     "push": 0.0,
-     "edge": 0.0802,
-     "p_market_sim": 0.321,
-     "priced": false
-    },
-    {
-     "id": "double-chance-total-home-away-under-2-5",
-     "market": "Double Chance & Total",
-     "selection": "Home/Away & Under 2.5",
-     "licence": "licensed",
-     "p": 0.2913,
-     "p_market": 0.2702,
-     "push": 0.0,
-     "edge": 0.0779,
-     "p_market_sim": 0.2702,
-     "priced": false
-    }
-   ],
-   "verdict": "PICK",
-   "tier": "Strong",
-   "pick": {
-    "id": "over-under-under-2-5",
-    "market": "Over/Under",
-    "selection": "Under 2.5",
-    "licence": "licensed",
-    "p": 0.4455,
-    "p_market": 0.4158,
-    "push": 0.0,
-    "edge": 0.0714,
-    "p_market_sim": 0.4089,
-    "priced": true,
-    "focus": 1.0,
-    "conviction": 0.03932,
-    "drivers": [
-     [
-      "squad",
-      0.9486284304649839
-     ],
-     [
-      "tactical",
-      0.2516874704399428
-     ],
-     [
-      "performance",
-      -0.1918204132123553
-     ]
-    ],
-    "against": [
-     "Even if everything is right, it loses about 55% of the time"
-    ],
-    "survives": true,
-    "min_odds": 2.29,
-    "why": "Bookmakers expect about 2.2 goals for Juventus and 0.8 for Venezia. The Machine's research points to fewer goals for Juventus (-4%) and fewer goals for Venezia (-4%), mostly because of who is missing and how the two styles meet. It wins about 45% of the time; only worth it at 2.29 or better."
-   },
-   "reasons": [],
-   "thesis": [
-    "Juventus: 7 ruled out (N. Gonzalez, K. Grabara, P. Kalulu, M. Locatelli)",
-    "Venezia: 6 ruled out (A. Adorante, T. Basic, T. Correia, B. Franjic)",
-    "Venezia create lots of shots but score fewer goals. In past seasons teams like this kept underperforming against the odds",
-    "Styles point to a high corners count (10.8 expected)"
-   ],
-   "pick_of_the_day": true
-  },
   {
    "fixture_id": 1570455,
    "kickoff": "2026-11-22T14:00:00+01:00",
@@ -496,8 +94,8 @@
     }
    },
    "adjustments": {
-    "goals_a": -0.0107,
-    "goals_h": 0.0227
+    "goals_h": 0.0227,
+    "goals_a": -0.0107
    },
    "candidates_considered": 21,
    "ghost_picks": [
@@ -611,36 +209,36 @@
    "pick_of_the_day": false
   },
   {
-   "fixture_id": 1552225,
-   "kickoff": "2026-11-22T14:30:00+01:00",
+   "fixture_id": 1557473,
+   "kickoff": "2026-11-22T17:30:00+01:00",
    "corner": "main",
-   "league_code": "N1",
-   "competition": "Eredivisie",
-   "round": "Regular Season - 13",
-   "home": "Ajax",
-   "away": "ADO Den Haag",
-   "home_fd": "Ajax",
-   "away_fd": "Den Haag",
-   "home_logo": "https://media.api-sports.io/football/teams/194.png",
-   "away_logo": "https://media.api-sports.io/football/teams/198.png",
-   "research_score": 62.8,
+   "league_code": "E0",
+   "competition": "Premier League",
+   "round": "Regular Season - 11",
+   "home": "Liverpool",
+   "away": "Manchester United",
+   "home_fd": "Liverpool",
+   "away_fd": "Man United",
+   "home_logo": "https://media.api-sports.io/football/teams/40.png",
+   "away_logo": "https://media.api-sports.io/football/teams/33.png",
+   "research_score": 75.2,
    "prediction": {
     "expected_goals": [
-     3.2,
-     0.84
+     2.06,
+     1.18
     ],
     "scores": [
      {
-      "score": "3-0",
-      "p": 0.099
+      "score": "1-1",
+      "p": 0.104
+     },
+     {
+      "score": "2-1",
+      "p": 0.096
      },
      {
       "score": "2-0",
-      "p": 0.09
-     },
-     {
-      "score": "3-1",
-      "p": 0.081
+      "p": 0.086
      }
     ],
     "scorers": {}
@@ -650,191 +248,199 @@
      "score": 92.5,
      "coverage": 0.9,
      "evidence": [
-      "Eredivisie, Regular Season - 13"
+      "Premier League, Regular Season - 11"
      ]
     },
     "performance": {
-     "score": 41.3,
-     "coverage": 0.59,
+     "score": 80.0,
+     "coverage": 1.0,
      "evidence": [
-      "Season stats rate Ajax lower than the bookmakers do (2.47 vs 3.13 goals). In past seasons the bookmakers were right in cases like this, and teams went even further beyond the stats",
-      "Season stats rate ADO Den Haag higher than the bookmakers do (0.99 vs 0.85 goals). In past seasons the bookmakers were right in cases like this, and teams went even further below the stats",
-      "Ajax's chances created (xG) point to 2.19 goals here, vs 3.13 in the odds",
-      "ADO Den Haag's chances created (xG) point to 1.16 goals here, vs 0.85 in the odds",
-      "Ajax last 5: DWWWD (11 scored, 6 conceded)",
-      "ADO Den Haag last 5: DWLLW (9 scored, 8 conceded)"
+      "Liverpool last 5: LWWLW (7 scored, 6 conceded)",
+      "Manchester United last 5: DDLLD (6 scored, 11 conceded)"
      ]
     },
     "squad": {
      "score": 55.0,
      "coverage": 0.55,
      "evidence": [
-      "Ajax: 3 ruled out (S. Adingra, K. Dolberg, V. Tsygankov)",
-      "ADO Den Haag: 1 ruled out (L. Reischl)"
+      "Liverpool: 4 ruled out (C. Bradley, H. Ekitike, G. Leoni, A. Nallo)",
+      "Manchester United: 3 ruled out (C. Baleba, B. Sesko, M. Ugarte)",
+      "Manchester United doubts: K. Darlow, A. Heaven, S. Lacey"
      ]
     },
     "tactical": {
      "score": 58.0,
      "coverage": 0.6,
-     "evidence": []
+     "evidence": [
+      "Styles point to a high corners count (10.5 expected)"
+     ]
     },
     "external": {
-     "score": 73.3,
-     "coverage": 0.67,
+     "score": 100.0,
+     "coverage": 1.0,
      "evidence": [
-      "Weather is no factor (9\u00b0C, 10 km/h wind)"
+      "Weather is no factor (7\u00b0C, 11 km/h wind)"
      ]
     },
     "market": {
      "score": 81.2,
      "coverage": 0.81,
      "evidence": [
-      "331 selections priced by up to 3 bookmakers",
-      "Market expects 3.13 - 0.85 goals"
+      "341 selections priced by up to 3 bookmakers",
+      "Market expects 2.06 - 1.22 goals"
      ]
     }
    },
    "adjustments": {
-    "goals_a": -0.0038,
-    "goals_h": 0.0225
+    "goals_h": -0.0009,
+    "yellows": 0.0111,
+    "goals_a": -0.0344
    },
-   "candidates_considered": 21,
+   "candidates_considered": 19,
    "ghost_picks": [
     {
-     "id": "halftime-fulltime-total-home-home-over-4-5",
-     "market": "Halftime/Fulltime & Total",
-     "selection": "Home/Home & Over 4.5",
-     "licence": "licensed",
-     "p": 0.2838,
-     "p_market": 0.2686,
+     "id": "shots-over-under-under-25-5",
+     "market": "Shots Over/Under",
+     "selection": "Under 25.5",
+     "licence": "probation",
+     "p": 0.2535,
+     "p_market": 0.2346,
      "push": 0.0,
-     "edge": 0.0568,
-     "p_market_sim": 0.2686,
+     "edge": 0.0803,
+     "p_market_sim": 0.2346,
      "priced": false
     },
     {
-     "id": "ht-ft-exact-goals-home-home-5",
-     "market": "HT/FT & Exact Goals",
-     "selection": "Home/Home & 5+",
-     "licence": "licensed",
-     "p": 0.2838,
-     "p_market": 0.2686,
+     "id": "shots-over-under-under-26-5",
+     "market": "Shots Over/Under",
+     "selection": "Under 26.5",
+     "licence": "probation",
+     "p": 0.3109,
+     "p_market": 0.2901,
      "push": 0.0,
-     "edge": 0.0568,
-     "p_market_sim": 0.2686,
+     "edge": 0.0717,
+     "p_market_sim": 0.2901,
      "priced": false
     },
     {
-     "id": "2nd-half-home-team-total-over-2-5",
-     "market": "2nd Half - Home Team Total",
-     "selection": "Over 2.5",
-     "licence": "licensed",
-     "p": 0.2653,
-     "p_market": 0.2528,
+     "id": "shots-over-under-under-27-5",
+     "market": "Shots Over/Under",
+     "selection": "Under 27.5",
+     "licence": "probation",
+     "p": 0.3699,
+     "p_market": 0.349,
+     "push": 0.0,
+     "edge": 0.0597,
+     "p_market_sim": 0.349,
+     "priced": false
+    },
+    {
+     "id": "1st-half-away-team-shots-o-u-under-4-5",
+     "market": "1st Half Away Team Shots O/U",
+     "selection": "Under 4.5",
+     "licence": "probation",
+     "p": 0.3463,
+     "p_market": 0.3299,
      "push": 0.0,
      "edge": 0.0496,
-     "p_market_sim": 0.2528,
+     "p_market_sim": 0.3299,
      "priced": false
     },
     {
-     "id": "handicap-home-0-3",
-     "market": "Handicap",
-     "selection": "Home (0:3)",
-     "licence": "licensed",
-     "p": 0.2641,
-     "p_market": 0.2517,
+     "id": "away-team-shots-over-under-under-11-5",
+     "market": "Away Team Shots Over/Under",
+     "selection": "Under 11.5",
+     "licence": "probation",
+     "p": 0.4202,
+     "p_market": 0.4016,
      "push": 0.0,
-     "edge": 0.0495,
-     "p_market_sim": 0.2517,
-     "priced": false
-    },
-    {
-     "id": "handicap-home-3-0",
-     "market": "Handicap",
-     "selection": "Home (-3.0)",
-     "licence": "licensed",
-     "p": 0.2641,
-     "p_market": 0.2517,
-     "push": 0.1843,
-     "edge": 0.0495,
-     "p_market_sim": 0.2517,
+     "edge": 0.0462,
+     "p_market_sim": 0.4016,
      "priced": false
     }
    ],
    "verdict": "PICK",
    "tier": "Lean",
    "pick": {
-    "id": "home-o-u-over-4-5",
-    "market": "Home O/U",
-    "selection": "Over 4.5",
+    "id": "away-o-u-under-0-5",
+    "market": "Away O/U",
+    "selection": "Under 0.5",
     "licence": "licensed",
-    "p": 0.2587,
-    "p_market": 0.243,
+    "p": 0.3048,
+    "p_market": 0.2936,
     "push": 0.0,
-    "edge": 0.0646,
-    "p_market_sim": 0.2059,
+    "edge": 0.0382,
+    "p_market_sim": 0.2948,
     "priced": true,
     "focus": 1.0,
-    "conviction": 0.02271,
+    "conviction": 0.01744,
     "drivers": [
      [
-      "performance",
-      0.7105511256929871
+      "squad",
+      0.7025226082817679
      ],
      [
       "tactical",
-      0.2594619709288085
+      0.05872825307067985
+     ],
+     [
+      "external",
+      0.0010087591552009486
+     ],
+     [
+      "performance",
+      -0.021191046196910347
      ]
     ],
     "against": [
-     "Even if everything is right, it loses about 74% of the time"
+     "Even if everything is right, it loses about 70% of the time"
     ],
     "survives": true,
-    "min_odds": 3.94,
-    "why": "Bookmakers expect about 3.1 goals for Ajax and 0.8 for ADO Den Haag. The Machine's research points to more goals for Ajax (+2%), mostly because of how the teams have really been playing and how the two styles meet. It wins about 26% of the time; only worth it at 3.94 or better."
+    "min_odds": 3.35,
+    "why": "Bookmakers expect about 2.1 goals for Liverpool and 1.2 for Manchester United. The Machine's research points to fewer goals for Manchester United (-3%), mostly because of who is missing. It wins about 30% of the time; only worth it at 3.35 or better."
    },
    "reasons": [
-    "Research strength 63 is below the bar of 70"
+    "Best edge is only 3.8% (needs 6%)",
+    "Most of the edge comes from injuries, weather or rest, signals not yet proven on history (and the bookmakers already price known injuries)"
    ],
    "thesis": [
-    "Season stats rate Ajax lower than the bookmakers do (2.47 vs 3.13 goals). In past seasons the bookmakers were right in cases like this, and teams went even further beyond the stats",
-    "Season stats rate ADO Den Haag higher than the bookmakers do (0.99 vs 0.85 goals). In past seasons the bookmakers were right in cases like this, and teams went even further below the stats",
-    "Ajax's chances created (xG) point to 2.19 goals here, vs 3.13 in the odds",
-    "ADO Den Haag's chances created (xG) point to 1.16 goals here, vs 0.85 in the odds"
+    "Liverpool: 4 ruled out (C. Bradley, H. Ekitike, G. Leoni, A. Nallo)",
+    "Manchester United: 3 ruled out (C. Baleba, B. Sesko, M. Ugarte)",
+    "Manchester United doubts: K. Darlow, A. Heaven, S. Lacey"
    ],
    "pick_of_the_day": false
   },
   {
-   "fixture_id": 1552230,
-   "kickoff": "2026-11-22T14:30:00+01:00",
+   "fixture_id": 1550201,
+   "kickoff": "2026-11-22T12:30:00+01:00",
    "corner": "main",
-   "league_code": "N1",
-   "competition": "Eredivisie",
-   "round": "Regular Season - 13",
-   "home": "Sparta Rotterdam",
-   "away": "AZ Alkmaar",
-   "home_fd": "Sparta Rotterdam",
-   "away_fd": "AZ Alkmaar",
-   "home_logo": "https://media.api-sports.io/football/teams/426.png",
-   "away_logo": "https://media.api-sports.io/football/teams/201.png",
-   "research_score": 69.9,
+   "league_code": "I1",
+   "competition": "Serie A",
+   "round": "Regular Season - 12",
+   "home": "Juventus",
+   "away": "Venezia",
+   "home_fd": "Juventus",
+   "away_fd": "Venezia",
+   "home_logo": "https://media.api-sports.io/football/teams/496.png",
+   "away_logo": "https://media.api-sports.io/football/teams/517.png",
+   "research_score": 75.0,
    "prediction": {
     "expected_goals": [
-     1.29,
-     2.06
+     2.16,
+     0.76
     ],
     "scores": [
      {
-      "score": "1-2",
-      "p": 0.1
+      "score": "2-0",
+      "p": 0.126
      },
      {
-      "score": "1-1",
-      "p": 0.097
+      "score": "1-0",
+      "p": 0.115
      },
      {
-      "score": "0-2",
-      "p": 0.073
+      "score": "2-1",
+      "p": 0.094
      }
     ],
     "scorers": {}
@@ -844,66 +450,70 @@
      "score": 92.5,
      "coverage": 0.9,
      "evidence": [
-      "Eredivisie, Regular Season - 13"
+      "Serie A, Regular Season - 12"
      ]
     },
     "performance": {
-     "score": 70.0,
+     "score": 90.0,
      "coverage": 1.0,
      "evidence": [
-      "Season stats rate AZ Alkmaar lower than the bookmakers do (1.75 vs 2.10 goals). In past seasons the bookmakers were right in cases like this, and teams went even further beyond the stats",
-      "Sparta Rotterdam's chances created (xG) point to 1.61 goals here, vs 1.29 in the odds",
-      "Sparta Rotterdam last 5: DWLWL (11 scored, 12 conceded)",
-      "AZ Alkmaar last 5: LDLLW (6 scored, 10 conceded)"
+      "Season stats rate Juventus lower than the bookmakers do (1.80 vs 2.25 goals). In past seasons the bookmakers were right in cases like this, and teams went even further beyond the stats",
+      "Season stats rate Venezia lower than the bookmakers do (0.66 vs 0.79 goals). In past seasons the bookmakers were right in cases like this, and teams went even further beyond the stats",
+      "Juventus's chances created (xG) point to 1.72 goals here, vs 2.25 in the odds",
+      "Venezia's chances created (xG) point to 0.96 goals here, vs 0.79 in the odds",
+      "Juventus last 5: LWLWD (6 scored, 7 conceded)",
+      "Venezia last 5: WLLLW (3 scored, 5 conceded)"
      ]
     },
     "squad": {
      "score": 55.0,
      "coverage": 0.55,
      "evidence": [
-      "Sparta Rotterdam: 3 ruled out (M. Brouwer, T. Quintero, N. Verschuren)",
-      "AZ Alkmaar: 5 ruled out (J. Hornkamp, S. Resink, L. Schouten, K. Smit)"
+      "Juventus: 7 ruled out (N. Gonzalez, K. Grabara, P. Kalulu, M. Locatelli)",
+      "Venezia: 6 ruled out (A. Adorante, T. Basic, T. Correia, B. Franjic)"
      ]
     },
     "tactical": {
      "score": 58.0,
      "coverage": 0.6,
      "evidence": [
-      "Styles point to a high corners count (11.1 expected)"
+      "Venezia create lots of shots but score fewer goals. In past seasons teams like this kept underperforming against the odds",
+      "Styles point to a high corners count (10.8 expected)",
+      "Styles point to a low fouls count (21.2 expected)"
      ]
     },
     "external": {
      "score": 73.3,
      "coverage": 0.67,
      "evidence": [
-      "Weather is no factor (7\u00b0C, 9 km/h wind)"
+      "Weather is no factor (8\u00b0C, 6 km/h wind)"
      ]
     },
     "market": {
-     "score": 80.8,
+     "score": 81.2,
      "coverage": 0.81,
      "evidence": [
-      "318 selections priced by up to 3 bookmakers",
-      "Market expects 1.29 - 2.10 goals"
+      "339 selections priced by up to 3 bookmakers",
+      "Market expects 2.25 - 0.79 goals"
      ]
     }
    },
    "adjustments": {
-    "goals_a": -0.0177,
-    "goals_h": -0.0025
+    "goals_h": -0.0392,
+    "goals_a": -0.0416
    },
-   "candidates_considered": 18,
+   "candidates_considered": 16,
    "ghost_picks": [
     {
-     "id": "1st-half-booking-1x2-home",
-     "market": "1st Half - Booking 1X2",
-     "selection": "Home",
+     "id": "shots-over-under-under-25-5",
+     "market": "Shots Over/Under",
+     "selection": "Under 25.5",
      "licence": "probation",
-     "p": 0.2759,
-     "p_market": 0.265,
+     "p": 0.351,
+     "p_market": 0.3236,
      "push": 0.0,
-     "edge": 0.0411,
-     "p_market_sim": 0.265,
+     "edge": 0.0848,
+     "p_market_sim": 0.3236,
      "priced": false
     },
     {
@@ -911,493 +521,96 @@
      "market": "Shots on Target Over/Under",
      "selection": "Under 7.5",
      "licence": "probation",
-     "p": 0.2994,
-     "p_market": 0.2896,
+     "p": 0.3251,
+     "p_market": 0.3004,
      "push": 0.0,
-     "edge": 0.0338,
-     "p_market_sim": 0.2896,
+     "edge": 0.0819,
+     "p_market_sim": 0.3004,
      "priced": false
     },
     {
-     "id": "1st-half-away-team-shots-o-u-under-5-5",
-     "market": "1st Half Away Team Shots O/U",
-     "selection": "Under 5.5",
+     "id": "shots-over-under-under-24-5",
+     "market": "Shots Over/Under",
+     "selection": "Under 24.5",
      "licence": "probation",
-     "p": 0.3165,
-     "p_market": 0.307,
+     "p": 0.29,
+     "p_market": 0.2683,
      "push": 0.0,
-     "edge": 0.0309,
-     "p_market_sim": 0.307,
+     "edge": 0.0809,
+     "p_market_sim": 0.2683,
      "priced": false
     },
     {
-     "id": "1st-half-offsides-over-under-over-2-5",
-     "market": "1st Half Offsides Over/Under",
-     "selection": "Over 2.5",
-     "licence": "probation",
-     "p": 0.2727,
-     "p_market": 0.2651,
-     "push": 0.0,
-     "edge": 0.0285,
-     "p_market_sim": 0.2651,
-     "priced": false
-    },
-    {
-     "id": "2nd-half-away-team-total-under-0-5",
-     "market": "2nd Half - Away Team Total",
-     "selection": "Under 0.5",
+     "id": "over-under-gg-ng-under-2-5-no",
+     "market": "Over/Under & GG/NG",
+     "selection": "Under 2.5 & No",
      "licence": "licensed",
-     "p": 0.3195,
-     "p_market": 0.3109,
+     "p": 0.3467,
+     "p_market": 0.321,
      "push": 0.0,
-     "edge": 0.0278,
-     "p_market_sim": 0.3109,
+     "edge": 0.0802,
+     "p_market_sim": 0.321,
+     "priced": false
+    },
+    {
+     "id": "double-chance-total-home-away-under-2-5",
+     "market": "Double Chance & Total",
+     "selection": "Home/Away & Under 2.5",
+     "licence": "licensed",
+     "p": 0.2913,
+     "p_market": 0.2702,
+     "push": 0.0,
+     "edge": 0.0779,
+     "p_market_sim": 0.2702,
      "priced": false
     }
    ],
    "verdict": "PICK",
    "tier": "Lean",
    "pick": {
-    "id": "away-o-u-under-1-5",
-    "market": "Away O/U",
-    "selection": "Under 1.5",
+    "id": "over-under-under-2-5",
+    "market": "Over/Under",
+    "selection": "Under 2.5",
     "licence": "licensed",
-    "p": 0.3762,
-    "p_market": 0.3666,
+    "p": 0.4455,
+    "p_market": 0.4158,
     "push": 0.0,
-    "edge": 0.0263,
-    "p_market_sim": 0.3784,
+    "edge": 0.0714,
+    "p_market_sim": 0.4089,
     "priced": true,
     "focus": 1.0,
-    "conviction": 0.01241,
+    "conviction": 0.03932,
     "drivers": [
      [
       "squad",
-      1.180893523559625
+      0.9486284304649839
      ],
      [
       "tactical",
-      0.25632662536600165
+      0.2516874704399428
      ],
      [
       "performance",
-      -0.36172624679605353
+      -0.1918204132123553
      ]
     ],
     "against": [
-     "Performance points the other way",
-     "Even if everything is right, it loses about 62% of the time"
+     "Even if everything is right, it loses about 55% of the time"
     ],
     "survives": true,
-    "min_odds": 2.71,
-    "why": "Bookmakers expect about 1.3 goals for Sparta Rotterdam and 2.1 for AZ Alkmaar. The Machine's research points to fewer goals for AZ Alkmaar (-2%), mostly because of who is missing and how the two styles meet. It wins about 38% of the time; only worth it at 2.71 or better."
+    "min_odds": 2.29,
+    "why": "Bookmakers expect about 2.2 goals for Juventus and 0.8 for Venezia. The Machine's research points to fewer goals for Juventus (-4%) and fewer goals for Venezia (-4%), mostly because of who is missing and how the two styles meet. It wins about 45% of the time; only worth it at 2.29 or better."
    },
    "reasons": [
-    "Research strength 70 is below the bar of 70",
-    "Best edge is only 2.6% (needs 6%)"
+    "Most of the edge comes from injuries, weather or rest, signals not yet proven on history (and the bookmakers already price known injuries)"
    ],
    "thesis": [
-    "Sparta Rotterdam: 3 ruled out (M. Brouwer, T. Quintero, N. Verschuren)",
-    "AZ Alkmaar: 5 ruled out (J. Hornkamp, S. Resink, L. Schouten, K. Smit)",
-    "Styles point to a high corners count (11.1 expected)"
+    "Juventus: 7 ruled out (N. Gonzalez, K. Grabara, P. Kalulu, M. Locatelli)",
+    "Venezia: 6 ruled out (A. Adorante, T. Basic, T. Correia, B. Franjic)",
+    "Venezia create lots of shots but score fewer goals. In past seasons teams like this kept underperforming against the odds",
+    "Styles point to a high corners count (10.8 expected)"
    ],
-   "pick_of_the_day": false
-  },
-  {
-   "fixture_id": 1550199,
-   "kickoff": "2026-11-22T15:00:00+01:00",
-   "corner": "main",
-   "league_code": "I1",
-   "competition": "Serie A",
-   "round": "Regular Season - 12",
-   "home": "Bologna",
-   "away": "Udinese",
-   "home_fd": "Bologna",
-   "away_fd": "Udinese",
-   "home_logo": "https://media.api-sports.io/football/teams/500.png",
-   "away_logo": "https://media.api-sports.io/football/teams/494.png",
-   "research_score": 72.4,
-   "prediction": {
-    "expected_goals": [
-     1.69,
-     0.9
-    ],
-    "scores": [
-     {
-      "score": "1-1",
-      "p": 0.121
-     },
-     {
-      "score": "1-0",
-      "p": 0.12
-     },
-     {
-      "score": "2-0",
-      "p": 0.105
-     }
-    ],
-    "scorers": {}
-   },
-   "parameters": {
-    "context": {
-     "score": 92.5,
-     "coverage": 0.9,
-     "evidence": [
-      "Serie A, Regular Season - 12"
-     ]
-    },
-    "performance": {
-     "score": 80.0,
-     "coverage": 1.0,
-     "evidence": [
-      "Bologna's chances created (xG) point to 2.24 goals here, vs 1.75 in the odds",
-      "Udinese's chances created (xG) point to 1.14 goals here, vs 0.94 in the odds",
-      "Bologna last 5: LWWWW (11 scored, 7 conceded)",
-      "Udinese last 5: LLDLL (3 scored, 12 conceded)"
-     ]
-    },
-    "squad": {
-     "score": 55.0,
-     "coverage": 0.55,
-     "evidence": [
-      "Bologna: 5 ruled out (O. El Azzouzi, J. Enem, T. Heggem, E. Holm)",
-      "Udinese: 3 ruled out (D. Alaba, N. Bertola, I. Gueye)",
-      "Udinese doubts: K. Davis, E. Ebosse"
-     ]
-    },
-    "tactical": {
-     "score": 58.0,
-     "coverage": 0.6,
-     "evidence": []
-    },
-    "external": {
-     "score": 73.3,
-     "coverage": 0.67,
-     "evidence": [
-      "Heavy rain forecast (6.7 mm/h)"
-     ]
-    },
-    "market": {
-     "score": 80.6,
-     "coverage": 0.81,
-     "evidence": [
-      "331 selections priced by up to 3 bookmakers",
-      "Market expects 1.75 - 0.94 goals"
-     ]
-    }
-   },
-   "adjustments": {
-    "goals_a": -0.0491,
-    "goals_h": -0.0387
-   },
-   "candidates_considered": 22,
-   "ghost_picks": [
-    {
-     "id": "shots-over-under-under-22-5",
-     "market": "Shots Over/Under",
-     "selection": "Under 22.5",
-     "licence": "probation",
-     "p": 0.4282,
-     "p_market": 0.389,
-     "push": 0.0,
-     "edge": 0.1009,
-     "p_market_sim": 0.389,
-     "priced": false
-    },
-    {
-     "id": "over-under-under-2",
-     "market": "Over/Under",
-     "selection": "Under 2",
-     "licence": "licensed",
-     "p": 0.2646,
-     "p_market": 0.2426,
-     "push": 0.2576,
-     "edge": 0.0905,
-     "p_market_sim": 0.2426,
-     "priced": false
-    },
-    {
-     "id": "goal-bounds-0-1",
-     "market": "Goal Bounds",
-     "selection": "0-1",
-     "licence": "licensed",
-     "p": 0.2646,
-     "p_market": 0.2426,
-     "push": 0.0,
-     "edge": 0.0905,
-     "p_market_sim": 0.2426,
-     "priced": false
-    },
-    {
-     "id": "goal-range-0-1",
-     "market": "Goal Range",
-     "selection": "0-1",
-     "licence": "licensed",
-     "p": 0.2646,
-     "p_market": 0.2426,
-     "push": 0.0,
-     "edge": 0.0905,
-     "p_market_sim": 0.2426,
-     "priced": false
-    },
-    {
-     "id": "shots-on-target-over-under-under-5-5",
-     "market": "Shots on Target Over/Under",
-     "selection": "Under 5.5",
-     "licence": "probation",
-     "p": 0.261,
-     "p_market": 0.2396,
-     "push": 0.0,
-     "edge": 0.0895,
-     "p_market_sim": 0.2396,
-     "priced": false
-    }
-   ],
-   "verdict": "PICK",
-   "tier": "Strong",
-   "pick": {
-    "id": "over-under-under-1-5",
-    "market": "Over/Under",
-    "selection": "Under 1.5",
-    "licence": "licensed",
-    "p": 0.289,
-    "p_market": 0.265,
-    "push": 0.0,
-    "edge": 0.0905,
-    "p_market_sim": 0.2426,
-    "priced": true,
-    "focus": 1.0,
-    "conviction": 0.03875,
-    "drivers": [
-     [
-      "external",
-      0.7198854035244335
-     ],
-     [
-      "squad",
-      0.39422371819105195
-     ],
-     [
-      "performance",
-      -0.01570008152928978
-     ],
-     [
-      "tactical",
-      -0.11590367701648224
-     ]
-    ],
-    "against": [
-     "Even if everything is right, it loses about 71% of the time"
-    ],
-    "survives": true,
-    "min_odds": 3.53,
-    "why": "Bookmakers expect about 1.8 goals for Bologna and 0.9 for Udinese. The Machine's research points to fewer goals for Bologna (-4%) and fewer goals for Udinese (-5%), mostly because of rest, weather and the referee and who is missing. It wins about 29% of the time; only worth it at 3.53 or better."
-   },
-   "reasons": [],
-   "thesis": [
-    "Heavy rain forecast (6.7 mm/h)",
-    "Bologna: 5 ruled out (O. El Azzouzi, J. Enem, T. Heggem, E. Holm)",
-    "Udinese: 3 ruled out (D. Alaba, N. Bertola, I. Gueye)",
-    "Udinese doubts: K. Davis, E. Ebosse"
-   ],
-   "pick_of_the_day": false
-  },
-  {
-   "fixture_id": 1550206,
-   "kickoff": "2026-11-22T15:00:00+01:00",
-   "corner": "main",
-   "league_code": "I1",
-   "competition": "Serie A",
-   "round": "Regular Season - 12",
-   "home": "Sassuolo",
-   "away": "Genoa",
-   "home_fd": "Sassuolo",
-   "away_fd": "Genoa",
-   "home_logo": "https://media.api-sports.io/football/teams/488.png",
-   "away_logo": "https://media.api-sports.io/football/teams/495.png",
-   "research_score": 71.5,
-   "prediction": {
-    "expected_goals": [
-     1.25,
-     1.29
-    ],
-    "scores": [
-     {
-      "score": "1-1",
-      "p": 0.134
-     },
-     {
-      "score": "0-1",
-      "p": 0.096
-     },
-     {
-      "score": "1-0",
-      "p": 0.092
-     }
-    ],
-    "scorers": {}
-   },
-   "parameters": {
-    "context": {
-     "score": 92.5,
-     "coverage": 0.9,
-     "evidence": [
-      "Serie A, Regular Season - 12"
-     ]
-    },
-    "performance": {
-     "score": 80.0,
-     "coverage": 1.0,
-     "evidence": [
-      "Sassuolo last 5: LLLLL (6 scored, 19 conceded)",
-      "Genoa last 5: LWWWL (6 scored, 5 conceded)"
-     ]
-    },
-    "squad": {
-     "score": 55.0,
-     "coverage": 0.55,
-     "evidence": [
-      "Sassuolo: 5 ruled out (V. Adzic, D. Boloca, I. Kone, F. Leysen)",
-      "Sassuolo doubts: Y. Paz",
-      "Genoa doubts: M. Frendrup"
-     ]
-    },
-    "tactical": {
-     "score": 58.0,
-     "coverage": 0.6,
-     "evidence": []
-    },
-    "external": {
-     "score": 73.3,
-     "coverage": 0.67,
-     "evidence": [
-      "Heavy rain forecast (7.5 mm/h)"
-     ]
-    },
-    "market": {
-     "score": 76.2,
-     "coverage": 0.76,
-     "evidence": [
-      "333 selections priced by up to 2 bookmakers",
-      "Market expects 1.32 - 1.33 goals"
-     ]
-    }
-   },
-   "adjustments": {
-    "goals_a": -0.0293,
-    "goals_h": -0.0529
-   },
-   "candidates_considered": 24,
-   "ghost_picks": [
-    {
-     "id": "shots-over-under-under-22-5",
-     "market": "Shots Over/Under",
-     "selection": "Under 22.5",
-     "licence": "probation",
-     "p": 0.3927,
-     "p_market": 0.3613,
-     "push": 0.0,
-     "edge": 0.0871,
-     "p_market_sim": 0.3613,
-     "priced": false
-    },
-    {
-     "id": "shots-over-under-under-23-5",
-     "market": "Shots Over/Under",
-     "selection": "Under 23.5",
-     "licence": "probation",
-     "p": 0.4664,
-     "p_market": 0.4311,
-     "push": 0.0,
-     "edge": 0.082,
-     "p_market_sim": 0.4311,
-     "priced": false
-    },
-    {
-     "id": "over-under-under-2",
-     "market": "Over/Under",
-     "selection": "Under 2",
-     "licence": "licensed",
-     "p": 0.271,
-     "p_market": 0.2509,
-     "push": 0.256,
-     "edge": 0.0801,
-     "p_market_sim": 0.2509,
-     "priced": false
-    },
-    {
-     "id": "goal-bounds-0-1",
-     "market": "Goal Bounds",
-     "selection": "0-1",
-     "licence": "licensed",
-     "p": 0.271,
-     "p_market": 0.2509,
-     "push": 0.0,
-     "edge": 0.0801,
-     "p_market_sim": 0.2509,
-     "priced": false
-    },
-    {
-     "id": "goal-range-0-1",
-     "market": "Goal Range",
-     "selection": "0-1",
-     "licence": "licensed",
-     "p": 0.271,
-     "p_market": 0.2509,
-     "push": 0.0,
-     "edge": 0.0801,
-     "p_market_sim": 0.2509,
-     "priced": false
-    }
-   ],
-   "verdict": "PICK",
-   "tier": "Strong",
-   "pick": {
-    "id": "over-under-under-1-5",
-    "market": "Over/Under",
-    "selection": "Under 1.5",
-    "licence": "licensed",
-    "p": 0.2909,
-    "p_market": 0.2693,
-    "push": 0.0,
-    "edge": 0.0801,
-    "p_market_sim": 0.2509,
-    "priced": true,
-    "focus": 1.0,
-    "conviction": 0.03399,
-    "drivers": [
-     [
-      "external",
-      0.7735539365906227
-     ],
-     [
-      "squad",
-      0.33310390116799193
-     ],
-     [
-      "performance",
-      0.019563197985774824
-     ],
-     [
-      "tactical",
-      -0.06504302350783796
-     ]
-    ],
-    "against": [
-     "Even if everything is right, it loses about 71% of the time"
-    ],
-    "survives": true,
-    "min_odds": 3.51,
-    "why": "Bookmakers expect about 1.3 goals for Sassuolo and 1.3 for Genoa. The Machine's research points to fewer goals for Sassuolo (-5%) and fewer goals for Genoa (-3%), mostly because of rest, weather and the referee and who is missing. It wins about 29% of the time; only worth it at 3.51 or better."
-   },
-   "reasons": [],
-   "thesis": [
-    "Heavy rain forecast (7.5 mm/h)",
-    "Sassuolo: 5 ruled out (V. Adzic, D. Boloca, I. Kone, F. Leysen)",
-    "Sassuolo doubts: Y. Paz",
-    "Genoa doubts: M. Frendrup"
-   ],
-   "pick_of_the_day": false
+   "pick_of_the_day": true
   },
   {
    "fixture_id": 1552825,
@@ -1482,8 +695,8 @@
     }
    },
    "adjustments": {
-    "goals_a": -0.0013,
-    "goals_h": 0.026
+    "goals_h": 0.026,
+    "goals_a": -0.0013
    },
    "candidates_considered": 19,
    "ghost_picks": [
@@ -1673,9 +886,9 @@
     }
    },
    "adjustments": {
-    "goals_a": -0.005,
+    "goals_h": -0.01,
     "yellows": 0.024,
-    "goals_h": -0.01
+    "goals_a": -0.005
    },
    "candidates_considered": 17,
    "ghost_picks": [
@@ -1774,7 +987,8 @@
    },
    "reasons": [
     "Research strength 49 is below the bar of 70",
-    "Best edge is only 1.6% (needs 6%)"
+    "Best edge is only 1.6% (needs 6%)",
+    "Most of the edge comes from injuries, weather or rest, signals not yet proven on history (and the bookmakers already price known injuries)"
    ],
    "thesis": [
     "Hull City: 5 ruled out (I. Ansah, C. Hughes, E. Matazo, H. Morita)",
@@ -1868,8 +1082,8 @@
     }
    },
    "adjustments": {
-    "goals_a": 0.0163,
-    "goals_h": -0.0223
+    "goals_h": -0.0223,
+    "goals_a": 0.0163
    },
    "candidates_considered": 23,
    "ghost_picks": [
@@ -1971,7 +1185,8 @@
     "why": "Bookmakers expect about 1.7 goals for FC Augsburg and 1.8 for FSV Mainz 05. The Machine's research points to fewer goals for FC Augsburg (-2%) and more goals for FSV Mainz 05 (+2%), mostly because of who is missing and how the teams have really been playing. It wins about 41% of the time; only worth it at 2.52 or better."
    },
    "reasons": [
-    "Best edge is only 3.6% (needs 6%)"
+    "Best edge is only 3.6% (needs 6%)",
+    "Most of the edge comes from injuries, weather or rest, signals not yet proven on history (and the bookmakers already price known injuries)"
    ],
    "thesis": [
     "FC Augsburg: 5 ruled out (N. Banks, C. Brackelmann, H. Massengo, C. Matsima)",
@@ -2064,8 +1279,8 @@
     }
    },
    "adjustments": {
-    "goals_a": -0.0021,
-    "goals_h": -0.0084
+    "goals_h": -0.0084,
+    "goals_a": -0.0021
    },
    "candidates_considered": 21,
    "ghost_picks": [
@@ -2168,7 +1383,8 @@
    },
    "reasons": [
     "Research strength 62 is below the bar of 70",
-    "Best edge is only 1.2% (needs 6%)"
+    "Best edge is only 1.2% (needs 6%)",
+    "Most of the edge comes from injuries, weather or rest, signals not yet proven on history (and the bookmakers already price known injuries)"
    ],
    "thesis": [
     "Racing Santander: 3 ruled out (M. Gueye, A. Mantilla, A. Martin)",
@@ -2178,36 +1394,36 @@
    "pick_of_the_day": false
   },
   {
-   "fixture_id": 1552227,
-   "kickoff": "2026-11-22T16:45:00+01:00",
+   "fixture_id": 1550199,
+   "kickoff": "2026-11-22T15:00:00+01:00",
    "corner": "main",
-   "league_code": "N1",
-   "competition": "Eredivisie",
-   "round": "Regular Season - 13",
-   "home": "GO Ahead Eagles",
-   "away": "Fortuna Sittard",
-   "home_fd": "Go Ahead Eagles",
-   "away_fd": "For Sittard",
-   "home_logo": "https://media.api-sports.io/football/teams/410.png",
-   "away_logo": "https://media.api-sports.io/football/teams/205.png",
-   "research_score": 72.5,
+   "league_code": "I1",
+   "competition": "Serie A",
+   "round": "Regular Season - 12",
+   "home": "Bologna",
+   "away": "Udinese",
+   "home_fd": "Bologna",
+   "away_fd": "Udinese",
+   "home_logo": "https://media.api-sports.io/football/teams/500.png",
+   "away_logo": "https://media.api-sports.io/football/teams/494.png",
+   "research_score": 72.4,
    "prediction": {
     "expected_goals": [
-     2.08,
-     1.22
+     1.69,
+     0.9
     ],
     "scores": [
      {
       "score": "1-1",
-      "p": 0.1
+      "p": 0.121
      },
      {
-      "score": "2-1",
-      "p": 0.098
+      "score": "1-0",
+      "p": 0.12
      },
      {
       "score": "2-0",
-      "p": 0.081
+      "p": 0.105
      }
     ],
     "scorers": {}
@@ -2217,160 +1433,953 @@
      "score": 92.5,
      "coverage": 0.9,
      "evidence": [
-      "Eredivisie, Regular Season - 13"
+      "Serie A, Regular Season - 12"
      ]
     },
     "performance": {
      "score": 80.0,
      "coverage": 1.0,
      "evidence": [
-      "Season stats rate GO Ahead Eagles lower than the bookmakers do (1.81 vs 2.06 goals). In past seasons the bookmakers were right in cases like this, and teams went even further beyond the stats",
-      "GO Ahead Eagles last 5: DLWLW (8 scored, 13 conceded)",
-      "Fortuna Sittard last 5: DDWDD (7 scored, 6 conceded)"
+      "Bologna's chances created (xG) point to 2.24 goals here, vs 1.75 in the odds",
+      "Udinese's chances created (xG) point to 1.14 goals here, vs 0.94 in the odds",
+      "Bologna last 5: LWWWW (11 scored, 7 conceded)",
+      "Udinese last 5: LLDLL (3 scored, 12 conceded)"
      ]
     },
     "squad": {
      "score": 55.0,
      "coverage": 0.55,
      "evidence": [
-      "GO Ahead Eagles: 1 ruled out (P. Saathof)",
-      "Fortuna Sittard: 4 ruled out (R. Bayram, E. Michut, O. Romeny, D. Sinkgraven)"
+      "Bologna: 5 ruled out (O. El Azzouzi, J. Enem, T. Heggem, E. Holm)",
+      "Udinese: 3 ruled out (D. Alaba, N. Bertola, I. Gueye)",
+      "Udinese doubts: K. Davis, E. Ebosse"
+     ]
+    },
+    "tactical": {
+     "score": 58.0,
+     "coverage": 0.6,
+     "evidence": []
+    },
+    "external": {
+     "score": 73.3,
+     "coverage": 0.67,
+     "evidence": [
+      "Heavy rain forecast (6.7 mm/h)"
+     ]
+    },
+    "market": {
+     "score": 80.6,
+     "coverage": 0.81,
+     "evidence": [
+      "331 selections priced by up to 3 bookmakers",
+      "Market expects 1.75 - 0.94 goals"
+     ]
+    }
+   },
+   "adjustments": {
+    "goals_h": -0.0387,
+    "goals_a": -0.0491
+   },
+   "candidates_considered": 22,
+   "ghost_picks": [
+    {
+     "id": "shots-over-under-under-22-5",
+     "market": "Shots Over/Under",
+     "selection": "Under 22.5",
+     "licence": "probation",
+     "p": 0.4282,
+     "p_market": 0.389,
+     "push": 0.0,
+     "edge": 0.1009,
+     "p_market_sim": 0.389,
+     "priced": false
+    },
+    {
+     "id": "over-under-under-2",
+     "market": "Over/Under",
+     "selection": "Under 2",
+     "licence": "licensed",
+     "p": 0.2646,
+     "p_market": 0.2426,
+     "push": 0.2576,
+     "edge": 0.0905,
+     "p_market_sim": 0.2426,
+     "priced": false
+    },
+    {
+     "id": "goal-bounds-0-1",
+     "market": "Goal Bounds",
+     "selection": "0-1",
+     "licence": "licensed",
+     "p": 0.2646,
+     "p_market": 0.2426,
+     "push": 0.0,
+     "edge": 0.0905,
+     "p_market_sim": 0.2426,
+     "priced": false
+    },
+    {
+     "id": "goal-range-0-1",
+     "market": "Goal Range",
+     "selection": "0-1",
+     "licence": "licensed",
+     "p": 0.2646,
+     "p_market": 0.2426,
+     "push": 0.0,
+     "edge": 0.0905,
+     "p_market_sim": 0.2426,
+     "priced": false
+    },
+    {
+     "id": "shots-on-target-over-under-under-5-5",
+     "market": "Shots on Target Over/Under",
+     "selection": "Under 5.5",
+     "licence": "probation",
+     "p": 0.261,
+     "p_market": 0.2396,
+     "push": 0.0,
+     "edge": 0.0895,
+     "p_market_sim": 0.2396,
+     "priced": false
+    }
+   ],
+   "verdict": "PICK",
+   "tier": "Lean",
+   "pick": {
+    "id": "over-under-under-1-5",
+    "market": "Over/Under",
+    "selection": "Under 1.5",
+    "licence": "licensed",
+    "p": 0.289,
+    "p_market": 0.265,
+    "push": 0.0,
+    "edge": 0.0905,
+    "p_market_sim": 0.2426,
+    "priced": true,
+    "focus": 1.0,
+    "conviction": 0.03875,
+    "drivers": [
+     [
+      "external",
+      0.7198854035244335
+     ],
+     [
+      "squad",
+      0.39422371819105195
+     ],
+     [
+      "performance",
+      -0.01570008152928978
+     ],
+     [
+      "tactical",
+      -0.11590367701648224
+     ]
+    ],
+    "against": [
+     "Even if everything is right, it loses about 71% of the time"
+    ],
+    "survives": true,
+    "min_odds": 3.53,
+    "why": "Bookmakers expect about 1.8 goals for Bologna and 0.9 for Udinese. The Machine's research points to fewer goals for Bologna (-4%) and fewer goals for Udinese (-5%), mostly because of rest, weather and the referee and who is missing. It wins about 29% of the time; only worth it at 3.53 or better."
+   },
+   "reasons": [
+    "Most of the edge comes from injuries, weather or rest, signals not yet proven on history (and the bookmakers already price known injuries)"
+   ],
+   "thesis": [
+    "Heavy rain forecast (6.7 mm/h)",
+    "Bologna: 5 ruled out (O. El Azzouzi, J. Enem, T. Heggem, E. Holm)",
+    "Udinese: 3 ruled out (D. Alaba, N. Bertola, I. Gueye)",
+    "Udinese doubts: K. Davis, E. Ebosse"
+   ],
+   "pick_of_the_day": false
+  },
+  {
+   "fixture_id": 1552821,
+   "kickoff": "2026-11-22T17:15:00+01:00",
+   "corner": "main",
+   "league_code": "F1",
+   "competition": "Ligue 1",
+   "round": "Regular Season - 11",
+   "home": "Lorient",
+   "away": "Rennes",
+   "home_fd": "Lorient",
+   "away_fd": "Rennes",
+   "home_logo": "https://media.api-sports.io/football/teams/97.png",
+   "away_logo": "https://media.api-sports.io/football/teams/94.png",
+   "research_score": 71.5,
+   "prediction": {
+    "expected_goals": [
+     1.28,
+     1.42
+    ],
+    "scores": [
+     {
+      "score": "1-1",
+      "p": 0.127
+     },
+     {
+      "score": "0-1",
+      "p": 0.09
+     },
+     {
+      "score": "1-2",
+      "p": 0.087
+     }
+    ],
+    "scorers": {}
+   },
+   "parameters": {
+    "context": {
+     "score": 92.5,
+     "coverage": 0.9,
+     "evidence": [
+      "Ligue 1, Regular Season - 11"
+     ]
+    },
+    "performance": {
+     "score": 80.0,
+     "coverage": 1.0,
+     "evidence": [
+      "Season stats rate Lorient higher than the bookmakers do (1.55 vs 1.28 goals). In past seasons the bookmakers were right in cases like this, and teams went even further below the stats",
+      "Lorient's chances created (xG) point to 1.94 goals here, vs 1.28 in the odds",
+      "Lorient last 5: WWDLW (4 scored, 2 conceded)",
+      "Rennes last 5: WLWLL (13 scored, 12 conceded)"
+     ]
+    },
+    "squad": {
+     "score": 55.0,
+     "coverage": 0.55,
+     "evidence": [
+      "Lorient: 3 ruled out (B. Fadiga, P. Katseris, I. Toure)",
+      "Rennes: 1 ruled out (P. Frankowski)"
+     ]
+    },
+    "tactical": {
+     "score": 58.0,
+     "coverage": 0.6,
+     "evidence": []
+    },
+    "external": {
+     "score": 73.3,
+     "coverage": 0.67,
+     "evidence": [
+      "Weather is no factor (12\u00b0C, 29 km/h wind)"
+     ]
+    },
+    "market": {
+     "score": 76.3,
+     "coverage": 0.76,
+     "evidence": [
+      "336 selections priced by up to 2 bookmakers",
+      "Market expects 1.28 - 1.42 goals"
+     ]
+    }
+   },
+   "adjustments": {
+    "goals_h": -0.0034,
+    "goals_a": 0.0018
+   },
+   "candidates_considered": 25,
+   "ghost_picks": [
+    {
+     "id": "shots-over-under-under-22-5",
+     "market": "Shots Over/Under",
+     "selection": "Under 22.5",
+     "licence": "probation",
+     "p": 0.3232,
+     "p_market": 0.3161,
+     "push": 0.0,
+     "edge": 0.0223,
+     "p_market_sim": 0.3161,
+     "priced": false
+    },
+    {
+     "id": "away-team-corner-range-3-4",
+     "market": "Away Team Corner Range",
+     "selection": "3-4",
+     "licence": "probation",
+     "p": 0.2558,
+     "p_market": 0.2502,
+     "push": 0.0,
+     "edge": 0.0222,
+     "p_market_sim": 0.2502,
+     "priced": false
+    },
+    {
+     "id": "shots-over-under-under-23-5",
+     "market": "Shots Over/Under",
+     "selection": "Under 23.5",
+     "licence": "probation",
+     "p": 0.3914,
+     "p_market": 0.3831,
+     "push": 0.0,
+     "edge": 0.0217,
+     "p_market_sim": 0.3831,
+     "priced": false
+    },
+    {
+     "id": "2nd-half-home-total-odd-even-odd",
+     "market": "2nd Half Home Total Odd/Even",
+     "selection": "Odd",
+     "licence": "licensed",
+     "p": 0.3855,
+     "p_market": 0.378,
+     "push": 0.0,
+     "edge": 0.0198,
+     "p_market_sim": 0.378,
+     "priced": false
+    },
+    {
+     "id": "home-team-shots-on-target-o-u-under-3-5",
+     "market": "Home Team Shots on Target O/U",
+     "selection": "Under 3.5",
+     "licence": "probation",
+     "p": 0.4295,
+     "p_market": 0.4214,
+     "push": 0.0,
+     "edge": 0.0193,
+     "p_market_sim": 0.4214,
+     "priced": false
+    }
+   ],
+   "verdict": "PICK",
+   "tier": "Lean",
+   "pick": {
+    "id": "highest-scoring-half-1st-half",
+    "market": "Highest Scoring Half",
+    "selection": "1st half",
+    "licence": "licensed",
+    "p": 0.2892,
+    "p_market": 0.2873,
+    "push": 0.0,
+    "edge": 0.0068,
+    "p_market_sim": 0.2873,
+    "priced": true,
+    "focus": 1.0,
+    "conviction": 0.00288,
+    "drivers": [
+     [
+      "performance",
+      1.8703220191470715
+     ],
+     [
+      "tactical",
+      0.8720114677724924
+     ]
+    ],
+    "against": [
+     "Even if everything is right, it loses about 71% of the time"
+    ],
+    "survives": true,
+    "min_odds": 3.53,
+    "why": "Bookmakers expect about 1.3 goals for Lorient and 1.4 for Rennes. The research finds nothing the market has missed, so this is the closest to fair value. It wins about 29% of the time; only worth it at 3.53 or better."
+   },
+   "reasons": [
+    "Best edge is only 0.7% (needs 6%)"
+   ],
+   "thesis": [
+    "Season stats rate Lorient higher than the bookmakers do (1.55 vs 1.28 goals). In past seasons the bookmakers were right in cases like this, and teams went even further below the stats",
+    "Lorient's chances created (xG) point to 1.94 goals here, vs 1.28 in the odds",
+    "Lorient last 5: WWDLW (4 scored, 2 conceded)",
+    "Rennes last 5: WLWLL (13 scored, 12 conceded)"
+   ],
+   "pick_of_the_day": false
+  },
+  {
+   "fixture_id": 1575227,
+   "kickoff": "2026-11-22T17:30:00+01:00",
+   "corner": "main",
+   "league_code": "D1",
+   "competition": "Bundesliga",
+   "round": "Regular Season - 10",
+   "home": "Werder Bremen",
+   "away": "Hamburger SV",
+   "home_fd": "Werder Bremen",
+   "away_fd": "Hamburg",
+   "home_logo": "https://media.api-sports.io/football/teams/162.png",
+   "away_logo": "https://media.api-sports.io/football/teams/175.png",
+   "research_score": 72.4,
+   "prediction": {
+    "expected_goals": [
+     2.03,
+     1.06
+    ],
+    "scores": [
+     {
+      "score": "1-1",
+      "p": 0.104
+     },
+     {
+      "score": "2-1",
+      "p": 0.099
+     },
+     {
+      "score": "2-0",
+      "p": 0.094
+     }
+    ],
+    "scorers": {}
+   },
+   "parameters": {
+    "context": {
+     "score": 92.5,
+     "coverage": 0.9,
+     "evidence": [
+      "Bundesliga, Regular Season - 10"
+     ]
+    },
+    "performance": {
+     "score": 80.0,
+     "coverage": 1.0,
+     "evidence": [
+      "Season stats rate Werder Bremen lower than the bookmakers do (1.66 vs 2.07 goals). In past seasons the bookmakers were right in cases like this, and teams went even further beyond the stats",
+      "Werder Bremen last 5: DDWWL (9 scored, 7 conceded)",
+      "Hamburger SV last 5: WWLLW (8 scored, 7 conceded)"
+     ]
+    },
+    "squad": {
+     "score": 55.0,
+     "coverage": 0.55,
+     "evidence": [
+      "Werder Bremen: 3 ruled out (S. Musah, J. Stage, K. Topp)",
+      "Werder Bremen doubts: F. Agu, S. Alvero, M. Grull",
+      "Hamburger SV: 4 ruled out (A. S. Lokonga, Y. Poulsen, N. Remberg, J. Torunarigha)",
+      "Hamburger SV doubts: B. Nadir, M. Vuskovic"
      ]
     },
     "tactical": {
      "score": 58.0,
      "coverage": 0.6,
      "evidence": [
-      "Styles point to a high corners count (11.3 expected)"
+      "Hamburger SV create lots of shots but score fewer goals. In past seasons teams like this kept underperforming against the odds"
      ]
     },
     "external": {
      "score": 73.3,
      "coverage": 0.67,
      "evidence": [
-      "Weather is no factor (6\u00b0C, 15 km/h wind)"
+      "Weather is no factor (3\u00b0C, 7 km/h wind)"
+     ]
+    },
+    "market": {
+     "score": 80.7,
+     "coverage": 0.81,
+     "evidence": [
+      "346 selections priced by up to 3 bookmakers",
+      "Market expects 2.07 - 1.09 goals"
+     ]
+    }
+   },
+   "adjustments": {
+    "goals_h": -0.0234,
+    "goals_a": -0.0318
+   },
+   "candidates_considered": 19,
+   "ghost_picks": [
+    {
+     "id": "shots-over-under-under-24-5",
+     "market": "Shots Over/Under",
+     "selection": "Under 24.5",
+     "licence": "probation",
+     "p": 0.2964,
+     "p_market": 0.2722,
+     "push": 0.0,
+     "edge": 0.0889,
+     "p_market_sim": 0.2722,
+     "priced": false
+    },
+    {
+     "id": "shots-over-under-under-25-5",
+     "market": "Shots Over/Under",
+     "selection": "Under 25.5",
+     "licence": "probation",
+     "p": 0.358,
+     "p_market": 0.3288,
+     "push": 0.0,
+     "edge": 0.0888,
+     "p_market_sim": 0.3288,
+     "priced": false
+    },
+    {
+     "id": "shots-over-under-under-26-5",
+     "market": "Shots Over/Under",
+     "selection": "Under 26.5",
+     "licence": "probation",
+     "p": 0.4251,
+     "p_market": 0.3967,
+     "push": 0.0,
+     "edge": 0.0719,
+     "p_market_sim": 0.3967,
+     "priced": false
+    },
+    {
+     "id": "over-under-gg-ng-under-2-5-no",
+     "market": "Over/Under & GG/NG",
+     "selection": "Under 2.5 & No",
+     "licence": "licensed",
+     "p": 0.2994,
+     "p_market": 0.281,
+     "push": 0.0,
+     "edge": 0.0655,
+     "p_market_sim": 0.281,
+     "priced": false
+    },
+    {
+     "id": "1st-half-shots-over-under-under-12-5",
+     "market": "1st Half Shots Over/Under",
+     "selection": "Under 12.5",
+     "licence": "probation",
+     "p": 0.4989,
+     "p_market": 0.4717,
+     "push": 0.0,
+     "edge": 0.0578,
+     "p_market_sim": 0.4717,
+     "priced": false
+    }
+   ],
+   "verdict": "PICK",
+   "tier": "Lean",
+   "pick": {
+    "id": "over-under-under-2-5",
+    "market": "Over/Under",
+    "selection": "Under 2.5",
+    "licence": "licensed",
+    "p": 0.4051,
+    "p_market": 0.3855,
+    "push": 0.0,
+    "edge": 0.051,
+    "p_market_sim": 0.3836,
+    "priced": true,
+    "focus": 1.0,
+    "conviction": 0.02586,
+    "drivers": [
+     [
+      "squad",
+      0.9054489513777604
+     ],
+     [
+      "tactical",
+      0.3534752621236178
+     ],
+     [
+      "performance",
+      -0.13461258346685331
+     ]
+    ],
+    "against": [
+     "Even if everything is right, it loses about 59% of the time"
+    ],
+    "survives": true,
+    "min_odds": 2.52,
+    "why": "Bookmakers expect about 2.1 goals for Werder Bremen and 1.1 for Hamburger SV. The Machine's research points to fewer goals for Werder Bremen (-2%) and fewer goals for Hamburger SV (-3%), mostly because of who is missing and how the two styles meet. It wins about 41% of the time; only worth it at 2.52 or better."
+   },
+   "reasons": [
+    "Best edge is only 5.1% (needs 6%)",
+    "Most of the edge comes from injuries, weather or rest, signals not yet proven on history (and the bookmakers already price known injuries)"
+   ],
+   "thesis": [
+    "Werder Bremen: 3 ruled out (S. Musah, J. Stage, K. Topp)",
+    "Werder Bremen doubts: F. Agu, S. Alvero, M. Grull",
+    "Hamburger SV: 4 ruled out (A. S. Lokonga, Y. Poulsen, N. Remberg, J. Torunarigha)",
+    "Hamburger SV doubts: B. Nadir, M. Vuskovic"
+   ],
+   "pick_of_the_day": false
+  },
+  {
+   "fixture_id": 1570458,
+   "kickoff": "2026-11-22T18:30:00+01:00",
+   "corner": "main",
+   "league_code": "SP1",
+   "competition": "La Liga",
+   "round": "Regular Season - 13",
+   "home": "Osasuna",
+   "away": "Malaga",
+   "home_fd": "Osasuna",
+   "away_fd": "Malaga",
+   "home_logo": "https://media.api-sports.io/football/teams/727.png",
+   "away_logo": "https://media.api-sports.io/football/teams/535.png",
+   "research_score": 65.3,
+   "prediction": {
+    "expected_goals": [
+     1.62,
+     0.94
+    ],
+    "scores": [
+     {
+      "score": "1-1",
+      "p": 0.119
+     },
+     {
+      "score": "1-0",
+      "p": 0.119
+     },
+     {
+      "score": "2-0",
+      "p": 0.102
+     }
+    ],
+    "scorers": {}
+   },
+   "parameters": {
+    "context": {
+     "score": 92.5,
+     "coverage": 0.9,
+     "evidence": [
+      "La Liga, Regular Season - 13"
+     ]
+    },
+    "performance": {
+     "score": 51.3,
+     "coverage": 0.59,
+     "evidence": [
+      "Malaga's chances created (xG) point to 1.14 goals here, vs 0.96 in the odds",
+      "Osasuna last 5: LWLLD (6 scored, 10 conceded)",
+      "Malaga last 5: DLDLL (6 scored, 11 conceded)"
+     ]
+    },
+    "squad": {
+     "score": 55.0,
+     "coverage": 0.55,
+     "evidence": [
+      "Osasuna: 3 ruled out (A. Bretones, A. Fernandez, R. Yeboah)",
+      "Malaga: 4 ruled out (A. Aznou, R. Garrido Hierro, J. Lobete, A. Ochoa)"
+     ]
+    },
+    "tactical": {
+     "score": 58.0,
+     "coverage": 0.6,
+     "evidence": [
+      "Malaga create lots of shots but score fewer goals. In past seasons teams like this kept underperforming against the odds"
+     ]
+    },
+    "external": {
+     "score": 73.3,
+     "coverage": 0.67,
+     "evidence": [
+      "Weather is no factor (12\u00b0C, 13 km/h wind)"
      ]
     },
     "market": {
      "score": 80.9,
      "coverage": 0.81,
      "evidence": [
-      "320 selections priced by up to 3 bookmakers",
-      "Market expects 2.06 - 1.24 goals"
+      "329 selections priced by up to 3 bookmakers",
+      "Market expects 1.63 - 0.96 goals"
      ]
     }
    },
    "adjustments": {
-    "goals_a": -0.0148,
-    "goals_h": 0.0096
+    "goals_h": -0.0044,
+    "goals_a": -0.0199
    },
-   "candidates_considered": 23,
+   "candidates_considered": 22,
    "ghost_picks": [
     {
-     "id": "halftime-fulltime-total-home-home-over-2-5",
-     "market": "Halftime/Fulltime & Total",
-     "selection": "Home/Home & Over 2.5",
+     "id": "1st-half-away-team-exact-corners-1",
+     "market": "1st Half Away Team Exact Corners",
+     "selection": "1",
+     "licence": "probation",
+     "p": 0.2743,
+     "p_market": 0.2636,
+     "push": 0.0,
+     "edge": 0.0406,
+     "p_market_sim": 0.2636,
+     "priced": false
+    },
+    {
+     "id": "1st-half-total-bookings-over-2-5",
+     "market": "1st Half - Total Bookings",
+     "selection": "Over 2.5",
+     "licence": "probation",
+     "p": 0.2819,
+     "p_market": 0.273,
+     "push": 0.0,
+     "edge": 0.0326,
+     "p_market_sim": 0.273,
+     "priced": false
+    },
+    {
+     "id": "1st-half-total-booking-points-over-25-5",
+     "market": "1st Half - Total Booking Points",
+     "selection": "Over 25.5",
+     "licence": "probation",
+     "p": 0.2819,
+     "p_market": 0.273,
+     "push": 0.0,
+     "edge": 0.0326,
+     "p_market_sim": 0.273,
+     "priced": false
+    },
+    {
+     "id": "ht-ft-1st-half-total-home-home-under-2-5",
+     "market": "HT/FT & 1st Half Total",
+     "selection": "Home/Home & Under 2.5",
      "licence": "licensed",
-     "p": 0.2764,
-     "p_market": 0.2664,
+     "p": 0.2637,
+     "p_market": 0.2556,
      "push": 0.0,
-     "edge": 0.0377,
-     "p_market_sim": 0.2664,
+     "edge": 0.0317,
+     "p_market_sim": 0.2556,
      "priced": false
     },
     {
-     "id": "away-team-shots-over-under-under-10-5",
-     "market": "Away Team Shots Over/Under",
-     "selection": "Under 10.5",
-     "licence": "probation",
-     "p": 0.2697,
-     "p_market": 0.2607,
-     "push": 0.0,
-     "edge": 0.0345,
-     "p_market_sim": 0.2607,
-     "priced": false
-    },
-    {
-     "id": "total-booking-points-under-22-5",
-     "market": "Total Booking Points",
-     "selection": "Under 22.5",
-     "licence": "probation",
-     "p": 0.4248,
-     "p_market": 0.4137,
-     "push": 0.0,
-     "edge": 0.0268,
-     "p_market_sim": 0.4137,
-     "priced": false
-    },
-    {
-     "id": "home-team-total-bookings-under-0-5",
-     "market": "Home Team Total Bookings",
-     "selection": "Under 0.5",
-     "licence": "probation",
-     "p": 0.3529,
-     "p_market": 0.3438,
-     "push": 0.0,
-     "edge": 0.0266,
-     "p_market_sim": 0.3438,
-     "priced": false
-    },
-    {
-     "id": "bookings-over-under-under-2-5",
-     "market": "Bookings - Over/Under",
+     "id": "away-team-shots-on-target-o-u-under-2-5",
+     "market": "Away Team Shots on Target O/U",
      "selection": "Under 2.5",
      "licence": "probation",
-     "p": 0.3148,
-     "p_market": 0.3068,
+     "p": 0.4106,
+     "p_market": 0.3983,
      "push": 0.0,
-     "edge": 0.0259,
-     "p_market_sim": 0.4221,
-     "priced": true
+     "edge": 0.0308,
+     "p_market_sim": 0.3983,
+     "priced": false
     }
    ],
    "verdict": "PICK",
    "tier": "Lean",
    "pick": {
-    "id": "halftime-fulltime-home-home",
-    "market": "Halftime/Fulltime",
-    "selection": "Home/Home",
+    "id": "highest-scoring-half-equal",
+    "market": "Highest Scoring Half",
+    "selection": "Equal",
     "licence": "licensed",
-    "p": 0.3624,
-    "p_market": 0.3542,
+    "p": 0.2724,
+    "p_market": 0.2647,
     "push": 0.0,
-    "edge": 0.023,
-    "p_market_sim": 0.3542,
+    "edge": 0.0291,
+    "p_market_sim": 0.2647,
     "priced": true,
     "focus": 1.0,
-    "conviction": 0.01104,
+    "conviction": 0.01091,
     "drivers": [
      [
-      "performance",
-      0.729948690251152
+      "tactical",
+      0.6689502607503536
      ],
      [
       "squad",
-      0.4169346721331639
+      0.31193583606936115
      ],
      [
-      "tactical",
-      0.017995237276895414
+      "performance",
+      0.2015859229861482
      ]
     ],
     "against": [
-     "Even if everything is right, it loses about 64% of the time"
+     "Even if everything is right, it loses about 73% of the time"
     ],
     "survives": true,
-    "min_odds": 2.81,
-    "why": "Bookmakers expect about 2.1 goals for GO Ahead Eagles and 1.2 for Fortuna Sittard. The Machine's research points to fewer goals for Fortuna Sittard (-1%), mostly because of how the teams have really been playing and who is missing. It wins about 36% of the time; only worth it at 2.81 or better."
+    "min_odds": 3.74,
+    "why": "Bookmakers expect about 1.6 goals for Osasuna and 1.0 for Malaga. The Machine's research points to fewer goals for Malaga (-2%), mostly because of how the two styles meet and who is missing. It wins about 27% of the time; only worth it at 3.74 or better."
    },
    "reasons": [
-    "Best edge is only 2.3% (needs 6%)"
+    "Research strength 65 is below the bar of 70",
+    "Best edge is only 2.9% (needs 6%)"
    ],
    "thesis": [
-    "Season stats rate GO Ahead Eagles lower than the bookmakers do (1.81 vs 2.06 goals). In past seasons the bookmakers were right in cases like this, and teams went even further beyond the stats",
-    "GO Ahead Eagles last 5: DLWLW (8 scored, 13 conceded)",
-    "Fortuna Sittard last 5: DDWDD (7 scored, 6 conceded)",
-    "GO Ahead Eagles: 1 ruled out (P. Saathof)"
+    "Malaga create lots of shots but score fewer goals. In past seasons teams like this kept underperforming against the odds",
+    "Osasuna: 3 ruled out (A. Bretones, A. Fernandez, R. Yeboah)",
+    "Malaga: 4 ruled out (A. Aznou, R. Garrido Hierro, J. Lobete, A. Ochoa)",
+    "Malaga's chances created (xG) point to 1.14 goals here, vs 0.96 in the odds"
+   ],
+   "pick_of_the_day": false
+  },
+  {
+   "fixture_id": 1550206,
+   "kickoff": "2026-11-22T15:00:00+01:00",
+   "corner": "main",
+   "league_code": "I1",
+   "competition": "Serie A",
+   "round": "Regular Season - 12",
+   "home": "Sassuolo",
+   "away": "Genoa",
+   "home_fd": "Sassuolo",
+   "away_fd": "Genoa",
+   "home_logo": "https://media.api-sports.io/football/teams/488.png",
+   "away_logo": "https://media.api-sports.io/football/teams/495.png",
+   "research_score": 71.5,
+   "prediction": {
+    "expected_goals": [
+     1.25,
+     1.29
+    ],
+    "scores": [
+     {
+      "score": "1-1",
+      "p": 0.134
+     },
+     {
+      "score": "0-1",
+      "p": 0.096
+     },
+     {
+      "score": "1-0",
+      "p": 0.092
+     }
+    ],
+    "scorers": {}
+   },
+   "parameters": {
+    "context": {
+     "score": 92.5,
+     "coverage": 0.9,
+     "evidence": [
+      "Serie A, Regular Season - 12"
+     ]
+    },
+    "performance": {
+     "score": 80.0,
+     "coverage": 1.0,
+     "evidence": [
+      "Sassuolo last 5: LLLLL (6 scored, 19 conceded)",
+      "Genoa last 5: LWWWL (6 scored, 5 conceded)"
+     ]
+    },
+    "squad": {
+     "score": 55.0,
+     "coverage": 0.55,
+     "evidence": [
+      "Sassuolo: 5 ruled out (V. Adzic, D. Boloca, I. Kone, F. Leysen)",
+      "Sassuolo doubts: Y. Paz",
+      "Genoa doubts: M. Frendrup"
+     ]
+    },
+    "tactical": {
+     "score": 58.0,
+     "coverage": 0.6,
+     "evidence": []
+    },
+    "external": {
+     "score": 73.3,
+     "coverage": 0.67,
+     "evidence": [
+      "Heavy rain forecast (7.5 mm/h)"
+     ]
+    },
+    "market": {
+     "score": 76.2,
+     "coverage": 0.76,
+     "evidence": [
+      "333 selections priced by up to 2 bookmakers",
+      "Market expects 1.32 - 1.33 goals"
+     ]
+    }
+   },
+   "adjustments": {
+    "goals_h": -0.0529,
+    "goals_a": -0.0293
+   },
+   "candidates_considered": 24,
+   "ghost_picks": [
+    {
+     "id": "shots-over-under-under-22-5",
+     "market": "Shots Over/Under",
+     "selection": "Under 22.5",
+     "licence": "probation",
+     "p": 0.3927,
+     "p_market": 0.3613,
+     "push": 0.0,
+     "edge": 0.0871,
+     "p_market_sim": 0.3613,
+     "priced": false
+    },
+    {
+     "id": "shots-over-under-under-23-5",
+     "market": "Shots Over/Under",
+     "selection": "Under 23.5",
+     "licence": "probation",
+     "p": 0.4664,
+     "p_market": 0.4311,
+     "push": 0.0,
+     "edge": 0.082,
+     "p_market_sim": 0.4311,
+     "priced": false
+    },
+    {
+     "id": "over-under-under-2",
+     "market": "Over/Under",
+     "selection": "Under 2",
+     "licence": "licensed",
+     "p": 0.271,
+     "p_market": 0.2509,
+     "push": 0.256,
+     "edge": 0.0801,
+     "p_market_sim": 0.2509,
+     "priced": false
+    },
+    {
+     "id": "goal-bounds-0-1",
+     "market": "Goal Bounds",
+     "selection": "0-1",
+     "licence": "licensed",
+     "p": 0.271,
+     "p_market": 0.2509,
+     "push": 0.0,
+     "edge": 0.0801,
+     "p_market_sim": 0.2509,
+     "priced": false
+    },
+    {
+     "id": "goal-range-0-1",
+     "market": "Goal Range",
+     "selection": "0-1",
+     "licence": "licensed",
+     "p": 0.271,
+     "p_market": 0.2509,
+     "push": 0.0,
+     "edge": 0.0801,
+     "p_market_sim": 0.2509,
+     "priced": false
+    }
+   ],
+   "verdict": "PICK",
+   "tier": "Lean",
+   "pick": {
+    "id": "over-under-under-1-5",
+    "market": "Over/Under",
+    "selection": "Under 1.5",
+    "licence": "licensed",
+    "p": 0.2909,
+    "p_market": 0.2693,
+    "push": 0.0,
+    "edge": 0.0801,
+    "p_market_sim": 0.2509,
+    "priced": true,
+    "focus": 1.0,
+    "conviction": 0.03399,
+    "drivers": [
+     [
+      "external",
+      0.7735539365906227
+     ],
+     [
+      "squad",
+      0.33310390116799193
+     ],
+     [
+      "performance",
+      0.019563197985774824
+     ],
+     [
+      "tactical",
+      -0.06504302350783796
+     ]
+    ],
+    "against": [
+     "Even if everything is right, it loses about 71% of the time"
+    ],
+    "survives": true,
+    "min_odds": 3.51,
+    "why": "Bookmakers expect about 1.3 goals for Sassuolo and 1.3 for Genoa. The Machine's research points to fewer goals for Sassuolo (-5%) and fewer goals for Genoa (-3%), mostly because of rest, weather and the referee and who is missing. It wins about 29% of the time; only worth it at 3.51 or better."
+   },
+   "reasons": [
+    "Most of the edge comes from injuries, weather or rest, signals not yet proven on history (and the bookmakers already price known injuries)"
+   ],
+   "thesis": [
+    "Heavy rain forecast (7.5 mm/h)",
+    "Sassuolo: 5 ruled out (V. Adzic, D. Boloca, I. Kone, F. Leysen)",
+    "Sassuolo doubts: Y. Paz",
+    "Genoa doubts: M. Frendrup"
    ],
    "pick_of_the_day": false
   },
@@ -2458,8 +2467,8 @@
     }
    },
    "adjustments": {
-    "goals_a": 0.0024,
-    "goals_h": 0.0021
+    "goals_h": 0.0021,
+    "goals_a": 0.0024
    },
    "candidates_considered": 21,
    "ghost_picks": [
@@ -2649,8 +2658,8 @@
     }
    },
    "adjustments": {
-    "goals_a": -0.0051,
-    "goals_h": 0.009
+    "goals_h": 0.009,
+    "goals_a": -0.0051
    },
    "candidates_considered": 21,
    "ghost_picks": [
@@ -2840,8 +2849,8 @@
     }
    },
    "adjustments": {
-    "goals_a": 0.0007,
-    "goals_h": -0.0114
+    "goals_h": -0.0114,
+    "goals_a": 0.0007
    },
    "candidates_considered": 19,
    "ghost_picks": [
