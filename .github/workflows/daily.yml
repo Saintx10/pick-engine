@@ -1,8 +1,14 @@
 name: Morning run (grade, learn, research, publish)
 
 on:
+  # GitHub's scheduler is best-effort and sometimes skips a trigger, so the
+  # run gets five chances; each one stops at once if today's picks exist.
   schedule:
-    - cron: "17 5 * * *"   # 06:17 Lagos: picks ready well before 9:00
+    - cron: "17 5 * * *"   # 06:17 Lagos
+    - cron: "43 5 * * *"   # 06:43
+    - cron: "11 6 * * *"   # 07:11
+    - cron: "37 6 * * *"   # 07:37
+    - cron: "3 7 * * *"    # 08:03
   workflow_dispatch:
 
 permissions:
@@ -18,32 +24,45 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - name: Already published today?
+        if: github.event_name == 'schedule'
+        run: |
+          DAY=$(TZ=Africa/Lagos date +%F)
+          if [ -f "data/picks/$DAY.json" ]; then echo "SKIP=true" >> "$GITHUB_ENV"; echo "Picks for $DAY already published"; fi
       - uses: actions/setup-python@v5
+        if: env.SKIP != 'true'
         with:
           python-version: "3.12"
           cache: pip
       - uses: actions/cache@v4
+        if: env.SKIP != 'true'
         with:
           path: data/history
           key: history-${{ github.run_id }}
           restore-keys: history-
       - run: pip install -r requirements.txt
+        if: env.SKIP != 'true'
       - name: Grade the last few days
+        if: env.SKIP != 'true'
         run: python -m machine.grade
         continue-on-error: true
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
       - name: Check price moves against closing odds
+        if: env.SKIP != 'true'
         run: python -m machine.clv
         continue-on-error: true
       - name: Learn from the results
+        if: env.SKIP != 'true'
         run: python -m machine.learn
         continue-on-error: true
       - name: Research today and publish picks
+        if: env.SKIP != 'true'
         run: python -m machine.daily
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
       - name: Save the Machine's memory
+        if: env.SKIP != 'true'
         run: |
           git config user.name "the-machine"
           git config user.email "the-machine@users.noreply.github.com"
