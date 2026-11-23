@@ -68,6 +68,10 @@ def rows_for_season(df: pd.DataFrame, season: str) -> list[dict]:
                     base = m.expectation(r.home, r.away)
                     mk, _ = anchor_goals(fair, -0.05, 0.45, (base.lam_h, base.lam_a))
                     row = {"league": lg, "date": r.date, "hg": r.hg, "ag": r.ag,
+                           "hg1": getattr(r, "hg1", np.nan), "ag1": getattr(r, "ag1", np.nan),
+                           "home": r.home, "away": r.away, "rho": -0.05,
+                           "c_h": r.avg_h, "c_d": r.avg_d, "c_a": r.avg_a,
+                           "c_o25": r.avg_o25, "c_u25": r.avg_u25,
                            "mk_h": mk.lam_h, "mk_a": mk.lam_a}
                     xgm = m.xg_means(r.home, r.away)
                     for k, (side, team, opp, lb, lm) in enumerate((("h", r.home, r.away, base.lam_h, mk.lam_h),
