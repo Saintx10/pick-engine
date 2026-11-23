@@ -64,18 +64,42 @@ def remember_match(api, fixture_id: int) -> list | None:
     return rows
 
 
+def remember_rows(key: str, when: str, rows: list[dict]) -> None:
+    """Store one match's player rows from any source (e.g. ESPN)."""
+    path = _match_path(key)
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"fixture_id": key, "date": when, "rows": rows}))
+    index = STORE / "team_matches.json"
+    idx = json.loads(index.read_text()) if index.exists() else {}
+    for tid in {r["team"] for r in rows}:
+        lst = idx.setdefault(str(tid), [])
+        if key not in [x if not isinstance(x, dict) else x["id"] for x in lst]:
+            lst.append({"id": key, "date": when})
+    index.write_text(json.dumps(idx))
+
+
 def team_matches(team_id: int) -> list[list[dict]]:
-    """Stored matches for a team, most recent first (by fixture id order)."""
+    """Stored matches for a team, most recent first."""
     index = STORE / "team_matches.json"
     if not index.exists():
         return []
-    fids = sorted(json.loads(index.read_text()).get(str(team_id), []), reverse=True)
-    out = []
-    for fid in fids[:12]:
-        p = _match_path(fid)
+    entries = []
+    for x in json.loads(index.read_text()).get(str(team_id), []):
+        key = x["id"] if isinstance(x, dict) else x
+        p = _match_path(key)
         if p.exists():
-            out.append([r for r in json.loads(p.read_text())["rows"] if r["team"] == team_id])
-    return out
+            doc = json.loads(p.read_text())
+            entries.append((x.get("date") if isinstance(x, dict) else doc.get("date", str(key)), doc))
+    out = []
+    seen_dates = set()
+    for when, doc in sorted(entries, key=lambda e: str(e[0]), reverse=True):
+        day = str(when)[:10]
+        if day in seen_dates:  # the same match stored from two sources
+            continue
+        seen_dates.add(day)
+        out.append([r for r in doc["rows"] if r["team"] == team_id])
+    return out[:12]
 
 
 def profile(team_id: int) -> dict:

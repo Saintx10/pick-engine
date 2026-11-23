@@ -41,3 +41,15 @@ def test_memory_xi_and_scorers(tmp_path, monkeypatch):
     sc = PL.scorers(full, team_xg=1.8)
     assert sc[0]["name"] == "J. Striker" and sc[0]["penalties"]
     assert 0.3 < sc[0]["p"] < 0.75
+
+
+def test_remember_rows_dates_and_dedupe(tmp_path, monkeypatch):
+    monkeypatch.setattr(PL, "STORE", tmp_path)
+    r = lambda pid, n, start, g: {"team": 5, "id": pid, "name": n, "pos": "F", "minutes": 90 if start else 24,
+                                  "starter": start, "goals": g, "shots": 2, "sot": 1, "pen_scored": 0, "pen_missed": 0}
+    PL.remember_rows("espn-1", "2026-11-01T15:00Z", [r(1, "A. One", True, 1), r(2, "B. Two", False, 0)])
+    PL.remember_rows("espn-2", "2026-11-08T15:00Z", [r(1, "A. One", False, 0), r(2, "B. Two", True, 2)])
+    PL.remember_rows("espn-2", "2026-11-08T15:00Z", [r(1, "A. One", False, 0)])  # repeat: ignored
+    m = PL.team_matches(5)
+    assert len(m) == 2 and m[0][1]["starter"]           # most recent first
+    assert [p["name"] for p in PL.predicted_xi(5, set())["xi"]] == ["B. Two"]

@@ -1,18 +1,18 @@
 {
  "date": "2026-11-23",
- "generated_at": "2026-11-23T18:06+01:00",
+ "generated_at": "2026-11-23T18:37+01:00",
  "brain_version": 0,
  "requests_used": 36,
- "pick_of_the_day": 2,
+ "pick_of_the_day": 0,
  "accumulator": {
   "legs": [
+   1550203,
    1570457,
-   1557469,
-   1550203
+   1557469
   ],
-  "chance": 0.3783,
-  "min_odds": 3.03,
-  "fair_odds": 2.64
+  "chance": 0.399,
+  "min_odds": 2.94,
+  "fair_odds": 2.51
  },
  "fixtures": [
   {
@@ -28,10 +28,10 @@
    "away_fd": "Fiorentina",
    "home_logo": "https://media.api-sports.io/football/teams/1579.png",
    "away_logo": "https://media.api-sports.io/football/teams/502.png",
-   "research_score": 72.3,
+   "research_score": 80.3,
    "prediction": {
     "expected_goals": [
-     1.28,
+     1.29,
      1.84
     ],
     "scores": [
@@ -41,14 +41,55 @@
      },
      {
       "score": "1-2",
-      "p": 0.097
+      "p": 0.095
      },
      {
       "score": "0-1",
-      "p": 0.076
+      "p": 0.075
      }
     ],
-    "scorers": {}
+    "scorers": {
+     "home": [
+      {
+       "name": "Gustavo Varela",
+       "p": 0.363,
+       "penalties": true,
+       "starts": true
+      },
+      {
+       "name": "Jay Robinson",
+       "p": 0.134,
+       "penalties": false,
+       "starts": true
+      },
+      {
+       "name": "Patrick Cutrone",
+       "p": 0.089,
+       "penalties": false,
+       "starts": false
+      }
+     ],
+     "away": [
+      {
+       "name": "Franco Mastantuono",
+       "p": 0.265,
+       "penalties": false,
+       "starts": true
+      },
+      {
+       "name": "Mateo Pellegrino",
+       "p": 0.263,
+       "penalties": false,
+       "starts": true
+      },
+      {
+       "name": "Alieu Njie",
+       "p": 0.251,
+       "penalties": false,
+       "starts": true
+      }
+     ]
+    }
    },
    "parameters": {
     "context": {
@@ -69,11 +110,11 @@
      ]
     },
     "squad": {
-     "score": 55.0,
-     "coverage": 0.55,
+     "score": 95.0,
+     "coverage": 0.95,
      "evidence": [
-      "Monza: 4 ruled out (P. Ciurria, M. Folorunsho, Y. Maye, C. Ngonge)",
-      "Fiorentina: 3 ruled out (F. Parisi, M. Pongracic, R. Sottil)"
+      "Monza: no regular starter ruled out",
+      "Fiorentina: no regular starter ruled out"
      ]
     },
     "tactical": {
@@ -98,54 +139,60 @@
     }
    },
    "adjustments": {
-    "goals_h": -0.0141,
+    "goals_h": -0.0018,
     "goals_a": 0.0023
    },
-   "candidates_considered": 24,
+   "candidates_considered": 23,
    "verdict": "PICK",
-   "tier": "Lean",
+   "tier": "Strong",
    "pick": {
-    "id": "2nd-half-away-team-total-under-1-5",
-    "market": "2nd Half - Away Team Total",
-    "selection": "Under 1.5",
-    "p": 0.7183,
-    "p_robust": 0.6941,
-    "weakest_case": "favourite sharper",
-    "p_market": 0.7195,
-    "p_market_sim": 0.7195,
-    "edge": -0.0017,
+    "id": "2nd-half-double-chance-draw-or-away",
+    "market": "2nd Half - Double Chance",
+    "selection": "Draw or Away",
+    "p": 0.7514,
+    "p_robust": 0.7115,
+    "weakest_case": "favourite weaker",
+    "p_market": 0.75,
+    "p_market_sim": 0.75,
+    "edge": 0.0019,
     "push": 0.0,
     "priced": false,
-    "min_odds": 1.47,
+    "min_odds": 1.43,
     "against": [
-     "Weakest test: favourite sharper, where it still lands 69%",
-     "Even if the story is right, it loses about 28% of the time",
+     "Weakest test: favourite weaker, where it still lands 71%",
+     "Even if the story is right, it loses about 25% of the time",
      "No bookmaker price for this exact selection in the data: check SportyBet's odds against the minimum"
     ],
-    "conviction": 0.6941,
+    "conviction": 0.7115,
     "drivers": [],
-    "why": "The Machine's story: about 1.3 goals for Monza and 1.8 for Fiorentina (fewer goals for Monza (-1%) versus the bookmakers). It tested the story 7 ways and this pick landed at least 69% of the time in every test. Most likely 72%. Only worth it at 1.47 or better."
+    "why": "The Machine's story: about 1.3 goals for Monza and 1.8 for Fiorentina, in line with the bookmakers. It tested the story 7 ways and this pick landed at least 71% of the time in every test. Most likely 75%. Only worth it at 1.43 or better."
    },
-   "reasons": [
-    "In its weakest test (favourite sharper) it lands only 69%"
-   ],
-   "thesis": [
-    "Monza: 4 ruled out (P. Ciurria, M. Folorunsho, Y. Maye, C. Ngonge)",
-    "Fiorentina: 3 ruled out (F. Parisi, M. Pongracic, R. Sottil)",
-    "Monza's chances created (xG) point to 1.51 goals here, vs 1.30 in the odds"
-   ],
+   "reasons": [],
+   "thesis": [],
    "sharp": null,
    "ghost_picks": [
     {
-     "id": "away-team-exact-bookings-2",
-     "market": "Away Team Exact Bookings",
-     "selection": "2",
-     "licence": "probation",
-     "p": 0.2571,
-     "p_market": 0.2493,
+     "id": "any-team-to-score-3-or-more-goals-in-a-row-yes",
+     "market": "Any Team To Score 3 or More Goals in a Row",
+     "selection": "Yes",
+     "licence": "licensed",
+     "p": 0.2616,
+     "p_market": 0.2537,
      "push": 0.0,
-     "edge": 0.0311,
-     "p_market_sim": 0.2493,
+     "edge": 0.0309,
+     "p_market_sim": 0.2537,
+     "priced": false
+    },
+    {
+     "id": "last-goal-home",
+     "market": "Last Goal",
+     "selection": "Home",
+     "licence": "licensed",
+     "p": 0.391,
+     "p_market": 0.3806,
+     "push": 0.0,
+     "edge": 0.0272,
+     "p_market_sim": 0.3806,
      "priced": false
     },
     {
@@ -153,51 +200,39 @@
      "market": "1st Half - Booking 1X2",
      "selection": "Draw",
      "licence": "probation",
-     "p": 0.3246,
+     "p": 0.3228,
      "p_market": 0.3154,
      "push": 0.0,
-     "edge": 0.029,
+     "edge": 0.0235,
      "p_market_sim": 0.3154,
      "priced": false
     },
     {
-     "id": "shots-over-under-under-23-5",
-     "market": "Shots Over/Under",
-     "selection": "Under 23.5",
-     "licence": "probation",
-     "p": 0.3992,
-     "p_market": 0.3881,
-     "push": 0.0,
-     "edge": 0.0286,
-     "p_market_sim": 0.3881,
-     "priced": false
-    },
-    {
-     "id": "shots-over-under-under-24-5",
-     "market": "Shots Over/Under",
-     "selection": "Under 24.5",
-     "licence": "probation",
-     "p": 0.4688,
-     "p_market": 0.4563,
-     "push": 0.0,
-     "edge": 0.0274,
-     "p_market_sim": 0.4563,
-     "priced": false
-    },
-    {
-     "id": "1st-half-over-under-under-1",
-     "market": "1st Half - Over/Under",
-     "selection": "Under 1",
+     "id": "1st-half-handicap-draw-1-0",
+     "market": "1st Half - Handicap",
+     "selection": "Draw (1:0)",
      "licence": "licensed",
-     "p": 0.2582,
-     "p_market": 0.2517,
-     "push": 0.3433,
-     "edge": 0.026,
-     "p_market_sim": 0.2517,
+     "p": 0.2596,
+     "p_market": 0.2545,
+     "push": 0.0,
+     "edge": 0.0198,
+     "p_market_sim": 0.2545,
+     "priced": false
+    },
+    {
+     "id": "away-highest-scoring-half-equal",
+     "market": "Away Highest Scoring Half",
+     "selection": "Equal",
+     "licence": "licensed",
+     "p": 0.3256,
+     "p_market": 0.3204,
+     "push": 0.0,
+     "edge": 0.0164,
+     "p_market_sim": 0.3204,
      "priced": false
     }
    ],
-   "pick_of_the_day": false
+   "pick_of_the_day": true
   },
   {
    "fixture_id": 1557469,
@@ -212,10 +247,10 @@
    "away_fd": "Everton",
    "home_logo": "https://media.api-sports.io/football/teams/55.png",
    "away_logo": "https://media.api-sports.io/football/teams/45.png",
-   "research_score": 77.7,
+   "research_score": 85.7,
    "prediction": {
     "expected_goals": [
-     1.52,
+     1.49,
      1.24
     ],
     "scores": [
@@ -225,14 +260,55 @@
      },
      {
       "score": "2-1",
-      "p": 0.087
+      "p": 0.088
      },
      {
       "score": "1-0",
-      "p": 0.086
+      "p": 0.087
      }
     ],
-    "scorers": {}
+    "scorers": {
+     "home": [
+      {
+       "name": "Keane Lewis-Potter",
+       "p": 0.23,
+       "penalties": false,
+       "starts": true
+      },
+      {
+       "name": "Jaidon Anthony",
+       "p": 0.192,
+       "penalties": false,
+       "starts": true
+      },
+      {
+       "name": "Dango Ouattara",
+       "p": 0.138,
+       "penalties": false,
+       "starts": true
+      }
+     ],
+     "away": [
+      {
+       "name": "Thierno Barry",
+       "p": 0.284,
+       "penalties": false,
+       "starts": true
+      },
+      {
+       "name": "Tyrique George",
+       "p": 0.119,
+       "penalties": false,
+       "starts": true
+      },
+      {
+       "name": "James Garner",
+       "p": 0.104,
+       "penalties": false,
+       "starts": true
+      }
+     ]
+    }
    },
    "parameters": {
     "context": {
@@ -252,11 +328,13 @@
      ]
     },
     "squad": {
-     "score": 55.0,
-     "coverage": 0.55,
+     "score": 95.0,
+     "coverage": 0.95,
      "evidence": [
-      "Brentford: 6 ruled out (N. Collins, J. Dasilva, K. Furo, R. Henry)",
-      "Brentford doubts: F. Carvalho"
+      "Brentford without Igor Thiago (26% of the attack), Aaron Hickey (3% of the attack)",
+      "Brentford likely to bring in El Hadji Malick Diouf, Jaidon Anthony",
+      "Brentford doubts: F. Carvalho",
+      "Everton: no regular starter ruled out"
      ]
     },
     "tactical": {
@@ -284,38 +362,39 @@
     }
    },
    "adjustments": {
-    "goals_h": -0.0028,
     "yellows": 0.0109,
+    "goals_h": -0.0231,
     "goals_a": 0.0014
    },
-   "candidates_considered": 22,
+   "candidates_considered": 19,
    "verdict": "PICK",
    "tier": "Strong",
    "pick": {
-    "id": "2nd-half-multigoals-1-3",
-    "market": "2nd Half - Multigoals",
-    "selection": "1-3",
-    "p": 0.709,
-    "p_robust": 0.7072,
-    "weakest_case": "half evidence",
-    "p_market": 0.71,
-    "p_market_sim": 0.71,
-    "edge": -0.0014,
+    "id": "2nd-half-gg-ng-no",
+    "market": "2nd Half - GG/NG",
+    "selection": "No",
+    "p": 0.7148,
+    "p_robust": 0.7088,
+    "weakest_case": "without squad",
+    "p_market": 0.7091,
+    "p_market_sim": 0.7091,
+    "edge": 0.0081,
     "push": 0.0,
     "priced": false,
     "min_odds": 1.44,
     "against": [
-     "Weakest test: half evidence, where it still lands 71%",
+     "Weakest test: without squad, where it still lands 71%",
      "Even if the story is right, it loses about 29% of the time",
      "No bookmaker price for this exact selection in the data: check SportyBet's odds against the minimum"
     ],
-    "conviction": 0.7072,
+    "conviction": 0.7088,
     "drivers": [],
-    "why": "The Machine's story: about 1.5 goals for Brentford and 1.2 for Everton, in line with the bookmakers. It tested the story 7 ways and this pick landed at least 71% of the time in every test. Most likely 71%. Only worth it at 1.44 or better."
+    "why": "The Machine's story: about 1.5 goals for Brentford and 1.2 for Everton (fewer goals for Brentford (-2%) versus the bookmakers). It tested the story 7 ways and this pick landed at least 71% of the time in every test. Most likely 71%. Only worth it at 1.44 or better."
    },
    "reasons": [],
    "thesis": [
-    "Brentford: 6 ruled out (N. Collins, J. Dasilva, K. Furo, R. Henry)",
+    "Brentford without Igor Thiago (26% of the attack), Aaron Hickey (3% of the attack)",
+    "Brentford likely to bring in El Hadji Malick Diouf, Jaidon Anthony",
     "Brentford doubts: F. Carvalho"
    ],
    "sharp": null,
@@ -325,59 +404,59 @@
      "market": "Bookings - Over/Under",
      "selection": "Over 5.5",
      "licence": "probation",
-     "p": 0.2528,
+     "p": 0.2606,
      "p_market": 0.2421,
      "push": 0.0,
-     "edge": 0.0441,
+     "edge": 0.0765,
      "p_market_sim": 0.1883,
      "priced": true
     },
     {
-     "id": "away-team-exact-bookings-2",
-     "market": "Away Team Exact Bookings",
-     "selection": "2",
-     "licence": "probation",
-     "p": 0.2626,
-     "p_market": 0.257,
-     "push": 0.0,
-     "edge": 0.0222,
-     "p_market_sim": 0.257,
-     "priced": false
-    },
-    {
-     "id": "1st-half-odd-even-corners-odd",
-     "market": "1st Half - Odd/Even Corners",
-     "selection": "Odd",
-     "licence": "probation",
-     "p": 0.5001,
-     "p_market": 0.4901,
-     "push": 0.0,
-     "edge": 0.0203,
-     "p_market_sim": 0.4901,
-     "priced": false
-    },
-    {
-     "id": "1x2-offsides-away",
-     "market": "1X2 Offsides",
+     "id": "shots-1x2-away",
+     "market": "Shots 1X2",
      "selection": "Away",
      "licence": "probation",
-     "p": 0.3587,
-     "p_market": 0.352,
+     "p": 0.3665,
+     "p_market": 0.3507,
      "push": 0.0,
-     "edge": 0.0189,
-     "p_market_sim": 0.352,
+     "edge": 0.0452,
+     "p_market_sim": 0.3507,
      "priced": false
     },
     {
-     "id": "home-team-shots-on-target-o-u-under-3-5",
-     "market": "Home Team Shots on Target O/U",
-     "selection": "Under 3.5",
+     "id": "home-team-shots-over-under-under-14-5",
+     "market": "Home Team Shots Over/Under",
+     "selection": "Under 14.5",
      "licence": "probation",
-     "p": 0.3941,
-     "p_market": 0.3871,
+     "p": 0.6232,
+     "p_market": 0.6021,
      "push": 0.0,
-     "edge": 0.0181,
-     "p_market_sim": 0.3871,
+     "edge": 0.035,
+     "p_market_sim": 0.6021,
+     "priced": false
+    },
+    {
+     "id": "shots-over-under-under-23-5",
+     "market": "Shots Over/Under",
+     "selection": "Under 23.5",
+     "licence": "probation",
+     "p": 0.3813,
+     "p_market": 0.3685,
+     "push": 0.0,
+     "edge": 0.0347,
+     "p_market_sim": 0.3685,
+     "priced": false
+    },
+    {
+     "id": "match-cards-5",
+     "market": "Match Cards",
+     "selection": "5+",
+     "licence": "probation",
+     "p": 0.32,
+     "p_market": 0.3095,
+     "push": 0.0,
+     "edge": 0.0341,
+     "p_market_sim": 0.3095,
      "priced": false
     }
    ],
@@ -396,7 +475,7 @@
    "away_fd": "Elche",
    "home_logo": "https://media.api-sports.io/football/teams/539.png",
    "away_logo": "https://media.api-sports.io/football/teams/797.png",
-   "research_score": 71.9,
+   "research_score": 79.9,
    "prediction": {
     "expected_goals": [
      1.64,
@@ -416,7 +495,48 @@
       "p": 0.082
      }
     ],
-    "scorers": {}
+    "scorers": {
+     "home": [
+      {
+       "name": "Adri\u00e1n de la Fuente",
+       "p": 0.177,
+       "penalties": true,
+       "starts": true
+      },
+      {
+       "name": "Yanis Kasonga Musuayi",
+       "p": 0.166,
+       "penalties": false,
+       "starts": true
+      },
+      {
+       "name": "Paco Cort\u00e9s",
+       "p": 0.145,
+       "penalties": false,
+       "starts": true
+      }
+     ],
+     "away": [
+      {
+       "name": "Lucas Cepeda",
+       "p": 0.163,
+       "penalties": false,
+       "starts": true
+      },
+      {
+       "name": "Federico Redondo",
+       "p": 0.16,
+       "penalties": true,
+       "starts": true
+      },
+      {
+       "name": "Ali Houary",
+       "p": 0.151,
+       "penalties": false,
+       "starts": true
+      }
+     ]
+    }
    },
    "parameters": {
     "context": {
@@ -435,10 +555,11 @@
      ]
     },
     "squad": {
-     "score": 55.0,
-     "coverage": 0.55,
+     "score": 95.0,
+     "coverage": 0.95,
      "evidence": [
-      "Elche: 3 ruled out (M. Aguado, A. Boayar, Y. Santiago)"
+      "Levante: no regular starter ruled out",
+      "Elche: no regular starter ruled out"
      ]
     },
     "tactical": {
@@ -556,7 +677,7 @@
      "priced": false
     }
    ],
-   "pick_of_the_day": true
+   "pick_of_the_day": false
   },
   {
    "fixture_id": 1649498,
@@ -571,7 +692,7 @@
    "away_fd": "Los Angeles FC",
    "home_logo": "https://media.api-sports.io/football/teams/20787.png",
    "away_logo": "https://media.api-sports.io/football/teams/1616.png",
-   "research_score": 64.1,
+   "research_score": 68.1,
    "prediction": {
     "expected_goals": [
      1.58,
@@ -591,7 +712,28 @@
       "p": 0.079
      }
     ],
-    "scorers": {}
+    "scorers": {
+     "home": [
+      {
+       "name": "Rafael Navarro",
+       "p": 0.26,
+       "penalties": false,
+       "starts": true
+      },
+      {
+       "name": "Jeong Sang-Bin",
+       "p": 0.13,
+       "penalties": false,
+       "starts": true
+      },
+      {
+       "name": "Tomas Totland",
+       "p": 0.121,
+       "penalties": false,
+       "starts": true
+      }
+     ]
+    }
    },
    "parameters": {
     "context": {
@@ -612,10 +754,9 @@
      ]
     },
     "squad": {
-     "score": 55.0,
-     "coverage": 0.55,
+     "score": 75.0,
+     "coverage": 0.75,
      "evidence": [
-      "St. Louis City: 2 ruled out (C. Pompeu, C. Holse)",
       "St. Louis City doubts: R. Burki",
       "Los Angeles FC doubts: H. Lloris, A. Long, J. Shaffelburg"
      ]
@@ -673,7 +814,7 @@
     "why": "The Machine's story: about 1.6 goals for St. Louis City and 1.5 for Los Angeles FC, in line with the bookmakers. It tested the story 7 ways and this pick landed at least 71% of the time in every test. Most likely 74%. Only worth it at 1.43 or better."
    },
    "reasons": [
-    "Research strength 64 is below the bar of 70"
+    "Research strength 68 is below the bar of 70"
    ],
    "thesis": [
     "St. Louis City last 5: LLLLW (5 scored, 10 conceded)",

@@ -25,7 +25,8 @@ ALIASES = {
     "union berlin": "union berlin", "werder bremen": "werder bremen", "rb leipzig": "rb leipzig",
     "paris saint germain": "paris sg", "saint etienne": "st etienne", "stade brestois 29": "brest",
     "olympique lyonnais": "lyon", "olympique marseille": "marseille", "as monaco": "monaco",
-    "stade rennais": "rennes", "ogc nice": "nice", "rc lens": "lens", "le havre": "le havre",
+    "stade rennais": "rennes", "los angeles fc": "lafc", "la galaxy": "la galaxy",
+    "inter miami": "inter miami cf", "new york city fc": "new york city fc", "st. louis city": "st. louis city sc", "ogc nice": "nice", "rc lens": "lens", "le havre": "le havre",
 }
 
 

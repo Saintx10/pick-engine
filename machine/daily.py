@@ -52,7 +52,8 @@ def window_end(day: str) -> datetime:
     return datetime.fromisoformat(day).replace(hour=h, minute=m, tzinfo=TZ) + timedelta(days=1)
 
 
-def choose_fixtures(all_fixtures: list, now: datetime, until: datetime, comps: dict, limit: int) -> list:
+def choose_fixtures(all_fixtures: list, now: datetime, until: datetime, comps: dict, limit: int,
+                    size=None) -> list:
     """Followed clubs first, then by competition priority, spreading the
     slots across leagues (round-robin) instead of taking the earliest
     kickoffs from one league."""
@@ -72,7 +73,9 @@ def choose_fixtures(all_fixtures: list, now: datetime, until: datetime, comps: d
     chosen = [x[2] for x in sorted(followed, key=lambda x: x[1])]
     for prio in sorted({x[0] for x in rest}):
         by_league = {}
-        for x in sorted((x for x in rest if x[0] == prio), key=lambda x: x[1]):
+        # within a league the biggest match first (both teams' points per game)
+        rank = (lambda x: (-size(x[2]), x[1])) if size else (lambda x: x[1])
+        for x in sorted((x for x in rest if x[0] == prio), key=rank):
             by_league.setdefault(x[2]["league"]["id"], []).append(x[2])
         while any(by_league.values()) and len(chosen) < limit:
             for lid in list(by_league):
@@ -194,6 +197,32 @@ def pressure(table: list, row: dict) -> str | None:
     return None
 
 
+def build_lineups(d: dict, api=None, fd_code=None, lid=None) -> None:
+    """Predicted XI per side from the player memory (ESPN first, free)."""
+    from .espn import remember_team
+    d["lineup"] = {}
+    for side in ("home", "away"):
+        t = d[side]
+        code = fd_code or d.get("league_code") or t.get("fd_league")
+        try:
+            t["espn"] = remember_team(t["id"], t["name"], code, lid or d["competition"]["id"])
+        except Exception as exc:
+            t["espn"] = {"found": False, "error": str(exc)[:80]}
+        last = (d.get("form", {}).get(side) or {}).get("last_fixture_id")
+        if not t["espn"].get("matches") and last and api is not None and api.remaining > RESERVED_REQUESTS + 2:
+            PL.remember_match(api, last)  # fallback: one API request
+        out_names = {p["name"] for p in (d.get("injuries") or {}).get(side, []) if p["type"] == "Missing Fixture"}
+        pred = PL.predicted_xi(t["id"], out_names)
+        keep = ("name", "pos", "share90", "avg_minutes", "pens", "apps", "starts", "w", "id")
+        slim = lambda ps: [{k: p[k] for k in keep} for p in ps]
+        d["lineup"][side] = {
+            "known": pred["known"], "matches": pred["profile"]["matches"],
+            "xi": slim(pred["xi"]), "out": slim(pred["out"]), "in": slim(pred["in"]),
+            "bench": slim([p for p in pred["profile"]["players"].values()
+                           if p["id"] not in {x["id"] for x in pred["xi"]} and p["apps"] > p["starts"]]),
+            "importance_out": PL.importance_out(pred) if pred["known"] else 0.0}
+
+
 def gather(api: ApiFootball, day: str, now: datetime, models: dict, history: pd.DataFrame,
            existing: dict | None = None) -> list[dict]:
     until = window_end(day)
@@ -202,7 +231,18 @@ def gather(api: ApiFootball, day: str, now: datetime, models: dict, history: pd.
         pool = pool + api.get("fixtures", date=(until.date()).isoformat(), timezone=TIMEZONE)
     except Exception as exc:
         print("tomorrow's fixtures:", exc)
-    main = choose_fixtures(pool, now, until, COMPETITIONS, MAX_FIXTURES)
+    ppg = {}
+    def size(f):
+        code = ALL_COMPS.get(f["league"]["id"], (None, None, None))[2]
+        if not code:
+            return 2.6
+        if code not in ppg:
+            table = table_from_history(history, code, day)
+            ppg[code] = {r["team"]: r["points"] / max(r["played"], 1) for r in table}
+        names = list(ppg[code])
+        get = lambda n: ppg[code].get(match(n, names), 1.3) if names else 1.3
+        return get(f["teams"]["home"]["name"]) + get(f["teams"]["away"]["name"])
+    main = choose_fixtures(pool, now, until, COMPETITIONS, MAX_FIXTURES, size)
     mls = choose_fixtures(pool, now, until, MLS, MLS_MAX)
     recent = archive_results(api, day)
     dossiers, tables = [], {}
@@ -307,22 +347,7 @@ def gather(api: ApiFootball, day: str, now: datetime, models: dict, history: pd.
             attempt("form", form)
 
             def lineups():
-                d["lineup"] = {}
-                for side, t in (("home", home), ("away", away)):
-                    last = (d.get("form", {}).get(side) or {}).get("last_fixture_id")
-                    if last:
-                        PL.remember_match(api, last)
-                    out_names = {p["name"] for p in d.get("injuries", {}).get(side, [])
-                                 if p["type"] == "Missing Fixture"}
-                    pred = PL.predicted_xi(t["id"], out_names)
-                    keep = ("name", "pos", "share90", "avg_minutes", "pens", "apps", "starts", "w", "id")
-                    slim = lambda ps: [{k: p[k] for k in keep} for p in ps]
-                    d["lineup"][side] = {
-                        "known": pred["known"], "matches": pred["profile"]["matches"],
-                        "xi": slim(pred["xi"]), "out": slim(pred["out"]), "in": slim(pred["in"]),
-                        "bench": slim([p for p in pred["profile"]["players"].values()
-                                       if p["id"] not in {x["id"] for x in pred["xi"]} and p["apps"] > p["starts"]]),
-                        "importance_out": PL.importance_out(pred) if pred["known"] else 0.0}
+                build_lineups(d, api, fd_code, lid)
             attempt("lineups", lineups)
 
             def ext():
@@ -459,6 +484,10 @@ def main():
               for code in {c[2] for c in ALL_COMPS.values() if c[2]}}
     if a.replay:
         dossiers = load_dossiers(day, models)
+        for d in dossiers:  # fill lineups from the free ESPN memory if missing
+            if not any((d.get("lineup") or {}).get(s_, {}).get("known") for s_ in ("home", "away")):
+                build_lineups(d)
+        save_dossiers(day, dossiers)
         old = json.loads((PICKS / f"{day}.json").read_text()) if (PICKS / f"{day}.json").exists() else {}
         decisions = analyse(dossiers, state)
         before = {f["fixture_id"]: f for f in old.get("fixtures", [])}

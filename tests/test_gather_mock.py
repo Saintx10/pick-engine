@@ -51,6 +51,8 @@ def test_gather_live_paths(tmp_path, monkeypatch):
     monkeypatch.setattr(PL, "STORE", tmp_path / "players")
     monkeypatch.setattr(daily, "RESULTS", tmp_path / "results")
     monkeypatch.setattr(daily, "weather", lambda *a: {"rain_mm": 0, "wind_kmh": 10, "temp_c": 9})
+    import machine.espn as ES
+    monkeypatch.setattr(ES, "remember_team", lambda *a, **k: {"found": False})  # controlled: no live ESPN
     import machine.decide as dec
     monkeypatch.setattr(dec, "SIMULATIONS", 4000)
     hist = load(first=2024)
