@@ -1,10 +1,19 @@
 {
  "date": "2026-11-23",
- "generated_at": "2026-11-23T17:07+01:00",
+ "generated_at": "2026-11-23T18:06+01:00",
  "brain_version": 0,
  "requests_used": 36,
  "pick_of_the_day": 2,
- "accumulator": null,
+ "accumulator": {
+  "legs": [
+   1570457,
+   1557469,
+   1550203
+  ],
+  "chance": 0.3783,
+  "min_odds": 3.03,
+  "fair_odds": 2.64
+ },
  "fixtures": [
   {
    "fixture_id": 1550203,
@@ -53,8 +62,8 @@
      "score": 80.0,
      "coverage": 1.0,
      "evidence": [
-      "Monza's chances created (xG) point to 1.52 goals here, vs 1.30 in the odds",
-      "Fiorentina's chances created (xG) point to 1.55 goals here, vs 1.84 in the odds",
+      "Monza's chances created (xG) point to 1.51 goals here, vs 1.30 in the odds",
+      "Fiorentina's chances created (xG) point to 1.53 goals here, vs 1.84 in the odds",
       "Monza last 5: WLLLL (8 scored, 10 conceded)",
       "Fiorentina last 5: LLDWD (10 scored, 11 conceded)"
      ]
@@ -89,33 +98,66 @@
     }
    },
    "adjustments": {
-    "goals_h": -0.014,
+    "goals_h": -0.0141,
     "goals_a": 0.0023
    },
    "candidates_considered": 24,
+   "verdict": "PICK",
+   "tier": "Lean",
+   "pick": {
+    "id": "2nd-half-away-team-total-under-1-5",
+    "market": "2nd Half - Away Team Total",
+    "selection": "Under 1.5",
+    "p": 0.7183,
+    "p_robust": 0.6941,
+    "weakest_case": "favourite sharper",
+    "p_market": 0.7195,
+    "p_market_sim": 0.7195,
+    "edge": -0.0017,
+    "push": 0.0,
+    "priced": false,
+    "min_odds": 1.47,
+    "against": [
+     "Weakest test: favourite sharper, where it still lands 69%",
+     "Even if the story is right, it loses about 28% of the time",
+     "No bookmaker price for this exact selection in the data: check SportyBet's odds against the minimum"
+    ],
+    "conviction": 0.6941,
+    "drivers": [],
+    "why": "The Machine's story: about 1.3 goals for Monza and 1.8 for Fiorentina (fewer goals for Monza (-1%) versus the bookmakers). It tested the story 7 ways and this pick landed at least 69% of the time in every test. Most likely 72%. Only worth it at 1.47 or better."
+   },
+   "reasons": [
+    "In its weakest test (favourite sharper) it lands only 69%"
+   ],
+   "thesis": [
+    "Monza: 4 ruled out (P. Ciurria, M. Folorunsho, Y. Maye, C. Ngonge)",
+    "Fiorentina: 3 ruled out (F. Parisi, M. Pongracic, R. Sottil)",
+    "Monza's chances created (xG) point to 1.51 goals here, vs 1.30 in the odds"
+   ],
+   "sharp": null,
    "ghost_picks": [
     {
      "id": "away-team-exact-bookings-2",
      "market": "Away Team Exact Bookings",
      "selection": "2",
      "licence": "probation",
-     "p": 0.2585,
+     "p": 0.2571,
      "p_market": 0.2493,
      "push": 0.0,
-     "edge": 0.0365,
+     "edge": 0.0311,
      "p_market_sim": 0.2493,
      "priced": false
     },
     {
-     "id": "shots-over-under-under-22-5",
-     "market": "Shots Over/Under",
-     "selection": "Under 22.5",
+     "id": "1st-half-booking-1x2-draw",
+     "market": "1st Half - Booking 1X2",
+     "selection": "Draw",
      "licence": "probation",
-     "p": 0.3331,
-     "p_market": 0.323,
+     "p": 0.3246,
+     "p_market": 0.3154,
      "push": 0.0,
-     "edge": 0.0313,
-     "p_market_sim": 0.323,
+     "edge": 0.029,
+     "p_market_sim": 0.3154,
      "priced": false
     },
     {
@@ -123,11 +165,23 @@
      "market": "Shots Over/Under",
      "selection": "Under 23.5",
      "licence": "probation",
-     "p": 0.4002,
+     "p": 0.3992,
      "p_market": 0.3881,
      "push": 0.0,
-     "edge": 0.0313,
+     "edge": 0.0286,
      "p_market_sim": 0.3881,
+     "priced": false
+    },
+    {
+     "id": "shots-over-under-under-24-5",
+     "market": "Shots Over/Under",
+     "selection": "Under 24.5",
+     "licence": "probation",
+     "p": 0.4688,
+     "p_market": 0.4563,
+     "push": 0.0,
+     "edge": 0.0274,
+     "p_market_sim": 0.4563,
      "priced": false
     },
     {
@@ -135,71 +189,13 @@
      "market": "1st Half - Over/Under",
      "selection": "Under 1",
      "licence": "licensed",
-     "p": 0.259,
+     "p": 0.2582,
      "p_market": 0.2517,
      "push": 0.3433,
-     "edge": 0.0288,
-     "p_market_sim": 0.2517,
-     "priced": false
-    },
-    {
-     "id": "1st-half-next-goal-none",
-     "market": "1st Half - Next Goal",
-     "selection": "None",
-     "licence": "licensed",
-     "p": 0.259,
-     "p_market": 0.2517,
-     "push": 0.0,
-     "edge": 0.0288,
+     "edge": 0.026,
      "p_market_sim": 0.2517,
      "priced": false
     }
-   ],
-   "verdict": "PICK",
-   "tier": "Lean",
-   "pick": {
-    "id": "1st-half-1x2-draw",
-    "market": "1st Half - 1X2",
-    "selection": "Draw",
-    "licence": "licensed",
-    "p": 0.3964,
-    "p_market": 0.3863,
-    "push": 0.0,
-    "edge": 0.0259,
-    "p_market_sim": 0.3817,
-    "priced": true,
-    "focus": 1.0,
-    "conviction": 0.01297,
-    "drivers": [
-     [
-      "squad",
-      0.8230057169153372
-     ],
-     [
-      "tactical",
-      0.42856131461239183
-     ],
-     [
-      "performance",
-      0.20605421587739284
-     ]
-    ],
-    "against": [
-     "Even if everything is right, it loses about 60% of the time"
-    ],
-    "survives": true,
-    "min_odds": 2.57,
-    "why": "Bookmakers expect about 1.3 goals for Monza and 1.8 for Fiorentina. The Machine's research points to fewer goals for Monza (-1%), mostly because of who is missing and how the two styles meet. It wins about 40% of the time; only worth it at 2.57 or better."
-   },
-   "reasons": [
-    "Best edge is only 2.6% (needs 6%)",
-    "Most of the edge comes from injuries, weather or rest, signals not yet proven on history (and the bookmakers already price known injuries)"
-   ],
-   "thesis": [
-    "Monza: 4 ruled out (P. Ciurria, M. Folorunsho, Y. Maye, C. Ngonge)",
-    "Fiorentina: 3 ruled out (F. Parisi, M. Pongracic, R. Sottil)",
-    "Monza's chances created (xG) point to 1.52 goals here, vs 1.30 in the odds",
-    "Fiorentina's chances created (xG) point to 1.55 goals here, vs 1.84 in the odds"
    ],
    "pick_of_the_day": false
   },
@@ -216,7 +212,7 @@
    "away_fd": "Everton",
    "home_logo": "https://media.api-sports.io/football/teams/55.png",
    "away_logo": "https://media.api-sports.io/football/teams/45.png",
-   "research_score": 75.2,
+   "research_score": 77.7,
    "prediction": {
     "expected_goals": [
      1.52,
@@ -247,7 +243,7 @@
      ]
     },
     "performance": {
-     "score": 80.0,
+     "score": 90.0,
      "coverage": 1.0,
      "evidence": [
       "Season stats rate Everton lower than the bookmakers do (1.05 vs 1.24 goals). In past seasons the bookmakers were right in cases like this, and teams went even further beyond the stats",
@@ -268,7 +264,7 @@
      "coverage": 0.6,
      "evidence": [
       "Brentford score more goals than their shots suggest. In past seasons teams like this kept it up against the odds",
-      "Styles point to a low fouls count (19.1 expected)"
+      "Styles point to a low fouls count (19.0 expected)"
      ]
     },
     "external": {
@@ -288,123 +284,102 @@
     }
    },
    "adjustments": {
-    "goals_h": -0.0031,
-    "goals_a": 0.0013,
-    "yellows": 0.0109
+    "goals_h": -0.0028,
+    "yellows": 0.0109,
+    "goals_a": 0.0014
    },
-   "candidates_considered": 21,
+   "candidates_considered": 22,
+   "verdict": "PICK",
+   "tier": "Strong",
+   "pick": {
+    "id": "2nd-half-multigoals-1-3",
+    "market": "2nd Half - Multigoals",
+    "selection": "1-3",
+    "p": 0.709,
+    "p_robust": 0.7072,
+    "weakest_case": "half evidence",
+    "p_market": 0.71,
+    "p_market_sim": 0.71,
+    "edge": -0.0014,
+    "push": 0.0,
+    "priced": false,
+    "min_odds": 1.44,
+    "against": [
+     "Weakest test: half evidence, where it still lands 71%",
+     "Even if the story is right, it loses about 29% of the time",
+     "No bookmaker price for this exact selection in the data: check SportyBet's odds against the minimum"
+    ],
+    "conviction": 0.7072,
+    "drivers": [],
+    "why": "The Machine's story: about 1.5 goals for Brentford and 1.2 for Everton, in line with the bookmakers. It tested the story 7 ways and this pick landed at least 71% of the time in every test. Most likely 71%. Only worth it at 1.44 or better."
+   },
+   "reasons": [],
+   "thesis": [
+    "Brentford: 6 ruled out (N. Collins, J. Dasilva, K. Furo, R. Henry)",
+    "Brentford doubts: F. Carvalho"
+   ],
+   "sharp": null,
    "ghost_picks": [
     {
      "id": "bookings-over-under-over-5-5",
      "market": "Bookings - Over/Under",
      "selection": "Over 5.5",
      "licence": "probation",
-     "p": 0.2525,
+     "p": 0.2528,
      "p_market": 0.2421,
      "push": 0.0,
-     "edge": 0.043,
+     "edge": 0.0441,
      "p_market_sim": 0.1883,
      "priced": true
     },
     {
-     "id": "match-cards-5",
-     "market": "Match Cards",
-     "selection": "5+",
+     "id": "away-team-exact-bookings-2",
+     "market": "Away Team Exact Bookings",
+     "selection": "2",
      "licence": "probation",
-     "p": 0.318,
-     "p_market": 0.3095,
+     "p": 0.2626,
+     "p_market": 0.257,
      "push": 0.0,
-     "edge": 0.0278,
-     "p_market_sim": 0.3095,
+     "edge": 0.0222,
+     "p_market_sim": 0.257,
      "priced": false
     },
     {
-     "id": "total-booking-points-over-45-5",
-     "market": "Total Booking Points",
-     "selection": "Over 45.5",
+     "id": "1st-half-odd-even-corners-odd",
+     "market": "1st Half - Odd/Even Corners",
+     "selection": "Odd",
      "licence": "probation",
-     "p": 0.3424,
-     "p_market": 0.3357,
+     "p": 0.5001,
+     "p_market": 0.4901,
      "push": 0.0,
-     "edge": 0.02,
-     "p_market_sim": 0.3357,
+     "edge": 0.0203,
+     "p_market_sim": 0.4901,
      "priced": false
     },
     {
-     "id": "bookings-over-under-over-4-5",
-     "market": "Bookings - Over/Under",
-     "selection": "Over 4.5",
+     "id": "1x2-offsides-away",
+     "market": "1X2 Offsides",
+     "selection": "Away",
      "licence": "probation",
-     "p": 0.3674,
-     "p_market": 0.3603,
+     "p": 0.3587,
+     "p_market": 0.352,
      "push": 0.0,
-     "edge": 0.0197,
-     "p_market_sim": 0.3356,
-     "priced": true
+     "edge": 0.0189,
+     "p_market_sim": 0.352,
+     "priced": false
     },
     {
-     "id": "total-booking-points-over-42-5",
-     "market": "Total Booking Points",
-     "selection": "Over 42.5",
+     "id": "home-team-shots-on-target-o-u-under-3-5",
+     "market": "Home Team Shots on Target O/U",
+     "selection": "Under 3.5",
      "licence": "probation",
-     "p": 0.3629,
-     "p_market": 0.356,
+     "p": 0.3941,
+     "p_market": 0.3871,
      "push": 0.0,
-     "edge": 0.0195,
-     "p_market_sim": 0.356,
+     "edge": 0.0181,
+     "p_market_sim": 0.3871,
      "priced": false
     }
-   ],
-   "verdict": "PICK",
-   "tier": "Lean",
-   "pick": {
-    "id": "1st-half-1x2-away",
-    "market": "1st Half - 1X2",
-    "selection": "Away",
-    "licence": "licensed",
-    "p": 0.2599,
-    "p_market": 0.2554,
-    "push": 0.0,
-    "edge": 0.0173,
-    "p_market_sim": 0.2463,
-    "priced": true,
-    "focus": 1.0,
-    "conviction": 0.0073,
-    "drivers": [
-     [
-      "squad",
-      0.9178594645845151
-     ],
-     [
-      "performance",
-      0.5306255119115479
-     ],
-     [
-      "external",
-      0.0025792128120425794
-     ],
-     [
-      "tactical",
-      -1.2529975428245597
-     ]
-    ],
-    "against": [
-     "Tactical points the other way",
-     "Even if everything is right, it loses about 74% of the time"
-    ],
-    "survives": true,
-    "min_odds": 3.92,
-    "why": "Bookmakers expect about 1.5 goals for Brentford and 1.2 for Everton. The research finds nothing the market has missed, so this is the closest to fair value. It wins about 26% of the time; only worth it at 3.92 or better."
-   },
-   "reasons": [
-    "Best edge is only 1.7% (needs 6%)",
-    "Most of the edge comes from injuries, weather or rest, signals not yet proven on history (and the bookmakers already price known injuries)"
-   ],
-   "thesis": [
-    "Brentford: 6 ruled out (N. Collins, J. Dasilva, K. Furo, R. Henry)",
-    "Brentford doubts: F. Carvalho",
-    "Season stats rate Everton lower than the bookmakers do (1.05 vs 1.24 goals). In past seasons the bookmakers were right in cases like this, and teams went even further beyond the stats",
-    "Brentford last 5: DLDWL (6 scored, 7 conceded)"
    ],
    "pick_of_the_day": false
   },
@@ -489,32 +464,71 @@
    },
    "adjustments": {
     "goals_h": 0.0023,
-    "goals_a": 0.0071
+    "goals_a": 0.0072
    },
-   "candidates_considered": 22,
+   "candidates_considered": 23,
+   "verdict": "PICK",
+   "tier": "Strong",
+   "pick": {
+    "id": "1st-half-double-chance-home-or-draw",
+    "market": "1st Half - Double Chance",
+    "selection": "Home or Draw",
+    "p": 0.7429,
+    "p_robust": 0.7112,
+    "weakest_case": "favourite weaker",
+    "p_market": 0.7448,
+    "p_market_sim": 0.7448,
+    "edge": -0.0026,
+    "push": 0.0,
+    "priced": false,
+    "min_odds": 1.43,
+    "against": [
+     "Weakest test: favourite weaker, where it still lands 71%",
+     "Even if the story is right, it loses about 26% of the time",
+     "No bookmaker price for this exact selection in the data: check SportyBet's odds against the minimum"
+    ],
+    "conviction": 0.7112,
+    "drivers": [],
+    "why": "The Machine's story: about 1.6 goals for Levante and 1.3 for Elche, in line with the bookmakers. It tested the story 7 ways and this pick landed at least 71% of the time in every test. Most likely 74%. Only worth it at 1.43 or better."
+   },
+   "reasons": [],
+   "thesis": [],
+   "sharp": null,
    "ghost_picks": [
+    {
+     "id": "ht-away-total-odd-even-odd",
+     "market": "HT Away Total Odd/Even",
+     "selection": "Odd",
+     "licence": "licensed",
+     "p": 0.3507,
+     "p_market": 0.3365,
+     "push": 0.0,
+     "edge": 0.0422,
+     "p_market_sim": 0.3365,
+     "priced": false
+    },
     {
      "id": "home-team-shots-over-under-over-18-5",
      "market": "Home Team Shots Over/Under",
      "selection": "Over 18.5",
      "licence": "probation",
-     "p": 0.2577,
+     "p": 0.2579,
      "p_market": 0.25,
      "push": 0.0,
-     "edge": 0.0308,
+     "edge": 0.0314,
      "p_market_sim": 0.25,
      "priced": false
     },
     {
-     "id": "shots-over-under-over-31-5",
-     "market": "Shots Over/Under",
-     "selection": "Over 31.5",
+     "id": "shots-on-target-1x2-away",
+     "market": "Shots on Target 1X2",
+     "selection": "Away",
      "licence": "probation",
-     "p": 0.2688,
-     "p_market": 0.2611,
+     "p": 0.3024,
+     "p_market": 0.2937,
      "push": 0.0,
-     "edge": 0.0295,
-     "p_market_sim": 0.2611,
+     "edge": 0.0298,
+     "p_market_sim": 0.2937,
      "priced": false
     },
     {
@@ -522,76 +536,25 @@
      "market": "Home Team Shots Over/Under",
      "selection": "Over 16.5",
      "licence": "probation",
-     "p": 0.406,
+     "p": 0.4051,
      "p_market": 0.3945,
      "push": 0.0,
-     "edge": 0.0292,
+     "edge": 0.0269,
      "p_market_sim": 0.3945,
      "priced": false
     },
     {
-     "id": "away-team-total-bookings-over-3-5",
-     "market": "Away Team Total Bookings",
-     "selection": "Over 3.5",
+     "id": "home-team-exact-bookings-2",
+     "market": "Home Team Exact Bookings",
+     "selection": "2",
      "licence": "probation",
-     "p": 0.2703,
-     "p_market": 0.2632,
+     "p": 0.2627,
+     "p_market": 0.2562,
      "push": 0.0,
-     "edge": 0.0272,
-     "p_market_sim": 0.2632,
-     "priced": false
-    },
-    {
-     "id": "away-team-exact-bookings-4",
-     "market": "Away Team Exact Bookings",
-     "selection": "4+",
-     "licence": "probation",
-     "p": 0.2703,
-     "p_market": 0.2632,
-     "push": 0.0,
-     "edge": 0.0272,
-     "p_market_sim": 0.2632,
+     "edge": 0.0254,
+     "p_market_sim": 0.2562,
      "priced": false
     }
-   ],
-   "verdict": "PICK",
-   "tier": "Lean",
-   "pick": {
-    "id": "1st-half-gg-ng-yes",
-    "market": "1st Half - GG/NG",
-    "selection": "Yes",
-    "licence": "licensed",
-    "p": 0.2643,
-    "p_market": 0.2556,
-    "push": 0.0,
-    "edge": 0.0341,
-    "p_market_sim": 0.2231,
-    "priced": true,
-    "focus": 1.0,
-    "conviction": 0.01387,
-    "drivers": [
-     [
-      "tactical",
-      0.9145603604764089
-     ],
-     [
-      "performance",
-      0.3230551637746434
-     ]
-    ],
-    "against": [
-     "Even if everything is right, it loses about 74% of the time"
-    ],
-    "survives": true,
-    "min_odds": 3.86,
-    "why": "Bookmakers expect about 1.6 goals for Levante and 1.3 for Elche. The research finds nothing the market has missed, so this is the closest to fair value. It wins about 26% of the time; only worth it at 3.86 or better."
-   },
-   "reasons": [
-    "Best edge is only 3.4% (needs 6%)"
-   ],
-   "thesis": [
-    "Levante last 5: DWLLD (5 scored, 6 conceded)",
-    "Elche last 5: DDWLL (3 scored, 3 conceded)"
    ],
    "pick_of_the_day": true
   },
@@ -685,6 +648,38 @@
     "goals_a": -0.0008
    },
    "candidates_considered": 19,
+   "verdict": "PICK",
+   "tier": "Lean",
+   "pick": {
+    "id": "2nd-half-home-to-win-to-nil-y-n-no",
+    "market": "2nd Half Home to Win to Nil Y/N",
+    "selection": "No",
+    "p": 0.7409,
+    "p_robust": 0.714,
+    "weakest_case": "favourite sharper",
+    "p_market": 0.7444,
+    "p_market_sim": 0.7444,
+    "edge": -0.0046,
+    "push": 0.0,
+    "priced": false,
+    "min_odds": 1.43,
+    "against": [
+     "Weakest test: favourite sharper, where it still lands 71%",
+     "Even if the story is right, it loses about 26% of the time",
+     "No bookmaker price for this exact selection in the data: check SportyBet's odds against the minimum"
+    ],
+    "conviction": 0.714,
+    "drivers": [],
+    "why": "The Machine's story: about 1.6 goals for St. Louis City and 1.5 for Los Angeles FC, in line with the bookmakers. It tested the story 7 ways and this pick landed at least 71% of the time in every test. Most likely 74%. Only worth it at 1.43 or better."
+   },
+   "reasons": [
+    "Research strength 64 is below the bar of 70"
+   ],
+   "thesis": [
+    "St. Louis City last 5: LLLLW (5 scored, 10 conceded)",
+    "Los Angeles FC last 5: WDDLL (8 scored, 9 conceded)"
+   ],
+   "sharp": null,
    "ghost_picks": [
     {
      "id": "shots-on-target-over-under-under-6-5",
@@ -746,42 +741,6 @@
      "p_market_sim": 0.4223,
      "priced": false
     }
-   ],
-   "verdict": "PICK",
-   "tier": "Lean",
-   "pick": {
-    "id": "2nd-half-1x2-home",
-    "market": "2nd Half - 1X2",
-    "selection": "Home",
-    "licence": "licensed",
-    "p": 0.3513,
-    "p_market": 0.3468,
-    "push": 0.0,
-    "edge": 0.0129,
-    "p_market_sim": 0.3407,
-    "priced": true,
-    "focus": 1.0,
-    "conviction": 0.00539,
-    "drivers": [
-     [
-      "performance",
-      1.0
-     ]
-    ],
-    "against": [
-     "Even if everything is right, it loses about 65% of the time"
-    ],
-    "survives": true,
-    "min_odds": 2.9,
-    "why": "Bookmakers expect about 1.6 goals for St. Louis City and 1.5 for Los Angeles FC. The research finds nothing the market has missed, so this is the closest to fair value. It wins about 35% of the time; only worth it at 2.9 or better."
-   },
-   "reasons": [
-    "Research strength 64 is below the bar of 70",
-    "Best edge is only 1.3% (needs 6%)"
-   ],
-   "thesis": [
-    "St. Louis City last 5: LLLLW (5 scored, 10 conceded)",
-    "Los Angeles FC last 5: WDDLL (8 scored, 9 conceded)"
    ]
   }
  ]

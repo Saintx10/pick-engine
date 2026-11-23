@@ -102,6 +102,7 @@ h2{font:700 1.25rem/1.1 var(--display);margin:30px 0 12px}
 .scorers{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;margin:6px 0 2px;font-size:.8125rem}
 .scorers span{color:var(--muted)}
 .why{font-size:.9375rem;margin:10px 0 14px}
+.sharp{margin-top:6px;font-size:.8125rem;font-weight:600;padding:4px 8px;background:var(--ink);color:var(--yellow);display:inline-block}
 .acca ul,.days{margin:12px 0 0;padding:0;border-top:1px solid var(--rule)}
 .acca li,.days li{padding:10px 0;border-bottom:1px solid var(--rule);font-size:.9375rem;list-style:none}
 .days li{display:grid;grid-template-columns:1fr auto;gap:2px 12px}
@@ -238,7 +239,8 @@ function pickLine(f){
   const p = f.pick;
   const res = p.result ? ` <span class="result ${p.result}">${RESULT[p.result]}</span>` : "";
   return `<div class="verdict"><span class="tier ${f.tier || "Strong"}">${f.tier || "Strong"}</span>${esc(mlabel(p.market, f))}: ${esc(label(p.selection, f))}${res}</div>
-          <div class="meta">${pct(p.p)} chance, take at ${p.min_odds} or better</div>`;
+          <div class="meta">${pct(p.p)} chance${p.p_robust != null ? `, at least ${pct(p.p_robust)} in every test` : ""}, take at ${p.min_odds} or better</div>
+          ${f.sharp ? `<div class="sharp">Sharp pick: ${esc(mlabel(f.sharp.market, f))}: ${esc(label(f.sharp.selection, f))} (${f.sharp.min_odds}+, edge ${pct(f.sharp.edge)})</div>` : ""}`;
 }
 
 function prediction(f){
@@ -282,7 +284,8 @@ function hero(f){
     <div class="figures">
       <div class="fig"><b>${p.min_odds}</b><span>minimum odds</span></div>
       <div class="fig"><b>${pct(p.p)}</b><span>chance</span></div>
-      <div class="fig"><b>${p.edge >= 0 ? "+" : ""}${pct(p.edge)}</b><span>edge on market</span></div>
+      ${p.p_robust != null ? `<div class="fig"><b>${pct(p.p_robust)}</b><span>in its weakest test</span></div>`
+        : `<div class="fig"><b>${p.edge >= 0 ? "+" : ""}${pct(p.edge)}</b><span>edge on market</span></div>`}
       <div class="fig"><b>${Math.round(f.research_score)}</b><span>research score</span></div>
     </div>
     ${p.why ? `<p class="why">${esc(p.why)}</p>` : ""}
@@ -313,6 +316,10 @@ function renderToday(doc){
   const picks = fx.filter(f => f.verdict === "PICK").length;
   let html = potd ? hero(potd)
     : `<section class="hero bracket quiet">${corners}<p class="sel">No picks yet</p><p class="mk">Vigil publishes every morning before 9:00.</p></section>`;
+  const sharp = fx.filter(f => f.sharp);
+  html += `<h2>Sharp picks</h2>` + (sharp.length
+    ? `<section class="bracket relevant acca">${corners}<ul>${sharp.map(f => `<li><b>${esc(f.home)} v ${esc(f.away)}</b>, ${time(f.kickoff)}<br>${esc(mlabel(f.sharp.market, f))}: ${esc(label(f.sharp.selection, f))}. ${pct(f.sharp.p)} chance, edge ${pct(f.sharp.edge)} on the bookmakers, take at ${f.sharp.min_odds}+</li>`).join("")}</ul></section>`
+    : `<p class="meta">None today. Sharp picks appear only when Vigil clearly disagrees with the bookmakers on a priced market and every check passes.</p>`);
   html += `<h2>${fx.length} matches, ${strong} strong, ${picks - strong} ${picks - strong === 1 ? "lean" : "leans"}</h2>
     <div class="list">${fx.map(fixtureCard).join("")}</div>
     <p class="note">Only bet at or above the minimum odds. If SportyBet offers less, skip it. Picks are research, not guarantees.</p>`;

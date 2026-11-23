@@ -128,6 +128,8 @@ def rows_for(day: str, doc: dict, brain: str, results: dict) -> list[dict]:
             items.append((kind, f["pick"]))
         elif f.get("nearest"):
             items.append(("nobet_nearest", f["nearest"]))
+        if f.get("sharp"):
+            items.append(("sharp", f["sharp"]))
         for g in f.get("ghost_picks", [])[:3]:
             items.append(("ghost", g))
         for kind, c in items:

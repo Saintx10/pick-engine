@@ -17,7 +17,7 @@ from . import parameters as P
 from .apifootball import ApiFootball, BudgetExceeded
 from .config import COMPETITIONS, TIMEZONE
 from .daily import catalog_for, load_dossiers, load_state
-from .decide import evaluate_fixture
+from .decide import evaluate as evaluate_fixture
 from .history import load
 from .models import fit_league
 

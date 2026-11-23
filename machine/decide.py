@@ -230,7 +230,10 @@ def accumulator(decisions: list[dict], max_legs: int = 6, min_legs: int = 2) -> 
         if d.get("verdict") != "PICK":
             continue
         p = d["pick"]
-        if p["edge"] > 0 and p["p"] >= 0.45:
+        if "p_robust" in p:
+            if p["p_robust"] >= 0.68:
+                legs.append((d.get("tier") == "Strong", p["p_robust"], i))
+        elif p["edge"] > 0 and p["p"] >= 0.45:
             legs.append((d.get("tier") == "Strong", p["conviction"], i))
     legs.sort(reverse=True)
     legs = legs[:max_legs]
@@ -248,3 +251,69 @@ def pick_of_the_day(decisions: list[dict]) -> int | None:
     picks = [(d.get("tier") == "Strong", d["pick"]["conviction"], i)
              for i, d in enumerate(decisions) if d["verdict"] == "PICK"]
     return max(picks)[2] if picks else None
+
+
+# --------------------------------------------------------------- v2: story
+SHARP = {"min_edge": 0.08, "min_p": 0.30, "max_p": 0.75}
+
+
+def sharp_pick(value_decision: dict) -> dict | None:
+    """The old 'value' method as a strict feature: only when every gate is
+    passed, the selection has a real bookmaker price and the edge is big."""
+    p = value_decision.get("pick")
+    if not p or value_decision.get("tier") != "Strong":
+        return None
+    if not p.get("priced") or p["edge"] < SHARP["min_edge"] or not (SHARP["min_p"] <= p["p"] <= SHARP["max_p"]):
+        return None
+    return {k: p[k] for k in ("id", "market", "selection", "p", "p_market", "edge", "min_odds", "why") if k in p}
+
+
+def evaluate(dossier: dict, results: dict, catalog: list[dict], weights: dict,
+             gates: dict = GATES, licences=("licensed",), focus: dict | None = None) -> dict:
+    """Main pick = the match story (most likely outcome that survives every
+    challenge, from any market). The old value analysis runs alongside and
+    only surfaces as a Sharp pick when it is genuinely sure."""
+    from .story import story_pick
+    value = evaluate_fixture(dossier, results, catalog, weights, gates, licences, focus)
+    total, contrib = combine(results)
+    anchored: MatchExpectation = dossier["anchored"]
+    # only markets the backtest verified: those settled by full-time and
+    # half-time scores (goal-order markets like 1UP wait for their licence)
+    import re as _re
+    verified = {"hg", "ag", "tg", "hg1", "ag1", "tg1", "hg2", "ag2", "tg2"}
+    playable = [e for e in catalog if "rule" in e and e["licence"] in licences
+                and set(_re.findall(r"[a-z_][a-z_0-9]*", e["rule"]["win"] + e["rule"].get("push", ""))) <= verified]
+    seed = int(dossier["fixture_id"]) % (2 ** 31)
+    best = story_pick(anchored, total, contrib, playable, dossier.get("fair", {}), n=SIMULATIONS, seed=seed)
+    out = dict(value)
+    out["sharp"] = sharp_pick(value)
+    out.pop("ghost_picks", None)
+    out["ghost_picks"] = value.get("ghost_picks", [])
+    if not best:
+        return out  # keep the value decision if nothing qualifies
+    S = value["research_score"]
+    reasons = []
+    if S < gates["min_research_score"]:
+        reasons.append(f"Research strength {S:.0f} is below the bar of {gates['min_research_score']:.0f}")
+    if best["p_robust"] < 0.70:
+        reasons.append(f"In its weakest test ({best['weakest_case']}) it lands only {best['p_robust']:.0%}")
+    lose = 1 - best["p"] - best["push"]
+    best["against"] = [f"Weakest test: {best['weakest_case']}, where it still lands {best['p_robust']:.0%}",
+                       f"Even if the story is right, it loses about {lose:.0%} of the time"]
+    if not best["priced"]:
+        best["against"].append("No bookmaker price for this exact selection in the data: "
+                               "check SportyBet's odds against the minimum")
+    best["conviction"] = best["p_robust"]
+    best["drivers"] = []
+    home, away = dossier["home"]["name"], dossier["away"]["name"]
+    lam_h = anchored.lam_h * math.exp(total.get("goals_h", 0.0))
+    lam_a = anchored.lam_a * math.exp(total.get("goals_a", 0.0))
+    moves = [f"{'more' if a > 0 else 'fewer'} goals for {t} ({math.exp(a) - 1:+.0%})"
+             for t, a in ((home, total.get("goals_h", 0.0)), (away, total.get("goals_a", 0.0))) if abs(a) >= 0.01]
+    best["why"] = (f"The Machine's story: about {lam_h:.1f} goals for {home} and {lam_a:.1f} for {away}"
+                   + (f" ({' and '.join(moves)} versus the bookmakers)" if moves else ", in line with the bookmakers")
+                   + f". It tested the story 7 ways and this pick landed at least {best['p_robust']:.0%} of the time "
+                   f"in every test. Most likely {best['p']:.0%}. Only worth it at {best['min_odds']} or better.")
+    out.update(verdict="PICK", tier="Lean" if reasons else "Strong", pick=best, reasons=reasons,
+               thesis=[t for t in value.get("thesis", [])][:3])
+    return out

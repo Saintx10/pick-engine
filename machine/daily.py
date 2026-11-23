@@ -21,7 +21,7 @@ from .apifootball import ApiFootball, BudgetExceeded
 from .config import (COMPETITIONS, GATES, MAX_FIXTURES, MLS, MLS_MAX, MLS_MIN, OVERNIGHT_UNTIL,
                      RESERVED_REQUESTS, TIMEZONE, WEIGHTS)
 from . import players as PL
-from .decide import accumulator, evaluate_fixture, pick_of_the_day
+from .decide import accumulator, evaluate, pick_of_the_day
 from .history import load
 from .market import anchor_goals, market_probs, parse_odds
 from .models import fit_league
@@ -361,8 +361,8 @@ def analyse(dossiers: list[dict], state: dict) -> list[dict]:
             continue
         results = {name: (fn(d, state.get("performance_shrink")) if name == "performance" else fn(d))
                    for name, fn in P.ALL.items()}
-        out.append(evaluate_fixture(d, results, catalog, state["weights"], state["gates"],
-                                    focus=state.get("focus")))
+        out.append(evaluate(d, results, catalog, state["weights"], state["gates"],
+                            focus=state.get("focus")))
     return out
 
 
@@ -461,8 +461,17 @@ def main():
         dossiers = load_dossiers(day, models)
         old = json.loads((PICKS / f"{day}.json").read_text()) if (PICKS / f"{day}.json").exists() else {}
         decisions = analyse(dossiers, state)
+        before = {f["fixture_id"]: f for f in old.get("fixtures", [])}
+        keep = 0
+        for i, d in enumerate(dossiers):  # never change a pick after kickoff
+            f = before.get(d["fixture_id"])
+            if f and datetime.fromisoformat(d["kickoff"]) <= now:
+                decisions[i] = {k: v for k, v in f.items() if k not in (
+                    "fixture_id", "kickoff", "corner", "league_code", "competition", "round", "home", "away",
+                    "home_fd", "away_fd", "home_logo", "away_logo", "pick_of_the_day")}
+                keep += 1
         path = publish(day, dossiers, decisions, old.get("requests_used", 0), state)
-        print(f"{day}: replayed {len(dossiers)} fixtures -> {path}")
+        print(f"{day}: replayed {len(dossiers)} fixtures ({keep} already started kept as published) -> {path}")
         return
     api = ApiFootball(day=day)
     existing = {d["fixture_id"]: d for d in load_dossiers(day, models)} if a.refresh else None
