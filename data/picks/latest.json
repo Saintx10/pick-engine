@@ -1,6 +1,6 @@
 {
  "date": "2026-11-23",
- "generated_at": "2026-11-23T18:37+01:00",
+ "generated_at": "2026-11-23T18:41+01:00",
  "brain_version": 0,
  "requests_used": 36,
  "pick_of_the_day": 0,
@@ -139,8 +139,8 @@
     }
    },
    "adjustments": {
-    "goals_h": -0.0018,
-    "goals_a": 0.0023
+    "goals_a": 0.0023,
+    "goals_h": -0.0018
    },
    "candidates_considered": 23,
    "verdict": "PICK",
@@ -362,9 +362,9 @@
     }
    },
    "adjustments": {
+    "goals_a": 0.0014,
     "yellows": 0.0109,
-    "goals_h": -0.0231,
-    "goals_a": 0.0014
+    "goals_h": -0.0231
    },
    "candidates_considered": 19,
    "verdict": "PICK",
@@ -584,8 +584,8 @@
     }
    },
    "adjustments": {
-    "goals_h": 0.0023,
-    "goals_a": 0.0072
+    "goals_a": 0.0072,
+    "goals_h": 0.0023
    },
    "candidates_considered": 23,
    "verdict": "PICK",
@@ -692,7 +692,7 @@
    "away_fd": "Los Angeles FC",
    "home_logo": "https://media.api-sports.io/football/teams/20787.png",
    "away_logo": "https://media.api-sports.io/football/teams/1616.png",
-   "research_score": 68.1,
+   "research_score": 72.1,
    "prediction": {
     "expected_goals": [
      1.58,
@@ -732,6 +732,26 @@
        "penalties": false,
        "starts": true
       }
+     ],
+     "away": [
+      {
+       "name": "Denis Bouanga",
+       "p": 0.221,
+       "penalties": false,
+       "starts": true
+      },
+      {
+       "name": "Son Heung-Min",
+       "p": 0.187,
+       "penalties": false,
+       "starts": true
+      },
+      {
+       "name": "Armindo Sieb",
+       "p": 0.168,
+       "penalties": false,
+       "starts": true
+      }
      ]
     }
    },
@@ -754,8 +774,8 @@
      ]
     },
     "squad": {
-     "score": 75.0,
-     "coverage": 0.75,
+     "score": 95.0,
+     "coverage": 0.95,
      "evidence": [
       "St. Louis City doubts: R. Burki",
       "Los Angeles FC doubts: H. Lloris, A. Long, J. Shaffelburg"
@@ -785,12 +805,12 @@
     }
    },
    "adjustments": {
-    "goals_h": 0.003,
-    "goals_a": -0.0008
+    "goals_a": -0.0008,
+    "goals_h": 0.003
    },
    "candidates_considered": 19,
    "verdict": "PICK",
-   "tier": "Lean",
+   "tier": "Strong",
    "pick": {
     "id": "2nd-half-home-to-win-to-nil-y-n-no",
     "market": "2nd Half Home to Win to Nil Y/N",
@@ -813,9 +833,7 @@
     "drivers": [],
     "why": "The Machine's story: about 1.6 goals for St. Louis City and 1.5 for Los Angeles FC, in line with the bookmakers. It tested the story 7 ways and this pick landed at least 71% of the time in every test. Most likely 74%. Only worth it at 1.43 or better."
    },
-   "reasons": [
-    "Research strength 68 is below the bar of 70"
-   ],
+   "reasons": [],
    "thesis": [
     "St. Louis City last 5: LLLLW (5 scored, 10 conceded)",
     "Los Angeles FC last 5: WDDLL (8 scored, 9 conceded)"

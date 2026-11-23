@@ -485,7 +485,7 @@ def main():
     if a.replay:
         dossiers = load_dossiers(day, models)
         for d in dossiers:  # fill lineups from the free ESPN memory if missing
-            if not any((d.get("lineup") or {}).get(s_, {}).get("known") for s_ in ("home", "away")):
+            if not all((d.get("lineup") or {}).get(s_, {}).get("known") for s_ in ("home", "away")):
                 build_lineups(d)
         save_dossiers(day, dossiers)
         old = json.loads((PICKS / f"{day}.json").read_text()) if (PICKS / f"{day}.json").exists() else {}
