@@ -4,6 +4,8 @@
   "name": "the-machine",
   "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
+  // alarm clock (UTC): 06:17 and 06:47 Lagos morning runs, Monday dream
+  "triggers": { "crons": ["17 5 * * *", "47 5 * * *", "41 2 * * 1"] },
   "assets": {
     "directory": "./app",
     "binding": "ASSETS",

@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "full (default) or refresh (re-select, research only new matches)"
+        description: "full (default), refresh (research only new matches) or auto (skip if today's picks exist)"
         default: full
 
 permissions:
@@ -29,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Already published today?
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || github.event.inputs.mode == 'auto'
         run: |
           DAY=$(TZ=Africa/Lagos date +%F)
           if [ -f "data/picks/$DAY.json" ]; then echo "SKIP=true" >> "$GITHUB_ENV"; echo "Picks for $DAY already published"; fi

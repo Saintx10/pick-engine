@@ -311,10 +311,35 @@ export async function messiStats(env, ctx) {
     totals: { matches: games.length, goals: tot("goals"), assists: tot("assists"), shots: tot("shots") } };
 }
 
+// ---------------------------------------------------------------- alarm clock
+// GitHub runs its own schedules hours late, but runs started on request
+// begin at once. Cloudflare's timers are on time, so they make the request.
+// Needs the secret GH_TOKEN (a GitHub token allowed to run this repo's Actions).
+const REPO = "Saintx10/pick-engine";
+const ALARMS = { "17 5 * * *": ["daily.yml", { mode: "auto" }], "47 5 * * *": ["daily.yml", { mode: "auto" }],
+  "41 2 * * 1": ["dream.yml", null] };
+
+async function ring(env, cron) {
+  const [workflow, inputs] = ALARMS[cron] || [];
+  if (!workflow || !env.GH_TOKEN) return { ok: false, reason: env.GH_TOKEN ? "no alarm for " + cron : "GH_TOKEN not set" };
+  const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${workflow}/dispatches`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env.GH_TOKEN}`, Accept: "application/vnd.github+json", "User-Agent": "vigil-alarm" },
+    body: JSON.stringify(inputs ? { ref: "main", inputs } : { ref: "main" }) });
+  return { ok: r.status === 204, status: r.status };
+}
+
 // ---------------------------------------------------------------------- route
 export default {
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(ring(env, event.cron));
+  },
+
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/alarm") {
+      return respond({ token_set: !!env.GH_TOKEN, alarms: Object.keys(ALARMS) }, 0);
+    }
     const m = url.pathname.match(/^\/api\/hub\/(liverpool|barcelona|messi)\/(news|matches|info|stats)$/);
     if (!m) {
       if (url.pathname.startsWith("/api/")) return respond({ error: "unknown endpoint" }, 0);
