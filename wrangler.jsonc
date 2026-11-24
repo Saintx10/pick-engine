@@ -4,6 +4,8 @@
   "name": "the-machine",
   "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
+  // keep variables set in the Cloudflare dashboard (e.g. GH_TOKEN) across deploys
+  "keep_vars": true,
   // alarm clock (UTC): 01:15 and 01:45 Lagos picks runs, Monday dream
   "triggers": { "crons": ["15 0 * * *", "45 0 * * *", "41 2 * * 1"] },
   "assets": {
