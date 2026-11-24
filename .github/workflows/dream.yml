@@ -24,6 +24,9 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: python -m machine.calibrate --dream
+      - name: Re-audit goal-order and card markets on real timelines
+        run: python -m machine.timeline
+        continue-on-error: true
       - run: |
           git config user.name "the-machine"
           git config user.email "the-machine@users.noreply.github.com"

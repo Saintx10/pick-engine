@@ -609,6 +609,14 @@ def slug(*parts: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", " ".join(parts).lower()).strip("-")
 
 
+def signed_slug(*parts: str) -> str:
+    t = " ".join(parts).lower()
+    # keep signs and ratios, or "Home -1.5" and "Home +1.5" collide
+    t = re.sub(r"(?<![a-z0-9])-(?=\d)", " minus ", t)
+    t = t.replace("+", " plus ").replace(":", " to ")
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+
+
 def build():
     merged: dict[str, list[str]] = {}
     order: list[str] = []
@@ -645,6 +653,15 @@ def build():
                 e["assumed"] = True
                 e["reason"] = "settlement rule assumed: confirm before licensing"
             entries.append(e)
+    # ids that collide with a different rule ("Home -1.5" vs "Home +1.5")
+    # get a sign-aware id; same-rule duplicates (renamed markets) are harmless
+    groups: dict[str, list[dict]] = {}
+    for e in entries:
+        groups.setdefault(e["id"], []).append(e)
+    for es in groups.values():
+        if len({json.dumps(e.get("rule"), sort_keys=True) for e in es}) > 1:
+            for e in es:
+                e["id"] = signed_slug(e["market"], e["selection"])
     OUT.write_text(json.dumps(entries, indent=1, ensure_ascii=False))
     return entries
 

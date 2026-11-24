@@ -268,6 +268,48 @@ def sharp_pick(value_decision: dict) -> dict | None:
     return {k: p[k] for k in ("id", "market", "selection", "p", "p_market", "edge", "min_odds", "why") if k in p}
 
 
+GOAL_VARS = {"hg", "ag", "tg", "hg1", "ag1", "tg1", "hg2", "ag2", "tg2"}
+ORDER_VARS = {"mlh", "mla", "trh", "tra", "fg", "fgm", "lg", "fg1", "fg2", "runh", "runa"}
+CARD_VARS = {"hbk", "abk", "bk", "bk1", "hbk1", "abk1", "bp", "bp1", "hbp", "abp", "cd", "cd1", "cd2",
+             "rd", "rd1", "hr", "ar", "hr1", "ar1", "fb", "fb1"}
+_AUDIT = None
+
+
+def audited() -> set:
+    """Market ids that passed the timeline audit (data/state/market_audit.json)."""
+    global _AUDIT
+    if _AUDIT is None:
+        import json
+        from pathlib import Path
+        p = Path(__file__).resolve().parents[1] / "data" / "state" / "market_audit.json"
+        _AUDIT = {k for k, v in json.loads(p.read_text()).items() if v.get("pass")} if p.exists() else set()
+    return _AUDIT
+
+
+def eligible(e: dict, vars_: set, d: dict, licences=("licensed",)) -> bool:
+    """Which markets the story may pick from, and on what evidence:
+    - goals (full time / halves): verified by the 2025/26 backtest
+    - goal order and timing (1UP, next goal, Xth goal...): passed the audit on
+      4,585 real match timelines
+    - cards: passed that audit, and only when the bookmakers' card line anchors
+      this fixture's expected cards
+    - corners: total-corner markets, only when the bookmakers' corner line
+      anchors this fixture; team corners also need a domestic team model"""
+    anch = d.get("stat_anchor") or {}
+    if vars_ <= GOAL_VARS:
+        return e["licence"] in licences
+    if vars_ <= GOAL_VARS | ORDER_VARS:
+        return e["id"] in audited()
+    if vars_ <= GOAL_VARS | CARD_VARS:
+        return e["id"] in audited() and anch.get("cards", {}).get("anchored", False)
+    if vars_ <= {"tc"}:
+        return anch.get("corners", {}).get("anchored", False)
+    if vars_ <= {"tc", "hc", "ac"}:
+        return anch.get("corners", {}).get("anchored", False) and d.get("base_source") != "elo" \
+            and bool(d.get("league_code"))
+    return False
+
+
 def evaluate(dossier: dict, results: dict, catalog: list[dict], weights: dict,
              gates: dict = GATES, licences=("licensed",), focus: dict | None = None) -> dict:
     """Main pick = the match story (most likely outcome that survives every
@@ -280,9 +322,9 @@ def evaluate(dossier: dict, results: dict, catalog: list[dict], weights: dict,
     # only markets the backtest verified: those settled by full-time and
     # half-time scores (goal-order markets like 1UP wait for their licence)
     import re as _re
-    verified = {"hg", "ag", "tg", "hg1", "ag1", "tg1", "hg2", "ag2", "tg2"}
-    playable = [e for e in catalog if "rule" in e and e["licence"] in licences
-                and set(_re.findall(r"[a-z_][a-z_0-9]*", e["rule"]["win"] + e["rule"].get("push", ""))) <= verified]
+    playable = [e for e in catalog if "rule" in e and e["licence"] != "locked"
+                and eligible(e, set(_re.findall(r"[a-z_][a-z_0-9]*", e["rule"]["win"] + e["rule"].get("push", ""))),
+                             dossier, licences)]
     seed = int(dossier["fixture_id"]) % (2 ** 31)
     best = story_pick(anchored, total, contrib, playable, dossier.get("fair", {}), n=SIMULATIONS, seed=seed)
     out = dict(value)

@@ -23,6 +23,7 @@ from .config import (COMPETITIONS, GATES, MAX_FIXTURES, MLS, MLS_MAX, MLS_MIN, O
 from . import elo
 from . import players as PL
 from .simulate import MatchExpectation
+from .statlines import anchor_stats
 from .decide import accumulator, evaluate, pick_of_the_day
 from .history import load
 from .market import anchor_goals, market_probs, parse_odds
@@ -422,6 +423,8 @@ def analyse(dossiers: list[dict], state: dict) -> list[dict]:
     catalog = catalog_for(state)
     for d in dossiers:
         apply_elo(d)
+        if d.get("anchored") and d.get("quotes"):
+            d["anchored"], d["stat_anchor"] = anchor_stats(d["anchored"], d["quotes"])
         if not d.get("anchored"):
             out.append({"verdict": "NO BET", "reasons": ["Not enough data was gathered for this fixture"]})
             continue

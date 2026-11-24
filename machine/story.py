@@ -18,7 +18,7 @@ import math
 
 import numpy as np
 
-from .simulate import MatchExpectation, simulate
+from .simulate import DEFAULT_STATS, MatchExpectation, simulate
 
 MIN_ODDS = 1.40          # robust chance must price at 1.40 or more
 MAX_WORSE = 0.02         # may be at most 2% (relative) worse than the market
@@ -72,6 +72,12 @@ def scenarios(anchored: MatchExpectation, total: dict, contrib: dict) -> dict:
     sc["half evidence"] = _apply(anchored, total, 0.5)
     sc["favourite sharper"] = _apply(anchored, total, 1.0, STRETCH)
     sc["favourite weaker"] = _apply(anchored, total, 1.0, -STRETCH)
+    # corners/cards/shots: 10% more or fewer than expected (goals are drawn
+    # first from the same seed, so goal markets are unaffected)
+    for name, f in (("more corners and cards", 1.10), ("fewer corners and cards", 0.90)):
+        e = _apply(anchored, total)
+        e.stats = {k: (v[0] * f, v[1] * f, v[2], v[3]) for k, v in {**DEFAULT_STATS, **(e.stats or {})}.items()}
+        sc[name] = e
     return sc
 
 

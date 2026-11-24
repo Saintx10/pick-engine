@@ -1,6 +1,6 @@
 {
  "date": "2026-11-24",
- "generated_at": "2026-11-24T08:29+01:00",
+ "generated_at": "2026-11-24T08:44+01:00",
  "brain_version": 0,
  "requests_used": 30,
  "pick_of_the_day": 3,
@@ -11,11 +11,11 @@
    1635692,
    1635713,
    1635715,
-   1635663
+   1635611
   ],
-  "chance": 0.138,
-  "min_odds": 8.73,
-  "fair_odds": 7.25
+  "chance": 0.1673,
+  "min_odds": 8.67,
+  "fair_odds": 5.98
  },
  "fixtures": [
   {
@@ -304,8 +304,8 @@
     }
    },
    "adjustments": {
-    "goals_a": 0.002,
-    "goals_h": -0.0326
+    "goals_h": -0.0326,
+    "goals_a": 0.002
    },
    "candidates_considered": 22,
    "verdict": "PICK",
@@ -364,6 +364,18 @@
      "priced": false
     },
     {
+     "id": "home-team-shots-on-target-o-u-under-3-5",
+     "market": "Home Team Shots on Target O/U",
+     "selection": "Under 3.5",
+     "licence": "probation",
+     "p": 0.3873,
+     "p_market": 0.3675,
+     "push": 0.0,
+     "edge": 0.0537,
+     "p_market_sim": 0.3675,
+     "priced": false
+    },
+    {
      "id": "dc-2nd-half-both-teams-score-draw-away-no",
      "market": "DC & 2nd Half Both Teams Score",
      "selection": "Draw/Away & No",
@@ -376,27 +388,15 @@
      "priced": false
     },
     {
-     "id": "double-chance-total-draw-away-under-3-5",
-     "market": "Double Chance & Total",
-     "selection": "Draw/Away & Under 3.5",
-     "licence": "licensed",
-     "p": 0.3631,
-     "p_market": 0.3488,
-     "push": 0.0,
-     "edge": 0.0411,
-     "p_market_sim": 0.3488,
-     "priced": false
-    },
-    {
-     "id": "2nd-half-draw-no-bet-away",
-     "market": "2nd Half - Draw No Bet",
+     "id": "shots-1x2-away",
+     "market": "Shots 1X2",
      "selection": "Away",
-     "licence": "licensed",
-     "p": 0.3933,
-     "p_market": 0.3786,
-     "push": 0.3085,
-     "edge": 0.039,
-     "p_market_sim": 0.3786,
+     "licence": "probation",
+     "p": 0.3246,
+     "p_market": 0.3094,
+     "push": 0.0,
+     "edge": 0.049,
+     "p_market_sim": 0.3094,
      "priced": false
     }
    ],
@@ -530,33 +530,33 @@
     }
    },
    "adjustments": {
-    "goals_a": 0.0072,
-    "goals_h": 0.0045
+    "goals_h": 0.0045,
+    "goals_a": 0.0072
    },
    "candidates_considered": 17,
    "verdict": "PICK",
    "tier": "Strong",
    "pick": {
-    "id": "home-team-multigoals-1-3",
-    "market": "Home Team Multigoals",
-    "selection": "1-3",
-    "p": 0.7085,
-    "p_robust": 0.7019,
+    "id": "home-team-to-lead-by-3-goals-no",
+    "market": "Home Team to lead by 3 Goals",
+    "selection": "No",
+    "p": 0.7363,
+    "p_robust": 0.706,
     "weakest_case": "favourite sharper",
-    "p_market": 0.71,
-    "p_market_sim": 0.71,
-    "edge": -0.0021,
+    "p_market": 0.7386,
+    "p_market_sim": 0.7386,
+    "edge": -0.0031,
     "push": 0.0,
     "priced": false,
-    "min_odds": 1.45,
+    "min_odds": 1.44,
     "against": [
-     "Weakest test: favourite sharper, where it still lands 70%",
-     "Even if the story is right, it loses about 29% of the time",
+     "Weakest test: favourite sharper, where it still lands 71%",
+     "Even if the story is right, it loses about 26% of the time",
      "No bookmaker price for this exact selection in the data: check SportyBet's odds against the minimum"
     ],
-    "conviction": 0.7019,
+    "conviction": 0.706,
     "drivers": [],
-    "why": "The Machine's story: about 2.2 goals for Arsenal and 0.9 for Borussia Dortmund, in line with the bookmakers. It tested the story 7 ways and this pick landed at least 70% of the time in every test. Most likely 71%. Only worth it at 1.45 or better."
+    "why": "The Machine's story: about 2.2 goals for Arsenal and 0.9 for Borussia Dortmund, in line with the bookmakers. It tested the story 7 ways and this pick landed at least 71% of the time in every test. Most likely 74%. Only worth it at 1.44 or better."
    },
    "reasons": [],
    "thesis": [
@@ -566,27 +566,39 @@
    "sharp": null,
    "ghost_picks": [
     {
-     "id": "away-team-exact-bookings-2",
-     "market": "Away Team Exact Bookings",
-     "selection": "2",
+     "id": "home-team-total-corners-over-6-5",
+     "market": "Home Team Total Corners",
+     "selection": "Over 6.5",
      "licence": "probation",
-     "p": 0.2506,
-     "p_market": 0.2415,
+     "p": 0.2651,
+     "p_market": 0.2577,
      "push": 0.0,
-     "edge": 0.0377,
-     "p_market_sim": 0.2415,
+     "edge": 0.0289,
+     "p_market_sim": 0.2577,
      "priced": false
     },
     {
-     "id": "away-team-shots-on-target-o-u-under-2-5",
-     "market": "Away Team Shots on Target O/U",
-     "selection": "Under 2.5",
+     "id": "home-team-corner-range-7",
+     "market": "Home Team Corner Range",
+     "selection": "7+",
      "licence": "probation",
-     "p": 0.3215,
-     "p_market": 0.3117,
+     "p": 0.2651,
+     "p_market": 0.2577,
      "push": 0.0,
-     "edge": 0.0313,
-     "p_market_sim": 0.3117,
+     "edge": 0.0289,
+     "p_market_sim": 0.2577,
+     "priced": false
+    },
+    {
+     "id": "shots-over-under-over-27-5",
+     "market": "Shots Over/Under",
+     "selection": "Over 27.5",
+     "licence": "probation",
+     "p": 0.3014,
+     "p_market": 0.2936,
+     "push": 0.0,
+     "edge": 0.0264,
+     "p_market_sim": 0.2936,
      "priced": false
     },
     {
@@ -602,27 +614,15 @@
      "priced": false
     },
     {
-     "id": "1st-half-booking-1x2-away",
-     "market": "1st Half - Booking 1X2",
-     "selection": "Away",
+     "id": "1st-half-shots-over-under-over-12-5",
+     "market": "1st Half Shots Over/Under",
+     "selection": "Over 12.5",
      "licence": "probation",
-     "p": 0.3464,
-     "p_market": 0.338,
+     "p": 0.3598,
+     "p_market": 0.3512,
      "push": 0.0,
-     "edge": 0.0249,
-     "p_market_sim": 0.338,
-     "priced": false
-    },
-    {
-     "id": "1st-half-home-o-u-over-1-5",
-     "market": "1st Half - Home O/U",
-     "selection": "Over 1.5",
-     "licence": "licensed",
-     "p": 0.2541,
-     "p_market": 0.2482,
-     "push": 0.0,
-     "edge": 0.0242,
-     "p_market_sim": 0.2482,
+     "edge": 0.0245,
+     "p_market_sim": 0.3512,
      "priced": false
     }
    ],
@@ -784,63 +784,63 @@
    "sharp": null,
    "ghost_picks": [
     {
+     "id": "1st-half-booking-1x2-away",
+     "market": "1st Half - Booking 1X2",
+     "selection": "Away",
+     "licence": "probation",
+     "p": 0.3157,
+     "p_market": 0.3049,
+     "push": 0.0,
+     "edge": 0.0354,
+     "p_market_sim": 0.3049,
+     "priced": false
+    },
+    {
+     "id": "1st-half-corner-range-5-6",
+     "market": "1st Half - Corner Range",
+     "selection": "5-6",
+     "licence": "probation",
+     "p": 0.2793,
+     "p_market": 0.2708,
+     "push": 0.0,
+     "edge": 0.0314,
+     "p_market_sim": 0.2708,
+     "priced": false
+    },
+    {
+     "id": "corners-1x2-away",
+     "market": "Corners 1X2",
+     "selection": "Away",
+     "licence": "probation",
+     "p": 0.3445,
+     "p_market": 0.3348,
+     "push": 0.0,
+     "edge": 0.0288,
+     "p_market_sim": 0.3348,
+     "priced": false
+    },
+    {
+     "id": "1st-half-xth-booking-away",
+     "market": "1st Half - Xth Booking",
+     "selection": "Away",
+     "licence": "probation",
+     "p": 0.3683,
+     "p_market": 0.3594,
+     "push": 0.0,
+     "edge": 0.0246,
+     "p_market_sim": 0.3594,
+     "priced": false
+    },
+    {
      "id": "away-team-corner-range-5-6",
      "market": "Away Team Corner Range",
      "selection": "5-6",
      "licence": "probation",
-     "p": 0.2819,
-     "p_market": 0.2692,
+     "p": 0.2693,
+     "p_market": 0.2631,
      "push": 0.0,
-     "edge": 0.047,
-     "p_market_sim": 0.2692,
-     "priced": false
-    },
-    {
-     "id": "away-team-total-corners-over-4-5",
-     "market": "Away Team Total Corners",
-     "selection": "Over 4.5",
-     "licence": "probation",
-     "p": 0.4633,
-     "p_market": 0.4524,
-     "push": 0.0,
-     "edge": 0.0241,
-     "p_market_sim": 0.4524,
-     "priced": false
-    },
-    {
-     "id": "1st-half-booking-1x2-draw",
-     "market": "1st Half - Booking 1X2",
-     "selection": "Draw",
-     "licence": "probation",
-     "p": 0.3657,
-     "p_market": 0.3574,
-     "push": 0.0,
-     "edge": 0.0232,
-     "p_market_sim": 0.3574,
-     "priced": false
-    },
-    {
-     "id": "fouls-over-under-under-19-5",
-     "market": "Fouls Over/Under",
-     "selection": "Under 19.5",
-     "licence": "probation",
-     "p": 0.3049,
-     "p_market": 0.2984,
-     "push": 0.0,
-     "edge": 0.022,
-     "p_market_sim": 0.2984,
-     "priced": false
-    },
-    {
-     "id": "xth-corner-away",
-     "market": "Xth Corner",
-     "selection": "Away",
-     "licence": "probation",
-     "p": 0.4605,
-     "p_market": 0.4511,
-     "push": 0.0,
-     "edge": 0.0206,
-     "p_market_sim": 0.4511,
+     "edge": 0.0238,
+     "p_market_sim": 0.2631,
      "priced": false
     }
    ],
@@ -959,33 +959,33 @@
     }
    },
    "adjustments": {
-    "goals_a": 0.0406,
-    "goals_h": -0.0716
+    "goals_h": -0.0716,
+    "goals_a": 0.0406
    },
    "candidates_considered": 22,
    "verdict": "PICK",
    "tier": "Strong",
    "pick": {
-    "id": "2nd-half-double-chance-draw-or-away",
-    "market": "2nd Half - Double Chance",
-    "selection": "Draw or Away",
-    "p": 0.737,
-    "p_robust": 0.7036,
-    "weakest_case": "favourite weaker",
-    "p_market": 0.711,
-    "p_market_sim": 0.711,
-    "edge": 0.0365,
+    "id": "away-team-total-bookings-under-3-5",
+    "market": "Away Team Total Bookings",
+    "selection": "Under 3.5",
+    "p": 0.754,
+    "p_robust": 0.7042,
+    "weakest_case": "more corners and cards",
+    "p_market": 0.7588,
+    "p_market_sim": 0.7588,
+    "edge": -0.0064,
     "push": 0.0,
     "priced": false,
     "min_odds": 1.45,
     "against": [
-     "Weakest test: favourite weaker, where it still lands 70%",
-     "Even if the story is right, it loses about 26% of the time",
+     "Weakest test: more corners and cards, where it still lands 70%",
+     "Even if the story is right, it loses about 25% of the time",
      "No bookmaker price for this exact selection in the data: check SportyBet's odds against the minimum"
     ],
-    "conviction": 0.7036,
+    "conviction": 0.7042,
     "drivers": [],
-    "why": "The Machine's story: about 1.3 goals for Feyenoord and 1.7 for FC Porto (fewer goals for Feyenoord (-7%) and more goals for FC Porto (+4%) versus the bookmakers). It tested the story 7 ways and this pick landed at least 70% of the time in every test. Most likely 74%. Only worth it at 1.45 or better."
+    "why": "The Machine's story: about 1.3 goals for Feyenoord and 1.7 for FC Porto (fewer goals for Feyenoord (-7%) and more goals for FC Porto (+4%) versus the bookmakers). It tested the story 7 ways and this pick landed at least 70% of the time in every test. Most likely 75%. Only worth it at 1.45 or better."
    },
    "reasons": [],
    "thesis": [
@@ -996,7 +996,19 @@
    "sharp": null,
    "ghost_picks": [
     {
-     "id": "handicap-away-1-0",
+     "id": "shots-1x2-away",
+     "market": "Shots 1X2",
+     "selection": "Away",
+     "licence": "probation",
+     "p": 0.3484,
+     "p_market": 0.3101,
+     "push": 0.0,
+     "edge": 0.1235,
+     "p_market_sim": 0.3101,
+     "priced": false
+    },
+    {
+     "id": "handicap-away-1-to-0",
      "market": "Handicap",
      "selection": "Away (1:0)",
      "licence": "licensed",
@@ -1005,6 +1017,18 @@
      "push": 0.0,
      "edge": 0.1048,
      "p_market_sim": 0.2275,
+     "priced": false
+    },
+    {
+     "id": "1st-half-shots-1x2-away",
+     "market": "1st Half Shots 1X2",
+     "selection": "Away",
+     "licence": "probation",
+     "p": 0.371,
+     "p_market": 0.3362,
+     "push": 0.0996,
+     "edge": 0.1037,
+     "p_market_sim": 0.3362,
      "priced": false
     },
     {
@@ -1023,30 +1047,6 @@
      "id": "goal-bounds-home-0",
      "market": "Goal Bounds - Home",
      "selection": "0",
-     "licence": "licensed",
-     "p": 0.2697,
-     "p_market": 0.2455,
-     "push": 0.0,
-     "edge": 0.0984,
-     "p_market_sim": 0.2455,
-     "priced": false
-    },
-    {
-     "id": "home-team-exact-goals-0",
-     "market": "Home Team Exact Goals",
-     "selection": "0",
-     "licence": "licensed",
-     "p": 0.2697,
-     "p_market": 0.2455,
-     "push": 0.0,
-     "edge": 0.0984,
-     "p_market_sim": 0.2455,
-     "priced": false
-    },
-    {
-     "id": "double-chance-gg-ng-draw-away-no",
-     "market": "Double Chance & GG/NG",
-     "selection": "Draw/Away & No",
      "licence": "licensed",
      "p": 0.2697,
      "p_market": 0.2455,
@@ -1190,32 +1190,32 @@
     }
    },
    "adjustments": {
-    "goals_a": 0.0002,
-    "goals_h": 0.0031
+    "goals_h": 0.0031,
+    "goals_a": 0.0002
    },
    "candidates_considered": 23,
    "verdict": "PICK",
    "tier": "Strong",
    "pick": {
-    "id": "over-under-over-2-5",
-    "market": "Over/Under",
-    "selection": "Over 2.5",
-    "p": 0.7151,
+    "id": "corners-over-under-under-12-5",
+    "market": "Corners - Over/Under",
+    "selection": "Under 12.5",
+    "p": 0.7996,
     "p_robust": 0.7138,
-    "weakest_case": "without tactical",
-    "p_market": 0.7143,
-    "p_market_sim": 0.7138,
-    "edge": 0.0019,
+    "weakest_case": "more corners and cards",
+    "p_market": 0.7912,
+    "p_market_sim": 0.7984,
+    "edge": 0.0015,
     "push": 0.0,
     "priced": true,
     "min_odds": 1.43,
     "against": [
-     "Weakest test: without tactical, where it still lands 71%",
-     "Even if the story is right, it loses about 28% of the time"
+     "Weakest test: more corners and cards, where it still lands 71%",
+     "Even if the story is right, it loses about 20% of the time"
     ],
     "conviction": 0.7138,
     "drivers": [],
-    "why": "The Machine's story: about 2.7 goals for Manchester City and 1.0 for Napoli, in line with the bookmakers. It tested the story 7 ways and this pick landed at least 71% of the time in every test. Most likely 72%. Only worth it at 1.43 or better."
+    "why": "The Machine's story: about 2.7 goals for Manchester City and 1.0 for Napoli, in line with the bookmakers. It tested the story 7 ways and this pick landed at least 71% of the time in every test. Most likely 80%. Only worth it at 1.43 or better."
    },
    "reasons": [],
    "thesis": [
@@ -1226,15 +1226,15 @@
    "sharp": null,
    "ghost_picks": [
     {
-     "id": "shots-over-under-over-28-5",
-     "market": "Shots Over/Under",
-     "selection": "Over 28.5",
+     "id": "home-team-exact-bookings-2",
+     "market": "Home Team Exact Bookings",
+     "selection": "2",
      "licence": "probation",
-     "p": 0.2541,
-     "p_market": 0.2449,
+     "p": 0.2551,
+     "p_market": 0.2439,
      "push": 0.0,
-     "edge": 0.0378,
-     "p_market_sim": 0.2449,
+     "edge": 0.0461,
+     "p_market_sim": 0.2439,
      "priced": false
     },
     {
@@ -1250,6 +1250,18 @@
      "priced": false
     },
     {
+     "id": "away-team-exact-bookings-2",
+     "market": "Away Team Exact Bookings",
+     "selection": "2",
+     "licence": "probation",
+     "p": 0.2586,
+     "p_market": 0.2519,
+     "push": 0.0,
+     "edge": 0.027,
+     "p_market_sim": 0.2519,
+     "priced": false
+    },
+    {
      "id": "xth-goal-scored-10-min-1-10",
      "market": "Xth Goal Scored (10 Min)",
      "selection": "1-10",
@@ -1262,27 +1274,15 @@
      "priced": false
     },
     {
-     "id": "first-half-offsides-1x2-draw",
-     "market": "First Half Offsides 1X2",
-     "selection": "Draw",
+     "id": "home-team-corner-range-3-4",
+     "market": "Home Team Corner Range",
+     "selection": "3-4",
      "licence": "probation",
-     "p": 0.3347,
-     "p_market": 0.3276,
+     "p": 0.2874,
+     "p_market": 0.281,
      "push": 0.0,
-     "edge": 0.0217,
-     "p_market_sim": 0.3276,
-     "priced": false
-    },
-    {
-     "id": "home-team-shots-over-under-over-15-5",
-     "market": "Home Team Shots Over/Under",
-     "selection": "Over 15.5",
-     "licence": "probation",
-     "p": 0.316,
-     "p_market": 0.3094,
-     "push": 0.0,
-     "edge": 0.0215,
-     "p_market_sim": 0.3094,
+     "edge": 0.023,
+     "p_market_sim": 0.281,
      "priced": false
     }
    ],
@@ -1416,33 +1416,32 @@
     }
    },
    "adjustments": {
-    "goals_a": -0.0009,
-    "goals_h": 0.0038
+    "goals_h": 0.0038,
+    "goals_a": -0.0009
    },
    "candidates_considered": 22,
    "verdict": "PICK",
    "tier": "Strong",
    "pick": {
-    "id": "both-halves-over-0-5-yes",
-    "market": "Both Halves Over 0.5",
-    "selection": "Yes",
-    "p": 0.7153,
+    "id": "bookings-over-under-over-2-5",
+    "market": "Bookings - Over/Under",
+    "selection": "Over 2.5",
+    "p": 0.7766,
     "p_robust": 0.7137,
-    "weakest_case": "half evidence",
-    "p_market": 0.7177,
-    "p_market_sim": 0.7177,
-    "edge": -0.0034,
+    "weakest_case": "fewer corners and cards",
+    "p_market": 0.7285,
+    "p_market_sim": 0.774,
+    "edge": 0.0034,
     "push": 0.0,
-    "priced": false,
+    "priced": true,
     "min_odds": 1.43,
     "against": [
-     "Weakest test: half evidence, where it still lands 71%",
-     "Even if the story is right, it loses about 28% of the time",
-     "No bookmaker price for this exact selection in the data: check SportyBet's odds against the minimum"
+     "Weakest test: fewer corners and cards, where it still lands 71%",
+     "Even if the story is right, it loses about 22% of the time"
     ],
     "conviction": 0.7137,
     "drivers": [],
-    "why": "The Machine's story: about 2.7 goals for RB Leipzig and 1.1 for Lens, in line with the bookmakers. It tested the story 7 ways and this pick landed at least 71% of the time in every test. Most likely 72%. Only worth it at 1.43 or better."
+    "why": "The Machine's story: about 2.7 goals for RB Leipzig and 1.1 for Lens, in line with the bookmakers. It tested the story 7 ways and this pick landed at least 71% of the time in every test. Most likely 78%. Only worth it at 1.43 or better."
    },
    "reasons": [],
    "thesis": [
@@ -1451,15 +1450,39 @@
    "sharp": null,
    "ghost_picks": [
     {
-     "id": "home-team-total-corners-under-5-5",
-     "market": "Home Team Total Corners",
-     "selection": "Under 5.5",
+     "id": "1st-half-corner-1x2-away",
+     "market": "1st Half - Corner 1X2",
+     "selection": "Away",
      "licence": "probation",
-     "p": 0.5597,
-     "p_market": 0.5414,
+     "p": 0.3459,
+     "p_market": 0.3322,
      "push": 0.0,
-     "edge": 0.0338,
-     "p_market_sim": 0.5414,
+     "edge": 0.0412,
+     "p_market_sim": 0.3322,
+     "priced": false
+    },
+    {
+     "id": "home-team-corner-range-3-4",
+     "market": "Home Team Corner Range",
+     "selection": "3-4",
+     "licence": "probation",
+     "p": 0.2717,
+     "p_market": 0.262,
+     "push": 0.0,
+     "edge": 0.0372,
+     "p_market_sim": 0.262,
+     "priced": false
+    },
+    {
+     "id": "away-team-corner-range-5-6",
+     "market": "Away Team Corner Range",
+     "selection": "5-6",
+     "licence": "probation",
+     "p": 0.2841,
+     "p_market": 0.2746,
+     "push": 0.0,
+     "edge": 0.0348,
+     "p_market_sim": 0.2746,
      "priced": false
     },
     {
@@ -1468,46 +1491,22 @@
      "selection": "Away",
      "licence": "probation",
      "p": 0.3449,
-     "p_market": 0.334,
+     "p_market": 0.3337,
      "push": 0.0,
-     "edge": 0.0329,
-     "p_market_sim": 0.334,
+     "edge": 0.0337,
+     "p_market_sim": 0.3337,
      "priced": false
     },
     {
-     "id": "home-team-total-corners-under-4-5",
+     "id": "home-team-total-corners-under-5-5",
      "market": "Home Team Total Corners",
-     "selection": "Under 4.5",
+     "selection": "Under 5.5",
      "licence": "probation",
-     "p": 0.401,
-     "p_market": 0.3886,
+     "p": 0.5427,
+     "p_market": 0.5262,
      "push": 0.0,
-     "edge": 0.0319,
-     "p_market_sim": 0.3886,
-     "priced": false
-    },
-    {
-     "id": "home-team-shots-over-under-over-15-5",
-     "market": "Home Team Shots Over/Under",
-     "selection": "Over 15.5",
-     "licence": "probation",
-     "p": 0.3093,
-     "p_market": 0.3008,
-     "push": 0.0,
-     "edge": 0.0284,
-     "p_market_sim": 0.3008,
-     "priced": false
-    },
-    {
-     "id": "xth-corner-away",
-     "market": "Xth Corner",
-     "selection": "Away",
-     "licence": "probation",
-     "p": 0.4575,
-     "p_market": 0.4449,
-     "push": 0.0,
-     "edge": 0.0283,
-     "p_market_sim": 0.4449,
+     "edge": 0.0315,
+     "p_market_sim": 0.5262,
      "priced": false
     }
    ],
@@ -1644,8 +1643,8 @@
     }
    },
    "adjustments": {
-    "goals_a": 0.0089,
-    "goals_h": 0.0014
+    "goals_h": 0.0014,
+    "goals_a": 0.0089
    },
    "candidates_considered": 19,
    "verdict": "PICK",
@@ -1693,51 +1692,51 @@
      "priced": false
     },
     {
-     "id": "bookings-handicap-away-1-5",
-     "market": "Bookings Handicap",
-     "selection": "Away -1.5",
+     "id": "away-team-shots-over-under-over-12-5",
+     "market": "Away Team Shots Over/Under",
+     "selection": "Over 12.5",
      "licence": "probation",
-     "p": 0.2727,
-     "p_market": 0.2659,
+     "p": 0.3361,
+     "p_market": 0.3268,
      "push": 0.0,
-     "edge": 0.0258,
-     "p_market_sim": 0.2659,
+     "edge": 0.0281,
+     "p_market_sim": 0.3268,
      "priced": false
     },
     {
-     "id": "1st-half-xth-booking-away",
-     "market": "1st Half - Xth Booking",
-     "selection": "Away",
+     "id": "shots-on-target-over-under-over-9-5",
+     "market": "Shots on Target Over/Under",
+     "selection": "Over 9.5",
      "licence": "probation",
-     "p": 0.4104,
-     "p_market": 0.4032,
+     "p": 0.2877,
+     "p_market": 0.2809,
      "push": 0.0,
-     "edge": 0.0179,
-     "p_market_sim": 0.4032,
+     "edge": 0.0242,
+     "p_market_sim": 0.2809,
      "priced": false
     },
     {
-     "id": "away-team-shots-on-target-o-u-over-4-5",
-     "market": "Away Team Shots on Target O/U",
-     "selection": "Over 4.5",
+     "id": "shots-over-under-over-24-5",
+     "market": "Shots Over/Under",
+     "selection": "Over 24.5",
      "licence": "probation",
-     "p": 0.2923,
-     "p_market": 0.2877,
+     "p": 0.4818,
+     "p_market": 0.4704,
      "push": 0.0,
-     "edge": 0.0163,
-     "p_market_sim": 0.2877,
+     "edge": 0.0241,
+     "p_market_sim": 0.4704,
      "priced": false
     },
     {
-     "id": "1st-half-xth-corner-away",
-     "market": "1st Half - Xth Corner",
-     "selection": "Away",
+     "id": "shots-over-under-over-23-5",
+     "market": "Shots Over/Under",
+     "selection": "Over 23.5",
      "licence": "probation",
-     "p": 0.4552,
-     "p_market": 0.4487,
+     "p": 0.55,
+     "p_market": 0.5378,
      "push": 0.0,
-     "edge": 0.0145,
-     "p_market_sim": 0.4487,
+     "edge": 0.0226,
+     "p_market_sim": 0.5378,
      "priced": false
     }
    ],
@@ -1849,33 +1848,33 @@
     }
    },
    "adjustments": {
-    "goals_a": -0.0005,
-    "goals_h": -0.0075
+    "goals_h": -0.0075,
+    "goals_a": -0.0005
    },
    "candidates_considered": 19,
    "verdict": "PICK",
    "tier": "Lean",
    "pick": {
-    "id": "ht-home-total-odd-even-even",
-    "market": "HT Home Total Odd/Even",
-    "selection": "Even",
-    "p": 0.7301,
-    "p_robust": 0.7107,
-    "weakest_case": "favourite weaker",
-    "p_market": 0.7267,
-    "p_market_sim": 0.7267,
-    "edge": 0.0047,
+    "id": "bookings-handicap-home-plus-1-5",
+    "market": "Bookings Handicap",
+    "selection": "Home +1.5",
+    "p": 0.7237,
+    "p_robust": 0.7128,
+    "weakest_case": "more corners and cards",
+    "p_market": 0.7228,
+    "p_market_sim": 0.7228,
+    "edge": 0.0012,
     "push": 0.0,
     "priced": false,
-    "min_odds": 1.44,
+    "min_odds": 1.43,
     "against": [
-     "Weakest test: favourite weaker, where it still lands 71%",
-     "Even if the story is right, it loses about 27% of the time",
+     "Weakest test: more corners and cards, where it still lands 71%",
+     "Even if the story is right, it loses about 28% of the time",
      "No bookmaker price for this exact selection in the data: check SportyBet's odds against the minimum"
     ],
-    "conviction": 0.7107,
+    "conviction": 0.7128,
     "drivers": [],
-    "why": "The Machine's story: about 0.9 goals for Slovan Bratislava and 2.7 for Real Betis, in line with the bookmakers. It tested the story 7 ways and this pick landed at least 71% of the time in every test. Most likely 73%. Only worth it at 1.44 or better."
+    "why": "The Machine's story: about 0.9 goals for Slovan Bratislava and 2.7 for Real Betis, in line with the bookmakers. It tested the story 7 ways and this pick landed at least 71% of the time in every test. Most likely 72%. Only worth it at 1.43 or better."
    },
    "reasons": [
     "Research strength 66 is below the bar of 70"
@@ -1892,59 +1891,59 @@
      "market": "Away Team Total Corners",
      "selection": "Over 5.5",
      "licence": "probation",
-     "p": 0.3056,
+     "p": 0.3058,
      "p_market": 0.297,
      "push": 0.0,
-     "edge": 0.029,
+     "edge": 0.0296,
      "p_market_sim": 0.297,
      "priced": false
     },
     {
-     "id": "goal-bounds-1st-half-2",
-     "market": "Goal Bounds - 1st Half",
-     "selection": "2",
-     "licence": "licensed",
-     "p": 0.2634,
-     "p_market": 0.2568,
-     "push": 0.0,
-     "edge": 0.0257,
-     "p_market_sim": 0.2568,
-     "priced": false
-    },
-    {
-     "id": "1st-half-exact-goals-2",
-     "market": "1st Half - Exact Goals",
-     "selection": "2",
-     "licence": "licensed",
-     "p": 0.2634,
-     "p_market": 0.2568,
-     "push": 0.0,
-     "edge": 0.0257,
-     "p_market_sim": 0.2568,
-     "priced": false
-    },
-    {
-     "id": "xth-goal-scored-10-min-1-10",
-     "market": "Xth Goal Scored (10 Min)",
-     "selection": "1-10",
-     "licence": "licensed",
-     "p": 0.2642,
-     "p_market": 0.2581,
-     "push": 0.0,
-     "edge": 0.0236,
-     "p_market_sim": 0.2581,
-     "priced": false
-    },
-    {
-     "id": "away-team-shots-on-target-o-u-over-4-5",
-     "market": "Away Team Shots on Target O/U",
-     "selection": "Over 4.5",
+     "id": "1st-half-total-bookings-under-0-5",
+     "market": "1st Half - Total Bookings",
+     "selection": "Under 0.5",
      "licence": "probation",
-     "p": 0.2915,
-     "p_market": 0.2851,
+     "p": 0.2532,
+     "p_market": 0.2468,
      "push": 0.0,
-     "edge": 0.0226,
-     "p_market_sim": 0.2851,
+     "edge": 0.0259,
+     "p_market_sim": 0.2468,
+     "priced": false
+    },
+    {
+     "id": "1st-half-xth-booking-none",
+     "market": "1st Half - Xth Booking",
+     "selection": "None",
+     "licence": "probation",
+     "p": 0.2532,
+     "p_market": 0.2468,
+     "push": 0.0,
+     "edge": 0.0259,
+     "p_market_sim": 0.2468,
+     "priced": false
+    },
+    {
+     "id": "1st-half-total-booking-points-under-5-5",
+     "market": "1st Half - Total Booking Points",
+     "selection": "Under 5.5",
+     "licence": "probation",
+     "p": 0.2532,
+     "p_market": 0.2468,
+     "push": 0.0,
+     "edge": 0.0259,
+     "p_market_sim": 0.2468,
+     "priced": false
+    },
+    {
+     "id": "1st-half-exact-bookings-0",
+     "market": "1st Half - Exact Bookings",
+     "selection": "0",
+     "licence": "probation",
+     "p": 0.2532,
+     "p_market": 0.2468,
+     "push": 0.0,
+     "edge": 0.0259,
+     "p_market_sim": 0.2468,
      "priced": false
     }
    ],
@@ -2055,8 +2054,8 @@
     }
    },
    "adjustments": {
-    "goals_a": 0.0017,
-    "goals_h": 0.0024
+    "goals_h": 0.0024,
+    "goals_a": 0.0017
    },
    "candidates_considered": 21,
    "verdict": "PICK",
@@ -2091,63 +2090,63 @@
    "sharp": null,
    "ghost_picks": [
     {
-     "id": "away-team-fouls-over-under-over-11-5",
-     "market": "Away Team Fouls Over/Under",
-     "selection": "Over 11.5",
+     "id": "fouls-over-under-under-19-5",
+     "market": "Fouls Over/Under",
+     "selection": "Under 19.5",
      "licence": "probation",
-     "p": 0.4793,
-     "p_market": 0.4708,
+     "p": 0.3075,
+     "p_market": 0.2987,
      "push": 0.0,
-     "edge": 0.0181,
-     "p_market_sim": 0.4708,
+     "edge": 0.0295,
+     "p_market_sim": 0.2987,
      "priced": false
     },
     {
-     "id": "2nd-half-odd-even-odd",
-     "market": "2nd Half - Odd/Even",
-     "selection": "Odd",
-     "licence": "licensed",
-     "p": 0.4804,
-     "p_market": 0.4734,
-     "push": 0.0,
-     "edge": 0.0148,
-     "p_market_sim": 0.4734,
-     "priced": false
-    },
-    {
-     "id": "1st-half-corner-handicap-home-1-5",
-     "market": "1st Half - Corner Handicap",
-     "selection": "Home (-1.5)",
+     "id": "offsides-over-under-over-4-5",
+     "market": "Offsides Over/Under",
+     "selection": "Over 4.5",
      "licence": "probation",
-     "p": 0.3146,
-     "p_market": 0.31,
+     "p": 0.3029,
+     "p_market": 0.2955,
      "push": 0.0,
-     "edge": 0.0148,
-     "p_market_sim": 0.31,
+     "edge": 0.025,
+     "p_market_sim": 0.2955,
      "priced": false
     },
     {
-     "id": "shots-over-under-under-22-5",
-     "market": "Shots Over/Under",
-     "selection": "Under 22.5",
+     "id": "fouls-over-under-under-20-5",
+     "market": "Fouls Over/Under",
+     "selection": "Under 20.5",
      "licence": "probation",
-     "p": 0.3949,
-     "p_market": 0.3895,
+     "p": 0.3769,
+     "p_market": 0.37,
      "push": 0.0,
-     "edge": 0.014,
-     "p_market_sim": 0.3895,
+     "edge": 0.0189,
+     "p_market_sim": 0.37,
      "priced": false
     },
     {
-     "id": "ht-away-total-odd-even-odd",
-     "market": "HT Away Total Odd/Even",
-     "selection": "Odd",
-     "licence": "licensed",
-     "p": 0.348,
-     "p_market": 0.3432,
+     "id": "bookings-over-under-over-5-5",
+     "market": "Bookings - Over/Under",
+     "selection": "Over 5.5",
+     "licence": "probation",
+     "p": 0.3878,
+     "p_market": 0.3817,
      "push": 0.0,
-     "edge": 0.0138,
-     "p_market_sim": 0.3432,
+     "edge": 0.0162,
+     "p_market_sim": 0.3898,
+     "priced": true
+    },
+    {
+     "id": "total-booking-points-over-55-5",
+     "market": "Total Booking Points",
+     "selection": "Over 55.5",
+     "licence": "probation",
+     "p": 0.3968,
+     "p_market": 0.3906,
+     "push": 0.0,
+     "edge": 0.0156,
+     "p_market_sim": 0.3906,
      "priced": false
     }
    ]

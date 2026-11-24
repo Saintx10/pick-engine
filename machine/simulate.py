@@ -30,8 +30,8 @@ class MatchExpectation:
 
 DEFAULT_STATS = {
     "corners": (5.4, 4.5, 14.0, 0.47),
-    "yellows": (1.9, 2.1, 9.0, 0.38),
-    "reds": (0.06, 0.07, 50.0, 0.30),
+    "yellows": (1.9, 2.1, 20.0, 0.33),   # shares/rates measured on 6,732 ESPN timelines
+    "reds": (0.10, 0.115, 50.0, 0.25),
     "shots": (13.5, 11.0, 12.0, 0.46),
     "sot": (4.7, 3.9, 10.0, 0.46),
     "fouls": (11.0, 11.5, 20.0, 0.48),

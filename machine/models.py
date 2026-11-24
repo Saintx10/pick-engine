@@ -144,7 +144,7 @@ class LeagueModel:
         lh, la = g.means(home, away, "goals")
         st = {}
         shares = {"corners": 0.47, "shots": 0.46, "sot": 0.46, "fouls": 0.48,
-                  "yellows": 0.38, "reds": 0.30}
+                  "yellows": 0.33, "reds": 0.25}
         for s, share in shares.items():
             m = self.stats.get(s)
             if m is not None:
