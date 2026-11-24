@@ -316,7 +316,9 @@ export async function messiStats(env, ctx) {
 // begin at once. Cloudflare's timers are on time, so they make the request.
 // Needs the secret GH_TOKEN (a GitHub token allowed to run this repo's Actions).
 const REPO = "Saintx10/pick-engine";
-const ALARMS = { "17 5 * * *": ["daily.yml", { mode: "auto" }], "47 5 * * *": ["daily.yml", { mode: "auto" }],
+// UTC times: 00:15 and 00:45 UTC = 01:15 and 01:45 Lagos, just after the
+// API's daily quota resets; Monday 02:41 UTC = weekly dream
+const ALARMS = { "15 0 * * *": ["daily.yml", { mode: "auto" }], "45 0 * * *": ["daily.yml", { mode: "auto" }],
   "41 2 * * 1": ["dream.yml", null] };
 
 async function ring(env, cron) {
@@ -338,7 +340,13 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/api/alarm") {
-      return respond({ token_set: !!env.GH_TOKEN, alarms: Object.keys(ALARMS) }, 0);
+      let github = null;
+      if (env.GH_TOKEN && url.searchParams.has("check")) {  // read-only: can the token see the workflow?
+        const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/daily.yml`, {
+          headers: { Authorization: `Bearer ${env.GH_TOKEN}`, Accept: "application/vnd.github+json", "User-Agent": "vigil-alarm" } });
+        github = r.status;
+      }
+      return respond({ token_set: !!env.GH_TOKEN, github, alarms: Object.keys(ALARMS) }, 0);
     }
     const m = url.pathname.match(/^\/api\/hub\/(liverpool|barcelona|messi)\/(news|matches|info|stats)$/);
     if (!m) {

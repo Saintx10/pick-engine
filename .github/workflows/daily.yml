@@ -1,14 +1,11 @@
 name: Morning run (grade, learn, research, publish)
 
 on:
-  # GitHub's scheduler is best-effort and sometimes skips a trigger, so the
-  # run gets five chances; each one stops at once if today's picks exist.
+  # Cloudflare's alarm clock starts this on time (01:15 Lagos). GitHub's own
+  # schedule is a late backup; every run stops at once if today's picks exist.
   schedule:
-    - cron: "17 5 * * *"   # 06:17 Lagos
-    - cron: "43 5 * * *"   # 06:43
-    - cron: "11 6 * * *"   # 07:11
-    - cron: "37 6 * * *"   # 07:37
-    - cron: "3 7 * * *"    # 08:03
+    - cron: "15 0 * * *"   # 01:15 Lagos (Cloudflare's alarm normally starts it first)
+    - cron: "17 5 * * *"   # 06:17 backup
   workflow_dispatch:
     inputs:
       mode:

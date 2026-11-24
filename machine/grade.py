@@ -158,6 +158,12 @@ def grade_day(day: str, api: ApiFootball) -> int:
     if LEDGER.exists() and any(r["date"] == day for r in csv.DictReader(open(LEDGER))):
         return 0  # already graded
     doc = json.loads(picks_path.read_text())
+    # wait until every match of that day has finished (late MLS games run
+    # past 1am), so a day is graded once, completely
+    now = datetime.now(ZoneInfo(TIMEZONE))
+    if any(datetime.fromisoformat(f["kickoff"]) + timedelta(hours=3) > now for f in doc["fixtures"]):
+        print(day, "has matches still to finish: grading later")
+        return 0
     # free plan: one request gives the day's scores; events/stats are per fixture
     # matches after midnight (e.g. MLS) sit on the next day's list
     dates = sorted({f["kickoff"][:10] for f in doc["fixtures"]} | {day})
