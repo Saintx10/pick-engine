@@ -66,6 +66,10 @@ def context(d: dict) -> ParamResult:
             # Calibrated on 5,256 matches: late-season sides with nothing to
             # play for score ~4% less than the market expects; pressure itself
             # is already priced, so it only appears as evidence.
+            if st.get("kind") == "league phase":  # not calibrated: evidence only
+                ev.append(f"{d[side]['name']}: {t['rank']}th in the league phase, {t['points']} pts from {t['played']}"
+                          + (f", in the {target} race" if target else ""))
+                continue
             if progress >= 0.7 and target is None:
                 adj[key] = adj.get(key, 0) + COEF["late_nothing"]
                 ev.append(f"{d[side]['name']}: little left to play for ({t['rank']}th, {progress:.0%} of season played)")
@@ -85,7 +89,19 @@ def performance(d: dict, shrink: float | None = None) -> ParamResult:
     form = d.get("form", {})
     cov_hist = d.get("history_coverage", 0.0)
     signals = []
-    if base and mkt:
+    if base and mkt and d.get("base_source") == "elo":
+        # Cross-league ratings: evidence and coverage only. The shift coefficient
+        # was calibrated on domestic models, so it is not applied here.
+        el = d.get("elo") or {}
+        for side, lb, lm in (("home", base.lam_h, mkt.lam_h), ("away", base.lam_a, mkt.lam_a)):
+            delta = math.log(lb / lm)
+            signals.append(delta)
+            if abs(delta) > 0.15:
+                ev.append(f"Vigil Elo rates {d[side]['name']} {'higher' if delta > 0 else 'lower'} than the bookmakers do "
+                          f"({lb:.2f} vs {lm:.2f} goals)")
+        if el:
+            ev.append(f"Vigil Elo: {d['home']['name']} {el['home']} v {d['away']['name']} {el['away']}")
+    elif base and mkt:
         for side, key, lb, lm in (("home", "goals_h", base.lam_h, mkt.lam_h),
                                   ("away", "goals_a", base.lam_a, mkt.lam_a)):
             delta = math.log(lb / lm)
@@ -169,6 +185,9 @@ def tactical(d: dict) -> ParamResult:
     ev, adj = [], {}
     lm = d.get("league_model")
     h, a = d["home"].get("fd_name"), d["away"].get("fd_name")
+    sm = d.get("side_models") or {}
+    if not lm and sm:
+        return _tactical_cross(d, sm)
     if not lm or not h or not a or "sot" not in lm.stats:
         return ParamResult("tactical", 20.0, 0.15, {}, ["Not enough style data for this matchup"])
     g, s = lm.stats["goals"], lm.stats["sot"]
@@ -196,6 +215,37 @@ def tactical(d: dict) -> ParamResult:
     cov = 0.6  # formations and pressing data are not in the free tier
     score = 100 * (0.8 * cov + 0.2 * 0.5)
     return ParamResult("tactical", score, cov, adj, ev)
+
+
+def _tactical_cross(d: dict, sm: dict) -> ParamResult:
+    """Teams from different leagues: read each side's style from its own
+    domestic model (relative to its league, so it travels)."""
+    ev, adj, known = [], {}, 0
+    for side, key in (("home", "goals_h"), ("away", "goals_a")):
+        m, team = sm.get(side), d[side].get("fd_name")
+        if not m or "sot" not in m.stats:
+            continue
+        g, s = m.stats["goals"], m.stats["sot"]
+        ig, isot = g.idx(team), s.idx(team)
+        if ig is None or isot is None:
+            continue
+        known += 1
+        gap = s.att[isot] - g.att[ig]
+        adj[key] = _clip(COEF["finishing_gap"] * gap, -0.05, 0.05)
+        if abs(gap) > 0.12:
+            ev.append(f"{d[side]['name']} {'create lots of shots but score fewer goals' if gap > 0 else 'score more goals than their shots suggest'}"
+                      f" in their own league")
+        for stat in ("corners", "fouls"):
+            sm_ = m.stats.get(stat)
+            if sm_ and sm_.idx(team) is not None:
+                lvl = sm_.att[sm_.idx(team)]
+                if abs(lvl) > 0.15:
+                    ev.append(f"{d[side]['name']} {'win' if stat == 'corners' else 'commit'} "
+                              f"{'many more' if lvl > 0 else 'far fewer'} {stat} than their league's average")
+    if not known:
+        return ParamResult("tactical", 20.0, 0.15, {}, ["Not enough style data for this matchup"])
+    cov = 0.3 * known
+    return ParamResult("tactical", 100 * (0.8 * cov + 0.2 * 0.5), cov, adj, ev)
 
 
 # -------------------------------------------------------------- 5. External

@@ -57,6 +57,10 @@ jobs:
         if: env.SKIP != 'true'
         run: python -m machine.learn
         continue-on-error: true
+      - name: Update the Vigil Elo (clubs and national teams)
+        if: env.SKIP != 'true'
+        run: python -m machine.elo
+        continue-on-error: true
       - name: Research today and publish picks
         if: env.SKIP != 'true'
         run: python -m machine.daily ${{ github.event.inputs.mode == 'refresh' && '--refresh' || '' }}

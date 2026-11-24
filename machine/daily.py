@@ -20,7 +20,9 @@ from . import parameters as P
 from .apifootball import ApiFootball, BudgetExceeded
 from .config import (COMPETITIONS, GATES, MAX_FIXTURES, MLS, MLS_MAX, MLS_MIN, OVERNIGHT_UNTIL,
                      RESERVED_REQUESTS, TIMEZONE, WEIGHTS)
+from . import elo
 from . import players as PL
+from .simulate import MatchExpectation
 from .decide import accumulator, evaluate, pick_of_the_day
 from .history import load
 from .market import anchor_goals, market_probs, parse_odds
@@ -223,6 +225,41 @@ def build_lineups(d: dict, api=None, fd_code=None, lid=None) -> None:
             "importance_out": PL.importance_out(pred) if pred["known"] else 0.0}
 
 
+NATIONAL_COMPS = {1, 4, 5, 6, 9, 10, 29, 32, 34}
+NEUTRAL_COMPS = {1, 4, 6, 9}
+
+
+def apply_elo(d: dict, models: dict | None = None) -> None:
+    """Cross-league / international research: base expectation from the
+    Vigil Elo, each club's own domestic model for style, and the European
+    league-phase table for context."""
+    if d.get("league_code") or (d.get("base") and d.get("base_source") != "elo"):
+        return
+    lid = d["competition"]["id"]
+    if models:
+        d["side_models"] = {s: models[d[s]["fd_league"]] for s in ("home", "away")
+                            if d[s].get("fd_league") in models and d[s].get("fd_name")}
+    if not d.get("standings"):
+        table = elo.league_phase(lid, d["kickoff"][:10])
+        if table:
+            st = {"games_per_team": table[0]["games"], "kind": "league phase"}
+            for s in ("home", "away"):
+                r = elo.find(d[s]["name"], table)
+                if r:
+                    st[s] = {**r, "pressure": elo.phase_pressure(table, r)}
+            if "home" in st or "away" in st:
+                d["standings"] = st
+    nat = lid in NATIONAL_COMPS
+    e = elo.expectation(d["home"]["name"], d["away"]["name"], national=nat, neutral=nat and lid in NEUTRAL_COMPS)
+    if not e:
+        return
+    d["base"] = MatchExpectation(e["lam_h"], e["lam_a"])
+    d["base_source"] = "elo"
+    d["history_coverage"] = 0.85 * e["coverage"]
+    d["elo"] = {"home": round(e["home"][1]["r"]), "away": round(e["away"][1]["r"]),
+                "home_as": e["home"][0], "away_as": e["away"][0]}
+
+
 def gather(api: ApiFootball, day: str, now: datetime, models: dict, history: pd.DataFrame,
            existing: dict | None = None) -> list[dict]:
     until = window_end(day)
@@ -234,8 +271,10 @@ def gather(api: ApiFootball, day: str, now: datetime, models: dict, history: pd.
     ppg = {}
     def size(f):
         code = ALL_COMPS.get(f["league"]["id"], (None, None, None))[2]
-        if not code:
-            return 2.6
+        if not code:  # Europe/internationals: rank by Vigil Elo
+            nat = f["league"]["id"] in NATIONAL_COMPS
+            rs = [elo.lookup(f["teams"][s]["name"], nat) for s in ("home", "away")]
+            return sum((r[1]["r"] if r else 1450.0) for r in rs) / 400
         if code not in ppg:
             table = table_from_history(history, code, day)
             ppg[code] = {r["team"]: r["points"] / max(r["played"], 1) for r in table}
@@ -293,6 +332,7 @@ def gather(api: ApiFootball, day: str, now: datetime, models: dict, history: pd.
                             if nm:
                                 d[side]["fd_name"], d[side]["fd_league"] = nm, code
                                 break
+                    apply_elo(d, models)  # ...and put both on one scale with the Vigil Elo
             attempt("history", names)
 
             def mkt():
@@ -381,6 +421,7 @@ def analyse(dossiers: list[dict], state: dict) -> list[dict]:
     out = []
     catalog = catalog_for(state)
     for d in dossiers:
+        apply_elo(d)
         if not d.get("anchored"):
             out.append({"verdict": "NO BET", "reasons": ["Not enough data was gathered for this fixture"]})
             continue
@@ -407,7 +448,7 @@ def _exp_from_dict(x):
 def save_dossiers(day: str, dossiers: list[dict]) -> None:
     out = []
     for d in dossiers:
-        x = {k: v for k, v in d.items() if k not in ("league_model", "base", "anchored")}
+        x = {k: v for k, v in d.items() if k not in ("league_model", "side_models", "base", "anchored")}
         x["base"], x["anchored"] = _exp_to_dict(d.get("base")), _exp_to_dict(d.get("anchored"))
         out.append(x)
     path = ROOT / "data" / "dossiers"
@@ -425,6 +466,7 @@ def load_dossiers(day: str, models: dict | None = None) -> list[dict]:
         code = ALL_COMPS.get(d["competition"]["id"], (None, None, None))[2]
         if models and code in models:
             d["league_model"] = models[code]
+        apply_elo(d, models)
         out.append(d)
     return out
 
