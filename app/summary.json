@@ -1,9 +1,25 @@
 {
  "record": {
-  "graded": 0
+  "graded": 4,
+  "wins": 3,
+  "expected_wins": 2.9,
+  "luck_z": 0.06,
+  "units": 0.3,
+  "roi": 0.075,
+  "clv_n": 3,
+  "clv": 0.0182,
+  "clv_positive": 1.0
  },
  "recent": {
-  "graded": 0
+  "graded": 4,
+  "wins": 3,
+  "expected_wins": 2.9,
+  "luck_z": 0.06,
+  "units": 0.3,
+  "roi": 0.075,
+  "clv_n": 3,
+  "clv": 0.0182,
+  "clv_positive": 1.0
  },
  "leans": {
   "graded": 27,
@@ -12,21 +28,21 @@
   "luck_z": -0.59,
   "units": -2.23,
   "roi": -0.0826,
-  "clv_n": 0,
-  "clv": null,
-  "clv_positive": null
+  "clv_n": 11,
+  "clv": 0.0597,
+  "clv_positive": 0.909
  },
  "all_picks": {
-  "graded": 27,
-  "wins": 9,
-  "expected_wins": 10.4,
-  "luck_z": -0.59,
-  "units": -2.23,
-  "roi": -0.0826,
-  "clv_n": 0,
-  "clv": null,
-  "clv_positive": null
+  "graded": 31,
+  "wins": 12,
+  "expected_wins": 13.4,
+  "luck_z": -0.54,
+  "units": -1.93,
+  "roi": -0.0623,
+  "clv_n": 14,
+  "clv": 0.0508,
+  "clv_positive": 0.929
  },
  "brain_version": 0,
- "updated": "2026-11-23T17:06+01:00"
+ "updated": "2026-11-24T07:56+01:00"
 }

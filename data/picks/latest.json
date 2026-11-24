@@ -1,537 +1,93 @@
 {
- "date": "2026-11-23",
- "generated_at": "2026-11-23T18:41+01:00",
+ "date": "2026-11-24",
+ "generated_at": "2026-11-24T08:00+01:00",
  "brain_version": 0,
- "requests_used": 36,
- "pick_of_the_day": 0,
+ "requests_used": 30,
+ "pick_of_the_day": 3,
  "accumulator": {
   "legs": [
-   1550203,
-   1570457,
-   1557469
+   1635649,
+   1635641,
+   1635692,
+   1635713,
+   1635731,
+   1635715
   ],
-  "chance": 0.399,
-  "min_odds": 2.94,
-  "fair_odds": 2.51
+  "chance": 0.1357,
+  "min_odds": 8.67,
+  "fair_odds": 7.37
  },
  "fixtures": [
   {
-   "fixture_id": 1550203,
-   "kickoff": "2026-11-23T20:45:00+01:00",
+   "fixture_id": 1635641,
+   "kickoff": "2026-11-24T18:45:00+01:00",
    "corner": "main",
-   "league_code": "I1",
-   "competition": "Serie A",
-   "round": "Regular Season - 12",
-   "home": "Monza",
-   "away": "Fiorentina",
-   "home_fd": "Monza",
-   "away_fd": "Fiorentina",
-   "home_logo": "https://media.api-sports.io/football/teams/1579.png",
-   "away_logo": "https://media.api-sports.io/football/teams/502.png",
-   "research_score": 80.3,
+   "league_code": null,
+   "competition": "UEFA Champions League",
+   "round": "League Stage - 5",
+   "home": "Bodo/Glimt",
+   "away": "Lask Linz",
+   "home_fd": null,
+   "away_fd": null,
+   "home_logo": "https://media.api-sports.io/football/teams/327.png",
+   "away_logo": "https://media.api-sports.io/football/teams/1026.png",
+   "research_score": 50.0,
    "prediction": {
     "expected_goals": [
-     1.29,
-     1.84
+     2.56,
+     1.3
     ],
     "scores": [
-     {
-      "score": "1-1",
-      "p": 0.107
-     },
-     {
-      "score": "1-2",
-      "p": 0.095
-     },
-     {
-      "score": "0-1",
-      "p": 0.075
-     }
-    ],
-    "scorers": {
-     "home": [
-      {
-       "name": "Gustavo Varela",
-       "p": 0.363,
-       "penalties": true,
-       "starts": true
-      },
-      {
-       "name": "Jay Robinson",
-       "p": 0.134,
-       "penalties": false,
-       "starts": true
-      },
-      {
-       "name": "Patrick Cutrone",
-       "p": 0.089,
-       "penalties": false,
-       "starts": false
-      }
-     ],
-     "away": [
-      {
-       "name": "Franco Mastantuono",
-       "p": 0.265,
-       "penalties": false,
-       "starts": true
-      },
-      {
-       "name": "Mateo Pellegrino",
-       "p": 0.263,
-       "penalties": false,
-       "starts": true
-      },
-      {
-       "name": "Alieu Njie",
-       "p": 0.251,
-       "penalties": false,
-       "starts": true
-      }
-     ]
-    }
-   },
-   "parameters": {
-    "context": {
-     "score": 92.5,
-     "coverage": 0.9,
-     "evidence": [
-      "Serie A, Regular Season - 12"
-     ]
-    },
-    "performance": {
-     "score": 80.0,
-     "coverage": 1.0,
-     "evidence": [
-      "Monza's chances created (xG) point to 1.51 goals here, vs 1.30 in the odds",
-      "Fiorentina's chances created (xG) point to 1.53 goals here, vs 1.84 in the odds",
-      "Monza last 5: WLLLL (8 scored, 10 conceded)",
-      "Fiorentina last 5: LLDWD (10 scored, 11 conceded)"
-     ]
-    },
-    "squad": {
-     "score": 95.0,
-     "coverage": 0.95,
-     "evidence": [
-      "Monza: no regular starter ruled out",
-      "Fiorentina: no regular starter ruled out"
-     ]
-    },
-    "tactical": {
-     "score": 58.0,
-     "coverage": 0.6,
-     "evidence": []
-    },
-    "external": {
-     "score": 73.3,
-     "coverage": 0.67,
-     "evidence": [
-      "Weather is no factor (8\u00b0C, 6 km/h wind)"
-     ]
-    },
-    "market": {
-     "score": 80.1,
-     "coverage": 0.8,
-     "evidence": [
-      "338 selections priced by up to 3 bookmakers",
-      "Market expects 1.30 - 1.84 goals"
-     ]
-    }
-   },
-   "adjustments": {
-    "goals_a": 0.0023,
-    "goals_h": -0.0018
-   },
-   "candidates_considered": 23,
-   "verdict": "PICK",
-   "tier": "Strong",
-   "pick": {
-    "id": "2nd-half-double-chance-draw-or-away",
-    "market": "2nd Half - Double Chance",
-    "selection": "Draw or Away",
-    "p": 0.7514,
-    "p_robust": 0.7115,
-    "weakest_case": "favourite weaker",
-    "p_market": 0.75,
-    "p_market_sim": 0.75,
-    "edge": 0.0019,
-    "push": 0.0,
-    "priced": false,
-    "min_odds": 1.43,
-    "against": [
-     "Weakest test: favourite weaker, where it still lands 71%",
-     "Even if the story is right, it loses about 25% of the time",
-     "No bookmaker price for this exact selection in the data: check SportyBet's odds against the minimum"
-    ],
-    "conviction": 0.7115,
-    "drivers": [],
-    "why": "The Machine's story: about 1.3 goals for Monza and 1.8 for Fiorentina, in line with the bookmakers. It tested the story 7 ways and this pick landed at least 71% of the time in every test. Most likely 75%. Only worth it at 1.43 or better."
-   },
-   "reasons": [],
-   "thesis": [],
-   "sharp": null,
-   "ghost_picks": [
-    {
-     "id": "any-team-to-score-3-or-more-goals-in-a-row-yes",
-     "market": "Any Team To Score 3 or More Goals in a Row",
-     "selection": "Yes",
-     "licence": "licensed",
-     "p": 0.2616,
-     "p_market": 0.2537,
-     "push": 0.0,
-     "edge": 0.0309,
-     "p_market_sim": 0.2537,
-     "priced": false
-    },
-    {
-     "id": "last-goal-home",
-     "market": "Last Goal",
-     "selection": "Home",
-     "licence": "licensed",
-     "p": 0.391,
-     "p_market": 0.3806,
-     "push": 0.0,
-     "edge": 0.0272,
-     "p_market_sim": 0.3806,
-     "priced": false
-    },
-    {
-     "id": "1st-half-booking-1x2-draw",
-     "market": "1st Half - Booking 1X2",
-     "selection": "Draw",
-     "licence": "probation",
-     "p": 0.3228,
-     "p_market": 0.3154,
-     "push": 0.0,
-     "edge": 0.0235,
-     "p_market_sim": 0.3154,
-     "priced": false
-    },
-    {
-     "id": "1st-half-handicap-draw-1-0",
-     "market": "1st Half - Handicap",
-     "selection": "Draw (1:0)",
-     "licence": "licensed",
-     "p": 0.2596,
-     "p_market": 0.2545,
-     "push": 0.0,
-     "edge": 0.0198,
-     "p_market_sim": 0.2545,
-     "priced": false
-    },
-    {
-     "id": "away-highest-scoring-half-equal",
-     "market": "Away Highest Scoring Half",
-     "selection": "Equal",
-     "licence": "licensed",
-     "p": 0.3256,
-     "p_market": 0.3204,
-     "push": 0.0,
-     "edge": 0.0164,
-     "p_market_sim": 0.3204,
-     "priced": false
-    }
-   ],
-   "pick_of_the_day": true
-  },
-  {
-   "fixture_id": 1557469,
-   "kickoff": "2026-11-23T21:00:00+01:00",
-   "corner": "main",
-   "league_code": "E0",
-   "competition": "Premier League",
-   "round": "Regular Season - 11",
-   "home": "Brentford",
-   "away": "Everton",
-   "home_fd": "Brentford",
-   "away_fd": "Everton",
-   "home_logo": "https://media.api-sports.io/football/teams/55.png",
-   "away_logo": "https://media.api-sports.io/football/teams/45.png",
-   "research_score": 85.7,
-   "prediction": {
-    "expected_goals": [
-     1.49,
-     1.24
-    ],
-    "scores": [
-     {
-      "score": "1-1",
-      "p": 0.13
-     },
      {
       "score": "2-1",
       "p": 0.088
      },
      {
-      "score": "1-0",
-      "p": 0.087
-     }
-    ],
-    "scorers": {
-     "home": [
-      {
-       "name": "Keane Lewis-Potter",
-       "p": 0.23,
-       "penalties": false,
-       "starts": true
-      },
-      {
-       "name": "Jaidon Anthony",
-       "p": 0.192,
-       "penalties": false,
-       "starts": true
-      },
-      {
-       "name": "Dango Ouattara",
-       "p": 0.138,
-       "penalties": false,
-       "starts": true
-      }
-     ],
-     "away": [
-      {
-       "name": "Thierno Barry",
-       "p": 0.284,
-       "penalties": false,
-       "starts": true
-      },
-      {
-       "name": "Tyrique George",
-       "p": 0.119,
-       "penalties": false,
-       "starts": true
-      },
-      {
-       "name": "James Garner",
-       "p": 0.104,
-       "penalties": false,
-       "starts": true
-      }
-     ]
-    }
-   },
-   "parameters": {
-    "context": {
-     "score": 92.5,
-     "coverage": 0.9,
-     "evidence": [
-      "Premier League, Regular Season - 11"
-     ]
-    },
-    "performance": {
-     "score": 90.0,
-     "coverage": 1.0,
-     "evidence": [
-      "Season stats rate Everton lower than the bookmakers do (1.05 vs 1.24 goals). In past seasons the bookmakers were right in cases like this, and teams went even further beyond the stats",
-      "Brentford last 5: DLDWL (6 scored, 7 conceded)",
-      "Everton last 5: DLLWW (6 scored, 7 conceded)"
-     ]
-    },
-    "squad": {
-     "score": 95.0,
-     "coverage": 0.95,
-     "evidence": [
-      "Brentford without Igor Thiago (26% of the attack), Aaron Hickey (3% of the attack)",
-      "Brentford likely to bring in El Hadji Malick Diouf, Jaidon Anthony",
-      "Brentford doubts: F. Carvalho",
-      "Everton: no regular starter ruled out"
-     ]
-    },
-    "tactical": {
-     "score": 58.0,
-     "coverage": 0.6,
-     "evidence": [
-      "Brentford score more goals than their shots suggest. In past seasons teams like this kept it up against the odds",
-      "Styles point to a low fouls count (19.0 expected)"
-     ]
-    },
-    "external": {
-     "score": 100.0,
-     "coverage": 1.0,
-     "evidence": [
-      "Weather is no factor (4\u00b0C, 10 km/h wind)"
-     ]
-    },
-    "market": {
-     "score": 81.2,
-     "coverage": 0.81,
-     "evidence": [
-      "337 selections priced by up to 3 bookmakers",
-      "Market expects 1.53 - 1.24 goals"
-     ]
-    }
-   },
-   "adjustments": {
-    "goals_a": 0.0014,
-    "yellows": 0.0109,
-    "goals_h": -0.0231
-   },
-   "candidates_considered": 19,
-   "verdict": "PICK",
-   "tier": "Strong",
-   "pick": {
-    "id": "2nd-half-gg-ng-no",
-    "market": "2nd Half - GG/NG",
-    "selection": "No",
-    "p": 0.7148,
-    "p_robust": 0.7088,
-    "weakest_case": "without squad",
-    "p_market": 0.7091,
-    "p_market_sim": 0.7091,
-    "edge": 0.0081,
-    "push": 0.0,
-    "priced": false,
-    "min_odds": 1.44,
-    "against": [
-     "Weakest test: without squad, where it still lands 71%",
-     "Even if the story is right, it loses about 29% of the time",
-     "No bookmaker price for this exact selection in the data: check SportyBet's odds against the minimum"
-    ],
-    "conviction": 0.7088,
-    "drivers": [],
-    "why": "The Machine's story: about 1.5 goals for Brentford and 1.2 for Everton (fewer goals for Brentford (-2%) versus the bookmakers). It tested the story 7 ways and this pick landed at least 71% of the time in every test. Most likely 71%. Only worth it at 1.44 or better."
-   },
-   "reasons": [],
-   "thesis": [
-    "Brentford without Igor Thiago (26% of the attack), Aaron Hickey (3% of the attack)",
-    "Brentford likely to bring in El Hadji Malick Diouf, Jaidon Anthony",
-    "Brentford doubts: F. Carvalho"
-   ],
-   "sharp": null,
-   "ghost_picks": [
-    {
-     "id": "bookings-over-under-over-5-5",
-     "market": "Bookings - Over/Under",
-     "selection": "Over 5.5",
-     "licence": "probation",
-     "p": 0.2606,
-     "p_market": 0.2421,
-     "push": 0.0,
-     "edge": 0.0765,
-     "p_market_sim": 0.1883,
-     "priced": true
-    },
-    {
-     "id": "shots-1x2-away",
-     "market": "Shots 1X2",
-     "selection": "Away",
-     "licence": "probation",
-     "p": 0.3665,
-     "p_market": 0.3507,
-     "push": 0.0,
-     "edge": 0.0452,
-     "p_market_sim": 0.3507,
-     "priced": false
-    },
-    {
-     "id": "home-team-shots-over-under-under-14-5",
-     "market": "Home Team Shots Over/Under",
-     "selection": "Under 14.5",
-     "licence": "probation",
-     "p": 0.6232,
-     "p_market": 0.6021,
-     "push": 0.0,
-     "edge": 0.035,
-     "p_market_sim": 0.6021,
-     "priced": false
-    },
-    {
-     "id": "shots-over-under-under-23-5",
-     "market": "Shots Over/Under",
-     "selection": "Under 23.5",
-     "licence": "probation",
-     "p": 0.3813,
-     "p_market": 0.3685,
-     "push": 0.0,
-     "edge": 0.0347,
-     "p_market_sim": 0.3685,
-     "priced": false
-    },
-    {
-     "id": "match-cards-5",
-     "market": "Match Cards",
-     "selection": "5+",
-     "licence": "probation",
-     "p": 0.32,
-     "p_market": 0.3095,
-     "push": 0.0,
-     "edge": 0.0341,
-     "p_market_sim": 0.3095,
-     "priced": false
-    }
-   ],
-   "pick_of_the_day": false
-  },
-  {
-   "fixture_id": 1570457,
-   "kickoff": "2026-11-23T21:00:00+01:00",
-   "corner": "main",
-   "league_code": "SP1",
-   "competition": "La Liga",
-   "round": "Regular Season - 13",
-   "home": "Levante",
-   "away": "Elche",
-   "home_fd": "Levante",
-   "away_fd": "Elche",
-   "home_logo": "https://media.api-sports.io/football/teams/539.png",
-   "away_logo": "https://media.api-sports.io/football/teams/797.png",
-   "research_score": 79.9,
-   "prediction": {
-    "expected_goals": [
-     1.64,
-     1.33
-    ],
-    "scores": [
+      "score": "3-1",
+      "p": 0.077
+     },
      {
       "score": "1-1",
-      "p": 0.115
-     },
-     {
-      "score": "2-1",
-      "p": 0.091
-     },
-     {
-      "score": "1-0",
-      "p": 0.082
+      "p": 0.074
      }
     ],
     "scorers": {
      "home": [
       {
-       "name": "Adri\u00e1n de la Fuente",
-       "p": 0.177,
-       "penalties": true,
-       "starts": true
-      },
-      {
-       "name": "Yanis Kasonga Musuayi",
-       "p": 0.166,
+       "name": "Andreas Helmersen",
+       "p": 0.412,
        "penalties": false,
        "starts": true
       },
       {
-       "name": "Paco Cort\u00e9s",
-       "p": 0.145,
+       "name": "Sondre Brunstad Fet",
+       "p": 0.346,
+       "penalties": false,
+       "starts": true
+      },
+      {
+       "name": "Sondre Auklend",
+       "p": 0.226,
        "penalties": false,
        "starts": true
       }
      ],
      "away": [
       {
-       "name": "Lucas Cepeda",
-       "p": 0.163,
+       "name": "Robert Ljubicic",
+       "p": 0.156,
        "penalties": false,
        "starts": true
       },
       {
-       "name": "Federico Redondo",
-       "p": 0.16,
-       "penalties": true,
+       "name": "Moses Usor",
+       "p": 0.135,
+       "penalties": false,
        "starts": true
       },
       {
-       "name": "Ali Houary",
-       "p": 0.151,
+       "name": "Samuel Adeniran",
+       "p": 0.129,
        "penalties": false,
        "starts": true
       }
@@ -540,215 +96,150 @@
    },
    "parameters": {
     "context": {
-     "score": 92.5,
-     "coverage": 0.9,
+     "score": 40.0,
+     "coverage": 0.4,
      "evidence": [
-      "La Liga, Regular Season - 13"
+      "UEFA Champions League, League Stage - 5"
      ]
     },
     "performance": {
-     "score": 80.0,
-     "coverage": 1.0,
-     "evidence": [
-      "Levante last 5: DWLLD (5 scored, 6 conceded)",
-      "Elche last 5: DDWLL (3 scored, 3 conceded)"
-     ]
+     "score": 23.4,
+     "coverage": 0.12,
+     "evidence": []
     },
     "squad": {
      "score": 95.0,
      "coverage": 0.95,
      "evidence": [
-      "Levante: no regular starter ruled out",
-      "Elche: no regular starter ruled out"
+      "Bodo/Glimt: no regular starter ruled out",
+      "Lask Linz: no regular starter ruled out"
      ]
     },
     "tactical": {
-     "score": 58.0,
-     "coverage": 0.6,
-     "evidence": []
-    },
-    "external": {
-     "score": 73.3,
-     "coverage": 0.67,
+     "score": 20.0,
+     "coverage": 0.15,
      "evidence": [
-      "Weather is no factor (12\u00b0C, 6 km/h wind)"
+      "Not enough style data for this matchup"
      ]
     },
+    "external": {
+     "score": 20.0,
+     "coverage": 0.0,
+     "evidence": []
+    },
     "market": {
-     "score": 78.2,
-     "coverage": 0.78,
+     "score": 81.0,
+     "coverage": 0.81,
      "evidence": [
-      "338 selections priced by up to 2 bookmakers",
-      "Market expects 1.64 - 1.32 goals"
+      "362 selections priced by up to 3 bookmakers",
+      "Market expects 2.56 - 1.30 goals"
      ]
     }
    },
-   "adjustments": {
-    "goals_a": 0.0072,
-    "goals_h": 0.0023
-   },
-   "candidates_considered": 23,
+   "adjustments": {},
+   "candidates_considered": 1,
    "verdict": "PICK",
-   "tier": "Strong",
+   "tier": "Lean",
    "pick": {
-    "id": "1st-half-double-chance-home-or-draw",
-    "market": "1st Half - Double Chance",
-    "selection": "Home or Draw",
-    "p": 0.7429,
-    "p_robust": 0.7112,
-    "weakest_case": "favourite weaker",
-    "p_market": 0.7448,
-    "p_market_sim": 0.7448,
-    "edge": -0.0026,
+    "id": "2nd-half-multigoals-1-3",
+    "market": "2nd Half - Multigoals",
+    "selection": "1-3",
+    "p": 0.7155,
+    "p_robust": 0.7139,
+    "weakest_case": "favourite sharper",
+    "p_market": 0.7155,
+    "p_market_sim": 0.7155,
+    "edge": 0.0,
     "push": 0.0,
     "priced": false,
     "min_odds": 1.43,
     "against": [
-     "Weakest test: favourite weaker, where it still lands 71%",
-     "Even if the story is right, it loses about 26% of the time",
+     "Weakest test: favourite sharper, where it still lands 71%",
+     "Even if the story is right, it loses about 28% of the time",
      "No bookmaker price for this exact selection in the data: check SportyBet's odds against the minimum"
     ],
-    "conviction": 0.7112,
+    "conviction": 0.7139,
     "drivers": [],
-    "why": "The Machine's story: about 1.6 goals for Levante and 1.3 for Elche, in line with the bookmakers. It tested the story 7 ways and this pick landed at least 71% of the time in every test. Most likely 74%. Only worth it at 1.43 or better."
+    "why": "The Machine's story: about 2.6 goals for Bodo/Glimt and 1.3 for Lask Linz, in line with the bookmakers. It tested the story 7 ways and this pick landed at least 71% of the time in every test. Most likely 72%. Only worth it at 1.43 or better."
    },
-   "reasons": [],
+   "reasons": [
+    "Research strength 50 is below the bar of 70"
+   ],
    "thesis": [],
    "sharp": null,
-   "ghost_picks": [
-    {
-     "id": "ht-away-total-odd-even-odd",
-     "market": "HT Away Total Odd/Even",
-     "selection": "Odd",
-     "licence": "licensed",
-     "p": 0.3507,
-     "p_market": 0.3365,
-     "push": 0.0,
-     "edge": 0.0422,
-     "p_market_sim": 0.3365,
-     "priced": false
-    },
-    {
-     "id": "home-team-shots-over-under-over-18-5",
-     "market": "Home Team Shots Over/Under",
-     "selection": "Over 18.5",
-     "licence": "probation",
-     "p": 0.2579,
-     "p_market": 0.25,
-     "push": 0.0,
-     "edge": 0.0314,
-     "p_market_sim": 0.25,
-     "priced": false
-    },
-    {
-     "id": "shots-on-target-1x2-away",
-     "market": "Shots on Target 1X2",
-     "selection": "Away",
-     "licence": "probation",
-     "p": 0.3024,
-     "p_market": 0.2937,
-     "push": 0.0,
-     "edge": 0.0298,
-     "p_market_sim": 0.2937,
-     "priced": false
-    },
-    {
-     "id": "home-team-shots-over-under-over-16-5",
-     "market": "Home Team Shots Over/Under",
-     "selection": "Over 16.5",
-     "licence": "probation",
-     "p": 0.4051,
-     "p_market": 0.3945,
-     "push": 0.0,
-     "edge": 0.0269,
-     "p_market_sim": 0.3945,
-     "priced": false
-    },
-    {
-     "id": "home-team-exact-bookings-2",
-     "market": "Home Team Exact Bookings",
-     "selection": "2",
-     "licence": "probation",
-     "p": 0.2627,
-     "p_market": 0.2562,
-     "push": 0.0,
-     "edge": 0.0254,
-     "p_market_sim": 0.2562,
-     "priced": false
-    }
-   ],
+   "ghost_picks": [],
    "pick_of_the_day": false
   },
   {
-   "fixture_id": 1649498,
-   "kickoff": "2026-11-24T02:00:00+01:00",
-   "corner": "mls",
-   "league_code": "USA",
-   "competition": "MLS",
-   "round": "Round of 16",
-   "home": "St. Louis City",
-   "away": "Los Angeles FC",
-   "home_fd": "St. Louis City",
-   "away_fd": "Los Angeles FC",
-   "home_logo": "https://media.api-sports.io/football/teams/20787.png",
-   "away_logo": "https://media.api-sports.io/football/teams/1616.png",
-   "research_score": 72.1,
+   "fixture_id": 1635667,
+   "kickoff": "2026-11-24T18:45:00+01:00",
+   "corner": "main",
+   "league_code": null,
+   "competition": "UEFA Champions League",
+   "round": "League Stage - 5",
+   "home": "Galatasaray",
+   "away": "Aston Villa",
+   "home_fd": null,
+   "away_fd": "Aston Villa",
+   "home_logo": "https://media.api-sports.io/football/teams/645.png",
+   "away_logo": "https://media.api-sports.io/football/teams/66.png",
+   "research_score": 54.9,
    "prediction": {
     "expected_goals": [
-     1.58,
-     1.46
+     1.61,
+     1.92
     ],
     "scores": [
      {
       "score": "1-1",
-      "p": 0.118
-     },
-     {
-      "score": "2-1",
-      "p": 0.089
+      "p": 0.096
      },
      {
       "score": "1-2",
-      "p": 0.079
+      "p": 0.09
+     },
+     {
+      "score": "2-1",
+      "p": 0.071
      }
     ],
     "scorers": {
      "home": [
       {
-       "name": "Rafael Navarro",
-       "p": 0.26,
+       "name": "Alexey Batrakov",
+       "p": 0.272,
        "penalties": false,
        "starts": true
       },
       {
-       "name": "Jeong Sang-Bin",
-       "p": 0.13,
+       "name": "Yunus Akg\u00fcn",
+       "p": 0.196,
        "penalties": false,
        "starts": true
       },
       {
-       "name": "Tomas Totland",
-       "p": 0.121,
+       "name": "Baris Alper Yilmaz",
+       "p": 0.135,
        "penalties": false,
        "starts": true
       }
      ],
      "away": [
       {
-       "name": "Denis Bouanga",
-       "p": 0.221,
+       "name": "Nicolas Jackson",
+       "p": 0.247,
        "penalties": false,
        "starts": true
       },
       {
-       "name": "Son Heung-Min",
-       "p": 0.187,
+       "name": "Alysson",
+       "p": 0.201,
        "penalties": false,
        "starts": true
       },
       {
-       "name": "Armindo Sieb",
-       "p": 0.168,
+       "name": "Johan Manzambi",
+       "p": 0.193,
        "penalties": false,
        "starts": true
       }
@@ -757,28 +248,27 @@
    },
    "parameters": {
     "context": {
-     "score": 92.5,
-     "coverage": 0.9,
+     "score": 40.0,
+     "coverage": 0.4,
      "evidence": [
-      "MLS, Round of 16",
-      "St. Louis City: in a European places fight (8th)",
-      "Knockout tie: game state and caution matter more"
+      "UEFA Champions League, League Stage - 5"
      ]
     },
     "performance": {
-     "score": 70.0,
-     "coverage": 1.0,
+     "score": 23.4,
+     "coverage": 0.12,
      "evidence": [
-      "St. Louis City last 5: LLLLW (5 scored, 10 conceded)",
-      "Los Angeles FC last 5: WDDLL (8 scored, 9 conceded)"
+      "Aston Villa last 5: WWDDD (8 scored, 6 conceded)"
      ]
     },
     "squad": {
      "score": 95.0,
      "coverage": 0.95,
      "evidence": [
-      "St. Louis City doubts: R. Burki",
-      "Los Angeles FC doubts: H. Lloris, A. Long, J. Shaffelburg"
+      "Galatasaray without Victor Osimhen (24% of the attack)",
+      "Galatasaray likely to bring in Rafael Le\u00e3o",
+      "Galatasaray doubts: I. Jakobs, R. Sallai",
+      "Aston Villa: no regular starter ruled out"
      ]
     },
     "tactical": {
@@ -792,112 +282,1512 @@
      "score": 73.3,
      "coverage": 0.67,
      "evidence": [
-      "Weather is no factor (25\u00b0C, 11 km/h wind)"
+      "Weather is no factor (7\u00b0C, 4 km/h wind)"
      ]
     },
     "market": {
-     "score": 80.3,
-     "coverage": 0.8,
+     "score": 78.7,
+     "coverage": 0.79,
      "evidence": [
-      "246 selections priced by up to 3 bookmakers",
-      "Market expects 1.57 - 1.46 goals"
+      "356 selections priced by up to 3 bookmakers",
+      "Market expects 1.66 - 1.92 goals"
      ]
     }
    },
    "adjustments": {
-    "goals_a": -0.0008,
-    "goals_h": 0.003
+    "goals_h": -0.0326
    },
-   "candidates_considered": 19,
+   "candidates_considered": 21,
    "verdict": "PICK",
-   "tier": "Strong",
+   "tier": "Lean",
    "pick": {
-    "id": "2nd-half-home-to-win-to-nil-y-n-no",
-    "market": "2nd Half Home to Win to Nil Y/N",
-    "selection": "No",
-    "p": 0.7409,
-    "p_robust": 0.714,
+    "id": "home-team-multigoals-1-3",
+    "market": "Home Team Multigoals",
+    "selection": "1-3",
+    "p": 0.7187,
+    "p_robust": 0.7057,
     "weakest_case": "favourite sharper",
-    "p_market": 0.7444,
-    "p_market_sim": 0.7444,
+    "p_market": 0.722,
+    "p_market_sim": 0.722,
     "edge": -0.0046,
+    "push": 0.0,
+    "priced": false,
+    "min_odds": 1.45,
+    "against": [
+     "Weakest test: favourite sharper, where it still lands 71%",
+     "Even if the story is right, it loses about 28% of the time",
+     "No bookmaker price for this exact selection in the data: check SportyBet's odds against the minimum"
+    ],
+    "conviction": 0.7057,
+    "drivers": [],
+    "why": "The Machine's story: about 1.6 goals for Galatasaray and 1.9 for Aston Villa (fewer goals for Galatasaray (-3%) versus the bookmakers). It tested the story 7 ways and this pick landed at least 71% of the time in every test. Most likely 72%. Only worth it at 1.45 or better."
+   },
+   "reasons": [
+    "Research strength 55 is below the bar of 70"
+   ],
+   "thesis": [
+    "Galatasaray without Victor Osimhen (24% of the attack)",
+    "Galatasaray likely to bring in Rafael Le\u00e3o",
+    "Galatasaray doubts: I. Jakobs, R. Sallai"
+   ],
+   "sharp": null,
+   "ghost_picks": [
+    {
+     "id": "2nd-half-away-to-win-to-nil-y-n-yes",
+     "market": "2nd Half Away to Win to Nil Y/N",
+     "selection": "Yes",
+     "licence": "licensed",
+     "p": 0.274,
+     "p_market": 0.2584,
+     "push": 0.0,
+     "edge": 0.0602,
+     "p_market_sim": 0.2584,
+     "priced": false
+    },
+    {
+     "id": "2nd-half-1x2-gg-ng-away-no",
+     "market": "2nd Half - 1X2 & GG/NG",
+     "selection": "Away & no",
+     "licence": "licensed",
+     "p": 0.274,
+     "p_market": 0.2584,
+     "push": 0.0,
+     "edge": 0.0602,
+     "p_market_sim": 0.2584,
+     "priced": false
+    },
+    {
+     "id": "dc-2nd-half-both-teams-score-draw-away-no",
+     "market": "DC & 2nd Half Both Teams Score",
+     "selection": "Draw/Away & No",
+     "licence": "licensed",
+     "p": 0.423,
+     "p_market": 0.4059,
+     "push": 0.0,
+     "edge": 0.0421,
+     "p_market_sim": 0.4059,
+     "priced": false
+    },
+    {
+     "id": "double-chance-total-draw-away-under-3-5",
+     "market": "Double Chance & Total",
+     "selection": "Draw/Away & Under 3.5",
+     "licence": "licensed",
+     "p": 0.3633,
+     "p_market": 0.3488,
+     "push": 0.0,
+     "edge": 0.0417,
+     "p_market_sim": 0.3488,
+     "priced": false
+    },
+    {
+     "id": "1x2-over-under-away-under-4-5",
+     "market": "1X2 & Over/Under",
+     "selection": "Away & Under 4.5",
+     "licence": "licensed",
+     "p": 0.309,
+     "p_market": 0.2977,
+     "push": 0.0,
+     "edge": 0.038,
+     "p_market_sim": 0.2977,
+     "priced": false
+    }
+   ],
+   "pick_of_the_day": false
+  },
+  {
+   "fixture_id": 1635611,
+   "kickoff": "2026-11-24T21:00:00+01:00",
+   "corner": "main",
+   "league_code": null,
+   "competition": "UEFA Champions League",
+   "round": "League Stage - 5",
+   "home": "Arsenal",
+   "away": "Borussia Dortmund",
+   "home_fd": "Arsenal",
+   "away_fd": "Dortmund",
+   "home_logo": "https://media.api-sports.io/football/teams/42.png",
+   "away_logo": "https://media.api-sports.io/football/teams/165.png",
+   "research_score": 56.6,
+   "prediction": {
+    "expected_goals": [
+     2.18,
+     0.87
+    ],
+    "scores": [
+     {
+      "score": "2-0",
+      "p": 0.115
+     },
+     {
+      "score": "2-1",
+      "p": 0.101
+     },
+     {
+      "score": "1-0",
+      "p": 0.099
+     }
+    ],
+    "scorers": {
+     "home": [
+      {
+       "name": "Noni Madueke",
+       "p": 0.409,
+       "penalties": false,
+       "starts": true
+      },
+      {
+       "name": "Kai Havertz",
+       "p": 0.262,
+       "penalties": false,
+       "starts": true
+      },
+      {
+       "name": "Eberechi Eze",
+       "p": 0.198,
+       "penalties": false,
+       "starts": true
+      }
+     ],
+     "away": [
+      {
+       "name": "F\u00e1bio Silva",
+       "p": 0.141,
+       "penalties": false,
+       "starts": true
+      },
+      {
+       "name": "Felix Nmecha",
+       "p": 0.129,
+       "penalties": false,
+       "starts": true
+      },
+      {
+       "name": "Konstantinos Karetsas",
+       "p": 0.113,
+       "penalties": false,
+       "starts": true
+      }
+     ]
+    }
+   },
+   "parameters": {
+    "context": {
+     "score": 40.0,
+     "coverage": 0.4,
+     "evidence": [
+      "UEFA Champions League, League Stage - 5"
+     ]
+    },
+    "performance": {
+     "score": 28.0,
+     "coverage": 0.4,
+     "evidence": [
+      "Arsenal last 5: WWWWD (7 scored, 2 conceded)",
+      "Borussia Dortmund last 5: DWDWW (6 scored, 3 conceded)"
+     ]
+    },
+    "squad": {
+     "score": 95.0,
+     "coverage": 0.95,
+     "evidence": [
+      "Arsenal doubts: D. Raya",
+      "Borussia Dortmund: no regular starter ruled out"
+     ]
+    },
+    "tactical": {
+     "score": 20.0,
+     "coverage": 0.15,
+     "evidence": [
+      "Not enough style data for this matchup"
+     ]
+    },
+    "external": {
+     "score": 73.3,
+     "coverage": 0.67,
+     "evidence": [
+      "Weather is no factor (5\u00b0C, 15 km/h wind)"
+     ]
+    },
+    "market": {
+     "score": 81.2,
+     "coverage": 0.81,
+     "evidence": [
+      "329 selections priced by up to 3 bookmakers",
+      "Market expects 2.18 - 0.87 goals"
+     ]
+    }
+   },
+   "adjustments": {},
+   "candidates_considered": 1,
+   "verdict": "PICK",
+   "tier": "Lean",
+   "pick": {
+    "id": "home-team-multigoals-1-3",
+    "market": "Home Team Multigoals",
+    "selection": "1-3",
+    "p": 0.71,
+    "p_robust": 0.7027,
+    "weakest_case": "favourite sharper",
+    "p_market": 0.71,
+    "p_market_sim": 0.71,
+    "edge": 0.0,
+    "push": 0.0,
+    "priced": false,
+    "min_odds": 1.45,
+    "against": [
+     "Weakest test: favourite sharper, where it still lands 70%",
+     "Even if the story is right, it loses about 29% of the time",
+     "No bookmaker price for this exact selection in the data: check SportyBet's odds against the minimum"
+    ],
+    "conviction": 0.7027,
+    "drivers": [],
+    "why": "The Machine's story: about 2.2 goals for Arsenal and 0.9 for Borussia Dortmund, in line with the bookmakers. It tested the story 7 ways and this pick landed at least 70% of the time in every test. Most likely 71%. Only worth it at 1.45 or better."
+   },
+   "reasons": [
+    "Research strength 57 is below the bar of 70"
+   ],
+   "thesis": [],
+   "sharp": null,
+   "ghost_picks": [],
+   "pick_of_the_day": false
+  },
+  {
+   "fixture_id": 1635649,
+   "kickoff": "2026-11-24T21:00:00+01:00",
+   "corner": "main",
+   "league_code": null,
+   "competition": "UEFA Champions League",
+   "round": "League Stage - 5",
+   "home": "Como",
+   "away": "AEK Athens FC",
+   "home_fd": "Como",
+   "away_fd": null,
+   "home_logo": "https://media.api-sports.io/football/teams/895.png",
+   "away_logo": "https://media.api-sports.io/football/teams/575.png",
+   "research_score": 55.4,
+   "prediction": {
+    "expected_goals": [
+     2.79,
+     0.89
+    ],
+    "scores": [
+     {
+      "score": "2-0",
+      "p": 0.098
+     },
+     {
+      "score": "3-0",
+      "p": 0.092
+     },
+     {
+      "score": "2-1",
+      "p": 0.085
+     }
+    ],
+    "scorers": {
+     "home": [
+      {
+       "name": "Tasos Douvikas",
+       "p": 0.382,
+       "penalties": false,
+       "starts": true
+      },
+      {
+       "name": "Jacobo Ram\u00f3n",
+       "p": 0.352,
+       "penalties": false,
+       "starts": true
+      },
+      {
+       "name": "Lucas Da Cunha",
+       "p": 0.348,
+       "penalties": true,
+       "starts": true
+      }
+     ],
+     "away": [
+      {
+       "name": "Aboubakary Koita",
+       "p": 0.123,
+       "penalties": false,
+       "starts": true
+      },
+      {
+       "name": "Stavros Pilios",
+       "p": 0.112,
+       "penalties": false,
+       "starts": true
+      },
+      {
+       "name": "Luka Jovic",
+       "p": 0.093,
+       "penalties": false,
+       "starts": true
+      }
+     ]
+    }
+   },
+   "parameters": {
+    "context": {
+     "score": 40.0,
+     "coverage": 0.4,
+     "evidence": [
+      "UEFA Champions League, League Stage - 5"
+     ]
+    },
+    "performance": {
+     "score": 23.4,
+     "coverage": 0.12,
+     "evidence": [
+      "Como last 5: WWWLW (8 scored, 3 conceded)"
+     ]
+    },
+    "squad": {
+     "score": 95.0,
+     "coverage": 0.95,
+     "evidence": [
+      "Como: no regular starter ruled out",
+      "AEK Athens FC: no regular starter ruled out"
+     ]
+    },
+    "tactical": {
+     "score": 20.0,
+     "coverage": 0.15,
+     "evidence": [
+      "Not enough style data for this matchup"
+     ]
+    },
+    "external": {
+     "score": 73.3,
+     "coverage": 0.67,
+     "evidence": [
+      "Weather is no factor (18\u00b0C, 1 km/h wind)"
+     ]
+    },
+    "market": {
+     "score": 80.9,
+     "coverage": 0.81,
+     "evidence": [
+      "352 selections priced by up to 3 bookmakers",
+      "Market expects 2.79 - 0.89 goals"
+     ]
+    }
+   },
+   "adjustments": {},
+   "candidates_considered": 1,
+   "verdict": "PICK",
+   "tier": "Lean",
+   "pick": {
+    "id": "over-under-over-2-5",
+    "market": "Over/Under",
+    "selection": "Over 2.5",
+    "p": 0.7147,
+    "p_robust": 0.7142,
+    "weakest_case": "favourite sharper",
+    "p_market": 0.709,
+    "p_market_sim": 0.7147,
+    "edge": 0.0,
+    "push": 0.0,
+    "priced": true,
+    "min_odds": 1.43,
+    "against": [
+     "Weakest test: favourite sharper, where it still lands 71%",
+     "Even if the story is right, it loses about 29% of the time"
+    ],
+    "conviction": 0.7142,
+    "drivers": [],
+    "why": "The Machine's story: about 2.8 goals for Como and 0.9 for AEK Athens FC, in line with the bookmakers. It tested the story 7 ways and this pick landed at least 71% of the time in every test. Most likely 71%. Only worth it at 1.43 or better."
+   },
+   "reasons": [
+    "Research strength 55 is below the bar of 70"
+   ],
+   "thesis": [],
+   "sharp": null,
+   "ghost_picks": [],
+   "pick_of_the_day": true
+  },
+  {
+   "fixture_id": 1635663,
+   "kickoff": "2026-11-24T21:00:00+01:00",
+   "corner": "main",
+   "league_code": null,
+   "competition": "UEFA Champions League",
+   "round": "League Stage - 5",
+   "home": "Feyenoord",
+   "away": "FC Porto",
+   "home_fd": "Feyenoord",
+   "away_fd": "Porto",
+   "home_logo": "https://media.api-sports.io/football/teams/209.png",
+   "away_logo": "https://media.api-sports.io/football/teams/212.png",
+   "research_score": 60.0,
+   "prediction": {
+    "expected_goals": [
+     1.31,
+     1.69
+    ],
+    "scores": [
+     {
+      "score": "1-1",
+      "p": 0.12
+     },
+     {
+      "score": "1-2",
+      "p": 0.091
+     },
+     {
+      "score": "0-1",
+      "p": 0.079
+     }
+    ],
+    "scorers": {
+     "away": [
+      {
+       "name": "Samu Aghehowa",
+       "p": 0.257,
+       "penalties": true,
+       "starts": true
+      },
+      {
+       "name": "Borja Sainz",
+       "p": 0.22,
+       "penalties": false,
+       "starts": true
+      },
+      {
+       "name": "Pep\u00ea",
+       "p": 0.155,
+       "penalties": false,
+       "starts": true
+      }
+     ]
+    }
+   },
+   "parameters": {
+    "context": {
+     "score": 40.0,
+     "coverage": 0.4,
+     "evidence": [
+      "UEFA Champions League, League Stage - 5"
+     ]
+    },
+    "performance": {
+     "score": 58.0,
+     "coverage": 0.4,
+     "evidence": [
+      "Feyenoord last 5: WDDLL (11 scored, 13 conceded)",
+      "FC Porto last 5: WWWWW (12 scored, 3 conceded)"
+     ]
+    },
+    "squad": {
+     "score": 75.0,
+     "coverage": 0.75,
+     "evidence": [
+      "Feyenoord: 6 ruled out (T. Beelen, J. Bos, J. Moder, B. Nieuwkoop)",
+      "Feyenoord doubts: A. Hadj Moussa",
+      "FC Porto: no regular starter ruled out"
+     ]
+    },
+    "tactical": {
+     "score": 20.0,
+     "coverage": 0.15,
+     "evidence": [
+      "Not enough style data for this matchup"
+     ]
+    },
+    "external": {
+     "score": 73.3,
+     "coverage": 0.67,
+     "evidence": [
+      "Weather is no factor (1\u00b0C, 18 km/h wind)",
+      "Feyenoord on 3 days' rest vs 16 for the opponent"
+     ]
+    },
+    "market": {
+     "score": 80.8,
+     "coverage": 0.81,
+     "evidence": [
+      "277 selections priced by up to 3 bookmakers",
+      "Market expects 1.41 - 1.66 goals"
+     ]
+    }
+   },
+   "adjustments": {
+    "goals_h": -0.075,
+    "goals_a": 0.015
+   },
+   "candidates_considered": 23,
+   "verdict": "PICK",
+   "tier": "Lean",
+   "pick": {
+    "id": "2nd-half-double-chance-draw-or-away",
+    "market": "2nd Half - Double Chance",
+    "selection": "Draw or Away",
+    "p": 0.7335,
+    "p_robust": 0.6994,
+    "weakest_case": "favourite weaker",
+    "p_market": 0.711,
+    "p_market_sim": 0.711,
+    "edge": 0.0315,
+    "push": 0.0,
+    "priced": false,
+    "min_odds": 1.46,
+    "against": [
+     "Weakest test: favourite weaker, where it still lands 70%",
+     "Even if the story is right, it loses about 27% of the time",
+     "No bookmaker price for this exact selection in the data: check SportyBet's odds against the minimum"
+    ],
+    "conviction": 0.6994,
+    "drivers": [],
+    "why": "The Machine's story: about 1.3 goals for Feyenoord and 1.7 for FC Porto (fewer goals for Feyenoord (-7%) and more goals for FC Porto (+2%) versus the bookmakers). It tested the story 7 ways and this pick landed at least 70% of the time in every test. Most likely 73%. Only worth it at 1.46 or better."
+   },
+   "reasons": [
+    "Research strength 60 is below the bar of 70",
+    "In its weakest test (favourite weaker) it lands only 70%"
+   ],
+   "thesis": [
+    "Feyenoord on 3 days' rest vs 16 for the opponent",
+    "Feyenoord: 6 ruled out (T. Beelen, J. Bos, J. Moder, B. Nieuwkoop)",
+    "Feyenoord doubts: A. Hadj Moussa"
+   ],
+   "sharp": null,
+   "ghost_picks": [
+    {
+     "id": "goal-bounds-home-0",
+     "market": "Goal Bounds - Home",
+     "selection": "0",
+     "licence": "licensed",
+     "p": 0.2711,
+     "p_market": 0.2455,
+     "push": 0.0,
+     "edge": 0.1043,
+     "p_market_sim": 0.2455,
+     "priced": false
+    },
+    {
+     "id": "home-team-exact-goals-0",
+     "market": "Home Team Exact Goals",
+     "selection": "0",
+     "licence": "licensed",
+     "p": 0.2711,
+     "p_market": 0.2455,
+     "push": 0.0,
+     "edge": 0.1043,
+     "p_market_sim": 0.2455,
+     "priced": false
+    },
+    {
+     "id": "double-chance-gg-ng-draw-away-no",
+     "market": "Double Chance & GG/NG",
+     "selection": "Draw/Away & No",
+     "licence": "licensed",
+     "p": 0.2711,
+     "p_market": 0.2455,
+     "push": 0.0,
+     "edge": 0.1043,
+     "p_market_sim": 0.2455,
+     "priced": false
+    },
+    {
+     "id": "home-team-multigoals-no-goal",
+     "market": "Home Team Multigoals",
+     "selection": "No goal",
+     "licence": "licensed",
+     "p": 0.2711,
+     "p_market": 0.2455,
+     "push": 0.0,
+     "edge": 0.1043,
+     "p_market_sim": 0.2455,
+     "priced": false
+    },
+    {
+     "id": "1x2-over-under-away-under-4-5",
+     "market": "1X2 & Over/Under",
+     "selection": "Away & Under 4.5",
+     "licence": "licensed",
+     "p": 0.3525,
+     "p_market": 0.326,
+     "push": 0.0,
+     "edge": 0.0813,
+     "p_market_sim": 0.326,
+     "priced": false
+    }
+   ],
+   "pick_of_the_day": false
+  },
+  {
+   "fixture_id": 1635692,
+   "kickoff": "2026-11-24T21:00:00+01:00",
+   "corner": "main",
+   "league_code": null,
+   "competition": "UEFA Champions League",
+   "round": "League Stage - 5",
+   "home": "Manchester City",
+   "away": "Napoli",
+   "home_fd": "Man City",
+   "away_fd": "Napoli",
+   "home_logo": "https://media.api-sports.io/football/teams/50.png",
+   "away_logo": "https://media.api-sports.io/football/teams/492.png",
+   "research_score": 56.5,
+   "prediction": {
+    "expected_goals": [
+     2.72,
+     0.97
+    ],
+    "scores": [
+     {
+      "score": "2-0",
+      "p": 0.094
+     },
+     {
+      "score": "2-1",
+      "p": 0.089
+     },
+     {
+      "score": "3-0",
+      "p": 0.088
+     }
+    ],
+    "scorers": {
+     "home": [
+      {
+       "name": "Erling Haaland",
+       "p": 0.507,
+       "penalties": false,
+       "starts": true
+      },
+      {
+       "name": "Elliot Anderson",
+       "p": 0.285,
+       "penalties": false,
+       "starts": true
+      },
+      {
+       "name": "Iliman Ndiaye",
+       "p": 0.264,
+       "penalties": false,
+       "starts": true
+      }
+     ],
+     "away": [
+      {
+       "name": "Rasmus H\u00f8jlund",
+       "p": 0.149,
+       "penalties": false,
+       "starts": true
+      },
+      {
+       "name": "Scott McTominay",
+       "p": 0.128,
+       "penalties": false,
+       "starts": true
+      },
+      {
+       "name": "Matteo Politano",
+       "p": 0.096,
+       "penalties": false,
+       "starts": true
+      }
+     ]
+    }
+   },
+   "parameters": {
+    "context": {
+     "score": 40.0,
+     "coverage": 0.4,
+     "evidence": [
+      "UEFA Champions League, League Stage - 5"
+     ]
+    },
+    "performance": {
+     "score": 28.0,
+     "coverage": 0.4,
+     "evidence": [
+      "Manchester City last 5: WLLLD (6 scored, 9 conceded)",
+      "Napoli last 5: DWLDW (9 scored, 7 conceded)"
+     ]
+    },
+    "squad": {
+     "score": 95.0,
+     "coverage": 0.95,
+     "evidence": [
+      "Manchester City: no regular starter ruled out",
+      "Napoli without Antonio Vergara (5% of the attack)",
+      "Napoli likely to bring in Kevin De Bruyne"
+     ]
+    },
+    "tactical": {
+     "score": 20.0,
+     "coverage": 0.15,
+     "evidence": [
+      "Not enough style data for this matchup"
+     ]
+    },
+    "external": {
+     "score": 73.3,
+     "coverage": 0.67,
+     "evidence": [
+      "Weather is no factor (4\u00b0C, 13 km/h wind)"
+     ]
+    },
+    "market": {
+     "score": 80.9,
+     "coverage": 0.81,
+     "evidence": [
+      "345 selections priced by up to 3 bookmakers",
+      "Market expects 2.72 - 0.97 goals"
+     ]
+    }
+   },
+   "adjustments": {},
+   "candidates_considered": 1,
+   "verdict": "PICK",
+   "tier": "Lean",
+   "pick": {
+    "id": "over-under-over-2-5",
+    "market": "Over/Under",
+    "selection": "Over 2.5",
+    "p": 0.7138,
+    "p_robust": 0.7131,
+    "weakest_case": "favourite sharper",
+    "p_market": 0.7143,
+    "p_market_sim": 0.7138,
+    "edge": 0.0,
+    "push": 0.0,
+    "priced": true,
+    "min_odds": 1.43,
+    "against": [
+     "Weakest test: favourite sharper, where it still lands 71%",
+     "Even if the story is right, it loses about 29% of the time"
+    ],
+    "conviction": 0.7131,
+    "drivers": [],
+    "why": "The Machine's story: about 2.7 goals for Manchester City and 1.0 for Napoli, in line with the bookmakers. It tested the story 7 ways and this pick landed at least 71% of the time in every test. Most likely 71%. Only worth it at 1.43 or better."
+   },
+   "reasons": [
+    "Research strength 56 is below the bar of 70"
+   ],
+   "thesis": [],
+   "sharp": null,
+   "ghost_picks": [],
+   "pick_of_the_day": false
+  },
+  {
+   "fixture_id": 1635713,
+   "kickoff": "2026-11-24T21:00:00+01:00",
+   "corner": "main",
+   "league_code": null,
+   "competition": "UEFA Champions League",
+   "round": "League Stage - 5",
+   "home": "RB Leipzig",
+   "away": "Lens",
+   "home_fd": "RB Leipzig",
+   "away_fd": "Lens",
+   "home_logo": "https://media.api-sports.io/football/teams/173.png",
+   "away_logo": "https://media.api-sports.io/football/teams/116.png",
+   "research_score": 64.1,
+   "prediction": {
+    "expected_goals": [
+     2.65,
+     1.12
+    ],
+    "scores": [
+     {
+      "score": "2-1",
+      "p": 0.091
+     },
+     {
+      "score": "3-1",
+      "p": 0.084
+     },
+     {
+      "score": "2-0",
+      "p": 0.081
+     }
+    ],
+    "scorers": {
+     "home": [
+      {
+       "name": "Christoph Baumgartner",
+       "p": 0.435,
+       "penalties": false,
+       "starts": true
+      },
+      {
+       "name": "R\u00f4mulo",
+       "p": 0.317,
+       "penalties": false,
+       "starts": true
+      },
+      {
+       "name": "Antonio Nusa",
+       "p": 0.25,
+       "penalties": true,
+       "starts": true
+      }
+     ],
+     "away": [
+      {
+       "name": "Florian Thauvin",
+       "p": 0.2,
+       "penalties": false,
+       "starts": true
+      },
+      {
+       "name": "Florian Sotoca",
+       "p": 0.119,
+       "penalties": false,
+       "starts": true
+      },
+      {
+       "name": "Matthieu Udol",
+       "p": 0.076,
+       "penalties": false,
+       "starts": true
+      }
+     ]
+    }
+   },
+   "parameters": {
+    "context": {
+     "score": 40.0,
+     "coverage": 0.4,
+     "evidence": [
+      "UEFA Champions League, League Stage - 5"
+     ]
+    },
+    "performance": {
+     "score": 58.0,
+     "coverage": 0.4,
+     "evidence": [
+      "RB Leipzig last 5: LWWWW (17 scored, 9 conceded)",
+      "Lens last 5: WWLLD (7 scored, 6 conceded)"
+     ]
+    },
+    "squad": {
+     "score": 95.0,
+     "coverage": 0.95,
+     "evidence": [
+      "RB Leipzig: no regular starter ruled out",
+      "Lens doubts: R. Aguilar"
+     ]
+    },
+    "tactical": {
+     "score": 20.0,
+     "coverage": 0.15,
+     "evidence": [
+      "Not enough style data for this matchup"
+     ]
+    },
+    "external": {
+     "score": 73.3,
+     "coverage": 0.67,
+     "evidence": [
+      "Weather is no factor (0\u00b0C, 5 km/h wind)"
+     ]
+    },
+    "market": {
+     "score": 81.1,
+     "coverage": 0.81,
+     "evidence": [
+      "355 selections priced by up to 3 bookmakers",
+      "Market expects 2.65 - 1.12 goals"
+     ]
+    }
+   },
+   "adjustments": {},
+   "candidates_considered": 1,
+   "verdict": "PICK",
+   "tier": "Lean",
+   "pick": {
+    "id": "both-halves-over-0-5-yes",
+    "market": "Both Halves Over 0.5",
+    "selection": "Yes",
+    "p": 0.7177,
+    "p_robust": 0.7114,
+    "weakest_case": "favourite sharper",
+    "p_market": 0.7177,
+    "p_market_sim": 0.7177,
+    "edge": 0.0,
     "push": 0.0,
     "priced": false,
     "min_odds": 1.43,
     "against": [
      "Weakest test: favourite sharper, where it still lands 71%",
-     "Even if the story is right, it loses about 26% of the time",
+     "Even if the story is right, it loses about 28% of the time",
      "No bookmaker price for this exact selection in the data: check SportyBet's odds against the minimum"
     ],
-    "conviction": 0.714,
+    "conviction": 0.7114,
     "drivers": [],
-    "why": "The Machine's story: about 1.6 goals for St. Louis City and 1.5 for Los Angeles FC, in line with the bookmakers. It tested the story 7 ways and this pick landed at least 71% of the time in every test. Most likely 74%. Only worth it at 1.43 or better."
+    "why": "The Machine's story: about 2.6 goals for RB Leipzig and 1.1 for Lens, in line with the bookmakers. It tested the story 7 ways and this pick landed at least 71% of the time in every test. Most likely 72%. Only worth it at 1.43 or better."
    },
-   "reasons": [],
+   "reasons": [
+    "Research strength 64 is below the bar of 70"
+   ],
+   "thesis": [],
+   "sharp": null,
+   "ghost_picks": [],
+   "pick_of_the_day": false
+  },
+  {
+   "fixture_id": 1635715,
+   "kickoff": "2026-11-24T21:00:00+01:00",
+   "corner": "main",
+   "league_code": null,
+   "competition": "UEFA Champions League",
+   "round": "League Stage - 5",
+   "home": "Real Madrid",
+   "away": "PSV Eindhoven",
+   "home_fd": "Real Madrid",
+   "away_fd": "PSV Eindhoven",
+   "home_logo": "https://media.api-sports.io/football/teams/541.png",
+   "away_logo": "https://media.api-sports.io/football/teams/197.png",
+   "research_score": 56.4,
+   "prediction": {
+    "expected_goals": [
+     3.37,
+     1.0
+    ],
+    "scores": [
+     {
+      "score": "3-1",
+      "p": 0.084
+     },
+     {
+      "score": "3-0",
+      "p": 0.077
+     },
+     {
+      "score": "2-0",
+      "p": 0.074
+     }
+    ],
+    "scorers": {
+     "home": [
+      {
+       "name": "Kylian Mbapp\u00e9",
+       "p": 0.568,
+       "penalties": true,
+       "starts": true
+      },
+      {
+       "name": "Jude Bellingham",
+       "p": 0.358,
+       "penalties": false,
+       "starts": true
+      },
+      {
+       "name": "Arda G\u00fcler",
+       "p": 0.355,
+       "penalties": false,
+       "starts": true
+      }
+     ],
+     "away": [
+      {
+       "name": "Ivan Perisic",
+       "p": 0.191,
+       "penalties": true,
+       "starts": true
+      },
+      {
+       "name": "Sven Mijnans",
+       "p": 0.13,
+       "penalties": false,
+       "starts": true
+      },
+      {
+       "name": "Ruben Van Bommel",
+       "p": 0.12,
+       "penalties": false,
+       "starts": true
+      }
+     ]
+    }
+   },
+   "parameters": {
+    "context": {
+     "score": 40.0,
+     "coverage": 0.4,
+     "evidence": [
+      "UEFA Champions League, League Stage - 5"
+     ]
+    },
+    "performance": {
+     "score": 28.0,
+     "coverage": 0.4,
+     "evidence": [
+      "Real Madrid last 5: WWWWW (14 scored, 3 conceded)",
+      "PSV Eindhoven last 5: LDWWW (18 scored, 6 conceded)"
+     ]
+    },
+    "squad": {
+     "score": 95.0,
+     "coverage": 0.95,
+     "evidence": [
+      "Real Madrid: no regular starter ruled out",
+      "PSV Eindhoven doubts: Mauro Junior"
+     ]
+    },
+    "tactical": {
+     "score": 20.0,
+     "coverage": 0.15,
+     "evidence": [
+      "Not enough style data for this matchup"
+     ]
+    },
+    "external": {
+     "score": 73.3,
+     "coverage": 0.67,
+     "evidence": [
+      "Weather is no factor (8\u00b0C, 9 km/h wind)"
+     ]
+    },
+    "market": {
+     "score": 80.6,
+     "coverage": 0.81,
+     "evidence": [
+      "360 selections priced by up to 3 bookmakers",
+      "Market expects 3.37 - 1.00 goals"
+     ]
+    }
+   },
+   "adjustments": {},
+   "candidates_considered": 1,
+   "verdict": "PICK",
+   "tier": "Lean",
+   "pick": {
+    "id": "multigoals-1-5",
+    "market": "Multigoals",
+    "selection": "1-5",
+    "p": 0.7095,
+    "p_robust": 0.7088,
+    "weakest_case": "favourite weaker",
+    "p_market": 0.7095,
+    "p_market_sim": 0.7095,
+    "edge": 0.0,
+    "push": 0.0,
+    "priced": false,
+    "min_odds": 1.44,
+    "against": [
+     "Weakest test: favourite weaker, where it still lands 71%",
+     "Even if the story is right, it loses about 29% of the time",
+     "No bookmaker price for this exact selection in the data: check SportyBet's odds against the minimum"
+    ],
+    "conviction": 0.7088,
+    "drivers": [],
+    "why": "The Machine's story: about 3.4 goals for Real Madrid and 1.0 for PSV Eindhoven, in line with the bookmakers. It tested the story 7 ways and this pick landed at least 71% of the time in every test. Most likely 71%. Only worth it at 1.44 or better."
+   },
+   "reasons": [
+    "Research strength 56 is below the bar of 70"
+   ],
+   "thesis": [],
+   "sharp": null,
+   "ghost_picks": [],
+   "pick_of_the_day": false
+  },
+  {
+   "fixture_id": 1635731,
+   "kickoff": "2026-11-24T21:00:00+01:00",
+   "corner": "main",
+   "league_code": null,
+   "competition": "UEFA Champions League",
+   "round": "League Stage - 5",
+   "home": "Slovan Bratislava",
+   "away": "Real Betis",
+   "home_fd": null,
+   "away_fd": "Betis",
+   "home_logo": "https://media.api-sports.io/football/teams/656.png",
+   "away_logo": "https://media.api-sports.io/football/teams/543.png",
+   "research_score": 51.4,
+   "prediction": {
+    "expected_goals": [
+     0.87,
+     2.72
+    ],
+    "scores": [
+     {
+      "score": "0-2",
+      "p": 0.106
+     },
+     {
+      "score": "1-2",
+      "p": 0.093
+     },
+     {
+      "score": "0-3",
+      "p": 0.092
+     }
+    ],
+    "scorers": {
+     "away": [
+      {
+       "name": "Antony",
+       "p": 0.418,
+       "penalties": false,
+       "starts": true
+      },
+      {
+       "name": "Isco",
+       "p": 0.323,
+       "penalties": true,
+       "starts": true
+      },
+      {
+       "name": "Abde Ezzalzouli",
+       "p": 0.287,
+       "penalties": false,
+       "starts": true
+      }
+     ]
+    }
+   },
+   "parameters": {
+    "context": {
+     "score": 40.0,
+     "coverage": 0.4,
+     "evidence": [
+      "UEFA Champions League, League Stage - 5"
+     ]
+    },
+    "performance": {
+     "score": 23.4,
+     "coverage": 0.12,
+     "evidence": [
+      "Real Betis last 5: LDWWD (7 scored, 7 conceded)"
+     ]
+    },
+    "squad": {
+     "score": 75.0,
+     "coverage": 0.75,
+     "evidence": [
+      "Slovan Bratislava: 4 ruled out (R. Cerepkai, A. Griger, M. Kianga, J. Medvedev)",
+      "Slovan Bratislava doubts: S. Camara",
+      "Real Betis doubts: Antony"
+     ]
+    },
+    "tactical": {
+     "score": 20.0,
+     "coverage": 0.15,
+     "evidence": [
+      "Not enough style data for this matchup"
+     ]
+    },
+    "external": {
+     "score": 73.3,
+     "coverage": 0.67,
+     "evidence": [
+      "Weather is no factor (0\u00b0C, 6 km/h wind)"
+     ]
+    },
+    "market": {
+     "score": 81.1,
+     "coverage": 0.81,
+     "evidence": [
+      "338 selections priced by up to 3 bookmakers",
+      "Market expects 0.87 - 2.72 goals"
+     ]
+    }
+   },
+   "adjustments": {
+    "goals_h": -0.0075
+   },
+   "candidates_considered": 20,
+   "verdict": "PICK",
+   "tier": "Lean",
+   "pick": {
+    "id": "ht-home-total-odd-even-even",
+    "market": "HT Home Total Odd/Even",
+    "selection": "Even",
+    "p": 0.7301,
+    "p_robust": 0.7107,
+    "weakest_case": "favourite weaker",
+    "p_market": 0.7267,
+    "p_market_sim": 0.7267,
+    "edge": 0.0047,
+    "push": 0.0,
+    "priced": false,
+    "min_odds": 1.44,
+    "against": [
+     "Weakest test: favourite weaker, where it still lands 71%",
+     "Even if the story is right, it loses about 27% of the time",
+     "No bookmaker price for this exact selection in the data: check SportyBet's odds against the minimum"
+    ],
+    "conviction": 0.7107,
+    "drivers": [],
+    "why": "The Machine's story: about 0.9 goals for Slovan Bratislava and 2.7 for Real Betis, in line with the bookmakers. It tested the story 7 ways and this pick landed at least 71% of the time in every test. Most likely 73%. Only worth it at 1.44 or better."
+   },
+   "reasons": [
+    "Research strength 51 is below the bar of 70"
+   ],
    "thesis": [
-    "St. Louis City last 5: LLLLW (5 scored, 10 conceded)",
-    "Los Angeles FC last 5: WDDLL (8 scored, 9 conceded)"
+    "Slovan Bratislava: 4 ruled out (R. Cerepkai, A. Griger, M. Kianga, J. Medvedev)",
+    "Slovan Bratislava doubts: S. Camara",
+    "Real Betis doubts: Antony"
    ],
    "sharp": null,
    "ghost_picks": [
     {
-     "id": "shots-on-target-over-under-under-6-5",
-     "market": "Shots on Target Over/Under",
-     "selection": "Under 6.5",
+     "id": "away-team-total-corners-over-5-5",
+     "market": "Away Team Total Corners",
+     "selection": "Over 5.5",
      "licence": "probation",
-     "p": 0.3258,
-     "p_market": 0.3192,
+     "p": 0.3056,
+     "p_market": 0.297,
      "push": 0.0,
-     "edge": 0.0205,
-     "p_market_sim": 0.3192,
+     "edge": 0.029,
+     "p_market_sim": 0.297,
      "priced": false
     },
     {
-     "id": "2nd-half-multigoals-2-3",
-     "market": "2nd Half - Multigoals",
-     "selection": "2-3",
+     "id": "goal-bounds-1st-half-2",
+     "market": "Goal Bounds - 1st Half",
+     "selection": "2",
      "licence": "licensed",
-     "p": 0.4153,
-     "p_market": 0.4076,
+     "p": 0.2634,
+     "p_market": 0.2568,
      "push": 0.0,
-     "edge": 0.019,
-     "p_market_sim": 0.4076,
+     "edge": 0.0257,
+     "p_market_sim": 0.2568,
      "priced": false
     },
     {
-     "id": "2nd-half-dc-and-over-under-home-draw-over-1-5",
-     "market": "2nd Half DC and Over/Under",
-     "selection": "Home/Draw & Over 1.5",
+     "id": "1st-half-exact-goals-2",
+     "market": "1st Half - Exact Goals",
+     "selection": "2",
      "licence": "licensed",
-     "p": 0.3425,
-     "p_market": 0.3372,
+     "p": 0.2634,
+     "p_market": 0.2568,
      "push": 0.0,
-     "edge": 0.0159,
-     "p_market_sim": 0.3372,
+     "edge": 0.0257,
+     "p_market_sim": 0.2568,
      "priced": false
     },
     {
-     "id": "2nd-half-home-total-odd-even-odd",
-     "market": "2nd Half Home Total Odd/Even",
+     "id": "xth-goal-scored-10-min-1-10",
+     "market": "Xth Goal Scored (10 Min)",
+     "selection": "1-10",
+     "licence": "licensed",
+     "p": 0.2644,
+     "p_market": 0.2581,
+     "push": 0.0,
+     "edge": 0.0242,
+     "p_market_sim": 0.2581,
+     "priced": false
+    },
+    {
+     "id": "away-team-shots-on-target-o-u-over-4-5",
+     "market": "Away Team Shots on Target O/U",
+     "selection": "Over 4.5",
+     "licence": "probation",
+     "p": 0.2915,
+     "p_market": 0.2851,
+     "push": 0.0,
+     "edge": 0.0226,
+     "p_market_sim": 0.2851,
+     "priced": false
+    }
+   ],
+   "pick_of_the_day": false
+  },
+  {
+   "fixture_id": 1649497,
+   "kickoff": "2026-11-25T04:00:00+01:00",
+   "corner": "mls",
+   "league_code": "USA",
+   "competition": "MLS",
+   "round": "Round of 16",
+   "home": "San Jose Earthquakes",
+   "away": "Houston Dynamo",
+   "home_fd": "San Jose Earthquakes",
+   "away_fd": "Houston Dynamo",
+   "home_logo": "https://media.api-sports.io/football/teams/1596.png",
+   "away_logo": "https://media.api-sports.io/football/teams/1600.png",
+   "research_score": 75.8,
+   "prediction": {
+    "expected_goals": [
+     1.64,
+     1.31
+    ],
+    "scores": [
+     {
+      "score": "1-1",
+      "p": 0.118
+     },
+     {
+      "score": "2-1",
+      "p": 0.093
+     },
+     {
+      "score": "1-0",
+      "p": 0.081
+     }
+    ],
+    "scorers": {
+     "home": [
+      {
+       "name": "Preston Judd",
+       "p": 0.28,
+       "penalties": false,
+       "starts": true
+      },
+      {
+       "name": "Benjamin Kikanovic",
+       "p": 0.178,
+       "penalties": false,
+       "starts": true
+      },
+      {
+       "name": "Ousseni Bouda",
+       "p": 0.175,
+       "penalties": false,
+       "starts": true
+      }
+     ]
+    }
+   },
+   "parameters": {
+    "context": {
+     "score": 92.5,
+     "coverage": 0.9,
+     "evidence": [
+      "MLS, Round of 16",
+      "Knockout tie: game state and caution matter more"
+     ]
+    },
+    "performance": {
+     "score": 100.0,
+     "coverage": 1.0,
+     "evidence": [
+      "San Jose Earthquakes last 5: DLDWL (6 scored, 10 conceded)",
+      "Houston Dynamo last 5: DDWLL (4 scored, 6 conceded)"
+     ]
+    },
+    "squad": {
+     "score": 75.0,
+     "coverage": 0.75,
+     "evidence": [
+      "San Jose Earthquakes doubts: J. A. Gonzalez Mendoza",
+      "Houston Dynamo doubts: L. Ennali, J. Maurer, M. Saracchi"
+     ]
+    },
+    "tactical": {
+     "score": 20.0,
+     "coverage": 0.15,
+     "evidence": [
+      "Not enough style data for this matchup"
+     ]
+    },
+    "external": {
+     "score": 73.3,
+     "coverage": 0.67,
+     "evidence": [
+      "Weather is no factor (11\u00b0C, 7 km/h wind)"
+     ]
+    },
+    "market": {
+     "score": 81.1,
+     "coverage": 0.81,
+     "evidence": [
+      "237 selections priced by up to 3 bookmakers",
+      "Market expects 1.64 - 1.30 goals"
+     ]
+    }
+   },
+   "adjustments": {
+    "goals_h": 0.0024,
+    "goals_a": 0.0017
+   },
+   "candidates_considered": 21,
+   "verdict": "PICK",
+   "tier": "Strong",
+   "pick": {
+    "id": "1st-half-double-chance-home-or-draw",
+    "market": "1st Half - Double Chance",
+    "selection": "Home or Draw",
+    "p": 0.7393,
+    "p_robust": 0.7076,
+    "weakest_case": "favourite weaker",
+    "p_market": 0.7419,
+    "p_market_sim": 0.7419,
+    "edge": -0.0035,
+    "push": 0.0,
+    "priced": false,
+    "min_odds": 1.44,
+    "against": [
+     "Weakest test: favourite weaker, where it still lands 71%",
+     "Even if the story is right, it loses about 26% of the time",
+     "No bookmaker price for this exact selection in the data: check SportyBet's odds against the minimum"
+    ],
+    "conviction": 0.7076,
+    "drivers": [],
+    "why": "The Machine's story: about 1.6 goals for San Jose Earthquakes and 1.3 for Houston Dynamo, in line with the bookmakers. It tested the story 7 ways and this pick landed at least 71% of the time in every test. Most likely 74%. Only worth it at 1.44 or better."
+   },
+   "reasons": [],
+   "thesis": [
+    "San Jose Earthquakes last 5: DLDWL (6 scored, 10 conceded)",
+    "Houston Dynamo last 5: DDWLL (4 scored, 6 conceded)"
+   ],
+   "sharp": null,
+   "ghost_picks": [
+    {
+     "id": "away-team-fouls-over-under-over-11-5",
+     "market": "Away Team Fouls Over/Under",
+     "selection": "Over 11.5",
+     "licence": "probation",
+     "p": 0.4793,
+     "p_market": 0.4708,
+     "push": 0.0,
+     "edge": 0.0181,
+     "p_market_sim": 0.4708,
+     "priced": false
+    },
+    {
+     "id": "2nd-half-odd-even-odd",
+     "market": "2nd Half - Odd/Even",
      "selection": "Odd",
      "licence": "licensed",
-     "p": 0.4145,
-     "p_market": 0.4084,
+     "p": 0.4804,
+     "p_market": 0.4734,
      "push": 0.0,
      "edge": 0.0148,
-     "p_market_sim": 0.4084,
+     "p_market_sim": 0.4734,
      "priced": false
     },
     {
-     "id": "2nd-half-xth-goal-home",
-     "market": "2nd Half - Xth Goal",
-     "selection": "Home",
-     "licence": "licensed",
-     "p": 0.428,
-     "p_market": 0.4223,
+     "id": "1st-half-corner-handicap-home-1-5",
+     "market": "1st Half - Corner Handicap",
+     "selection": "Home (-1.5)",
+     "licence": "probation",
+     "p": 0.3146,
+     "p_market": 0.31,
      "push": 0.0,
-     "edge": 0.0136,
-     "p_market_sim": 0.4223,
+     "edge": 0.0148,
+     "p_market_sim": 0.31,
+     "priced": false
+    },
+    {
+     "id": "shots-over-under-under-22-5",
+     "market": "Shots Over/Under",
+     "selection": "Under 22.5",
+     "licence": "probation",
+     "p": 0.3949,
+     "p_market": 0.3895,
+     "push": 0.0,
+     "edge": 0.014,
+     "p_market_sim": 0.3895,
+     "priced": false
+    },
+    {
+     "id": "ht-away-total-odd-even-odd",
+     "market": "HT Away Total Odd/Even",
+     "selection": "Odd",
+     "licence": "licensed",
+     "p": 0.348,
+     "p_market": 0.3432,
+     "push": 0.0,
+     "edge": 0.0138,
+     "p_market_sim": 0.3432,
      "priced": false
     }
    ]
