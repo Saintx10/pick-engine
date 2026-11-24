@@ -1,21 +1,13 @@
-"""Check which API-Football endpoints the current plan allows (prints only
-status and counts, never the key)."""
-from datetime import date
+"""Reachability probe (no API-Football requests)."""
+import urllib.request
 
-from .apifootball import ApiFootball
-
-api = ApiFootball(day=date.today().isoformat())
-print("requests used before probe:", api.used, "/", api.budget)
-for ep, params in [("players/squads", {"team": 40}), ("coachs", {"team": 40})]:
+for url in ["http://api.clubelo.com/2026-11-24", "https://api.clubelo.com/2026-11-24",
+            "https://www.eloratings.net/World.tsv", "https://www.eloratings.net/2026.tsv"]:
     try:
-        r = api.get(ep, **params)
-        print(f"OK   {ep} -> {len(r)} items")
-        if ep == "players/squads" and r:
-            ps = r[0]["players"]
-            print("   players:", len(ps), "| sample:", [(p["name"], p["position"], p.get("number")) for p in ps[:4]])
-        if ep == "coachs" and r:
-            cur = [c for c in r if any(j.get("end") is None and j["team"]["id"] == 40 for j in c.get("career", []))]
-            print("   current coach:", [c["name"] for c in cur])
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            body = r.read().decode("utf-8", "ignore")
+        lines = body.splitlines()
+        print("OK  ", url, len(lines), "lines |", lines[0][:90], "|", lines[1][:90] if len(lines) > 1 else "")
     except Exception as exc:
-        print(f"FAIL {ep} -> {exc}")
-print("requests used after probe:", api.used)
+        print("FAIL", url, exc)
