@@ -178,7 +178,7 @@ details summary{font:600 15px var(--hud);cursor:pointer;padding:8px 0}
 
 /* nav */
 nav{position:fixed;left:0;right:0;bottom:0;z-index:40;height:calc(var(--nav) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);
-  background:#0B0E0F;border-top:1px solid #222A2D;display:grid;grid-template-columns:repeat(5,1fr)}
+  background:#0B0E0F;border-top:1px solid #222A2D;display:grid;grid-template-columns:repeat(4,1fr)}
 nav button{border:0;background:none;color:var(--dim);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:600 11px var(--hud);position:relative}
 nav svg{width:22px;height:22px}
 nav button[aria-current="page"]{color:var(--frame)}
@@ -210,7 +210,6 @@ nav .dot{position:absolute;top:10px;right:calc(50% - 18px);width:8px;height:8px;
 <main>
   <section data-tab="brief" class="feedworld" id="tab-brief"></section>
   <section data-tab="machine" class="feedworld" id="tab-machine" hidden></section>
-  <section data-tab="calls" class="feedworld" id="tab-calls" hidden></section>
   <section data-tab="clubs" class="paper" id="tab-clubs" hidden></section>
   <section data-tab="planner" class="paper" id="tab-planner" hidden></section>
 </main>
@@ -218,7 +217,6 @@ nav .dot{position:absolute;top:10px;right:calc(50% - 18px);width:8px;height:8px;
 <nav aria-label="Sections">
   <button data-go="brief"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Brief</button>
   <button data-go="machine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><rect x="8" y="8" width="8" height="8"/></svg>Machine</button>
-  <button data-go="calls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Calls<span class="dot" id="calldot" hidden></span></button>
   <button data-go="clubs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg>Clubs</button>
   <button data-go="planner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Planner</button>
 </nav>
@@ -269,7 +267,7 @@ const sideName = (sel, f) => sel === "Home" ? f.home : sel === "Away" ? f.away :
 const mkName = (m, f) => m.replace(/^Home Team\b/, f.home).replace(/^Away Team\b/, f.away).replace(/^Home\b/, f.home).replace(/^Away\b/, f.away);
 async function getJSON(u){ const r = await fetch(u, {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
 let NAME = store.get("vigil.name");
-let DOC = null, CALLS = null, SUM = null, HIST = null;
+let DOC = null, SUM = null, HIST = null;
 
 const CLUBS = {
   liverpool: {name:"Liverpool", short:"LFC", c:"#C8102E", c2:"#F6EB61", line:"You'll never walk alone"},
@@ -337,18 +335,6 @@ function renderMachine(){
   h += `<p class="rule">Check the team sheets before you act. The Machine won't tell you why.</p>`;
   box.innerHTML = h;
   bindPicks(box);
-}
-
-function renderCalls(){
-  const box = $("#tab-calls");
-  const list = CALLS?.calls || [];
-  const phone = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>';
-  box.innerHTML = hudTop("CALLS") + `<h1 class="hi">${list.length ? `${list.length} incoming` : "The line is quiet"}</h1>
-    <p class="sub">Things the Machine noticed but wasn't asked about. It won't say what they mean.</p>
-    <div style="margin-top:18px">${list.map(c => `<div class="fr call">${K}<div class="ring">${phone}</div>
-      <div><div class="t">${fmt(c.kickoff, {weekday:"short"})} ${hhmm(c.kickoff)}</div><div class="m">${esc(c.match)}</div><div class="s">${esc(c.signal)}</div></div></div>`).join("")}</div>`;
-  const seen = store.get("vigil.calls.seen");
-  $("#calldot").hidden = !list.length || seen === (CALLS?.date + list.length);
 }
 
 /* ------------------------------------------------------------- reader */
@@ -527,7 +513,7 @@ async function renderBrief(){
     <section class="fr faint">${K}<div class="big2">
       <div><b>${main.length}</b><span>relevant</span></div>
       <div><b>${done.length ? `${won}/${done.length}` : "–"}</b><span>settled</span></div>
-      <div><b>${CALLS?.calls?.length || 0}</b><span>calls</span></div></div></section>
+      <div><b>${DOC?.studied || 0}</b><span>studied</span></div></div></section>
     <h2 class="sec">YOUR CLUBS</h2><div id="bclubs"><p class="empty">Checking on your clubs…</p></div>`;
   $("#me").onclick = openSettings;
   const ids = Object.keys(CLUBS);
@@ -557,10 +543,11 @@ async function renderBrief(){
 }
 
 /* ------------------------------------------------------------- settings */
-const PREFS = JSON.parse(store.get("vigil.prefs", '{"picks":true,"calls":true,"goals":true,"kickoffs":true}'));
+const PREFS = JSON.parse(store.get("vigil.prefs", '{"picks":true,"calls":false,"goals":true,"kickoffs":true}'));
+PREFS.calls = false;
 function openSettings(){
   $("#sname").textContent = NAME || "You";
-  const T = [["picks","When the day's picks are ready"],["calls","Calls from the Machine"],["goals","Goals for your teams"],["kickoffs","Kick-offs for your teams"]];
+  const T = [["picks","When something is relevant"],["goals","Goals for your teams"],["kickoffs","Kick-offs for your teams"]];
   $("#toggles").innerHTML = (NATIVE ? "" : `<p class="sub">Notifications work in the Vigil Android app.</p>`) +
     T.map(([k, l]) => `<div class="toggle"><span>${l}</span><button class="sw" data-p="${k}" aria-pressed="${!!PREFS[k]}" aria-label="${l}"></button></div>`).join("");
   $("#toggles").querySelectorAll("[data-p]").forEach(b => b.onclick = () => {
@@ -581,7 +568,6 @@ function show(tab){
   store.set("vigil.tab", tab);
   if (tab === "clubs") loadHub(HUB);
   if (tab === "planner") renderPlanner();
-  if (tab === "calls") { store.set("vigil.calls.seen", (CALLS?.date || "") + (CALLS?.calls?.length || 0)); $("#calldot").hidden = true; }
 }
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => show(b.dataset.go));
 setInterval(() => document.querySelectorAll('[id^="clock-"]').forEach(el => el.textContent = fmt(new Date(), {hour:"2-digit", minute:"2-digit", second:"2-digit"})), 1000);
@@ -590,15 +576,15 @@ async function boot(){
   const lines = ["VIGIL", "rebuilding from core…"];
   const pre = $("#boot"), say = () => pre.innerHTML = lines.map(esc).join("\n").replace("VIGIL", "<b>VIGIL</b>");
   say();
-  [DOC, CALLS, SUM, HIST] = await Promise.all(["latest.json", "calls.json", "summary.json", "history.json"].map(u => getJSON(u).catch(() => null)));
+  [DOC, SUM, HIST] = await Promise.all(["latest.json", "summary.json", "history.json"].map(u => getJSON(u).catch(() => null)));
   if (DOC?.core?.version != null) lines[1] = `core v${DOC.core.version} intact`;
-  lines.push(DOC ? `${(DOC.fixtures || []).length} matches observed` : "no signal");
+  lines.push(DOC ? `${DOC.studied || 0} studied, ${(DOC.fixtures || []).length} relevant` : "no signal");
   lines.push(NAME ? `admin: ${NAME}` : "admin: unknown");
   say();
-  renderMachine(); renderCalls(); renderBrief();
+  renderMachine(); renderBrief();
   NATIVE?.prefs?.(JSON.stringify(PREFS));
   const t = (location.hash || "").slice(1) || store.get("vigil.tab", "brief");
-  show(["brief","machine","calls","clubs","planner"].includes(t) ? t : "brief");
+  show(["brief","machine","clubs","planner"].includes(t) ? t : "brief");
   setTimeout(() => $("#splash").classList.add("gone"), 900);
 }
 $("#hello-form").onsubmit = e => { e.preventDefault(); const v = $("#name").value.trim(); if (!v) return;

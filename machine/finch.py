@@ -26,14 +26,14 @@ import pandas as pd
 from . import db, elo
 from . import players as PL
 from .adversary import MIN_ODDS, N, run as adversarial_run
-from .anomaly import calls, scan
+from .anomaly import scan
 from .apifootball import ApiFootball
 from .config import COMPETITIONS, MLS, TIMEZONE
 from .daily import (ALL_COMPS, NATIONAL_COMPS, NEUTRAL_COMPS, PICKS, ROOT, TZ, apply_elo, gather, save_dossiers,
                     load_dossiers, window_end)
 from .decide import eligible, goalscorers, predicted_scores
 from .history import load
-from .ingestors import gdelt, odds_api
+from .ingestors import football_data_org, gdelt, odds_api
 from .market import market_probs
 from .models import fit_league
 from .registry import live as live_model
@@ -103,6 +103,21 @@ def features(d: dict) -> dict:
         if "xi_loss_own" in x[opp]:
             x[side]["xi_loss_opp"] = x[opp]["xi_loss_own"]
     return x
+
+
+def referee_profile(name: str) -> dict | None:
+    """The referee agent: cards per game against the average, from the
+    Machine's own graded matches (all leagues), shrunk towards average."""
+    with db.session() as c:
+        rid = db.resolve(c, "referee", "api_football", name, create=False)
+        rows = c.execute("SELECT home_cards + away_cards FROM matches WHERE referee_id=? AND home_cards IS NOT NULL",
+                         (rid,)).fetchall() if rid else []
+        avg = c.execute("SELECT AVG(home_cards + away_cards) FROM matches WHERE home_cards IS NOT NULL").fetchone()[0]
+    if len(rows) < 3 or not avg:
+        return {"name": name, "games": len(rows)}
+    mean = float(np.mean([r[0] for r in rows]))
+    n = len(rows)
+    return {"name": name, "games": n, "cards_ratio": round((n * mean / avg + 10) / (n + 10), 3)}
 
 
 def key_share(d: dict, lam_h: float, lam_a: float) -> tuple[dict, dict]:
@@ -253,9 +268,16 @@ def run(day: str | None = None):
     chosen = ranked[:n]
     print(f"{len(elig)} eligible fixtures; studying {len(chosen)} (budget left {api.remaining})")
     dossiers = gather(api, day, now, models, history, fixtures=chosen, lineup_api=False)
+    fdo = football_data_org.matches(day, until.date().isoformat()) or []
     for d, f in zip(dossiers, chosen):
         d["corner"] = "main"
         d["referee_name"] = f["fixture"].get("referee")
+        for m in fdo:  # football-data.org names the referee when API-Football doesn't
+            if not d["referee_name"] and m.get("referee") and m["kickoff"][:10] == d["kickoff"][:10] \
+                    and match(d["home"]["name"], [m["home"]]) and match(d["away"]["name"], [m["away"]]):
+                d["referee_name"] = m["referee"]
+        if d["referee_name"] and not d.get("referee"):
+            d["referee"] = referee_profile(d["referee_name"])
     t0 = time.time()
     for d in dossiers:  # news tone around each club (GDELT), logged for the Machine to learn from
         if time.time() - t0 > 600:
@@ -323,8 +345,6 @@ def publish(day: str, recs: list[dict], version: str, eligible_n: int, dossiers:
     path.write_text(json.dumps(doc, indent=1, default=float))
     (PICKS / "latest.json").write_text(path.read_text())
     public(doc)
-    if dossiers is not None:
-        (ROOT / "app" / "calls.json").write_text(json.dumps({"date": day, "calls": calls(dossiers, recs, day)}, indent=1))
     print(f"{day}: {len(recs)} studied, {sum(r['classification'] == 'RELEVANT' for r in recs)} relevant -> {path}")
 
 
@@ -444,9 +464,11 @@ def grade(days_back: int = 3):
                     continue
                 F = actual(m)
                 r["final_score"] = f"{m['hg']}-{m['ag']}"
-                c.execute("UPDATE matches SET status='FT', home_goals=?, away_goals=?, home_corners=?, away_corners=? "
-                          "WHERE id=?", (m["hg"], m["ag"], int(F["hc"][0]) if "hc" in F else None,
-                                         int(F["ac"][0]) if "ac" in F else None, str(r["fixture_id"])))
+                c.execute("UPDATE matches SET status='FT', home_goals=?, away_goals=?, home_corners=?, away_corners=?, "
+                          "home_cards=?, away_cards=? WHERE id=?",
+                          (m["hg"], m["ag"], int(F["hc"][0]) if "hc" in F else None, int(F["ac"][0]) if "ac" in F else None,
+                           int(F["cd"][0] - sum(1 for x in m["cards"] if x[2] == 2)), sum(1 for x in m["cards"] if x[2] == 2),
+                           str(r["fixture_id"])))
                 changed = True
                 p = r.get("pick")
                 oid = f"o:{r['fixture_id']}"
