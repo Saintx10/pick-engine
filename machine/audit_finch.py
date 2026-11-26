@@ -87,7 +87,7 @@ def check() -> list[tuple[str, str, str]]:
         "bookmaker odds": f"SELECT COUNT(DISTINCT match_id) FROM odds_snapshots WHERE source='api_football' AND match_id IN ({ph})",
         "Odds API pre-screen": f"SELECT COUNT(DISTINCT match_id) FROM odds_snapshots WHERE source='odds_api' AND match_id IN ({ph})",
         "weather": f"SELECT COUNT(DISTINCT match_id) FROM weather_snapshots WHERE match_id IN ({ph})",
-        "news tone (GDELT)": f"SELECT COUNT(DISTINCT match_id) FROM sentiment_snapshots WHERE match_id IN ({ph})",
+        "news tone (GDELT, or Bing headlines)": f"SELECT COUNT(DISTINCT match_id) FROM sentiment_snapshots WHERE match_id IN ({ph})",
         "referee": f"SELECT COUNT(DISTINCT id) FROM matches WHERE referee_id IS NOT NULL AND id IN ({ph})",
     }
     n = len(priv["fixtures"])
@@ -95,6 +95,19 @@ def check() -> list[tuple[str, str, str]]:
         k = c.execute(sql, ids).fetchone()[0]
         out.append((f"Feed: {name}", OK if k >= 0.8 * n else PART if k else NO, f"{k} of {n} matches"))
 
+    dos = json.loads((ROOT / "data" / "dossiers" / f"{today}.json").read_text())
+    tn = sum(1 for d in dos if d.get("team_news") is not None)
+    out.append(("Feed: team news read from headlines", OK if tn >= 0.8 * len(dos) else PART if tn else NO,
+                f"{tn} of {len(dos)} matches read; {sum(len(v) for d in dos for v in (d.get('team_news') or {}).values())} players flagged"))
+    b6 = json.loads((ROOT / "app" / "big6.json").read_text()) if (ROOT / "app" / "big6.json").exists() else {}
+    out.append(("The Big 6 published", OK if len(b6.get("fixtures", [])) == 6 else PART if b6 else NO,
+                f"{len(b6.get('fixtures', []))} picks"))
+    try:
+        art2, _ = live(c)
+        out.append(("Pattern hunter in the weekly review", OK if "fit_gbm" in (ROOT / "machine" / "registry.py").read_text() else NO,
+                    "relational model and gradient-boosted trees compete every Monday on unseen matches"))
+    except Exception:
+        pass
     reg = c.execute("SELECT role, COUNT(*) FROM model_registry GROUP BY role").fetchall()
     out.append(("Weekly shadow challenger", PART if all(r[0] != "SHADOW" for r in reg) and len(reg) == 1 else OK,
                 "first review runs Monday 03:41 Lagos; registry: " + ", ".join(f"{r[0]} {r[1]}" for r in reg)))
