@@ -126,8 +126,33 @@ def _capped(new: dict, old: dict) -> dict:
     return out
 
 
+def live_rows() -> pd.DataFrame:
+    """Every match the Machine itself studied and later graded, with the
+    signals it saw before kickoff (lineups, weather, news tone, referee...).
+    This is where patterns no history file contains can be found."""
+    with db.session() as c:
+        rs = c.execute("""SELECT s.base_probs_json, m.kickoff_utc, m.home_goals, m.away_goals, m.competition_id
+                          FROM simulation_runs s JOIN matches m ON m.id = s.match_id
+                          WHERE m.home_goals IS NOT NULL AND s.run_at_utc < m.kickoff_utc
+                          GROUP BY s.match_id HAVING MAX(s.run_at_utc)""").fetchall()
+    out = []
+    for r in rs:
+        b = json.loads(r[0])
+        if not b.get("lam") or not b.get("x"):
+            continue
+        row = {"date": pd.Timestamp(r[1][:10]), "league": str(r[4]), "mk_h": b["lam"][0], "mk_a": b["lam"][1],
+               "hg": r[2], "ag": r[3], "c_h": None, "c_d": None, "c_a": None}
+        for side, s_ in (("home", "h"), ("away", "a")):
+            for k, v in (b["x"].get(side) or {}).items():
+                row[f"{k}_{s_}"] = v
+        out.append(row)
+    return pd.DataFrame(out)
+
+
 def _rows() -> pd.DataFrame:
-    return pd.read_csv(R.ROWS, parse_dates=["date"])
+    hist = pd.read_csv(R.ROWS, parse_dates=["date"])
+    live_ = live_rows()
+    return pd.concat([hist, live_], ignore_index=True) if len(live_) else hist
 
 
 def init():
@@ -144,16 +169,24 @@ def shadow():
     from datetime import date as _d
     y = _d.today().year if _d.today().month >= 7 else _d.today().year - 1
     cur = f"{str(y)[2:]}{str(y + 1)[2:]}"
-    rows = _rows()
+    hist = pd.read_csv(R.ROWS, parse_dates=["date"])
     fresh = R.build_rows([cur])
-    rows = pd.concat([rows[rows["date"] < fresh["date"].min()], fresh], ignore_index=True)
-    rows.to_csv(R.ROWS, index=False)
+    hist = pd.concat([hist[hist["date"] < fresh["date"].min()], fresh], ignore_index=True)
+    hist.to_csv(R.ROWS, index=False)
+    live_ = live_rows()
+    rows = pd.concat([hist, live_], ignore_index=True) if len(live_) else hist
     with db.session() as c:
         cur_live = live(c)
-        challenger = R.fit(rows)
-        if cur_live:
-            challenger = _capped(challenger, cur_live[0])
-        rep_new = evaluate(challenger, rows)
+        # two challengers: the relational model (signals and their pairs) and
+        # the pattern hunter (trees free to find interactions no one named)
+        linear = R.fit(rows)
+        if cur_live and cur_live[0].get("kind") != "gbm":
+            linear = _capped(linear, cur_live[0])
+        trees = R.fit_gbm(rows)
+        cands = [linear] + ([trees] if trees else [])
+        reps = [evaluate(a, rows) for a in cands]
+        k = min(range(len(cands)), key=lambda i: reps[i]["logloss"])
+        challenger, rep_new = cands[k], reps[k]
         rep_old = evaluate(cur_live[0], rows) if cur_live else None
         wins = rep_old is None or (rep_new["logloss"] < rep_old["logloss"] and rep_new["brier"] <= rep_old["brier"])
         v = register(c, challenger, "LIVE" if wins else "SHADOW", rep_new,

@@ -34,7 +34,7 @@ from .daily import (ALL_COMPS, NATIONAL_COMPS, NEUTRAL_COMPS, PICKS, ROOT, TZ, a
                     load_dossiers, window_end)
 from .decide import eligible, goalscorers, predicted_scores
 from .history import load
-from .ingestors import football_data_org, gdelt, odds_api
+from .ingestors import football_data_org, gdelt, odds_api, teamnews
 from .market import market_probs
 from .models import fit_league
 from .registry import live as live_model
@@ -106,6 +106,111 @@ def features(d: dict) -> dict:
         if "xi_loss_own" in x[opp]:
             x[side]["xi_loss_opp"] = x[opp]["xi_loss_own"]
     return x
+
+
+def apply_team_news(d: dict) -> None:
+    """Read each club's latest headlines for its predicted XI: a starter
+    reported ruled out leaves the XI (the next man from the bench comes in);
+    doubts are noted for the Machine to learn from."""
+    news = {}
+    for side in ("home", "away"):
+        lu = (d.get("lineup") or {}).get(side) or {}
+        xi = lu.get("xi") or []
+        got = teamnews.read(d[side]["name"], [p["name"] for p in xi]) or {}
+        news[side] = got
+        out = {n for n, v in got.items() if v["status"] == "out"}
+        if out and xi:
+            bench = [p for p in (lu.get("in") or []) if p["name"] not in out]
+            keep = [p for p in xi if p["name"] not in out]
+            lu["xi"] = keep + bench[:len(xi) - len(keep)]
+            lu["news_out"] = sorted(out)
+    d["team_news"] = news
+
+
+def espn_teamsheet(d: dict) -> dict | None:
+    """Confirmed starting XIs from ESPN (published about an hour before kickoff)."""
+    from .ingestors.http import get as hget
+    slug = _slug(d["competition"]["id"])
+    if not slug:
+        return None
+    day = datetime.fromisoformat(d["kickoff"]).astimezone(timezone.utc).strftime("%Y%m%d")
+    sb, _ = hget(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={day}")
+    for ev in sb.get("events", []):
+        comp = ev["competitions"][0]
+        side = {x["homeAway"]: x["team"]["displayName"] for x in comp["competitors"]}
+        if match(d["home"]["name"], [side.get("home", "")]) and match(d["away"]["name"], [side.get("away", "")]):
+            sm, _ = hget(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/summary?event={ev['id']}")
+            xi = {}
+            for r in sm.get("rosters", []):
+                st = [x["athlete"]["displayName"] for x in r.get("roster", []) if x.get("starter")]
+                if len(st) >= 11:
+                    xi[r["homeAway"]] = st
+            return xi if len(xi) == 2 else None
+    return None
+
+
+def teamsheet(lo: int = 25, hi: int = 95):
+    """About an hour before kickoff: confirmed XIs and one fresh price for each
+    of the day's picks (and Big 6). A pick that no longer holds up is
+    withdrawn; the goalscorers and correct score are re-read from the real XI."""
+    now = datetime.now(TZ)
+    day = now.date().isoformat()
+    path = PICKS / f"{day}.json"
+    if not path.exists():
+        return
+    doc = json.loads(path.read_text())
+    soon = [r for r in doc["fixtures"] if (r.get("pick") or r.get("contender")) and not r.get("teamsheet")
+            and lo <= (datetime.fromisoformat(r["kickoff"]) - now).total_seconds() / 60 <= hi]
+    if not soon:
+        print("no picks kick off soon"); return
+    art, version = live_model()
+    history = load(refresh_current=False)
+    models = {code: fit_league(history, code, pd.Timestamp(day)) for code in {c[2] for c in ALL_COMPS.values() if c[2]}}
+    ds = {d["fixture_id"]: d for d in load_dossiers(day, models)}
+    api = ApiFootball(day=day)
+    from .market import parse_odds
+    for r in soon:
+        d = ds.get(r["fixture_id"])
+        if not d:
+            continue
+        xi = None
+        try:
+            xi = espn_teamsheet(d)
+        except Exception as exc:
+            print("teamsheet", r["home"], exc)
+        if xi:
+            for side in ("home", "away"):
+                lu = (d.setdefault("lineup", {})).setdefault(side, {})
+                pool = {p["name"]: p for p in (lu.get("xi") or []) + (lu.get("in") or []) + (lu.get("out") or [])}
+                lu["xi"] = [pool.get(n) or next((p for k, p in pool.items() if match(n, [k])), None) or
+                            {"name": n, "pos": "M", "share90": 0.05, "avg_minutes": 80, "pens": 0.0} for n in xi[side]]
+                lu["known"], lu["confirmed"] = True, True
+        if api.remaining > 6:
+            try:
+                d["quotes"] = parse_odds(api.get("odds", fixture=r["fixture_id"]))
+            except Exception as exc:
+                print("odds", exc)
+        new = analyse([d], art, version, models)[0]
+        r["teamsheet"] = {"checked_at": db.now(), "confirmed_xi": bool(xi)}
+        if new.get("prediction"):
+            r["prediction"] = new["prediction"]
+        for key in ("pick", "contender"):
+            old = r.get(key)
+            if not old:
+                continue
+            # does the published pick still clear its bar with the real XI and today's price?
+            still = next((c for c in ([new.get("pick")] if new.get("pick") else []) + ([new.get("contender")] if new.get("contender") else [])
+                          if c and c["id"] == old["id"]), None)
+            if key == "pick" and (not new.get("pick") or new["pick"]["id"] != old["id"]) and not (still and still["p_worst"] >= still["bar"]):
+                old["withdrawn"] = True
+                old["withdrawn_reason"] = "team sheet / price"
+                with db.session() as c:
+                    c.execute("UPDATE black_box_outputs SET withdrawn_at_utc=? WHERE output_id=?", (db.now(), f"o:{r['fixture_id']}"))
+            if key == "pick" and new.get("pick") and new["pick"]["id"] == old["id"]:
+                old["odds_late"] = new["pick"].get("odds_seen")
+    path.write_text(json.dumps(doc, indent=1, default=float))
+    (PICKS / "latest.json").write_text(path.read_text())
+    public(doc)
 
 
 def referee_profile(name: str) -> dict | None:
@@ -314,6 +419,8 @@ def run(day: str | None = None):
         if time.time() - t0 > 600:
             break
         d["sentiment"] = {s: gdelt.tone(d[s]["name"]) for s in ("home", "away")}
+    for d in dossiers:
+        apply_team_news(d)
     save_dossiers(day, dossiers)
     out = analyse(dossiers, art, version, models)
     publish(day, out, version, len(elig), dossiers)
@@ -381,9 +488,11 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict) -> list
                    "competition_id": d["competition"]["id"], "round": d.get("round"),
                    "home": d["home"]["name"], "away": d["away"]["name"], "home_logo": d["home"].get("logo"),
                    "away_logo": d["away"].get("logo"), "classification": cls["classification"], "run_id": run_id}
+            if sim:
+                rec["contender"] = sim.get("contender")
+                rec["prediction"] = sim["prediction"]
             if cls["pick"]:
                 rec["pick"] = cls["pick"]
-                rec["prediction"] = sim["prediction"]
                 oid = f"o:{d['fixture_id']}"
                 db.insert(c, "black_box_outputs", {"output_id": oid, "match_id": str(d["fixture_id"]), "run_id": run_id,
                                                    "market_pick": f"{cls['pick']['market']}: {cls['pick']['selection']}",
@@ -404,6 +513,36 @@ def publish(day: str, recs: list[dict], version: str, eligible_n: int, dossiers:
     (PICKS / "latest.json").write_text(path.read_text())
     public(doc)
     print(f"{day}: {len(recs)} studied, {sum(r['classification'] == 'RELEVANT' for r in recs)} relevant -> {path}")
+
+
+BIG6 = 6
+
+
+def big6(doc: dict) -> dict:
+    """The Big 6: the six strongest picks of the day, one per match, chosen by
+    how far their worst case clears their own bar (Relevant picks and the
+    strongest near-misses alike). A separate feature: the main list stays
+    Relevant-only."""
+    now = datetime.now(TZ)
+    rows = []
+    for r in doc["fixtures"]:
+        c = r.get("pick") or r.get("contender")
+        if not c or c.get("withdrawn") or c["min_odds"] < MIN_ODDS:
+            continue
+        rows.append((c["room"], r, c))
+    rows.sort(key=lambda t: -t[0])
+    picks = []
+    for _, r, c in rows[:BIG6]:
+        pr = r.get("prediction") or {}
+        picks.append({k: r.get(k) for k in ("fixture_id", "kickoff", "competition", "home", "away", "home_logo",
+                                             "away_logo", "final_score")} |
+                     {"pick": {"market": c["market"], "selection": c["selection"], "min_odds": c["min_odds"],
+                               "result": c.get("result")},
+                      "prediction": {"score": (pr.get("scores") or [{}])[0].get("score"),
+                                     "scorers": {s_: [x["name"] for x in (pr.get("scorers") or {}).get(s_, [])]
+                                                 for s_ in ("home", "away")}}})
+    picks.sort(key=lambda f: f["kickoff"])
+    return {"date": doc["date"], "generated_at": doc["generated_at"], "fixtures": picks}
 
 
 def public(doc: dict):
@@ -430,6 +569,33 @@ def public(doc: dict):
     pub = {"date": doc["date"], "generated_at": doc["generated_at"], "core": core, "studied": doc["studied"],
            "eligible": doc.get("eligible"), "fixtures": fx}
     (ROOT / "app" / "latest.json").write_text(json.dumps(pub, indent=1, default=float))
+    (ROOT / "app" / "big6.json").write_text(json.dumps(big6(doc), indent=1, default=float))
+
+
+def feeds(day: str | None = None):
+    """Refresh every feed that needs no API-Football call (The Odds API,
+    news tone, football-data.org referees) for today's studied matches, then
+    republish. Matches that have kicked off are left alone."""
+    day = day or datetime.now(TZ).date().isoformat()
+    now = datetime.now(TZ)
+    ds = load_dossiers(day)
+    todo = [d for d in ds if datetime.fromisoformat(d["kickoff"]) > now]
+    pseudo = [{"fixture": {"id": d["fixture_id"], "date": d["kickoff"]}, "league": {"id": d["competition"]["id"]},
+               "teams": {"home": {"name": d["home"]["name"]}, "away": {"name": d["away"]["name"]}}} for d in todo]
+    _rank(pseudo, None, day)  # stores the Odds API snapshot for every match it can find
+    until = window_end(day)
+    fdo = football_data_org.matches(day, until.date().isoformat()) or []
+    for d in todo:
+        d["sentiment"] = {s_: gdelt.tone(d[s_]["name"]) for s_ in ("home", "away")}
+        apply_team_news(d)
+        for m in fdo:
+            if m.get("referee") and m["kickoff"][:10] == d["kickoff"][:10] \
+                    and match(d["home"]["name"], [m["home"]]) and match(d["away"]["name"], [m["away"]]):
+                d["referee_name"] = d.get("referee_name") or m["referee"]
+        if d.get("referee_name") and not (d.get("referee") or {}).get("cards_ratio"):
+            d["referee"] = referee_profile(d["referee_name"]) or d.get("referee")
+    save_dossiers(day, ds)
+    republish(day)
 
 
 def republish(day: str | None = None):
@@ -559,6 +725,12 @@ def grade(days_back: int = 3):
                            int(F["cd"][0] - sum(1 for x in m["cards"] if x[2] == 2)), sum(1 for x in m["cards"] if x[2] == 2),
                            str(r["fixture_id"])))
                 changed = True
+                cn = r.get("contender")
+                if cn and not r.get("pick"):  # Big 6 near-miss: graded for display, not in the ledger
+                    cb, _, cw = cn["id"].partition("@")
+                    if cb in CATALOG:
+                        from .timeline import player_actual
+                        cn["result"] = grade_rule({**F, **(player_actual(m, cw) if cw else {})}, CATALOG[cb]["rule"])
                 p = r.get("pick")
                 oid = f"o:{r['fixture_id']}"
                 if p and oid not in graded:
@@ -609,7 +781,7 @@ def summarise():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["run", "recheck", "grade", "republish"])
+    ap.add_argument("cmd", choices=["run", "recheck", "grade", "republish", "feeds", "teamsheet"])
     ap.add_argument("--date")
     a = ap.parse_args()
-    {"run": lambda: run(a.date), "recheck": recheck, "grade": grade, "republish": lambda: republish(a.date)}[a.cmd]()
+    {"run": lambda: run(a.date), "recheck": recheck, "grade": grade, "republish": lambda: republish(a.date), "feeds": lambda: feeds(a.date), "teamsheet": teamsheet}[a.cmd]()

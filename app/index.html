@@ -176,6 +176,10 @@ details summary{font:600 15px var(--hud);cursor:pointer;padding:8px 0}
 #reader article img{margin:18px 0;height:auto}
 #reader iframe{width:100%;height:calc(100vh - 60px);border:0;background:#fff}
 
+.big6btn{width:100%;margin-top:18px;font-size:17px;letter-spacing:.02em}
+.b6{position:fixed;inset:0;z-index:65;background:var(--feed);overflow:auto;max-width:none;padding-bottom:40px}
+.b6 > *{max-width:680px;margin-left:auto;margin-right:auto}
+
 /* nav */
 nav{position:fixed;left:0;right:0;bottom:0;z-index:40;height:calc(var(--nav) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);
   background:#0B0E0F;border-top:1px solid #222A2D;display:grid;grid-template-columns:repeat(4,1fr)}
@@ -233,6 +237,13 @@ nav .dot{position:absolute;top:10px;right:calc(50% - 18px);width:8px;height:8px;
     <input class="field" id="name" autocomplete="given-name" maxlength="30" placeholder="Your name" aria-label="Your name">
     <button class="btn">Begin</button>
   </form>
+</div>
+
+<div id="big6" class="feedworld b6" hidden role="dialog" aria-label="The Big 6">
+  <div class="hudtop"><span><span class="rec"></span><b>THE BIG 6</b></span><button class="avatar" id="b6close" aria-label="Close">✕</button></div>
+  <h1 class="hi">Six for the day</h1>
+  <p class="sub">The six strongest picks across everything the Machine studied today.</p>
+  <div id="b6body" style="margin-top:16px"></div>
 </div>
 
 <div class="sheet" id="settings" hidden>
@@ -323,6 +334,7 @@ function renderMachine(){
   const rel = (DOC.fixtures || []).filter(f => f.pick).sort((a, b) => a.kickoff.localeCompare(b.kickoff));
   let h = hudTop("MACHINE") + `<h1 class="hi">${rel.length ? `${rel.length} relevant` : "Nothing relevant"}</h1>
     <p class="sub">${dayname(DOC.date + "T12:00:00Z")}. ${DOC.studied || 0} matches studied${DOC.eligible ? ` of ${DOC.eligible} scanned` : ""}; the rest were dropped in silence.</p>`;
+  h += `<button class="btn big6btn" id="big6go">The Big 6</button>`;
   h += rel.length ? `<div style="margin-top:16px">${rel.map(pickCard).join("")}</div>`
     : `<section class="fr faint" style="margin-top:18px">${K}<p class="empty" style="margin:0">No match held up under every attack at a price near 1.50. The Machine outputs nothing rather than force one.</p></section>`;
   const r = SUM?.record;
@@ -335,6 +347,16 @@ function renderMachine(){
   h += `<p class="rule">Check the team sheets before you act. The Machine won't tell you why.</p>`;
   box.innerHTML = h;
   bindPicks(box);
+  $("#big6go").onclick = openBig6;
+}
+
+let BIG6 = null;
+async function openBig6(){
+  if (!BIG6) BIG6 = await getJSON("big6.json").catch(() => null);
+  const list = BIG6?.fixtures || [];
+  $("#b6body").innerHTML = list.length ? list.map(pickCard).join("")
+    : `<p class="empty">The Big 6 appears after the midnight run.</p>`;
+  $("#big6").hidden = false;
 }
 
 /* ------------------------------------------------------------- reader */
@@ -509,6 +531,7 @@ async function renderBrief(){
   box.innerHTML = hudTop("BRIEF") + `<h1 class="hi">${part}${NAME ? ", " + esc(NAME) : ""}.</h1>
     <p class="sub">${fmt(new Date(), {weekday:"long", day:"numeric", month:"long"})}</p>
     <h2 class="sec">THE NUMBER</h2>${potd ? potdCard(potd) : `<p class="empty">${DOC ? `Nothing relevant today. ${DOC.studied || 0} matches studied.` : "The Machine publishes after its midnight rebuild, around 1:15."}</p>`}
+    <button class="btn big6btn" id="big6brief">The Big 6</button>
     <h2 class="sec">TODAY</h2>
     <section class="fr faint">${K}<div class="big2">
       <div><b>${main.length}</b><span>relevant</span></div>
@@ -516,6 +539,7 @@ async function renderBrief(){
       <div><b>${DOC?.studied || 0}</b><span>studied</span></div></div></section>
     <h2 class="sec">YOUR CLUBS</h2><div id="bclubs"><p class="empty">Checking on your clubs…</p></div>`;
   $("#me").onclick = openSettings;
+  $("#big6brief").onclick = openBig6;
   const ids = Object.keys(CLUBS);
   const data = await Promise.all(ids.map(async id => {
     const d = HUBDATA[id] = HUBDATA[id] || {};
@@ -557,6 +581,7 @@ function openSettings(){
   $("#settings").hidden = false;
 }
 $("#sdone").onclick = () => $("#settings").hidden = true;
+$("#b6close").onclick = () => $("#big6").hidden = true;
 $("#rename").onclick = () => { $("#settings").hidden = true; $("#hello").hidden = false; $("#name").value = NAME || ""; $("#name").focus(); };
 
 /* ------------------------------------------------------------- shell */

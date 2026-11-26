@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "full, auto (skip if today's run exists), recheck (late prices), republish or grade"
+        description: "full, auto (skip if today's run exists), teamsheet, feeds, recheck, republish or grade"
         default: full
 
 permissions:
@@ -66,6 +66,12 @@ jobs:
       - name: Late price check
         if: env.MODE == 'recheck'
         run: python -m machine.finch recheck
+      - name: Refresh the free feeds and republish (no API-Football calls)
+        if: env.MODE == 'feeds'
+        run: python -m machine.finch feeds
+      - name: Team-sheet check (confirmed XIs + fresh price, about an hour before kickoff)
+        if: env.MODE == 'teamsheet'
+        run: python -m machine.finch teamsheet
       - name: Save the Machine's memory
         if: env.SKIP != 'true'
         run: |

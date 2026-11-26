@@ -324,12 +324,26 @@ export async function messiStats(env, ctx) {
 const REPO = "Saintx10/pick-engine";
 // UTC times: 00:15 and 00:45 UTC = 01:15 and 01:45 Lagos, just after the
 // API's daily quota resets; Monday 02:41 UTC = weekly dream
-// UTC. 00:05 midnight run (+00:35 retry), 11:30 and 16:30 late price checks, Monday shadow review
+// UTC. 00:05 midnight run (+00:35 retry), Monday shadow review, and an hourly
+// look at the day's picks: when one kicks off within the next 25-95 minutes,
+// the team-sheet check runs (confirmed XI + a fresh price).
 const ALARMS = { "5 0 * * *": ["daily.yml", { mode: "auto" }], "35 0 * * *": ["daily.yml", { mode: "auto" }],
-  "30 11 * * *": ["daily.yml", { mode: "recheck" }], "30 16 * * *": ["daily.yml", { mode: "recheck" }],
-  "41 2 * * 1": ["dream.yml", null] };
+  "41 2 * * 1": ["dream.yml", null], "50 * * * *": ["daily.yml", { mode: "teamsheet" }] };
+
+async function soonPicks(env) {
+  try {
+    const r = await env.ASSETS.fetch(new Request("https://assets/latest.json"));
+    const doc = await r.json();
+    const big = await (await env.ASSETS.fetch(new Request("https://assets/big6.json"))).json().catch(() => ({ fixtures: [] }));
+    const now = Date.now();
+    return [...(doc.fixtures || []), ...(big.fixtures || [])].some(f => {
+      const m = (new Date(f.kickoff) - now) / 6e4; return m >= 25 && m <= 95; });
+  } catch { return false; }
+}
 
 async function ring(env, cron) {
+  if (cron === "50 * * * *" && new Date().getUTCHours() !== 0 && !(await soonPicks(env))) return { ok: true, skipped: "no kickoff soon" };
+  if (cron === "50 * * * *" && new Date().getUTCHours() === 0) return { ok: true, skipped: "midnight run hour" };
   const [workflow, inputs] = ALARMS[cron] || [];
   if (!workflow || !env.GH_TOKEN) return { ok: false, reason: env.GH_TOKEN ? "no alarm for " + cron : "GH_TOKEN not set" };
   const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${workflow}/dispatches`, {
@@ -347,6 +361,15 @@ export default {
 
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/headlines") {  // raw headlines about a club (for team news reading)
+      const q = url.searchParams.get("q") || "";
+      if (!q || q.length > 80) return respond({ error: "q required" }, 0);
+      try {
+        const r = await fetch(bing(`"${q}" injury news`), { headers: { "User-Agent": "Mozilla/5.0 (Vigil)" }, cf: { cacheTtl: 1800 } });
+        const items = parseRSS(await r.text()).map(it => ({ title: it.title, summary: it.summary, date: it.date, source: it.source }));
+        return respond({ items }, 1800);
+      } catch (e) { return respond({ error: String(e.message || e) }, 0); }
+    }
     if (url.pathname === "/api/buzz") {  // news volume and tone around a club, from Bing News (works from Cloudflare)
       const q = url.searchParams.get("q") || "";
       if (!q || q.length > 80) return respond({ error: "q required" }, 0);

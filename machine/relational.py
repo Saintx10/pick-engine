@@ -165,6 +165,50 @@ def fit(res: pd.DataFrame, holdout_days: int = 150) -> dict:
             "per_league": per_league, "trained": date.today().isoformat(), "rows": int(len(S))}
 
 
+def fit_gbm(res: pd.DataFrame, holdout_days: int = 150) -> dict | None:
+    """Pattern hunter: gradient-boosted trees over every signal (and the
+    market's own expectation), free to find interactions no one specified.
+    Judged only on later matches it never saw."""
+    from sklearn.ensemble import HistGradientBoostingRegressor
+    import base64
+    import pickle
+    S = _stack(res)
+    live = [k for k in SIGNALS if np.count_nonzero(S[k]) >= MIN_NONZERO]
+    if not live:
+        return None
+    cut = S["date"].max() - pd.Timedelta(days=holdout_days)
+    cols = live + ["base"]
+    tr, te = S[S["date"] < cut], S[S["date"] >= cut]
+
+    def model():
+        return HistGradientBoostingRegressor(loss="poisson", max_depth=3, learning_rate=0.04, max_iter=250,
+                                             min_samples_leaf=80, l2_regularization=1.0)
+    X = lambda T: T[cols].assign(base=np.log(T["base"])).to_numpy(float)
+    m = model().fit(X(tr), tr["y"].to_numpy())
+    mu_te = m.predict(X(te))
+    y = te["y"].to_numpy()
+    market = float(np.mean(te["base"] - y * np.log(te["base"])))
+    gbm = float(np.mean(mu_te - y * np.log(mu_te)))
+    final = model().fit(X(S), S["y"].to_numpy())
+    return {"kind": "gbm", "signals": live, "pairs": [], "mu": {k: float(S[k].mean()) for k in live},
+            "sd": {k: float(S[k].std() or 1.0) for k in live}, "coef": {},
+            "model_b64": base64.b64encode(pickle.dumps(final)).decode(),
+            "oos": {"market_nll": round(market, 5), "model_nll": round(gbm, 5), "gain_per_game": round(market - gbm, 5),
+                    "n": int(len(te))}, "trained": date.today().isoformat(), "rows": int(len(S))}
+
+
+_GBM = {}
+
+
+def _gbm_model(art):
+    import base64
+    import pickle
+    key = art["model_b64"][:64]
+    if key not in _GBM:
+        _GBM[key] = pickle.loads(base64.b64decode(art["model_b64"]))
+    return _GBM[key]
+
+
 def save(artifact: dict, version: str) -> tuple[Path, str]:
     MODELS.mkdir(parents=True, exist_ok=True)
     p = MODELS / f"{version}.json"
@@ -175,7 +219,15 @@ def save(artifact: dict, version: str) -> tuple[Path, str]:
 
 # --------------------------------------------------------------- inference
 def multiplier(art: dict, x: dict, drop: set[str] = frozenset()) -> float:
-    """exp(sum beta z) for one attacking side; signals from dropped feeds count as unknown (0 = average)."""
+    """How far this side's goals move from the market's expectation, given its
+    signals; signals from dropped feeds count as unknown (average)."""
+    if art.get("kind") == "gbm":
+        m = _gbm_model(art)
+        row = [[art["mu"][k] if GROUPS.get(k) in drop else float(x.get(k, art["mu"][k]) or 0.0)
+                for k in art["signals"]] + [0.0]]
+        neutral = [[art["mu"][k] for k in art["signals"]] + [0.0]]
+        r = float(m.predict(row)[0] / m.predict(neutral)[0])
+        return max(math.exp(-0.35), min(math.exp(0.35), r))
     z = {k: 0.0 if GROUPS.get(k) in drop else (float(x.get(k, 0.0) or 0.0) - art["mu"][k]) / art["sd"][k]
          for k in art["signals"]}
     s = sum(art["coef"].get(k, 0.0) * z[k] for k in art["signals"])

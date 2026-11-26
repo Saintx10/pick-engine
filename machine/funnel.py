@@ -171,24 +171,27 @@ def run(market_exp, art, x: dict, key_share: dict, players: dict, entries: list[
             v = P.get(c[1], 0.0)
             if v < worst[c[1]]:
                 worst[c[1]], branch_of[c[1]] = v, name
-    survivors = []
+    survivors, contenders = [], []
     for room, key, b, odds, nv, priced in short:
         w = worst[key]
-        if w < b:
-            continue
         bid, _, who = key.partition("@")
         e = by_id[bid]
         sel = e["selection"]
         if who:
             sel = who if e["market"] != "Player Goals" else f"{who} {sel.split()[-1]}"
-        survivors.append({"id": key, "market": e["market"], "selection": sel, "tier": e["tier"],
+        row = ({"id": key, "market": e["market"], "selection": sel, "tier": e["tier"],
                           "complexity": e["complexity"], "p_base": round(base[key], 4), "p_worst": round(w, 4),
                           "bar": round(b, 3), "room": round((w - b) / exposure(e), 4),
                           "p_novig": None if nv is None else round(nv, 4),
                           "odds_seen": odds, "priced": priced, "branch": branch_of[key],
                           "min_odds": round(max(MIN_ODDS, odds * 0.97 if (odds and priced) else 1 / base[key]), 2)})
+        contenders.append(row)
+        if w >= b:
+            survivors.append(row)
     survivors.sort(key=lambda c: -c["room"])
+    contenders.sort(key=lambda c: -c["room"])
     best = survivors[0] if survivors else None
-    return {"classification": "RELEVANT" if best else "IRRELEVANT", "pick": best, "survivors": survivors, "F": F,
+    return {"classification": "RELEVANT" if best else "IRRELEVANT", "pick": best, "survivors": survivors,
+            "contender": contenders[0] if contenders else None, "F": F,
             "lam": (br["story"].lam_h, br["story"].lam_a), "considered": len(base), "shortlist": len(short),
             "base": base, "worst": worst}
