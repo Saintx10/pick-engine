@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "full, auto (skip if today's run exists), recheck (late prices) or grade"
+        description: "full, auto (skip if today's run exists), recheck (late prices), republish or grade"
         default: full
 
 permissions:
@@ -60,6 +60,9 @@ jobs:
       - name: Midnight run (reset, verify, scan, simulate, publish)
         if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
         run: python -m machine.finch run
+      - name: Republish today from archived odds (no API calls)
+        if: env.MODE == 'republish'
+        run: python -m machine.finch republish
       - name: Late price check
         if: env.MODE == 'recheck'
         run: python -m machine.finch recheck
