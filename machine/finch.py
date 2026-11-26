@@ -41,7 +41,8 @@ from .statlines import anchor_stats
 from .teams import match
 
 CATALOG = {e["id"]: e for e in json.loads((ROOT / "machine" / "catalog" / "markets.json").read_text()) if "rule" in e}
-PRICE_LO, PRICE_HI, TOL = 1.45, 1.65, 0.03  # "around 1.50"; the worst attack may cost at most 3 points
+PRICE_LO, PRICE_HI, TOL = 1.45, 1.65, 0.03  # "around 1.50"; clean read within 3 points of the market
+WORST_FLOOR = 0.60  # in the worst of ~20 hostile futures it must still win at least 58% of the time
 MIN_STUDY, MAX_STUDY = 12, 30
 ESPN_LEAGUE = {39: "eng.1", 140: "esp.1", 135: "ita.1", 78: "ger.1", 61: "fra.1", 88: "ned.1", 94: "por.1",
                253: "usa.1"}
@@ -141,11 +142,18 @@ def holds_up(sim: dict, no_vig: dict, quotes: dict, allowed: set, value_margin) 
             continue
         if not (PRICE_LO <= q["median"] <= PRICE_HI):
             continue
-        pw = sim["worst"][cid]
+        pw, pb = sim["worst"][cid], sim["base"][cid]
         hold = pw - p_nv
-        if hold < -TOL:
+        if "odd/even" in CATALOG[cid]["market"].lower():
+            continue  # parity survives every attack because nothing predicts it: no information
+        # survives: even the worst attack leaves it a clear favourite (WORST_FLOOR),
+        # and the Machine's clean read agrees with the market (no reward for the
+        # model merely disagreeing with the bookmakers)
+        if pw < WORST_FLOOR or abs(pb - p_nv) > TOL:
             continue
-        cand = (hold, -abs(q["median"] - 1.50))
+        # among the survivors, trust the price most bookmakers agree on: a
+        # market priced by many books is priced most efficiently
+        cand = (min(q["books"], 10), pw, -abs(q["median"] - 1.50))
         if best is None or cand > best[0]:
             e = CATALOG[cid]
             best = (cand, {"id": cid, "market": e["market"], "selection": e["selection"],
@@ -170,6 +178,11 @@ def _rank(pool: list, history: pd.DataFrame, day: str) -> list:
                 continue
             if match(h, [ev["home"]]) and match(a, [ev["away"]]):
                 c = odds_api.consensus(ev)
+                with db.session() as con:  # morning market snapshot (for market movement later)
+                    db.insert(con, "odds_snapshots", [{"match_id": str(f["fixture"]["id"]), "source": "odds_api",
+                                                       "bookmaker": "consensus", "market_type": k.split("@")[0],
+                                                       "selection": k, "no_vig_prob": v, "snapshot_utc": db.now()}
+                                                      for k, v in c.items()])
                 gaps = [abs(1 / max(p, 1e-6) / 1.05 - 1.50) for k, p in c.items() if "@" not in k]
                 near[f["fixture"]["id"]] = min(gaps) if gaps else 9
                 break
@@ -306,7 +319,7 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict) -> list
                 cls, sim, x, nv = {"classification": "IRRELEVANT", "pick": None}, None, {}, {}
             else:
                 x = features(d)
-                nv = market_probs(d["quotes"])
+                nv = {k: q["novig"] for k, q in d["quotes"].items() if q.get("novig")} or market_probs(d["quotes"])
                 allowed = {cid for cid in nv if cid in CATALOG and CATALOG[cid]["licence"] != "locked" and eligible(
                     CATALOG[cid], set(re.findall(r"[a-z_][a-z_0-9]*", CATALOG[cid]["rule"]["win"] + CATALOG[cid]["rule"].get("push", ""))),
                     d, ("licensed", "probation"))}
@@ -374,6 +387,37 @@ def public(doc: dict):
     (ROOT / "app" / "latest.json").write_text(json.dumps(pub, indent=1, default=float))
 
 
+def republish(day: str | None = None):
+    """Re-run the day's analysis from the archived raw odds: no API calls."""
+    import glob
+    import gzip
+    from .market import parse_odds
+    day = day or datetime.now(TZ).date().isoformat()
+    raw = {}
+    for f in sorted(glob.glob(str(ROOT / "data" / "raw" / day / "api_football" / "*.gz"))):
+        d = json.load(gzip.open(f, "rt"))
+        m = re.match(r"odds\?fixture=(\d+)", d["endpoint"])
+        if m and d["payload"]:
+            raw[int(m.group(1))] = d["payload"]
+    art, version = live_model()
+    history = load(refresh_current=False)
+    models = {code: fit_league(history, code, pd.Timestamp(day)) for code in {c[2] for c in ALL_COMPS.values() if c[2]}}
+    ds = load_dossiers(day, models)
+    now = datetime.now(TZ)
+    ds = [d for d in ds if datetime.fromisoformat(d["kickoff"]) > now]  # never re-decide a match that has started
+    for d in ds:
+        if d["fixture_id"] in raw:
+            d["quotes"] = parse_odds(raw[d["fixture_id"]])
+    out = analyse(ds, art, version, models)
+    old = json.loads((PICKS / f"{day}.json").read_text()) if (PICKS / f"{day}.json").exists() else {"fixtures": []}
+    keep = [r for r in old.get("fixtures", []) if datetime.fromisoformat(r["kickoff"]) <= now]
+    with db.session() as c:
+        ids = {str(r["fixture_id"]) for r in out if r["classification"] != "RELEVANT"}
+        for mid in ids:
+            c.execute("DELETE FROM black_box_outputs WHERE match_id=? AND published_at_utc LIKE ?", (mid, day[:8] + "%"))
+    publish(day, keep + out, version, old.get("eligible") or len(out), ds)
+
+
 # --------------------------------------------------------------- recheck
 def recheck(window_h: float = 5.0):
     """Close to kickoff: one fresh price per Relevant pick. If the market has
@@ -399,7 +443,7 @@ def recheck(window_h: float = 5.0):
                 q = parse_odds(api.get("odds", fixture=r["fixture_id"]))
             except Exception as exc:
                 print("recheck", r["fixture_id"], exc); continue
-            nv = market_probs(q).get(p["id"])
+            nv = (q.get(p["id"]) or {}).get("novig") or market_probs(q).get(p["id"])
             p["rechecked"] = db.now()
             if nv is not None:
                 p["odds_late"] = (q.get(p["id"]) or {}).get("median")
@@ -515,7 +559,7 @@ def summarise():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["run", "recheck", "grade"])
+    ap.add_argument("cmd", choices=["run", "recheck", "grade", "republish"])
     ap.add_argument("--date")
     a = ap.parse_args()
-    {"run": lambda: run(a.date), "recheck": recheck, "grade": grade}[a.cmd]()
+    {"run": lambda: run(a.date), "recheck": recheck, "grade": grade, "republish": lambda: republish(a.date)}[a.cmd]()

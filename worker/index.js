@@ -347,6 +347,17 @@ export default {
 
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/tone") {  // GDELT relay: GitHub's servers are rate-limited there, Cloudflare's usually aren't
+      const q = url.searchParams.get("q") || "";
+      if (!q || q.length > 80) return respond({ error: "q required" }, 0);
+      const base = "https://api.gdeltproject.org/api/v2/doc/doc?format=json&timespan=14d&query=" + encodeURIComponent(`"${q}" (football OR soccer)`);
+      try {
+        const tone = await cachedFetch(base + "&mode=timelinetone", 21600, ctx);
+        await new Promise(r => setTimeout(r, 5200));
+        const vol = await cachedFetch(base + "&mode=timelinevolraw", 21600, ctx);
+        return respond({ tone, vol }, 3600);
+      } catch (e) { return respond({ error: String(e.message || e) }, 0); }
+    }
     if (url.pathname === "/api/alarm") {
       let github = null;
       if (env.GH_TOKEN && url.searchParams.has("check")) {  // read-only: can the token see the workflow?

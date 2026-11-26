@@ -22,13 +22,22 @@ def _pace():
     _last[0] = time.time()
 
 
+RELAY = "https://the-machine.showemimomichael99.workers.dev/api/tone?q="
+
+
 @isolated
 def tone(team: str) -> dict | None:
-    q = urllib.parse.quote(f'"{team}" (football OR soccer)')
-    _pace()
-    tl, _ = get(f"{BASE}?query={q}&mode=timelinetone&timespan=14d&format=json", timeout=40)
-    _pace()
-    vol, _ = get(f"{BASE}?query={q}&mode=timelinevolraw&timespan=14d&format=json", timeout=40)
+    try:  # through Cloudflare first (GDELT throttles GitHub's shared servers)
+        body, _ = get(RELAY + urllib.parse.quote(team), timeout=60, retries=0)
+        if "error" in body:
+            raise RuntimeError(body["error"])
+        tl, vol = body["tone"], body["vol"]
+    except Exception:
+        q = urllib.parse.quote(f'"{team}" (football OR soccer)')
+        _pace()
+        tl, _ = get(f"{BASE}?query={q}&mode=timelinetone&timespan=14d&format=json", timeout=40, retries=0)
+        _pace()
+        vol, _ = get(f"{BASE}?query={q}&mode=timelinevolraw&timespan=14d&format=json", timeout=40, retries=0)
     with db.session() as c:
         db.spend(c, "gdelt", 2)
     t = [p["value"] for p in (tl.get("timeline") or [{}])[0].get("data", [])]
