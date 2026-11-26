@@ -81,11 +81,11 @@ def expand(market: str, sel: str) -> list[tuple[str, dict, bool]]:
             a, b, c, d = map(int, m.groups())
             return [(s, {"win": f"((hg1 == {a}) & (ag1 == {b}) & (hg == {c}) & (ag == {d}))"}, False)]
         m = re.fullmatch(r"(\d):(\d) 4\+", s)
-        if m:
+        if m:  # "4+": the full-time score has 4 or more goals (and isn't listed)
             a, b = map(int, m.groups())
-            return [(s, {"win": f"((hg1 == {a}) & (ag1 == {b}) & (tg >= 4))"}, True)]
+            return [(s, {"win": f"((hg1 == {a}) & (ag1 == {b}) & (tg >= 4))"}, False)]
         if s == "4+ 4+":
-            return [(s, {"win": "(tg1 >= 4)"}, True)]
+            return [(s, {"win": "(tg1 >= 4)"}, False)]
         return []
     m = re.fullmatch(r"(Home Team|Draw|Away Team) Or (Over|Under) X\.5", market)
     if m:
@@ -97,10 +97,20 @@ def expand(market: str, sel: str) -> list[tuple[str, dict, bool]]:
             out.append((f"{s} ({x})", {"win": yes if s == "Yes" else f"(~{yes})", "line": x}, False))
         return out
     m = re.fullmatch(r"(Home Team|Draw|Away Team) Or GG/NG", market)
-    if m:
+    if m:  # two markets in one: "result OR both score" (GG) and "result OR not both score" (NG)
         res = {"Home Team": "(hg > ag)", "Draw": "(hg == ag)", "Away Team": "(hg < ag)"}[m.group(1)]
-        yes = f"({res} | ((hg > 0) & (ag > 0)))"
-        return [(s, {"win": yes if s == "Yes" else f"(~{yes})"}, True)]
+        out = []
+        for tag, cond in (("GG", "((hg > 0) & (ag > 0))"), ("NG", "((hg == 0) | (ag == 0))")):
+            yes = f"({res} | {cond})"
+            out.append((f"{s} ({tag})", {"win": yes if s == "Yes" else f"(~{yes})"}, False))
+        return out
+    if market == "Over/Under - Early Goals":  # Over 1.5: a goal by minute 10; Over 2.5: two by minute 30
+        m = re.fullmatch(r"(Over|Under) (\d)\.5", s)
+        win = {1: 10, 2: 30}.get(int(m.group(2))) if m else None
+        if not win:
+            return []
+        k = int(m.group(2))
+        return [(s, {"win": f"(g{win} >= {k})" if m.group(1) == "Over" else f"(g{win} < {k})"}, False)]
     m = re.fullmatch(r"Both Halves (Over|Under) X\.5", market)
     if m:
         out = []
@@ -117,11 +127,8 @@ def player_goals_template(sides: list[str], ns: list[int]) -> list[tuple[str, di
 
 
 NEEDS_CONFIRMATION = {
-    "Over/Under - Early Goals": "which minutes count as 'early'?",
+    "Over/Under - Early Goals": "Over/Under 3.5: three goals by which minute?",
     "1X2 - Never Down": "does Home pay when Home never trails, whatever the result?",
-    "Home Team Or GG/NG": "is it 'Home win OR both teams score'?",
-    "Away Team Or GG/NG": "is it 'Away win OR both teams score'?",
-    "Draw Or GG/NG": "is it 'Draw OR both teams score'?",
-    "Halftime/fulltime correct score": "what does '4+' mean in a selection like '1:0 4+'?",
+
     "Match Penalty Scored": "does a penalty in a shoot-out count? (league games have none)",
 }

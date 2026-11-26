@@ -809,10 +809,12 @@
   "penalty": 0.03,
   "id": "over-under-early-goals-over-1-5",
   "selection": "Over 1.5",
-  "reason": "settlement rule unknown: needs confirming",
-  "needs_confirmation": "which minutes count as 'early'?",
-  "is_supported": false,
-  "licence": "locked"
+  "rule": {
+   "win": "(g10 >= 1)"
+  },
+  "needs_confirmation": null,
+  "is_supported": true,
+  "licence": "licensed"
  },
  {
   "market": "Over/Under - Early Goals",
@@ -822,10 +824,12 @@
   "penalty": 0.03,
   "id": "over-under-early-goals-under-1-5",
   "selection": "Under 1.5",
-  "reason": "settlement rule unknown: needs confirming",
-  "needs_confirmation": "which minutes count as 'early'?",
-  "is_supported": false,
-  "licence": "locked"
+  "rule": {
+   "win": "(g10 < 1)"
+  },
+  "needs_confirmation": null,
+  "is_supported": true,
+  "licence": "licensed"
  },
  {
   "market": "Over/Under - Early Goals",
@@ -835,10 +839,12 @@
   "penalty": 0.03,
   "id": "over-under-early-goals-over-2-5",
   "selection": "Over 2.5",
-  "reason": "settlement rule unknown: needs confirming",
-  "needs_confirmation": "which minutes count as 'early'?",
-  "is_supported": false,
-  "licence": "locked"
+  "rule": {
+   "win": "(g30 >= 2)"
+  },
+  "needs_confirmation": null,
+  "is_supported": true,
+  "licence": "licensed"
  },
  {
   "market": "Over/Under - Early Goals",
@@ -848,10 +854,12 @@
   "penalty": 0.03,
   "id": "over-under-early-goals-under-2-5",
   "selection": "Under 2.5",
-  "reason": "settlement rule unknown: needs confirming",
-  "needs_confirmation": "which minutes count as 'early'?",
-  "is_supported": false,
-  "licence": "locked"
+  "rule": {
+   "win": "(g30 < 2)"
+  },
+  "needs_confirmation": null,
+  "is_supported": true,
+  "licence": "licensed"
  },
  {
   "market": "Over/Under - Early Goals",
@@ -862,7 +870,7 @@
   "id": "over-under-early-goals-over-3-5",
   "selection": "Over 3.5",
   "reason": "settlement rule unknown: needs confirming",
-  "needs_confirmation": "which minutes count as 'early'?",
+  "needs_confirmation": "Over/Under 3.5: three goals by which minute?",
   "is_supported": false,
   "licence": "locked"
  },
@@ -875,7 +883,7 @@
   "id": "over-under-early-goals-under-3-5",
   "selection": "Under 3.5",
   "reason": "settlement rule unknown: needs confirming",
-  "needs_confirmation": "which minutes count as 'early'?",
+  "needs_confirmation": "Over/Under 3.5: three goals by which minute?",
   "is_supported": false,
   "licence": "locked"
  },
@@ -4475,7 +4483,7 @@
   "rule": {
    "win": "((hg1 == 0) & (ag1 == 0) & (hg == 0) & (ag == 0))"
   },
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -4490,7 +4498,7 @@
   "rule": {
    "win": "((hg1 == 0) & (ag1 == 0) & (hg == 0) & (ag == 1))"
   },
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -4505,7 +4513,7 @@
   "rule": {
    "win": "((hg1 == 0) & (ag1 == 0) & (hg == 0) & (ag == 2))"
   },
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -4520,7 +4528,7 @@
   "rule": {
    "win": "((hg1 == 0) & (ag1 == 0) & (hg == 0) & (ag == 3))"
   },
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -4535,7 +4543,7 @@
   "rule": {
    "win": "((hg1 == 0) & (ag1 == 0) & (hg == 1) & (ag == 0))"
   },
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -4550,7 +4558,7 @@
   "rule": {
    "win": "((hg1 == 0) & (ag1 == 0) & (hg == 1) & (ag == 1))"
   },
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -4565,7 +4573,7 @@
   "rule": {
    "win": "((hg1 == 0) & (ag1 == 0) & (hg == 1) & (ag == 2))"
   },
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -4580,7 +4588,7 @@
   "rule": {
    "win": "((hg1 == 0) & (ag1 == 0) & (hg == 2) & (ag == 0))"
   },
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -4595,7 +4603,7 @@
   "rule": {
    "win": "((hg1 == 0) & (ag1 == 0) & (hg == 2) & (ag == 1))"
   },
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -4610,7 +4618,7 @@
   "rule": {
    "win": "((hg1 == 0) & (ag1 == 0) & (hg == 3) & (ag == 0))"
   },
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -4625,8 +4633,7 @@
   "rule": {
    "win": "((hg1 == 0) & (ag1 == 0) & (tg >= 4))"
   },
-  "assumed": true,
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -4641,7 +4648,7 @@
   "rule": {
    "win": "((hg1 == 0) & (ag1 == 1) & (hg == 0) & (ag == 1))"
   },
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -4656,7 +4663,7 @@
   "rule": {
    "win": "((hg1 == 0) & (ag1 == 1) & (hg == 0) & (ag == 2))"
   },
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -4671,7 +4678,7 @@
   "rule": {
    "win": "((hg1 == 0) & (ag1 == 1) & (hg == 0) & (ag == 3))"
   },
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -4686,7 +4693,7 @@
   "rule": {
    "win": "((hg1 == 0) & (ag1 == 1) & (hg == 1) & (ag == 1))"
   },
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -4701,7 +4708,7 @@
   "rule": {
    "win": "((hg1 == 0) & (ag1 == 1) & (hg == 1) & (ag == 2))"
   },
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -4716,7 +4723,7 @@
   "rule": {
    "win": "((hg1 == 0) & (ag1 == 1) & (hg == 2) & (ag == 1))"
   },
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -4731,8 +4738,7 @@
   "rule": {
    "win": "((hg1 == 0) & (ag1 == 1) & (tg >= 4))"
   },
-  "assumed": true,
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -4747,7 +4753,7 @@
   "rule": {
    "win": "((hg1 == 0) & (ag1 == 2) & (hg == 0) & (ag == 2))"
   },
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -4762,7 +4768,7 @@
   "rule": {
    "win": "((hg1 == 0) & (ag1 == 2) & (hg == 0) & (ag == 3))"
   },
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -4777,7 +4783,7 @@
   "rule": {
    "win": "((hg1 == 0) & (ag1 == 2) & (hg == 1) & (ag == 2))"
   },
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -4792,8 +4798,7 @@
   "rule": {
    "win": "((hg1 == 0) & (ag1 == 2) & (tg >= 4))"
   },
-  "assumed": true,
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -4808,7 +4813,7 @@
   "rule": {
    "win": "((hg1 == 0) & (ag1 == 3) & (hg == 0) & (ag == 3))"
   },
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -4823,8 +4828,7 @@
   "rule": {
    "win": "((hg1 == 0) & (ag1 == 3) & (tg >= 4))"
   },
-  "assumed": true,
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -4839,7 +4843,7 @@
   "rule": {
    "win": "((hg1 == 1) & (ag1 == 0) & (hg == 1) & (ag == 0))"
   },
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -4854,7 +4858,7 @@
   "rule": {
    "win": "((hg1 == 1) & (ag1 == 0) & (hg == 1) & (ag == 1))"
   },
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -4869,7 +4873,7 @@
   "rule": {
    "win": "((hg1 == 1) & (ag1 == 0) & (hg == 1) & (ag == 2))"
   },
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -4884,7 +4888,7 @@
   "rule": {
    "win": "((hg1 == 1) & (ag1 == 0) & (hg == 2) & (ag == 0))"
   },
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -4899,7 +4903,7 @@
   "rule": {
    "win": "((hg1 == 1) & (ag1 == 0) & (hg == 2) & (ag == 1))"
   },
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -4914,7 +4918,7 @@
   "rule": {
    "win": "((hg1 == 1) & (ag1 == 0) & (hg == 3) & (ag == 0))"
   },
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -4929,8 +4933,7 @@
   "rule": {
    "win": "((hg1 == 1) & (ag1 == 0) & (tg >= 4))"
   },
-  "assumed": true,
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -4945,7 +4948,7 @@
   "rule": {
    "win": "((hg1 == 1) & (ag1 == 1) & (hg == 1) & (ag == 1))"
   },
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -4960,7 +4963,7 @@
   "rule": {
    "win": "((hg1 == 1) & (ag1 == 1) & (hg == 1) & (ag == 2))"
   },
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -4975,7 +4978,7 @@
   "rule": {
    "win": "((hg1 == 1) & (ag1 == 1) & (hg == 2) & (ag == 1))"
   },
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -4990,8 +4993,7 @@
   "rule": {
    "win": "((hg1 == 1) & (ag1 == 1) & (tg >= 4))"
   },
-  "assumed": true,
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -5006,7 +5008,7 @@
   "rule": {
    "win": "((hg1 == 1) & (ag1 == 2) & (hg == 1) & (ag == 2))"
   },
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -5021,8 +5023,7 @@
   "rule": {
    "win": "((hg1 == 1) & (ag1 == 2) & (tg >= 4))"
   },
-  "assumed": true,
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -5037,7 +5038,7 @@
   "rule": {
    "win": "((hg1 == 2) & (ag1 == 0) & (hg == 2) & (ag == 0))"
   },
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -5052,7 +5053,7 @@
   "rule": {
    "win": "((hg1 == 2) & (ag1 == 0) & (hg == 2) & (ag == 1))"
   },
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -5067,7 +5068,7 @@
   "rule": {
    "win": "((hg1 == 2) & (ag1 == 0) & (hg == 3) & (ag == 0))"
   },
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -5082,8 +5083,7 @@
   "rule": {
    "win": "((hg1 == 2) & (ag1 == 0) & (tg >= 4))"
   },
-  "assumed": true,
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -5098,7 +5098,7 @@
   "rule": {
    "win": "((hg1 == 2) & (ag1 == 1) & (hg == 2) & (ag == 1))"
   },
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -5113,8 +5113,7 @@
   "rule": {
    "win": "((hg1 == 2) & (ag1 == 1) & (tg >= 4))"
   },
-  "assumed": true,
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -5129,7 +5128,7 @@
   "rule": {
    "win": "((hg1 == 3) & (ag1 == 0) & (hg == 3) & (ag == 0))"
   },
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -5144,8 +5143,7 @@
   "rule": {
    "win": "((hg1 == 3) & (ag1 == 0) & (tg >= 4))"
   },
-  "assumed": true,
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -5160,8 +5158,7 @@
   "rule": {
    "win": "(tg1 >= 4)"
   },
-  "assumed": true,
-  "needs_confirmation": "what does '4+' mean in a selection like '1:0 4+'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -27412,13 +27409,12 @@
   "live_only": false,
   "complexity": "combo",
   "penalty": 0.04,
-  "id": "home-team-or-gg-ng-yes",
-  "selection": "Yes",
+  "id": "home-team-or-gg-ng-yes-gg",
+  "selection": "Yes (GG)",
   "rule": {
    "win": "((hg > ag) | ((hg > 0) & (ag > 0)))"
   },
-  "assumed": true,
-  "needs_confirmation": "is it 'Home win OR both teams score'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -27428,13 +27424,42 @@
   "live_only": false,
   "complexity": "combo",
   "penalty": 0.04,
-  "id": "home-team-or-gg-ng-no",
-  "selection": "No",
+  "id": "home-team-or-gg-ng-yes-ng",
+  "selection": "Yes (NG)",
+  "rule": {
+   "win": "((hg > ag) | ((hg == 0) | (ag == 0)))"
+  },
+  "needs_confirmation": null,
+  "is_supported": true,
+  "licence": "licensed"
+ },
+ {
+  "market": "Home Team Or GG/NG",
+  "tier": 1,
+  "live_only": false,
+  "complexity": "combo",
+  "penalty": 0.04,
+  "id": "home-team-or-gg-ng-no-gg",
+  "selection": "No (GG)",
   "rule": {
    "win": "(~((hg > ag) | ((hg > 0) & (ag > 0))))"
   },
-  "assumed": true,
-  "needs_confirmation": "is it 'Home win OR both teams score'?",
+  "needs_confirmation": null,
+  "is_supported": true,
+  "licence": "licensed"
+ },
+ {
+  "market": "Home Team Or GG/NG",
+  "tier": 1,
+  "live_only": false,
+  "complexity": "combo",
+  "penalty": 0.04,
+  "id": "home-team-or-gg-ng-no-ng",
+  "selection": "No (NG)",
+  "rule": {
+   "win": "(~((hg > ag) | ((hg == 0) | (ag == 0))))"
+  },
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -27444,13 +27469,12 @@
   "live_only": false,
   "complexity": "combo",
   "penalty": 0.04,
-  "id": "draw-or-gg-ng-yes",
-  "selection": "Yes",
+  "id": "draw-or-gg-ng-yes-gg",
+  "selection": "Yes (GG)",
   "rule": {
    "win": "((hg == ag) | ((hg > 0) & (ag > 0)))"
   },
-  "assumed": true,
-  "needs_confirmation": "is it 'Draw OR both teams score'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -27460,13 +27484,42 @@
   "live_only": false,
   "complexity": "combo",
   "penalty": 0.04,
-  "id": "draw-or-gg-ng-no",
-  "selection": "No",
+  "id": "draw-or-gg-ng-yes-ng",
+  "selection": "Yes (NG)",
+  "rule": {
+   "win": "((hg == ag) | ((hg == 0) | (ag == 0)))"
+  },
+  "needs_confirmation": null,
+  "is_supported": true,
+  "licence": "licensed"
+ },
+ {
+  "market": "Draw Or GG/NG",
+  "tier": 1,
+  "live_only": false,
+  "complexity": "combo",
+  "penalty": 0.04,
+  "id": "draw-or-gg-ng-no-gg",
+  "selection": "No (GG)",
   "rule": {
    "win": "(~((hg == ag) | ((hg > 0) & (ag > 0))))"
   },
-  "assumed": true,
-  "needs_confirmation": "is it 'Draw OR both teams score'?",
+  "needs_confirmation": null,
+  "is_supported": true,
+  "licence": "licensed"
+ },
+ {
+  "market": "Draw Or GG/NG",
+  "tier": 1,
+  "live_only": false,
+  "complexity": "combo",
+  "penalty": 0.04,
+  "id": "draw-or-gg-ng-no-ng",
+  "selection": "No (NG)",
+  "rule": {
+   "win": "(~((hg == ag) | ((hg == 0) | (ag == 0))))"
+  },
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -27476,13 +27529,12 @@
   "live_only": false,
   "complexity": "combo",
   "penalty": 0.04,
-  "id": "away-team-or-gg-ng-yes",
-  "selection": "Yes",
+  "id": "away-team-or-gg-ng-yes-gg",
+  "selection": "Yes (GG)",
   "rule": {
    "win": "((hg < ag) | ((hg > 0) & (ag > 0)))"
   },
-  "assumed": true,
-  "needs_confirmation": "is it 'Away win OR both teams score'?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -27492,13 +27544,42 @@
   "live_only": false,
   "complexity": "combo",
   "penalty": 0.04,
-  "id": "away-team-or-gg-ng-no",
-  "selection": "No",
+  "id": "away-team-or-gg-ng-yes-ng",
+  "selection": "Yes (NG)",
+  "rule": {
+   "win": "((hg < ag) | ((hg == 0) | (ag == 0)))"
+  },
+  "needs_confirmation": null,
+  "is_supported": true,
+  "licence": "licensed"
+ },
+ {
+  "market": "Away Team Or GG/NG",
+  "tier": 1,
+  "live_only": false,
+  "complexity": "combo",
+  "penalty": 0.04,
+  "id": "away-team-or-gg-ng-no-gg",
+  "selection": "No (GG)",
   "rule": {
    "win": "(~((hg < ag) | ((hg > 0) & (ag > 0))))"
   },
-  "assumed": true,
-  "needs_confirmation": "is it 'Away win OR both teams score'?",
+  "needs_confirmation": null,
+  "is_supported": true,
+  "licence": "licensed"
+ },
+ {
+  "market": "Away Team Or GG/NG",
+  "tier": 1,
+  "live_only": false,
+  "complexity": "combo",
+  "penalty": 0.04,
+  "id": "away-team-or-gg-ng-no-ng",
+  "selection": "No (NG)",
+  "rule": {
+   "win": "(~((hg < ag) | ((hg == 0) | (ag == 0))))"
+  },
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },

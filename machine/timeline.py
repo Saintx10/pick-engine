@@ -120,6 +120,8 @@ def actual(m: dict) -> dict:
             runa = max(runa, run)
     F.update(mlh=max(hi, 0), mla=max(-lo, 0), trh=lo < 0, tra=hi > 0, runh=runh, runa=runa,
              fg=g[0][2] if g else 0, fgm=g[0][0] if g else 0, lg=g[-1][2] if g else 0)
+    for w in (10, 30, 50):
+        F[f"g{w}"] = sum(1 for x in g if x[0] <= w)
     g1 = [x for x in g if x[1] == 1]; g2 = [x for x in g if x[1] == 2]
     F["fg1"] = g1[0][2] if g1 else 0
     F["fg2"] = g2[0][2] if g2 else 0

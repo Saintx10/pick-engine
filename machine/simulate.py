@@ -106,6 +106,8 @@ def simulate(exp: MatchExpectation, n: int = 20000, seed: int | None = None) -> 
     F["tra"] = (np.where(valid, diff, 0).max(axis=1) > 0)   # away trailed
     F["fg"] = np.where(valid[:, 0], team[:, 0], 0)
     F["fgm"] = np.where(valid[:, 0], minutes[:, 0], 0)
+    for w in (10, 30, 50):  # early goals: goals scored on or before minute w
+        F[f"g{w}"] = (minutes <= w).sum(axis=1)
     last_idx = np.maximum(valid.sum(axis=1) - 1, 0)
     F["lg"] = np.where(F["tg"] > 0, team[np.arange(n), last_idx], 0)
     in1 = valid & (minutes <= 45)

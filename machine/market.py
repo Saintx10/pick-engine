@@ -256,7 +256,7 @@ def parse_odds(odds_response: list) -> dict:
                         quotes[cid].append(odd)
                         if fair is not None:
                             novig[cid].append(fair[i])
-    return {k: {"best": max(v), "median": float(np.median(v)), "books": len(v),
+    return {k: {"best": max(v), "median": round(float(np.median(v)), 3), "books": len(v),
                 "novig": float(np.median(novig[k])) if novig.get(k) else None}
             for k, v in quotes.items()}
 

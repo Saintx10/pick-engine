@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import copy
 import math
+import re
 
 import numpy as np
 
@@ -32,7 +33,7 @@ MIN_ODDS = 1.40
 AGREE = 0.03
 SHORTLIST = 15
 UNPRICED = 0.015
-BASE_TOL = 0.025
+BASE_TOL = 0.05  # full-match slack; a half-match market gets half of it
 FLOOR = 0.58
 _CODE: dict[str, object] = {}
 
@@ -81,13 +82,29 @@ def _player_quote(quotes: dict, base_id: str, name: str):
     return best
 
 
+def exposure(e: dict) -> float:
+    """How much of the match a market depends on. A second-half market lives
+    on about half the goals, so the same doubt about the teams moves it about
+    half as much. Each market is judged against markets of its own exposure."""
+    m = e["market"]
+    x = 0.5 if re.search(r"(1st Half|2nd Half|1st H |2nd H |Half - )", m) else 1.0
+    if re.search(r"(Home Team|Away Team|^Home |^Away |Home O/U|Away O/U|Clean Sheet|Win To Nil|to Win to Nil)", m) \
+            and not re.search(r"(1X2|Or |Double)", m):
+        x *= 0.65
+    if "Early Goals" in m:
+        x = 0.3
+    if (e.get("rule") or {}).get("player_slot"):
+        x = 0.5
+    return x
+
+
 def tolerance(e: dict, priced: bool, anchored: dict) -> float:
     """How many points the worst case may fall below its reference.
     Main markets get the most slack; every step more exotic (the multiple-
     testing penalty) takes slack away, and past zero the worst case has to
     BEAT the reference. No bookmaker price, or a corners/cards market without
     a bookmaker line, takes more."""
-    t = BASE_TOL - e.get("penalty", 0.0) - (0.0 if priced else UNPRICED)
+    t = BASE_TOL * exposure(e) - e.get("penalty", 0.0) - (0.0 if priced else UNPRICED)
     if e["tier"] == 2:
         t -= 0.01
         kind = "corners" if "orner" in e["market"] else "cards"
@@ -131,9 +148,17 @@ def run(market_exp, art, x: dict, key_share: dict, players: dict, entries: list[
         ref = min(nv, p) if priced else p
         b = max(FLOOR, ref - tolerance(e, priced, anchored))
         if p >= b:
-            cands.append((p - b, key, b, odds, nv, priced))
+            cands.append(((p - b) / exposure(e), key, b, odds, nv, priced))
     cands.sort(reverse=True)
-    short = cands[:SHORTLIST]
+    # shortlist across exposures (full match, halves, team, player...) so the
+    # adversary tests every kind of market, not only the quietest
+    short, per = [], {}
+    for c in cands:
+        ex = exposure(by_id[c[1].partition("@")[0]])
+        if per.get(ex, 0) < 4:
+            short.append(c); per[ex] = per.get(ex, 0) + 1
+        if len(short) >= SHORTLIST:
+            break
     worst = {c[1]: base[c[1]] for c in short}
     branch_of = {c[1]: "story" for c in short}
     need = [by_id[k.partition("@")[0]] for k in {c[1] for c in short}]
@@ -158,7 +183,8 @@ def run(market_exp, art, x: dict, key_share: dict, players: dict, entries: list[
             sel = who if e["market"] != "Player Goals" else f"{who} {sel.split()[-1]}"
         survivors.append({"id": key, "market": e["market"], "selection": sel, "tier": e["tier"],
                           "complexity": e["complexity"], "p_base": round(base[key], 4), "p_worst": round(w, 4),
-                          "bar": round(b, 3), "room": round(w - b, 4), "p_novig": None if nv is None else round(nv, 4),
+                          "bar": round(b, 3), "room": round((w - b) / exposure(e), 4),
+                          "p_novig": None if nv is None else round(nv, 4),
                           "odds_seen": odds, "priced": priced, "branch": branch_of[key],
                           "min_odds": round(max(MIN_ODDS, odds * 0.97 if (odds and priced) else 1 / base[key]), 2)})
     survivors.sort(key=lambda c: -c["room"])
