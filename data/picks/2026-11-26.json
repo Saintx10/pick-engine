@@ -1,6 +1,6 @@
 {
  "date": "2026-11-26",
- "generated_at": "2026-11-26T09:21+01:00",
+ "generated_at": "2026-11-26T12:35+01:00",
  "model_version": "m202611260137",
  "architecture": "finch",
  "eligible": 36,
@@ -17,7 +17,7 @@
    "home_logo": "https://media.api-sports.io/football/teams/319.png",
    "away_logo": "https://media.api-sports.io/football/teams/406.png",
    "classification": "RELEVANT",
-   "run_id": "1636393:2026-11-26T08:19:16+00:00",
+   "run_id": "1636393:2026-11-26T11:35:05+00:00",
    "pick": {
     "id": "2nd-half-gg-ng-no",
     "market": "2nd Half - GG/NG",
@@ -27,7 +27,7 @@
     "p_base": 0.653,
     "p_worst": 0.6208,
     "bar": 0.603,
-    "room": 0.0179,
+    "room": 0.0359,
     "p_novig": 0.6279,
     "odds_seen": 1.51,
     "priced": true,
@@ -67,22 +67,22 @@
    "home_logo": "https://media.api-sports.io/football/teams/620.png",
    "away_logo": "https://media.api-sports.io/football/teams/168.png",
    "classification": "RELEVANT",
-   "run_id": "1636255:2026-11-26T08:19:24+00:00",
+   "run_id": "1636255:2026-11-26T11:35:05+00:00",
    "pick": {
-    "id": "2nd-half-away-team-total-under-1-5",
-    "market": "2nd Half - Away Team Total",
-    "selection": "Under 1.5",
+    "id": "away-o-u-under-2-5",
+    "market": "Away O/U",
+    "selection": "Under 2.5",
     "tier": 1,
     "complexity": "main",
-    "p_base": 0.6813,
-    "p_worst": 0.6503,
-    "bar": 0.64,
-    "room": 0.0107,
-    "p_novig": 0.6645,
-    "odds_seen": 1.44,
+    "p_base": 0.651,
+    "p_worst": 0.6085,
+    "bar": 0.605,
+    "room": 0.0048,
+    "p_novig": 0.6379,
+    "odds_seen": 1.5,
     "priced": true,
     "branch": "hot finishing",
-    "min_odds": 1.4
+    "min_odds": 1.46
    },
    "prediction": {
     "scores": [
@@ -126,22 +126,22 @@
    "home_logo": "https://media.api-sports.io/football/teams/3364.png",
    "away_logo": "https://media.api-sports.io/football/teams/499.png",
    "classification": "RELEVANT",
-   "run_id": "1636386:2026-11-26T08:19:31+00:00",
+   "run_id": "1636386:2026-11-26T11:35:05+00:00",
    "pick": {
-    "id": "2nd-half-away-team-total-under-1-5",
-    "market": "2nd Half - Away Team Total",
-    "selection": "Under 1.5",
+    "id": "1x2-away",
+    "market": "1X2",
+    "selection": "Away",
     "tier": 1,
     "complexity": "main",
-    "p_base": 0.6514,
-    "p_worst": 0.6153,
-    "bar": 0.613,
-    "room": 0.002,
-    "p_novig": 0.6383,
-    "odds_seen": 1.48,
+    "p_base": 0.651,
+    "p_worst": 0.601,
+    "bar": 0.601,
+    "room": 0.0,
+    "p_novig": 0.6754,
+    "odds_seen": 1.435,
     "priced": true,
-    "branch": "hot finishing",
-    "min_odds": 1.44
+    "branch": "favourite weaker",
+    "min_odds": 1.4
    },
    "prediction": {
     "scores": [
@@ -184,45 +184,8 @@
    "away": "Celje",
    "home_logo": "https://media.api-sports.io/football/teams/651.png",
    "away_logo": "https://media.api-sports.io/football/teams/4360.png",
-   "classification": "RELEVANT",
-   "run_id": "1636261:2026-11-26T08:19:36+00:00",
-   "pick": {
-    "id": "2nd-half-away-team-total-under-0-5",
-    "market": "2nd Half - Away Team Total",
-    "selection": "Under 0.5",
-    "tier": 1,
-    "complexity": "main",
-    "p_base": 0.6242,
-    "p_worst": 0.5899,
-    "bar": 0.589,
-    "room": 0.0011,
-    "p_novig": 0.6138,
-    "odds_seen": 1.55,
-    "priced": true,
-    "branch": "favourite weaker",
-    "min_odds": 1.5
-   },
-   "prediction": {
-    "scores": [
-     {
-      "score": "2-0",
-      "p": 0.11
-     }
-    ],
-    "scorers": {
-     "home": [],
-     "away": [
-      {
-       "name": "Armandas Kucys",
-       "p": 0.151
-      },
-      {
-       "name": "Benjamin Verbic",
-       "p": 0.123
-      }
-     ]
-    }
-   }
+   "classification": "IRRELEVANT",
+   "run_id": "1636261:2026-11-26T11:35:05+00:00"
   },
   {
    "fixture_id": 1636428,
@@ -234,8 +197,45 @@
    "away": "FC Copenhagen",
    "home_logo": "https://media.api-sports.io/football/teams/3342.png",
    "away_logo": "https://media.api-sports.io/football/teams/400.png",
-   "classification": "IRRELEVANT",
-   "run_id": "1636428:2026-11-26T08:19:40+00:00"
+   "classification": "RELEVANT",
+   "run_id": "1636428:2026-11-26T11:35:05+00:00",
+   "pick": {
+    "id": "away-to-win-both-halves-no",
+    "market": "Away To Win Both Halves",
+    "selection": "No",
+    "tier": 1,
+    "complexity": "path / timing",
+    "p_base": 0.643,
+    "p_worst": 0.6135,
+    "bar": 0.613,
+    "room": 0.0016,
+    "p_novig": 0.615,
+    "odds_seen": 1.53,
+    "priced": true,
+    "branch": "favourite stronger",
+    "min_odds": 1.48
+   },
+   "prediction": {
+    "scores": [
+     {
+      "score": "0-2",
+      "p": 0.135
+     }
+    ],
+    "scorers": {
+     "home": [
+      {
+       "name": "Domi Berlanga",
+       "p": 0.112
+      },
+      {
+       "name": "Borja Arellano Monedero",
+       "p": 0.1
+      }
+     ],
+     "away": []
+    }
+   }
   },
   {
    "fixture_id": 1636426,
@@ -247,8 +247,45 @@
    "away": "Getafe",
    "home_logo": "https://media.api-sports.io/football/teams/3502.png",
    "away_logo": "https://media.api-sports.io/football/teams/546.png",
-   "classification": "IRRELEVANT",
-   "run_id": "1636426:2026-11-26T08:19:46+00:00"
+   "classification": "RELEVANT",
+   "run_id": "1636426:2026-11-26T11:35:05+00:00",
+   "pick": {
+    "id": "1x2-away",
+    "market": "1X2",
+    "selection": "Away",
+    "tier": 1,
+    "complexity": "main",
+    "p_base": 0.652,
+    "p_worst": 0.6119,
+    "bar": 0.602,
+    "room": 0.01,
+    "p_novig": 0.6785,
+    "odds_seen": 1.43,
+    "priced": true,
+    "branch": "favourite weaker",
+    "min_odds": 1.4
+   },
+   "prediction": {
+    "scores": [
+     {
+      "score": "0-1",
+      "p": 0.141
+     }
+    ],
+    "scorers": {
+     "home": [
+      {
+       "name": "Jemali-Giorgi Jinjolava",
+       "p": 0.206
+      },
+      {
+       "name": "Amiran Dzagania",
+       "p": 0.113
+      }
+     ],
+     "away": []
+    }
+   }
   },
   {
    "fixture_id": 1636301,
@@ -261,22 +298,22 @@
    "home_logo": "https://media.api-sports.io/football/teams/413.png",
    "away_logo": "https://media.api-sports.io/football/teams/94.png",
    "classification": "RELEVANT",
-   "run_id": "1636301:2026-11-26T08:19:49+00:00",
+   "run_id": "1636301:2026-11-26T11:35:05+00:00",
    "pick": {
-    "id": "2nd-half-gg-ng-no",
-    "market": "2nd Half - GG/NG",
-    "selection": "No",
+    "id": "gg-ng-yes",
+    "market": "GG/NG",
+    "selection": "Yes",
     "tier": 1,
     "complexity": "main",
-    "p_base": 0.6509,
-    "p_worst": 0.6135,
-    "bar": 0.609,
-    "room": 0.0042,
-    "p_novig": 0.6343,
-    "odds_seen": 1.5,
+    "p_base": 0.6471,
+    "p_worst": 0.6066,
+    "bar": 0.597,
+    "room": 0.0096,
+    "p_novig": 0.6627,
+    "odds_seen": 1.44,
     "priced": true,
-    "branch": "hot finishing",
-    "min_odds": 1.46
+    "branch": "cold finishing",
+    "min_odds": 1.4
    },
    "prediction": {
     "scores": [
@@ -302,7 +339,7 @@
    "home_logo": "https://media.api-sports.io/football/teams/1393.png",
    "away_logo": "https://media.api-sports.io/football/teams/347.png",
    "classification": "IRRELEVANT",
-   "run_id": "1636329:2026-11-26T08:19:56+00:00"
+   "run_id": "1636329:2026-11-26T11:35:05+00:00"
   },
   {
    "fixture_id": 1636349,
@@ -315,21 +352,21 @@
    "home_logo": "https://media.api-sports.io/football/teams/4799.png",
    "away_logo": "https://media.api-sports.io/football/teams/247.png",
    "classification": "RELEVANT",
-   "run_id": "1636349:2026-11-26T08:20:05+00:00",
+   "run_id": "1636349:2026-11-26T11:35:05+00:00",
    "pick": {
-    "id": "2nd-half-away-team-total-under-1-5",
-    "market": "2nd Half - Away Team Total",
-    "selection": "Under 1.5",
+    "id": "handicap-home-2-to-0",
+    "market": "Handicap",
+    "selection": "Home (2:0)",
     "tier": 1,
     "complexity": "main",
-    "p_base": 0.6966,
-    "p_worst": 0.6634,
-    "bar": 0.652,
-    "room": 0.0118,
-    "p_novig": 0.6767,
+    "p_base": 0.6509,
+    "p_worst": 0.6025,
+    "bar": 0.601,
+    "room": 0.0017,
+    "p_novig": 0.675,
     "odds_seen": 1.41,
     "priced": true,
-    "branch": "hot finishing",
+    "branch": "favourite stronger",
     "min_odds": 1.4
    },
    "prediction": {
@@ -374,22 +411,22 @@
    "home_logo": "https://media.api-sports.io/football/teams/52.png",
    "away_logo": "https://media.api-sports.io/football/teams/548.png",
    "classification": "RELEVANT",
-   "run_id": "1636252:2026-11-26T08:20:13+00:00",
+   "run_id": "1636252:2026-11-26T11:35:05+00:00",
    "pick": {
-    "id": "2nd-half-gg-ng-no",
-    "market": "2nd Half - GG/NG",
-    "selection": "No",
+    "id": "gg-ng-yes",
+    "market": "GG/NG",
+    "selection": "Yes",
     "tier": 1,
     "complexity": "main",
-    "p_base": 0.6697,
-    "p_worst": 0.6386,
-    "bar": 0.63,
-    "room": 0.0088,
-    "p_novig": 0.6549,
-    "odds_seen": 1.44,
+    "p_base": 0.6239,
+    "p_worst": 0.5836,
+    "bar": 0.58,
+    "room": 0.0036,
+    "p_novig": 0.6379,
+    "odds_seen": 1.5,
     "priced": true,
-    "branch": "hot finishing",
-    "min_odds": 1.4
+    "branch": "cold finishing",
+    "min_odds": 1.46
    },
    "prediction": {
     "scores": [
@@ -433,7 +470,7 @@
    "home_logo": "https://media.api-sports.io/football/teams/853.png",
    "away_logo": "https://media.api-sports.io/football/teams/998.png",
    "classification": "IRRELEVANT",
-   "run_id": "1636402:2026-11-26T08:20:19+00:00"
+   "run_id": "1636402:2026-11-26T11:35:05+00:00"
   },
   {
    "fixture_id": 1636460,
@@ -446,7 +483,7 @@
    "home_logo": "https://media.api-sports.io/football/teams/3403.png",
    "away_logo": "https://media.api-sports.io/football/teams/397.png",
    "classification": "RELEVANT",
-   "run_id": "1636460:2026-11-26T08:20:26+00:00",
+   "run_id": "1636460:2026-11-26T11:35:05+00:00",
    "pick": {
     "id": "2nd-half-gg-ng-no",
     "market": "2nd Half - GG/NG",
@@ -456,7 +493,7 @@
     "p_base": 0.6742,
     "p_worst": 0.6419,
     "bar": 0.63,
-    "room": 0.0117,
+    "room": 0.0233,
     "p_novig": 0.6553,
     "odds_seen": 1.45,
     "priced": true,
@@ -504,54 +541,8 @@
    "away": "Levski Sofia",
    "home_logo": "https://media.api-sports.io/football/teams/81.png",
    "away_logo": "https://media.api-sports.io/football/teams/646.png",
-   "classification": "RELEVANT",
-   "run_id": "1636298:2026-11-26T08:20:33+00:00",
-   "pick": {
-    "id": "2nd-half-away-team-total-under-0-5",
-    "market": "2nd Half - Away Team Total",
-    "selection": "Under 0.5",
-    "tier": 1,
-    "complexity": "main",
-    "p_base": 0.6485,
-    "p_worst": 0.6143,
-    "bar": 0.611,
-    "room": 0.0035,
-    "p_novig": 0.6358,
-    "odds_seen": 1.5,
-    "priced": true,
-    "branch": "favourite weaker",
-    "min_odds": 1.46
-   },
-   "prediction": {
-    "scores": [
-     {
-      "score": "2-0",
-      "p": 0.12
-     }
-    ],
-    "scorers": {
-     "home": [
-      {
-       "name": "Igor Paix\u00e3o",
-       "p": 0.368
-      },
-      {
-       "name": "Amine Gouiri",
-       "p": 0.356
-      }
-     ],
-     "away": [
-      {
-       "name": "Reinaldo",
-       "p": 0.14
-      },
-      {
-       "name": "Everton Bala",
-       "p": 0.117
-      }
-     ]
-    }
-   }
+   "classification": "IRRELEVANT",
+   "run_id": "1636298:2026-11-26T11:35:05+00:00"
   },
   {
    "fixture_id": 1636231,
@@ -563,8 +554,45 @@
    "away": "Hapoel Beer Sheva",
    "home_logo": "https://media.api-sports.io/football/teams/549.png",
    "away_logo": "https://media.api-sports.io/football/teams/563.png",
-   "classification": "IRRELEVANT",
-   "run_id": "1636231:2026-11-26T08:20:38+00:00"
+   "classification": "RELEVANT",
+   "run_id": "1636231:2026-11-26T11:35:05+00:00",
+   "pick": {
+    "id": "handicap-away-0-3",
+    "market": "Handicap",
+    "selection": "Away (0:3)",
+    "tier": 1,
+    "complexity": "main",
+    "p_base": 0.6598,
+    "p_worst": 0.621,
+    "bar": 0.597,
+    "room": 0.0236,
+    "p_novig": 0.6474,
+    "odds_seen": 1.47,
+    "priced": true,
+    "branch": "favourite stronger",
+    "min_odds": 1.43
+   },
+   "prediction": {
+    "scores": [
+     {
+      "score": "2-0",
+      "p": 0.103
+     }
+    ],
+    "scorers": {
+     "home": [],
+     "away": [
+      {
+       "name": "Zahi Ahmed",
+       "p": 0.111
+      },
+      {
+       "name": "Yonas Malede",
+       "p": 0.105
+      }
+     ]
+    }
+   }
   },
   {
    "fixture_id": 1636270,
@@ -577,7 +605,7 @@
    "home_logo": "https://media.api-sports.io/football/teams/167.png",
    "away_logo": "https://media.api-sports.io/football/teams/637.png",
    "classification": "IRRELEVANT",
-   "run_id": "1636270:2026-11-26T08:20:43+00:00"
+   "run_id": "1636270:2026-11-26T11:35:05+00:00"
   },
   {
    "fixture_id": 1636294,
@@ -590,22 +618,22 @@
    "home_logo": "https://media.api-sports.io/football/teams/80.png",
    "away_logo": "https://media.api-sports.io/football/teams/321.png",
    "classification": "RELEVANT",
-   "run_id": "1636294:2026-11-26T08:20:48+00:00",
+   "run_id": "1636294:2026-11-26T11:35:05+00:00",
    "pick": {
-    "id": "2nd-half-handicap-x-y-away-0-2",
-    "market": "2nd Half - Handicap X:Y",
-    "selection": "Away (0:2)",
+    "id": "handicap-away-0-3",
+    "market": "Handicap",
+    "selection": "Away (0:3)",
     "tier": 1,
     "complexity": "main",
-    "p_base": 0.6511,
-    "p_worst": 0.6219,
-    "bar": 0.621,
-    "room": 0.0004,
-    "p_novig": 0.6464,
-    "odds_seen": 1.48,
+    "p_base": 0.6328,
+    "p_worst": 0.594,
+    "bar": 0.58,
+    "room": 0.014,
+    "p_novig": 0.6224,
+    "odds_seen": 1.53,
     "priced": true,
     "branch": "hot finishing",
-    "min_odds": 1.44
+    "min_odds": 1.48
    },
    "prediction": {
     "scores": [
@@ -640,7 +668,7 @@
    "home_logo": "https://media.api-sports.io/football/teams/628.png",
    "away_logo": "https://media.api-sports.io/football/teams/201.png",
    "classification": "IRRELEVANT",
-   "run_id": "1636336:2026-11-26T08:20:54+00:00"
+   "run_id": "1636336:2026-11-26T11:35:05+00:00"
   },
   {
    "fixture_id": 1636457,
@@ -653,7 +681,7 @@
    "home_logo": "https://media.api-sports.io/football/teams/398.png",
    "away_logo": "https://media.api-sports.io/football/teams/617.png",
    "classification": "RELEVANT",
-   "run_id": "1636457:2026-11-26T08:20:58+00:00",
+   "run_id": "1636457:2026-11-26T11:35:05+00:00",
    "pick": {
     "id": "2nd-half-gg-ng-no",
     "market": "2nd Half - GG/NG",
@@ -663,7 +691,7 @@
     "p_base": 0.691,
     "p_worst": 0.6573,
     "bar": 0.656,
-    "room": 0.0013,
+    "room": 0.0025,
     "p_novig": 0.681,
     "odds_seen": 1.4,
     "priced": true,
@@ -703,7 +731,7 @@
    "home_logo": "https://media.api-sports.io/football/teams/608.png",
    "away_logo": "https://media.api-sports.io/football/teams/735.png",
    "classification": "IRRELEVANT",
-   "run_id": "1636420:2026-11-26T08:21:02+00:00"
+   "run_id": "1636420:2026-11-26T11:35:05+00:00"
   },
   {
    "fixture_id": 1636381,
@@ -716,7 +744,7 @@
    "home_logo": "https://media.api-sports.io/football/teams/194.png",
    "away_logo": "https://media.api-sports.io/football/teams/1012.png",
    "classification": "RELEVANT",
-   "run_id": "1636381:2026-11-26T08:21:08+00:00",
+   "run_id": "1636381:2026-11-26T11:35:05+00:00",
    "pick": {
     "id": "2nd-half-gg-ng-no",
     "market": "2nd Half - GG/NG",
@@ -726,7 +754,7 @@
     "p_base": 0.6896,
     "p_worst": 0.6614,
     "bar": 0.658,
-    "room": 0.0038,
+    "room": 0.0075,
     "p_novig": 0.6827,
     "odds_seen": 1.4,
     "priced": true,
@@ -766,7 +794,7 @@
    "home_logo": "https://media.api-sports.io/football/teams/1122.png",
    "away_logo": "https://media.api-sports.io/football/teams/606.png",
    "classification": "IRRELEVANT",
-   "run_id": "1636431:2026-11-26T08:21:14+00:00"
+   "run_id": "1636431:2026-11-26T11:35:05+00:00"
   },
   {
    "fixture_id": 1636307,
@@ -779,7 +807,7 @@
    "home_logo": "https://media.api-sports.io/football/teams/553.png",
    "away_logo": "https://media.api-sports.io/football/teams/489.png",
    "classification": "IRRELEVANT",
-   "run_id": "1636307:2026-11-26T08:21:19+00:00"
+   "run_id": "1636307:2026-11-26T11:35:05+00:00"
   },
   {
    "fixture_id": 1636244,
@@ -792,7 +820,7 @@
    "home_logo": "https://media.api-sports.io/football/teams/538.png",
    "away_logo": "https://media.api-sports.io/football/teams/35.png",
    "classification": "IRRELEVANT",
-   "run_id": "1636244:2026-11-26T08:21:25+00:00"
+   "run_id": "1636244:2026-11-26T11:35:05+00:00"
   },
   {
    "fixture_id": 1636438,
@@ -805,7 +833,7 @@
    "home_logo": "https://media.api-sports.io/football/teams/3872.png",
    "away_logo": "https://media.api-sports.io/football/teams/10124.png",
    "classification": "IRRELEVANT",
-   "run_id": "1636438:2026-11-26T08:21:27+00:00"
+   "run_id": "1636438:2026-11-26T11:35:05+00:00"
   },
   {
    "fixture_id": 1636315,
@@ -818,7 +846,7 @@
    "home_logo": "https://media.api-sports.io/football/teams/567.png",
    "away_logo": "https://media.api-sports.io/football/teams/211.png",
    "classification": "RELEVANT",
-   "run_id": "1636315:2026-11-26T08:21:32+00:00",
+   "run_id": "1636315:2026-11-26T11:35:05+00:00",
    "pick": {
     "id": "2nd-half-away-team-total-under-1-5",
     "market": "2nd Half - Away Team Total",
@@ -827,7 +855,7 @@
     "complexity": "main",
     "p_base": 0.6402,
     "p_worst": 0.6042,
-    "bar": 0.591,
+    "bar": 0.6,
     "room": 0.0129,
     "p_novig": 0.6163,
     "odds_seen": 1.54,
@@ -868,22 +896,22 @@
    "home_logo": "https://media.api-sports.io/football/teams/571.png",
    "away_logo": "https://media.api-sports.io/football/teams/3683.png",
    "classification": "RELEVANT",
-   "run_id": "1636334:2026-11-26T08:21:39+00:00",
+   "run_id": "1636334:2026-11-26T11:35:05+00:00",
    "pick": {
-    "id": "2nd-half-total-under-2-5",
-    "market": "2nd Half - Total",
-    "selection": "Under 2.5",
+    "id": "over-under-under-4-5",
+    "market": "Over/Under",
+    "selection": "Under 4.5",
     "tier": 1,
     "complexity": "main",
-    "p_base": 0.6612,
-    "p_worst": 0.6175,
-    "bar": 0.616,
-    "room": 0.0012,
-    "p_novig": 0.6413,
-    "odds_seen": 1.49,
+    "p_base": 0.6783,
+    "p_worst": 0.62,
+    "bar": 0.614,
+    "room": 0.0063,
+    "p_novig": 0.6637,
+    "odds_seen": 1.445,
     "priced": true,
     "branch": "hot finishing",
-    "min_odds": 1.45
+    "min_odds": 1.4
    },
    "prediction": {
     "scores": [
@@ -927,7 +955,7 @@
    "home_logo": "https://media.api-sports.io/football/teams/496.png",
    "away_logo": "https://media.api-sports.io/football/teams/3402.png",
    "classification": "IRRELEVANT",
-   "run_id": "1636277:2026-11-26T08:21:46+00:00"
+   "run_id": "1636277:2026-11-26T11:35:05+00:00"
   },
   {
    "fixture_id": 1636305,
@@ -939,8 +967,36 @@
    "away": "Anderlecht",
    "home_logo": "https://media.api-sports.io/football/teams/1124.png",
    "away_logo": "https://media.api-sports.io/football/teams/554.png",
-   "classification": "IRRELEVANT",
-   "run_id": "1636305:2026-11-26T08:21:49+00:00"
+   "classification": "RELEVANT",
+   "run_id": "1636305:2026-11-26T11:35:05+00:00",
+   "pick": {
+    "id": "away-team-clean-sheet-no",
+    "market": "Away Team Clean Sheet",
+    "selection": "No",
+    "tier": 1,
+    "complexity": "main",
+    "p_base": 0.6687,
+    "p_worst": 0.6308,
+    "bar": 0.63,
+    "room": 0.0009,
+    "p_novig": 0.6627,
+    "odds_seen": 1.44,
+    "priced": true,
+    "branch": "favourite stronger",
+    "min_odds": 1.4
+   },
+   "prediction": {
+    "scores": [
+     {
+      "score": "1-1",
+      "p": 0.114
+     }
+    ],
+    "scorers": {
+     "home": [],
+     "away": []
+    }
+   }
   },
   {
    "fixture_id": 1636343,
@@ -953,7 +1009,7 @@
    "home_logo": "https://media.api-sports.io/football/teams/746.png",
    "away_logo": "https://media.api-sports.io/football/teams/336.png",
    "classification": "RELEVANT",
-   "run_id": "1636343:2026-11-26T08:21:52+00:00",
+   "run_id": "1636343:2026-11-26T11:35:05+00:00",
    "pick": {
     "id": "2nd-half-handicap-x-y-away-0-2",
     "market": "2nd Half - Handicap X:Y",
@@ -963,7 +1019,7 @@
     "p_base": 0.6877,
     "p_worst": 0.6598,
     "bar": 0.639,
-    "room": 0.0204,
+    "room": 0.0408,
     "p_novig": 0.6643,
     "odds_seen": 1.43,
     "priced": true,
@@ -994,7 +1050,7 @@
    "home_logo": "https://media.api-sports.io/football/teams/664.png",
    "away_logo": "https://media.api-sports.io/football/teams/2240.png",
    "classification": "IRRELEVANT",
-   "run_id": "1636435:2026-11-26T08:21:56+00:00"
+   "run_id": "1636435:2026-11-26T11:35:05+00:00"
   }
  ]
 }

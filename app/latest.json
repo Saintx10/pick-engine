@@ -1,6 +1,6 @@
 {
  "date": "2026-11-26",
- "generated_at": "2026-11-26T09:21+01:00",
+ "generated_at": "2026-11-26T12:35+01:00",
  "core": {
   "version": "m202611260137",
   "sealed_at": "2026-11-26T01:30+01:00"
@@ -50,9 +50,9 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "2nd Half - Away Team Total",
-    "selection": "Under 1.5",
-    "min_odds": 1.4,
+    "market": "Away O/U",
+    "selection": "Under 2.5",
+    "min_odds": 1.46,
     "result": null,
     "withdrawn": false,
     "proven_value": false
@@ -83,9 +83,9 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "2nd Half - Away Team Total",
-    "selection": "Under 1.5",
-    "min_odds": 1.44,
+    "market": "1X2",
+    "selection": "Away",
+    "min_odds": 1.4,
     "result": null,
     "withdrawn": false,
     "proven_value": false
@@ -105,32 +105,62 @@
    }
   },
   {
-   "fixture_id": 1636261,
+   "fixture_id": 1636428,
    "kickoff": "2026-11-26T21:00:00+01:00",
-   "competition": "UEFA Europa League",
-   "round": "League Stage - 5",
-   "home": "Ferencvarosi TC",
-   "away": "Celje",
-   "home_logo": "https://media.api-sports.io/football/teams/651.png",
-   "away_logo": "https://media.api-sports.io/football/teams/4360.png",
+   "competition": "UEFA Conference League",
+   "round": "League Stage - 4",
+   "home": "Inter Club d'Escaldes",
+   "away": "FC Copenhagen",
+   "home_logo": "https://media.api-sports.io/football/teams/3342.png",
+   "away_logo": "https://media.api-sports.io/football/teams/400.png",
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "2nd Half - Away Team Total",
-    "selection": "Under 0.5",
-    "min_odds": 1.5,
+    "market": "Away To Win Both Halves",
+    "selection": "No",
+    "min_odds": 1.48,
     "result": null,
     "withdrawn": false,
     "proven_value": false
    },
    "prediction": {
-    "score": "2-0",
+    "score": "0-2",
     "scorers": {
-     "home": [],
-     "away": [
-      "Armandas Kucys",
-      "Benjamin Verbic"
-     ]
+     "home": [
+      "Domi Berlanga",
+      "Borja Arellano Monedero"
+     ],
+     "away": []
+    }
+   }
+  },
+  {
+   "fixture_id": 1636426,
+   "kickoff": "2026-11-26T18:45:00+01:00",
+   "competition": "UEFA Conference League",
+   "round": "League Stage - 4",
+   "home": "FC Iberia 1999",
+   "away": "Getafe",
+   "home_logo": "https://media.api-sports.io/football/teams/3502.png",
+   "away_logo": "https://media.api-sports.io/football/teams/546.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "1X2",
+    "selection": "Away",
+    "min_odds": 1.4,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "prediction": {
+    "score": "0-1",
+    "scorers": {
+     "home": [
+      "Jemali-Giorgi Jinjolava",
+      "Amiran Dzagania"
+     ],
+     "away": []
     }
    }
   },
@@ -146,9 +176,9 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "2nd Half - GG/NG",
-    "selection": "No",
-    "min_odds": 1.46,
+    "market": "GG/NG",
+    "selection": "Yes",
+    "min_odds": 1.4,
     "result": null,
     "withdrawn": false,
     "proven_value": false
@@ -173,8 +203,8 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "2nd Half - Away Team Total",
-    "selection": "Under 1.5",
+    "market": "Handicap",
+    "selection": "Home (2:0)",
     "min_odds": 1.4,
     "result": null,
     "withdrawn": false,
@@ -206,9 +236,9 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "2nd Half - GG/NG",
-    "selection": "No",
-    "min_odds": 1.4,
+    "market": "GG/NG",
+    "selection": "Yes",
+    "min_odds": 1.46,
     "result": null,
     "withdrawn": false,
     "proven_value": false
@@ -261,20 +291,20 @@
    }
   },
   {
-   "fixture_id": 1636298,
+   "fixture_id": 1636231,
    "kickoff": "2026-11-26T18:45:00+01:00",
    "competition": "UEFA Europa League",
    "round": "League Stage - 5",
-   "home": "Marseille",
-   "away": "Levski Sofia",
-   "home_logo": "https://media.api-sports.io/football/teams/81.png",
-   "away_logo": "https://media.api-sports.io/football/teams/646.png",
+   "home": "Be\u015fikta\u015f",
+   "away": "Hapoel Beer Sheva",
+   "home_logo": "https://media.api-sports.io/football/teams/549.png",
+   "away_logo": "https://media.api-sports.io/football/teams/563.png",
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "2nd Half - Away Team Total",
-    "selection": "Under 0.5",
-    "min_odds": 1.46,
+    "market": "Handicap",
+    "selection": "Away (0:3)",
+    "min_odds": 1.43,
     "result": null,
     "withdrawn": false,
     "proven_value": false
@@ -282,13 +312,10 @@
    "prediction": {
     "score": "2-0",
     "scorers": {
-     "home": [
-      "Igor Paix\u00e3o",
-      "Amine Gouiri"
-     ],
+     "home": [],
      "away": [
-      "Reinaldo",
-      "Everton Bala"
+      "Zahi Ahmed",
+      "Yonas Malede"
      ]
     }
    }
@@ -305,9 +332,9 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "2nd Half - Handicap X:Y",
-    "selection": "Away (0:2)",
-    "min_odds": 1.44,
+    "market": "Handicap",
+    "selection": "Away (0:3)",
+    "min_odds": 1.48,
     "result": null,
     "withdrawn": false,
     "proven_value": false
@@ -425,9 +452,9 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "2nd Half - Total",
-    "selection": "Under 2.5",
-    "min_odds": 1.45,
+    "market": "Over/Under",
+    "selection": "Under 4.5",
+    "min_odds": 1.4,
     "result": null,
     "withdrawn": false,
     "proven_value": false
@@ -443,6 +470,33 @@
       "Artur Serobyan",
       "Zhirayr Shaghoyan"
      ]
+    }
+   }
+  },
+  {
+   "fixture_id": 1636305,
+   "kickoff": "2026-11-26T21:00:00+01:00",
+   "competition": "UEFA Europa League",
+   "round": "League Stage - 5",
+   "home": "OFI",
+   "away": "Anderlecht",
+   "home_logo": "https://media.api-sports.io/football/teams/1124.png",
+   "away_logo": "https://media.api-sports.io/football/teams/554.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "Away Team Clean Sheet",
+    "selection": "No",
+    "min_odds": 1.4,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "prediction": {
+    "score": "1-1",
+    "scorers": {
+     "home": [],
+     "away": []
     }
    }
   },
