@@ -666,8 +666,91 @@ def build():
     return entries
 
 
+# ------------------------------------------------- v2: cleaned list + tiers
+def build_v2():
+    """Cleaned SportyBet list -> parameterised rules with Finch tiers.
+    Writes markets.json and seeds the market_catalog table."""
+    from .clean import clean
+    from .tiers import NEEDS_CONFIRMATION, complexity, expand, player_goals_template, tier
+    rows, report = clean()
+    by_market: dict[str, list[str]] = {}
+    for r in rows:
+        if not r["template"]:
+            by_market.setdefault(r["market"], []).append(r["selection"])
+    entries = []
+    for r in rows:
+        m, s = r["market"], r["selection"]
+        t = tier(m)
+        cname, pen = complexity(m)
+        base = {"market": m, "tier": t, "live_only": r["live_only"], "complexity": cname, "penalty": pen}
+        if r["template"]:
+            if m == "Player Goals":
+                for label, rule in player_goals_template(r["params"]["side"], r["params"]["n"]):
+                    entries.append({**base, "id": slug(m, label), "selection": label, "rule": rule, "template": True})
+            else:
+                entries.append({**base, "id": slug(m, "template"), "selection": s, "template": True,
+                                "params": r["params"]})
+            continue
+        extra = expand(m, s)
+        if extra:
+            for label, rule, assumed in extra:
+                entries.append({**base, "id": slug(m, label), "selection": label, "rule": rule,
+                                **({"assumed": True} if assumed else {})})
+            continue
+        rule, grp, assumed = make_rule(m, s, by_market.get(m, []))
+        e = {**base, "id": slug(m, s), "selection": s}
+        if rule and rule.get("win"):
+            e["rule"] = rule
+            e["group"] = grp
+            if assumed and m not in CONFIRMED:
+                e["assumed"] = True
+        else:
+            e["reason"] = grp
+        entries.append(e)
+    for e in entries:
+        e["needs_confirmation"] = NEEDS_CONFIRMATION.get(e["market"])
+        e["is_supported"] = bool(e["tier"] in (1, 2) and e.get("rule") and not e["live_only"])
+        # legacy licence field, read by older code paths
+        e["licence"] = ("licensed" if e["tier"] == 1 else "probation") if e["is_supported"] else "locked"
+        if e["live_only"]:
+            e["reason"] = "in-play only"
+        elif e["tier"] == 3:
+            e["reason"] = "Tier 3: locked until Phase 2 calibration passes"
+        elif e["tier"] == 4:
+            e["reason"] = "Tier 4: blocked (noise or high-margin trap)"
+    groups: dict[str, list[dict]] = {}
+    for e in entries:
+        groups.setdefault(e["id"], []).append(e)
+    for es in groups.values():
+        if len({json.dumps(e.get("rule"), sort_keys=True) for e in es}) > 1:
+            for e in es:
+                e["id"] = signed_slug(e["market"], e["selection"])
+    seen, uniq = set(), []
+    for e in entries:
+        if e["id"] not in seen:
+            seen.add(e["id"]); uniq.append(e)
+    OUT.write_text(json.dumps(uniq, indent=1, ensure_ascii=False))
+    _seed(uniq)
+    return uniq, report
+
+
+def _seed(entries):
+    from .. import db
+    with db.session() as c:
+        c.execute("""CREATE TABLE IF NOT EXISTS market_catalog (id TEXT PRIMARY KEY, market TEXT, selection TEXT,
+            template INTEGER, params_json TEXT, rule_json TEXT, tier INTEGER, is_supported INTEGER,
+            live_only INTEGER, complexity TEXT, penalty REAL, assumed INTEGER, needs_confirmation TEXT)""")
+        c.execute("DELETE FROM market_catalog")
+        c.executemany("INSERT INTO market_catalog VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                      [(e["id"], e["market"], e["selection"], int(bool(e.get("template"))),
+                        json.dumps(e.get("params")), json.dumps(e.get("rule")), e["tier"], int(e["is_supported"]),
+                        int(e["live_only"]), e["complexity"], e["penalty"], int(bool(e.get("assumed"))),
+                        e.get("needs_confirmation")) for e in entries])
+
+
 if __name__ == "__main__":
-    es = build()
+    es, rep = build_v2()
+    print(rep)
     from collections import Counter
     print(len(es), "selections")
     print(Counter(e["licence"] for e in es))

@@ -13,6 +13,7 @@ import numpy as np
 from scipy.stats import poisson
 
 MAX_GOALS = 10
+PENALTY_SHARE = 0.10
 
 
 @dataclass
@@ -24,6 +25,9 @@ class MatchExpectation:
     rho: float = -0.05            # Dixon-Coles low-score correlation
     goal_1h_share: float = 0.44   # share of goals in the 1st half
     stats: dict = field(default_factory=dict)
+    # goalscorers: {"home": [(name, share_of_team_goals)], "away": [...]}; the
+    # rest of each team's goals belong to "someone else" (incl. own goals)
+    players: dict = field(default_factory=dict)
     # stats keys -> (home_mean, away_mean, dispersion_k, first_half_share)
     # e.g. {"corners": (5.6, 4.4, 12.0, 0.47)}
 
@@ -119,6 +123,35 @@ def simulate(exp: MatchExpectation, n: int = 20000, seed: int | None = None) -> 
         runh = np.maximum(runh, np.where(prev == 1, cur, 0))
         runa = np.maximum(runa, np.where(prev == 2, cur, 0))
     F["runh"], F["runa"] = runh, runa
+    F["pens"] = rng.binomial(F["tg"], PENALTY_SHARE)  # about 1 goal in 10 is a penalty
+
+    # ---- goalscorers: every simulated goal is given to a player
+    if exp.players:
+        P = {}
+        u = rng.random((n, K))
+        pid = np.full((n, K), -1, dtype=np.int16)
+        rows = np.arange(n)
+        for t, side in ((1, "home"), (2, "away")):
+            lst = exp.players.get(side) or []
+            if not lst:
+                continue
+            cum = np.cumsum([sh for _, sh in lst])
+            pick = np.searchsorted(cum, u)
+            code = pick + (0 if t == 1 else 100)
+            pid = np.where(valid & (team == t) & (pick < len(lst)), code, pid)
+            first_t = np.argmax(valid & (team == t), axis=1)
+            has_t = (valid & (team == t)).any(axis=1)
+            for i, (name, _) in enumerate(lst):
+                c = i + (0 if t == 1 else 100)
+                m_ = pid == c
+                pg = m_.sum(axis=1)
+                pg1 = (m_ & (minutes <= 45)).sum(axis=1)
+                P[f"{side}:{name}"] = {
+                    "pg": pg, "pg1": pg1, "pg2": pg - pg1, "pg10": (m_ & (minutes <= 10)).sum(axis=1),
+                    "pfirst": valid[:, 0] & (pid[:, 0] == c),
+                    "plast": (F["tg"] > 0) & (pid[rows, last_idx] == c),
+                    "pteamfirst": has_t & (pid[rows, first_t] == c)}
+        F["_players"] = P
 
     # ---- other stats per team per half
     stats = {**DEFAULT_STATS, **exp.stats}
@@ -187,11 +220,11 @@ def settle(F: dict, rule: dict) -> tuple[float, float]:
 def price_all(F: dict, catalog: list[dict], include_locked: bool = False) -> list[dict]:
     out = []
     for e in catalog:
-        if "rule" not in e or (e["licence"] == "locked" and not include_locked):
+        if "rule" not in e or (e["licence"] == "locked" and not include_locked) or e["rule"].get("player_slot"):
             continue
         p, push = settle(F, e["rule"])
         fair = (1 - push) / p if p > 0 else None
         out.append({"id": e["id"], "market": e["market"], "selection": e["selection"],
-                    "licence": e["licence"], "group": e["group"], "p": p, "push": push,
+                    "licence": e["licence"], "group": e.get("group", e.get("complexity")), "p": p, "push": push,
                     "fair_odds": fair})
     return out

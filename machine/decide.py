@@ -53,7 +53,7 @@ def predicted_scores(F: dict, top: int = 3) -> list[dict]:
     return [{"score": f"{int(vals[i] // 100)}-{int(vals[i] % 100)}", "p": round(counts[i] / n, 3)} for i in order]
 
 
-def goalscorers(dossier: dict, lam_h: float, lam_a: float) -> dict:
+def goalscorers(dossier: dict, lam_h: float, lam_a: float, top: int = 3) -> dict:
     """Top anytime-scorer chances per side from the predicted lineups."""
     from . import players as PL
     out = {}
@@ -63,7 +63,7 @@ def goalscorers(dossier: dict, lam_h: float, lam_a: float) -> dict:
             continue
         roster = {p["id"]: p for p in L.get("xi", []) + L.get("bench", [])}
         pred = {"known": True, "xi": L["xi"], "profile": {"players": roster}}
-        out[side] = PL.scorers(pred, lam)
+        out[side] = PL.scorers(pred, lam, top=top)
     return out
 
 
@@ -102,7 +102,7 @@ def evaluate_fixture(dossier: dict, results: dict, catalog: list[dict], weights:
 
     cands, ghosts, fallback = [], [], []
     for e in catalog:
-        if "rule" not in e or e["licence"] == "locked":
+        if "rule" not in e or e["licence"] == "locked" or e["rule"].get("player_slot"):
             continue
         p_adj_sim, push = settle(F_adj, e["rule"])
         p_mkt_sim = settle(F_mkt, e["rule"])[0]

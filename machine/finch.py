@@ -25,7 +25,8 @@ import pandas as pd
 
 from . import db, elo
 from . import players as PL
-from .adversary import MIN_ODDS, N, run as adversarial_run
+from . import funnel
+from .funnel import MIN_ODDS, N
 from .anomaly import scan
 from .apifootball import ApiFootball
 from .config import COMPETITIONS, MLS, TIMEZONE
@@ -41,6 +42,7 @@ from .statlines import anchor_stats
 from .teams import match
 
 CATALOG = {e["id"]: e for e in json.loads((ROOT / "machine" / "catalog" / "markets.json").read_text()) if "rule" in e}
+ACTIVE = [e for e in CATALOG.values() if e.get("is_supported") and not e.get("live_only")]
 PRICE_LO, PRICE_HI, TOL = 1.45, 1.65, 0.03  # "around 1.50"; clean read within 3 points of the market
 WORST_FLOOR = 0.60  # in the worst of ~20 hostile futures it must still win at least 58% of the time
 MIN_STUDY, MAX_STUDY = 12, 30
@@ -119,6 +121,23 @@ def referee_profile(name: str) -> dict | None:
     mean = float(np.mean([r[0] for r in rows]))
     n = len(rows)
     return {"name": name, "games": n, "cards_ratio": round((n * mean / avg + 10) / (n + 10), 3)}
+
+
+def squad_shares(d: dict, lam_h: float, lam_a: float) -> dict:
+    """Each likely scorer's share of his team's goals, for the timeline."""
+    sc = goalscorers(d, lam_h, lam_a, top=14)
+    out = {}
+    for side, lam in (("home", lam_h), ("away", lam_a)):
+        rows = []
+        for p in sc.get(side) or []:
+            if lam > 0 and p["p"] > 0:
+                rows.append((p["name"], -math.log(max(1 - p["p"], 1e-6)) / lam))
+        tot = sum(sh for _, sh in rows)
+        if tot > 0.95:
+            rows = [(nm, sh * 0.95 / tot) for nm, sh in rows]
+        if rows:
+            out[side] = sorted(rows, key=lambda r: -r[1])
+    return out
 
 
 def key_share(d: dict, lam_h: float, lam_a: float) -> tuple[dict, dict]:
@@ -239,14 +258,13 @@ def _store(c, d: dict, x: dict, sim: dict | None, cls: dict, no_vig: dict, versi
         db.insert(c, "referee_snapshots", {"match_id": mid, "referee_id": rid, "games": d["referee"].get("games"),
                                            "strictness": d["referee"].get("cards_ratio")})
     run_id = f"{mid}:{stamp}"
-    top = lambda P: dict(sorted(((k, round(v, 4)) for k, v in P.items() if k in no_vig), key=lambda kv: -kv[1])[:40])
+    top = lambda P: dict(sorted(((k, round(v, 4)) for k, v in P.items()), key=lambda kv: -kv[1])[:60])
     db.insert(c, "simulation_runs", {"run_id": run_id, "match_id": mid, "model_version_id": version,
                                      "iterations_count": N if sim else 0,
                                      "base_probs_json": json.dumps({"probs": top(sim["base"]) if sim else {}, "x": x,
                                                                     "lam": sim["lam"] if sim else None}),
                                      "adversarial_min_probs_json": json.dumps(top(sim["worst"]) if sim else {}),
-                                     "market_edge": (cls["pick"] or {}).get("p_worst", 0) - (cls["pick"] or {}).get("p_novig", 0)
-                                     if cls.get("pick") else None,
+                                     "market_edge": (cls["pick"].get("room") if cls.get("pick") else None),
                                      "classification": cls["classification"], "run_at_utc": stamp})
     return run_id
 
@@ -315,18 +333,16 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict) -> list
                         a, b, kk, s = st[k]
                         st[k] = (a * ref["cards_ratio"], b * ref["cards_ratio"], kk, s)
             d["anomalies"] = scan(d)
-            if not d.get("anchored") or not d.get("quotes"):
+            if not d.get("anchored"):
                 cls, sim, x, nv = {"classification": "IRRELEVANT", "pick": None}, None, {}, {}
             else:
                 x = features(d)
-                nv = {k: q["novig"] for k, q in d["quotes"].items() if q.get("novig")} or market_probs(d["quotes"])
-                allowed = {cid for cid in nv if cid in CATALOG and CATALOG[cid]["licence"] != "locked" and eligible(
-                    CATALOG[cid], set(re.findall(r"[a-z_][a-z_0-9]*", CATALOG[cid]["rule"]["win"] + CATALOG[cid]["rule"].get("push", ""))),
-                    d, ("licensed", "probation"))}
+                quotes = d.get("quotes") or {}
+                nv = {k: q["novig"] for k, q in quotes.items() if q.get("novig")}
                 share, _ = key_share(d, d["anchored"].lam_h, d["anchored"].lam_a)
-                cat = [CATALOG[k] for k in nv if k in CATALOG]
-                sim = adversarial_run(d["anchored"], art, x, share, cat)
-                cls = holds_up(sim, nv, d["quotes"], allowed, art.get("verified_margin"))
+                sim = funnel.run(d["anchored"], art, x, share, squad_shares(d, d["anchored"].lam_h, d["anchored"].lam_a),
+                                 ACTIVE, quotes, d.get("stat_anchor") or {})
+                cls = {"classification": sim["classification"], "pick": sim["pick"]}
             run_id = _store(c, d, x, sim, cls, nv, version)
             rec = {"fixture_id": d["fixture_id"], "kickoff": d["kickoff"], "competition": d["competition"]["name"],
                    "competition_id": d["competition"]["id"], "round": d.get("round"),
@@ -443,7 +459,7 @@ def recheck(window_h: float = 5.0):
                 q = parse_odds(api.get("odds", fixture=r["fixture_id"]))
             except Exception as exc:
                 print("recheck", r["fixture_id"], exc); continue
-            nv = (q.get(p["id"]) or {}).get("novig") or market_probs(q).get(p["id"])
+            nv = (q.get(p["id"]) or {}).get("novig") if "@" not in p["id"] else None
             p["rechecked"] = db.now()
             if nv is not None:
                 p["odds_late"] = (q.get(p["id"]) or {}).get("median")
@@ -451,7 +467,7 @@ def recheck(window_h: float = 5.0):
                 db.insert(c, "odds_snapshots", {"match_id": str(r["fixture_id"]), "source": "api_football",
                                                 "bookmaker": "median", "market_type": p["market"], "selection": p["id"],
                                                 "decimal_odds": p["odds_late"], "no_vig_prob": nv, "snapshot_utc": db.now()})
-                if p["p_worst"] - nv < -TOL:
+                if p.get("priced") and nv < p["bar"]:  # the market moved below its bar
                     p["withdrawn"] = True
                     c.execute("UPDATE black_box_outputs SET withdrawn_at_utc=? WHERE output_id=?",
                               (db.now(), f"o:{r['fixture_id']}"))
@@ -517,15 +533,20 @@ def grade(days_back: int = 3):
                 p = r.get("pick")
                 oid = f"o:{r['fixture_id']}"
                 if p and oid not in graded:
-                    res = grade_rule(F, CATALOG[p["id"]]["rule"]) if p["id"] in CATALOG else None
+                    bid, _, who = p["id"].partition("@")
+                    if who and bid in CATALOG:
+                        from .timeline import player_actual
+                        res = grade_rule({**F, **player_actual(m, who)}, CATALOG[bid]["rule"])
+                    else:
+                        res = grade_rule(F, CATALOG[bid]["rule"]) if bid in CATALOG else None
                     p["result"] = res
                     if p.get("withdrawn"):
                         res = f"withdrawn ({res})"
-                    clv = (p["odds_seen"] / p["odds_late"] - 1) if p.get("odds_late") else None
+                    clv = (p["odds_seen"] / p["odds_late"] - 1) if p.get("odds_late") and p.get("odds_seen") else None
                     db.insert(c, "audit_ledger", {"output_id": oid, "match_id": str(r["fixture_id"]),
                                                   "actual_result": r["final_score"], "market_won": res,
-                                                  "p_worst": p["p_worst"], "p_novig": p["p_novig"],
-                                                  "odds_taken": p["odds_seen"], "closing_line_value": clv,
+                                                  "p_worst": p["p_worst"], "p_novig": p.get("p_novig"),
+                                                  "odds_taken": p.get("odds_seen") or p["min_odds"], "closing_line_value": clv,
                                                   "graded_at_utc": db.now()})
         if changed:
             path.write_text(json.dumps(doc, indent=1, default=float))

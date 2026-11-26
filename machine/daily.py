@@ -416,7 +416,8 @@ def catalog_for(state: dict) -> list[dict]:
     """The catalog with licences the Machine has earned since."""
     granted = state.get("licences", {})
     return [{**e, "licence": granted[e["market"]]} if e["market"] in granted and "rule" in e
-            and not e.get("assumed") else e for e in CATALOG]
+            and not e.get("assumed") else e for e in CATALOG
+            if not (e.get("rule") or {}).get("player_slot")]  # per-player markets live in machine.funnel
 
 
 def analyse(dossiers: list[dict], state: dict) -> list[dict]:

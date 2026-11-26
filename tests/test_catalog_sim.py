@@ -6,7 +6,8 @@ import numpy as np
 
 from machine.simulate import MatchExpectation, simulate, settle, price_all
 
-CAT = json.loads((Path(__file__).parents[1] / "machine/catalog/markets.json").read_text())
+CAT = [e for e in json.loads((Path(__file__).parents[1] / "machine/catalog/markets.json").read_text())
+       if not (e.get("rule") or {}).get("player_slot")]  # player rules: see test_catalog_v2
 F = simulate(MatchExpectation(1.6, 1.1), n=40000, seed=1)
 
 

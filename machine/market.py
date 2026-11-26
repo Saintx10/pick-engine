@@ -182,6 +182,10 @@ BET_MAP.update({
 })
 
 
+PLAYER_BETS = {"Anytime Goal Scorer": "anytime-goalscorer", "First Goal Scorer": "xth-goalscorer",
+               "Last Goal Scorer": "last-goalscorer"}
+
+
 def _group(value: str) -> str:
     """Values that form one complete set inside a bookmaker's bet."""
     m = re.search(r"([+-]?\d+(?:\.\d+)?)\s*$", value)
@@ -220,6 +224,15 @@ def parse_odds(odds_response: list) -> dict:
     for item in odds_response:
         for bk in item.get("bookmakers", []):
             for bet in bk.get("bets", []):
+                if bet.get("name") in PLAYER_BETS:  # player prices, keyed by name
+                    for v in bet.get("values", []):
+                        try:
+                            odd = float(v.get("odd"))
+                        except (TypeError, ValueError):
+                            continue
+                        if odd > 1.0:
+                            quotes[f"player:{PLAYER_BETS[bet['name']]}:{v.get('value')}"].append(odd)
+                    continue
                 fn = BET_MAP.get(bet.get("name"))
                 if not fn:
                     continue

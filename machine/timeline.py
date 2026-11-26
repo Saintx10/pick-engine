@@ -72,12 +72,14 @@ def parse_event(e: dict) -> dict | None:
         return None
     side = {x["homeAway"]: x for x in c["competitors"]}
     hid = side["home"]["team"]["id"]
-    goals, cards = [], []
+    goals, cards, scorers = [], [], []
     for x in c.get("details", []):
         mi, half = _minute(x.get("clock", {}).get("displayValue", ""))
         t = 1 if x.get("team", {}).get("id") == hid else 2
         if x.get("scoringPlay") and not x.get("shootout"):
             goals.append((mi, half, t))
+            who = (x.get("athletesInvolved") or [{}])[0].get("displayName", "")
+            scorers.append((mi, half, t, who, bool(x.get("penaltyKick")), bool(x.get("ownGoal"))))
         elif x.get("yellowCard") or x.get("redCard"):
             cards.append((mi, half, t, bool(x.get("redCard"))))
     st = {}
@@ -86,7 +88,7 @@ def parse_event(e: dict) -> dict | None:
                  if s_.get("displayValue") not in (None, "")}
     return {"date": e["date"][:10], "kickoff": e["date"], "home": side["home"]["team"]["displayName"],
             "away": side["away"]["team"]["displayName"], "hg": int(side["home"]["score"]),
-            "ag": int(side["away"]["score"]), "goals": goals, "cards": cards, "stats": st}
+            "ag": int(side["away"]["score"]), "goals": goals, "cards": cards, "stats": st, "scorers": scorers}
 
 
 def results_on(slug: str, day: str) -> list[dict]:
@@ -137,6 +139,7 @@ def actual(m: dict) -> dict:
     F["fb"] = c[0][2] if c else 0
     c1 = [x for x in c if x[1] == 1]
     F["fb1"] = c1[0][2] if c1 else 0
+    F["pens"] = sum(1 for x in m.get("scorers", []) if x[4])
     sh, sa = m["stats"].get("home", {}), m["stats"].get("away", {})
     for key, name in (("c", "wonCorners"), ("s", "totalShots"), ("st", "shotsOnTarget"), ("f", "foulsCommitted")):
         if name in sh and name in sa:
@@ -144,6 +147,25 @@ def actual(m: dict) -> dict:
             F[("as_" if key == "s" else "a" + key)] = sa[name]
             F["t" + key] = sh[name] + sa[name]
     return {k: np.asarray([v]) for k, v in F.items()}
+
+
+def player_actual(m: dict, name: str) -> dict:
+    """One named player's goals in a real match (for player-market grading)."""
+    from .teams import norm
+    def same(a, b):
+        a, b = norm(a), norm(b)
+        return a == b or (a.split()[-1:] == b.split()[-1:] and a[:1] == b[:1])
+    sc = sorted([x for x in m.get("scorers", []) if not x[5]], key=lambda x: (x[1], x[0]))
+    allg = sorted(m.get("scorers", []), key=lambda x: (x[1], x[0]))
+    mine = [x for x in sc if same(x[3], name)]
+    side = mine[0][2] if mine else None
+    team_first = next((x for x in allg if x[2] == side), None) if side else None
+    a = lambda v: np.asarray([v])
+    return {"pg": a(len(mine)), "pg1": a(sum(1 for x in mine if x[1] == 1)), "pg2": a(sum(1 for x in mine if x[1] == 2)),
+            "pg10": a(sum(1 for x in mine if x[0] <= 10)),
+            "pfirst": a(bool(allg) and same(allg[0][3], name) and not allg[0][5]),
+            "plast": a(bool(allg) and same(allg[-1][3], name) and not allg[-1][5]),
+            "pteamfirst": a(bool(team_first) and same(team_first[3], name) and not team_first[5])}
 
 
 def _demargin(*odds):

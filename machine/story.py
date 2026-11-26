@@ -41,6 +41,8 @@ def probs(F: dict, catalog: list[dict]) -> dict:
     env = {"__builtins__": {}}
     out = {}
     for e in catalog:
+        if e["rule"].get("player_slot"):
+            continue  # per-player markets are priced by machine.funnel.price
         w, p = _rule(e["rule"])
         win = np.asarray(eval(w, env, F), bool)
         push = np.asarray(eval(p, env, F), bool) if p is not None else np.zeros_like(win)
