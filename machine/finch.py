@@ -1,0 +1,499 @@
+"""The Machine, Finch's architecture. One run a day just after the API resets
+(00:05 UTC), plus near-kickoff rechecks.
+
+    python -m machine.finch run [--date D]   # the day's inference
+    python -m machine.finch recheck          # late price check on Relevant picks
+    python -m machine.finch grade            # free grading into the audit ledger
+
+Flow: midnight reset -> integrity check of the LIVE model -> free scan of
+every eligible fixture -> spend API-Football calls on the most promising
+(at least 12) -> point-in-time features for every agent -> 100,000 futures
+and the adversary -> Relevant / Irrelevant -> the black box publishes three
+fields per Relevant match. Every row is stored with its ingestion time.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import re
+import time
+from datetime import datetime, timedelta, timezone
+
+import numpy as np
+import pandas as pd
+
+from . import db, elo
+from . import players as PL
+from .adversary import MIN_ODDS, N, run as adversarial_run
+from .anomaly import calls, scan
+from .apifootball import ApiFootball
+from .config import COMPETITIONS, MLS, TIMEZONE
+from .daily import (ALL_COMPS, NATIONAL_COMPS, NEUTRAL_COMPS, PICKS, ROOT, TZ, apply_elo, gather, save_dossiers,
+                    load_dossiers, window_end)
+from .decide import eligible, goalscorers, predicted_scores
+from .history import load
+from .ingestors import gdelt, odds_api
+from .market import market_probs
+from .models import fit_league
+from .registry import live as live_model
+from .statlines import anchor_stats
+from .teams import match
+
+CATALOG = {e["id"]: e for e in json.loads((ROOT / "machine" / "catalog" / "markets.json").read_text()) if "rule" in e}
+PRICE_LO, PRICE_HI, TOL = 1.45, 1.65, 0.03  # "around 1.50"; the worst attack may cost at most 3 points
+MIN_STUDY, MAX_STUDY = 12, 30
+ESPN_LEAGUE = {39: "eng.1", 140: "esp.1", 135: "ita.1", 78: "ger.1", 61: "fra.1", 88: "ned.1", 94: "por.1",
+               253: "usa.1"}
+
+
+# ------------------------------------------------------------- features
+def features(d: dict) -> dict:
+    """Point-in-time signals for each attacking side (everything here was
+    gathered before kickoff)."""
+    mk, lm, sm = d["anchored"], d.get("league_model"), d.get("side_models") or {}
+    x = {"home": {}, "away": {}}
+    st_all = d.get("standings") or {}
+    nat = d["competition"]["id"] in NATIONAL_COMPS
+    e = elo.expectation(d["home"]["name"], d["away"]["name"], national=nat,
+                        neutral=nat and d["competition"]["id"] in NEUTRAL_COMPS)
+    for side, opp, lam_m, k in (("home", "away", mk.lam_h, 0), ("away", "home", mk.lam_a, 1)):
+        f = x[side]
+        base = d.get("base")
+        if base and d.get("base_source") != "elo":
+            f["perf_gap"] = math.log((base.lam_h if k == 0 else base.lam_a) / lam_m)
+        h, a = d["home"].get("fd_name"), d["away"].get("fd_name")
+        if lm and h and a:
+            xgm = lm.xg_means(h, a)
+            if xgm:
+                f["xg_gap"] = math.log(xgm[k] / lam_m)
+        fm = (d.get("form") or {}).get(side) or {}
+        if fm.get("n", 0) >= 3:
+            f["form_gap"] = math.log((fm["gf"] / fm["n"] + 0.5) / (lam_m + 0.5))
+        m, team = lm or sm.get(side), d[side].get("fd_name")
+        if m and team and "sot" in m.stats:
+            g, s = m.stats["goals"], m.stats["sot"]
+            ig, isot = g.idx(team), s.idx(team)
+            if ig is not None and isot is not None:
+                f["finishing_gap"] = float(s.att[isot] - g.att[ig])
+        st, gpt = st_all.get(side), st_all.get("games_per_team")
+        if st and gpt and st_all.get("kind") != "league phase":
+            late = st["played"] / gpt >= 0.7
+            f["late_pressure"] = float(late and bool(st.get("pressure")))
+            f["late_nothing"] = float(late and not st.get("pressure"))
+        if e:
+            f["elo_gap"] = math.log((e["lam_h"] if k == 0 else e["lam_a"]) / lam_m)
+        rd = d.get("rest_days") or {}
+        if side in rd and opp in rd:
+            f["rest_gap"] = (min(rd[side], 14) - min(rd[opp], 14)) / 7
+        rec = fm.get("record") or ""
+        if len(rec) >= 4 and st and st.get("played"):
+            last = np.mean([{"W": 3, "D": 1, "L": 0}.get(c, 0) for c in rec])
+            f["points_break"] = (last - st["points"] / st["played"]) / 3
+        lu = (d.get("lineup") or {}).get(side) or {}
+        if lu.get("known"):
+            f["xi_loss_own"] = lu.get("importance_out", 0.0)
+        w = d.get("weather") or {}
+        if w:
+            f["wind"], f["rain"] = (w.get("wind_kmh") or 0) / 10, w.get("rain_mm") or w.get("precip_mm") or 0
+        tone = (d.get("sentiment") or {}).get(side)
+        if tone:
+            f["tone_z"] = tone.get("tone_zscore") or 0.0
+    for side, opp in (("home", "away"), ("away", "home")):
+        if "xi_loss_own" in x[opp]:
+            x[side]["xi_loss_opp"] = x[opp]["xi_loss_own"]
+    return x
+
+
+def key_share(d: dict, lam_h: float, lam_a: float) -> tuple[dict, dict]:
+    sc = goalscorers(d, lam_h, lam_a)
+    share = {}
+    for side, lam in (("home", lam_h), ("away", lam_a)):
+        top = (sc.get(side) or [None])[0]
+        if top and lam > 0:
+            share[side] = min(0.6, -math.log(max(1 - top["p"], 1e-6)) / lam)
+    return share, sc
+
+
+# --------------------------------------------------------- classification
+def holds_up(sim: dict, no_vig: dict, quotes: dict, allowed: set, value_margin) -> dict:
+    """Relevant: a market priced around 1.50 whose worst case stays within
+    TOL of the bookmakers' own no-vig chance under every attack."""
+    best = None
+    for cid, p_nv in no_vig.items():
+        q = quotes.get(cid)
+        if cid not in allowed or cid not in sim["worst"] or not q:
+            continue
+        if not (PRICE_LO <= q["median"] <= PRICE_HI):
+            continue
+        pw = sim["worst"][cid]
+        hold = pw - p_nv
+        if hold < -TOL:
+            continue
+        cand = (hold, -abs(q["median"] - 1.50))
+        if best is None or cand > best[0]:
+            e = CATALOG[cid]
+            best = (cand, {"id": cid, "market": e["market"], "selection": e["selection"],
+                           "p_worst": round(pw, 4), "p_base": round(sim["base"][cid], 4), "p_novig": round(p_nv, 4),
+                           "odds_seen": q["median"], "branch": sim["worst_branch"][cid],
+                           "min_odds": round(max(MIN_ODDS, q["median"] * 0.97), 2),
+                           "proven_value": bool(value_margin is not None and hold >= value_margin)})
+    return {"classification": "RELEVANT" if best else "IRRELEVANT", "pick": best[1] if best else None}
+
+
+# ------------------------------------------------------------- scanning
+def _rank(pool: list, history: pd.DataFrame, day: str) -> list:
+    """Free pre-screen: matches with a bookmaker market near 1.50 first (The
+    Odds API, if its key is set), then competition priority. No club bias."""
+    near = {}
+    leagues = sorted({f["league"]["id"] for f in pool})
+    events = odds_api.snapshot(leagues, "prescreen") or []
+    for f in pool:
+        h, a = f["teams"]["home"]["name"], f["teams"]["away"]["name"]
+        for ev in events:
+            if ev["league_id"] != f["league"]["id"]:
+                continue
+            if match(h, [ev["home"]]) and match(a, [ev["away"]]):
+                c = odds_api.consensus(ev)
+                gaps = [abs(1 / max(p, 1e-6) / 1.05 - 1.50) for k, p in c.items() if "@" not in k]
+                near[f["fixture"]["id"]] = min(gaps) if gaps else 9
+                break
+    return sorted(pool, key=lambda f: (near.get(f["fixture"]["id"], 5), ALL_COMPS[f["league"]["id"]][1],
+                                       f["fixture"]["date"]))
+
+
+def _store(c, d: dict, x: dict, sim: dict | None, cls: dict, no_vig: dict, version: str):
+    mid = str(d["fixture_id"])
+    comp = d["competition"]
+    db.insert(c, "competitions", {"id": str(comp["id"]), "name": comp["name"]}, replace=True)
+    hid = db.resolve(c, "team", "api_football", d["home"]["name"], str(d["home"]["id"]))
+    aid = db.resolve(c, "team", "api_football", d["away"]["name"], str(d["away"]["id"]))
+    v = d.get("venue") or {}
+    vid = db.resolve(c, "venue", "api_football", v.get("name") or f"{d['home']['name']} ground") if v else None
+    if vid and v.get("city"):
+        c.execute("UPDATE venues SET city = COALESCE(city, ?) WHERE id = ?", (v.get("city"), vid))
+    ref = (d.get("referee") or {}).get("name") or d.get("referee_name")
+    rid = db.resolve(c, "referee", "api_football", ref) if ref else None
+    db.insert(c, "matches", {"id": mid, "competition_id": str(comp["id"]), "home_team_id": hid, "away_team_id": aid,
+                             "venue_id": vid, "referee_id": rid, "kickoff_utc": d["kickoff"], "status": "NS"}, replace=True)
+    rows = []
+    for side, tid in (("home", hid), ("away", aid)):
+        for p in (d.get("injuries") or {}).get(side, []):
+            rows.append({"match_id": mid, "team_id": tid, "player_name": p["name"],
+                         "status": "injured" if "injur" in (p.get("reason") or "").lower() else
+                         "suspended" if "card" in (p.get("reason") or "").lower() or "suspen" in (p.get("reason") or "").lower()
+                         else "doubtful" if p.get("type") == "Questionable" else "out", "is_starter": 0,
+                         "detail": p.get("reason")})
+        for p in ((d.get("lineup") or {}).get(side) or {}).get("xi", []):
+            rows.append({"match_id": mid, "team_id": tid, "player_id": p.get("id"), "player_name": p["name"],
+                         "status": "predicted", "is_starter": 1})
+    db.insert(c, "match_lineups_and_injuries", rows)
+    stamp = db.now()
+    db.insert(c, "odds_snapshots", [{"match_id": mid, "source": "api_football", "bookmaker": "median",
+                                     "market_type": CATALOG.get(k, {}).get("market", k), "selection": k,
+                                     "decimal_odds": q["median"], "no_vig_prob": no_vig.get(k), "snapshot_utc": stamp}
+                                    for k, q in (d.get("quotes") or {}).items()])
+    w = d.get("weather") or {}
+    if w:
+        db.insert(c, "weather_snapshots", {"match_id": mid, "kickoff_temp_c": w.get("temp_c") or w.get("kickoff_temp_c"),
+                                           "wind_kmh": w.get("wind_kmh"), "precip_mm": w.get("rain_mm") or w.get("precip_mm"),
+                                           "humidity_pct": w.get("humidity_pct"), "is_forecast": 1})
+    for side, tid in (("home", hid), ("away", aid)):
+        s = (d.get("sentiment") or {}).get(side)
+        if s:
+            db.insert(c, "sentiment_snapshots", {"match_id": mid, "team_id": tid, **s})
+    for side, tid in (("home", hid), ("away", aid)):
+        r = (d.get("elo") or {}).get(side)
+        if r:
+            db.insert(c, "team_elo_snapshots", {"team_id": tid, "source": "vigil", "elo_rating": r,
+                                                "snapshot_date": stamp[:10]})
+    if d.get("referee"):
+        db.insert(c, "referee_snapshots", {"match_id": mid, "referee_id": rid, "games": d["referee"].get("games"),
+                                           "strictness": d["referee"].get("cards_ratio")})
+    run_id = f"{mid}:{stamp}"
+    top = lambda P: dict(sorted(((k, round(v, 4)) for k, v in P.items() if k in no_vig), key=lambda kv: -kv[1])[:40])
+    db.insert(c, "simulation_runs", {"run_id": run_id, "match_id": mid, "model_version_id": version,
+                                     "iterations_count": N if sim else 0,
+                                     "base_probs_json": json.dumps({"probs": top(sim["base"]) if sim else {}, "x": x,
+                                                                    "lam": sim["lam"] if sim else None}),
+                                     "adversarial_min_probs_json": json.dumps(top(sim["worst"]) if sim else {}),
+                                     "market_edge": (cls["pick"] or {}).get("p_worst", 0) - (cls["pick"] or {}).get("p_novig", 0)
+                                     if cls.get("pick") else None,
+                                     "classification": cls["classification"], "run_at_utc": stamp})
+    return run_id
+
+
+# ----------------------------------------------------------------- run
+def run(day: str | None = None):
+    from .core import reset
+    print(json.dumps(reset()))
+    now = datetime.now(TZ)
+    day = day or now.date().isoformat()
+    lm_ = live_model()
+    if lm_ is None:
+        raise SystemExit("No sealed LIVE model: run `python -m machine.registry init`")
+    art, version = lm_
+    history = load(refresh_current=True)
+    models = {code: fit_league(history, code, pd.Timestamp(day)) for code in {c[2] for c in ALL_COMPS.values() if c[2]}}
+    api = ApiFootball(day=day)
+    until = window_end(day)
+    pool = api.get("fixtures", date=day, timezone=TIMEZONE)
+    try:
+        pool += api.get("fixtures", date=until.date().isoformat(), timezone=TIMEZONE)
+    except Exception as exc:
+        print("tomorrow:", exc)
+    seen, elig = set(), []
+    for f in pool:
+        if f["league"]["id"] in ALL_COMPS and f["fixture"]["status"]["short"] == "NS" and f["fixture"]["id"] not in seen \
+                and now < datetime.fromisoformat(f["fixture"]["date"]) <= until:
+            seen.add(f["fixture"]["id"]); elig.append(f)
+    ranked = _rank(elig, history, day)
+    room = (api.remaining - 6 - 4) // 2  # two calls per match, keep a reserve and room for rechecks
+    n = max(min(MIN_STUDY, len(ranked)), min(MAX_STUDY, room, len(ranked)))
+    chosen = ranked[:n]
+    print(f"{len(elig)} eligible fixtures; studying {len(chosen)} (budget left {api.remaining})")
+    dossiers = gather(api, day, now, models, history, fixtures=chosen, lineup_api=False)
+    for d, f in zip(dossiers, chosen):
+        d["corner"] = "main"
+        d["referee_name"] = f["fixture"].get("referee")
+    t0 = time.time()
+    for d in dossiers:  # news tone around each club (GDELT), logged for the Machine to learn from
+        if time.time() - t0 > 600:
+            break
+        d["sentiment"] = {s: gdelt.tone(d[s]["name"]) for s in ("home", "away")}
+    save_dossiers(day, dossiers)
+    out = analyse(dossiers, art, version, models)
+    publish(day, out, version, len(elig), dossiers)
+
+
+def analyse(dossiers: list[dict], art: dict, version: str, models: dict) -> list[dict]:
+    out = []
+    with db.session() as c:
+        for d in dossiers:
+            apply_elo(d, models)
+            if d.get("anchored") and d.get("quotes"):
+                d["anchored"], d["stat_anchor"] = anchor_stats(d["anchored"], d["quotes"])
+                ref = d.get("referee")
+                if ref and ref.get("cards_ratio"):  # the referee agent
+                    st = d["anchored"].stats
+                    for k in ("yellows", "reds"):
+                        a, b, kk, s = st[k]
+                        st[k] = (a * ref["cards_ratio"], b * ref["cards_ratio"], kk, s)
+            d["anomalies"] = scan(d)
+            if not d.get("anchored") or not d.get("quotes"):
+                cls, sim, x, nv = {"classification": "IRRELEVANT", "pick": None}, None, {}, {}
+            else:
+                x = features(d)
+                nv = market_probs(d["quotes"])
+                allowed = {cid for cid in nv if cid in CATALOG and CATALOG[cid]["licence"] != "locked" and eligible(
+                    CATALOG[cid], set(re.findall(r"[a-z_][a-z_0-9]*", CATALOG[cid]["rule"]["win"] + CATALOG[cid]["rule"].get("push", ""))),
+                    d, ("licensed", "probation"))}
+                share, _ = key_share(d, d["anchored"].lam_h, d["anchored"].lam_a)
+                cat = [CATALOG[k] for k in nv if k in CATALOG]
+                sim = adversarial_run(d["anchored"], art, x, share, cat)
+                cls = holds_up(sim, nv, d["quotes"], allowed, art.get("verified_margin"))
+            run_id = _store(c, d, x, sim, cls, nv, version)
+            rec = {"fixture_id": d["fixture_id"], "kickoff": d["kickoff"], "competition": d["competition"]["name"],
+                   "competition_id": d["competition"]["id"], "round": d.get("round"),
+                   "home": d["home"]["name"], "away": d["away"]["name"], "home_logo": d["home"].get("logo"),
+                   "away_logo": d["away"].get("logo"), "classification": cls["classification"], "run_id": run_id}
+            if cls["pick"]:
+                F = sim["F"]
+                _, sc = key_share(d, *sim["lam"])
+                rec["pick"] = cls["pick"]
+                rec["prediction"] = {"scores": predicted_scores(F, 1),
+                                     "scorers": {s: [{"name": p["name"], "p": p["p"]} for p in (sc.get(s) or [])[:2]]
+                                                 for s in ("home", "away")}}
+                oid = f"o:{d['fixture_id']}"
+                db.insert(c, "black_box_outputs", {"output_id": oid, "match_id": str(d["fixture_id"]), "run_id": run_id,
+                                                   "market_pick": f"{cls['pick']['market']}: {cls['pick']['selection']}",
+                                                   "selection_id": cls["pick"]["id"], "min_fair_odds": cls["pick"]["min_odds"],
+                                                   "goalscorers_json": json.dumps(rec["prediction"]["scorers"]),
+                                                   "correct_score": rec["prediction"]["scores"][0]["score"],
+                                                   "published_at_utc": db.now()}, replace=True)
+            out.append(rec)
+    return out
+
+
+def publish(day: str, recs: list[dict], version: str, eligible_n: int, dossiers: list[dict] | None = None):
+    PICKS.mkdir(parents=True, exist_ok=True)
+    doc = {"date": day, "generated_at": datetime.now(TZ).isoformat(timespec="minutes"), "model_version": version,
+           "architecture": "finch", "eligible": eligible_n, "studied": len(recs), "fixtures": recs}
+    path = PICKS / f"{day}.json"
+    path.write_text(json.dumps(doc, indent=1, default=float))
+    (PICKS / "latest.json").write_text(path.read_text())
+    public(doc)
+    if dossiers is not None:
+        (ROOT / "app" / "calls.json").write_text(json.dumps({"date": day, "calls": calls(dossiers, recs, day)}, indent=1))
+    print(f"{day}: {len(recs)} studied, {sum(r['classification'] == 'RELEVANT' for r in recs)} relevant -> {path}")
+
+
+def public(doc: dict):
+    """Black box: market pick (min odds), goalscorers, correct score. Nothing else."""
+    core = {}
+    try:
+        lock = json.loads((ROOT / "data" / "state" / "core.lock").read_text())
+        core = {"version": doc.get("model_version"), "sealed_at": lock.get("sealed_at")}
+    except Exception:
+        pass
+    fx = []
+    for r in doc["fixtures"]:
+        if r["classification"] != "RELEVANT":
+            continue
+        p, pr = r["pick"], r["prediction"]
+        fx.append({k: r.get(k) for k in ("fixture_id", "kickoff", "competition", "round", "home", "away",
+                                         "home_logo", "away_logo", "final_score")} |
+                  {"corner": "main",
+                   "pick": {"market": p["market"], "selection": p["selection"], "min_odds": p["min_odds"],
+                            "result": p.get("result"), "withdrawn": p.get("withdrawn", False),
+                            "proven_value": p.get("proven_value", False)},
+                   "prediction": {"score": pr["scores"][0]["score"],
+                                  "scorers": {s: [x["name"] for x in pr["scorers"].get(s, [])] for s in ("home", "away")}}})
+    pub = {"date": doc["date"], "generated_at": doc["generated_at"], "core": core, "studied": doc["studied"],
+           "eligible": doc.get("eligible"), "fixtures": fx}
+    (ROOT / "app" / "latest.json").write_text(json.dumps(pub, indent=1, default=float))
+
+
+# --------------------------------------------------------------- recheck
+def recheck(window_h: float = 5.0):
+    """Close to kickoff: one fresh price per Relevant pick. If the market has
+    moved so the worst case no longer holds, the pick is withdrawn."""
+    now = datetime.now(TZ)
+    day = now.date().isoformat()
+    path = PICKS / f"{day}.json"
+    if not path.exists():
+        return
+    doc = json.loads(path.read_text())
+    api = ApiFootball(day=day)
+    from .market import parse_odds
+    changed = False
+    with db.session() as c:
+        for r in doc["fixtures"]:
+            p = r.get("pick")
+            if not p or p.get("rechecked") or p.get("withdrawn"):
+                continue
+            ko = datetime.fromisoformat(r["kickoff"])
+            if not (now < ko <= now + timedelta(hours=window_h)) or api.remaining <= 6:
+                continue
+            try:
+                q = parse_odds(api.get("odds", fixture=r["fixture_id"]))
+            except Exception as exc:
+                print("recheck", r["fixture_id"], exc); continue
+            nv = market_probs(q).get(p["id"])
+            p["rechecked"] = db.now()
+            if nv is not None:
+                p["odds_late"] = (q.get(p["id"]) or {}).get("median")
+                p["p_novig_late"] = round(nv, 4)
+                db.insert(c, "odds_snapshots", {"match_id": str(r["fixture_id"]), "source": "api_football",
+                                                "bookmaker": "median", "market_type": p["market"], "selection": p["id"],
+                                                "decimal_odds": p["odds_late"], "no_vig_prob": nv, "snapshot_utc": db.now()})
+                if p["p_worst"] - nv < -TOL:
+                    p["withdrawn"] = True
+                    c.execute("UPDATE black_box_outputs SET withdrawn_at_utc=? WHERE output_id=?",
+                              (db.now(), f"o:{r['fixture_id']}"))
+            changed = True
+    if changed:
+        path.write_text(json.dumps(doc, indent=1, default=float))
+        (PICKS / "latest.json").write_text(path.read_text())
+        public(doc)
+
+
+# ----------------------------------------------------------------- grade
+def _slug(comp_id: int) -> str | None:
+    from .espn import COMP_SLUG
+    return ESPN_LEAGUE.get(comp_id) or COMP_SLUG.get(comp_id)
+
+
+def grade(days_back: int = 3):
+    """Free grading from ESPN into the append-only ledger; results also fill
+    the matches table so the weekly review can measure calibration."""
+    from .grade import grade_rule
+    from .timeline import actual, results_on
+    now = datetime.now(timezone.utc)
+    cache: dict = {}
+    for k in range(days_back + 1):
+        day = (datetime.now(TZ).date() - timedelta(days=k)).isoformat()
+        path = PICKS / f"{day}.json"
+        if not path.exists():
+            continue
+        doc = json.loads(path.read_text())
+        if doc.get("architecture") != "finch":
+            continue
+        changed = False
+        with db.session() as c:
+            graded = {r[0] for r in c.execute("SELECT output_id FROM audit_ledger")}
+            for r in doc["fixtures"]:
+                ko = datetime.fromisoformat(r["kickoff"])
+                if ko.astimezone(timezone.utc) + timedelta(hours=2, minutes=30) > now or r.get("final_score"):
+                    continue
+                slug = _slug(r.get("competition_id"))
+                if not slug:
+                    continue
+                m = None
+                for dd in {ko.astimezone(timezone.utc).date().isoformat(), ko.date().isoformat()}:
+                    key = (slug, dd)
+                    if key not in cache:
+                        try:
+                            cache[key] = results_on(slug, dd)
+                        except Exception as exc:
+                            print("espn", key, exc); cache[key] = []
+                    for ev in cache[key]:
+                        if match(r["home"], [ev["home"]]) and match(r["away"], [ev["away"]]):
+                            m = ev
+                if not m:
+                    continue
+                F = actual(m)
+                r["final_score"] = f"{m['hg']}-{m['ag']}"
+                c.execute("UPDATE matches SET status='FT', home_goals=?, away_goals=?, home_corners=?, away_corners=? "
+                          "WHERE id=?", (m["hg"], m["ag"], int(F["hc"][0]) if "hc" in F else None,
+                                         int(F["ac"][0]) if "ac" in F else None, str(r["fixture_id"])))
+                changed = True
+                p = r.get("pick")
+                oid = f"o:{r['fixture_id']}"
+                if p and oid not in graded:
+                    res = grade_rule(F, CATALOG[p["id"]]["rule"]) if p["id"] in CATALOG else None
+                    p["result"] = res
+                    if p.get("withdrawn"):
+                        res = f"withdrawn ({res})"
+                    clv = (p["odds_seen"] / p["odds_late"] - 1) if p.get("odds_late") else None
+                    db.insert(c, "audit_ledger", {"output_id": oid, "match_id": str(r["fixture_id"]),
+                                                  "actual_result": r["final_score"], "market_won": res,
+                                                  "p_worst": p["p_worst"], "p_novig": p["p_novig"],
+                                                  "odds_taken": p["odds_seen"], "closing_line_value": clv,
+                                                  "graded_at_utc": db.now()})
+        if changed:
+            path.write_text(json.dumps(doc, indent=1, default=float))
+            if json.loads((PICKS / "latest.json").read_text()).get("date") == day:
+                (PICKS / "latest.json").write_text(path.read_text())
+                public(doc)
+    summarise()
+
+
+def summarise():
+    """Record tab: results only, straight from the append-only ledger."""
+    with db.session() as c:
+        rows = c.execute("SELECT market_won, odds_taken, graded_at_utc FROM audit_ledger").fetchall()
+    live = [r for r in rows if r[0] in ("win", "lose")]
+    wins = sum(r[0] == "win" for r in live)
+    units = sum((r[1] - 1) if r[0] == "win" else -1 for r in live)
+    rec = {"graded": len(live), "wins": wins, "units": round(units, 2)}
+    (ROOT / "app" / "summary.json").write_text(json.dumps({"record": rec, "all_picks": rec,
+                                                           "updated": datetime.now(TZ).isoformat(timespec="minutes")}))
+    days = []
+    for p in sorted(PICKS.glob("20*.json"), reverse=True)[:45]:
+        doc = json.loads(p.read_text())
+        if doc.get("architecture") != "finch":
+            continue
+        fx = [f for f in doc["fixtures"] if f.get("pick")]
+        st = [f for f in fx if f["pick"].get("result") in ("win", "lose")]
+        days.append({"date": doc["date"], "picks": len(fx), "settled": len(st),
+                     "wins": sum(f["pick"]["result"] == "win" for f in st), "studied": doc.get("studied")})
+    (ROOT / "app" / "history.json").write_text(json.dumps({"days": days}, indent=1))
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cmd", choices=["run", "recheck", "grade"])
+    ap.add_argument("--date")
+    a = ap.parse_args()
+    {"run": lambda: run(a.date), "recheck": recheck, "grade": grade}[a.cmd]()

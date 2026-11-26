@@ -44,6 +44,9 @@ class ApiFootball:
             reqs = body["response"]["requests"]
             self.used = max(self.used, int(reqs["current"]))
             self.budget = min(self.budget, int(reqs["limit_day"]))
+            from . import db
+            with db.session() as c:
+                db.spend(c, "api_football", set_used=self.used)
         except Exception as exc:
             print("Could not read request count from API-Football:", exc)
 
@@ -68,6 +71,13 @@ class ApiFootball:
             body = json.loads(r.read())
         self.used += 1
         self.ledger.write_text(json.dumps({"used": self.used}))
+        try:  # quota log + immutable raw archive
+            from . import db
+            with db.session() as c:
+                db.spend(c, "api_football")
+                db.archive(c, "api_football", f"{endpoint}?{urllib.parse.urlencode(params)}", body.get("response"))
+        except Exception as exc:
+            print("archive failed:", exc)
         if body.get("errors"):
             raise RuntimeError(f"API-Football error on {endpoint}: {body['errors']}")
         out = body.get("response", [])

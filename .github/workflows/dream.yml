@@ -23,11 +23,8 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Weekly lessons (licences, research bar, challenger)
-        run: python -m machine.learn --dream
-        continue-on-error: true
-      - name: Recalibrate signals (gated on unseen matches)
-        run: python -m machine.calibrate --dream
+      - name: Shadow challenger (trained and judged on unseen point-in-time matches)
+        run: python -m machine.registry shadow
       - name: Re-audit goal-order and card markets on real timelines
         run: python -m machine.timeline
         continue-on-error: true

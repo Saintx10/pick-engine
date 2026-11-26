@@ -254,8 +254,8 @@ def build_clubs():
                 if t not in elo.league_of:
                     elo.league_of[t] = None
         x = elo.update(r["home"], r["away"], r["hg"], r["ag"], neutral=r["neutral"])
-        log.append((r["date"], r["kind"], r["league"], x, r["hg"], r["ag"], r["neutral"]))
-    return elo, pd.DataFrame(log, columns=["date", "kind", "league", "x", "hg", "ag", "neutral"]), alias
+        log.append((r["date"], r["kind"], r["league"], x, r["hg"], r["ag"], r["neutral"], r["home"], r["away"]))
+    return elo, pd.DataFrame(log, columns=["date", "kind", "league", "x", "hg", "ag", "neutral", "home", "away"]), alias
 
 
 def build_nations():
@@ -312,6 +312,9 @@ def build_and_save():
     nations, nlog = build_nations()
     gm_c = fit_goals(clog, "2022-07-01")
     gm_n = fit_goals(nlog, "2020-01-01")
+    # pre-match rating gaps for every domestic match: point-in-time training data
+    dom = clog[clog["kind"] == "dom"][["date", "home", "away", "x"]]
+    dom.assign(date=dom["date"].dt.strftime("%Y-%m-%d")).to_csv(STATE.parent / "elo_matchlog.csv.gz", index=False)
     report = {"clubs_domestic_2025": validate(clog, gm_c, "2025-08-01", ("dom",)),
               "clubs_european_2025": validate(clog, gm_c, "2025-07-01", ("uefa",)),
               "nations_2024": validate(nlog, gm_n, "2024-01-01", ("nat",))}

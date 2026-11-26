@@ -285,9 +285,10 @@ function numLine(f){
 function resTag(p){ return p?.result ? `<span class="res ${p.result}">${RESULT[p.result]}</span>` : ""; }
 function frameOf(f){ return f.pick?.result === "lose" ? "threat" : f.pick?.result === "win" ? "won" : ""; }
 
+function main_label(f){ return new Date(f.kickoff) > Date.now() ? "NEXT RELEVANT" : "RELEVANT"; }
 function potdCard(f){
   return `<section class="fr admin asset potd" aria-label="Pick of the day">${K}
-    <div class="label">PICK OF THE DAY</div>
+    <div class="label">${main_label(f)}</div>
     <div class="when" style="margin-top:8px">${hhmm(f.kickoff)} / ${esc(f.competition)}</div>
     <div class="teams">${f.home_logo ? `<img src="${esc(f.home_logo)}" alt="">` : ""}${esc(f.home)} v ${esc(f.away)}${f.away_logo ? `<img src="${esc(f.away_logo)}" alt="">` : ""}${f.final_score ? `<span class="res">${esc(f.final_score)}</span>` : ""}</div>
     <p class="num">${numLine(f)}</p>
@@ -297,23 +298,21 @@ function potdCard(f){
 }
 
 function pickCard(f){
-  const pr = f.prediction || {};
-  const sc = pr.scorers || {};
-  return `<button class="fr pk ${frameOf(f)}" aria-expanded="false">${K}
+  const pr = f.prediction || {}, sc = pr.scorers || {}, p = f.pick;
+  const gone = p.withdrawn;
+  return `<div class="fr pk ${gone ? "faint" : frameOf(f)}">${K}
     <div class="row"><span>${hhmm(f.kickoff)} / ${esc(f.competition)}</span><span>${f.final_score ? esc(f.final_score) : ""}</span></div>
     <div class="m">${esc(f.home)} v ${esc(f.away)}</div>
-    <div class="n">${numLine(f)}${resTag(f.pick)}</div>
-    <div class="o">${esc(mkName(f.pick.market, f))} / take at ${f.pick.min_odds}+</div>
-    <div class="more">
-      ${pr.score ? `<div class="sub">The Machine's score</div><div class="ps">${esc(pr.score)}</div>` : ""}
-      ${(sc.home?.length || sc.away?.length) ? `<div class="sub" style="margin-top:8px">Likely scorers</div>
-        <div class="sc"><div>${(sc.home || []).map(esc).join("<br>") || "–"}</div><div>${(sc.away || []).map(esc).join("<br>") || "–"}</div></div>` : ""}
+    <div class="n" style="${gone ? "text-decoration:line-through;opacity:.5" : ""}">${numLine(f)}${resTag(p)}</div>
+    <div class="o">${esc(mkName(p.market, f))} / ${gone ? "withdrawn: the price moved" : `take at ${p.min_odds}+`}${p.proven_value ? " / proven value" : ""}</div>
+    <div class="more" style="display:block">
+      <div class="sc"><div><span class="sub">Correct score</span><div class="ps">${esc(pr.score || "–")}</div></div>
+      <div><span class="sub">Goalscorers</span><div style="margin-top:4px">${[...(sc.home || []), ...(sc.away || [])].map(esc).join("<br>") || "–"}</div></div></div>
     </div>
-  </button>`;
+  </div>`;
 }
 
-function bindPicks(root){ root.querySelectorAll(".pk").forEach(b => b.onclick = () =>
-  b.setAttribute("aria-expanded", b.getAttribute("aria-expanded") !== "true")); }
+function bindPicks(root){}
 
 function hudTop(label){
   return `<div class="hudtop"><span><span class="rec"></span><b>${label}</b></span><span id="clock-${label}">${fmt(new Date(), {hour:"2-digit", minute:"2-digit", second:"2-digit"})}</span>
@@ -322,34 +321,20 @@ function hudTop(label){
 
 function renderMachine(){
   const box = $("#tab-machine");
-  if (!DOC){ box.innerHTML = hudTop("MACHINE") + `<h1 class="hi">No signal</h1><p class="sub">Couldn't reach today's picks. Pull down to retry.</p>`; return; }
-  const all = DOC.fixtures || [];
-  const main = all.filter(f => (f.corner || "main") === "main" && f.pick);
-  const mls = all.filter(f => f.corner === "mls" && f.pick);
-  const potd = main.find(f => f.pick_of_the_day);
-  let h = hudTop("MACHINE") + `<h1 class="hi">${main.length} matches observed</h1>
-    <p class="sub">${dayname(DOC.date + "T12:00:00Z")}. One number for each.</p>`;
-  if (potd) h += potdCard(potd);
-  h += `<h2 class="sec">TODAY</h2>` + main.filter(f => f !== potd).map(pickCard).join("");
-  const ac = DOC.accumulator;
-  if (ac?.legs?.length){
-    const legs = ac.legs.map(id => all.find(f => f.fixture_id === id)).filter(Boolean);
-    const lost = legs.some(f => f.pick.result === "lose"), done = legs.every(f => f.pick.result);
-    h += `<h2 class="sec">ACCUMULATOR  ${legs.length} LEGS</h2>
-      <section class="fr ${lost ? "threat" : done ? "won" : "admin"} acca">${K}
-        <div class="big2"><div><b>${ac.min_odds}</b><span>take at or above</span></div></div>
-        <ul>${legs.map(f => `<li><span>${esc(f.home)} v ${esc(f.away)}<br><b>${numLine(f)}</b> <span class="sub">${esc(mkName(f.pick.market, f))}</span></span><span>${resTag(f.pick) || hhmm(f.kickoff)}</span></li>`).join("")}</ul>
-      </section>`;
-  }
-  if (mls.length) h += `<h2 class="sec">MLS CORNER</h2>` + mls.map(pickCard).join("");
-  const r = SUM?.all_picks?.graded ? SUM.all_picks : SUM?.record;
+  if (!DOC){ box.innerHTML = hudTop("MACHINE") + `<h1 class="hi">No signal</h1><p class="sub">Couldn't reach the Machine. Pull down to retry.</p>`; return; }
+  const rel = (DOC.fixtures || []).filter(f => f.pick).sort((a, b) => a.kickoff.localeCompare(b.kickoff));
+  let h = hudTop("MACHINE") + `<h1 class="hi">${rel.length ? `${rel.length} relevant` : "Nothing relevant"}</h1>
+    <p class="sub">${dayname(DOC.date + "T12:00:00Z")}. ${DOC.studied || 0} matches studied${DOC.eligible ? ` of ${DOC.eligible} scanned` : ""}; the rest were dropped in silence.</p>`;
+  h += rel.length ? `<div style="margin-top:16px">${rel.map(pickCard).join("")}</div>`
+    : `<section class="fr faint" style="margin-top:18px">${K}<p class="empty" style="margin:0">No match held up under every attack at a price near 1.50. The Machine outputs nothing rather than force one.</p></section>`;
+  const r = SUM?.record;
   if (r?.graded){
     h += `<h2 class="sec">RECORD</h2><section class="fr faint">${K}<div class="big2">
       <div><b>${r.wins}/${r.graded}</b><span>won</span></div>
       <div><b>${r.units > 0 ? "+" : ""}${r.units}</b><span>units</span></div></div>
-      <ul class="acca" style="list-style:none;padding:0;margin:12px 0 0">${(HIST?.days || []).slice(0, 7).map(d => `<li><span>${fmt(d.date + "T12:00:00Z", {weekday:"short", day:"numeric", month:"short"})}</span><span>${d.settled ? `${d.wins}/${d.settled}` : "pending"}</span></li>`).join("")}</ul></section>`;
+      <ul class="acca" style="list-style:none;padding:0;margin:12px 0 0">${(HIST?.days || []).slice(0, 7).map(d => `<li><span>${fmt(d.date + "T12:00:00Z", {weekday:"short", day:"numeric", month:"short"})}</span><span>${d.picks ? (d.settled ? `${d.wins}/${d.settled}` : `${d.picks} pending`) : "silent"}</span></li>`).join("")}</ul></section>`;
   }
-  h += `<p class="rule">The number is all the Machine gives. If SportyBet offers less than the minimum price, let it go.</p>`;
+  h += `<p class="rule">Check the team sheets before you act. The Machine won't tell you why.</p>`;
   box.innerHTML = h;
   bindPicks(box);
 }
@@ -532,15 +517,15 @@ async function renderBrief(){
   const box = $("#tab-brief");
   const h = new Date().toLocaleString("en-GB", {timeZone: TZ, hour:"numeric", hour12:false});
   const part = h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
-  const main = (DOC?.fixtures || []).filter(f => (f.corner || "main") === "main" && f.pick);
-  const potd = main.find(f => f.pick_of_the_day);
+  const main = (DOC?.fixtures || []).filter(f => f.pick).sort((a, b) => a.kickoff.localeCompare(b.kickoff));
+  const potd = main.find(f => !f.pick.withdrawn && new Date(f.kickoff) > Date.now()) || main[0];
   const done = main.filter(f => f.pick.result), won = done.filter(f => f.pick.result === "win").length;
   box.innerHTML = hudTop("BRIEF") + `<h1 class="hi">${part}${NAME ? ", " + esc(NAME) : ""}.</h1>
     <p class="sub">${fmt(new Date(), {weekday:"long", day:"numeric", month:"long"})}</p>
-    ${potd ? `<h2 class="sec">THE NUMBER</h2>` + potdCard(potd) : `<h2 class="sec">THE NUMBER</h2><p class="empty">The Machine publishes after its midnight rebuild, around 1:30.</p>`}
+    <h2 class="sec">THE NUMBER</h2>${potd ? potdCard(potd) : `<p class="empty">${DOC ? `Nothing relevant today. ${DOC.studied || 0} matches studied.` : "The Machine publishes after its midnight rebuild, around 1:15."}</p>`}
     <h2 class="sec">TODAY</h2>
     <section class="fr faint">${K}<div class="big2">
-      <div><b>${main.length}</b><span>picks</span></div>
+      <div><b>${main.length}</b><span>relevant</span></div>
       <div><b>${done.length ? `${won}/${done.length}` : "–"}</b><span>settled</span></div>
       <div><b>${CALLS?.calls?.length || 0}</b><span>calls</span></div></div></section>
     <h2 class="sec">YOUR CLUBS</h2><div id="bclubs"><p class="empty">Checking on your clubs…</p></div>`;

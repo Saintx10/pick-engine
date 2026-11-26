@@ -6,8 +6,8 @@
   "compatibility_date": "2026-11-01",
   // keep variables set in the Cloudflare dashboard (e.g. GH_TOKEN) across deploys
   "keep_vars": true,
-  // alarm clock (UTC): 01:15 and 01:45 Lagos picks runs, Monday dream
-  "triggers": { "crons": ["15 0 * * *", "45 0 * * *", "41 2 * * 1"] },
+  // alarm clock (UTC): 00:05 midnight run (+00:35 retry), 11:30 / 16:30 late price checks, Monday shadow review
+  "triggers": { "crons": ["5 0 * * *", "35 0 * * *", "30 11 * * *", "30 16 * * *", "41 2 * * 1"] },
   "assets": {
     "directory": "./app",
     "binding": "ASSETS",

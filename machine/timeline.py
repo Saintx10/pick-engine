@@ -60,30 +60,42 @@ def season(slug: str, year: int) -> list[dict]:
                                  headers={"User-Agent": "Mozilla/5.0 (Vigil)"})
     with urllib.request.urlopen(req, timeout=60) as r:
         events = json.loads(r.read()).get("events", [])
-    out = []
-    for e in events:
-        c = e["competitions"][0]
-        if not c["status"]["type"].get("completed"):
-            continue
-        side = {x["homeAway"]: x for x in c["competitors"]}
-        hid = side["home"]["team"]["id"]
-        goals, cards = [], []
-        for x in c.get("details", []):
-            mi, half = _minute(x.get("clock", {}).get("displayValue", ""))
-            t = 1 if x.get("team", {}).get("id") == hid else 2
-            if x.get("scoringPlay") and not x.get("shootout"):
-                goals.append((mi, half, t))
-            elif x.get("yellowCard") or x.get("redCard"):
-                cards.append((mi, half, t, bool(x.get("redCard"))))
-        st = {}
-        for k, x in side.items():
-            st[k] = {s["name"]: float(s["displayValue"]) for s in x.get("statistics", [])
-                     if s.get("displayValue") not in (None, "")}
-        out.append({"date": e["date"][:10], "home": side["home"]["team"]["displayName"],
-                    "away": side["away"]["team"]["displayName"], "hg": int(side["home"]["score"]),
-                    "ag": int(side["away"]["score"]), "goals": goals, "cards": cards, "stats": st})
+    out = [m for m in (parse_event(e) for e in events) if m]
     path.write_text(json.dumps(out))
     return out
+
+
+def parse_event(e: dict) -> dict | None:
+    """One finished ESPN event -> goals and cards with minutes, plus team stats."""
+    c = e["competitions"][0]
+    if not c["status"]["type"].get("completed"):
+        return None
+    side = {x["homeAway"]: x for x in c["competitors"]}
+    hid = side["home"]["team"]["id"]
+    goals, cards = [], []
+    for x in c.get("details", []):
+        mi, half = _minute(x.get("clock", {}).get("displayValue", ""))
+        t = 1 if x.get("team", {}).get("id") == hid else 2
+        if x.get("scoringPlay") and not x.get("shootout"):
+            goals.append((mi, half, t))
+        elif x.get("yellowCard") or x.get("redCard"):
+            cards.append((mi, half, t, bool(x.get("redCard"))))
+    st = {}
+    for k, x in side.items():
+        st[k] = {s_["name"]: float(s_["displayValue"]) for s_ in x.get("statistics", [])
+                 if s_.get("displayValue") not in (None, "")}
+    return {"date": e["date"][:10], "kickoff": e["date"], "home": side["home"]["team"]["displayName"],
+            "away": side["away"]["team"]["displayName"], "hg": int(side["home"]["score"]),
+            "ag": int(side["away"]["score"]), "goals": goals, "cards": cards, "stats": st}
+
+
+def results_on(slug: str, day: str) -> list[dict]:
+    """Finished matches of one ESPN competition on one date (free, for grading)."""
+    req = urllib.request.Request(f"{ESPN}/{slug}/scoreboard?dates={day.replace('-', '')}",
+                                 headers={"User-Agent": "Mozilla/5.0 (Vigil)"})
+    with urllib.request.urlopen(req, timeout=40) as r:
+        events = json.loads(r.read()).get("events", [])
+    return [m for m in (parse_event(e) for e in events) if m]
 
 
 def actual(m: dict) -> dict:

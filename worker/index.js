@@ -324,7 +324,9 @@ export async function messiStats(env, ctx) {
 const REPO = "Saintx10/pick-engine";
 // UTC times: 00:15 and 00:45 UTC = 01:15 and 01:45 Lagos, just after the
 // API's daily quota resets; Monday 02:41 UTC = weekly dream
-const ALARMS = { "15 0 * * *": ["daily.yml", { mode: "auto" }], "45 0 * * *": ["daily.yml", { mode: "auto" }],
+// UTC. 00:05 midnight run (+00:35 retry), 11:30 and 16:30 late price checks, Monday shadow review
+const ALARMS = { "5 0 * * *": ["daily.yml", { mode: "auto" }], "35 0 * * *": ["daily.yml", { mode: "auto" }],
+  "30 11 * * *": ["daily.yml", { mode: "recheck" }], "30 16 * * *": ["daily.yml", { mode: "recheck" }],
   "41 2 * * 1": ["dream.yml", null] };
 
 async function ring(env, cron) {

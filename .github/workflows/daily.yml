@@ -1,15 +1,14 @@
-name: Morning run (grade, learn, research, publish)
+name: Machine (midnight run, late price checks)
 
 on:
-  # Cloudflare's alarm clock starts this on time (01:15 Lagos). GitHub's own
-  # schedule is a late backup; every run stops at once if today's picks exist.
+  # Cloudflare's alarm clock starts these on time; GitHub's schedule is a late backup.
   schedule:
-    - cron: "15 0 * * *"   # 01:15 Lagos (Cloudflare's alarm normally starts it first)
-    - cron: "17 5 * * *"   # 06:17 backup
+    - cron: "5 0 * * *"
+    - cron: "17 5 * * *"
   workflow_dispatch:
     inputs:
       mode:
-        description: "full (default), refresh (research only new matches) or auto (skip if today's picks exist)"
+        description: "full, auto (skip if today's run exists), recheck (late prices) or grade"
         default: full
 
 permissions:
@@ -22,14 +21,21 @@ concurrency:
 jobs:
   machine:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
+    env:
+      API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+      ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+      FOOTBALL_DATA_ORG_KEY: ${{ secrets.FOOTBALL_DATA_ORG_KEY }}
+      ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+      MODE: ${{ github.event.inputs.mode || 'auto' }}
     steps:
       - uses: actions/checkout@v4
-      - name: Already published today?
-        if: github.event_name == 'schedule' || github.event.inputs.mode == 'auto'
+      - name: Already ran today?
+        if: env.MODE == 'auto'
         run: |
           DAY=$(TZ=Africa/Lagos date +%F)
-          if [ -f "data/picks/$DAY.json" ]; then echo "SKIP=true" >> "$GITHUB_ENV"; echo "Picks for $DAY already published"; fi
+          if [ -f "data/picks/$DAY.json" ] && grep -q '"architecture": "finch"' "data/picks/$DAY.json"; then
+            echo "SKIP=true" >> "$GITHUB_ENV"; echo "Today's run exists"; fi
       - uses: actions/setup-python@v5
         if: env.SKIP != 'true'
         with:
@@ -43,37 +49,25 @@ jobs:
           restore-keys: history-
       - run: pip install -r requirements.txt
         if: env.SKIP != 'true'
-      - name: Midnight reset (wipe short-term memory, verify the sealed core)
-        if: env.SKIP != 'true'
-        run: python -m machine.core reset
-      - name: Grade the last few days
-        if: env.SKIP != 'true'
-        run: python -m machine.grade
+      - name: Grade (free, ESPN) into the append-only ledger
+        if: env.SKIP != 'true' && env.MODE != 'recheck'
+        run: python -m machine.finch grade
         continue-on-error: true
-        env:
-          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
-      - name: Check price moves against closing odds
-        if: env.SKIP != 'true'
-        run: python -m machine.clv
-        continue-on-error: true
-      - name: Learn from the results
-        if: env.SKIP != 'true'
-        run: python -m machine.learn
-        continue-on-error: true
-      - name: Update the Vigil Elo (clubs and national teams)
-        if: env.SKIP != 'true'
+      - name: Update the Vigil Elo
+        if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
         run: python -m machine.elo
         continue-on-error: true
-      - name: Research today and publish picks
-        if: env.SKIP != 'true'
-        run: python -m machine.daily ${{ github.event.inputs.mode == 'refresh' && '--refresh' || '' }}
-        env:
-          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+      - name: Midnight run (reset, verify, scan, simulate, publish)
+        if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
+        run: python -m machine.finch run
+      - name: Late price check
+        if: env.MODE == 'recheck'
+        run: python -m machine.finch recheck
       - name: Save the Machine's memory
         if: env.SKIP != 'true'
         run: |
           git config user.name "the-machine"
           git config user.email "the-machine@users.noreply.github.com"
           git add data app
-          git diff --cached --quiet || git commit -m "Machine: picks for $(TZ=Africa/Lagos date +%F)"
+          git diff --cached --quiet || git commit -m "Machine: $MODE $(TZ=Africa/Lagos date +%F)"
           git pull --rebase && git push

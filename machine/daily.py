@@ -259,11 +259,12 @@ def apply_elo(d: dict, models: dict | None = None) -> None:
 
 
 def gather(api: ApiFootball, day: str, now: datetime, models: dict, history: pd.DataFrame,
-           existing: dict | None = None) -> list[dict]:
+           existing: dict | None = None, fixtures: list | None = None, lineup_api: bool = True) -> list[dict]:
     until = window_end(day)
-    pool = api.get("fixtures", date=day, timezone=TIMEZONE)
+    pool = [] if fixtures is not None else api.get("fixtures", date=day, timezone=TIMEZONE)
     try:  # matches after midnight up to 06:00 (e.g. MLS) live on tomorrow's list
-        pool = pool + api.get("fixtures", date=(until.date()).isoformat(), timezone=TIMEZONE)
+        if fixtures is None:
+            pool = pool + api.get("fixtures", date=(until.date()).isoformat(), timezone=TIMEZONE)
     except Exception as exc:
         print("tomorrow's fixtures:", exc)
     ppg = {}
@@ -279,8 +280,11 @@ def gather(api: ApiFootball, day: str, now: datetime, models: dict, history: pd.
         names = list(ppg[code])
         get = lambda n: ppg[code].get(match(n, names), 1.3) if names else 1.3
         return get(f["teams"]["home"]["name"]) + get(f["teams"]["away"]["name"])
-    main = choose_fixtures(pool, now, until, COMPETITIONS, MAX_FIXTURES, size)
-    mls = choose_fixtures(pool, now, until, MLS, MLS_MAX)
+    if fixtures is not None:
+        main, mls = fixtures, []
+    else:
+        main = choose_fixtures(pool, now, until, COMPETITIONS, MAX_FIXTURES, size)
+        mls = choose_fixtures(pool, now, until, MLS, MLS_MAX)
     recent = archive_results(api, day)
     dossiers, tables = [], {}
     existing = existing or {}
@@ -385,7 +389,7 @@ def gather(api: ApiFootball, day: str, now: datetime, models: dict, history: pd.
             attempt("form", form)
 
             def lineups():
-                build_lineups(d, api, fd_code, lid)
+                build_lineups(d, api if lineup_api else None, fd_code, lid)
             attempt("lineups", lineups)
 
             def ext():
