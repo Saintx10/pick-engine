@@ -110,50 +110,53 @@
    }
   },
   {
-   "fixture_id": 1636343,
-   "kickoff": "2026-11-26T21:00:00+01:00",
-   "competition": "UEFA Europa League",
-   "home": "Sunderland",
-   "away": "Jagiellonia",
-   "home_logo": "https://media.api-sports.io/football/teams/746.png",
-   "away_logo": "https://media.api-sports.io/football/teams/336.png",
+   "fixture_id": 1636426,
+   "kickoff": "2026-11-26T18:45:00+01:00",
+   "competition": "UEFA Conference League",
+   "home": "FC Iberia 1999",
+   "away": "Getafe",
+   "home_logo": "https://media.api-sports.io/football/teams/3502.png",
+   "away_logo": "https://media.api-sports.io/football/teams/546.png",
    "final_score": null,
    "pick": {
-    "market": "2nd Half - Handicap X:Y",
-    "selection": "Away (0:2)",
+    "market": "1X2",
+    "selection": "Away",
     "min_odds": 1.4,
     "result": null
    },
    "prediction": {
-    "score": "2-0",
+    "score": "0-1",
     "scorers": {
-     "home": [],
+     "home": [
+      "Jemali-Giorgi Jinjolava",
+      "Amiran Dzagania"
+     ],
      "away": []
     }
    }
   },
   {
-   "fixture_id": 1636294,
-   "kickoff": "2026-11-26T21:00:00+01:00",
-   "competition": "UEFA Europa League",
-   "home": "Lyon",
-   "away": "Lillestrom",
-   "home_logo": "https://media.api-sports.io/football/teams/80.png",
-   "away_logo": "https://media.api-sports.io/football/teams/321.png",
+   "fixture_id": 1636381,
+   "kickoff": "2026-11-26T18:45:00+01:00",
+   "competition": "UEFA Conference League",
+   "home": "Ajax",
+   "away": "FC Thun",
+   "home_logo": "https://media.api-sports.io/football/teams/194.png",
+   "away_logo": "https://media.api-sports.io/football/teams/1012.png",
    "final_score": null,
    "pick": {
-    "market": "Handicap",
-    "selection": "Away (0:3)",
-    "min_odds": 1.48,
+    "market": "2nd Half - GG/NG",
+    "selection": "No",
+    "min_odds": 1.4,
     "result": null
    },
    "prediction": {
-    "score": "2-0",
+    "score": "3-0",
     "scorers": {
      "home": [],
      "away": [
-      "Gustav Nyheim",
-      "Ylldren Ibrahimaj"
+      "Furkan Dursun",
+      "Brighton Labeau"
      ]
     }
    }
