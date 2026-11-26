@@ -7,3 +7,6 @@
 
 ## 2026-11-23 17:06
 - New challenger running in the shadows: performance 25%->27%, squad 20%->19%
+
+## 2026-11-26 midnight
+- Short-term memory wiped (0 files). Rebuilt from core v0 sealed 2026-11-26T01:30+01:00.
