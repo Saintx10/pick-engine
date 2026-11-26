@@ -125,7 +125,12 @@ function parseRSS(xml) {
     let title = get("title");
     const source = get("source") || get("News:Source");
     if (source && title.endsWith(" - " + source)) title = title.slice(0, -(source.length + 3));
-    items.push({ title, link: get("link"), source, date: new Date(get("pubDate")).toISOString() });
+    const attr = re => (it.match(re) || [])[1];
+    let image = get("News:Image") || attr(/<media:content[^>]*url="([^"]+)"/) || attr(/<media:thumbnail[^>]*url="([^"]+)"/) ||
+      attr(/<enclosure[^>]*url="([^"]+\.(?:jpe?g|png|webp)[^"]*)"/);
+    if (image) image = decode(image).replace("&pid=News", "&pid=News&w=800&h=450&c=14").replace(/\/(240|320|480)\/cpsprodpb/, "/800/cpsprodpb");
+    const summary = get("description").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 240);
+    items.push({ title, link: get("link"), source, date: new Date(get("pubDate")).toISOString(), image, summary });
   }
   return items;
 }
@@ -145,7 +150,8 @@ async function espnNews(spec, ctx) {
   const [, lg, team] = spec.split(":");
   const d = await cachedFetch(`${ESPN}/${lg}/news?team=${team}&limit=40`, TTL.news, ctx);
   return (d.articles || []).filter(a => a.type !== "Media").map(a => ({
-    title: a.headline, link: a.links?.web?.href, source: "ESPN", date: a.published }));
+    title: a.headline, link: a.links?.web?.href, source: "ESPN", date: a.published,
+    image: a.images?.[0]?.url, summary: (a.description || "").slice(0, 240) }));
 }
 
 export async function news(hub, env, ctx, part = 0) {
@@ -191,7 +197,9 @@ function eventRow(e, league, teamLabel) {
   const comp = (c.competitors || []).map(side);
   return { id: e.id, league, date: e.date, name: e.name, competition: LEAGUE_NAMES[league] || e.league?.abbreviation || league,
     state: st.state, detail: st.shortDetail || st.description, clock: c.status?.displayClock,
-    home: comp.find(x => x.home), away: comp.find(x => !x.home), team: teamLabel };
+    home: comp.find(x => x.home), away: comp.find(x => !x.home), team: teamLabel,
+    tv: [...new Set([...(c.broadcasts || []).flatMap(b => b.names || []), ...(c.geoBroadcasts || []).map(b => b.media?.shortName)].filter(Boolean))].slice(0, 4),
+    venue: c.venue?.fullName };
 }
 
 function vigilFor(doc, ev, hub) {

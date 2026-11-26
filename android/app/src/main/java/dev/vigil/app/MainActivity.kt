@@ -29,7 +29,8 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         web = WebView(this).apply {
-            setBackgroundColor(Color.parseColor("#D5DBDC"))
+            setBackgroundColor(Color.parseColor("#101314"))
+            addJavascriptInterface(Bridge(this@MainActivity), "VigilApp")
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
             settings.cacheMode = WebSettings.LOAD_DEFAULT
@@ -38,7 +39,8 @@ class MainActivity : AppCompatActivity() {
                 override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                     val uri = request.url
                     if (uri.host == home.host) return false
-                    startActivity(Intent(Intent.ACTION_VIEW, uri))  // other links open in the browser
+                    // nothing leaves Vigil: outside links open in the in-app reader
+                    startActivity(Intent(this@MainActivity, ReaderActivity::class.java).putExtra("url", uri.toString()))
                     return true
                 }
                 override fun onPageFinished(view: WebView, url: String) {
@@ -50,8 +52,8 @@ class MainActivity : AppCompatActivity() {
             }
         }
         refresh = SwipeRefreshLayout(this).apply {
-            setColorSchemeColors(Color.parseColor("#1D2528"))
-            setProgressBackgroundColorSchemeColor(Color.parseColor("#F2C300"))
+            setColorSchemeColors(Color.parseColor("#101314"))
+            setProgressBackgroundColorSchemeColor(Color.parseColor("#F2C230"))
             addView(web, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
             setOnRefreshListener {
                 if (web.url?.startsWith("file:") == true) web.loadUrl(home.toString()) else web.reload()
@@ -65,7 +67,20 @@ class MainActivity : AppCompatActivity() {
                 if (web.canGoBack()) web.goBack() else finish()
             }
         })
-        if (savedInstanceState != null) web.restoreState(savedInstanceState) else web.loadUrl(home.toString())
+        Notify.channels(this)
+        if (android.os.Build.VERSION.SDK_INT >= 33) requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 7)
+        Watch.start(this)
+        if (savedInstanceState != null) web.restoreState(savedInstanceState) else web.loadUrl(withTab(intent))
+    }
+
+    private fun withTab(i: Intent?): String {
+        val tab = i?.getStringExtra("tab") ?: return home.toString()
+        return home.buildUpon().fragment(tab).build().toString()
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        intent.getStringExtra("tab")?.let { web.evaluateJavascript("window.show && show('$it')", null) }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

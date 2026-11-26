@@ -23,7 +23,13 @@ def public(doc: dict) -> dict:
                                      "scorers": {s: [x["name"] for x in (pr.get("scorers") or {}).get(s, [])[:2]]
                                                  for s in ("home", "away")}}})
     acca = doc.get("accumulator")
-    return {"date": doc.get("date"), "generated_at": doc.get("generated_at"), "fixtures": out,
+    core = {}
+    try:
+        lock = json.loads((ROOT / "data" / "state" / "core.lock").read_text())
+        core = {"version": doc.get("brain_version", 0), "sealed_at": lock.get("sealed_at")}
+    except Exception:
+        pass
+    return {"date": doc.get("date"), "generated_at": doc.get("generated_at"), "core": core, "fixtures": out,
             "accumulator": {"legs": acca["legs"], "min_odds": acca.get("min_odds")} if acca else None}
 
 
