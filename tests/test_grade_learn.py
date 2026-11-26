@@ -48,10 +48,11 @@ def test_learn_runs(tmp_path, monkeypatch):
                      "min_odds": 2.1, "drivers": json.dumps([["performance", 0.7], ["squad", 0.3]]),
                      "result": "lose" if i > 35 else ("win" if rng.random() < 0.5 else "lose")})
     pd.DataFrame(rows).to_csv(tmp_path / "ledger.csv", index=False)
-    learn.learn()
+    learn.learn()                                       # a normal day: record only
+    assert not (tmp_path / "state" / "brain.json").exists()  # no moods, no changes
+    monkeypatch.setattr(learn, "DREAM", True)
+    learn.learn()                                       # the weekly dream
     brain = json.loads((tmp_path / "state" / "brain.json").read_text())
-    assert brain["gates"]["min_edge"] > 0.03          # humility mode kicked in
+    assert brain["gates"]["min_edge"] == learn.GATES["min_edge"]   # a losing run is no grudge
     assert (tmp_path / "state" / "challenger.json").exists()
-    assert "Humility" in (tmp_path / "journal.md").read_text()
-    # focus: 60 picks in one market with losing results lowers its multiplier
-    assert brain["focus"]["market"]["1X2"] < 1.0
+    assert brain["focus"] == {}                                      # equal value

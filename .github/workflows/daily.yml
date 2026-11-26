@@ -43,6 +43,9 @@ jobs:
           restore-keys: history-
       - run: pip install -r requirements.txt
         if: env.SKIP != 'true'
+      - name: Midnight reset (wipe short-term memory, verify the sealed core)
+        if: env.SKIP != 'true'
+        run: python -m machine.core reset
       - name: Grade the last few days
         if: env.SKIP != 'true'
         run: python -m machine.grade

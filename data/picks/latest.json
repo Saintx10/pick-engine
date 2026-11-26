@@ -1,6 +1,6 @@
 {
  "date": "2026-11-26",
- "generated_at": "2026-11-26T01:23+01:00",
+ "generated_at": "2026-11-26T01:32+01:00",
  "brain_version": 0,
  "requests_used": 28,
  "pick_of_the_day": 5,
@@ -175,6 +175,20 @@
    "thesis": [],
    "sharp": null,
    "ghost_picks": [],
+   "anomalies": {
+    "gap": -0.187,
+    "flags": [
+     "Lech Poznan missing 6 players"
+    ],
+    "home": {
+     "xi_loss": 0.002,
+     "absent": 3
+    },
+    "away": {
+     "xi_loss": 0.019,
+     "absent": 6
+    }
+   },
    "pick_of_the_day": false
   },
   {
@@ -282,8 +296,8 @@
     }
    },
    "adjustments": {
-    "goals_a": 0.0066,
-    "goals_h": -0.035
+    "goals_h": -0.035,
+    "goals_a": 0.0066
    },
    "candidates_considered": 23,
    "verdict": "PICK",
@@ -381,6 +395,24 @@
      "priced": false
     }
    ],
+   "anomalies": {
+    "gap": 0.187,
+    "flags": [
+     "AC Milan missing 9 players"
+    ],
+    "home": {
+     "absent": 5
+    },
+    "away": {
+     "gf_rate": 2.8,
+     "ga_rate": 1.4,
+     "streak": 1,
+     "streak_kind": "W",
+     "rest": 4,
+     "xi_loss": 0.013,
+     "absent": 9
+    }
+   },
    "pick_of_the_day": false
   },
   {
@@ -492,8 +524,8 @@
     }
    },
    "adjustments": {
-    "goals_a": -0.0011,
-    "goals_h": 0.0019
+    "goals_h": 0.0019,
+    "goals_a": -0.0011
    },
    "candidates_considered": 19,
    "verdict": "PICK",
@@ -590,6 +622,29 @@
      "priced": false
     }
    ],
+   "anomalies": {
+    "gap": -0.272,
+    "flags": [
+     "Bournemouth have won 5 in a row"
+    ],
+    "home": {
+     "gf_rate": 0.6,
+     "ga_rate": 1.2,
+     "streak": 1,
+     "streak_kind": "W",
+     "rest": 5,
+     "absent": 3
+    },
+    "away": {
+     "gf_rate": 2.2,
+     "ga_rate": 0.2,
+     "streak": 5,
+     "streak_kind": "W",
+     "rest": 5,
+     "xi_loss": 0.0,
+     "absent": 3
+    }
+   },
    "pick_of_the_day": false
   },
   {
@@ -813,6 +868,23 @@
      "priced": false
     }
    ],
+   "anomalies": {
+    "gap": 0.247,
+    "flags": [],
+    "home": {
+     "xi_loss": 0.0,
+     "absent": 2
+    },
+    "away": {
+     "gf_rate": 2.0,
+     "ga_rate": 1.8,
+     "streak": 1,
+     "streak_kind": "W",
+     "rest": 5,
+     "xi_loss": 0.0,
+     "absent": 2
+    }
+   },
    "pick_of_the_day": false
   },
   {
@@ -1019,6 +1091,22 @@
      "priced": false
     }
    ],
+   "anomalies": {
+    "gap": -0.244,
+    "flags": [],
+    "home": {
+     "absent": 1
+    },
+    "away": {
+     "gf_rate": 1.8,
+     "ga_rate": 1.2,
+     "streak": 1,
+     "streak_kind": "L",
+     "rest": 18,
+     "xi_loss": 0.0,
+     "absent": 1
+    }
+   },
    "pick_of_the_day": false
   },
   {
@@ -1149,8 +1237,8 @@
     }
    },
    "adjustments": {
-    "goals_a": 0.0033,
-    "goals_h": -0.0032
+    "goals_h": -0.0032,
+    "goals_a": 0.0033
    },
    "candidates_considered": 22,
    "verdict": "PICK",
@@ -1244,6 +1332,32 @@
      "priced": false
     }
    ],
+   "anomalies": {
+    "gap": 0.074,
+    "flags": [
+     "Crystal Palace have lost 5 in a row",
+     "Crystal Palace conceding 3.0 a game lately",
+     "Real Sociedad missing 6 players"
+    ],
+    "home": {
+     "gf_rate": 0.6,
+     "ga_rate": 3.0,
+     "streak": 5,
+     "streak_kind": "L",
+     "rest": 5,
+     "xi_loss": 0.02,
+     "absent": 4
+    },
+    "away": {
+     "gf_rate": 2.2,
+     "ga_rate": 1.6,
+     "streak": 2,
+     "streak_kind": "W",
+     "rest": 4,
+     "xi_loss": 0.0,
+     "absent": 6
+    }
+   },
    "pick_of_the_day": true
   },
   {
@@ -1471,6 +1585,25 @@
      "priced": false
     }
    ],
+   "anomalies": {
+    "gap": -0.223,
+    "flags": [
+     "Juventus missing 7 players"
+    ],
+    "home": {
+     "gf_rate": 2.0,
+     "ga_rate": 0.8,
+     "streak": 1,
+     "streak_kind": "W",
+     "rest": 4,
+     "xi_loss": 0.126,
+     "absent": 7
+    },
+    "away": {
+     "xi_loss": 0.0,
+     "absent": 2
+    }
+   },
    "pick_of_the_day": false
   },
   {
@@ -1672,6 +1805,17 @@
      "priced": false
     }
    ],
+   "anomalies": {
+    "gap": -0.029,
+    "flags": [],
+    "home": {
+     "absent": 3
+    },
+    "away": {
+     "xi_loss": 0.0,
+     "absent": 0
+    }
+   },
    "pick_of_the_day": false
   },
   {
@@ -1764,8 +1908,8 @@
     }
    },
    "adjustments": {
-    "goals_a": 0.0032,
-    "goals_h": -0.0068
+    "goals_h": -0.0068,
+    "goals_a": 0.0032
    },
    "candidates_considered": 22,
    "verdict": "PICK",
@@ -1863,6 +2007,28 @@
      "priced": false
     }
    ],
+   "anomalies": {
+    "gap": 0.039,
+    "flags": [
+     "Rennes conceding 2.4 a game lately"
+    ],
+    "home": {
+     "gf_rate": 1.6,
+     "ga_rate": 2.2,
+     "streak": 2,
+     "streak_kind": "D",
+     "rest": 5,
+     "absent": 1
+    },
+    "away": {
+     "gf_rate": 2.0,
+     "ga_rate": 2.4,
+     "streak": 1,
+     "streak_kind": "L",
+     "rest": 4,
+     "absent": 1
+    }
+   },
    "pick_of_the_day": false
   },
   {
@@ -2070,6 +2236,22 @@
      "priced": true
     }
    ],
+   "anomalies": {
+    "gap": -0.277,
+    "flags": [],
+    "home": {
+     "gf_rate": 1.0,
+     "ga_rate": 1.0,
+     "streak": 1,
+     "streak_kind": "W",
+     "rest": 5,
+     "absent": 5
+    },
+    "away": {
+     "xi_loss": 0.0,
+     "absent": 2
+    }
+   },
    "pick_of_the_day": false
   },
   {
@@ -2292,6 +2474,25 @@
      "priced": false
     }
    ],
+   "anomalies": {
+    "gap": -0.268,
+    "flags": [
+     "Marseille have won 4 in a row"
+    ],
+    "home": {
+     "gf_rate": 3.0,
+     "ga_rate": 1.8,
+     "streak": 4,
+     "streak_kind": "W",
+     "rest": 4,
+     "xi_loss": 0.0,
+     "absent": 2
+    },
+    "away": {
+     "xi_loss": 0.0,
+     "absent": 1
+    }
+   },
    "pick_of_the_day": false
   },
   {
@@ -2403,8 +2604,8 @@
     }
    },
    "adjustments": {
-    "goals_a": -0.0691,
-    "goals_h": -0.025
+    "goals_h": -0.025,
+    "goals_a": -0.0691
    },
    "candidates_considered": 23,
    "verdict": "PICK",
@@ -2502,6 +2703,25 @@
      "priced": false
     }
    ],
+   "anomalies": {
+    "gap": 0.203,
+    "flags": [
+     "AZ Alkmaar missing 7 players",
+     "Sparta Praha missing 6 players"
+    ],
+    "home": {
+     "absent": 6
+    },
+    "away": {
+     "gf_rate": 2.2,
+     "ga_rate": 1.8,
+     "streak": 1,
+     "streak_kind": "D",
+     "rest": 4,
+     "xi_loss": 0.193,
+     "absent": 7
+    }
+   },
    "pick_of_the_day": false
   }
  ]

@@ -199,9 +199,7 @@ function vigilFor(doc, ev, hub) {
   const hit = (doc.fixtures || []).find(f => hub.match.some(m => (f.home + " " + f.away).includes(m)) &&
     Math.abs(new Date(f.kickoff) - new Date(ev.date)) < 6 * 3600e3);
   if (!hit) return null;
-  return { tier: hit.tier, pick: hit.pick && { market: hit.pick.market, selection: hit.pick.selection, p: hit.pick.p,
-    min_odds: hit.pick.min_odds, why: hit.pick.why, result: hit.pick.result }, home: hit.home, away: hit.away,
-    prediction: hit.prediction, research_score: hit.research_score };
+  return { pick: hit.pick, home: hit.home, away: hit.away, prediction: hit.prediction };
 }
 
 export async function matches(hub, env, ctx) {

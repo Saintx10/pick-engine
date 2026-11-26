@@ -24,6 +24,7 @@ from . import elo
 from . import players as PL
 from .simulate import MatchExpectation
 from .statlines import anchor_stats
+from .anomaly import calls, scan
 from .decide import accumulator, evaluate, pick_of_the_day
 from .history import load
 from .market import anchor_goals, market_probs, parse_odds
@@ -57,10 +58,8 @@ def window_end(day: str) -> datetime:
 
 def choose_fixtures(all_fixtures: list, now: datetime, until: datetime, comps: dict, limit: int,
                     size=None) -> list:
-    """Followed clubs first, then by competition priority, spreading the
-    slots across leagues (round-robin) instead of taking the earliest
-    kickoffs from one league."""
-    from .config import FOLLOWED_TEAMS
+    """By competition priority, spreading the slots across leagues
+    (round-robin). Equal value: no club is favoured, not even ours."""
     keep, seen = [], set()
     for f in all_fixtures:
         lid = f["league"]["id"]
@@ -71,9 +70,7 @@ def choose_fixtures(all_fixtures: list, now: datetime, until: datetime, comps: d
             continue
         seen.add(f["fixture"]["id"])
         keep.append((comps[lid][1], ko, f))
-    followed = [x for x in keep if {x[2]["teams"]["home"]["id"], x[2]["teams"]["away"]["id"]} & FOLLOWED_TEAMS]
-    rest = [x for x in keep if x not in followed]
-    chosen = [x[2] for x in sorted(followed, key=lambda x: x[1])]
+    rest, chosen = keep, []
     for prio in sorted({x[0] for x in rest}):
         by_league = {}
         # within a league the biggest match first (both teams' points per game)
@@ -425,13 +422,17 @@ def analyse(dossiers: list[dict], state: dict) -> list[dict]:
         apply_elo(d)
         if d.get("anchored") and d.get("quotes"):
             d["anchored"], d["stat_anchor"] = anchor_stats(d["anchored"], d["quotes"])
+        d["anomalies"] = scan(d)  # noticed and logged; no influence until proven
         if not d.get("anchored"):
             out.append({"verdict": "NO BET", "reasons": ["Not enough data was gathered for this fixture"]})
             continue
         results = {name: (fn(d, state.get("performance_shrink")) if name == "performance" else fn(d))
                    for name, fn in P.ALL.items()}
-        out.append(evaluate(d, results, catalog, state["weights"], state["gates"],
-                            focus=state.get("focus")))
+        dec = evaluate(d, results, catalog, state["weights"], state["gates"])
+        an = d["anomalies"]
+        dec["anomalies"] = {"gap": an.get("gap"), "flags": [t for _, t in an["flags"]],
+                            "home": an["home"], "away": an["away"]}
+        out.append(dec)
     return out
 
 
@@ -506,8 +507,10 @@ def publish(day: str, dossiers: list[dict], decisions: list[dict], used: int, st
     path.write_text(text)
     (PICKS / "latest.json").write_text(text)
     if PICKS == ROOT / "data" / "picks":  # never from tests or previews
-        APP_LATEST.write_text(text)  # served by the app host
-        from .feed import build_history
+        from .feed import build_history, write_public
+        write_public(doc)  # the app only ever sees the number
+        (ROOT / "app" / "calls.json").write_text(json.dumps(
+            {"date": day, "calls": calls(dossiers, decisions, day)}, indent=1))
         build_history()
     return path
 

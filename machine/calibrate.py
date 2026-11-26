@@ -122,6 +122,17 @@ def fit(res: pd.DataFrame) -> dict:
             "loglik_gain_per_game": round(float((ll0 - ll1) / len(y)), 5), "signals": sig}
 
 
+def heldout_nll(res: pd.DataFrame, coef: dict) -> float:
+    """Average Poisson negative log-likelihood of goals under given coefficients."""
+    y = np.concatenate([res["hg"], res["ag"]]).astype(float)
+    eta = np.zeros(len(y))
+    for s_ in SIGNALS:
+        if coef.get(s_):
+            eta += coef[s_] * np.concatenate([res[f"{s_}_h"], res[f"{s_}_a"]])
+    mu = np.concatenate([res["mk_h"], res["mk_a"]]) * np.exp(eta)
+    return float(np.mean(mu - y * np.log(mu)))
+
+
 def dream():
     """Weekly: re-test every signal on the last three seasons plus this one
     and update the coefficients the Machine uses. Only signals with solid
@@ -135,20 +146,36 @@ def dream():
     for s in seasons:
         rows += rows_for_season(df, s)
     res = pd.DataFrame(rows)
-    out = fit(res)
-    coef = {}
-    for name, v in out["signals"].items():
-        coef[name] = round(float(np.clip(v["beta"] / 2, -0.15, 0.15)), 4) if abs(v["z"]) >= 2 else 0.0
     STATE.mkdir(parents=True, exist_ok=True)
     path = STATE / "coef.json"
     old = json.loads(path.read_text())["coef"] if path.exists() else {}
-    path.write_text(json.dumps({"coef": coef, "seasons": seasons, "fit": out,
+
+    def propose(frame):
+        o = fit(frame)
+        return o, {n: round(float(np.clip(v["beta"] / 2, -0.15, 0.15)), 4) if abs(v["z"]) >= 2 else 0.0
+                   for n, v in o["signals"].items()}
+
+    # Finch's gate: a change must prove itself on matches it never saw.
+    # Fit on past seasons, test on the current one against today's coefficients.
+    past, now = res[res["date"] < res["date"].max() - pd.Timedelta(days=120)], \
+        res[res["date"] >= res["date"].max() - pd.Timedelta(days=120)]
+    _, trial = propose(past)
+    ll_old, ll_new = heldout_nll(now, old), heldout_nll(now, trial)
+    out, coef = propose(res)
+    if ll_new > ll_old:
+        verdict = f"Rejected: the new self did worse on unseen matches ({ll_new:.4f} vs {ll_old:.4f} per game)."
+        coef = dict(old) if old else {k: 0.0 for k in coef}
+    else:
+        verdict = f"Accepted: better on unseen matches ({ll_new:.4f} vs {ll_old:.4f} per game)."
+        # bounded: no coefficient moves more than 0.03 in one week
+        coef = {k: round(float(np.clip(v, old.get(k, 0.0) - 0.03, old.get(k, 0.0) + 0.03)), 4) for k, v in coef.items()}
+    path.write_text(json.dumps({"coef": coef, "seasons": seasons, "fit": out, "gate": verdict,
                                 "updated": date.today().isoformat()}, indent=1))
     changes = [f"{k}: {old.get(k, 'none')} -> {v}" for k, v in coef.items() if old.get(k) != v]
     JOURNAL.mkdir(parents=True, exist_ok=True)
     with open(JOURNAL / "journal.md", "a") as fh:
         fh.write(f"\n## {date.today().isoformat()} dream\n- Replayed {out['n_team_games'] // 2} matches "
-                 f"({', '.join(seasons)}). " + ("Changed: " + "; ".join(changes) if changes else "No changes.") + "\n")
+                 f"({', '.join(seasons)}). " + ("Changed: " + "; ".join(changes) if changes else "No changes.") + " " + verdict + "\n")
     print(json.dumps(coef), *changes, sep="\n")
 
 

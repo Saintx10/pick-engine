@@ -83,6 +83,20 @@ def quality(r: dict) -> float | None:
     return None
 
 
+DREAM = False
+
+
+def _publish(rec, recent, nr, champ, brain):
+    """Public summary for the app: results only, the brain stays private."""
+    summary = {"record": rec, "recent": recent, "leans": nr,
+               "all_picks": record(champ[champ["kind"].isin(["pick", "lean"])]),
+               "brain_version": brain.get("version", 0),
+               "updated": datetime.now(ZoneInfo(TIMEZONE)).isoformat(timespec="minutes")}
+    (JOURNAL / "summary.json").write_text(json.dumps(summary, indent=1, default=float))
+    if JOURNAL == ROOT / "data" / "journal":  # never from tests
+        (ROOT / "app" / "summary.json").write_text(json.dumps(summary, indent=1, default=float))
+
+
 def learn():
     ledger = JOURNAL / "ledger.csv"
     if not ledger.exists():
@@ -99,26 +113,13 @@ def learn():
     picks = champ[champ["kind"] == "pick"]
     rec = record(picks)
 
-    # 2. humility mode on the last 25 picks
     recent = record(picks.tail(25))
-    if recent.get("clv_n", 0) >= 20 and recent["clv"] < -0.02:
-        new = min(round(g["min_edge"] + 0.01, 3), 0.08)
-        if new != g["min_edge"]:
-            notes.append(f"Humility mode: the market moved against the last {recent['clv_n']} picks "
-                         f"(average {recent['clv']:+.1%}). Edge bar {g['min_edge']:.0%} -> {new:.0%}")
-            g["min_edge"] = new
-    elif recent.get("graded", 0) >= 15:
-        if recent["luck_z"] < -2:
-            new = min(round(g["min_edge"] + 0.01, 3), 0.08)
-            if new != g["min_edge"]:
-                notes.append(f"Humility mode: last {recent['graded']} picks won {recent['wins']} vs "
-                             f"{recent['expected_wins']} expected (z={recent['luck_z']}). Edge bar {g['min_edge']:.0%} -> {new:.0%}")
-                g["min_edge"] = new
-        elif recent["luck_z"] > 0 and g["min_edge"] > start["min_edge"]:
-            new = round(max(start["min_edge"], g["min_edge"] - 0.005), 3)
-            notes.append(f"Recovered (z={recent['luck_z']}): edge bar eased to {new:.1%}")
-            g["min_edge"] = new
-
+    # Finch: no moods. A bad (or good) run never changes the Machine on the
+    # day. Everything below is weekly-dream only, and goes through a gate.
+    if not DREAM:
+        _publish(rec, recent, record(champ[champ["kind"].isin(["nobet_nearest", "lean"])].tail(60)), champ, brain)
+        print(json.dumps(rec))
+        return
     # 3 + 4. research bar from realised results and ghost picks
     if len(picks) >= 60:
         b = picks.assign(bucket=(picks["research_score"] // 5) * 5)
@@ -186,35 +187,16 @@ def learn():
         notes.append("New challenger running in the shadows: " +
                      ", ".join(f"{k} {brain_w[k]:.0%}->{new_w[k]:.0%}" for k in brain_w if abs(new_w[k] - brain_w[k]) >= 0.005))
 
-    # focus: lean into the leagues and markets the Machine actually beats
-    played = champ[champ["kind"].isin(["pick", "lean"])]
-    focus = {"league": {}, "market": {}}
-    old_focus = brain.get("focus", {"league": {}, "market": {}})
-    for dim, col in (("league", "league_code"), ("market", "market")):
-        for key, x in played.assign(**{col: played[col].fillna("EUR")}).groupby(col):
-            r = record(x)
-            q = quality(r)
-            if q is None:
-                continue
-            n = r["clv_n"] if r.get("clv_n", 0) >= 15 else r["graded"]
-            mult = float(np.clip(1 + 3 * q * n / (n + 30), 0.7, 1.3))
-            focus[dim][str(key)] = round(mult, 3)
-            before = old_focus.get(dim, {}).get(str(key), 1.0)
-            if abs(mult - before) >= 0.1:
-                notes.append(f"Focus on {dim} '{key}': {before:.2f} -> {mult:.2f} "
-                             f"({r['graded']} picks, quality {q:+.1%})")
-    brain["focus"] = focus
+    # equal value: no league or market is worth more than another
+    brain["focus"] = {}
     brain["gates"] = g
     _save("brain.json", brain)
-    # public summary for the app: results only, the brain stays private
-    summary = {"record": rec, "recent": recent, "leans": nr, "all_picks": record(champ[champ["kind"].isin(["pick", "lean"])]), "brain_version": brain.get("version", 0),
-               "updated": datetime.now(ZoneInfo(TIMEZONE)).isoformat(timespec="minutes")}
-    (JOURNAL / "summary.json").write_text(json.dumps(summary, indent=1, default=float))
-    if JOURNAL == ROOT / "data" / "journal":  # never from tests
-        (ROOT / "app" / "summary.json").write_text(json.dumps(summary, indent=1, default=float))
+    _publish(rec, recent, nr, champ, brain)
     _log(notes)
     print(json.dumps(rec), *notes, sep="\n")
 
 
 if __name__ == "__main__":
+    import sys
+    DREAM = "--dream" in sys.argv
     learn()
