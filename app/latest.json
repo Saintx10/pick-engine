@@ -1,6 +1,6 @@
 {
  "date": "2026-11-26",
- "generated_at": "2026-11-26T03:08+01:00",
+ "generated_at": "2026-11-26T06:50+01:00",
  "core": {
   "version": "m202611260137",
   "sealed_at": "2026-11-26T01:30+01:00"
@@ -8,6 +8,36 @@
  "studied": 30,
  "eligible": 36,
  "fixtures": [
+  {
+   "fixture_id": 1636393,
+   "kickoff": "2026-11-26T18:45:00+01:00",
+   "competition": "UEFA Conference League",
+   "round": "League Stage - 4",
+   "home": "Brann",
+   "away": "Aarhus",
+   "home_logo": "https://media.api-sports.io/football/teams/319.png",
+   "away_logo": "https://media.api-sports.io/football/teams/406.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "2nd Half - GG/NG",
+    "selection": "No",
+    "min_odds": 1.5,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "prediction": {
+    "score": "1-1",
+    "scorers": {
+     "home": [
+      "Niklas Castro",
+      "Noah Holm"
+     ],
+     "away": []
+    }
+   }
+  },
   {
    "fixture_id": 1636255,
    "kickoff": "2026-11-26T18:45:00+01:00",
@@ -20,8 +50,8 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "Away O/U",
-    "selection": "Under 2.5",
+    "market": "Home O/U",
+    "selection": "Under 1.5",
     "min_odds": 1.5,
     "result": null,
     "withdrawn": false,
@@ -53,9 +83,9 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "Away O/U",
-    "selection": "Under 2.5",
-    "min_odds": 1.52,
+    "market": "2nd Half - Away Team Total",
+    "selection": "Under 1.5",
+    "min_odds": 1.5,
     "result": null,
     "withdrawn": false,
     "proven_value": false
@@ -86,9 +116,9 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "2nd Half - 1X2",
-    "selection": "Home",
-    "min_odds": 1.57,
+    "market": "1st Half - Home O/U",
+    "selection": "Over 0.5",
+    "min_odds": 1.5,
     "result": null,
     "withdrawn": false,
     "proven_value": false
@@ -116,9 +146,9 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "1st Half - 1X2",
-    "selection": "Away",
-    "min_odds": 1.55,
+    "market": "Away To Win Both Halves",
+    "selection": "No",
+    "min_odds": 1.5,
     "result": null,
     "withdrawn": false,
     "proven_value": false
@@ -146,9 +176,9 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "2nd Half - Total",
-    "selection": "Under 1.5",
-    "min_odds": 1.55,
+    "market": "2nd Half - Away Team Total",
+    "selection": "Over 0.5",
+    "min_odds": 1.5,
     "result": null,
     "withdrawn": false,
     "proven_value": false
@@ -165,6 +195,33 @@
    }
   },
   {
+   "fixture_id": 1636301,
+   "kickoff": "2026-11-26T21:00:00+01:00",
+   "competition": "UEFA Europa League",
+   "round": "League Stage - 5",
+   "home": "NEC Nijmegen",
+   "away": "Rennes",
+   "home_logo": "https://media.api-sports.io/football/teams/413.png",
+   "away_logo": "https://media.api-sports.io/football/teams/94.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "2nd Half - GG/NG",
+    "selection": "No",
+    "min_odds": 1.5,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "prediction": {
+    "score": "1-1",
+    "scorers": {
+     "home": [],
+     "away": []
+    }
+   }
+  },
+  {
    "fixture_id": 1636252,
    "kickoff": "2026-11-26T21:00:00+01:00",
    "competition": "UEFA Europa League",
@@ -176,9 +233,9 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "Away O/U",
-    "selection": "Under 1.5",
-    "min_odds": 1.56,
+    "market": "1st Half - Handicap",
+    "selection": "Away (0:1)",
+    "min_odds": 1.5,
     "result": null,
     "withdrawn": false,
     "proven_value": false
@@ -209,9 +266,9 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "Home O/U",
-    "selection": "Under 1.5",
-    "min_odds": 1.6,
+    "market": "2nd Half - GG/NG",
+    "selection": "No",
+    "min_odds": 1.5,
     "result": null,
     "withdrawn": false,
     "proven_value": false
@@ -231,6 +288,39 @@
    }
   },
   {
+   "fixture_id": 1636298,
+   "kickoff": "2026-11-26T18:45:00+01:00",
+   "competition": "UEFA Europa League",
+   "round": "League Stage - 5",
+   "home": "Marseille",
+   "away": "Levski Sofia",
+   "home_logo": "https://media.api-sports.io/football/teams/81.png",
+   "away_logo": "https://media.api-sports.io/football/teams/646.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "2nd Half - Away Team Total",
+    "selection": "Under 0.5",
+    "min_odds": 1.5,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "prediction": {
+    "score": "2-0",
+    "scorers": {
+     "home": [
+      "Igor Paix\u00e3o",
+      "Amine Gouiri"
+     ],
+     "away": [
+      "Reinaldo",
+      "Everton Bala"
+     ]
+    }
+   }
+  },
+  {
    "fixture_id": 1636231,
    "kickoff": "2026-11-26T18:45:00+01:00",
    "competition": "UEFA Europa League",
@@ -242,8 +332,8 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "2nd Half - 1X2",
-    "selection": "Home",
+    "market": "1st Half - Home O/U",
+    "selection": "Under 1.5",
     "min_odds": 1.5,
     "result": null,
     "withdrawn": false,
@@ -257,6 +347,126 @@
       "Zahi Ahmed",
       "Yonas Malede"
      ]
+    }
+   }
+  },
+  {
+   "fixture_id": 1636270,
+   "kickoff": "2026-11-26T21:00:00+01:00",
+   "competition": "UEFA Europa League",
+   "round": "League Stage - 5",
+   "home": "1899 Hoffenheim",
+   "away": "Sturm Graz",
+   "home_logo": "https://media.api-sports.io/football/teams/167.png",
+   "away_logo": "https://media.api-sports.io/football/teams/637.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "1st Half - Away O/U",
+    "selection": "Under 0.5",
+    "min_odds": 1.5,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "prediction": {
+    "score": "2-0",
+    "scorers": {
+     "home": [
+      "Fisnik Asllani",
+      "Andrej Kramaric"
+     ],
+     "away": []
+    }
+   }
+  },
+  {
+   "fixture_id": 1636294,
+   "kickoff": "2026-11-26T21:00:00+01:00",
+   "competition": "UEFA Europa League",
+   "round": "League Stage - 5",
+   "home": "Lyon",
+   "away": "Lillestrom",
+   "home_logo": "https://media.api-sports.io/football/teams/80.png",
+   "away_logo": "https://media.api-sports.io/football/teams/321.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "1st Half - Home O/U",
+    "selection": "Under 1.5",
+    "min_odds": 1.5,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "prediction": {
+    "score": "2-0",
+    "scorers": {
+     "home": [],
+     "away": [
+      "Gustav Nyheim",
+      "Ylldren Ibrahimaj"
+     ]
+    }
+   }
+  },
+  {
+   "fixture_id": 1636336,
+   "kickoff": "2026-11-26T21:00:00+01:00",
+   "competition": "UEFA Europa League",
+   "round": "League Stage - 5",
+   "home": "Sparta Praha",
+   "away": "AZ Alkmaar",
+   "home_logo": "https://media.api-sports.io/football/teams/628.png",
+   "away_logo": "https://media.api-sports.io/football/teams/201.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "2nd Half - Handicap X:Y",
+    "selection": "Home (1:0)",
+    "min_odds": 1.5,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "prediction": {
+    "score": "1-1",
+    "scorers": {
+     "home": [],
+     "away": [
+      "Ayoub Oufkir",
+      "Ro-Zangelo Daal"
+     ]
+    }
+   }
+  },
+  {
+   "fixture_id": 1636457,
+   "kickoff": "2026-11-26T21:00:00+01:00",
+   "competition": "UEFA Conference League",
+   "round": "League Stage - 4",
+   "home": "FC Nordsjaelland",
+   "away": "Panathinaikos",
+   "home_logo": "https://media.api-sports.io/football/teams/398.png",
+   "away_logo": "https://media.api-sports.io/football/teams/617.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "Over/Under",
+    "selection": "Under 3.5",
+    "min_odds": 1.5,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "prediction": {
+    "score": "1-1",
+    "scorers": {
+     "home": [
+      "Noah Markmann",
+      "Ola Solbakken"
+     ],
+     "away": []
     }
    }
   },
@@ -291,31 +501,34 @@
    }
   },
   {
-   "fixture_id": 1636381,
+   "fixture_id": 1636431,
    "kickoff": "2026-11-26T18:45:00+01:00",
    "competition": "UEFA Conference League",
    "round": "League Stage - 4",
-   "home": "Ajax",
-   "away": "FC Thun",
-   "home_logo": "https://media.api-sports.io/football/teams/194.png",
-   "away_logo": "https://media.api-sports.io/football/teams/1012.png",
+   "home": "FK Jablonec",
+   "away": "FC Lugano",
+   "home_logo": "https://media.api-sports.io/football/teams/1122.png",
+   "away_logo": "https://media.api-sports.io/football/teams/606.png",
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "2nd Half - Total",
-    "selection": "Under 2.5",
-    "min_odds": 1.52,
+    "market": "Home O/U",
+    "selection": "Under 1.5",
+    "min_odds": 1.5,
     "result": null,
     "withdrawn": false,
     "proven_value": false
    },
    "prediction": {
-    "score": "3-0",
+    "score": "1-1",
     "scorers": {
-     "home": [],
+     "home": [
+      "Antonin Rusek",
+      "Sebastian Nebyla"
+     ],
      "away": [
-      "Furkan Dursun",
-      "Brighton Labeau"
+      "Albian Ajeti",
+      "Yanis Cimignani"
      ]
     }
    }
@@ -332,9 +545,9 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "Away O/U",
+    "market": "1st Half - Over/Under",
     "selection": "Under 1.5",
-    "min_odds": 1.6,
+    "min_odds": 1.5,
     "result": null,
     "withdrawn": false,
     "proven_value": false
@@ -362,9 +575,9 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "Away O/U",
-    "selection": "Under 2.5",
-    "min_odds": 1.59,
+    "market": "2nd Half - Away Team Total",
+    "selection": "Under 1.5",
+    "min_odds": 1.5,
     "result": null,
     "withdrawn": false,
     "proven_value": false
@@ -414,6 +627,66 @@
    }
   },
   {
+   "fixture_id": 1636277,
+   "kickoff": "2026-11-26T21:00:00+01:00",
+   "competition": "UEFA Europa League",
+   "round": "League Stage - 5",
+   "home": "Juventus",
+   "away": "Omonia Nicosia",
+   "home_logo": "https://media.api-sports.io/football/teams/496.png",
+   "away_logo": "https://media.api-sports.io/football/teams/3402.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "1st Half - Home O/U",
+    "selection": "Under 1.5",
+    "min_odds": 1.5,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "prediction": {
+    "score": "2-0",
+    "scorers": {
+     "home": [
+      "Randal Kolo Muani",
+      "Nick Woltemade"
+     ],
+     "away": [
+      "Jaden Montnor",
+      "Lo\u00efs Diony"
+     ]
+    }
+   }
+  },
+  {
+   "fixture_id": 1636305,
+   "kickoff": "2026-11-26T21:00:00+01:00",
+   "competition": "UEFA Europa League",
+   "round": "League Stage - 5",
+   "home": "OFI",
+   "away": "Anderlecht",
+   "home_logo": "https://media.api-sports.io/football/teams/1124.png",
+   "away_logo": "https://media.api-sports.io/football/teams/554.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "Over/Under",
+    "selection": "Under 3.5",
+    "min_odds": 1.5,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "prediction": {
+    "score": "1-1",
+    "scorers": {
+     "home": [],
+     "away": []
+    }
+   }
+  },
+  {
    "fixture_id": 1636343,
    "kickoff": "2026-11-26T21:00:00+01:00",
    "competition": "UEFA Europa League",
@@ -425,8 +698,8 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "2nd Half - 1X2",
-    "selection": "Home",
+    "market": "Home To Win Both Halves",
+    "selection": "No",
     "min_odds": 1.5,
     "result": null,
     "withdrawn": false,
