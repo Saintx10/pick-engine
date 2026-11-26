@@ -146,20 +146,23 @@ def run(market_exp, art, x: dict, key_share: dict, players: dict, entries: list[
             v = P.get(c[1], 0.0)
             if v < worst[c[1]]:
                 worst[c[1]], branch_of[c[1]] = v, name
-    best = None
+    survivors = []
     for room, key, b, odds, nv, priced in short:
         w = worst[key]
-        if w >= b and (best is None or w - b > best["room"]):
-            bid, _, who = key.partition("@")
-            e = by_id[bid]
-            sel = e["selection"]
-            if who:
-                sel = who if e["market"] != "Player Goals" else f"{who} {sel.split()[-1]}"
-            best = {"id": key, "market": e["market"], "selection": sel, "tier": e["tier"],
-                    "complexity": e["complexity"], "p_base": round(base[key], 4), "p_worst": round(w, 4),
-                    "bar": round(b, 3), "room": round(w - b, 4), "p_novig": None if nv is None else round(nv, 4),
-                    "odds_seen": odds, "priced": priced, "branch": branch_of[key],
-                    "min_odds": round(max(MIN_ODDS, odds * 0.97 if (odds and priced) else 1 / base[key]), 2)}
-    return {"classification": "RELEVANT" if best else "IRRELEVANT", "pick": best, "F": F,
+        if w < b:
+            continue
+        bid, _, who = key.partition("@")
+        e = by_id[bid]
+        sel = e["selection"]
+        if who:
+            sel = who if e["market"] != "Player Goals" else f"{who} {sel.split()[-1]}"
+        survivors.append({"id": key, "market": e["market"], "selection": sel, "tier": e["tier"],
+                          "complexity": e["complexity"], "p_base": round(base[key], 4), "p_worst": round(w, 4),
+                          "bar": round(b, 3), "room": round(w - b, 4), "p_novig": None if nv is None else round(nv, 4),
+                          "odds_seen": odds, "priced": priced, "branch": branch_of[key],
+                          "min_odds": round(max(MIN_ODDS, odds * 0.97 if (odds and priced) else 1 / base[key]), 2)})
+    survivors.sort(key=lambda c: -c["room"])
+    best = survivors[0] if survivors else None
+    return {"classification": "RELEVANT" if best else "IRRELEVANT", "pick": best, "survivors": survivors, "F": F,
             "lam": (br["story"].lam_h, br["story"].lam_a), "considered": len(base), "shortlist": len(short),
             "base": base, "worst": worst}

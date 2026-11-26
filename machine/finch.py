@@ -319,42 +319,71 @@ def run(day: str | None = None):
     publish(day, out, version, len(elig), dossiers)
 
 
+FAMILY_CAP = 3  # variety: one kind of market may carry at most 3 of the day's picks
+
+
+def _family(market: str) -> str:
+    return re.sub(r"\s*[-(].*$", "", market).strip() if not market.startswith(("1st Half", "2nd Half")) \
+        else " ".join(market.split()[:2])
+
+
+def diversify(sims: list[dict]) -> None:
+    """Greedy across the day: the most robust picks claim their market family
+    first; once a family has FAMILY_CAP picks, later matches take their next
+    survivor from another family (if they have one)."""
+    used: dict[str, int] = {}
+    order = sorted([s for s in sims if s and s.get("survivors")], key=lambda s: -s["survivors"][0]["room"])
+    for s in order:
+        for c in s["survivors"]:
+            if used.get(_family(c["market"]), 0) < FAMILY_CAP:
+                s["pick"] = c
+                break
+        else:
+            s["pick"] = s["survivors"][0]
+        used[_family(s["pick"]["market"])] = used.get(_family(s["pick"]["market"]), 0) + 1
+
+
 def analyse(dossiers: list[dict], art: dict, version: str, models: dict) -> list[dict]:
+    items = []  # (dossier, features, sim, no-vig)
+    for d in dossiers:
+        apply_elo(d, models)
+        if d.get("anchored") and d.get("quotes"):
+            d["anchored"], d["stat_anchor"] = anchor_stats(d["anchored"], d["quotes"])
+            ref = d.get("referee")
+            if ref and ref.get("cards_ratio"):  # the referee agent
+                st = d["anchored"].stats
+                for k in ("yellows", "reds"):
+                    a, b, kk, s_ = st[k]
+                    st[k] = (a * ref["cards_ratio"], b * ref["cards_ratio"], kk, s_)
+        d["anomalies"] = scan(d)
+        if not d.get("anchored"):
+            items.append((d, {}, None, {}))
+            continue
+        x = features(d)
+        quotes = d.get("quotes") or {}
+        nv = {k: q["novig"] for k, q in quotes.items() if q.get("novig")}
+        share, _ = key_share(d, d["anchored"].lam_h, d["anchored"].lam_a)
+        sim = funnel.run(d["anchored"], art, x, share, squad_shares(d, d["anchored"].lam_h, d["anchored"].lam_a),
+                         ACTIVE, quotes, d.get("stat_anchor") or {})
+        _, sc = key_share(d, *sim["lam"])
+        sim["prediction"] = {"scores": predicted_scores(sim["F"], 1),
+                             "scorers": {s_: [{"name": p["name"], "p": p["p"]} for p in (sc.get(s_) or [])[:2]]
+                                         for s_ in ("home", "away")}}
+        del sim["F"]  # 100,000 futures per match: keep only what is needed
+        items.append((d, x, sim, nv))
+    diversify([s_ for _, _, s_, _ in items if s_])
     out = []
     with db.session() as c:
-        for d in dossiers:
-            apply_elo(d, models)
-            if d.get("anchored") and d.get("quotes"):
-                d["anchored"], d["stat_anchor"] = anchor_stats(d["anchored"], d["quotes"])
-                ref = d.get("referee")
-                if ref and ref.get("cards_ratio"):  # the referee agent
-                    st = d["anchored"].stats
-                    for k in ("yellows", "reds"):
-                        a, b, kk, s = st[k]
-                        st[k] = (a * ref["cards_ratio"], b * ref["cards_ratio"], kk, s)
-            d["anomalies"] = scan(d)
-            if not d.get("anchored"):
-                cls, sim, x, nv = {"classification": "IRRELEVANT", "pick": None}, None, {}, {}
-            else:
-                x = features(d)
-                quotes = d.get("quotes") or {}
-                nv = {k: q["novig"] for k, q in quotes.items() if q.get("novig")}
-                share, _ = key_share(d, d["anchored"].lam_h, d["anchored"].lam_a)
-                sim = funnel.run(d["anchored"], art, x, share, squad_shares(d, d["anchored"].lam_h, d["anchored"].lam_a),
-                                 ACTIVE, quotes, d.get("stat_anchor") or {})
-                cls = {"classification": sim["classification"], "pick": sim["pick"]}
+        for d, x, sim, nv in items:
+            cls = {"classification": sim["classification"] if sim else "IRRELEVANT", "pick": sim["pick"] if sim else None}
             run_id = _store(c, d, x, sim, cls, nv, version)
             rec = {"fixture_id": d["fixture_id"], "kickoff": d["kickoff"], "competition": d["competition"]["name"],
                    "competition_id": d["competition"]["id"], "round": d.get("round"),
                    "home": d["home"]["name"], "away": d["away"]["name"], "home_logo": d["home"].get("logo"),
                    "away_logo": d["away"].get("logo"), "classification": cls["classification"], "run_id": run_id}
             if cls["pick"]:
-                F = sim["F"]
-                _, sc = key_share(d, *sim["lam"])
                 rec["pick"] = cls["pick"]
-                rec["prediction"] = {"scores": predicted_scores(F, 1),
-                                     "scorers": {s: [{"name": p["name"], "p": p["p"]} for p in (sc.get(s) or [])[:2]]
-                                                 for s in ("home", "away")}}
+                rec["prediction"] = sim["prediction"]
                 oid = f"o:{d['fixture_id']}"
                 db.insert(c, "black_box_outputs", {"output_id": oid, "match_id": str(d["fixture_id"]), "run_id": run_id,
                                                    "market_pick": f"{cls['pick']['market']}: {cls['pick']['selection']}",
