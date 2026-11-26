@@ -709,7 +709,7 @@ def build_v2():
         entries.append(e)
     for e in entries:
         q = NEEDS_CONFIRMATION.get(e["market"])
-        e["needs_confirmation"] = q if q and (e["market"] != "Over/Under - Early Goals" or not e.get("rule")) else None
+        e["needs_confirmation"] = q if q and not e.get("rule") else None
         e["is_supported"] = bool(e["tier"] in (1, 2) and e.get("rule") and not e["live_only"])
         # legacy licence field, read by older code paths
         e["licence"] = ("licensed" if e["tier"] == 1 else "probation") if e["is_supported"] else "locked"

@@ -72,9 +72,9 @@ def expand(market: str, sel: str) -> list[tuple[str, dict, bool]]:
         return []  # handled as a template below
     if market == "Match Penalty Scored":
         return [(s, {"win": "(pens > 0)"} if s == "Yes" else {"win": "(pens == 0)"}, True)]
-    if market == "1X2 - Never Down":
-        r = {"Home": "(~trh)", "Away": "(~tra)", "Draw": "(hg == ag)"}.get(s)
-        return [(s, {"win": r}, True)] if r else []
+    if market == "1X2 - Never Down":  # the team wins and never trailed at any point
+        r = {"Home": "((hg > ag) & (~trh))", "Away": "((hg < ag) & (~tra))"}.get(s)
+        return [(s, {"win": r}, False)] if r else []
     if market == "Halftime/fulltime correct score":
         m = re.fullmatch(r"(\d):(\d) (\d):(\d)", s)
         if m:
@@ -106,7 +106,7 @@ def expand(market: str, sel: str) -> list[tuple[str, dict, bool]]:
         return out
     if market == "Over/Under - Early Goals":  # Over 1.5: a goal by minute 10; Over 2.5: two by minute 30
         m = re.fullmatch(r"(Over|Under) (\d)\.5", s)
-        win = {1: 10, 2: 30}.get(int(m.group(2))) if m else None
+        win = {1: 10, 2: 30, 3: 50}.get(int(m.group(2))) if m else None
         if not win:
             return []
         k = int(m.group(2))
@@ -127,8 +127,7 @@ def player_goals_template(sides: list[str], ns: list[int]) -> list[tuple[str, di
 
 
 NEEDS_CONFIRMATION = {
-    "Over/Under - Early Goals": "Over/Under 3.5: three goals by which minute?",
-    "1X2 - Never Down": "does Home pay when Home never trails, whatever the result?",
+    "1X2 - Never Down": "Draw: what does 'never down' mean for a draw?",
 
     "Match Penalty Scored": "does a penalty in a shoot-out count? (league games have none)",
 }

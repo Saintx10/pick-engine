@@ -23,21 +23,37 @@ def _pace():
 
 
 RELAY = "https://the-machine.showemimomichael99.workers.dev/api/tone?q="
+BUZZ = "https://the-machine.showemimomichael99.workers.dev/api/buzz?q="
+
+
+def buzz(team: str) -> dict | None:
+    """Fallback when GDELT refuses: Bing News headlines, counted and toned."""
+    body, _ = get(BUZZ + urllib.parse.quote(team), timeout=40, retries=1)
+    rows = body.get("items") or []
+    if not rows:
+        return None
+    last = [r["tone"] for r in rows if r["age_h"] <= 24]
+    before = [r["tone"] for r in rows if 24 < r["age_h"] <= 24 * 14]
+    sd = float(np.std(before)) if len(before) > 2 else 1.0
+    t_last = float(np.mean(last)) if last else 0.0
+    return {"article_count_24h": len(last), "avg_tone_score": t_last,
+            "tone_zscore": (t_last - (float(np.mean(before)) if before else 0.0)) / (sd or 1.0)}
 
 
 @isolated
 def tone(team: str) -> dict | None:
-    try:  # through Cloudflare first (GDELT throttles GitHub's shared servers)
-        body, _ = get(RELAY + urllib.parse.quote(team), timeout=60, retries=0)
-        if "error" in body:
-            raise RuntimeError(body["error"])
-        tl, vol = body["tone"], body["vol"]
+    try:
+        return _gdelt(team)
     except Exception:
-        q = urllib.parse.quote(f'"{team}" (football OR soccer)')
-        _pace()
-        tl, _ = get(f"{BASE}?query={q}&mode=timelinetone&timespan=14d&format=json", timeout=40, retries=0)
-        _pace()
-        vol, _ = get(f"{BASE}?query={q}&mode=timelinevolraw&timespan=14d&format=json", timeout=40, retries=0)
+        return buzz(team)
+
+
+def _gdelt(team: str) -> dict | None:
+    """GDELT through the Cloudflare relay (GDELT throttles GitHub's servers)."""
+    body, _ = get(RELAY + urllib.parse.quote(team), timeout=60, retries=0)
+    if "error" in body:
+        raise RuntimeError(body["error"])
+    tl, vol = body["tone"], body["vol"]
     with db.session() as c:
         db.spend(c, "gdelt", 2)
     t = [p["value"] for p in (tl.get("timeline") or [{}])[0].get("data", [])]

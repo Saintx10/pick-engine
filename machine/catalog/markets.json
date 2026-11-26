@@ -152,10 +152,9 @@
   "id": "1x2-never-down-home",
   "selection": "Home",
   "rule": {
-   "win": "(~trh)"
+   "win": "((hg > ag) & (~trh))"
   },
-  "assumed": true,
-  "needs_confirmation": "does Home pay when Home never trails, whatever the result?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -167,13 +166,10 @@
   "penalty": 0.03,
   "id": "1x2-never-down-draw",
   "selection": "Draw",
-  "rule": {
-   "win": "(hg == ag)"
-  },
-  "assumed": true,
-  "needs_confirmation": "does Home pay when Home never trails, whatever the result?",
-  "is_supported": true,
-  "licence": "licensed"
+  "reason": "settlement rule unknown: needs confirming",
+  "needs_confirmation": "Draw: what does 'never down' mean for a draw?",
+  "is_supported": false,
+  "licence": "locked"
  },
  {
   "market": "1X2 - Never Down",
@@ -184,10 +180,9 @@
   "id": "1x2-never-down-away",
   "selection": "Away",
   "rule": {
-   "win": "(~tra)"
+   "win": "((hg < ag) & (~tra))"
   },
-  "assumed": true,
-  "needs_confirmation": "does Home pay when Home never trails, whatever the result?",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },
@@ -869,10 +864,12 @@
   "penalty": 0.03,
   "id": "over-under-early-goals-over-3-5",
   "selection": "Over 3.5",
-  "reason": "settlement rule unknown: needs confirming",
-  "needs_confirmation": "Over/Under 3.5: three goals by which minute?",
-  "is_supported": false,
-  "licence": "locked"
+  "rule": {
+   "win": "(g50 >= 3)"
+  },
+  "needs_confirmation": null,
+  "is_supported": true,
+  "licence": "licensed"
  },
  {
   "market": "Over/Under - Early Goals",
@@ -882,10 +879,12 @@
   "penalty": 0.03,
   "id": "over-under-early-goals-under-3-5",
   "selection": "Under 3.5",
-  "reason": "settlement rule unknown: needs confirming",
-  "needs_confirmation": "Over/Under 3.5: three goals by which minute?",
-  "is_supported": false,
-  "licence": "locked"
+  "rule": {
+   "win": "(g50 < 3)"
+  },
+  "needs_confirmation": null,
+  "is_supported": true,
+  "licence": "licensed"
  },
  {
   "market": "Double Chance",
@@ -18984,7 +18983,7 @@
    "win": "(pens > 0)"
   },
   "assumed": true,
-  "needs_confirmation": "does a penalty in a shoot-out count? (league games have none)",
+  "needs_confirmation": null,
   "is_supported": true,
   "licence": "licensed"
  },

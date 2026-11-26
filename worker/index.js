@@ -347,6 +347,19 @@ export default {
 
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/buzz") {  // news volume and tone around a club, from Bing News (works from Cloudflare)
+      const q = url.searchParams.get("q") || "";
+      if (!q || q.length > 80) return respond({ error: "q required" }, 0);
+      try {
+        const r = await fetch(bing(`"${q}" football`), { headers: { "User-Agent": "Mozilla/5.0 (Vigil)" }, cf: { cacheTtl: 3600 } });
+        const items = parseRSS(await r.text());
+        const POS = /\b(win|wins|won|beat|boost|return|returns|fit|unbeaten|record|stunning|superb|brilliant|top|surge|comeback)\b/i;
+        const NEG = /\b(injury|injured|crisis|sacked|sack|defeat|loss|lost|ban|banned|doubt|blow|out for|suspended|slump|struggle|rift|row|fury|pressure)\b/i;
+        const now = Date.now();
+        const rows = items.map(it => ({ age_h: (now - new Date(it.date)) / 36e5, tone: (POS.test(it.title) ? 1 : 0) - (NEG.test(it.title) ? 1 : 0) }));
+        return respond({ items: rows }, 3600);
+      } catch (e) { return respond({ error: String(e.message || e) }, 0); }
+    }
     if (url.pathname === "/api/tone") {  // GDELT relay: GitHub's servers are rate-limited there, Cloudflare's usually aren't
       const q = url.searchParams.get("q") || "";
       if (!q || q.length > 80) return respond({ error: "q required" }, 0);
