@@ -13,7 +13,7 @@ from .http import get
 URL = "https://the-machine.showemimomichael99.workers.dev/api/headlines?q="
 OUT = re.compile(r"\b(ruled out|out for|will miss|to miss|misses|sidelined|suspended|banned|injury blow|"
                  r"won't play|unavailable|out injured|set to miss|faces spell)\b", re.I)
-DOUBT = re.compile(r"\b(doubt|doubtful|fitness test|race to be fit|late call|fitness concern|injury scare|limps off)\b", re.I)
+DOUBT = re.compile(r"\b(doubt|doubtful|fitness test|race to be fit|race against time|sent for scans?|scan|late call|fitness concern|injury scare|limps off|sweating over)\b", re.I)
 BACK = re.compile(r"\b(returns|return to training|back in (the )?squad|fit again|available again|back from injury)\b", re.I)
 
 
