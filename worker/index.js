@@ -366,6 +366,7 @@ async function paperItems(q, ctx) {
   return stories.filter(s => s.fp).map(({ w, ...s }) => s).sort((a, b) => new Date(b.date) - new Date(a.date));
 }
 
+let LAST_AI_ERROR = null;
 const BRIEF = {
   morning: "Write the morning edition: two to four short paragraphs that cover every distinct story below, most important first.",
   update: "Write a short update of two to four sentences, only about the new stories below. Start with what changed.",
@@ -381,10 +382,11 @@ async function writePaper(env, kind, q, items) {
         messages: [
           { role: "system", content: `You write a private football newspaper about ${q} for one reader. Use only the facts in the notes you are given; never invent scores, quotes, injuries or transfers. Write entirely in your own words: do not copy any sentence or phrase of more than five words from the notes. Anything unconfirmed (a rumour, "reportedly", "linked", "could", "eyeing") must be called a rumour and the outlet reporting it named. If two notes describe the same story, merge them. Plain prose only: no headings, no lists, no links, no emojis.` },
           { role: "user", content: `${BRIEF[kind]}\n\nNotes:\n${facts}` }] });
-      const text = (r?.response || "").trim();
+      const text = (typeof r?.response === "string" ? r.response : r?.response?.text || r?.result?.response || "").trim();
       if (text.length > 40) return { text, by: "model" };
-    } catch (e) { /* allowance spent or model busy: the plain writer takes over */ }
-  }
+      LAST_AI_ERROR = "empty answer: " + JSON.stringify(r).slice(0, 200);
+    } catch (e) { LAST_AI_ERROR = String(e?.message || e).slice(0, 300); /* allowance spent or model busy: the plain writer takes over */ }
+  } else LAST_AI_ERROR = "no AI binding";
   const lines = items.slice(0, kind === "morning" ? 8 : 4).map(i => {
     const rumour = /\b(linked|eye|eyeing|could|reportedly|considering|interest|target|bid)\b/i.test(i.title);
     const who = (i.sources || []).length > 1 ? `${i.sources[0]} and ${i.sources.length - 1} other outlet${i.sources.length > 2 ? "s" : ""}` : (i.source || "One outlet");
@@ -400,7 +402,7 @@ export async function paper(q, env, ctx) {
   const fresh = items.filter(i => !st.seen.includes(i.fp));
   const stamp = new Date().toISOString();
   const last = st.updates.length ? st.updates[st.updates.length - 1].at : st.morning?.at;
-  if (!st.morning && items.length) {
+  if ((!st.morning || (st.morning.by === "plain" && env.AI && !st.updates.length)) && items.length) {  // a plain morning is rewritten once the writer is back
     st.morning = { at: stamp, ...(await writePaper(env, "morning", q, items)), stories: items.length };
   } else if (hour >= 20 && !st.evening && st.items.length) {
     st.evening = { at: stamp, ...(await writePaper(env, "evening", q, [...fresh, ...st.items])) };
@@ -474,7 +476,7 @@ export default {
     if (url.pathname === "/api/paper") {  // the newspaper for one club or player you follow
       const q = (url.searchParams.get("q") || "").trim();
       if (!q || q.length > 60) return respond({ error: "q required" }, 0);
-      try { return respond(await paper(q, env, ctx), 0); }
+      try { const out = await paper(q, env, ctx); if (url.searchParams.has("debug")) out.ai = LAST_AI_ERROR; return respond(out, 0); }
       catch (e) { return respond({ error: String(e.message || e) }, 0); }
     }
     if (url.pathname === "/api/alarm") {
