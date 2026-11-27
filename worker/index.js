@@ -367,6 +367,7 @@ async function paperItems(q, ctx) {
 }
 
 let LAST_AI_ERROR = null;
+const WRITERS = ["@cf/meta/llama-3.1-8b-instruct-fp8", "@cf/meta/llama-3.2-3b-instruct", "@cf/mistralai/mistral-small-3.1-24b-instruct"];
 const BRIEF = {
   morning: "Write the morning edition: two to four short paragraphs that cover every distinct story below, most important first.",
   update: "Write a short update of two to four sentences, only about the new stories below. Start with what changed.",
@@ -375,18 +376,20 @@ const BRIEF = {
 
 async function writePaper(env, kind, q, items) {
   const facts = items.slice(0, 18).map(i => `- [${(i.sources || [i.source]).filter(Boolean).join(", ") || "unknown outlet"}] ${i.title}${i.summary ? ": " + i.summary : ""}`).join("\n");
-  if (env.AI) {
+  // models retire: try the current small writers in turn
+  for (const model of (env.AI ? WRITERS : [])) {
     try {
-      const r = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+      const r = await env.AI.run(model, {
         max_tokens: kind === "morning" ? 420 : 220,
         messages: [
           { role: "system", content: `You write a private football newspaper about ${q} for one reader. Use only the facts in the notes you are given; never invent scores, quotes, injuries or transfers. Write entirely in your own words: do not copy any sentence or phrase of more than five words from the notes. Anything unconfirmed (a rumour, "reportedly", "linked", "could", "eyeing") must be called a rumour and the outlet reporting it named. If two notes describe the same story, merge them. Plain prose only: no headings, no lists, no links, no emojis.` },
           { role: "user", content: `${BRIEF[kind]}\n\nNotes:\n${facts}` }] });
       const text = (typeof r?.response === "string" ? r.response : r?.response?.text || r?.result?.response || "").trim();
       if (text.length > 40) return { text, by: "model" };
-      LAST_AI_ERROR = "empty answer: " + JSON.stringify(r).slice(0, 200);
-    } catch (e) { LAST_AI_ERROR = String(e?.message || e).slice(0, 300); /* allowance spent or model busy: the plain writer takes over */ }
-  } else LAST_AI_ERROR = "no AI binding";
+      LAST_AI_ERROR = model + ": empty answer " + JSON.stringify(r).slice(0, 200);
+    } catch (e) { LAST_AI_ERROR = model + ": " + String(e?.message || e).slice(0, 300); /* next writer, then the plain one */ }
+  }
+  if (!env.AI) LAST_AI_ERROR = "no AI binding";
   const lines = items.slice(0, kind === "morning" ? 8 : 4).map(i => {
     const rumour = /\b(linked|eye|eyeing|could|reportedly|considering|interest|target|bid)\b/i.test(i.title);
     const who = (i.sources || []).length > 1 ? `${i.sources[0]} and ${i.sources.length - 1} other outlet${i.sources.length > 2 ? "s" : ""}` : (i.source || "One outlet");
