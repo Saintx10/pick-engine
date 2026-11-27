@@ -1,6 +1,6 @@
 {
  "date": "2026-11-27",
- "generated_at": "2026-11-27T01:18+01:00",
+ "generated_at": "2026-11-27T18:43+01:00",
  "fixtures": [
   {
    "fixture_id": 1575237,
@@ -12,9 +12,9 @@
    "away_logo": "https://media.api-sports.io/football/teams/163.png",
    "final_score": null,
    "pick": {
-    "market": "2nd Half - GG/NG",
-    "selection": "No",
-    "min_odds": 1.41,
+    "market": "Handicap",
+    "selection": "Away (0:2)",
+    "min_odds": 1.4,
     "result": null
    },
    "prediction": {
@@ -29,56 +29,73 @@
    }
   },
   {
-   "fixture_id": 1552830,
+   "fixture_id": 1558692,
    "kickoff": "2026-11-27T20:45:00+01:00",
-   "competition": "Ligue 1",
-   "home": "Stade Brestois 29",
-   "away": "Paris FC",
-   "home_logo": "https://media.api-sports.io/football/teams/106.png",
-   "away_logo": "https://media.api-sports.io/football/teams/114.png",
+   "competition": "Belgian Pro League",
+   "home": "OH Leuven",
+   "away": "Kortrijk",
+   "home_logo": "https://media.api-sports.io/football/teams/260.png",
+   "away_logo": "https://media.api-sports.io/football/teams/734.png",
    "final_score": null,
    "pick": {
-    "market": "Home O/U",
-    "selection": "Under 1.5",
+    "market": "2nd Half - GG/NG",
+    "selection": "No",
     "min_odds": 1.4,
     "result": null
    },
    "prediction": {
     "score": "1-1",
     "scorers": {
-     "home": [
-      "Noah Edjouma",
-      "Ludovic Ajorque"
-     ],
-     "away": [
-      "Pablo Pagis",
-      "Luca Koleosho"
-     ]
+     "home": [],
+     "away": []
     }
    }
   },
   {
-   "fixture_id": 1570468,
-   "kickoff": "2026-11-27T21:00:00+01:00",
-   "competition": "La Liga",
-   "home": "Levante",
-   "away": "Racing Santander",
-   "home_logo": "https://media.api-sports.io/football/teams/539.png",
-   "away_logo": "https://media.api-sports.io/football/teams/4665.png",
+   "fixture_id": 1550216,
+   "kickoff": "2026-11-27T20:45:00+01:00",
+   "competition": "Serie A",
+   "home": "Venezia",
+   "away": "Bologna",
+   "home_logo": "https://media.api-sports.io/football/teams/517.png",
+   "away_logo": "https://media.api-sports.io/football/teams/500.png",
    "final_score": null,
    "pick": {
-    "market": "2nd Half - GG/NG",
+    "market": "Away Team Clean Sheet",
     "selection": "No",
-    "min_odds": 1.51,
+    "min_odds": 1.4,
     "result": null
    },
    "prediction": {
     "score": "1-1",
     "scorers": {
-     "home": [
-      "Iv\u00e1n Romero",
-      "Roger Brugu\u00e9"
-     ],
+     "home": [],
+     "away": [
+      "Riccardo Orsolini",
+      "Federico Bernardeschi"
+     ]
+    }
+   }
+  },
+  {
+   "fixture_id": 1563294,
+   "kickoff": "2026-11-27T21:00:00+01:00",
+   "competition": "Championship",
+   "home": "Southampton",
+   "away": "Middlesbrough",
+   "home_logo": "https://media.api-sports.io/football/teams/41.png",
+   "away_logo": "https://media.api-sports.io/football/teams/70.png",
+   "final_score": null,
+   "pick": {
+    "market": "2nd Half - GG/NG",
+    "selection": "No",
+    "min_odds": 1.41,
+    "result": null
+   },
+   "prediction": {
+    "score": "1-1",
+    "scorers": {
+     "home": [],
      "away": []
     }
    }
@@ -93,9 +110,9 @@
    "away_logo": "https://media.api-sports.io/football/teams/49.png",
    "final_score": null,
    "pick": {
-    "market": "Over/Under",
-    "selection": "Under 3.5",
-    "min_odds": 1.4,
+    "market": "Away O/U",
+    "selection": "Under 1.5",
+    "min_odds": 1.48,
     "result": null
    },
    "prediction": {
@@ -119,9 +136,9 @@
    "away_logo": "https://media.api-sports.io/football/teams/9568.png",
    "final_score": null,
    "pick": {
-    "market": "2nd Half - Total",
-    "selection": "Under 2.5",
-    "min_odds": 1.43,
+    "market": "2nd Half - GG/NG",
+    "selection": "No",
+    "min_odds": 1.51,
     "result": null
    },
    "prediction": {
@@ -130,32 +147,6 @@
      "home": [
       "Gonzalo Tapia",
       "Anass Zaroury"
-     ],
-     "away": []
-    }
-   }
-  },
-  {
-   "fixture_id": 1651121,
-   "kickoff": "2026-11-28T04:00:00+01:00",
-   "competition": "MLS",
-   "home": "Real Salt Lake",
-   "away": "Vancouver Whitecaps",
-   "home_logo": "https://media.api-sports.io/football/teams/1606.png",
-   "away_logo": "https://media.api-sports.io/football/teams/1603.png",
-   "final_score": null,
-   "pick": {
-    "market": "2nd Half - GG/NG",
-    "selection": "No",
-    "min_odds": 1.49,
-    "result": null
-   },
-   "prediction": {
-    "score": "1-1",
-    "scorers": {
-     "home": [
-      "Morgan Guilavogui",
-      "Saba Lobjanidze"
      ],
      "away": []
     }
