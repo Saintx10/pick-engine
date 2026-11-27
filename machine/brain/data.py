@@ -132,7 +132,7 @@ def backfill(refresh_current: bool = True) -> pd.DataFrame:
     cur = today.year if today.month >= 7 else today.year - 1
     frames = []
     for lg in MAIN:
-        for y in range(FIRST, cur + 1):
+        for y in range(2005 if lg == "EC" else FIRST, cur + 1):  # the National League's files start in 2005
             p = _download(URL.format(s=season_code(y), lg=lg), RAW / f"{lg}_{season_code(y)}.csv",
                           refresh=refresh_current and y == cur)
             if p:

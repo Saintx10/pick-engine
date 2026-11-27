@@ -29,6 +29,17 @@ CLUB_SLUGS = {
     "N1": ["ned.1", "uefa.champions", "uefa.europa", "uefa.europa.conf"],
     "P1": ["por.1", "uefa.champions", "uefa.europa", "uefa.europa.conf"],
     "USA": ["usa.1", "concacaf.champions", "concacaf.leagues.cup"],
+    # the wider leagues (domestic league first; European competitions where they play them)
+    "E1": ["eng.2", "eng.fa", "eng.league_cup"], "E2": ["eng.3", "eng.fa", "eng.league_cup"],
+    "E3": ["eng.4", "eng.fa", "eng.league_cup"], "EC": ["eng.5", "eng.fa"],
+    "SC0": ["sco.1", "uefa.europa", "uefa.europa.conf"], "SC1": ["sco.2"],
+    "D2": ["ger.2", "ger.dfb_pokal"], "I2": ["ita.2"], "SP2": ["esp.2"], "F2": ["fra.2"],
+    "B1": ["bel.1", "uefa.europa", "uefa.europa.conf"], "G1": ["gre.1", "uefa.europa", "uefa.europa.conf"],
+    "T1": ["tur.1", "uefa.europa", "uefa.europa.conf"], "AUT": ["aut.1", "uefa.europa.conf"],
+    "DNK": ["den.1", "uefa.europa.conf"], "NOR": ["nor.1", "uefa.europa.conf"], "ROU": ["rou.1"],
+    "SWE": ["swe.1"], "SWZ": ["sui.1", "uefa.europa.conf"], "ARG": ["arg.1", "conmebol.libertadores"],
+    "BRA": ["bra.1", "conmebol.libertadores"], "JPN": ["jpn.1"], "MEX": ["mex.1", "concacaf.champions"],
+    "IRL": ["irl.1"], "FIN": ["fin.1"], "CHN": ["chn.1"],
 }
 # API-Football competition id -> ESPN slug (for teams without a domestic model)
 COMP_SLUG = {2: "uefa.champions", 3: "uefa.europa", 848: "uefa.europa.conf", 1: "fifa.world",
