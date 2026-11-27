@@ -138,7 +138,8 @@ function parseRSS(xml) {
 // Google News refuses Cloudflare's servers, so: club feeds (BBC, Guardian,
 // Sky, ESPN) plus one Bing News search per person, split into parts so each
 // request stays inside the free plan's limit of 50 outside calls.
-const bing = q => `https://www.bing.com/news/search?q=${encodeURIComponent(q)}&format=rss&count=20`;
+// newest first: without sortbydate Bing returns "relevant" stories from months ago
+const bing = q => `https://www.bing.com/news/search?q=${encodeURIComponent(q)}&format=rss&count=30&qft=sortbydate%3d%221%22`;
 const FIRST = 8, PER_PART = 12;
 
 function bingLink(u) {
@@ -382,9 +383,9 @@ async function writePaper(env, kind, q, items) {
       const r = await env.AI.run(model, {
         max_tokens: kind === "morning" ? 420 : 220,
         messages: [
-          { role: "system", content: `You write a private football newspaper about ${q} for one reader. Use only the facts in the notes you are given; never invent scores, quotes, injuries or transfers. Write entirely in your own words: do not copy any sentence or phrase of more than five words from the notes. Anything unconfirmed (a rumour, "reportedly", "linked", "could", "eyeing") must be called a rumour and the outlet reporting it named. If two notes describe the same story, merge them. Plain prose only: no headings, no lists, no links, no emojis.` },
+          { role: "system", content: `You write a private football newspaper about ${q} for one reader. Use only the facts in the notes you are given; never invent scores, quotes, injuries, names or transfers, and add no opinions or padding: if the notes are thin, write less. Write entirely in your own words: do not copy any sentence or phrase of more than five words from the notes. Anything unconfirmed (a rumour, "reportedly", "linked", "could", "eyeing") must be called a rumour and the outlet reporting it named. If two notes describe the same story, merge them. Plain prose only: no headings, no lists, no links, no emojis.` },
           { role: "user", content: `${BRIEF[kind]}\n\nNotes:\n${facts}` }] });
-      const text = (typeof r?.response === "string" ? r.response : r?.response?.text || r?.result?.response || "").trim();
+      const text = (typeof r?.response === "string" ? r.response : r?.choices?.[0]?.message?.content || r?.result?.response || "").trim();
       if (text.length > 40) return { text, by: "model" };
       LAST_AI_ERROR = model + ": empty answer " + JSON.stringify(r).slice(0, 200);
     } catch (e) { LAST_AI_ERROR = model + ": " + String(e?.message || e).slice(0, 300); /* next writer, then the plain one */ }
