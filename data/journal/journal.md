@@ -10,3 +10,6 @@
 
 ## 2026-11-26 midnight
 - Short-term memory wiped (0 files). Rebuilt from core v0 sealed 2026-11-26T01:30+01:00.
+
+## 2026-11-27 midnight
+- Short-term memory wiped (0 files). Rebuilt from core v0 sealed 2026-11-26T01:30+01:00.

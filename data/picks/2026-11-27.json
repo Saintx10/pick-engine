@@ -1,0 +1,567 @@
+{
+ "date": "2026-11-27",
+ "generated_at": "2026-11-27T01:18+01:00",
+ "model_version": "m202611260137",
+ "architecture": "finch",
+ "eligible": 9,
+ "studied": 9,
+ "fixtures": [
+  {
+   "fixture_id": 1651121,
+   "kickoff": "2026-11-28T04:00:00+01:00",
+   "competition": "MLS",
+   "competition_id": 253,
+   "round": "Round of 16",
+   "home": "Real Salt Lake",
+   "away": "Vancouver Whitecaps",
+   "home_logo": "https://media.api-sports.io/football/teams/1606.png",
+   "away_logo": "https://media.api-sports.io/football/teams/1603.png",
+   "classification": "RELEVANT",
+   "run_id": "1651121:2026-11-27T00:18:30+00:00",
+   "contender": {
+    "id": "2nd-half-gg-ng-no",
+    "market": "2nd Half - GG/NG",
+    "selection": "No",
+    "tier": 1,
+    "complexity": "main",
+    "p_base": 0.6431,
+    "p_worst": 0.6082,
+    "bar": 0.595,
+    "room": 0.0266,
+    "p_novig": 0.6199,
+    "odds_seen": 1.535,
+    "priced": true,
+    "branch": "hot finishing",
+    "min_odds": 1.49
+   },
+   "prediction": {
+    "scores": [
+     {
+      "score": "1-1",
+      "p": 0.104
+     }
+    ],
+    "scorers": {
+     "home": [
+      {
+       "name": "Morgan Guilavogui",
+       "p": 0.266
+      },
+      {
+       "name": "Saba Lobjanidze",
+       "p": 0.244
+      }
+     ],
+     "away": []
+    }
+   },
+   "pick": {
+    "id": "2nd-half-gg-ng-no",
+    "market": "2nd Half - GG/NG",
+    "selection": "No",
+    "tier": 1,
+    "complexity": "main",
+    "p_base": 0.6431,
+    "p_worst": 0.6082,
+    "bar": 0.595,
+    "room": 0.0266,
+    "p_novig": 0.6199,
+    "odds_seen": 1.535,
+    "priced": true,
+    "branch": "hot finishing",
+    "min_odds": 1.49
+   }
+  },
+  {
+   "fixture_id": 1552238,
+   "kickoff": "2026-11-27T20:00:00+01:00",
+   "competition": "Eredivisie",
+   "competition_id": 88,
+   "round": "Regular Season - 14",
+   "home": "Groningen",
+   "away": "Willem II",
+   "home_logo": "https://media.api-sports.io/football/teams/202.png",
+   "away_logo": "https://media.api-sports.io/football/teams/195.png",
+   "classification": "IRRELEVANT",
+   "run_id": "1552238:2026-11-27T00:18:30+00:00",
+   "contender": {
+    "id": "2nd-half-home-team-total-under-1-5",
+    "market": "2nd Half - Home Team Total",
+    "selection": "Under 1.5",
+    "tier": 1,
+    "complexity": "main",
+    "p_base": 0.628,
+    "p_worst": 0.5934,
+    "bar": 0.598,
+    "room": -0.0128,
+    "p_novig": 0.6138,
+    "odds_seen": 1.54,
+    "priced": true,
+    "branch": "hot finishing",
+    "min_odds": 1.49
+   },
+   "prediction": {
+    "scores": [
+     {
+      "score": "2-1",
+      "p": 0.097
+     }
+    ],
+    "scorers": {
+     "home": [
+      {
+       "name": "Thom Van Bergen",
+       "p": 0.47
+      },
+      {
+       "name": "Brynj\u00f3lfur Willumsson",
+       "p": 0.262
+      }
+     ],
+     "away": [
+      {
+       "name": "Devin Haen",
+       "p": 0.22
+      },
+      {
+       "name": "Uriel Van Aalst",
+       "p": 0.087
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fixture_id": 1575237,
+   "kickoff": "2026-11-27T20:30:00+01:00",
+   "competition": "Bundesliga",
+   "competition_id": 78,
+   "round": "Regular Season - 11",
+   "home": "Werder Bremen",
+   "away": "Borussia M\u00f6nchengladbach",
+   "home_logo": "https://media.api-sports.io/football/teams/162.png",
+   "away_logo": "https://media.api-sports.io/football/teams/163.png",
+   "classification": "RELEVANT",
+   "run_id": "1575237:2026-11-27T00:18:30+00:00",
+   "contender": {
+    "id": "2nd-half-gg-ng-no",
+    "market": "2nd Half - GG/NG",
+    "selection": "No",
+    "tier": 1,
+    "complexity": "main",
+    "p_base": 0.6695,
+    "p_worst": 0.6381,
+    "bar": 0.632,
+    "room": 0.0117,
+    "p_novig": 0.6572,
+    "odds_seen": 1.45,
+    "priced": true,
+    "branch": "hot finishing",
+    "min_odds": 1.41
+   },
+   "prediction": {
+    "scores": [
+     {
+      "score": "1-1",
+      "p": 0.103
+     }
+    ],
+    "scorers": {
+     "home": [
+      {
+       "name": "Niclas F\u00fcllkrug",
+       "p": 0.415
+      },
+      {
+       "name": "Justin Njinmah",
+       "p": 0.339
+      }
+     ],
+     "away": []
+    }
+   },
+   "pick": {
+    "id": "2nd-half-gg-ng-no",
+    "market": "2nd Half - GG/NG",
+    "selection": "No",
+    "tier": 1,
+    "complexity": "main",
+    "p_base": 0.6695,
+    "p_worst": 0.6381,
+    "bar": 0.632,
+    "room": 0.0117,
+    "p_novig": 0.6572,
+    "odds_seen": 1.45,
+    "priced": true,
+    "branch": "hot finishing",
+    "min_odds": 1.41
+   }
+  },
+  {
+   "fixture_id": 1649500,
+   "kickoff": "2026-11-28T02:00:00+01:00",
+   "competition": "MLS",
+   "competition_id": 253,
+   "round": "Round of 16",
+   "home": "Columbus Crew",
+   "away": "Inter Miami",
+   "home_logo": "https://media.api-sports.io/football/teams/1613.png",
+   "away_logo": "https://media.api-sports.io/football/teams/9568.png",
+   "classification": "RELEVANT",
+   "run_id": "1649500:2026-11-27T00:18:30+00:00",
+   "contender": {
+    "id": "2nd-half-total-under-2-5",
+    "market": "2nd Half - Total",
+    "selection": "Under 2.5",
+    "tier": 1,
+    "complexity": "main",
+    "p_base": 0.6724,
+    "p_worst": 0.6298,
+    "bar": 0.622,
+    "room": 0.0148,
+    "p_novig": 0.6474,
+    "odds_seen": 1.47,
+    "priced": true,
+    "branch": "hot finishing",
+    "min_odds": 1.43
+   },
+   "prediction": {
+    "scores": [
+     {
+      "score": "1-1",
+      "p": 0.091
+     }
+    ],
+    "scorers": {
+     "home": [
+      {
+       "name": "Gonzalo Tapia",
+       "p": 0.369
+      },
+      {
+       "name": "Anass Zaroury",
+       "p": 0.2
+      }
+     ],
+     "away": []
+    }
+   },
+   "pick": {
+    "id": "2nd-half-total-under-2-5",
+    "market": "2nd Half - Total",
+    "selection": "Under 2.5",
+    "tier": 1,
+    "complexity": "main",
+    "p_base": 0.6724,
+    "p_worst": 0.6298,
+    "bar": 0.622,
+    "room": 0.0148,
+    "p_novig": 0.6474,
+    "odds_seen": 1.47,
+    "priced": true,
+    "branch": "hot finishing",
+    "min_odds": 1.43
+   }
+  },
+  {
+   "fixture_id": 1557485,
+   "kickoff": "2026-11-27T21:00:00+01:00",
+   "competition": "Premier League",
+   "competition_id": 39,
+   "round": "Regular Season - 12",
+   "home": "Nottingham Forest",
+   "away": "Chelsea",
+   "home_logo": "https://media.api-sports.io/football/teams/65.png",
+   "away_logo": "https://media.api-sports.io/football/teams/49.png",
+   "classification": "RELEVANT",
+   "run_id": "1557485:2026-11-27T00:18:30+00:00",
+   "contender": {
+    "id": "over-under-under-3-5",
+    "market": "Over/Under",
+    "selection": "Under 3.5",
+    "tier": 1,
+    "complexity": "main",
+    "p_base": 0.6947,
+    "p_worst": 0.6441,
+    "bar": 0.642,
+    "room": 0.0025,
+    "p_novig": 0.6915,
+    "odds_seen": 1.4,
+    "priced": true,
+    "branch": "hot finishing",
+    "min_odds": 1.4
+   },
+   "prediction": {
+    "scores": [
+     {
+      "score": "1-1",
+      "p": 0.128
+     }
+    ],
+    "scorers": {
+     "home": [],
+     "away": [
+      {
+       "name": "Emmanuel Emegha",
+       "p": 0.243
+      },
+      {
+       "name": "Est\u00eav\u00e3o",
+       "p": 0.181
+      }
+     ]
+    }
+   },
+   "pick": {
+    "id": "over-under-under-3-5",
+    "market": "Over/Under",
+    "selection": "Under 3.5",
+    "tier": 1,
+    "complexity": "main",
+    "p_base": 0.6947,
+    "p_worst": 0.6441,
+    "bar": 0.642,
+    "room": 0.0025,
+    "p_novig": 0.6915,
+    "odds_seen": 1.4,
+    "priced": true,
+    "branch": "hot finishing",
+    "min_odds": 1.4
+   }
+  },
+  {
+   "fixture_id": 1552830,
+   "kickoff": "2026-11-27T20:45:00+01:00",
+   "competition": "Ligue 1",
+   "competition_id": 61,
+   "round": "Regular Season - 12",
+   "home": "Stade Brestois 29",
+   "away": "Paris FC",
+   "home_logo": "https://media.api-sports.io/football/teams/106.png",
+   "away_logo": "https://media.api-sports.io/football/teams/114.png",
+   "classification": "IRRELEVANT",
+   "run_id": "1552830:2026-11-27T00:18:30+00:00",
+   "contender": {
+    "id": "home-o-u-under-1-5",
+    "market": "Home O/U",
+    "selection": "Under 1.5",
+    "tier": 1,
+    "complexity": "main",
+    "p_base": 0.6713,
+    "p_worst": 0.6324,
+    "bar": 0.633,
+    "room": -0.0013,
+    "p_novig": 0.6657,
+    "odds_seen": 1.44,
+    "priced": true,
+    "branch": "favourite weaker",
+    "min_odds": 1.4
+   },
+   "prediction": {
+    "scores": [
+     {
+      "score": "1-1",
+      "p": 0.125
+     }
+    ],
+    "scorers": {
+     "home": [
+      {
+       "name": "Noah Edjouma",
+       "p": 0.22
+      },
+      {
+       "name": "Ludovic Ajorque",
+       "p": 0.164
+      }
+     ],
+     "away": [
+      {
+       "name": "Pablo Pagis",
+       "p": 0.22
+      },
+      {
+       "name": "Luca Koleosho",
+       "p": 0.181
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fixture_id": 1575551,
+   "kickoff": "2026-11-27T21:15:00+01:00",
+   "competition": "Primeira Liga",
+   "competition_id": 94,
+   "round": "Regular Season - 12",
+   "home": "Maritimo",
+   "away": "Nacional",
+   "home_logo": "https://media.api-sports.io/football/teams/214.png",
+   "away_logo": "https://media.api-sports.io/football/teams/225.png",
+   "classification": "IRRELEVANT",
+   "run_id": "1575551:2026-11-27T00:18:30+00:00",
+   "contender": {
+    "id": "home-team-clean-sheet-no",
+    "market": "Home Team Clean Sheet",
+    "selection": "No",
+    "tier": 1,
+    "complexity": "main",
+    "p_base": 0.653,
+    "p_worst": 0.6195,
+    "bar": 0.621,
+    "room": -0.0016,
+    "p_novig": 0.6627,
+    "odds_seen": 1.44,
+    "priced": true,
+    "branch": "away key scorer out",
+    "min_odds": 1.4
+   },
+   "prediction": {
+    "scores": [
+     {
+      "score": "1-1",
+      "p": 0.124
+     }
+    ],
+    "scorers": {
+     "home": [
+      {
+       "name": "Adri\u00e1n Butzke",
+       "p": 0.17
+      },
+      {
+       "name": "Mart\u00edn Tej\u00f3n",
+       "p": 0.14
+      }
+     ],
+     "away": [
+      {
+       "name": "Njoya Kader",
+       "p": 0.143
+      },
+      {
+       "name": "Miguel Baeza",
+       "p": 0.131
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fixture_id": 1550216,
+   "kickoff": "2026-11-27T20:45:00+01:00",
+   "competition": "Serie A",
+   "competition_id": 135,
+   "round": "Regular Season - 13",
+   "home": "Venezia",
+   "away": "Bologna",
+   "home_logo": "https://media.api-sports.io/football/teams/517.png",
+   "away_logo": "https://media.api-sports.io/football/teams/500.png",
+   "classification": "IRRELEVANT",
+   "run_id": "1550216:2026-11-27T00:18:30+00:00",
+   "contender": {
+    "id": "home-o-u-over-0-5",
+    "market": "Home O/U",
+    "selection": "Over 0.5",
+    "tier": 1,
+    "complexity": "main",
+    "p_base": 0.668,
+    "p_worst": 0.6336,
+    "bar": 0.635,
+    "room": -0.0028,
+    "p_novig": 0.6827,
+    "odds_seen": 1.4,
+    "priced": true,
+    "branch": "favourite stronger",
+    "min_odds": 1.4
+   },
+   "prediction": {
+    "scores": [
+     {
+      "score": "1-1",
+      "p": 0.13
+     }
+    ],
+    "scorers": {
+     "home": [],
+     "away": [
+      {
+       "name": "Riccardo Orsolini",
+       "p": 0.232
+      },
+      {
+       "name": "Federico Bernardeschi",
+       "p": 0.209
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fixture_id": 1570468,
+   "kickoff": "2026-11-27T21:00:00+01:00",
+   "competition": "La Liga",
+   "competition_id": 140,
+   "round": "Regular Season - 14",
+   "home": "Levante",
+   "away": "Racing Santander",
+   "home_logo": "https://media.api-sports.io/football/teams/539.png",
+   "away_logo": "https://media.api-sports.io/football/teams/4665.png",
+   "classification": "RELEVANT",
+   "run_id": "1570468:2026-11-27T00:18:30+00:00",
+   "contender": {
+    "id": "2nd-half-gg-ng-no",
+    "market": "2nd Half - GG/NG",
+    "selection": "No",
+    "tier": 1,
+    "complexity": "main",
+    "p_base": 0.6195,
+    "p_worst": 0.5842,
+    "bar": 0.581,
+    "room": 0.0058,
+    "p_novig": 0.6063,
+    "odds_seen": 1.56,
+    "priced": true,
+    "branch": "hot finishing",
+    "min_odds": 1.51
+   },
+   "prediction": {
+    "scores": [
+     {
+      "score": "1-1",
+      "p": 0.094
+     }
+    ],
+    "scorers": {
+     "home": [
+      {
+       "name": "Iv\u00e1n Romero",
+       "p": 0.256
+      },
+      {
+       "name": "Roger Brugu\u00e9",
+       "p": 0.225
+      }
+     ],
+     "away": []
+    }
+   },
+   "pick": {
+    "id": "2nd-half-gg-ng-no",
+    "market": "2nd Half - GG/NG",
+    "selection": "No",
+    "tier": 1,
+    "complexity": "main",
+    "p_base": 0.6195,
+    "p_worst": 0.5842,
+    "bar": 0.581,
+    "room": 0.0058,
+    "p_novig": 0.6063,
+    "odds_seen": 1.56,
+    "priced": true,
+    "branch": "hot finishing",
+    "min_odds": 1.51
+   }
+  }
+ ]
+}
