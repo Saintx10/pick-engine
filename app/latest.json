@@ -48,13 +48,13 @@
    "away": "Borussia M\u00f6nchengladbach",
    "home_logo": "https://media.api-sports.io/football/teams/162.png",
    "away_logo": "https://media.api-sports.io/football/teams/163.png",
-   "final_score": null,
+   "final_score": "3-3",
    "corner": "main",
    "pick": {
     "market": "Handicap",
     "selection": "Away (0:2)",
     "min_odds": 1.4,
-    "result": null,
+    "result": "win",
     "withdrawn": false,
     "proven_value": false
    },
@@ -71,7 +71,19 @@
      "home": 0,
      "away": 1
     },
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": [
+      {
+       "name": "Niclas F\u00fcllkrug",
+       "result": "win"
+      },
+      {
+       "name": "Justin Njinmah",
+       "result": "lose"
+      }
+     ]
+    }
    }
   },
   {
@@ -83,13 +95,13 @@
    "away": "Middlesbrough",
    "home_logo": "https://media.api-sports.io/football/teams/41.png",
    "away_logo": "https://media.api-sports.io/football/teams/70.png",
-   "final_score": null,
+   "final_score": "2-0",
    "corner": "main",
    "pick": {
     "market": "2nd Half - GG/NG",
     "selection": "No",
     "min_odds": 1.41,
-    "result": null,
+    "result": "win",
     "withdrawn": false,
     "proven_value": false
    },
@@ -103,7 +115,10 @@
      "home": 1,
      "away": 1
     },
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    }
   },
   {
@@ -228,13 +243,13 @@
    "away": "Kortrijk",
    "home_logo": "https://media.api-sports.io/football/teams/260.png",
    "away_logo": "https://media.api-sports.io/football/teams/734.png",
-   "final_score": null,
+   "final_score": "2-2",
    "corner": "main",
    "pick": {
     "market": "2nd Half - GG/NG",
     "selection": "No",
     "min_odds": 1.4,
-    "result": null,
+    "result": "lose",
     "withdrawn": false,
     "proven_value": false
    },
@@ -248,7 +263,10 @@
      "home": 1,
      "away": 1
     },
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    }
   },
   {
@@ -260,13 +278,13 @@
    "away": "Chelsea",
    "home_logo": "https://media.api-sports.io/football/teams/65.png",
    "away_logo": "https://media.api-sports.io/football/teams/49.png",
-   "final_score": null,
+   "final_score": "3-2",
    "corner": "main",
    "pick": {
     "market": "Away O/U",
     "selection": "Under 1.5",
     "min_odds": 1.48,
-    "result": null,
+    "result": "lose",
     "withdrawn": false,
     "proven_value": false
    },
@@ -280,7 +298,10 @@
      "home": 1,
      "away": 1
     },
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    }
   },
   {
@@ -324,13 +345,13 @@
    "away": "Bologna",
    "home_logo": "https://media.api-sports.io/football/teams/517.png",
    "away_logo": "https://media.api-sports.io/football/teams/500.png",
-   "final_score": null,
+   "final_score": "0-0",
    "corner": "main",
    "pick": {
     "market": "Away Team Clean Sheet",
     "selection": "No",
     "min_odds": 1.4,
-    "result": null,
+    "result": "lose",
     "withdrawn": false,
     "proven_value": false
    },
@@ -344,7 +365,10 @@
      "home": 1,
      "away": 1
     },
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    }
   },
   {
@@ -356,13 +380,13 @@
    "away": "Nacional",
    "home_logo": "https://media.api-sports.io/football/teams/214.png",
    "away_logo": "https://media.api-sports.io/football/teams/225.png",
-   "final_score": null,
+   "final_score": "1-2",
    "corner": "main",
    "pick": {
     "market": "Over/Under",
     "selection": "Over 1.5",
     "min_odds": 1.4,
-    "result": null,
+    "result": "win",
     "withdrawn": false,
     "proven_value": false
    },
@@ -376,7 +400,10 @@
      "home": 1,
      "away": 1
     },
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    }
   },
   {
@@ -388,13 +415,13 @@
    "away": "Sabadell",
    "home_logo": "https://media.api-sports.io/football/teams/537.png",
    "away_logo": "https://media.api-sports.io/football/teams/9593.png",
-   "final_score": null,
+   "final_score": "0-0",
    "corner": "main",
    "pick": {
     "market": "Over/Under",
     "selection": "Over 1.5",
     "min_odds": 1.4,
-    "result": null,
+    "result": "lose",
     "withdrawn": false,
     "proven_value": false
    },
@@ -408,7 +435,10 @@
      "home": 1,
      "away": 1
     },
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    }
   },
   {
@@ -452,13 +482,13 @@
    "away": "Wealdstone",
    "home_logo": "https://media.api-sports.io/football/teams/1340.png",
    "away_logo": "https://media.api-sports.io/football/teams/8663.png",
-   "final_score": null,
+   "final_score": "4-1",
    "corner": "main",
    "pick": {
     "market": "GG/NG",
     "selection": "Yes",
     "min_odds": 1.4,
-    "result": null,
+    "result": "win",
     "withdrawn": false,
     "proven_value": false
    },
@@ -472,7 +502,10 @@
      "home": 1,
      "away": 1
     },
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    }
   }
  ]

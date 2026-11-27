@@ -137,7 +137,8 @@
      "room": 0.01,
      "odds_seen": 1.44,
      "priced": true,
-     "min_odds": 1.4
+     "min_odds": 1.4,
+     "result": "win"
     }
    ],
    "own": {
@@ -165,6 +166,19 @@
     "p_scorer": {
      "Niclas F\u00fcllkrug": 0.461,
      "Justin Njinmah": 0.352
+    },
+    "result": {
+     "score": "lose",
+     "scorers": [
+      {
+       "name": "Niclas F\u00fcllkrug",
+       "result": "win"
+      },
+      {
+       "name": "Justin Njinmah",
+       "result": "lose"
+      }
+     ]
     }
    },
    "pick": {
@@ -183,8 +197,10 @@
     "odds_seen": 1.44,
     "priced": true,
     "branch": "favourite stronger",
-    "min_odds": 1.4
-   }
+    "min_odds": 1.4,
+    "result": "win"
+   },
+   "final_score": "3-3"
   },
   {
    "fixture_id": 1563294,
@@ -231,7 +247,8 @@
      "room": 0.0174,
      "odds_seen": 1.45,
      "priced": true,
-     "min_odds": 1.41
+     "min_odds": 1.41,
+     "result": "win"
     },
     {
      "id": "gg-ng-yes",
@@ -243,7 +260,8 @@
      "room": 0.0068,
      "odds_seen": 1.47,
      "priced": true,
-     "min_odds": 1.43
+     "min_odds": 1.43,
+     "result": "lose"
     }
    ],
    "own": {
@@ -265,7 +283,11 @@
     },
     "p_score": 0.1045,
     "p_score_worst": 0.0961,
-    "p_scorer": {}
+    "p_scorer": {},
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    },
    "pick": {
     "id": "2nd-half-gg-ng-no",
@@ -283,8 +305,10 @@
     "odds_seen": 1.45,
     "priced": true,
     "branch": "hot finishing",
-    "min_odds": 1.41
-   }
+    "min_odds": 1.41,
+    "result": "win"
+   },
+   "final_score": "2-0"
   },
   {
    "fixture_id": 1649500,
@@ -621,7 +645,8 @@
      "room": 0.0274,
      "odds_seen": 1.4,
      "priced": true,
-     "min_odds": 1.4
+     "min_odds": 1.4,
+     "result": "lose"
     },
     {
      "id": "away-o-u-under-1-5",
@@ -633,7 +658,8 @@
      "room": 0.0013,
      "odds_seen": 1.49,
      "priced": true,
-     "min_odds": 1.45
+     "min_odds": 1.45,
+     "result": "lose"
     }
    ],
    "own": {
@@ -652,7 +678,11 @@
     },
     "p_score": 0.1129,
     "p_score_worst": 0.1061,
-    "p_scorer": {}
+    "p_scorer": {},
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    },
    "pick": {
     "id": "2nd-half-gg-ng-no",
@@ -670,8 +700,10 @@
     "odds_seen": 1.4,
     "priced": true,
     "branch": "hot finishing",
-    "min_odds": 1.4
-   }
+    "min_odds": 1.4,
+    "result": "lose"
+   },
+   "final_score": "2-2"
   },
   {
    "fixture_id": 1556164,
@@ -772,7 +804,8 @@
      "room": 0.0113,
      "odds_seen": 1.53,
      "priced": true,
-     "min_odds": 1.48
+     "min_odds": 1.48,
+     "result": "lose"
     }
    ],
    "own": {
@@ -794,7 +827,11 @@
     },
     "p_score": 0.13,
     "p_score_worst": 0.1221,
-    "p_scorer": {}
+    "p_scorer": {},
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    },
    "pick": {
     "id": "away-o-u-under-1-5",
@@ -812,8 +849,10 @@
     "odds_seen": 1.53,
     "priced": true,
     "branch": "favourite weaker",
-    "min_odds": 1.48
-   }
+    "min_odds": 1.48,
+    "result": "lose"
+   },
+   "final_score": "3-2"
   },
   {
    "fixture_id": 1492475,
@@ -952,7 +991,8 @@
     "odds_seen": 1.435,
     "priced": true,
     "branch": "hot finishing",
-    "min_odds": 1.4
+    "min_odds": 1.4,
+    "result": "win"
    },
    "lam": [
     1.141,
@@ -978,8 +1018,13 @@
     },
     "p_score": 0.1241,
     "p_score_worst": 0.1168,
-    "p_scorer": {}
-   }
+    "p_scorer": {},
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
+   },
+   "final_score": "1-0"
   },
   {
    "fixture_id": 1550216,
@@ -1026,7 +1071,8 @@
      "room": 0.0207,
      "odds_seen": 1.4,
      "priced": true,
-     "min_odds": 1.4
+     "min_odds": 1.4,
+     "result": "lose"
     },
     {
      "id": "away-o-u-under-1-5",
@@ -1038,7 +1084,8 @@
      "room": 0.0005,
      "odds_seen": 1.53,
      "priced": true,
-     "min_odds": 1.48
+     "min_odds": 1.48,
+     "result": "win"
     }
    ],
    "own": {
@@ -1060,7 +1107,11 @@
     },
     "p_score": 0.1328,
     "p_score_worst": 0.1274,
-    "p_scorer": {}
+    "p_scorer": {},
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    },
    "pick": {
     "id": "away-team-clean-sheet-no",
@@ -1078,8 +1129,10 @@
     "odds_seen": 1.4,
     "priced": true,
     "branch": "favourite stronger",
-    "min_odds": 1.4
-   }
+    "min_odds": 1.4,
+    "result": "lose"
+   },
+   "final_score": "0-0"
   },
   {
    "fixture_id": 1575551,
@@ -1126,7 +1179,8 @@
      "room": 0.0056,
      "odds_seen": 1.42,
      "priced": true,
-     "min_odds": 1.4
+     "min_odds": 1.4,
+     "result": "win"
     }
    ],
    "own": {
@@ -1148,7 +1202,11 @@
     },
     "p_score": 0.1276,
     "p_score_worst": 0.1231,
-    "p_scorer": {}
+    "p_scorer": {},
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    },
    "pick": {
     "id": "over-under-over-1-5",
@@ -1166,8 +1224,10 @@
     "odds_seen": 1.42,
     "priced": true,
     "branch": "cold finishing",
-    "min_odds": 1.4
-   }
+    "min_odds": 1.4,
+    "result": "win"
+   },
+   "final_score": "1-2"
   },
   {
    "fixture_id": 1570043,
@@ -1214,7 +1274,8 @@
      "room": 0.0075,
      "odds_seen": 1.42,
      "priced": true,
-     "min_odds": 1.4
+     "min_odds": 1.4,
+     "result": "lose"
     },
     {
      "id": "away-o-u-over-0-5",
@@ -1226,7 +1287,8 @@
      "room": 0.0038,
      "odds_seen": 1.45,
      "priced": true,
-     "min_odds": 1.41
+     "min_odds": 1.41,
+     "result": "lose"
     }
    ],
    "own": {
@@ -1248,7 +1310,11 @@
     },
     "p_score": 0.1317,
     "p_score_worst": 0.128,
-    "p_scorer": {}
+    "p_scorer": {},
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    },
    "pick": {
     "id": "over-under-over-1-5",
@@ -1266,8 +1332,10 @@
     "odds_seen": 1.42,
     "priced": true,
     "branch": "cold finishing",
-    "min_odds": 1.4
-   }
+    "min_odds": 1.4,
+    "result": "lose"
+   },
+   "final_score": "0-0"
   },
   {
    "fixture_id": 1570468,
@@ -1297,7 +1365,8 @@
     "odds_seen": 1.4,
     "priced": true,
     "branch": "cold finishing",
-    "min_odds": 1.4
+    "min_odds": 1.4,
+    "result": "win"
    },
    "lam": [
     1.954,
@@ -1327,8 +1396,18 @@
     "p_score_worst": 0.0845,
     "p_scorer": {
      "Iv\u00e1n Romero": 0.277
+    },
+    "result": {
+     "score": "lose",
+     "scorers": [
+      {
+       "name": "Iv\u00e1n Romero",
+       "result": "win"
+      }
+     ]
     }
-   }
+   },
+   "final_score": "1-3"
   },
   {
    "fixture_id": 1561974,
@@ -1571,7 +1650,8 @@
      "room": 0.0068,
      "odds_seen": 1.42,
      "priced": true,
-     "min_odds": 1.4
+     "min_odds": 1.4,
+     "result": "win"
     }
    ],
    "own": {
@@ -1593,7 +1673,11 @@
     },
     "p_score": 0.1032,
     "p_score_worst": 0.0944,
-    "p_scorer": {}
+    "p_scorer": {},
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    },
    "pick": {
     "id": "gg-ng-yes",
@@ -1611,8 +1695,10 @@
     "odds_seen": 1.42,
     "priced": true,
     "branch": "cold finishing",
-    "min_odds": 1.4
-   }
+    "min_odds": 1.4,
+    "result": "win"
+   },
+   "final_score": "4-1"
   }
  ]
 }
