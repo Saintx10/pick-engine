@@ -1,6 +1,6 @@
 {
  "date": "2026-11-27",
- "generated_at": "2026-11-27T18:43+01:00",
+ "generated_at": "2026-11-27T19:08+01:00",
  "core": {
   "version": "b202611271721",
   "sealed_at": "2026-11-27T18:21+01:00"
@@ -8,6 +8,37 @@
  "studied": 19,
  "eligible": 19,
  "fixtures": [
+  {
+   "fixture_id": 1549069,
+   "kickoff": "2026-11-27T19:00:00+01:00",
+   "competition": "Danish Superliga",
+   "round": "Regular Season - 16",
+   "home": "Sonderjyske",
+   "away": "Brondby",
+   "home_logo": "https://media.api-sports.io/football/teams/396.png",
+   "away_logo": "https://media.api-sports.io/football/teams/407.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "Away Team Clean Sheet",
+    "selection": "No",
+    "min_odds": 1.4,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "prediction": {
+    "score": "1-1",
+    "scorers": {
+     "home": [],
+     "away": []
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    }
+   }
+  },
   {
    "fixture_id": 1575237,
    "kickoff": "2026-11-27T20:30:00+01:00",
@@ -28,14 +59,19 @@
     "proven_value": false
    },
    "prediction": {
-    "score": "1-1",
+    "score": "2-1",
     "scorers": {
      "home": [
       "Niclas F\u00fcllkrug",
       "Justin Njinmah"
      ],
      "away": []
-    }
+    },
+    "unnamed": {
+     "home": 0,
+     "away": 1
+    },
+    "result": null
    }
   },
   {
@@ -62,7 +98,12 @@
     "scorers": {
      "home": [],
      "away": []
-    }
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    },
+    "result": null
    }
   },
   {
@@ -88,11 +129,15 @@
     "score": "1-1",
     "scorers": {
      "home": [
-      "Gonzalo Tapia",
-      "Anass Zaroury"
+      "Gonzalo Tapia"
      ],
      "away": []
-    }
+    },
+    "unnamed": {
+     "home": 0,
+     "away": 1
+    },
+    "result": null
    }
   },
   {
@@ -121,11 +166,13 @@
       "Thom Van Bergen",
       "Brynj\u00f3lfur Willumsson"
      ],
-     "away": [
-      "Devin Haen",
-      "Uriel Van Aalst"
-     ]
-    }
+     "away": []
+    },
+    "unnamed": {
+     "home": 0,
+     "away": 0
+    },
+    "result": null
    }
   },
   {
@@ -150,39 +197,14 @@
    "prediction": {
     "score": "1-1",
     "scorers": {
-     "home": [
-      "Morgan Guilavogui",
-      "Saba Lobjanidze"
-     ],
-     "away": []
-    }
-   }
-  },
-  {
-   "fixture_id": 1549069,
-   "kickoff": "2026-11-27T19:00:00+01:00",
-   "competition": "Danish Superliga",
-   "round": "Regular Season - 16",
-   "home": "Sonderjyske",
-   "away": "Brondby",
-   "home_logo": "https://media.api-sports.io/football/teams/396.png",
-   "away_logo": "https://media.api-sports.io/football/teams/407.png",
-   "final_score": null,
-   "corner": "main",
-   "pick": {
-    "market": "Away Team Clean Sheet",
-    "selection": "No",
-    "min_odds": 1.4,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false
-   },
-   "prediction": {
-    "score": "1-1",
-    "scorers": {
      "home": [],
      "away": []
-    }
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    },
+    "result": null
    }
   },
   {
@@ -209,7 +231,12 @@
     "scorers": {
      "home": [],
      "away": []
-    }
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    },
+    "result": null
    }
   },
   {
@@ -235,11 +262,13 @@
     "score": "1-1",
     "scorers": {
      "home": [],
-     "away": [
-      "Emmanuel Emegha",
-      "Est\u00eav\u00e3o"
-     ]
-    }
+     "away": []
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    },
+    "result": null
    }
   },
   {
@@ -266,7 +295,12 @@
     "scorers": {
      "home": [],
      "away": []
-    }
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    },
+    "result": null
    }
   },
   {
@@ -292,11 +326,13 @@
     "score": "1-1",
     "scorers": {
      "home": [],
-     "away": [
-      "Riccardo Orsolini",
-      "Federico Bernardeschi"
-     ]
-    }
+     "away": []
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    },
+    "result": null
    }
   },
   {
@@ -319,17 +355,16 @@
     "proven_value": false
    },
    "prediction": {
-    "score": "1-0",
+    "score": "1-1",
     "scorers": {
-     "home": [
-      "Adri\u00e1n Butzke",
-      "Mart\u00edn Tej\u00f3n"
-     ],
-     "away": [
-      "Njoya Kader",
-      "Miguel Baeza"
-     ]
-    }
+     "home": [],
+     "away": []
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    },
+    "result": null
    }
   },
   {
@@ -356,7 +391,12 @@
     "scorers": {
      "home": [],
      "away": []
-    }
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    },
+    "result": null
    }
   },
   {
@@ -383,7 +423,12 @@
     "scorers": {
      "home": [],
      "away": []
-    }
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    },
+    "result": null
    }
   },
   {
@@ -410,7 +455,12 @@
     "scorers": {
      "home": [],
      "away": []
-    }
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    },
+    "result": null
    }
   }
  ]

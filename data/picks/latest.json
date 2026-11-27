@@ -1,512 +1,11 @@
 {
  "date": "2026-11-27",
- "generated_at": "2026-11-27T18:43+01:00",
+ "generated_at": "2026-11-27T19:08+01:00",
  "model_version": "b202611271721",
  "architecture": "finch",
  "eligible": 19,
  "studied": 19,
  "fixtures": [
-  {
-   "fixture_id": 1575237,
-   "kickoff": "2026-11-27T20:30:00+01:00",
-   "competition": "Bundesliga",
-   "competition_id": 78,
-   "round": "Regular Season - 11",
-   "home": "Werder Bremen",
-   "away": "Borussia M\u00f6nchengladbach",
-   "home_logo": "https://media.api-sports.io/football/teams/162.png",
-   "away_logo": "https://media.api-sports.io/football/teams/163.png",
-   "classification": "RELEVANT",
-   "run_id": "1575237:2026-11-27T17:43:32+00:00",
-   "contender": {
-    "id": "handicap-away-0-2",
-    "market": "Handicap",
-    "selection": "Away (0:2)",
-    "tier": 1,
-    "complexity": "main",
-    "p_base": 0.6765,
-    "p_worst": 0.6264,
-    "p_said": 0.6612,
-    "memory": true,
-    "bar": 0.616,
-    "room": 0.01,
-    "p_novig": 0.6664,
-    "odds_seen": 1.44,
-    "priced": true,
-    "branch": "favourite stronger",
-    "min_odds": 1.4
-   },
-   "lam": [
-    2.015,
-    1.19
-   ],
-   "options": [
-    {
-     "id": "handicap-away-0-2",
-     "market": "Handicap",
-     "selection": "Away (0:2)",
-     "p_base": 0.6765,
-     "p_worst": 0.6264,
-     "bar": 0.616,
-     "room": 0.01,
-     "odds_seen": 1.44,
-     "priced": true,
-     "min_odds": 1.4
-    }
-   ],
-   "own": {
-    "goals": [
-     1.9107739518031575,
-     1.0552406589174297
-    ],
-    "trust": 0.0
-   },
-   "prediction": {
-    "scores": [
-     {
-      "score": "1-1",
-      "p": 0.104
-     }
-    ],
-    "scorers": {
-     "home": [
-      {
-       "name": "Niclas F\u00fcllkrug",
-       "p": 0.412
-      },
-      {
-       "name": "Justin Njinmah",
-       "p": 0.336
-      }
-     ],
-     "away": []
-    }
-   },
-   "pick": {
-    "id": "handicap-away-0-2",
-    "market": "Handicap",
-    "selection": "Away (0:2)",
-    "tier": 1,
-    "complexity": "main",
-    "p_base": 0.6765,
-    "p_worst": 0.6264,
-    "p_said": 0.6612,
-    "memory": true,
-    "bar": 0.616,
-    "room": 0.01,
-    "p_novig": 0.6664,
-    "odds_seen": 1.44,
-    "priced": true,
-    "branch": "favourite stronger",
-    "min_odds": 1.4
-   }
-  },
-  {
-   "fixture_id": 1563294,
-   "kickoff": "2026-11-27T21:00:00+01:00",
-   "competition": "Championship",
-   "competition_id": 40,
-   "round": "Regular Season - 18",
-   "home": "Southampton",
-   "away": "Middlesbrough",
-   "home_logo": "https://media.api-sports.io/football/teams/41.png",
-   "away_logo": "https://media.api-sports.io/football/teams/70.png",
-   "classification": "RELEVANT",
-   "run_id": "1563294:2026-11-27T17:43:32+00:00",
-   "contender": {
-    "id": "2nd-half-gg-ng-no",
-    "market": "2nd Half - GG/NG",
-    "selection": "No",
-    "tier": 1,
-    "complexity": "main",
-    "p_base": 0.672,
-    "p_worst": 0.639,
-    "p_said": 0.6752,
-    "memory": true,
-    "bar": 0.63,
-    "room": 0.0174,
-    "p_novig": 0.6553,
-    "odds_seen": 1.45,
-    "priced": true,
-    "branch": "hot finishing",
-    "min_odds": 1.41
-   },
-   "lam": [
-    1.41,
-    1.743
-   ],
-   "options": [
-    {
-     "id": "2nd-half-gg-ng-no",
-     "market": "2nd Half - GG/NG",
-     "selection": "No",
-     "p_base": 0.672,
-     "p_worst": 0.639,
-     "bar": 0.63,
-     "room": 0.0174,
-     "odds_seen": 1.45,
-     "priced": true,
-     "min_odds": 1.41
-    },
-    {
-     "id": "gg-ng-yes",
-     "market": "GG/NG",
-     "selection": "Yes",
-     "p_base": 0.6294,
-     "p_worst": 0.5868,
-     "bar": 0.58,
-     "room": 0.0068,
-     "odds_seen": 1.47,
-     "priced": true,
-     "min_odds": 1.43
-    }
-   ],
-   "own": {
-    "goals": [
-     1.5513034154872412,
-     1.346773690693762
-    ],
-    "trust": 0.0
-   },
-   "prediction": {
-    "scores": [
-     {
-      "score": "1-1",
-      "p": 0.104
-     }
-    ],
-    "scorers": {
-     "home": [],
-     "away": []
-    }
-   },
-   "pick": {
-    "id": "2nd-half-gg-ng-no",
-    "market": "2nd Half - GG/NG",
-    "selection": "No",
-    "tier": 1,
-    "complexity": "main",
-    "p_base": 0.672,
-    "p_worst": 0.639,
-    "p_said": 0.6752,
-    "memory": true,
-    "bar": 0.63,
-    "room": 0.0174,
-    "p_novig": 0.6553,
-    "odds_seen": 1.45,
-    "priced": true,
-    "branch": "hot finishing",
-    "min_odds": 1.41
-   }
-  },
-  {
-   "fixture_id": 1649500,
-   "kickoff": "2026-11-28T02:00:00+01:00",
-   "competition": "MLS",
-   "competition_id": 253,
-   "round": "Round of 16",
-   "home": "Columbus Crew",
-   "away": "Inter Miami",
-   "home_logo": "https://media.api-sports.io/football/teams/1613.png",
-   "away_logo": "https://media.api-sports.io/football/teams/9568.png",
-   "classification": "RELEVANT",
-   "run_id": "1649500:2026-11-27T17:43:32+00:00",
-   "contender": {
-    "id": "2nd-half-gg-ng-no",
-    "market": "2nd Half - GG/NG",
-    "selection": "No",
-    "tier": 1,
-    "complexity": "main",
-    "p_base": 0.6273,
-    "p_worst": 0.5931,
-    "p_said": 0.6314,
-    "memory": true,
-    "bar": 0.583,
-    "room": 0.0193,
-    "p_novig": 0.6084,
-    "odds_seen": 1.555,
-    "priced": true,
-    "branch": "hot finishing",
-    "min_odds": 1.51
-   },
-   "lam": [
-    1.769,
-    1.64
-   ],
-   "options": [
-    {
-     "id": "2nd-half-gg-ng-no",
-     "market": "2nd Half - GG/NG",
-     "selection": "No",
-     "p_base": 0.6273,
-     "p_worst": 0.5931,
-     "bar": 0.583,
-     "room": 0.0193,
-     "odds_seen": 1.555,
-     "priced": true,
-     "min_odds": 1.51
-    }
-   ],
-   "own": {
-    "goals": [
-     1.7656974127091345,
-     1.2609839486660888
-    ],
-    "trust": 0.0
-   },
-   "prediction": {
-    "scores": [
-     {
-      "score": "1-1",
-      "p": 0.1
-     }
-    ],
-    "scorers": {
-     "home": [
-      {
-       "name": "Gonzalo Tapia",
-       "p": 0.363
-      },
-      {
-       "name": "Anass Zaroury",
-       "p": 0.196
-      }
-     ],
-     "away": []
-    }
-   },
-   "pick": {
-    "id": "2nd-half-gg-ng-no",
-    "market": "2nd Half - GG/NG",
-    "selection": "No",
-    "tier": 1,
-    "complexity": "main",
-    "p_base": 0.6273,
-    "p_worst": 0.5931,
-    "p_said": 0.6314,
-    "memory": true,
-    "bar": 0.583,
-    "room": 0.0193,
-    "p_novig": 0.6084,
-    "odds_seen": 1.555,
-    "priced": true,
-    "branch": "hot finishing",
-    "min_odds": 1.51
-   }
-  },
-  {
-   "fixture_id": 1552238,
-   "kickoff": "2026-11-27T20:00:00+01:00",
-   "competition": "Eredivisie",
-   "competition_id": 88,
-   "round": "Regular Season - 14",
-   "home": "Groningen",
-   "away": "Willem II",
-   "home_logo": "https://media.api-sports.io/football/teams/202.png",
-   "away_logo": "https://media.api-sports.io/football/teams/195.png",
-   "classification": "RELEVANT",
-   "run_id": "1552238:2026-11-27T17:43:32+00:00",
-   "contender": {
-    "id": "2nd-half-home-team-total-under-1-5",
-    "market": "2nd Half - Home Team Total",
-    "selection": "Under 1.5",
-    "tier": 1,
-    "complexity": "main",
-    "p_base": 0.617,
-    "p_worst": 0.5806,
-    "p_said": 0.6064,
-    "memory": true,
-    "bar": 0.58,
-    "room": 0.0019,
-    "p_novig": 0.5932,
-    "odds_seen": 1.585,
-    "priced": true,
-    "branch": "hot finishing",
-    "min_odds": 1.54,
-    "teamsheet_check": {
-     "withdraw": false,
-     "reason": "no new information",
-     "checked_at": "2026-11-27T17:51:29+00:00"
-    }
-   },
-   "lam": [
-    2.443,
-    0.89
-   ],
-   "options": [
-    {
-     "id": "2nd-half-home-team-total-under-1-5",
-     "market": "2nd Half - Home Team Total",
-     "selection": "Under 1.5",
-     "p_base": 0.617,
-     "p_worst": 0.5806,
-     "bar": 0.58,
-     "room": 0.0019,
-     "odds_seen": 1.585,
-     "priced": true,
-     "min_odds": 1.54
-    }
-   ],
-   "own": {
-    "goals": [
-     2.5934239731259012,
-     0.93586468252867
-    ],
-    "trust": 0.0
-   },
-   "prediction": {
-    "scores": [
-     {
-      "score": "2-0",
-      "p": 0.105
-     }
-    ],
-    "scorers": {
-     "home": [
-      {
-       "name": "Thom Van Bergen",
-       "p": 0.485
-      },
-      {
-       "name": "Brynj\u00f3lfur Willumsson",
-       "p": 0.274
-      }
-     ],
-     "away": [
-      {
-       "name": "Devin Haen",
-       "p": 0.197
-      },
-      {
-       "name": "Uriel Van Aalst",
-       "p": 0.077
-      }
-     ]
-    }
-   },
-   "pick": {
-    "id": "2nd-half-home-team-total-under-1-5",
-    "market": "2nd Half - Home Team Total",
-    "selection": "Under 1.5",
-    "tier": 1,
-    "complexity": "main",
-    "p_base": 0.617,
-    "p_worst": 0.5806,
-    "p_said": 0.6064,
-    "memory": true,
-    "bar": 0.58,
-    "room": 0.0019,
-    "p_novig": 0.5932,
-    "odds_seen": 1.585,
-    "priced": true,
-    "branch": "hot finishing",
-    "min_odds": 1.54,
-    "teamsheet_check": {
-     "withdraw": false,
-     "reason": "no new information",
-     "checked_at": "2026-11-27T17:51:29+00:00"
-    }
-   },
-   "teamsheet": {
-    "checked_at": "2026-11-27T17:51:29+00:00",
-    "confirmed_xi": false
-   }
-  },
-  {
-   "fixture_id": 1651121,
-   "kickoff": "2026-11-28T04:00:00+01:00",
-   "competition": "MLS",
-   "competition_id": 253,
-   "round": "Round of 16",
-   "home": "Real Salt Lake",
-   "away": "Vancouver Whitecaps",
-   "home_logo": "https://media.api-sports.io/football/teams/1606.png",
-   "away_logo": "https://media.api-sports.io/football/teams/1603.png",
-   "classification": "RELEVANT",
-   "run_id": "1651121:2026-11-27T17:43:32+00:00",
-   "contender": {
-    "id": "gg-ng-yes",
-    "market": "GG/NG",
-    "selection": "Yes",
-    "tier": 1,
-    "complexity": "main",
-    "p_base": 0.6326,
-    "p_worst": 0.5904,
-    "p_said": 0.6265,
-    "memory": true,
-    "bar": 0.583,
-    "room": 0.0078,
-    "p_novig": 0.6518,
-    "odds_seen": 1.455,
-    "priced": true,
-    "branch": "cold finishing",
-    "min_odds": 1.41
-   },
-   "lam": [
-    1.481,
-    1.64
-   ],
-   "options": [
-    {
-     "id": "gg-ng-yes",
-     "market": "GG/NG",
-     "selection": "Yes",
-     "p_base": 0.6326,
-     "p_worst": 0.5904,
-     "bar": 0.583,
-     "room": 0.0078,
-     "odds_seen": 1.455,
-     "priced": true,
-     "min_odds": 1.41
-    }
-   ],
-   "own": {
-    "goals": [
-     1.1360283041322559,
-     1.5370323344916477
-    ],
-    "trust": 0.0
-   },
-   "prediction": {
-    "scores": [
-     {
-      "score": "1-1",
-      "p": 0.111
-     }
-    ],
-    "scorers": {
-     "home": [
-      {
-       "name": "Morgan Guilavogui",
-       "p": 0.251
-      },
-      {
-       "name": "Saba Lobjanidze",
-       "p": 0.231
-      }
-     ],
-     "away": []
-    }
-   },
-   "pick": {
-    "id": "gg-ng-yes",
-    "market": "GG/NG",
-    "selection": "Yes",
-    "tier": 1,
-    "complexity": "main",
-    "p_base": 0.6326,
-    "p_worst": 0.5904,
-    "p_said": 0.6265,
-    "memory": true,
-    "bar": 0.583,
-    "room": 0.0078,
-    "p_novig": 0.6518,
-    "odds_seen": 1.455,
-    "priced": true,
-    "branch": "cold finishing",
-    "min_odds": 1.41
-   }
-  },
   {
    "fixture_id": 1549069,
    "kickoff": "2026-11-27T19:00:00+01:00",
@@ -594,6 +93,474 @@
    }
   },
   {
+   "fixture_id": 1575237,
+   "kickoff": "2026-11-27T20:30:00+01:00",
+   "competition": "Bundesliga",
+   "competition_id": 78,
+   "round": "Regular Season - 11",
+   "home": "Werder Bremen",
+   "away": "Borussia M\u00f6nchengladbach",
+   "home_logo": "https://media.api-sports.io/football/teams/162.png",
+   "away_logo": "https://media.api-sports.io/football/teams/163.png",
+   "classification": "RELEVANT",
+   "run_id": "1575237:2026-11-27T18:08:21+00:00",
+   "contender": {
+    "id": "handicap-away-0-2",
+    "market": "Handicap",
+    "selection": "Away (0:2)",
+    "tier": 1,
+    "complexity": "main",
+    "p_base": 0.6765,
+    "p_worst": 0.6264,
+    "p_said": 0.6612,
+    "memory": true,
+    "bar": 0.616,
+    "room": 0.01,
+    "p_novig": 0.6664,
+    "odds_seen": 1.44,
+    "priced": true,
+    "branch": "favourite stronger",
+    "min_odds": 1.4
+   },
+   "lam": [
+    2.015,
+    1.19
+   ],
+   "options": [
+    {
+     "id": "handicap-away-0-2",
+     "market": "Handicap",
+     "selection": "Away (0:2)",
+     "p_base": 0.6765,
+     "p_worst": 0.6264,
+     "bar": 0.616,
+     "room": 0.01,
+     "odds_seen": 1.44,
+     "priced": true,
+     "min_odds": 1.4
+    }
+   ],
+   "own": {
+    "goals": [
+     1.9107739518031575,
+     1.0552406589174297
+    ],
+    "trust": 0.0
+   },
+   "prediction": {
+    "score": "2-1",
+    "scorers": {
+     "home": [
+      "Niclas F\u00fcllkrug",
+      "Justin Njinmah"
+     ],
+     "away": []
+    },
+    "unnamed": {
+     "home": 0,
+     "away": 1
+    },
+    "p_score": 0.0959,
+    "p_score_worst": 0.0954,
+    "p_scorer": {
+     "Niclas F\u00fcllkrug": 0.461,
+     "Justin Njinmah": 0.352
+    }
+   },
+   "pick": {
+    "id": "handicap-away-0-2",
+    "market": "Handicap",
+    "selection": "Away (0:2)",
+    "tier": 1,
+    "complexity": "main",
+    "p_base": 0.6765,
+    "p_worst": 0.6264,
+    "p_said": 0.6612,
+    "memory": true,
+    "bar": 0.616,
+    "room": 0.01,
+    "p_novig": 0.6664,
+    "odds_seen": 1.44,
+    "priced": true,
+    "branch": "favourite stronger",
+    "min_odds": 1.4
+   }
+  },
+  {
+   "fixture_id": 1563294,
+   "kickoff": "2026-11-27T21:00:00+01:00",
+   "competition": "Championship",
+   "competition_id": 40,
+   "round": "Regular Season - 18",
+   "home": "Southampton",
+   "away": "Middlesbrough",
+   "home_logo": "https://media.api-sports.io/football/teams/41.png",
+   "away_logo": "https://media.api-sports.io/football/teams/70.png",
+   "classification": "RELEVANT",
+   "run_id": "1563294:2026-11-27T18:08:21+00:00",
+   "contender": {
+    "id": "2nd-half-gg-ng-no",
+    "market": "2nd Half - GG/NG",
+    "selection": "No",
+    "tier": 1,
+    "complexity": "main",
+    "p_base": 0.672,
+    "p_worst": 0.639,
+    "p_said": 0.6752,
+    "memory": true,
+    "bar": 0.63,
+    "room": 0.0174,
+    "p_novig": 0.6553,
+    "odds_seen": 1.45,
+    "priced": true,
+    "branch": "hot finishing",
+    "min_odds": 1.41
+   },
+   "lam": [
+    1.41,
+    1.743
+   ],
+   "options": [
+    {
+     "id": "2nd-half-gg-ng-no",
+     "market": "2nd Half - GG/NG",
+     "selection": "No",
+     "p_base": 0.672,
+     "p_worst": 0.639,
+     "bar": 0.63,
+     "room": 0.0174,
+     "odds_seen": 1.45,
+     "priced": true,
+     "min_odds": 1.41
+    },
+    {
+     "id": "gg-ng-yes",
+     "market": "GG/NG",
+     "selection": "Yes",
+     "p_base": 0.6294,
+     "p_worst": 0.5868,
+     "bar": 0.58,
+     "room": 0.0068,
+     "odds_seen": 1.47,
+     "priced": true,
+     "min_odds": 1.43
+    }
+   ],
+   "own": {
+    "goals": [
+     1.5513034154872412,
+     1.346773690693762
+    ],
+    "trust": 0.0
+   },
+   "prediction": {
+    "score": "1-1",
+    "scorers": {
+     "home": [],
+     "away": []
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    },
+    "p_score": 0.1045,
+    "p_score_worst": 0.0961,
+    "p_scorer": {}
+   },
+   "pick": {
+    "id": "2nd-half-gg-ng-no",
+    "market": "2nd Half - GG/NG",
+    "selection": "No",
+    "tier": 1,
+    "complexity": "main",
+    "p_base": 0.672,
+    "p_worst": 0.639,
+    "p_said": 0.6752,
+    "memory": true,
+    "bar": 0.63,
+    "room": 0.0174,
+    "p_novig": 0.6553,
+    "odds_seen": 1.45,
+    "priced": true,
+    "branch": "hot finishing",
+    "min_odds": 1.41
+   }
+  },
+  {
+   "fixture_id": 1649500,
+   "kickoff": "2026-11-28T02:00:00+01:00",
+   "competition": "MLS",
+   "competition_id": 253,
+   "round": "Round of 16",
+   "home": "Columbus Crew",
+   "away": "Inter Miami",
+   "home_logo": "https://media.api-sports.io/football/teams/1613.png",
+   "away_logo": "https://media.api-sports.io/football/teams/9568.png",
+   "classification": "RELEVANT",
+   "run_id": "1649500:2026-11-27T18:08:21+00:00",
+   "contender": {
+    "id": "2nd-half-gg-ng-no",
+    "market": "2nd Half - GG/NG",
+    "selection": "No",
+    "tier": 1,
+    "complexity": "main",
+    "p_base": 0.6273,
+    "p_worst": 0.5931,
+    "p_said": 0.6314,
+    "memory": true,
+    "bar": 0.583,
+    "room": 0.0193,
+    "p_novig": 0.6084,
+    "odds_seen": 1.555,
+    "priced": true,
+    "branch": "hot finishing",
+    "min_odds": 1.51
+   },
+   "lam": [
+    1.769,
+    1.64
+   ],
+   "options": [
+    {
+     "id": "2nd-half-gg-ng-no",
+     "market": "2nd Half - GG/NG",
+     "selection": "No",
+     "p_base": 0.6273,
+     "p_worst": 0.5931,
+     "bar": 0.583,
+     "room": 0.0193,
+     "odds_seen": 1.555,
+     "priced": true,
+     "min_odds": 1.51
+    }
+   ],
+   "own": {
+    "goals": [
+     1.7656974127091345,
+     1.2609839486660888
+    ],
+    "trust": 0.0
+   },
+   "prediction": {
+    "score": "1-1",
+    "scorers": {
+     "home": [
+      "Gonzalo Tapia"
+     ],
+     "away": []
+    },
+    "unnamed": {
+     "home": 0,
+     "away": 1
+    },
+    "p_score": 0.1002,
+    "p_score_worst": 0.0895,
+    "p_scorer": {
+     "Gonzalo Tapia": 0.261
+    }
+   },
+   "pick": {
+    "id": "2nd-half-gg-ng-no",
+    "market": "2nd Half - GG/NG",
+    "selection": "No",
+    "tier": 1,
+    "complexity": "main",
+    "p_base": 0.6273,
+    "p_worst": 0.5931,
+    "p_said": 0.6314,
+    "memory": true,
+    "bar": 0.583,
+    "room": 0.0193,
+    "p_novig": 0.6084,
+    "odds_seen": 1.555,
+    "priced": true,
+    "branch": "hot finishing",
+    "min_odds": 1.51
+   }
+  },
+  {
+   "fixture_id": 1552238,
+   "kickoff": "2026-11-27T20:00:00+01:00",
+   "competition": "Eredivisie",
+   "competition_id": 88,
+   "round": "Regular Season - 14",
+   "home": "Groningen",
+   "away": "Willem II",
+   "home_logo": "https://media.api-sports.io/football/teams/202.png",
+   "away_logo": "https://media.api-sports.io/football/teams/195.png",
+   "classification": "RELEVANT",
+   "run_id": "1552238:2026-11-27T18:08:21+00:00",
+   "contender": {
+    "id": "2nd-half-home-team-total-under-1-5",
+    "market": "2nd Half - Home Team Total",
+    "selection": "Under 1.5",
+    "tier": 1,
+    "complexity": "main",
+    "p_base": 0.617,
+    "p_worst": 0.5806,
+    "p_said": 0.6064,
+    "memory": true,
+    "bar": 0.58,
+    "room": 0.0019,
+    "p_novig": 0.5932,
+    "odds_seen": 1.585,
+    "priced": true,
+    "branch": "hot finishing",
+    "min_odds": 1.54
+   },
+   "lam": [
+    2.443,
+    0.89
+   ],
+   "options": [
+    {
+     "id": "2nd-half-home-team-total-under-1-5",
+     "market": "2nd Half - Home Team Total",
+     "selection": "Under 1.5",
+     "p_base": 0.617,
+     "p_worst": 0.5806,
+     "bar": 0.58,
+     "room": 0.0019,
+     "odds_seen": 1.585,
+     "priced": true,
+     "min_odds": 1.54
+    }
+   ],
+   "own": {
+    "goals": [
+     2.5934239731259017,
+     0.93586468252867
+    ],
+    "trust": 0.0
+   },
+   "prediction": {
+    "score": "2-0",
+    "scorers": {
+     "home": [
+      "Thom Van Bergen",
+      "Brynj\u00f3lfur Willumsson"
+     ],
+     "away": []
+    },
+    "unnamed": {
+     "home": 0,
+     "away": 0
+    },
+    "p_score": 0.1048,
+    "p_score_worst": 0.0951,
+    "p_scorer": {
+     "Thom Van Bergen": 0.463,
+     "Brynj\u00f3lfur Willumsson": 0.25
+    }
+   },
+   "pick": {
+    "id": "2nd-half-home-team-total-under-1-5",
+    "market": "2nd Half - Home Team Total",
+    "selection": "Under 1.5",
+    "tier": 1,
+    "complexity": "main",
+    "p_base": 0.617,
+    "p_worst": 0.5806,
+    "p_said": 0.6064,
+    "memory": true,
+    "bar": 0.58,
+    "room": 0.0019,
+    "p_novig": 0.5932,
+    "odds_seen": 1.585,
+    "priced": true,
+    "branch": "hot finishing",
+    "min_odds": 1.54
+   }
+  },
+  {
+   "fixture_id": 1651121,
+   "kickoff": "2026-11-28T04:00:00+01:00",
+   "competition": "MLS",
+   "competition_id": 253,
+   "round": "Round of 16",
+   "home": "Real Salt Lake",
+   "away": "Vancouver Whitecaps",
+   "home_logo": "https://media.api-sports.io/football/teams/1606.png",
+   "away_logo": "https://media.api-sports.io/football/teams/1603.png",
+   "classification": "RELEVANT",
+   "run_id": "1651121:2026-11-27T18:08:21+00:00",
+   "contender": {
+    "id": "gg-ng-yes",
+    "market": "GG/NG",
+    "selection": "Yes",
+    "tier": 1,
+    "complexity": "main",
+    "p_base": 0.6326,
+    "p_worst": 0.5904,
+    "p_said": 0.6265,
+    "memory": true,
+    "bar": 0.583,
+    "room": 0.0078,
+    "p_novig": 0.6518,
+    "odds_seen": 1.455,
+    "priced": true,
+    "branch": "cold finishing",
+    "min_odds": 1.41
+   },
+   "lam": [
+    1.481,
+    1.64
+   ],
+   "options": [
+    {
+     "id": "gg-ng-yes",
+     "market": "GG/NG",
+     "selection": "Yes",
+     "p_base": 0.6326,
+     "p_worst": 0.5904,
+     "bar": 0.583,
+     "room": 0.0078,
+     "odds_seen": 1.455,
+     "priced": true,
+     "min_odds": 1.41
+    }
+   ],
+   "own": {
+    "goals": [
+     1.1360283041322559,
+     1.5370323344916477
+    ],
+    "trust": 0.0
+   },
+   "prediction": {
+    "score": "1-1",
+    "scorers": {
+     "home": [],
+     "away": []
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    },
+    "p_score": 0.1109,
+    "p_score_worst": 0.1022,
+    "p_scorer": {}
+   },
+   "pick": {
+    "id": "gg-ng-yes",
+    "market": "GG/NG",
+    "selection": "Yes",
+    "tier": 1,
+    "complexity": "main",
+    "p_base": 0.6326,
+    "p_worst": 0.5904,
+    "p_said": 0.6265,
+    "memory": true,
+    "bar": 0.583,
+    "room": 0.0078,
+    "p_novig": 0.6518,
+    "odds_seen": 1.455,
+    "priced": true,
+    "branch": "cold finishing",
+    "min_odds": 1.41
+   }
+  },
+  {
    "fixture_id": 1558692,
    "kickoff": "2026-11-27T20:45:00+01:00",
    "competition": "Belgian Pro League",
@@ -604,7 +571,7 @@
    "home_logo": "https://media.api-sports.io/football/teams/260.png",
    "away_logo": "https://media.api-sports.io/football/teams/734.png",
    "classification": "RELEVANT",
-   "run_id": "1558692:2026-11-27T17:43:32+00:00",
+   "run_id": "1558692:2026-11-27T18:08:21+00:00",
    "contender": {
     "id": "2nd-half-gg-ng-no",
     "market": "2nd Half - GG/NG",
@@ -658,16 +625,18 @@
     "trust": 0.0
    },
    "prediction": {
-    "scores": [
-     {
-      "score": "1-1",
-      "p": 0.113
-     }
-    ],
+    "score": "1-1",
     "scorers": {
      "home": [],
      "away": []
-    }
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    },
+    "p_score": 0.1129,
+    "p_score_worst": 0.1061,
+    "p_scorer": {}
    },
    "pick": {
     "id": "2nd-half-gg-ng-no",
@@ -699,7 +668,7 @@
    "home_logo": "https://media.api-sports.io/football/teams/302.png",
    "away_logo": "https://media.api-sports.io/football/teams/291.png",
    "classification": "IRRELEVANT",
-   "run_id": "1556164:2026-11-27T17:43:32+00:00",
+   "run_id": "1556164:2026-11-27T18:08:21+00:00",
    "contender": {
     "id": "over-under-under-3-5",
     "market": "Over/Under",
@@ -728,16 +697,18 @@
     "trust": 0.0
    },
    "prediction": {
-    "scores": [
-     {
-      "score": "1-1",
-      "p": 0.113
-     }
-    ],
+    "score": "1-1",
     "scorers": {
      "home": [],
      "away": []
-    }
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    },
+    "p_score": 0.1129,
+    "p_score_worst": 0.1063,
+    "p_scorer": {}
    }
   },
   {
@@ -751,7 +722,7 @@
    "home_logo": "https://media.api-sports.io/football/teams/65.png",
    "away_logo": "https://media.api-sports.io/football/teams/49.png",
    "classification": "RELEVANT",
-   "run_id": "1557485:2026-11-27T17:43:32+00:00",
+   "run_id": "1557485:2026-11-27T18:08:21+00:00",
    "contender": {
     "id": "away-o-u-under-1-5",
     "market": "Away O/U",
@@ -796,25 +767,18 @@
     "trust": 0.0
    },
    "prediction": {
-    "scores": [
-     {
-      "score": "1-1",
-      "p": 0.13
-     }
-    ],
+    "score": "1-1",
     "scorers": {
      "home": [],
-     "away": [
-      {
-       "name": "Emmanuel Emegha",
-       "p": 0.236
-      },
-      {
-       "name": "Est\u00eav\u00e3o",
-       "p": 0.176
-      }
-     ]
-    }
+     "away": []
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    },
+    "p_score": 0.13,
+    "p_score_worst": 0.1221,
+    "p_scorer": {}
    },
    "pick": {
     "id": "away-o-u-under-1-5",
@@ -846,7 +810,7 @@
    "home_logo": "https://media.api-sports.io/football/teams/124.png",
    "away_logo": "https://media.api-sports.io/football/teams/135.png",
    "classification": "RELEVANT",
-   "run_id": "1492475:2026-11-27T17:43:32+00:00",
+   "run_id": "1492475:2026-11-27T18:08:21+00:00",
    "contender": {
     "id": "home-team-clean-sheet-no",
     "market": "Home Team Clean Sheet",
@@ -903,16 +867,18 @@
     "trust": 0.0
    },
    "prediction": {
-    "scores": [
-     {
-      "score": "1-1",
-      "p": 0.111
-     }
-    ],
+    "score": "1-1",
     "scorers": {
      "home": [],
      "away": []
-    }
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    },
+    "p_score": 0.1111,
+    "p_score_worst": 0.1049,
+    "p_scorer": {}
    },
    "pick": {
     "id": "home-team-clean-sheet-no",
@@ -944,7 +910,7 @@
    "home_logo": "https://media.api-sports.io/football/teams/106.png",
    "away_logo": "https://media.api-sports.io/football/teams/114.png",
    "classification": "IRRELEVANT",
-   "run_id": "1552830:2026-11-27T17:43:32+00:00",
+   "run_id": "1552830:2026-11-27T18:08:21+00:00",
    "contender": {
     "id": "1st-half-over-under-under-1-5",
     "market": "1st Half - Over/Under",
@@ -976,34 +942,18 @@
     "trust": 0.0
    },
    "prediction": {
-    "scores": [
-     {
-      "score": "1-1",
-      "p": 0.124
-     }
-    ],
+    "score": "1-1",
     "scorers": {
-     "home": [
-      {
-       "name": "Ludovic Ajorque",
-       "p": 0.198
-      },
-      {
-       "name": "Path\u00e9 Mboup",
-       "p": 0.149
-      }
-     ],
-     "away": [
-      {
-       "name": "Pablo Pagis",
-       "p": 0.223
-      },
-      {
-       "name": "Luca Koleosho",
-       "p": 0.184
-      }
-     ]
-    }
+     "home": [],
+     "away": []
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    },
+    "p_score": 0.1241,
+    "p_score_worst": 0.1168,
+    "p_scorer": {}
    }
   },
   {
@@ -1017,7 +967,7 @@
    "home_logo": "https://media.api-sports.io/football/teams/517.png",
    "away_logo": "https://media.api-sports.io/football/teams/500.png",
    "classification": "RELEVANT",
-   "run_id": "1550216:2026-11-27T17:43:32+00:00",
+   "run_id": "1550216:2026-11-27T18:08:21+00:00",
    "contender": {
     "id": "away-team-clean-sheet-no",
     "market": "Away Team Clean Sheet",
@@ -1074,25 +1024,18 @@
     "trust": 0.0
    },
    "prediction": {
-    "scores": [
-     {
-      "score": "1-1",
-      "p": 0.133
-     }
-    ],
+    "score": "1-1",
     "scorers": {
      "home": [],
-     "away": [
-      {
-       "name": "Riccardo Orsolini",
-       "p": 0.222
-      },
-      {
-       "name": "Federico Bernardeschi",
-       "p": 0.196
-      }
-     ]
-    }
+     "away": []
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    },
+    "p_score": 0.1328,
+    "p_score_worst": 0.1274,
+    "p_scorer": {}
    },
    "pick": {
     "id": "away-team-clean-sheet-no",
@@ -1124,7 +1067,7 @@
    "home_logo": "https://media.api-sports.io/football/teams/214.png",
    "away_logo": "https://media.api-sports.io/football/teams/225.png",
    "classification": "RELEVANT",
-   "run_id": "1575551:2026-11-27T17:43:32+00:00",
+   "run_id": "1575551:2026-11-27T18:08:21+00:00",
    "contender": {
     "id": "over-under-over-1-5",
     "market": "Over/Under",
@@ -1169,34 +1112,18 @@
     "trust": 0.0
    },
    "prediction": {
-    "scores": [
-     {
-      "score": "1-0",
-      "p": 0.13
-     }
-    ],
+    "score": "1-1",
     "scorers": {
-     "home": [
-      {
-       "name": "Adri\u00e1n Butzke",
-       "p": 0.16
-      },
-      {
-       "name": "Mart\u00edn Tej\u00f3n",
-       "p": 0.132
-      }
-     ],
-     "away": [
-      {
-       "name": "Njoya Kader",
-       "p": 0.133
-      },
-      {
-       "name": "Miguel Baeza",
-       "p": 0.122
-      }
-     ]
-    }
+     "home": [],
+     "away": []
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    },
+    "p_score": 0.1276,
+    "p_score_worst": 0.1231,
+    "p_scorer": {}
    },
    "pick": {
     "id": "over-under-over-1-5",
@@ -1228,7 +1155,7 @@
    "home_logo": "https://media.api-sports.io/football/teams/537.png",
    "away_logo": "https://media.api-sports.io/football/teams/9593.png",
    "classification": "RELEVANT",
-   "run_id": "1570043:2026-11-27T17:43:32+00:00",
+   "run_id": "1570043:2026-11-27T18:08:21+00:00",
    "contender": {
     "id": "over-under-over-1-5",
     "market": "Over/Under",
@@ -1285,16 +1212,18 @@
     "trust": 0.0
    },
    "prediction": {
-    "scores": [
-     {
-      "score": "1-1",
-      "p": 0.132
-     }
-    ],
+    "score": "1-1",
     "scorers": {
      "home": [],
      "away": []
-    }
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    },
+    "p_score": 0.1317,
+    "p_score_worst": 0.128,
+    "p_scorer": {}
    },
    "pick": {
     "id": "over-under-over-1-5",
@@ -1326,7 +1255,7 @@
    "home_logo": "https://media.api-sports.io/football/teams/539.png",
    "away_logo": "https://media.api-sports.io/football/teams/4665.png",
    "classification": "IRRELEVANT",
-   "run_id": "1570468:2026-11-27T17:43:32+00:00",
+   "run_id": "1570468:2026-11-27T18:08:21+00:00",
    "contender": {
     "id": "over-under-over-2-5",
     "market": "Over/Under",
@@ -1358,24 +1287,21 @@
     "trust": 0.0
    },
    "prediction": {
-    "scores": [
-     {
-      "score": "1-1",
-      "p": 0.094
-     }
-    ],
+    "score": "2-1",
     "scorers": {
      "home": [
-      {
-       "name": "Iv\u00e1n Romero",
-       "p": 0.254
-      },
-      {
-       "name": "Roger Brugu\u00e9",
-       "p": 0.224
-      }
+      "Iv\u00e1n Romero"
      ],
      "away": []
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    },
+    "p_score": 0.0877,
+    "p_score_worst": 0.0845,
+    "p_scorer": {
+     "Iv\u00e1n Romero": 0.277
     }
    }
   },
@@ -1390,7 +1316,7 @@
    "home_logo": "https://media.api-sports.io/football/teams/4256.png",
    "away_logo": "https://media.api-sports.io/football/teams/618.png",
    "classification": "IRRELEVANT",
-   "run_id": "1561974:2026-11-27T17:43:32+00:00",
+   "run_id": "1561974:2026-11-27T18:08:21+00:00",
    "contender": {
     "id": "home-o-u-under-1-5",
     "market": "Home O/U",
@@ -1407,12 +1333,7 @@
     "odds_seen": 1.43,
     "priced": true,
     "branch": "favourite weaker",
-    "min_odds": 1.4,
-    "teamsheet_check": {
-     "withdraw": false,
-     "reason": "no new information",
-     "checked_at": "2026-11-27T17:51:39+00:00"
-    }
+    "min_odds": 1.4
    },
    "lam": [
     1.218,
@@ -1422,25 +1343,23 @@
    "own": {
     "goals": [
      1.2855747993297362,
-     1.1640090560256011
+     1.1640090560256013
     ],
     "trust": 0.0
    },
    "prediction": {
-    "scores": [
-     {
-      "score": "1-1",
-      "p": 0.133
-     }
-    ],
+    "score": "1-1",
     "scorers": {
      "home": [],
      "away": []
-    }
-   },
-   "teamsheet": {
-    "checked_at": "2026-11-27T17:51:39+00:00",
-    "confirmed_xi": false
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    },
+    "p_score": 0.1333,
+    "p_score_worst": 0.1247,
+    "p_scorer": {}
    }
   },
   {
@@ -1454,7 +1373,7 @@
    "home_logo": "https://media.api-sports.io/football/teams/283.png",
    "away_logo": "https://media.api-sports.io/football/teams/287.png",
    "classification": "IRRELEVANT",
-   "run_id": "1556168:2026-11-27T17:43:32+00:00",
+   "run_id": "1556168:2026-11-27T18:08:21+00:00",
    "contender": {
     "id": "away-team-clean-sheet-no",
     "market": "Away Team Clean Sheet",
@@ -1483,16 +1402,18 @@
     "trust": 0.0
    },
    "prediction": {
-    "scores": [
-     {
-      "score": "0-1",
-      "p": 0.117
-     }
-    ],
+    "score": "1-1",
     "scorers": {
      "home": [],
      "away": []
-    }
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    },
+    "p_score": 0.1148,
+    "p_score_worst": 0.1088,
+    "p_scorer": {}
    }
   },
   {
@@ -1506,7 +1427,7 @@
    "home_logo": "https://media.api-sports.io/football/teams/2598.png",
    "away_logo": "https://media.api-sports.io/football/teams/2592.png",
    "classification": "RELEVANT",
-   "run_id": "1565316:2026-11-27T17:43:32+00:00",
+   "run_id": "1565316:2026-11-27T18:08:21+00:00",
    "contender": {
     "id": "home-team-clean-sheet-no",
     "market": "Home Team Clean Sheet",
@@ -1523,12 +1444,7 @@
     "odds_seen": 1.4,
     "priced": true,
     "branch": "favourite stronger",
-    "min_odds": 1.4,
-    "teamsheet_check": {
-     "withdraw": false,
-     "reason": "no new information",
-     "checked_at": "2026-11-27T17:51:50+00:00"
-    }
+    "min_odds": 1.4
    },
    "lam": [
     1.4,
@@ -1553,16 +1469,18 @@
     "trust": 0.0
    },
    "prediction": {
-    "scores": [
-     {
-      "score": "1-1",
-      "p": 0.131
-     }
-    ],
+    "score": "1-1",
     "scorers": {
      "home": [],
      "away": []
-    }
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    },
+    "p_score": 0.131,
+    "p_score_worst": 0.1244,
+    "p_scorer": {}
    },
    "pick": {
     "id": "home-team-clean-sheet-no",
@@ -1580,16 +1498,7 @@
     "odds_seen": 1.4,
     "priced": true,
     "branch": "favourite stronger",
-    "min_odds": 1.4,
-    "teamsheet_check": {
-     "withdraw": false,
-     "reason": "no new information",
-     "checked_at": "2026-11-27T17:51:50+00:00"
-    }
-   },
-   "teamsheet": {
-    "checked_at": "2026-11-27T17:51:50+00:00",
-    "confirmed_xi": false
+    "min_odds": 1.4
    }
   },
   {
@@ -1603,7 +1512,7 @@
    "home_logo": "https://media.api-sports.io/football/teams/1340.png",
    "away_logo": "https://media.api-sports.io/football/teams/8663.png",
    "classification": "RELEVANT",
-   "run_id": "1585365:2026-11-27T17:43:32+00:00",
+   "run_id": "1585365:2026-11-27T18:08:21+00:00",
    "contender": {
     "id": "gg-ng-yes",
     "market": "GG/NG",
@@ -1648,16 +1557,18 @@
     "trust": 0.0
    },
    "prediction": {
-    "scores": [
-     {
-      "score": "1-1",
-      "p": 0.103
-     }
-    ],
+    "score": "1-1",
     "scorers": {
      "home": [],
      "away": []
-    }
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    },
+    "p_score": 0.1032,
+    "p_score_worst": 0.0944,
+    "p_scorer": {}
    },
    "pick": {
     "id": "gg-ng-yes",
