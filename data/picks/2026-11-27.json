@@ -423,7 +423,8 @@
      "room": 0.0019,
      "odds_seen": 1.585,
      "priced": true,
-     "min_odds": 1.54
+     "min_odds": 1.54,
+     "result": "win"
     }
    ],
    "own": {
@@ -451,6 +452,19 @@
     "p_scorer": {
      "Thom Van Bergen": 0.463,
      "Brynj\u00f3lfur Willumsson": 0.25
+    },
+    "result": {
+     "score": "lose",
+     "scorers": [
+      {
+       "name": "Thom Van Bergen",
+       "result": "win"
+      },
+      {
+       "name": "Brynj\u00f3lfur Willumsson",
+       "result": "lose"
+      }
+     ]
     }
    },
    "pick": {
@@ -469,8 +483,10 @@
     "odds_seen": 1.585,
     "priced": true,
     "branch": "hot finishing",
-    "min_odds": 1.54
-   }
+    "min_odds": 1.54,
+    "result": "win"
+   },
+   "final_score": "1-1"
   },
   {
    "fixture_id": 1651121,
@@ -896,7 +912,16 @@
     "odds_seen": 1.4,
     "priced": true,
     "branch": "favourite stronger",
-    "min_odds": 1.4
+    "min_odds": 1.4,
+    "teamsheet_check": {
+     "withdraw": false,
+     "reason": "no new information",
+     "checked_at": "2026-11-27T21:51:21+00:00"
+    }
+   },
+   "teamsheet": {
+    "checked_at": "2026-11-27T21:51:21+00:00",
+    "confirmed_xi": false
    }
   },
   {

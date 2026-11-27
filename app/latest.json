@@ -149,13 +149,13 @@
    "away": "Willem II",
    "home_logo": "https://media.api-sports.io/football/teams/202.png",
    "away_logo": "https://media.api-sports.io/football/teams/195.png",
-   "final_score": null,
+   "final_score": "1-1",
    "corner": "main",
    "pick": {
     "market": "2nd Half - Home Team Total",
     "selection": "Under 1.5",
     "min_odds": 1.54,
-    "result": null,
+    "result": "win",
     "withdrawn": false,
     "proven_value": false
    },
@@ -172,7 +172,19 @@
      "home": 0,
      "away": 0
     },
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": [
+      {
+       "name": "Thom Van Bergen",
+       "result": "win"
+      },
+      {
+       "name": "Brynj\u00f3lfur Willumsson",
+       "result": "lose"
+      }
+     ]
+    }
    }
   },
   {
