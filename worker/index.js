@@ -368,7 +368,7 @@ async function paperItems(q, ctx) {
 }
 
 let LAST_AI_ERROR = null;
-const WRITERS = ["@cf/google/gemma-4-26b-a4b-it", "@cf/mistralai/mistral-small-3.1-24b-instruct", "@cf/meta/llama-3.2-3b-instruct"];
+const WRITERS = ["@cf/mistralai/mistral-small-3.1-24b-instruct", "@cf/meta/llama-3.2-3b-instruct"];
 const BRIEF = {
   morning: "Write the morning edition: two to four short paragraphs that cover every distinct story below, most important first.",
   update: "Write a short update of two to four sentences, only about the new stories below. Start with what changed.",
