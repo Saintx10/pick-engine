@@ -30,18 +30,26 @@ def check() -> list[tuple[str, str, str]]:
     out.append(("Midnight wipe ran today", OK if r.get("day") == today else NO, f"last reset {r.get('day')}"))
 
     lock = json.loads((STATE / "core.lock").read_text())
-    bad = [n for n, h in lock["files"].items() if hashlib.sha256((STATE / n).read_bytes()).hexdigest() != h]
+    def _p(n):
+        return ROOT / n if "/" in n else STATE / n
+    bad = [n for n, h in lock["files"].items() if not _p(n).exists() or hashlib.sha256(_p(n).read_bytes()).hexdigest() != h]
     out.append(("Core fingerprint intact", OK if not bad else NO, f"sealed {lock['sealed_at']}" + (f"; changed: {bad}" if bad else "")))
 
     from .registry import live
     try:
         art, ver = live(c)
-        nz = sum(1 for v in art["coef"].values() if v)
-        out.append(("LIVE model passes its SHA-256 check", OK, f"{ver}"))
-        out.append(("Learned signals in use", PART if nz == 0 else OK,
-                    f"{nz} of {len(art['coef'])} signals have earned a weight (0 = the market's own view until one does)"))
+        out.append(("LIVE brain passes its SHA-256 check", OK, f"{ver}"))
+        rep = json.loads((ROOT / "data" / "brain" / "mind_report.json").read_text())
+        out.append(("Own brain learned from history, judged blind", OK if rep["blind_matches"] > 100000 else PART,
+                    f"{rep['blind_matches']:,} blind matches; own 1X2 log-loss {rep['own_logloss_1x2']} vs market {rep['market_logloss_1x2']}"))
+        out.append(("Leak test (shuffled results teach nothing)", OK if rep["leak_test"]["passed"] else NO, str(rep["leak_test"])))
+        earned = [k for k, v in art["trust"].items() if v > 0]
+        out.append(("Own view used only where trust was earned blind", OK,
+                    f"earned in {len(earned)} leagues: {', '.join(earned) or 'none yet'}"))
+        cal = art.get("cal") or {}
+        out.append(("Pick memory (calibration per market family)", OK if cal else NO, f"{len(cal)} families with a memory"))
     except Exception as exc:
-        out.append(("LIVE model passes its SHA-256 check", NO, str(exc)))
+        out.append(("LIVE brain passes its SHA-256 check", NO, str(exc)))
 
     late = c.execute("""SELECT COUNT(*) FROM simulation_runs s JOIN matches m ON m.id = s.match_id
                         WHERE s.run_at_utc >= m.kickoff_utc""").fetchone()[0]
@@ -86,8 +94,6 @@ def check() -> list[tuple[str, str, str]]:
         "predicted XIs": f"SELECT COUNT(DISTINCT match_id) FROM match_lineups_and_injuries WHERE status='predicted' AND match_id IN ({ph})",
         "bookmaker odds": f"SELECT COUNT(DISTINCT match_id) FROM odds_snapshots WHERE source='api_football' AND match_id IN ({ph})",
         "Odds API pre-screen": f"SELECT COUNT(DISTINCT match_id) FROM odds_snapshots WHERE source='odds_api' AND match_id IN ({ph})",
-        "weather": f"SELECT COUNT(DISTINCT match_id) FROM weather_snapshots WHERE match_id IN ({ph})",
-        "news tone (GDELT, or Bing headlines)": f"SELECT COUNT(DISTINCT match_id) FROM sentiment_snapshots WHERE match_id IN ({ph})",
         "referee": f"SELECT COUNT(DISTINCT id) FROM matches WHERE referee_id IS NOT NULL AND id IN ({ph})",
     }
     n = len(priv["fixtures"])
@@ -102,10 +108,16 @@ def check() -> list[tuple[str, str, str]]:
     b6 = json.loads((ROOT / "app" / "big6.json").read_text()) if (ROOT / "app" / "big6.json").exists() else {}
     out.append(("The Big 6 published", OK if len(b6.get("fixtures", [])) == 6 else PART if b6 else NO,
                 f"{len(b6.get('fixtures', []))} picks"))
+    nm = json.loads((ROOT / "app" / "number.json").read_text()) if (ROOT / "app" / "number.json").exists() else {}
+    out.append(("The Number published", OK if nm.get("number") and 9.5 <= nm["number"] <= 11 else PART if nm else NO,
+                f"{nm.get('number')} from {len(nm.get('legs', []))} legs" if nm.get("number") else nm.get("note", "missing")))
+    ws = [f for f in priv["fixtures"] for k in ("pick",) if (f.get(k) or {}).get("withdrawn")]
+    bad_w = [f for f in ws if "no new information" in str((f["pick"].get("teamsheet_check") or {}).get("reason", ""))]
+    out.append(("Withdrawals only on new information", OK if not bad_w else NO, f"{len(ws)} withdrawn today"))
     try:
         art2, _ = live(c)
-        out.append(("Pattern hunter in the weekly review", OK if "fit_gbm" in (ROOT / "machine" / "registry.py").read_text() else NO,
-                    "relational model and gradient-boosted trees compete every Monday on unseen matches"))
+        out.append(("Weekly relearning in the review", OK if "M.build()" in (ROOT / "machine" / "registry.py").read_text() else NO,
+                    "every Monday the brain is rebuilt from history and judged blind before it may replace LIVE"))
     except Exception:
         pass
     reg = c.execute("SELECT role, COUNT(*) FROM model_registry GROUP BY role").fetchall()

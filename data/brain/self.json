@@ -1,0 +1,653 @@
+{
+ "updated": "2026-11-27",
+ "blind_matches": 161317,
+ "leak_test_passed": true,
+ "own_vs_market_logloss": [
+  1.01347,
+  1.00361
+ ],
+ "trust_earned_in": [
+  "2. Bundesliga",
+  "Scottish Championship"
+ ],
+ "leagues": {
+  "B1": {
+   "name": "Belgian Pro League",
+   "blind_matches": 3633,
+   "logloss_gain_per_match": -0.00028,
+   "earned": false
+  },
+  "D1": {
+   "name": "Bundesliga",
+   "blind_matches": 4068,
+   "logloss_gain_per_match": -8e-05,
+   "earned": false
+  },
+  "D2": {
+   "name": "2. Bundesliga",
+   "blind_matches": 4086,
+   "logloss_gain_per_match": 0.00043,
+   "earned": true
+  },
+  "E0": {
+   "name": "Premier League",
+   "blind_matches": 5050,
+   "logloss_gain_per_match": -0.00038,
+   "earned": false
+  },
+  "E1": {
+   "name": "Championship",
+   "blind_matches": 7380,
+   "logloss_gain_per_match": -0.00034,
+   "earned": false
+  },
+  "E2": {
+   "name": "League One",
+   "blind_matches": 7202,
+   "logloss_gain_per_match": -0.00016,
+   "earned": false
+  },
+  "E3": {
+   "name": "League Two",
+   "blind_matches": 7247,
+   "logloss_gain_per_match": -0.00014,
+   "earned": false
+  },
+  "EC": {
+   "name": "National League",
+   "blind_matches": 7164,
+   "logloss_gain_per_match": -0.00058,
+   "earned": false
+  },
+  "F1": {
+   "name": "Ligue 1",
+   "blind_matches": 4716,
+   "logloss_gain_per_match": -0.00024,
+   "earned": false
+  },
+  "F2": {
+   "name": "Ligue 2",
+   "blind_matches": 4807,
+   "logloss_gain_per_match": -0.00026,
+   "earned": false
+  },
+  "G1": {
+   "name": "Greek Super League",
+   "blind_matches": 3289,
+   "logloss_gain_per_match": -0.0003,
+   "earned": false
+  },
+  "I1": {
+   "name": "Serie A",
+   "blind_matches": 5059,
+   "logloss_gain_per_match": -0.00033,
+   "earned": false
+  },
+  "I2": {
+   "name": "Serie B",
+   "blind_matches": 5433,
+   "logloss_gain_per_match": -0.00011,
+   "earned": false
+  },
+  "N1": {
+   "name": "Eredivisie",
+   "blind_matches": 4021,
+   "logloss_gain_per_match": -2e-05,
+   "earned": false
+  },
+  "P1": {
+   "name": "Primeira Liga",
+   "blind_matches": 4010,
+   "logloss_gain_per_match": -0.00026,
+   "earned": false
+  },
+  "SC0": {
+   "name": "Scottish Premiership",
+   "blind_matches": 2998,
+   "logloss_gain_per_match": -0.00032,
+   "earned": false
+  },
+  "SC1": {
+   "name": "Scottish Championship",
+   "blind_matches": 2329,
+   "logloss_gain_per_match": 2e-05,
+   "earned": true
+  },
+  "SP1": {
+   "name": "La Liga",
+   "blind_matches": 5069,
+   "logloss_gain_per_match": -0.00023,
+   "earned": false
+  },
+  "SP2": {
+   "name": "Segunda",
+   "blind_matches": 6147,
+   "logloss_gain_per_match": -0.00011,
+   "earned": false
+  },
+  "T1": {
+   "name": "Super Lig",
+   "blind_matches": 4391,
+   "logloss_gain_per_match": -8e-05,
+   "earned": false
+  }
+ },
+ "families": {
+  "Over/Under": {
+   "n": 175265,
+   "said": 0.7043,
+   "won": 0.7057,
+   "state": "proven"
+  },
+  "Double Chance": {
+   "n": 74499,
+   "said": 0.7014,
+   "won": 0.7036,
+   "state": "proven"
+  },
+  "Handicap": {
+   "n": 204590,
+   "said": 0.7082,
+   "won": 0.72,
+   "state": "proven"
+  },
+  "Home O/U": {
+   "n": 84351,
+   "said": 0.7107,
+   "won": 0.719,
+   "state": "proven"
+  },
+  "Away O/U": {
+   "n": 71030,
+   "said": 0.7002,
+   "won": 0.7047,
+   "state": "proven"
+  },
+  "GG/NG": {
+   "n": 30109,
+   "said": 0.5447,
+   "won": 0.5437,
+   "state": "proven"
+  },
+  "GG/NG 2+": {
+   "n": 14737,
+   "said": 0.8437,
+   "won": 0.8371,
+   "state": "proven"
+  },
+  "Goal Bounds": {
+   "n": 500177,
+   "said": 0.6737,
+   "won": 0.6791,
+   "state": "proven"
+  },
+  "Excluded Goals": {
+   "n": 431619,
+   "said": 0.7467,
+   "won": 0.7458,
+   "state": "proven"
+  },
+  "Draw No Bet": {
+   "n": 20461,
+   "said": 0.6546,
+   "won": 0.6693,
+   "state": "proven"
+  },
+  "Both Halves Over 0.5": {
+   "n": 30096,
+   "said": 0.5547,
+   "won": 0.5631,
+   "state": "proven"
+  },
+  "Both Halves Under X.5": {
+   "n": 60827,
+   "said": 0.6725,
+   "won": 0.676,
+   "state": "proven"
+  },
+  "1st/2nd Half GG/NG": {
+   "n": 29208,
+   "said": 0.6109,
+   "won": 0.612,
+   "state": "proven"
+  },
+  "Home To Score In Both Halves": {
+   "n": 28872,
+   "said": 0.7277,
+   "won": 0.7222,
+   "state": "proven"
+  },
+  "Away To Score In Both Halves": {
+   "n": 24534,
+   "said": 0.7832,
+   "won": 0.7864,
+   "state": "proven"
+  },
+  "1st Half": {
+   "n": 627023,
+   "said": 0.6653,
+   "won": 0.6675,
+   "state": "proven"
+  },
+  "HT Home to Win to Nil Yes/No": {
+   "n": 29213,
+   "said": 0.7082,
+   "won": 0.7018,
+   "state": "proven"
+  },
+  "HT Away to Win to Nil Yes/No": {
+   "n": 26991,
+   "said": 0.773,
+   "won": 0.7766,
+   "state": "proven"
+  },
+  "2nd Half": {
+   "n": 793745,
+   "said": 0.6698,
+   "won": 0.673,
+   "state": "proven"
+  },
+  "Away No Bet": {
+   "n": 20794,
+   "said": 0.6379,
+   "won": 0.633,
+   "state": "proven"
+  },
+  "Which Team To Score": {
+   "n": 17331,
+   "said": 0.5473,
+   "won": 0.5559,
+   "state": "proven"
+  },
+  "Home Team Clean Sheet": {
+   "n": 29216,
+   "said": 0.6711,
+   "won": 0.6764,
+   "state": "proven"
+  },
+  "Away Team Clean Sheet": {
+   "n": 27342,
+   "said": 0.7412,
+   "won": 0.7514,
+   "state": "proven"
+  },
+  "Home To Win Either Half": {
+   "n": 29645,
+   "said": 0.6159,
+   "won": 0.6307,
+   "state": "proven"
+  },
+  "Away To Win Either Half": {
+   "n": 29872,
+   "said": 0.6188,
+   "won": 0.6232,
+   "state": "proven"
+  },
+  "Home Team Win To Nil": {
+   "n": 27004,
+   "said": 0.736,
+   "won": 0.7372,
+   "state": "proven"
+  },
+  "Away Team Win To Nil": {
+   "n": 20257,
+   "said": 0.7961,
+   "won": 0.8015,
+   "state": "proven"
+  },
+  "No Draw Both Teams To Score Y/N": {
+   "n": 30000,
+   "said": 0.6676,
+   "won": 0.6698,
+   "state": "proven"
+  },
+  "Bookings": {
+   "n": 106460,
+   "said": 0.6892,
+   "won": 0.6876,
+   "state": "proven"
+  },
+  "Total Booking Points": {
+   "n": 228938,
+   "said": 0.6762,
+   "won": 0.6775,
+   "state": "proven"
+  },
+  "Home Team Total Bookings": {
+   "n": 88572,
+   "said": 0.708,
+   "won": 0.7207,
+   "state": "proven"
+  },
+  "Away Team Total Bookings": {
+   "n": 94779,
+   "said": 0.7077,
+   "won": 0.7205,
+   "state": "proven"
+  },
+  "Bookings Handicap": {
+   "n": 120701,
+   "said": 0.7032,
+   "won": 0.73,
+   "state": "runs cold"
+  },
+  "Exact Bookings": {
+   "n": 8390,
+   "said": 0.583,
+   "won": 0.5787,
+   "state": "proven"
+  },
+  "Sending Off": {
+   "n": 26116,
+   "said": 0.8067,
+   "won": 0.8243,
+   "state": "proven"
+  },
+  "Corners": {
+   "n": 121654,
+   "said": 0.6488,
+   "won": 0.651,
+   "state": "proven"
+  },
+  "Corners 1X2": {
+   "n": 18777,
+   "said": 0.628,
+   "won": 0.6061,
+   "state": "runs hot"
+  },
+  "Corner Handicap": {
+   "n": 82040,
+   "said": 0.6942,
+   "won": 0.6763,
+   "state": "proven"
+  },
+  "Home Team Total Corners": {
+   "n": 104149,
+   "said": 0.6806,
+   "won": 0.6781,
+   "state": "proven"
+  },
+  "Away Team Total Corners": {
+   "n": 95810,
+   "said": 0.6794,
+   "won": 0.6654,
+   "state": "proven"
+  },
+  "Double Chance & Total": {
+   "n": 176942,
+   "said": 0.5908,
+   "won": 0.595,
+   "state": "proven"
+  },
+  "DC & 1st Half Both Teams Score": {
+   "n": 63253,
+   "said": 0.611,
+   "won": 0.6119,
+   "state": "proven"
+  },
+  "DC & 2nd Half Both Teams Score": {
+   "n": 53615,
+   "said": 0.5731,
+   "won": 0.5775,
+   "state": "proven"
+  },
+  "HT DC and Over/Under": {
+   "n": 30752,
+   "said": 0.5441,
+   "won": 0.547,
+   "state": "proven"
+  },
+  "1st H Res Or Match Res": {
+   "n": 41939,
+   "said": 0.572,
+   "won": 0.5872,
+   "state": "proven"
+  },
+  "Home Team Or Over X.5": {
+   "n": 113238,
+   "said": 0.6646,
+   "won": 0.6714,
+   "state": "proven"
+  },
+  "Home Team Or Under X.5": {
+   "n": 103221,
+   "said": 0.6883,
+   "won": 0.6889,
+   "state": "proven"
+  },
+  "Draw Or Over X.5": {
+   "n": 117589,
+   "said": 0.663,
+   "won": 0.6612,
+   "state": "proven"
+  },
+  "Draw Or Under X.5": {
+   "n": 131204,
+   "said": 0.6832,
+   "won": 0.6837,
+   "state": "proven"
+  },
+  "Away Team Or Over X.5": {
+   "n": 116882,
+   "said": 0.6576,
+   "won": 0.6617,
+   "state": "proven"
+  },
+  "Away Team Or Under X.5": {
+   "n": 118136,
+   "said": 0.6811,
+   "won": 0.686,
+   "state": "proven"
+  },
+  "Home Team Or GG/NG": {
+   "n": 56837,
+   "said": 0.7096,
+   "won": 0.7084,
+   "state": "proven"
+  },
+  "Draw Or GG/NG": {
+   "n": 60011,
+   "said": 0.629,
+   "won": 0.6345,
+   "state": "proven"
+  },
+  "Away Team Or GG/NG": {
+   "n": 59176,
+   "said": 0.6511,
+   "won": 0.6478,
+   "state": "proven"
+  },
+  "Home Or Any Clean Sheet": {
+   "n": 29505,
+   "said": 0.6802,
+   "won": 0.6686,
+   "state": "proven"
+  },
+  "Draw Or Any Clean Sheet": {
+   "n": 29948,
+   "said": 0.6678,
+   "won": 0.6698,
+   "state": "proven"
+  },
+  "Away Or Any Clean Sheet": {
+   "n": 29960,
+   "said": 0.6315,
+   "won": 0.6198,
+   "state": "proven"
+  },
+  "Multigoals": {
+   "n": 192362,
+   "said": 0.7012,
+   "won": 0.7047,
+   "state": "proven"
+  },
+  "Home Team Multigoals": {
+   "n": 57656,
+   "said": 0.6293,
+   "won": 0.6471,
+   "state": "proven"
+  },
+  "Away Team Multigoals": {
+   "n": 56420,
+   "said": 0.6027,
+   "won": 0.6092,
+   "state": "proven"
+  },
+  "Match Cards": {
+   "n": 54268,
+   "said": 0.6997,
+   "won": 0.7128,
+   "state": "proven"
+  },
+  "1X2": {
+   "n": 12178,
+   "said": 0.609,
+   "won": 0.6247,
+   "state": "proven"
+  },
+  "Both Halves Over X.5": {
+   "n": 28226,
+   "said": 0.7322,
+   "won": 0.7232,
+   "state": "proven"
+  },
+  "Home To Win Both Halves": {
+   "n": 13507,
+   "said": 0.798,
+   "won": 0.8024,
+   "state": "proven"
+  },
+  "Away Highest Scoring Half": {
+   "n": 5241,
+   "said": 0.5421,
+   "won": 0.5365,
+   "state": "proven"
+  },
+  "Bookings 1X2": {
+   "n": 8755,
+   "said": 0.5439,
+   "won": 0.5351,
+   "state": "proven"
+  },
+  "Booking Points 1X2": {
+   "n": 10032,
+   "said": 0.5449,
+   "won": 0.5364,
+   "state": "proven"
+  },
+  "1X2 & Over/Under": {
+   "n": 10897,
+   "said": 0.5758,
+   "won": 0.5974,
+   "state": "runs cold"
+  },
+  "Over/Under & GG/NG": {
+   "n": 36101,
+   "said": 0.5328,
+   "won": 0.5242,
+   "state": "proven"
+  },
+  "Home No Bet": {
+   "n": 16855,
+   "said": 0.5856,
+   "won": 0.5824,
+   "state": "proven"
+  },
+  "Away To Win Both Halves": {
+   "n": 4310,
+   "said": 0.807,
+   "won": 0.8241,
+   "state": "proven"
+  },
+  "Halftime/Fulltime": {
+   "n": 1468,
+   "said": 0.5639,
+   "won": 0.5756,
+   "state": "steady"
+  },
+  "Home Team Exact Goals": {
+   "n": 877,
+   "said": 0.5634,
+   "won": 0.5599,
+   "state": "steady"
+  },
+  "Home Team Corner Range": {
+   "n": 2323,
+   "said": 0.5706,
+   "won": 0.5583,
+   "state": "proven"
+  },
+  "Halftime/Fulltime & Total": {
+   "n": 1151,
+   "said": 0.5547,
+   "won": 0.5604,
+   "state": "steady"
+  },
+  "HT/FT & 1st Half Total": {
+   "n": 1473,
+   "said": 0.5638,
+   "won": 0.575,
+   "state": "steady"
+  },
+  "Away Team Exact Goals": {
+   "n": 1273,
+   "said": 0.5445,
+   "won": 0.5601,
+   "state": "steady"
+  },
+  "Away Team Corner Range": {
+   "n": 325,
+   "said": 0.5484,
+   "won": 0.5662,
+   "state": "steady"
+  },
+  "Double Chance & GG/NG": {
+   "n": 3167,
+   "said": 0.5369,
+   "won": 0.557,
+   "state": "runs cold"
+  },
+  "1X2 & GG/NG": {
+   "n": 522,
+   "said": 0.5343,
+   "won": 0.5441,
+   "state": "steady"
+  },
+  "Corner Range": {
+   "n": 639,
+   "said": 0.5326,
+   "won": 0.4914,
+   "state": "runs hot"
+  },
+  "Home Highest Scoring Half": {
+   "n": 1103,
+   "said": 0.5387,
+   "won": 0.5367,
+   "state": "steady"
+  },
+  "Away Team Exact Bookings": {
+   "n": 2891,
+   "said": 0.5483,
+   "won": 0.5507,
+   "state": "proven"
+  }
+ },
+ "record": {
+  "week": {
+   "graded": 5,
+   "wins": 4,
+   "said": 0.621,
+   "won": 0.8,
+   "units": 0.86,
+   "withdrawn": 5
+  },
+  "all_time": {
+   "graded": 5,
+   "wins": 4,
+   "said": 0.621,
+   "won": 0.8,
+   "units": 0.86,
+   "withdrawn": 5
+  }
+ }
+}

@@ -34,78 +34,24 @@ from .daily import (ALL_COMPS, NATIONAL_COMPS, NEUTRAL_COMPS, PICKS, ROOT, TZ, a
                     load_dossiers, window_end)
 from .decide import eligible, goalscorers, predicted_scores
 from .history import load
-from .ingestors import football_data_org, gdelt, odds_api, teamnews
+from .ingestors import football_data_org, odds_api, teamnews
 from .market import market_probs
 from .models import fit_league
 from .registry import live as live_model
 from .statlines import anchor_stats
+from .brain import mind as MIND
+from .brain import ratings as RT
+from .simulate import DEFAULT_STATS, MatchExpectation
 from .teams import match
 
 CATALOG = {e["id"]: e for e in json.loads((ROOT / "machine" / "catalog" / "markets.json").read_text()) if "rule" in e}
 ACTIVE = [e for e in CATALOG.values() if e.get("is_supported") and not e.get("live_only")]
-PRICE_LO, PRICE_HI, TOL = 1.45, 1.65, 0.03  # "around 1.50"; clean read within 3 points of the market
-WORST_FLOOR = 0.60  # in the worst of ~20 hostile futures it must still win at least 58% of the time
 MIN_STUDY, MAX_STUDY = 12, 30
 ESPN_LEAGUE = {39: "eng.1", 140: "esp.1", 135: "ita.1", 78: "ger.1", 61: "fra.1", 88: "ned.1", 94: "por.1",
-               253: "usa.1"}
-
-
-# ------------------------------------------------------------- features
-def features(d: dict) -> dict:
-    """Point-in-time signals for each attacking side (everything here was
-    gathered before kickoff)."""
-    mk, lm, sm = d["anchored"], d.get("league_model"), d.get("side_models") or {}
-    x = {"home": {}, "away": {}}
-    st_all = d.get("standings") or {}
-    nat = d["competition"]["id"] in NATIONAL_COMPS
-    e = elo.expectation(d["home"]["name"], d["away"]["name"], national=nat,
-                        neutral=nat and d["competition"]["id"] in NEUTRAL_COMPS)
-    for side, opp, lam_m, k in (("home", "away", mk.lam_h, 0), ("away", "home", mk.lam_a, 1)):
-        f = x[side]
-        base = d.get("base")
-        if base and d.get("base_source") != "elo":
-            f["perf_gap"] = math.log((base.lam_h if k == 0 else base.lam_a) / lam_m)
-        h, a = d["home"].get("fd_name"), d["away"].get("fd_name")
-        if lm and h and a:
-            xgm = lm.xg_means(h, a)
-            if xgm:
-                f["xg_gap"] = math.log(xgm[k] / lam_m)
-        fm = (d.get("form") or {}).get(side) or {}
-        if fm.get("n", 0) >= 3:
-            f["form_gap"] = math.log((fm["gf"] / fm["n"] + 0.5) / (lam_m + 0.5))
-        m, team = lm or sm.get(side), d[side].get("fd_name")
-        if m and team and "sot" in m.stats:
-            g, s = m.stats["goals"], m.stats["sot"]
-            ig, isot = g.idx(team), s.idx(team)
-            if ig is not None and isot is not None:
-                f["finishing_gap"] = float(s.att[isot] - g.att[ig])
-        st, gpt = st_all.get(side), st_all.get("games_per_team")
-        if st and gpt and st_all.get("kind") != "league phase":
-            late = st["played"] / gpt >= 0.7
-            f["late_pressure"] = float(late and bool(st.get("pressure")))
-            f["late_nothing"] = float(late and not st.get("pressure"))
-        if e:
-            f["elo_gap"] = math.log((e["lam_h"] if k == 0 else e["lam_a"]) / lam_m)
-        rd = d.get("rest_days") or {}
-        if side in rd and opp in rd:
-            f["rest_gap"] = (min(rd[side], 14) - min(rd[opp], 14)) / 7
-        rec = fm.get("record") or ""
-        if len(rec) >= 4 and st and st.get("played"):
-            last = np.mean([{"W": 3, "D": 1, "L": 0}.get(c, 0) for c in rec])
-            f["points_break"] = (last - st["points"] / st["played"]) / 3
-        lu = (d.get("lineup") or {}).get(side) or {}
-        if lu.get("known"):
-            f["xi_loss_own"] = lu.get("importance_out", 0.0)
-        w = d.get("weather") or {}
-        if w:
-            f["wind"], f["rain"] = (w.get("wind_kmh") or 0) / 10, w.get("rain_mm") or w.get("precip_mm") or 0
-        tone = (d.get("sentiment") or {}).get(side)
-        if tone:
-            f["tone_z"] = tone.get("tone_zscore") or 0.0
-    for side, opp in (("home", "away"), ("away", "home")):
-        if "xi_loss_own" in x[opp]:
-            x[side]["xi_loss_opp"] = x[opp]["xi_loss_own"]
-    return x
+               253: "usa.1", 40: "eng.2", 41: "eng.3", 42: "eng.4", 43: "eng.5", 179: "sco.1", 180: "sco.2",
+               79: "ger.2", 136: "ita.2", 141: "esp.2", 62: "fra.2", 144: "bel.1", 197: "gre.1", 203: "tur.1",
+               218: "aut.1", 119: "den.1", 103: "nor.1", 283: "rou.1", 113: "swe.1", 207: "sui.1", 128: "arg.1",
+               71: "bra.1", 98: "jpn.1", 262: "mex.1", 357: "irl.1", 244: "fin.1", 169: "chn.1"}
 
 
 def apply_team_news(d: dict) -> None:
@@ -149,6 +95,40 @@ def espn_teamsheet(d: dict) -> dict | None:
     return None
 
 
+HYSTERESIS = 0.02   # a published pick is only pulled when it falls clearly below its bar
+PRICE_SHOCK = 0.03  # ... and only because of new information: a real XI change or a real price move
+
+
+def rejudge(old: dict, new: dict, d: dict, xi: dict | None) -> dict:
+    """Should a published pick be withdrawn? Only on NEW information (the
+    confirmed XI differs from the predicted one, or the price moved by 3+
+    points against it), and only if, with that information, its worst case
+    falls clearly below its bar. Re-running the same day with nothing new
+    never withdraws anything: that was the old bug (the 26 Nov rerun pulled
+    9 picks with no new information; 4 of the 5 graded ones won)."""
+    reasons = []
+    changed = 0
+    for side in ("home", "away"):
+        pred = {p["name"] for p in ((d.get("_predicted_xi") or {}).get(side) or [])}
+        if xi and pred:
+            got = set(xi.get(side) or [])
+            changed += sum(1 for n in pred if not any(match(n, [g]) for g in got))
+    if changed >= 2:
+        reasons.append(f"{changed} predicted starters not in the confirmed XI")
+    q = (d.get("quotes") or {}).get(old["id"]) or {}
+    nv_now = q.get("novig")
+    if nv_now is not None and old.get("p_novig") is not None and old["p_novig"] - nv_now >= PRICE_SHOCK:
+        reasons.append(f"market moved {old['p_novig']:.3f} -> {nv_now:.3f}")
+    if not reasons:
+        return {"withdraw": False, "reason": "no new information", "checked_at": db.now()}
+    row = (new.get("_rows") or {}).get(old["id"])
+    pw = row["p_worst"] if row else (new.get("_forced_base") or {}).get(old["id"])
+    fails = pw is None or pw < old["bar"] - HYSTERESIS
+    return {"withdraw": bool(fails), "p_worst_now": None if pw is None else round(pw, 4),
+            "reason": ("; ".join(reasons) + (" -> worst case below bar" if fails else " -> still holds")),
+            "checked_at": db.now()}
+
+
 def teamsheet(lo: int = 25, hi: int = 95):
     """About an hour before kickoff: confirmed XIs and one fresh price for each
     of the day's picks (and Big 6). A pick that no longer holds up is
@@ -178,6 +158,7 @@ def teamsheet(lo: int = 25, hi: int = 95):
             xi = espn_teamsheet(d)
         except Exception as exc:
             print("teamsheet", r["home"], exc)
+        d["_predicted_xi"] = {s: list(((d.get("lineup") or {}).get(s) or {}).get("xi") or []) for s in ("home", "away")}
         if xi:
             for side in ("home", "away"):
                 lu = (d.setdefault("lineup", {})).setdefault(side, {})
@@ -190,24 +171,23 @@ def teamsheet(lo: int = 25, hi: int = 95):
                 d["quotes"] = parse_odds(api.get("odds", fixture=r["fixture_id"]))
             except Exception as exc:
                 print("odds", exc)
-        new = analyse([d], art, version, models)[0]
+        ids = tuple(x["id"] for x in (r.get("pick"), r.get("contender")) if x)
+        new = analyse([d], art, version, models, force={r["fixture_id"]: ids}, record=False)[0]
         r["teamsheet"] = {"checked_at": db.now(), "confirmed_xi": bool(xi)}
         if new.get("prediction"):
             r["prediction"] = new["prediction"]
         for key in ("pick", "contender"):
             old = r.get(key)
-            if not old:
+            if not old or old.get("withdrawn"):
                 continue
-            # does the published pick still clear its bar with the real XI and today's price?
-            still = next((c for c in ([new.get("pick")] if new.get("pick") else []) + ([new.get("contender")] if new.get("contender") else [])
-                          if c and c["id"] == old["id"]), None)
-            if key == "pick" and (not new.get("pick") or new["pick"]["id"] != old["id"]) and not (still and still["p_worst"] >= still["bar"]):
-                old["withdrawn"] = True
-                old["withdrawn_reason"] = "team sheet / price"
+            verdict = rejudge(old, new, d, xi)
+            old["teamsheet_check"] = verdict
+            if verdict["withdraw"] and key == "pick":
+                old["withdrawn"], old["withdrawn_reason"] = True, verdict["reason"]
                 with db.session() as c:
                     c.execute("UPDATE black_box_outputs SET withdrawn_at_utc=? WHERE output_id=?", (db.now(), f"o:{r['fixture_id']}"))
-            if key == "pick" and new.get("pick") and new["pick"]["id"] == old["id"]:
-                old["odds_late"] = new["pick"].get("odds_seen")
+            elif verdict["withdraw"]:
+                old["withdrawn"], old["withdrawn_reason"] = True, verdict["reason"]
     path.write_text(json.dumps(doc, indent=1, default=float))
     (PICKS / "latest.json").write_text(path.read_text())
     public(doc)
@@ -255,45 +235,12 @@ def key_share(d: dict, lam_h: float, lam_a: float) -> tuple[dict, dict]:
     return share, sc
 
 
-# --------------------------------------------------------- classification
-def holds_up(sim: dict, no_vig: dict, quotes: dict, allowed: set, value_margin) -> dict:
-    """Relevant: a market priced around 1.50 whose worst case stays within
-    TOL of the bookmakers' own no-vig chance under every attack."""
-    best = None
-    for cid, p_nv in no_vig.items():
-        q = quotes.get(cid)
-        if cid not in allowed or cid not in sim["worst"] or not q:
-            continue
-        if not (PRICE_LO <= q["median"] <= PRICE_HI):
-            continue
-        pw, pb = sim["worst"][cid], sim["base"][cid]
-        hold = pw - p_nv
-        if "odd/even" in CATALOG[cid]["market"].lower():
-            continue  # parity survives every attack because nothing predicts it: no information
-        # survives: even the worst attack leaves it a clear favourite (WORST_FLOOR),
-        # and the Machine's clean read agrees with the market (no reward for the
-        # model merely disagreeing with the bookmakers)
-        if pw < WORST_FLOOR or abs(pb - p_nv) > TOL:
-            continue
-        # among the survivors, trust the price most bookmakers agree on: a
-        # market priced by many books is priced most efficiently
-        cand = (min(q["books"], 10), pw, -abs(q["median"] - 1.50))
-        if best is None or cand > best[0]:
-            e = CATALOG[cid]
-            best = (cand, {"id": cid, "market": e["market"], "selection": e["selection"],
-                           "p_worst": round(pw, 4), "p_base": round(sim["base"][cid], 4), "p_novig": round(p_nv, 4),
-                           "odds_seen": q["median"], "branch": sim["worst_branch"][cid],
-                           "min_odds": round(max(MIN_ODDS, q["median"] * 0.97), 2),
-                           "proven_value": bool(value_margin is not None and hold >= value_margin)})
-    return {"classification": "RELEVANT" if best else "IRRELEVANT", "pick": best[1] if best else None}
-
-
 # ------------------------------------------------------------- scanning
 def _rank(pool: list, history: pd.DataFrame, day: str) -> list:
     """Free pre-screen: matches with a bookmaker market near 1.50 first (The
     Odds API, if its key is set), then competition priority. No club bias."""
     near = {}
-    leagues = sorted({f["league"]["id"] for f in pool})
+    leagues = sorted({f["league"]["id"] for f in pool}, key=lambda l: (ALL_COMPS[l][1], l))  # priority order: the credit allowance stops the tail
     events = odds_api.snapshot(leagues, "prescreen") or []
     for f in pool:
         h, a = f["teams"]["home"]["name"], f["teams"]["away"]["name"]
@@ -345,15 +292,6 @@ def _store(c, d: dict, x: dict, sim: dict | None, cls: dict, no_vig: dict, versi
                                      "market_type": CATALOG.get(k, {}).get("market", k), "selection": k,
                                      "decimal_odds": q["median"], "no_vig_prob": no_vig.get(k), "snapshot_utc": stamp}
                                     for k, q in (d.get("quotes") or {}).items()])
-    w = d.get("weather") or {}
-    if w:
-        db.insert(c, "weather_snapshots", {"match_id": mid, "kickoff_temp_c": w.get("temp_c") or w.get("kickoff_temp_c"),
-                                           "wind_kmh": w.get("wind_kmh"), "precip_mm": w.get("rain_mm") or w.get("precip_mm"),
-                                           "humidity_pct": w.get("humidity_pct"), "is_forecast": 1})
-    for side, tid in (("home", hid), ("away", aid)):
-        s = (d.get("sentiment") or {}).get(side)
-        if s:
-            db.insert(c, "sentiment_snapshots", {"match_id": mid, "team_id": tid, **s})
     for side, tid in (("home", hid), ("away", aid)):
         r = (d.get("elo") or {}).get(side)
         if r:
@@ -382,7 +320,7 @@ def run(day: str | None = None):
     day = day or now.date().isoformat()
     lm_ = live_model()
     if lm_ is None:
-        raise SystemExit("No sealed LIVE model: run `python -m machine.registry init`")
+        raise SystemExit("No sealed LIVE brain: run `python -m machine.brain build` then `python -m machine.registry init`")
     art, version = lm_
     history = load(refresh_current=True)
     models = {code: fit_league(history, code, pd.Timestamp(day)) for code in {c[2] for c in ALL_COMPS.values() if c[2]}}
@@ -414,16 +352,15 @@ def run(day: str | None = None):
                 d["referee_name"] = m["referee"]
         if d["referee_name"] and not d.get("referee"):
             d["referee"] = referee_profile(d["referee_name"])
-    t0 = time.time()
-    for d in dossiers:  # news tone around each club (GDELT), logged for the Machine to learn from
-        if time.time() - t0 > 600:
-            break
-        d["sentiment"] = {s: gdelt.tone(d[s]["name"]) for s in ("home", "away")}
     for d in dossiers:
         apply_team_news(d)
     save_dossiers(day, dossiers)
     out = analyse(dossiers, art, version, models)
-    publish(day, out, version, len(elig), dossiers)
+    # a re-run during the day keeps every match that has already kicked off as it was published
+    old = json.loads((PICKS / f"{day}.json").read_text()) if (PICKS / f"{day}.json").exists() else {"fixtures": []}
+    ids = {r["fixture_id"] for r in out}
+    keep = [r for r in old.get("fixtures", []) if datetime.fromisoformat(r["kickoff"]) <= now and r["fixture_id"] not in ids]
+    publish(day, keep + out, version, len(elig), dossiers)
 
 
 FAMILY_CAP = 3  # variety: one kind of market may carry at most 3 of the day's picks
@@ -450,28 +387,56 @@ def diversify(sims: list[dict]) -> None:
         used[_family(s["pick"]["market"])] = used.get(_family(s["pick"]["market"]), 0) + 1
 
 
-def analyse(dossiers: list[dict], art: dict, version: str, models: dict) -> list[dict]:
-    items = []  # (dossier, features, sim, no-vig)
+def own_view(d: dict, R) -> dict | None:
+    """The own brain's view of a fixture (domestic leagues it has history for)."""
+    code, h, a = d.get("league_code"), d["home"].get("fd_name"), d["away"].get("fd_name")
+    if not (code and h and a and R is not None):
+        return None
+    try:
+        return MIND.view(h, a, code, d["kickoff"][:10], R)
+    except Exception as exc:
+        print("own view", d["home"]["name"], exc)
+        return None
+
+
+def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: dict | None = None,
+            record: bool = True) -> list[dict]:
+    items = []  # (dossier, what it believed, sim, no-vig)
+    R = RT.load_state()
     for d in dossiers:
         apply_elo(d, models)
         if d.get("anchored") and d.get("quotes"):
             d["anchored"], d["stat_anchor"] = anchor_stats(d["anchored"], d["quotes"])
-            ref = d.get("referee")
-            if ref and ref.get("cards_ratio"):  # the referee agent
-                st = d["anchored"].stats
-                for k in ("yellows", "reds"):
-                    a, b, kk, s_ = st[k]
-                    st[k] = (a * ref["cards_ratio"], b * ref["cards_ratio"], kk, s_)
         d["anomalies"] = scan(d)
         if not d.get("anchored"):
             items.append((d, {}, None, {}))
             continue
-        x = features(d)
+        # the Machine's own mind: its expectation, and how far it has earned the right to use it
+        own = own_view(d, R)
+        own_exp, w = None, 0.0
+        if own and own.get("goals"):
+            own_exp = MatchExpectation(*own["goals"])
+            w = float((art.get("trust") or {}).get(d["league_code"], 0.0)) if own.get("earned") else 0.0
+        st = {**DEFAULT_STATS, **(d["anchored"].stats or {})}
+        sa = d.get("stat_anchor") or {}
+        if own and own.get("corners") and not (sa.get("corners") or {}).get("anchored"):
+            st["corners"] = (*own["corners"], DEFAULT_STATS["corners"][2], DEFAULT_STATS["corners"][3])
+        if own and own.get("cards") and not (sa.get("cards") or {}).get("anchored"):
+            st["yellows"] = (max(own["cards"][0] - 0.1, 0.2), max(own["cards"][1] - 0.115, 0.2), 20.0, 0.33)
+        ref = d.get("referee")
+        if ref and ref.get("cards_ratio"):  # the referee agent
+            for k in ("yellows", "reds"):
+                a_, b_, kk, s_ = st[k]
+                st[k] = (a_ * ref["cards_ratio"], b_ * ref["cards_ratio"], kk, s_)
+        d["anchored"].stats = st
+        x = {"own": own, "w": w}
+        brain = {"own": own_exp, "w": w, "cal": art.get("cal")}
         quotes = d.get("quotes") or {}
         nv = {k: q["novig"] for k, q in quotes.items() if q.get("novig")}
         share, _ = key_share(d, d["anchored"].lam_h, d["anchored"].lam_a)
-        sim = funnel.run(d["anchored"], art, x, share, squad_shares(d, d["anchored"].lam_h, d["anchored"].lam_a),
-                         ACTIVE, quotes, d.get("stat_anchor") or {})
+        sim = funnel.run(d["anchored"], brain, x, share, squad_shares(d, d["anchored"].lam_h, d["anchored"].lam_a),
+                         ACTIVE, quotes, d.get("stat_anchor") or {},
+                         force=tuple((force or {}).get(d["fixture_id"], ())))
         _, sc = key_share(d, *sim["lam"])
         sim["prediction"] = {"scores": predicted_scores(sim["F"], 1),
                              "scorers": {s_: [{"name": p["name"], "p": p["p"]} for p in (sc.get(s_) or [])[:2]]
@@ -483,14 +448,27 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict) -> list
     with db.session() as c:
         for d, x, sim, nv in items:
             cls = {"classification": sim["classification"] if sim else "IRRELEVANT", "pick": sim["pick"] if sim else None}
-            run_id = _store(c, d, x, sim, cls, nv, version)
+            run_id = _store(c, d, x, sim, cls, nv, version) if record else None
             rec = {"fixture_id": d["fixture_id"], "kickoff": d["kickoff"], "competition": d["competition"]["name"],
                    "competition_id": d["competition"]["id"], "round": d.get("round"),
                    "home": d["home"]["name"], "away": d["away"]["name"], "home_logo": d["home"].get("logo"),
                    "away_logo": d["away"].get("logo"), "classification": cls["classification"], "run_id": run_id}
             if sim:
                 rec["contender"] = sim.get("contender")
+                rec["lam"] = [round(v, 3) for v in sim["lam"]]
+                # every market that survived the adversary (for The Number)
+                rec["options"] = [{k: c.get(k) for k in ("id", "market", "selection", "p_base", "p_worst", "bar", "room",
+                                                         "odds_seen", "priced", "min_odds")}
+                                  for c in (sim.get("survivors") or [])[:8]]
+                rec["own"] = {"goals": (x.get("own") or {}).get("goals"), "trust": x.get("w")}
+                rec["_rows"] = {k: v for k, v in sim["rows"].items() if k in (force or {}).get(d["fixture_id"], ())}
+                rec["_forced_base"] = sim.get("forced_base") or {}
                 rec["prediction"] = sim["prediction"]
+            if not record:
+                rec["pick"] = cls["pick"]
+                out.append(rec)
+                continue
+            rec.pop("_rows", None); rec.pop("_forced_base", None)
             if cls["pick"]:
                 rec["pick"] = cls["pick"]
                 oid = f"o:{d['fixture_id']}"
@@ -545,6 +523,57 @@ def big6(doc: dict) -> dict:
     return {"date": doc["date"], "generated_at": doc["generated_at"], "fixtures": picks}
 
 
+NUMBER_LO, NUMBER_HI = 9.5, 11.0
+
+
+def number(doc: dict) -> dict:
+    """The Number: one slip of about 10.00 for the day. From every market that
+    survived its adversary, at most one per match (so the legs don't lean on
+    each other), choose the combination whose total odds land in 9.5-11 with
+    the highest chance that every leg holds in its worst case. Exact search
+    (dynamic programming over the log of the odds)."""
+    now = datetime.now(TZ)
+    matches = []
+    for r in doc["fixtures"]:
+        if datetime.fromisoformat(r["kickoff"]) <= now:
+            continue
+        opts = []
+        for c in r.get("options") or []:
+            odds = c["odds_seen"] if c.get("priced") and c.get("odds_seen") else c.get("min_odds")
+            if not odds or odds < MIN_ODDS or not c.get("p_worst"):
+                continue
+            opts.append((math.log(odds), math.log(max(c["p_worst"], 1e-6)), odds, c))
+        if opts:
+            matches.append((r, opts))
+    STEP = 0.01
+    best = {0: (0.0, 0.0, [])}  # log-odds bucket -> (log chance, exact log odds, legs)
+    for r, opts in matches:
+        nxt = dict(best)
+        for b, (lp, lo_sum, legs) in best.items():
+            for lo_, lpw, odds, c in opts:
+                s = lo_sum + lo_
+                nb = int(s / STEP)
+                if s > math.log(NUMBER_HI):
+                    continue
+                cand = (lp + lpw, s, legs + [(r, c, odds)])
+                if nb not in nxt or cand[0] > nxt[nb][0]:
+                    nxt[nb] = cand
+        best = nxt
+    ok = [(v[0], b, v[2]) for b, v in best.items()
+          if math.log(NUMBER_LO) <= v[1] <= math.log(NUMBER_HI) and v[2]]
+    if not ok:
+        return {"date": doc["date"], "number": None, "legs": [], "note": "not enough survivors today for a 10.00 slip"}
+    lp, b, legs = max(ok)
+    total = 1.0
+    out = []
+    for r, c, odds in sorted(legs, key=lambda x: x[0]["kickoff"]):
+        total *= odds
+        out.append({"fixture_id": r["fixture_id"], "kickoff": r["kickoff"], "competition": r["competition"],
+                    "home": r["home"], "away": r["away"], "home_logo": r.get("home_logo"), "away_logo": r.get("away_logo"),
+                    "market": c["market"], "selection": c["selection"], "min_odds": round(odds, 2), "id": c["id"]})
+    return {"date": doc["date"], "generated_at": doc["generated_at"], "number": round(total, 2), "legs": out}
+
+
 def public(doc: dict):
     """Black box: market pick (min odds), goalscorers, correct score. Nothing else."""
     core = {}
@@ -570,11 +599,31 @@ def public(doc: dict):
            "eligible": doc.get("eligible"), "fixtures": fx}
     (ROOT / "app" / "latest.json").write_text(json.dumps(pub, indent=1, default=float))
     (ROOT / "app" / "big6.json").write_text(json.dumps(big6(doc), indent=1, default=float))
+    num_path = ROOT / "app" / "number.json"
+    old = json.loads(num_path.read_text()) if num_path.exists() else {}
+    if old.get("date") != doc["date"] or not old.get("number") or not any(
+            datetime.fromisoformat(l["kickoff"]) <= datetime.now(TZ) for l in old.get("legs", [])):
+        num = number(doc)          # once a leg has kicked off, the day's slip is fixed
+    else:
+        num = old
+    for leg in num.get("legs", []):  # results as they come in
+        r = next((f for f in doc["fixtures"] if f["fixture_id"] == leg["fixture_id"]), None)
+        o = next((c for c in (r or {}).get("options") or [] if c["id"] == leg["id"]), None) if r else None
+        if o and o.get("result"):
+            leg["result"] = o["result"]
+        if r and r.get("final_score"):
+            leg["final_score"] = r["final_score"]
+    res = [l.get("result") for l in num.get("legs", [])]
+    if res and all(x in ("win", "push") for x in res):
+        num["result"] = "win"
+    elif "lose" in res:
+        num["result"] = "lose"
+    num_path.write_text(json.dumps(num, indent=1, default=float))
 
 
 def feeds(day: str | None = None):
     """Refresh every feed that needs no API-Football call (The Odds API,
-    news tone, football-data.org referees) for today's studied matches, then
+    football-data.org referees) for today's studied matches, then
     republish. Matches that have kicked off are left alone."""
     day = day or datetime.now(TZ).date().isoformat()
     now = datetime.now(TZ)
@@ -586,7 +635,6 @@ def feeds(day: str | None = None):
     until = window_end(day)
     fdo = football_data_org.matches(day, until.date().isoformat()) or []
     for d in todo:
-        d["sentiment"] = {s_: gdelt.tone(d[s_]["name"]) for s_ in ("home", "away")}
         apply_team_news(d)
         for m in fdo:
             if m.get("referee") and m["kickoff"][:10] == d["kickoff"][:10] \
@@ -662,8 +710,10 @@ def recheck(window_h: float = 5.0):
                 db.insert(c, "odds_snapshots", {"match_id": str(r["fixture_id"]), "source": "api_football",
                                                 "bookmaker": "median", "market_type": p["market"], "selection": p["id"],
                                                 "decimal_odds": p["odds_late"], "no_vig_prob": nv, "snapshot_utc": db.now()})
-                if p.get("priced") and nv < p["bar"]:  # the market moved below its bar
+                moved = (p.get("p_novig") or nv) - nv
+                if p.get("priced") and moved >= PRICE_SHOCK and nv < p["bar"] - HYSTERESIS:  # a real move, clearly below its bar
                     p["withdrawn"] = True
+                    p["withdrawn_reason"] = f"market moved {p.get('p_novig')} -> {round(nv, 4)}"
                     c.execute("UPDATE black_box_outputs SET withdrawn_at_utc=? WHERE output_id=?",
                               (db.now(), f"o:{r['fixture_id']}"))
             changed = True
@@ -725,6 +775,11 @@ def grade(days_back: int = 3):
                            int(F["cd"][0] - sum(1 for x in m["cards"] if x[2] == 2)), sum(1 for x in m["cards"] if x[2] == 2),
                            str(r["fixture_id"])))
                 changed = True
+                for o in r.get("options") or []:  # every survivor, for The Number and pick memory
+                    ob, _, ow = o["id"].partition("@")
+                    if ob in CATALOG:
+                        from .timeline import player_actual
+                        o["result"] = grade_rule({**F, **(player_actual(m, ow) if ow else {})}, CATALOG[ob]["rule"])
                 cn = r.get("contender")
                 if cn and not r.get("pick"):  # Big 6 near-miss: graded for display, not in the ledger
                     cb, _, cw = cn["id"].partition("@")

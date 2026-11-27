@@ -12,8 +12,14 @@ ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "data" / "history"
 
 LEAGUES = {"E0": "Premier League", "SP1": "La Liga", "I1": "Serie A",
-           "D1": "Bundesliga", "F1": "Ligue 1", "N1": "Eredivisie", "P1": "Primeira Liga"}
-EXTRA = {"USA": "MLS"}   # football-data 'new leagues' files: results + closing odds
+           "D1": "Bundesliga", "F1": "Ligue 1", "N1": "Eredivisie", "P1": "Primeira Liga",
+           "E1": "Championship", "E2": "League One", "E3": "League Two", "EC": "National League",
+           "SC0": "Scottish Premiership", "SC1": "Scottish Championship", "D2": "2. Bundesliga",
+           "I2": "Serie B", "SP2": "Segunda", "F2": "Ligue 2", "B1": "Belgian Pro League",
+           "G1": "Greek Super League", "T1": "Super Lig"}
+EXTRA = {"USA": "MLS", "AUT": "Austria", "DNK": "Denmark", "NOR": "Norway", "ROU": "Romania",
+         "SWE": "Sweden", "SWZ": "Switzerland", "ARG": "Argentina", "BRA": "Brazil", "JPN": "Japan",
+         "MEX": "Mexico", "IRL": "Ireland", "FIN": "Finland", "CHN": "China"}   # football-data 'new leagues' files: results + closing odds
 EXTRA_URL = "https://www.football-data.co.uk/new/{code}.csv"
 URL = "https://www.football-data.co.uk/mmz4281/{season}/{league}.csv"
 
@@ -29,6 +35,14 @@ KEEP = {"Date": "date", "Time": "time", "HomeTeam": "home", "AwayTeam": "away",
         "PC>2.5": "ps_o25", "PC<2.5": "ps_u25"}
 
 
+def read_any(path) -> pd.DataFrame:
+    """football-data files are mostly UTF-8, a few older ones Windows-1252."""
+    try:
+        return pd.read_csv(path, encoding="utf-8-sig", on_bad_lines="skip", low_memory=False)
+    except UnicodeDecodeError:
+        return pd.read_csv(path, encoding="cp1252", on_bad_lines="skip", low_memory=False)
+
+
 def season_codes(first: int, last: int) -> list[str]:
     """season_codes(2021, 2026) -> ['2122', ..., '2627']"""
     return [f"{y % 100:02d}{(y + 1) % 100:02d}" for y in range(first, last + 1)]
@@ -42,7 +56,7 @@ def fetch(league: str, season: str, refresh: bool = False) -> pd.DataFrame:
                                      headers={"User-Agent": "pick-engine/0.1"})
         with urllib.request.urlopen(req, timeout=60) as r:
             path.write_bytes(r.read())
-    raw = pd.read_csv(path, encoding="utf-8-sig", on_bad_lines="skip")
+    raw = read_any(path)
     df = raw[[c for c in KEEP if c in raw.columns]].rename(columns=KEEP)
     df = df.dropna(subset=["home", "away", "hg", "ag"])
     df["date"] = pd.to_datetime(df["date"], dayfirst=True, errors="coerce")
@@ -57,7 +71,7 @@ def fetch_extra(code: str, refresh: bool = False, first: int = 2019) -> pd.DataF
         req = urllib.request.Request(EXTRA_URL.format(code=code), headers={"User-Agent": "pick-engine/0.1"})
         with urllib.request.urlopen(req, timeout=60) as r:
             path.write_bytes(r.read())
-    raw = pd.read_csv(path, encoding="utf-8-sig", on_bad_lines="skip")
+    raw = read_any(path)
     df = raw.rename(columns={"Home": "home", "Away": "away", "HG": "hg", "AG": "ag", "Date": "date",
                              "Time": "time", "PSCH": "ps_h", "PSCD": "ps_d", "PSCA": "ps_a",
                              "AvgCH": "avg_h", "AvgCD": "avg_d", "AvgCA": "avg_a"})

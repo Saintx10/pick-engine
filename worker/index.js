@@ -317,6 +317,105 @@ export async function messiStats(env, ctx) {
     totals: { matches: games.length, goals: tot("goals"), assists: tot("assists"), shots: tot("shots") } };
 }
 
+
+// ---------------------------------------------------------------- the paper
+// Your own newspaper for every club or player you follow. Written, not
+// listed: a morning edition, short updates through the day only when
+// something new appears (every story is fingerprinted, so nothing repeats),
+// and an evening wrap. Written by a small language model on Cloudflare's
+// free daily allowance, in its own words from headlines and summaries; if
+// that allowance is spent, a plain writer takes over.
+const PAPER_TTL = 2 * 86400;
+const lagos = () => new Date(Date.now() + 3600e3);           // Africa/Lagos = UTC+1, no DST
+const paperKey = (q, day) => new Request(`https://vigil-paper.internal/${encodeURIComponent(fold(q))}/${day}`);
+const fp = it => fold(it.title || "").replace(/[^a-z0-9 ]/g, "").split(" ").filter(w => w.length > 3).slice(0, 8).sort().join(" ");
+
+async function paperState(q, day) {
+  const hit = await caches.default.match(paperKey(q, day));
+  return hit ? hit.json() : { q, day, morning: null, updates: [], evening: null, seen: [], items: [] };
+}
+async function savePaper(st, ctx) {
+  const res = new Response(JSON.stringify(st), { headers: { "Cache-Control": `public, max-age=${PAPER_TTL}` } });
+  const put = caches.default.put(paperKey(st.q, st.day), res);
+  if (ctx?.waitUntil) ctx.waitUntil(put); else await put;
+}
+
+const words = s => new Set(fold(s || "").replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(w => w.length > 3));
+const overlap = (a, b) => { let k = 0; for (const w of a) if (b.has(w)) k++; return k / Math.max(1, Math.min(a.size, b.size)); };
+const COMMON = new Set(["after", "with", "from", "this", "that", "what", "when", "will", "says", "league", "premier", "champions", "united", "city", "women", "manager", "coach", "head", "season", "transfer", "news", "live", "match", "football"]);
+const names = s => new Set((s || "").match(/\b[A-Z][\p{L}'’-]{3,}/gu)?.map(fold).filter(w => !COMMON.has(w)) || []);
+// two headlines tell the same story if they share most words, or a name and some words
+const sameStory = (a, b) => { const o = overlap(words(a), words(b)); if (o >= 0.4) return true;
+  const na = names(a), nb = names(b); for (const n of na) if (nb.has(n) && o >= 0.15) return true; return false; };
+
+async function paperItems(q, ctx) {
+  const xml = await cachedFetch(bing(`"${q}" football`), 900, ctx, "text");
+  const now = Date.now(), qw = words(q), stories = [];
+  for (const it of parseRSS(xml)) {
+    const age = (now - new Date(it.date)) / 36e5;
+    if (age > 30) continue;
+    const source = (it.source || "").replace(/ on MSN$/, "");
+    const w = words(it.title); for (const x of qw) w.delete(x);
+    // the same story told by several outlets is one story
+    const qre = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "ig");
+    const same = stories.find(s => sameStory(s.title.replace(qre, ""), it.title.replace(qre, "")));
+    if (same) { if (source && !same.sources.includes(source)) same.sources.push(source); continue; }
+    stories.push({ title: it.title, source, sources: source ? [source] : [], summary: it.summary, date: it.date,
+                   fp: [...w].sort().slice(0, 8).join(" "), w });
+  }
+  return stories.filter(s => s.fp).map(({ w, ...s }) => s).sort((a, b) => new Date(b.date) - new Date(a.date));
+}
+
+const BRIEF = {
+  morning: "Write the morning edition: two to four short paragraphs that cover every distinct story below, most important first.",
+  update: "Write a short update of two to four sentences, only about the new stories below. Start with what changed.",
+  evening: "Write the evening wrap: one paragraph that sums up the day's stories below and what they mean for what comes next.",
+};
+
+async function writePaper(env, kind, q, items) {
+  const facts = items.slice(0, 18).map(i => `- [${(i.sources || [i.source]).filter(Boolean).join(", ") || "unknown outlet"}] ${i.title}${i.summary ? ": " + i.summary : ""}`).join("\n");
+  if (env.AI) {
+    try {
+      const r = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+        max_tokens: kind === "morning" ? 420 : 220,
+        messages: [
+          { role: "system", content: `You write a private football newspaper about ${q} for one reader. Use only the facts in the notes you are given; never invent scores, quotes, injuries or transfers. Write entirely in your own words: do not copy any sentence or phrase of more than five words from the notes. Anything unconfirmed (a rumour, "reportedly", "linked", "could", "eyeing") must be called a rumour and the outlet reporting it named. If two notes describe the same story, merge them. Plain prose only: no headings, no lists, no links, no emojis.` },
+          { role: "user", content: `${BRIEF[kind]}\n\nNotes:\n${facts}` }] });
+      const text = (r?.response || "").trim();
+      if (text.length > 40) return { text, by: "model" };
+    } catch (e) { /* allowance spent or model busy: the plain writer takes over */ }
+  }
+  const lines = items.slice(0, kind === "morning" ? 8 : 4).map(i => {
+    const rumour = /\b(linked|eye|eyeing|could|reportedly|considering|interest|target|bid)\b/i.test(i.title);
+    const who = (i.sources || []).length > 1 ? `${i.sources[0]} and ${i.sources.length - 1} other outlet${i.sources.length > 2 ? "s" : ""}` : (i.source || "One outlet");
+    return `${rumour ? "Rumour: " : ""}${who}: ${i.title.replace(/[.!]+$/, "")}.`;
+  });
+  return { text: lines.join(" "), by: "plain" };
+}
+
+export async function paper(q, env, ctx) {
+  const now = lagos(), day = now.toISOString().slice(0, 10), hour = now.getUTCHours();
+  const st = await paperState(q, day);
+  const items = await paperItems(q, ctx);
+  const fresh = items.filter(i => !st.seen.includes(i.fp));
+  const stamp = new Date().toISOString();
+  const last = st.updates.length ? st.updates[st.updates.length - 1].at : st.morning?.at;
+  if (!st.morning && items.length) {
+    st.morning = { at: stamp, ...(await writePaper(env, "morning", q, items)), stories: items.length };
+  } else if (hour >= 20 && !st.evening && st.items.length) {
+    st.evening = { at: stamp, ...(await writePaper(env, "evening", q, [...fresh, ...st.items])) };
+  } else if (fresh.length && (!last || Date.now() - new Date(last) >= 55 * 60e3)) {
+    st.updates.push({ at: stamp, ...(await writePaper(env, "update", q, fresh)), stories: fresh.length });
+  }
+  for (const i of items) if (!st.seen.includes(i.fp)) { st.seen.push(i.fp); st.items.push(i); }
+  // a story told again with new words is still the same story
+  st.items = st.items.filter((i, k) => !st.items.slice(0, k).some(j => sameStory(j.title, i.title)));
+  st.items = st.items.slice(-60); st.seen = st.seen.slice(-200);
+  await savePaper(st, ctx);
+  return { q, day, morning: st.morning, updates: st.updates, evening: st.evening,
+           sources: [...new Set(st.items.flatMap(i => i.sources || [i.source]).filter(Boolean))].slice(0, 12), quiet: !items.length };
+}
+
 // ---------------------------------------------------------------- alarm clock
 // GitHub runs its own schedules hours late, but runs started on request
 // begin at once. Cloudflare's timers are on time, so they make the request.
@@ -365,34 +464,18 @@ export default {
       const q = url.searchParams.get("q") || "";
       if (!q || q.length > 80) return respond({ error: "q required" }, 0);
       try {
-        const r = await fetch(bing(`"${q}" injury news`), { headers: { "User-Agent": "Mozilla/5.0 (Vigil)" }, cf: { cacheTtl: 1800 } });
+        // kind=presser: what the manager said in his press conference, as the papers reported it
+        const what = url.searchParams.get("kind") === "presser" ? `"${q}" press conference` : `"${q}" injury news`;
+        const r = await fetch(bing(what), { headers: { "User-Agent": "Mozilla/5.0 (Vigil)" }, cf: { cacheTtl: 1800 } });
         const items = parseRSS(await r.text()).map(it => ({ title: it.title, summary: it.summary, date: it.date, source: it.source }));
         return respond({ items }, 1800);
       } catch (e) { return respond({ error: String(e.message || e) }, 0); }
     }
-    if (url.pathname === "/api/buzz") {  // news volume and tone around a club, from Bing News (works from Cloudflare)
-      const q = url.searchParams.get("q") || "";
-      if (!q || q.length > 80) return respond({ error: "q required" }, 0);
-      try {
-        const r = await fetch(bing(`"${q}" football`), { headers: { "User-Agent": "Mozilla/5.0 (Vigil)" }, cf: { cacheTtl: 3600 } });
-        const items = parseRSS(await r.text());
-        const POS = /\b(win|wins|won|beat|boost|return|returns|fit|unbeaten|record|stunning|superb|brilliant|top|surge|comeback)\b/i;
-        const NEG = /\b(injury|injured|crisis|sacked|sack|defeat|loss|lost|ban|banned|doubt|blow|out for|suspended|slump|struggle|rift|row|fury|pressure)\b/i;
-        const now = Date.now();
-        const rows = items.map(it => ({ age_h: (now - new Date(it.date)) / 36e5, tone: (POS.test(it.title) ? 1 : 0) - (NEG.test(it.title) ? 1 : 0) }));
-        return respond({ items: rows }, 3600);
-      } catch (e) { return respond({ error: String(e.message || e) }, 0); }
-    }
-    if (url.pathname === "/api/tone") {  // GDELT relay: GitHub's servers are rate-limited there, Cloudflare's usually aren't
-      const q = url.searchParams.get("q") || "";
-      if (!q || q.length > 80) return respond({ error: "q required" }, 0);
-      const base = "https://api.gdeltproject.org/api/v2/doc/doc?format=json&timespan=14d&query=" + encodeURIComponent(`"${q}" (football OR soccer)`);
-      try {
-        const tone = await cachedFetch(base + "&mode=timelinetone", 21600, ctx);
-        await new Promise(r => setTimeout(r, 5200));
-        const vol = await cachedFetch(base + "&mode=timelinevolraw", 21600, ctx);
-        return respond({ tone, vol }, 3600);
-      } catch (e) { return respond({ error: String(e.message || e) }, 0); }
+    if (url.pathname === "/api/paper") {  // the newspaper for one club or player you follow
+      const q = (url.searchParams.get("q") || "").trim();
+      if (!q || q.length > 60) return respond({ error: "q required" }, 0);
+      try { return respond(await paper(q, env, ctx), 0); }
+      catch (e) { return respond({ error: String(e.message || e) }, 0); }
     }
     if (url.pathname === "/api/alarm") {
       let github = null;

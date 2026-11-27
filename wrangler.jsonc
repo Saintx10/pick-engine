@@ -8,6 +8,8 @@
   "keep_vars": true,
   // alarm clock (UTC): 00:05 midnight run (+00:35 retry), Monday shadow review, hourly team-sheet watch
   "triggers": { "crons": ["5 0 * * *", "35 0 * * *", "41 2 * * 1", "50 * * * *"] },
+  // Workers AI (free daily allowance) writes the Following newspaper
+  "ai": { "binding": "AI" },
   "assets": {
     "directory": "./app",
     "binding": "ASSETS",

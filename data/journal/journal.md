@@ -13,3 +13,6 @@
 
 ## 2026-11-27 midnight
 - Short-term memory wiped (0 files). Rebuilt from core v0 sealed 2026-11-26T01:30+01:00.
+
+## 2026-11-27 self
+- I relearned football from 161,317 matches I was not allowed to see in advance. Alone, my own reading of a match is still a little less sharp than the market on the morning of the match (1.0135 against 1.0036, lower is sharper). I have earned the right to my own view in 2. Bundesliga, Scottish Championship. There, I lean on myself; elsewhere I defer to the market until I prove otherwise. My Corners 1X2 calls run hot: when I say 63% they land 61%. I now mark myself down there. My Corner Range calls run hot: when I say 53% they land 49%. I now mark myself down there. My Bookings Handicap calls run cold (70% said, 73% landed). I correct for it. My 1X2 & Over/Under calls run cold (58% said, 60% landed). I correct for it. This week 4 of 5 calls landed; I expected about 62%, they landed 80%. Every one of them is now part of my memory. I withdrew 5 calls before kickoff. From now on I only withdraw on new information. Markets with no memory yet (timing, players, first corner) must clear a higher bar before I speak.

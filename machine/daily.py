@@ -393,7 +393,6 @@ def gather(api: ApiFootball, day: str, now: datetime, models: dict, history: pd.
             attempt("lineups", lineups)
 
             def ext():
-                d["weather"] = weather(d["venue"].get("city"), None, ko)
                 ref = f["fixture"].get("referee")
                 if ref and fd_code == "E0":
                     surname = ref.split(",")[0].split()[-1]

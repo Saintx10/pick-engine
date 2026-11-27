@@ -25,6 +25,7 @@ import re
 import numpy as np
 
 from .adversary import branches
+from .brain.memory import calibrate
 from .simulate import simulate
 
 N = 100_000
@@ -35,6 +36,7 @@ SHORTLIST = 15
 UNPRICED = 0.015
 BASE_TOL = 0.05  # full-match slack; a half-match market gets half of it
 FLOOR = 0.58
+UNPROVEN = 0.01  # a market family with no pick memory yet must clear a higher bar
 _CODE: dict[str, object] = {}
 
 
@@ -114,7 +116,7 @@ def tolerance(e: dict, priced: bool, anchored: dict) -> float:
 
 
 def run(market_exp, art, x: dict, key_share: dict, players: dict, entries: list[dict], quotes: dict,
-        anchored: dict, n: int = N, seed: int = 11) -> dict:
+        anchored: dict, n: int = N, seed: int = 11, force: tuple = ()) -> dict:
     by_id = {e["id"]: e for e in entries}
     e0 = copy.deepcopy(market_exp)
     br = branches(market_exp, art, x, key_share)
@@ -125,7 +127,16 @@ def run(market_exp, art, x: dict, key_share: dict, players: dict, entries: list[
         if k in br and players.get(side):
             br[k].players = {**players, side: players[side][1:]}
     F = simulate(br["story"], n=n, seed=seed)
-    base = price(F, entries)
+    lam = (br["story"].lam_h, br["story"].lam_a)
+    cal_model = (art or {}).get("cal")
+    raw = price(F, entries)
+    # pick memory: what the Machine says, corrected by how its past calls in
+    # this market family (and this kind of match) actually landed
+    base, known = {}, {}
+    for key, p in raw.items():
+        base[key], known[key] = calibrate(p, by_id[key.partition("@")[0]]["market"], lam, cal_model)
+    w_own = float((art or {}).get("w") or 0.0)
+    agree = AGREE + 0.10 * w_own  # an earned own view may disagree with the market a little more
     cands = []
     for key, p in base.items():
         bid, _, who = key.partition("@")
@@ -139,14 +150,14 @@ def run(market_exp, art, x: dict, key_share: dict, players: dict, entries: list[
         fair = 1 / max(p, 1e-9)
         if (odds or fair) < MIN_ODDS:
             continue
-        if priced and abs(p - nv) > AGREE:
+        if priced and abs(p - nv) > agree:
             continue
         # reference: the bookmakers' no-vig chance, or the Machine's own clean
         # read when nobody prices it; the bar is that minus the market's slack
         # the more pessimistic of the two: no credit for the model merely
         # disagreeing with the bookmakers
         ref = min(nv, p) if priced else p
-        b = max(FLOOR, ref - tolerance(e, priced, anchored))
+        b = max(FLOOR, ref - tolerance(e, priced, anchored) + (0.0 if known[key] else UNPROVEN))
         if p >= b:
             cands.append(((p - b) / exposure(e), key, b, odds, nv, priced))
     cands.sort(reverse=True)
@@ -159,6 +170,9 @@ def run(market_exp, art, x: dict, key_share: dict, players: dict, entries: list[
             short.append(c); per[ex] = per.get(ex, 0) + 1
         if len(short) >= SHORTLIST:
             break
+    for c in cands:  # a published pick being re-checked is always re-tested
+        if c[1] in force and c not in short:
+            short.append(c)
     worst = {c[1]: base[c[1]] for c in short}
     branch_of = {c[1]: "story" for c in short}
     need = [by_id[k.partition("@")[0]] for k in {c[1] for c in short}]
@@ -169,6 +183,7 @@ def run(market_exp, art, x: dict, key_share: dict, players: dict, entries: list[
         P = price(simulate(e, n=n, seed=seed), need)
         for c in short:
             v = P.get(c[1], 0.0)
+            v = calibrate(v, by_id[c[1].partition("@")[0]]["market"], lam, cal_model)[0]
             if v < worst[c[1]]:
                 worst[c[1]], branch_of[c[1]] = v, name
     survivors, contenders = [], []
@@ -181,6 +196,7 @@ def run(market_exp, art, x: dict, key_share: dict, players: dict, entries: list[
             sel = who if e["market"] != "Player Goals" else f"{who} {sel.split()[-1]}"
         row = ({"id": key, "market": e["market"], "selection": sel, "tier": e["tier"],
                           "complexity": e["complexity"], "p_base": round(base[key], 4), "p_worst": round(w, 4),
+                          "p_said": round(raw[key], 4), "memory": known[key],
                           "bar": round(b, 3), "room": round((w - b) / exposure(e), 4),
                           "p_novig": None if nv is None else round(nv, 4),
                           "odds_seen": odds, "priced": priced, "branch": branch_of[key],
@@ -192,6 +208,7 @@ def run(market_exp, art, x: dict, key_share: dict, players: dict, entries: list[
     contenders.sort(key=lambda c: -c["room"])
     best = survivors[0] if survivors else None
     return {"classification": "RELEVANT" if best else "IRRELEVANT", "pick": best, "survivors": survivors,
-            "contender": contenders[0] if contenders else None, "F": F,
-            "lam": (br["story"].lam_h, br["story"].lam_a), "considered": len(base), "shortlist": len(short),
+            "contender": contenders[0] if contenders else None, "F": F, "rows": {c["id"]: c for c in contenders},
+            "forced_base": {k: base.get(k) for k in force},
+            "lam": lam, "considered": len(base), "shortlist": len(short),
             "base": base, "worst": worst}

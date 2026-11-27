@@ -17,7 +17,15 @@ SPORTS = {39: "soccer_epl", 140: "soccer_spain_la_liga", 135: "soccer_italy_seri
           2: "soccer_uefa_champs_league", 3: "soccer_uefa_europa_league", 848: "soccer_uefa_europa_conference_league",
           253: "soccer_usa_mls", 1: "soccer_fifa_world_cup", 4: "soccer_uefa_european_championship",
           5: "soccer_uefa_nations_league", 32: "soccer_fifa_world_cup_qualifiers_europe",
-          34: "soccer_fifa_world_cup_qualifiers_south_america", 9: "soccer_conmebol_copa_america"}
+          34: "soccer_fifa_world_cup_qualifiers_south_america", 9: "soccer_conmebol_copa_america",
+          40: "soccer_efl_champ", 41: "soccer_england_league1", 42: "soccer_england_league2",
+          179: "soccer_spl", 79: "soccer_germany_bundesliga2", 136: "soccer_italy_serie_b",
+          141: "soccer_spain_segunda_division", 62: "soccer_france_ligue_two", 144: "soccer_belgium_first_div",
+          197: "soccer_greece_super_league", 203: "soccer_turkey_super_league", 218: "soccer_austria_bundesliga",
+          119: "soccer_denmark_superliga", 103: "soccer_norway_eliteserien", 113: "soccer_sweden_allsvenskan",
+          207: "soccer_switzerland_superleague", 128: "soccer_argentina_primera_division",
+          71: "soccer_brazil_campeonato", 98: "soccer_japan_j_league", 262: "soccer_mexico_ligamx",
+          357: "soccer_league_of_ireland", 244: "soccer_finland_veikkausliiga", 169: "soccer_china_superleague"}
 MARKETS, REGIONS = "h2h,totals", "eu"
 COST = len(MARKETS.split(",")) * len(REGIONS.split(","))
 
@@ -41,6 +49,7 @@ def snapshot(league_ids: list[int], label: str = "prescreen") -> list[dict]:
         allowance = daily_allowance(c)
         for lid in league_ids:
             sport = SPORTS.get(lid)
+            # (callers pass leagues in priority order; the allowance stops the tail)
             if not sport or allowance < COST:
                 continue
             body, hdr = get(f"{BASE}/sports/{sport}/odds?apiKey={key}&regions={REGIONS}&markets={MARKETS}&oddsFormat=decimal")

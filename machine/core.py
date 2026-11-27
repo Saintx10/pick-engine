@@ -31,7 +31,8 @@ STATE = ROOT / "data" / "state"
 SNAP = STATE / "core_snapshot"
 LOCK = STATE / "core.lock"
 SHORT = [ROOT / "data" / "cache", STATE / "short"]
-CORE = ["brain.json", "coef.json", "market_audit.json"]
+# the core: the own brain, its pick memory and the market audit (paths from the repo root)
+CORE = ["data/brain/mind.pkl", "data/brain/memory.json", "data/state/market_audit.json"]
 JOURNAL = ROOT / "data" / "journal" / "journal.md"
 
 
@@ -53,9 +54,9 @@ def seal(reason: str = "weekly dream") -> dict:
     SNAP.mkdir(parents=True, exist_ok=True)
     lock = {"sealed_at": _now(), "reason": reason, "files": {}}
     for name in CORE:
-        p = STATE / name
+        p = ROOT / name
         if p.exists():
-            shutil.copy2(p, SNAP / name)
+            shutil.copy2(p, SNAP / name.replace("/", "__"))
             lock["files"][name] = _hash(p)
     LOCK.write_text(json.dumps(lock, indent=1))
     return lock
@@ -80,12 +81,15 @@ def reset() -> dict:
         report["note"] = "core sealed for the first time"
     lock = json.loads(LOCK.read_text())
     for name, h in lock["files"].items():
-        p = STATE / name
-        if _hash(p) != h and (SNAP / name).exists():
-            shutil.copy2(SNAP / name, p)
+        p = ROOT / name if "/" in name else STATE / name
+        snap = SNAP / name.replace("/", "__")
+        if _hash(p) != h and snap.exists():
+            shutil.copy2(snap, p)
             report["restored"].append(name)
-    brain = json.loads((STATE / "brain.json").read_text()) if (STATE / "brain.json").exists() else {}
-    report["identity"] = {"version": brain.get("version", 0), "sealed_at": lock["sealed_at"]}
+    from . import db
+    with db.session() as c:
+        r = c.execute("SELECT version_id FROM model_registry WHERE role='LIVE' ORDER BY promoted_at_utc DESC LIMIT 1").fetchone()
+    report["identity"] = {"version": r[0] if r else None, "sealed_at": lock["sealed_at"]}
     line = (f"\n## {report['at'][:10]} midnight\n- Short-term memory wiped ({wiped} files). "
             f"Rebuilt from core v{report['identity']['version']} sealed {lock['sealed_at']}.")
     if report["restored"]:

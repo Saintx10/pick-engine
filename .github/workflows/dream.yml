@@ -1,4 +1,4 @@
-name: Weekly dream (re-test signals on history)
+name: Weekly dream (the own brain relearns, judged blind)
 
 on:
   schedule:
@@ -15,16 +15,25 @@ concurrency:
 jobs:
   dream:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
+      - uses: actions/cache@v4
+        with:
+          path: |
+            data/history
+            data/brain/raw
+          key: history-${{ github.run_id }}
+          restore-keys: history-
       - run: pip install -r requirements.txt
-      - name: Shadow challenger (trained and judged on unseen point-in-time matches)
+      - name: Shadow challenger (history refreshed, brain rebuilt, leak test, blind seasons, pick memory)
         run: python -m machine.registry shadow
+      - name: The Machine on itself (self-model, journal, Monday report)
+        run: python -m machine.brain.aware
       - name: Re-audit goal-order and card markets on real timelines
         run: python -m machine.timeline
         continue-on-error: true
@@ -33,6 +42,6 @@ jobs:
       - run: |
           git config user.name "the-machine"
           git config user.email "the-machine@users.noreply.github.com"
-          git add data
+          git add data app
           git diff --cached --quiet || git commit -m "Machine: weekly dream $(TZ=Africa/Lagos date +%F)"
-          git pull --rebase && git push
+          git pull --rebase -X theirs && git push

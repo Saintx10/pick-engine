@@ -206,6 +206,17 @@ nav .dot{position:absolute;top:10px;right:calc(50% - 18px);width:8px;height:8px;
 .sw[aria-pressed="true"]{background:var(--admin)} .sw[aria-pressed="true"]::after{transform:translateX(20px)}
 .avatar{border:1.5px solid #3A4447;background:none;width:34px;height:34px;border-radius:50%;font:700 14px var(--hud)}
 .empty{color:var(--dim);font-size:15px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn.big6btn.ghost{color:var(--admin);border-color:var(--admin)}
+.bignum{font:900 96px/1 var(--head);text-align:center;color:var(--admin);margin:18px 0 6px;letter-spacing:-.02em}
+.bignum.lose{color:var(--threat)} .bignum.win{color:var(--frame)}
+.journal{font:400 17px/1.6 var(--read);margin:0;color:var(--frame)}
+.column{padding:6px 0 10px;border-bottom:3px double var(--rule)}
+.column h2{margin-top:26px}
+.ed{margin:0 0 14px}
+.ed p{font:400 18px/1.62 var(--read);margin:0 0 10px}
+.ed:first-child p:first-of-type::first-letter{font:900 46px/.8 var(--head);float:left;margin:6px 8px 0 0}
+.edk{font:600 13px var(--hud);color:var(--ink2);margin:14px 0 6px}
 </style>
 </head>
 <body>
@@ -214,14 +225,14 @@ nav .dot{position:absolute;top:10px;right:calc(50% - 18px);width:8px;height:8px;
 <main>
   <section data-tab="brief" class="feedworld" id="tab-brief"></section>
   <section data-tab="machine" class="feedworld" id="tab-machine" hidden></section>
-  <section data-tab="clubs" class="paper" id="tab-clubs" hidden></section>
+  <section data-tab="follow" class="paper" id="tab-follow" hidden></section>
   <section data-tab="planner" class="paper" id="tab-planner" hidden></section>
 </main>
 
 <nav aria-label="Sections">
   <button data-go="brief"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Brief</button>
   <button data-go="machine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><rect x="8" y="8" width="8" height="8"/></svg>Machine</button>
-  <button data-go="clubs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg>Clubs</button>
+  <button data-go="follow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h13v16H6a2 2 0 0 1-2-2zM17 8h3v10a2 2 0 0 1-2 2M7 8h7M7 12h7M7 16h4"/></svg>Following</button>
   <button data-go="planner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Planner</button>
 </nav>
 
@@ -244,6 +255,23 @@ nav .dot{position:absolute;top:10px;right:calc(50% - 18px);width:8px;height:8px;
   <h1 class="hi">Six for the day</h1>
   <p class="sub">The six strongest picks across everything the Machine studied today.</p>
   <div id="b6body" style="margin-top:16px"></div>
+</div>
+
+<div id="number" class="feedworld b6" hidden role="dialog" aria-label="The Number">
+  <div class="hudtop"><span><span class="rec"></span><b>THE NUMBER</b></span><button class="avatar" id="numclose" aria-label="Close">✕</button></div>
+  <h1 class="hi">Ten for the day</h1>
+  <p class="sub">One slip of about 10.00, built from the markets that survived every attack, one per match.</p>
+  <div id="numbody" style="margin-top:12px"></div>
+</div>
+
+<div class="sheet" id="paperedit" hidden>
+  <div class="box">
+    <h2>Who do you follow?</h2>
+    <p class="sub">Any club or player. Add as many as you like.</p>
+    <form id="fadd" style="display:flex;gap:8px"><input class="field" id="fname" maxlength="60" placeholder="e.g. Arsenal, Victor Osimhen" aria-label="Club or player"><button class="btn" style="margin:12px 0">Add</button></form>
+    <div id="flist"></div>
+    <button class="btn" id="fdone" style="margin-top:16px">Done</button>
+  </div>
 </div>
 
 <div class="sheet" id="settings" hidden>
@@ -280,11 +308,6 @@ async function getJSON(u){ const r = await fetch(u, {cache:"no-store"}); if (!r.
 let NAME = store.get("vigil.name");
 let DOC = null, SUM = null, HIST = null;
 
-const CLUBS = {
-  liverpool: {name:"Liverpool", short:"LFC", c:"#C8102E", c2:"#F6EB61", line:"You'll never walk alone"},
-  barcelona: {name:"Barça", short:"FCB", c:"#A50044", c2:"#004D98", line:"Més que un club"},
-  messi:     {name:"Messi", short:"10", c:"#1B1B1B", c2:"#F7B5CD", line:"Inter Miami and Argentina"},
-};
 
 /* ------------------------------------------------------------- the Machine */
 function numLine(f){
@@ -334,7 +357,7 @@ function renderMachine(){
   const rel = (DOC.fixtures || []).filter(f => f.pick).sort((a, b) => a.kickoff.localeCompare(b.kickoff));
   let h = hudTop("MACHINE") + `<h1 class="hi">${rel.length ? `${rel.length} relevant` : "Nothing relevant"}</h1>
     <p class="sub">${dayname(DOC.date + "T12:00:00Z")}. ${DOC.studied || 0} matches studied${DOC.eligible ? ` of ${DOC.eligible} scanned` : ""}; the rest were dropped in silence.</p>`;
-  h += `<button class="btn big6btn" id="big6go">The Big 6</button>`;
+  h += `<div class="duo"><button class="btn big6btn" id="big6go">The Big 6</button><button class="btn big6btn ghost" id="numgo">The Number</button></div>`;
   h += rel.length ? `<div style="margin-top:16px">${rel.map(pickCard).join("")}</div>`
     : `<section class="fr faint" style="margin-top:18px">${K}<p class="empty" style="margin:0">No match held up under every attack at a price near 1.50. The Machine outputs nothing rather than force one.</p></section>`;
   const r = SUM?.record;
@@ -345,9 +368,27 @@ function renderMachine(){
       <ul class="acca" style="list-style:none;padding:0;margin:12px 0 0">${(HIST?.days || []).slice(0, 7).map(d => `<li><span>${fmt(d.date + "T12:00:00Z", {weekday:"short", day:"numeric", month:"short"})}</span><span>${d.picks ? (d.settled ? `${d.wins}/${d.settled}` : `${d.picks} pending`) : "silent"}</span></li>`).join("")}</ul></section>`;
   }
   h += `<p class="rule">Check the team sheets before you act. The Machine won't tell you why.</p>`;
+  h += `<div id="report"></div>`;
   box.innerHTML = h;
   bindPicks(box);
   $("#big6go").onclick = openBig6;
+  $("#numgo").onclick = openNumber;
+  if (REPORT) drawReport();
+}
+
+/* The Machine on itself: the Monday report and its journal */
+let REPORT = null;
+async function loadReport(){ REPORT = REPORT || await getJSON("report.json").catch(() => null); drawReport(); }
+function drawReport(){
+  const el = $("#report"), r = REPORT; if (!el || !r) return;
+  const cal = (r.calibration || []).slice(0, 8);
+  const wk = r.record?.week || {};
+  el.innerHTML = `<h2 class="sec">THE MACHINE ON ITSELF</h2>
+    <section class="fr faint">${K}<p class="journal">${esc(r.journal)}</p>
+    <p class="sub" style="margin-top:10px">Written ${fmt(r.date + "T12:00:00Z", {weekday:"long", day:"numeric", month:"short"})}. Learned from ${(r.blind_matches || 0).toLocaleString("en-GB")} matches it was not allowed to see in advance. Leak test ${r.leak_test_passed ? "passed" : "FAILED"}.</p></section>
+    ${cal.length ? `<h2 class="sec">WHAT IT SAYS, WHAT LANDS</h2><section class="fr faint">${K}<ul class="acca" style="list-style:none;padding:0;margin:0">
+      ${cal.map(c => `<li><span>${esc(c.family)}</span><span>${Math.round(c.said * 100)}% said, ${Math.round(c.won * 100)}% landed</span></li>`).join("")}</ul></section>` : ""}
+    ${wk.graded ? `<p class="sub" style="margin-top:10px">This week: ${wk.wins} of ${wk.graded} landed${wk.withdrawn ? `, ${wk.withdrawn} withdrawn on new information` : ""}.</p>` : ""}`;
 }
 
 let BIG6 = null;
@@ -356,7 +397,7 @@ async function openBig6(){
   const list = BIG6?.fixtures || [];
   $("#b6body").innerHTML = list.length ? list.map(pickCard).join("")
     : `<p class="empty">The Big 6 appears after the midnight run.</p>`;
-  $("#big6").hidden = false;
+  openLayer("big6");
 }
 
 /* ------------------------------------------------------------- reader */
@@ -366,125 +407,58 @@ function openStory(it){
   $("#rbody").innerHTML = `<article>${it.image ? `<img src="${esc(it.image)}" alt="">` : ""}<h1>${esc(it.title)}</h1>
     <p class="meta">${esc(it.source)}, ${ago(it.date)}</p><p>${esc(it.summary || "")}</p>
     <p class="meta">The full story opens inside the Vigil app on your phone.</p></article>`;
-  $("#reader").hidden = false;
+  openLayer("reader");
 }
-$("#rclose").onclick = () => { $("#reader").hidden = true; $("#rbody").innerHTML = ""; };
+$("#rclose").onclick = () => closeLayer();
 
-/* ------------------------------------------------------------- clubs */
-const HUBDATA = {};
-let HUB = store.get("vigil.hub", "liverpool"), NEWSF = "all", hubTimer = null;
+/* ------------------------------------------------------------- following */
+/* Your own newspaper: the clubs and players you choose. Nothing preset. */
+let FOLLOWS = JSON.parse(store.get("vigil.follows", "[]"));
+const PAPERS = {};
+let paperTimer = null;
+const paras = t => String(t || "").split(/\n+/).map(s => s.trim()).filter(Boolean).map(s => `<p>${esc(s)}</p>`).join("");
+async function fetchPaper(q){ try { PAPERS[q] = await getJSON(`/api/paper?q=${encodeURIComponent(q)}`); } catch { PAPERS[q] = {error: true}; } return PAPERS[q]; }
 
-function paint(id){
-  const c = CLUBS[id];
-  document.documentElement.style.setProperty("--club", c.c);
-  document.documentElement.style.setProperty("--club2", c.c2);
-}
-
-async function fetchHub(id, what){ return getJSON(`/api/hub/${id}/${what}`).catch(() => null); }
-
-async function loadHub(id, quiet){
-  HUB = id; store.set("vigil.hub", id); paint(id);
-  if (!quiet) { HUBDATA[id] = HUBDATA[id] || {}; renderHub(); }
-  const d = HUBDATA[id] = HUBDATA[id] || {};
-  const [m, n, i, st] = await Promise.all([fetchHub(id, "matches"), quiet && d.n ? d.n : fetchHub(id, "news"),
-    quiet && d.i ? d.i : fetchHub(id, "info"), id === "messi" ? (quiet && d.st ? d.st : fetchHub(id, "stats")) : null]);
-  Object.assign(d, {m, n, i, st, ok: true});
-  if (HUB !== id) return;
-  renderHub();
-  if (n && !n.loaded) moreNews(id);
-  clearTimeout(hubTimer);
-  if (m?.live) hubTimer = setTimeout(() => !$("#tab-clubs").hidden && loadHub(id, true), 45000);
-}
-
-async function moreNews(id){
-  const n = HUBDATA[id]?.n; if (!n?.parts) return; n.loaded = 1;
-  const seen = new Set(n.items.map(i => i.title));
-  await Promise.all(Array.from({length: n.parts - 1}, (_, k) => getJSON(`/api/hub/${id}/news?part=${k+1}`).then(p => {
-    (p.items || []).forEach(it => { if (!seen.has(it.title)) { seen.add(it.title); n.items.push(it); } });
-  }).catch(() => {}).finally(() => { n.items.sort((a, b) => b.date.localeCompare(a.date)); if (HUB === id && !$("#tab-clubs").hidden) renderNews(); })));
-}
-
-function side(s){ return `<div class="side">${s?.logo ? `<img src="${esc(s.logo)}" alt="">` : ""}<span>${esc(s?.name || "")}</span></div>`; }
-
-function matchCard(m){
-  const ev = m?.live || m?.next; if (!ev) return "";
-  const live = !!m.live, v = live ? m.vigil_live : m.vigil;
-  const mid = live ? `<div class="score">${esc(ev.home?.score ?? 0)}–${esc(ev.away?.score ?? 0)}</div>` : `<div class="vs">v</div>`;
-  return `<div class="matchcard">
-    <div class="state">${live ? `<span class="livedot"></span>LIVE ${esc(ev.clock || "")}` : `${esc(ev.competition)}, ${fmt(ev.date, {weekday:"short", day:"numeric", month:"short"})} ${hhmm(ev.date)}, in ${until(ev.date)}`}</div>
-    <div class="row">${side(ev.home)}${mid}${side(ev.away)}</div>
-    ${live && m.events?.length ? `<ul class="goals">${m.events.map(g => `<li>${esc(g.minute || "")} ${esc(g.player || "")}${/Red/.test(g.type || "") ? " (red)" : ""}</li>`).join("")}</ul>` : ""}
-    ${m.form?.length ? `<div class="form">${m.form.map(f => `<span class="${f.r}" title="${esc(f.score)} v ${esc(f.opp)}">${f.r}</span>`).join("")}</div>` : ""}
-    ${ev.tv?.length ? `<p class="meta" style="text-align:center;margin:8px 0 0">On ${ev.tv.map(esc).join(", ")}</p>` : ""}
-    ${v?.pick ? `<div class="vpick"><small>THE MACHINE</small><b>${esc(sideName(v.pick.selection, v))}</b><span class="sub">${esc(mkName(v.pick.market, v))}, take at ${v.pick.min_odds}+</span></div>` : ""}
-  </div>`;
-}
-
-function newsHTML(n){
-  if (!n) return `<p class="loading">Gathering the news…</p>`;
-  if (!n.items?.length) return `<p class="loading">Nothing new in the last few days.</p>`;
-  const counts = {}; n.items.forEach(it => (it.tags || []).forEach(t => counts[t.name] = (counts[t.name] || 0) + 1));
-  const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([k]) => k);
-  const filters = [["all","Everything"],["role:coach","Coaches"],["role:ex","Former"], ...top.map(t => ["p:" + t, t])];
-  const keep = it => NEWSF === "all" || (NEWSF.startsWith("role:") ? (it.tags || []).some(t => t.role === NEWSF.slice(5)) : (it.tags || []).some(t => t.name === NEWSF.slice(2)));
-  const items = n.items.filter(keep).slice(0, 40);
-  const lead = items.find(it => it.image) || items[0];
-  const rest = items.filter(it => it !== lead);
-  const tags = it => (it.tags || []).map(t => `<span class="tag ${t.role}">${esc(t.name)}</span>`).join("");
-  window.__news = items;
-  return `<div class="chips">${filters.map(([k, l]) => `<button data-nf="${esc(k)}" aria-pressed="${NEWSF === k}">${esc(l)}</button>`).join("")}</div>
-    ${lead ? `<button class="lead" data-i="${items.indexOf(lead)}"><div class="im" style="background-image:url('${esc(lead.image || "")}')"></div>
-      <div class="tx"><h3>${esc(lead.title)}</h3>${lead.summary ? `<p>${esc(lead.summary)}</p>` : ""}<span class="meta">${esc(lead.source)}, ${ago(lead.date)}</span><div>${tags(lead)}</div></div></button>` : ""}
-    ${rest.map(it => `<button class="story" data-i="${items.indexOf(it)}"><div><h3>${esc(it.title)}</h3><span class="meta">${esc(it.source)}, ${ago(it.date)}</span><div>${tags(it)}</div></div>
-      ${it.image ? `<div class="th" style="background-image:url('${esc(it.image)}')"></div>` : "<div></div>"}</button>`).join("")}`;
-}
-
-function renderNews(){
-  const box = $("#newsbox"); if (!box) return;
-  box.innerHTML = newsHTML(HUBDATA[HUB]?.n);
-  box.querySelectorAll("[data-nf]").forEach(b => b.onclick = () => { NEWSF = b.dataset.nf; renderNews(); });
-  box.querySelectorAll("[data-i]").forEach(b => b.onclick = () => openStory(window.__news[+b.dataset.i]));
-}
-
-function infoHTML(i, m){
-  if (!i && !m) return "";
+function editionHTML(q){
+  const d = PAPERS[q];
+  if (!d) return `<p class="loading">Writing today's edition…</p>`;
+  if (d.error) return `<p class="loading">The paper couldn't reach its sources. Pull down to try again.</p>`;
+  if (d.quiet && !d.morning) return `<p class="loading">Nothing has been written about ${esc(q)} in the last day.</p>`;
   let h = "";
-  const res = (m?.results || []).slice(0, 5), fx = (m?.fixtures || []).slice(0, 5);
-  if (res.length) h += `<h2>Results</h2><ul class="list2">${res.map(e => `<li><span>${esc(e.home?.name)} <b>${esc(e.home?.score)}–${esc(e.away?.score)}</b> ${esc(e.away?.name)}</span><span class="meta">${fmt(e.date, {day:"numeric", month:"short"})}</span></li>`).join("")}</ul>`;
-  if (fx.length) h += `<h2>Coming up</h2><ul class="list2">${fx.map(e => `<li><span>${esc(e.home?.name)} v ${esc(e.away?.name)}</span><span class="meta">${fmt(e.date, {weekday:"short", day:"numeric", month:"short"})} ${hhmm(e.date)}</span></li>`).join("")}</ul>`;
-  const t = i?.table || [];
-  if (t.length){
-    const me = t.findIndex(r => r.mine), show = t.filter((r, k) => k < 4 || Math.abs(k - me) <= 2);
-    h += `<h2>Table</h2><table class="table">${show.map(r => `<tr class="${r.mine ? "mine" : ""}"><td>${r.rank}</td><td>${esc(r.team)}</td><td class="n">${esc(r.played)}</td><td class="n">${esc(r.gd)}</td><td class="n"><b>${esc(r.points)}</b></td></tr>`).join("")}</table>`;
-  }
-  if (i?.videos?.length) h += `<h2>Watch</h2><div class="vids">${i.videos.map((v, k) => `<button data-v="${k}"><img loading="lazy" src="${esc(v.thumb)}" alt="">${esc(v.title)}</button>`).join("")}</div>`;
-  if (i?.squad?.length) h += `<h2>Squad</h2>${i.coaches?.length ? `<p class="meta">Coach: ${i.coaches.map(c => esc(c.name)).join(", ")}</p>` : ""}
-    ${i.injured?.length ? `<p class="meta">Injured: ${i.injured.map(p => `${esc(p.name)} (${esc(p.injury)})`).join(", ")}</p>` : ""}
-    <details><summary>All ${i.squad.length} players</summary><ul class="list2">${i.squad.map(p => `<li><span>${p.number ? esc(p.number) + "  " : ""}${esc(p.name)}</span><span class="meta">${esc(p.position || "")}</span></li>`).join("")}</ul></details>`;
-  if (i?.about) h += `<h2>The club</h2><p class="about">${esc(i.about.text)}</p>`;
+  if (d.evening) h += `<div class="ed"><div class="edk">Evening wrap, ${hhmm(d.evening.at)}</div>${paras(d.evening.text)}</div>`;
+  [...(d.updates || [])].reverse().forEach(u => h += `<div class="ed"><div class="edk">Update, ${hhmm(u.at)}</div>${paras(u.text)}</div>`);
+  if (d.morning) h += `<div class="ed"><div class="edk">Morning edition, ${hhmm(d.morning.at)}</div>${paras(d.morning.text)}</div>`;
+  if (d.sources?.length) h += `<p class="meta">From reports by ${d.sources.map(esc).join(", ")}.</p>`;
   return h;
 }
 
-function messiHTML(st){
-  if (!st?.games?.length) return "";
-  const t = st.totals;
-  return `<h2>Last ${t.matches} games</h2><div class="stat3"><div><b>${t.goals}</b><span>goals</span></div><div><b>${t.assists}</b><span>assists</span></div><div><b>${t.shots}</b><span>shots</span></div></div>
-    <ul class="list2" style="margin-top:10px">${st.games.map(g => `<li><span>${esc(g.match)}</span><span class="meta">${g.goals ? g.goals + " G " : ""}${g.assists ? g.assists + " A" : ""}${!g.goals && !g.assists ? fmt(g.date, {day:"numeric", month:"short"}) : ""}</span></li>`).join("")}</ul>`;
+async function renderFollow(){
+  const box = $("#tab-follow");
+  box.innerHTML = `<header class="mast" style="--club:#1D2B2F"><div class="wrap"><h1>Your paper</h1>
+      <p>${fmt(new Date(), {weekday:"long", day:"numeric", month:"long"})}. Written for you, morning, through the day, and at night.</p></div></header>
+    <div class="wrap">${FOLLOWS.length ? FOLLOWS.map((q, k) => `<article class="column" id="col-${k}"><h2>${esc(q)}</h2><div class="edbox">${editionHTML(q)}</div></article>`).join("")
+      : `<p class="about" style="margin-top:24px">Follow any club or player and the Machine writes you a paper about them: a morning edition, short updates whenever something new happens, and an evening wrap. Rumours are marked as rumours.</p>`}
+      <button class="btn" id="followedit" style="margin-top:22px">${FOLLOWS.length ? "Change who you follow" : "Choose who to follow"}</button></div>`;
+  $("#followedit").onclick = openFollowEdit;
+  await Promise.all(FOLLOWS.map(async (q, k) => { await fetchPaper(q); const el = $(`#col-${k} .edbox`); if (el) el.innerHTML = editionHTML(q); }));
+  clearTimeout(paperTimer);  // while the paper is open, look for news every 30 minutes
+  paperTimer = setTimeout(() => CUR_TAB === "follow" && renderFollow(), 30 * 60e3);
 }
 
-function renderHub(){
-  const c = CLUBS[HUB], d = HUBDATA[HUB] || {};
-  $("#tab-clubs").innerHTML = `<header class="mast"><div class="stripe"></div><div class="wrap">
-      <div class="seg">${Object.entries(CLUBS).map(([k, v]) => `<button data-hub="${k}" aria-pressed="${k === HUB}">${esc(v.name)}</button>`).join("")}</div>
-      <h1>${esc(c.name)}</h1><p>${esc(c.line)}</p></div></header>
-    <div class="wrap">${d.ok ? matchCard(d.m) : `<p class="loading">Tuning in…</p>`}
-      ${messiHTML(d.st)}
-      <h2>The news</h2><div id="newsbox"></div>
-      ${infoHTML(d.i, d.m)}</div>`;
-  renderNews();
-  $("#tab-clubs").querySelectorAll("[data-hub]").forEach(b => b.onclick = () => { NEWSF = "all"; loadHub(b.dataset.hub); });
-  $("#tab-clubs").querySelectorAll("[data-v]").forEach(b => b.onclick = () => {
-    const v = d.i.videos[+b.dataset.v]; openStory({link: v.url, title: v.title, source: "YouTube", image: v.thumb, date: new Date().toISOString()}); });
+function openFollowEdit(){
+  const draw = () => {
+    $("#flist").innerHTML = FOLLOWS.length ? FOLLOWS.map((q, k) => `<div class="toggle"><span>${esc(q)}</span><button class="btn ghost" data-rm="${k}" style="padding:6px 12px">Remove</button></div>`).join("")
+      : `<p class="sub">No one yet.</p>`;
+    $("#flist").querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { FOLLOWS.splice(+b.dataset.rm, 1); save(); draw(); });
+  };
+  const save = () => store.set("vigil.follows", JSON.stringify(FOLLOWS));
+  $("#fadd").onsubmit = e => { e.preventDefault(); const v = $("#fname").value.trim().replace(/\s+/g, " ");
+    if (v && v.length <= 60 && !FOLLOWS.some(x => x.toLowerCase() === v.toLowerCase())) { FOLLOWS.push(v); save(); }
+    $("#fname").value = ""; draw(); };
+  $("#fdone").onclick = () => { closeLayer(); renderFollow(); renderBrief(); };
+  draw();
+  openLayer("paperedit");
+  $("#fname").focus();
 }
 
 /* ------------------------------------------------------------- planner */
@@ -493,30 +467,25 @@ const bellSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 
 async function renderPlanner(){
   const box = $("#tab-planner");
-  box.innerHTML = `<header class="mast" style="--club:#141618"><div class="wrap"><h1>Your weeks</h1><p>Every Liverpool, Barça, Inter Miami and Argentina match, Lagos time.</p></div></header><div class="wrap" id="plan"><p class="loading">Loading the calendar…</p></div>`;
-  const ms = await Promise.all(Object.keys(CLUBS).map(id => HUBDATA[id]?.m ? Promise.resolve(HUBDATA[id].m) : fetchHub(id, "matches").then(m => { (HUBDATA[id] = HUBDATA[id] || {}).m = m; return m; })));
-  const seen = new Set(), rows = [];
-  ms.forEach((m, k) => {
-    const id = Object.keys(CLUBS)[k];
-    [m?.live, m?.next, ...(m?.fixtures || [])].filter(Boolean).forEach(e => {
-      if (seen.has(e.id)) return; seen.add(e.id); rows.push({...e, hub: id});
-    });
-  });
-  rows.sort((a, b) => a.date.localeCompare(b.date));
-  const byDay = {};
-  rows.slice(0, 30).forEach(e => (byDay[fmt(e.date, {weekday:"long", day:"numeric", month:"long"})] ||= []).push(e));
-  $("#plan").innerHTML = Object.keys(byDay).length ? Object.entries(byDay).map(([day, es]) => `<div class="day">${esc(day)}</div>` +
-    es.map(e => `<div class="slot"><div class="tm">${hhmm(e.date)}</div>
-      <div><div class="who">${esc(e.home?.name)} v ${esc(e.away?.name)}</div>
-      <div class="x">${esc(e.competition || "")}${e.venue ? `, ${esc(e.venue)}` : ""}${e.tv?.length ? `. On ${e.tv.map(esc).join(", ")}` : ""}</div></div>
-      <button class="bell" data-r="${esc(e.id)}" aria-pressed="${!!REMIND[e.id]}" aria-label="Remind me 30 minutes before">${bellSVG}</button></div>`).join("")).join("")
-    : `<p class="loading">No matches found right now.</p>`;
+  box.innerHTML = `<header class="mast" style="--club:#141618"><div class="wrap"><h1>Match day</h1><p>Every match the Machine spoke about today, Lagos time. Ring the bell for a reminder 30 minutes before.</p></div></header><div class="wrap" id="plan"><p class="loading">Loading the day…</p></div>`;
+  if (!BIG6) BIG6 = await getJSON("big6.json").catch(() => null);
+  if (!NUMBER) NUMBER = await getJSON("number.json").catch(() => null);
+  const rows = {}, add = (f, why) => { const r = rows[f.fixture_id] ||= {...f, why: []}; if (!r.why.includes(why)) r.why.push(why); };
+  (DOC?.fixtures || []).filter(f => f.pick && !f.pick.withdrawn).forEach(f => add(f, "Relevant"));
+  (BIG6?.fixtures || []).forEach(f => add(f, "Big 6"));
+  (NUMBER?.legs || []).forEach(f => add(f, "The Number"));
+  const list = Object.values(rows).sort((a, b) => a.kickoff.localeCompare(b.kickoff));
+  $("#plan").innerHTML = list.length ? list.map(e => `<div class="slot"><div class="tm">${hhmm(e.kickoff)}</div>
+      <div><div class="who">${esc(e.home)} v ${esc(e.away)}</div>
+      <div class="x">${esc(e.competition || "")}. ${e.why.join(", ")}${e.final_score ? `. Full time ${esc(e.final_score)}` : ""}</div></div>
+      <button class="bell" data-r="${esc(e.fixture_id)}" aria-pressed="${!!REMIND[e.fixture_id]}" aria-label="Remind me 30 minutes before">${bellSVG}</button></div>`).join("")
+    : `<p class="loading">The Machine hasn't spoken about any match today.</p>`;
   box.querySelectorAll("[data-r]").forEach(b => b.onclick = () => {
-    const e = rows.find(x => x.id === b.dataset.r), on = !REMIND[e.id];
-    if (on) REMIND[e.id] = {t: e.date, title: `${e.home?.name} v ${e.away?.name}`}; else delete REMIND[e.id];
+    const e = list.find(x => String(x.fixture_id) === b.dataset.r), on = !REMIND[e.fixture_id];
+    if (on) REMIND[e.fixture_id] = {t: e.kickoff, title: `${e.home} v ${e.away}`}; else delete REMIND[e.fixture_id];
     store.set("vigil.remind", JSON.stringify(REMIND));
     b.setAttribute("aria-pressed", on);
-    NATIVE?.remind?.(String(e.id), `${e.home?.name} v ${e.away?.name}`, new Date(e.date).getTime(), on);
+    NATIVE?.remind?.(String(e.fixture_id), `${e.home} v ${e.away}`, new Date(e.kickoff).getTime(), on);
   });
 }
 
@@ -530,40 +499,45 @@ async function renderBrief(){
   const done = main.filter(f => f.pick.result), won = done.filter(f => f.pick.result === "win").length;
   box.innerHTML = hudTop("BRIEF") + `<h1 class="hi">${part}${NAME ? ", " + esc(NAME) : ""}.</h1>
     <p class="sub">${fmt(new Date(), {weekday:"long", day:"numeric", month:"long"})}</p>
-    <h2 class="sec">THE NUMBER</h2>${potd ? potdCard(potd) : `<p class="empty">${DOC ? `Nothing relevant today. ${DOC.studied || 0} matches studied.` : "The Machine publishes after its midnight rebuild, around 1:15."}</p>`}
-    <button class="btn big6btn" id="big6brief">The Big 6</button>
+    <h2 class="sec">NEXT RELEVANT</h2>${potd ? potdCard(potd) : `<p class="empty">${DOC ? `Nothing relevant today. ${DOC.studied || 0} matches studied.` : "The Machine publishes after its midnight rebuild, around 1:15."}</p>`}
+    <div class="duo"><button class="btn big6btn" id="big6brief">The Big 6</button><button class="btn big6btn ghost" id="numbrief">The Number</button></div>
     <h2 class="sec">TODAY</h2>
     <section class="fr faint">${K}<div class="big2">
       <div><b>${main.length}</b><span>relevant</span></div>
       <div><b>${done.length ? `${won}/${done.length}` : "–"}</b><span>settled</span></div>
       <div><b>${DOC?.studied || 0}</b><span>studied</span></div></div></section>
-    <h2 class="sec">YOUR CLUBS</h2><div id="bclubs"><p class="empty">Checking on your clubs…</p></div>`;
+    <h2 class="sec">YOUR PAPER</h2><div id="bpaper">${FOLLOWS.length ? `<p class="empty">Reading the latest…</p>`
+      : `<button class="bcard" id="bfollow"><div class="band" style="background:var(--admin)"></div><div class="in"><div class="k">Following</div><h3>Choose the clubs and players you want a paper about.</h3></div></button>`}</div>`;
   $("#me").onclick = openSettings;
   $("#big6brief").onclick = openBig6;
-  const ids = Object.keys(CLUBS);
-  const data = await Promise.all(ids.map(async id => {
-    const d = HUBDATA[id] = HUBDATA[id] || {};
-    if (!d.m) d.m = await fetchHub(id, "matches");
-    if (!d.n) d.n = await fetchHub(id, "news");
-    return d;
-  }));
-  const cards = ids.map((id, k) => {
-    const c = CLUBS[id], d = data[k], ev = d.m?.live || d.m?.next, top = (d.n?.items || []).find(i => i.image) || d.n?.items?.[0];
-    const match = ev ? `<button class="bcard" data-hub="${id}"><div class="band" style="background:${c.c}"></div><div class="in">
-      <div class="k">${esc(c.name)}, ${d.m?.live ? "live now" : esc(ev.competition)}</div>
-      <h3>${esc(ev.home?.name)} v ${esc(ev.away?.name)}</h3>
-      <div class="cd">${d.m?.live ? `${esc(ev.home?.score)}–${esc(ev.away?.score)}` : until(ev.date)}</div>
-      <div class="k">${d.m?.live ? esc(ev.clock || "") : fmt(ev.date, {weekday:"short"}) + " " + hhmm(ev.date)}</div></div></button>` : "";
-    const story = top ? `<button class="bcard ${top.image ? "withimg" : ""}" data-story="${id}"><div><div class="band" style="background:${c.c}"></div><div class="in">
-      <div class="k">${esc(top.source)}, ${ago(top.date)}</div><h3>${esc(top.title)}</h3></div></div>
-      ${top.image ? `<div class="th" style="background-image:url('${esc(top.image)}')"></div>` : ""}</button>` : "";
-    return match + story;
-  }).join("");
-  const el = $("#bclubs"); if (!el) return;
-  el.innerHTML = cards || `<p class="empty">Couldn't reach the club feeds.</p>`;
-  el.querySelectorAll("[data-hub]").forEach(b => b.onclick = () => { HUB = b.dataset.hub; show("clubs"); });
-  el.querySelectorAll("[data-story]").forEach(b => b.onclick = () => {
-    const n = HUBDATA[b.dataset.story].n; openStory((n.items || []).find(i => i.image) || n.items[0]); });
+  $("#numbrief").onclick = openNumber;
+  if (!FOLLOWS.length) { $("#bfollow").onclick = () => show("follow"); return; }
+  await Promise.all(FOLLOWS.map(q => PAPERS[q] ? null : fetchPaper(q)));
+  const el = $("#bpaper"); if (!el) return;
+  el.innerHTML = FOLLOWS.map(q => {
+    const d = PAPERS[q] || {}, last = (d.updates || []).slice(-1)[0] || d.evening || d.morning;
+    if (!last) return "";
+    const first = String(last.text).split(/(?<=[.!?])\s+/).slice(0, 2).join(" ");
+    return `<button class="bcard" data-f="${esc(q)}"><div class="band" style="background:var(--admin)"></div><div class="in">
+      <div class="k">${esc(q)}, ${ago(last.at)}</div><h3>${esc(first)}</h3></div></button>`;
+  }).join("") || `<p class="empty">Quiet day for the people you follow.</p>`;
+  el.querySelectorAll("[data-f]").forEach(b => b.onclick = () => show("follow"));
+}
+
+/* ------------------------------------------------------------- The Number */
+let NUMBER = null;
+async function openNumber(){
+  NUMBER = await getJSON("number.json").catch(() => NUMBER);
+  const n = NUMBER;
+  $("#numbody").innerHTML = n?.number ? `<div class="bignum ${n.result || ""}">${n.number.toFixed(2)}</div>
+      <p class="sub" style="text-align:center">${n.legs.length} legs${n.result ? `. ${n.result === "win" ? "It landed." : "It fell."}` : ""}</p>
+      ${n.legs.map(l => `<div class="fr pk ${l.result === "lose" ? "threat" : l.result === "win" ? "won" : ""}">${K}
+        <div class="row"><span>${hhmm(l.kickoff)} / ${esc(l.competition)}</span><span>${l.final_score ? esc(l.final_score) : ""}</span></div>
+        <div class="m">${esc(l.home)} v ${esc(l.away)}</div>
+        <div class="n">${esc(sideName(l.selection, l))}${resTag(l)}</div>
+        <div class="o">${esc(mkName(l.market, l))} / at ${l.min_odds}+</div></div>`).join("")}`
+    : `<p class="empty" style="margin-top:20px">${n?.note ? "Not enough held up today for a 10.00 slip. The Machine won't force one." : "The Number appears after the midnight run."}</p>`;
+  openLayer("number");
 }
 
 /* ------------------------------------------------------------- settings */
@@ -578,20 +552,44 @@ function openSettings(){
     PREFS[b.dataset.p] = !PREFS[b.dataset.p]; b.setAttribute("aria-pressed", PREFS[b.dataset.p]);
     store.set("vigil.prefs", JSON.stringify(PREFS)); NATIVE?.prefs?.(JSON.stringify(PREFS)); });
   $("#coreinfo").textContent = DOC?.core?.sealed_at ? `Core v${DOC.core.version}, sealed ${fmt(DOC.core.sealed_at, {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"})}. Short-term memory wiped nightly.` : "";
-  $("#settings").hidden = false;
+  openLayer("settings");
 }
-$("#sdone").onclick = () => $("#settings").hidden = true;
-$("#b6close").onclick = () => $("#big6").hidden = true;
-$("#rename").onclick = () => { $("#settings").hidden = true; $("#hello").hidden = false; $("#name").value = NAME || ""; $("#name").focus(); };
+$("#sdone").onclick = () => closeLayer();
+$("#b6close").onclick = () => closeLayer();
+$("#numclose").onclick = () => closeLayer();
+$("#rename").onclick = () => { closeLayer(); $("#hello").hidden = false; $("#name").value = NAME || ""; $("#name").focus(); };
 
 /* ------------------------------------------------------------- shell */
-function show(tab){
+/* Back button: every tab and every layer is a step in the history, so the
+   phone's back button returns to the screen you were on and only leaves
+   the app from the first screen. */
+const LAYERS = ["big6", "reader", "settings", "number", "paperedit"];
+let CUR_TAB = null;
+function openLayer(id){
+  LAYERS.forEach(l => { const el = document.getElementById(l); if (el) el.hidden = l !== id; });
+  history.pushState({tab: CUR_TAB, layer: id}, "");
+}
+function closeLayer(){
+  if (history.state?.layer) history.back();
+  else LAYERS.forEach(l => { const el = document.getElementById(l); if (el) el.hidden = true; });
+}
+window.addEventListener("popstate", e => {
+  const s = e.state || {};
+  LAYERS.forEach(l => { const el = document.getElementById(l); if (el) el.hidden = l !== s.layer; });
+  if (!s.layer && document.getElementById("rbody")) $("#rbody").innerHTML = "";
+  if (s.tab && s.tab !== CUR_TAB) show(s.tab, true);
+});
+function show(tab, fromHistory){
+  if (!fromHistory && CUR_TAB && CUR_TAB !== tab) history.pushState({tab}, "");
+  else if (!CUR_TAB) history.replaceState({tab}, "");
+  CUR_TAB = tab;
   document.querySelectorAll("main > section").forEach(s => s.hidden = s.dataset.tab !== tab);
   document.querySelectorAll("nav button").forEach(b => b.dataset.go === tab ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
-  document.querySelector('meta[name="theme-color"]').content = (tab === "clubs" || tab === "planner") ? (tab === "clubs" ? CLUBS[HUB].c : "#141618") : "#101314";
+  document.querySelector('meta[name="theme-color"]').content = tab === "follow" ? "#1D2B2F" : tab === "planner" ? "#141618" : "#101314";
   window.scrollTo({top: 0});
   store.set("vigil.tab", tab);
-  if (tab === "clubs") loadHub(HUB);
+  if (tab === "follow") renderFollow();
+  if (tab === "machine") loadReport();
   if (tab === "planner") renderPlanner();
 }
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => show(b.dataset.go));
@@ -609,13 +607,12 @@ async function boot(){
   renderMachine(); renderBrief();
   NATIVE?.prefs?.(JSON.stringify(PREFS));
   const t = (location.hash || "").slice(1) || store.get("vigil.tab", "brief");
-  show(["brief","machine","clubs","planner"].includes(t) ? t : "brief");
+  show(["brief","machine","follow","planner"].includes(t) ? t : "brief");
   setTimeout(() => $("#splash").classList.add("gone"), 900);
 }
 $("#hello-form").onsubmit = e => { e.preventDefault(); const v = $("#name").value.trim(); if (!v) return;
   NAME = v.slice(0, 30); store.set("vigil.name", NAME); $("#hello").hidden = true; renderBrief(); };
 if (!NAME) $("#hello").hidden = false;
-paint(HUB);
 boot();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 </script>

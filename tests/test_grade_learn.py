@@ -3,7 +3,7 @@ import json
 import numpy as np
 import pandas as pd
 
-from machine import grade, learn
+from machine import grade
 
 
 def fx():
@@ -33,26 +33,3 @@ def test_actual_features_and_rules():
     assert g("sending-off-yes") == "win"
     assert g("over-under-over-3") == "push"
     assert g("1st-half-total-corners-over-4-5") is None   # half corners unknown
-
-
-def test_learn_runs(tmp_path, monkeypatch):
-    monkeypatch.setattr(learn, "STATE", tmp_path / "state")
-    monkeypatch.setattr(learn, "JOURNAL", tmp_path)
-    rng = np.random.default_rng(0)
-    rows = []
-    for i in range(60):
-        p = 0.5
-        rows.append({"date": f"2026-11-{1 + i % 28:02d}", "fixture_id": i, "match": "A v B", "kind": "pick",
-                     "brain": "champion", "selection_id": "1x2-home", "market": "1X2", "selection": "Home",
-                     "licence": "licensed", "p": p, "p_market": 0.47, "edge": 0.06, "research_score": 72,
-                     "min_odds": 2.1, "drivers": json.dumps([["performance", 0.7], ["squad", 0.3]]),
-                     "result": "lose" if i > 35 else ("win" if rng.random() < 0.5 else "lose")})
-    pd.DataFrame(rows).to_csv(tmp_path / "ledger.csv", index=False)
-    learn.learn()                                       # a normal day: record only
-    assert not (tmp_path / "state" / "brain.json").exists()  # no moods, no changes
-    monkeypatch.setattr(learn, "DREAM", True)
-    learn.learn()                                       # the weekly dream
-    brain = json.loads((tmp_path / "state" / "brain.json").read_text())
-    assert brain["gates"]["min_edge"] == learn.GATES["min_edge"]   # a losing run is no grudge
-    assert (tmp_path / "state" / "challenger.json").exists()
-    assert brain["focus"] == {}                                      # equal value

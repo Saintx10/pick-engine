@@ -4,8 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from machine import db, relational as R
-from machine.finch import holds_up
+from machine import db
 
 
 def test_ledger_is_append_only(tmp_path):
@@ -26,26 +25,17 @@ def test_point_in_time(tmp_path):
     assert [r["selection"] for r in rows] == ["a"]
 
 
-def test_noise_learns_nothing():
-    rng = np.random.default_rng(0)
-    n = 4000
-    res = pd.DataFrame({"date": pd.date_range("2024-01-01", periods=n, freq="6h"), "league": "E0",
-                        "mk_h": 1.5, "mk_a": 1.1, "hg": rng.poisson(1.5, n), "ag": rng.poisson(1.1, n)})
-    for s in ("h", "a"):
-        res[f"perf_gap_{s}"] = rng.normal(0, 0.2, n)
-        res[f"rest_gap_{s}"] = rng.normal(0, 0.5, n)
-    art = R.fit(res)
-    assert art["oos"]["gain_per_game"] >= 0          # never worse than the market on unseen data
-    assert abs(R.multiplier(art, {"perf_gap": 0.3, "rest_gap": 1}) - 1) < 0.03
 
-
-def test_holds_up_needs_price_near_150_and_survival():
-    q = {"a": {"median": 1.52, "best": 1.55, "books": 5}, "b": {"median": 2.4, "best": 2.5, "books": 5}}
-    nv = {"a": 0.63, "b": 0.40}
-    sim = {"worst": {"a": 0.62, "b": 0.45}, "base": {"a": 0.64, "b": 0.46}, "worst_branch": {"a": "x", "b": "y"}}
-    from machine import finch
-    finch.CATALOG.setdefault("a", {"market": "M", "selection": "A", "rule": {"win": "hg>ag"}})
-    out = holds_up(sim, nv, q, {"a", "b"}, None)
-    assert out["classification"] == "RELEVANT" and out["pick"]["id"] == "a"
-    sim["worst"]["a"] = 0.58  # the attack breaks it
-    assert holds_up(sim, nv, q, {"a", "b"}, None)["classification"] == "IRRELEVANT"
+def test_rejudge_needs_new_information():
+    from machine.finch import rejudge
+    old = {"id": "a", "bar": 0.60, "p_worst": 0.601, "p_novig": 0.66}
+    d = {"quotes": {"a": {"novig": 0.655}}, "_predicted_xi": {"home": [{"name": "X"}], "away": []}}
+    weak = {"_rows": {"a": {"p_worst": 0.50}}}
+    # nothing new: never withdrawn, however a re-run scores it
+    assert not rejudge(old, weak, d, None)["withdraw"]
+    # a real price move, but the pick still clears its bar within the margin
+    d["quotes"]["a"]["novig"] = 0.62
+    assert not rejudge(old, {"_rows": {"a": {"p_worst": 0.59}}}, d, None)["withdraw"]
+    # a real move and clearly below the bar
+    v = rejudge(old, weak, d, None)
+    assert v["withdraw"] and "market moved" in v["reason"]
