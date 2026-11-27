@@ -64,7 +64,7 @@ def check() -> list[tuple[str, str, str]]:
 
     allowed = {"market", "selection", "min_odds", "result", "withdrawn", "proven_value"}
     extra = {k for f in pub["fixtures"] for k in (f.get("pick") or {})} - allowed
-    pred = {k for f in pub["fixtures"] for k in (f.get("prediction") or {})} - {"score", "scorers"}
+    pred = {k for f in pub["fixtures"] for k in (f.get("prediction") or {})} - {"score", "scorers", "unnamed", "result"}
     out.append(("Black box: only pick + min odds, goalscorers, correct score", OK if not extra and not pred else NO,
                 "no confidence, weights or reasons published" if not extra and not pred else f"leaks {extra | pred}"))
 
@@ -105,9 +105,15 @@ def check() -> list[tuple[str, str, str]]:
     tn = sum(1 for d in dos if d.get("team_news") is not None)
     out.append(("Feed: team news read from headlines", OK if tn >= 0.8 * len(dos) else PART if tn else NO,
                 f"{tn} of {len(dos)} matches read; {sum(len(v) for d in dos for v in (d.get('team_news') or {}).values())} players flagged"))
-    b6 = json.loads((ROOT / "app" / "big6.json").read_text()) if (ROOT / "app" / "big6.json").exists() else {}
-    out.append(("The Big 6 published", OK if len(b6.get("fixtures", [])) == 6 else PART if b6 else NO,
-                f"{len(b6.get('fixtures', []))} picks"))
+    bad_story = []
+    for f in pub["fixtures"]:
+        pr = f.get("prediction") or {}
+        h, a = (int(x) for x in pr["score"].split("-"))
+        for s_, g in (("home", h), ("away", a)):
+            if len((pr.get("scorers") or {}).get(s_, [])) + (pr.get("unnamed") or {}).get(s_, 0) != g:
+                bad_story.append(f["home"])
+    out.append(("Correct score and its scorers tell one story", OK if not bad_story else NO,
+                "every goal of every correct score has one name or is marked unnamed" if not bad_story else f"mismatch: {bad_story}"))
     nm = json.loads((ROOT / "app" / "number.json").read_text()) if (ROOT / "app" / "number.json").exists() else {}
     out.append(("The Number published", OK if nm.get("number") and 9.5 <= nm["number"] <= 11 else PART if nm else NO,
                 f"{nm.get('number')} from {len(nm.get('legs', []))} legs" if nm.get("number") else nm.get("note", "missing")))

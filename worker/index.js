@@ -439,9 +439,9 @@ async function soonPicks(env) {
   try {
     const r = await env.ASSETS.fetch(new Request("https://assets/latest.json"));
     const doc = await r.json();
-    const big = await (await env.ASSETS.fetch(new Request("https://assets/big6.json"))).json().catch(() => ({ fixtures: [] }));
+    const num = await (await env.ASSETS.fetch(new Request("https://assets/number.json"))).json().catch(() => ({ legs: [] }));
     const now = Date.now();
-    return [...(doc.fixtures || []), ...(big.fixtures || [])].some(f => {
+    return [...(doc.fixtures || []), ...(num.legs || [])].some(f => {
       const m = (new Date(f.kickoff) - now) / 6e4; return m >= 25 && m <= 95; });
   } catch { return false; }
 }

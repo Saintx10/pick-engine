@@ -250,13 +250,6 @@ nav .dot{position:absolute;top:10px;right:calc(50% - 18px);width:8px;height:8px;
   </form>
 </div>
 
-<div id="big6" class="feedworld b6" hidden role="dialog" aria-label="The Big 6">
-  <div class="hudtop"><span><span class="rec"></span><b>THE BIG 6</b></span><button class="avatar" id="b6close" aria-label="Close">✕</button></div>
-  <h1 class="hi">Six for the day</h1>
-  <p class="sub">The six strongest picks across everything the Machine studied today.</p>
-  <div id="b6body" style="margin-top:16px"></div>
-</div>
-
 <div id="number" class="feedworld b6" hidden role="dialog" aria-label="The Number">
   <div class="hudtop"><span><span class="rec"></span><b>THE NUMBER</b></span><button class="avatar" id="numclose" aria-label="Close">✕</button></div>
   <h1 class="hi">Ten for the day</h1>
@@ -338,13 +331,27 @@ function pickCard(f){
     <div class="n" style="${gone ? "text-decoration:line-through;opacity:.5" : ""}">${numLine(f)}${resTag(p)}</div>
     <div class="o">${esc(mkName(p.market, f))} / ${gone ? "withdrawn: the price moved" : `take at ${p.min_odds}+`}${p.proven_value ? " / proven value" : ""}</div>
     <div class="more" style="display:block">
-      <div class="sc"><div><span class="sub">Correct score</span><div class="ps">${esc(pr.score || "–")}</div></div>
-      <div><span class="sub">Goalscorers</span><div style="margin-top:4px">${[...(sc.home || []), ...(sc.away || [])].map(esc).join("<br>") || "–"}</div></div></div>
+      <div class="sc"><div><span class="sub">Correct score</span><div class="ps">${esc(pr.score || "–")}${pr.result ? resTag(pr.result.score === "win" ? {result: "win"} : {result: "lose"}) : ""}</div></div>
+      <div><span class="sub">Who scores it</span><div style="margin-top:4px">${scorerLines(f)}</div></div></div>
     </div>
   </div>`;
 }
 
 function bindPicks(root){}
+
+/* the goals of the correct score, team by team: one name per goal, or none when the Machine isn't sure */
+function scorerLines(f){
+  const pr = f.prediction || {}, sc = pr.scorers || {}, un = pr.unnamed || {};
+  if (!pr.score || pr.score === "0-0") return "No goals";
+  const res = Object.fromEntries(((pr.result || {}).scorers || []).map(s => [s.name, s.result]));
+  const count = names => Object.entries(names.reduce((m, n) => (m[n] = (m[n] || 0) + 1, m), {}))
+    .map(([n, k]) => `${esc(n)}${k > 1 ? ` x${k}` : ""}${res[n] ? ` <span class="res ${res[n]}">${RESULT[res[n]]}</span>` : ""}`);
+  return ["home", "away"].map(s => {
+    const team = s === "home" ? f.home : f.away, names = sc[s] || [], u = un[s] || 0;
+    if (!names.length && !u) return "";
+    return `<b>${esc(team)}</b>: ${[...count(names), ...(u ? [`${u} goal${u > 1 ? "s" : ""} with no confident name`] : [])].join(", ")}`;
+  }).filter(Boolean).join("<br>");
+}
 
 function hudTop(label){
   return `<div class="hudtop"><span><span class="rec"></span><b>${label}</b></span><span id="clock-${label}">${fmt(new Date(), {hour:"2-digit", minute:"2-digit", second:"2-digit"})}</span>
@@ -357,7 +364,7 @@ function renderMachine(){
   const rel = (DOC.fixtures || []).filter(f => f.pick).sort((a, b) => a.kickoff.localeCompare(b.kickoff));
   let h = hudTop("MACHINE") + `<h1 class="hi">${rel.length ? `${rel.length} relevant` : "Nothing relevant"}</h1>
     <p class="sub">${dayname(DOC.date + "T12:00:00Z")}. ${DOC.studied || 0} matches studied${DOC.eligible ? ` of ${DOC.eligible} scanned` : ""}; the rest were dropped in silence.</p>`;
-  h += `<div class="duo"><button class="btn big6btn" id="big6go">The Big 6</button><button class="btn big6btn ghost" id="numgo">The Number</button></div>`;
+  h += `<button class="btn big6btn" id="numgo">The Number</button>`;
   h += rel.length ? `<div style="margin-top:16px">${rel.map(pickCard).join("")}</div>`
     : `<section class="fr faint" style="margin-top:18px">${K}<p class="empty" style="margin:0">No match held up under every attack at a price near 1.50. The Machine outputs nothing rather than force one.</p></section>`;
   const r = SUM?.record;
@@ -371,7 +378,6 @@ function renderMachine(){
   h += `<div id="report"></div>`;
   box.innerHTML = h;
   bindPicks(box);
-  $("#big6go").onclick = openBig6;
   $("#numgo").onclick = openNumber;
   if (REPORT) drawReport();
 }
@@ -391,14 +397,6 @@ function drawReport(){
     ${wk.graded ? `<p class="sub" style="margin-top:10px">This week: ${wk.wins} of ${wk.graded} landed${wk.withdrawn ? `, ${wk.withdrawn} withdrawn before kickoff` : ""}.</p>` : ""}`;
 }
 
-let BIG6 = null;
-async function openBig6(){
-  if (!BIG6) BIG6 = await getJSON("big6.json").catch(() => null);
-  const list = BIG6?.fixtures || [];
-  $("#b6body").innerHTML = list.length ? list.map(pickCard).join("")
-    : `<p class="empty">The Big 6 appears after the midnight run.</p>`;
-  openLayer("big6");
-}
 
 /* ------------------------------------------------------------- reader */
 function openStory(it){
@@ -468,11 +466,9 @@ const bellSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 async function renderPlanner(){
   const box = $("#tab-planner");
   box.innerHTML = `<header class="mast" style="--club:#141618"><div class="wrap"><h1>Match day</h1><p>Every match the Machine spoke about today, Lagos time. Ring the bell for a reminder 30 minutes before.</p></div></header><div class="wrap" id="plan"><p class="loading">Loading the day…</p></div>`;
-  if (!BIG6) BIG6 = await getJSON("big6.json").catch(() => null);
   if (!NUMBER) NUMBER = await getJSON("number.json").catch(() => null);
   const rows = {}, add = (f, why) => { const r = rows[f.fixture_id] ||= {...f, why: []}; if (!r.why.includes(why)) r.why.push(why); };
   (DOC?.fixtures || []).filter(f => f.pick && !f.pick.withdrawn).forEach(f => add(f, "Relevant"));
-  (BIG6?.fixtures || []).forEach(f => add(f, "Big 6"));
   (NUMBER?.legs || []).forEach(f => add(f, "The Number"));
   const list = Object.values(rows).sort((a, b) => a.kickoff.localeCompare(b.kickoff));
   $("#plan").innerHTML = list.length ? list.map(e => `<div class="slot"><div class="tm">${hhmm(e.kickoff)}</div>
@@ -500,7 +496,7 @@ async function renderBrief(){
   box.innerHTML = hudTop("BRIEF") + `<h1 class="hi">${part}${NAME ? ", " + esc(NAME) : ""}.</h1>
     <p class="sub">${fmt(new Date(), {weekday:"long", day:"numeric", month:"long"})}</p>
     <h2 class="sec">NEXT RELEVANT</h2>${potd ? potdCard(potd) : `<p class="empty">${DOC ? `Nothing relevant today. ${DOC.studied || 0} matches studied.` : "The Machine publishes after its midnight rebuild, around 1:15."}</p>`}
-    <div class="duo"><button class="btn big6btn" id="big6brief">The Big 6</button><button class="btn big6btn ghost" id="numbrief">The Number</button></div>
+    <button class="btn big6btn" id="numbrief">The Number</button>
     <h2 class="sec">TODAY</h2>
     <section class="fr faint">${K}<div class="big2">
       <div><b>${main.length}</b><span>relevant</span></div>
@@ -509,7 +505,6 @@ async function renderBrief(){
     <h2 class="sec">YOUR PAPER</h2><div id="bpaper">${FOLLOWS.length ? `<p class="empty">Reading the latest…</p>`
       : `<button class="bcard" id="bfollow"><div class="band" style="background:var(--admin)"></div><div class="in"><div class="k">Following</div><h3>Choose the clubs and players you want a paper about.</h3></div></button>`}</div>`;
   $("#me").onclick = openSettings;
-  $("#big6brief").onclick = openBig6;
   $("#numbrief").onclick = openNumber;
   if (!FOLLOWS.length) { $("#bfollow").onclick = () => show("follow"); return; }
   await Promise.all(FOLLOWS.map(q => PAPERS[q] ? null : fetchPaper(q)));
@@ -555,7 +550,6 @@ function openSettings(){
   openLayer("settings");
 }
 $("#sdone").onclick = () => closeLayer();
-$("#b6close").onclick = () => closeLayer();
 $("#numclose").onclick = () => closeLayer();
 $("#rename").onclick = () => { closeLayer(); $("#hello").hidden = false; $("#name").value = NAME || ""; $("#name").focus(); };
 
@@ -563,7 +557,7 @@ $("#rename").onclick = () => { closeLayer(); $("#hello").hidden = false; $("#nam
 /* Back button: every tab and every layer is a step in the history, so the
    phone's back button returns to the screen you were on and only leaves
    the app from the first screen. */
-const LAYERS = ["big6", "reader", "settings", "number", "paperedit"];
+const LAYERS = ["reader", "settings", "number", "paperedit"];
 let CUR_TAB = null;
 function openLayer(id){
   LAYERS.forEach(l => { const el = document.getElementById(l); if (el) el.hidden = l !== id; });

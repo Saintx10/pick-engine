@@ -39,6 +39,7 @@ from .market import market_probs
 from .models import fit_league
 from .registry import live as live_model
 from .statlines import anchor_stats
+from .future import one_future
 from .brain import mind as MIND
 from .brain import ratings as RT
 from .simulate import DEFAULT_STATS, MatchExpectation
@@ -131,7 +132,7 @@ def rejudge(old: dict, new: dict, d: dict, xi: dict | None) -> dict:
 
 def teamsheet(lo: int = 25, hi: int = 95):
     """About an hour before kickoff: confirmed XIs and one fresh price for each
-    of the day's picks (and Big 6). A pick that no longer holds up is
+    of the day's picks (and The Number's legs). A pick that no longer holds up is
     withdrawn; the goalscorers and correct score are re-read from the real XI."""
     now = datetime.now(TZ)
     day = now.date().isoformat()
@@ -139,7 +140,9 @@ def teamsheet(lo: int = 25, hi: int = 95):
     if not path.exists():
         return
     doc = json.loads(path.read_text())
-    soon = [r for r in doc["fixtures"] if (r.get("pick") or r.get("contender")) and not r.get("teamsheet")
+    num = json.loads((ROOT / "app" / "number.json").read_text()) if (ROOT / "app" / "number.json").exists() else {}
+    legs = {l["fixture_id"] for l in num.get("legs", [])} if num.get("date") == day else set()
+    soon = [r for r in doc["fixtures"] if (r.get("pick") or r["fixture_id"] in legs) and not r.get("teamsheet")
             and lo <= (datetime.fromisoformat(r["kickoff"]) - now).total_seconds() / 60 <= hi]
     if not soon:
         print("no picks kick off soon"); return
@@ -171,12 +174,14 @@ def teamsheet(lo: int = 25, hi: int = 95):
                 d["quotes"] = parse_odds(api.get("odds", fixture=r["fixture_id"]))
             except Exception as exc:
                 print("odds", exc)
-        ids = tuple(x["id"] for x in (r.get("pick"), r.get("contender")) if x)
+        ids = tuple(x["id"] for x in (r.get("pick"),) if x)
         new = analyse([d], art, version, models, force={r["fixture_id"]: ids}, record=False)[0]
         r["teamsheet"] = {"checked_at": db.now(), "confirmed_xi": bool(xi)}
-        if new.get("prediction"):
-            r["prediction"] = new["prediction"]
-        for key in ("pick", "contender"):
+        # the correct score and scorers, re-read with the real XI, still telling the same story as the pick
+        fut = (new.get("_futures") or {}).get((r.get("pick") or {}).get("id")) or new.get("prediction")
+        if fut:
+            r["prediction"] = fut
+        for key in ("pick",):
             old = r.get(key)
             if not old or old.get("withdrawn"):
                 continue
@@ -437,13 +442,19 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
         sim = funnel.run(d["anchored"], brain, x, share, squad_shares(d, d["anchored"].lam_h, d["anchored"].lam_a),
                          ACTIVE, quotes, d.get("stat_anchor") or {},
                          force=tuple((force or {}).get(d["fixture_id"], ())))
-        _, sc = key_share(d, *sim["lam"])
-        sim["prediction"] = {"scores": predicted_scores(sim["F"], 1),
-                             "scorers": {s_: [{"name": p["name"], "p": p["p"]} for p in (sc.get(s_) or [])[:2]]
-                                         for s_ in ("home", "away")}}
+        # the one future (correct score + its scorers), told for every pick the day might choose
+        known = {s_: bool(((d.get("lineup") or {}).get(s_) or {}).get("known")) for s_ in ("home", "away")}
+        sim["futures"] = {c["id"]: one_future(sim["F"], sim["branch_lams"], sim["rho"], c,
+                                              CATALOG.get(c["id"].partition("@")[0], {}).get("rule"), known)
+                          for c in (sim.get("survivors") or [])[:8]}
+        sim["futures"][None] = one_future(sim["F"], sim["branch_lams"], sim["rho"], None, None, known)
         del sim["F"]  # 100,000 futures per match: keep only what is needed
         items.append((d, x, sim, nv))
     diversify([s_ for _, _, s_, _ in items if s_])
+    for _, _, s_, _ in items:
+        if s_:
+            fut = s_["futures"].get((s_.get("pick") or {}).get("id")) or s_["futures"][None]
+            s_["prediction"] = fut
     out = []
     with db.session() as c:
         for d, x, sim, nv in items:
@@ -466,6 +477,7 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
                 rec["prediction"] = sim["prediction"]
             if not record:
                 rec["pick"] = cls["pick"]
+                rec["_futures"] = (sim or {}).get("futures") or {}
                 out.append(rec)
                 continue
             rec.pop("_rows", None); rec.pop("_forced_base", None)
@@ -476,7 +488,7 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
                                                    "market_pick": f"{cls['pick']['market']}: {cls['pick']['selection']}",
                                                    "selection_id": cls["pick"]["id"], "min_fair_odds": cls["pick"]["min_odds"],
                                                    "goalscorers_json": json.dumps(rec["prediction"]["scorers"]),
-                                                   "correct_score": rec["prediction"]["scores"][0]["score"],
+                                                   "correct_score": rec["prediction"]["score"],
                                                    "published_at_utc": db.now()}, replace=True)
             out.append(rec)
     return out
@@ -491,36 +503,6 @@ def publish(day: str, recs: list[dict], version: str, eligible_n: int, dossiers:
     (PICKS / "latest.json").write_text(path.read_text())
     public(doc)
     print(f"{day}: {len(recs)} studied, {sum(r['classification'] == 'RELEVANT' for r in recs)} relevant -> {path}")
-
-
-BIG6 = 6
-
-
-def big6(doc: dict) -> dict:
-    """The Big 6: the six strongest picks of the day, one per match, chosen by
-    how far their worst case clears their own bar (Relevant picks and the
-    strongest near-misses alike). A separate feature: the main list stays
-    Relevant-only."""
-    now = datetime.now(TZ)
-    rows = []
-    for r in doc["fixtures"]:
-        c = r.get("pick") or r.get("contender")
-        if not c or c.get("withdrawn") or c["min_odds"] < MIN_ODDS:
-            continue
-        rows.append((c["room"], r, c))
-    rows.sort(key=lambda t: -t[0])
-    picks = []
-    for _, r, c in rows[:BIG6]:
-        pr = r.get("prediction") or {}
-        picks.append({k: r.get(k) for k in ("fixture_id", "kickoff", "competition", "home", "away", "home_logo",
-                                             "away_logo", "final_score")} |
-                     {"pick": {"market": c["market"], "selection": c["selection"], "min_odds": c["min_odds"],
-                               "result": c.get("result")},
-                      "prediction": {"score": (pr.get("scores") or [{}])[0].get("score"),
-                                     "scorers": {s_: [x["name"] for x in (pr.get("scorers") or {}).get(s_, [])]
-                                                 for s_ in ("home", "away")}}})
-    picks.sort(key=lambda f: f["kickoff"])
-    return {"date": doc["date"], "generated_at": doc["generated_at"], "fixtures": picks}
 
 
 NUMBER_LO, NUMBER_HI = 9.5, 11.0
@@ -574,6 +556,16 @@ def number(doc: dict) -> dict:
     return {"date": doc["date"], "generated_at": doc["generated_at"], "number": round(total, 2), "legs": out}
 
 
+def _pub_prediction(pr: dict) -> dict:
+    """The one future as published. Records made before the one-future logic
+    (a list of likely scorers) are shown as a score with no names."""
+    if "score" not in pr:
+        score = ((pr.get("scores") or [{}])[0]).get("score") or "0-0"
+        h, a = (int(x) for x in score.split("-"))
+        return {"score": score, "scorers": {"home": [], "away": []}, "unnamed": {"home": h, "away": a}}
+    return {"score": pr["score"], "scorers": pr["scorers"], "unnamed": pr.get("unnamed"), "result": pr.get("result")}
+
+
 def public(doc: dict):
     """Black box: market pick (min odds), goalscorers, correct score. Nothing else."""
     core = {}
@@ -593,12 +585,10 @@ def public(doc: dict):
                    "pick": {"market": p["market"], "selection": p["selection"], "min_odds": p["min_odds"],
                             "result": p.get("result"), "withdrawn": p.get("withdrawn", False),
                             "proven_value": p.get("proven_value", False)},
-                   "prediction": {"score": pr["scores"][0]["score"],
-                                  "scorers": {s: [x["name"] for x in pr["scorers"].get(s, [])] for s in ("home", "away")}}})
+                   "prediction": _pub_prediction(pr)})
     pub = {"date": doc["date"], "generated_at": doc["generated_at"], "core": core, "studied": doc["studied"],
            "eligible": doc.get("eligible"), "fixtures": fx}
     (ROOT / "app" / "latest.json").write_text(json.dumps(pub, indent=1, default=float))
-    (ROOT / "app" / "big6.json").write_text(json.dumps(big6(doc), indent=1, default=float))
     num_path = ROOT / "app" / "number.json"
     old = json.loads(num_path.read_text()) if num_path.exists() else {}
     if old.get("date") != doc["date"] or not old.get("number") or not any(
@@ -775,13 +765,23 @@ def grade(days_back: int = 3):
                            int(F["cd"][0] - sum(1 for x in m["cards"] if x[2] == 2)), sum(1 for x in m["cards"] if x[2] == 2),
                            str(r["fixture_id"])))
                 changed = True
+                pr = r.get("prediction") or {}
+                if pr.get("score"):  # the one future, judged: the score, and each named scorer
+                    from .timeline import player_actual
+                    named = [n for s_ in ("home", "away") for n in (pr.get("scorers") or {}).get(s_, [])]
+                    hits = []
+                    for n in dict.fromkeys(named):
+                        hits.append({"name": n, "need": named.count(n), "scored": int(player_actual(m, n)["pg"][0])})
+                    pr["result"] = {"score": "win" if pr["score"] == r["final_score"] else "lose",
+                                    "scorers": [{"name": h["name"], "result": "win" if h["scored"] >= h["need"] else "lose"}
+                                                for h in hits]}
                 for o in r.get("options") or []:  # every survivor, for The Number and pick memory
                     ob, _, ow = o["id"].partition("@")
                     if ob in CATALOG:
                         from .timeline import player_actual
                         o["result"] = grade_rule({**F, **(player_actual(m, ow) if ow else {})}, CATALOG[ob]["rule"])
                 cn = r.get("contender")
-                if cn and not r.get("pick"):  # Big 6 near-miss: graded for display, not in the ledger
+                if cn and not r.get("pick"):  # the strongest near-miss: graded for pick memory, not in the ledger
                     cb, _, cw = cn["id"].partition("@")
                     if cb in CATALOG:
                         from .timeline import player_actual

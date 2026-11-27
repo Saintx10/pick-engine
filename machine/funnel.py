@@ -210,5 +210,6 @@ def run(market_exp, art, x: dict, key_share: dict, players: dict, entries: list[
     return {"classification": "RELEVANT" if best else "IRRELEVANT", "pick": best, "survivors": survivors,
             "contender": contenders[0] if contenders else None, "F": F, "rows": {c["id"]: c for c in contenders},
             "forced_base": {k: base.get(k) for k in force},
+            "branch_lams": [(e.lam_h, e.lam_a) for e in br.values()], "rho": br["story"].rho,
             "lam": lam, "considered": len(base), "shortlist": len(short),
             "base": base, "worst": worst}
