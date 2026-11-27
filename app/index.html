@@ -388,7 +388,7 @@ function drawReport(){
     <p class="sub" style="margin-top:10px">Written ${fmt(r.date + "T12:00:00Z", {weekday:"long", day:"numeric", month:"short"})}. Learned from ${(r.blind_matches || 0).toLocaleString("en-GB")} matches it was not allowed to see in advance. Leak test ${r.leak_test_passed ? "passed" : "FAILED"}.</p></section>
     ${cal.length ? `<h2 class="sec">WHAT IT SAYS, WHAT LANDS</h2><section class="fr faint">${K}<ul class="acca" style="list-style:none;padding:0;margin:0">
       ${cal.map(c => `<li><span>${esc(c.family)}</span><span>${Math.round(c.said * 100)}% said, ${Math.round(c.won * 100)}% landed</span></li>`).join("")}</ul></section>` : ""}
-    ${wk.graded ? `<p class="sub" style="margin-top:10px">This week: ${wk.wins} of ${wk.graded} landed${wk.withdrawn ? `, ${wk.withdrawn} withdrawn on new information` : ""}.</p>` : ""}`;
+    ${wk.graded ? `<p class="sub" style="margin-top:10px">This week: ${wk.wins} of ${wk.graded} landed${wk.withdrawn ? `, ${wk.withdrawn} withdrawn before kickoff` : ""}.</p>` : ""}`;
 }
 
 let BIG6 = null;
