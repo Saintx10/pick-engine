@@ -1,32 +1,32 @@
 {
  "date": "2026-11-28",
  "version": "V1, built 2026-11-28",
- "journal": "I am V1. I learned the game from 128,115 matches I was not allowed to see in advance. On who wins, I read matches almost as well as the morning odds (1.0024 against 0.9999, lower is sharper). My single most likely score was the real score 13% of the time. The player I rate most likely to score for a team scored 25% of the time; when I give him 40% or more, 44%. I only name a scorer when I am serious about him. My Goal Range calls run hot (52% said, 46% landed); I mark myself down there. My Double Chance & GG/NG calls run hot (55% said, 52% landed); I mark myself down there. This week 10 of 15 of my calls landed. I was confidently wrong 6 times this week; each is written down and part of my memory. When the signal is weak I say nothing.",
+ "journal": "I am V1. I learned the game from 128,115 matches I was not allowed to see in advance. On who wins, I read matches almost as well as the morning odds (1.0024 against 0.9999, lower is sharper). My single most likely score was the real score 13% of the time. The player I rate most likely to score for a team scored 25% of the time; when I give him 40% or more, 44%. I only name a scorer when I am serious about him. My Goal Range calls run hot (52% said, 46% landed); I mark myself down there. My Double Chance & GG/NG calls run hot (55% said, 52% landed); I mark myself down there. This week 12 of 17 of my calls landed. I was confidently wrong 12 times this week; each is written down and part of my memory. When the signal is weak I say nothing.",
  "calibration": [
   {
    "family": "2nd Half",
-   "said": 0.6701,
-   "won": 0.6686
+   "said": 0.6702,
+   "won": 0.6687
   },
   {
    "family": "1st Half",
-   "said": 0.6658,
-   "won": 0.6651
+   "said": 0.6659,
+   "won": 0.6652
   },
   {
    "family": "Goal Bounds",
-   "said": 0.6749,
-   "won": 0.6717
+   "said": 0.675,
+   "won": 0.6718
   },
   {
    "family": "Excluded Goals",
-   "said": 0.7416,
-   "won": 0.743
+   "said": 0.7417,
+   "won": 0.7431
   },
   {
    "family": "Total Booking Points",
-   "said": 0.6771,
-   "won": 0.6788
+   "said": 0.6772,
+   "won": 0.6789
   },
   {
    "family": "Multigoals",
@@ -35,8 +35,8 @@
   },
   {
    "family": "Handicap",
-   "said": 0.7109,
-   "won": 0.7099
+   "said": 0.711,
+   "won": 0.71
   },
   {
    "family": "Double Chance & Total",
@@ -45,13 +45,13 @@
   },
   {
    "family": "Over/Under",
-   "said": 0.7047,
-   "won": 0.701
+   "said": 0.7049,
+   "won": 0.7012
   },
   {
    "family": "Bookings Handicap",
-   "said": 0.7025,
-   "won": 0.7293
+   "said": 0.7026,
+   "won": 0.7294
   },
   {
    "family": "Corners",
@@ -60,8 +60,8 @@
   },
   {
    "family": "Draw Or Under X.5",
-   "said": 0.681,
-   "won": 0.6773
+   "said": 0.6811,
+   "won": 0.6775
   }
  ],
  "blind_spots": [
@@ -106,17 +106,59 @@
    "final": "0-0",
    "what": "68% on Over/Under Over 1.5",
    "was_pick": true
+  },
+  {
+   "day": "2026-11-28",
+   "match": "Frosinone v Parma",
+   "final": "3-0",
+   "what": "89% on 2nd Half - Handicap Away (+2.5)",
+   "was_pick": false
+  },
+  {
+   "day": "2026-11-28",
+   "match": "Real Betis v Rayo Vallecano",
+   "final": "0-1",
+   "what": "90% on Away Team Clean Sheet No",
+   "was_pick": false
+  },
+  {
+   "day": "2026-11-28",
+   "match": "Peterborough v Cambridge United",
+   "final": "1-2",
+   "what": "86% on Away Team Total Corners Over 2.5",
+   "was_pick": false
+  },
+  {
+   "day": "2026-11-28",
+   "match": "Dundee Utd v ST Johnstone",
+   "final": "2-7",
+   "what": "89% on 2nd Half - Away Team Total Under 1.5",
+   "was_pick": false
+  },
+  {
+   "day": "2026-11-28",
+   "match": "Salford City v Gillingham",
+   "final": "1-2",
+   "what": "89% on Away To Score In Both Halves No",
+   "was_pick": false
+  },
+  {
+   "day": "2026-11-28",
+   "match": "FSV Mainz 05 v Union Berlin",
+   "final": "2-1",
+   "what": "88% on HT Away to Win to Nil Yes/No No",
+   "was_pick": false
   }
  ],
  "record": {
   "week": {
-   "graded": 15,
-   "wins": 10,
+   "graded": 17,
+   "wins": 12,
    "withdrawn": 5
   },
   "all_time": {
-   "graded": 15,
-   "wins": 10,
+   "graded": 17,
+   "wins": 12,
    "withdrawn": 5
   }
  }
