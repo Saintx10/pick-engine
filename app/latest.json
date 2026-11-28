@@ -1,176 +1,29 @@
 {
- "date": "2026-11-27",
- "generated_at": "2026-11-27T19:08+01:00",
+ "date": "2026-11-28",
+ "generated_at": "2026-11-28T01:21+01:00",
  "core": {
   "version": "b202611271721",
   "sealed_at": "2026-11-27T18:21+01:00"
  },
- "studied": 19,
- "eligible": 19,
+ "studied": 30,
+ "eligible": 131,
  "fixtures": [
   {
-   "fixture_id": 1549069,
-   "kickoff": "2026-11-27T19:00:00+01:00",
-   "competition": "Danish Superliga",
-   "round": "Regular Season - 16",
-   "home": "Sonderjyske",
-   "away": "Brondby",
-   "home_logo": "https://media.api-sports.io/football/teams/396.png",
-   "away_logo": "https://media.api-sports.io/football/teams/407.png",
+   "fixture_id": 1563883,
+   "kickoff": "2026-11-28T16:00:00+01:00",
+   "competition": "League Two",
+   "round": "Regular Season - 17",
+   "home": "Salford City",
+   "away": "Gillingham",
+   "home_logo": "https://media.api-sports.io/football/teams/1844.png",
+   "away_logo": "https://media.api-sports.io/football/teams/1347.png",
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "Away Team Clean Sheet",
-    "selection": "No",
-    "min_odds": 1.4,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false
-   },
-   "prediction": {
-    "score": "1-1",
-    "scorers": {
-     "home": [],
-     "away": []
-    },
-    "unnamed": {
-     "home": 1,
-     "away": 1
-    }
-   }
-  },
-  {
-   "fixture_id": 1575237,
-   "kickoff": "2026-11-27T20:30:00+01:00",
-   "competition": "Bundesliga",
-   "round": "Regular Season - 11",
-   "home": "Werder Bremen",
-   "away": "Borussia M\u00f6nchengladbach",
-   "home_logo": "https://media.api-sports.io/football/teams/162.png",
-   "away_logo": "https://media.api-sports.io/football/teams/163.png",
-   "final_score": "3-3",
-   "corner": "main",
-   "pick": {
-    "market": "Handicap",
-    "selection": "Away (0:2)",
-    "min_odds": 1.4,
-    "result": "win",
-    "withdrawn": false,
-    "proven_value": false
-   },
-   "prediction": {
-    "score": "2-1",
-    "scorers": {
-     "home": [
-      "Niclas F\u00fcllkrug",
-      "Justin Njinmah"
-     ],
-     "away": []
-    },
-    "unnamed": {
-     "home": 0,
-     "away": 1
-    },
-    "result": {
-     "score": "lose",
-     "scorers": [
-      {
-       "name": "Niclas F\u00fcllkrug",
-       "result": "win"
-      },
-      {
-       "name": "Justin Njinmah",
-       "result": "lose"
-      }
-     ]
-    }
-   }
-  },
-  {
-   "fixture_id": 1563294,
-   "kickoff": "2026-11-27T21:00:00+01:00",
-   "competition": "Championship",
-   "round": "Regular Season - 18",
-   "home": "Southampton",
-   "away": "Middlesbrough",
-   "home_logo": "https://media.api-sports.io/football/teams/41.png",
-   "away_logo": "https://media.api-sports.io/football/teams/70.png",
-   "final_score": "2-0",
-   "corner": "main",
-   "pick": {
-    "market": "2nd Half - GG/NG",
-    "selection": "No",
+    "market": "1X2",
+    "selection": "Home",
     "min_odds": 1.41,
-    "result": "win",
-    "withdrawn": false,
-    "proven_value": false
-   },
-   "prediction": {
-    "score": "1-1",
-    "scorers": {
-     "home": [],
-     "away": []
-    },
-    "unnamed": {
-     "home": 1,
-     "away": 1
-    },
-    "result": {
-     "score": "lose",
-     "scorers": []
-    }
-   }
-  },
-  {
-   "fixture_id": 1649500,
-   "kickoff": "2026-11-28T02:00:00+01:00",
-   "competition": "MLS",
-   "round": "Round of 16",
-   "home": "Columbus Crew",
-   "away": "Inter Miami",
-   "home_logo": "https://media.api-sports.io/football/teams/1613.png",
-   "away_logo": "https://media.api-sports.io/football/teams/9568.png",
-   "final_score": null,
-   "corner": "main",
-   "pick": {
-    "market": "2nd Half - GG/NG",
-    "selection": "No",
-    "min_odds": 1.51,
     "result": null,
-    "withdrawn": false,
-    "proven_value": false
-   },
-   "prediction": {
-    "score": "1-1",
-    "scorers": {
-     "home": [
-      "Gonzalo Tapia"
-     ],
-     "away": []
-    },
-    "unnamed": {
-     "home": 0,
-     "away": 1
-    },
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 1552238,
-   "kickoff": "2026-11-27T20:00:00+01:00",
-   "competition": "Eredivisie",
-   "round": "Regular Season - 14",
-   "home": "Groningen",
-   "away": "Willem II",
-   "home_logo": "https://media.api-sports.io/football/teams/202.png",
-   "away_logo": "https://media.api-sports.io/football/teams/195.png",
-   "final_score": "1-1",
-   "corner": "main",
-   "pick": {
-    "market": "2nd Half - Home Team Total",
-    "selection": "Under 1.5",
-    "min_odds": 1.54,
-    "result": "win",
     "withdrawn": false,
     "proven_value": false
    },
@@ -178,8 +31,8 @@
     "score": "2-0",
     "scorers": {
      "home": [
-      "Thom Van Bergen",
-      "Brynj\u00f3lfur Willumsson"
+      "Macaulay Langstaff",
+      "Elliott Bonds"
      ],
      "away": []
     },
@@ -187,35 +40,730 @@
      "home": 0,
      "away": 0
     },
-    "result": {
-     "score": "lose",
-     "scorers": [
-      {
-       "name": "Thom Van Bergen",
-       "result": "win"
-      },
-      {
-       "name": "Brynj\u00f3lfur Willumsson",
-       "result": "lose"
-      }
-     ]
-    }
+    "result": null
    }
   },
   {
-   "fixture_id": 1651121,
-   "kickoff": "2026-11-28T04:00:00+01:00",
+   "fixture_id": 1651506,
+   "kickoff": "2026-11-29T02:00:00+01:00",
+   "competition": "Liga MX",
+   "round": "Quarter-finals",
+   "home": "Atlas",
+   "away": "Toluca",
+   "home_logo": "https://media.api-sports.io/football/teams/2283.png",
+   "away_logo": "https://media.api-sports.io/football/teams/2281.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "2nd Half - GG/NG",
+    "selection": "No",
+    "min_odds": 1.48,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "prediction": {
+    "score": "1-1",
+    "scorers": {
+     "home": [],
+     "away": []
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 1651122,
+   "kickoff": "2026-11-29T00:30:00+01:00",
    "competition": "MLS",
    "round": "Round of 16",
-   "home": "Real Salt Lake",
-   "away": "Vancouver Whitecaps",
-   "home_logo": "https://media.api-sports.io/football/teams/1606.png",
-   "away_logo": "https://media.api-sports.io/football/teams/1603.png",
+   "home": "FC Cincinnati",
+   "away": "Nashville SC",
+   "home_logo": "https://media.api-sports.io/football/teams/2242.png",
+   "away_logo": "https://media.api-sports.io/football/teams/9569.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "2nd Half - GG/NG",
+    "selection": "No",
+    "min_odds": 1.49,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "prediction": {
+    "score": "1-1",
+    "scorers": {
+     "home": [],
+     "away": []
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 1550210,
+   "kickoff": "2026-11-28T15:00:00+01:00",
+   "competition": "Serie A",
+   "round": "Regular Season - 13",
+   "home": "Frosinone",
+   "away": "Parma",
+   "home_logo": "https://media.api-sports.io/football/teams/512.png",
+   "away_logo": "https://media.api-sports.io/football/teams/523.png",
    "final_score": null,
    "corner": "main",
    "pick": {
     "market": "GG/NG",
     "selection": "Yes",
+    "min_odds": 1.45,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "prediction": {
+    "score": "2-1",
+    "scorers": {
+     "home": [],
+     "away": []
+    },
+    "unnamed": {
+     "home": 2,
+     "away": 1
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 1564430,
+   "kickoff": "2026-11-28T16:00:00+01:00",
+   "competition": "League One",
+   "round": "Regular Season - 17",
+   "home": "Leicester",
+   "away": "Mansfield Town",
+   "home_logo": "https://media.api-sports.io/football/teams/46.png",
+   "away_logo": "https://media.api-sports.io/football/teams/1374.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "Home O/U",
+    "selection": "Under 2.5",
+    "min_odds": 1.52,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "prediction": {
+    "score": "2-1",
+    "scorers": {
+     "home": [
+      "Louis Page",
+      "Emil Riis Jakobsen"
+     ],
+     "away": [
+      "Michael Smith"
+     ]
+    },
+    "unnamed": {
+     "home": 0,
+     "away": 0
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 1564436,
+   "kickoff": "2026-11-28T16:00:00+01:00",
+   "competition": "League One",
+   "round": "Regular Season - 17",
+   "home": "Stockport County",
+   "away": "Leyton Orient",
+   "home_logo": "https://media.api-sports.io/football/teams/4686.png",
+   "away_logo": "https://media.api-sports.io/football/teams/1373.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "Home Team Clean Sheet",
+    "selection": "No",
+    "min_odds": 1.52,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "prediction": {
+    "score": "2-1",
+    "scorers": {
+     "home": [
+      "Kyle Wootton",
+      "Ethan Ennis"
+     ],
+     "away": []
+    },
+    "unnamed": {
+     "home": 0,
+     "away": 1
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 1649502,
+   "kickoff": "2026-11-29T02:30:00+01:00",
+   "competition": "MLS",
+   "round": "Round of 16",
+   "home": "Los Angeles FC",
+   "away": "St. Louis City",
+   "home_logo": "https://media.api-sports.io/football/teams/1616.png",
+   "away_logo": "https://media.api-sports.io/football/teams/20787.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "2nd Half - GG/NG",
+    "selection": "No",
+    "min_odds": 1.4,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "prediction": {
+    "score": "2-1",
+    "scorers": {
+     "home": [
+      "Denis Bouanga"
+     ],
+     "away": []
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 1575234,
+   "kickoff": "2026-11-28T15:30:00+01:00",
+   "competition": "Bundesliga",
+   "round": "Regular Season - 11",
+   "home": "FSV Mainz 05",
+   "away": "Union Berlin",
+   "home_logo": "https://media.api-sports.io/football/teams/164.png",
+   "away_logo": "https://media.api-sports.io/football/teams/182.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "2nd Half - Home Team Total",
+    "selection": "Under 1.5",
+    "min_odds": 1.44,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "prediction": {
+    "score": "2-1",
+    "scorers": {
+     "home": [
+      "Phillip Tietz",
+      "Sheraldo Becker"
+     ],
+     "away": []
+    },
+    "unnamed": {
+     "home": 0,
+     "away": 1
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 1570466,
+   "kickoff": "2026-11-28T18:30:00+01:00",
+   "competition": "La Liga",
+   "round": "Regular Season - 14",
+   "home": "Elche",
+   "away": "Atletico Madrid",
+   "home_logo": "https://media.api-sports.io/football/teams/797.png",
+   "away_logo": "https://media.api-sports.io/football/teams/530.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "1X2",
+    "selection": "Away",
+    "min_odds": 1.43,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "prediction": {
+    "score": "1-2",
+    "scorers": {
+     "home": [],
+     "away": [
+      "Juli\u00e1n \u00c1lvarez",
+      "Alexander S\u00f8rloth"
+     ]
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 0
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 1649503,
+   "kickoff": "2026-11-28T22:30:00+01:00",
+   "competition": "MLS",
+   "round": "Round of 16",
+   "home": "Philadelphia Union",
+   "away": "New England Revolution",
+   "home_logo": "https://media.api-sports.io/football/teams/1599.png",
+   "away_logo": "https://media.api-sports.io/football/teams/1609.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "2nd Half - GG/NG",
+    "selection": "No",
+    "min_odds": 1.43,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "prediction": {
+    "score": "2-1",
+    "scorers": {
+     "home": [
+      "Cavan Sullivan",
+      "Bruno Damiani"
+     ],
+     "away": []
+    },
+    "unnamed": {
+     "home": 0,
+     "away": 1
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 1556713,
+   "kickoff": "2026-11-28T16:00:00+01:00",
+   "competition": "Scottish Premiership",
+   "round": "Regular Season - 15",
+   "home": "Dundee Utd",
+   "away": "ST Johnstone",
+   "home_logo": "https://media.api-sports.io/football/teams/1386.png",
+   "away_logo": "https://media.api-sports.io/football/teams/258.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "2nd Half - GG/NG",
+    "selection": "No",
+    "min_odds": 1.4,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "prediction": {
+    "score": "2-1",
+    "scorers": {
+     "home": [
+      "Zachary Sapsford",
+      "Jesse Randall"
+     ],
+     "away": []
+    },
+    "unnamed": {
+     "home": 0,
+     "away": 1
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 1561972,
+   "kickoff": "2026-11-28T19:30:00+01:00",
+   "competition": "Austrian Bundesliga",
+   "round": "Regular Season - 14",
+   "home": "Austria Lustenau",
+   "away": "Rapid Vienna",
+   "home_logo": "https://media.api-sports.io/football/teams/1399.png",
+   "away_logo": "https://media.api-sports.io/football/teams/781.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "2nd Half - Home Team Total",
+    "selection": "Under 0.5",
+    "min_odds": 1.53,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "prediction": {
+    "score": "0-2",
+    "scorers": {
+     "home": [],
+     "away": [
+      "Yusuf Demir",
+      "Ercan Kara"
+     ]
+    },
+    "unnamed": {
+     "home": 0,
+     "away": 0
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 1552835,
+   "kickoff": "2026-11-28T20:45:00+01:00",
+   "competition": "Ligue 1",
+   "round": "Regular Season - 12",
+   "home": "Paris Saint Germain",
+   "away": "Lorient",
+   "home_logo": "https://media.api-sports.io/football/teams/85.png",
+   "away_logo": "https://media.api-sports.io/football/teams/97.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "Handicap",
+    "selection": "Away (0:3)",
+    "min_odds": 1.48,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "prediction": {
+    "score": "2-0",
+    "scorers": {
+     "home": [
+      "Ferran Torres",
+      "Senny Mayulu"
+     ],
+     "away": []
+    },
+    "unnamed": {
+     "home": 0,
+     "away": 0
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 1558691,
+   "kickoff": "2026-11-28T20:45:00+01:00",
+   "competition": "Belgian Pro League",
+   "round": "Regular Season - 13",
+   "home": "Charleroi",
+   "away": "SK Beveren",
+   "home_logo": "https://media.api-sports.io/football/teams/736.png",
+   "away_logo": "https://media.api-sports.io/football/teams/738.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "Handicap",
+    "selection": "Away (0:2)",
+    "min_odds": 1.45,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "prediction": {
+    "score": "2-1",
+    "scorers": {
+     "home": [],
+     "away": []
+    },
+    "unnamed": {
+     "home": 2,
+     "away": 1
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 1570463,
+   "kickoff": "2026-11-28T14:00:00+01:00",
+   "competition": "La Liga",
+   "round": "Regular Season - 14",
+   "home": "Real Betis",
+   "away": "Rayo Vallecano",
+   "home_logo": "https://media.api-sports.io/football/teams/543.png",
+   "away_logo": "https://media.api-sports.io/football/teams/728.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "Handicap",
+    "selection": "Away (0:2)",
+    "min_odds": 1.46,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "prediction": {
+    "score": "2-1",
+    "scorers": {
+     "home": [
+      "Cucho Hern\u00e1ndez",
+      "Antony"
+     ],
+     "away": []
+    },
+    "unnamed": {
+     "home": 0,
+     "away": 1
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 1492471,
+   "kickoff": "2026-11-29T01:00:00+01:00",
+   "competition": "Brasileirao Serie A",
+   "round": "Regular Season - 37",
+   "home": "Botafogo",
+   "away": "Bahia",
+   "home_logo": "https://media.api-sports.io/football/teams/120.png",
+   "away_logo": "https://media.api-sports.io/football/teams/118.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "GG/NG",
+    "selection": "Yes",
+    "min_odds": 1.42,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "prediction": {
+    "score": "1-1",
+    "scorers": {
+     "home": [],
+     "away": []
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 1564427,
+   "kickoff": "2026-11-28T16:00:00+01:00",
+   "competition": "League One",
+   "round": "Regular Season - 17",
+   "home": "AFC Wimbledon",
+   "away": "Barnsley",
+   "home_logo": "https://media.api-sports.io/football/teams/1333.png",
+   "away_logo": "https://media.api-sports.io/football/teams/747.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "GG/NG",
+    "selection": "Yes",
+    "min_odds": 1.42,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "prediction": {
+    "score": "1-1",
+    "scorers": {
+     "home": [],
+     "away": []
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 1557484,
+   "kickoff": "2026-11-28T16:00:00+01:00",
+   "competition": "Premier League",
+   "round": "Regular Season - 12",
+   "home": "Manchester United",
+   "away": "Brentford",
+   "home_logo": "https://media.api-sports.io/football/teams/33.png",
+   "away_logo": "https://media.api-sports.io/football/teams/55.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "Corners 1X2",
+    "selection": "Home",
+    "min_odds": 1.47,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "prediction": {
+    "score": "1-1",
+    "scorers": {
+     "home": [
+      "Bruno Fernandes"
+     ],
+     "away": []
+    },
+    "unnamed": {
+     "home": 0,
+     "away": 1
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 1552234,
+   "kickoff": "2026-11-28T21:00:00+01:00",
+   "competition": "Eredivisie",
+   "round": "Regular Season - 14",
+   "home": "Cambuur",
+   "away": "Sparta Rotterdam",
+   "home_logo": "https://media.api-sports.io/football/teams/420.png",
+   "away_logo": "https://media.api-sports.io/football/teams/426.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "Both Halves Over 0.5",
+    "selection": "Yes",
+    "min_odds": 1.4,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "prediction": {
+    "score": "2-1",
+    "scorers": {
+     "home": [
+      "Ilyes Hamache"
+     ],
+     "away": []
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 1649504,
+   "kickoff": "2026-11-29T04:30:00+01:00",
+   "competition": "MLS",
+   "round": "Round of 16",
+   "home": "Portland Timbers",
+   "away": "FC Dallas",
+   "home_logo": "https://media.api-sports.io/football/teams/1617.png",
+   "away_logo": "https://media.api-sports.io/football/teams/1597.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "2nd Half - Total",
+    "selection": "Under 2.5",
+    "min_odds": 1.4,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "prediction": {
+    "score": "1-1",
+    "scorers": {
+     "home": [],
+     "away": []
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 1649501,
+   "kickoff": "2026-11-28T20:30:00+01:00",
+   "competition": "MLS",
+   "round": "Round of 16",
+   "home": "Houston Dynamo",
+   "away": "San Jose Earthquakes",
+   "home_logo": "https://media.api-sports.io/football/teams/1600.png",
+   "away_logo": "https://media.api-sports.io/football/teams/1596.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "2nd Half - GG/NG",
+    "selection": "No",
+    "min_odds": 1.4,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "prediction": {
+    "score": "1-1",
+    "scorers": {
+     "home": [],
+     "away": []
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 1575236,
+   "kickoff": "2026-11-28T15:30:00+01:00",
+   "competition": "Bundesliga",
+   "round": "Regular Season - 11",
+   "home": "1. FC K\u00f6ln",
+   "away": "SV Elversberg",
+   "home_logo": "https://media.api-sports.io/football/teams/192.png",
+   "away_logo": "https://media.api-sports.io/football/teams/1660.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "2nd Half - GG/NG",
+    "selection": "No",
+    "min_odds": 1.4,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "prediction": {
+    "score": "1-1",
+    "scorers": {
+     "home": [],
+     "away": []
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 1649499,
+   "kickoff": "2026-11-28T18:30:00+01:00",
+   "competition": "MLS",
+   "round": "Round of 16",
+   "home": "Charlotte",
+   "away": "Chicago Fire",
+   "home_logo": "https://media.api-sports.io/football/teams/18310.png",
+   "away_logo": "https://media.api-sports.io/football/teams/1607.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "2nd Half - Total",
+    "selection": "Under 2.5",
     "min_odds": 1.41,
     "result": null,
     "withdrawn": false,
@@ -235,277 +783,38 @@
    }
   },
   {
-   "fixture_id": 1558692,
-   "kickoff": "2026-11-27T20:45:00+01:00",
-   "competition": "Belgian Pro League",
-   "round": "Regular Season - 13",
-   "home": "OH Leuven",
-   "away": "Kortrijk",
-   "home_logo": "https://media.api-sports.io/football/teams/260.png",
-   "away_logo": "https://media.api-sports.io/football/teams/734.png",
-   "final_score": "2-2",
-   "corner": "main",
-   "pick": {
-    "market": "2nd Half - GG/NG",
-    "selection": "No",
-    "min_odds": 1.4,
-    "result": "lose",
-    "withdrawn": false,
-    "proven_value": false
-   },
-   "prediction": {
-    "score": "1-1",
-    "scorers": {
-     "home": [],
-     "away": []
-    },
-    "unnamed": {
-     "home": 1,
-     "away": 1
-    },
-    "result": {
-     "score": "lose",
-     "scorers": []
-    }
-   }
-  },
-  {
-   "fixture_id": 1557485,
-   "kickoff": "2026-11-27T21:00:00+01:00",
-   "competition": "Premier League",
-   "round": "Regular Season - 12",
-   "home": "Nottingham Forest",
-   "away": "Chelsea",
-   "home_logo": "https://media.api-sports.io/football/teams/65.png",
-   "away_logo": "https://media.api-sports.io/football/teams/49.png",
-   "final_score": "3-2",
-   "corner": "main",
-   "pick": {
-    "market": "Away O/U",
-    "selection": "Under 1.5",
-    "min_odds": 1.48,
-    "result": "lose",
-    "withdrawn": false,
-    "proven_value": false
-   },
-   "prediction": {
-    "score": "1-1",
-    "scorers": {
-     "home": [],
-     "away": []
-    },
-    "unnamed": {
-     "home": 1,
-     "away": 1
-    },
-    "result": {
-     "score": "lose",
-     "scorers": []
-    }
-   }
-  },
-  {
-   "fixture_id": 1492475,
-   "kickoff": "2026-11-28T00:00:00+01:00",
-   "competition": "Brasileirao Serie A",
-   "round": "Regular Season - 37",
-   "home": "Fluminense",
-   "away": "Cruzeiro",
-   "home_logo": "https://media.api-sports.io/football/teams/124.png",
-   "away_logo": "https://media.api-sports.io/football/teams/135.png",
+   "fixture_id": 1556716,
+   "kickoff": "2026-11-28T16:00:00+01:00",
+   "competition": "Scottish Premiership",
+   "round": "Regular Season - 15",
+   "home": "Rangers",
+   "away": "Falkirk",
+   "home_logo": "https://media.api-sports.io/football/teams/257.png",
+   "away_logo": "https://media.api-sports.io/football/teams/1389.png",
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "Home Team Clean Sheet",
-    "selection": "No",
-    "min_odds": 1.4,
+    "market": "2nd Half - Handicap X:Y",
+    "selection": "Away (0:2)",
+    "min_odds": 1.41,
     "result": null,
     "withdrawn": false,
     "proven_value": false
    },
    "prediction": {
-    "score": "1-1",
+    "score": "2-0",
     "scorers": {
-     "home": [],
+     "home": [
+      "Ryan Naderi",
+      "Badredine Bouanani"
+     ],
      "away": []
     },
     "unnamed": {
-     "home": 1,
-     "away": 1
+     "home": 0,
+     "away": 0
     },
     "result": null
-   }
-  },
-  {
-   "fixture_id": 1550216,
-   "kickoff": "2026-11-27T20:45:00+01:00",
-   "competition": "Serie A",
-   "round": "Regular Season - 13",
-   "home": "Venezia",
-   "away": "Bologna",
-   "home_logo": "https://media.api-sports.io/football/teams/517.png",
-   "away_logo": "https://media.api-sports.io/football/teams/500.png",
-   "final_score": "0-0",
-   "corner": "main",
-   "pick": {
-    "market": "Away Team Clean Sheet",
-    "selection": "No",
-    "min_odds": 1.4,
-    "result": "lose",
-    "withdrawn": false,
-    "proven_value": false
-   },
-   "prediction": {
-    "score": "1-1",
-    "scorers": {
-     "home": [],
-     "away": []
-    },
-    "unnamed": {
-     "home": 1,
-     "away": 1
-    },
-    "result": {
-     "score": "lose",
-     "scorers": []
-    }
-   }
-  },
-  {
-   "fixture_id": 1575551,
-   "kickoff": "2026-11-27T21:15:00+01:00",
-   "competition": "Primeira Liga",
-   "round": "Regular Season - 12",
-   "home": "Maritimo",
-   "away": "Nacional",
-   "home_logo": "https://media.api-sports.io/football/teams/214.png",
-   "away_logo": "https://media.api-sports.io/football/teams/225.png",
-   "final_score": "1-2",
-   "corner": "main",
-   "pick": {
-    "market": "Over/Under",
-    "selection": "Over 1.5",
-    "min_odds": 1.4,
-    "result": "win",
-    "withdrawn": false,
-    "proven_value": false
-   },
-   "prediction": {
-    "score": "1-1",
-    "scorers": {
-     "home": [],
-     "away": []
-    },
-    "unnamed": {
-     "home": 1,
-     "away": 1
-    },
-    "result": {
-     "score": "lose",
-     "scorers": []
-    }
-   }
-  },
-  {
-   "fixture_id": 1570043,
-   "kickoff": "2026-11-27T20:30:00+01:00",
-   "competition": "Segunda Division",
-   "round": "Regular Season - 16",
-   "home": "Leganes",
-   "away": "Sabadell",
-   "home_logo": "https://media.api-sports.io/football/teams/537.png",
-   "away_logo": "https://media.api-sports.io/football/teams/9593.png",
-   "final_score": "0-0",
-   "corner": "main",
-   "pick": {
-    "market": "Over/Under",
-    "selection": "Over 1.5",
-    "min_odds": 1.4,
-    "result": "lose",
-    "withdrawn": false,
-    "proven_value": false
-   },
-   "prediction": {
-    "score": "1-1",
-    "scorers": {
-     "home": [],
-     "away": []
-    },
-    "unnamed": {
-     "home": 1,
-     "away": 1
-    },
-    "result": {
-     "score": "lose",
-     "scorers": []
-    }
-   }
-  },
-  {
-   "fixture_id": 1565316,
-   "kickoff": "2026-11-27T19:30:00+01:00",
-   "competition": "Liga I",
-   "round": "Regular Season - 17",
-   "home": "Petrolul Ploiesti",
-   "away": "Arges Pitesti",
-   "home_logo": "https://media.api-sports.io/football/teams/2598.png",
-   "away_logo": "https://media.api-sports.io/football/teams/2592.png",
-   "final_score": null,
-   "corner": "main",
-   "pick": {
-    "market": "Home Team Clean Sheet",
-    "selection": "No",
-    "min_odds": 1.4,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false
-   },
-   "prediction": {
-    "score": "1-1",
-    "scorers": {
-     "home": [],
-     "away": []
-    },
-    "unnamed": {
-     "home": 1,
-     "away": 1
-    },
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 1585365,
-   "kickoff": "2026-11-27T20:45:00+01:00",
-   "competition": "National League",
-   "round": "Regular Season - 20",
-   "home": "Scunthorpe",
-   "away": "Wealdstone",
-   "home_logo": "https://media.api-sports.io/football/teams/1340.png",
-   "away_logo": "https://media.api-sports.io/football/teams/8663.png",
-   "final_score": "4-1",
-   "corner": "main",
-   "pick": {
-    "market": "GG/NG",
-    "selection": "Yes",
-    "min_odds": 1.4,
-    "result": "win",
-    "withdrawn": false,
-    "proven_value": false
-   },
-   "prediction": {
-    "score": "1-1",
-    "scorers": {
-     "home": [],
-     "away": []
-    },
-    "unnamed": {
-     "home": 1,
-     "away": 1
-    },
-    "result": {
-     "score": "lose",
-     "scorers": []
-    }
    }
   }
  ]
