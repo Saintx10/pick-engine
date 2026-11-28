@@ -3,7 +3,7 @@
  "generated_at": "2026-11-28T15:22+01:00",
  "core": {
   "version": "V1",
-  "sealed_at": "2026-11-28T21:51+01:00"
+  "sealed_at": "2026-11-28T23:51+01:00"
  },
  "studied": 16,
  "eligible": 101,
@@ -86,13 +86,13 @@
    "away": "Lorient",
    "home_logo": "https://media.api-sports.io/football/teams/85.png",
    "away_logo": "https://media.api-sports.io/football/teams/97.png",
-   "final_score": null,
+   "final_score": "2-0",
    "corner": "main",
    "pick": {
     "market": "Over/Under",
     "selection": "Under 4.5",
     "min_odds": 1.31,
-    "result": null,
+    "result": "win",
     "withdrawn": false,
     "proven_value": false
    },
@@ -106,7 +106,10 @@
      "home": 2,
      "away": 1
     },
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    }
   },
   {
