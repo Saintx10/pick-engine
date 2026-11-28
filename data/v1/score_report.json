@@ -1,0 +1,81 @@
+{
+ "leak_test": {
+  "shuffled": 2.9209,
+  "prior": 2.909,
+  "passed": true
+ },
+ "blind_matches": 128115,
+ "scoreline_logloss": 2.8091,
+ "exact_score_hit_top1": 0.127,
+ "model_1x2_logloss": 1.0024,
+ "early_odds_1x2_logloss": 0.9999,
+ "per_season": {
+  "2015": {
+   "n": 11250,
+   "exact_hit": 0.1255,
+   "logloss": 2.8092
+  },
+  "2016": {
+   "n": 11313,
+   "exact_hit": 0.1253,
+   "logloss": 2.8037
+  },
+  "2017": {
+   "n": 11235,
+   "exact_hit": 0.1162,
+   "logloss": 2.83
+  },
+  "2018": {
+   "n": 11107,
+   "exact_hit": 0.1313,
+   "logloss": 2.7996
+  },
+  "2019": {
+   "n": 8719,
+   "exact_hit": 0.1319,
+   "logloss": 2.8056
+  },
+  "2020": {
+   "n": 12155,
+   "exact_hit": 0.1293,
+   "logloss": 2.8075
+  },
+  "2021": {
+   "n": 11759,
+   "exact_hit": 0.1338,
+   "logloss": 2.7811
+  },
+  "2022": {
+   "n": 11716,
+   "exact_hit": 0.1263,
+   "logloss": 2.7885
+  },
+  "2023": {
+   "n": 11665,
+   "exact_hit": 0.1249,
+   "logloss": 2.8312
+  },
+  "2024": {
+   "n": 11499,
+   "exact_hit": 0.1315,
+   "logloss": 2.7927
+  },
+  "2025": {
+   "n": 11186,
+   "exact_hit": 0.1258,
+   "logloss": 2.8227
+  },
+  "2026": {
+   "n": 4511,
+   "exact_hit": 0.1182,
+   "logloss": 2.8827
+  }
+ },
+ "dispersion": {
+  "corners_h": 14.95220972272154,
+  "corners_a": 12.986691015543755,
+  "cards_h": 200.0,
+  "cards_a": 200.0
+ },
+ "built": "2026-11-28"
+}

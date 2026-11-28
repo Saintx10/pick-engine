@@ -32,7 +32,9 @@ SNAP = STATE / "core_snapshot"
 LOCK = STATE / "core.lock"
 SHORT = [ROOT / "data" / "cache", STATE / "short"]
 # the core: the own brain, its pick memory and the market audit (paths from the repo root)
-CORE = ["data/brain/mind.pkl", "data/brain/memory.json", "data/state/market_audit.json"]
+# (the score model itself is too large for the snapshot; it is sealed by the
+# version fingerprint checked before every run, and lives on the models branch)
+CORE = ["data/v1/scorer_model.pkl", "data/v1/memory.json", "data/state/market_audit.json"]
 JOURNAL = ROOT / "data" / "journal" / "journal.md"
 
 

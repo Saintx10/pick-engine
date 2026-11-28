@@ -1,19 +1,12 @@
-"""The Machine's own mind.
+"""History and the team picture (used by V1).
 
     data.py     every match football-data.co.uk has kept since 2000 (about
-                200,000 games across 35 leagues), cleaned and checked
+                241,000 games across 34 leagues), cleaned and checked
     ratings.py  replays that history day by day, seeing only what was known
-                before each kickoff, and builds the Machine's own picture of
-                every team (attack, defence, shots, corners, cards, form,
-                fatigue, table pressure, Elo)
-    mind.py     the own brain: learns goals, corners and cards from that
-                picture, never seeing a bookmaker price; then measures, season
-                by season, how far it may be trusted against the market
-    memory.py   pick memory: replays thousands of past decisions and learns
-                where its own probabilities run hot or cold
-    aware.py    the self-model: what it knows, how sure it is, and the
-                journal it writes in its own voice
+                before each kickoff: attack and defence ratings for goals,
+                shots, corners and cards, Elo, form, rest, the table
+    memory.py   the tools pick memory is built with (grading old score
+                sheets, calibration per market kind)
 
-    python -m machine.brain build     # full rebuild (backfill, replay, train)
-    python -m machine.brain refresh   # daily: today's team picture only
+    python -m machine.brain refresh   # daily: today's team picture
 """

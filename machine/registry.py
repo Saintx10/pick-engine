@@ -1,41 +1,37 @@
-"""Model registry, sealing and the weekly Shadow Challenger, for the own brain.
+"""Versions of the Machine: sealing, the version log and the weekly challenger.
 
-LIVE     the sealed brain the daily run uses: its SHA-256 (mind + pick
-         memory) is checked before every run; a mismatch stops the Machine
-SHADOW   a challenger built in the weekly window that was not promoted
-ARCHIVED every brain that used to be LIVE
+Finch built his machine 43 times. Vigil counts its versions the same way:
+V1, V2, V3... A version is the score model, the scorer model and the pick
+memory together, sealed with one SHA-256 fingerprint that is checked before
+every run (a mismatch stops the Machine).
 
-Weekly (Monday 03:41 Lagos):
-    1. the history is refreshed with the week's results
-    2. a challenger brain is rebuilt from scratch: point-in-time replay, the
-       leak test, blind season-by-season learning, trust per league
-    3. pick memory is refit with the Machine's own graded picks on top
-    4. the challenger replaces LIVE only if it passes the leak test and its
-       blind results are no worse than LIVE's (within noise); its trust in
-       itself may move at most MAX_STEP per league per week
-    5. the journal records what changed
+Every Monday (03:41 Lagos) a challenger is built from scratch on the
+refreshed history: leak test, blind season-by-season learning, scorer
+model, pick memory (with every call the Machine has had graded). It becomes
+the next version only if it passes the leak test and, on the most recent
+season neither has seen, it reads the scorelines at least as well as the
+current one. Otherwise it is deleted and the current version stays sealed.
 
-    python -m machine.registry init     # register the current brain as LIVE
-    python -m machine.registry shadow   # the weekly window
+    python -m machine.registry init     # seal the current models as the LIVE version
+    python -m machine.registry shadow   # the weekly challenger
 """
 from __future__ import annotations
 
 import hashlib
 import json
-import pickle
-import shutil
 import sys
-from datetime import date, datetime, timezone
+from datetime import date
 from pathlib import Path
 
 from . import db
-from .brain import mind as M
-from .brain import memory as MEMO
+from .v1 import memory_v1 as MEM
+from .v1 import score as SC
+from .v1 import scorer as SCO
 
 ROOT = Path(__file__).resolve().parents[1]
-FILES = [M.MIND, MEMO.MEM]
-MAX_STEP = 0.05
-NOISE = 0.0005    # log-loss per match within which two brains are "the same"
+FILES = [SC.MODEL, SCO.MODEL, MEM.MEM]
+VERSIONS = ROOT / "data" / "v1" / "versions.json"
+NOISE = 0.002     # scoreline log-loss per match within which two versions read the game equally well
 
 
 def fingerprint() -> str:
@@ -45,75 +41,81 @@ def fingerprint() -> str:
     return h.hexdigest()
 
 
-def live(c=None) -> tuple[dict, str] | None:
-    """The sealed LIVE brain, after checking its fingerprint:
-    -> ({"kind": "brain", "trust": ..., "cal": pick-memory model}, version)."""
+def versions() -> list[dict]:
+    return json.loads(VERSIONS.read_text()) if VERSIONS.exists() else []
+
+
+def live(c=None):
     own = c is None
     c = c or db.connect()
     try:
         r = c.execute("SELECT * FROM model_registry WHERE role='LIVE' ORDER BY promoted_at_utc DESC LIMIT 1").fetchone()
-        if not r or r["artifact_path"] != "data/brain":
+        if not r or r["artifact_path"] != "data/v1":
             return None
         if fingerprint() != r["sha256_hash"]:
-            raise RuntimeError(f"LIVE brain {r['version_id']} fails its integrity check: refusing to run")
-        art = M.load()
-        return {"kind": "brain", "trust": art["trust"]["w"], "earned": art["trust"]["verdict"],
-                "cal": MEMO.model()}, r["version_id"]
+            raise RuntimeError(f"LIVE version {r['version_id']} fails its integrity check: refusing to run")
+        return {"kind": "v1"}, r["version_id"]
     finally:
         if own:
             c.close()
 
 
-def register(c, role: str, report: dict, notes: str = "") -> str:
-    version = "b" + datetime.now(timezone.utc).strftime("%Y%m%d%H%M")
+def _register(c, role: str, name: str, metric, notes: str) -> None:
     if role == "LIVE":
         c.execute("UPDATE model_registry SET role='ARCHIVED' WHERE role='LIVE'")
     c.execute("INSERT OR REPLACE INTO model_registry VALUES (?,?,?,?,?,?,?,?,?)",
-              (version, role, "data/brain", fingerprint(), None, report.get("own_logloss_1x2"),
-               db.now(), 1, notes))
+              (name, role, "data/v1", fingerprint(), None, metric, db.now(), 1, notes))
     c.commit()
-    return version
 
 
-def init():
-    rep = json.loads(M.REPORT.read_text())
+def _log(name: str, rep: dict, scorer: dict, notes: str) -> None:
+    v = versions()
+    v.append({"version": name, "built": date.today().isoformat(), "notes": notes,
+              "blind_matches": rep.get("blind_matches"), "scoreline_logloss": rep.get("scoreline_logloss"),
+              "exact_score_hit": rep.get("exact_score_hit_top1"), "model_1x2_logloss": rep.get("model_1x2_logloss"),
+              "early_odds_1x2_logloss": rep.get("early_odds_1x2_logloss"),
+              "top_name_scored": scorer.get("top_name_scored")})
+    VERSIONS.write_text(json.dumps(v, indent=1))
+
+
+def init(notes: str = "V1: rebuilt from raw data; every probability learned") -> str:
+    rep = json.loads(SC.REPORT.read_text())
+    sco = json.loads(SCO.REPORT.read_text()) if SCO.REPORT.exists() else {}
+    name = f"V{len(versions()) + 1}"
     with db.session() as c:
-        v = register(c, "LIVE", rep, "first own brain")
-    print(v)
+        _register(c, "LIVE", name, rep.get("scoreline_logloss"), notes)
+    _log(name, rep, sco, notes)
+    print(name)
+    return name
 
 
-def _cap(new: dict, old: dict) -> dict:
-    return {lg: round(min(old.get(lg, 0.0) + MAX_STEP, max(old.get(lg, 0.0) - MAX_STEP, w)), 3)
-            for lg, w in new.items()}
+def _latest(rep: dict | None):
+    ps = (rep or {}).get("per_season") or {}
+    if not ps:
+        return None
+    return ps[max(ps, key=int)]["logloss"]
 
 
 def shadow():
     from .brain import data as DATA
-    old_rep = json.loads(M.REPORT.read_text()) if M.REPORT.exists() else None
-    old_art = M.load()
-    backup = {p: p.read_bytes() for p in FILES + [M.REPORT] if p.exists()}
+    from .v1 import build as BUILD
+    old = json.loads(SC.REPORT.read_text()) if SC.REPORT.exists() else None
+    backup = {p: p.read_bytes() for p in FILES + [SC.REPORT, SCO.REPORT] if p.exists()}
     DATA.build(refresh_current=True)
-    new_rep = M.build()                      # writes mind.pkl + report
-    M._ART = None
-    art = M.load()
-    if old_art:                              # trust moves at most MAX_STEP a week
-        art["trust"]["w"] = _cap(art["trust"]["w"], old_art["trust"]["w"])
-        with open(M.MIND, "wb") as fh:
-            pickle.dump(art, fh)
-    MEMO.refresh()
-    ok = new_rep["leak_test"]["passed"] and (
-        old_rep is None or new_rep["own_logloss_1x2"] <= old_rep["own_logloss_1x2"] + NOISE)
+    rep, sco = BUILD.all()
+    ok = rep["leak_test"]["passed"] and (old is None or (_latest(rep) or 9) <= (_latest(old) or 9) + NOISE)
+    name = f"V{len(versions()) + 1}"
     with db.session() as c:
         if ok:
-            v = register(c, "LIVE", new_rep, "promoted: passed the leak test, blind results held up")
+            _register(c, "LIVE", name, rep.get("scoreline_logloss"), "weekly challenger promoted")
+            _log(name, rep, sco, "weekly challenger: passed the leak test and read the latest unseen season at least as well")
         else:
-            v = register(c, "SHADOW", new_rep, "kept in the shadows")
-            for p, b in backup.items():      # LIVE stays exactly as sealed
+            for p, b in backup.items():
                 p.write_bytes(b)
-    line = (f"\n## {date.today().isoformat()} weekly review\n- Challenger brain {v}: blind 1X2 log-loss "
-            f"{new_rep['own_logloss_1x2']} (market {new_rep['market_logloss_1x2']}); leak test "
-            f"{'passed' if new_rep['leak_test']['passed'] else 'FAILED'}. " + ("Promoted." if ok else "Not promoted.") +
-            f" Trust earned in: {', '.join(new_rep['leagues_earned']) or 'no league yet'}.")
+            _register(c, "SHADOW", name + "-rejected", rep.get("scoreline_logloss"), "deleted; kept in the shadows")
+    line = (f"\n## {date.today().isoformat()} weekly review\n- Challenger {name}: latest unseen season log-loss "
+            f"{_latest(rep)} vs {_latest(old) if old else '-'}; leak test "
+            f"{'passed' if rep['leak_test']['passed'] else 'FAILED'}. " + ("Promoted." if ok else "Deleted; the current version stays."))
     with open(ROOT / "data" / "journal" / "journal.md", "a") as fh:
         fh.write(line + "\n")
     print(line)

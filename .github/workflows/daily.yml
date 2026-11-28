@@ -50,10 +50,18 @@ jobs:
           key: history-${{ github.run_id }}
           restore-keys: history-
       - run: pip install -r requirements.txt
+      - name: Fetch the sealed score model (models branch)
+        run: |
+          git fetch -q origin models --depth 1 && git show origin/models:score_model.pkl.gz > data/v1/score_model.pkl.gz
+          ls -la data/v1/score_model.pkl.gz
         if: env.SKIP != 'true'
       - name: Grade (free, ESPN) into the append-only ledger
         if: env.SKIP != 'true' && env.MODE != 'recheck'
         run: python -m machine.finch grade
+        continue-on-error: true
+      - name: The feedback loop (memory refit with the night's grades, blind spots, the report)
+        if: env.SKIP != 'true' && env.MODE != 'recheck'
+        run: python -m machine.v1.loop nightly
         continue-on-error: true
       - name: Update the Vigil Elo
         if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')

@@ -38,18 +38,20 @@ def check() -> list[tuple[str, str, str]]:
     from .registry import live
     try:
         art, ver = live(c)
-        out.append(("LIVE brain passes its SHA-256 check", OK, f"{ver}"))
-        rep = json.loads((ROOT / "data" / "brain" / "mind_report.json").read_text())
-        out.append(("Own brain learned from history, judged blind", OK if rep["blind_matches"] > 100000 else PART,
-                    f"{rep['blind_matches']:,} blind matches; own 1X2 log-loss {rep['own_logloss_1x2']} vs market {rep['market_logloss_1x2']}"))
+        out.append(("LIVE version passes its SHA-256 check", OK, f"{ver}"))
+        rep = json.loads((ROOT / "data" / "v1" / "score_report.json").read_text())
+        sco = json.loads((ROOT / "data" / "v1" / "scorer_report.json").read_text())
+        out.append(("Score model learned from raw data, judged blind", OK if rep["blind_matches"] > 100000 else PART,
+                    f"{rep['blind_matches']:,} blind matches; 1X2 log-loss {rep['model_1x2_logloss']} vs early odds "
+                    f"{rep['early_odds_1x2_logloss']}; exact score hit {rep['exact_score_hit_top1']:.1%}"))
         out.append(("Leak test (shuffled results teach nothing)", OK if rep["leak_test"]["passed"] else NO, str(rep["leak_test"])))
-        earned = [k for k, v in art["trust"].items() if v > 0]
-        out.append(("Own view used only where trust was earned blind", OK,
-                    f"earned in {len(earned)} leagues: {', '.join(earned) or 'none yet'}"))
-        cal = art.get("cal") or {}
-        out.append(("Pick memory (calibration per market family)", OK if cal else NO, f"{len(cal)} families with a memory"))
+        out.append(("Scorer model learned from real starts", OK if sco["training_starts"] > 500000 else PART,
+                    f"{sco['training_starts']:,} starts; top name scored {sco['top_name_scored']:.0%}"))
+        from .v1 import memory_v1 as V1M
+        cal = V1M.model() or {}
+        out.append(("Pick memory (calibration per market kind)", OK if cal else NO, f"{len(cal)} kinds with a memory"))
     except Exception as exc:
-        out.append(("LIVE brain passes its SHA-256 check", NO, str(exc)))
+        out.append(("LIVE version passes its SHA-256 check", NO, str(exc)))
 
     late = c.execute("""SELECT COUNT(*) FROM simulation_runs s JOIN matches m ON m.id = s.match_id
                         WHERE s.run_at_utc >= m.kickoff_utc""").fetchone()[0]
@@ -72,8 +74,8 @@ def check() -> list[tuple[str, str, str]]:
     out.append(("Irrelevant matches dropped in silence", OK if len(pub["fixtures"]) == len(rel) else NO,
                 f"{priv.get('studied')} studied, {len(rel)} relevant, {len(pub['fixtures'])} published"))
 
-    low = [f for f in pub["fixtures"] if f["pick"]["min_odds"] < 1.40]
-    out.append(("Every pick at 1.40 or more", OK if not low else NO, f"{len(low)} below"))
+    low = [f for f in pub["fixtures"] if f["pick"]["min_odds"] < 1.30]
+    out.append(("Every pick at 1.30 or more", OK if not low else NO, f"{len(low)} below"))
 
     tiers = {r[0]: r[1] for r in c.execute("SELECT id, tier FROM market_catalog")}
     bad_t = [f["pick"]["market"] for f in rel if tiers.get(f["pick"]["id"].partition("@")[0], 1) > 2]
@@ -122,8 +124,11 @@ def check() -> list[tuple[str, str, str]]:
     out.append(("Withdrawals only on new information", OK if not bad_w else NO, f"{len(ws)} withdrawn today"))
     try:
         art2, _ = live(c)
-        out.append(("Weekly relearning in the review", OK if "M.build()" in (ROOT / "machine" / "registry.py").read_text() else NO,
-                    "every Monday the brain is rebuilt from history and judged blind before it may replace LIVE"))
+        out.append(("Weekly relearning in the review", OK if "BUILD.all()" in (ROOT / "machine" / "registry.py").read_text() else NO,
+                    "every Monday the whole version is rebuilt from raw data and judged blind before it may replace LIVE"))
+        fin = json.loads((ROOT / "app" / "finch.json").read_text()) if (ROOT / "app" / "finch.json").exists() else {}
+        out.append(("Finch published (about 4.00, or silent)", OK if fin and (fin.get("number") is None or 3.6 <= fin["number"] <= 4.4) else NO,
+                    f"{fin.get('number')} from {len(fin.get('legs', []))} legs" if fin.get("number") else "silent today"))
     except Exception:
         pass
     reg = c.execute("SELECT role, COUNT(*) FROM model_registry GROUP BY role").fetchall()

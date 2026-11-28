@@ -1,4 +1,4 @@
-name: Weekly dream (the own brain relearns, judged blind)
+name: Weekly challenger (the next version is rebuilt from raw data, judged blind)
 
 on:
   schedule:
@@ -15,7 +15,7 @@ concurrency:
 jobs:
   dream:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,10 +30,23 @@ jobs:
           key: history-${{ github.run_id }}
           restore-keys: history-
       - run: pip install -r requirements.txt
+      - name: Fetch the sealed score model (models branch)
+        run: |
+          git fetch -q origin models --depth 1 && git show origin/models:score_model.pkl.gz > data/v1/score_model.pkl.gz
+          ls -la data/v1/score_model.pkl.gz
       - name: Shadow challenger (history refreshed, brain rebuilt, leak test, blind seasons, pick memory)
         run: python -m machine.registry shadow
-      - name: The Machine on itself (self-model, journal, Monday report)
-        run: python -m machine.brain.aware
+      - name: Publish the score model of the LIVE version to the models branch
+        env:
+          GH_PUSH: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/models && cp data/v1/score_model.pkl.gz /tmp/models/
+          cd /tmp/models && git init -q && git checkout -q -b models
+          git -c user.name="vigil-machine" -c user.email="vigil@users.noreply.github.com" add . 
+          git -c user.name="vigil-machine" -c user.email="vigil@users.noreply.github.com" commit -q -m "score model $(date -u +%F)"
+          git push -q -f "https://x-access-token:${GH_PUSH}@github.com/${GITHUB_REPOSITORY}.git" models
+      - name: The Machine on itself (journal, Monday report)
+        run: python -m machine.v1.loop report
       - name: Re-audit goal-order and card markets on real timelines
         run: python -m machine.timeline
         continue-on-error: true

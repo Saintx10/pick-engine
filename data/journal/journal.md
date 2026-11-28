@@ -19,3 +19,9 @@
 
 ## 2026-11-28 midnight
 - Short-term memory wiped (0 files). Rebuilt from core vb202611271721 sealed 2026-11-27T18:21+01:00.
+
+## 2026-11-28 V1
+- I am V1. I learned the game from 128,115 matches I was not allowed to see in advance. On who wins, I read matches almost as well as the morning odds (1.0024 against 0.9999, lower is sharper). My single most likely score was the real score 13% of the time. The player I rate most likely to score for a team scored 25% of the time; when I give him 40% or more, 44%. I only name a scorer when I am serious about him. My Goal Range calls run hot (52% said, 46% landed); I mark myself down there. My Double Chance & GG/NG calls run hot (55% said, 52% landed); I mark myself down there. This week 9 of 14 of my calls landed. When the signal is weak I say nothing.
+
+## 2026-11-28 V1
+- I am V1. I learned the game from 128,115 matches I was not allowed to see in advance. On who wins, I read matches almost as well as the morning odds (1.0024 against 0.9999, lower is sharper). My single most likely score was the real score 13% of the time. The player I rate most likely to score for a team scored 25% of the time; when I give him 40% or more, 44%. I only name a scorer when I am serious about him. My Goal Range calls run hot (52% said, 46% landed); I mark myself down there. My Double Chance & GG/NG calls run hot (55% said, 52% landed); I mark myself down there. This week 9 of 14 of my calls landed. I was confidently wrong 6 times this week; each is written down and part of my memory. When the signal is weak I say nothing.

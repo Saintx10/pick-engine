@@ -28,6 +28,12 @@ class MatchExpectation:
     # goalscorers: {"home": [(name, share_of_team_goals)], "away": [...]}; the
     # rest of each team's goals belong to "someone else" (incl. own goals)
     players: dict = field(default_factory=dict)
+    # V1: a LEARNED scoreline distribution replaces Dixon-Coles when given:
+    # 25 probabilities (home 0..4+ x away 0..4+), how "4+" splits (from
+    # history), and when goals happen (a histogram of real goal minutes)
+    score_probs: object = None
+    tail: dict = field(default_factory=dict)
+    minute_hist: object = None
     # stats keys -> (home_mean, away_mean, dispersion_k, first_half_share)
     # e.g. {"corners": (5.6, 4.4, 12.0, 0.47)}
 
@@ -58,8 +64,13 @@ def _nb(rng, mean, k, size):
     return rng.negative_binomial(k, k / (k + mean), size=size)
 
 
-def _goal_minutes(rng, _unused, start, size):
-    """Minutes for goals within a half; intensity rises through the half."""
+def _goal_minutes(rng, hist, start, size):
+    """Minutes for goals within a half. With a histogram of real goal minutes
+    (V1), sampled from it; otherwise intensity rises through the half."""
+    if hist is not None:
+        h = np.asarray(hist[:45] if start == 0 else hist[45:90], float)
+        h = h / h.sum()
+        return start + 1 + rng.choice(45, size=size, p=h)
     # density on [0,1] proportional to (1 + a x); inverse CDF solves
     # x + a x^2 / 2 = u (1 + a / 2)
     a = 0.5
@@ -73,9 +84,18 @@ def simulate(exp: MatchExpectation, n: int = 20000, seed: int | None = None) -> 
     F: dict[str, np.ndarray] = {}
 
     # ---- goals: sample full-time scores, then split into halves
-    m = dixon_coles_matrix(exp.lam_h, exp.lam_a, exp.rho)
-    idx = rng.choice(m.size, size=n, p=m.ravel())
-    hg, ag = np.divmod(idx, MAX_GOALS + 1)
+    if exp.score_probs is not None:   # the learned distribution
+        sp = np.asarray(exp.score_probs, float)
+        cls = rng.choice(25, size=n, p=sp / sp.sum())
+        hg, ag = np.divmod(cls, 5)
+        if exp.tail:
+            ks = np.array(sorted(exp.tail)); ps = np.array([exp.tail[k] for k in ks]); ps = ps / ps.sum()
+            hg = np.where(hg == 4, rng.choice(ks, size=n, p=ps), hg)
+            ag = np.where(ag == 4, rng.choice(ks, size=n, p=ps), ag)
+    else:
+        m = dixon_coles_matrix(exp.lam_h, exp.lam_a, exp.rho)
+        idx = rng.choice(m.size, size=n, p=m.ravel())
+        hg, ag = np.divmod(idx, MAX_GOALS + 1)
     hg1 = rng.binomial(hg, exp.goal_1h_share)
     ag1 = rng.binomial(ag, exp.goal_1h_share)
     F.update(hg=hg, ag=ag, tg=hg + ag, hg1=hg1, ag1=ag1, tg1=hg1 + ag1,
@@ -90,7 +110,7 @@ def simulate(exp: MatchExpectation, n: int = 20000, seed: int | None = None) -> 
     offset = np.zeros(n, dtype=int)
     for c, start, t in counts:
         mask = (slot >= offset[:, None]) & (slot < (offset + c)[:, None])
-        mins = _goal_minutes(rng, None, start, (n, K))
+        mins = _goal_minutes(rng, exp.minute_hist, start, (n, K))
         minutes = np.where(mask, mins, minutes)
         team = np.where(mask, t, team)
         offset = offset + c

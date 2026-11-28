@@ -58,14 +58,24 @@ def _pick_mask(F: dict, pick: dict | None, rule: dict | None) -> np.ndarray | No
 
 
 def one_future(F: dict, branch_lams: list, rho: float, pick: dict | None = None, rule: dict | None = None,
-               known: dict | None = None) -> dict:
+               known: dict | None = None, doubt_scores: list | None = None, chance: dict | None = None,
+               name_p: float = 0.0, tail: dict | None = None) -> dict:
     """-> {"score", "scorers": {"home": [...], "away": [...]}, "unnamed": {...}, "p_score", "p_score_worst"}."""
     hg, ag = np.asarray(F["hg"]), np.asarray(F["ag"])
     n = len(hg)
     key = hg * 100 + ag
     vals, counts = np.unique(key, return_counts=True)
     mask = _pick_mask(F, pick, rule)
-    mats = [dixon_coles_matrix(lh, la, rho) for lh, la in branch_lams] or [None]
+    if mask is not None:
+        # does the final score settle the pick (1X2, totals, handicaps...)? Only then must the
+        # published score agree with it; half-time, corner or card picks leave the score free
+        pure = sum(c_ * max(mask[key == v_].mean(), 1 - mask[key == v_].mean()) for v_, c_ in zip(vals, counts)) / n
+        if pure < 0.98:
+            mask = None
+    if doubt_scores is not None:   # V1: the learned scoreline chances of every doubting mind
+        mats = [np.asarray(s, float).reshape(5, 5) for s in doubt_scores]
+    else:
+        mats = [dixon_coles_matrix(lh, la, rho) for lh, la in branch_lams] or [None]
     best = None
     for v, c in zip(vals, counts):
         if c / n < MIN_SHARE:
@@ -74,7 +84,13 @@ def one_future(F: dict, branch_lams: list, rho: float, pick: dict | None = None,
         if mask is not None and mask[m].mean() < 0.5:
             continue                      # this score would contradict the market pick
         h, a = int(v // 100), int(v % 100)
-        worst = min(float(M[h, a]) if M is not None and h < M.shape[0] and a < M.shape[1] else c / n for M in mats)
+        scale = 1.0
+        if doubt_scores is not None:   # "4+" is a class: an exact 4, 5... gets its share of it
+            for g in (h, a):
+                if g >= 4:
+                    scale *= float((tail or {}).get(g, (tail or {}).get(str(g), 0.5)))
+            h, a = min(h, 4), min(a, 4)
+        worst = min(scale * float(M[h, a]) if M is not None and h < M.shape[0] and a < M.shape[1] else c / n for M in mats)
         cand = (worst, c / n, v)
         if best is None or cand > best:
             best = cand
@@ -101,7 +117,8 @@ def one_future(F: dict, branch_lams: list, rho: float, pick: dict | None = None,
         for j, cnt in enumerate(top):
             nm = names[j]
             p_scores = float((pg[:, j] > 0).mean())
-            serious = p_scores >= NAME_BAR and (known is None or known.get(side, True))
+            serious = p_scores >= NAME_BAR and (known is None or known.get(side, True)) and \
+                (chance is None or chance.get(nm, 0.0) >= name_p)
             if cnt and serious:
                 scorers[side] += [nm] * cnt
                 conf[nm] = round(p_scores, 3)

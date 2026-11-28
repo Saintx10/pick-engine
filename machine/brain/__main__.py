@@ -1,7 +1,7 @@
-"""python -m machine.brain build | refresh"""
+"""python -m machine.brain refresh: the latest results into the team picture."""
 import sys
 
-from . import aware, data, memory, mind
+from . import data
 from . import ratings as RT
 
 
@@ -14,13 +14,5 @@ def refresh():
     print(f"team picture rebuilt from {len(df):,} matches up to {df['date'].max().date()}")
 
 
-def build(sample: int = 30000):
-    data.build(refresh_current=True)
-    mind.build()
-    memory.build(sample=sample)
-    aware.write()
-
-
 if __name__ == "__main__":
-    cmd = sys.argv[1] if len(sys.argv) > 1 else "refresh"
-    {"refresh": refresh, "build": build}[cmd]()
+    refresh()

@@ -5,11 +5,13 @@
     python -m machine.finch recheck          # late price check on Relevant picks
     python -m machine.finch grade            # free grading into the audit ledger
 
-Flow: midnight reset -> integrity check of the LIVE model -> free scan of
-every eligible fixture -> spend API-Football calls on the most promising
-(at least 12) -> point-in-time features for every agent -> 100,000 futures
-and the adversary -> Relevant / Irrelevant -> the black box publishes three
-fields per Relevant match. Every row is stored with its ingestion time.
+Flow (V1): midnight reset -> integrity check of the LIVE version -> free
+scan of every eligible fixture -> spend API-Football calls on the most
+promising (at least 12) -> the match row -> the learned models (machine/v1)
+-> 100,000 futures -> pick memory -> the learned adversary -> a call or
+silence -> the one future (correct score + scorers) -> the Machine, Finch
+(about 4.00) and The Number (about 10.00). At night every studied market is
+graded and fed back. Every row is stored with its ingestion time.
 """
 from __future__ import annotations
 
@@ -25,8 +27,8 @@ import pandas as pd
 
 from . import db, elo
 from . import players as PL
-from . import funnel
-from .funnel import MIN_ODDS, N
+from .funnel import N
+from .v1.engine import MIN_ODDS
 from .anomaly import scan
 from .apifootball import ApiFootball
 from .config import COMPETITIONS, MLS, TIMEZONE
@@ -40,7 +42,9 @@ from .models import fit_league
 from .registry import live as live_model
 from .statlines import anchor_stats
 from .future import one_future
-from .brain import mind as MIND
+from .v1 import engine as V1E
+from .v1 import memory_v1 as V1M
+from .v1 import score as V1S
 from .brain import ratings as RT
 from .simulate import DEFAULT_STATS, MatchExpectation
 from .teams import match
@@ -140,8 +144,10 @@ def teamsheet(lo: int = 25, hi: int = 95):
     if not path.exists():
         return
     doc = json.loads(path.read_text())
-    num = json.loads((ROOT / "app" / "number.json").read_text()) if (ROOT / "app" / "number.json").exists() else {}
-    legs = {l["fixture_id"] for l in num.get("legs", [])} if num.get("date") == day else set()
+    legs = set()
+    for f in ("number.json", "finch.json"):
+        s = json.loads((ROOT / "app" / f).read_text()) if (ROOT / "app" / f).exists() else {}
+        legs |= {l["fixture_id"] for l in s.get("legs", [])} if s.get("date") == day else set()
     soon = [r for r in doc["fixtures"] if (r.get("pick") or r["fixture_id"] in legs) and not r.get("teamsheet")
             and lo <= (datetime.fromisoformat(r["kickoff"]) - now).total_seconds() / 60 <= hi]
     if not soon:
@@ -196,6 +202,27 @@ def teamsheet(lo: int = 25, hi: int = 95):
     path.write_text(json.dumps(doc, indent=1, default=float))
     (PICKS / "latest.json").write_text(path.read_text())
     public(doc)
+
+
+BLIND_SPOTS = ROOT / "data" / "v1" / "blind_spots.jsonl"
+
+
+def blind_spots(day: str, r: dict) -> None:
+    """Where the Machine was blind: it was confident (72%+) and it was wrong.
+    Written down with what it saw, so the weekly relearning (and you) can see
+    the kind of match that fooled it."""
+    lost = [o for o in (r.get("slate") or []) if o.get("result") == "lose" and (o.get("p_base") or 0) >= 0.72]
+    if r.get("pick") and r["pick"].get("result") == "lose":
+        lost = [r["pick"]] + lost
+    if not lost:
+        return
+    BLIND_SPOTS.parent.mkdir(parents=True, exist_ok=True)
+    with open(BLIND_SPOTS, "a") as fh:
+        fh.write(json.dumps({"day": day, "fixture_id": r["fixture_id"], "match": f"{r['home']} v {r['away']}",
+                             "competition": r["competition"], "final": r.get("final_score"), "lam": r.get("lam"),
+                             "seen": r.get("seen"), "was_pick": bool(r.get("pick") and r["pick"].get("result") == "lose"),
+                             "missed": [{"market": o["market"], "selection": o.get("selection"), "p": o.get("p_base")}
+                                        for o in lost[:6]]}) + "\n")
 
 
 def referee_profile(name: str) -> dict | None:
@@ -392,64 +419,31 @@ def diversify(sims: list[dict]) -> None:
         used[_family(s["pick"]["market"])] = used.get(_family(s["pick"]["market"]), 0) + 1
 
 
-def own_view(d: dict, R) -> dict | None:
-    """The own brain's view of a fixture (domestic leagues it has history for)."""
-    code, h, a = d.get("league_code"), d["home"].get("fd_name"), d["away"].get("fd_name")
-    if not (code and h and a and R is not None):
-        return None
-    try:
-        return MIND.view(h, a, code, d["kickoff"][:10], R)
-    except Exception as exc:
-        print("own view", d["home"]["name"], exc)
-        return None
-
-
 def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: dict | None = None,
             record: bool = True) -> list[dict]:
-    items = []  # (dossier, what it believed, sim, no-vig)
+    """V1: every probability comes from the learned models (machine/v1)."""
+    items = []  # (dossier, what it saw, sim, no-vig)
     R = RT.load_state()
+    sart, cal = V1S.load(), V1M.model()
     for d in dossiers:
-        apply_elo(d, models)
-        if d.get("anchored") and d.get("quotes"):
-            d["anchored"], d["stat_anchor"] = anchor_stats(d["anchored"], d["quotes"])
-        d["anomalies"] = scan(d)
-        if not d.get("anchored"):
+        sim = None
+        try:
+            sim = V1E.analyse(d, ACTIVE, CATALOG, sart, R, cal, force=tuple((force or {}).get(d["fixture_id"], ())))
+        except Exception as exc:
+            print("v1", d["home"]["name"], "v", d["away"]["name"], repr(exc))
+        if sim is None:
             items.append((d, {}, None, {}))
             continue
-        # the Machine's own mind: its expectation, and how far it has earned the right to use it
-        own = own_view(d, R)
-        own_exp, w = None, 0.0
-        if own and own.get("goals"):
-            own_exp = MatchExpectation(*own["goals"])
-            w = float((art.get("trust") or {}).get(d["league_code"], 0.0)) if own.get("earned") else 0.0
-        st = {**DEFAULT_STATS, **(d["anchored"].stats or {})}
-        sa = d.get("stat_anchor") or {}
-        if own and own.get("corners") and not (sa.get("corners") or {}).get("anchored"):
-            st["corners"] = (*own["corners"], DEFAULT_STATS["corners"][2], DEFAULT_STATS["corners"][3])
-        if own and own.get("cards") and not (sa.get("cards") or {}).get("anchored"):
-            st["yellows"] = (max(own["cards"][0] - 0.1, 0.2), max(own["cards"][1] - 0.115, 0.2), 20.0, 0.33)
-        ref = d.get("referee")
-        if ref and ref.get("cards_ratio"):  # the referee agent
-            for k in ("yellows", "reds"):
-                a_, b_, kk, s_ = st[k]
-                st[k] = (a_ * ref["cards_ratio"], b_ * ref["cards_ratio"], kk, s_)
-        d["anchored"].stats = st
-        x = {"own": own, "w": w}
-        brain = {"own": own_exp, "w": w, "cal": art.get("cal")}
+        known = {s_: bool(((d.get("lineup") or {}).get(s_) or {}).get("known")) for s_ in ("home", "away")}
+        tell = lambda c: one_future(sim["F"], [], 0.0, c, CATALOG.get(c["id"].partition("@")[0], {}).get("rule") if c else None,
+                                    known, doubt_scores=sim["doubt_scores"], chance=sim["chance"], name_p=V1E.NAME_P,
+                                    tail=(sart or {}).get("constants", {}).get("tail"))
+        sim["futures"] = {c["id"]: tell(c) for c in (sim.get("survivors") or [])[:8]}
+        sim["futures"][None] = tell(None)
+        del sim["F"]  # 100,000 futures per match: keep only what is needed
         quotes = d.get("quotes") or {}
         nv = {k: q["novig"] for k, q in quotes.items() if q.get("novig")}
-        share, _ = key_share(d, d["anchored"].lam_h, d["anchored"].lam_a)
-        sim = funnel.run(d["anchored"], brain, x, share, squad_shares(d, d["anchored"].lam_h, d["anchored"].lam_a),
-                         ACTIVE, quotes, d.get("stat_anchor") or {},
-                         force=tuple((force or {}).get(d["fixture_id"], ())))
-        # the one future (correct score + its scorers), told for every pick the day might choose
-        known = {s_: bool(((d.get("lineup") or {}).get(s_) or {}).get("known")) for s_ in ("home", "away")}
-        sim["futures"] = {c["id"]: one_future(sim["F"], sim["branch_lams"], sim["rho"], c,
-                                              CATALOG.get(c["id"].partition("@")[0], {}).get("rule"), known)
-                          for c in (sim.get("survivors") or [])[:8]}
-        sim["futures"][None] = one_future(sim["F"], sim["branch_lams"], sim["rho"], None, None, known)
-        del sim["F"]  # 100,000 futures per match: keep only what is needed
-        items.append((d, x, sim, nv))
+        items.append((d, sim["x"], sim, nv))
     diversify([s_ for _, _, s_, _ in items if s_])
     for _, _, s_, _ in items:
         if s_:
@@ -468,10 +462,11 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
                 rec["contender"] = sim.get("contender")
                 rec["lam"] = [round(v, 3) for v in sim["lam"]]
                 # every market that survived the adversary (for The Number)
-                rec["options"] = [{k: c.get(k) for k in ("id", "market", "selection", "p_base", "p_worst", "bar", "room",
-                                                         "odds_seen", "priced", "min_odds")}
+                rec["options"] = [{k: c.get(k) for k in ("id", "market", "selection", "p_said", "p_base", "p_worst", "bar",
+                                                         "room", "odds_seen", "priced", "min_odds", "memory")}
                                   for c in (sim.get("survivors") or [])[:8]]
-                rec["own"] = {"goals": (x.get("own") or {}).get("goals"), "trust": x.get("w")}
+                rec["seen"] = x
+                rec["slate"] = sim.get("slate") or []
                 rec["_rows"] = {k: v for k, v in sim["rows"].items() if k in (force or {}).get(d["fixture_id"], ())}
                 rec["_forced_base"] = sim.get("forced_base") or {}
                 rec["prediction"] = sim["prediction"]
@@ -497,7 +492,7 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
 def publish(day: str, recs: list[dict], version: str, eligible_n: int, dossiers: list[dict] | None = None):
     PICKS.mkdir(parents=True, exist_ok=True)
     doc = {"date": day, "generated_at": datetime.now(TZ).isoformat(timespec="minutes"), "model_version": version,
-           "architecture": "finch", "eligible": eligible_n, "studied": len(recs), "fixtures": recs}
+           "architecture": "v1", "eligible": eligible_n, "studied": len(recs), "fixtures": recs}
     path = PICKS / f"{day}.json"
     path.write_text(json.dumps(doc, indent=1, default=float))
     (PICKS / "latest.json").write_text(path.read_text())
@@ -505,15 +500,21 @@ def publish(day: str, recs: list[dict], version: str, eligible_n: int, dossiers:
     print(f"{day}: {len(recs)} studied, {sum(r['classification'] == 'RELEVANT' for r in recs)} relevant -> {path}")
 
 
-NUMBER_LO, NUMBER_HI = 9.5, 11.0
+NUMBER_LO, NUMBER_HI, NUMBER_LEGS = 9.5, 11.0, 8
+FINCH_LO, FINCH_HI, FINCH_LEGS = 3.6, 4.4, 4
+FINCH_ROOM = 0.02     # every Finch leg clears its bar by 2+ points in its worst case
 
 
-def number(doc: dict) -> dict:
-    """The Number: one slip of about 10.00 for the day. From every market that
-    survived its adversary, at most one per match (so the legs don't lean on
-    each other), choose the combination whose total odds land in 9.5-11 with
-    the highest chance that every leg holds in its worst case. Exact search
-    (dynamic programming over the log of the odds)."""
+def _proven(market: str) -> bool:
+    """A market kind whose memory is large and honest: when it says X%, X% land."""
+    m = (V1M.model() or {}).get(V1E.family(market))
+    return bool(m and m["n"] >= 2000 and abs(m["won"] - m["said"]) < 0.02)
+
+
+def slip(doc: dict, lo: float, hi: float, max_legs: int, leg_ok=lambda c: True) -> dict:
+    """One slip whose total odds land in [lo, hi], at most one leg per match
+    (so the legs don't lean on each other), with the highest chance that every
+    leg holds in its worst case. Exact search over (log-odds, legs)."""
     now = datetime.now(TZ)
     matches = []
     for r in doc["fixtures"]:
@@ -522,38 +523,74 @@ def number(doc: dict) -> dict:
         opts = []
         for c in r.get("options") or []:
             odds = c["odds_seen"] if c.get("priced") and c.get("odds_seen") else c.get("min_odds")
-            if not odds or odds < MIN_ODDS or not c.get("p_worst"):
+            if not odds or odds < MIN_ODDS or not c.get("p_worst") or not leg_ok(c):
                 continue
             opts.append((math.log(odds), math.log(max(c["p_worst"], 1e-6)), odds, c))
         if opts:
             matches.append((r, opts))
     STEP = 0.01
-    best = {0: (0.0, 0.0, [])}  # log-odds bucket -> (log chance, exact log odds, legs)
+    best = {(0, 0): (0.0, 0.0, [])}  # (log-odds bucket, legs) -> (log chance, exact log odds, legs)
     for r, opts in matches:
         nxt = dict(best)
-        for b, (lp, lo_sum, legs) in best.items():
+        for (b, n), (lp, s0, legs) in best.items():
+            if n >= max_legs:
+                continue
             for lo_, lpw, odds, c in opts:
-                s = lo_sum + lo_
-                nb = int(s / STEP)
-                if s > math.log(NUMBER_HI):
+                s = s0 + lo_
+                if s > math.log(hi):
                     continue
+                key = (int(s / STEP), n + 1)
                 cand = (lp + lpw, s, legs + [(r, c, odds)])
-                if nb not in nxt or cand[0] > nxt[nb][0]:
-                    nxt[nb] = cand
+                if key not in nxt or cand[0] > nxt[key][0]:
+                    nxt[key] = cand
         best = nxt
-    ok = [(v[0], b, v[2]) for b, v in best.items()
-          if math.log(NUMBER_LO) <= v[1] <= math.log(NUMBER_HI) and v[2]]
+    ok = [(v[0], k, v[2]) for k, v in best.items() if math.log(lo) <= v[1] <= math.log(hi) and v[2]]
     if not ok:
-        return {"date": doc["date"], "number": None, "legs": [], "note": "not enough survivors today for a 10.00 slip"}
-    lp, b, legs = max(ok)
-    total = 1.0
-    out = []
+        return {"date": doc["date"], "number": None, "legs": [], "note": "silent"}
+    lp, _, legs = max(ok, key=lambda x: x[0])
+    total, out = 1.0, []
     for r, c, odds in sorted(legs, key=lambda x: x[0]["kickoff"]):
         total *= odds
         out.append({"fixture_id": r["fixture_id"], "kickoff": r["kickoff"], "competition": r["competition"],
                     "home": r["home"], "away": r["away"], "home_logo": r.get("home_logo"), "away_logo": r.get("away_logo"),
                     "market": c["market"], "selection": c["selection"], "min_odds": round(odds, 2), "id": c["id"]})
     return {"date": doc["date"], "generated_at": doc["generated_at"], "number": round(total, 2), "legs": out}
+
+
+def number(doc: dict) -> dict:
+    """The Number: about 10.00, from every market that survived its adversary."""
+    return slip(doc, NUMBER_LO, NUMBER_HI, NUMBER_LEGS)
+
+
+def finch_slip(doc: dict) -> dict:
+    """Finch: about 4.00, the Machine at its most certain. At most four legs,
+    each from a market kind with a large, honest memory, each clearing its
+    bar by a clear margin in its worst case. If the day doesn't have it,
+    Finch is silent."""
+    return slip(doc, FINCH_LO, FINCH_HI, FINCH_LEGS,
+                lambda c: c.get("memory") and (c.get("room") or 0) >= FINCH_ROOM and _proven(c["market"]))
+
+
+def _settle_slip(path: Path, doc: dict, make) -> None:
+    old = json.loads(path.read_text()) if path.exists() else {}
+    if old.get("date") != doc["date"] or not old.get("legs") or not any(
+            datetime.fromisoformat(l["kickoff"]) <= datetime.now(TZ) for l in old.get("legs", [])):
+        s = make(doc)              # once a leg has kicked off, the day's slip is fixed
+    else:
+        s = old
+    for leg in s.get("legs", []):  # results as they come in
+        r = next((f for f in doc["fixtures"] if f["fixture_id"] == leg["fixture_id"]), None)
+        o = next((c for c in (r or {}).get("options") or [] if c["id"] == leg["id"]), None) if r else None
+        if o and o.get("result"):
+            leg["result"] = o["result"]
+        if r and r.get("final_score"):
+            leg["final_score"] = r["final_score"]
+    res = [l.get("result") for l in s.get("legs", [])]
+    if res and all(x in ("win", "push") for x in res):
+        s["result"] = "win"
+    elif "lose" in res:
+        s["result"] = "lose"
+    path.write_text(json.dumps(s, indent=1, default=float))
 
 
 def _pub_prediction(pr: dict) -> dict:
@@ -589,26 +626,8 @@ def public(doc: dict):
     pub = {"date": doc["date"], "generated_at": doc["generated_at"], "core": core, "studied": doc["studied"],
            "eligible": doc.get("eligible"), "fixtures": fx}
     (ROOT / "app" / "latest.json").write_text(json.dumps(pub, indent=1, default=float))
-    num_path = ROOT / "app" / "number.json"
-    old = json.loads(num_path.read_text()) if num_path.exists() else {}
-    if old.get("date") != doc["date"] or not old.get("number") or not any(
-            datetime.fromisoformat(l["kickoff"]) <= datetime.now(TZ) for l in old.get("legs", [])):
-        num = number(doc)          # once a leg has kicked off, the day's slip is fixed
-    else:
-        num = old
-    for leg in num.get("legs", []):  # results as they come in
-        r = next((f for f in doc["fixtures"] if f["fixture_id"] == leg["fixture_id"]), None)
-        o = next((c for c in (r or {}).get("options") or [] if c["id"] == leg["id"]), None) if r else None
-        if o and o.get("result"):
-            leg["result"] = o["result"]
-        if r and r.get("final_score"):
-            leg["final_score"] = r["final_score"]
-    res = [l.get("result") for l in num.get("legs", [])]
-    if res and all(x in ("win", "push") for x in res):
-        num["result"] = "win"
-    elif "lose" in res:
-        num["result"] = "lose"
-    num_path.write_text(json.dumps(num, indent=1, default=float))
+    _settle_slip(ROOT / "app" / "number.json", doc, number)
+    _settle_slip(ROOT / "app" / "finch.json", doc, finch_slip)
 
 
 def feeds(day: str | None = None):
@@ -732,7 +751,7 @@ def grade(days_back: int = 3):
         if not path.exists():
             continue
         doc = json.loads(path.read_text())
-        if doc.get("architecture") != "finch":
+        if doc.get("architecture") not in ("finch", "v1"):
             continue
         changed = False
         with db.session() as c:
@@ -775,11 +794,16 @@ def grade(days_back: int = 3):
                     pr["result"] = {"score": "win" if pr["score"] == r["final_score"] else "lose",
                                     "scorers": [{"name": h["name"], "result": "win" if h["scored"] >= h["need"] else "lose"}
                                                 for h in hits]}
-                for o in r.get("options") or []:  # every survivor, for The Number and pick memory
+                from .timeline import player_actual
+                # every survivor and the whole slate: the feedback loop grades all it took seriously
+                for o in list(r.get("options") or []) + list(r.get("slate") or []):
                     ob, _, ow = o["id"].partition("@")
                     if ob in CATALOG:
-                        from .timeline import player_actual
-                        o["result"] = grade_rule({**F, **(player_actual(m, ow) if ow else {})}, CATALOG[ob]["rule"])
+                        try:
+                            o["result"] = grade_rule({**F, **(player_actual(m, ow) if ow else {})}, CATALOG[ob]["rule"])
+                        except Exception:
+                            o["result"] = None
+                blind_spots(day, r)
                 cn = r.get("contender")
                 if cn and not r.get("pick"):  # the strongest near-miss: graded for pick memory, not in the ledger
                     cb, _, cw = cn["id"].partition("@")
@@ -825,7 +849,7 @@ def summarise():
     days = []
     for p in sorted(PICKS.glob("20*.json"), reverse=True)[:45]:
         doc = json.loads(p.read_text())
-        if doc.get("architecture") != "finch":
+        if doc.get("architecture") not in ("finch", "v1"):
             continue
         fx = [f for f in doc["fixtures"] if f.get("pick")]
         st = [f for f in fx if f["pick"].get("result") in ("win", "lose")]
