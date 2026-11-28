@@ -130,7 +130,9 @@ def learn():
 
 def nightly():
     from . import memory_v1 as MEM
+    from ..core import seal
     MEM.refresh()
+    seal("nightly: pick memory refit with the night's grades")   # what it learned tonight becomes its sealed core
     report(journal=False)
 
 

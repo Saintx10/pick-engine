@@ -29,7 +29,9 @@ from .v1 import score as SC
 from .v1 import scorer as SCO
 
 ROOT = Path(__file__).resolve().parents[1]
-FILES = [SC.MODEL, SCO.MODEL, MEM.MEM]
+# the version is its two models; pick memory keeps learning every night (sealed
+# by the core seal after each refit), so it is not part of the fingerprint
+FILES = [SC.MODEL, SCO.MODEL]
 VERSIONS = ROOT / "data" / "v1" / "versions.json"
 NOISE = 0.002     # scoreline log-loss per match within which two versions read the game equally well
 
@@ -100,7 +102,7 @@ def shadow():
     from .brain import data as DATA
     from .v1 import build as BUILD
     old = json.loads(SC.REPORT.read_text()) if SC.REPORT.exists() else None
-    backup = {p: p.read_bytes() for p in FILES + [SC.REPORT, SCO.REPORT] if p.exists()}
+    backup = {p: p.read_bytes() for p in FILES + [MEM.MEM, SC.REPORT, SCO.REPORT] if p.exists()}
     DATA.build(refresh_current=True)
     rep, sco = BUILD.all()
     ok = rep["leak_test"]["passed"] and (old is None or (_latest(rep) or 9) <= (_latest(old) or 9) + NOISE)
@@ -121,5 +123,12 @@ def shadow():
     print(line)
 
 
+def reseal() -> None:
+    """Re-fingerprint the LIVE version (after the fingerprint's definition changed)."""
+    with db.session() as c:
+        c.execute("UPDATE model_registry SET sha256_hash=? WHERE role='LIVE' AND artifact_path='data/v1'", (fingerprint(),))
+        c.commit()
+
+
 if __name__ == "__main__":
-    {"init": init, "shadow": shadow}[sys.argv[1] if len(sys.argv) > 1 else "shadow"]()
+    {"init": init, "shadow": shadow, "reseal": reseal}[sys.argv[1] if len(sys.argv) > 1 else "shadow"]()
