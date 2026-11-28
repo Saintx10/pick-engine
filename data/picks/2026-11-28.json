@@ -2889,10 +2889,10 @@
      "home": 1,
      "away": 0
     },
-    "p_score": 0.1211,
-    "p_score_worst": 0.1061,
+    "p_score": 0.115,
+    "p_score_worst": 0.1047,
     "p_scorer": {
-     "Bruno Damiani": 0.36
+     "Bruno Damiani": 0.355
     }
    },
    "pick": {
@@ -2910,7 +2910,16 @@
     "priced": true,
     "branch": "as seen, mind 4",
     "p_novig": 0.7440056847598152,
-    "min_odds": 1.3
+    "min_odds": 1.3,
+    "teamsheet_check": {
+     "withdraw": false,
+     "reason": "no new information",
+     "checked_at": "2026-11-28T20:51:15+00:00"
+    }
+   },
+   "teamsheet": {
+    "checked_at": "2026-11-28T20:51:15+00:00",
+    "confirmed_xi": true
    }
   },
   {
@@ -3605,7 +3614,8 @@
     "priced": false,
     "branch": "away: in-form scorer missing, mind 5",
     "p_novig": null,
-    "min_odds": 1.3
+    "min_odds": 1.3,
+    "result": "win"
    },
    "lam": [
     0.917,
@@ -3629,560 +3639,640 @@
      "market": "Home Team Total Corners",
      "selection": "Under 6.5",
      "p_said": 0.899,
-     "p_base": 0.8963
+     "p_base": 0.8963,
+     "result": "win"
     },
     {
      "id": "away-team-total-bookings-over-0-5",
      "market": "Away Team Total Bookings",
      "selection": "Over 0.5",
      "p_said": 0.8793,
-     "p_base": 0.8941
+     "p_base": 0.8941,
+     "result": "win"
     },
     {
      "id": "away-team-sending-off-no",
      "market": "Away Team Sending Off",
      "selection": "No",
      "p_said": 0.8911,
-     "p_base": 0.8911
+     "p_base": 0.8911,
+     "result": "win"
     },
     {
      "id": "corner-handicap-away-2-5",
      "market": "Corner Handicap",
      "selection": "Away (+2.5)",
      "p_said": 0.913,
-     "p_base": 0.8882
+     "p_base": 0.8882,
+     "result": "lose"
     },
     {
      "id": "multigoals-1-5",
      "market": "Multigoals",
      "selection": "1-5",
      "p_said": 0.8888,
-     "p_base": 0.8843
+     "p_base": 0.8843,
+     "result": "win"
     },
     {
      "id": "home-team-clean-sheet-no",
      "market": "Home Team Clean Sheet",
      "selection": "No",
      "p_said": 0.885,
-     "p_base": 0.8837
+     "p_base": 0.8837,
+     "result": "win"
     },
     {
      "id": "1st-half-home-total-corners-under-3-5",
      "market": "1st Half - Home Total Corners",
      "selection": "Under 3.5",
      "p_said": 0.8853,
-     "p_base": 0.8837
+     "p_base": 0.8837,
+     "result": null
     },
     {
      "id": "away-team-total-corners-over-2-5",
      "market": "Away Team Total Corners",
      "selection": "Over 2.5",
      "p_said": 0.9024,
-     "p_base": 0.8818
+     "p_base": 0.8818,
+     "result": "lose"
     },
     {
      "id": "away-team-or-under-x-5-yes-3-5",
      "market": "Away Team Or Under X.5",
      "selection": "Yes (3.5)",
      "p_said": 0.8854,
-     "p_base": 0.8802
+     "p_base": 0.8802,
+     "result": "win"
     },
     {
      "id": "player-not-to-score-away-player@Lee Kang-In",
      "market": "Player Not to Score",
      "selection": "Away Player (Lee Kang-In)",
      "p_said": 0.8794,
-     "p_base": 0.8794
+     "p_base": 0.8794,
+     "result": "lose"
     },
     {
      "id": "away-team-or-gg-ng-yes-gg",
      "market": "Away Team Or GG/NG",
      "selection": "Yes (GG)",
      "p_said": 0.885,
-     "p_base": 0.8789
+     "p_base": 0.8789,
+     "result": "win"
     },
     {
      "id": "away-o-u-over-0-5",
      "market": "Away O/U",
      "selection": "Over 0.5",
      "p_said": 0.885,
-     "p_base": 0.8789
+     "p_base": 0.8789,
+     "result": "win"
     },
     {
      "id": "excluded-goals-away-0",
      "market": "Excluded Goals - Away",
      "selection": "0",
      "p_said": 0.885,
-     "p_base": 0.8788
+     "p_base": 0.8788,
+     "result": "win"
     },
     {
      "id": "2nd-half-home-to-win-to-nil-y-n-no",
      "market": "2nd Half Home to Win to Nil Y/N",
      "selection": "No",
      "p_said": 0.881,
-     "p_base": 0.8783
+     "p_base": 0.8783,
+     "result": "lose"
     },
     {
      "id": "double-chance-1up-draw-or-away",
      "market": "Double Chance - 1UP",
      "selection": "Draw or Away",
      "p_said": 0.8793,
-     "p_base": 0.8782
+     "p_base": 0.8782,
+     "result": "win"
     },
     {
      "id": "player-not-to-score-away-player@Marcos Llorente",
      "market": "Player Not to Score",
      "selection": "Away Player (Marcos Llorente)",
      "p_said": 0.8771,
-     "p_base": 0.8771
+     "p_base": 0.8771,
+     "result": "win"
     },
     {
      "id": "goal-bounds-away-1-3",
      "market": "Goal Bounds - Away",
      "selection": "1-3+",
      "p_said": 0.885,
-     "p_base": 0.8759
+     "p_base": 0.8759,
+     "result": "win"
     },
     {
      "id": "player-not-to-score-away-player@Koke",
      "market": "Player Not to Score",
      "selection": "Away Player (Koke)",
      "p_said": 0.8756,
-     "p_base": 0.8756
+     "p_base": 0.8756,
+     "result": "win"
     },
     {
      "id": "ht-home-to-win-to-nil-yes-no-no",
      "market": "HT Home to Win to Nil Yes/No",
      "selection": "No",
      "p_said": 0.8688,
-     "p_base": 0.8679
+     "p_base": 0.8679,
+     "result": "win"
     },
     {
      "id": "1st-half-corner-handicap-away-1-5",
      "market": "1st Half - Corner Handicap",
      "selection": "Away (+1.5)",
      "p_said": 0.8663,
-     "p_base": 0.8647
+     "p_base": 0.8647,
+     "result": null
     },
     {
      "id": "1st-half-over-under-under-2-5",
      "market": "1st Half - Over/Under",
      "selection": "Under 2.5",
      "p_said": 0.8566,
-     "p_base": 0.855
+     "p_base": 0.855,
+     "result": "lose"
     },
     {
      "id": "home-team-or-under-x-5-yes-4-5",
      "market": "Home Team Or Under X.5",
      "selection": "Yes (4.5)",
      "p_said": 0.8558,
-     "p_base": 0.8524
+     "p_base": 0.8524,
+     "result": "lose"
     },
     {
      "id": "away-o-u-under-3-5",
      "market": "Away O/U",
      "selection": "Under 3.5",
      "p_said": 0.8585,
-     "p_base": 0.8517
+     "p_base": 0.8517,
+     "result": "win"
     },
     {
      "id": "home-to-score-in-both-halves-no",
      "market": "Home To Score In Both Halves",
      "selection": "No",
      "p_said": 0.8606,
-     "p_base": 0.8514
+     "p_base": 0.8514,
+     "result": "lose"
     },
     {
      "id": "handicap-away-0-1",
      "market": "Handicap",
      "selection": "Away (0:1)",
      "p_said": 0.8505,
-     "p_base": 0.8511
+     "p_base": 0.8511,
+     "result": "win"
     },
     {
      "id": "handicap-away-plus-0-5",
      "market": "Handicap",
      "selection": "Away (+0.5)",
      "p_said": 0.8505,
-     "p_base": 0.8511
+     "p_base": 0.8511,
+     "result": "win"
     },
     {
      "id": "excluded-goals-1st-half-3",
      "market": "Excluded Goals - 1st Half",
      "selection": "3+",
      "p_said": 0.8566,
-     "p_base": 0.8511
+     "p_base": 0.8511,
+     "result": "lose"
     },
     {
      "id": "1st-half-away-total-corners-under-4-5",
      "market": "1st Half - Away Total Corners",
      "selection": "Under 4.5",
      "p_said": 0.8522,
-     "p_base": 0.8507
+     "p_base": 0.8507,
+     "result": null
     },
     {
      "id": "double-chance-draw-or-away",
      "market": "Double Chance",
      "selection": "Draw or Away",
      "p_said": 0.8505,
-     "p_base": 0.8498
+     "p_base": 0.8498,
+     "result": "win"
     },
     {
      "id": "goal-bounds-1st-half-0-2",
      "market": "Goal Bounds - 1st Half",
      "selection": "0-2",
      "p_said": 0.8566,
-     "p_base": 0.8465
+     "p_base": 0.8465,
+     "result": "lose"
     },
     {
      "id": "home-team-to-score-2-or-more-goals-in-a-row-no",
      "market": "Home Team To Score 2 or More Goals in a Row",
      "selection": "No",
      "p_said": 0.843,
-     "p_base": 0.843
+     "p_base": 0.843,
+     "result": "win"
     },
     {
      "id": "1st-half-double-chance-draw-or-away",
      "market": "1st Half - Double Chance",
      "selection": "Draw or Away",
      "p_said": 0.8433,
-     "p_base": 0.8418
+     "p_base": 0.8418,
+     "result": "win"
     },
     {
      "id": "1st-half-handicap-away-0-1",
      "market": "1st Half - Handicap",
      "selection": "Away (0:1)",
      "p_said": 0.8433,
-     "p_base": 0.8418
+     "p_base": 0.8418,
+     "result": "win"
     },
     {
      "id": "1st-half-handicap-away-0-5",
      "market": "1st Half - Handicap",
      "selection": "Away (+0.5)",
      "p_said": 0.8433,
-     "p_base": 0.8418
+     "p_base": 0.8418,
+     "result": "win"
     },
     {
      "id": "home-team-or-over-x-5-yes-1-5",
      "market": "Home Team Or Over X.5",
      "selection": "Yes (1.5)",
      "p_said": 0.8371,
-     "p_base": 0.8388
+     "p_base": 0.8388,
+     "result": "win"
     },
     {
      "id": "2nd-half-double-chance-draw-or-away",
      "market": "2nd Half - Double Chance",
      "selection": "Draw or Away",
      "p_said": 0.8412,
-     "p_base": 0.8383
+     "p_base": 0.8383,
+     "result": "lose"
     },
     {
      "id": "2nd-half-handicap-x-y-away-0-1",
      "market": "2nd Half - Handicap X:Y",
      "selection": "Away (0:1)",
      "p_said": 0.8412,
-     "p_base": 0.8383
+     "p_base": 0.8383,
+     "result": "lose"
     },
     {
      "id": "2nd-half-handicap-away-0-5",
      "market": "2nd Half - Handicap",
      "selection": "Away (+0.5)",
      "p_said": 0.8412,
-     "p_base": 0.8383
+     "p_base": 0.8383,
+     "result": "lose"
     },
     {
      "id": "corners-over-under-under-12-5",
      "market": "Corners - Over/Under",
      "selection": "Under 12.5",
      "p_said": 0.8232,
-     "p_base": 0.8357
+     "p_base": 0.8357,
+     "result": "win"
     },
     {
      "id": "excluded-goals-1",
      "market": "Excluded Goals",
      "selection": "1",
      "p_said": 0.8394,
-     "p_base": 0.8346
+     "p_base": 0.8346,
+     "result": "win"
     },
     {
      "id": "sending-off-no",
      "market": "Sending Off",
      "selection": "No",
      "p_said": 0.8066,
-     "p_base": 0.8327
+     "p_base": 0.8327,
+     "result": "win"
     },
     {
      "id": "away-team-or-under-x-5-yes-2-5",
      "market": "Away Team Or Under X.5",
      "selection": "Yes (2.5)",
      "p_said": 0.8383,
-     "p_base": 0.8326
+     "p_base": 0.8326,
+     "result": "win"
     },
     {
      "id": "draw-or-over-x-5-yes-1-5",
      "market": "Draw Or Over X.5",
      "selection": "Yes (1.5)",
      "p_said": 0.8394,
-     "p_base": 0.8324
+     "p_base": 0.8324,
+     "result": "win"
     },
     {
      "id": "gg-ng-2-no",
      "market": "GG/NG 2+",
      "selection": "No",
      "p_said": 0.8283,
-     "p_base": 0.8318
+     "p_base": 0.8318,
+     "result": "lose"
     },
     {
      "id": "total-booking-points-over-22-5",
      "market": "Total Booking Points",
      "selection": "Over 22.5",
      "p_said": 0.8285,
-     "p_base": 0.8264
+     "p_base": 0.8264,
+     "result": "win"
     },
     {
      "id": "1st-half-away-total-bookings-under-1-5",
      "market": "1st Half - Away Total Bookings",
      "selection": "Under 1.5",
      "p_said": 0.826,
-     "p_base": 0.8245
+     "p_base": 0.8245,
+     "result": "win"
     },
     {
      "id": "1st-half-total-corners-under-6-5",
      "market": "1st Half - Total Corners",
      "selection": "Under 6.5",
      "p_said": 0.8256,
-     "p_base": 0.8242
+     "p_base": 0.8242,
+     "result": null
     },
     {
      "id": "corner-handicap-away-1-5",
      "market": "Corner Handicap",
      "selection": "Away (+1.5)",
      "p_said": 0.8527,
-     "p_base": 0.8239
+     "p_base": 0.8239,
+     "result": "lose"
     },
     {
      "id": "total-booking-points-over-25-5",
      "market": "Total Booking Points",
      "selection": "Over 25.5",
      "p_said": 0.8254,
-     "p_base": 0.8233
+     "p_base": 0.8233,
+     "result": "win"
     },
     {
      "id": "total-booking-points-over-27-5",
      "market": "Total Booking Points",
      "selection": "Over 27.5",
      "p_said": 0.8254,
-     "p_base": 0.8233
+     "p_base": 0.8233,
+     "result": "win"
     },
     {
      "id": "bookings-over-under-over-2-5",
      "market": "Bookings - Over/Under",
      "selection": "Over 2.5",
      "p_said": 0.8254,
-     "p_base": 0.8222
+     "p_base": 0.8222,
+     "result": "win"
     },
     {
      "id": "draw-or-under-x-5-yes-4-5",
      "market": "Draw Or Under X.5",
      "selection": "Yes (4.5)",
      "p_said": 0.8322,
-     "p_base": 0.8221
+     "p_base": 0.8221,
+     "result": "lose"
     },
     {
      "id": "excluded-goals-4",
      "market": "Excluded Goals",
      "selection": "4",
      "p_said": 0.8253,
-     "p_base": 0.8212
+     "p_base": 0.8212,
+     "result": "win"
     },
     {
      "id": "player-not-to-score-away-player@\u00c1lex Baena",
      "market": "Player Not to Score",
      "selection": "Away Player (\u00c1lex Baena)",
      "p_said": 0.821,
-     "p_base": 0.821
+     "p_base": 0.821,
+     "result": "win"
     },
     {
      "id": "excluded-goals-5",
      "market": "Excluded Goals",
      "selection": "5+",
      "p_said": 0.8231,
-     "p_base": 0.819
+     "p_base": 0.819,
+     "result": "lose"
     },
     {
      "id": "match-cards-3",
      "market": "Match Cards",
      "selection": "3+",
      "p_said": 0.8133,
-     "p_base": 0.8174
+     "p_base": 0.8174,
+     "result": "win"
     },
     {
      "id": "draw-no-bet-away",
      "market": "Draw No Bet",
      "selection": "Away",
      "p_said": 0.8133,
-     "p_base": 0.8163
+     "p_base": 0.8163,
+     "result": "win"
     },
     {
      "id": "over-under-under-4-5",
      "market": "Over/Under",
      "selection": "Under 4.5",
      "p_said": 0.8231,
-     "p_base": 0.8145
+     "p_base": 0.8145,
+     "result": "lose"
     },
     {
      "id": "handicap-away-0",
      "market": "Handicap",
      "selection": "Away (0)",
      "p_said": 0.8133,
-     "p_base": 0.8143
+     "p_base": 0.8143,
+     "result": "win"
     },
     {
      "id": "away-team-or-over-x-5-yes-2-5",
      "market": "Away Team Or Over X.5",
      "selection": "Yes (2.5)",
      "p_said": 0.813,
-     "p_base": 0.8142
+     "p_base": 0.8142,
+     "result": "win"
     },
     {
      "id": "over-under-early-goals-under-3-5",
      "market": "Over/Under - Early Goals",
      "selection": "Under 3.5",
      "p_said": 0.8225,
-     "p_base": 0.8139
+     "p_base": 0.8139,
+     "result": "lose"
     },
     {
      "id": "player-not-to-score-away-player@Johnny Cardoso",
      "market": "Player Not to Score",
      "selection": "Away Player (Johnny Cardoso)",
      "p_said": 0.8135,
-     "p_base": 0.8135
+     "p_base": 0.8135,
+     "result": "win"
     },
     {
      "id": "2nd-half-total-over-0-5",
      "market": "2nd Half - Total",
      "selection": "Over 0.5",
      "p_said": 0.8156,
-     "p_base": 0.8126
+     "p_base": 0.8126,
+     "result": "win"
     },
     {
      "id": "goal-bounds-0-4",
      "market": "Goal Bounds",
      "selection": "0-4",
      "p_said": 0.8231,
-     "p_base": 0.8123
+     "p_base": 0.8123,
+     "result": "lose"
     },
     {
      "id": "1st-half-home-total-bookings-under-1-5",
      "market": "1st Half - Home Total Bookings",
      "selection": "Under 1.5",
      "p_said": 0.8128,
-     "p_base": 0.8114
+     "p_base": 0.8114,
+     "result": "win"
     },
     {
      "id": "1st-half-over-under-under-2",
      "market": "1st Half - Over/Under",
      "selection": "Under 2",
      "p_said": 0.8122,
-     "p_base": 0.8109
+     "p_base": 0.8109,
+     "result": "lose"
     },
     {
      "id": "away-team-total-bookings-under-3-5",
      "market": "Away Team Total Bookings",
      "selection": "Under 3.5",
      "p_said": 0.7938,
-     "p_base": 0.8097
+     "p_base": 0.8097,
+     "result": "win"
     },
     {
      "id": "excluded-goals-home-2",
      "market": "Excluded Goals - Home",
      "selection": "2",
      "p_said": 0.8129,
-     "p_base": 0.8094
+     "p_base": 0.8094,
+     "result": "lose"
     },
     {
      "id": "excluded-goals-2",
      "market": "Excluded Goals",
      "selection": "2",
      "p_said": 0.8095,
-     "p_base": 0.806
+     "p_base": 0.806,
+     "result": "win"
     },
     {
      "id": "bookings-handicap-home-plus-1-5",
      "market": "Bookings Handicap",
      "selection": "Home +1.5",
      "p_said": 0.7687,
-     "p_base": 0.8058
+     "p_base": 0.8058,
+     "result": "win"
     },
     {
      "id": "home-team-total-corners-under-5-5",
      "market": "Home Team Total Corners",
      "selection": "Under 5.5",
      "p_said": 0.8097,
-     "p_base": 0.8051
+     "p_base": 0.8051,
+     "result": "win"
     },
     {
      "id": "over-under-early-goals-under-2-5",
      "market": "Over/Under - Early Goals",
      "selection": "Under 2.5",
      "p_said": 0.8105,
-     "p_base": 0.8016
+     "p_base": 0.8016,
+     "result": "lose"
     },
     {
      "id": "home-team-or-under-x-5-no-0-5",
      "market": "Home Team Or Under X.5",
      "selection": "No (0.5)",
      "p_said": 0.8046,
-     "p_base": 0.8012
+     "p_base": 0.8012,
+     "result": "win"
     },
     {
      "id": "double-chance-home-or-away",
      "market": "Double Chance",
      "selection": "Home or Away",
      "p_said": 0.8008,
-     "p_base": 0.8009
+     "p_base": 0.8009,
+     "result": "win"
     },
     {
      "id": "1st-half-total-bookings-under-2-5",
      "market": "1st Half - Total Bookings",
      "selection": "Under 2.5",
      "p_said": 0.8001,
-     "p_base": 0.7988
+     "p_base": 0.7988,
+     "result": "win"
     },
     {
      "id": "1st-half-total-booking-points-under-25-5",
      "market": "1st Half - Total Booking Points",
      "selection": "Under 25.5",
      "p_said": 0.8001,
-     "p_base": 0.7988
+     "p_base": 0.7988,
+     "result": "win"
     },
     {
      "id": "1st-half-gg-ng-no",
      "market": "1st Half - GG/NG",
      "selection": "No",
      "p_said": 0.7994,
-     "p_base": 0.7981
+     "p_base": 0.7981,
+     "result": "lose"
     },
     {
      "id": "both-halves-over-x-5-no-1-5",
      "market": "Both Halves Over X.5",
      "selection": "No (1.5)",
      "p_said": 0.8174,
-     "p_base": 0.7981
+     "p_base": 0.7981,
+     "result": "win"
     },
     {
      "id": "match-cards-2nd-half-2",
      "market": "Match Cards 2nd Half",
      "selection": "2+",
      "p_said": 0.7903,
-     "p_base": 0.7903
+     "p_base": 0.7903,
+     "result": "win"
     },
     {
      "id": "draw-or-under-x-5-no-0-5",
      "market": "Draw Or Under X.5",
      "selection": "No (0.5)",
      "p_said": 0.8008,
-     "p_base": 0.7902
+     "p_base": 0.7902,
+     "result": "win"
     }
    ],
    "prediction": {
@@ -4197,8 +4287,13 @@
     },
     "p_score": 0.117,
     "p_score_worst": 0.1031,
-    "p_scorer": {}
-   }
+    "p_scorer": {},
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
+   },
+   "final_score": "2-3"
   },
   {
    "fixture_id": 1649504,
