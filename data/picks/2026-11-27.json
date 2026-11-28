@@ -733,7 +733,8 @@
     "odds_seen": 1.4,
     "priced": true,
     "branch": "hot finishing",
-    "min_odds": 1.4
+    "min_odds": 1.4,
+    "result": "lose"
    },
    "lam": [
     1.476,
@@ -756,8 +757,13 @@
     },
     "p_score": 0.1129,
     "p_score_worst": 0.1063,
-    "p_scorer": {}
-   }
+    "p_scorer": {},
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
+   },
+   "final_score": "4-1"
   },
   {
    "fixture_id": 1557485,
@@ -899,7 +905,8 @@
      "room": 0.0031,
      "odds_seen": 1.4,
      "priced": true,
-     "min_odds": 1.4
+     "min_odds": 1.4,
+     "result": "win"
     },
     {
      "id": "over-under-under-3-5",
@@ -911,7 +918,8 @@
      "room": 0.0001,
      "odds_seen": 1.44,
      "priced": true,
-     "min_odds": 1.4
+     "min_odds": 1.4,
+     "result": "win"
     }
    ],
    "own": {
@@ -933,7 +941,11 @@
     },
     "p_score": 0.1111,
     "p_score_worst": 0.1049,
-    "p_scorer": {}
+    "p_scorer": {},
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    },
    "pick": {
     "id": "home-team-clean-sheet-no",
@@ -956,12 +968,14 @@
      "withdraw": false,
      "reason": "no new information",
      "checked_at": "2026-11-27T21:51:21+00:00"
-    }
+    },
+    "result": "win"
    },
    "teamsheet": {
     "checked_at": "2026-11-27T21:51:21+00:00",
     "confirmed_xi": false
-   }
+   },
+   "final_score": "0-1"
   },
   {
    "fixture_id": 1552830,
