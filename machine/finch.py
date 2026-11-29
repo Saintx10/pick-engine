@@ -51,7 +51,7 @@ from .teams import match
 
 CATALOG = {e["id"]: e for e in json.loads((ROOT / "machine" / "catalog" / "markets.json").read_text()) if "rule" in e}
 ACTIVE = [e for e in CATALOG.values() if e.get("is_supported") and not e.get("live_only")]
-MIN_STUDY, MAX_STUDY = 12, 30
+MIN_STUDY, MAX_STUDY = 12, 24
 ESPN_LEAGUE = {39: "eng.1", 140: "esp.1", 135: "ita.1", 78: "ger.1", 61: "fra.1", 88: "ned.1", 94: "por.1",
                253: "usa.1", 40: "eng.2", 41: "eng.3", 42: "eng.4", 43: "eng.5", 179: "sco.1", 180: "sco.2",
                79: "ger.2", 136: "ita.2", 141: "esp.2", 62: "fra.2", 144: "bel.1", 197: "gre.1", 203: "tur.1",

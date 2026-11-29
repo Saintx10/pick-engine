@@ -6,7 +6,7 @@ PICKS_READY_BY = "09:00"
 MAX_FIXTURES = 12
 MLS_MIN, MLS_MAX = 3, 6           # the MLS corner, separate from the 12
 OVERNIGHT_UNTIL = "06:00"         # research runs from now to 06:00 next day
-DAILY_REQUEST_BUDGET = 100        # API-Football free plan
+DAILY_REQUEST_BUDGET = 80         # API-Football free plan allows 100; staying well clear of the cap after the 29 Nov suspension
 RESERVED_REQUESTS = 4             # small safety margin (no lineup checks)
 
 # API-Football league ids -> (name, priority: lower = picked first,

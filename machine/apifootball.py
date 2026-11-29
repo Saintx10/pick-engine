@@ -44,6 +44,8 @@ class ApiFootball:
             reqs = body["response"]["requests"]
             self.used = max(self.used, int(reqs["current"]))
             self.budget = min(self.budget, int(reqs["limit_day"]))
+            if body.get("response", {}).get("subscription", {}).get("active") is False or body.get("errors"):
+                self.budget = 0   # a suspended or inactive account: spend nothing
             from . import db
             with db.session() as c:
                 db.spend(c, "api_football", set_used=self.used)
