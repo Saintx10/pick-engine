@@ -26,7 +26,7 @@ SPORTS = {39: "soccer_epl", 140: "soccer_spain_la_liga", 135: "soccer_italy_seri
           207: "soccer_switzerland_superleague", 128: "soccer_argentina_primera_division",
           71: "soccer_brazil_campeonato", 98: "soccer_japan_j_league", 262: "soccer_mexico_ligamx",
           357: "soccer_league_of_ireland", 244: "soccer_finland_veikkausliiga", 169: "soccer_china_superleague"}
-MARKETS, REGIONS = "h2h,totals", "eu"
+MARKETS, REGIONS = "h2h", "eu"   # match result only (one credit per league)
 COST = len(MARKETS.split(",")) * len(REGIONS.split(","))
 
 

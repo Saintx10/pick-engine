@@ -422,6 +422,65 @@ export async function paper(q, env, ctx) {
            sources: [...new Set(st.items.flatMap(i => i.sources || [i.source]).filter(Boolean))].slice(0, 12), quiet: !items.length };
 }
 
+
+// ---------------------------------------------------------------- live
+// While a match is played: the same settlement facts the Machine grades with
+// (goals by half and minute, cards, corners), straight from ESPN's scoreboard,
+// so the app can colour a call green or red as it stands.
+const liveMinute = s => { const m = /(\d+)'(?:\+(\d+)')?/.exec(s || ""); if (!m) return [0, 0]; const b = +m[1]; return [b, b <= 45 ? 1 : 2]; };
+function liveFacts(e) {
+  const c = e.competitions?.[0]; if (!c) return null;
+  const side = Object.fromEntries((c.competitors || []).map(x => [x.homeAway, x]));
+  if (!side.home || !side.away) return null;
+  const hid = side.home.team.id, goals = [], cards = [], scorers = [];
+  for (const x of c.details || []) {
+    const [mi, half] = liveMinute(x.clock?.displayValue), t = x.team?.id === hid ? 1 : 2;
+    if (x.scoringPlay && !x.shootout) { goals.push([mi, half, t]); scorers.push([mi, half, t, x.athletesInvolved?.[0]?.displayName || "", !!x.penaltyKick, !!x.ownGoal]); }
+    else if (x.yellowCard || x.redCard) cards.push([mi, half, t, !!x.redCard]);
+  }
+  goals.sort((a, b) => a[1] - b[1] || a[0] - b[0]); cards.sort((a, b) => a[1] - b[1] || a[0] - b[0]);
+  const F = {}, n = f => goals.filter(f).length;
+  F.hg = n(g => g[2] === 1); F.ag = goals.length - F.hg; F.tg = goals.length;
+  F.hg1 = n(g => g[2] === 1 && g[1] === 1); F.ag1 = n(g => g[2] === 2 && g[1] === 1); F.tg1 = F.hg1 + F.ag1;
+  F.hg2 = F.hg - F.hg1; F.ag2 = F.ag - F.ag1; F.tg2 = F.tg - F.tg1;
+  let d = 0, hi = 0, lo = 0, run = 0, rh = 0, ra = 0, prev = 0;
+  for (const [, , t] of goals) { d += t === 1 ? 1 : -1; hi = Math.max(hi, d); lo = Math.min(lo, d);
+    run = t === prev ? run + 1 : 1; prev = t; if (t === 1) rh = Math.max(rh, run); else ra = Math.max(ra, run); }
+  Object.assign(F, { mlh: Math.max(hi, 0), mla: Math.max(-lo, 0), trh: lo < 0, tra: hi > 0, runh: rh, runa: ra,
+    fg: goals[0]?.[2] || 0, fgm: goals[0]?.[0] || 0, lg: goals.at(-1)?.[2] || 0,
+    g10: n(g => g[0] <= 10), g30: n(g => g[0] <= 30), g50: n(g => g[0] <= 50),
+    fg1: goals.find(g => g[1] === 1)?.[2] || 0, fg2: goals.find(g => g[1] === 2)?.[2] || 0 });
+  const cnt = (t, red, half) => cards.filter(x => x[2] === t && x[3] === red && (!half || x[1] === half)).length;
+  const hy = cnt(1, false), ay = cnt(2, false), hy1 = cnt(1, false, 1), ay1 = cnt(2, false, 1);
+  const hr = Math.min(cnt(1, true), 1), ar = Math.min(cnt(2, true), 1), hr1 = Math.min(cnt(1, true, 1), 1), ar1 = Math.min(cnt(2, true, 1), 1);
+  Object.assign(F, { hr, ar, hr1, ar1, rd: hr + ar, rd1: hr1 + ar1, hbk: hy + 2 * hr, abk: ay + 2 * ar,
+    hbk1: hy1 + 2 * hr1, abk1: ay1 + 2 * ar1, hbp: 10 * hy + 25 * hr, abp: 10 * ay + 25 * ar,
+    cd: hy + ay + hr + ar, cd1: hy1 + ay1 + hr1 + ar1, fb: cards[0]?.[2] || 0, fb1: cards.find(x => x[1] === 1)?.[2] || 0,
+    pens: scorers.filter(s => s[4]).length });
+  F.bk = F.hbk + F.abk; F.bk1 = F.hbk1 + F.abk1; F.bp = F.hbp + F.abp; F.bp1 = 10 * (hy1 + ay1) + 25 * (hr1 + ar1); F.cd2 = F.cd - F.cd1;
+  const stat = (x, name) => { const s = (x.statistics || []).find(s => s.name === name); return s ? Number(s.displayValue) : null; };
+  const hc = stat(side.home, "wonCorners"), ac = stat(side.away, "wonCorners");
+  if (hc !== null && ac !== null) Object.assign(F, { hc, ac, tc: hc + ac });
+  const st = c.status?.type || e.status?.type || {};
+  return { state: st.state, detail: st.shortDetail || st.detail, clock: c.status?.displayClock,
+           score: `${F.hg}-${F.ag}`, F, scorers: scorers.filter(s => !s[5]).map(s => [s[0], s[1], s[2], s[3]]) };
+}
+
+async function live(slugs, ctx) {
+  const today = new Date(Date.now() + 3600e3), y = new Date(today - 864e5);
+  const d = x => x.toISOString().slice(0, 10).replace(/-/g, "");
+  const out = {};
+  for (const slug of slugs.slice(0, 20)) {
+    for (const day of [d(y), d(today)]) {
+      try {
+        const j = await cachedFetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${slug}/scoreboard?dates=${day}`, 60, ctx, "json");
+        for (const e of j.events || []) { const f = liveFacts(e); if (f) out[e.id] = f; }
+      } catch (e) { /* that board is unavailable for a minute */ }
+    }
+  }
+  return out;
+}
+
 // ---------------------------------------------------------------- alarm clock
 // GitHub runs its own schedules hours late, but runs started on request
 // begin at once. Cloudflare's timers are on time, so they make the request.
@@ -477,6 +536,10 @@ export default {
         const items = parseRSS(await r.text()).map(it => ({ title: it.title, summary: it.summary, date: it.date, source: it.source }));
         return respond({ items }, 1800);
       } catch (e) { return respond({ error: String(e.message || e) }, 0); }
+    }
+    if (url.pathname === "/api/live") {   // the state of the Machine's matches while they are played
+      const slugs = [...new Set((url.searchParams.get("slugs") || "").split(",").filter(s => /^[a-z0-9._]+$/.test(s)))];
+      return respond({ at: new Date().toISOString(), events: await live(slugs, ctx) }, 0);
     }
     if (url.pathname === "/api/paper") {  // the newspaper for one club or player you follow
       const q = (url.searchParams.get("q") || "").trim();

@@ -467,6 +467,7 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
             cls = {"classification": sim["classification"] if sim else "IRRELEVANT", "pick": sim["pick"] if sim else None}
             run_id = _store(c, d, x, sim, cls, nv, version) if record else None
             rec = {"fixture_id": d["fixture_id"], "kickoff": d["kickoff"], "competition": d["competition"]["name"],
+                   "league_id": d["competition"].get("id"),
                    "competition_id": d["competition"]["id"], "round": d.get("round"),
                    "home": d["home"]["name"], "away": d["away"]["name"], "home_logo": d["home"].get("logo"),
                    "away_logo": d["away"].get("logo"), "classification": cls["classification"], "run_id": run_id}
@@ -567,7 +568,8 @@ def slip(doc: dict, lo: float, hi: float, max_legs: int, leg_ok=lambda c: True) 
         total *= odds
         out.append({"fixture_id": r["fixture_id"], "kickoff": r["kickoff"], "competition": r["competition"],
                     "home": r["home"], "away": r["away"], "home_logo": r.get("home_logo"), "away_logo": r.get("away_logo"),
-                    "market": c["market"], "selection": c["selection"], "min_odds": round(odds, 2), "id": c["id"]})
+                    "market": c["market"], "selection": c["selection"], "min_odds": round(odds, 2), "id": c["id"],
+                    "live": live_rule(r, c)})
     return {"date": doc["date"], "generated_at": doc["generated_at"], "number": round(total, 2), "legs": out}
 
 
@@ -617,6 +619,18 @@ def _pub_prediction(pr: dict) -> dict:
     return {"score": pr["score"], "scorers": pr["scorers"], "unnamed": pr.get("unnamed"), "result": pr.get("result")}
 
 
+def live_rule(r: dict, c: dict) -> dict | None:
+    """What the app needs to colour a call while the match is played: the
+    market's settlement rule and where ESPN shows the match live."""
+    from .freefeed import EUROPE
+    slug = {**ESPN_LEAGUE, **EUROPE}.get(r.get("league_id"))
+    base, _, who = (c.get("id") or "").partition("@")
+    rule = (CATALOG.get(base) or {}).get("rule")
+    if not slug or not rule or r["fixture_id"] < 400000000:   # only ESPN-numbered fixtures can be followed live
+        return None
+    return {"slug": slug, "event": str(r["fixture_id"]), "win": rule["win"], "push": rule.get("push"), "player": who or None}
+
+
 def public(doc: dict):
     """Black box: market pick (min odds), goalscorers, correct score. Nothing else."""
     core = {}
@@ -636,6 +650,7 @@ def public(doc: dict):
                    "pick": {"market": p["market"], "selection": p["selection"], "min_odds": p["min_odds"],
                             "result": p.get("result"), "withdrawn": p.get("withdrawn", False),
                             "proven_value": p.get("proven_value", False)},
+                   "live": live_rule(r, p),
                    "prediction": _pub_prediction(pr)})
     pub = {"date": doc["date"], "generated_at": doc["generated_at"], "core": core, "studied": doc["studied"],
            "eligible": doc.get("eligible"), "fixtures": fx}
