@@ -212,14 +212,14 @@ function scorerLine(f){
   if (!pr.score) return "";
   const res = Object.fromEntries(((pr.result || {}).scorers || []).map(s => [s.name, s.result]));
   const named = n => Object.entries(n.reduce((m, x) => (m[x] = (m[x] || 0) + 1, m), {}))
-    .map(([x, k]) => `${esc(x)}${k > 1 ? ` x${k}` : ""}${tag(res[x])}`);
+    .map(([x, k]) => `${esc(x)}${k > 1 ? ` x${k}` : ""}`);
   const sides = ["home", "away"].map(s => {
     const n = sc[s] || [], u = un[s] || 0;
     if (!n.length && !u) return "";
     const team = s === "home" ? f.home : f.away;
     return `${esc(team)}: ${[...named(n), ...(u ? [`${u === 1 ? "a goal" : u + " goals"} with no confident name`] : [])].join(", ")}`;
   }).filter(Boolean);
-  return `<div class="fut"><b>${esc(pr.score)}</b>${pr.result ? tag(pr.result.score) : ""}${pr.score === "0-0" ? ", no goals" : ""}${sides.length ? `<br>${sides.join("<br>")}` : ""}</div>`;
+  return `<div class="fut"><b>${esc(pr.score)}</b>${pr.score === "0-0" ? ", no goals" : ""}${sides.length ? `<br>${sides.join("<br>")}` : ""}</div>`;
 }
 let REMIND = JSON.parse(store.get("vigil.remind", "{}"));
 function callHTML(f){
