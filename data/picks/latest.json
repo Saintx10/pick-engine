@@ -7044,7 +7044,7 @@
     }
    ],
    "prediction": {
-    "score": "2-1",
+    "score": "2-0",
     "scorers": {
      "home": [
       "Emmanuel Iyoha",
@@ -7054,13 +7054,13 @@
     },
     "unnamed": {
      "home": 0,
-     "away": 1
+     "away": 0
     },
-    "p_score": 0.1145,
-    "p_score_worst": 0.0926,
+    "p_score": 0.1153,
+    "p_score_worst": 0.0927,
     "p_scorer": {
-     "Emmanuel Iyoha": 0.36,
-     "Mateusz Zukowski": 0.308
+     "Emmanuel Iyoha": 0.348,
+     "Mateusz Zukowski": 0.293
     }
    },
    "pick": {
@@ -7078,7 +7078,17 @@
     "priced": true,
     "branch": "home: one more regular missing, mind 5",
     "p_novig": 0.7175894836795266,
-    "min_odds": 1.35
+    "min_odds": 1.35,
+    "teamsheet_check": {
+     "withdraw": false,
+     "p_worst_now": 0.7741,
+     "reason": "7 predicted starters not in the confirmed XI -> still holds",
+     "checked_at": "2026-11-29T11:51:24+00:00"
+    }
+   },
+   "teamsheet": {
+    "checked_at": "2026-11-29T11:51:24+00:00",
+    "confirmed_xi": true
    }
   },
   {
@@ -7731,10 +7741,10 @@
      "home": 1,
      "away": 0
     },
-    "p_score": 0.1061,
-    "p_score_worst": 0.0797,
+    "p_score": 0.1052,
+    "p_score_worst": 0.0801,
     "p_scorer": {
-     "Fabian Reese": 0.266
+     "Fabian Reese": 0.265
     }
    },
    "pick": {
@@ -7752,7 +7762,17 @@
     "priced": true,
     "branch": "away: in-form scorer missing, mind 3",
     "p_novig": 0.6806268342194023,
-    "min_odds": 1.38
+    "min_odds": 1.38,
+    "teamsheet_check": {
+     "withdraw": false,
+     "p_worst_now": 0.7592,
+     "reason": "5 predicted starters not in the confirmed XI -> still holds",
+     "checked_at": "2026-11-29T11:51:26+00:00"
+    }
+   },
+   "teamsheet": {
+    "checked_at": "2026-11-29T11:51:26+00:00",
+    "confirmed_xi": true
    }
   },
   {
