@@ -16,6 +16,9 @@ BASE = "https://v3.football.api-sports.io"
 ROOT = Path(__file__).resolve().parents[1]
 
 
+STOP = ROOT / "data" / "state" / "api_football_stop.json"
+
+
 class BudgetExceeded(RuntimeError):
     pass
 
@@ -30,6 +33,9 @@ class ApiFootball:
         self.ledger = self.cache / "_requests.json"
         self.used = json.loads(self.ledger.read_text())["used"] if self.ledger.exists() else 0
         self.budget = budget
+        if STOP.exists() and json.loads(STOP.read_text()).get("day") == self.day:
+            self.budget = 0           # refused earlier today: don't knock again
+            return
         self._sync_with_server()
 
     def _sync_with_server(self):
@@ -81,7 +87,13 @@ class ApiFootball:
         except Exception as exc:
             print("archive failed:", exc)
         if body.get("errors"):
-            raise RuntimeError(f"API-Football error on {endpoint}: {body['errors']}")
+            errs = body["errors"]
+            if isinstance(errs, dict) and ("access" in errs or "token" in errs):
+                # the account refuses us: stop at once, for the whole day, instead of
+                # knocking dozens more times (that looks like abuse)
+                self.budget = 0
+                STOP.write_text(json.dumps({"day": self.day, "why": errs}))
+            raise RuntimeError(f"API-Football error on {endpoint}: {errs}")
         out = body.get("response", [])
         # follow pagination (each page costs a request)
         paging = body.get("paging") or {}
