@@ -1886,8 +1886,8 @@
      "home": 1,
      "away": 1
     },
-    "p_score": 0.1457,
-    "p_score_worst": 0.1262,
+    "p_score": 0.1484,
+    "p_score_worst": 0.1299,
     "p_scorer": {}
    },
    "pick": {
@@ -1905,7 +1905,17 @@
     "priced": true,
     "branch": "home: in-form scorer missing, mind 1",
     "p_novig": 0.6904931668738941,
-    "min_odds": 1.4
+    "min_odds": 1.4,
+    "teamsheet_check": {
+     "withdraw": false,
+     "p_worst_now": 0.7493,
+     "reason": "8 predicted starters not in the confirmed XI -> still holds",
+     "checked_at": "2026-11-29T13:51:15+00:00"
+    }
+   },
+   "teamsheet": {
+    "checked_at": "2026-11-29T13:51:15+00:00",
+    "confirmed_xi": true
    }
   },
   {
