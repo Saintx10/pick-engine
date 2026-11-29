@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import math
 import re
 import time
@@ -30,7 +31,13 @@ from . import players as PL
 from .funnel import N
 from .v1.engine import MIN_ODDS
 from .anomaly import scan
-from .apifootball import ApiFootball
+from .apifootball import ApiFootball as _ApiFootball
+from .freefeed import FreeFeed
+
+
+def ApiFootball(day=None):
+    """API-Football only if asked for (USE_API_FOOTBALL=1); otherwise the free feeds."""
+    return _ApiFootball(day=day) if os.environ.get("USE_API_FOOTBALL") == "1" else FreeFeed(day=day)
 from .config import COMPETITIONS, MLS, TIMEZONE
 from .daily import (ALL_COMPS, NATIONAL_COMPS, NEUTRAL_COMPS, PICKS, ROOT, TZ, apply_elo, gather, save_dossiers,
                     load_dossiers, window_end)
@@ -274,6 +281,11 @@ def _rank(pool: list, history: pd.DataFrame, day: str) -> list:
     near = {}
     leagues = sorted({f["league"]["id"] for f in pool}, key=lambda l: (ALL_COMPS[l][1], l))  # priority order: the credit allowance stops the tail
     events = odds_api.snapshot(leagues, "prescreen") or []
+    # the free feed reads its prices from this same snapshot: no credit is spent twice
+    free = ROOT / "data" / "cache" / day / "free"
+    free.mkdir(parents=True, exist_ok=True)
+    for lid in leagues:
+        (free / f"oddsapi_{lid}.json").write_text(json.dumps([e for e in events if e["league_id"] == lid]))
     for f in pool:
         h, a = f["teams"]["home"]["name"], f["teams"]["away"]["name"]
         for ev in events:
@@ -464,7 +476,9 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
                 # every market that survived the adversary (for The Number)
                 rec["options"] = [{k: c.get(k) for k in ("id", "market", "selection", "p_said", "p_base", "p_worst", "bar",
                                                          "room", "odds_seen", "priced", "min_odds", "memory")}
-                                  for c in (sim.get("survivors") or [])[:8]]
+                                  for c in ((sim.get("survivors") or [])[:8]
+                                            + [l for l in (sim.get("legs") or []) if (l.get("min_odds") or 0) >= 1.45][:8]
+                                            + (sim.get("legs") or [])[:4])]
                 rec["seen"] = x
                 rec["slate"] = sim.get("slate") or []
                 rec["_rows"] = {k: v for k, v in sim["rows"].items() if k in (force or {}).get(d["fixture_id"], ())}
@@ -502,7 +516,7 @@ def publish(day: str, recs: list[dict], version: str, eligible_n: int, dossiers:
 
 NUMBER_LO, NUMBER_HI, NUMBER_LEGS = 9.5, 11.0, 8
 FINCH_LO, FINCH_HI, FINCH_LEGS = 3.6, 4.4, 4
-FINCH_ROOM = 0.02     # every Finch leg clears its bar by 2+ points in its worst case
+FINCH_WORST = 0.62    # every Finch leg holds at 62%+ in its worst case
 
 
 def _proven(market: str) -> bool:
@@ -564,11 +578,11 @@ def number(doc: dict) -> dict:
 
 def finch_slip(doc: dict) -> dict:
     """Finch: about 4.00, the Machine at its most certain. At most four legs,
-    each from a market kind with a large, honest memory, each clearing its
-    bar by a clear margin in its worst case. If the day doesn't have it,
+    each from a market kind with a large, honest memory, each holding at 62%
+    or more in its worst case. If the day doesn't have it,
     Finch is silent."""
     return slip(doc, FINCH_LO, FINCH_HI, FINCH_LEGS,
-                lambda c: c.get("memory") and (c.get("room") or 0) >= FINCH_ROOM and _proven(c["market"]))
+                lambda c: c.get("memory") and (c.get("p_worst") or 0) >= FINCH_WORST and _proven(c["market"]))
 
 
 def _settle_slip(path: Path, doc: dict, make) -> None:

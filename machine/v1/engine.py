@@ -68,6 +68,12 @@ def bar() -> float:
 
 
 BAR = bar()
+# a market no bookmaker showed us is priced from its own chance (fair odds x 0.95),
+# so at 1.30+ its chance is at most ~73%: for those, the signal is that every
+# doubting mind still keeps it at 70% or more
+BAR_UNPRICED = 0.71
+SLIP_BAND = (1.45, 2.30)   # legs for Finch and The Number also come from here
+SLIP_SHORT = 12
 UNPROVEN = 0.02        # a market kind with no memory must clear a higher bar
 MARGIN = 0.95          # a bookmaker's price for a market it does not show us: fair odds x 0.95
 SHORTLIST = 25
@@ -225,11 +231,14 @@ def analyse(d: dict, entries: list[dict], by_id: dict, art: dict, R, cal: dict |
         q = quotes.get(bid) if not who else None
         odds = (q or {}).get("median")
         est = odds if odds else (MARGIN / p if p > 0 else None)
-        if not est or est < MIN_ODDS or p < BAR - 0.05:
+        if not est or est < MIN_ODDS or p < 0.40:
             continue
-        cands.append((p, key, odds))
+        cands.append((p, key, odds, est))
     cands.sort(reverse=True)
-    short = cands[:SHORTLIST]
+    sure = [c for c in cands if c[0] >= min(BAR, BAR_UNPRICED) - 0.05][:SHORTLIST]
+    # the slips need longer prices: the strongest calls between 1.45 and 2.30, doubted the same way
+    longer = [c for c in cands if SLIP_BAND[0] <= c[3] <= SLIP_BAND[1]][:SLIP_SHORT]
+    short = [(p_, k, o) for p_, k, o, _ in {c[1]: c for c in sure + longer}.values()]
     for k in force:   # a published call being re-checked is always re-tested
         if k in base and all(k != s[1] for s in short):
             short.append((base[k], k, (quotes.get(k) or {}).get("median")))
@@ -254,7 +263,7 @@ def analyse(d: dict, entries: list[dict], by_id: dict, art: dict, R, cal: dict |
     for p, key, odds in short:
         bid, _, who = key.partition("@")
         e = by_id[bid]
-        bar = BAR + (0.0 if known[key] else UNPROVEN)
+        bar = (BAR if odds else BAR_UNPRICED) + (0.0 if known[key] else UNPROVEN)
         sel = e["selection"]
         if who:
             sel = who if e["market"] != "Player Goals" else f"{who} {sel.split()[-1]}"
@@ -267,12 +276,13 @@ def analyse(d: dict, entries: list[dict], by_id: dict, art: dict, R, cal: dict |
                      "min_odds": round(max(MIN_ODDS, est), 2)})
     rows.sort(key=lambda r: -r["room"])
     survivors = [r for r in rows if r["room"] >= 0]
+    legs = sorted([r for r in rows if r["room"] < 0 and r["p_worst"] >= 0.55], key=lambda r: -r["p_worst"])
     # the night's slate: every market it took seriously, graded after the match (the feedback loop)
     slate = [{"id": k, "market": by_id[k.partition("@")[0]]["market"], "selection": by_id[k.partition("@")[0]]["selection"] + (f" ({k.partition('@')[2]})" if "@" in k else ""), "p_said": round(raw[k], 4), "p_base": round(v, 4)}
              for k, v in sorted(base.items(), key=lambda kv: -kv[1]) if 0.5 <= v <= 0.9][:80]
     return {"classification": "RELEVANT" if survivors else "IRRELEVANT", "pick": survivors[0] if survivors else None,
             "base": base, "worst": worst, "slate": slate, "forced_base": {k: base.get(k) for k in force},
-            "survivors": survivors, "contender": rows[0] if rows else None, "F": F, "lam": lam,
+            "survivors": survivors, "legs": legs, "contender": rows[0] if rows else None, "F": F, "lam": lam,
             "doubt_scores": doubt_scores, "chance": chance, "considered": len(base), "shortlist": len(short),
             "rows": {r["id"]: r for r in rows}, "x": {"xg": [round(xh, 3), round(xa, 3)],
                                                        "scenarios": list(Xs)}}
