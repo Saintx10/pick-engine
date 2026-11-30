@@ -1100,7 +1100,16 @@
     "priced": false,
     "branch": "away: one more regular missing",
     "p_novig": null,
-    "min_odds": 1.1
+    "min_odds": 1.1,
+    "teamsheet_check": {
+     "withdraw": false,
+     "reason": "no new information",
+     "checked_at": "2026-11-30T18:51:31+00:00"
+    }
+   },
+   "teamsheet": {
+    "checked_at": "2026-11-30T18:51:31+00:00",
+    "confirmed_xi": false
    }
   },
   {
@@ -2197,7 +2206,17 @@
     "priced": false,
     "branch": "as seen",
     "p_novig": null,
-    "min_odds": 1.29
+    "min_odds": 1.29,
+    "teamsheet_check": {
+     "withdraw": false,
+     "p_worst_now": 0.6651,
+     "reason": "7 predicted starters not in the confirmed XI -> still holds",
+     "checked_at": "2026-11-30T18:51:32+00:00"
+    }
+   },
+   "teamsheet": {
+    "checked_at": "2026-11-30T18:51:32+00:00",
+    "confirmed_xi": true
    }
   },
   {
@@ -4387,7 +4406,16 @@
     "priced": false,
     "branch": "as seen",
     "p_novig": null,
-    "min_odds": 1.22
+    "min_odds": 1.22,
+    "teamsheet_check": {
+     "withdraw": false,
+     "reason": "no new information",
+     "checked_at": "2026-11-30T18:51:35+00:00"
+    }
+   },
+   "teamsheet": {
+    "checked_at": "2026-11-30T18:51:35+00:00",
+    "confirmed_xi": false
    }
   },
   {
@@ -5491,7 +5519,16 @@
     "priced": false,
     "branch": "as seen",
     "p_novig": null,
-    "min_odds": 1.2
+    "min_odds": 1.2,
+    "teamsheet_check": {
+     "withdraw": false,
+     "reason": "no new information",
+     "checked_at": "2026-11-30T18:51:36+00:00"
+    }
+   },
+   "teamsheet": {
+    "checked_at": "2026-11-30T18:51:36+00:00",
+    "confirmed_xi": false
    }
   },
   {
@@ -8792,7 +8829,16 @@
     "priced": false,
     "branch": "as seen",
     "p_novig": null,
-    "min_odds": 1.25
+    "min_odds": 1.25,
+    "teamsheet_check": {
+     "withdraw": false,
+     "reason": "no new information",
+     "checked_at": "2026-11-30T18:51:39+00:00"
+    }
+   },
+   "teamsheet": {
+    "checked_at": "2026-11-30T18:51:39+00:00",
+    "confirmed_xi": false
    }
   },
   {
@@ -14224,7 +14270,17 @@
     "priced": false,
     "branch": "as seen",
     "p_novig": null,
-    "min_odds": 1.92
+    "min_odds": 1.92,
+    "teamsheet_check": {
+     "withdraw": false,
+     "p_worst_now": 0.4888,
+     "reason": "6 predicted starters not in the confirmed XI -> still holds",
+     "checked_at": "2026-11-30T18:51:40+00:00"
+    }
+   },
+   "teamsheet": {
+    "checked_at": "2026-11-30T18:51:40+00:00",
+    "confirmed_xi": true
    }
   }
  ]
