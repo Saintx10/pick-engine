@@ -335,13 +335,13 @@
    "away": "Trabzonspor",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/789.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/997.png",
-   "final_score": null,
+   "final_score": "0-1",
    "corner": "main",
    "pick": {
     "market": "1st Half - Handicap",
     "selection": "Away (0)",
     "min_odds": 1.42,
-    "result": null,
+    "result": "push",
     "withdrawn": false,
     "proven_value": false
    },
@@ -362,7 +362,10 @@
      "home": 1,
      "away": 1
     },
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    }
   },
   {
