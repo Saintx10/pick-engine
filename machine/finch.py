@@ -107,6 +107,7 @@ def espn_teamsheet(d: dict) -> dict | None:
     return None
 
 
+FROZEN = True          # a published call is final: checks are recorded, nothing is withdrawn or changed
 HYSTERESIS = 0.02   # a published pick is only pulled when it falls clearly below its bar
 PRICE_SHOCK = 0.03  # ... and only because of new information: a real XI change or a real price move
 
@@ -192,7 +193,7 @@ def teamsheet(lo: int = 25, hi: int = 95):
         r["teamsheet"] = {"checked_at": db.now(), "confirmed_xi": bool(xi)}
         # the correct score and scorers, re-read with the real XI, still telling the same story as the pick
         fut = (new.get("_futures") or {}).get((r.get("pick") or {}).get("id")) or new.get("prediction")
-        if fut:
+        if fut and not FROZEN:
             r["prediction"] = fut
         for key in ("pick",):
             old = r.get(key)
@@ -200,6 +201,8 @@ def teamsheet(lo: int = 25, hi: int = 95):
                 continue
             verdict = rejudge(old, new, d, xi)
             old["teamsheet_check"] = verdict
+            if FROZEN:
+                continue
             if verdict["withdraw"] and key == "pick":
                 old["withdrawn"], old["withdrawn_reason"] = True, verdict["reason"]
                 with db.session() as c:
@@ -512,9 +515,17 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
 
 def publish(day: str, recs: list[dict], version: str, eligible_n: int, dossiers: list[dict] | None = None):
     PICKS.mkdir(parents=True, exist_ok=True)
+    path = PICKS / f"{day}.json"
+    # Once the day is published it is final: a later run (or a re-run) can add
+    # matches it hadn't studied, never remove or change one already published.
+    if path.exists() and os.environ.get("VIGIL_REBUILD_DAY") != "1":
+        old = json.loads(path.read_text())
+        if old.get("fixtures"):
+            have = {r["fixture_id"] for r in old["fixtures"]}
+            recs = old["fixtures"] + [r for r in recs if r["fixture_id"] not in have]
+            version, eligible_n = old.get("model_version", version), max(old.get("eligible", 0), eligible_n)
     doc = {"date": day, "generated_at": datetime.now(TZ).isoformat(timespec="minutes"), "model_version": version,
            "architecture": "v1", "eligible": eligible_n, "studied": len(recs), "fixtures": recs}
-    path = PICKS / f"{day}.json"
     path.write_text(json.dumps(doc, indent=1, default=float))
     (PICKS / "latest.json").write_text(path.read_text())
     public(doc)
@@ -761,7 +772,7 @@ def recheck(window_h: float = 5.0):
                                                 "bookmaker": "median", "market_type": p["market"], "selection": p["id"],
                                                 "decimal_odds": p["odds_late"], "no_vig_prob": nv, "snapshot_utc": db.now()})
                 moved = (p.get("p_novig") or nv) - nv
-                if p.get("priced") and moved >= PRICE_SHOCK and nv < p["bar"] - HYSTERESIS:  # a real move, clearly below its bar
+                if not FROZEN and p.get("priced") and moved >= PRICE_SHOCK and nv < p["bar"] - HYSTERESIS:  # a real move, clearly below its bar
                     p["withdrawn"] = True
                     p["withdrawn_reason"] = f"market moved {p.get('p_novig')} -> {round(nv, 4)}"
                     c.execute("UPDATE black_box_outputs SET withdrawn_at_utc=? WHERE output_id=?",
