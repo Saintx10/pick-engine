@@ -444,7 +444,7 @@ async function renderFollow(){
 }
 function clubDetail(d){
   const row = r => `<li><span>${r.pos}. ${esc(r.team)}</span><span>${r.p} played, ${r.gd > 0 ? "+" : ""}${r.gd}, ${r.pts} pts</span></li>`;
-  return `<div class="note">${esc(d.standing || "")}${d.coach ? `. Manager: ${esc(d.coach)}` : ""}</div><div style="margin:10px 0">${formChips(d.form)}</div>
+  return `<div class="note">${esc(d.standing || "")}</div><div style="margin:10px 0">${formChips(d.form)}</div>
     ${d.next?.length ? `<h2>Next</h2><ul class="cal">${d.next.map(m => `<li><span>${vs(m)}</span><span>${fmt(m.date, {day:"numeric", month:"short"})}, ${hhmm(m.date)}</span></li>`).join("")}</ul>` : ""}
     ${d.results?.length ? `<h2>Results</h2><ul class="cal">${d.results.map(m => `<li><span>${vs(m)}</span><span>${esc(m.score)} ${m.result ? `<span class="chip ${m.result === "W" ? "w" : m.result === "L" ? "l" : ""}">${m.result}</span>` : ""}</span></li>`).join("")}</ul>` : ""}
     ${d.table?.length ? `<h2>Table</h2><ul class="cal">${d.table.map(row).join("")}</ul>` : ""}
