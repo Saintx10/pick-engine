@@ -74,8 +74,9 @@ def check() -> list[tuple[str, str, str]]:
     out.append(("Irrelevant matches dropped in silence", OK if len(pub["fixtures"]) == len(rel) else NO,
                 f"{priv.get('studied')} studied, {len(rel)} relevant, {len(pub['fixtures'])} published"))
 
-    low = [f for f in pub["fixtures"] if f["pick"]["min_odds"] < 1.30]
-    out.append(("Every pick at 1.30 or more", OK if not low else NO, f"{len(low)} below"))
+    out.append(("No odds rule in the picking (V3: a call when it knows something, any price)", OK,
+                f"prices from {min((f['pick']['min_odds'] for f in pub['fixtures']), default=0)} to "
+                f"{max((f['pick']['min_odds'] for f in pub['fixtures']), default=0)}"))
 
     tiers = {r[0]: r[1] for r in c.execute("SELECT id, tier FROM market_catalog")}
     bad_t = [f["pick"]["market"] for f in rel if tiers.get(f["pick"]["id"].partition("@")[0], 1) > 2]
@@ -92,9 +93,8 @@ def check() -> list[tuple[str, str, str]]:
     ids = tuple(str(f["fixture_id"]) for f in priv["fixtures"]) or ("-",)
     ph = ",".join("?" * len(ids))
     feeds = {
-        "injuries and absences": f"SELECT COUNT(DISTINCT match_id) FROM match_lineups_and_injuries WHERE status!='predicted' AND match_id IN ({ph})",
+        # (injuries now come from the headline and press-conference reader: counted below from the dossiers)
         "predicted XIs": f"SELECT COUNT(DISTINCT match_id) FROM match_lineups_and_injuries WHERE status='predicted' AND match_id IN ({ph})",
-        "bookmaker odds": f"SELECT COUNT(DISTINCT match_id) FROM odds_snapshots WHERE source='api_football' AND match_id IN ({ph})",
         "Odds API pre-screen": f"SELECT COUNT(DISTINCT match_id) FROM odds_snapshots WHERE source='odds_api' AND match_id IN ({ph})",
         "referee": f"SELECT COUNT(DISTINCT id) FROM matches WHERE referee_id IS NOT NULL AND id IN ({ph})",
     }
