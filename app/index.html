@@ -324,9 +324,9 @@ async function renderBrief(){
   bindBells(box);
   if (!FOLLOWS.length) { $("#bfollow").onclick = () => show("follow"); return; }
   await migrate();
-  await Promise.all(FOLLOWS.map(info));
+  await Promise.all(FOLLOWS.filter(f => typeof f !== "string").map(info));
   const el = $("#bpaper"); if (!el) return;
-  el.innerHTML = FOLLOWS.map((f, k) => { const d = INFO[f.kind + f.id] || {};
+  el.innerHTML = FOLLOWS.map((f, k) => { if (typeof f === "string") return ""; const d = INFO[f.kind + f.id] || {};
     const line = f.kind === "club" ? (d.next?.[0] ? `Next: ${fmt(d.next[0].date, {weekday:"short", day:"numeric"})}, ${hhmm(d.next[0].date)}, ${vs(d.next[0])}` : esc(d.standing || ""))
       : (d.games?.[0] ? `Last: ${esc(d.games[0].atVs)} ${esc(d.games[0].opponent)}, ${esc(d.games[0].score || "")}${d.games[0].goals ? `, scored ${d.games[0].goals}` : ""}` : esc(d.team || ""));
     return `<button class="teaser" data-f="${k}">${line}<span>${esc(f.name)}</span></button>`; }).join("");
@@ -405,9 +405,9 @@ async function migrate(){   // the old paper kept names only: find each one in t
     if (typeof FOLLOWS[i] !== "string") continue;
     const r = await getJSON(`/api/search?q=${encodeURIComponent(FOLLOWS[i])}`).catch(() => null);
     const hit = r?.clubs?.[0] || r?.players?.[0];
-    FOLLOWS[i] = hit || null; changed = true;
+    if (hit) { FOLLOWS[i] = hit; changed = true; }   // not found yet: keep the name, try again next time
   }
-  if (changed) { FOLLOWS = FOLLOWS.filter(Boolean); saveFollows(); }
+  if (changed) saveFollows();
 }
 async function info(f){
   const k = f.kind + f.id;
@@ -434,13 +434,13 @@ async function renderFollow(){
   const box = $("#tab-follow");
   await migrate();
   box.innerHTML = `<h1>Following</h1><p class="date">Facts only: fixtures, results, tables, squads and stats.</p>
-    ${FOLLOWS.length ? FOLLOWS.map((f, k) => `<button class="column fol" data-k="${k}" style="display:block;width:100%;text-align:left">
+    ${FOLLOWS.filter(f => typeof f !== "string").length ? FOLLOWS.map((f, k) => typeof f === "string" ? "" : `<button class="column fol" data-k="${k}" style="display:block;width:100%;text-align:left">
         <h3>${esc(f.name)}</h3><div class="sumbox">${summary(f, INFO[f.kind + f.id])}</div></button>`).join("")
       : `<p class="lead">Follow any club or player: their next match, results, table, form, scorers, injuries and stats, from official match data.</p>`}
     <button class="btn" id="followedit">${FOLLOWS.length ? "Change who you follow" : "Choose who to follow"}</button>`;
   $("#followedit").onclick = openFollowEdit;
   box.querySelectorAll(".fol").forEach(b => b.onclick = () => openDetail(FOLLOWS[+b.dataset.k]));
-  await Promise.all(FOLLOWS.map(async (f, k) => { const d = await info(f); const el = $(`.fol[data-k="${k}"] .sumbox`); if (el) el.innerHTML = summary(f, d); }));
+  await Promise.all(FOLLOWS.map(async (f, k) => { if (typeof f === "string") return; const d = await info(f); const el = $(`.fol[data-k="${k}"] .sumbox`); if (el) el.innerHTML = summary(f, d); }));
 }
 function clubDetail(d){
   const row = r => `<li><span>${r.pos}. ${esc(r.team)}</span><span>${r.p} played, ${r.gd > 0 ? "+" : ""}${r.gd}, ${r.pts} pts</span></li>`;
@@ -468,7 +468,7 @@ async function openDetail(f){
 }
 function openFollowEdit(){
   const draw = () => {
-    $("#flist").innerHTML = FOLLOWS.map((f, k) => `<div class="row"><span>${esc(f.name)}</span><button class="me" data-rm="${k}">Remove</button></div>`).join("")
+    $("#flist").innerHTML = FOLLOWS.map((f, k) => `<div class="row"><span>${esc(f.name || f)}</span><button class="me" data-rm="${k}">Remove</button></div>`).join("")
       || `<p class="note">No one yet.</p>`;
     $("#flist").querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { FOLLOWS.splice(+b.dataset.rm, 1); saveFollows(); draw(); });
   };
@@ -479,7 +479,7 @@ function openFollowEdit(){
     $("#fres").innerHTML = all.length ? all.map((x, i) => `<div class="row"><span>${esc(x.name)}<span class="note" style="display:block;margin:0">${x.kind === "club" ? "Club" : "Player"}${x.where ? `, ${esc(x.where)}` : x.league ? `, ${esc(x.league)}` : ""}</span></span><button class="me" data-add="${i}">Follow</button></div>`).join("")
       : `<p class="note">Nothing found.</p>`;
     $("#fres").querySelectorAll("[data-add]").forEach(b => b.onclick = () => { const x = all[+b.dataset.add];
-      if (!FOLLOWS.some(f => f.kind === x.kind && f.id === x.id)) { FOLLOWS.push(x); saveFollows(); }
+      if (!FOLLOWS.some(f => f.kind === x.kind && String(f.id) === String(x.id))) { FOLLOWS.push(x); saveFollows(); }
       $("#fres").innerHTML = ""; $("#fname").value = ""; draw(); }); };
   $("#fdone").onclick = () => { closeLayer(); if (CUR === "follow") renderFollow(); };
   draw();

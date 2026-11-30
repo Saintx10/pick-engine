@@ -634,7 +634,7 @@ def number(doc: dict) -> dict:
         total *= odds
         out.append({"fixture_id": r["fixture_id"], "kickoff": r["kickoff"], "competition": r["competition"],
                     "home": r["home"], "away": r["away"], "market": c["market"], "selection": c["selection"],
-                    "min_odds": round(odds, 2), "id": c["id"], "live": live_rule(r, c)})
+                    "min_odds": round(odds, 2), "p_worst": round(c["p_worst"], 3), "id": c["id"], "live": live_rule(r, c)})
     return {"date": doc["date"], "generated_at": doc["generated_at"], "number": round(total, 2), "legs": out}
 
 

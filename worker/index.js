@@ -339,14 +339,25 @@ async function wiki(q, ctx) {
 }
 
 async function search(q, ctx) {
+  // ESPN's common search first; from Cloudflare it can come back empty, so the site search is the fallback.
   const get = type => cachedFetch(`${E3}/search?query=${encodeURIComponent(q)}&limit=6&type=${type}&sport=soccer`, 3600, ctx, "json").catch(() => ({ items: [] }));
   const [t, p] = await Promise.all([get("team"), get("player")]);
-  return {
+  let out = {
     clubs: (t.items || []).map(x => ({ kind: "club", id: x.id, name: x.displayName, league: x.defaultLeagueSlug || x.league,
       logo: x.logos?.[0]?.href || null, where: x.leagueRelationships?.[0]?.core?.displayName || "" })),
     players: (p.items || []).map(x => ({ kind: "player", id: x.id, name: x.displayName,
       where: x.teamRelationships?.[0]?.core?.displayName || x.leagueRelationships?.[0]?.core?.displayName || "" })),
   };
+  if (out.clubs.length || out.players.length) return out;
+  const s = await cachedFetch(`https://site.api.espn.com/apis/search/v2?query=${encodeURIComponent(q)}&limit=8&sport=soccer`, 3600, ctx, "json").catch(() => ({}));
+  const soccer = type => (s.results || []).filter(r => r.type === type).flatMap(r => r.contents || []).filter(c => String(c.uid || "").startsWith("s:600~"));
+  out = {
+    clubs: soccer("team").map(c => ({ kind: "club", id: (c.uid.match(/t:(\d+)/) || [])[1], name: c.displayName,
+      league: c.defaultLeagueSlug, logo: c.image?.default || null, where: c.subtitle || "" })).filter(x => x.id && x.league).slice(0, 6),
+    players: soccer("player").map(c => ({ kind: "player", id: (c.uid.match(/a:(\d+)/) || [])[1], name: c.displayName,
+      where: c.subtitle || "" })).filter(x => x.id).slice(0, 6),
+  };
+  return out;
 }
 
 function matchRow(e, teamId) {
@@ -485,8 +496,9 @@ async function soonPicks(env) {
   try {
     const r = await env.ASSETS.fetch(new Request("https://assets/latest.json"));
     const doc = await r.json();
-    const slip = async f => (await (await env.ASSETS.fetch(new Request(`https://assets/${f}`))).json().catch(() => ({ legs: [] }))).legs || [];
-    const num = { legs: [...await slip("number.json"), ...await slip("finch.json")] };
+    const asset = async f => (await (await env.ASSETS.fetch(new Request(`https://assets/${f}`))).json().catch(() => ({})));
+    const n = await asset("number.json"), fi = await asset("finch.json");
+    const num = { legs: [...(n.legs || []), ...(fi.one ? [fi.one] : [])] };
     const now = Date.now();
     return [...(doc.fixtures || []), ...(num.legs || [])].some(f => {
       const m = (new Date(f.kickoff) - now) / 6e4; return m >= 25 && m <= 95; });

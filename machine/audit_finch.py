@@ -117,8 +117,9 @@ def check() -> list[tuple[str, str, str]]:
     out.append(("Correct score and its scorers tell one story", OK if not bad_story else NO,
                 "every goal of every correct score has one name or is marked unnamed" if not bad_story else f"mismatch: {bad_story}"))
     nm = json.loads((ROOT / "app" / "number.json").read_text()) if (ROOT / "app" / "number.json").exists() else {}
-    out.append(("The Number published", OK if nm.get("number") and 9.5 <= nm["number"] <= 11 else PART if nm else NO,
-                f"{nm.get('number')} from {len(nm.get('legs', []))} legs" if nm.get("number") else nm.get("note", "missing")))
+    nl = nm.get("legs") or []
+    out.append(("The Number: only very sure calls (or silent)", OK if nm and all((l.get("p_worst") or 0) >= 0.70 for l in nl) and len(nl) <= 6 else NO if nm else PART,
+                f"{nm.get('number')} from {len(nl)} legs" if nl else nm.get("note", "silent today")))
     ws = [f for f in priv["fixtures"] for k in ("pick",) if (f.get(k) or {}).get("withdrawn")]
     bad_w = [f for f in ws if "no new information" in str((f["pick"].get("teamsheet_check") or {}).get("reason", ""))]
     out.append(("Withdrawals only on new information", OK if not bad_w else NO, f"{len(ws)} withdrawn today"))
@@ -127,8 +128,9 @@ def check() -> list[tuple[str, str, str]]:
         out.append(("Weekly relearning in the review", OK if "BUILD.all()" in (ROOT / "machine" / "registry.py").read_text() else NO,
                     "every Monday the whole version is rebuilt from raw data and judged blind before it may replace LIVE"))
         fin = json.loads((ROOT / "app" / "finch.json").read_text()) if (ROOT / "app" / "finch.json").exists() else {}
-        out.append(("Finch published (about 4.00, or silent)", OK if fin and (fin.get("number") is None or 3.6 <= fin["number"] <= 4.4) else NO,
-                    f"{fin.get('number')} from {len(fin.get('legs', []))} legs" if fin.get("number") else "silent today"))
+        one, rec = fin.get("one"), fin.get("record") or {}
+        out.append(("Finch: The One (or silent) with his record", OK if fin and "record" in fin else NO,
+                    (f"{one.get('home')} v {one.get('away')}: {one.get('selection')}" if one else "silent today") + f"; record {rec.get('landed', 0)}/{rec.get('calls', 0)}"))
     except Exception:
         pass
     reg = c.execute("SELECT role, COUNT(*) FROM model_registry GROUP BY role").fetchall()
