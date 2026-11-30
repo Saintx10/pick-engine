@@ -11,6 +11,7 @@ import sys
 import pandas as pd
 
 from . import loop
+from . import markets as MK
 from . import memory_v1 as MEM
 from . import score as SC
 from . import scorer as SCO
@@ -21,8 +22,9 @@ def after(ctx: dict | None = None) -> dict:
     blind = pd.read_csv(SC.BLIND, parse_dates=["date"])
     if ctx is None:
         df, X, t, mapping, club = SC.prepare()
-        ctx = {"df": df, "t": t, "mapping": mapping}
+        ctx = {"df": df, "t": t, "mapping": mapping, "X": X}
     sco = SCO.build(ctx["t"]["players"], ctx["t"]["games"], ctx["mapping"], ctx["df"], blind)
+    MK.build(ctx["df"], ctx.get("X"))
     SC._ART = None
     MEM.build()
     loop.report(journal=True)

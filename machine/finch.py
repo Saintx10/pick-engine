@@ -411,6 +411,12 @@ FAMILY_CAP = 3  # variety: one kind of market may carry at most 3 of the day's p
 
 
 def _family(market: str) -> str:
+    """Kind of market for variety. Every bookings/cards market counts as one kind,
+    every corners market as another, so neither can fill the day."""
+    if re.search(r"Booking|Card|Sending Off", market):
+        return "Cards"
+    if "Corner" in market:
+        return "Corners"
     return re.sub(r"\s*[-(].*$", "", market).strip() if not market.startswith(("1st Half", "2nd Half")) \
         else " ".join(market.split()[:2])
 
@@ -420,14 +426,13 @@ def diversify(sims: list[dict]) -> None:
     first; once a family has FAMILY_CAP picks, later matches take their next
     survivor from another family (if they have one)."""
     used: dict[str, int] = {}
-    order = sorted([s for s in sims if s and s.get("survivors")], key=lambda s: -s["survivors"][0]["room"])
+    order = sorted([s for s in sims if s and s.get("survivors")],
+                   key=lambda s: -s["survivors"][0].get("strength", s["survivors"][0]["room"]))
     for s in order:
-        for c in s["survivors"]:
-            if used.get(_family(c["market"]), 0) < FAMILY_CAP:
-                s["pick"] = c
-                break
-        else:
-            s["pick"] = s["survivors"][0]
+        s["pick"] = next((c for c in s["survivors"] if used.get(_family(c["market"]), 0) < FAMILY_CAP), None)
+        if s["pick"] is None:     # everything it knows here is of a kind the day already has three of
+            s["classification"] = "IRRELEVANT"
+            continue
         used[_family(s["pick"]["market"])] = used.get(_family(s["pick"]["market"]), 0) + 1
 
 
@@ -476,7 +481,8 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
                 rec["lam"] = [round(v, 3) for v in sim["lam"]]
                 # every market that survived the adversary (for The Number)
                 rec["options"] = [{k: c.get(k) for k in ("id", "market", "selection", "p_said", "p_base", "p_worst", "bar",
-                                                         "room", "odds_seen", "priced", "min_odds", "memory")}
+                                                         "room", "odds_seen", "priced", "min_odds", "memory", "knows",
+                                                         "reliability", "normal", "above_normal")}
                                   for c in ((sim.get("survivors") or [])[:8]
                                             + [l for l in (sim.get("legs") or []) if (l.get("min_odds") or 0) >= 1.45][:8]
                                             + (sim.get("legs") or [])[:4])]
@@ -517,6 +523,7 @@ def publish(day: str, recs: list[dict], version: str, eligible_n: int, dossiers:
 
 NUMBER_LO, NUMBER_HI, NUMBER_LEGS = 9.5, 11.0, 8
 FINCH_LO, FINCH_HI, FINCH_LEGS = 3.6, 4.4, 4
+SLIP_KIND_CAP = 2     # at most two cards legs and two corners legs in a slip
 FINCH_WORST = 0.62    # every Finch leg holds at 62%+ in its worst case
 
 
@@ -544,17 +551,21 @@ def slip(doc: dict, lo: float, hi: float, max_legs: int, leg_ok=lambda c: True) 
         if opts:
             matches.append((r, opts))
     STEP = 0.01
-    best = {(0, 0): (0.0, 0.0, [])}  # (log-odds bucket, legs) -> (log chance, exact log odds, legs)
+    best = {(0, 0, 0, 0): (0.0, 0.0, [])}  # (log-odds bucket, legs, cards legs, corners legs) -> (log chance, exact log odds, legs)
     for r, opts in matches:
         nxt = dict(best)
-        for (b, n), (lp, s0, legs) in best.items():
+        for (b, n, nc, nk), (lp, s0, legs) in best.items():
             if n >= max_legs:
                 continue
             for lo_, lpw, odds, c in opts:
                 s = s0 + lo_
                 if s > math.log(hi):
                     continue
-                key = (int(s / STEP), n + 1)
+                kind = _family(c["market"])
+                c2, k2 = nc + (kind == "Cards"), nk + (kind == "Corners")
+                if c2 > SLIP_KIND_CAP or k2 > SLIP_KIND_CAP:   # no slip leans on one kind of market
+                    continue
+                key = (int(s / STEP), n + 1, c2, k2)
                 cand = (lp + lpw, s, legs + [(r, c, odds)])
                 if key not in nxt or cand[0] > nxt[key][0]:
                     nxt[key] = cand
@@ -580,11 +591,12 @@ def number(doc: dict) -> dict:
 
 def finch_slip(doc: dict) -> dict:
     """Finch: about 4.00, the Machine at its most certain. At most four legs,
-    each from a market kind with a large, honest memory, each holding at 62%
-    or more in its worst case. If the day doesn't have it,
+    each a call the Machine knows something about (far from normal, from a market
+    type whose unseen-match record kept 85%+ of what it claimed), each holding
+    at 62% or more in its worst case. If the day doesn't have it,
     Finch is silent."""
     return slip(doc, FINCH_LO, FINCH_HI, FINCH_LEGS,
-                lambda c: c.get("memory") and (c.get("p_worst") or 0) >= FINCH_WORST and _proven(c["market"]))
+                lambda c: c.get("knows") and (c.get("p_worst") or 0) >= FINCH_WORST and (c.get("reliability") or 0) >= 0.85)
 
 
 def _settle_slip(path: Path, doc: dict, make) -> None:

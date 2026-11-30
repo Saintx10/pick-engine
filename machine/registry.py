@@ -31,7 +31,8 @@ from .v1 import scorer as SCO
 ROOT = Path(__file__).resolve().parents[1]
 # the version is its two models; pick memory keeps learning every night (sealed
 # by the core seal after each refit), so it is not part of the fingerprint
-FILES = [SC.MODEL, SCO.MODEL]
+from .v1 import markets as MKT
+FILES = [SC.MODEL, SCO.MODEL, MKT.MODEL]
 VERSIONS = ROOT / "data" / "v1" / "versions.json"
 NOISE = 0.002     # scoreline log-loss per match within which two versions read the game equally well
 

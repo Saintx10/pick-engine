@@ -1,0 +1,6389 @@
+{
+ "built": "2026-11-30",
+ "types": 101,
+ "types_it_knows": [
+  "1X2",
+  "1X2 & GG/NG",
+  "1X2 & Over/Under",
+  "1st H Res Or Match Res",
+  "1st Half",
+  "2nd Half",
+  "Away Highest Scoring Half",
+  "Away No Bet",
+  "Away O/U",
+  "Away Or Any Clean Sheet",
+  "Away Team Clean Sheet",
+  "Away Team Corner Range",
+  "Away Team Exact Bookings",
+  "Away Team Exact Goals",
+  "Away Team Multigoals",
+  "Away Team Or GG/NG",
+  "Away Team Or Over X.5",
+  "Away Team Or Under X.5",
+  "Away Team Sending Off",
+  "Away Team Total Bookings",
+  "Away Team Total Corners",
+  "Away Team Win To Nil",
+  "Away To Score In Both Halves",
+  "Away To Win Both Halves",
+  "Away To Win Either Half",
+  "Booking Points 1X2",
+  "Bookings",
+  "Bookings 1X2",
+  "Bookings Handicap",
+  "Both Halves Over 0.5",
+  "Both Halves Over X.5",
+  "Both Halves Under X.5",
+  "Corner Handicap",
+  "Corner Range",
+  "Corners",
+  "Corners 1X2",
+  "Correct Score",
+  "DC & 1st Half Both Teams Score",
+  "DC & 2nd Half Both Teams Score",
+  "Double Chance",
+  "Double Chance & GG/NG",
+  "Double Chance & Total",
+  "Draw No Bet",
+  "Draw Or Any Clean Sheet",
+  "Draw Or GG/NG",
+  "Draw Or Under X.5",
+  "Exact Bookings",
+  "Exact Goals",
+  "Excluded Goals",
+  "GG/NG",
+  "GG/NG 2+",
+  "Goal Bounds",
+  "Goal Range",
+  "HT Away to Win to Nil Yes/No",
+  "HT DC and Over/Under",
+  "HT Home to Win to Nil Yes/No",
+  "HT/FT & 1st Half Total",
+  "HT/FT & Exact Goals",
+  "Halftime/Fulltime",
+  "Halftime/Fulltime & Total",
+  "Handicap",
+  "Home Highest Scoring Half",
+  "Home No Bet",
+  "Home O/U",
+  "Home Or Any Clean Sheet",
+  "Home Team Clean Sheet",
+  "Home Team Corner Range",
+  "Home Team Exact Bookings",
+  "Home Team Exact Goals",
+  "Home Team Multigoals",
+  "Home Team Or GG/NG",
+  "Home Team Or Over X.5",
+  "Home Team Or Under X.5",
+  "Home Team Total Bookings",
+  "Home Team Total Corners",
+  "Home Team Win To Nil",
+  "Home To Score In Both Halves",
+  "Home To Win Both Halves",
+  "Home To Win Either Half",
+  "Match Cards",
+  "Multigoals",
+  "Multiscores",
+  "No Draw Both Teams To Score Y/N",
+  "Over/Under",
+  "Over/Under & GG/NG",
+  "Sending Off",
+  "Total Booking Points",
+  "Which Team To Score",
+  "Winning Margin"
+ ],
+ "detail": {
+  "1X2": {
+   "markets": 5,
+   "trained_rows": 380906,
+   "blind_rows": 252885,
+   "blind_logloss": 0.5812,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 57248,
+     "said_above_normal": 0.1147,
+     "landed_above_normal": 0.1152,
+     "hit": 0.4418
+    },
+    {
+     "from": 0.06,
+     "n": 37848,
+     "said_above_normal": 0.1485,
+     "landed_above_normal": 0.1527,
+     "hit": 0.5004
+    },
+    {
+     "from": 0.08,
+     "n": 28339,
+     "said_above_normal": 0.1752,
+     "landed_above_normal": 0.1869,
+     "hit": 0.5476
+    },
+    {
+     "from": 0.1,
+     "n": 23053,
+     "said_above_normal": 0.1949,
+     "landed_above_normal": 0.2094,
+     "hit": 0.5752
+    },
+    {
+     "from": 0.12,
+     "n": 19201,
+     "said_above_normal": 0.212,
+     "landed_above_normal": 0.2286,
+     "hit": 0.5964
+    },
+    {
+     "from": 0.15,
+     "n": 14458,
+     "said_above_normal": 0.2374,
+     "landed_above_normal": 0.2562,
+     "hit": 0.625
+    },
+    {
+     "from": 0.18,
+     "n": 10469,
+     "said_above_normal": 0.2652,
+     "landed_above_normal": 0.2904,
+     "hit": 0.6599
+    },
+    {
+     "from": 0.22,
+     "n": 6992,
+     "said_above_normal": 0.2983,
+     "landed_above_normal": 0.3269,
+     "hit": 0.6971
+    },
+    {
+     "from": 0.27,
+     "n": 4059,
+     "said_above_normal": 0.3379,
+     "landed_above_normal": 0.3706,
+     "hit": 0.7361
+    }
+   ]
+  },
+  "1X2 & GG/NG": {
+   "markets": 6,
+   "trained_rows": 380906,
+   "blind_rows": 303462,
+   "blind_logloss": 0.4264,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 53077,
+     "said_above_normal": 0.09,
+     "landed_above_normal": 0.0963,
+     "hit": 0.2746
+    },
+    {
+     "from": 0.06,
+     "n": 35597,
+     "said_above_normal": 0.11,
+     "landed_above_normal": 0.1164,
+     "hit": 0.2981
+    },
+    {
+     "from": 0.08,
+     "n": 24050,
+     "said_above_normal": 0.1295,
+     "landed_above_normal": 0.1371,
+     "hit": 0.32
+    },
+    {
+     "from": 0.1,
+     "n": 16079,
+     "said_above_normal": 0.1494,
+     "landed_above_normal": 0.159,
+     "hit": 0.3413
+    },
+    {
+     "from": 0.12,
+     "n": 10738,
+     "said_above_normal": 0.1694,
+     "landed_above_normal": 0.1787,
+     "hit": 0.3597
+    },
+    {
+     "from": 0.15,
+     "n": 5958,
+     "said_above_normal": 0.1984,
+     "landed_above_normal": 0.2024,
+     "hit": 0.383
+    },
+    {
+     "from": 0.18,
+     "n": 3387,
+     "said_above_normal": 0.2247,
+     "landed_above_normal": 0.2237,
+     "hit": 0.4051
+    },
+    {
+     "from": 0.22,
+     "n": 1596,
+     "said_above_normal": 0.2555,
+     "landed_above_normal": 0.2519,
+     "hit": 0.4305
+    },
+    {
+     "from": 0.27,
+     "n": 420,
+     "said_above_normal": 0.2928,
+     "landed_above_normal": 0.2975,
+     "hit": 0.4667
+    }
+   ]
+  },
+  "1X2 & Over/Under": {
+   "markets": 23,
+   "trained_rows": 380906,
+   "blind_rows": 1163271,
+   "blind_logloss": 0.412,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 205613,
+     "said_above_normal": 0.0944,
+     "landed_above_normal": 0.1012,
+     "hit": 0.304
+    },
+    {
+     "from": 0.06,
+     "n": 137444,
+     "said_above_normal": 0.1169,
+     "landed_above_normal": 0.1304,
+     "hit": 0.3434
+    },
+    {
+     "from": 0.08,
+     "n": 93668,
+     "said_above_normal": 0.1391,
+     "landed_above_normal": 0.1583,
+     "hit": 0.3809
+    },
+    {
+     "from": 0.1,
+     "n": 64413,
+     "said_above_normal": 0.1616,
+     "landed_above_normal": 0.1857,
+     "hit": 0.416
+    },
+    {
+     "from": 0.12,
+     "n": 45051,
+     "said_above_normal": 0.1841,
+     "landed_above_normal": 0.212,
+     "hit": 0.4467
+    },
+    {
+     "from": 0.15,
+     "n": 27609,
+     "said_above_normal": 0.2161,
+     "landed_above_normal": 0.2462,
+     "hit": 0.483
+    },
+    {
+     "from": 0.18,
+     "n": 17803,
+     "said_above_normal": 0.245,
+     "landed_above_normal": 0.2744,
+     "hit": 0.511
+    },
+    {
+     "from": 0.22,
+     "n": 10193,
+     "said_above_normal": 0.2801,
+     "landed_above_normal": 0.3137,
+     "hit": 0.5519
+    },
+    {
+     "from": 0.27,
+     "n": 5120,
+     "said_above_normal": 0.3177,
+     "landed_above_normal": 0.3518,
+     "hit": 0.5951
+    }
+   ]
+  },
+  "1st H Res Or Match Res": {
+   "markets": 3,
+   "trained_rows": 304734,
+   "blind_rows": 96018,
+   "blind_logloss": 0.6473,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 27553,
+     "said_above_normal": 0.1436,
+     "landed_above_normal": 0.1545,
+     "hit": 0.5988
+    },
+    {
+     "from": 0.06,
+     "n": 22305,
+     "said_above_normal": 0.1658,
+     "landed_above_normal": 0.1775,
+     "hit": 0.6149
+    },
+    {
+     "from": 0.08,
+     "n": 18618,
+     "said_above_normal": 0.1848,
+     "landed_above_normal": 0.1996,
+     "hit": 0.6323
+    },
+    {
+     "from": 0.1,
+     "n": 15595,
+     "said_above_normal": 0.2033,
+     "landed_above_normal": 0.2199,
+     "hit": 0.6501
+    },
+    {
+     "from": 0.12,
+     "n": 13242,
+     "said_above_normal": 0.2199,
+     "landed_above_normal": 0.2359,
+     "hit": 0.6658
+    },
+    {
+     "from": 0.15,
+     "n": 10127,
+     "said_above_normal": 0.2462,
+     "landed_above_normal": 0.2629,
+     "hit": 0.6931
+    },
+    {
+     "from": 0.18,
+     "n": 7802,
+     "said_above_normal": 0.2705,
+     "landed_above_normal": 0.2903,
+     "hit": 0.7229
+    },
+    {
+     "from": 0.22,
+     "n": 5159,
+     "said_above_normal": 0.3068,
+     "landed_above_normal": 0.3237,
+     "hit": 0.7511
+    },
+    {
+     "from": 0.27,
+     "n": 3176,
+     "said_above_normal": 0.3478,
+     "landed_above_normal": 0.3641,
+     "hit": 0.7837
+    }
+   ]
+  },
+  "1st Half": {
+   "markets": 90,
+   "trained_rows": 292888,
+   "blind_rows": 2769856,
+   "blind_logloss": 0.4602,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 388046,
+     "said_above_normal": 0.0859,
+     "landed_above_normal": 0.0942,
+     "hit": 0.4846
+    },
+    {
+     "from": 0.06,
+     "n": 233325,
+     "said_above_normal": 0.1104,
+     "landed_above_normal": 0.1217,
+     "hit": 0.5235
+    },
+    {
+     "from": 0.08,
+     "n": 150827,
+     "said_above_normal": 0.133,
+     "landed_above_normal": 0.1483,
+     "hit": 0.5529
+    },
+    {
+     "from": 0.1,
+     "n": 102115,
+     "said_above_normal": 0.1539,
+     "landed_above_normal": 0.1696,
+     "hit": 0.5744
+    },
+    {
+     "from": 0.12,
+     "n": 70554,
+     "said_above_normal": 0.1738,
+     "landed_above_normal": 0.1903,
+     "hit": 0.5921
+    },
+    {
+     "from": 0.15,
+     "n": 40646,
+     "said_above_normal": 0.2034,
+     "landed_above_normal": 0.2232,
+     "hit": 0.6054
+    },
+    {
+     "from": 0.18,
+     "n": 23059,
+     "said_above_normal": 0.2337,
+     "landed_above_normal": 0.2496,
+     "hit": 0.6012
+    },
+    {
+     "from": 0.22,
+     "n": 11832,
+     "said_above_normal": 0.2681,
+     "landed_above_normal": 0.2847,
+     "hit": 0.6217
+    },
+    {
+     "from": 0.27,
+     "n": 5004,
+     "said_above_normal": 0.3036,
+     "landed_above_normal": 0.3266,
+     "hit": 0.6699
+    }
+   ]
+  },
+  "1st/2nd Half GG/NG": {
+   "markets": 4,
+   "trained_rows": 304734,
+   "blind_rows": 128024,
+   "blind_logloss": 0.4487,
+   "threshold": null,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 10783,
+     "said_above_normal": 0.0608,
+     "landed_above_normal": 0.0303,
+     "hit": 0.3944
+    },
+    {
+     "from": 0.06,
+     "n": 4330,
+     "said_above_normal": 0.0792,
+     "landed_above_normal": 0.0347,
+     "hit": 0.4522
+    },
+    {
+     "from": 0.08,
+     "n": 1606,
+     "said_above_normal": 0.0971,
+     "landed_above_normal": 0.0368,
+     "hit": 0.4851
+    },
+    {
+     "from": 0.1,
+     "n": 516,
+     "said_above_normal": 0.115,
+     "landed_above_normal": 0.0613,
+     "hit": 0.5155
+    }
+   ]
+  },
+  "2nd Half": {
+   "markets": 111,
+   "trained_rows": 296388,
+   "blind_rows": 3457342,
+   "blind_logloss": 0.4911,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 562053,
+     "said_above_normal": 0.0806,
+     "landed_above_normal": 0.0881,
+     "hit": 0.4489
+    },
+    {
+     "from": 0.06,
+     "n": 329719,
+     "said_above_normal": 0.1028,
+     "landed_above_normal": 0.1166,
+     "hit": 0.4788
+    },
+    {
+     "from": 0.08,
+     "n": 201770,
+     "said_above_normal": 0.1243,
+     "landed_above_normal": 0.1415,
+     "hit": 0.5044
+    },
+    {
+     "from": 0.1,
+     "n": 128471,
+     "said_above_normal": 0.1444,
+     "landed_above_normal": 0.1654,
+     "hit": 0.5314
+    },
+    {
+     "from": 0.12,
+     "n": 83372,
+     "said_above_normal": 0.1634,
+     "landed_above_normal": 0.1852,
+     "hit": 0.5554
+    },
+    {
+     "from": 0.15,
+     "n": 43573,
+     "said_above_normal": 0.1906,
+     "landed_above_normal": 0.2119,
+     "hit": 0.5837
+    },
+    {
+     "from": 0.18,
+     "n": 21480,
+     "said_above_normal": 0.2185,
+     "landed_above_normal": 0.2366,
+     "hit": 0.5905
+    },
+    {
+     "from": 0.22,
+     "n": 7498,
+     "said_above_normal": 0.2594,
+     "landed_above_normal": 0.2773,
+     "hit": 0.5904
+    },
+    {
+     "from": 0.27,
+     "n": 2318,
+     "said_above_normal": 0.3031,
+     "landed_above_normal": 0.3262,
+     "hit": 0.6324
+    }
+   ]
+  },
+  "Anytime Goalscorer": {
+   "markets": 1,
+   "trained_rows": 380906,
+   "blind_rows": 50577,
+   "blind_logloss": 0.2549,
+   "threshold": null,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 1783,
+     "said_above_normal": 0.0574,
+     "landed_above_normal": 0.0266,
+     "hit": 0.1082
+    },
+    {
+     "from": 0.06,
+     "n": 534,
+     "said_above_normal": 0.0796,
+     "landed_above_normal": 0.0454,
+     "hit": 0.1292
+    },
+    {
+     "from": 0.08,
+     "n": 180,
+     "said_above_normal": 0.1023,
+     "landed_above_normal": 0.0549,
+     "hit": 0.1389
+    }
+   ]
+  },
+  "Away Highest Scoring Half": {
+   "markets": 3,
+   "trained_rows": 304734,
+   "blind_rows": 96018,
+   "blind_logloss": 0.6203,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 19392,
+     "said_above_normal": 0.0725,
+     "landed_above_normal": 0.0606,
+     "hit": 0.393
+    },
+    {
+     "from": 0.06,
+     "n": 10605,
+     "said_above_normal": 0.0921,
+     "landed_above_normal": 0.0733,
+     "hit": 0.4102
+    },
+    {
+     "from": 0.08,
+     "n": 5842,
+     "said_above_normal": 0.1109,
+     "landed_above_normal": 0.0872,
+     "hit": 0.429
+    },
+    {
+     "from": 0.1,
+     "n": 3096,
+     "said_above_normal": 0.1302,
+     "landed_above_normal": 0.1037,
+     "hit": 0.4509
+    },
+    {
+     "from": 0.12,
+     "n": 1645,
+     "said_above_normal": 0.1488,
+     "landed_above_normal": 0.1193,
+     "hit": 0.4748
+    },
+    {
+     "from": 0.15,
+     "n": 584,
+     "said_above_normal": 0.1779,
+     "landed_above_normal": 0.149,
+     "hit": 0.524
+    },
+    {
+     "from": 0.18,
+     "n": 208,
+     "said_above_normal": 0.2056,
+     "landed_above_normal": 0.1372,
+     "hit": 0.5385
+    }
+   ]
+  },
+  "Away No Bet": {
+   "markets": 2,
+   "trained_rows": 272560,
+   "blind_rows": 70770,
+   "blind_logloss": 0.6359,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 24110,
+     "said_above_normal": 0.107,
+     "landed_above_normal": 0.1121,
+     "hit": 0.6018
+    },
+    {
+     "from": 0.06,
+     "n": 19095,
+     "said_above_normal": 0.122,
+     "landed_above_normal": 0.1246,
+     "hit": 0.6159
+    },
+    {
+     "from": 0.08,
+     "n": 14781,
+     "said_above_normal": 0.1372,
+     "landed_above_normal": 0.1377,
+     "hit": 0.6321
+    },
+    {
+     "from": 0.1,
+     "n": 11129,
+     "said_above_normal": 0.1528,
+     "landed_above_normal": 0.1579,
+     "hit": 0.659
+    },
+    {
+     "from": 0.12,
+     "n": 8058,
+     "said_above_normal": 0.1692,
+     "landed_above_normal": 0.1812,
+     "hit": 0.6925
+    },
+    {
+     "from": 0.15,
+     "n": 4697,
+     "said_above_normal": 0.1945,
+     "landed_above_normal": 0.1986,
+     "hit": 0.7309
+    },
+    {
+     "from": 0.18,
+     "n": 2525,
+     "said_above_normal": 0.2209,
+     "landed_above_normal": 0.2175,
+     "hit": 0.7758
+    },
+    {
+     "from": 0.22,
+     "n": 1125,
+     "said_above_normal": 0.2499,
+     "landed_above_normal": 0.2418,
+     "hit": 0.8302
+    },
+    {
+     "from": 0.27,
+     "n": 192,
+     "said_above_normal": 0.2848,
+     "landed_above_normal": 0.2713,
+     "hit": 0.849
+    }
+   ]
+  },
+  "Away O/U": {
+   "markets": 8,
+   "trained_rows": 380906,
+   "blind_rows": 404616,
+   "blind_logloss": 0.4297,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 90979,
+     "said_above_normal": 0.1015,
+     "landed_above_normal": 0.1039,
+     "hit": 0.5423
+    },
+    {
+     "from": 0.06,
+     "n": 65431,
+     "said_above_normal": 0.1218,
+     "landed_above_normal": 0.1228,
+     "hit": 0.5519
+    },
+    {
+     "from": 0.08,
+     "n": 46400,
+     "said_above_normal": 0.1433,
+     "landed_above_normal": 0.1424,
+     "hit": 0.5588
+    },
+    {
+     "from": 0.1,
+     "n": 33066,
+     "said_above_normal": 0.1651,
+     "landed_above_normal": 0.1617,
+     "hit": 0.5648
+    },
+    {
+     "from": 0.12,
+     "n": 23714,
+     "said_above_normal": 0.1871,
+     "landed_above_normal": 0.1836,
+     "hit": 0.5756
+    },
+    {
+     "from": 0.15,
+     "n": 15046,
+     "said_above_normal": 0.2179,
+     "landed_above_normal": 0.2147,
+     "hit": 0.5917
+    },
+    {
+     "from": 0.18,
+     "n": 9455,
+     "said_above_normal": 0.2496,
+     "landed_above_normal": 0.2437,
+     "hit": 0.5974
+    },
+    {
+     "from": 0.22,
+     "n": 5171,
+     "said_above_normal": 0.2925,
+     "landed_above_normal": 0.2803,
+     "hit": 0.5995
+    },
+    {
+     "from": 0.27,
+     "n": 2849,
+     "said_above_normal": 0.3343,
+     "landed_above_normal": 0.328,
+     "hit": 0.6178
+    }
+   ]
+  },
+  "Away Or Any Clean Sheet": {
+   "markets": 2,
+   "trained_rows": 380906,
+   "blind_rows": 101154,
+   "blind_logloss": 0.6615,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 23409,
+     "said_above_normal": 0.0771,
+     "landed_above_normal": 0.0739,
+     "hit": 0.5518
+    },
+    {
+     "from": 0.06,
+     "n": 14243,
+     "said_above_normal": 0.095,
+     "landed_above_normal": 0.0951,
+     "hit": 0.5853
+    },
+    {
+     "from": 0.08,
+     "n": 8273,
+     "said_above_normal": 0.1135,
+     "landed_above_normal": 0.1107,
+     "hit": 0.6197
+    },
+    {
+     "from": 0.1,
+     "n": 4512,
+     "said_above_normal": 0.1336,
+     "landed_above_normal": 0.1299,
+     "hit": 0.6642
+    },
+    {
+     "from": 0.12,
+     "n": 2403,
+     "said_above_normal": 0.1554,
+     "landed_above_normal": 0.1565,
+     "hit": 0.7224
+    },
+    {
+     "from": 0.15,
+     "n": 1036,
+     "said_above_normal": 0.1856,
+     "landed_above_normal": 0.185,
+     "hit": 0.7886
+    },
+    {
+     "from": 0.18,
+     "n": 495,
+     "said_above_normal": 0.2103,
+     "landed_above_normal": 0.2095,
+     "hit": 0.8242
+    }
+   ]
+  },
+  "Away Team Clean Sheet": {
+   "markets": 2,
+   "trained_rows": 380906,
+   "blind_rows": 101154,
+   "blind_logloss": 0.5144,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 30665,
+     "said_above_normal": 0.0951,
+     "landed_above_normal": 0.0985,
+     "hit": 0.6055
+    },
+    {
+     "from": 0.06,
+     "n": 22848,
+     "said_above_normal": 0.1107,
+     "landed_above_normal": 0.1136,
+     "hit": 0.623
+    },
+    {
+     "from": 0.08,
+     "n": 16292,
+     "said_above_normal": 0.1271,
+     "landed_above_normal": 0.1346,
+     "hit": 0.6427
+    },
+    {
+     "from": 0.1,
+     "n": 11060,
+     "said_above_normal": 0.145,
+     "landed_above_normal": 0.1532,
+     "hit": 0.6544
+    },
+    {
+     "from": 0.12,
+     "n": 7353,
+     "said_above_normal": 0.163,
+     "landed_above_normal": 0.176,
+     "hit": 0.6672
+    },
+    {
+     "from": 0.15,
+     "n": 3979,
+     "said_above_normal": 0.1882,
+     "landed_above_normal": 0.1943,
+     "hit": 0.6605
+    },
+    {
+     "from": 0.18,
+     "n": 1976,
+     "said_above_normal": 0.2132,
+     "landed_above_normal": 0.2209,
+     "hit": 0.6427
+    },
+    {
+     "from": 0.22,
+     "n": 594,
+     "said_above_normal": 0.2498,
+     "landed_above_normal": 0.2558,
+     "hit": 0.5455
+    }
+   ]
+  },
+  "Away Team Corner Range": {
+   "markets": 4,
+   "trained_rows": 191870,
+   "blind_rows": 119192,
+   "blind_logloss": 0.5433,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 24608,
+     "said_above_normal": 0.093,
+     "landed_above_normal": 0.094,
+     "hit": 0.3238
+    },
+    {
+     "from": 0.06,
+     "n": 14936,
+     "said_above_normal": 0.1216,
+     "landed_above_normal": 0.1283,
+     "hit": 0.3473
+    },
+    {
+     "from": 0.08,
+     "n": 10307,
+     "said_above_normal": 0.1453,
+     "landed_above_normal": 0.1547,
+     "hit": 0.3701
+    },
+    {
+     "from": 0.1,
+     "n": 7610,
+     "said_above_normal": 0.1651,
+     "landed_above_normal": 0.1773,
+     "hit": 0.3921
+    },
+    {
+     "from": 0.12,
+     "n": 5707,
+     "said_above_normal": 0.1837,
+     "landed_above_normal": 0.1946,
+     "hit": 0.4102
+    },
+    {
+     "from": 0.15,
+     "n": 3656,
+     "said_above_normal": 0.2114,
+     "landed_above_normal": 0.2219,
+     "hit": 0.4376
+    },
+    {
+     "from": 0.18,
+     "n": 2363,
+     "said_above_normal": 0.2376,
+     "landed_above_normal": 0.2518,
+     "hit": 0.4659
+    },
+    {
+     "from": 0.22,
+     "n": 1270,
+     "said_above_normal": 0.2723,
+     "landed_above_normal": 0.2813,
+     "hit": 0.4929
+    },
+    {
+     "from": 0.27,
+     "n": 557,
+     "said_above_normal": 0.3104,
+     "landed_above_normal": 0.327,
+     "hit": 0.5332
+    }
+   ]
+  },
+  "Away Team Exact Bookings": {
+   "markets": 4,
+   "trained_rows": 199180,
+   "blind_rows": 128024,
+   "blind_logloss": 0.5472,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 27566,
+     "said_above_normal": 0.0808,
+     "landed_above_normal": 0.0662,
+     "hit": 0.2876
+    },
+    {
+     "from": 0.06,
+     "n": 15856,
+     "said_above_normal": 0.1042,
+     "landed_above_normal": 0.0874,
+     "hit": 0.3124
+    },
+    {
+     "from": 0.08,
+     "n": 9696,
+     "said_above_normal": 0.1266,
+     "landed_above_normal": 0.1079,
+     "hit": 0.3388
+    },
+    {
+     "from": 0.1,
+     "n": 6273,
+     "said_above_normal": 0.147,
+     "landed_above_normal": 0.1326,
+     "hit": 0.3684
+    },
+    {
+     "from": 0.12,
+     "n": 4128,
+     "said_above_normal": 0.1666,
+     "landed_above_normal": 0.1524,
+     "hit": 0.3915
+    },
+    {
+     "from": 0.15,
+     "n": 2205,
+     "said_above_normal": 0.1954,
+     "landed_above_normal": 0.1813,
+     "hit": 0.4249
+    },
+    {
+     "from": 0.18,
+     "n": 1147,
+     "said_above_normal": 0.225,
+     "landed_above_normal": 0.2121,
+     "hit": 0.4629
+    },
+    {
+     "from": 0.22,
+     "n": 501,
+     "said_above_normal": 0.2614,
+     "landed_above_normal": 0.2615,
+     "hit": 0.515
+    },
+    {
+     "from": 0.27,
+     "n": 155,
+     "said_above_normal": 0.3085,
+     "landed_above_normal": 0.358,
+     "hit": 0.6129
+    }
+   ]
+  },
+  "Away Team Exact Goals": {
+   "markets": 3,
+   "trained_rows": 380906,
+   "blind_rows": 151731,
+   "blind_logloss": 0.5858,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 23532,
+     "said_above_normal": 0.0763,
+     "landed_above_normal": 0.0756,
+     "hit": 0.3489
+    },
+    {
+     "from": 0.06,
+     "n": 13566,
+     "said_above_normal": 0.0963,
+     "landed_above_normal": 0.0892,
+     "hit": 0.3692
+    },
+    {
+     "from": 0.08,
+     "n": 7646,
+     "said_above_normal": 0.1174,
+     "landed_above_normal": 0.1111,
+     "hit": 0.4001
+    },
+    {
+     "from": 0.1,
+     "n": 4347,
+     "said_above_normal": 0.1389,
+     "landed_above_normal": 0.1307,
+     "hit": 0.4288
+    },
+    {
+     "from": 0.12,
+     "n": 2502,
+     "said_above_normal": 0.1609,
+     "landed_above_normal": 0.1528,
+     "hit": 0.4596
+    },
+    {
+     "from": 0.15,
+     "n": 1198,
+     "said_above_normal": 0.1912,
+     "landed_above_normal": 0.1761,
+     "hit": 0.4975
+    },
+    {
+     "from": 0.18,
+     "n": 595,
+     "said_above_normal": 0.2197,
+     "landed_above_normal": 0.181,
+     "hit": 0.5109
+    },
+    {
+     "from": 0.22,
+     "n": 257,
+     "said_above_normal": 0.25,
+     "landed_above_normal": 0.2153,
+     "hit": 0.5486
+    }
+   ]
+  },
+  "Away Team Multigoals": {
+   "markets": 5,
+   "trained_rows": 380906,
+   "blind_rows": 252885,
+   "blind_logloss": 0.5329,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 58138,
+     "said_above_normal": 0.0834,
+     "landed_above_normal": 0.086,
+     "hit": 0.4711
+    },
+    {
+     "from": 0.06,
+     "n": 37369,
+     "said_above_normal": 0.1022,
+     "landed_above_normal": 0.1054,
+     "hit": 0.4705
+    },
+    {
+     "from": 0.08,
+     "n": 23134,
+     "said_above_normal": 0.1226,
+     "landed_above_normal": 0.1268,
+     "hit": 0.4656
+    },
+    {
+     "from": 0.1,
+     "n": 14629,
+     "said_above_normal": 0.142,
+     "landed_above_normal": 0.1415,
+     "hit": 0.4556
+    },
+    {
+     "from": 0.12,
+     "n": 9332,
+     "said_above_normal": 0.1606,
+     "landed_above_normal": 0.1598,
+     "hit": 0.4501
+    },
+    {
+     "from": 0.15,
+     "n": 4788,
+     "said_above_normal": 0.1863,
+     "landed_above_normal": 0.1791,
+     "hit": 0.4424
+    },
+    {
+     "from": 0.18,
+     "n": 2265,
+     "said_above_normal": 0.2118,
+     "landed_above_normal": 0.2028,
+     "hit": 0.4384
+    },
+    {
+     "from": 0.22,
+     "n": 703,
+     "said_above_normal": 0.2443,
+     "landed_above_normal": 0.212,
+     "hit": 0.4168
+    }
+   ]
+  },
+  "Away Team Or GG/NG": {
+   "markets": 4,
+   "trained_rows": 380906,
+   "blind_rows": 202308,
+   "blind_logloss": 0.6295,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 54741,
+     "said_above_normal": 0.0888,
+     "landed_above_normal": 0.0901,
+     "hit": 0.5891
+    },
+    {
+     "from": 0.06,
+     "n": 37199,
+     "said_above_normal": 0.1073,
+     "landed_above_normal": 0.1088,
+     "hit": 0.6199
+    },
+    {
+     "from": 0.08,
+     "n": 24447,
+     "said_above_normal": 0.127,
+     "landed_above_normal": 0.128,
+     "hit": 0.6541
+    },
+    {
+     "from": 0.1,
+     "n": 15544,
+     "said_above_normal": 0.1486,
+     "landed_above_normal": 0.1489,
+     "hit": 0.6945
+    },
+    {
+     "from": 0.12,
+     "n": 10265,
+     "said_above_normal": 0.1688,
+     "landed_above_normal": 0.1713,
+     "hit": 0.7375
+    },
+    {
+     "from": 0.15,
+     "n": 5865,
+     "said_above_normal": 0.1955,
+     "landed_above_normal": 0.1989,
+     "hit": 0.7862
+    },
+    {
+     "from": 0.18,
+     "n": 3357,
+     "said_above_normal": 0.2192,
+     "landed_above_normal": 0.2238,
+     "hit": 0.8195
+    },
+    {
+     "from": 0.22,
+     "n": 1362,
+     "said_above_normal": 0.2503,
+     "landed_above_normal": 0.2486,
+     "hit": 0.8341
+    },
+    {
+     "from": 0.27,
+     "n": 236,
+     "said_above_normal": 0.2932,
+     "landed_above_normal": 0.3315,
+     "hit": 0.8644
+    }
+   ]
+  },
+  "Away Team Or Over X.5": {
+   "markets": 10,
+   "trained_rows": 380906,
+   "blind_rows": 505770,
+   "blind_logloss": 0.5344,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 107166,
+     "said_above_normal": 0.0919,
+     "landed_above_normal": 0.0892,
+     "hit": 0.5827
+    },
+    {
+     "from": 0.06,
+     "n": 68643,
+     "said_above_normal": 0.1157,
+     "landed_above_normal": 0.1167,
+     "hit": 0.61
+    },
+    {
+     "from": 0.08,
+     "n": 44707,
+     "said_above_normal": 0.1407,
+     "landed_above_normal": 0.1444,
+     "hit": 0.632
+    },
+    {
+     "from": 0.1,
+     "n": 29712,
+     "said_above_normal": 0.1667,
+     "landed_above_normal": 0.1677,
+     "hit": 0.6433
+    },
+    {
+     "from": 0.12,
+     "n": 20355,
+     "said_above_normal": 0.1931,
+     "landed_above_normal": 0.1932,
+     "hit": 0.6568
+    },
+    {
+     "from": 0.15,
+     "n": 12672,
+     "said_above_normal": 0.2294,
+     "landed_above_normal": 0.2286,
+     "hit": 0.6799
+    },
+    {
+     "from": 0.18,
+     "n": 8845,
+     "said_above_normal": 0.258,
+     "landed_above_normal": 0.2584,
+     "hit": 0.7001
+    },
+    {
+     "from": 0.22,
+     "n": 5711,
+     "said_above_normal": 0.2909,
+     "landed_above_normal": 0.2869,
+     "hit": 0.7172
+    },
+    {
+     "from": 0.27,
+     "n": 3247,
+     "said_above_normal": 0.3269,
+     "landed_above_normal": 0.3241,
+     "hit": 0.7376
+    }
+   ]
+  },
+  "Away Team Or Under X.5": {
+   "markets": 10,
+   "trained_rows": 380906,
+   "blind_rows": 505770,
+   "blind_logloss": 0.5338,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 151467,
+     "said_above_normal": 0.1128,
+     "landed_above_normal": 0.1146,
+     "hit": 0.5849
+    },
+    {
+     "from": 0.06,
+     "n": 114883,
+     "said_above_normal": 0.133,
+     "landed_above_normal": 0.1359,
+     "hit": 0.5978
+    },
+    {
+     "from": 0.08,
+     "n": 87579,
+     "said_above_normal": 0.1528,
+     "landed_above_normal": 0.1573,
+     "hit": 0.614
+    },
+    {
+     "from": 0.1,
+     "n": 66595,
+     "said_above_normal": 0.1728,
+     "landed_above_normal": 0.1793,
+     "hit": 0.6306
+    },
+    {
+     "from": 0.12,
+     "n": 50914,
+     "said_above_normal": 0.1923,
+     "landed_above_normal": 0.1996,
+     "hit": 0.6444
+    },
+    {
+     "from": 0.15,
+     "n": 35081,
+     "said_above_normal": 0.2186,
+     "landed_above_normal": 0.2269,
+     "hit": 0.6673
+    },
+    {
+     "from": 0.18,
+     "n": 23822,
+     "said_above_normal": 0.2443,
+     "landed_above_normal": 0.2539,
+     "hit": 0.6918
+    },
+    {
+     "from": 0.22,
+     "n": 13756,
+     "said_above_normal": 0.2778,
+     "landed_above_normal": 0.29,
+     "hit": 0.72
+    },
+    {
+     "from": 0.27,
+     "n": 6152,
+     "said_above_normal": 0.322,
+     "landed_above_normal": 0.3364,
+     "hit": 0.7441
+    }
+   ]
+  },
+  "Away Team Sending Off": {
+   "markets": 2,
+   "trained_rows": 199180,
+   "blind_rows": 64012,
+   "blind_logloss": 0.3213,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 5073,
+     "said_above_normal": 0.055,
+     "landed_above_normal": 0.0388,
+     "hit": 0.6878
+    },
+    {
+     "from": 0.06,
+     "n": 1401,
+     "said_above_normal": 0.073,
+     "landed_above_normal": 0.0537,
+     "hit": 0.7309
+    },
+    {
+     "from": 0.08,
+     "n": 318,
+     "said_above_normal": 0.0911,
+     "landed_above_normal": 0.0696,
+     "hit": 0.783
+    }
+   ]
+  },
+  "Away Team Total Bookings": {
+   "markets": 10,
+   "trained_rows": 199180,
+   "blind_rows": 320060,
+   "blind_logloss": 0.4808,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 86618,
+     "said_above_normal": 0.0906,
+     "landed_above_normal": 0.0822,
+     "hit": 0.4959
+    },
+    {
+     "from": 0.06,
+     "n": 60728,
+     "said_above_normal": 0.1081,
+     "landed_above_normal": 0.0973,
+     "hit": 0.5059
+    },
+    {
+     "from": 0.08,
+     "n": 40833,
+     "said_above_normal": 0.1269,
+     "landed_above_normal": 0.1167,
+     "hit": 0.5188
+    },
+    {
+     "from": 0.1,
+     "n": 27309,
+     "said_above_normal": 0.1455,
+     "landed_above_normal": 0.1364,
+     "hit": 0.5385
+    },
+    {
+     "from": 0.12,
+     "n": 18209,
+     "said_above_normal": 0.1636,
+     "landed_above_normal": 0.1547,
+     "hit": 0.5627
+    },
+    {
+     "from": 0.15,
+     "n": 9321,
+     "said_above_normal": 0.1923,
+     "landed_above_normal": 0.1797,
+     "hit": 0.5891
+    },
+    {
+     "from": 0.18,
+     "n": 4639,
+     "said_above_normal": 0.2217,
+     "landed_above_normal": 0.2104,
+     "hit": 0.6113
+    },
+    {
+     "from": 0.22,
+     "n": 1789,
+     "said_above_normal": 0.2602,
+     "landed_above_normal": 0.242,
+     "hit": 0.6339
+    },
+    {
+     "from": 0.27,
+     "n": 519,
+     "said_above_normal": 0.3112,
+     "landed_above_normal": 0.2987,
+     "hit": 0.6532
+    }
+   ]
+  },
+  "Away Team Total Corners": {
+   "markets": 10,
+   "trained_rows": 191870,
+   "blind_rows": 297980,
+   "blind_logloss": 0.5491,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 95848,
+     "said_above_normal": 0.1102,
+     "landed_above_normal": 0.1132,
+     "hit": 0.5758
+    },
+    {
+     "from": 0.06,
+     "n": 73879,
+     "said_above_normal": 0.1283,
+     "landed_above_normal": 0.1334,
+     "hit": 0.5891
+    },
+    {
+     "from": 0.08,
+     "n": 57000,
+     "said_above_normal": 0.1456,
+     "landed_above_normal": 0.1526,
+     "hit": 0.6034
+    },
+    {
+     "from": 0.1,
+     "n": 43340,
+     "said_above_normal": 0.1632,
+     "landed_above_normal": 0.1735,
+     "hit": 0.616
+    },
+    {
+     "from": 0.12,
+     "n": 32529,
+     "said_above_normal": 0.181,
+     "landed_above_normal": 0.1925,
+     "hit": 0.6232
+    },
+    {
+     "from": 0.15,
+     "n": 20836,
+     "said_above_normal": 0.2074,
+     "landed_above_normal": 0.219,
+     "hit": 0.636
+    },
+    {
+     "from": 0.18,
+     "n": 13116,
+     "said_above_normal": 0.2331,
+     "landed_above_normal": 0.2448,
+     "hit": 0.6532
+    },
+    {
+     "from": 0.22,
+     "n": 6788,
+     "said_above_normal": 0.2654,
+     "landed_above_normal": 0.281,
+     "hit": 0.6747
+    },
+    {
+     "from": 0.27,
+     "n": 2487,
+     "said_above_normal": 0.3063,
+     "landed_above_normal": 0.3277,
+     "hit": 0.7037
+    }
+   ]
+  },
+  "Away Team Win To Nil": {
+   "markets": 2,
+   "trained_rows": 380906,
+   "blind_rows": 101154,
+   "blind_logloss": 0.41,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 28610,
+     "said_above_normal": 0.0882,
+     "landed_above_normal": 0.0942,
+     "hit": 0.601
+    },
+    {
+     "from": 0.06,
+     "n": 19669,
+     "said_above_normal": 0.1057,
+     "landed_above_normal": 0.1133,
+     "hit": 0.5925
+    },
+    {
+     "from": 0.08,
+     "n": 12622,
+     "said_above_normal": 0.126,
+     "landed_above_normal": 0.1343,
+     "hit": 0.5746
+    },
+    {
+     "from": 0.1,
+     "n": 8137,
+     "said_above_normal": 0.1462,
+     "landed_above_normal": 0.1542,
+     "hit": 0.5591
+    },
+    {
+     "from": 0.12,
+     "n": 4866,
+     "said_above_normal": 0.1708,
+     "landed_above_normal": 0.1779,
+     "hit": 0.4975
+    },
+    {
+     "from": 0.15,
+     "n": 2459,
+     "said_above_normal": 0.2079,
+     "landed_above_normal": 0.2226,
+     "hit": 0.403
+    },
+    {
+     "from": 0.18,
+     "n": 1566,
+     "said_above_normal": 0.2337,
+     "landed_above_normal": 0.2431,
+     "hit": 0.3972
+    },
+    {
+     "from": 0.22,
+     "n": 864,
+     "said_above_normal": 0.2627,
+     "landed_above_normal": 0.2599,
+     "hit": 0.4155
+    },
+    {
+     "from": 0.27,
+     "n": 305,
+     "said_above_normal": 0.2978,
+     "landed_above_normal": 0.3036,
+     "hit": 0.459
+    }
+   ]
+  },
+  "Away To Score In Both Halves": {
+   "markets": 2,
+   "trained_rows": 304734,
+   "blind_rows": 64012,
+   "blind_logloss": 0.4867,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 17981,
+     "said_above_normal": 0.1007,
+     "landed_above_normal": 0.1007,
+     "hit": 0.5494
+    },
+    {
+     "from": 0.06,
+     "n": 12383,
+     "said_above_normal": 0.1238,
+     "landed_above_normal": 0.1211,
+     "hit": 0.526
+    },
+    {
+     "from": 0.08,
+     "n": 8447,
+     "said_above_normal": 0.1492,
+     "landed_above_normal": 0.1455,
+     "hit": 0.5054
+    },
+    {
+     "from": 0.1,
+     "n": 5946,
+     "said_above_normal": 0.1744,
+     "landed_above_normal": 0.1718,
+     "hit": 0.4918
+    },
+    {
+     "from": 0.12,
+     "n": 4260,
+     "said_above_normal": 0.2001,
+     "landed_above_normal": 0.1934,
+     "hit": 0.4634
+    },
+    {
+     "from": 0.15,
+     "n": 2856,
+     "said_above_normal": 0.2329,
+     "landed_above_normal": 0.2175,
+     "hit": 0.4261
+    },
+    {
+     "from": 0.18,
+     "n": 2138,
+     "said_above_normal": 0.2561,
+     "landed_above_normal": 0.2307,
+     "hit": 0.4242
+    },
+    {
+     "from": 0.22,
+     "n": 1394,
+     "said_above_normal": 0.2864,
+     "landed_above_normal": 0.2628,
+     "hit": 0.457
+    },
+    {
+     "from": 0.27,
+     "n": 749,
+     "said_above_normal": 0.3228,
+     "landed_above_normal": 0.3021,
+     "hit": 0.498
+    }
+   ]
+  },
+  "Away To Win Both Halves": {
+   "markets": 2,
+   "trained_rows": 304734,
+   "blind_rows": 64012,
+   "blind_logloss": 0.2436,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 11976,
+     "said_above_normal": 0.0844,
+     "landed_above_normal": 0.0798,
+     "hit": 0.4694
+    },
+    {
+     "from": 0.06,
+     "n": 6477,
+     "said_above_normal": 0.1142,
+     "landed_above_normal": 0.1059,
+     "hit": 0.3252
+    },
+    {
+     "from": 0.08,
+     "n": 3873,
+     "said_above_normal": 0.1448,
+     "landed_above_normal": 0.1332,
+     "hit": 0.2029
+    },
+    {
+     "from": 0.1,
+     "n": 2672,
+     "said_above_normal": 0.1697,
+     "landed_above_normal": 0.1544,
+     "hit": 0.2249
+    },
+    {
+     "from": 0.12,
+     "n": 1862,
+     "said_above_normal": 0.196,
+     "landed_above_normal": 0.1708,
+     "hit": 0.2427
+    },
+    {
+     "from": 0.15,
+     "n": 1325,
+     "said_above_normal": 0.2216,
+     "landed_above_normal": 0.1919,
+     "hit": 0.2649
+    },
+    {
+     "from": 0.18,
+     "n": 978,
+     "said_above_normal": 0.242,
+     "landed_above_normal": 0.2086,
+     "hit": 0.2822
+    },
+    {
+     "from": 0.22,
+     "n": 579,
+     "said_above_normal": 0.2718,
+     "landed_above_normal": 0.257,
+     "hit": 0.3316
+    },
+    {
+     "from": 0.27,
+     "n": 252,
+     "said_above_normal": 0.3095,
+     "landed_above_normal": 0.2729,
+     "hit": 0.3492
+    }
+   ]
+  },
+  "Away To Win Either Half": {
+   "markets": 2,
+   "trained_rows": 304734,
+   "blind_rows": 64012,
+   "blind_logloss": 0.6456,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 23868,
+     "said_above_normal": 0.1413,
+     "landed_above_normal": 0.1459,
+     "hit": 0.6364
+    },
+    {
+     "from": 0.06,
+     "n": 20333,
+     "said_above_normal": 0.1571,
+     "landed_above_normal": 0.1609,
+     "hit": 0.6499
+    },
+    {
+     "from": 0.08,
+     "n": 17140,
+     "said_above_normal": 0.1734,
+     "landed_above_normal": 0.1799,
+     "hit": 0.6666
+    },
+    {
+     "from": 0.1,
+     "n": 14239,
+     "said_above_normal": 0.1904,
+     "landed_above_normal": 0.1947,
+     "hit": 0.6779
+    },
+    {
+     "from": 0.12,
+     "n": 11727,
+     "said_above_normal": 0.2076,
+     "landed_above_normal": 0.211,
+     "hit": 0.6904
+    },
+    {
+     "from": 0.15,
+     "n": 8562,
+     "said_above_normal": 0.2347,
+     "landed_above_normal": 0.241,
+     "hit": 0.717
+    },
+    {
+     "from": 0.18,
+     "n": 6285,
+     "said_above_normal": 0.2603,
+     "landed_above_normal": 0.2693,
+     "hit": 0.7432
+    },
+    {
+     "from": 0.22,
+     "n": 4015,
+     "said_above_normal": 0.2953,
+     "landed_above_normal": 0.3051,
+     "hit": 0.7726
+    },
+    {
+     "from": 0.27,
+     "n": 2462,
+     "said_above_normal": 0.3282,
+     "landed_above_normal": 0.3336,
+     "hit": 0.7896
+    }
+   ]
+  },
+  "BG": {
+   "markets": 37,
+   "trained_rows": 304734,
+   "blind_rows": 1184222,
+   "blind_logloss": 0.158,
+   "threshold": null,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 55642,
+     "said_above_normal": 0.0649,
+     "landed_above_normal": 0.0473,
+     "hit": 0.1935
+    },
+    {
+     "from": 0.06,
+     "n": 26122,
+     "said_above_normal": 0.083,
+     "landed_above_normal": 0.0588,
+     "hit": 0.2071
+    },
+    {
+     "from": 0.08,
+     "n": 11332,
+     "said_above_normal": 0.1015,
+     "landed_above_normal": 0.0688,
+     "hit": 0.2139
+    },
+    {
+     "from": 0.1,
+     "n": 4502,
+     "said_above_normal": 0.1212,
+     "landed_above_normal": 0.0773,
+     "hit": 0.217
+    },
+    {
+     "from": 0.12,
+     "n": 1728,
+     "said_above_normal": 0.1414,
+     "landed_above_normal": 0.0901,
+     "hit": 0.2211
+    },
+    {
+     "from": 0.15,
+     "n": 406,
+     "said_above_normal": 0.173,
+     "landed_above_normal": 0.082,
+     "hit": 0.1995
+    }
+   ]
+  },
+  "Booking Points 1X2": {
+   "markets": 3,
+   "trained_rows": 199178,
+   "blind_rows": 96018,
+   "blind_logloss": 0.6016,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 23411,
+     "said_above_normal": 0.096,
+     "landed_above_normal": 0.0881,
+     "hit": 0.4555
+    },
+    {
+     "from": 0.06,
+     "n": 17202,
+     "said_above_normal": 0.1128,
+     "landed_above_normal": 0.1067,
+     "hit": 0.4805
+    },
+    {
+     "from": 0.08,
+     "n": 12538,
+     "said_above_normal": 0.1289,
+     "landed_above_normal": 0.1172,
+     "hit": 0.492
+    },
+    {
+     "from": 0.1,
+     "n": 8953,
+     "said_above_normal": 0.1447,
+     "landed_above_normal": 0.1302,
+     "hit": 0.502
+    },
+    {
+     "from": 0.12,
+     "n": 6089,
+     "said_above_normal": 0.1612,
+     "landed_above_normal": 0.1496,
+     "hit": 0.5155
+    },
+    {
+     "from": 0.15,
+     "n": 3088,
+     "said_above_normal": 0.1879,
+     "landed_above_normal": 0.1702,
+     "hit": 0.523
+    },
+    {
+     "from": 0.18,
+     "n": 1467,
+     "said_above_normal": 0.2151,
+     "landed_above_normal": 0.2178,
+     "hit": 0.5562
+    },
+    {
+     "from": 0.22,
+     "n": 513,
+     "said_above_normal": 0.2483,
+     "landed_above_normal": 0.2041,
+     "hit": 0.5224
+    }
+   ]
+  },
+  "Bookings": {
+   "markets": 10,
+   "trained_rows": 199178,
+   "blind_rows": 320060,
+   "blind_logloss": 0.5378,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 103656,
+     "said_above_normal": 0.1084,
+     "landed_above_normal": 0.1059,
+     "hit": 0.5406
+    },
+    {
+     "from": 0.06,
+     "n": 81200,
+     "said_above_normal": 0.1247,
+     "landed_above_normal": 0.1214,
+     "hit": 0.5516
+    },
+    {
+     "from": 0.08,
+     "n": 62124,
+     "said_above_normal": 0.1416,
+     "landed_above_normal": 0.1364,
+     "hit": 0.5577
+    },
+    {
+     "from": 0.1,
+     "n": 46160,
+     "said_above_normal": 0.1595,
+     "landed_above_normal": 0.1495,
+     "hit": 0.5566
+    },
+    {
+     "from": 0.12,
+     "n": 34101,
+     "said_above_normal": 0.1772,
+     "landed_above_normal": 0.1631,
+     "hit": 0.5582
+    },
+    {
+     "from": 0.15,
+     "n": 21425,
+     "said_above_normal": 0.2028,
+     "landed_above_normal": 0.188,
+     "hit": 0.5737
+    },
+    {
+     "from": 0.18,
+     "n": 12854,
+     "said_above_normal": 0.2287,
+     "landed_above_normal": 0.2126,
+     "hit": 0.5888
+    },
+    {
+     "from": 0.22,
+     "n": 6028,
+     "said_above_normal": 0.2635,
+     "landed_above_normal": 0.2382,
+     "hit": 0.5921
+    },
+    {
+     "from": 0.27,
+     "n": 2029,
+     "said_above_normal": 0.307,
+     "landed_above_normal": 0.2889,
+     "hit": 0.6121
+    }
+   ]
+  },
+  "Bookings 1X2": {
+   "markets": 3,
+   "trained_rows": 199178,
+   "blind_rows": 96018,
+   "blind_logloss": 0.6064,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 23748,
+     "said_above_normal": 0.0955,
+     "landed_above_normal": 0.0854,
+     "hit": 0.4434
+    },
+    {
+     "from": 0.06,
+     "n": 17278,
+     "said_above_normal": 0.1128,
+     "landed_above_normal": 0.1015,
+     "hit": 0.4648
+    },
+    {
+     "from": 0.08,
+     "n": 12679,
+     "said_above_normal": 0.1285,
+     "landed_above_normal": 0.1189,
+     "hit": 0.4795
+    },
+    {
+     "from": 0.1,
+     "n": 9137,
+     "said_above_normal": 0.1436,
+     "landed_above_normal": 0.1304,
+     "hit": 0.4845
+    },
+    {
+     "from": 0.12,
+     "n": 6221,
+     "said_above_normal": 0.1596,
+     "landed_above_normal": 0.1478,
+     "hit": 0.4935
+    },
+    {
+     "from": 0.15,
+     "n": 3233,
+     "said_above_normal": 0.1835,
+     "landed_above_normal": 0.1645,
+     "hit": 0.4964
+    },
+    {
+     "from": 0.18,
+     "n": 1446,
+     "said_above_normal": 0.2077,
+     "landed_above_normal": 0.1801,
+     "hit": 0.4986
+    },
+    {
+     "from": 0.22,
+     "n": 350,
+     "said_above_normal": 0.2421,
+     "landed_above_normal": 0.2196,
+     "hit": 0.5257
+    }
+   ]
+  },
+  "Bookings Handicap": {
+   "markets": 12,
+   "trained_rows": 199178,
+   "blind_rows": 384072,
+   "blind_logloss": 0.48,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 87969,
+     "said_above_normal": 0.0807,
+     "landed_above_normal": 0.0777,
+     "hit": 0.5434
+    },
+    {
+     "from": 0.06,
+     "n": 56769,
+     "said_above_normal": 0.0979,
+     "landed_above_normal": 0.095,
+     "hit": 0.5526
+    },
+    {
+     "from": 0.08,
+     "n": 35338,
+     "said_above_normal": 0.1152,
+     "landed_above_normal": 0.1132,
+     "hit": 0.5627
+    },
+    {
+     "from": 0.1,
+     "n": 21254,
+     "said_above_normal": 0.1324,
+     "landed_above_normal": 0.1318,
+     "hit": 0.575
+    },
+    {
+     "from": 0.12,
+     "n": 12260,
+     "said_above_normal": 0.1495,
+     "landed_above_normal": 0.156,
+     "hit": 0.5973
+    },
+    {
+     "from": 0.15,
+     "n": 4656,
+     "said_above_normal": 0.1764,
+     "landed_above_normal": 0.1845,
+     "hit": 0.6237
+    },
+    {
+     "from": 0.18,
+     "n": 1483,
+     "said_above_normal": 0.2056,
+     "landed_above_normal": 0.2101,
+     "hit": 0.6467
+    },
+    {
+     "from": 0.22,
+     "n": 330,
+     "said_above_normal": 0.2432,
+     "landed_above_normal": 0.2364,
+     "hit": 0.6727
+    }
+   ]
+  },
+  "Both Halves Over 0.5": {
+   "markets": 2,
+   "trained_rows": 304734,
+   "blind_rows": 64012,
+   "blind_logloss": 0.6748,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 16253,
+     "said_above_normal": 0.0805,
+     "landed_above_normal": 0.0811,
+     "hit": 0.5926
+    },
+    {
+     "from": 0.06,
+     "n": 10508,
+     "said_above_normal": 0.0975,
+     "landed_above_normal": 0.1002,
+     "hit": 0.6146
+    },
+    {
+     "from": 0.08,
+     "n": 6418,
+     "said_above_normal": 0.1155,
+     "landed_above_normal": 0.1253,
+     "hit": 0.643
+    },
+    {
+     "from": 0.1,
+     "n": 3774,
+     "said_above_normal": 0.1339,
+     "landed_above_normal": 0.1432,
+     "hit": 0.6648
+    },
+    {
+     "from": 0.12,
+     "n": 2186,
+     "said_above_normal": 0.1519,
+     "landed_above_normal": 0.1601,
+     "hit": 0.6825
+    },
+    {
+     "from": 0.15,
+     "n": 916,
+     "said_above_normal": 0.1775,
+     "landed_above_normal": 0.1733,
+     "hit": 0.69
+    },
+    {
+     "from": 0.18,
+     "n": 314,
+     "said_above_normal": 0.2035,
+     "landed_above_normal": 0.1892,
+     "hit": 0.6975
+    }
+   ]
+  },
+  "Both Halves Over X.5": {
+   "markets": 3,
+   "trained_rows": 304734,
+   "blind_rows": 96018,
+   "blind_logloss": 0.4086,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 9085,
+     "said_above_normal": 0.0668,
+     "landed_above_normal": 0.0607,
+     "hit": 0.6841
+    },
+    {
+     "from": 0.06,
+     "n": 4468,
+     "said_above_normal": 0.0851,
+     "landed_above_normal": 0.0731,
+     "hit": 0.6444
+    },
+    {
+     "from": 0.08,
+     "n": 2069,
+     "said_above_normal": 0.1044,
+     "landed_above_normal": 0.0913,
+     "hit": 0.6104
+    },
+    {
+     "from": 0.1,
+     "n": 959,
+     "said_above_normal": 0.1222,
+     "landed_above_normal": 0.114,
+     "hit": 0.5902
+    },
+    {
+     "from": 0.12,
+     "n": 417,
+     "said_above_normal": 0.1403,
+     "landed_above_normal": 0.1061,
+     "hit": 0.5564
+    }
+   ]
+  },
+  "Both Halves Under X.5": {
+   "markets": 6,
+   "trained_rows": 304734,
+   "blind_rows": 192036,
+   "blind_logloss": 0.494,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 36296,
+     "said_above_normal": 0.0819,
+     "landed_above_normal": 0.079,
+     "hit": 0.542
+    },
+    {
+     "from": 0.06,
+     "n": 22321,
+     "said_above_normal": 0.1025,
+     "landed_above_normal": 0.0993,
+     "hit": 0.5587
+    },
+    {
+     "from": 0.08,
+     "n": 13934,
+     "said_above_normal": 0.1224,
+     "landed_above_normal": 0.1191,
+     "hit": 0.5725
+    },
+    {
+     "from": 0.1,
+     "n": 8757,
+     "said_above_normal": 0.142,
+     "landed_above_normal": 0.1312,
+     "hit": 0.5801
+    },
+    {
+     "from": 0.12,
+     "n": 5549,
+     "said_above_normal": 0.1611,
+     "landed_above_normal": 0.1513,
+     "hit": 0.5873
+    },
+    {
+     "from": 0.15,
+     "n": 2841,
+     "said_above_normal": 0.1873,
+     "landed_above_normal": 0.1794,
+     "hit": 0.5998
+    },
+    {
+     "from": 0.18,
+     "n": 1357,
+     "said_above_normal": 0.2133,
+     "landed_above_normal": 0.1896,
+     "hit": 0.5696
+    },
+    {
+     "from": 0.22,
+     "n": 432,
+     "said_above_normal": 0.2475,
+     "landed_above_normal": 0.204,
+     "hit": 0.5301
+    }
+   ]
+  },
+  "Corner Handicap": {
+   "markets": 8,
+   "trained_rows": 191870,
+   "blind_rows": 238384,
+   "blind_logloss": 0.5624,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 82600,
+     "said_above_normal": 0.1289,
+     "landed_above_normal": 0.1385,
+     "hit": 0.672
+    },
+    {
+     "from": 0.06,
+     "n": 69488,
+     "said_above_normal": 0.1439,
+     "landed_above_normal": 0.1534,
+     "hit": 0.6865
+    },
+    {
+     "from": 0.08,
+     "n": 57867,
+     "said_above_normal": 0.1587,
+     "landed_above_normal": 0.1691,
+     "hit": 0.6996
+    },
+    {
+     "from": 0.1,
+     "n": 47221,
+     "said_above_normal": 0.1743,
+     "landed_above_normal": 0.1868,
+     "hit": 0.711
+    },
+    {
+     "from": 0.12,
+     "n": 37796,
+     "said_above_normal": 0.1903,
+     "landed_above_normal": 0.2048,
+     "hit": 0.72
+    },
+    {
+     "from": 0.15,
+     "n": 26537,
+     "said_above_normal": 0.2141,
+     "landed_above_normal": 0.2309,
+     "hit": 0.7319
+    },
+    {
+     "from": 0.18,
+     "n": 17862,
+     "said_above_normal": 0.2383,
+     "landed_above_normal": 0.2582,
+     "hit": 0.7372
+    },
+    {
+     "from": 0.22,
+     "n": 10056,
+     "said_above_normal": 0.2691,
+     "landed_above_normal": 0.2963,
+     "hit": 0.7436
+    },
+    {
+     "from": 0.27,
+     "n": 3789,
+     "said_above_normal": 0.3129,
+     "landed_above_normal": 0.3625,
+     "hit": 0.7287
+    }
+   ]
+  },
+  "Corner Range": {
+   "markets": 3,
+   "trained_rows": 191870,
+   "blind_rows": 89394,
+   "blind_logloss": 0.6299,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 16761,
+     "said_above_normal": 0.0783,
+     "landed_above_normal": 0.0705,
+     "hit": 0.3701
+    },
+    {
+     "from": 0.06,
+     "n": 10311,
+     "said_above_normal": 0.0966,
+     "landed_above_normal": 0.0842,
+     "hit": 0.3804
+    },
+    {
+     "from": 0.08,
+     "n": 6129,
+     "said_above_normal": 0.1152,
+     "landed_above_normal": 0.1032,
+     "hit": 0.3984
+    },
+    {
+     "from": 0.1,
+     "n": 3522,
+     "said_above_normal": 0.1346,
+     "landed_above_normal": 0.1276,
+     "hit": 0.4236
+    },
+    {
+     "from": 0.12,
+     "n": 2047,
+     "said_above_normal": 0.1531,
+     "landed_above_normal": 0.1356,
+     "hit": 0.4309
+    },
+    {
+     "from": 0.15,
+     "n": 890,
+     "said_above_normal": 0.1795,
+     "landed_above_normal": 0.1528,
+     "hit": 0.4461
+    },
+    {
+     "from": 0.18,
+     "n": 357,
+     "said_above_normal": 0.2045,
+     "landed_above_normal": 0.1673,
+     "hit": 0.4566
+    }
+   ]
+  },
+  "Corners": {
+   "markets": 10,
+   "trained_rows": 191870,
+   "blind_rows": 297980,
+   "blind_logloss": 0.6216,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 82214,
+     "said_above_normal": 0.0804,
+     "landed_above_normal": 0.0709,
+     "hit": 0.5094
+    },
+    {
+     "from": 0.06,
+     "n": 54837,
+     "said_above_normal": 0.0958,
+     "landed_above_normal": 0.0855,
+     "hit": 0.5151
+    },
+    {
+     "from": 0.08,
+     "n": 33869,
+     "said_above_normal": 0.1121,
+     "landed_above_normal": 0.1,
+     "hit": 0.5204
+    },
+    {
+     "from": 0.1,
+     "n": 19270,
+     "said_above_normal": 0.1293,
+     "landed_above_normal": 0.1176,
+     "hit": 0.5317
+    },
+    {
+     "from": 0.12,
+     "n": 10181,
+     "said_above_normal": 0.1473,
+     "landed_above_normal": 0.135,
+     "hit": 0.5451
+    },
+    {
+     "from": 0.15,
+     "n": 3593,
+     "said_above_normal": 0.1743,
+     "landed_above_normal": 0.1621,
+     "hit": 0.5672
+    },
+    {
+     "from": 0.18,
+     "n": 1154,
+     "said_above_normal": 0.1993,
+     "landed_above_normal": 0.1754,
+     "hit": 0.578
+    }
+   ]
+  },
+  "Corners 1X2": {
+   "markets": 3,
+   "trained_rows": 191870,
+   "blind_rows": 89394,
+   "blind_logloss": 0.5232,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 21920,
+     "said_above_normal": 0.1392,
+     "landed_above_normal": 0.1453,
+     "hit": 0.587
+    },
+    {
+     "from": 0.06,
+     "n": 18447,
+     "said_above_normal": 0.1561,
+     "landed_above_normal": 0.1621,
+     "hit": 0.6071
+    },
+    {
+     "from": 0.08,
+     "n": 15544,
+     "said_above_normal": 0.1722,
+     "landed_above_normal": 0.1828,
+     "hit": 0.6278
+    },
+    {
+     "from": 0.1,
+     "n": 12956,
+     "said_above_normal": 0.1887,
+     "landed_above_normal": 0.1991,
+     "hit": 0.6441
+    },
+    {
+     "from": 0.12,
+     "n": 10825,
+     "said_above_normal": 0.2042,
+     "landed_above_normal": 0.2167,
+     "hit": 0.6621
+    },
+    {
+     "from": 0.15,
+     "n": 8112,
+     "said_above_normal": 0.2275,
+     "landed_above_normal": 0.2451,
+     "hit": 0.6902
+    },
+    {
+     "from": 0.18,
+     "n": 5927,
+     "said_above_normal": 0.2507,
+     "landed_above_normal": 0.2685,
+     "hit": 0.7113
+    },
+    {
+     "from": 0.22,
+     "n": 3745,
+     "said_above_normal": 0.2812,
+     "landed_above_normal": 0.3064,
+     "hit": 0.7405
+    },
+    {
+     "from": 0.27,
+     "n": 1942,
+     "said_above_normal": 0.3163,
+     "landed_above_normal": 0.3593,
+     "hit": 0.7719
+    }
+   ]
+  },
+  "Correct Score": {
+   "markets": 26,
+   "trained_rows": 380906,
+   "blind_rows": 1315002,
+   "blind_logloss": 0.146,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 27821,
+     "said_above_normal": 0.0563,
+     "landed_above_normal": 0.043,
+     "hit": 0.0971
+    },
+    {
+     "from": 0.06,
+     "n": 7814,
+     "said_above_normal": 0.0784,
+     "landed_above_normal": 0.062,
+     "hit": 0.1131
+    },
+    {
+     "from": 0.08,
+     "n": 2582,
+     "said_above_normal": 0.0996,
+     "landed_above_normal": 0.0779,
+     "hit": 0.1266
+    },
+    {
+     "from": 0.1,
+     "n": 937,
+     "said_above_normal": 0.1198,
+     "landed_above_normal": 0.0944,
+     "hit": 0.1419
+    },
+    {
+     "from": 0.12,
+     "n": 331,
+     "said_above_normal": 0.1408,
+     "landed_above_normal": 0.0897,
+     "hit": 0.136
+    }
+   ]
+  },
+  "Correct Score BG": {
+   "markets": 36,
+   "trained_rows": 380906,
+   "blind_rows": 1820772,
+   "blind_logloss": 0.1056,
+   "threshold": null,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 33433,
+     "said_above_normal": 0.0572,
+     "landed_above_normal": 0.0305,
+     "hit": 0.0867
+    },
+    {
+     "from": 0.06,
+     "n": 10247,
+     "said_above_normal": 0.0782,
+     "landed_above_normal": 0.0373,
+     "hit": 0.0916
+    },
+    {
+     "from": 0.08,
+     "n": 3353,
+     "said_above_normal": 0.0989,
+     "landed_above_normal": 0.0434,
+     "hit": 0.0957
+    },
+    {
+     "from": 0.1,
+     "n": 1135,
+     "said_above_normal": 0.1201,
+     "landed_above_normal": 0.0391,
+     "hit": 0.089
+    },
+    {
+     "from": 0.12,
+     "n": 404,
+     "said_above_normal": 0.1408,
+     "landed_above_normal": 0.0337,
+     "hit": 0.0817
+    }
+   ]
+  },
+  "Correct score [x:y]": {
+   "markets": 27,
+   "trained_rows": 380906,
+   "blind_rows": 1365579,
+   "blind_logloss": 0.1266,
+   "threshold": null,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 30528,
+     "said_above_normal": 0.0554,
+     "landed_above_normal": 0.0347,
+     "hit": 0.0913
+    },
+    {
+     "from": 0.06,
+     "n": 8091,
+     "said_above_normal": 0.0766,
+     "landed_above_normal": 0.0491,
+     "hit": 0.1049
+    },
+    {
+     "from": 0.08,
+     "n": 2354,
+     "said_above_normal": 0.0978,
+     "landed_above_normal": 0.0585,
+     "hit": 0.1151
+    },
+    {
+     "from": 0.1,
+     "n": 754,
+     "said_above_normal": 0.1179,
+     "landed_above_normal": 0.0446,
+     "hit": 0.1021
+    },
+    {
+     "from": 0.12,
+     "n": 242,
+     "said_above_normal": 0.1379,
+     "landed_above_normal": 0.0066,
+     "hit": 0.0661
+    }
+   ]
+  },
+  "DC & 1st Half Both Teams Score": {
+   "markets": 6,
+   "trained_rows": 304734,
+   "blind_rows": 192036,
+   "blind_logloss": 0.5188,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 38097,
+     "said_above_normal": 0.0988,
+     "landed_above_normal": 0.0977,
+     "hit": 0.5112
+    },
+    {
+     "from": 0.06,
+     "n": 25734,
+     "said_above_normal": 0.1227,
+     "landed_above_normal": 0.1221,
+     "hit": 0.5692
+    },
+    {
+     "from": 0.08,
+     "n": 18651,
+     "said_above_normal": 0.143,
+     "landed_above_normal": 0.1424,
+     "hit": 0.6076
+    },
+    {
+     "from": 0.1,
+     "n": 14174,
+     "said_above_normal": 0.16,
+     "landed_above_normal": 0.1605,
+     "hit": 0.6369
+    },
+    {
+     "from": 0.12,
+     "n": 10922,
+     "said_above_normal": 0.175,
+     "landed_above_normal": 0.1775,
+     "hit": 0.6576
+    },
+    {
+     "from": 0.15,
+     "n": 7190,
+     "said_above_normal": 0.1961,
+     "landed_above_normal": 0.2007,
+     "hit": 0.6772
+    },
+    {
+     "from": 0.18,
+     "n": 4230,
+     "said_above_normal": 0.2184,
+     "landed_above_normal": 0.2289,
+     "hit": 0.6934
+    },
+    {
+     "from": 0.22,
+     "n": 1753,
+     "said_above_normal": 0.2479,
+     "landed_above_normal": 0.2647,
+     "hit": 0.7136
+    },
+    {
+     "from": 0.27,
+     "n": 285,
+     "said_above_normal": 0.2867,
+     "landed_above_normal": 0.3252,
+     "hit": 0.7614
+    }
+   ]
+  },
+  "DC & 2nd Half Both Teams Score": {
+   "markets": 6,
+   "trained_rows": 304734,
+   "blind_rows": 192036,
+   "blind_logloss": 0.5597,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 46035,
+     "said_above_normal": 0.0887,
+     "landed_above_normal": 0.0861,
+     "hit": 0.4375
+    },
+    {
+     "from": 0.06,
+     "n": 30200,
+     "said_above_normal": 0.1094,
+     "landed_above_normal": 0.1073,
+     "hit": 0.4851
+    },
+    {
+     "from": 0.08,
+     "n": 20214,
+     "said_above_normal": 0.1292,
+     "landed_above_normal": 0.128,
+     "hit": 0.5252
+    },
+    {
+     "from": 0.1,
+     "n": 13376,
+     "said_above_normal": 0.1495,
+     "landed_above_normal": 0.1516,
+     "hit": 0.563
+    },
+    {
+     "from": 0.12,
+     "n": 9182,
+     "said_above_normal": 0.168,
+     "landed_above_normal": 0.1707,
+     "hit": 0.5929
+    },
+    {
+     "from": 0.15,
+     "n": 5163,
+     "said_above_normal": 0.1945,
+     "landed_above_normal": 0.2063,
+     "hit": 0.6353
+    },
+    {
+     "from": 0.18,
+     "n": 2812,
+     "said_above_normal": 0.2201,
+     "landed_above_normal": 0.2307,
+     "hit": 0.659
+    },
+    {
+     "from": 0.22,
+     "n": 1156,
+     "said_above_normal": 0.253,
+     "landed_above_normal": 0.2671,
+     "hit": 0.6791
+    },
+    {
+     "from": 0.27,
+     "n": 297,
+     "said_above_normal": 0.2903,
+     "landed_above_normal": 0.2852,
+     "hit": 0.6801
+    }
+   ]
+  },
+  "Double Chance": {
+   "markets": 3,
+   "trained_rows": 380906,
+   "blind_rows": 151731,
+   "blind_logloss": 0.589,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 47803,
+     "said_above_normal": 0.1202,
+     "landed_above_normal": 0.1255,
+     "hit": 0.7664
+    },
+    {
+     "from": 0.06,
+     "n": 38721,
+     "said_above_normal": 0.1368,
+     "landed_above_normal": 0.1419,
+     "hit": 0.7768
+    },
+    {
+     "from": 0.08,
+     "n": 31150,
+     "said_above_normal": 0.153,
+     "landed_above_normal": 0.1584,
+     "hit": 0.7861
+    },
+    {
+     "from": 0.1,
+     "n": 24521,
+     "said_above_normal": 0.1701,
+     "landed_above_normal": 0.1753,
+     "hit": 0.7952
+    },
+    {
+     "from": 0.12,
+     "n": 19000,
+     "said_above_normal": 0.1877,
+     "landed_above_normal": 0.1942,
+     "hit": 0.8063
+    },
+    {
+     "from": 0.15,
+     "n": 13157,
+     "said_above_normal": 0.2115,
+     "landed_above_normal": 0.2237,
+     "hit": 0.8269
+    },
+    {
+     "from": 0.18,
+     "n": 8304,
+     "said_above_normal": 0.239,
+     "landed_above_normal": 0.2525,
+     "hit": 0.8438
+    },
+    {
+     "from": 0.22,
+     "n": 4293,
+     "said_above_normal": 0.2773,
+     "landed_above_normal": 0.2936,
+     "hit": 0.8682
+    },
+    {
+     "from": 0.27,
+     "n": 2031,
+     "said_above_normal": 0.3177,
+     "landed_above_normal": 0.3321,
+     "hit": 0.8789
+    }
+   ]
+  },
+  "Double Chance & GG/NG": {
+   "markets": 6,
+   "trained_rows": 380906,
+   "blind_rows": 303462,
+   "blind_logloss": 0.6182,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 70788,
+     "said_above_normal": 0.0809,
+     "landed_above_normal": 0.0772,
+     "hit": 0.3875
+    },
+    {
+     "from": 0.06,
+     "n": 44007,
+     "said_above_normal": 0.1001,
+     "landed_above_normal": 0.0956,
+     "hit": 0.3982
+    },
+    {
+     "from": 0.08,
+     "n": 26935,
+     "said_above_normal": 0.1197,
+     "landed_above_normal": 0.112,
+     "hit": 0.4061
+    },
+    {
+     "from": 0.1,
+     "n": 16296,
+     "said_above_normal": 0.1396,
+     "landed_above_normal": 0.1324,
+     "hit": 0.4172
+    },
+    {
+     "from": 0.12,
+     "n": 9762,
+     "said_above_normal": 0.16,
+     "landed_above_normal": 0.1493,
+     "hit": 0.4246
+    },
+    {
+     "from": 0.15,
+     "n": 4669,
+     "said_above_normal": 0.1894,
+     "landed_above_normal": 0.1729,
+     "hit": 0.4356
+    },
+    {
+     "from": 0.18,
+     "n": 2295,
+     "said_above_normal": 0.2166,
+     "landed_above_normal": 0.2032,
+     "hit": 0.4575
+    },
+    {
+     "from": 0.22,
+     "n": 840,
+     "said_above_normal": 0.2499,
+     "landed_above_normal": 0.2128,
+     "hit": 0.4595
+    },
+    {
+     "from": 0.27,
+     "n": 154,
+     "said_above_normal": 0.293,
+     "landed_above_normal": 0.1907,
+     "hit": 0.4221
+    }
+   ]
+  },
+  "Double Chance & Total": {
+   "markets": 23,
+   "trained_rows": 380906,
+   "blind_rows": 1163271,
+   "blind_logloss": 0.5582,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 259836,
+     "said_above_normal": 0.0904,
+     "landed_above_normal": 0.0939,
+     "hit": 0.4237
+    },
+    {
+     "from": 0.06,
+     "n": 165212,
+     "said_above_normal": 0.114,
+     "landed_above_normal": 0.1232,
+     "hit": 0.4644
+    },
+    {
+     "from": 0.08,
+     "n": 107506,
+     "said_above_normal": 0.1382,
+     "landed_above_normal": 0.1518,
+     "hit": 0.4969
+    },
+    {
+     "from": 0.1,
+     "n": 73352,
+     "said_above_normal": 0.161,
+     "landed_above_normal": 0.1756,
+     "hit": 0.5211
+    },
+    {
+     "from": 0.12,
+     "n": 52420,
+     "said_above_normal": 0.1816,
+     "landed_above_normal": 0.1953,
+     "hit": 0.5419
+    },
+    {
+     "from": 0.15,
+     "n": 32826,
+     "said_above_normal": 0.2103,
+     "landed_above_normal": 0.2224,
+     "hit": 0.5688
+    },
+    {
+     "from": 0.18,
+     "n": 20649,
+     "said_above_normal": 0.2377,
+     "landed_above_normal": 0.2516,
+     "hit": 0.5933
+    },
+    {
+     "from": 0.22,
+     "n": 10696,
+     "said_above_normal": 0.2746,
+     "landed_above_normal": 0.2851,
+     "hit": 0.6082
+    },
+    {
+     "from": 0.27,
+     "n": 4756,
+     "said_above_normal": 0.3159,
+     "landed_above_normal": 0.3254,
+     "hit": 0.6259
+    }
+   ]
+  },
+  "Draw No Bet": {
+   "markets": 2,
+   "trained_rows": 279084,
+   "blind_rows": 74746,
+   "blind_logloss": 0.5952,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 30242,
+     "said_above_normal": 0.1771,
+     "landed_above_normal": 0.1829,
+     "hit": 0.678
+    },
+    {
+     "from": 0.06,
+     "n": 27545,
+     "said_above_normal": 0.1895,
+     "landed_above_normal": 0.1942,
+     "hit": 0.6883
+    },
+    {
+     "from": 0.08,
+     "n": 24799,
+     "said_above_normal": 0.2028,
+     "landed_above_normal": 0.208,
+     "hit": 0.7005
+    },
+    {
+     "from": 0.1,
+     "n": 22153,
+     "said_above_normal": 0.2162,
+     "landed_above_normal": 0.2236,
+     "hit": 0.714
+    },
+    {
+     "from": 0.12,
+     "n": 19579,
+     "said_above_normal": 0.2302,
+     "landed_above_normal": 0.2384,
+     "hit": 0.7258
+    },
+    {
+     "from": 0.15,
+     "n": 15813,
+     "said_above_normal": 0.2529,
+     "landed_above_normal": 0.2606,
+     "hit": 0.7422
+    },
+    {
+     "from": 0.18,
+     "n": 12414,
+     "said_above_normal": 0.2771,
+     "landed_above_normal": 0.287,
+     "hit": 0.7628
+    },
+    {
+     "from": 0.22,
+     "n": 8800,
+     "said_above_normal": 0.3092,
+     "landed_above_normal": 0.3213,
+     "hit": 0.7909
+    },
+    {
+     "from": 0.27,
+     "n": 5366,
+     "said_above_normal": 0.3509,
+     "landed_above_normal": 0.3679,
+     "hit": 0.8233
+    }
+   ]
+  },
+  "Draw Or Any Clean Sheet": {
+   "markets": 1,
+   "trained_rows": 380906,
+   "blind_rows": 50577,
+   "blind_logloss": 0.6398,
+   "threshold": 0.1,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 7035,
+     "said_above_normal": 0.0634,
+     "landed_above_normal": 0.0327,
+     "hit": 0.6896
+    },
+    {
+     "from": 0.06,
+     "n": 3161,
+     "said_above_normal": 0.081,
+     "landed_above_normal": 0.0519,
+     "hit": 0.709
+    },
+    {
+     "from": 0.08,
+     "n": 1302,
+     "said_above_normal": 0.0984,
+     "landed_above_normal": 0.0704,
+     "hit": 0.7304
+    },
+    {
+     "from": 0.1,
+     "n": 459,
+     "said_above_normal": 0.1164,
+     "landed_above_normal": 0.0892,
+     "hit": 0.7538
+    }
+   ]
+  },
+  "Draw Or GG/NG": {
+   "markets": 4,
+   "trained_rows": 380906,
+   "blind_rows": 202308,
+   "blind_logloss": 0.6538,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 26748,
+     "said_above_normal": 0.0623,
+     "landed_above_normal": 0.0594,
+     "hit": 0.5147
+    },
+    {
+     "from": 0.06,
+     "n": 10971,
+     "said_above_normal": 0.082,
+     "landed_above_normal": 0.0748,
+     "hit": 0.5021
+    },
+    {
+     "from": 0.08,
+     "n": 4177,
+     "said_above_normal": 0.1041,
+     "landed_above_normal": 0.0989,
+     "hit": 0.4999
+    },
+    {
+     "from": 0.1,
+     "n": 1711,
+     "said_above_normal": 0.1268,
+     "landed_above_normal": 0.1089,
+     "hit": 0.4857
+    },
+    {
+     "from": 0.12,
+     "n": 802,
+     "said_above_normal": 0.1476,
+     "landed_above_normal": 0.1087,
+     "hit": 0.4825
+    },
+    {
+     "from": 0.15,
+     "n": 287,
+     "said_above_normal": 0.1748,
+     "landed_above_normal": 0.0965,
+     "hit": 0.4808
+    }
+   ]
+  },
+  "Draw Or Over X.5": {
+   "markets": 10,
+   "trained_rows": 380906,
+   "blind_rows": 505770,
+   "blind_logloss": 0.4859,
+   "threshold": null,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 45218,
+     "said_above_normal": 0.0582,
+     "landed_above_normal": 0.0422,
+     "hit": 0.5267
+    },
+    {
+     "from": 0.06,
+     "n": 15355,
+     "said_above_normal": 0.0775,
+     "landed_above_normal": 0.0542,
+     "hit": 0.5757
+    },
+    {
+     "from": 0.08,
+     "n": 4992,
+     "said_above_normal": 0.0966,
+     "landed_above_normal": 0.067,
+     "hit": 0.6206
+    },
+    {
+     "from": 0.1,
+     "n": 1584,
+     "said_above_normal": 0.1147,
+     "landed_above_normal": 0.068,
+     "hit": 0.6256
+    },
+    {
+     "from": 0.12,
+     "n": 419,
+     "said_above_normal": 0.1331,
+     "landed_above_normal": 0.0786,
+     "hit": 0.6325
+    }
+   ]
+  },
+  "Draw Or Under X.5": {
+   "markets": 10,
+   "trained_rows": 380906,
+   "blind_rows": 505770,
+   "blind_logloss": 0.5629,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 104096,
+     "said_above_normal": 0.0802,
+     "landed_above_normal": 0.0705,
+     "hit": 0.4903
+    },
+    {
+     "from": 0.06,
+     "n": 61571,
+     "said_above_normal": 0.1016,
+     "landed_above_normal": 0.0933,
+     "hit": 0.5098
+    },
+    {
+     "from": 0.08,
+     "n": 36895,
+     "said_above_normal": 0.1234,
+     "landed_above_normal": 0.1144,
+     "hit": 0.5243
+    },
+    {
+     "from": 0.1,
+     "n": 22576,
+     "said_above_normal": 0.1451,
+     "landed_above_normal": 0.1368,
+     "hit": 0.5368
+    },
+    {
+     "from": 0.12,
+     "n": 14188,
+     "said_above_normal": 0.1664,
+     "landed_above_normal": 0.1575,
+     "hit": 0.5442
+    },
+    {
+     "from": 0.15,
+     "n": 7553,
+     "said_above_normal": 0.1958,
+     "landed_above_normal": 0.1794,
+     "hit": 0.5573
+    },
+    {
+     "from": 0.18,
+     "n": 4227,
+     "said_above_normal": 0.2213,
+     "landed_above_normal": 0.2097,
+     "hit": 0.59
+    },
+    {
+     "from": 0.22,
+     "n": 1752,
+     "said_above_normal": 0.2547,
+     "landed_above_normal": 0.2378,
+     "hit": 0.6239
+    },
+    {
+     "from": 0.27,
+     "n": 461,
+     "said_above_normal": 0.2956,
+     "landed_above_normal": 0.2588,
+     "hit": 0.6377
+    }
+   ]
+  },
+  "Exact Bookings": {
+   "markets": 10,
+   "trained_rows": 199178,
+   "blind_rows": 320060,
+   "blind_logloss": 0.2627,
+   "threshold": 0.1,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 27593,
+     "said_above_normal": 0.0709,
+     "landed_above_normal": 0.0475,
+     "hit": 0.2144
+    },
+    {
+     "from": 0.06,
+     "n": 11118,
+     "said_above_normal": 0.1044,
+     "landed_above_normal": 0.0683,
+     "hit": 0.3076
+    },
+    {
+     "from": 0.08,
+     "n": 5876,
+     "said_above_normal": 0.1367,
+     "landed_above_normal": 0.1013,
+     "hit": 0.4054
+    },
+    {
+     "from": 0.1,
+     "n": 3854,
+     "said_above_normal": 0.1619,
+     "landed_above_normal": 0.134,
+     "hit": 0.4655
+    },
+    {
+     "from": 0.12,
+     "n": 2812,
+     "said_above_normal": 0.1815,
+     "landed_above_normal": 0.153,
+     "hit": 0.4858
+    },
+    {
+     "from": 0.15,
+     "n": 1782,
+     "said_above_normal": 0.2088,
+     "landed_above_normal": 0.1991,
+     "hit": 0.5202
+    },
+    {
+     "from": 0.18,
+     "n": 1158,
+     "said_above_normal": 0.2332,
+     "landed_above_normal": 0.2486,
+     "hit": 0.5587
+    },
+    {
+     "from": 0.22,
+     "n": 584,
+     "said_above_normal": 0.2672,
+     "landed_above_normal": 0.2895,
+     "hit": 0.5856
+    },
+    {
+     "from": 0.27,
+     "n": 223,
+     "said_above_normal": 0.309,
+     "landed_above_normal": 0.3267,
+     "hit": 0.6054
+    }
+   ]
+  },
+  "Exact Goals": {
+   "markets": 7,
+   "trained_rows": 380906,
+   "blind_rows": 354039,
+   "blind_logloss": 0.3882,
+   "threshold": 0.12,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 16538,
+     "said_above_normal": 0.0587,
+     "landed_above_normal": 0.0403,
+     "hit": 0.1579
+    },
+    {
+     "from": 0.06,
+     "n": 5372,
+     "said_above_normal": 0.0805,
+     "landed_above_normal": 0.0607,
+     "hit": 0.1646
+    },
+    {
+     "from": 0.08,
+     "n": 1864,
+     "said_above_normal": 0.1039,
+     "landed_above_normal": 0.0656,
+     "hit": 0.1561
+    },
+    {
+     "from": 0.1,
+     "n": 763,
+     "said_above_normal": 0.1264,
+     "landed_above_normal": 0.0856,
+     "hit": 0.1625
+    },
+    {
+     "from": 0.12,
+     "n": 337,
+     "said_above_normal": 0.149,
+     "landed_above_normal": 0.1182,
+     "hit": 0.1869
+    }
+   ]
+  },
+  "Excluded Goals": {
+   "markets": 18,
+   "trained_rows": 363930,
+   "blind_rows": 836102,
+   "blind_logloss": 0.4999,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 99654,
+     "said_above_normal": 0.0717,
+     "landed_above_normal": 0.0777,
+     "hit": 0.8165
+    },
+    {
+     "from": 0.06,
+     "n": 52292,
+     "said_above_normal": 0.0925,
+     "landed_above_normal": 0.1048,
+     "hit": 0.8302
+    },
+    {
+     "from": 0.08,
+     "n": 28680,
+     "said_above_normal": 0.1118,
+     "landed_above_normal": 0.129,
+     "hit": 0.8435
+    },
+    {
+     "from": 0.1,
+     "n": 15262,
+     "said_above_normal": 0.1319,
+     "landed_above_normal": 0.1539,
+     "hit": 0.8582
+    },
+    {
+     "from": 0.12,
+     "n": 7938,
+     "said_above_normal": 0.1532,
+     "landed_above_normal": 0.1803,
+     "hit": 0.8704
+    },
+    {
+     "from": 0.15,
+     "n": 3355,
+     "said_above_normal": 0.1816,
+     "landed_above_normal": 0.2143,
+     "hit": 0.8852
+    },
+    {
+     "from": 0.18,
+     "n": 1406,
+     "said_above_normal": 0.2077,
+     "landed_above_normal": 0.2502,
+     "hit": 0.8997
+    },
+    {
+     "from": 0.22,
+     "n": 364,
+     "said_above_normal": 0.2387,
+     "landed_above_normal": 0.2861,
+     "hit": 0.9066
+    }
+   ]
+  },
+  "GG in Both Halves Yes/No": {
+   "markets": 2,
+   "trained_rows": 304734,
+   "blind_rows": 64012,
+   "blind_logloss": 0.2093,
+   "threshold": null,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 877,
+     "said_above_normal": 0.0556,
+     "landed_above_normal": 0.0424,
+     "hit": 0.0924
+    },
+    {
+     "from": 0.06,
+     "n": 247,
+     "said_above_normal": 0.0759,
+     "landed_above_normal": 0.0394,
+     "hit": 0.0891
+    }
+   ]
+  },
+  "GG/NG": {
+   "markets": 2,
+   "trained_rows": 380906,
+   "blind_rows": 101154,
+   "blind_logloss": 0.6866,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 16285,
+     "said_above_normal": 0.0655,
+     "landed_above_normal": 0.0634,
+     "hit": 0.5464
+    },
+    {
+     "from": 0.06,
+     "n": 7820,
+     "said_above_normal": 0.0836,
+     "landed_above_normal": 0.0808,
+     "hit": 0.5639
+    },
+    {
+     "from": 0.08,
+     "n": 3517,
+     "said_above_normal": 0.1014,
+     "landed_above_normal": 0.0892,
+     "hit": 0.5735
+    },
+    {
+     "from": 0.1,
+     "n": 1388,
+     "said_above_normal": 0.1213,
+     "landed_above_normal": 0.0842,
+     "hit": 0.5713
+    },
+    {
+     "from": 0.12,
+     "n": 548,
+     "said_above_normal": 0.1409,
+     "landed_above_normal": 0.1215,
+     "hit": 0.6131
+    }
+   ]
+  },
+  "GG/NG 2+": {
+   "markets": 2,
+   "trained_rows": 380906,
+   "blind_rows": 101154,
+   "blind_logloss": 0.413,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 8124,
+     "said_above_normal": 0.0585,
+     "landed_above_normal": 0.0507,
+     "hit": 0.372
+    },
+    {
+     "from": 0.06,
+     "n": 2403,
+     "said_above_normal": 0.0832,
+     "landed_above_normal": 0.0666,
+     "hit": 0.2655
+    },
+    {
+     "from": 0.08,
+     "n": 886,
+     "said_above_normal": 0.1102,
+     "landed_above_normal": 0.0918,
+     "hit": 0.2212
+    },
+    {
+     "from": 0.1,
+     "n": 419,
+     "said_above_normal": 0.1346,
+     "landed_above_normal": 0.1003,
+     "hit": 0.2315
+    },
+    {
+     "from": 0.12,
+     "n": 252,
+     "said_above_normal": 0.1512,
+     "landed_above_normal": 0.1056,
+     "hit": 0.2381
+    }
+   ]
+  },
+  "Goal Bounds": {
+   "markets": 47,
+   "trained_rows": 366449,
+   "blind_rows": 2209980,
+   "blind_logloss": 0.5536,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 344498,
+     "said_above_normal": 0.0742,
+     "landed_above_normal": 0.0749,
+     "hit": 0.4777
+    },
+    {
+     "from": 0.06,
+     "n": 185640,
+     "said_above_normal": 0.0959,
+     "landed_above_normal": 0.1036,
+     "hit": 0.4982
+    },
+    {
+     "from": 0.08,
+     "n": 102806,
+     "said_above_normal": 0.1176,
+     "landed_above_normal": 0.1333,
+     "hit": 0.514
+    },
+    {
+     "from": 0.1,
+     "n": 57927,
+     "said_above_normal": 0.1398,
+     "landed_above_normal": 0.1626,
+     "hit": 0.528
+    },
+    {
+     "from": 0.12,
+     "n": 34067,
+     "said_above_normal": 0.1613,
+     "landed_above_normal": 0.1912,
+     "hit": 0.5465
+    },
+    {
+     "from": 0.15,
+     "n": 16144,
+     "said_above_normal": 0.1929,
+     "landed_above_normal": 0.2326,
+     "hit": 0.5717
+    },
+    {
+     "from": 0.18,
+     "n": 8118,
+     "said_above_normal": 0.2222,
+     "landed_above_normal": 0.274,
+     "hit": 0.6063
+    },
+    {
+     "from": 0.22,
+     "n": 3443,
+     "said_above_normal": 0.2559,
+     "landed_above_normal": 0.3204,
+     "hit": 0.6561
+    },
+    {
+     "from": 0.27,
+     "n": 946,
+     "said_above_normal": 0.2933,
+     "landed_above_normal": 0.3816,
+     "hit": 0.7178
+    }
+   ]
+  },
+  "Goal Range": {
+   "markets": 4,
+   "trained_rows": 380906,
+   "blind_rows": 202308,
+   "blind_logloss": 0.4793,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 21915,
+     "said_above_normal": 0.0755,
+     "landed_above_normal": 0.0652,
+     "hit": 0.3073
+    },
+    {
+     "from": 0.06,
+     "n": 12734,
+     "said_above_normal": 0.0946,
+     "landed_above_normal": 0.0772,
+     "hit": 0.3192
+    },
+    {
+     "from": 0.08,
+     "n": 7166,
+     "said_above_normal": 0.1143,
+     "landed_above_normal": 0.0939,
+     "hit": 0.3381
+    },
+    {
+     "from": 0.1,
+     "n": 3969,
+     "said_above_normal": 0.1347,
+     "landed_above_normal": 0.11,
+     "hit": 0.356
+    },
+    {
+     "from": 0.12,
+     "n": 2226,
+     "said_above_normal": 0.1549,
+     "landed_above_normal": 0.1297,
+     "hit": 0.3756
+    },
+    {
+     "from": 0.15,
+     "n": 970,
+     "said_above_normal": 0.1835,
+     "landed_above_normal": 0.1594,
+     "hit": 0.4041
+    },
+    {
+     "from": 0.18,
+     "n": 410,
+     "said_above_normal": 0.2113,
+     "landed_above_normal": 0.1719,
+     "hit": 0.4122
+    }
+   ]
+  },
+  "HT Away to Win to Nil Yes/No": {
+   "markets": 2,
+   "trained_rows": 304734,
+   "blind_rows": 64012,
+   "blind_logloss": 0.5039,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 18672,
+     "said_above_normal": 0.0941,
+     "landed_above_normal": 0.0958,
+     "hit": 0.5588
+    },
+    {
+     "from": 0.06,
+     "n": 12789,
+     "said_above_normal": 0.1145,
+     "landed_above_normal": 0.1144,
+     "hit": 0.553
+    },
+    {
+     "from": 0.08,
+     "n": 8805,
+     "said_above_normal": 0.135,
+     "landed_above_normal": 0.1338,
+     "hit": 0.5531
+    },
+    {
+     "from": 0.1,
+     "n": 6031,
+     "said_above_normal": 0.1558,
+     "landed_above_normal": 0.1582,
+     "hit": 0.5609
+    },
+    {
+     "from": 0.12,
+     "n": 4023,
+     "said_above_normal": 0.179,
+     "landed_above_normal": 0.1785,
+     "hit": 0.5573
+    },
+    {
+     "from": 0.15,
+     "n": 2160,
+     "said_above_normal": 0.2177,
+     "landed_above_normal": 0.2122,
+     "hit": 0.4787
+    },
+    {
+     "from": 0.18,
+     "n": 1422,
+     "said_above_normal": 0.2465,
+     "landed_above_normal": 0.2236,
+     "hit": 0.4269
+    },
+    {
+     "from": 0.22,
+     "n": 877,
+     "said_above_normal": 0.276,
+     "landed_above_normal": 0.2431,
+     "hit": 0.4458
+    },
+    {
+     "from": 0.27,
+     "n": 421,
+     "said_above_normal": 0.3115,
+     "landed_above_normal": 0.2967,
+     "hit": 0.4988
+    }
+   ]
+  },
+  "HT DC and Over/Under": {
+   "markets": 6,
+   "trained_rows": 304734,
+   "blind_rows": 192036,
+   "blind_logloss": 0.5991,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 31723,
+     "said_above_normal": 0.0826,
+     "landed_above_normal": 0.0892,
+     "hit": 0.4005
+    },
+    {
+     "from": 0.06,
+     "n": 18922,
+     "said_above_normal": 0.1053,
+     "landed_above_normal": 0.1101,
+     "hit": 0.4019
+    },
+    {
+     "from": 0.08,
+     "n": 11849,
+     "said_above_normal": 0.1269,
+     "landed_above_normal": 0.1331,
+     "hit": 0.3964
+    },
+    {
+     "from": 0.1,
+     "n": 7775,
+     "said_above_normal": 0.1467,
+     "landed_above_normal": 0.1509,
+     "hit": 0.3913
+    },
+    {
+     "from": 0.12,
+     "n": 5298,
+     "said_above_normal": 0.1642,
+     "landed_above_normal": 0.1712,
+     "hit": 0.3956
+    },
+    {
+     "from": 0.15,
+     "n": 2992,
+     "said_above_normal": 0.1877,
+     "landed_above_normal": 0.2003,
+     "hit": 0.4181
+    },
+    {
+     "from": 0.18,
+     "n": 1539,
+     "said_above_normal": 0.2107,
+     "landed_above_normal": 0.2191,
+     "hit": 0.4379
+    },
+    {
+     "from": 0.22,
+     "n": 460,
+     "said_above_normal": 0.2411,
+     "landed_above_normal": 0.2368,
+     "hit": 0.4565
+    }
+   ]
+  },
+  "HT Home to Win to Nil Yes/No": {
+   "markets": 2,
+   "trained_rows": 304734,
+   "blind_rows": 64012,
+   "blind_logloss": 0.5839,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 20687,
+     "said_above_normal": 0.1034,
+     "landed_above_normal": 0.1061,
+     "hit": 0.6307
+    },
+    {
+     "from": 0.06,
+     "n": 16362,
+     "said_above_normal": 0.1174,
+     "landed_above_normal": 0.117,
+     "hit": 0.6467
+    },
+    {
+     "from": 0.08,
+     "n": 11926,
+     "said_above_normal": 0.1351,
+     "landed_above_normal": 0.1348,
+     "hit": 0.6581
+    },
+    {
+     "from": 0.1,
+     "n": 8502,
+     "said_above_normal": 0.1535,
+     "landed_above_normal": 0.1549,
+     "hit": 0.6661
+    },
+    {
+     "from": 0.12,
+     "n": 6154,
+     "said_above_normal": 0.1703,
+     "landed_above_normal": 0.1777,
+     "hit": 0.6742
+    },
+    {
+     "from": 0.15,
+     "n": 3694,
+     "said_above_normal": 0.1943,
+     "landed_above_normal": 0.2069,
+     "hit": 0.6735
+    },
+    {
+     "from": 0.18,
+     "n": 2122,
+     "said_above_normal": 0.2168,
+     "landed_above_normal": 0.2313,
+     "hit": 0.6692
+    },
+    {
+     "from": 0.22,
+     "n": 701,
+     "said_above_normal": 0.2566,
+     "landed_above_normal": 0.273,
+     "hit": 0.5877
+    },
+    {
+     "from": 0.27,
+     "n": 195,
+     "said_above_normal": 0.2965,
+     "landed_above_normal": 0.3354,
+     "hit": 0.6359
+    }
+   ]
+  },
+  "HT/FT & 1st Half Total": {
+   "markets": 47,
+   "trained_rows": 304734,
+   "blind_rows": 1504282,
+   "blind_logloss": 0.1973,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 99484,
+     "said_above_normal": 0.0856,
+     "landed_above_normal": 0.0815,
+     "hit": 0.206
+    },
+    {
+     "from": 0.06,
+     "n": 61285,
+     "said_above_normal": 0.1084,
+     "landed_above_normal": 0.1066,
+     "hit": 0.2395
+    },
+    {
+     "from": 0.08,
+     "n": 39411,
+     "said_above_normal": 0.1302,
+     "landed_above_normal": 0.1314,
+     "hit": 0.2731
+    },
+    {
+     "from": 0.1,
+     "n": 26020,
+     "said_above_normal": 0.1513,
+     "landed_above_normal": 0.1564,
+     "hit": 0.3085
+    },
+    {
+     "from": 0.12,
+     "n": 17839,
+     "said_above_normal": 0.1706,
+     "landed_above_normal": 0.1777,
+     "hit": 0.3396
+    },
+    {
+     "from": 0.15,
+     "n": 10238,
+     "said_above_normal": 0.198,
+     "landed_above_normal": 0.2026,
+     "hit": 0.3791
+    },
+    {
+     "from": 0.18,
+     "n": 5790,
+     "said_above_normal": 0.2244,
+     "landed_above_normal": 0.235,
+     "hit": 0.4252
+    },
+    {
+     "from": 0.22,
+     "n": 2515,
+     "said_above_normal": 0.2595,
+     "landed_above_normal": 0.2737,
+     "hit": 0.4795
+    },
+    {
+     "from": 0.27,
+     "n": 786,
+     "said_above_normal": 0.3008,
+     "landed_above_normal": 0.3287,
+     "hit": 0.5471
+    }
+   ]
+  },
+  "HT/FT & Exact Goals": {
+   "markets": 35,
+   "trained_rows": 304734,
+   "blind_rows": 1120210,
+   "blind_logloss": 0.1187,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 19041,
+     "said_above_normal": 0.0661,
+     "landed_above_normal": 0.0511,
+     "hit": 0.0982
+    },
+    {
+     "from": 0.06,
+     "n": 8345,
+     "said_above_normal": 0.0891,
+     "landed_above_normal": 0.0698,
+     "hit": 0.118
+    },
+    {
+     "from": 0.08,
+     "n": 4139,
+     "said_above_normal": 0.1097,
+     "landed_above_normal": 0.0827,
+     "hit": 0.1312
+    },
+    {
+     "from": 0.1,
+     "n": 2117,
+     "said_above_normal": 0.1295,
+     "landed_above_normal": 0.0942,
+     "hit": 0.1436
+    },
+    {
+     "from": 0.12,
+     "n": 1105,
+     "said_above_normal": 0.1484,
+     "landed_above_normal": 0.1043,
+     "hit": 0.1548
+    },
+    {
+     "from": 0.15,
+     "n": 395,
+     "said_above_normal": 0.1766,
+     "landed_above_normal": 0.1041,
+     "hit": 0.157
+    }
+   ]
+  },
+  "Halftime/Fulltime": {
+   "markets": 9,
+   "trained_rows": 304734,
+   "blind_rows": 288054,
+   "blind_logloss": 0.3094,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 34588,
+     "said_above_normal": 0.0983,
+     "landed_above_normal": 0.0966,
+     "hit": 0.274
+    },
+    {
+     "from": 0.06,
+     "n": 22036,
+     "said_above_normal": 0.1264,
+     "landed_above_normal": 0.1287,
+     "hit": 0.32
+    },
+    {
+     "from": 0.08,
+     "n": 15282,
+     "said_above_normal": 0.1518,
+     "landed_above_normal": 0.1567,
+     "hit": 0.3605
+    },
+    {
+     "from": 0.1,
+     "n": 11147,
+     "said_above_normal": 0.175,
+     "landed_above_normal": 0.1827,
+     "hit": 0.3973
+    },
+    {
+     "from": 0.12,
+     "n": 8459,
+     "said_above_normal": 0.1959,
+     "landed_above_normal": 0.2061,
+     "hit": 0.4289
+    },
+    {
+     "from": 0.15,
+     "n": 5949,
+     "said_above_normal": 0.2222,
+     "landed_above_normal": 0.2395,
+     "hit": 0.4697
+    },
+    {
+     "from": 0.18,
+     "n": 4401,
+     "said_above_normal": 0.2427,
+     "landed_above_normal": 0.2621,
+     "hit": 0.4965
+    },
+    {
+     "from": 0.22,
+     "n": 2848,
+     "said_above_normal": 0.2663,
+     "landed_above_normal": 0.2896,
+     "hit": 0.5281
+    },
+    {
+     "from": 0.27,
+     "n": 1168,
+     "said_above_normal": 0.2991,
+     "landed_above_normal": 0.327,
+     "hit": 0.5728
+    }
+   ]
+  },
+  "Halftime/Fulltime & Total": {
+   "markets": 64,
+   "trained_rows": 304734,
+   "blind_rows": 2048384,
+   "blind_logloss": 0.2044,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 113985,
+     "said_above_normal": 0.0838,
+     "landed_above_normal": 0.0817,
+     "hit": 0.1844
+    },
+    {
+     "from": 0.06,
+     "n": 64413,
+     "said_above_normal": 0.1108,
+     "landed_above_normal": 0.1109,
+     "hit": 0.2215
+    },
+    {
+     "from": 0.08,
+     "n": 40044,
+     "said_above_normal": 0.1362,
+     "landed_above_normal": 0.1414,
+     "hit": 0.2598
+    },
+    {
+     "from": 0.1,
+     "n": 26883,
+     "said_above_normal": 0.1593,
+     "landed_above_normal": 0.1663,
+     "hit": 0.2913
+    },
+    {
+     "from": 0.12,
+     "n": 18975,
+     "said_above_normal": 0.1803,
+     "landed_above_normal": 0.1903,
+     "hit": 0.3198
+    },
+    {
+     "from": 0.15,
+     "n": 12220,
+     "said_above_normal": 0.2062,
+     "landed_above_normal": 0.2152,
+     "hit": 0.3475
+    },
+    {
+     "from": 0.18,
+     "n": 8087,
+     "said_above_normal": 0.2277,
+     "landed_above_normal": 0.2377,
+     "hit": 0.37
+    },
+    {
+     "from": 0.22,
+     "n": 3947,
+     "said_above_normal": 0.2579,
+     "landed_above_normal": 0.2464,
+     "hit": 0.3783
+    },
+    {
+     "from": 0.27,
+     "n": 1153,
+     "said_above_normal": 0.2986,
+     "landed_above_normal": 0.2553,
+     "hit": 0.3877
+    }
+   ]
+  },
+  "Halftime/fulltime correct score": {
+   "markets": 46,
+   "trained_rows": 304734,
+   "blind_rows": 1472276,
+   "blind_logloss": 0.1013,
+   "threshold": null,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 11925,
+     "said_above_normal": 0.0514,
+     "landed_above_normal": 0.0153,
+     "hit": 0.0309
+    },
+    {
+     "from": 0.06,
+     "n": 2039,
+     "said_above_normal": 0.0743,
+     "landed_above_normal": 0.0285,
+     "hit": 0.0505
+    },
+    {
+     "from": 0.08,
+     "n": 479,
+     "said_above_normal": 0.0967,
+     "landed_above_normal": 0.0332,
+     "hit": 0.0585
+    }
+   ]
+  },
+  "Handicap": {
+   "markets": 35,
+   "trained_rows": 366253,
+   "blind_rows": 1703137,
+   "blind_logloss": 0.3385,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 351353,
+     "said_above_normal": 0.1131,
+     "landed_above_normal": 0.1203,
+     "hit": 0.5602
+    },
+    {
+     "from": 0.06,
+     "n": 253282,
+     "said_above_normal": 0.1378,
+     "landed_above_normal": 0.1455,
+     "hit": 0.5806
+    },
+    {
+     "from": 0.08,
+     "n": 190042,
+     "said_above_normal": 0.1606,
+     "landed_above_normal": 0.1696,
+     "hit": 0.6069
+    },
+    {
+     "from": 0.1,
+     "n": 147980,
+     "said_above_normal": 0.1808,
+     "landed_above_normal": 0.1899,
+     "hit": 0.6294
+    },
+    {
+     "from": 0.12,
+     "n": 114820,
+     "said_above_normal": 0.2013,
+     "landed_above_normal": 0.2105,
+     "hit": 0.6445
+    },
+    {
+     "from": 0.15,
+     "n": 77776,
+     "said_above_normal": 0.2334,
+     "landed_above_normal": 0.2428,
+     "hit": 0.6595
+    },
+    {
+     "from": 0.18,
+     "n": 52565,
+     "said_above_normal": 0.2668,
+     "landed_above_normal": 0.2729,
+     "hit": 0.6636
+    },
+    {
+     "from": 0.22,
+     "n": 33737,
+     "said_above_normal": 0.3051,
+     "landed_above_normal": 0.3044,
+     "hit": 0.6692
+    },
+    {
+     "from": 0.27,
+     "n": 20615,
+     "said_above_normal": 0.3451,
+     "landed_above_normal": 0.342,
+     "hit": 0.688
+    }
+   ]
+  },
+  "Highest Scoring Half": {
+   "markets": 3,
+   "trained_rows": 304734,
+   "blind_rows": 96018,
+   "blind_logloss": 0.6239,
+   "threshold": null,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 3582,
+     "said_above_normal": 0.0545,
+     "landed_above_normal": 0.0071,
+     "hit": 0.3836
+    },
+    {
+     "from": 0.06,
+     "n": 872,
+     "said_above_normal": 0.0757,
+     "landed_above_normal": 0.0057,
+     "hit": 0.4071
+    },
+    {
+     "from": 0.08,
+     "n": 226,
+     "said_above_normal": 0.0981,
+     "landed_above_normal": -0.0658,
+     "hit": 0.3496
+    }
+   ]
+  },
+  "Home Highest Scoring Half": {
+   "markets": 3,
+   "trained_rows": 304734,
+   "blind_rows": 96018,
+   "blind_logloss": 0.6282,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 15778,
+     "said_above_normal": 0.068,
+     "landed_above_normal": 0.0561,
+     "hit": 0.4028
+    },
+    {
+     "from": 0.06,
+     "n": 7602,
+     "said_above_normal": 0.0886,
+     "landed_above_normal": 0.0811,
+     "hit": 0.4353
+    },
+    {
+     "from": 0.08,
+     "n": 3608,
+     "said_above_normal": 0.1106,
+     "landed_above_normal": 0.1031,
+     "hit": 0.4645
+    },
+    {
+     "from": 0.1,
+     "n": 1896,
+     "said_above_normal": 0.1304,
+     "landed_above_normal": 0.1234,
+     "hit": 0.4905
+    },
+    {
+     "from": 0.12,
+     "n": 1052,
+     "said_above_normal": 0.1475,
+     "landed_above_normal": 0.136,
+     "hit": 0.5067
+    },
+    {
+     "from": 0.15,
+     "n": 398,
+     "said_above_normal": 0.1723,
+     "landed_above_normal": 0.1308,
+     "hit": 0.505
+    }
+   ]
+  },
+  "Home No Bet": {
+   "markets": 2,
+   "trained_rows": 210168,
+   "blind_rows": 56792,
+   "blind_logloss": 0.6678,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 19180,
+     "said_above_normal": 0.1103,
+     "landed_above_normal": 0.11,
+     "hit": 0.6053
+    },
+    {
+     "from": 0.06,
+     "n": 15206,
+     "said_above_normal": 0.1261,
+     "landed_above_normal": 0.1265,
+     "hit": 0.6221
+    },
+    {
+     "from": 0.08,
+     "n": 11689,
+     "said_above_normal": 0.1431,
+     "landed_above_normal": 0.1423,
+     "hit": 0.6385
+    },
+    {
+     "from": 0.1,
+     "n": 8875,
+     "said_above_normal": 0.16,
+     "landed_above_normal": 0.1625,
+     "hit": 0.6598
+    },
+    {
+     "from": 0.12,
+     "n": 6565,
+     "said_above_normal": 0.1778,
+     "landed_above_normal": 0.1828,
+     "hit": 0.6818
+    },
+    {
+     "from": 0.15,
+     "n": 4055,
+     "said_above_normal": 0.205,
+     "landed_above_normal": 0.2144,
+     "hit": 0.7171
+    },
+    {
+     "from": 0.18,
+     "n": 2524,
+     "said_above_normal": 0.2297,
+     "landed_above_normal": 0.2532,
+     "hit": 0.7615
+    },
+    {
+     "from": 0.22,
+     "n": 1318,
+     "said_above_normal": 0.2586,
+     "landed_above_normal": 0.2782,
+     "hit": 0.7951
+    },
+    {
+     "from": 0.27,
+     "n": 413,
+     "said_above_normal": 0.2938,
+     "landed_above_normal": 0.3092,
+     "hit": 0.8257
+    }
+   ]
+  },
+  "Home O/U": {
+   "markets": 10,
+   "trained_rows": 380906,
+   "blind_rows": 505770,
+   "blind_logloss": 0.3946,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 114377,
+     "said_above_normal": 0.1054,
+     "landed_above_normal": 0.1074,
+     "hit": 0.5703
+    },
+    {
+     "from": 0.06,
+     "n": 83516,
+     "said_above_normal": 0.1261,
+     "landed_above_normal": 0.1276,
+     "hit": 0.577
+    },
+    {
+     "from": 0.08,
+     "n": 61399,
+     "said_above_normal": 0.1464,
+     "landed_above_normal": 0.1476,
+     "hit": 0.5863
+    },
+    {
+     "from": 0.1,
+     "n": 44813,
+     "said_above_normal": 0.1675,
+     "landed_above_normal": 0.168,
+     "hit": 0.5874
+    },
+    {
+     "from": 0.12,
+     "n": 32865,
+     "said_above_normal": 0.1886,
+     "landed_above_normal": 0.1891,
+     "hit": 0.5862
+    },
+    {
+     "from": 0.15,
+     "n": 21193,
+     "said_above_normal": 0.2188,
+     "landed_above_normal": 0.2195,
+     "hit": 0.5901
+    },
+    {
+     "from": 0.18,
+     "n": 14267,
+     "said_above_normal": 0.2456,
+     "landed_above_normal": 0.2417,
+     "hit": 0.5973
+    },
+    {
+     "from": 0.22,
+     "n": 8450,
+     "said_above_normal": 0.278,
+     "landed_above_normal": 0.2705,
+     "hit": 0.611
+    },
+    {
+     "from": 0.27,
+     "n": 3799,
+     "said_above_normal": 0.3209,
+     "landed_above_normal": 0.3127,
+     "hit": 0.6252
+    }
+   ]
+  },
+  "Home Or Any Clean Sheet": {
+   "markets": 2,
+   "trained_rows": 380906,
+   "blind_rows": 101154,
+   "blind_logloss": 0.6229,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 29506,
+     "said_above_normal": 0.0872,
+     "landed_above_normal": 0.0892,
+     "hit": 0.5387
+    },
+    {
+     "from": 0.06,
+     "n": 20673,
+     "said_above_normal": 0.1032,
+     "landed_above_normal": 0.1002,
+     "hit": 0.5513
+    },
+    {
+     "from": 0.08,
+     "n": 13681,
+     "said_above_normal": 0.1204,
+     "landed_above_normal": 0.1186,
+     "hit": 0.5798
+    },
+    {
+     "from": 0.1,
+     "n": 8885,
+     "said_above_normal": 0.1373,
+     "landed_above_normal": 0.1334,
+     "hit": 0.6123
+    },
+    {
+     "from": 0.12,
+     "n": 5711,
+     "said_above_normal": 0.1529,
+     "landed_above_normal": 0.1468,
+     "hit": 0.6473
+    },
+    {
+     "from": 0.15,
+     "n": 2523,
+     "said_above_normal": 0.1777,
+     "landed_above_normal": 0.1741,
+     "hit": 0.7111
+    },
+    {
+     "from": 0.18,
+     "n": 918,
+     "said_above_normal": 0.2049,
+     "landed_above_normal": 0.1908,
+     "hit": 0.7952
+    },
+    {
+     "from": 0.22,
+     "n": 212,
+     "said_above_normal": 0.2349,
+     "landed_above_normal": 0.2118,
+     "hit": 0.8821
+    }
+   ]
+  },
+  "Home Team Clean Sheet": {
+   "markets": 2,
+   "trained_rows": 380906,
+   "blind_rows": 101154,
+   "blind_logloss": 0.5966,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 33777,
+     "said_above_normal": 0.0987,
+     "landed_above_normal": 0.0971,
+     "hit": 0.6205
+    },
+    {
+     "from": 0.06,
+     "n": 25489,
+     "said_above_normal": 0.1146,
+     "landed_above_normal": 0.1155,
+     "hit": 0.6453
+    },
+    {
+     "from": 0.08,
+     "n": 18296,
+     "said_above_normal": 0.1322,
+     "landed_above_normal": 0.1327,
+     "hit": 0.6745
+    },
+    {
+     "from": 0.1,
+     "n": 12778,
+     "said_above_normal": 0.1507,
+     "landed_above_normal": 0.1516,
+     "hit": 0.7039
+    },
+    {
+     "from": 0.12,
+     "n": 8822,
+     "said_above_normal": 0.1693,
+     "landed_above_normal": 0.1699,
+     "hit": 0.7319
+    },
+    {
+     "from": 0.15,
+     "n": 5199,
+     "said_above_normal": 0.194,
+     "landed_above_normal": 0.1986,
+     "hit": 0.7738
+    },
+    {
+     "from": 0.18,
+     "n": 3003,
+     "said_above_normal": 0.2162,
+     "landed_above_normal": 0.2189,
+     "hit": 0.8019
+    },
+    {
+     "from": 0.22,
+     "n": 1069,
+     "said_above_normal": 0.2497,
+     "landed_above_normal": 0.2486,
+     "hit": 0.8138
+    },
+    {
+     "from": 0.27,
+     "n": 234,
+     "said_above_normal": 0.2886,
+     "landed_above_normal": 0.3236,
+     "hit": 0.8675
+    }
+   ]
+  },
+  "Home Team Corner Range": {
+   "markets": 4,
+   "trained_rows": 191870,
+   "blind_rows": 119192,
+   "blind_logloss": 0.5387,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 25922,
+     "said_above_normal": 0.099,
+     "landed_above_normal": 0.0957,
+     "hit": 0.3315
+    },
+    {
+     "from": 0.06,
+     "n": 17480,
+     "said_above_normal": 0.1229,
+     "landed_above_normal": 0.1184,
+     "hit": 0.3577
+    },
+    {
+     "from": 0.08,
+     "n": 12054,
+     "said_above_normal": 0.1471,
+     "landed_above_normal": 0.1367,
+     "hit": 0.3806
+    },
+    {
+     "from": 0.1,
+     "n": 8749,
+     "said_above_normal": 0.169,
+     "landed_above_normal": 0.1587,
+     "hit": 0.4068
+    },
+    {
+     "from": 0.12,
+     "n": 6599,
+     "said_above_normal": 0.1884,
+     "landed_above_normal": 0.1807,
+     "hit": 0.4316
+    },
+    {
+     "from": 0.15,
+     "n": 4496,
+     "said_above_normal": 0.2139,
+     "landed_above_normal": 0.2027,
+     "hit": 0.4555
+    },
+    {
+     "from": 0.18,
+     "n": 3110,
+     "said_above_normal": 0.2361,
+     "landed_above_normal": 0.2269,
+     "hit": 0.4785
+    },
+    {
+     "from": 0.22,
+     "n": 1771,
+     "said_above_normal": 0.2642,
+     "landed_above_normal": 0.2614,
+     "hit": 0.5054
+    },
+    {
+     "from": 0.27,
+     "n": 651,
+     "said_above_normal": 0.2993,
+     "landed_above_normal": 0.3074,
+     "hit": 0.5499
+    }
+   ]
+  },
+  "Home Team Exact Bookings": {
+   "markets": 3,
+   "trained_rows": 199178,
+   "blind_rows": 96018,
+   "blind_logloss": 0.4854,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 26098,
+     "said_above_normal": 0.0697,
+     "landed_above_normal": 0.0555,
+     "hit": 0.2136
+    },
+    {
+     "from": 0.06,
+     "n": 13267,
+     "said_above_normal": 0.0895,
+     "landed_above_normal": 0.0722,
+     "hit": 0.2181
+    },
+    {
+     "from": 0.08,
+     "n": 6622,
+     "said_above_normal": 0.1102,
+     "landed_above_normal": 0.0947,
+     "hit": 0.2324
+    },
+    {
+     "from": 0.1,
+     "n": 3368,
+     "said_above_normal": 0.131,
+     "landed_above_normal": 0.1192,
+     "hit": 0.2574
+    },
+    {
+     "from": 0.12,
+     "n": 1768,
+     "said_above_normal": 0.1509,
+     "landed_above_normal": 0.1447,
+     "hit": 0.2851
+    },
+    {
+     "from": 0.15,
+     "n": 702,
+     "said_above_normal": 0.178,
+     "landed_above_normal": 0.1744,
+     "hit": 0.3177
+    },
+    {
+     "from": 0.18,
+     "n": 243,
+     "said_above_normal": 0.2063,
+     "landed_above_normal": 0.1649,
+     "hit": 0.3045
+    }
+   ]
+  },
+  "Home Team Exact Goals": {
+   "markets": 4,
+   "trained_rows": 380906,
+   "blind_rows": 202308,
+   "blind_logloss": 0.5397,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 40869,
+     "said_above_normal": 0.0972,
+     "landed_above_normal": 0.0927,
+     "hit": 0.3215
+    },
+    {
+     "from": 0.06,
+     "n": 25244,
+     "said_above_normal": 0.1271,
+     "landed_above_normal": 0.1258,
+     "hit": 0.3406
+    },
+    {
+     "from": 0.08,
+     "n": 18009,
+     "said_above_normal": 0.1505,
+     "landed_above_normal": 0.1544,
+     "hit": 0.3638
+    },
+    {
+     "from": 0.1,
+     "n": 13473,
+     "said_above_normal": 0.171,
+     "landed_above_normal": 0.18,
+     "hit": 0.3875
+    },
+    {
+     "from": 0.12,
+     "n": 10120,
+     "said_above_normal": 0.1914,
+     "landed_above_normal": 0.2043,
+     "hit": 0.4105
+    },
+    {
+     "from": 0.15,
+     "n": 6716,
+     "said_above_normal": 0.2206,
+     "landed_above_normal": 0.2392,
+     "hit": 0.4445
+    },
+    {
+     "from": 0.18,
+     "n": 4470,
+     "said_above_normal": 0.249,
+     "landed_above_normal": 0.2693,
+     "hit": 0.472
+    },
+    {
+     "from": 0.22,
+     "n": 2575,
+     "said_above_normal": 0.286,
+     "landed_above_normal": 0.2929,
+     "hit": 0.492
+    },
+    {
+     "from": 0.27,
+     "n": 1277,
+     "said_above_normal": 0.3308,
+     "landed_above_normal": 0.3414,
+     "hit": 0.5388
+    }
+   ]
+  },
+  "Home Team Multigoals": {
+   "markets": 5,
+   "trained_rows": 380906,
+   "blind_rows": 252885,
+   "blind_logloss": 0.537,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 49824,
+     "said_above_normal": 0.0834,
+     "landed_above_normal": 0.0835,
+     "hit": 0.4078
+    },
+    {
+     "from": 0.06,
+     "n": 29747,
+     "said_above_normal": 0.1068,
+     "landed_above_normal": 0.1067,
+     "hit": 0.3753
+    },
+    {
+     "from": 0.08,
+     "n": 19303,
+     "said_above_normal": 0.1271,
+     "landed_above_normal": 0.1291,
+     "hit": 0.3741
+    },
+    {
+     "from": 0.1,
+     "n": 12613,
+     "said_above_normal": 0.1472,
+     "landed_above_normal": 0.1558,
+     "hit": 0.3871
+    },
+    {
+     "from": 0.12,
+     "n": 8028,
+     "said_above_normal": 0.1687,
+     "landed_above_normal": 0.1736,
+     "hit": 0.385
+    },
+    {
+     "from": 0.15,
+     "n": 4101,
+     "said_above_normal": 0.2028,
+     "landed_above_normal": 0.1993,
+     "hit": 0.3743
+    },
+    {
+     "from": 0.18,
+     "n": 2228,
+     "said_above_normal": 0.2357,
+     "landed_above_normal": 0.2148,
+     "hit": 0.364
+    },
+    {
+     "from": 0.22,
+     "n": 1044,
+     "said_above_normal": 0.2789,
+     "landed_above_normal": 0.2304,
+     "hit": 0.3506
+    },
+    {
+     "from": 0.27,
+     "n": 468,
+     "said_above_normal": 0.3256,
+     "landed_above_normal": 0.2454,
+     "hit": 0.3397
+    }
+   ]
+  },
+  "Home Team Or GG/NG": {
+   "markets": 4,
+   "trained_rows": 380906,
+   "blind_rows": 202308,
+   "blind_logloss": 0.5689,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 58911,
+     "said_above_normal": 0.09,
+     "landed_above_normal": 0.0931,
+     "hit": 0.5748
+    },
+    {
+     "from": 0.06,
+     "n": 42075,
+     "said_above_normal": 0.1062,
+     "landed_above_normal": 0.1105,
+     "hit": 0.5997
+    },
+    {
+     "from": 0.08,
+     "n": 28576,
+     "said_above_normal": 0.1235,
+     "landed_above_normal": 0.128,
+     "hit": 0.6233
+    },
+    {
+     "from": 0.1,
+     "n": 18770,
+     "said_above_normal": 0.1414,
+     "landed_above_normal": 0.1471,
+     "hit": 0.6483
+    },
+    {
+     "from": 0.12,
+     "n": 12095,
+     "said_above_normal": 0.1591,
+     "landed_above_normal": 0.1648,
+     "hit": 0.6708
+    },
+    {
+     "from": 0.15,
+     "n": 5761,
+     "said_above_normal": 0.1874,
+     "landed_above_normal": 0.185,
+     "hit": 0.6867
+    },
+    {
+     "from": 0.18,
+     "n": 2788,
+     "said_above_normal": 0.2134,
+     "landed_above_normal": 0.2163,
+     "hit": 0.7095
+    },
+    {
+     "from": 0.22,
+     "n": 870,
+     "said_above_normal": 0.2471,
+     "landed_above_normal": 0.2381,
+     "hit": 0.6851
+    }
+   ]
+  },
+  "Home Team Or Over X.5": {
+   "markets": 10,
+   "trained_rows": 380906,
+   "blind_rows": 505770,
+   "blind_logloss": 0.5162,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 120933,
+     "said_above_normal": 0.1001,
+     "landed_above_normal": 0.1016,
+     "hit": 0.5919
+    },
+    {
+     "from": 0.06,
+     "n": 85953,
+     "said_above_normal": 0.1208,
+     "landed_above_normal": 0.1248,
+     "hit": 0.6258
+    },
+    {
+     "from": 0.08,
+     "n": 62258,
+     "said_above_normal": 0.1403,
+     "landed_above_normal": 0.1468,
+     "hit": 0.6557
+    },
+    {
+     "from": 0.1,
+     "n": 44922,
+     "said_above_normal": 0.1599,
+     "landed_above_normal": 0.167,
+     "hit": 0.6798
+    },
+    {
+     "from": 0.12,
+     "n": 32263,
+     "said_above_normal": 0.1797,
+     "landed_above_normal": 0.1877,
+     "hit": 0.7059
+    },
+    {
+     "from": 0.15,
+     "n": 19430,
+     "said_above_normal": 0.2101,
+     "landed_above_normal": 0.2172,
+     "hit": 0.7465
+    },
+    {
+     "from": 0.18,
+     "n": 11988,
+     "said_above_normal": 0.2388,
+     "landed_above_normal": 0.2458,
+     "hit": 0.7858
+    },
+    {
+     "from": 0.22,
+     "n": 6337,
+     "said_above_normal": 0.2753,
+     "landed_above_normal": 0.2764,
+     "hit": 0.8192
+    },
+    {
+     "from": 0.27,
+     "n": 2728,
+     "said_above_normal": 0.3198,
+     "landed_above_normal": 0.3186,
+     "hit": 0.8537
+    }
+   ]
+  },
+  "Home Team Or Under X.5": {
+   "markets": 10,
+   "trained_rows": 380906,
+   "blind_rows": 505770,
+   "blind_logloss": 0.4921,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 129869,
+     "said_above_normal": 0.1145,
+     "landed_above_normal": 0.1207,
+     "hit": 0.5668
+    },
+    {
+     "from": 0.06,
+     "n": 97874,
+     "said_above_normal": 0.1358,
+     "landed_above_normal": 0.1422,
+     "hit": 0.5826
+    },
+    {
+     "from": 0.08,
+     "n": 74478,
+     "said_above_normal": 0.1566,
+     "landed_above_normal": 0.1633,
+     "hit": 0.5975
+    },
+    {
+     "from": 0.1,
+     "n": 57496,
+     "said_above_normal": 0.1765,
+     "landed_above_normal": 0.1835,
+     "hit": 0.613
+    },
+    {
+     "from": 0.12,
+     "n": 44490,
+     "said_above_normal": 0.196,
+     "landed_above_normal": 0.2034,
+     "hit": 0.6297
+    },
+    {
+     "from": 0.15,
+     "n": 30183,
+     "said_above_normal": 0.2254,
+     "landed_above_normal": 0.2318,
+     "hit": 0.6516
+    },
+    {
+     "from": 0.18,
+     "n": 20808,
+     "said_above_normal": 0.253,
+     "landed_above_normal": 0.2597,
+     "hit": 0.6729
+    },
+    {
+     "from": 0.22,
+     "n": 12791,
+     "said_above_normal": 0.287,
+     "landed_above_normal": 0.2947,
+     "hit": 0.7071
+    },
+    {
+     "from": 0.27,
+     "n": 6921,
+     "said_above_normal": 0.3248,
+     "landed_above_normal": 0.3308,
+     "hit": 0.7437
+    }
+   ]
+  },
+  "Home Team Sending Off": {
+   "markets": 2,
+   "trained_rows": 199178,
+   "blind_rows": 64012,
+   "blind_logloss": 0.2792,
+   "threshold": null,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 4378,
+     "said_above_normal": 0.0529,
+     "landed_above_normal": 0.0397,
+     "hit": 0.4829
+    },
+    {
+     "from": 0.06,
+     "n": 951,
+     "said_above_normal": 0.0717,
+     "landed_above_normal": 0.0615,
+     "hit": 0.49
+    },
+    {
+     "from": 0.08,
+     "n": 166,
+     "said_above_normal": 0.091,
+     "landed_above_normal": 0.0647,
+     "hit": 0.3072
+    }
+   ]
+  },
+  "Home Team Total Bookings": {
+   "markets": 10,
+   "trained_rows": 199178,
+   "blind_rows": 320060,
+   "blind_logloss": 0.4653,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 94173,
+     "said_above_normal": 0.1029,
+     "landed_above_normal": 0.0924,
+     "hit": 0.5145
+    },
+    {
+     "from": 0.06,
+     "n": 70204,
+     "said_above_normal": 0.1211,
+     "landed_above_normal": 0.1097,
+     "hit": 0.5325
+    },
+    {
+     "from": 0.08,
+     "n": 51744,
+     "said_above_normal": 0.1395,
+     "landed_above_normal": 0.126,
+     "hit": 0.5492
+    },
+    {
+     "from": 0.1,
+     "n": 37814,
+     "said_above_normal": 0.158,
+     "landed_above_normal": 0.1433,
+     "hit": 0.5611
+    },
+    {
+     "from": 0.12,
+     "n": 27408,
+     "said_above_normal": 0.1763,
+     "landed_above_normal": 0.1602,
+     "hit": 0.5686
+    },
+    {
+     "from": 0.15,
+     "n": 16330,
+     "said_above_normal": 0.2053,
+     "landed_above_normal": 0.1809,
+     "hit": 0.5652
+    },
+    {
+     "from": 0.18,
+     "n": 9685,
+     "said_above_normal": 0.2339,
+     "landed_above_normal": 0.1978,
+     "hit": 0.5672
+    },
+    {
+     "from": 0.22,
+     "n": 4796,
+     "said_above_normal": 0.2707,
+     "landed_above_normal": 0.2329,
+     "hit": 0.5901
+    },
+    {
+     "from": 0.27,
+     "n": 1922,
+     "said_above_normal": 0.3139,
+     "landed_above_normal": 0.2677,
+     "hit": 0.6077
+    }
+   ]
+  },
+  "Home Team Total Corners": {
+   "markets": 10,
+   "trained_rows": 191870,
+   "blind_rows": 297980,
+   "blind_logloss": 0.5538,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 99964,
+     "said_above_normal": 0.1168,
+     "landed_above_normal": 0.1193,
+     "hit": 0.6319
+    },
+    {
+     "from": 0.06,
+     "n": 80005,
+     "said_above_normal": 0.1335,
+     "landed_above_normal": 0.135,
+     "hit": 0.6439
+    },
+    {
+     "from": 0.08,
+     "n": 63035,
+     "said_above_normal": 0.1507,
+     "landed_above_normal": 0.1523,
+     "hit": 0.6549
+    },
+    {
+     "from": 0.1,
+     "n": 48918,
+     "said_above_normal": 0.1683,
+     "landed_above_normal": 0.1678,
+     "hit": 0.6609
+    },
+    {
+     "from": 0.12,
+     "n": 37185,
+     "said_above_normal": 0.1868,
+     "landed_above_normal": 0.185,
+     "hit": 0.6669
+    },
+    {
+     "from": 0.15,
+     "n": 24343,
+     "said_above_normal": 0.2146,
+     "landed_above_normal": 0.2113,
+     "hit": 0.6768
+    },
+    {
+     "from": 0.18,
+     "n": 15631,
+     "said_above_normal": 0.2428,
+     "landed_above_normal": 0.2374,
+     "hit": 0.6888
+    },
+    {
+     "from": 0.22,
+     "n": 8878,
+     "said_above_normal": 0.2768,
+     "landed_above_normal": 0.276,
+     "hit": 0.7128
+    },
+    {
+     "from": 0.27,
+     "n": 4073,
+     "said_above_normal": 0.3171,
+     "landed_above_normal": 0.3127,
+     "hit": 0.7245
+    }
+   ]
+  },
+  "Home Team Win To Nil": {
+   "markets": 2,
+   "trained_rows": 380906,
+   "blind_rows": 101154,
+   "blind_logloss": 0.5223,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 31977,
+     "said_above_normal": 0.1005,
+     "landed_above_normal": 0.1039,
+     "hit": 0.638
+    },
+    {
+     "from": 0.06,
+     "n": 24475,
+     "said_above_normal": 0.116,
+     "landed_above_normal": 0.1214,
+     "hit": 0.6539
+    },
+    {
+     "from": 0.08,
+     "n": 17728,
+     "said_above_normal": 0.1337,
+     "landed_above_normal": 0.1395,
+     "hit": 0.6706
+    },
+    {
+     "from": 0.1,
+     "n": 12464,
+     "said_above_normal": 0.1524,
+     "landed_above_normal": 0.1554,
+     "hit": 0.6867
+    },
+    {
+     "from": 0.12,
+     "n": 8865,
+     "said_above_normal": 0.17,
+     "landed_above_normal": 0.1705,
+     "hit": 0.7004
+    },
+    {
+     "from": 0.15,
+     "n": 5180,
+     "said_above_normal": 0.1954,
+     "landed_above_normal": 0.1929,
+     "hit": 0.7014
+    },
+    {
+     "from": 0.18,
+     "n": 2958,
+     "said_above_normal": 0.2188,
+     "landed_above_normal": 0.2184,
+     "hit": 0.7076
+    },
+    {
+     "from": 0.22,
+     "n": 1042,
+     "said_above_normal": 0.2585,
+     "landed_above_normal": 0.247,
+     "hit": 0.6363
+    },
+    {
+     "from": 0.27,
+     "n": 309,
+     "said_above_normal": 0.3039,
+     "landed_above_normal": 0.2793,
+     "hit": 0.5372
+    }
+   ]
+  },
+  "Home To Score In Both Halves": {
+   "markets": 2,
+   "trained_rows": 304734,
+   "blind_rows": 64012,
+   "blind_logloss": 0.5629,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 22711,
+     "said_above_normal": 0.1104,
+     "landed_above_normal": 0.1115,
+     "hit": 0.6359
+    },
+    {
+     "from": 0.06,
+     "n": 18027,
+     "said_above_normal": 0.1261,
+     "landed_above_normal": 0.1282,
+     "hit": 0.6456
+    },
+    {
+     "from": 0.08,
+     "n": 13834,
+     "said_above_normal": 0.1433,
+     "landed_above_normal": 0.1454,
+     "hit": 0.6464
+    },
+    {
+     "from": 0.1,
+     "n": 10111,
+     "said_above_normal": 0.163,
+     "landed_above_normal": 0.1672,
+     "hit": 0.6397
+    },
+    {
+     "from": 0.12,
+     "n": 7257,
+     "said_above_normal": 0.184,
+     "landed_above_normal": 0.1907,
+     "hit": 0.6318
+    },
+    {
+     "from": 0.15,
+     "n": 4478,
+     "said_above_normal": 0.2152,
+     "landed_above_normal": 0.2188,
+     "hit": 0.6186
+    },
+    {
+     "from": 0.18,
+     "n": 2798,
+     "said_above_normal": 0.2459,
+     "landed_above_normal": 0.2552,
+     "hit": 0.6015
+    },
+    {
+     "from": 0.22,
+     "n": 1531,
+     "said_above_normal": 0.2862,
+     "landed_above_normal": 0.2971,
+     "hit": 0.5931
+    },
+    {
+     "from": 0.27,
+     "n": 762,
+     "said_above_normal": 0.3305,
+     "landed_above_normal": 0.3254,
+     "hit": 0.6063
+    }
+   ]
+  },
+  "Home To Win Both Halves": {
+   "markets": 2,
+   "trained_rows": 304734,
+   "blind_rows": 64012,
+   "blind_logloss": 0.3546,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 20366,
+     "said_above_normal": 0.0931,
+     "landed_above_normal": 0.0903,
+     "hit": 0.6663
+    },
+    {
+     "from": 0.06,
+     "n": 14281,
+     "said_above_normal": 0.1114,
+     "landed_above_normal": 0.1114,
+     "hit": 0.6478
+    },
+    {
+     "from": 0.08,
+     "n": 9280,
+     "said_above_normal": 0.1338,
+     "landed_above_normal": 0.1359,
+     "hit": 0.6085
+    },
+    {
+     "from": 0.1,
+     "n": 5958,
+     "said_above_normal": 0.1586,
+     "landed_above_normal": 0.1562,
+     "hit": 0.5465
+    },
+    {
+     "from": 0.12,
+     "n": 3536,
+     "said_above_normal": 0.1921,
+     "landed_above_normal": 0.1895,
+     "hit": 0.4347
+    },
+    {
+     "from": 0.15,
+     "n": 2161,
+     "said_above_normal": 0.2298,
+     "landed_above_normal": 0.2233,
+     "hit": 0.3878
+    },
+    {
+     "from": 0.18,
+     "n": 1450,
+     "said_above_normal": 0.2626,
+     "landed_above_normal": 0.247,
+     "hit": 0.3869
+    },
+    {
+     "from": 0.22,
+     "n": 956,
+     "said_above_normal": 0.2959,
+     "landed_above_normal": 0.26,
+     "hit": 0.4017
+    },
+    {
+     "from": 0.27,
+     "n": 543,
+     "said_above_normal": 0.3359,
+     "landed_above_normal": 0.2757,
+     "hit": 0.4199
+    }
+   ]
+  },
+  "Home To Win Either Half": {
+   "markets": 2,
+   "trained_rows": 304734,
+   "blind_rows": 64012,
+   "blind_logloss": 0.6318,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 23603,
+     "said_above_normal": 0.1447,
+     "landed_above_normal": 0.1501,
+     "hit": 0.6448
+    },
+    {
+     "from": 0.06,
+     "n": 20669,
+     "said_above_normal": 0.1581,
+     "landed_above_normal": 0.1665,
+     "hit": 0.6598
+    },
+    {
+     "from": 0.08,
+     "n": 17800,
+     "said_above_normal": 0.1724,
+     "landed_above_normal": 0.183,
+     "hit": 0.6755
+    },
+    {
+     "from": 0.1,
+     "n": 15122,
+     "said_above_normal": 0.187,
+     "landed_above_normal": 0.1979,
+     "hit": 0.6902
+    },
+    {
+     "from": 0.12,
+     "n": 12481,
+     "said_above_normal": 0.2033,
+     "landed_above_normal": 0.2114,
+     "hit": 0.7046
+    },
+    {
+     "from": 0.15,
+     "n": 9065,
+     "said_above_normal": 0.2293,
+     "landed_above_normal": 0.2408,
+     "hit": 0.7358
+    },
+    {
+     "from": 0.18,
+     "n": 6505,
+     "said_above_normal": 0.2548,
+     "landed_above_normal": 0.2686,
+     "hit": 0.7699
+    },
+    {
+     "from": 0.22,
+     "n": 4128,
+     "said_above_normal": 0.287,
+     "landed_above_normal": 0.3002,
+     "hit": 0.8006
+    },
+    {
+     "from": 0.27,
+     "n": 2354,
+     "said_above_normal": 0.3208,
+     "landed_above_normal": 0.3378,
+     "hit": 0.8271
+    }
+   ]
+  },
+  "Last Goalscorer": {
+   "markets": 1,
+   "trained_rows": 380906,
+   "blind_rows": 50577,
+   "blind_logloss": 0.2549,
+   "threshold": null,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 1783,
+     "said_above_normal": 0.0574,
+     "landed_above_normal": 0.0266,
+     "hit": 0.1082
+    },
+    {
+     "from": 0.06,
+     "n": 534,
+     "said_above_normal": 0.0796,
+     "landed_above_normal": 0.0454,
+     "hit": 0.1292
+    },
+    {
+     "from": 0.08,
+     "n": 180,
+     "said_above_normal": 0.1023,
+     "landed_above_normal": 0.0549,
+     "hit": 0.1389
+    }
+   ]
+  },
+  "Match Cards": {
+   "markets": 6,
+   "trained_rows": 199178,
+   "blind_rows": 192036,
+   "blind_logloss": 0.5118,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 84298,
+     "said_above_normal": 0.1106,
+     "landed_above_normal": 0.1182,
+     "hit": 0.5786
+    },
+    {
+     "from": 0.06,
+     "n": 67731,
+     "said_above_normal": 0.1254,
+     "landed_above_normal": 0.1294,
+     "hit": 0.5889
+    },
+    {
+     "from": 0.08,
+     "n": 52727,
+     "said_above_normal": 0.1413,
+     "landed_above_normal": 0.1427,
+     "hit": 0.598
+    },
+    {
+     "from": 0.1,
+     "n": 40110,
+     "said_above_normal": 0.1575,
+     "landed_above_normal": 0.1561,
+     "hit": 0.604
+    },
+    {
+     "from": 0.12,
+     "n": 29282,
+     "said_above_normal": 0.1752,
+     "landed_above_normal": 0.1688,
+     "hit": 0.6022
+    },
+    {
+     "from": 0.15,
+     "n": 17737,
+     "said_above_normal": 0.2022,
+     "landed_above_normal": 0.1906,
+     "hit": 0.6004
+    },
+    {
+     "from": 0.18,
+     "n": 10509,
+     "said_above_normal": 0.2285,
+     "landed_above_normal": 0.2099,
+     "hit": 0.6066
+    },
+    {
+     "from": 0.22,
+     "n": 4818,
+     "said_above_normal": 0.2647,
+     "landed_above_normal": 0.2273,
+     "hit": 0.605
+    },
+    {
+     "from": 0.27,
+     "n": 1624,
+     "said_above_normal": 0.3109,
+     "landed_above_normal": 0.2516,
+     "hit": 0.5948
+    }
+   ]
+  },
+  "Multigoals": {
+   "markets": 17,
+   "trained_rows": 380906,
+   "blind_rows": 859809,
+   "blind_logloss": 0.5269,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 108253,
+     "said_above_normal": 0.067,
+     "landed_above_normal": 0.0587,
+     "hit": 0.4841
+    },
+    {
+     "from": 0.06,
+     "n": 50361,
+     "said_above_normal": 0.088,
+     "landed_above_normal": 0.0813,
+     "hit": 0.4961
+    },
+    {
+     "from": 0.08,
+     "n": 23937,
+     "said_above_normal": 0.1093,
+     "landed_above_normal": 0.1045,
+     "hit": 0.5056
+    },
+    {
+     "from": 0.1,
+     "n": 11702,
+     "said_above_normal": 0.1308,
+     "landed_above_normal": 0.1319,
+     "hit": 0.5216
+    },
+    {
+     "from": 0.12,
+     "n": 6011,
+     "said_above_normal": 0.1516,
+     "landed_above_normal": 0.1566,
+     "hit": 0.5329
+    },
+    {
+     "from": 0.15,
+     "n": 2359,
+     "said_above_normal": 0.1811,
+     "landed_above_normal": 0.176,
+     "hit": 0.5295
+    },
+    {
+     "from": 0.18,
+     "n": 939,
+     "said_above_normal": 0.2087,
+     "landed_above_normal": 0.1999,
+     "hit": 0.5421
+    },
+    {
+     "from": 0.22,
+     "n": 244,
+     "said_above_normal": 0.2432,
+     "landed_above_normal": 0.1698,
+     "hit": 0.4959
+    }
+   ]
+  },
+  "Multiscores": {
+   "markets": 11,
+   "trained_rows": 380906,
+   "blind_rows": 556347,
+   "blind_logloss": 0.2522,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 54454,
+     "said_above_normal": 0.0728,
+     "landed_above_normal": 0.0674,
+     "hit": 0.2134
+    },
+    {
+     "from": 0.06,
+     "n": 30232,
+     "said_above_normal": 0.0919,
+     "landed_above_normal": 0.0837,
+     "hit": 0.232
+    },
+    {
+     "from": 0.08,
+     "n": 16887,
+     "said_above_normal": 0.1099,
+     "landed_above_normal": 0.1016,
+     "hit": 0.2466
+    },
+    {
+     "from": 0.1,
+     "n": 9251,
+     "said_above_normal": 0.1271,
+     "landed_above_normal": 0.1147,
+     "hit": 0.2529
+    },
+    {
+     "from": 0.12,
+     "n": 4782,
+     "said_above_normal": 0.1438,
+     "landed_above_normal": 0.1313,
+     "hit": 0.2629
+    },
+    {
+     "from": 0.15,
+     "n": 1454,
+     "said_above_normal": 0.1695,
+     "landed_above_normal": 0.1376,
+     "hit": 0.2613
+    },
+    {
+     "from": 0.18,
+     "n": 336,
+     "said_above_normal": 0.1955,
+     "landed_above_normal": 0.1548,
+     "hit": 0.2738
+    }
+   ]
+  },
+  "No Draw Both Teams To Score Y/N": {
+   "markets": 2,
+   "trained_rows": 380906,
+   "blind_rows": 101154,
+   "blind_logloss": 0.6399,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 17709,
+     "said_above_normal": 0.0659,
+     "landed_above_normal": 0.0578,
+     "hit": 0.4854
+    },
+    {
+     "from": 0.06,
+     "n": 8356,
+     "said_above_normal": 0.0847,
+     "landed_above_normal": 0.0779,
+     "hit": 0.4856
+    },
+    {
+     "from": 0.08,
+     "n": 3693,
+     "said_above_normal": 0.1047,
+     "landed_above_normal": 0.1005,
+     "hit": 0.4777
+    },
+    {
+     "from": 0.1,
+     "n": 1724,
+     "said_above_normal": 0.1229,
+     "landed_above_normal": 0.1146,
+     "hit": 0.4704
+    },
+    {
+     "from": 0.12,
+     "n": 717,
+     "said_above_normal": 0.1425,
+     "landed_above_normal": 0.1421,
+     "hit": 0.4756
+    },
+    {
+     "from": 0.15,
+     "n": 186,
+     "said_above_normal": 0.1741,
+     "landed_above_normal": 0.1434,
+     "hit": 0.4624
+    }
+   ]
+  },
+  "Over/Under": {
+   "markets": 37,
+   "trained_rows": 361971,
+   "blind_rows": 1777629,
+   "blind_logloss": 0.2724,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 179620,
+     "said_above_normal": 0.0801,
+     "landed_above_normal": 0.0688,
+     "hit": 0.4991
+    },
+    {
+     "from": 0.06,
+     "n": 109376,
+     "said_above_normal": 0.1001,
+     "landed_above_normal": 0.0886,
+     "hit": 0.5209
+    },
+    {
+     "from": 0.08,
+     "n": 66031,
+     "said_above_normal": 0.1203,
+     "landed_above_normal": 0.1113,
+     "hit": 0.5359
+    },
+    {
+     "from": 0.1,
+     "n": 40245,
+     "said_above_normal": 0.1403,
+     "landed_above_normal": 0.1347,
+     "hit": 0.5531
+    },
+    {
+     "from": 0.12,
+     "n": 24549,
+     "said_above_normal": 0.1602,
+     "landed_above_normal": 0.1575,
+     "hit": 0.5641
+    },
+    {
+     "from": 0.15,
+     "n": 12009,
+     "said_above_normal": 0.1883,
+     "landed_above_normal": 0.1823,
+     "hit": 0.574
+    },
+    {
+     "from": 0.18,
+     "n": 5607,
+     "said_above_normal": 0.2169,
+     "landed_above_normal": 0.2138,
+     "hit": 0.5823
+    },
+    {
+     "from": 0.22,
+     "n": 1985,
+     "said_above_normal": 0.2533,
+     "landed_above_normal": 0.2515,
+     "hit": 0.5894
+    },
+    {
+     "from": 0.27,
+     "n": 458,
+     "said_above_normal": 0.299,
+     "landed_above_normal": 0.2796,
+     "hit": 0.5895
+    }
+   ]
+  },
+  "Over/Under & GG/NG": {
+   "markets": 16,
+   "trained_rows": 380906,
+   "blind_rows": 809232,
+   "blind_logloss": 0.4639,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 82725,
+     "said_above_normal": 0.0651,
+     "landed_above_normal": 0.0506,
+     "hit": 0.3061
+    },
+    {
+     "from": 0.06,
+     "n": 36047,
+     "said_above_normal": 0.0864,
+     "landed_above_normal": 0.0712,
+     "hit": 0.3158
+    },
+    {
+     "from": 0.08,
+     "n": 16206,
+     "said_above_normal": 0.1083,
+     "landed_above_normal": 0.093,
+     "hit": 0.3111
+    },
+    {
+     "from": 0.1,
+     "n": 7823,
+     "said_above_normal": 0.1293,
+     "landed_above_normal": 0.1059,
+     "hit": 0.2949
+    },
+    {
+     "from": 0.12,
+     "n": 3938,
+     "said_above_normal": 0.1494,
+     "landed_above_normal": 0.1222,
+     "hit": 0.2816
+    },
+    {
+     "from": 0.15,
+     "n": 1481,
+     "said_above_normal": 0.1776,
+     "landed_above_normal": 0.1303,
+     "hit": 0.2613
+    },
+    {
+     "from": 0.18,
+     "n": 526,
+     "said_above_normal": 0.2042,
+     "landed_above_normal": 0.1427,
+     "hit": 0.2567
+    }
+   ]
+  },
+  "Sending Off": {
+   "markets": 2,
+   "trained_rows": 199178,
+   "blind_rows": 64012,
+   "blind_logloss": 0.4501,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 9200,
+     "said_above_normal": 0.0629,
+     "landed_above_normal": 0.0376,
+     "hit": 0.5807
+    },
+    {
+     "from": 0.06,
+     "n": 4094,
+     "said_above_normal": 0.0804,
+     "landed_above_normal": 0.0568,
+     "hit": 0.6341
+    },
+    {
+     "from": 0.08,
+     "n": 1669,
+     "said_above_normal": 0.0973,
+     "landed_above_normal": 0.081,
+     "hit": 0.6986
+    },
+    {
+     "from": 0.1,
+     "n": 572,
+     "said_above_normal": 0.1141,
+     "landed_above_normal": 0.095,
+     "hit": 0.7325
+    },
+    {
+     "from": 0.12,
+     "n": 156,
+     "said_above_normal": 0.1291,
+     "landed_above_normal": 0.0967,
+     "hit": 0.75
+    }
+   ]
+  },
+  "Total Booking Points": {
+   "markets": 20,
+   "trained_rows": 199178,
+   "blind_rows": 640120,
+   "blind_logloss": 0.5637,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 220729,
+     "said_above_normal": 0.1141,
+     "landed_above_normal": 0.1084,
+     "hit": 0.5544
+    },
+    {
+     "from": 0.06,
+     "n": 177220,
+     "said_above_normal": 0.13,
+     "landed_above_normal": 0.1233,
+     "hit": 0.5616
+    },
+    {
+     "from": 0.08,
+     "n": 138977,
+     "said_above_normal": 0.1466,
+     "landed_above_normal": 0.1374,
+     "hit": 0.5668
+    },
+    {
+     "from": 0.1,
+     "n": 107313,
+     "said_above_normal": 0.1633,
+     "landed_above_normal": 0.151,
+     "hit": 0.5708
+    },
+    {
+     "from": 0.12,
+     "n": 81659,
+     "said_above_normal": 0.1802,
+     "landed_above_normal": 0.1652,
+     "hit": 0.5759
+    },
+    {
+     "from": 0.15,
+     "n": 52903,
+     "said_above_normal": 0.2052,
+     "landed_above_normal": 0.1846,
+     "hit": 0.5849
+    },
+    {
+     "from": 0.18,
+     "n": 32893,
+     "said_above_normal": 0.2302,
+     "landed_above_normal": 0.2078,
+     "hit": 0.5963
+    },
+    {
+     "from": 0.22,
+     "n": 15772,
+     "said_above_normal": 0.2651,
+     "landed_above_normal": 0.2387,
+     "hit": 0.6022
+    },
+    {
+     "from": 0.27,
+     "n": 5530,
+     "said_above_normal": 0.3092,
+     "landed_above_normal": 0.285,
+     "hit": 0.6067
+    }
+   ]
+  },
+  "Which Team To Score": {
+   "markets": 4,
+   "trained_rows": 380906,
+   "blind_rows": 202308,
+   "blind_logloss": 0.4686,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 38090,
+     "said_above_normal": 0.0913,
+     "landed_above_normal": 0.0952,
+     "hit": 0.3739
+    },
+    {
+     "from": 0.06,
+     "n": 25963,
+     "said_above_normal": 0.1109,
+     "landed_above_normal": 0.1167,
+     "hit": 0.3805
+    },
+    {
+     "from": 0.08,
+     "n": 17322,
+     "said_above_normal": 0.1316,
+     "landed_above_normal": 0.1375,
+     "hit": 0.3818
+    },
+    {
+     "from": 0.1,
+     "n": 11525,
+     "said_above_normal": 0.1529,
+     "landed_above_normal": 0.1639,
+     "hit": 0.3932
+    },
+    {
+     "from": 0.12,
+     "n": 7703,
+     "said_above_normal": 0.1745,
+     "landed_above_normal": 0.1868,
+     "hit": 0.4079
+    },
+    {
+     "from": 0.15,
+     "n": 4522,
+     "said_above_normal": 0.2035,
+     "landed_above_normal": 0.2172,
+     "hit": 0.4266
+    },
+    {
+     "from": 0.18,
+     "n": 2704,
+     "said_above_normal": 0.2302,
+     "landed_above_normal": 0.2408,
+     "hit": 0.4479
+    },
+    {
+     "from": 0.22,
+     "n": 1331,
+     "said_above_normal": 0.2633,
+     "landed_above_normal": 0.2463,
+     "hit": 0.4613
+    },
+    {
+     "from": 0.27,
+     "n": 453,
+     "said_above_normal": 0.304,
+     "landed_above_normal": 0.2539,
+     "hit": 0.4857
+    }
+   ]
+  },
+  "Winning Margin": {
+   "markets": 6,
+   "trained_rows": 380906,
+   "blind_rows": 303462,
+   "blind_logloss": 0.3943,
+   "threshold": 0.08,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 46409,
+     "said_above_normal": 0.0824,
+     "landed_above_normal": 0.0764,
+     "hit": 0.207
+    },
+    {
+     "from": 0.06,
+     "n": 26793,
+     "said_above_normal": 0.1068,
+     "landed_above_normal": 0.1017,
+     "hit": 0.2187
+    },
+    {
+     "from": 0.08,
+     "n": 16470,
+     "said_above_normal": 0.1306,
+     "landed_above_normal": 0.1238,
+     "hit": 0.2311
+    },
+    {
+     "from": 0.1,
+     "n": 10741,
+     "said_above_normal": 0.1528,
+     "landed_above_normal": 0.1469,
+     "hit": 0.2468
+    },
+    {
+     "from": 0.12,
+     "n": 7091,
+     "said_above_normal": 0.1752,
+     "landed_above_normal": 0.1683,
+     "hit": 0.262
+    },
+    {
+     "from": 0.15,
+     "n": 3844,
+     "said_above_normal": 0.2109,
+     "landed_above_normal": 0.204,
+     "hit": 0.294
+    },
+    {
+     "from": 0.18,
+     "n": 2353,
+     "said_above_normal": 0.2411,
+     "landed_above_normal": 0.2355,
+     "hit": 0.3268
+    },
+    {
+     "from": 0.22,
+     "n": 1281,
+     "said_above_normal": 0.2774,
+     "landed_above_normal": 0.2703,
+     "hit": 0.3638
+    },
+    {
+     "from": 0.27,
+     "n": 583,
+     "said_above_normal": 0.3204,
+     "landed_above_normal": 0.2875,
+     "hit": 0.3842
+    }
+   ]
+  },
+  "Xth Goalscorer": {
+   "markets": 1,
+   "trained_rows": 380906,
+   "blind_rows": 50577,
+   "blind_logloss": 0.2549,
+   "threshold": null,
+   "curve": [
+    {
+     "from": 0.04,
+     "n": 1783,
+     "said_above_normal": 0.0574,
+     "landed_above_normal": 0.0266,
+     "hit": 0.1082
+    },
+    {
+     "from": 0.06,
+     "n": 534,
+     "said_above_normal": 0.0796,
+     "landed_above_normal": 0.0454,
+     "hit": 0.1292
+    },
+    {
+     "from": 0.08,
+     "n": 180,
+     "said_above_normal": 0.1023,
+     "landed_above_normal": 0.0549,
+     "hit": 0.1389
+    }
+   ]
+  }
+ }
+}

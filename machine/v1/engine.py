@@ -220,69 +220,49 @@ def analyse(d: dict, entries: list[dict], by_id: dict, art: dict, R, cal: dict |
     lg = d.get("league_code")
     F = simulate(expectation(story, 0, art, lg, players), n=N_STORY, seed=11)
     lam = (xh, xa)
-    raw = price(F, entries)
+    # ---- every market type's own model reads the match, in every version of what is still unknown
+    from . import markets as MK
+    mart = MK.load()
     quotes = d.get("quotes") or {}
-    base, known = {}, {}
-    for key, p in raw.items():
-        base[key], known[key] = calibrate(p, by_id[key.partition("@")[0]]["market"], lam, cal)
-    cands = []
-    for key, p in base.items():
-        bid, _, who = key.partition("@")
-        q = quotes.get(bid) if not who else None
-        odds = (q or {}).get("median")
-        est = odds if odds else (MARGIN / p if p > 0 else None)
-        if not est or est < MIN_ODDS or p < 0.40:
-            continue
-        cands.append((p, key, odds, est))
-    cands.sort(reverse=True)
-    sure = [c for c in cands if c[0] >= min(BAR, BAR_UNPRICED) - 0.05][:SHORTLIST]
-    # the slips need longer prices: the strongest calls between 1.45 and 2.30, doubted the same way
-    longer = [c for c in cands if SLIP_BAND[0] <= c[3] <= SLIP_BAND[1]][:SLIP_SHORT]
-    short = [(p_, k, o) for p_, k, o, _ in {c[1]: c for c in sure + longer}.values()]
-    for k in force:   # a published call being re-checked is always re-tested
-        if k in base and all(k != s[1] for s in short):
-            short.append((base[k], k, (quotes.get(k) or {}).get("median")))
-    need = list({by_id[k.partition("@")[0]]["id"]: by_id[k.partition("@")[0]] for _, k, _ in short}.values())
-    worst = {k: base[k] for _, k, _ in short}
-    why = {k: "story" for _, k, _ in short}
-    doubt_scores = [story["score"][0]]
-    seed = 23
-    for name, preds in P.items():
-        for i, pr in enumerate(preds):
-            doubt_scores.append(pr["score"][0])
-            if not short:
-                continue
-            seed += 1
-            Fk = simulate(expectation(pr, 0, art, lg, players), n=N_DOUBT, seed=seed)
-            Pk = price(Fk, need)
-            for _, k, _ in short:
-                v = calibrate(Pk.get(k, 0.0), by_id[k.partition("@")[0]]["market"], lam, cal)[0]
-                if v < worst[k]:
-                    worst[k], why[k] = v, f"{name}, mind {i + 1}"
+    reads = {name: MK.read(Xv, lg, mart) for name, Xv in Xs.items()}
+    pick_bar = mart.get("pick_bar") or 1.0   # from the blind test of the whole picking process (selection.py)
+    base_read = reads["as seen"]
     rows = []
-    for p, key, odds in short:
-        bid, _, who = key.partition("@")
-        e = by_id[bid]
-        bar = (BAR if odds else BAR_UNPRICED) + (0.0 if known[key] else UNPROVEN)
-        sel = e["selection"]
-        if who:
-            sel = who if e["market"] != "Player Goals" else f"{who} {sel.split()[-1]}"
-        est = odds if odds else MARGIN / base[key]
-        rows.append({"id": key, "market": e["market"], "selection": sel, "tier": e["tier"],
-                     "p_said": round(raw[key], 4), "p_base": round(base[key], 4), "p_worst": round(worst[key], 4),
-                     "memory": known[key], "bar": round(bar, 3), "room": round(worst[key] - bar, 4),
-                     "odds_seen": odds, "priced": bool(odds), "branch": why[key],
-                     "p_novig": None if who else (quotes.get(bid) or {}).get("novig"),
-                     "min_odds": round(max(MIN_ODDS, est), 2)})
-    rows.sort(key=lambda r: -r["room"])
-    survivors = [r for r in rows if r["room"] >= 0]
-    legs = sorted([r for r in rows if r["room"] < 0 and r["p_worst"] >= 0.55], key=lambda r: -r["p_worst"])
-    # the night's slate: every market it took seriously, graded after the match (the feedback loop)
-    slate = [{"id": k, "market": by_id[k.partition("@")[0]]["market"], "selection": by_id[k.partition("@")[0]]["selection"] + (f" ({k.partition('@')[2]})" if "@" in k else ""), "p_said": round(raw[k], 4), "p_base": round(v, 4)}
-             for k, v in sorted(base.items(), key=lambda kv: -kv[1]) if 0.5 <= v <= 0.9][:80]
+    for mid, (p, normal, thr, rel, fam) in base_read.items():
+        e = by_id.get(mid)
+        if e is None or e.get("tier") not in (1, 2):
+            continue
+        worst, why = p, "as seen"
+        for name, rd in reads.items():   # the learned doubt: whichever unknown hurts this call most
+            if rd[mid][0] < worst:
+                worst, why = rd[mid][0], name
+        above = worst - normal            # how far from an ordinary match, in its worst case
+        need = None if thr is None else max(thr, pick_bar)
+        odds = (quotes.get(mid) or {}).get("median")
+        rows.append({"id": mid, "market": e["market"], "selection": e["selection"], "tier": e["tier"], "family": fam,
+                     "p_said": round(p, 4), "p_base": round(p, 4), "p_worst": round(worst, 4),
+                     "normal": round(normal, 4), "above_normal": round(above, 4), "threshold": need,
+                     "reliability": round(rel, 3), "knows": need is not None and above >= need,
+                     "bar": round(normal + (need if need is not None else 1.0), 4),
+                     "room": round(above - (need if need is not None else 1.0), 4),
+                     "strength": round(max(above, 0) * min(rel, 1.0), 4), "memory": thr is not None,
+                     "odds_seen": odds, "priced": bool(odds), "branch": why,
+                     "p_novig": (quotes.get(mid) or {}).get("novig"),
+                     "min_odds": round(odds if odds else MARGIN / max(p, 1e-6), 2)})
+    rows.sort(key=lambda r: -r["strength"])
+    survivors = [r for r in rows if r["knows"]]
+    for k in force:   # a published call being re-checked
+        if k not in {r["id"] for r in survivors}:
+            pass
+    legs = sorted([r for r in rows if not r["knows"] and r["p_worst"] >= 0.55], key=lambda r: -r["p_worst"])
+    by_row = {r["id"]: r for r in rows}
+    # the night's slate: every market it read, graded after the match (the feedback loop)
+    slate = [{"id": r["id"], "market": r["market"], "selection": r["selection"], "p_said": r["p_said"],
+              "p_base": r["p_base"], "normal": r["normal"]} for r in rows[:80]]
     return {"classification": "RELEVANT" if survivors else "IRRELEVANT", "pick": survivors[0] if survivors else None,
-            "base": base, "worst": worst, "slate": slate, "forced_base": {k: base.get(k) for k in force},
+            "base": {r["id"]: r["p_base"] for r in rows}, "worst": {r["id"]: r["p_worst"] for r in rows},
+            "slate": slate, "forced_base": {k: (by_row.get(k) or {}).get("p_worst") for k in force},
             "survivors": survivors, "legs": legs, "contender": rows[0] if rows else None, "F": F, "lam": lam,
-            "doubt_scores": doubt_scores, "chance": chance, "considered": len(base), "shortlist": len(short),
-            "rows": {r["id"]: r for r in rows}, "x": {"xg": [round(xh, 3), round(xa, 3)],
-                                                       "scenarios": list(Xs)}}
+            "doubt_scores": [story["score"][0]] + [pr["score"][0] for preds in P.values() for pr in preds],
+            "chance": chance, "considered": len(rows), "shortlist": len(survivors),
+            "rows": by_row, "x": {"xg": [round(xh, 3), round(xa, 3)], "scenarios": list(Xs)}}

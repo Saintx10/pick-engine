@@ -32,15 +32,17 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Fetch the sealed score model (models branch)
         run: |
-          git fetch -q origin models --depth 1 && git show origin/models:score_model.pkl.gz > data/v1/score_model.pkl.gz
-          ls -la data/v1/score_model.pkl.gz
+          git fetch -q origin models --depth 1
+          git show FETCH_HEAD:score_model.pkl.gz > data/v1/score_model.pkl.gz
+          git show FETCH_HEAD:market_models.pkl.gz > data/v1/market_models.pkl.gz
+          ls -la data/v1/*.pkl.gz
       - name: Shadow challenger (history refreshed, brain rebuilt, leak test, blind seasons, pick memory)
         run: python -m machine.registry shadow
       - name: Publish the score model of the LIVE version to the models branch
         env:
           GH_PUSH: ${{ github.token }}
         run: |
-          mkdir -p /tmp/models && cp data/v1/score_model.pkl.gz /tmp/models/
+          mkdir -p /tmp/models && cp data/v1/score_model.pkl.gz data/v1/market_models.pkl.gz /tmp/models/
           cd /tmp/models && git init -q && git checkout -q -b models
           git -c user.name="vigil-machine" -c user.email="vigil@users.noreply.github.com" add . 
           git -c user.name="vigil-machine" -c user.email="vigil@users.noreply.github.com" commit -q -m "score model $(date -u +%F)"

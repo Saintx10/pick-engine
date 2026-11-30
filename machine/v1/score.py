@@ -209,7 +209,7 @@ def build(blind_too: bool = True, return_ctx: bool = False):
     REPORT.write_text(json.dumps(rep, indent=1))
     print(json.dumps({k: v for k, v in rep.items() if k != "per_season"}, indent=1))
     if return_ctx:
-        return rep, {"df": df, "t": t, "mapping": mapping}
+        return rep, {"df": df, "t": t, "mapping": mapping, "X": X}
     return rep
 
 
