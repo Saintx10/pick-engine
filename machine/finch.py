@@ -526,22 +526,24 @@ def publish(day: str, recs: list[dict], version: str, eligible_n: int, dossiers:
             version, eligible_n = old.get("model_version", version), max(old.get("eligible", 0), eligible_n)
     doc = {"date": day, "generated_at": datetime.now(TZ).isoformat(timespec="minutes"), "model_version": version,
            "architecture": "v1", "eligible": eligible_n, "studied": len(recs), "fixtures": recs}
+    if path.exists() and os.environ.get("VIGIL_REBUILD_DAY") != "1":
+        prev = json.loads(path.read_text())
+        for k in ("the_one", "the_one_silent", "generated_at"):
+            if k in prev:
+                doc[k] = prev[k]               # The One and the publication time are final too
     path.write_text(json.dumps(doc, indent=1, default=float))
+    if "the_one" not in doc and not doc.get("the_one_silent"):
+        one = the_one(doc)
+        doc["the_one"] = one.get("one")
+        doc["the_one_silent"] = one.get("one") is None
+        path.write_text(json.dumps(doc, indent=1, default=float))
     (PICKS / "latest.json").write_text(path.read_text())
     public(doc)
     print(f"{day}: {len(recs)} studied, {sum(r['classification'] == 'RELEVANT' for r in recs)} relevant -> {path}")
 
 
 NUMBER_LO, NUMBER_HI, NUMBER_LEGS = 9.5, 11.0, 8
-FINCH_LO, FINCH_HI, FINCH_LEGS = 3.6, 4.4, 4
 SLIP_KIND_CAP = 2     # at most two cards legs and two corners legs in a slip
-FINCH_WORST = 0.62    # every Finch leg holds at 62%+ in its worst case
-
-
-def _proven(market: str) -> bool:
-    """A market kind whose memory is large and honest: when it says X%, X% land."""
-    m = (V1M.model() or {}).get(V1E.family(market))
-    return bool(m and m["n"] >= 2000 and abs(m["won"] - m["said"]) < 0.02)
 
 
 def slip(doc: dict, lo: float, hi: float, max_legs: int, leg_ok=lambda c: True) -> dict:
@@ -595,19 +597,108 @@ def slip(doc: dict, lo: float, hi: float, max_legs: int, leg_ok=lambda c: True) 
     return {"date": doc["date"], "generated_at": doc["generated_at"], "number": round(total, 2), "legs": out}
 
 
+NUMBER_SURE, NUMBER_MAX = 0.70, 6
+
+
 def number(doc: dict) -> dict:
-    """The Number: about 10.00, from every market that survived its adversary."""
-    return slip(doc, NUMBER_LO, NUMBER_HI, NUMBER_LEGS)
+    """The Number: the odds the day deserves. No target: every call the
+    Machine is very sure of today (it knows something, and it holds at 70%+
+    in its worst case), one per match, up to six, strongest first. A strong
+    day gives a long slip, a thin day a short one; fewer than two and The
+    Number is silent."""
+    now = datetime.now(TZ)
+    best = []
+    for r in doc["fixtures"]:
+        if datetime.fromisoformat(r["kickoff"]) <= now:
+            continue
+        cands = [c for c in [r.get("pick")] + list(r.get("options") or []) if c and c.get("knows")
+                 and (c.get("p_worst") or 0) >= NUMBER_SURE and not c.get("withdrawn")]
+        if cands:
+            c = max(cands, key=lambda c: c["p_worst"])
+            best.append((c["p_worst"], r, c))
+    best.sort(key=lambda x: -x[0])
+    kinds, legs = {}, []
+    for pw, r, c in best:
+        k = _family(c["market"])
+        if kinds.get(k, 0) >= SLIP_KIND_CAP and k in ("Cards", "Corners"):
+            continue
+        kinds[k] = kinds.get(k, 0) + 1
+        legs.append((r, c))
+        if len(legs) >= NUMBER_MAX:
+            break
+    if len(legs) < 2:
+        return {"date": doc["date"], "number": None, "legs": [], "note": "silent"}
+    total, out = 1.0, []
+    for r, c in sorted(legs, key=lambda x: x[0]["kickoff"]):
+        odds = c["odds_seen"] if c.get("priced") and c.get("odds_seen") else c.get("min_odds")
+        total *= odds
+        out.append({"fixture_id": r["fixture_id"], "kickoff": r["kickoff"], "competition": r["competition"],
+                    "home": r["home"], "away": r["away"], "market": c["market"], "selection": c["selection"],
+                    "min_odds": round(odds, 2), "id": c["id"], "live": live_rule(r, c)})
+    return {"date": doc["date"], "generated_at": doc["generated_at"], "number": round(total, 2), "legs": out}
 
 
-def finch_slip(doc: dict) -> dict:
-    """Finch: about 4.00, the Machine at its most certain. At most four legs,
-    each a call the Machine knows something about (far from normal, from a market
-    type whose unseen-match record kept 85%+ of what it claimed), each holding
-    at 62% or more in its worst case. If the day doesn't have it,
-    Finch is silent."""
-    return slip(doc, FINCH_LO, FINCH_HI, FINCH_LEGS,
-                lambda c: c.get("knows") and (c.get("p_worst") or 0) >= FINCH_WORST and (c.get("reliability") or 0) >= 0.85)
+FINCH_LEDGER = ROOT / "data" / "v1" / "finch_ledger.json"
+
+
+def the_one(doc: dict) -> dict:
+    """Finch's own place: The One. Of everything the Machine published today,
+    the single call Finch would put his name on: it knows something, its kind
+    of market kept 85%+ of what it claimed on unseen matches, and its worst
+    case is the highest of the day. One call. If none qualifies, silence."""
+    now = datetime.now(TZ)
+    cands = [(r["pick"]["p_worst"], r) for r in doc["fixtures"] if r.get("pick") and r["pick"].get("knows")
+             and not r["pick"].get("withdrawn") and (r["pick"].get("reliability") or 0) >= 0.85
+             and datetime.fromisoformat(r["kickoff"]) > now]
+    if not cands:
+        return {"date": doc["date"], "one": None, "note": "silent"}
+    _, r = max(cands, key=lambda x: x[0])
+    c = r["pick"]
+    odds = c["odds_seen"] if c.get("priced") and c.get("odds_seen") else c.get("min_odds")
+    return {"date": doc["date"], "generated_at": doc["generated_at"],
+            "one": {"fixture_id": r["fixture_id"], "kickoff": r["kickoff"], "competition": r["competition"],
+                    "home": r["home"], "away": r["away"], "home_logo": r.get("home_logo"), "away_logo": r.get("away_logo"),
+                    "market": c["market"], "selection": c["selection"], "min_odds": round(odds, 2), "id": c["id"],
+                    "live": live_rule(r, c)}}
+
+
+def ledger(day: str, o: dict | None) -> None:
+    """Finch's public record: every One, landed or not."""
+    if not o or o.get("result") not in ("win", "lose"):
+        return
+    led = json.loads(FINCH_LEDGER.read_text()) if FINCH_LEDGER.exists() else {}
+    led[day] = {"match": f"{o['home']} v {o['away']}", "call": f"{o['market']}: {o['selection']}",
+                "result": o["result"], "odds": o["min_odds"]}
+    FINCH_LEDGER.parent.mkdir(parents=True, exist_ok=True)
+    FINCH_LEDGER.write_text(json.dumps(led, indent=1))
+
+
+def _settle_one(path: Path, doc: dict) -> None:
+    old = json.loads(path.read_text()) if path.exists() else {}
+    if doc.get("the_one") is not None or doc.get("the_one_silent"):
+        s = {"date": doc["date"], "one": doc.get("the_one"), **({"note": "silent"} if doc.get("the_one_silent") else {})}
+    elif old.get("date") == doc["date"] and "one" in old:
+        s = old                              # once published, The One is final
+    else:
+        s = the_one(doc)
+    o = s.get("one")
+    if o:
+        r = next((f for f in doc["fixtures"] if f["fixture_id"] == o["fixture_id"]), None)
+        if r and (r.get("pick") or {}).get("result"):
+            o["result"] = r["pick"]["result"]
+        if r and r.get("final_score"):
+            o["final_score"] = r["final_score"]
+        ledger(doc["date"], o)
+    led = json.loads(FINCH_LEDGER.read_text()) if FINCH_LEDGER.exists() else {}
+    days = sorted(led)
+    streak = 0
+    for d in reversed(days):
+        if led[d]["result"] != "win":
+            break
+        streak += 1
+    s["record"] = {"calls": len(days), "landed": sum(led[d]["result"] == "win" for d in days), "streak": streak,
+                   "last": [{"date": d, **led[d]} for d in reversed(days[-10:])]}
+    path.write_text(json.dumps(s, indent=1, default=float))
 
 
 def _settle_slip(path: Path, doc: dict, make) -> None:
@@ -679,7 +770,7 @@ def public(doc: dict):
            "eligible": doc.get("eligible"), "fixtures": fx}
     (ROOT / "app" / "latest.json").write_text(json.dumps(pub, indent=1, default=float))
     _settle_slip(ROOT / "app" / "number.json", doc, number)
-    _settle_slip(ROOT / "app" / "finch.json", doc, finch_slip)
+    _settle_one(ROOT / "app" / "finch.json", doc)
 
 
 def feeds(day: str | None = None):
@@ -881,6 +972,12 @@ def grade(days_back: int = 3):
                                                   "odds_taken": p.get("odds_seen") or p["min_odds"], "closing_line_value": clv,
                                                   "graded_at_utc": db.now()})
         if changed:
+            o = doc.get("the_one")
+            if o:
+                r1 = next((f for f in doc["fixtures"] if f["fixture_id"] == o["fixture_id"]), None)
+                if r1 and (r1.get("pick") or {}).get("result"):
+                    o["result"] = r1["pick"]["result"]
+                ledger(day, o)
             path.write_text(json.dumps(doc, indent=1, default=float))
             if json.loads((PICKS / "latest.json").read_text()).get("date") == day:
                 (PICKS / "latest.json").write_text(path.read_text())

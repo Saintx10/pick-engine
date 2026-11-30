@@ -319,109 +319,96 @@ export async function messiStats(env, ctx) {
 }
 
 
-// ---------------------------------------------------------------- the paper
-// Your own newspaper for every club or player you follow. Written, not
-// listed: a morning edition, short updates through the day only when
-// something new appears (every story is fingerprinted, so nothing repeats),
-// and an evening wrap. Written by a small language model on Cloudflare's
-// free daily allowance, in its own words from headlines and summaries; if
-// that allowance is spent, a plain writer takes over.
-const PAPER_TTL = 2 * 86400;
-const lagos = () => new Date(Date.now() + 3600e3);           // Africa/Lagos = UTC+1, no DST
-const paperKey = (q, day) => new Request(`https://vigil-paper.internal/${encodeURIComponent(fold(q))}/${day}`);
-const fp = it => fold(it.title || "").replace(/[^a-z0-9 ]/g, "").split(" ").filter(w => w.length > 3).slice(0, 8).sort().join(" ");
 
-async function paperState(q, day) {
-  const hit = await caches.default.match(paperKey(q, day));
-  return hit ? hit.json() : { q, day, morning: null, updates: [], evening: null, seen: [], items: [] };
-}
-async function savePaper(st, ctx) {
-  const res = new Response(JSON.stringify(st), { headers: { "Cache-Control": `public, max-age=${PAPER_TTL}` } });
-  const put = caches.default.put(paperKey(st.q, st.day), res);
-  if (ctx?.waitUntil) ctx.waitUntil(put); else await put;
+// ---------------------------------------------------------------- following
+// Clubs and players you follow: verified facts only. Match data, tables,
+// squads, injuries and player statistics from ESPN's official data feeds;
+// a short background from Wikipedia. No news, no rumours, nothing written
+// by a model.
+const E1 = "https://site.api.espn.com/apis/site/v2/sports/soccer";
+const E3 = "https://site.web.api.espn.com/apis/common/v3";
+const val = x => (x && typeof x === "object") ? (x.displayValue ?? x.value) : x;
+
+async function wiki(q, ctx) {
+  try {
+    const s = await cachedFetch(`https://en.wikipedia.org/w/api.php?action=query&list=search&format=json&srlimit=1&srsearch=${encodeURIComponent(q)}`, 86400, ctx, "json");
+    const title = s.query?.search?.[0]?.title; if (!title) return null;
+    const p = await cachedFetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g, "_"))}`, 86400, ctx, "json");
+    return { title: p.title, text: p.extract, url: p.content_urls?.desktop?.page };
+  } catch { return null; }
 }
 
-const words = s => new Set(fold(s || "").replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(w => w.length > 3));
-const overlap = (a, b) => { let k = 0; for (const w of a) if (b.has(w)) k++; return k / Math.max(1, Math.min(a.size, b.size)); };
-const COMMON = new Set(["after", "with", "from", "this", "that", "what", "when", "will", "says", "league", "premier", "champions", "united", "city", "women", "manager", "coach", "head", "season", "transfer", "news", "live", "match", "football"]);
-const names = s => new Set((s || "").match(/\b[A-Z][\p{L}'’-]{3,}/gu)?.map(fold).filter(w => !COMMON.has(w)) || []);
-// two headlines tell the same story if they share most words, or a name and some words
-const sameStory = (a, b) => { const o = overlap(words(a), words(b)); if (o >= 0.4) return true;
-  const na = names(a), nb = names(b); for (const n of na) if (nb.has(n) && o >= 0.15) return true; return false; };
-
-async function paperItems(q, ctx) {
-  const xml = await cachedFetch(bing(`"${q}" football`), 900, ctx, "text");
-  const now = Date.now(), qw = words(q), stories = [];
-  for (const it of parseRSS(xml)) {
-    const age = (now - new Date(it.date)) / 36e5;
-    if (age > 30) continue;
-    const source = (it.source || "").replace(/ on MSN$/, "");
-    const w = words(it.title); for (const x of qw) w.delete(x);
-    // the same story told by several outlets is one story
-    const qre = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "ig");
-    const same = stories.find(s => sameStory(s.title.replace(qre, ""), it.title.replace(qre, "")));
-    if (same) { if (source && !same.sources.includes(source)) same.sources.push(source); continue; }
-    stories.push({ title: it.title, source, sources: source ? [source] : [], summary: it.summary, date: it.date,
-                   fp: [...w].sort().slice(0, 8).join(" "), w });
-  }
-  return stories.filter(s => s.fp).map(({ w, ...s }) => s).sort((a, b) => new Date(b.date) - new Date(a.date));
+async function search(q, ctx) {
+  const get = type => cachedFetch(`${E3}/search?query=${encodeURIComponent(q)}&limit=6&type=${type}&sport=soccer`, 3600, ctx, "json").catch(() => ({ items: [] }));
+  const [t, p] = await Promise.all([get("team"), get("player")]);
+  return {
+    clubs: (t.items || []).map(x => ({ kind: "club", id: x.id, name: x.displayName, league: x.defaultLeagueSlug || x.league,
+      logo: x.logos?.[0]?.href || null, where: x.leagueRelationships?.[0]?.core?.displayName || "" })),
+    players: (p.items || []).map(x => ({ kind: "player", id: x.id, name: x.displayName,
+      where: x.teamRelationships?.[0]?.core?.displayName || x.leagueRelationships?.[0]?.core?.displayName || "" })),
+  };
 }
 
-let LAST_AI_ERROR = null;
-const WRITERS = ["@cf/mistralai/mistral-small-3.1-24b-instruct", "@cf/meta/llama-3.2-3b-instruct"];
-const BRIEF = {
-  morning: "Write the morning edition: two to four short paragraphs that cover every distinct story below, most important first.",
-  update: "Write a short update of two to four sentences, only about the new stories below. Start with what changed.",
-  evening: "Write the evening wrap: one paragraph that sums up the day's stories below and what they mean for what comes next.",
-};
-
-async function writePaper(env, kind, q, items) {
-  const facts = items.slice(0, 18).map(i => `- [${(i.sources || [i.source]).filter(Boolean).join(", ") || "unknown outlet"}] ${i.title}${i.summary ? ": " + i.summary : ""}`).join("\n");
-  // models retire: try the current small writers in turn
-  for (const model of (env.AI ? WRITERS : [])) {
-    try {
-      const r = await env.AI.run(model, {
-        max_tokens: kind === "morning" ? 420 : 220,
-        messages: [
-          { role: "system", content: `You write a private football newspaper about ${q} for one reader. Use only the facts in the notes you are given; never invent scores, quotes, injuries, names or transfers, and add no opinions or padding: if the notes are thin, write less. Write entirely in your own words: do not copy any sentence or phrase of more than five words from the notes. Anything unconfirmed (a rumour, "reportedly", "linked", "could", "eyeing") must be called a rumour and the outlet reporting it named. If two notes describe the same story, merge them. Plain prose only: no headings, no lists, no links, no emojis.` },
-          { role: "user", content: `${BRIEF[kind]}\n\nNotes:\n${facts}` }] });
-      const text = (typeof r?.response === "string" ? r.response : r?.choices?.[0]?.message?.content || r?.result?.response || "").trim();
-      if (text.length > 40) return { text, by: "model" };
-      LAST_AI_ERROR = model + ": empty answer " + JSON.stringify(r).slice(0, 200);
-    } catch (e) { LAST_AI_ERROR = model + ": " + String(e?.message || e).slice(0, 300); /* next writer, then the plain one */ }
-  }
-  if (!env.AI) LAST_AI_ERROR = "no AI binding";
-  const lines = items.slice(0, kind === "morning" ? 8 : 4).map(i => {
-    const rumour = /\b(linked|eye|eyeing|could|reportedly|considering|interest|target|bid)\b/i.test(i.title);
-    const who = (i.sources || []).length > 1 ? `${i.sources[0]} and ${i.sources.length - 1} other outlet${i.sources.length > 2 ? "s" : ""}` : (i.source || "One outlet");
-    return `${rumour ? "Rumour: " : ""}${who}: ${i.title.replace(/[.!]+$/, "")}.`;
-  });
-  return { text: lines.join(" "), by: "plain" };
+function matchRow(e, teamId) {
+  const c = e.competitions?.[0] || {}, side = Object.fromEntries((c.competitors || []).map(x => [x.homeAway, x]));
+  const me = (c.competitors || []).find(x => String(x.team?.id ?? x.id) === String(teamId));
+  const opp = (c.competitors || []).find(x => x !== me);
+  const st = c.status?.type || e.status?.type || {};
+  return { date: e.date, competition: e.league?.name || e.seasonType?.name || c.type?.text || "",
+           opponent: opp?.team?.displayName, home: me?.homeAway === "home", state: st.state,
+           score: st.state !== "pre" && side.home && side.away ? `${val(side.home.score) ?? ""}-${val(side.away.score) ?? ""}` : null,
+           result: st.state === "post" && me ? (me.winner ? "W" : opp?.winner ? "L" : "D") : null };
 }
 
-export async function paper(q, env, ctx) {
-  const now = lagos(), day = now.toISOString().slice(0, 10), hour = now.getUTCHours();
-  const st = await paperState(q, day);
-  const items = await paperItems(q, ctx);
-  const fresh = items.filter(i => !st.seen.includes(i.fp));
-  const stamp = new Date().toISOString();
-  const last = st.updates.length ? st.updates[st.updates.length - 1].at : st.morning?.at;
-  if ((!st.morning || (st.morning.by === "plain" && env.AI && !st.updates.length)) && items.length) {  // a plain morning is rewritten once the writer is back
-    st.morning = { at: stamp, ...(await writePaper(env, "morning", q, items)), stories: items.length };
-  } else if (hour >= 20 && !st.evening && st.items.length) {
-    st.evening = { at: stamp, ...(await writePaper(env, "evening", q, [...fresh, ...st.items])) };
-  } else if (fresh.length && (!last || Date.now() - new Date(last) >= 55 * 60e3)) {
-    st.updates.push({ at: stamp, ...(await writePaper(env, "update", q, fresh)), stories: fresh.length });
-  }
-  for (const i of items) if (!st.seen.includes(i.fp)) { st.seen.push(i.fp); st.items.push(i); }
-  // a story told again with new words is still the same story
-  st.items = st.items.filter((i, k) => !st.items.slice(0, k).some(j => sameStory(j.title, i.title)));
-  st.items = st.items.slice(-60); st.seen = st.seen.slice(-200);
-  await savePaper(st, ctx);
-  return { q, day, morning: st.morning, updates: st.updates, evening: st.evening,
-           sources: [...new Set(st.items.flatMap(i => i.sources || [i.source]).filter(Boolean))].slice(0, 12), quiet: !items.length };
+async function club(id, league, ctx) {
+  const [tj, past, next, st, ro] = await Promise.all([
+    cachedFetch(`${E1}/${league}/teams/${id}`, 1800, ctx, "json"),
+    cachedFetch(`${E1}/${league}/teams/${id}/schedule`, 1800, ctx, "json").catch(() => ({})),
+    cachedFetch(`${E1}/${league}/teams/${id}/schedule?fixture=true`, 1800, ctx, "json").catch(() => ({})),
+    cachedFetch(`https://site.api.espn.com/apis/v2/sports/soccer/${league}/standings`, 1800, ctx, "json").catch(() => ({})),
+    cachedFetch(`${E1}/${league}/teams/${id}/roster`, 3600, ctx, "json").catch(() => ({})) ]);
+  const t = tj.team || {};
+  const results = (past.events || []).map(e => matchRow(e, id)).filter(m => m.state === "post")
+    .sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
+  const fixtures = (next.events || []).map(e => matchRow(e, id)).filter(m => m.state === "pre")
+    .sort((a, b) => a.date.localeCompare(b.date)).slice(0, 4);
+  const entries = st.children?.[0]?.standings?.entries || [];
+  const table = entries.map((x, i) => {
+    const s = Object.fromEntries((x.stats || []).map(k => [k.name, k.value]));
+    return { pos: s.rank || i + 1, team: x.team?.displayName, id: x.team?.id, p: s.gamesPlayed, w: s.wins, d: s.ties,
+             l: s.losses, gd: s.pointDifferential, pts: s.points };
+  }).sort((a, b) => a.pos - b.pos);
+  const me = table.findIndex(r => String(r.id) === String(id));
+  const stat = (a, n) => { for (const c of a.statistics?.splits?.categories || []) for (const s of c.stats || []) if (s.name === n) return s.value; return 0; };
+  const squad = (ro.athletes || []).map(a => ({ name: a.displayName, pos: a.position?.abbreviation, goals: stat(a, "totalGoals"),
+    assists: stat(a, "goalAssists"), apps: stat(a, "appearances"), injury: (a.injuries || [])[0]?.status || null }));
+  return { kind: "club", id, league, name: t.displayName, logo: t.logos?.[0]?.href, standing: t.standingSummary || null,
+           form: results.map(r => r.result).filter(Boolean).slice(0, 5),
+           next: fixtures, results,
+           table: me >= 0 ? table.slice(Math.max(0, me - 2), me + 3) : [], tableId: id,
+           scorers: squad.filter(s => s.goals > 0).sort((a, b) => b.goals - a.goals || b.assists - a.assists).slice(0, 5),
+           injured: squad.filter(s => s.injury).map(s => ({ name: s.name, status: s.injury })),
+           coach: ro.coach?.[0] ? `${ro.coach[0].firstName} ${ro.coach[0].lastName}` : null,
+           about: await wiki(`${t.displayName} football club`, ctx), source: "ESPN match data; background from Wikipedia" };
 }
 
+async function player(id, ctx) {
+  const [aj, gl] = await Promise.all([
+    cachedFetch(`${E3}/sports/soccer/athletes/${id}`, 3600, ctx, "json"),
+    cachedFetch(`${E3}/sports/soccer/athletes/${id}/gamelog`, 3600, ctx, "json").catch(() => ({})) ]);
+  const a = aj.athlete || {};
+  const ss = a.statsSummary || {};
+  const labels = gl.labels || [];
+  const evs = gl.events || {};
+  const ids = (gl.seasonTypes?.[0]?.categories || []).flatMap(c => c.events || []);
+  const games = ids.slice(0, 6).map(x => { const e = evs[x.eventId] || {}; const s = Object.fromEntries(labels.map((l, i) => [l, x.stats?.[i]]));
+    return { date: e.gameDate, opponent: e.opponent?.displayName, atVs: e.atVs, score: e.score, result: e.gameResult,
+             competition: e.leagueShortName || e.leagueName, goals: +s.G || 0, assists: +s.A || 0, shots: +s.SHOT || 0, yc: +s.YC || 0, rc: +s.RC || 0 }; });
+  return { kind: "player", id, name: a.displayName, team: a.team?.displayName, teamId: a.team?.id, position: a.position?.displayName,
+           age: a.age, nationality: a.citizenship, jersey: a.jersey, photo: a.headshot?.href || null,
+           season: { name: ss.displayName, stats: (ss.statistics || []).map(s => ({ label: s.displayName, value: s.displayValue })) },
+           games, about: await wiki(`${a.displayName} footballer`, ctx), source: "ESPN match data; background from Wikipedia" };
+}
 
 // ---------------------------------------------------------------- live
 // While a match is played: the same settlement facts the Machine grades with
@@ -537,15 +524,24 @@ export default {
         return respond({ items }, 1800);
       } catch (e) { return respond({ error: String(e.message || e) }, 0); }
     }
+    if (url.pathname === "/api/search") {
+      const q = (url.searchParams.get("q") || "").trim();
+      if (q.length < 2 || q.length > 60) return respond({ clubs: [], players: [] }, 0);
+      return respond(await search(q, ctx), 0);
+    }
+    if (url.pathname === "/api/club") {
+      const id = url.searchParams.get("id"), league = url.searchParams.get("league");
+      if (!/^\d+$/.test(id || "") || !/^[a-z0-9._]+$/.test(league || "")) return respond({ error: "id and league required" }, 0);
+      try { return respond(await club(id, league, ctx), 0); } catch (e) { return respond({ error: String(e.message || e) }, 0); }
+    }
+    if (url.pathname === "/api/player") {
+      const id = url.searchParams.get("id");
+      if (!/^\d+$/.test(id || "")) return respond({ error: "id required" }, 0);
+      try { return respond(await player(id, ctx), 0); } catch (e) { return respond({ error: String(e.message || e) }, 0); }
+    }
     if (url.pathname === "/api/live") {   // the state of the Machine's matches while they are played
       const slugs = [...new Set((url.searchParams.get("slugs") || "").split(",").filter(s => /^[a-z0-9._]+$/.test(s)))];
       return respond({ at: new Date().toISOString(), events: await live(slugs, ctx) }, 0);
-    }
-    if (url.pathname === "/api/paper") {  // the newspaper for one club or player you follow
-      const q = (url.searchParams.get("q") || "").trim();
-      if (!q || q.length > 60) return respond({ error: "q required" }, 0);
-      try { const out = await paper(q, env, ctx); if (url.searchParams.has("debug")) out.ai = LAST_AI_ERROR; return respond(out, 0); }
-      catch (e) { return respond({ error: String(e.message || e) }, 0); }
     }
     if (url.pathname === "/api/alarm") {
       let github = null;

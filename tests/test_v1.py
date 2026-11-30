@@ -33,14 +33,17 @@ def test_one_future_names_one_scorer_per_goal_or_none():
     assert "Winger" not in fut["scorers"]["home"]      # the model is not serious about him
 
 
-def test_finch_slip_stays_in_range_and_short():
+def test_number_and_the_one_from_sure_calls():
     from machine import finch
     fx = []
-    for i in range(12):
-        opts = [{"id": f"m{i}", "market": "Over/Under", "selection": "Over 1.5", "p_base": 0.66, "p_worst": 0.64,
-                 "bar": 0.6, "room": 0.04, "odds_seen": 1.55 + 0.02 * i, "priced": True, "min_odds": 1.5, "memory": True}]
-        fx.append({"fixture_id": i, "kickoff": "2030-01-01T20:00:00+01:00", "competition": "X",
-                   "home": f"H{i}", "away": f"A{i}", "options": opts})
-    s = finch.slip({"date": "2030-01-01", "generated_at": "x", "fixtures": fx}, 3.6, 4.4, 4)
-    assert s["number"] and 3.6 <= s["number"] <= 4.4 and len(s["legs"]) <= 4
-    assert len({l["fixture_id"] for l in s["legs"]}) == len(s["legs"])
+    for i in range(8):
+        c = {"id": f"m{i}", "market": "Over/Under", "selection": "Over 1.5", "p_base": 0.75, "p_worst": 0.66 + 0.01 * i,
+             "bar": 0.6, "room": 0.04, "odds_seen": 1.35, "priced": True, "min_odds": 1.35, "knows": True,
+             "reliability": 0.9}
+        fx.append({"fixture_id": i, "kickoff": "2030-01-01T20:00:00+01:00", "competition": "X", "home": f"H{i}",
+                   "away": f"A{i}", "pick": c, "options": [c]})
+    doc = {"date": "2030-01-01", "generated_at": "x", "fixtures": fx}
+    n = finch.number(doc)
+    assert all(l["fixture_id"] >= 4 for l in n["legs"]) and 2 <= len(n["legs"]) <= 6   # only the 70%+ calls
+    one = finch.the_one(doc)["one"]
+    assert one["fixture_id"] == 7                                                       # the strongest of the day
