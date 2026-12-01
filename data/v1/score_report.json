@@ -1,81 +1,173 @@
 {
  "leak_test": {
-  "shuffled": 2.9209,
-  "prior": 2.909,
+  "shuffled": 2.9235,
+  "prior": 2.9146,
   "passed": true
  },
- "blind_matches": 128280,
- "scoreline_logloss": 2.8093,
- "exact_score_hit_top1": 0.127,
- "model_1x2_logloss": 1.0025,
+ "blind_matches": 134000,
+ "scoreline_logloss": 2.8123,
+ "exact_score_hit_top1": 0.1246,
+ "model_1x2_logloss": 1.0023,
  "early_odds_1x2_logloss": 0.9999,
  "per_season": {
   "2015": {
+   "n": 11739,
+   "exact_hit": 0.1249,
+   "logloss": 2.8137
+  },
+  "2016": {
+   "n": 11807,
+   "exact_hit": 0.1229,
+   "logloss": 2.8081
+  },
+  "2017": {
+   "n": 11724,
+   "exact_hit": 0.1184,
+   "logloss": 2.8319
+  },
+  "2018": {
+   "n": 11599,
+   "exact_hit": 0.126,
+   "logloss": 2.8019
+  },
+  "2019": {
+   "n": 9201,
+   "exact_hit": 0.1298,
+   "logloss": 2.8029
+  },
+  "2020": {
+   "n": 12626,
+   "exact_hit": 0.1269,
+   "logloss": 2.8133
+  },
+  "2021": {
+   "n": 12266,
+   "exact_hit": 0.1295,
+   "logloss": 2.7877
+  },
+  "2022": {
+   "n": 12204,
+   "exact_hit": 0.1258,
+   "logloss": 2.7918
+  },
+  "2023": {
+   "n": 12215,
+   "exact_hit": 0.1214,
+   "logloss": 2.8314
+  },
+  "2024": {
+   "n": 12078,
+   "exact_hit": 0.1258,
+   "logloss": 2.7977
+  },
+  "2025": {
+   "n": 11780,
+   "exact_hit": 0.1237,
+   "logloss": 2.8269
+  },
+  "2026": {
+   "n": 4761,
+   "exact_hit": 0.1155,
+   "logloss": 2.8809
+  }
+ },
+ "per_season_league": {
+  "2015": {
    "n": 11250,
-   "exact_hit": 0.1255,
-   "logloss": 2.8092
+   "logloss": 2.8115
   },
   "2016": {
    "n": 11313,
-   "exact_hit": 0.1253,
-   "logloss": 2.8037
+   "logloss": 2.8033
   },
   "2017": {
    "n": 11235,
-   "exact_hit": 0.1162,
-   "logloss": 2.83
+   "logloss": 2.8273
   },
   "2018": {
    "n": 11107,
-   "exact_hit": 0.1313,
-   "logloss": 2.7996
+   "logloss": 2.799
   },
   "2019": {
    "n": 8719,
-   "exact_hit": 0.1319,
-   "logloss": 2.8056
+   "logloss": 2.7995
   },
   "2020": {
    "n": 12155,
-   "exact_hit": 0.1293,
-   "logloss": 2.8075
+   "logloss": 2.8088
   },
   "2021": {
    "n": 11759,
-   "exact_hit": 0.1338,
-   "logloss": 2.7811
+   "logloss": 2.7837
   },
   "2022": {
    "n": 11716,
-   "exact_hit": 0.1263,
-   "logloss": 2.7885
+   "logloss": 2.7874
   },
   "2023": {
    "n": 11665,
-   "exact_hit": 0.1249,
-   "logloss": 2.8312
+   "logloss": 2.8261
   },
   "2024": {
    "n": 11499,
-   "exact_hit": 0.1315,
-   "logloss": 2.7927
+   "logloss": 2.7915
   },
   "2025": {
    "n": 11186,
-   "exact_hit": 0.1258,
-   "logloss": 2.8227
+   "logloss": 2.8219
   },
   "2026": {
-   "n": 4676,
-   "exact_hit": 0.117,
-   "logloss": 2.8845
+   "n": 4761,
+   "logloss": 2.8809
+  }
+ },
+ "cups": {
+  "CDR": {
+   "n": 507,
+   "logloss": 2.8522
+  },
+  "CIT": {
+   "n": 496,
+   "logloss": 2.8711
+  },
+  "DFB": {
+   "n": 414,
+   "logloss": 3.0017
+  },
+  "EFLC": {
+   "n": 180,
+   "logloss": 2.8583
+  },
+  "FAC": {
+   "n": 1253,
+   "logloss": 2.901
+  },
+  "KNVB": {
+   "n": 248,
+   "logloss": 2.956
+  },
+  "SFA": {
+   "n": 275,
+   "logloss": 2.7679
+  },
+  "UCL": {
+   "n": 1075,
+   "logloss": 2.9436
+  },
+  "UECL": {
+   "n": 169,
+   "logloss": 2.9539
+  },
+  "UEL": {
+   "n": 1018,
+   "logloss": 2.8964
   }
  },
  "dispersion": {
-  "corners_h": 14.936646644488114,
-  "corners_a": 12.986274527397832,
+  "corners_h": 14.943919334912596,
+  "corners_a": 13.009779288411385,
   "cards_h": 200.0,
   "cards_a": 200.0
  },
- "built": "2026-11-30"
+ "built": "2026-12-01"
 }
