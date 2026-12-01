@@ -22,6 +22,14 @@ COMPETITIONS = {
     94: ("Primeira Liga", 3, "P1"),
     3: ("UEFA Europa League", 3, None),
     848: ("UEFA Conference League", 4, None),
+    # domestic cups: learned from their own history, silent until the blind test proves them
+    45: ("FA Cup", 5, None),
+    48: ("EFL Cup", 5, None),
+    143: ("Copa del Rey", 5, None),
+    137: ("Coppa Italia", 5, None),
+    81: ("DFB-Pokal", 5, None),
+    181: ("Scottish Cup", 5, None),
+    90: ("KNVB Beker", 5, None),
     # More leagues: every one has years of history the Machine learns from
     # (football-data.co.uk) and free ESPN results for grading
     40: ("Championship", 3, "E1"),

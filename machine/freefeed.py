@@ -27,12 +27,15 @@ TZ = ZoneInfo("Africa/Lagos")
 ESPN = "https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={d}"
 OFFSET = 9_000_000
 EUROPE = {2: "uefa.champions", 3: "uefa.europa", 848: "uefa.europa.conf"}
+# Europe and the domestic cups the Machine learned (machine/v1/cups.py)
+CUP_SLUGS = {45: "eng.fa", 48: "eng.league_cup", 143: "esp.copa_del_rey", 137: "ita.coppa_italia",
+             81: "ger.dfb_pokal", 181: "sco.tennents", 90: "ned.cup"}
 STATUS = {"pre": "NS", "in": "LIVE", "post": "FT"}
 
 
 def _slugs() -> dict[int, str]:
     from .finch import ESPN_LEAGUE
-    return {**ESPN_LEAGUE, **EUROPE}
+    return {**ESPN_LEAGUE, **EUROPE, **CUP_SLUGS}
 
 
 def _get(url: str):

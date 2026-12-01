@@ -54,12 +54,24 @@ def scoreline_class(hg, ag):
 
 
 def prepare():
+    from . import cups as CU
     df = D.load()
     df = RT._cards(df).sort_values("date", kind="stable").reset_index(drop=True)
-    F, R = RT.replay(df)
-    RT.save_state(R)
     t = tm.build()
     mapping, club = tm.map_games(df, t["games"])
+    # cups and European nights, from Transfermarkt, for the clubs the leagues already know
+    C = CU.rows(t["games"], t["events"], club, df)
+    C = RT._cards(C)
+    C.index = range(len(df), len(df) + len(C))
+    mapping = pd.concat([mapping, pd.DataFrame({"game_id": C["game_id"].to_numpy(), "fd_ix": C.index})], ignore_index=True)
+    df = pd.concat([df.assign(knockout=0), C.drop(columns=["game_id"])])
+    order = df.sort_values("date", kind="stable").index
+    newpos = pd.Series(np.arange(len(order)), index=order)
+    df = df.loc[order].reset_index(drop=True)
+    mapping["fd_ix"] = newpos.reindex(mapping["fd_ix"].to_numpy()).to_numpy()
+    print(f"history: {len(df) - len(C)} league matches + {len(C)} cup and European matches", flush=True)
+    F, R = RT.replay(df)
+    RT.save_state(R)
     T = FE.team_features(df, mapping, t["team"], t["games"])
     X = FE.matrix(F, FE.early_odds(df), T, df["league"])
     return df, X, t, mapping, club
@@ -171,6 +183,17 @@ def evaluate(blind: pd.DataFrame) -> dict:
            "model_1x2_logloss": round(float(-np.log(O[idx[ok], r[ok]]).mean()), 4),
            "early_odds_1x2_logloss": round(float(-np.log(o[ok][np.arange(ok.sum()), r[ok]]).mean()), 4),
            "per_season": {}}
+    from . import cups as CU
+    rep["per_season_league"] = {}
+    for b, g in blind[~blind["league"].isin(list(CU.CODES))].groupby("block"):   # like for like with league-only versions
+        Sg = g[[f"s{k}" for k in range(25)]].to_numpy()
+        yg = scoreline_class(g["hg"].to_numpy(), g["ag"].to_numpy())
+        rep["per_season_league"][int(b)] = {"n": int(len(g)), "logloss": round(float(-np.log(np.clip(Sg[np.arange(len(g)), yg], 1e-9, 1)).mean()), 4)}
+    cup = blind[blind["league"].isin(list(CU.CODES))]
+    if len(cup):
+        rep["cups"] = {lg: {"n": int(len(g)), "logloss": round(float(-np.log(np.clip(
+            g[[f"s{k}" for k in range(25)]].to_numpy()[np.arange(len(g)), scoreline_class(g["hg"].to_numpy(), g["ag"].to_numpy())],
+            1e-9, 1)).mean()), 4)} for lg, g in cup.groupby("league")}
     for b, g in blind.groupby("block"):
         Sg = g[[f"s{k}" for k in range(25)]].to_numpy()
         yg = scoreline_class(g["hg"].to_numpy(), g["ag"].to_numpy())

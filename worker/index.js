@@ -433,6 +433,7 @@ function liveFacts(e) {
   const hid = side.home.team.id, goals = [], cards = [], scorers = [];
   for (const x of c.details || []) {
     const [mi, half] = liveMinute(x.clock?.displayValue), t = x.team?.id === hid ? 1 : 2;
+    if (mi > 90) continue;   // extra time: markets settle on the 90 minutes
     if (x.scoringPlay && !x.shootout) { goals.push([mi, half, t]); scorers.push([mi, half, t, x.athletesInvolved?.[0]?.displayName || "", !!x.penaltyKick, !!x.ownGoal]); }
     else if (x.yellowCard || x.redCard) cards.push([mi, half, t, !!x.redCard]);
   }

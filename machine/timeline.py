@@ -75,6 +75,8 @@ def parse_event(e: dict) -> dict | None:
     goals, cards, scorers = [], [], []
     for x in c.get("details", []):
         mi, half = _minute(x.get("clock", {}).get("displayValue", ""))
+        if mi > 90:          # extra time (a cup tie): markets settle on the 90 minutes
+            continue
         t = 1 if x.get("team", {}).get("id") == hid else 2
         if x.get("scoringPlay") and not x.get("shootout"):
             goals.append((mi, half, t))

@@ -50,7 +50,16 @@ def matrix(F: pd.DataFrame, odds: pd.DataFrame, team: pd.DataFrame | None, leagu
                 X[f"{c}_{s}"] = np.nan
     X["tier"] = league.map(RT.TIER).fillna(1).to_numpy()
     X["elo_gap"] = X["elo_h"] - X["elo_a"]
-    return X.astype(float)
+    return comp_columns(X).astype(float)
+
+
+def comp_columns(X: pd.DataFrame) -> pd.DataFrame:
+    """League matches: kind 0, no knockout, both clubs in the league's own tier, leagues equal."""
+    for c in ("comp_kind", "knockout", "lgelo_gap"):
+        X[c] = pd.to_numeric(X[c], errors="coerce").fillna(0) if c in X else 0.0
+    for c in ("tier_h", "tier_a"):
+        X[c] = pd.to_numeric(X[c], errors="coerce").fillna(X["tier"]) if c in X else X["tier"]
+    return X
 
 
 def team_features(fd: pd.DataFrame, mapping: pd.DataFrame, T: pd.DataFrame, games: pd.DataFrame) -> pd.DataFrame:

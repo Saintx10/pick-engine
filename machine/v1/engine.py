@@ -122,15 +122,34 @@ def xi_features(d: dict, side: str) -> dict:
     return out
 
 
+def cup_of(d: dict) -> str | None:
+    """The cup or European competition this fixture belongs to (None for a league match)."""
+    from . import cups as CU
+    return CU.CODE_OF.get((d.get("competition") or {}).get("id"))
+
+
+def speaks(d: dict, mart: dict) -> bool:
+    """A league match always may; a cup or European tie only once its competition passed
+    the blind test, and only between two clubs known from league football."""
+    cup = cup_of(d)
+    return not cup or (cup in (mart.get("proven_comps") or [])
+                       and bool(d["home"].get("fd_name") and d["away"].get("fd_name")))
+
+
 def match_row(d: dict, R, art: dict) -> pd.DataFrame:
+    from . import cups as CU
     code, h, a = d.get("league_code"), d["home"].get("fd_name"), d["away"].get("fd_name")
     day = pd.Timestamp(d["kickoff"][:10])
+    cup = cup_of(d)
     lg = code if (code and R is not None and code in R.mu["goals"]) else "__none__"
     hh, aa = h or f"?{d['home']['name']}", a or f"?{d['away']['name']}"
     season = (R.cur_season.get(lg) if R is not None else None) or 0
-    f = R.features(hh, aa, lg, season, day) if R is not None else {}
+    if cup and R is not None:   # each club read in its own league, as the model learned cups
+        f = CU.features(R, hh, aa, cup, season, day, CU.knockout(d.get("round")))
+    else:
+        f = R.features(hh, aa, lg, season, day) if R is not None else {}
     q = d.get("quotes") or {}
-    nv = lambda k: (q.get(k) or {}).get("novig")
+    nv = lambda k: None if cup else (q.get(k) or {}).get("novig")   # cup history has no morning prices: none live either
     odds = {"odds_h": nv("1x2-home"), "odds_d": nv("1x2-draw"), "odds_a": nv("1x2-away"),
             "odds_o25": nv("over-under-over-2-5")}
     row = {**f, **odds}
@@ -140,6 +159,7 @@ def match_row(d: dict, R, art: dict) -> pd.DataFrame:
     X = pd.DataFrame([row])
     X["tier"] = RT.TIER.get(code, 1)
     X["elo_gap"] = X.get("elo_h", np.nan) - X.get("elo_a", np.nan)
+    X = FE.comp_columns(X)
     for c in art["columns"]:
         if c not in X:
             X[c] = np.nan
@@ -217,7 +237,8 @@ def analyse(d: dict, entries: list[dict], by_id: dict, art: dict, R, cal: dict |
     story = _mean(P["as seen"])
     xh, xa = SCO.team_xg(story["score"], "h")[0], SCO.team_xg(story["score"], "a")[0]
     players, chance = players_for(d, xh, xa)
-    lg = d.get("league_code")
+    cup = cup_of(d)
+    lg = cup or d.get("league_code")
     F = simulate(expectation(story, 0, art, lg, players), n=N_STORY, seed=11)
     lam = (xh, xa)
     # ---- every market type's own model reads the match, in every version of what is still unknown
@@ -229,6 +250,9 @@ def analyse(d: dict, entries: list[dict], by_id: dict, art: dict, R, cal: dict |
     if not pick_bar:
         raise RuntimeError("market models carry no pick_bar: run the blind selection test (machine.v1.selection)")
     base_read = reads["as seen"]
+    # a cup or European competition speaks only once the blind test proved it, and only
+    # about two clubs it knows from league football
+    silent = not speaks(d, mart)
     rows = []
     for mid, (p, normal, thr, rel, fam) in base_read.items():
         e = by_id.get(mid)
@@ -244,7 +268,7 @@ def analyse(d: dict, entries: list[dict], by_id: dict, art: dict, R, cal: dict |
         rows.append({"id": mid, "market": e["market"], "selection": e["selection"], "tier": e["tier"], "family": fam,
                      "p_said": round(p, 4), "p_base": round(p, 4), "p_worst": round(worst, 4),
                      "normal": round(normal, 4), "above_normal": round(above, 4), "threshold": need,
-                     "reliability": round(rel, 3), "knows": need is not None and above >= need,
+                     "reliability": round(rel, 3), "knows": need is not None and above >= need and not silent,
                      "bar": round(normal + (need if need is not None else 1.0), 4),
                      "room": round(above - (need if need is not None else 1.0), 4),
                      "strength": round(max(above, 0) * min(rel, 1.0), 4), "memory": thr is not None,

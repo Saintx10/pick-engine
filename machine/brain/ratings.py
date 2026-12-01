@@ -186,12 +186,20 @@ def replay(df: pd.DataFrame) -> tuple[pd.DataFrame, Ratings]:
     R = Ratings()
     feats = [None] * len(df)
     pos = {ix: i for i, ix in enumerate(df.index)}
+    from ..v1 import cups as CU
+    ko = df["knockout"] if "knockout" in df else pd.Series(0, index=df.index)
     for day, g in df.groupby("date", sort=True):
         rows = list(g.itertuples())
         for r in rows:  # everyone's features first...
-            feats[pos[r.Index]] = R.features(r.home, r.away, r.league, r.season, day)
+            if r.league in CU.CODES:     # a cup tie or a European night: each club read in its own league
+                feats[pos[r.Index]] = CU.features(R, r.home, r.away, r.league, r.season, day, int(ko[r.Index] or 0))
+            else:
+                feats[pos[r.Index]] = R.features(r.home, r.away, r.league, r.season, day)
         for r in rows:  # ...then the day's results
-            R.update(r)
+            if r.league in CU.CODES:
+                CU.update(R, r)
+            else:
+                R.update(r)
     F = pd.DataFrame(feats, index=df.index)
     return F, R
 

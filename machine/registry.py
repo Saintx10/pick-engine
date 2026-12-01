@@ -93,7 +93,8 @@ def init(notes: str = "V1: rebuilt from raw data; every probability learned") ->
 
 
 def _latest(rep: dict | None):
-    ps = (rep or {}).get("per_season") or {}
+    # judged on league matches only, so a version that also learned cups is compared like for like
+    ps = (rep or {}).get("per_season_league") or (rep or {}).get("per_season") or {}
     if not ps:
         return None
     return ps[max(ps, key=int)]["logloss"]

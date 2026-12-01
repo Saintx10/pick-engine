@@ -98,7 +98,7 @@ def build() -> dict:
     download()
     games = pd.read_csv(RAW / "games.csv.gz", usecols=["game_id", "competition_id", "date", "home_club_id",
                                                        "away_club_id", "home_club_goals", "away_club_goals",
-                                                       "home_club_name", "away_club_name"])
+                                                       "home_club_name", "away_club_name", "season", "round"])
     games["date"] = pd.to_datetime(games["date"])
     apps = pd.read_csv(RAW / "appearances.csv.gz", usecols=["game_id", "player_id", "player_club_id", "player_name",
                                                             "goals", "minutes_played"])
@@ -159,8 +159,8 @@ def build() -> dict:
             dates.append(day)
     T = pd.DataFrame(team_rows)
     P = pd.DataFrame(player_rows)
-    ev = pd.read_csv(RAW / "game_events.csv.gz", usecols=["game_id", "minute", "type"])
+    ev = pd.read_csv(RAW / "game_events.csv.gz", usecols=["game_id", "minute", "type", "club_id", "description"])
     gm = ev[(ev["type"] == "Goals") & ev["minute"].between(1, 120)]["minute"].clip(upper=95)
     hist_min = np.bincount(gm.astype(int), minlength=96)[1:96].astype(float)
     return {"team": T, "players": P, "minutes": (hist_min / hist_min.sum()).tolist(), "games": games,
-            "names": names}
+            "names": names, "events": ev}

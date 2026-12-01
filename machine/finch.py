@@ -304,8 +304,13 @@ def _rank(pool: list, history: pd.DataFrame, day: str) -> list:
                 gaps = [abs(1 / max(p, 1e-6) / 1.05 - 1.50) for k, p in c.items() if "@" not in k]
                 near[f["fixture"]["id"]] = min(gaps) if gaps else 9
                 break
-    return sorted(pool, key=lambda f: (near.get(f["fixture"]["id"], 5), ALL_COMPS[f["league"]["id"]][1],
-                                       f["fixture"]["date"]))
+    from .v1 import cups as CU
+    from .v1 import markets as MK
+    proven = set((MK.load() or {}).get("proven_comps") or [])
+    still_learning = lambda f: CU.CODE_OF.get(f["league"]["id"]) not in (None, *proven)
+    # a competition still learning is studied only when there is room left
+    return sorted(pool, key=lambda f: (still_learning(f), near.get(f["fixture"]["id"], 5),
+                                       ALL_COMPS[f["league"]["id"]][1], f["fixture"]["date"]))
 
 
 def _store(c, d: dict, x: dict, sim: dict | None, cls: dict, no_vig: dict, version: str):
@@ -747,8 +752,8 @@ def _pub_prediction(pr: dict) -> dict:
 def live_rule(r: dict, c: dict) -> dict | None:
     """What the app needs to colour a call while the match is played: the
     market's settlement rule and where ESPN shows the match live."""
-    from .freefeed import EUROPE
-    slug = {**ESPN_LEAGUE, **EUROPE}.get(r.get("league_id"))
+    from .freefeed import EUROPE, CUP_SLUGS
+    slug = {**ESPN_LEAGUE, **EUROPE, **CUP_SLUGS}.get(r.get("league_id"))
     base, _, who = (c.get("id") or "").partition("@")
     rule = (CATALOG.get(base) or {}).get("rule")
     if not slug or not rule or r["fixture_id"] < 400000000:   # only ESPN-numbered fixtures can be followed live

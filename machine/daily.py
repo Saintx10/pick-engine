@@ -328,8 +328,11 @@ def gather(api: ApiFootball, day: str, now: datetime, models: dict, history: pd.
                         d["base"] = lm.expectation(d["home"]["fd_name"], d["away"]["fd_name"])
                         d["history_coverage"] = lm.coverage(d["home"]["fd_name"], d["away"]["fd_name"])
                 else:  # Europe/internationals: look each team up in every domestic model
+                    from .v1 import cups as CU
+                    first = CU.HOME.get(CU.CODE_OF.get(lid)) or []     # a domestic cup: its own country's leagues first
+                    order = sorted(models.items(), key=lambda kv: kv[0] not in first)
                     for side, t in (("home", home), ("away", away)):
-                        for code, m in models.items():
+                        for code, m in order:
                             nm = match(t["name"], m.stats["goals"].teams)
                             if nm:
                                 d[side]["fd_name"], d[side]["fd_league"] = nm, code

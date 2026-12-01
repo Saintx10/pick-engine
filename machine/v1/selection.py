@@ -40,18 +40,12 @@ def _group(market: str) -> str:
     return "cards" if re.search(r"Booking|Card|Sending Off", market) else "corners" if "Corner" in market else "goals and result"
 
 
-def run(df: pd.DataFrame, X: pd.DataFrame, sample: int = 8000) -> dict:
-    with gzip.open(MK.BLIND_MODELS, "rb") as fh:
-        B = pickle.load(fh)
-    live = MK.load()
-    rel = {n: f["reliability"] for n, f in live["families"].items()}
-    thr = {n: f["threshold"] for n, f in live["families"].items()}
-    A = MK.actuals(df)
-    fam = MK.families()
-    idx = np.where((df["date"] >= MK.CUT).to_numpy())[0]
-    idx = np.random.default_rng(7).choice(idx, size=min(sample, len(idx)), replace=False)
+G = ["goals and result", "cards", "corners"]
+
+
+def _choose(idx, df, X, A, B, fam, thr, rel) -> pd.DataFrame:
+    """Replay the Machine's choice on each match in idx: its strongest call (blind models)."""
     lg = df["league"].to_numpy()[idx]
-    G = ["goals and result", "cards", "corners"]
     bs, ba, by, bg, bp, bb = (np.full(len(idx), -1.0), np.zeros(len(idx)), np.zeros(len(idx)), np.zeros(len(idx), int),
                               np.zeros(len(idx)), np.zeros(len(idx)))
     for name, f in B["families"].items():
@@ -73,9 +67,28 @@ def run(df: pd.DataFrame, X: pd.DataFrame, sample: int = 8000) -> dict:
             win = ok[idx] & (above >= thr[name]) & (s > bs)
             bs[win], ba[win], by[win], bp[win], bb[win] = s[win], above[win], y[idx][win], p[win, j], base[win]
             bg[win] = G.index(_group(entries[mid]["market"]))
-        print("read", name, flush=True)
     m = bs >= 0
-    R = pd.DataFrame({"strength": bs[m], "above": ba[m], "y": by[m], "group": [G[g] for g in bg[m]], "p": bp[m], "base": bb[m]})
+    return pd.DataFrame({"strength": bs[m], "above": ba[m], "y": by[m], "group": [G[g] for g in bg[m]],
+                         "p": bp[m], "base": bb[m], "league": lg[m]})
+
+
+MIN_CUP = 40     # calls a competition must have made, blind, before its record counts
+
+
+def run(df: pd.DataFrame, X: pd.DataFrame, sample: int = 8000) -> dict:
+    from . import cups as CU
+    with gzip.open(MK.BLIND_MODELS, "rb") as fh:
+        B = pickle.load(fh)
+    live = MK.load()
+    rel = {n: f["reliability"] for n, f in live["families"].items()}
+    thr = {n: f["threshold"] for n, f in live["families"].items()}
+    A = MK.actuals(df)
+    fam = MK.families()
+    cup = df["league"].isin(list(CU.CODES)).to_numpy()
+    # the bar: league matches only (as every version before)
+    idx = np.where((df["date"] >= MK.CUT).to_numpy() & ~cup)[0]
+    idx = np.random.default_rng(7).choice(idx, size=min(sample, len(idx)), replace=False)
+    R = _choose(idx, df, X, A, B, fam, thr, rel)
     curve, bar = [], None
     for t in GRID:
         s = R[R["above"] >= t]
@@ -88,10 +101,29 @@ def run(df: pd.DataFrame, X: pd.DataFrame, sample: int = 8000) -> dict:
                       "groups": s["group"].value_counts(normalize=True).round(3).to_dict()})
         if bar is None and landed >= MK.KEEP * said and landed >= STRONG:
             bar = t
-    rep = {"matches": int(len(idx)), "bar": bar, "curve": curve}
+    # each cup and European competition, on every one of its unseen matches: does the same
+    # process, at the same bar, really know something there? Until it does, the competition is silent.
+    comps, proven = {}, []
+    cidx = np.where((df["date"] >= MK.CUT).to_numpy() & cup)[0]
+    if bar is not None and len(cidx):
+        C = _choose(cidx, df, X, A, B, fam, thr, rel)
+        allc = pd.Series(df["league"].to_numpy()[cidx]).value_counts()
+        for code in CU.CODES:
+            s = C[(C["league"] == code) & (C["above"] >= bar)]
+            said = float(s["above"].mean()) if len(s) else None
+            landed = float((s["y"] - s["base"]).mean()) if len(s) else None
+            ok = len(s) >= MIN_CUP and landed >= MK.KEEP * said and landed >= STRONG
+            comps[code] = {"unseen_matches": int(allc.get(code, 0)), "calls": int(len(s)),
+                           "said_above_normal": None if said is None else round(said, 4),
+                           "landed_above_normal": None if landed is None else round(landed, 4),
+                           "hit": round(float(s["y"].mean()), 4) if len(s) else None, "proven": bool(ok)}
+            if ok:
+                proven.append(code)
+    rep = {"matches": int(len(idx)), "bar": bar, "curve": curve, "competitions": comps, "proven_competitions": proven}
     REPORT.write_text(json.dumps(rep, indent=1))
     art = MK.load()
     art["pick_bar"] = bar
+    art["proven_comps"] = proven
     with gzip.open(MK.MODEL, "wb", compresslevel=6) as fh:
         pickle.dump(art, fh)
     print(json.dumps(rep, indent=1))

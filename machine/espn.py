@@ -42,7 +42,8 @@ CLUB_SLUGS = {
     "IRL": ["irl.1"], "FIN": ["fin.1"], "CHN": ["chn.1"],
 }
 # API-Football competition id -> ESPN slug (for teams without a domestic model)
-COMP_SLUG = {2: "uefa.champions", 3: "uefa.europa", 848: "uefa.europa.conf", 1: "fifa.world",
+COMP_SLUG = {2: "uefa.champions", 3: "uefa.europa", 848: "uefa.europa.conf", 45: "eng.fa", 48: "eng.league_cup",
+             143: "esp.copa_del_rey", 137: "ita.coppa_italia", 81: "ger.dfb_pokal", 181: "sco.tennents", 90: "ned.cup", 1: "fifa.world",
              4: "uefa.euro", 6: "caf.nations", 9: "conmebol.america", 5: "uefa.nations",
              32: "fifa.worldq.uefa", 29: "fifa.worldq.caf", 34: "fifa.worldq.conmebol", 10: "fifa.friendly"}
 POS = {"G": "G", "D": "D", "M": "M", "F": "F"}
