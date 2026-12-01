@@ -1,6 +1,121 @@
 {
  "date": "2026-12-01",
- "number": null,
- "legs": [],
- "note": "silent"
+ "generated_at": "2026-12-01T06:55+01:00",
+ "number": 2.65,
+ "legs": [
+  {
+   "fixture_id": 401880713,
+   "kickoff": "2026-12-01T20:45:00+01:00",
+   "competition": "League One",
+   "home": "Huddersfield Town",
+   "away": "Stevenage",
+   "market": "Draw No Bet",
+   "selection": "Home",
+   "min_odds": 1.12,
+   "p_worst": 0.846,
+   "id": "draw-no-bet-home",
+   "live": {
+    "slug": "eng.3",
+    "event": "401880713",
+    "win": "(hg > ag)",
+    "push": "(hg == ag)",
+    "player": null
+   }
+  },
+  {
+   "fixture_id": 401880708,
+   "kickoff": "2026-12-01T20:45:00+01:00",
+   "competition": "League One",
+   "home": "Plymouth Argyle",
+   "away": "Bromley",
+   "market": "Draw No Bet",
+   "selection": "Home",
+   "min_odds": 1.13,
+   "p_worst": 0.835,
+   "id": "draw-no-bet-home",
+   "live": {
+    "slug": "eng.3",
+    "event": "401880708",
+    "win": "(hg > ag)",
+    "push": "(hg == ag)",
+    "player": null
+   }
+  },
+  {
+   "fixture_id": 401881237,
+   "kickoff": "2026-12-01T20:45:00+01:00",
+   "competition": "League Two",
+   "home": "Chesterfield",
+   "away": "Exeter City",
+   "market": "Away Team Or Under X.5",
+   "selection": "No (0.5)",
+   "min_odds": 1.18,
+   "p_worst": 0.805,
+   "id": "away-team-or-under-x-5-no-0-5",
+   "live": {
+    "slug": "eng.4",
+    "event": "401881237",
+    "win": "(~((hg < ag) | (tg < 0.5)))",
+    "push": null,
+    "player": null
+   }
+  },
+  {
+   "fixture_id": 401881233,
+   "kickoff": "2026-12-01T20:45:00+01:00",
+   "competition": "League Two",
+   "home": "Newport County",
+   "away": "Walsall",
+   "market": "Away Team Total Bookings",
+   "selection": "Over 1.5",
+   "min_odds": 1.2,
+   "p_worst": 0.786,
+   "id": "away-team-total-bookings-over-1-5",
+   "live": {
+    "slug": "eng.4",
+    "event": "401881233",
+    "win": "(abk > 1.5)",
+    "push": null,
+    "player": null
+   }
+  },
+  {
+   "fixture_id": 401880714,
+   "kickoff": "2026-12-01T20:45:00+01:00",
+   "competition": "League One",
+   "home": "Cambridge United",
+   "away": "Leicester City",
+   "market": "Away Team Total Corners",
+   "selection": "Over 3.5",
+   "min_odds": 1.22,
+   "p_worst": 0.78,
+   "id": "away-team-total-corners-over-3-5",
+   "live": {
+    "slug": "eng.3",
+    "event": "401880714",
+    "win": "(ac > 3.5)",
+    "push": null,
+    "player": null
+   }
+  },
+  {
+   "fixture_id": 401880707,
+   "kickoff": "2026-12-01T21:00:00+01:00",
+   "competition": "League One",
+   "home": "Reading",
+   "away": "Doncaster Rovers",
+   "market": "Draw No Bet",
+   "selection": "Home",
+   "min_odds": 1.21,
+   "p_worst": 0.784,
+   "id": "draw-no-bet-home",
+   "live": {
+    "slug": "eng.3",
+    "event": "401880707",
+    "win": "(hg > ag)",
+    "push": "(hg == ag)",
+    "player": null
+   }
+  }
+ ]
 }

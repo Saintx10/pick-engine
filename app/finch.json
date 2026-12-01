@@ -1,7 +1,25 @@
 {
  "date": "2026-12-01",
- "one": null,
- "note": "silent",
+ "one": {
+  "fixture_id": 401880713,
+  "kickoff": "2026-12-01T20:45:00+01:00",
+  "competition": "League One",
+  "home": "Huddersfield Town",
+  "away": "Stevenage",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/335.png",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/285.png",
+  "market": "Draw No Bet",
+  "selection": "Home",
+  "min_odds": 1.12,
+  "id": "draw-no-bet-home",
+  "live": {
+   "slug": "eng.3",
+   "event": "401880713",
+   "win": "(hg > ag)",
+   "push": "(hg == ag)",
+   "player": null
+  }
+ },
  "record": {
   "calls": 0,
   "landed": 0,
