@@ -1,8 +1,27 @@
 {
  "date": "2026-12-01",
  "generated_at": "2026-12-01T06:55+01:00",
- "number": 2.65,
+ "number": 2.39,
  "legs": [
+  {
+   "fixture_id": 401936417,
+   "kickoff": "2026-12-01T19:30:00+01:00",
+   "competition": "Copa del Rey",
+   "home": "Huesca",
+   "away": "Girona",
+   "market": "Handicap",
+   "selection": "Away (0:1)",
+   "min_odds": 1.2,
+   "p_worst": 0.791,
+   "id": "handicap-away-0-1",
+   "live": {
+    "slug": "esp.copa_del_rey",
+    "event": "401936417",
+    "win": "((hg + 0) < (ag + 1))",
+    "push": null,
+    "player": null
+   }
+  },
   {
    "fixture_id": 401880713,
    "kickoff": "2026-12-01T20:45:00+01:00",
@@ -42,6 +61,25 @@
    }
   },
   {
+   "fixture_id": 401932915,
+   "kickoff": "2026-12-01T20:45:00+01:00",
+   "competition": "DFB-Pokal",
+   "home": "Borussia M\u00f6nchengladbach",
+   "away": "SV Darmstadt 98",
+   "market": "Draw No Bet",
+   "selection": "Home",
+   "min_odds": 1.15,
+   "p_worst": 0.829,
+   "id": "draw-no-bet-home",
+   "live": {
+    "slug": "ger.dfb_pokal",
+    "event": "401932915",
+    "win": "(hg > ag)",
+    "push": "(hg == ag)",
+    "player": null
+   }
+  },
+  {
    "fixture_id": 401881237,
    "kickoff": "2026-12-01T20:45:00+01:00",
    "competition": "League Two",
@@ -61,58 +99,20 @@
    }
   },
   {
-   "fixture_id": 401881233,
-   "kickoff": "2026-12-01T20:45:00+01:00",
-   "competition": "League Two",
-   "home": "Newport County",
-   "away": "Walsall",
-   "market": "Away Team Total Bookings",
-   "selection": "Over 1.5",
-   "min_odds": 1.2,
-   "p_worst": 0.786,
-   "id": "away-team-total-bookings-over-1-5",
-   "live": {
-    "slug": "eng.4",
-    "event": "401881233",
-    "win": "(abk > 1.5)",
-    "push": null,
-    "player": null
-   }
-  },
-  {
-   "fixture_id": 401880714,
-   "kickoff": "2026-12-01T20:45:00+01:00",
-   "competition": "League One",
-   "home": "Cambridge United",
-   "away": "Leicester City",
-   "market": "Away Team Total Corners",
-   "selection": "Over 3.5",
-   "min_odds": 1.22,
-   "p_worst": 0.78,
-   "id": "away-team-total-corners-over-3-5",
-   "live": {
-    "slug": "eng.3",
-    "event": "401880714",
-    "win": "(ac > 3.5)",
-    "push": null,
-    "player": null
-   }
-  },
-  {
-   "fixture_id": 401880707,
+   "fixture_id": 401936408,
    "kickoff": "2026-12-01T21:00:00+01:00",
-   "competition": "League One",
-   "home": "Reading",
-   "away": "Doncaster Rovers",
+   "competition": "Copa del Rey",
+   "home": "FC Cartagena",
+   "away": "Elche",
    "market": "Draw No Bet",
-   "selection": "Home",
-   "min_odds": 1.21,
-   "p_worst": 0.784,
-   "id": "draw-no-bet-home",
+   "selection": "Away",
+   "min_odds": 1.16,
+   "p_worst": 0.822,
+   "id": "draw-no-bet-away",
    "live": {
-    "slug": "eng.3",
-    "event": "401880707",
-    "win": "(hg > ag)",
+    "slug": "esp.copa_del_rey",
+    "event": "401936408",
+    "win": "(hg < ag)",
     "push": "(hg == ag)",
     "player": null
    }
