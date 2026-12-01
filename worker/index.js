@@ -492,6 +492,14 @@ const REPO = "Saintx10/pick-engine";
 const ALARMS = { "5 0 * * *": ["daily.yml", { mode: "auto" }], "35 0 * * *": ["daily.yml", { mode: "auto" }],
   "41 2 * * 1": ["dream.yml", null], "50 * * * *": ["daily.yml", { mode: "teamsheet" }] };
 
+async function dayNeedsRedo(env) {
+  try {
+    const doc = await (await env.ASSETS.fetch(new Request("https://assets/latest.json"))).json();
+    const today = new Date(Date.now() + 3600e3).toISOString().slice(0, 10);   // Lagos
+    return doc.date === today && !doc.pick_bar && !(doc.fixtures || []).length;
+  } catch { return false; }
+}
+
 async function soonPicks(env) {
   try {
     const r = await env.ASSETS.fetch(new Request("https://assets/latest.json"));
@@ -506,7 +514,10 @@ async function soonPicks(env) {
 }
 
 async function ring(env, cron) {
-  if (cron === "50 * * * *" && new Date().getUTCHours() !== 0 && !(await soonPicks(env))) return { ok: true, skipped: "no kickoff soon" };
+  // A day made without the blind-tested bar published nothing by mistake: the Machine redoes it itself.
+  const redo = cron === "50 * * * *" && new Date().getUTCHours() !== 0 && await dayNeedsRedo(env);
+  if (redo) cron = "5 0 * * *";
+  else if (cron === "50 * * * *" && new Date().getUTCHours() !== 0 && !(await soonPicks(env))) return { ok: true, skipped: "no kickoff soon" };
   if (cron === "50 * * * *" && new Date().getUTCHours() === 0) return { ok: true, skipped: "midnight run hour" };
   const [workflow, inputs] = ALARMS[cron] || [];
   if (!workflow || !env.GH_TOKEN) return { ok: false, reason: env.GH_TOKEN ? "no alarm for " + cron : "GH_TOKEN not set" };

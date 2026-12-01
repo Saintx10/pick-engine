@@ -34,7 +34,7 @@ jobs:
         if: env.MODE == 'auto'
         run: |
           DAY=$(TZ=Africa/Lagos date +%F)
-          if [ -f "data/picks/$DAY.json" ] && grep -q '"fixtures": \[' "data/picks/$DAY.json"; then
+          if [ -f "data/picks/$DAY.json" ] && grep -q '"fixtures": \[' "data/picks/$DAY.json" && grep -q '"pick_bar": [0-9]' "data/picks/$DAY.json"; then
             echo "SKIP=true" >> "$GITHUB_ENV"; echo "Today's run exists"; fi
       - uses: actions/setup-python@v5
         if: env.SKIP != 'true'

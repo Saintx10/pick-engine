@@ -225,7 +225,9 @@ def analyse(d: dict, entries: list[dict], by_id: dict, art: dict, R, cal: dict |
     mart = MK.load()
     quotes = d.get("quotes") or {}
     reads = {name: MK.read(Xv, lg, mart) for name, Xv in Xs.items()}
-    pick_bar = mart.get("pick_bar") or 1.0   # from the blind test of the whole picking process (selection.py)
+    pick_bar = mart.get("pick_bar")   # from the blind test of the whole picking process (selection.py)
+    if not pick_bar:
+        raise RuntimeError("market models carry no pick_bar: run the blind selection test (machine.v1.selection)")
     base_read = reads["as seen"]
     rows = []
     for mid, (p, normal, thr, rel, fam) in base_read.items():

@@ -25,6 +25,10 @@ def after(ctx: dict | None = None) -> dict:
         ctx = {"df": df, "t": t, "mapping": mapping, "X": X}
     sco = SCO.build(ctx["t"]["players"], ctx["t"]["games"], ctx["mapping"], ctx["df"], blind)
     MK.build(ctx["df"], ctx.get("X"))
+    MK._ART = None
+    from . import selection as SEL      # the bar comes with the models, never without them
+    SEL.run(ctx["df"], ctx["X"] if ctx.get("X") is not None else SC.prepare()[1])
+    MK._ART = None
     SC._ART = None
     MEM.build()
     loop.report(journal=True)

@@ -518,15 +518,26 @@ def publish(day: str, recs: list[dict], version: str, eligible_n: int, dossiers:
     path = PICKS / f"{day}.json"
     # Once the day is published it is final: a later run (or a re-run) can add
     # matches it hadn't studied, never remove or change one already published.
+    from .v1 import markets as MK
+    bar = (MK.load() or {}).get("pick_bar")
+    if not bar:
+        # Without the blind-tested bar nothing can ever qualify; publishing that would
+        # freeze a silent day by mistake. Fail loudly instead and publish nothing.
+        raise RuntimeError("market models carry no pick_bar (the blind selection test did not run)")
+    broken = False
     if path.exists() and os.environ.get("VIGIL_REBUILD_DAY") != "1":
         old = json.loads(path.read_text())
+        # A day made without the bar published nothing; only what was published is final.
+        broken = "pick_bar" not in old and old.get("architecture") == "v1"
+        if broken:
+            old["fixtures"] = [r for r in old.get("fixtures", []) if r.get("classification") == "RELEVANT"]
         if old.get("fixtures"):
             have = {r["fixture_id"] for r in old["fixtures"]}
             recs = old["fixtures"] + [r for r in recs if r["fixture_id"] not in have]
             version, eligible_n = old.get("model_version", version), max(old.get("eligible", 0), eligible_n)
     doc = {"date": day, "generated_at": datetime.now(TZ).isoformat(timespec="minutes"), "model_version": version,
-           "architecture": "v1", "eligible": eligible_n, "studied": len(recs), "fixtures": recs}
-    if path.exists() and os.environ.get("VIGIL_REBUILD_DAY") != "1":
+           "architecture": "v1", "eligible": eligible_n, "studied": len(recs), "fixtures": recs, "pick_bar": bar}
+    if path.exists() and os.environ.get("VIGIL_REBUILD_DAY") != "1" and not broken:
         prev = json.loads(path.read_text())
         for k in ("the_one", "the_one_silent", "generated_at"):
             if k in prev:
@@ -766,7 +777,7 @@ def public(doc: dict):
                             "proven_value": p.get("proven_value", False)},
                    "live": live_rule(r, p),
                    "prediction": _pub_prediction(pr)})
-    pub = {"date": doc["date"], "generated_at": doc["generated_at"], "core": core, "studied": doc["studied"],
+    pub = {"date": doc["date"], "generated_at": doc["generated_at"], "core": core, "studied": doc["studied"], "pick_bar": doc.get("pick_bar"),
            "eligible": doc.get("eligible"), "fixtures": fx}
     (ROOT / "app" / "latest.json").write_text(json.dumps(pub, indent=1, default=float))
     _settle_slip(ROOT / "app" / "number.json", doc, number)
