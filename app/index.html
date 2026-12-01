@@ -372,7 +372,7 @@ async function renderSlip(kind){
         <div class="nowline"></div>
         <div class="mk">${esc(mkName(l.market, l))}</div></div>`).join("")}`
     : `<div class="silent">Silent today.</div>`}
-    <p class="note" style="margin-top:22px">The odds the day deserves. Every call the Machine is very sure of today, one per match, up to six. A strong day makes a long slip, a thin day a short one. Fewer than two, and it stays silent.</p>`;
+    <p class="note" style="margin-top:22px">The odds the day deserves. Every call the Machine is very sure of today, one per match, up to six. Never the Machine's own pick, and never one that falls with it: on a match the Machine picked, a leg must still hold where that pick loses. Never Finch's match. A strong day makes a long slip, a thin day a short one. Fewer than two, and it stays silent.</p>`;
 }
 function renderFinch(){
   const box = $("#tab-finch"), f = FINCH || {}, o = f.one, r = f.record || {};
@@ -390,7 +390,7 @@ function renderFinch(){
       <div><b>${r.streak || 0}</b><span>in a row</span></div></div>
     ${(r.last || []).length ? `<ul class="cal" style="margin-top:14px">${r.last.map(x =>
       `<li><span>${fmt(x.date + "T12:00:00Z", {day:"numeric", month:"short"})}, ${esc(x.match)}</span><span>${tag(x.result)}</span></li>`).join("")}</ul>` : ""}
-    <p class="note" style="margin-top:22px">One call a day: the one Finch would put his name on. Of everything the Machine published, the call with the highest worst case, from a kind of market that kept its word on matches it had never seen. Every One stays on his record, landed or not.</p>`;
+    <p class="note" style="margin-top:22px">One call a day: the one Finch would put his name on. Of every match the Machine studied, the call with the highest worst case, never the Machine's own pick nor one that falls with it, from a kind of market that kept its word on matches it had never seen. Every One stays on his record, landed or not.</p>`;
 }
 
 /* ------------------------------------------------------------- following */

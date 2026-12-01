@@ -34,6 +34,7 @@ def test_one_future_names_one_scorer_per_goal_or_none():
 
 
 def test_number_and_the_one_from_sure_calls():
+    """Any studied match; never the Machine's pick or a call that falls with it; Finch's match is his alone."""
     from machine import finch
     fx = []
     for i in range(8):
@@ -41,9 +42,40 @@ def test_number_and_the_one_from_sure_calls():
              "bar": 0.6, "room": 0.04, "odds_seen": 1.35, "priced": True, "min_odds": 1.35, "knows": True,
              "reliability": 0.9}
         fx.append({"fixture_id": i, "kickoff": "2030-01-01T20:00:00+01:00", "competition": "X", "home": f"H{i}",
-                   "away": f"A{i}", "pick": c, "options": [c]})
+                   "away": f"A{i}", "pick": None, "options": [c]})
     doc = {"date": "2030-01-01", "generated_at": "x", "fixtures": fx}
-    n = finch.number(doc)
-    assert all(l["fixture_id"] >= 4 for l in n["legs"]) and 2 <= len(n["legs"]) <= 6   # only the 70%+ calls
     one = finch.the_one(doc)["one"]
-    assert one["fixture_id"] == 7                                                       # the strongest of the day
+    assert one["fixture_id"] == 7                                    # the strongest of the day
+    doc["the_one"] = one
+    n = finch.number(doc)
+    ids = [l["fixture_id"] for l in n["legs"]]
+    assert all(i >= 4 for i in ids) and 7 not in ids and 2 <= len(ids) <= 6   # 70%+ calls, never Finch's match
+
+
+def test_finch_and_number_never_ride_on_the_machines_pick():
+    from machine import finch
+    pick = {"id": "p", "market": "Match Winner", "selection": "Home", "p_worst": 0.9, "knows": True, "reliability": 0.9,
+            "is_pick": True, "odds_seen": 1.2, "priced": True}
+    rides = {"id": "dnb", "market": "Draw No Bet", "selection": "Home", "p_worst": 0.92, "knows": True,
+             "reliability": 0.9, "p_if_pick_loses": 0.2, "odds_seen": 1.1, "priced": True}
+    free = {"id": "cards", "market": "Cards Over/Under", "selection": "Over 2.5", "p_worst": 0.8, "knows": True,
+            "reliability": 0.9, "p_if_pick_loses": 0.8, "odds_seen": 1.3, "priced": True}
+    r = {"fixture_id": 1, "kickoff": "2030-01-01T20:00:00+01:00", "competition": "X", "home": "H", "away": "A",
+         "pick": pick, "options": [pick, rides, free]}
+    assert not finch.free_of_pick(r, pick, 0.7) and not finch.free_of_pick(r, rides, 0.7)
+    assert finch.free_of_pick(r, free, 0.7)
+    one = finch.the_one({"date": "2030-01-01", "generated_at": "x", "fixtures": [r]})["one"]
+    assert one["id"] == "cards"
+
+
+def test_independence_reads_the_futures_where_the_pick_loses():
+    import numpy as np
+    from machine import finch
+    win = np.zeros(10000, bool); win[:6000] = True             # the Machine's pick wins in 60%
+    same = win.copy()                                           # a call that wins exactly when it does
+    other = np.zeros(10000, bool); other[6000:] = True          # wins exactly where the pick loses
+    sim = {"pick": {"id": "p"}, "survivors": [{"id": "p"}, {"id": "s"}, {"id": "o"}],
+           "_masks": {"p": np.packbits(win), "s": np.packbits(same), "o": np.packbits(other)}}
+    finch.independence(sim)
+    s, o = sim["survivors"][1], sim["survivors"][2]
+    assert sim["survivors"][0]["is_pick"] and s["p_if_pick_loses"] == 0.0 and o["p_if_pick_loses"] == 1.0

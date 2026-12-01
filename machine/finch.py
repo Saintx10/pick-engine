@@ -435,6 +435,37 @@ def _family(market: str) -> str:
         else " ".join(market.split()[:2])
 
 
+MIN_LOSING_FUTURES = 500   # fewer futures where the Machine's pick loses than this: independence can't be read
+
+
+def independence(sim: dict) -> None:
+    """For every other call on a match the Machine picked: its chance in the
+    futures where the Machine's pick loses. Finch and The Number may only use
+    a call that still holds there, so the Machine losing doesn't sink them."""
+    masks, pick = sim.pop("_masks", {}), sim.get("pick")
+    for c in sim.get("survivors") or []:
+        c["is_pick"] = bool(pick) and c["id"] == pick["id"]
+        c["p_if_pick_loses"] = None
+        if not pick or c["is_pick"] or pick["id"] not in masks or c["id"] not in masks:
+            continue
+        n = len(masks[pick["id"]]) * 8
+        lose = ~np.unpackbits(masks[pick["id"]])[:n].astype(bool)
+        if lose.sum() >= MIN_LOSING_FUTURES:
+            c["p_if_pick_loses"] = round(float(np.unpackbits(masks[c["id"]])[:n].astype(bool)[lose].mean()), 4)
+
+
+def free_of_pick(r: dict, c: dict, bar: float) -> bool:
+    """May Finch or The Number use call c on match r? Freely if the Machine
+    made no pick there; otherwise only a different call that still holds at
+    `bar` in the futures where the Machine's pick loses."""
+    pick = r.get("pick")
+    if not pick:
+        return True
+    if c.get("is_pick") or c["id"] == pick["id"]:
+        return False
+    return (c.get("p_if_pick_loses") or 0) >= bar
+
+
 def diversify(sims: list[dict]) -> None:
     """Greedy across the day: the most robust picks claim their market family
     first; once a family has FAMILY_CAP picks, later matches take their next
@@ -471,11 +502,21 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
                                     tail=(sart or {}).get("constants", {}).get("tail"))
         sim["futures"] = {c["id"]: tell(c) for c in (sim.get("survivors") or [])[:8]}
         sim["futures"][None] = tell(None)
+        # where each call wins, future by future (to keep Finch and The Number free of the Machine's pick)
+        from .future import _pick_mask
+        sim["_masks"] = {}
+        for c in (sim.get("survivors") or [])[:8]:
+            m = _pick_mask(sim["F"], c, CATALOG.get(c["id"].partition("@")[0], {}).get("rule"))
+            if m is not None:
+                sim["_masks"][c["id"]] = np.packbits(m)
         del sim["F"]  # 100,000 futures per match: keep only what is needed
         quotes = d.get("quotes") or {}
         nv = {k: q["novig"] for k, q in quotes.items() if q.get("novig")}
         items.append((d, sim["x"], sim, nv))
     diversify([s_ for _, _, s_, _ in items if s_])
+    for _, _, s_, _ in items:
+        if s_:
+            independence(s_)
     for _, _, s_, _ in items:
         if s_:
             fut = s_["futures"].get((s_.get("pick") or {}).get("id")) or s_["futures"][None]
@@ -496,7 +537,8 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
                 # every market that survived the adversary (for The Number)
                 rec["options"] = [{k: c.get(k) for k in ("id", "market", "selection", "p_said", "p_base", "p_worst", "bar",
                                                          "room", "odds_seen", "priced", "min_odds", "memory", "knows",
-                                                         "reliability", "normal", "above_normal")}
+                                                         "reliability", "normal", "above_normal",
+                                                         "p_if_pick_loses", "is_pick")}
                                   for c in ((sim.get("survivors") or [])[:8]
                                             + [l for l in (sim.get("legs") or []) if (l.get("min_odds") or 0) >= 1.45][:8]
                                             + (sim.get("legs") or [])[:4])]
@@ -630,11 +672,12 @@ def number(doc: dict) -> dict:
     Number is silent."""
     now = datetime.now(TZ)
     best = []
+    one = doc.get("the_one") or {}
     for r in doc["fixtures"]:
-        if datetime.fromisoformat(r["kickoff"]) <= now:
-            continue
-        cands = [c for c in [r.get("pick")] + list(r.get("options") or []) if c and c.get("knows")
-                 and (c.get("p_worst") or 0) >= NUMBER_SURE and not c.get("withdrawn")]
+        if datetime.fromisoformat(r["kickoff"]) <= now or r["fixture_id"] == one.get("fixture_id"):
+            continue                       # Finch's match is his alone
+        cands = [c for c in list(r.get("options") or []) if c and c.get("knows")
+                 and (c.get("p_worst") or 0) >= NUMBER_SURE and not c.get("withdrawn") and free_of_pick(r, c, NUMBER_SURE)]
         if cands:
             c = max(cands, key=lambda c: c["p_worst"])
             best.append((c["p_worst"], r, c))
@@ -663,19 +706,22 @@ def number(doc: dict) -> dict:
 FINCH_LEDGER = ROOT / "data" / "v1" / "finch_ledger.json"
 
 
+FINCH_IF = 0.75    # The One on a match the Machine picked: holds at 75%+ even where the Machine's pick loses
+
+
 def the_one(doc: dict) -> dict:
-    """Finch's own place: The One. Of everything the Machine published today,
+    """Finch's own place: The One. Of every match the Machine studied today,
     the single call Finch would put his name on: it knows something, its kind
     of market kept 85%+ of what it claimed on unseen matches, and its worst
-    case is the highest of the day. One call. If none qualifies, silence."""
+    case is the highest of the day. Never the Machine's own pick, never one
+    that falls with it, never a match in The Number. If none qualifies, silence."""
     now = datetime.now(TZ)
-    cands = [(r["pick"]["p_worst"], r) for r in doc["fixtures"] if r.get("pick") and r["pick"].get("knows")
-             and not r["pick"].get("withdrawn") and (r["pick"].get("reliability") or 0) >= 0.85
-             and datetime.fromisoformat(r["kickoff"]) > now]
+    cands = [(c["p_worst"], r, c) for r in doc["fixtures"] if datetime.fromisoformat(r["kickoff"]) > now
+             for c in (r.get("options") or []) if c.get("knows") and not c.get("withdrawn")
+             and (c.get("reliability") or 0) >= 0.85 and free_of_pick(r, c, FINCH_IF)]
     if not cands:
         return {"date": doc["date"], "one": None, "note": "silent"}
-    _, r = max(cands, key=lambda x: x[0])
-    c = r["pick"]
+    _, r, c = max(cands, key=lambda x: x[0])
     odds = c["odds_seen"] if c.get("priced") and c.get("odds_seen") else c.get("min_odds")
     return {"date": doc["date"], "generated_at": doc["generated_at"],
             "one": {"fixture_id": r["fixture_id"], "kickoff": r["kickoff"], "competition": r["competition"],
@@ -706,8 +752,9 @@ def _settle_one(path: Path, doc: dict) -> None:
     o = s.get("one")
     if o:
         r = next((f for f in doc["fixtures"] if f["fixture_id"] == o["fixture_id"]), None)
-        if r and (r.get("pick") or {}).get("result"):
-            o["result"] = r["pick"]["result"]
+        c = next((c for c in [r.get("pick")] + list(r.get("options") or []) if c and c.get("id") == o.get("id")), None) if r else None
+        if c and c.get("result"):
+            o["result"] = c["result"]
         if r and r.get("final_score"):
             o["final_score"] = r["final_score"]
         ledger(doc["date"], o)
