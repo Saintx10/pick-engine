@@ -43,7 +43,7 @@ from .daily import (ALL_COMPS, NATIONAL_COMPS, NEUTRAL_COMPS, PICKS, ROOT, TZ, a
                     load_dossiers, window_end)
 from .decide import eligible, goalscorers, predicted_scores
 from .history import load
-from .ingestors import football_data_org, odds_api, teamnews
+from .ingestors import football_data_org, fpl, odds_api, teamnews
 from .market import market_probs
 from .models import fit_league
 from .registry import live as live_model
@@ -74,7 +74,10 @@ def apply_team_news(d: dict) -> None:
     for side in ("home", "away"):
         lu = (d.get("lineup") or {}).get(side) or {}
         xi = lu.get("xi") or []
-        got = teamnews.read(d[side]["name"], [p["name"] for p in xi]) or {}
+        names = [p["name"] for p in xi]
+        got = teamnews.read(d[side]["name"], names) or {}
+        # the Premier League's own availability list outranks the headlines
+        got.update(fpl.read(d[side]["name"], names) or {})
         news[side] = got
         out = {n for n, v in got.items() if v["status"] == "out"}
         if out and xi:
