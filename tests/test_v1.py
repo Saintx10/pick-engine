@@ -74,8 +74,20 @@ def test_independence_reads_the_futures_where_the_pick_loses():
     win = np.zeros(10000, bool); win[:6000] = True             # the Machine's pick wins in 60%
     same = win.copy()                                           # a call that wins exactly when it does
     other = np.zeros(10000, bool); other[6000:] = True          # wins exactly where the pick loses
-    sim = {"pick": {"id": "p"}, "survivors": [{"id": "p"}, {"id": "s"}, {"id": "o"}],
-           "_masks": {"p": np.packbits(win), "s": np.packbits(same), "o": np.packbits(other)}}
+    # player calls ("@"): judged on this match's futures alone
+    sim = {"pick": {"id": "p@x"}, "survivors": [{"id": "p@x", "p_worst": 0.6}, {"id": "s@x", "p_worst": 0.6},
+                                                {"id": "o@x", "p_worst": 0.4}],
+           "_masks": {"p@x": np.packbits(win), "s@x": np.packbits(same), "o@x": np.packbits(other)}}
     finch.independence(sim)
     s, o = sim["survivors"][1], sim["survivors"][2]
     assert sim["survivors"][0]["is_pick"] and s["p_if_pick_loses"] == 0.0 and o["p_if_pick_loses"] == 1.0
+
+
+def test_history_says_draw_no_bet_falls_with_the_win_and_corners_do_not():
+    import pytest
+    from machine import finch
+    r = finch._history_pair("1x2-home", "draw-no-bet-home")
+    if r is None:
+        pytest.skip("no match history here")
+    assert r == 0.0
+    assert 0.9 < finch._history_pair("1x2-home", "home-team-total-corners-over-4-5") < 1.1

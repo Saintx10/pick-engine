@@ -438,20 +438,70 @@ def _family(market: str) -> str:
 MIN_LOSING_FUTURES = 500   # fewer futures where the Machine's pick loses than this: independence can't be read
 
 
+_HIST = {}
+
+
+def _history_pair(pick_id: str, cand_id: str) -> float | None:
+    """From 240,000 real matches: how a call's chance changes when the other call
+    loses, P(cand wins | pick lost) / P(cand wins). Real football, not the simulation:
+    the simulation draws cards and corners apart from the score, real matches don't."""
+    if "@" in pick_id or "@" in cand_id:
+        return None                      # player calls have no history of their own
+    key = (pick_id, cand_id)
+    if key in _HIST:
+        return _HIST[key]
+    try:
+        if "_A" not in _HIST:
+            from .brain import data as BD
+            from .brain import ratings as RT_
+            from .v1 import markets as MK
+            _HIST["_A"] = MK.actuals(RT_._cards(BD.load()))
+            _HIST["_E"] = {e["id"]: e for fam in MK.families().values() for e in fam}
+        from .v1 import markets as MK
+        A, E = _HIST["_A"], _HIST["_E"]
+        if pick_id not in E or cand_id not in E:
+            _HIST[key] = None
+            return None
+        yp, okp = MK.labels(E[pick_id], A)
+        yc, okc = MK.labels(E[cand_id], A)
+        both = okp & okc
+        lost = both & (yp == 0)
+        base = yc[both].mean() if both.sum() else 0
+        _HIST[key] = float(yc[lost].mean() / base) if lost.sum() >= 2000 and base > 0 else None
+    except Exception as exc:
+        print("history pair", pick_id, cand_id, exc)
+        _HIST[key] = None
+    return _HIST[key]
+
+
 def independence(sim: dict) -> None:
-    """For every other call on a match the Machine picked: its chance in the
-    futures where the Machine's pick loses. Finch and The Number may only use
-    a call that still holds there, so the Machine losing doesn't sink them."""
+    """For every other call on a match the Machine picked: its chance where the
+    Machine's pick loses. Read two ways, and the lower one counts:
+      - this match's own futures (exact for anything the score decides: a call
+        that falls with the pick, like Draw No Bet next to a win, shows ~0);
+      - real history: how much that kind of call fades when that kind of pick
+        loses, applied to its worst case (so cards or corners next to a result
+        are judged on how real matches behave, not on the simulation).
+    Finch and The Number may only use a call that still holds there."""
     masks, pick = sim.pop("_masks", {}), sim.get("pick")
     for c in sim.get("survivors") or []:
         c["is_pick"] = bool(pick) and c["id"] == pick["id"]
         c["p_if_pick_loses"] = None
-        if not pick or c["is_pick"] or pick["id"] not in masks or c["id"] not in masks:
+        if not pick or c["is_pick"]:
             continue
-        n = len(masks[pick["id"]]) * 8
-        lose = ~np.unpackbits(masks[pick["id"]])[:n].astype(bool)
-        if lose.sum() >= MIN_LOSING_FUTURES:
-            c["p_if_pick_loses"] = round(float(np.unpackbits(masks[c["id"]])[:n].astype(bool)[lose].mean()), 4)
+        reads = []
+        if pick["id"] in masks and c["id"] in masks:
+            n = len(masks[pick["id"]]) * 8
+            lose = ~np.unpackbits(masks[pick["id"]])[:n].astype(bool)
+            if lose.sum() >= MIN_LOSING_FUTURES:
+                reads.append(float(np.unpackbits(masks[c["id"]])[:n].astype(bool)[lose].mean()))
+        ratio = _history_pair(pick["id"], c["id"])
+        if ratio is not None:
+            reads.append(min(1.0, c["p_worst"] * ratio))
+        elif "@" not in c["id"] + pick["id"]:
+            continue                     # no history to judge it by: not used next to the pick
+        if reads:
+            c["p_if_pick_loses"] = round(min(reads), 4)
 
 
 def free_of_pick(r: dict, c: dict, bar: float) -> bool:
@@ -505,7 +555,7 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
         # where each call wins, future by future (to keep Finch and The Number free of the Machine's pick)
         from .future import _pick_mask
         sim["_masks"] = {}
-        for c in (sim.get("survivors") or [])[:8]:
+        for c in sim.get("survivors") or []:
             m = _pick_mask(sim["F"], c, CATALOG.get(c["id"].partition("@")[0], {}).get("rule"))
             if m is not None:
                 sim["_masks"][c["id"]] = np.packbits(m)
