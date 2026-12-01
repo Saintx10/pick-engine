@@ -58,7 +58,7 @@ from .teams import match
 
 CATALOG = {e["id"]: e for e in json.loads((ROOT / "machine" / "catalog" / "markets.json").read_text()) if "rule" in e}
 ACTIVE = [e for e in CATALOG.values() if e.get("is_supported") and not e.get("live_only")]
-MIN_STUDY, MAX_STUDY = 12, 24
+MIN_STUDY, MAX_STUDY = 12, 40   # 40: room for the proven cups on a busy league day
 ESPN_LEAGUE = {39: "eng.1", 140: "esp.1", 135: "ita.1", 78: "ger.1", 61: "fra.1", 88: "ned.1", 94: "por.1",
                253: "usa.1", 40: "eng.2", 41: "eng.3", 42: "eng.4", 43: "eng.5", 179: "sco.1", 180: "sco.2",
                79: "ger.2", 136: "ita.2", 141: "esp.2", 62: "fra.2", 144: "bel.1", 197: "gre.1", 203: "tur.1",
@@ -386,7 +386,10 @@ def run(day: str | None = None):
         pool += api.get("fixtures", date=until.date().isoformat(), timezone=TIMEZONE)
     except Exception as exc:
         print("tomorrow:", exc)
-    seen, elig = set(), []
+    # a re-run studies what it hasn't studied yet (what it has is frozen anyway)
+    done = {r["fixture_id"] for r in json.loads((PICKS / f"{day}.json").read_text()).get("fixtures", [])} \
+        if (PICKS / f"{day}.json").exists() and os.environ.get("VIGIL_REBUILD_DAY") != "1" else set()
+    seen, elig = set(done), []
     for f in pool:
         if f["league"]["id"] in ALL_COMPS and f["fixture"]["status"]["short"] == "NS" and f["fixture"]["id"] not in seen \
                 and now < datetime.fromisoformat(f["fixture"]["date"]) <= until:
