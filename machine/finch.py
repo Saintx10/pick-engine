@@ -725,9 +725,8 @@ def _settle_one(path: Path, doc: dict) -> None:
 
 def _settle_slip(path: Path, doc: dict, make) -> None:
     old = json.loads(path.read_text()) if path.exists() else {}
-    if old.get("date") != doc["date"] or not old.get("legs") or not any(
-            datetime.fromisoformat(l["kickoff"]) <= datetime.now(TZ) for l in old.get("legs", [])):
-        s = make(doc)              # once a leg has kicked off, the day's slip is fixed
+    if old.get("date") != doc["date"] or not old.get("legs") or os.environ.get("VIGIL_REBUILD_DAY") == "1":
+        s = make(doc)              # once the day's slip is published it is final (a silent day may still fill)
     else:
         s = old
     for leg in s.get("legs", []):  # results as they come in
