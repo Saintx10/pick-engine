@@ -386,7 +386,7 @@ function evidenceHTML(E){
     const vc = p.vs_closing_line || {}, vd = p.vs_dixon_coles || {};
     const graded = s.graded ?? s.slips ?? 0;
     return `<h2>${esc(name)}</h2>
-      <p class="journal"><b>${esc(v.status || "")}</b>. ${esc(v.line || "")}</p>
+      <p class="journal"><b>${esc((v.status || "").replace(/^./, c => c.toUpperCase()))}</b>. ${esc(v.line || "")}</p>
       <ul class="cal">
         <li><span>${name === "The Number" ? "Slips settled" : "Calls graded"}</span><span>${graded} of ${v.needed ?? "–"}</span></li>
         ${graded ? `<li><span>Said</span><span>${pct(s.said)}</span></li><li><span>Landed</span><span>${pct(s.landed)}</span></li>
