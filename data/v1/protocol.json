@@ -6,7 +6,12 @@
  "products": {
   "Machine": {
    "unit": "one published Machine pick",
-   "checkpoints": [100, 200, 300, 400],
+   "checkpoints": [
+    100,
+    200,
+    300,
+    400
+   ],
    "verdict_at": 400,
    "primary": "landed minus said (p_base)",
    "kill_early": "at any checkpoint: the whole interval of landed minus said is below -0.05 (it says clearly more than it lands)",
@@ -16,7 +21,11 @@
   },
   "The One": {
    "unit": "one daily call at about 2.00",
-   "checkpoints": [40, 70, 100],
+   "checkpoints": [
+    40,
+    70,
+    100
+   ],
    "verdict_at": 100,
    "primary": "landed minus said (p_base)",
    "secondary": "return per unit staked at the stated odds",
@@ -26,7 +35,11 @@
   },
   "The Number": {
    "unit": "one daily slip (all legs settled; void legs dropped)",
-   "checkpoints": [20, 30, 40],
+   "checkpoints": [
+    20,
+    30,
+    40
+   ],
    "verdict_at": 40,
    "primary": "slip landed minus said (product of its legs' p_base)",
    "secondary": "legs move together: mean of (leg result - its chance) x (other leg result - its chance) within a slip; an interval wholly above 0 means the legs are not independent and the slip's stated chance is too high",
@@ -36,5 +49,19 @@
   }
  },
  "frozen_until_verdict": "No rule changes under R1 until each product's verdict. Exception: something broken (a bug). Every exception is written in data/v1/rules.json with its date and starts a new version; the evidence for each version is counted apart.",
- "history_benchmark": "Weekly, on the two most recent blind seasons of league matches: the learned score model against Dixon-Coles (refitted monthly) and the closing line, on match result and over/under 2.5 log loss."
+ "history_benchmark": "Weekly, on the two most recent blind seasons of league matches: the learned score model against Dixon-Coles (refitted monthly) and the closing line, on match result and over/under 2.5 log loss.",
+ "knew_first": {
+  "added": "2026-12-02, before any R1 result existed",
+  "unit": "a published Machine call settled by the score, with a morning match-result price and a closing price for its match",
+  "checkpoints": [
+   150,
+   300
+  ],
+  "measure": "closing line value: the closing price's chance for the call minus the morning price's chance (90% interval)",
+  "knew_first": "at a checkpoint, the whole interval is above 0: the market moved toward the Machine after it spoke",
+  "did_not": "at 300, the whole interval is at or below 0",
+  "otherwise": "no verdict",
+  "value_of_waiting": "on graded calls with an hour-before read: log loss of that read minus the 01:05 read; reported only, never changes a published call",
+  "where_relevant": "groups (competition, kind of market) with 30+ calls; one-sided test against the closing line, Benjamini-Hochberg at 10%; only survivors are called found"
+ }
 }

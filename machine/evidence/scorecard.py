@@ -94,6 +94,15 @@ def build() -> dict:
     card["products"]["The Number"] = {"verdict": verdict("The Number", ss.get("slips", 0), ss.get("landed_minus_said"), proto),
                                       "slips": ss, "legs": S.summary([r for r in r1 if r["product"] == "The Number"])}
     card["before_r1"]["The Number"] = S.slips([s for s in C.slips() if s not in sl])
+    mach = [r for r in r1 if r["product"] == "Machine"]
+    kf = S.knew_first(mach)
+    status = "not enough evidence yet"
+    if kf.get("n", 0) >= proto["knew_first"]["checkpoints"][0]:
+        status = ("knew first" if kf["clv"]["lo"] > 0 else
+                  "did not know first" if kf["n"] >= proto["knew_first"]["checkpoints"][-1] and kf["clv"]["hi"] <= 0
+                  else "no verdict yet")
+    card["knew_first"] = {"status": status, "needed": proto["knew_first"]["checkpoints"][0], **kf,
+                          "waiting": S.waiting(mach), "where": S.relevance_map(mach)}
     card["history_benchmark"] = _read(BENCH)
     card["ablation"] = _read(ABL)
     card["stamps"] = _stamps()

@@ -1,5 +1,5 @@
 {
- "built": "2026-12-02T17:36+01:00",
+ "built": "2026-12-02T17:50+01:00",
  "rules": "R1",
  "products": {
   "Machine": {
@@ -151,6 +151,22 @@
    }
   }
  },
+ "knew_first": {
+  "status": "not enough evidence yet",
+  "needed": 150,
+  "n": 0,
+  "waiting": {
+   "n": 0
+  },
+  "where": {
+   "calls": 0,
+   "groups_tested": 0,
+   "found": [],
+   "all": [],
+   "min_calls_per_group": 30,
+   "false_discovery_rate": 0.1
+  }
+ },
  "history_benchmark": {
   "seasons": [
    2025,
@@ -258,7 +274,7 @@
   "all inputs log loss": 2.8315
  },
  "stamps": {
-  "stamped_files": 0,
+  "stamped_files": 1,
   "in_bitcoin": 0
  },
  "not_judged_by_outsiders": "Cards, corners, halves and player calls: no outside price or model here, so they are judged on calibration only."

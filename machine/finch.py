@@ -203,6 +203,12 @@ def teamsheet(lo: int = 25, hi: int = 95):
             if not old or old.get("withdrawn"):
                 continue
             verdict = rejudge(old, new, d, xi)
+            # the second read, an hour before kickoff with what is now known (for the evidence; never changes the call)
+            again = next((c for c in [new.get("pick")] + list(new.get("options") or []) + list(new.get("survivors") or [])
+                          if c and c.get("id") == old.get("id")), None)
+            if again:
+                verdict["p_base_t60"], verdict["p_worst_t60"] = again.get("p_base"), again.get("p_worst")
+            verdict["confirmed_xi"] = bool(xi)
             old["teamsheet_check"] = verdict
             if FROZEN:
                 continue

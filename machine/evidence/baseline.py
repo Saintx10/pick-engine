@@ -187,7 +187,7 @@ def for_calls(rows: list[dict], hist: pd.DataFrame) -> list[dict]:
     by_key = {(r.league, r.day, r.home, r.away): r._asdict() for r in hist.itertuples(index=False)}
     fits = {}
     for x in rows:
-        x["p_dc"] = x["p_close"] = None
+        x["p_dc"] = x["p_close"] = x["p_morning"] = x["clv"] = None
         x["score_settled"] = score_settled(x.get("id"))
         fd = x.get("fd") or (None, None, None)
         if not x["score_settled"] or not fd[0] or not fd[1] or not fd[2]:
@@ -204,6 +204,13 @@ def for_calls(rows: list[dict], hist: pd.DataFrame) -> list[dict]:
             M2 = implied_matrix(closing(row))
             if M2 is not None:
                 x["p_close"] = chance(x["id"], M2)
+        if x.get("morning"):
+            M3 = implied_matrix(x["morning"])
+            if M3 is not None:
+                x["p_morning"] = chance(x["id"], M3)
+        if x["p_close"] is not None and x["p_morning"] is not None:
+            # closing line value: did the market move toward the call after the Machine spoke?
+            x["clv"] = x["p_close"] - x["p_morning"]
     return rows
 
 

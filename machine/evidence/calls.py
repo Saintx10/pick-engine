@@ -30,21 +30,25 @@ def _doc(day: str) -> dict | None:
     return json.loads(p.read_text()) if p.exists() else None
 
 
+def _morning(d: dict) -> dict | None:
+    """The match-result prices the Machine saw in the morning, margin removed."""
+    q = d.get("quotes") or {}
+    nv = [(q.get(k) or {}).get("novig") for k in ("1x2-home", "1x2-draw", "1x2-away")]
+    if not all(nv):
+        return None
+    s = sum(nv)
+    return {"h": nv[0] / s, "d": nv[1] / s, "a": nv[2] / s}
+
+
 def _fd_names(day: str) -> dict:
-    """fixture_id -> (fd league code, fd home, fd away) from the morning dossiers."""
+    """fixture_id -> ((fd league code, fd home, fd away), morning prices) from the morning dossiers."""
     out = {}
-    for p in (DOSSIERS / f"{day}.json", DOSSIERS / day / "dossiers.json"):
-        if p.exists():
-            try:
-                for d in json.loads(p.read_text()):
-                    out[d["fixture_id"]] = (d.get("league_code"), d["home"].get("fd_name"), d["away"].get("fd_name"))
-            except Exception:
-                pass
-    if not out:
+    p = DOSSIERS / f"{day}.json"
+    if p.exists():
         try:
-            from ..daily import load_dossiers
-            for d in load_dossiers(day) or []:
-                out[d["fixture_id"]] = (d.get("league_code"), d["home"].get("fd_name"), d["away"].get("fd_name"))
+            for d in json.loads(p.read_text()):
+                out[d["fixture_id"]] = ((d.get("league_code"), d["home"].get("fd_name"), d["away"].get("fd_name")),
+                                        _morning(d))
         except Exception:
             pass
     return out
@@ -62,7 +66,9 @@ def _call(product: str, day: str, doc: dict, r: dict, c: dict, extra: dict | Non
             "id": c.get("id"), "market": c.get("market"), "selection": c.get("selection"),
             "p_base": c.get("p_base"), "p_worst": c.get("p_worst"),
             "odds": c.get("odds_seen") if c.get("priced") and c.get("odds_seen") else c.get("min_odds"),
-            "priced": bool(c.get("priced")), "result": res, "y": RESULT.get(res), **(extra or {})}
+            "priced": bool(c.get("priced")), "result": res, "y": RESULT.get(res),
+            "p_t60": (c.get("teamsheet_check") or {}).get("p_base_t60"),
+            "confirmed_xi": (c.get("teamsheet_check") or {}).get("confirmed_xi"), **(extra or {})}
 
 
 def _find(doc: dict, fixture_id, cid) -> tuple[dict | None, dict | None]:
@@ -86,7 +92,8 @@ def build() -> list[dict]:
         if not doc or doc.get("architecture") != "v1":
             continue
         fd = _fd_names(day)
-        add = lambda row: rows.append({**row, "fd": fd.get(row["fixture_id"])})
+        add = lambda row: rows.append({**row, "fd": (fd.get(row["fixture_id"]) or (None, None))[0],
+                                       "morning": (fd.get(row["fixture_id"]) or (None, None))[1]})
         for r in doc.get("fixtures", []):
             if r.get("classification") == "RELEVANT" and r.get("pick"):
                 add(_call("Machine", day, doc, r, r["pick"]))

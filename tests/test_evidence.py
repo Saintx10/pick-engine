@@ -65,3 +65,20 @@ def test_verdicts_follow_the_protocol():
     assert SCD.verdict("Machine", 250, good, proto)["status"] == "no verdict yet"
     assert SCD.verdict("Machine", 400, good, proto)["status"] == "keep"
     assert SCD.verdict("The Number", 40, {"mean": -0.08, "lo": -0.2, "hi": 0.05}, proto)["status"] == "fix"
+
+
+def test_knew_first_and_relevance_map():
+    rows = [{"clv": 0.03}] * 40 + [{"clv": -0.01}] * 10
+    k = S.knew_first(rows)
+    assert k["n"] == 50 and k["clv"]["lo"] > 0 and k["moved_toward"] == 0.8
+    # one group really better than the closing line, many groups that are noise: only the real one survives
+    rng = np.random.default_rng(3)
+    rows = []
+    for g in range(12):
+        for _ in range(60):
+            y = float(rng.random() < 0.6)
+            good = g == 0
+            rows.append({"competition": f"C{g}", "market": "1X2", "y": y, "p_close": 0.6,
+                         "p_base": (0.85 if y else 0.35) if good else 0.6})
+    m = S.relevance_map(rows)
+    assert [x["group"] for x in m["found"] if x["axis"] == "competition"] == ["C0"]
