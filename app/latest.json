@@ -1,938 +1,14 @@
 {
  "date": "2026-12-02",
- "generated_at": "2026-12-02T01:04+01:00",
+ "generated_at": "2026-12-02T18:48+01:00",
  "core": {
   "version": "V5",
-  "sealed_at": "2026-12-02T18:21+01:00"
+  "sealed_at": "2026-12-02T18:42+01:00"
  },
- "studied": 40,
+ "studied": 33,
  "pick_bar": 0.14,
- "eligible": 50,
+ "eligible": 30,
  "fixtures": [
-  {
-   "fixture_id": 401841342,
-   "kickoff": "2026-12-03T01:30:00+01:00",
-   "competition": "Brasileirao Serie A",
-   "round": "2026-brasileiro-serie-a",
-   "home": "Vasco da Gama",
-   "away": "Vit\u00f3ria",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3454.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3457.png",
-   "final_score": null,
-   "corner": "main",
-   "pick": {
-    "market": "Home To Win Either Half",
-    "selection": "Yes",
-    "min_odds": 1.15,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false
-   },
-   "live": {
-    "slug": "bra.1",
-    "event": "401841342",
-    "win": "((hg1 > ag1) | (hg2 > ag2))",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-0",
-    "scorers": {
-     "home": [
-      "Bruno Duarte"
-     ],
-     "away": []
-    },
-    "unnamed": {
-     "home": 0,
-     "away": 0
-    },
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401879222,
-   "kickoff": "2026-12-02T20:30:00+01:00",
-   "competition": "Premier League",
-   "round": "2026-27-english-premier-league",
-   "home": "Chelsea",
-   "away": "Crystal Palace",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
-   "final_score": null,
-   "corner": "main",
-   "pick": {
-    "market": "Corner Handicap",
-    "selection": "Home (-3.5)",
-    "min_odds": 1.71,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false
-   },
-   "live": {
-    "slug": "eng.1",
-    "event": "401879222",
-    "win": "((hc + -3.5) > ac)",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-0",
-    "scorers": {
-     "home": [],
-     "away": []
-    },
-    "unnamed": {
-     "home": 1,
-     "away": 0
-    },
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401841345,
-   "kickoff": "2026-12-03T01:30:00+01:00",
-   "competition": "Brasileirao Serie A",
-   "round": "2026-brasileiro-serie-a",
-   "home": "Remo",
-   "away": "Corinthians",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4936.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/874.png",
-   "final_score": null,
-   "corner": "main",
-   "pick": {
-    "market": "Draw No Bet",
-    "selection": "Away",
-    "min_odds": 1.19,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false
-   },
-   "live": {
-    "slug": "bra.1",
-    "event": "401841345",
-    "win": "(hg < ag)",
-    "push": "(hg == ag)",
-    "player": null
-   },
-   "prediction": {
-    "score": "1-2",
-    "scorers": {
-     "home": [],
-     "away": [
-      "Kaio",
-      "Yuri Alberto"
-     ]
-    },
-    "unnamed": {
-     "home": 1,
-     "away": 0
-    },
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401882698,
-   "kickoff": "2026-12-02T19:00:00+01:00",
-   "competition": "La Liga",
-   "round": "2026-27-laliga",
-   "home": "Real Sociedad",
-   "away": "Real Madrid",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
-   "final_score": null,
-   "corner": "main",
-   "pick": {
-    "market": "Draw No Bet",
-    "selection": "Away",
-    "min_odds": 1.15,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false
-   },
-   "live": {
-    "slug": "esp.1",
-    "event": "401882698",
-    "win": "(hg < ag)",
-    "push": "(hg == ag)",
-    "player": null
-   },
-   "prediction": {
-    "score": "0-2",
-    "scorers": {
-     "home": [],
-     "away": []
-    },
-    "unnamed": {
-     "home": 0,
-     "away": 2
-    },
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401882700,
-   "kickoff": "2026-12-02T21:30:00+01:00",
-   "competition": "La Liga",
-   "round": "2026-27-laliga",
-   "home": "Barcelona",
-   "away": "Atl\u00e9tico Madrid",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
-   "final_score": null,
-   "corner": "main",
-   "pick": {
-    "market": "1X2 & Over/Under",
-    "selection": "Home & Over 1.5",
-    "min_odds": 1.47,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false
-   },
-   "live": {
-    "slug": "esp.1",
-    "event": "401882700",
-    "win": "((hg > ag) & (tg > 1.5))",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "2-1",
-    "scorers": {
-     "home": [
-      "Raphinha",
-      "Anthony Gordon"
-     ],
-     "away": []
-    },
-    "unnamed": {
-     "home": 0,
-     "away": 1
-    },
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401879218,
-   "kickoff": "2026-12-02T20:30:00+01:00",
-   "competition": "Premier League",
-   "round": "2026-27-english-premier-league",
-   "home": "Manchester City",
-   "away": "Leeds United",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
-   "final_score": null,
-   "corner": "main",
-   "pick": {
-    "market": "1X2",
-    "selection": "Home",
-    "min_odds": 1.65,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false
-   },
-   "live": {
-    "slug": "eng.1",
-    "event": "401879218",
-    "win": "(hg > ag)",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "2-1",
-    "scorers": {
-     "home": [
-      "Erling Haaland"
-     ],
-     "away": []
-    },
-    "unnamed": {
-     "home": 1,
-     "away": 1
-    },
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401878326,
-   "kickoff": "2026-12-02T20:45:00+01:00",
-   "competition": "Scottish Premiership",
-   "round": "first-phase",
-   "home": "Dundee",
-   "away": "Celtic",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/261.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/256.png",
-   "final_score": null,
-   "corner": "main",
-   "pick": {
-    "market": "Draw No Bet",
-    "selection": "Away",
-    "min_odds": 1.06,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false
-   },
-   "live": {
-    "slug": "sco.1",
-    "event": "401878326",
-    "win": "(hg < ag)",
-    "push": "(hg == ag)",
-    "player": null
-   },
-   "prediction": {
-    "score": "0-2",
-    "scorers": {
-     "home": [],
-     "away": [
-      "Camilo Dur\u00e1n"
-     ]
-    },
-    "unnamed": {
-     "home": 0,
-     "away": 1
-    },
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401879219,
-   "kickoff": "2026-12-02T20:30:00+01:00",
-   "competition": "Premier League",
-   "round": "2026-27-english-premier-league",
-   "home": "Liverpool",
-   "away": "Sunderland",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
-   "final_score": null,
-   "corner": "main",
-   "pick": {
-    "market": "Handicap",
-    "selection": "Home (-1.0)",
-    "min_odds": 1.28,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false
-   },
-   "live": {
-    "slug": "eng.1",
-    "event": "401879219",
-    "win": "((hg + -1.0) > ag)",
-    "push": "((hg + -1.0) == ag)",
-    "player": null
-   },
-   "prediction": {
-    "score": "2-0",
-    "scorers": {
-     "home": [
-      "Alexander Isak"
-     ],
-     "away": []
-    },
-    "unnamed": {
-     "home": 1,
-     "away": 0
-    },
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401878322,
-   "kickoff": "2026-12-02T20:45:00+01:00",
-   "competition": "Scottish Premiership",
-   "round": "first-phase",
-   "home": "Rangers",
-   "away": "Dundee United",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/257.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/264.png",
-   "final_score": null,
-   "corner": "main",
-   "pick": {
-    "market": "Handicap",
-    "selection": "Home (-1.0)",
-    "min_odds": 1.27,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false
-   },
-   "live": {
-    "slug": "sco.1",
-    "event": "401878322",
-    "win": "((hg + -1.0) > ag)",
-    "push": "((hg + -1.0) == ag)",
-    "player": null
-   },
-   "prediction": {
-    "score": "3-1",
-    "scorers": {
-     "home": [
-      "Ryan Naderi",
-      "Djeidi Gassama",
-      "Kim Min-Su"
-     ],
-     "away": []
-    },
-    "unnamed": {
-     "home": 0,
-     "away": 1
-    },
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401841346,
-   "kickoff": "2026-12-03T01:30:00+01:00",
-   "competition": "Brasileirao Serie A",
-   "round": "2026-brasileiro-serie-a",
-   "home": "Santos",
-   "away": "Botafogo",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2674.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6086.png",
-   "final_score": null,
-   "corner": "main",
-   "pick": {
-    "market": "2nd Half - Handicap",
-    "selection": "Home (-0.5)",
-    "min_odds": 1.74,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false
-   },
-   "live": {
-    "slug": "bra.1",
-    "event": "401841346",
-    "win": "((hg2 + -0.5) > ag2)",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-0",
-    "scorers": {
-     "home": [],
-     "away": []
-    },
-    "unnamed": {
-     "home": 1,
-     "away": 0
-    },
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401841341,
-   "kickoff": "2026-12-03T01:30:00+01:00",
-   "competition": "Brasileirao Serie A",
-   "round": "2026-brasileiro-serie-a",
-   "home": "Flamengo",
-   "away": "Chapecoense",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/819.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9318.png",
-   "final_score": null,
-   "corner": "main",
-   "pick": {
-    "market": "Handicap",
-    "selection": "Home (-1.5)",
-    "min_odds": 1.27,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false
-   },
-   "live": {
-    "slug": "bra.1",
-    "event": "401841341",
-    "win": "((hg + -1.5) > ag)",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "4-0",
-    "scorers": {
-     "home": [
-      "Pedro",
-      "Pedro",
-      "Joaquin Freitas",
-      "Luiz Ara\u00fajo"
-     ],
-     "away": []
-    },
-    "unnamed": {
-     "home": 0,
-     "away": 0
-    },
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401879220,
-   "kickoff": "2026-12-02T20:30:00+01:00",
-   "competition": "Premier League",
-   "round": "2026-27-english-premier-league",
-   "home": "Hull City",
-   "away": "Nottingham Forest",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
-   "final_score": null,
-   "corner": "main",
-   "pick": {
-    "market": "Away Team Or Under X.5",
-    "selection": "Yes (0.5)",
-    "min_odds": 1.53,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false
-   },
-   "live": {
-    "slug": "eng.1",
-    "event": "401879220",
-    "win": "((hg < ag) | (tg < 0.5))",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "0-1",
-    "scorers": {
-     "home": [],
-     "away": []
-    },
-    "unnamed": {
-     "home": 0,
-     "away": 1
-    },
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401878750,
-   "kickoff": "2026-12-02T21:15:00+01:00",
-   "competition": "Premier League",
-   "round": "2026-27-english-premier-league",
-   "home": "Brentford",
-   "away": "Arsenal",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
-   "final_score": null,
-   "corner": "main",
-   "pick": {
-    "market": "1st Half - Handicap",
-    "selection": "Away (0)",
-    "min_odds": 1.44,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false
-   },
-   "live": {
-    "slug": "eng.1",
-    "event": "401878750",
-    "win": "((ag1 + 0.0) > hg1)",
-    "push": "((ag1 + 0.0) == hg1)",
-    "player": null
-   },
-   "prediction": {
-    "score": "0-1",
-    "scorers": {
-     "home": [],
-     "away": []
-    },
-    "unnamed": {
-     "home": 0,
-     "away": 1
-    },
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401878321,
-   "kickoff": "2026-12-02T20:45:00+01:00",
-   "competition": "Scottish Premiership",
-   "round": "first-phase",
-   "home": "St Johnstone",
-   "away": "St Mirren",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/267.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/250.png",
-   "final_score": null,
-   "corner": "main",
-   "pick": {
-    "market": "Home Team Total Bookings",
-    "selection": "Under 1.5",
-    "min_odds": 1.46,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false
-   },
-   "live": {
-    "slug": "sco.1",
-    "event": "401878321",
-    "win": "(hbk < 1.5)",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-0",
-    "scorers": {
-     "home": [],
-     "away": []
-    },
-    "unnamed": {
-     "home": 1,
-     "away": 0
-    },
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401879223,
-   "kickoff": "2026-12-02T21:15:00+01:00",
-   "competition": "Premier League",
-   "round": "2026-27-english-premier-league",
-   "home": "AFC Bournemouth",
-   "away": "Brighton & Hove Albion",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
-   "final_score": null,
-   "corner": "main",
-   "pick": {
-    "market": "2nd Half - Draw No Bet",
-    "selection": "Home",
-    "min_odds": 1.36,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false
-   },
-   "live": {
-    "slug": "eng.1",
-    "event": "401879223",
-    "win": "(hg2 > ag2)",
-    "push": "(hg2 == ag2)",
-    "player": null
-   },
-   "prediction": {
-    "score": "1-0",
-    "scorers": {
-     "home": [],
-     "away": []
-    },
-    "unnamed": {
-     "home": 1,
-     "away": 0
-    },
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401841343,
-   "kickoff": "2026-12-03T01:30:00+01:00",
-   "competition": "Brasileirao Serie A",
-   "round": "2026-brasileiro-serie-a",
-   "home": "Palmeiras",
-   "away": "Coritiba",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2029.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3456.png",
-   "final_score": null,
-   "corner": "main",
-   "pick": {
-    "market": "Home Team Exact Goals",
-    "selection": "3+",
-    "min_odds": 2.75,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false
-   },
-   "live": {
-    "slug": "bra.1",
-    "event": "401841343",
-    "win": "(hg >= 3)",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "3-1",
-    "scorers": {
-     "home": [
-      "Ram\u00f3n Sosa"
-     ],
-     "away": []
-    },
-    "unnamed": {
-     "home": 2,
-     "away": 1
-    },
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401878323,
-   "kickoff": "2026-12-02T20:45:00+01:00",
-   "competition": "Scottish Premiership",
-   "round": "first-phase",
-   "home": "Kilmarnock",
-   "away": "Hibernian",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/260.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/258.png",
-   "final_score": null,
-   "corner": "main",
-   "pick": {
-    "market": "Home To Win Either Half",
-    "selection": "No",
-    "min_odds": 1.71,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false
-   },
-   "live": {
-    "slug": "sco.1",
-    "event": "401878323",
-    "win": "(~((hg1 > ag1) | (hg2 > ag2)))",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-1",
-    "scorers": {
-     "home": [],
-     "away": []
-    },
-    "unnamed": {
-     "home": 1,
-     "away": 1
-    },
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401879217,
-   "kickoff": "2026-12-02T21:15:00+01:00",
-   "competition": "Premier League",
-   "round": "2026-27-english-premier-league",
-   "home": "Newcastle United",
-   "away": "Manchester United",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
-   "final_score": null,
-   "corner": "main",
-   "pick": {
-    "market": "Match Cards",
-    "selection": "4+",
-    "min_odds": 1.24,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false
-   },
-   "live": {
-    "slug": "eng.1",
-    "event": "401879217",
-    "win": "(cd >= 4)",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-1",
-    "scorers": {
-     "home": [],
-     "away": []
-    },
-    "unnamed": {
-     "home": 1,
-     "away": 1
-    },
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401933719,
-   "kickoff": "2026-12-03T01:00:00+01:00",
-   "competition": "MLS",
-   "round": "eastern-conference-playoffs---round-one",
-   "home": "New England Revolution",
-   "away": "Philadelphia Union",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/189.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10739.png",
-   "final_score": null,
-   "corner": "main",
-   "pick": {
-    "market": "1st Half - Handicap",
-    "selection": "Away (0)",
-    "min_odds": 1.6,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false
-   },
-   "live": {
-    "slug": "usa.1",
-    "event": "401933719",
-    "win": "((ag1 + 0.0) > hg1)",
-    "push": "((ag1 + 0.0) == hg1)",
-    "player": null
-   },
-   "prediction": {
-    "score": "1-1",
-    "scorers": {
-     "home": [],
-     "away": []
-    },
-    "unnamed": {
-     "home": 1,
-     "away": 1
-    },
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401841340,
-   "kickoff": "2026-12-03T01:30:00+01:00",
-   "competition": "Brasileirao Serie A",
-   "round": "2026-brasileiro-serie-a",
-   "home": "Cruzeiro",
-   "away": "Internacional",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2022.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1936.png",
-   "final_score": null,
-   "corner": "main",
-   "pick": {
-    "market": "Home Team Exact Goals",
-    "selection": "3+",
-    "min_odds": 2.48,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false
-   },
-   "live": {
-    "slug": "bra.1",
-    "event": "401841340",
-    "win": "(hg >= 3)",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "3-1",
-    "scorers": {
-     "home": [
-      "Kaio Jorge"
-     ],
-     "away": []
-    },
-    "unnamed": {
-     "home": 2,
-     "away": 1
-    },
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401878324,
-   "kickoff": "2026-12-02T20:45:00+01:00",
-   "competition": "Scottish Premiership",
-   "round": "first-phase",
-   "home": "Heart of Midlothian",
-   "away": "Aberdeen",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/262.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/263.png",
-   "final_score": null,
-   "corner": "main",
-   "pick": {
-    "market": "1X2",
-    "selection": "Away",
-    "min_odds": 2.13,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false
-   },
-   "live": {
-    "slug": "sco.1",
-    "event": "401878324",
-    "win": "(hg < ag)",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "0-1",
-    "scorers": {
-     "home": [],
-     "away": []
-    },
-    "unnamed": {
-     "home": 0,
-     "away": 1
-    },
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401841338,
-   "kickoff": "2026-12-03T01:30:00+01:00",
-   "competition": "Brasileirao Serie A",
-   "round": "2026-brasileiro-serie-a",
-   "home": "Athletico-PR",
-   "away": "S\u00e3o Paulo",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3458.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2026.png",
-   "final_score": null,
-   "corner": "main",
-   "pick": {
-    "market": "Exact Bookings",
-    "selection": "0-3",
-    "min_odds": 1.5,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false
-   },
-   "live": {
-    "slug": "bra.1",
-    "event": "401841338",
-    "win": "((bk >= 0) & (bk <= 3))",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-0",
-    "scorers": {
-     "home": [],
-     "away": []
-    },
-    "unnamed": {
-     "home": 1,
-     "away": 0
-    },
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401841344,
-   "kickoff": "2026-12-03T01:30:00+01:00",
-   "competition": "Brasileirao Serie A",
-   "round": "2026-brasileiro-serie-a",
-   "home": "Red Bull Bragantino",
-   "away": "Fluminense",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6079.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3445.png",
-   "final_score": null,
-   "corner": "main",
-   "pick": {
-    "market": "Double Chance",
-    "selection": "Draw or Away",
-    "min_odds": 1.34,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false
-   },
-   "live": {
-    "slug": "bra.1",
-    "event": "401841344",
-    "win": "((hg == ag) | (hg < ag))",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-1",
-    "scorers": {
-     "home": [],
-     "away": []
-    },
-    "unnamed": {
-     "home": 1,
-     "away": 1
-    },
-    "result": null
-   }
-  },
   {
    "fixture_id": 401932936,
    "kickoff": "2026-12-02T18:00:00+01:00",
@@ -1053,75 +129,117 @@
    }
   },
   {
-   "fixture_id": 401936423,
-   "kickoff": "2026-12-02T19:00:00+01:00",
-   "competition": "Copa del Rey",
-   "round": "second-round",
-   "home": "Sant Andreu",
-   "away": "Eibar",
-   "home_logo": "",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3752.png",
+   "fixture_id": 401841342,
+   "kickoff": "2026-12-03T01:30:00+01:00",
+   "competition": "Brasileirao Serie A",
+   "round": "2026-brasileiro-serie-a",
+   "home": "Vasco da Gama",
+   "away": "Vit\u00f3ria",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3454.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3457.png",
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "Double Chance & Total",
-    "selection": "Home/Draw & Over 1.5",
-    "min_odds": 1.43,
+    "market": "Home To Win Either Half",
+    "selection": "Yes",
+    "min_odds": 1.15,
     "result": null,
     "withdrawn": false,
     "proven_value": false
    },
    "live": {
-    "slug": "esp.copa_del_rey",
-    "event": "401936423",
-    "win": "(((hg > ag) | (hg == ag)) & (tg > 1.5))",
+    "slug": "bra.1",
+    "event": "401841342",
+    "win": "((hg1 > ag1) | (hg2 > ag2))",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "1-0",
+    "scorers": {
+     "home": [
+      "Bruno Duarte"
+     ],
+     "away": []
+    },
+    "unnamed": {
+     "home": 0,
+     "away": 0
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401879222,
+   "kickoff": "2026-12-02T20:30:00+01:00",
+   "competition": "Premier League",
+   "round": "2026-27-english-premier-league",
+   "home": "Chelsea",
+   "away": "Crystal Palace",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "Corner Handicap",
+    "selection": "Home (-3.5)",
+    "min_odds": 1.75,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "live": {
+    "slug": "eng.1",
+    "event": "401879222",
+    "win": "((hc + -3.5) > ac)",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "1-0",
+    "scorers": {
+     "home": [],
+     "away": []
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 0
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401882700,
+   "kickoff": "2026-12-02T21:30:00+01:00",
+   "competition": "La Liga",
+   "round": "2026-27-laliga",
+   "home": "Barcelona",
+   "away": "Atl\u00e9tico Madrid",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "1X2 & Over/Under",
+    "selection": "Home & Over 1.5",
+    "min_odds": 1.47,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "live": {
+    "slug": "esp.1",
+    "event": "401882700",
+    "win": "((hg > ag) & (tg > 1.5))",
     "push": null,
     "player": null
    },
    "prediction": {
     "score": "2-1",
     "scorers": {
-     "home": [],
-     "away": []
-    },
-    "unnamed": {
-     "home": 2,
-     "away": 1
-    },
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401936425,
-   "kickoff": "2026-12-02T20:00:00+01:00",
-   "competition": "Copa del Rey",
-   "round": "second-round",
-   "home": "Almer\u00eda",
-   "away": "Granada",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6832.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3747.png",
-   "final_score": null,
-   "corner": "main",
-   "pick": {
-    "market": "Away Team Or Under X.5",
-    "selection": "No (1.5)",
-    "min_odds": 1.45,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false
-   },
-   "live": {
-    "slug": "esp.copa_del_rey",
-    "event": "401936425",
-    "win": "(~((hg < ag) | (tg < 1.5)))",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-1",
-    "scorers": {
      "home": [
-      "Thalys"
+      "Raphinha",
+      "Anthony Gordon"
      ],
      "away": []
     },
@@ -1133,29 +251,70 @@
    }
   },
   {
-   "fixture_id": 401936405,
-   "kickoff": "2026-12-02T20:00:00+01:00",
-   "competition": "Copa del Rey",
-   "round": "second-round",
-   "home": "Cultural Leonesa",
-   "away": "Castell\u00f3n",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10629.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4438.png",
+   "fixture_id": 401878326,
+   "kickoff": "2026-12-02T20:45:00+01:00",
+   "competition": "Scottish Premiership",
+   "round": "first-phase",
+   "home": "Dundee",
+   "away": "Celtic",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/261.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/256.png",
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "Double Chance",
-    "selection": "Draw or Away",
-    "min_odds": 1.13,
+    "market": "Draw No Bet",
+    "selection": "Away",
+    "min_odds": 1.08,
     "result": null,
     "withdrawn": false,
     "proven_value": false
    },
    "live": {
-    "slug": "esp.copa_del_rey",
-    "event": "401936405",
-    "win": "((hg == ag) | (hg < ag))",
-    "push": null,
+    "slug": "sco.1",
+    "event": "401878326",
+    "win": "(hg < ag)",
+    "push": "(hg == ag)",
+    "player": null
+   },
+   "prediction": {
+    "score": "0-2",
+    "scorers": {
+     "home": [],
+     "away": [
+      "Camilo Dur\u00e1n"
+     ]
+    },
+    "unnamed": {
+     "home": 0,
+     "away": 1
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401882698,
+   "kickoff": "2026-12-02T19:00:00+01:00",
+   "competition": "La Liga",
+   "round": "2026-27-laliga",
+   "home": "Real Sociedad",
+   "away": "Real Madrid",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "Draw No Bet",
+    "selection": "Away",
+    "min_odds": 1.15,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "live": {
+    "slug": "esp.1",
+    "event": "401882698",
+    "win": "(hg < ag)",
+    "push": "(hg == ag)",
     "player": null
    },
    "prediction": {
@@ -1172,28 +331,152 @@
    }
   },
   {
-   "fixture_id": 401936403,
-   "kickoff": "2026-12-02T20:00:00+01:00",
-   "competition": "Copa del Rey",
-   "round": "second-round",
-   "home": "Mirand\u00e9s",
-   "away": "Legan\u00e9s",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4515.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17534.png",
+   "fixture_id": 401879218,
+   "kickoff": "2026-12-02T20:30:00+01:00",
+   "competition": "Premier League",
+   "round": "2026-27-english-premier-league",
+   "home": "Manchester City",
+   "away": "Leeds United",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "Corner Handicap",
-    "selection": "Home (-2.5)",
-    "min_odds": 1.7,
+    "market": "1X2",
+    "selection": "Home",
+    "min_odds": 1.62,
     "result": null,
     "withdrawn": false,
     "proven_value": false
    },
    "live": {
-    "slug": "esp.copa_del_rey",
-    "event": "401936403",
-    "win": "((hc + -2.5) > ac)",
+    "slug": "eng.1",
+    "event": "401879218",
+    "win": "(hg > ag)",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "2-1",
+    "scorers": {
+     "home": [
+      "Erling Haaland"
+     ],
+     "away": []
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401879219,
+   "kickoff": "2026-12-02T20:30:00+01:00",
+   "competition": "Premier League",
+   "round": "2026-27-english-premier-league",
+   "home": "Liverpool",
+   "away": "Sunderland",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "Handicap",
+    "selection": "Home (-1.0)",
+    "min_odds": 1.28,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "live": {
+    "slug": "eng.1",
+    "event": "401879219",
+    "win": "((hg + -1.0) > ag)",
+    "push": "((hg + -1.0) == ag)",
+    "player": null
+   },
+   "prediction": {
+    "score": "2-0",
+    "scorers": {
+     "home": [
+      "Alexander Isak"
+     ],
+     "away": []
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 0
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401878322,
+   "kickoff": "2026-12-02T20:45:00+01:00",
+   "competition": "Scottish Premiership",
+   "round": "first-phase",
+   "home": "Rangers",
+   "away": "Dundee United",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/257.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/264.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "Handicap",
+    "selection": "Home (-1.0)",
+    "min_odds": 1.28,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "live": {
+    "slug": "sco.1",
+    "event": "401878322",
+    "win": "((hg + -1.0) > ag)",
+    "push": "((hg + -1.0) == ag)",
+    "player": null
+   },
+   "prediction": {
+    "score": "2-0",
+    "scorers": {
+     "home": [
+      "Ryan Naderi",
+      "Kim Min-Su"
+     ],
+     "away": []
+    },
+    "unnamed": {
+     "home": 0,
+     "away": 0
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401841346,
+   "kickoff": "2026-12-03T01:30:00+01:00",
+   "competition": "Brasileirao Serie A",
+   "round": "2026-brasileiro-serie-a",
+   "home": "Santos",
+   "away": "Botafogo",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2674.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6086.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "2nd Half - Handicap",
+    "selection": "Home (-0.5)",
+    "min_odds": 1.74,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "live": {
+    "slug": "bra.1",
+    "event": "401841346",
+    "win": "((hg2 + -0.5) > ag2)",
     "push": null,
     "player": null
    },
@@ -1206,6 +489,485 @@
     "unnamed": {
      "home": 1,
      "away": 0
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401841345,
+   "kickoff": "2026-12-03T01:30:00+01:00",
+   "competition": "Brasileirao Serie A",
+   "round": "2026-brasileiro-serie-a",
+   "home": "Remo",
+   "away": "Corinthians",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4936.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/874.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "Draw No Bet",
+    "selection": "Away",
+    "min_odds": 1.27,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "live": {
+    "slug": "bra.1",
+    "event": "401841345",
+    "win": "(hg < ag)",
+    "push": "(hg == ag)",
+    "player": null
+   },
+   "prediction": {
+    "score": "1-2",
+    "scorers": {
+     "home": [],
+     "away": [
+      "Kaio"
+     ]
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401841341,
+   "kickoff": "2026-12-03T01:30:00+01:00",
+   "competition": "Brasileirao Serie A",
+   "round": "2026-brasileiro-serie-a",
+   "home": "Flamengo",
+   "away": "Chapecoense",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/819.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9318.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "Handicap",
+    "selection": "Home (-1.5)",
+    "min_odds": 1.27,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "live": {
+    "slug": "bra.1",
+    "event": "401841341",
+    "win": "((hg + -1.5) > ag)",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "4-0",
+    "scorers": {
+     "home": [
+      "Pedro",
+      "Pedro",
+      "Joaquin Freitas",
+      "Luiz Ara\u00fajo"
+     ],
+     "away": []
+    },
+    "unnamed": {
+     "home": 0,
+     "away": 0
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401879220,
+   "kickoff": "2026-12-02T20:30:00+01:00",
+   "competition": "Premier League",
+   "round": "2026-27-english-premier-league",
+   "home": "Hull City",
+   "away": "Nottingham Forest",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "Away Team Or Under X.5",
+    "selection": "Yes (0.5)",
+    "min_odds": 1.53,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "live": {
+    "slug": "eng.1",
+    "event": "401879220",
+    "win": "((hg < ag) | (tg < 0.5))",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "0-1",
+    "scorers": {
+     "home": [],
+     "away": []
+    },
+    "unnamed": {
+     "home": 0,
+     "away": 1
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401878321,
+   "kickoff": "2026-12-02T20:45:00+01:00",
+   "competition": "Scottish Premiership",
+   "round": "first-phase",
+   "home": "St Johnstone",
+   "away": "St Mirren",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/267.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/250.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "Home Team Total Bookings",
+    "selection": "Under 1.5",
+    "min_odds": 1.45,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "live": {
+    "slug": "sco.1",
+    "event": "401878321",
+    "win": "(hbk < 1.5)",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "1-0",
+    "scorers": {
+     "home": [],
+     "away": []
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 0
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401878750,
+   "kickoff": "2026-12-02T21:15:00+01:00",
+   "competition": "Premier League",
+   "round": "2026-27-english-premier-league",
+   "home": "Brentford",
+   "away": "Arsenal",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "1st Half - Handicap",
+    "selection": "Away (0)",
+    "min_odds": 1.44,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "live": {
+    "slug": "eng.1",
+    "event": "401878750",
+    "win": "((ag1 + 0.0) > hg1)",
+    "push": "((ag1 + 0.0) == hg1)",
+    "player": null
+   },
+   "prediction": {
+    "score": "0-1",
+    "scorers": {
+     "home": [],
+     "away": []
+    },
+    "unnamed": {
+     "home": 0,
+     "away": 1
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401841340,
+   "kickoff": "2026-12-03T01:30:00+01:00",
+   "competition": "Brasileirao Serie A",
+   "round": "2026-brasileiro-serie-a",
+   "home": "Cruzeiro",
+   "away": "Internacional",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2022.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1936.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "Home Team Exact Goals",
+    "selection": "3+",
+    "min_odds": 2.35,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "live": {
+    "slug": "bra.1",
+    "event": "401841340",
+    "win": "(hg >= 3)",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "3-1",
+    "scorers": {
+     "home": [
+      "Kaio Jorge"
+     ],
+     "away": []
+    },
+    "unnamed": {
+     "home": 2,
+     "away": 1
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401879223,
+   "kickoff": "2026-12-02T21:15:00+01:00",
+   "competition": "Premier League",
+   "round": "2026-27-english-premier-league",
+   "home": "AFC Bournemouth",
+   "away": "Brighton & Hove Albion",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "Home To Win Both Halves",
+    "selection": "Yes",
+    "min_odds": 3.2,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "live": {
+    "slug": "eng.1",
+    "event": "401879223",
+    "win": "((hg1 > ag1) & (hg2 > ag2))",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "1-0",
+    "scorers": {
+     "home": [],
+     "away": []
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 0
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401879217,
+   "kickoff": "2026-12-02T21:15:00+01:00",
+   "competition": "Premier League",
+   "round": "2026-27-english-premier-league",
+   "home": "Newcastle United",
+   "away": "Manchester United",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "Match Cards",
+    "selection": "4+",
+    "min_odds": 1.23,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "live": {
+    "slug": "eng.1",
+    "event": "401879217",
+    "win": "(cd >= 4)",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "1-1",
+    "scorers": {
+     "home": [],
+     "away": []
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401841343,
+   "kickoff": "2026-12-03T01:30:00+01:00",
+   "competition": "Brasileirao Serie A",
+   "round": "2026-brasileiro-serie-a",
+   "home": "Palmeiras",
+   "away": "Coritiba",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2029.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3456.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "Home Team Exact Goals",
+    "selection": "3+",
+    "min_odds": 2.66,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "live": {
+    "slug": "bra.1",
+    "event": "401841343",
+    "win": "(hg >= 3)",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "3-1",
+    "scorers": {
+     "home": [
+      "Ram\u00f3n Sosa"
+     ],
+     "away": []
+    },
+    "unnamed": {
+     "home": 2,
+     "away": 1
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401933719,
+   "kickoff": "2026-12-03T01:00:00+01:00",
+   "competition": "MLS",
+   "round": "eastern-conference-playoffs---round-one",
+   "home": "New England Revolution",
+   "away": "Philadelphia Union",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/189.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10739.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "1st Half - Handicap",
+    "selection": "Away (0)",
+    "min_odds": 1.6,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "live": {
+    "slug": "usa.1",
+    "event": "401933719",
+    "win": "((ag1 + 0.0) > hg1)",
+    "push": "((ag1 + 0.0) == hg1)",
+    "player": null
+   },
+   "prediction": {
+    "score": "1-1",
+    "scorers": {
+     "home": [],
+     "away": []
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401841338,
+   "kickoff": "2026-12-03T01:30:00+01:00",
+   "competition": "Brasileirao Serie A",
+   "round": "2026-brasileiro-serie-a",
+   "home": "Athletico-PR",
+   "away": "S\u00e3o Paulo",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3458.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2026.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "Exact Bookings",
+    "selection": "0-3",
+    "min_odds": 1.5,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "live": {
+    "slug": "bra.1",
+    "event": "401841338",
+    "win": "((bk >= 0) & (bk <= 3))",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "1-0",
+    "scorers": {
+     "home": [],
+     "away": []
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 0
+    },
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401841344,
+   "kickoff": "2026-12-03T01:30:00+01:00",
+   "competition": "Brasileirao Serie A",
+   "round": "2026-brasileiro-serie-a",
+   "home": "Red Bull Bragantino",
+   "away": "Fluminense",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6079.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3445.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "Double Chance",
+    "selection": "Draw or Away",
+    "min_odds": 1.34,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false
+   },
+   "live": {
+    "slug": "bra.1",
+    "event": "401841344",
+    "win": "((hg == ag) | (hg < ag))",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "1-1",
+    "scorers": {
+     "home": [],
+     "away": []
+    },
+    "unnamed": {
+     "home": 1,
+     "away": 1
     },
     "result": null
    }
