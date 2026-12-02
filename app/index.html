@@ -352,7 +352,7 @@ function renderFinch(){
         <div class="match">${esc(o.home)} v ${esc(o.away)}</div>
         <div class="total ${o.result || ""}" style="font-size:clamp(56px,16vw,84px);margin:10px 0 4px">${esc(sideName(o.selection, o))}</div>
         <div class="nowline"></div>
-        <div class="mk">${esc(mkName(o.market, o))}${tag(o.result)}</div></div>`
+        <div class="mk">${esc(mkName(o.market, o))}${o.min_odds ? `, at least ${o.min_odds.toFixed(2)}` : ""}${tag(o.result)}</div></div>`
       : `<div class="silent">Silent today.</div>`}
     <h2>His record</h2>
     <div class="stats"><div><b>${r.calls ? `${r.landed}/${r.calls}` : "–"}</b><span>landed</span></div>
