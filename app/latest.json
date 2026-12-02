@@ -234,13 +234,13 @@
    "away": "Atl\u00e9tico Madrid",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
-   "final_score": null,
+   "final_score": "2-1",
    "corner": "main",
    "pick": {
     "market": "1X2 & Over/Under",
     "selection": "Home & Over 1.5",
     "min_odds": 1.47,
-    "result": null,
+    "result": "win",
     "withdrawn": false,
     "proven_value": false
    },
@@ -264,7 +264,19 @@
      "home": 0,
      "away": 1
     },
-    "result": null
+    "result": {
+     "score": "win",
+     "scorers": [
+      {
+       "name": "Raphinha",
+       "result": "win"
+      },
+      {
+       "name": "Anthony Gordon",
+       "result": "lose"
+      }
+     ]
+    }
    }
   },
   {
