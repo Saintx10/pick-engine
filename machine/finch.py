@@ -682,6 +682,15 @@ def publish(day: str, recs: list[dict], version: str, eligible_n: int, dossiers:
         # freeze a silent day by mistake. Fail loudly instead and publish nothing.
         raise RuntimeError("market models carry no pick_bar (the blind selection test did not run)")
     broken = False
+    if path.exists() and os.environ.get("VIGIL_REBUILD_DAY") == "1":
+        # Admin's rebuild: everything not yet kicked off is decided again; calls on matches
+        # already under way stand as published (they went out before kickoff and get graded)
+        old = json.loads(path.read_text())
+        now_ = datetime.now(TZ)
+        begun = [r for r in old.get("fixtures", []) if datetime.fromisoformat(r["kickoff"]) <= now_
+                 and r.get("classification") == "RELEVANT" and r.get("pick")]
+        have = {r["fixture_id"] for r in begun}
+        recs = begun + [r for r in recs if r["fixture_id"] not in have]
     if path.exists() and os.environ.get("VIGIL_REBUILD_DAY") != "1":
         old = json.loads(path.read_text())
         # A day made without the bar published nothing; only what was published is final.

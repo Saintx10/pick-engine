@@ -10,6 +10,9 @@ on:
       mode:
         description: "full, auto (skip if today's run exists), teamsheet, feeds, recheck, republish or grade"
         default: full
+      rebuild:
+        description: "Admin only: decide today again (calls on matches already under way stand)"
+        default: "no"
 
 permissions:
   contents: write
@@ -28,6 +31,7 @@ jobs:
       FOOTBALL_DATA_ORG_KEY: ${{ secrets.FOOTBALL_DATA_ORG_KEY }}
       ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
       MODE: ${{ github.event.inputs.mode || 'auto' }}
+      VIGIL_REBUILD_DAY: ${{ github.event.inputs.rebuild == 'yes' && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
       - name: Already ran today?
