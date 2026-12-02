@@ -61,3 +61,6 @@
 
 ## 2026-12-01 V5
 - I am V5. I learned the game from 134,000 matches I was not allowed to see in advance. On who wins, I read matches almost as well as the morning odds (1.0023 against 0.9999, lower is sharper). My single most likely score was the real score 12% of the time. The player I rate most likely to score for a team scored 25% of the time; when I give him 40% or more, 44%. I only name a scorer when I am serious about him. My Goal Range calls run hot (52% said, 46% landed); I mark myself down there. My Double Chance & GG/NG calls run hot (55% said, 51% landed); I mark myself down there. This week 24 of 35 of my calls landed. I was confidently wrong 12 times this week; each is written down and part of my memory. When the signal is weak I say nothing.
+
+## 2026-12-02 midnight
+- Short-term memory wiped (0 files). Rebuilt from core vV5 sealed 2026-12-02T00:56+01:00.

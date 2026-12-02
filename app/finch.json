@@ -1,29 +1,37 @@
 {
- "date": "2026-12-01",
+ "date": "2026-12-02",
  "one": {
-  "fixture_id": 401880713,
-  "kickoff": "2026-12-01T20:45:00+01:00",
-  "competition": "League One",
-  "home": "Huddersfield Town",
-  "away": "Stevenage",
-  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/335.png",
-  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/285.png",
-  "market": "Draw No Bet",
-  "selection": "Home",
-  "min_odds": 1.12,
-  "id": "draw-no-bet-home",
+  "fixture_id": 401936425,
+  "kickoff": "2026-12-02T20:00:00+01:00",
+  "competition": "Copa del Rey",
+  "home": "Almer\u00eda",
+  "away": "Granada",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6832.png",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3747.png",
+  "market": "Match Cards",
+  "selection": "4+",
+  "min_odds": 1.21,
+  "id": "match-cards-4",
   "live": {
-   "slug": "eng.3",
-   "event": "401880713",
-   "win": "(hg > ag)",
-   "push": "(hg == ag)",
+   "slug": "esp.copa_del_rey",
+   "event": "401936425",
+   "win": "(cd >= 4)",
+   "push": null,
    "player": null
   }
  },
  "record": {
-  "calls": 0,
-  "landed": 0,
-  "streak": 0,
-  "last": []
+  "calls": 1,
+  "landed": 1,
+  "streak": 1,
+  "last": [
+   {
+    "date": "2026-12-01",
+    "match": "Huddersfield Town v Stevenage",
+    "call": "Draw No Bet: Home",
+    "result": "win",
+    "odds": 1.12
+   }
+  ]
  }
 }
