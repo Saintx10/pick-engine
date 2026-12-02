@@ -48,6 +48,7 @@ def _choose(idx, df, X, A, B, fam, thr, rel) -> pd.DataFrame:
     lg = df["league"].to_numpy()[idx]
     bs, ba, by, bg, bp, bb = (np.full(len(idx), -1.0), np.zeros(len(idx)), np.zeros(len(idx)), np.zeros(len(idx), int),
                               np.zeros(len(idx)), np.zeros(len(idx)))
+    bmk = np.empty(len(idx), dtype=object)
     for name, f in B["families"].items():
         if thr.get(name) is None:
             continue
@@ -67,9 +68,11 @@ def _choose(idx, df, X, A, B, fam, thr, rel) -> pd.DataFrame:
             win = ok[idx] & (above >= thr[name]) & (s > bs)
             bs[win], ba[win], by[win], bp[win], bb[win] = s[win], above[win], y[idx][win], p[win, j], base[win]
             bg[win] = G.index(_group(entries[mid]["market"]))
+            bmk[win] = entries[mid]["market"]
     m = bs >= 0
     return pd.DataFrame({"strength": bs[m], "above": ba[m], "y": by[m], "group": [G[g] for g in bg[m]],
-                         "p": bp[m], "base": bb[m], "league": lg[m]})
+                         "p": bp[m], "base": bb[m], "league": lg[m], "pos": np.asarray(idx)[m],
+                         "date": df["date"].to_numpy()[np.asarray(idx)[m]], "market": bmk[m]})
 
 
 MIN_CUP = 40     # calls a competition must have made, blind, before its record counts
@@ -104,6 +107,8 @@ def run(df: pd.DataFrame, X: pd.DataFrame, sample: int = 8000) -> dict:
     # each cup and European competition, on every one of its unseen matches: does the same
     # process, at the same bar, really know something there? Until it does, the competition is silent.
     comps, proven = {}, []
+    from ..doctrine.lang import current as doctrine
+    measured, bar = bar, doctrine().speak      # the Doctrine decides when it speaks; the curve above is information
     cidx = np.where((df["date"] >= MK.CUT).to_numpy() & cup)[0]
     if bar is not None and len(cidx):
         C = _choose(cidx, df, X, A, B, fam, thr, rel)
@@ -119,7 +124,8 @@ def run(df: pd.DataFrame, X: pd.DataFrame, sample: int = 8000) -> dict:
                            "hit": round(float(s["y"].mean()), 4) if len(s) else None, "proven": bool(ok)}
             if ok:
                 proven.append(code)
-    rep = {"matches": int(len(idx)), "bar": bar, "curve": curve, "competitions": comps, "proven_competitions": proven}
+    rep = {"matches": int(len(idx)), "bar": bar, "measured_bar": measured, "curve": curve, "competitions": comps,
+           "proven_competitions": proven}
     REPORT.write_text(json.dumps(rep, indent=1))
     art = MK.load()
     art["pick_bar"] = bar

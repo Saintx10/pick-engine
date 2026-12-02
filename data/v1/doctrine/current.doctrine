@@ -1,0 +1,14 @@
+DOCTRINE D1
+# The first Doctrine: the Machine as it stood on 2 December 2026 (rules R2).
+SPEAK WHEN ABOVE NORMAL >= 0.14
+LIMIT CARDS TO 3 PER DAY
+LIMIT CORNERS TO 3 PER DAY
+LIMIT OTHERS TO 3 PER DAY
+LISTEN early_prices
+LISTEN team_sheets
+LISTEN table_and_form
+LISTEN shots_and_rates
+LISTEN cup_history
+NUMBER SURE 0.70 LEGS 6 KINDS 2
+ONE ODDS 1.85 TO 2.20 HOLD 0.90
+MUTABLE LIMIT LISTEN SPEAK

@@ -50,7 +50,12 @@ def matrix(F: pd.DataFrame, odds: pd.DataFrame, team: pd.DataFrame | None, leagu
                 X[f"{c}_{s}"] = np.nan
     X["tier"] = league.map(RT.TIER).fillna(1).to_numpy()
     X["elo_gap"] = X["elo_h"] - X["elo_a"]
-    return comp_columns(X).astype(float)
+    X = comp_columns(X).astype(float)
+    from ..doctrine.lang import silenced_columns
+    for c in silenced_columns():          # inputs the Doctrine has decided not to listen to
+        if c in X:
+            X[c] = np.nan
+    return X
 
 
 def comp_columns(X: pd.DataFrame) -> pd.DataFrame:

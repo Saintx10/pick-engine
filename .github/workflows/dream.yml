@@ -52,6 +52,9 @@ jobs:
       - name: The evidence (blind seasons vs Dixon-Coles and the closing line; scorecard)
         run: python -m machine.evidence.scorecard --benchmark
         continue-on-error: true
+      - name: The Machine revises its Doctrine (blind trials; adopts at most one change every 28 days)
+        run: python -m machine.doctrine.evolve
+        continue-on-error: true
       - name: Re-audit goal-order and card markets on real timelines
         run: python -m machine.timeline
         continue-on-error: true

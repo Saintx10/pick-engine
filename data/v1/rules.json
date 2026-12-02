@@ -9,15 +9,16 @@
   {
    "version": "R2",
    "from": "2026-12-03",
-   "fingerprint": "0c3bb8ef25c5607a",
-   "note": "Scope: top flights and the Championship; Champions, Europa and Conference League at every stage; domestic cups and international tournaments from the quarter-finals only; no lower divisions, friendlies or qualifiers. Asked for by the owner on 2 Dec. R1 evidence is kept apart."
+   "fingerprint": "4ed0b5758f9a7f13",
+   "note": "Scope: top flights and the Championship; Champions, Europa and Conference League at every stage; domestic cups and international tournaments from the quarter-finals only; no lower divisions, friendlies or qualifiers. Asked for by the owner on 2 Dec. R1 evidence is kept apart. The Machine's way of thinking is now written in the Doctrine (D1, identical settings)."
   }
  ],
  "version": "R2",
- "fingerprint": "0c3bb8ef25c5607a",
+ "fingerprint": "4ed0b5758f9a7f13",
  "rules": {
+  "doctrine": "DOCTRINE D1\n# The first Doctrine: the Machine as it stood on 2 December 2026 (rules R2).\nSPEAK WHEN ABOVE NORMAL >= 0.14\nLIMIT CARDS TO 3 PER DAY\nLIMIT CORNERS TO 3 PER DAY\nLIMIT OTHERS TO 3 PER DAY\nLISTEN early_prices\nLISTEN team_sheets\nLISTEN table_and_form\nLISTEN shots_and_rates\nLISTEN cup_history\nNUMBER SURE 0.70 LEGS 6 KINDS 2\nONE ODDS 1.85 TO 2.20 HOLD 0.90\nMUTABLE LIMIT LISTEN SPEAK\n",
   "machine": {
-   "pick_bar_from": "blind whole-process test (selection.py), stored with the models",
+   "pick_bar_from": "the Doctrine's SPEAK statement",
    "family_lift": 0.08,
    "family_keep": 0.75,
    "strong": 0.2,

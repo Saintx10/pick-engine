@@ -60,7 +60,10 @@ def prepare():
     t = tm.build()
     mapping, club = tm.map_games(df, t["games"])
     # cups and European nights, from Transfermarkt, for the clubs the leagues already know
+    from ..doctrine.lang import current as doctrine
     C = CU.rows(t["games"], t["events"], club, df)
+    if not doctrine().listens("cup_history"):     # the Doctrine may stop learning from cup ties
+        C = C.iloc[0:0]
     C = RT._cards(C)
     CU.save_rows(C)        # the nightly team picture replays the same cup matches the models learned from
     C.index = range(len(df), len(df) + len(C))

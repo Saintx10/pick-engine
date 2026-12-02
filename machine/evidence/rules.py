@@ -19,8 +19,10 @@ def current() -> dict:
     from .. import finch as FI
     from ..v1 import markets as MK
     from ..v1 import selection as SEL
+    from ..doctrine.lang import current as doctrine
     return {
-        "machine": {"pick_bar_from": "blind whole-process test (selection.py), stored with the models",
+        "doctrine": doctrine().text(),
+        "machine": {"pick_bar_from": "the Doctrine's SPEAK statement",
                     "family_lift": MK.LIFT, "family_keep": MK.KEEP, "strong": SEL.STRONG,
                     "family_cap": FI.FAMILY_CAP, "study": [FI.MIN_STUDY, FI.MAX_STUDY], "frozen_days": FI.FROZEN,
                     "cups_min_blind_calls": SEL.MIN_CUP,

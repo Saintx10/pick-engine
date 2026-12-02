@@ -453,7 +453,14 @@ def run(day: str | None = None):
     publish(day, keep + out, version, len(elig), dossiers)
 
 
-FAMILY_CAP = 3  # variety: one kind of market may carry at most 3 of the day's picks
+from .doctrine.lang import current as _doctrine
+DOCTRINE = _doctrine()   # the Machine's way of thinking, in its own language (data/v1/doctrine)
+FAMILY_CAP = DOCTRINE.limits["others"]   # variety: one kind of market may carry at most this many picks a day
+
+
+def cap_for(family: str) -> int:
+    return DOCTRINE.limits["cards"] if family == "Cards" else DOCTRINE.limits["corners"] if family == "Corners" \
+        else DOCTRINE.limits["others"]
 
 
 def _family(market: str) -> str:
@@ -568,7 +575,7 @@ def diversify(sims: list[dict]) -> None:
     order = sorted([s for s in sims if s and s.get("survivors")],
                    key=lambda s: -s["survivors"][0].get("strength", s["survivors"][0]["room"]))
     for s in order:
-        s["pick"] = next((c for c in s["survivors"] if used.get(_family(c["market"]), 0) < FAMILY_CAP), None)
+        s["pick"] = next((c for c in s["survivors"] if used.get(_family(c["market"]), 0) < cap_for(_family(c["market"]))), None)
         if s["pick"] is None:     # everything it knows here is of a kind the day already has three of
             s["classification"] = "IRRELEVANT"
             continue
@@ -669,7 +676,7 @@ def publish(day: str, recs: list[dict], version: str, eligible_n: int, dossiers:
     for r in recs:                      # when each call first went out (a re-run adds later ones)
         r.setdefault("published_at", stamp)
     from .v1 import markets as MK
-    bar = (MK.load() or {}).get("pick_bar")
+    bar = DOCTRINE.speak if (MK.load() or {}).get("families") else None
     if not bar:
         # Without the blind-tested bar nothing can ever qualify; publishing that would
         # freeze a silent day by mistake. Fail loudly instead and publish nothing.
@@ -705,7 +712,7 @@ def publish(day: str, recs: list[dict], version: str, eligible_n: int, dossiers:
 
 
 NUMBER_LO, NUMBER_HI, NUMBER_LEGS = 9.5, 11.0, 8
-SLIP_KIND_CAP = 2     # at most two cards legs and two corners legs in a slip
+SLIP_KIND_CAP = DOCTRINE.number_kinds   # at most this many cards legs (and corners legs) in a slip
 
 
 def slip(doc: dict, lo: float, hi: float, max_legs: int, leg_ok=lambda c: True) -> dict:
@@ -759,7 +766,7 @@ def slip(doc: dict, lo: float, hi: float, max_legs: int, leg_ok=lambda c: True) 
     return {"date": doc["date"], "generated_at": doc["generated_at"], "number": round(total, 2), "legs": out}
 
 
-NUMBER_SURE, NUMBER_MAX = 0.70, 6
+NUMBER_SURE, NUMBER_MAX = DOCTRINE.number_sure, DOCTRINE.number_legs
 
 
 def number(doc: dict) -> dict:
@@ -805,8 +812,8 @@ def number(doc: dict) -> dict:
 FINCH_LEDGER = ROOT / "data" / "v1" / "finch_ledger.json"
 
 
-FINCH_LO, FINCH_HI = 1.85, 2.20   # The One is a call at about 2.00
-FINCH_HOLD = 0.90  # on a match the Machine picked: keeps 90% of its chance even where the Machine's pick loses
+FINCH_LO, FINCH_HI = DOCTRINE.one_lo, DOCTRINE.one_hi   # The One is a call at about 2.00
+FINCH_HOLD = DOCTRINE.one_hold  # on a match the Machine picked: keeps 90% of its chance even where the Machine's pick loses
 
 
 def the_one(doc: dict) -> dict:

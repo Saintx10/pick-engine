@@ -160,6 +160,10 @@ def match_row(d: dict, R, art: dict) -> pd.DataFrame:
     X["tier"] = RT.TIER.get(code, 1)
     X["elo_gap"] = X.get("elo_h", np.nan) - X.get("elo_a", np.nan)
     X = FE.comp_columns(X)
+    from ..doctrine.lang import silenced_columns
+    for c in silenced_columns():
+        if c in X:
+            X[c] = np.nan
     for c in art["columns"]:
         if c not in X:
             X[c] = np.nan
@@ -246,9 +250,8 @@ def analyse(d: dict, entries: list[dict], by_id: dict, art: dict, R, cal: dict |
     mart = MK.load()
     quotes = d.get("quotes") or {}
     reads = {name: MK.read(Xv, lg, mart) for name, Xv in Xs.items()}
-    pick_bar = mart.get("pick_bar")   # from the blind test of the whole picking process (selection.py)
-    if not pick_bar:
-        raise RuntimeError("market models carry no pick_bar: run the blind selection test (machine.v1.selection)")
+    from ..doctrine.lang import current as doctrine
+    pick_bar = doctrine().speak       # SPEAK WHEN ABOVE NORMAL >= ... (the Doctrine; only a blind-tested revision changes it)
     base_read = reads["as seen"]
     # a cup or European competition speaks only once the blind test proved it, and only
     # about two clubs it knows from league football

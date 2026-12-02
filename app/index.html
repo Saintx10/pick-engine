@@ -102,6 +102,8 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .stats span{color:var(--dim);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
 .journal{font-size:13.5px;line-height:1.65;max-width:62ch}
 .cal{list-style:none;padding:0;margin:0}
+.doctrine{font:12px/1.7 var(--mono);white-space:pre-wrap;background:var(--panel);border-left:2px solid var(--admin);padding:12px 14px;margin:10px 0 0;color:var(--text);overflow-x:auto}
+.doctrine .k{color:var(--admin)} .doctrine .c{color:var(--dim)}
 .cal li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:12.5px}
 .cal li span:last-child{color:var(--dim);text-align:right}
 details summary{cursor:pointer;color:var(--dim);font-size:12px;letter-spacing:.08em;margin-top:28px}
@@ -190,7 +192,7 @@ const mkName = (m, f) => m.replace(/^Home Team\b/, f.home).replace(/^Away Team\b
 const tag = r => r ? `<span class="tag ${r}">${RESULT[r]}</span>` : "";
 async function getJSON(u){ const r = await fetch(u, {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
 let NAME = store.get("vigil.name");
-let DOC = null, SUM = null, NUMBER = null, FINCH = null, REPORT = null, UPDATE = null;
+let DOC = null, SUM = null, NUMBER = null, FINCH = null, REPORT = null, UPDATE = null, DOCTRINE = null;
 
 /* ------------------------------------------------------------- navigation */
 /* every tab and sheet is a step in history: the phone's back button returns
@@ -391,6 +393,19 @@ async function renderSlip(kind){
     : `<div class="subject quiet"><div class="silent">Silent today.</div></div>`}
     <p class="note" style="margin-top:22px">The odds the day deserves. Every call the Machine is very sure of today, one per match, up to six. Never the Machine's own pick, and never one that falls with it: on a match the Machine picked, a leg must still hold where that pick loses. Never Admin's match. A strong day makes a long slip, a thin day a short one. Fewer than two, and it stays silent.</p>`;
 }
+function doctrineHTML(){
+  const D = DOCTRINE; if (!D) return "";
+  const lines = esc(D.text || "").split("\n").map(l => l.startsWith("#") ? `<span class="c">${l}</span>`
+    : l.replace(/^(DOCTRINE|SPEAK WHEN ABOVE NORMAL|LIMIT|LISTEN|IGNORE|NUMBER SURE|ONE ODDS|MUTABLE)/, m => `<span class="k">${m}</span>`)).join("\n");
+  const tr = (D.trials || []).slice(0, 6).map(x => `<li><span>${esc(x.change)}</span><span>${x.wins ? "passed" : "rejected"}</span></li>`).join("");
+  return `<h2>The Doctrine</h2>
+    <p class="note" style="margin-top:0">How the Machine thinks, in its own language. It may revise the parts marked MUTABLE, one step at a time, at most every 28 days, and only when the change beats the current Doctrine blind on two separate halves of seasons it never saw.</p>
+    <div class="doctrine">${lines}</div>
+    ${D.adopted ? `<p class="note">Last revision: ${esc(D.adopted.change)} (${esc(D.adopted.doctrine)}, from ${esc(D.adopted.from)}).</p>` : ""}
+    ${D.waiting ? `<p class="note">${esc(D.waiting)}.</p>` : ""}
+    ${tr ? `<h2>Its last trials${D.date ? `, ${fmt(D.date + "T12:00:00Z", {day:"numeric", month:"short"})}` : ""}</h2><ul class="cal">${tr}</ul>` : `<p class="note">${esc(D.note || "")}</p>`}
+    <p class="note"><a href="https://github.com/Saintx10/pick-engine/actions/workflows/doctrine.yml" style="color:var(--admin)">Admin's veto: roll back the last change</a></p>`;
+}
 function renderFinch(){
   const box = $("#tab-finch"), f = FINCH || {}, o = f.one, r = f.record || {};
   box.innerHTML = `<p class="lbl" style="margin-top:6px">${fmt(new Date(), {weekday:"long", day:"numeric", month:"long"})}</p><h1>Admin's One</h1>
@@ -406,6 +421,7 @@ function renderFinch(){
       <div><b>${r.streak || 0}</b><span>in a row</span></div></div>
     ${(r.last || []).length ? `<ul class="cal" style="margin-top:14px">${r.last.map(x =>
       `<li><span>${fmt(x.date + "T12:00:00Z", {day:"numeric", month:"short"})}, ${esc(x.match)}</span><span>${tag(x.result)}</span></li>`).join("")}</ul>` : ""}
+    ${doctrineHTML()}
     <p class="note" style="margin-top:22px">One call a day, the one Finch would put his name on. At about 2.00, from every match the Machine observed: the strongest call at that price, never the Machine's own pick nor one that falls with it, from a kind of market that kept its word on matches it had never seen. Every One stays on his record, landed or not.</p>`;
 }
 
@@ -488,8 +504,8 @@ tick(); setInterval(tick, 1000);
 /* ------------------------------------------------------------- boot */
 async function boot(){
   store.set("vigil.prefs", JSON.stringify(PREFS)); sendPrefs();
-  [DOC, SUM, NUMBER, FINCH, REPORT, UPDATE] = await Promise.all(["latest.json", "summary.json", "number.json", "finch.json",
-    "report.json", "update.json"].map(u => getJSON(u).catch(() => null)));
+  [DOC, SUM, NUMBER, FINCH, REPORT, UPDATE, DOCTRINE] = await Promise.all(["latest.json", "summary.json", "number.json", "finch.json",
+    "report.json", "update.json", "doctrine.json"].map(u => getJSON(u).catch(() => null)));
   const t = (location.hash || "").slice(1) || store.get("vigil.tab", "brief");
   show(["brief", "machine", "finch", "number"].includes(t) ? t : "brief");
   if (!NAME) $("#hello").hidden = false;
