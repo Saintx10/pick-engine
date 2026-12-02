@@ -88,8 +88,6 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px;margin-top:30px}
 .edk{font-size:13px;color:var(--mute);margin:14px 0 6px}
 .teaser{display:block;text-align:left;width:100%;padding:12px 0;border-top:1px solid var(--rule)}
 .teaser span{display:block;color:var(--mute);font-size:13px}
-.chip{display:inline-block;min-width:24px;text-align:center;font-size:12px;font-weight:700;padding:2px 6px;margin-right:4px;border:1px solid var(--rule)}
-.chip.w{color:var(--pitch);border-color:var(--pitch)} .chip.l{color:var(--loss);border-color:var(--loss)}
 
 /* banner, buttons, sheets */
 .banner{display:block;width:100%;text-align:left;padding:14px 16px;background:var(--veil);border-left:3px solid var(--pitch);margin:18px 0 0}
@@ -123,7 +121,6 @@ nav button[aria-current="page"]::after{content:"";position:absolute;left:28%;rig
   <section data-tab="machine" id="tab-machine" hidden></section>
   <section data-tab="finch" id="tab-finch" hidden></section>
   <section data-tab="number" id="tab-number" hidden></section>
-  <section data-tab="follow" id="tab-follow" hidden></section>
 </main>
 
 <nav aria-label="Vigil"><div>
@@ -131,7 +128,6 @@ nav button[aria-current="page"]::after{content:"";position:absolute;left:28%;rig
   <button data-go="machine">Machine</button>
   <button data-go="finch">Finch</button>
   <button data-go="number">Number</button>
-  <button data-go="follow">Following</button>
 </div></nav>
 
 <div class="sheet" id="hello" hidden>
@@ -150,22 +146,6 @@ nav button[aria-current="page"]::after{content:"";position:absolute;left:28%;rig
     <h2>Notifications</h2>
     <div id="toggles"></div>
     <button class="btn" id="sdone">Done</button>
-  </div>
-</div>
-
-<div class="sheet" id="detail" hidden>
-  <div class="box"><button class="me" id="dclose">Back</button><div id="dbody"></div></div>
-</div>
-
-<div class="sheet" id="paperedit" hidden>
-  <div class="box">
-    <h1>Following</h1>
-    <p class="lead">Search for any club or player.</p>
-    <form id="fadd" style="display:flex;gap:12px;align-items:flex-end"><input class="field" id="fname" maxlength="60" placeholder="Arsenal, Victor Osimhen…" aria-label="Club or player"><button class="btn" style="margin:0 0 12px">Search</button></form>
-    <div id="fres"></div>
-    <h2>You follow</h2>
-    <div id="flist"></div>
-    <button class="btn" id="fdone">Done</button>
   </div>
 </div>
 
@@ -191,7 +171,7 @@ let DOC = null, SUM = null, NUMBER = null, FINCH = null, REPORT = null, UPDATE =
 /* ------------------------------------------------------------- navigation */
 /* every tab and sheet is a step in history: the phone's back button returns
    to the screen you were on, and only leaves the app from the first one */
-const LAYERS = ["settings", "paperedit", "detail"];
+const LAYERS = ["settings"];
 let CUR = null;
 function openLayer(id){ LAYERS.forEach(l => $("#" + l).hidden = l !== id); history.pushState({tab: CUR, layer: id}, ""); }
 function closeLayer(){ if (history.state?.layer) history.back(); else LAYERS.forEach(l => $("#" + l).hidden = true); }
@@ -201,7 +181,7 @@ window.addEventListener("popstate", e => {
   if (s.tab && s.tab !== CUR) show(s.tab, true);
 });
 function show(tab, fromHistory){
-  if (!["brief", "machine", "finch", "number", "follow"].includes(tab)) tab = "brief";
+  if (!["brief", "machine", "finch", "number"].includes(tab)) tab = "brief";
   if (!fromHistory && CUR && CUR !== tab) history.pushState({tab}, "");
   else if (!CUR) history.replaceState({tab}, "");
   CUR = tab;
@@ -209,8 +189,7 @@ function show(tab, fromHistory){
   document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "page" : "false"));
   store.set("vigil.tab", tab);
   window.scrollTo(0, 0);
-  Promise.resolve(({brief: renderBrief, machine: renderMachine, finch: () => renderSlip("finch"), number: () => renderSlip("number"),
-    follow: renderFollow})[tab]()).then(pollLive);
+  Promise.resolve(({brief: renderBrief, machine: renderMachine, finch: () => renderSlip("finch"), number: () => renderSlip("number")})[tab]()).then(pollLive);
 }
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => show(b.dataset.go));
 
@@ -316,21 +295,11 @@ async function renderBrief(){
     <h2>Finch and The Number</h2>
     <div class="duo"><button class="slipcard" data-go2="finch"><div class="say" style="font-size:30px">${FINCH?.one ? esc(sideName(FINCH.one.selection, FINCH.one)) : "Silent"}</div>
       <span>Finch's One${FINCH?.one ? `, ${esc(FINCH.one.home)} v ${esc(FINCH.one.away)}` : ""}</span></button>${slip(NUMBER, "The Number", "number")}</div>
-    <h2>Your clubs and players</h2><div id="bpaper">${FOLLOWS.length ? `<p class="note">Loading…</p>`
-      : `<button class="teaser" id="bfollow">Choose the clubs and players you follow.<span>Following</span></button>`}</div>`;
+`;
   $("#me").onclick = openSettings;
   $("#upd")?.addEventListener("click", () => { store.set("vigil.update.seen", UPDATE.id); show("machine"); });
   box.querySelectorAll("[data-go2]").forEach(b => b.onclick = () => show(b.dataset.go2));
   bindBells(box);
-  if (!FOLLOWS.length) { $("#bfollow").onclick = () => show("follow"); return; }
-  await migrate();
-  await Promise.all(FOLLOWS.filter(f => typeof f !== "string").map(info));
-  const el = $("#bpaper"); if (!el) return;
-  el.innerHTML = FOLLOWS.map((f, k) => { if (typeof f === "string") return ""; const d = INFO[f.kind + f.id] || {};
-    const line = f.kind === "club" ? (d.next?.[0] ? `Next: ${fmt(d.next[0].date, {weekday:"short", day:"numeric"})}, ${hhmm(d.next[0].date)}, ${vs(d.next[0])}` : esc(d.standing || ""))
-      : (d.games?.[0] ? `Last: ${esc(d.games[0].atVs)} ${esc(d.games[0].opponent)}, ${esc(d.games[0].score || "")}${d.games[0].goals ? `, scored ${d.games[0].goals}` : ""}` : esc(d.team || ""));
-    return `<button class="teaser" data-f="${k}">${line}<span>${esc(f.name)}</span></button>`; }).join("");
-  el.querySelectorAll("[data-f]").forEach(b => b.onclick = () => openDetail(FOLLOWS[+b.dataset.f]));
 }
 
 /* ------------------------------------------------------------- the Machine */
@@ -390,100 +359,7 @@ function renderFinch(){
       <div><b>${r.streak || 0}</b><span>in a row</span></div></div>
     ${(r.last || []).length ? `<ul class="cal" style="margin-top:14px">${r.last.map(x =>
       `<li><span>${fmt(x.date + "T12:00:00Z", {day:"numeric", month:"short"})}, ${esc(x.match)}</span><span>${tag(x.result)}</span></li>`).join("")}</ul>` : ""}
-    <p class="note" style="margin-top:22px">One call a day: the one Finch would put his name on. Of every match the Machine studied, the call with the highest worst case, never the Machine's own pick nor one that falls with it, from a kind of market that kept its word on matches it had never seen. Every One stays on his record, landed or not.</p>`;
-}
-
-/* ------------------------------------------------------------- following */
-/* The clubs and players you choose. Verified facts only: ESPN's official
-   match data and a short Wikipedia background. No news, no rumours. */
-let FOLLOWS = JSON.parse(store.get("vigil.follows", "[]"));
-const INFO = {};
-const saveFollows = () => store.set("vigil.follows", JSON.stringify(FOLLOWS));
-async function migrate(){   // the old paper kept names only: find each one in the data
-  let changed = false;
-  for (let i = 0; i < FOLLOWS.length; i++) {
-    if (typeof FOLLOWS[i] !== "string") continue;
-    const r = await getJSON(`/api/search?q=${encodeURIComponent(FOLLOWS[i])}`).catch(() => null);
-    const hit = r?.clubs?.[0] || r?.players?.[0];
-    if (hit) { FOLLOWS[i] = hit; changed = true; }   // not found yet: keep the name, try again next time
-  }
-  if (changed) saveFollows();
-}
-async function info(f){
-  const k = f.kind + f.id;
-  if (!INFO[k]) INFO[k] = await getJSON(f.kind === "club" ? `/api/club?id=${f.id}&league=${encodeURIComponent(f.league)}` : `/api/player?id=${f.id}`).catch(() => ({error: true}));
-  return INFO[k];
-}
-const formChips = a => (a || []).map(x => `<span class="chip ${x === "W" ? "w" : x === "L" ? "l" : ""}">${x}</span>`).join("");
-const vs = m => `${m.home ? "v" : "at"} ${esc(m.opponent)}`;
-function summary(f, d){
-  if (!d) return `<p class="note">Loading…</p>`;
-  if (d.error) return `<p class="note">Couldn't reach the data right now.</p>`;
-  if (f.kind === "club") {
-    const n = d.next?.[0];
-    return `<div class="note">${esc(d.standing || "")}</div><div style="margin:8px 0">${formChips(d.form)}</div>
-      ${n ? `<div class="fut">Next: ${fmt(n.date, {weekday:"short", day:"numeric", month:"short"})}, ${hhmm(n.date)}, ${vs(n)}</div>` : ""}`;
-  }
-  const g = d.games?.[0], st = d.season?.stats || [];
-  const pick = n => (st.find(s => s.label === n) || {}).value;
-  return `<div class="note">${esc(d.position || "")}, ${esc(d.team || "")}</div>
-    <div class="fut">${esc(d.season?.name || "This season")}: ${pick("Total Goals") ?? 0} goals, ${pick("Assists") ?? 0} assists</div>
-    ${g ? `<div class="note">Last: ${esc(g.atVs)} ${esc(g.opponent)}, ${esc(g.score || "")} ${esc(g.result || "")}${g.goals ? `, scored ${g.goals}` : ""}</div>` : ""}`;
-}
-async function renderFollow(){
-  const box = $("#tab-follow");
-  await migrate();
-  box.innerHTML = `<h1>Following</h1><p class="date">Facts only: fixtures, results, tables, squads and stats.</p>
-    ${FOLLOWS.filter(f => typeof f !== "string").length ? FOLLOWS.map((f, k) => typeof f === "string" ? "" : `<button class="column fol" data-k="${k}" style="display:block;width:100%;text-align:left">
-        <h3>${esc(f.name)}</h3><div class="sumbox">${summary(f, INFO[f.kind + f.id])}</div></button>`).join("")
-      : `<p class="lead">Follow any club or player: their next match, results, table, form, scorers, injuries and stats, from official match data.</p>`}
-    <button class="btn" id="followedit">${FOLLOWS.length ? "Change who you follow" : "Choose who to follow"}</button>`;
-  $("#followedit").onclick = openFollowEdit;
-  box.querySelectorAll(".fol").forEach(b => b.onclick = () => openDetail(FOLLOWS[+b.dataset.k]));
-  await Promise.all(FOLLOWS.map(async (f, k) => { if (typeof f === "string") return; const d = await info(f); const el = $(`.fol[data-k="${k}"] .sumbox`); if (el) el.innerHTML = summary(f, d); }));
-}
-function clubDetail(d){
-  const row = r => `<li><span>${r.pos}. ${esc(r.team)}</span><span>${r.p} played, ${r.gd > 0 ? "+" : ""}${r.gd}, ${r.pts} pts</span></li>`;
-  return `<div class="note">${esc(d.standing || "")}</div><div style="margin:10px 0">${formChips(d.form)}</div>
-    ${d.next?.length ? `<h2>Next</h2><ul class="cal">${d.next.map(m => `<li><span>${vs(m)}</span><span>${fmt(m.date, {day:"numeric", month:"short"})}, ${hhmm(m.date)}</span></li>`).join("")}</ul>` : ""}
-    ${d.results?.length ? `<h2>Results</h2><ul class="cal">${d.results.map(m => `<li><span>${vs(m)}</span><span>${esc(m.score)} ${m.result ? `<span class="chip ${m.result === "W" ? "w" : m.result === "L" ? "l" : ""}">${m.result}</span>` : ""}</span></li>`).join("")}</ul>` : ""}
-    ${d.table?.length ? `<h2>Table</h2><ul class="cal">${d.table.map(row).join("")}</ul>` : ""}
-    ${d.scorers?.length ? `<h2>Scorers</h2><ul class="cal">${d.scorers.map(s => `<li><span>${esc(s.name)}</span><span>${s.goals} goals, ${s.assists} assists</span></li>`).join("")}</ul>` : ""}
-    ${d.injured?.length ? `<h2>Injured or unavailable</h2><ul class="cal">${d.injured.map(s => `<li><span>${esc(s.name)}</span><span>${esc(s.status)}</span></li>`).join("")}</ul>` : ""}
-    ${d.about?.text ? `<h2>About</h2><p class="journal">${esc(d.about.text)}</p>` : ""}
-    <p class="note" style="margin-top:18px">${esc(d.source)}</p>`;
-}
-function playerDetail(d){
-  return `<div class="note">${[d.position, d.team, d.age ? `${d.age} years old` : "", d.nationality].filter(Boolean).map(esc).join(", ")}</div>
-    ${d.season?.stats?.length ? `<h2>${esc(d.season.name || "This season")}</h2><ul class="cal">${d.season.stats.map(s => `<li><span>${esc(s.label)}</span><span>${esc(s.value)}</span></li>`).join("")}</ul>` : ""}
-    ${d.games?.length ? `<h2>Last games</h2><ul class="cal">${d.games.map(g => `<li><span>${esc(g.atVs)} ${esc(g.opponent)}, ${esc(g.score || "")} ${esc(g.result || "")}</span><span>${g.goals ? `${g.goals} goal${g.goals > 1 ? "s" : ""}` : ""}${g.assists ? ` ${g.assists} assist` : ""}${g.yc ? " yellow" : ""}${g.rc ? " red" : ""}</span></li>`).join("")}</ul>` : ""}
-    ${d.about?.text ? `<h2>About</h2><p class="journal">${esc(d.about.text)}</p>` : ""}
-    <p class="note" style="margin-top:18px">${esc(d.source)}</p>`;
-}
-async function openDetail(f){
-  $("#dbody").innerHTML = `<h1>${esc(f.name)}</h1><p class="note">Loading…</p>`;
-  openLayer("detail");
-  const d = await info(f);
-  $("#dbody").innerHTML = `<h1>${esc(f.name)}</h1>` + (d.error ? `<p class="note">Couldn't reach the data right now.</p>` : f.kind === "club" ? clubDetail(d) : playerDetail(d));
-}
-function openFollowEdit(){
-  const draw = () => {
-    $("#flist").innerHTML = FOLLOWS.map((f, k) => `<div class="row"><span>${esc(f.name || f)}</span><button class="me" data-rm="${k}">Remove</button></div>`).join("")
-      || `<p class="note">No one yet.</p>`;
-    $("#flist").querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { FOLLOWS.splice(+b.dataset.rm, 1); saveFollows(); draw(); });
-  };
-  $("#fadd").onsubmit = async e => { e.preventDefault(); const q = $("#fname").value.trim(); if (q.length < 2) return;
-    $("#fres").innerHTML = `<p class="note">Searching…</p>`;
-    const r = await getJSON(`/api/search?q=${encodeURIComponent(q)}`).catch(() => ({clubs: [], players: []}));
-    const all = [...(r.clubs || []), ...(r.players || [])];
-    $("#fres").innerHTML = all.length ? all.map((x, i) => `<div class="row"><span>${esc(x.name)}<span class="note" style="display:block;margin:0">${x.kind === "club" ? "Club" : "Player"}${x.where ? `, ${esc(x.where)}` : x.league ? `, ${esc(x.league)}` : ""}</span></span><button class="me" data-add="${i}">Follow</button></div>`).join("")
-      : `<p class="note">Nothing found.</p>`;
-    $("#fres").querySelectorAll("[data-add]").forEach(b => b.onclick = () => { const x = all[+b.dataset.add];
-      if (!FOLLOWS.some(f => f.kind === x.kind && String(f.id) === String(x.id))) { FOLLOWS.push(x); saveFollows(); }
-      $("#fres").innerHTML = ""; $("#fname").value = ""; draw(); }); };
-  $("#fdone").onclick = () => { closeLayer(); if (CUR === "follow") renderFollow(); };
-  draw();
-  openLayer("paperedit");
+    <p class="note" style="margin-top:22px">One call a day: the one Finch would put his name on. At about 2.00, from every match the Machine studied: the strongest call at that price, never the Machine's own pick nor one that falls with it, from a kind of market that kept its word on matches it had never seen. Every One stays on his record, landed or not.</p>`;
 }
 
 /* ------------------------------------------------------------- settings */
@@ -502,7 +378,6 @@ function openSettings(){
   openLayer("settings");
 }
 $("#sdone").onclick = () => closeLayer();
-$("#dclose").onclick = () => closeLayer();
 $("#rename").onclick = () => { closeLayer(); $("#hello").hidden = false; $("#name").value = NAME || ""; $("#name").focus(); };
 $("#hello-form").onsubmit = e => { e.preventDefault(); const v = $("#name").value.trim(); if (!v) return;
   NAME = v.slice(0, 30); store.set("vigil.name", NAME); $("#hello").hidden = true; if (CUR === "brief") renderBrief(); };
@@ -513,7 +388,7 @@ async function boot(){
   [DOC, SUM, NUMBER, FINCH, REPORT, UPDATE] = await Promise.all(["latest.json", "summary.json", "number.json", "finch.json",
     "report.json", "update.json"].map(u => getJSON(u).catch(() => null)));
   const t = (location.hash || "").slice(1) || store.get("vigil.tab", "brief");
-  show(["brief", "machine", "finch", "number", "follow"].includes(t) ? t : "brief");
+  show(["brief", "machine", "finch", "number"].includes(t) ? t : "brief");
   if (!NAME) $("#hello").hidden = false;
 }
 boot();

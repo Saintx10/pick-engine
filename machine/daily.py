@@ -570,12 +570,6 @@ def main():
         cdir.mkdir(parents=True, exist_ok=True)
         (cdir / f"{day}.json").write_text(json.dumps(
             [{"fixture_id": d["fixture_id"], **x} for d, x in zip(dossiers, shadow)], default=float))
-    try:  # weekly: current coaches for the Clubs tab (4 requests)
-        from .hubs import refresh
-        if refresh(api):
-            print("Clubs tab: coaches refreshed")
-    except Exception as exc:
-        print("Clubs tab coaches:", exc)
     n = sum(1 for x in decisions if x["verdict"] == "PICK")
     print(f"{day}: {len(dossiers)} fixtures, {n} picks, {api.used} requests -> {path}")
 

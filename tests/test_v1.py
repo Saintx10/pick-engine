@@ -43,9 +43,14 @@ def test_number_and_the_one_from_sure_calls():
              "reliability": 0.9}
         fx.append({"fixture_id": i, "kickoff": "2030-01-01T20:00:00+01:00", "competition": "X", "home": f"H{i}",
                    "away": f"A{i}", "pick": None, "options": [c]})
+    two = {"id": "two", "market": "1X2", "selection": "Draw", "p_worst": 0.5, "min_odds": 2.0, "knows": True,
+           "reliability": 0.9, "priced": True, "odds_seen": 2.0}
+    weak = {**two, "id": "weak", "p_worst": 0.45}
+    fx[7]["options"].append(two)
+    fx[6]["options"].append(weak)
     doc = {"date": "2030-01-01", "generated_at": "x", "fixtures": fx}
     one = finch.the_one(doc)["one"]
-    assert one["fixture_id"] == 7                                    # the strongest of the day
+    assert (one["fixture_id"], one["id"]) == (7, "two")              # about 2.00, the strongest at that price
     doc["the_one"] = one
     n = finch.number(doc)
     ids = [l["fixture_id"] for l in n["legs"]]
@@ -58,12 +63,14 @@ def test_finch_and_number_never_ride_on_the_machines_pick():
             "is_pick": True, "odds_seen": 1.2, "priced": True}
     rides = {"id": "dnb", "market": "Draw No Bet", "selection": "Home", "p_worst": 0.92, "knows": True,
              "reliability": 0.9, "p_if_pick_loses": 0.2, "odds_seen": 1.1, "priced": True}
-    free = {"id": "cards", "market": "Cards Over/Under", "selection": "Over 2.5", "p_worst": 0.8, "knows": True,
-            "reliability": 0.9, "p_if_pick_loses": 0.8, "odds_seen": 1.3, "priced": True}
+    free = {"id": "cards", "market": "Cards Over/Under", "selection": "Over 4.5", "p_worst": 0.5, "knows": True,
+            "reliability": 0.9, "p_if_pick_loses": 0.48, "odds_seen": 2.0, "priced": True, "min_odds": 2.0}
+    rides_two = {**free, "id": "rides2", "p_worst": 0.52, "p_if_pick_loses": 0.2}
     r = {"fixture_id": 1, "kickoff": "2030-01-01T20:00:00+01:00", "competition": "X", "home": "H", "away": "A",
          "pick": pick, "options": [pick, rides, free]}
+    r["options"].append(rides_two)
     assert not finch.free_of_pick(r, pick, 0.7) and not finch.free_of_pick(r, rides, 0.7)
-    assert finch.free_of_pick(r, free, 0.7)
+    assert finch.free_of_pick(r, free, hold=0.9) and not finch.free_of_pick(r, rides_two, hold=0.9)
     one = finch.the_one({"date": "2030-01-01", "generated_at": "x", "fixtures": [r]})["one"]
     assert one["id"] == "cards"
 

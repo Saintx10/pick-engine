@@ -504,16 +504,20 @@ def independence(sim: dict) -> None:
             c["p_if_pick_loses"] = round(min(reads), 4)
 
 
-def free_of_pick(r: dict, c: dict, bar: float) -> bool:
+def free_of_pick(r: dict, c: dict, bar: float | None = None, hold: float | None = None) -> bool:
     """May Finch or The Number use call c on match r? Freely if the Machine
-    made no pick there; otherwise only a different call that still holds at
-    `bar` in the futures where the Machine's pick loses."""
+    made no pick there; otherwise only a different call that, in the futures
+    where the Machine's pick loses, still holds at `bar` (an absolute chance)
+    or keeps `hold` of its own worst case (barely moved by the Machine losing)."""
     pick = r.get("pick")
     if not pick:
         return True
     if c.get("is_pick") or c["id"] == pick["id"]:
         return False
-    return (c.get("p_if_pick_loses") or 0) >= bar
+    p_if = c.get("p_if_pick_loses") or 0
+    if hold is not None:
+        return p_if >= hold * (c.get("p_worst") or 1)
+    return p_if >= bar
 
 
 def diversify(sims: list[dict]) -> None:
@@ -756,19 +760,21 @@ def number(doc: dict) -> dict:
 FINCH_LEDGER = ROOT / "data" / "v1" / "finch_ledger.json"
 
 
-FINCH_IF = 0.75    # The One on a match the Machine picked: holds at 75%+ even where the Machine's pick loses
+FINCH_LO, FINCH_HI = 1.85, 2.20   # The One is a call at about 2.00
+FINCH_HOLD = 0.90  # on a match the Machine picked: keeps 90% of its chance even where the Machine's pick loses
 
 
 def the_one(doc: dict) -> dict:
     """Finch's own place: The One. Of every match the Machine studied today,
-    the single call Finch would put his name on: it knows something, its kind
-    of market kept 85%+ of what it claimed on unseen matches, and its worst
-    case is the highest of the day. Never the Machine's own pick, never one
+    the single call Finch would put his name on, at about 2.00 (1.85 to 2.20):
+    it knows something, its kind of market kept 85%+ of what it claimed on
+    unseen matches, and of the calls at that price its worst case is the highest. Never the Machine's own pick, never one
     that falls with it, never a match in The Number. If none qualifies, silence."""
     now = datetime.now(TZ)
     cands = [(c["p_worst"], r, c) for r in doc["fixtures"] if datetime.fromisoformat(r["kickoff"]) > now
              for c in (r.get("options") or []) if c.get("knows") and not c.get("withdrawn")
-             and (c.get("reliability") or 0) >= 0.85 and free_of_pick(r, c, FINCH_IF)]
+             and FINCH_LO <= (c.get("min_odds") or 0) <= FINCH_HI
+             and (c.get("reliability") or 0) >= 0.85 and free_of_pick(r, c, hold=FINCH_HOLD)]
     if not cands:
         return {"date": doc["date"], "one": None, "note": "silent"}
     _, r, c = max(cands, key=lambda x: x[0])
