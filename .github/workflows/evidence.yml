@@ -36,4 +36,5 @@ jobs:
           git config user.email "the-machine@users.noreply.github.com"
           git add data/v1/benchmark.json data/v1/ablation.json data/v1/scorecard.json app/scorecard.json
           git diff --cached --quiet || git commit -m "Evidence $(TZ=Africa/Lagos date +%F)"
+          git reset -q --hard && git clean -qfd     # working files of the run are not saved
           git pull --rebase -X theirs && git push
