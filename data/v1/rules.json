@@ -1,0 +1,46 @@
+{
+ "history": [
+  {
+   "version": "R1",
+   "from": "2026-12-03",
+   "fingerprint": "f02190defc007eed",
+   "note": "Frozen: the Machine (V5 models + blind-tested bar), Finch's One at about 2.00 and The Number, as published from 3 December 2026. No rule changes until the protocol reaches a verdict, unless something is broken."
+  }
+ ],
+ "version": "R1",
+ "fingerprint": "f02190defc007eed",
+ "rules": {
+  "machine": {
+   "pick_bar_from": "blind whole-process test (selection.py), stored with the models",
+   "family_lift": 0.08,
+   "family_keep": 0.75,
+   "strong": 0.2,
+   "family_cap": 3,
+   "study": [
+    12,
+    40
+   ],
+   "frozen_days": true,
+   "cups_min_blind_calls": 40
+  },
+  "number": {
+   "sure": 0.7,
+   "max_legs": 6,
+   "kind_cap": 2,
+   "independence": "p_if_machine_loses >= sure; never Finch's match"
+  },
+  "the_one": {
+   "odds": [
+    1.85,
+    2.2
+   ],
+   "hold": 0.9,
+   "reliability": 0.85,
+   "independence": "p_if_machine_loses >= hold x own worst case"
+  },
+  "independence": {
+   "min_losing_futures": 500,
+   "reads": "lower of this match's futures and 240k real matches"
+  }
+ }
+}

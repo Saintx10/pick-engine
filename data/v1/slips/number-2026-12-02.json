@@ -1,0 +1,102 @@
+{
+ "date": "2026-12-02",
+ "generated_at": "2026-12-02T01:04+01:00",
+ "number": 2.98,
+ "legs": [
+  {
+   "fixture_id": 401936402,
+   "kickoff": "2026-12-02T20:00:00+01:00",
+   "competition": "Copa del Rey",
+   "home": "CD Sabadell",
+   "away": "Sporting Gij\u00f3n",
+   "market": "Match Cards",
+   "selection": "4+",
+   "min_odds": 1.22,
+   "p_worst": 0.777,
+   "id": "match-cards-4",
+   "live": {
+    "slug": "esp.copa_del_rey",
+    "event": "401936402",
+    "win": "(cd >= 4)",
+    "push": null,
+    "player": null
+   }
+  },
+  {
+   "fixture_id": 401936403,
+   "kickoff": "2026-12-02T20:00:00+01:00",
+   "competition": "Copa del Rey",
+   "home": "Mirand\u00e9s",
+   "away": "Legan\u00e9s",
+   "market": "Match Cards",
+   "selection": "4+",
+   "min_odds": 1.24,
+   "p_worst": 0.764,
+   "id": "match-cards-4",
+   "live": {
+    "slug": "esp.copa_del_rey",
+    "event": "401936403",
+    "win": "(cd >= 4)",
+    "push": null,
+    "player": null
+   }
+  },
+  {
+   "fixture_id": 401879222,
+   "kickoff": "2026-12-02T20:30:00+01:00",
+   "competition": "Premier League",
+   "home": "Chelsea",
+   "away": "Crystal Palace",
+   "market": "1st H Res Or Match Res",
+   "selection": "Home",
+   "min_odds": 1.27,
+   "p_worst": 0.747,
+   "id": "1st-h-res-or-match-res-home",
+   "live": {
+    "slug": "eng.1",
+    "event": "401879222",
+    "win": "((hg1 > ag1) | (hg > ag))",
+    "push": null,
+    "player": null
+   }
+  },
+  {
+   "fixture_id": 401878326,
+   "kickoff": "2026-12-02T20:45:00+01:00",
+   "competition": "Scottish Premiership",
+   "home": "Dundee",
+   "away": "Celtic",
+   "market": "Corners 1X2",
+   "selection": "Away",
+   "min_odds": 1.23,
+   "p_worst": 0.76,
+   "id": "corners-1x2-away",
+   "live": {
+    "slug": "sco.1",
+    "event": "401878326",
+    "win": "(hc < ac)",
+    "push": null,
+    "player": null
+   }
+  },
+  {
+   "fixture_id": 401878750,
+   "kickoff": "2026-12-02T21:15:00+01:00",
+   "competition": "Premier League",
+   "home": "Brentford",
+   "away": "Arsenal",
+   "market": "Home Team Total Corners",
+   "selection": "Under 5.5",
+   "min_odds": 1.26,
+   "p_worst": 0.752,
+   "id": "home-team-total-corners-under-5-5",
+   "live": {
+    "slug": "eng.1",
+    "event": "401878750",
+    "win": "(hc < 5.5)",
+    "push": null,
+    "player": null
+   }
+  }
+ ]
+}

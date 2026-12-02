@@ -1,0 +1,70 @@
+"""The frozen rule set.
+
+Every constant that decides what Vigil publishes, read from the live code.
+Its fingerprint must match the version written down in data/v1/rules.json:
+a silent change fails the tests and the evidence. A deliberate change means
+a new version (R2, ...), and the evidence for each version is counted apart.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+FILE = ROOT / "data" / "v1" / "rules.json"
+
+
+def current() -> dict:
+    from .. import finch as FI
+    from ..v1 import markets as MK
+    from ..v1 import selection as SEL
+    return {
+        "machine": {"pick_bar_from": "blind whole-process test (selection.py), stored with the models",
+                    "family_lift": MK.LIFT, "family_keep": MK.KEEP, "strong": SEL.STRONG,
+                    "family_cap": FI.FAMILY_CAP, "study": [FI.MIN_STUDY, FI.MAX_STUDY], "frozen_days": FI.FROZEN,
+                    "cups_min_blind_calls": SEL.MIN_CUP},
+        "number": {"sure": FI.NUMBER_SURE, "max_legs": FI.NUMBER_MAX, "kind_cap": FI.SLIP_KIND_CAP,
+                   "independence": "p_if_machine_loses >= sure; never Finch's match"},
+        "the_one": {"odds": [FI.FINCH_LO, FI.FINCH_HI], "hold": FI.FINCH_HOLD, "reliability": 0.85,
+                    "independence": "p_if_machine_loses >= hold x own worst case"},
+        "independence": {"min_losing_futures": FI.MIN_LOSING_FUTURES,
+                         "reads": "lower of this match's futures and 240k real matches"},
+    }
+
+
+def fingerprint(rules: dict | None = None) -> str:
+    return hashlib.sha256(json.dumps(rules or current(), sort_keys=True).encode()).hexdigest()[:16]
+
+
+def frozen() -> dict:
+    return json.loads(FILE.read_text())
+
+
+def version() -> str:
+    """The version in force, or "unregistered" if the code drifted from it."""
+    try:
+        f = frozen()
+    except FileNotFoundError:
+        return "unregistered"
+    return f["version"] if f["fingerprint"] == fingerprint() else "unregistered"
+
+
+def version_on(day: str) -> str:
+    """Which rule version a given day was published under."""
+    try:
+        f = frozen()
+    except FileNotFoundError:
+        return "unregistered"
+    for v in reversed(f.get("history", [])):
+        if day >= v["from"]:
+            return v["version"]
+    return "before R1"
+
+
+def register(version: str, start: str, note: str) -> dict:
+    f = frozen() if FILE.exists() else {"history": []}
+    f.update(version=version, fingerprint=fingerprint(), rules=current())
+    f["history"].append({"version": version, "from": start, "fingerprint": f["fingerprint"], "note": note})
+    FILE.write_text(json.dumps(f, indent=1))
+    return f

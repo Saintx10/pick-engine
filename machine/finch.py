@@ -504,6 +504,14 @@ def independence(sim: dict) -> None:
             c["p_if_pick_loses"] = round(min(reads), 4)
 
 
+def _rules_version() -> str:
+    try:
+        from .evidence.rules import version
+        return version()
+    except Exception:
+        return "unregistered"
+
+
 def free_of_pick(r: dict, c: dict, bar: float | None = None, hold: float | None = None) -> bool:
     """May Finch or The Number use call c on match r? Freely if the Machine
     made no pick there; otherwise only a different call that, in the futures
@@ -625,6 +633,9 @@ def publish(day: str, recs: list[dict], version: str, eligible_n: int, dossiers:
     path = PICKS / f"{day}.json"
     # Once the day is published it is final: a later run (or a re-run) can add
     # matches it hadn't studied, never remove or change one already published.
+    stamp = datetime.now(TZ).isoformat(timespec="minutes")
+    for r in recs:                      # when each call first went out (a re-run adds later ones)
+        r.setdefault("published_at", stamp)
     from .v1 import markets as MK
     bar = (MK.load() or {}).get("pick_bar")
     if not bar:
@@ -643,7 +654,8 @@ def publish(day: str, recs: list[dict], version: str, eligible_n: int, dossiers:
             recs = old["fixtures"] + [r for r in recs if r["fixture_id"] not in have]
             version, eligible_n = old.get("model_version", version), max(old.get("eligible", 0), eligible_n)
     doc = {"date": day, "generated_at": datetime.now(TZ).isoformat(timespec="minutes"), "model_version": version,
-           "architecture": "v1", "eligible": eligible_n, "studied": len(recs), "fixtures": recs, "pick_bar": bar}
+           "architecture": "v1", "eligible": eligible_n, "studied": len(recs), "fixtures": recs, "pick_bar": bar,
+           "rules": _rules_version()}
     if path.exists() and os.environ.get("VIGIL_REBUILD_DAY") != "1" and not broken:
         prev = json.loads(path.read_text())
         for k in ("the_one", "the_one_silent", "generated_at"):
@@ -753,7 +765,8 @@ def number(doc: dict) -> dict:
         total *= odds
         out.append({"fixture_id": r["fixture_id"], "kickoff": r["kickoff"], "competition": r["competition"],
                     "home": r["home"], "away": r["away"], "market": c["market"], "selection": c["selection"],
-                    "min_odds": round(odds, 2), "p_worst": round(c["p_worst"], 3), "id": c["id"], "live": live_rule(r, c)})
+                    "min_odds": round(odds, 2), "p_worst": round(c["p_worst"], 3), "p_base": c.get("p_base"),
+                    "priced": bool(c.get("priced")), "id": c["id"], "live": live_rule(r, c)})
     return {"date": doc["date"], "generated_at": doc["generated_at"], "number": round(total, 2), "legs": out}
 
 
@@ -783,6 +796,7 @@ def the_one(doc: dict) -> dict:
             "one": {"fixture_id": r["fixture_id"], "kickoff": r["kickoff"], "competition": r["competition"],
                     "home": r["home"], "away": r["away"], "home_logo": r.get("home_logo"), "away_logo": r.get("away_logo"),
                     "market": c["market"], "selection": c["selection"], "min_odds": round(odds, 2), "id": c["id"],
+                    "p_base": c.get("p_base"), "p_worst": c.get("p_worst"), "priced": bool(c.get("priced")),
                     "live": live_rule(r, c)}}
 
 
@@ -894,6 +908,20 @@ def public(doc: dict):
            "eligible": doc.get("eligible"), "fixtures": fx}
     (ROOT / "app" / "latest.json").write_text(json.dumps(pub, indent=1, default=float))
     _settle_slip(ROOT / "app" / "number.json", doc, number)
+    try:   # an outside clock on the day's calls (OpenTimestamps)
+        from .evidence.stamp import record
+        if doc.get("fixtures"):
+            record(doc["date"])
+    except Exception as exc:
+        print("stamp", exc)
+    try:   # the slip of every day is kept, for the evidence
+        arc = ROOT / "data" / "v1" / "slips"
+        arc.mkdir(parents=True, exist_ok=True)
+        s = json.loads((ROOT / "app" / "number.json").read_text())
+        if s.get("date"):
+            (arc / f"number-{s['date']}.json").write_text(json.dumps(s, indent=1))
+    except Exception as exc:
+        print("slip archive", exc)
     _settle_one(ROOT / "app" / "finch.json", doc)
 
 

@@ -1,0 +1,37 @@
+name: Evidence (blind seasons vs outsiders, what each input adds)
+
+on:
+  schedule:
+    - cron: "17 9 1 * *"    # the 1st of every month, 10:17 Lagos
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/cache@v4
+        with:
+          path: |
+            data/history
+            data/brain/raw
+          key: history-${{ github.run_id }}
+          restore-keys: history-
+      - run: pip install -r requirements.txt
+      - name: Blind seasons, benchmark, ablation (evaluation only; nothing is published or promoted)
+        run: python -m machine.evidence.scorecard --full
+      - name: Save
+        run: |
+          git config user.name "the-machine"
+          git config user.email "the-machine@users.noreply.github.com"
+          git add data/v1/benchmark.json data/v1/ablation.json data/v1/scorecard.json app/scorecard.json
+          git diff --cached --quiet || git commit -m "Evidence $(TZ=Africa/Lagos date +%F)"
+          git pull --rebase -X theirs && git push

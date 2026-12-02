@@ -106,11 +106,13 @@ def _standardise(raw: pd.DataFrame, league: str, season_start) -> pd.DataFrame:
         src = src.where(~ok, name)
     out["o_h"], out["o_d"], out["o_a"], out["odds_src"] = oh, od, oa, src
     oo = ou = pd.Series(np.nan, index=raw.index)
-    for o, u in ODDS_OU:
+    osrc = pd.Series(None, index=raw.index, dtype=object)
+    for k, (o, u) in enumerate(ODDS_OU):
         O, U = _num(raw, o), _num(raw, u)
         ok = O.gt(1) & U.gt(1) & oo.isna()
         oo, ou = oo.where(~ok, O), ou.where(~ok, U)
-    out["o_o25"], out["o_u25"] = oo, ou
+        osrc = osrc.where(~ok, "close" if k < 2 else "pre")       # PC / AvgC are the closing prices
+    out["o_o25"], out["o_u25"], out["ou_src"] = oo, ou, osrc
     for cols, names in ((PRE_1X2, ("p_h", "p_d", "p_a")), (PRE_OU, ("p_o25", "p_u25"))):
         acc = [pd.Series(np.nan, index=raw.index) for _ in names]
         for c in cols:

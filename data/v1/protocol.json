@@ -1,0 +1,40 @@
+{
+ "written": "2026-12-02",
+ "rules": "R1",
+ "principle": "Verdicts come from these thresholds, checked only at the checkpoints below, never from how a few days felt. Hit rate is shown but never decides.",
+ "counted": "Calls published before kickoff under rules R1, graded win or lose. Voids (pushes, withdrawn) are left out. Stated chance = p_base (the Machine's central chance). Intervals are 90% bootstrap intervals.",
+ "products": {
+  "Machine": {
+   "unit": "one published Machine pick",
+   "checkpoints": [100, 200, 300, 400],
+   "verdict_at": 400,
+   "primary": "landed minus said (p_base)",
+   "kill_early": "at any checkpoint: the whole interval of landed minus said is below -0.05 (it says clearly more than it lands)",
+   "keep": "at 400: the interval's lower end is above -0.05",
+   "fix": "at 400: neither keep nor kill",
+   "outsiders": "on score-settled calls with a closing price (judged once there are 150): Machine log loss minus closing-line log loss, and minus Dixon-Coles. 'Beats the market' only if the whole interval is below 0; 'adds nothing over Dixon-Coles' if the whole interval is above 0."
+  },
+  "The One": {
+   "unit": "one daily call at about 2.00",
+   "checkpoints": [40, 70, 100],
+   "verdict_at": 100,
+   "primary": "landed minus said (p_base)",
+   "secondary": "return per unit staked at the stated odds",
+   "kill_early": "at any checkpoint: the whole interval of landed minus said is below -0.08",
+   "keep": "at 100: the interval's lower end is above -0.08",
+   "fix": "at 100: neither keep nor kill"
+  },
+  "The Number": {
+   "unit": "one daily slip (all legs settled; void legs dropped)",
+   "checkpoints": [20, 30, 40],
+   "verdict_at": 40,
+   "primary": "slip landed minus said (product of its legs' p_base)",
+   "secondary": "legs move together: mean of (leg result - its chance) x (other leg result - its chance) within a slip; an interval wholly above 0 means the legs are not independent and the slip's stated chance is too high",
+   "kill_early": "at any checkpoint: the whole interval of landed minus said is below -0.10",
+   "keep": "at 40: the interval's lower end is above -0.10 and legs do not move together",
+   "fix": "at 40: neither keep nor kill"
+  }
+ },
+ "frozen_until_verdict": "No rule changes under R1 until each product's verdict. Exception: something broken (a bug). Every exception is written in data/v1/rules.json with its date and starts a new version; the evidence for each version is counted apart.",
+ "history_benchmark": "Weekly, on the two most recent blind seasons of league matches: the learned score model against Dixon-Coles (refitted monthly) and the closing line, on match result and over/under 2.5 log loss."
+}

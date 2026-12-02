@@ -49,6 +49,9 @@ jobs:
           git push -q -f "https://x-access-token:${GH_PUSH}@github.com/${GITHUB_REPOSITORY}.git" models
       - name: The Machine on itself (journal, Monday report)
         run: python -m machine.v1.loop report
+      - name: The evidence (blind seasons vs Dixon-Coles and the closing line; scorecard)
+        run: python -m machine.evidence.scorecard --benchmark
+        continue-on-error: true
       - name: Re-audit goal-order and card markets on real timelines
         run: python -m machine.timeline
         continue-on-error: true

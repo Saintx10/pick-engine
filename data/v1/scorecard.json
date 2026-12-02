@@ -1,0 +1,161 @@
+{
+ "built": "2026-12-02T16:03+01:00",
+ "rules": "R1",
+ "products": {
+  "Machine": {
+   "verdict": {
+    "graded": 0,
+    "needed": 400,
+    "checkpoint": null,
+    "status": "not enough evidence yet",
+    "line": "0 of 400 needed. Too early to say anything; the numbers below are not a verdict."
+   },
+   "scores": {
+    "graded": 0
+   },
+   "vs_closing_line": {
+    "n": 0
+   },
+   "vs_dixon_coles": {
+    "n": 0
+   }
+  },
+  "The One": {
+   "verdict": {
+    "graded": 0,
+    "needed": 100,
+    "checkpoint": null,
+    "status": "not enough evidence yet",
+    "line": "0 of 100 needed. Too early to say anything; the numbers below are not a verdict."
+   },
+   "scores": {
+    "graded": 0
+   },
+   "vs_closing_line": {
+    "n": 0
+   },
+   "vs_dixon_coles": {
+    "n": 0
+   }
+  },
+  "The Number": {
+   "verdict": {
+    "graded": 0,
+    "needed": 40,
+    "checkpoint": null,
+    "status": "not enough evidence yet",
+    "line": "0 of 40 needed. Too early to say anything; the numbers below are not a verdict."
+   },
+   "slips": {
+    "slips": 0
+   },
+   "legs": {
+    "graded": 0
+   }
+  }
+ },
+ "before_r1": {
+  "Machine": {
+   "graded": 36,
+   "said": 0.7007,
+   "landed": 0.6389,
+   "landed_minus_said": {
+    "n": 36,
+    "mean": -0.0618,
+    "lo": -0.1834,
+    "hi": 0.057
+   },
+   "log_loss": 0.5886,
+   "brier": 0.2013,
+   "calibration": [
+    {
+     "said": "0-50%",
+     "n": 3,
+     "said_mean": 0.484,
+     "landed": 0.333
+    },
+    {
+     "said": "50-60%",
+     "n": 4,
+     "said_mean": 0.549,
+     "landed": 0.25
+    },
+    {
+     "said": "60-70%",
+     "n": 9,
+     "said_mean": 0.662,
+     "landed": 0.556
+    },
+    {
+     "said": "70-80%",
+     "n": 16,
+     "said_mean": 0.771,
+     "landed": 0.75
+    },
+    {
+     "said": "80-90%",
+     "n": 4,
+     "said_mean": 0.823,
+     "landed": 1.0
+    }
+   ],
+   "return_per_unit": {
+    "n": 36,
+    "mean": -0.1293,
+    "lo": -0.3254,
+    "hi": 0.0458
+   }
+  },
+  "The One": {
+   "graded": 1,
+   "said": 0.8464,
+   "landed": 1.0,
+   "landed_minus_said": {
+    "n": 1,
+    "mean": 0.1536,
+    "lo": 0.1536,
+    "hi": 0.1536
+   },
+   "log_loss": 0.1668,
+   "brier": 0.0236,
+   "calibration": [
+    {
+     "said": "80-90%",
+     "n": 1,
+     "said_mean": 0.846,
+     "landed": 1.0
+    }
+   ],
+   "return_per_unit": {
+    "n": 1,
+    "mean": 0.12,
+    "lo": 0.12,
+    "hi": 0.12
+   }
+  },
+  "The Number": {
+   "slips": 1,
+   "said": 0.3286,
+   "landed": 0.0,
+   "landed_minus_said": {
+    "n": 1,
+    "mean": -0.3286,
+    "lo": -0.3286,
+    "hi": -0.3286
+   },
+   "legs_move_together": {
+    "n": 10,
+    "mean": -0.0161,
+    "lo": -0.1149,
+    "hi": 0.1139
+   }
+  }
+ },
+ "history_benchmark": null,
+ "ablation": null,
+ "stamps": {
+  "stamped_files": 0,
+  "in_bitcoin": 0
+ },
+ "not_judged_by_outsiders": "Cards, corners, halves and player calls: no outside price or model here, so they are judged on calibration only."
+}

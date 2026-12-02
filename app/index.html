@@ -139,6 +139,10 @@ nav button[aria-current="page"]::after{content:"";position:absolute;left:28%;rig
   </form>
 </div>
 
+<div class="sheet" id="evidence" hidden>
+  <div class="box"><button class="me" id="eclose">Back</button><div id="ebody"></div></div>
+</div>
+
 <div class="sheet" id="settings" hidden>
   <div class="box">
     <h1>Settings</h1>
@@ -171,7 +175,7 @@ let DOC = null, SUM = null, NUMBER = null, FINCH = null, REPORT = null, UPDATE =
 /* ------------------------------------------------------------- navigation */
 /* every tab and sheet is a step in history: the phone's back button returns
    to the screen you were on, and only leaves the app from the first one */
-const LAYERS = ["settings"];
+const LAYERS = ["settings", "evidence"];
 let CUR = null;
 function openLayer(id){ LAYERS.forEach(l => $("#" + l).hidden = l !== id); history.pushState({tab: CUR, layer: id}, ""); }
 function closeLayer(){ if (history.state?.layer) history.back(); else LAYERS.forEach(l => $("#" + l).hidden = true); }
@@ -295,8 +299,10 @@ async function renderBrief(){
     <h2>Finch and The Number</h2>
     <div class="duo"><button class="slipcard" data-go2="finch"><div class="say" style="font-size:30px">${FINCH?.one ? esc(sideName(FINCH.one.selection, FINCH.one)) : "Silent"}</div>
       <span>Finch's One${FINCH?.one ? `, ${esc(FINCH.one.home)} v ${esc(FINCH.one.away)}` : ""}</span></button>${slip(NUMBER, "The Number", "number")}</div>
+    <h2>The evidence</h2><button class="teaser" id="bevid">Is Vigil right? Judged by the closing line, a classic model and the results, against rules written down in advance.<span>Scorecard</span></button>
 `;
   $("#me").onclick = openSettings;
+  $("#bevid").onclick = openEvidence;
   $("#upd")?.addEventListener("click", () => { store.set("vigil.update.seen", UPDATE.id); show("machine"); });
   box.querySelectorAll("[data-go2]").forEach(b => b.onclick = () => show(b.dataset.go2));
   bindBells(box);
@@ -368,6 +374,50 @@ const PREFS = Object.assign({picks: true, updates: true, kickoffs: true, goals: 
 if (PREFS.updates === undefined) PREFS.updates = true;
 // the installed app's "calls" channel now carries the Machine's update notices
 const sendPrefs = () => NATIVE?.prefs?.(JSON.stringify({...PREFS, calls: !!PREFS.updates}));
+/* ------------------------------------------------------------- the evidence */
+const pct = x => x == null ? "–" : `${Math.round(x * 100)}%`;
+const pts = x => x == null ? "–" : `${x > 0 ? "+" : ""}${Math.round(x * 100)}`;
+const iv = m => m && m.n ? `${pts(m.mean)} points (90% range ${pts(m.lo)} to ${pts(m.hi)})` : "–";
+function evidenceHTML(E){
+  if (!E) return `<h1>The evidence</h1><p class="note">The first scorecard is built after tonight's grading.</p>`;
+  const P = E.products || {};
+  const prod = (name, p) => {
+    const v = p.verdict || {}, s = p.scores || p.slips || {};
+    const vc = p.vs_closing_line || {}, vd = p.vs_dixon_coles || {};
+    const graded = s.graded ?? s.slips ?? 0;
+    return `<h2>${esc(name)}</h2>
+      <p class="journal"><b>${esc(v.status || "")}</b>. ${esc(v.line || "")}</p>
+      <ul class="cal">
+        <li><span>${name === "The Number" ? "Slips settled" : "Calls graded"}</span><span>${graded} of ${v.needed ?? "–"}</span></li>
+        ${graded ? `<li><span>Said</span><span>${pct(s.said)}</span></li><li><span>Landed</span><span>${pct(s.landed)}</span></li>
+        <li><span>Landed minus said</span><span>${iv(s.landed_minus_said)}</span></li>` : ""}
+        ${s.log_loss != null ? `<li><span>Log loss (lower is better)</span><span>${s.log_loss.toFixed(3)}</span></li>` : ""}
+        ${vc.n ? `<li><span>Against the closing line (${vc.n})</span><span>${iv(vc.machine_minus_p_close)}</span></li>` : ""}
+        ${vd.n ? `<li><span>Against Dixon-Coles (${vd.n})</span><span>${iv(vd.machine_minus_p_dc)}</span></li>` : ""}
+        ${s.legs_move_together?.n ? `<li><span>Legs move together</span><span>${iv(s.legs_move_together)}</span></li>` : ""}
+      </ul>`;
+  };
+  const H = E.history_benchmark, A = E.ablation;
+  const hb = H ? ["1x2", "over_under_2_5"].map(k => { const x = H[k]; if (!x) return "";
+      const lab = k === "1x2" ? "Match result" : "Over/under 2.5";
+      return `<li><span>${lab}: vs Dixon-Coles</span><span>${iv(x.vs_dixon_coles.machine_minus_dc)}</span></li>
+              <li><span>${lab}: vs closing line</span><span>${iv(x.vs_closing_line.machine_minus_closing)}</span></li>`; }).join("") : "";
+  const ab = A ? Object.entries(A.groups || {}).map(([g, x]) => `<li><span>${esc(g)}</span><span>${iv(x.costs_when_removed)}</span></li>`).join("") : "";
+  return `<h1>The evidence</h1><p class="date">Rules ${esc(E.rules)}, built ${fmt(E.built, {weekday:"short", day:"numeric", month:"short"})}</p>
+    <p class="note">Verdicts follow a protocol written before any of these results existed. Below its first checkpoint, nothing here is a verdict.</p>
+    ${prod("The Machine", P.Machine || {})}${prod("Finch's One", P["The One"] || {})}${prod("The Number", P["The Number"] || {})}
+    <h2>Blind seasons</h2>${hb ? `<p class="note">The score model on two seasons it never saw, in log loss points; below 0 means the Machine was sharper.</p><ul class="cal">${hb}</ul>` : `<p class="note">Comes with the next evidence run.</p>`}
+    <h2>What each input adds</h2>${ab ? `<p class="note">Log loss cost of removing it; above 0 means it earns its place.</p><ul class="cal">${ab}</ul>` : `<p class="note">Comes with the next evidence run.</p>`}
+    <h2>Outside clock</h2><p class="note">${E.stamps?.stamped_files || 0} day files stamped with OpenTimestamps, ${E.stamps?.in_bitcoin || 0} already sealed in Bitcoin. Anyone can verify a day's calls existed before kickoff.</p>
+    <p class="note">${esc(E.not_judged_by_outsiders || "")}</p>`;
+}
+async function openEvidence(){
+  $("#ebody").innerHTML = `<h1>The evidence</h1><p class="note">Loading…</p>`;
+  openLayer("evidence");
+  const E = await getJSON("scorecard.json").catch(() => null);
+  $("#ebody").innerHTML = evidenceHTML(E);
+}
+
 function openSettings(){
   $("#whoami").textContent = NAME || "";
   const rows = [["picks", "The day's calls are in"], ["updates", "The Machine was updated"], ["kickoffs", "Reminders before kickoff"]];
@@ -378,6 +428,7 @@ function openSettings(){
   openLayer("settings");
 }
 $("#sdone").onclick = () => closeLayer();
+$("#eclose").onclick = () => closeLayer();
 $("#rename").onclick = () => { closeLayer(); $("#hello").hidden = false; $("#name").value = NAME || ""; $("#name").focus(); };
 $("#hello-form").onsubmit = e => { e.preventDefault(); const v = $("#name").value.trim(); if (!v) return;
   NAME = v.slice(0, 30); store.set("vigil.name", NAME); $("#hello").hidden = true; if (CUR === "brief") renderBrief(); };
