@@ -15,6 +15,7 @@ data/brain/features.csv.gz
 data/brain/blind.csv.gz
 data/v1/raw/
 data/v1/*.csv.gz
+!data/v1/cup_rows.csv.gz
 data/v1/score_model.pkl.gz
 data/v1/market_models.pkl.gz
 data/v1/market_models_blind.pkl.gz

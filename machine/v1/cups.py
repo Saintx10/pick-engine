@@ -24,6 +24,7 @@ matches are studied and graded, never picked.
 from __future__ import annotations
 
 import re
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -167,3 +168,22 @@ def update(R, r) -> None:
     R.elo[a] -= k * (res - exp_h)
     R.dates[h].append(day)
     R.dates[a].append(day)
+
+
+ROWS = Path(__file__).resolve().parents[2] / "data" / "v1" / "cup_rows.csv.gz"
+
+
+def save_rows(C: pd.DataFrame) -> None:
+    keep = ["league", "home", "away", "date", "season", "hg", "ag", "hg1", "ag1", "hy", "ay", "hr", "ar", "knockout"]
+    C[[k for k in keep if k in C]].to_csv(ROWS, index=False, compression="gzip")
+
+
+def with_cups(df: pd.DataFrame) -> pd.DataFrame:
+    """League history plus the saved cup and European matches, in date order
+    (exactly what the models were trained on), for the nightly team picture."""
+    from ..brain import ratings as RT
+    if not ROWS.exists():
+        return df
+    C = RT._cards(pd.read_csv(ROWS, parse_dates=["date"]))
+    out = pd.concat([df.assign(knockout=0), C], ignore_index=True)
+    return out.sort_values("date", kind="stable").reset_index(drop=True)

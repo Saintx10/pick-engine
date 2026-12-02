@@ -62,6 +62,7 @@ def prepare():
     # cups and European nights, from Transfermarkt, for the clubs the leagues already know
     C = CU.rows(t["games"], t["events"], club, df)
     C = RT._cards(C)
+    CU.save_rows(C)        # the nightly team picture replays the same cup matches the models learned from
     C.index = range(len(df), len(df) + len(C))
     mapping = pd.concat([mapping, pd.DataFrame({"game_id": C["game_id"].to_numpy(), "fd_ix": C.index})], ignore_index=True)
     df = pd.concat([df.assign(knockout=0), C.drop(columns=["game_id"])])

@@ -65,10 +65,6 @@ jobs:
         if: env.SKIP != 'true' && env.MODE != 'recheck'
         run: python -m machine.v1.loop nightly
         continue-on-error: true
-      - name: The evidence (call log, outside benchmarks, scorecard; pending timestamps finished)
-        if: env.SKIP != 'true' && env.MODE != 'recheck'
-        run: python -m machine.evidence.scorecard --upgrade
-        continue-on-error: true
       - name: Update the Vigil Elo
         if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
         run: python -m machine.elo
@@ -76,6 +72,10 @@ jobs:
       - name: The own brain's picture of every team (latest results, point in time)
         if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
         run: python -m machine.brain refresh
+      - name: The evidence (call log, outside benchmarks, scorecard; pending timestamps finished)
+        if: env.SKIP != 'true' && env.MODE != 'recheck'
+        run: python -m machine.evidence.scorecard --upgrade
+        continue-on-error: true
       - name: Midnight run (reset, verify, scan, simulate, publish)
         if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
         run: python -m machine.finch run

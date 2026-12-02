@@ -26,6 +26,8 @@ jobs:
           key: history-${{ github.run_id }}
           restore-keys: history-
       - run: pip install -r requirements.txt
+      - name: Match history from the raw files
+        run: python -c "from machine.brain import data; data.build(refresh_current=True)"
       - name: Blind seasons, benchmark, ablation (evaluation only; nothing is published or promoted)
         run: python -m machine.evidence.scorecard --full
       - name: Save
