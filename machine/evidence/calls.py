@@ -59,7 +59,7 @@ def _call(product: str, day: str, doc: dict, r: dict, c: dict, extra: dict | Non
     res = c.get("result")
     if c.get("withdrawn"):
         res = "void"
-    return {"product": product, "day": day, "rules": doc.get("rules") or version_on(day),
+    return {"product": product, "day": day, "rules": version_on(day),   # the day decides: a re-run never relabels a day
             "model": doc.get("model_version"), "published_at": r.get("published_at") or doc.get("generated_at"),
             "fixture_id": r["fixture_id"], "competition": r.get("competition"), "league_id": r.get("league_id"),
             "home": r["home"], "away": r["away"], "kickoff": r["kickoff"], "final_score": r.get("final_score"),
