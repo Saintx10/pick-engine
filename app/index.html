@@ -3,119 +3,135 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Vigil</title>
-<meta name="theme-color" content="#F1F3EE" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E1310" media="(prefers-color-scheme: dark)">
-<meta name="description" content="Vigil watches the football and says only what it is sure of.">
+<title>Relevant</title>
+<meta name="theme-color" content="#08090B">
+<meta name="description" content="It observes every match. It speaks only when one is relevant.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Vigil V1. One typeface (Archivo) at two widths: condensed for what the
-   Machine says, normal for everything around it. Chalk and ink, and one
-   colour, pitch green, for what landed. Nothing decorates. */
+/* Relevant. The Machine's view of the football: it observes every match and
+   frames only the relevant ones. Two voices: IBM Plex Mono is the system
+   (labels, data, sentences), Barlow Condensed is what the Machine says (the
+   call, the numbers). Brackets carry meaning: yellow = relevant / landed,
+   red = missed / not standing, dashed grey = void or nothing to say. */
 :root{
-  --bg:#F1F3EE; --ink:#111813; --mute:#646E67; --rule:#D9DDD5; --pitch:#1E6A45; --loss:#B4402F; --veil:rgba(17,24,19,.04);
-  --f:"Archivo", system-ui, sans-serif;
-  --gut:20px;
-}
-@media (prefers-color-scheme: dark){
-  :root{ --bg:#0E1310; --ink:#E6EAE4; --mute:#8A948D; --rule:#242D27; --pitch:#5DBB89; --loss:#E0745F; --veil:rgba(230,234,228,.05); }
+  --void:#08090B; --panel:#0F1114; --line:#20252A; --text:#E3E6E1; --dim:#7B828A;
+  --admin:#F5C518; --threat:#E5484D;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --say:"Barlow Condensed", "Arial Narrow", sans-serif;
+  --gut:18px;
 }
 *{box-sizing:border-box}
-html{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--f);font-stretch:100%;-webkit-text-size-adjust:100%}
-body{margin:0;padding:0 0 calc(76px + env(safe-area-inset-bottom))}
-main{max-width:560px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) var(--gut) 24px}
+html{background:var(--void);color:var(--text);font:400 14px/1.6 var(--mono);-webkit-text-size-adjust:100%}
+body{margin:0;padding:0 0 calc(72px + env(safe-area-inset-bottom));
+  background-image:linear-gradient(rgba(227,230,225,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(227,230,225,.025) 1px,transparent 1px);
+  background-size:24px 24px}
+main{max-width:560px;margin:0 auto;padding:12px var(--gut) 24px}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-:focus-visible{outline:2px solid var(--pitch);outline-offset:3px;border-radius:2px}
-.say{font-stretch:62%;font-weight:800;letter-spacing:-.005em;line-height:1.02}
-h1{font-stretch:62%;font-weight:800;font-size:44px;line-height:1;margin:6px 0 2px}
-h2{font-size:14px;font-weight:600;color:var(--mute);margin:34px 0 10px}
-.date{color:var(--mute);font-size:15px;margin:0}
-.top{display:flex;justify-content:space-between;align-items:baseline}
-.me{color:var(--mute);font-size:14px;text-decoration:underline;text-underline-offset:3px}
-.lead{font-size:17px;max-width:42ch;margin:12px 0 0}
-.note{color:var(--mute);font-size:14px;margin:10px 0 0}
+:focus-visible{outline:1px solid var(--admin);outline-offset:3px}
 
-/* a call */
-.call{padding:18px 0;border-top:1px solid var(--rule)}
-.call:first-of-type{border-top:0}
-.when{display:flex;justify-content:space-between;color:var(--mute);font-size:13px}
-.match{font-weight:600;font-size:16px;margin:4px 0 6px}
-.call .say{font-size:31px}
-.mk{color:var(--mute);font-size:14px;margin-top:2px}
-.fut{margin-top:10px;font-size:14px}
-.fut b{font-weight:600}
-.tag{font-size:12px;font-weight:700;margin-left:8px;letter-spacing:.02em}
-.tag.win{color:var(--pitch)} .tag.lose{color:var(--loss)} .tag.push{color:var(--mute)}
-.call.lose .say{color:var(--loss)} .call.win .say{color:var(--pitch)}
-.call.gone{opacity:.45}
-/* while the match is played: green if the call stands right now, red if not */
-.livewin .say{color:var(--pitch)} .livelose .say{color:var(--loss)}
-.nowline{font-size:13px;font-weight:600;margin-top:4px}
-.livewin .nowline{color:var(--pitch)} .livelose .nowline{color:var(--loss)} .livevoid .nowline{color:var(--mute)}
-.bell{margin-left:12px;color:var(--mute);font-size:13px;text-decoration:underline;text-underline-offset:3px}
-.bell[aria-pressed="true"]{color:var(--pitch)}
+/* the system bar */
+.sys{position:sticky;top:0;z-index:30;background:rgba(8,9,11,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+  padding:calc(10px + env(safe-area-inset-top)) var(--gut) 10px}
+.sys div{max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.18em;font-size:13px}
+.brand img{width:22px;height:22px}
+.clock{color:var(--dim);font-size:12px;letter-spacing:.06em}
+.clock b{color:var(--admin);font-weight:500}
 
-/* the slips: one big number */
-.total{font-stretch:62%;font-weight:850;font-size:clamp(112px,34vw,168px);line-height:.86;margin:18px 0 6px;letter-spacing:-.02em}
-.total.win{color:var(--pitch)} .total.lose{color:var(--loss)}
-.silent{font-stretch:62%;font-weight:800;font-size:64px;line-height:.95;margin:22px 0 8px;color:var(--mute)}
-.leg{padding:14px 0;border-top:1px solid var(--rule)}
-.leg .say{font-size:24px}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
-.slipcard{text-align:left;padding:14px 0 4px;border-top:2px solid var(--ink)}
-.slipcard .say{font-size:52px}
-.slipcard span{display:block;color:var(--mute);font-size:13px}
+/* type */
+.lbl{font-size:11px;letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+h1{font:600 40px/1.02 var(--say);letter-spacing:.005em;margin:18px 0 4px}
+h2{font-size:11px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;font-weight:500;margin:30px 0 10px;display:flex;align-items:center;gap:10px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.say{font-family:var(--say);font-weight:600;line-height:1}
+.lead{font-size:14px;max-width:46ch;margin:10px 0 0}
+.note{color:var(--dim);font-size:12.5px;margin:10px 0 0;max-width:62ch}
+.me{color:var(--dim);font-size:12px;letter-spacing:.06em;text-decoration:underline;text-underline-offset:3px}
+.date{color:var(--dim);font-size:12px;margin:0;letter-spacing:.04em}
+.type::after{content:"_";color:var(--admin);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
 
-/* record + self */
-.stats{display:flex;gap:28px;margin-top:4px}
-.stats b{display:block;font-stretch:62%;font-weight:800;font-size:34px;line-height:1}
-.stats span{color:var(--mute);font-size:13px}
-.journal{font-size:16px;line-height:1.6;max-width:62ch}
+/* a subject: the Machine's frame around a match */
+.subject{--c:var(--admin);position:relative;padding:14px 14px 13px;margin:14px 0;
+  background:
+   linear-gradient(var(--c),var(--c)) top left/14px 1.5px, linear-gradient(var(--c),var(--c)) top left/1.5px 14px,
+   linear-gradient(var(--c),var(--c)) top right/14px 1.5px, linear-gradient(var(--c),var(--c)) top right/1.5px 14px,
+   linear-gradient(var(--c),var(--c)) bottom left/14px 1.5px, linear-gradient(var(--c),var(--c)) bottom left/1.5px 14px,
+   linear-gradient(var(--c),var(--c)) bottom right/14px 1.5px, linear-gradient(var(--c),var(--c)) bottom right/1.5px 14px,
+   var(--panel);
+  background-repeat:no-repeat}
+.subject.lose,.subject.livelose{--c:var(--threat)}
+.subject.push,.subject.gone,.subject.quiet{--c:var(--dim);background:var(--panel);outline:1px dashed var(--line);outline-offset:-1px}
+.subject.gone{opacity:.5}
+.head{display:flex;justify-content:space-between;gap:10px;font-size:11px;letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
+.head .st{color:var(--c);font-weight:600}
+.match{font-size:13px;margin:8px 0 6px;color:var(--text)}
+.subject .say{font-size:34px;color:var(--text)}
+.subject.win .say{color:var(--admin)} .subject.lose .say{color:var(--threat)}
+.mk{color:var(--dim);font-size:12.5px;margin-top:4px}
+.mk b{color:var(--text);font-weight:500}
+.fut{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--dim)}
+.fut b{color:var(--text);font-weight:600;font-size:13px}
+.nowline{font-size:12px;letter-spacing:.04em;margin-top:6px;color:var(--c)}
+.nowline:empty{display:none}
+.livewin .nowline::before,.livelose .nowline::before{content:"";display:inline-block;width:7px;height:7px;background:var(--c);margin-right:7px;vertical-align:1px;animation:blink 1.2s steps(1) infinite}
+.tag{font-size:11px;letter-spacing:.1em;font-weight:600;margin-left:10px;font-family:var(--mono);vertical-align:6px}
+.tag.win{color:var(--admin)} .tag.lose{color:var(--threat)} .tag.push{color:var(--dim)}
+.bell{margin-left:12px;color:var(--dim);font-size:11px;letter-spacing:.06em;text-decoration:underline;text-underline-offset:3px}
+.bell[aria-pressed="true"]{color:var(--admin)}
+
+/* readouts */
+.readout{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:16px}
+.readout div{background:var(--void);padding:10px 10px 8px}
+.readout b{display:block;font:600 30px/1 var(--say)}
+.readout span{font-size:10px;letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+.readout .y b{color:var(--admin)} .readout .r b{color:var(--threat)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.duo .subject{margin:0;text-align:left;width:100%;display:flex;flex-direction:column;justify-content:flex-start}
+.duo .say{font-size:28px}
+.total{font:700 clamp(104px,32vw,160px)/.86 var(--say);letter-spacing:-.01em;margin:16px 0 4px;color:var(--admin)}
+.total.lose{color:var(--threat)}
+.silent{font:600 44px/1 var(--say);margin:16px 0 8px;color:var(--dim)}
+.stats{display:flex;gap:28px;margin-top:6px}
+.stats b{display:block;font:600 34px/1 var(--say)}
+.stats span{color:var(--dim);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.journal{font-size:13.5px;line-height:1.65;max-width:62ch}
 .cal{list-style:none;padding:0;margin:0}
-.cal li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--rule);font-size:14px}
-.cal li span:last-child{color:var(--mute);white-space:nowrap}
-details summary{cursor:pointer;color:var(--mute);font-size:14px;margin-top:30px}
-
-/* the paper */
-.column{padding:6px 0 14px;border-top:2px solid var(--ink);margin-top:24px}
-.column h3{font-stretch:62%;font-weight:800;font-size:34px;margin:8px 0 6px;line-height:1}
-.ed p{font-size:17px;line-height:1.62;margin:0 0 12px;max-width:62ch}
-.edk{font-size:13px;color:var(--mute);margin:14px 0 6px}
-.teaser{display:block;text-align:left;width:100%;padding:12px 0;border-top:1px solid var(--rule)}
-.teaser span{display:block;color:var(--mute);font-size:13px}
+.cal li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:12.5px}
+.cal li span:last-child{color:var(--dim);text-align:right}
+details summary{cursor:pointer;color:var(--dim);font-size:12px;letter-spacing:.08em;margin-top:28px}
+.teaser{display:block;text-align:left;width:100%;font-size:13px}
+.teaser span{display:block;color:var(--admin);font-size:11px;letter-spacing:.12em;margin-top:6px}
 
 /* banner, buttons, sheets */
-.banner{display:block;width:100%;text-align:left;padding:14px 16px;background:var(--veil);border-left:3px solid var(--pitch);margin:18px 0 0}
-.banner b{display:block;font-size:15px}
-.banner span{font-size:14px;color:var(--mute)}
-.btn{display:inline-block;padding:11px 18px;border:1.5px solid var(--ink);font-weight:600;font-size:15px;margin-top:18px}
-.btn.quiet{border-color:var(--rule)}
-.sheet{position:fixed;inset:0;background:var(--bg);z-index:50;overflow:auto}
-.sheet .box{max-width:560px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) var(--gut) 40px}
-.field{width:100%;font:inherit;font-size:18px;padding:12px 0;border:0;border-bottom:1.5px solid var(--ink);background:none;color:var(--ink);margin:12px 0}
-.toggle{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid var(--rule)}
-.toggle input{width:22px;height:22px;accent-color:var(--pitch)}
-.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--rule)}
+.banner{display:block;width:100%;text-align:left;padding:12px 14px;border:1px solid var(--admin);margin:16px 0 0;background:rgba(245,197,24,.06)}
+.banner b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--admin);margin-bottom:4px}
+.banner span{font-size:12.5px;color:var(--text)}
+.btn{display:inline-block;padding:10px 16px;border:1px solid var(--admin);color:var(--admin);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-top:18px}
+.sheet{position:fixed;inset:0;background:var(--void);z-index:50;overflow:auto}
+.sheet .box{max-width:560px;margin:0 auto;padding:calc(22px + env(safe-area-inset-top)) var(--gut) 40px}
+.field{width:100%;font:inherit;font-size:16px;padding:10px 0;border:0;border-bottom:1px solid var(--admin);background:none;color:var(--text);margin:12px 0}
+.toggle{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:13px}
+.toggle input{width:20px;height:20px;accent-color:var(--admin)}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
 
-/* tabs: words, not icons */
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--rule);z-index:40;
+/* tabs */
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(8,9,11,.96);border-top:1px solid var(--line);z-index:40;
     padding:0 6px env(safe-area-inset-bottom);display:flex;justify-content:center}
-nav div{display:flex;max-width:560px;width:100%;justify-content:space-between}
-nav button{flex:1;padding:16px 0 18px;font-size:14px;color:var(--mute);position:relative}
-nav button[aria-current="page"]{color:var(--ink);font-weight:600}
-nav button[aria-current="page"]::after{content:"";position:absolute;left:28%;right:28%;top:-1px;height:2px;background:var(--pitch)}
-@media (prefers-reduced-motion: no-preference){
-  .total,.silent{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
-  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-}
+nav div{display:flex;max-width:560px;width:100%}
+nav button{flex:1;padding:15px 0 17px;font-size:11px;letter-spacing:.14em;color:var(--dim);position:relative}
+nav button[aria-current="page"]{color:var(--text)}
+nav button[aria-current="page"]::before{content:"";position:absolute;left:50%;top:7px;width:5px;height:5px;margin-left:-2.5px;background:var(--admin)}
+@media (prefers-reduced-motion: reduce){ .type::after,.nowline::before{animation:none} }
 </style>
 </head>
 <body>
+<header class="sys"><div><span class="brand"><img src="logo.svg" alt="">RELEVANT</span><span class="clock" id="clock"></span></div></header>
 <main>
   <section data-tab="brief" id="tab-brief"></section>
   <section data-tab="machine" id="tab-machine" hidden></section>
@@ -123,17 +139,18 @@ nav button[aria-current="page"]::after{content:"";position:absolute;left:28%;rig
   <section data-tab="number" id="tab-number" hidden></section>
 </main>
 
-<nav aria-label="Vigil"><div>
-  <button data-go="brief">Brief</button>
-  <button data-go="machine">Machine</button>
-  <button data-go="finch">Finch</button>
-  <button data-go="number">Number</button>
+<nav aria-label="Relevant"><div>
+  <button data-go="brief">FEED</button>
+  <button data-go="machine">RELEVANT</button>
+  <button data-go="finch">ADMIN</button>
+  <button data-go="number">NUMBER</button>
 </div></nav>
 
 <div class="sheet" id="hello" hidden>
   <form class="box" id="hello-form">
-    <h1>Vigil</h1>
-    <p class="lead">It watches the football and only speaks when it is sure. What should it call you?</p>
+    <p class="lbl">Identity unknown</p>
+    <h1>What should the Machine call you?</h1>
+    <p class="lead">It observes every match and speaks only when one is relevant.</p>
     <input class="field" id="name" maxlength="30" autocomplete="given-name" aria-label="Your name" required>
     <button class="btn">Continue</button>
   </form>
@@ -145,6 +162,7 @@ nav button[aria-current="page"]::after{content:"";position:absolute;left:28%;rig
 
 <div class="sheet" id="settings" hidden>
   <div class="box">
+    <p class="lbl">Configuration</p>
     <h1>Settings</h1>
     <div class="row"><span id="whoami"></span><button class="me" id="rename">Change name</button></div>
     <h2>Notifications</h2>
@@ -164,8 +182,10 @@ const ago = iso => { const m = Math.round((Date.now() - new Date(iso)) / 6e4);
 const store = { get(k, d=null){ try { const v = localStorage.getItem(k); return v === null ? d : v; } catch { return d; } },
                 set(k, v){ try { localStorage.setItem(k, v); } catch {} } };
 const NATIVE = window.VigilApp || null;  // the Android shell, when present
-const RESULT = {win:"WON", lose:"LOST", push:"VOID"};
-const sideName = (sel, f) => sel === "Home" ? f.home : sel === "Away" ? f.away : sel === "Draw" ? "Draw" : sel;
+const RESULT = {win:"LANDED", lose:"MISSED", push:"VOID"};
+const UNIT = m => /card/i.test(m) ? " cards" : /booking/i.test(m) ? " bookings" : /corner/i.test(m) ? " corners" : /goal/i.test(m) ? " goals" : "";
+const sideName = (sel, f) => sel === "Home" ? f.home : sel === "Away" ? f.away : sel === "Draw" ? "Draw"
+  : (/^\d[\d.+-]*$/.test(sel) || /^(Over|Under) [\d.]+$/.test(sel)) && f.market ? sel + UNIT(f.market) : sel;
 const mkName = (m, f) => m.replace(/^Home Team\b/, f.home).replace(/^Away Team\b/, f.away).replace(/^Home\b/, f.home).replace(/^Away\b/, f.away);
 const tag = r => r ? `<span class="tag ${r}">${RESULT[r]}</span>` : "";
 async function getJSON(u){ const r = await fetch(u, {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
@@ -208,19 +228,21 @@ function scorerLine(f){
     const n = sc[s] || [], u = un[s] || 0;
     if (!n.length && !u) return "";
     const team = s === "home" ? f.home : f.away;
-    return `${esc(team)}: ${[...named(n), ...(u ? [`${u === 1 ? "a goal" : u + " goals"} with no confident name`] : [])].join(", ")}`;
+    return `${esc(team)}: ${[...named(n), ...(u ? [`${u === 1 ? "a goal" : u + " goals"}, scorer unknown`] : [])].join(", ")}`;
   }).filter(Boolean);
-  return `<div class="fut"><b>${esc(pr.score)}</b>${pr.score === "0-0" ? ", no goals" : ""}${sides.length ? `<br>${sides.join("<br>")}` : ""}</div>`;
+  return `<div class="fut">Projected <b>${esc(pr.score)}</b>${pr.score === "0-0" ? ", no goals" : ""}${sides.length ? `<br>${sides.join("<br>")}` : ""}</div>`;
 }
 let REMIND = JSON.parse(store.get("vigil.remind", "{}"));
+function odds(p){ return p.min_odds ? `, at least <b>${Number(p.min_odds).toFixed(2)}</b>` : ""; }
 function callHTML(f){
   const p = f.pick, gone = p.withdrawn, live = new Date(f.kickoff) > Date.now();
-  return `<article class="call ${gone ? "gone" : p.result || ""}"${liveAttr(f.live, p.result || gone)}>
-    <div class="when"><span>${hhmm(f.kickoff)}, ${esc(f.competition)}</span><span>${f.final_score ? esc(f.final_score) : ""}</span></div>
+  const st = gone ? "void" : p.result ? RESULT[p.result] : "relevant";
+  return `<article class="subject ${gone ? "gone" : p.result || ""}"${liveAttr(f.live, p.result || gone)}>
+    <div class="head"><span>${hhmm(f.kickoff)} / ${esc(f.competition)}</span><span class="st">${f.final_score ? esc(f.final_score) + " / " : ""}${st}</span></div>
     <div class="match">${esc(f.home)} v ${esc(f.away)}</div>
-    <div class="say">${esc(sideName(p.selection, f))}${tag(p.result)}</div>
+    <div class="say">${esc(sideName(p.selection, {...f, market: p.market}))}</div>
     <div class="nowline"></div>
-    <div class="mk">${esc(mkName(p.market, f))}${gone ? ", withdrawn before kickoff" : ""}${live && !gone ? `<button class="bell" data-r="${esc(f.fixture_id)}" aria-pressed="${!!REMIND[f.fixture_id]}">${REMIND[f.fixture_id] ? "Reminder set" : "Remind me"}</button>` : ""}</div>
+    <div class="mk">${esc(mkName(p.market, f))}${odds(p)}${gone ? ", withdrawn before kickoff" : ""}${live && !gone ? `<button class="bell" data-r="${esc(f.fixture_id)}" aria-pressed="${!!REMIND[f.fixture_id]}">${REMIND[f.fixture_id] ? "Reminder set" : "Remind me"}</button>` : ""}</div>
     ${scorerLine(f)}
   </article>`;
 }
@@ -274,7 +296,7 @@ async function pollLive(){
     if (!ev || ev.state === "pre") { if (line) line.textContent = ""; return; }
     const s = standing(l, ev);
     if (s) n.classList.add("live" + s);
-    if (line) line.textContent = `${ev.state === "post" ? "Full time" : (ev.clock || ev.detail || "Live")}, ${ev.score}${s ? (s === "win" ? ", standing" : s === "lose" ? ", not standing" : ", void") : ""}`;
+    if (line) line.textContent = `${ev.state === "post" ? "FULL TIME" : (ev.clock || ev.detail || "LIVE")} / ${ev.score}${s ? (s === "win" ? " / STANDING" : s === "lose" ? " / NOT STANDING" : " / VOID") : ""}`;
   });
 }
 setInterval(() => document.visibilityState === "visible" && pollLive(), 60e3);
@@ -288,24 +310,44 @@ async function renderBrief(){
   const next = calls.find(f => !f.pick.withdrawn && new Date(f.kickoff) > Date.now());
   const done = calls.filter(f => f.pick.result === "win" || f.pick.result === "lose");
   const won = done.filter(f => f.pick.result === "win").length;
-  const slip = (s, label, id) => `<button class="slipcard" data-go2="${id}"><div class="say">${s?.number ? s.number.toFixed(2) : "Silent"}</div>
-    <span>${label}${s?.number ? `, ${s.legs.length} legs${s.result ? `, ${s.result === "win" ? "landed" : "fell"}` : ""}` : ""}</span></button>`;
   const upd = UPDATE && store.get("vigil.update.seen") !== UPDATE.id;
-  box.innerHTML = `<div class="top"><p class="date">${fmt(new Date(), {weekday:"long", day:"numeric", month:"long"})}</p><button class="me" id="me">Settings</button></div>
-    <h1>${part}${NAME ? ", " + esc(NAME) : ""}.</h1>
+  const one = FINCH?.one, s = NUMBER;
+  box.innerHTML = `<div class="top" style="display:flex;justify-content:space-between;align-items:baseline;margin-top:6px">
+      <p class="lbl">Admin${NAME ? ": " + esc(NAME) : ""}</p><button class="me" id="me">Settings</button></div>
+    <h1 id="greet" class="type"></h1>
+    <p class="date">${fmt(new Date(), {weekday:"long", day:"numeric", month:"long"})}</p>
     ${upd ? `<button class="banner" id="upd"><b>${esc(UPDATE.title)}</b><span>${esc(UPDATE.text)}</span></button>` : ""}
-    <p class="lead">${DOC ? `${DOC.studied || 0} matches studied today. The Machine spoke on ${calls.length}${done.length ? `; ${won} of ${done.length} settled have landed` : ""}.` : "The Machine publishes after its midnight run, around 01:15."}</p>
-    ${next ? `<h2>Next call</h2>${callHTML(next)}` : ""}
-    <h2>Finch and The Number</h2>
-    <div class="duo"><button class="slipcard" data-go2="finch"><div class="say" style="font-size:30px">${FINCH?.one ? esc(sideName(FINCH.one.selection, FINCH.one)) : "Silent"}</div>
-      <span>Finch's One${FINCH?.one ? `, ${esc(FINCH.one.home)} v ${esc(FINCH.one.away)}` : ""}</span></button>${slip(NUMBER, "The Number", "number")}</div>
-    <h2>The evidence</h2><button class="teaser" id="bevid">Is Vigil right? Judged by the closing line, a classic model and the results, against rules written down in advance.<span>Scorecard</span></button>
-`;
+    ${DOC ? `<div class="readout">
+      <div><b>${DOC.studied || 0}</b><span>Observed</span></div>
+      <div class="y"><b>${calls.length}</b><span>Relevant</span></div>
+      <div class="y"><b>${won}</b><span>Landed</span></div>
+      <div class="r"><b>${done.length - won}</b><span>Missed</span></div></div>`
+      : `<p class="lead">The Machine publishes after its midnight run, around 01:15.</p>`}
+    ${next ? `<h2>Next relevant</h2>${callHTML(next)}` : ""}
+    <h2>Admin and The Number</h2>
+    <div class="duo">
+      <button class="subject ${one ? one.result || "" : "quiet"}" data-go2="finch"><div class="head"><span>Admin's One</span></div>
+        <div class="say" style="margin-top:10px">${one ? esc(sideName(one.selection, one)) : "Silent"}</div>
+        <div class="mk">${one ? `${esc(one.home)} v ${esc(one.away)}${one.min_odds ? `, ${one.min_odds.toFixed(2)}` : ""}` : "Nothing qualified"}</div></button>
+      <button class="subject ${s?.number ? s.result || "" : "quiet"}" data-go2="number"><div class="head"><span>The Number</span></div>
+        <div class="say" style="margin-top:10px">${s?.number ? s.number.toFixed(2) : "Silent"}</div>
+        <div class="mk">${s?.number ? `${s.legs.length} legs${s.result ? `, ${s.result === "win" ? "landed" : "fell"}` : ""}` : "Fewer than two sure calls"}</div></button>
+    </div>
+    <h2>Audit</h2><button class="subject quiet teaser" id="bevid">Is the Machine right? Judged by the market's closing price, a classic model and the results, under rules written down in advance.<span>OPEN THE EVIDENCE</span></button>`;
+  typeOut($("#greet"), `${part}${NAME ? ", " + NAME : ""}.`);
   $("#me").onclick = openSettings;
   $("#bevid").onclick = openEvidence;
   $("#upd")?.addEventListener("click", () => { store.set("vigil.update.seen", UPDATE.id); show("machine"); });
   box.querySelectorAll("[data-go2]").forEach(b => b.onclick = () => show(b.dataset.go2));
   bindBells(box);
+}
+let TYPED = false;
+function typeOut(el, text){   // the one moment of motion: the greeting is typed, once per visit
+  if (!el) return;
+  if (TYPED || matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = text; return; }
+  TYPED = true; let i = 0;
+  const step = () => { el.textContent = text.slice(0, ++i); if (i < text.length) setTimeout(step, 38); };
+  step();
 }
 
 /* ------------------------------------------------------------- the Machine */
@@ -313,9 +355,9 @@ function renderMachine(){
   const box = $("#tab-machine");
   const calls = (DOC?.fixtures || []).filter(f => f.pick).sort((a, b) => a.kickoff.localeCompare(b.kickoff));
   const r = SUM?.record || {};
-  let h = `<h1>Machine</h1><p class="date">${DOC ? `${DOC.studied} studied, ${calls.length} called, the rest left in silence` : "Waiting for the midnight run"}</p>`;
-  h += calls.length ? calls.map(callHTML).join("") : `<p class="lead">Nothing was strong enough today. The Machine stays silent rather than guess.</p>`;
-  if (r.graded) h += `<h2>Record</h2><div class="stats"><div><b>${r.wins}/${r.graded}</b><span>calls landed</span></div><div><b>${Math.round(100 * r.wins / r.graded)}%</b><span>hit rate</span></div></div>`;
+  let h = `<p class="lbl" style="margin-top:6px">The Machine</p><h1>Relevant</h1><p class="date">${DOC ? `${DOC.studied} observed / ${calls.length} relevant / ${DOC.studied - calls.length} irrelevant` : "Waiting for the midnight run"}</p>`;
+  h += calls.length ? calls.map(callHTML).join("") : `<div class="subject quiet"><div class="silent">No relevant numbers.</div><p class="note">Nothing was strong enough today. The Machine stays silent rather than guess.</p></div>`;
+  if (r.graded) h += `<h2>Record</h2><div class="stats"><div><b>${r.wins}/${r.graded}</b><span>landed</span></div><div><b>${Math.round(100 * r.wins / r.graded)}%</b><span>hit rate</span></div></div>`;
   h += `<div id="report"></div>`;
   box.innerHTML = h;
   bindBells(box);
@@ -337,49 +379,48 @@ function drawReport(){
 async function renderSlip(kind){
   if (kind === "finch") return renderFinch();
   const box = $("#tab-number"), s = NUMBER;
-  box.innerHTML = `<h1>The Number</h1><p class="date">${fmt(new Date(), {weekday:"long", day:"numeric", month:"long"})}</p>
+  box.innerHTML = `<p class="lbl" style="margin-top:6px">${fmt(new Date(), {weekday:"long", day:"numeric", month:"long"})}</p><h1>The Number</h1>
     ${s?.number ? `<div class="total ${s.result || ""}">${s.number.toFixed(2)}</div>
       <p class="note">${s.legs.length} legs${s.result ? `. ${s.result === "win" ? "It landed." : "It fell."}` : ""}</p>
-      ${s.legs.map(l => `<div class="leg ${l.result || ""}"${liveAttr(l.live, l.result)}>
-        <div class="when"><span>${hhmm(l.kickoff)}, ${esc(l.competition)}</span><span>${l.final_score ? esc(l.final_score) : ""}</span></div>
+      ${s.legs.map(l => `<div class="subject ${l.result || ""}"${liveAttr(l.live, l.result)}>
+        <div class="head"><span>${hhmm(l.kickoff)} / ${esc(l.competition)}</span><span class="st">${l.final_score ? esc(l.final_score) + " / " : ""}${l.result ? RESULT[l.result] : "leg"}</span></div>
         <div class="match">${esc(l.home)} v ${esc(l.away)}</div>
-        <div class="say">${esc(sideName(l.selection, l))}${tag(l.result)}</div>
+        <div class="say" style="font-size:28px">${esc(sideName(l.selection, l))}</div>
         <div class="nowline"></div>
-        <div class="mk">${esc(mkName(l.market, l))}</div></div>`).join("")}`
-    : `<div class="silent">Silent today.</div>`}
-    <p class="note" style="margin-top:22px">The odds the day deserves. Every call the Machine is very sure of today, one per match, up to six. Never the Machine's own pick, and never one that falls with it: on a match the Machine picked, a leg must still hold where that pick loses. Never Finch's match. A strong day makes a long slip, a thin day a short one. Fewer than two, and it stays silent.</p>`;
+        <div class="mk">${esc(mkName(l.market, l))}${odds(l)}</div></div>`).join("")}`
+    : `<div class="subject quiet"><div class="silent">Silent today.</div></div>`}
+    <p class="note" style="margin-top:22px">The odds the day deserves. Every call the Machine is very sure of today, one per match, up to six. Never the Machine's own pick, and never one that falls with it: on a match the Machine picked, a leg must still hold where that pick loses. Never Admin's match. A strong day makes a long slip, a thin day a short one. Fewer than two, and it stays silent.</p>`;
 }
 function renderFinch(){
   const box = $("#tab-finch"), f = FINCH || {}, o = f.one, r = f.record || {};
-  box.innerHTML = `<h1>Finch</h1><p class="date">${fmt(new Date(), {weekday:"long", day:"numeric", month:"long"})}</p>
-    ${o ? `<p class="note" style="margin-top:18px">The One</p>
-      <div class="leg ${o.result || ""}" style="border-top:2px solid var(--ink)"${liveAttr(o.live, o.result)}>
-        <div class="when"><span>${hhmm(o.kickoff)}, ${esc(o.competition)}</span><span>${o.final_score ? esc(o.final_score) : ""}</span></div>
+  box.innerHTML = `<p class="lbl" style="margin-top:6px">${fmt(new Date(), {weekday:"long", day:"numeric", month:"long"})}</p><h1>Admin's One</h1>
+    ${o ? `<div class="subject ${o.result || ""}"${liveAttr(o.live, o.result)}>
+        <div class="head"><span>${hhmm(o.kickoff)} / ${esc(o.competition)}</span><span class="st">${o.final_score ? esc(o.final_score) + " / " : ""}${o.result ? RESULT[o.result] : "the one"}</span></div>
         <div class="match">${esc(o.home)} v ${esc(o.away)}</div>
-        <div class="total ${o.result || ""}" style="font-size:clamp(56px,16vw,84px);margin:10px 0 4px">${esc(sideName(o.selection, o))}</div>
+        <div class="total ${o.result || ""}" style="font-size:clamp(52px,15vw,80px);margin:10px 0 6px">${esc(sideName(o.selection, o))}</div>
         <div class="nowline"></div>
-        <div class="mk">${esc(mkName(o.market, o))}${o.min_odds ? `, at least ${o.min_odds.toFixed(2)}` : ""}${tag(o.result)}</div></div>`
-      : `<div class="silent">Silent today.</div>`}
+        <div class="mk">${esc(mkName(o.market, o))}${odds(o)}</div></div>`
+      : `<div class="subject quiet"><div class="silent">Silent today.</div><p class="note">Nothing met Admin's standard. He would rather say nothing.</p></div>`}
     <h2>His record</h2>
     <div class="stats"><div><b>${r.calls ? `${r.landed}/${r.calls}` : "–"}</b><span>landed</span></div>
       <div><b>${r.streak || 0}</b><span>in a row</span></div></div>
     ${(r.last || []).length ? `<ul class="cal" style="margin-top:14px">${r.last.map(x =>
       `<li><span>${fmt(x.date + "T12:00:00Z", {day:"numeric", month:"short"})}, ${esc(x.match)}</span><span>${tag(x.result)}</span></li>`).join("")}</ul>` : ""}
-    <p class="note" style="margin-top:22px">One call a day: the one Finch would put his name on. At about 2.00, from every match the Machine studied: the strongest call at that price, never the Machine's own pick nor one that falls with it, from a kind of market that kept its word on matches it had never seen. Every One stays on his record, landed or not.</p>`;
+    <p class="note" style="margin-top:22px">One call a day, the one Finch would put his name on. At about 2.00, from every match the Machine observed: the strongest call at that price, never the Machine's own pick nor one that falls with it, from a kind of market that kept its word on matches it had never seen. Every One stays on his record, landed or not.</p>`;
 }
 
 /* ------------------------------------------------------------- settings */
-const PREFS = Object.assign({picks: true, updates: true, kickoffs: true, goals: true},
+const PREFS = Object.assign({picks: true, one: true, results: true, evidence: true, updates: true, kickoffs: true},
   JSON.parse(store.get("vigil.prefs", "{}")));
 if (PREFS.updates === undefined) PREFS.updates = true;
 // the installed app's "calls" channel now carries the Machine's update notices
-const sendPrefs = () => NATIVE?.prefs?.(JSON.stringify({...PREFS, calls: !!PREFS.updates}));
+const sendPrefs = () => NATIVE?.prefs?.(JSON.stringify(PREFS));
 /* ------------------------------------------------------------- the evidence */
 const pct = x => x == null ? "–" : `${Math.round(x * 100)}%`;
 const pts = x => x == null ? "–" : `${x > 0 ? "+" : ""}${Math.round(x * 100)}`;
 const iv = m => m && m.n ? `${pts(m.mean)} points (90% range ${pts(m.lo)} to ${pts(m.hi)})` : "–";
 function evidenceHTML(E){
-  if (!E) return `<h1>The evidence</h1><p class="note">The first scorecard is built after tonight's grading.</p>`;
+  if (!E) return `<p class="lbl">Audit</p><h1>The evidence</h1><p class="note">The first scorecard is built after tonight's grading.</p>`;
   const P = E.products || {};
   const prod = (name, p) => {
     const v = p.verdict || {}, s = p.scores || p.slips || {};
@@ -403,16 +444,21 @@ function evidenceHTML(E){
       return `<li><span>${lab}: vs Dixon-Coles</span><span>${iv(x.vs_dixon_coles.machine_minus_dc)}</span></li>
               <li><span>${lab}: vs closing line</span><span>${iv(x.vs_closing_line.machine_minus_closing)}</span></li>`; }).join("") : "";
   const ab = A ? Object.entries(A.groups || {}).map(([g, x]) => `<li><span>${esc(g)}</span><span>${iv(x.costs_when_removed)}</span></li>`).join("") : "";
-  return `<h1>The evidence</h1><p class="date">Rules ${esc(E.rules)}, built ${fmt(E.built, {weekday:"short", day:"numeric", month:"short"})}</p>
+  const K = E.knew_first || {};
+  const kf = `<h2>Did it know first?</h2><p class="journal"><b>${esc((K.status || "not enough evidence yet").replace(/^./, c => c.toUpperCase()))}</b>. ${K.n || 0} of ${K.needed || 150} calls with a morning and a closing price.</p>
+    <ul class="cal">${K.n ? `<li><span>Market moved toward the call</span><span>${iv(K.clv)}</span></li>` : ""}
+      ${K.waiting?.n ? `<li><span>Waiting for the line-ups (${K.waiting.n})</span><span>${iv(K.waiting.t60_minus_0105)}</span></li>` : ""}
+      <li><span>Where it beats the market</span><span>${(K.where?.found || []).length ? K.where.found.map(x => esc(x.group)).join(", ") : "nothing proven yet"}</span></li></ul>`;
+  return `<p class="lbl">Audit</p><h1>The evidence</h1><p class="date">Rules ${esc(E.rules)}, built ${fmt(E.built, {weekday:"short", day:"numeric", month:"short"})}</p>
     <p class="note">Verdicts follow a protocol written before any of these results existed. Below its first checkpoint, nothing here is a verdict.</p>
-    ${prod("The Machine", P.Machine || {})}${prod("Finch's One", P["The One"] || {})}${prod("The Number", P["The Number"] || {})}
+    ${prod("The Machine", P.Machine || {})}${prod("Admin's One", P["The One"] || {})}${prod("The Number", P["The Number"] || {})}${kf}
     <h2>Blind seasons</h2>${hb ? `<p class="note">The score model on two seasons it never saw, in log loss points; below 0 means the Machine was sharper.</p><ul class="cal">${hb}</ul>` : `<p class="note">Comes with the next evidence run.</p>`}
     <h2>What each input adds</h2>${ab ? `<p class="note">Log loss cost of removing it; above 0 means it earns its place.</p><ul class="cal">${ab}</ul>` : `<p class="note">Comes with the next evidence run.</p>`}
     <h2>Outside clock</h2><p class="note">${E.stamps?.stamped_files || 0} day files stamped with OpenTimestamps, ${E.stamps?.in_bitcoin || 0} already sealed in Bitcoin. Anyone can verify a day's calls existed before kickoff.</p>
     <p class="note">${esc(E.not_judged_by_outsiders || "")}</p>`;
 }
 async function openEvidence(){
-  $("#ebody").innerHTML = `<h1>The evidence</h1><p class="note">Loading…</p>`;
+  $("#ebody").innerHTML = `<p class="lbl">Audit</p><h1>The evidence</h1><p class="note">Loading…</p>`;
   openLayer("evidence");
   const E = await getJSON("scorecard.json").catch(() => null);
   $("#ebody").innerHTML = evidenceHTML(E);
@@ -420,8 +466,10 @@ async function openEvidence(){
 
 function openSettings(){
   $("#whoami").textContent = NAME || "";
-  const rows = [["picks", "The day's calls are in"], ["updates", "The Machine was updated"], ["kickoffs", "Reminders before kickoff"]];
-  $("#toggles").innerHTML = (NATIVE ? "" : `<p class="note">Notifications work in the Vigil Android app.</p>`) +
+  const rows = [["picks", "Today's numbers are in"], ["one", "Admin's One: kick-off soon, landed or missed"],
+    ["results", "Results: the Machine's tally, The Number"], ["evidence", "Evidence verdicts"], ["updates", "Updates to Relevant"],
+    ["kickoffs", "Reminders you set"]];
+  $("#toggles").innerHTML = (NATIVE ? "" : `<p class="note">Notifications work in the Relevant Android app.</p>`) +
     rows.map(([k, t]) => `<label class="toggle"><span>${t}</span><input type="checkbox" data-p="${k}" ${PREFS[k] ? "checked" : ""}></label>`).join("");
   $("#toggles").querySelectorAll("[data-p]").forEach(i => i.onchange = () => { PREFS[i.dataset.p] = i.checked;
     store.set("vigil.prefs", JSON.stringify(PREFS)); sendPrefs(); });
@@ -432,6 +480,10 @@ $("#eclose").onclick = () => closeLayer();
 $("#rename").onclick = () => { closeLayer(); $("#hello").hidden = false; $("#name").value = NAME || ""; $("#name").focus(); };
 $("#hello-form").onsubmit = e => { e.preventDefault(); const v = $("#name").value.trim(); if (!v) return;
   NAME = v.slice(0, 30); store.set("vigil.name", NAME); $("#hello").hidden = true; if (CUR === "brief") renderBrief(); };
+
+/* ------------------------------------------------------------- the system clock */
+function tick(){ const d = new Date(); $("#clock").innerHTML = `<b>${fmt(d, {hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:false})}</b> LAGOS`; }
+tick(); setInterval(tick, 1000);
 
 /* ------------------------------------------------------------- boot */
 async function boot(){

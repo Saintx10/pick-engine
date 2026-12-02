@@ -1,4 +1,5 @@
 // Vigil (Cloudflare Worker): serves the app and three small endpoints.
+//   /api/today      every call of the day, settled live by the Machine's own rules (for notifications)
 //   /api/live       the state of the Machine's matches while they are played (ESPN)
 //   /api/headlines  raw headlines about a club, for the team-news reader (Bing News RSS)
 //   /api/alarm      whether the alarm that wakes the Machine can reach GitHub
@@ -103,6 +104,47 @@ async function live(slugs, ctx) {
   return out;
 }
 
+// ---------------------------------------------------------------- today, settled
+// Every call of the day (the Machine's picks, The One, The Number's legs) with
+// where it stands now, settled by the same rule the Machine grades it by.
+// The phone reads this to notify: picks out, kick-off soon, landed or missed.
+const pyToJs = s => s.replace(/~/g, "!").replace(/&/g, "&&").replace(/\|/g, "||");
+const sameName = (a, b) => { const n = x => x.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+  a = n(a); b = n(b); return a === b || (a.split(" ").at(-1) === b.split(" ").at(-1) && a[0] === b[0]); };
+function standing(l, ev) {
+  const F = { ...ev.F };
+  if (l.player) {
+    const mine = ev.scorers.filter(s => sameName(s[3], l.player)), all = ev.scorers;
+    Object.assign(F, { pg: mine.length, pg1: mine.filter(s => s[1] === 1).length, pg2: mine.filter(s => s[1] === 2).length,
+      pg10: mine.filter(s => s[0] <= 10).length, pfirst: !!all[0] && sameName(all[0][3], l.player),
+      plast: !!all.at(-1) && sameName(all.at(-1)[3], l.player) });
+  }
+  const run = expr => Function(...Object.keys(F), `return (${pyToJs(expr)});`)(...Object.values(F));
+  try { if (l.push && run(l.push)) return "void"; return run(l.win) ? "win" : "lose"; } catch { return null; }
+}
+async function today(env, ctx) {
+  const asset = async f => { try { return await (await env.ASSETS.fetch(new Request(`https://assets/${f}`))).json(); } catch { return {}; } };
+  const [doc, num, fin] = await Promise.all([asset("latest.json"), asset("number.json"), asset("finch.json")]);
+  const calls = [];
+  const add = (product, f, p, live, key) => calls.push({ key, product, fixture_id: f.fixture_id, match: `${f.home} v ${f.away}`,
+    home: f.home, away: f.away, kickoff: f.kickoff, market: p.market, selection: p.selection, odds: p.min_odds ?? null,
+    result: p.result || null, withdrawn: !!p.withdrawn, live });
+  for (const f of doc.fixtures || []) if (f.pick) add("machine", f, f.pick, f.live, `m:${f.fixture_id}`);
+  if (fin.one && fin.date === doc.date) add("one", fin.one, fin.one, fin.one.live, `o:${fin.one.fixture_id}`);
+  if (num.date === doc.date) (num.legs || []).forEach((l, k) => add("number", l, l, l.live, `n:${k}:${l.fixture_id}`));
+  const slugs = [...new Set(calls.map(c => c.live?.slug).filter(Boolean))];
+  const ev = slugs.length ? await live(slugs, ctx) : {};
+  for (const c of calls) {
+    const e = c.live && ev[c.live.event];
+    c.state = e?.state || (c.result ? "post" : "pre");
+    c.score = e?.score || null;
+    c.standing = c.result || (e && e.state !== "pre" ? standing(c.live, e) : null);
+    delete c.live;
+  }
+  return { date: doc.date, generated_at: doc.generated_at, studied: doc.studied, number: num.date === doc.date ? num.number : null,
+           number_result: num.date === doc.date ? num.result || null : null, calls };
+}
+
 // ---------------------------------------------------------------- alarm clock
 // GitHub runs its own schedules hours late, but runs started on request
 // begin at once. Cloudflare's timers are on time, so they make the request.
@@ -170,6 +212,9 @@ export default {
         const items = parseRSS(await r.text()).map(it => ({ title: it.title, summary: it.summary, date: it.date, source: it.source }));
         return respond({ items }, 1800);
       } catch (e) { return respond({ error: String(e.message || e) }, 0); }
+    }
+    if (url.pathname === "/api/today") {
+      try { return respond(await today(env, ctx), 0); } catch (e) { return respond({ error: String(e.message || e) }, 0); }
     }
     if (url.pathname === "/api/live") {   // the state of the Machine's matches while they are played
       const slugs = [...new Set((url.searchParams.get("slugs") || "").split(",").filter(s => /^[a-z0-9._]+$/.test(s)))];

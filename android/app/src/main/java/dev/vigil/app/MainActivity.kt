@@ -29,7 +29,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         web = WebView(this).apply {
-            setBackgroundColor(Color.parseColor("#101314"))
+            setBackgroundColor(Color.parseColor("#08090B"))
             addJavascriptInterface(Bridge(this@MainActivity), "VigilApp")
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
@@ -52,8 +52,8 @@ class MainActivity : AppCompatActivity() {
             }
         }
         refresh = SwipeRefreshLayout(this).apply {
-            setColorSchemeColors(Color.parseColor("#101314"))
-            setProgressBackgroundColorSchemeColor(Color.parseColor("#F2C230"))
+            setColorSchemeColors(Color.parseColor("#08090B"))
+            setProgressBackgroundColorSchemeColor(Color.parseColor("#F5C518"))
             addView(web, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
             setOnRefreshListener {
                 if (web.url?.startsWith("file:") == true) web.loadUrl(home.toString()) else web.reload()
