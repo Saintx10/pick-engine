@@ -58,6 +58,32 @@ from .teams import match
 
 CATALOG = {e["id"]: e for e in json.loads((ROOT / "machine" / "catalog" / "markets.json").read_text()) if "rule" in e}
 ACTIVE = [e for e in CATALOG.values() if e.get("is_supported") and not e.get("live_only")]
+# Scope (R2): top flights and the Championship; the Champions, Europa and Conference
+# League at every stage; domestic cups and international tournaments only from the
+# quarter-finals. No lower divisions, no early cup rounds, no friendlies or qualifiers.
+OUT_OF_SCOPE = {41, 42, 43, 180, 79, 136, 141, 62,          # lower divisions
+                10, 5, 32, 29, 34}                           # friendlies, Nations League, qualifiers
+LATE_STAGE_ONLY = {45, 48, 143, 137, 81, 181, 90,           # domestic cups
+                   1, 4, 6, 9}                               # international tournaments
+LATE_STAGES = ("quarter", "semi", "final")
+
+
+def late_stage(round_name: str | None) -> bool:
+    r = str(round_name or "").lower().replace("_", "-")
+    if "round-of" in r or "round of" in r or "1/8" in r or "1/16" in r:
+        return False
+    return any(w in r for w in LATE_STAGES)
+
+
+def in_scope(f: dict) -> bool:
+    lid = f["league"]["id"]
+    if lid in OUT_OF_SCOPE:
+        return False
+    if lid in LATE_STAGE_ONLY:
+        return late_stage(f["league"].get("round"))
+    return True
+
+
 MIN_STUDY, MAX_STUDY = 12, 40   # 40: room for the proven cups on a busy league day
 ESPN_LEAGUE = {39: "eng.1", 140: "esp.1", 135: "ita.1", 78: "ger.1", 61: "fra.1", 88: "ned.1", 94: "por.1",
                253: "usa.1", 40: "eng.2", 41: "eng.3", 42: "eng.4", 43: "eng.5", 179: "sco.1", 180: "sco.2",
@@ -397,7 +423,7 @@ def run(day: str | None = None):
         if (PICKS / f"{day}.json").exists() and os.environ.get("VIGIL_REBUILD_DAY") != "1" else set()
     seen, elig = set(done), []
     for f in pool:
-        if f["league"]["id"] in ALL_COMPS and f["fixture"]["status"]["short"] == "NS" and f["fixture"]["id"] not in seen \
+        if f["league"]["id"] in ALL_COMPS and in_scope(f) and f["fixture"]["status"]["short"] == "NS" and f["fixture"]["id"] not in seen \
                 and now < datetime.fromisoformat(f["fixture"]["date"]) <= until:
             seen.add(f["fixture"]["id"]); elig.append(f)
     ranked = _rank(elig, history, day)

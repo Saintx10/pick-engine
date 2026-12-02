@@ -5,10 +5,16 @@
    "from": "2026-12-03",
    "fingerprint": "f02190defc007eed",
    "note": "Frozen: the Machine (V5 models + blind-tested bar), Finch's One at about 2.00 and The Number, as published from 3 December 2026. No rule changes until the protocol reaches a verdict, unless something is broken."
+  },
+  {
+   "version": "R2",
+   "from": "2026-12-03",
+   "fingerprint": "0c3bb8ef25c5607a",
+   "note": "Scope: top flights and the Championship; Champions, Europa and Conference League at every stage; domestic cups and international tournaments from the quarter-finals only; no lower divisions, friendlies or qualifiers. Asked for by the owner on 2 Dec. R1 evidence is kept apart."
   }
  ],
- "version": "R1",
- "fingerprint": "f02190defc007eed",
+ "version": "R2",
+ "fingerprint": "0c3bb8ef25c5607a",
  "rules": {
   "machine": {
    "pick_bar_from": "blind whole-process test (selection.py), stored with the models",
@@ -21,7 +27,40 @@
     40
    ],
    "frozen_days": true,
-   "cups_min_blind_calls": 40
+   "cups_min_blind_calls": 40,
+   "out_of_scope": [
+    5,
+    10,
+    29,
+    32,
+    34,
+    41,
+    42,
+    43,
+    62,
+    79,
+    136,
+    141,
+    180
+   ],
+   "late_stage_only": [
+    1,
+    4,
+    6,
+    9,
+    45,
+    48,
+    81,
+    90,
+    137,
+    143,
+    181
+   ],
+   "late_stages": [
+    "quarter",
+    "semi",
+    "final"
+   ]
   },
   "number": {
    "sure": 0.7,

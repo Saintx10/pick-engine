@@ -79,7 +79,8 @@ def build() -> dict:
         print("benchmarks per call", exc)
     # only calls that went out before kickoff count
     rows = [r for r in rows if not (r.get("published_at") and r["published_at"] >= r["kickoff"][:16])]
-    r1 = [r for r in rows if r["rules"] == "R1"]
+    cur = version()
+    r1 = [r for r in rows if r["rules"] == cur]          # the evidence counts one rule version at a time
     card = {"built": datetime.now(TZ).isoformat(timespec="minutes"), "rules": version(),
             "products": {}, "before_r1": {}}
     for prod in ("Machine", "The One"):
@@ -88,8 +89,8 @@ def build() -> dict:
         card["products"][prod] = {"verdict": verdict(prod, s.get("graded", 0), s.get("landed_minus_said"), proto),
                                   "scores": s, "vs_closing_line": S.versus([r for r in mine if r.get("score_settled")], "p_close"),
                                   "vs_dixon_coles": S.versus([r for r in mine if r.get("score_settled")], "p_dc")}
-        card["before_r1"][prod] = S.summary([r for r in rows if r["product"] == prod and r["rules"] != "R1"])
-    sl = [s for s in C.slips() if s["day"] and C._doc(s["day"]) and (C._doc(s["day"]).get("rules") == "R1")]
+        card["before_r1"][prod] = S.summary([r for r in rows if r["product"] == prod and r["rules"] != cur])
+    sl = [s for s in C.slips() if s["day"] and C._doc(s["day"]) and (C._doc(s["day"]).get("rules") == cur)]
     ss = S.slips(sl)
     card["products"]["The Number"] = {"verdict": verdict("The Number", ss.get("slips", 0), ss.get("landed_minus_said"), proto),
                                       "slips": ss, "legs": S.summary([r for r in r1 if r["product"] == "The Number"])}
