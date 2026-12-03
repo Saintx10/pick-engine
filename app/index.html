@@ -20,7 +20,7 @@
    red = missed / not standing, dashed grey = void or nothing to say. */
 :root{
   --void:#08090B; --panel:#0F1114; --line:#20252A; --text:#E3E6E1; --dim:#7B828A;
-  --admin:#F5C518; --threat:#E5484D;
+  --admin:#F5C518; --threat:#E5484D; --win:#3DDC84; --void:#F2F4F0;
   --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
   --say:"Barlow Condensed", "Arial Narrow", sans-serif;
   --gut:18px;
@@ -65,23 +65,29 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
    linear-gradient(var(--c),var(--c)) bottom right/14px 1.5px, linear-gradient(var(--c),var(--c)) bottom right/1.5px 14px,
    var(--panel);
   background-repeat:no-repeat}
+/* yellow before kickoff, green while it stands or once it landed, red when it doesn't, white when void */
+.subject.win,.subject.livewin{--c:var(--win)}
 .subject.lose,.subject.livelose{--c:var(--threat)}
-.subject.push,.subject.gone,.subject.quiet{--c:var(--dim);background:var(--panel);outline:1px dashed var(--line);outline-offset:-1px}
+.subject.push,.subject.livevoid{--c:var(--void)}
+.subject.gone,.subject.quiet{--c:var(--dim);background:var(--panel);outline:1px dashed var(--line);outline-offset:-1px}
+.subject.quiet.win,.subject.quiet.livewin{outline-color:var(--win)} .subject.quiet.lose,.subject.quiet.livelose{outline-color:var(--threat)}
+.subject.quiet.push,.subject.quiet.livevoid{outline-color:var(--void)}
 .subject.gone{opacity:.5}
 .head{display:flex;justify-content:space-between;gap:10px;font-size:11px;letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
 .head .st{color:var(--c);font-weight:600}
 .match{font-size:13px;margin:8px 0 6px;color:var(--text)}
 .subject .say{font-size:34px;color:var(--text)}
-.subject.win .say{color:var(--admin)} .subject.lose .say{color:var(--threat)}
+.subject.win .say,.subject.livewin .say{color:var(--win)} .subject.lose .say,.subject.livelose .say{color:var(--threat)}
+.subject.push .say,.subject.livevoid .say{color:var(--void)}
 .mk{color:var(--dim);font-size:12.5px;margin-top:4px}
 .mk b{color:var(--text);font-weight:500}
 .fut{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--dim)}
 .fut b{color:var(--text);font-weight:600;font-size:13px}
 .nowline{font-size:12px;letter-spacing:.04em;margin-top:6px;color:var(--c)}
 .nowline:empty{display:none}
-.livewin .nowline::before,.livelose .nowline::before{content:"";display:inline-block;width:7px;height:7px;background:var(--c);margin-right:7px;vertical-align:1px;animation:blink 1.2s steps(1) infinite}
+.livewin .nowline::before,.livelose .nowline::before,.livevoid .nowline::before{content:"";display:inline-block;width:7px;height:7px;background:var(--c);margin-right:7px;vertical-align:1px;animation:blink 1.2s steps(1) infinite}
 .tag{font-size:11px;letter-spacing:.1em;font-weight:600;margin-left:10px;font-family:var(--mono);vertical-align:6px}
-.tag.win{color:var(--admin)} .tag.lose{color:var(--threat)} .tag.push{color:var(--dim)}
+.tag.win{color:var(--win)} .tag.lose{color:var(--threat)} .tag.push{color:var(--void)}
 .bell{margin-left:12px;color:var(--dim);font-size:11px;letter-spacing:.06em;text-decoration:underline;text-underline-offset:3px}
 .bell[aria-pressed="true"]{color:var(--admin)}
 
@@ -106,12 +112,12 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .readout div{background:var(--void);padding:10px 10px 8px}
 .readout b{display:block;font:600 30px/1 var(--say)}
 .readout span{font-size:10px;letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
-.readout .y b{color:var(--admin)} .readout .r b{color:var(--threat)}
+.readout .y b{color:var(--admin)} .readout .g b{color:var(--win)} .readout .r b{color:var(--threat)}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .duo .subject{margin:0;text-align:left;width:100%;display:flex;flex-direction:column;justify-content:flex-start}
 .duo .say{font-size:28px}
 .total{font:700 clamp(104px,32vw,160px)/.86 var(--say);letter-spacing:-.01em;margin:16px 0 4px;color:var(--admin)}
-.total.lose{color:var(--threat)}
+.total.lose{color:var(--threat)} .total.win{color:var(--win)} .total.push{color:var(--void)}
 .silent{font:600 44px/1 var(--say);margin:16px 0 8px;color:var(--dim)}
 .stats{display:flex;gap:28px;margin-top:6px}
 .stats b{display:block;font:600 34px/1 var(--say)}
@@ -336,7 +342,7 @@ async function renderBrief(){
     ${DOC ? `<div class="readout">
       <div><b>${DOC.studied || 0}</b><span>Observed</span></div>
       <div class="y"><b>${calls.length}</b><span>Relevant</span></div>
-      <div class="y"><b>${won}</b><span>Landed</span></div>
+      <div class="g"><b>${won}</b><span>Landed</span></div>
       <div class="r"><b>${done.length - won}</b><span>Missed</span></div></div>`
       : `<p class="lead">The Machine publishes after its midnight run, around 01:15.</p>`}
     ${(DOC?.carried || []).filter(f => !f.pick.result).length ? `<h2>From yesterday, still to settle</h2>${DOC.carried.filter(f => !f.pick.result).map(carriedHTML).join("")}` : ""}
