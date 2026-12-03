@@ -131,6 +131,8 @@ async function today(env, ctx) {
     result: p.result || null, withdrawn: !!p.withdrawn, live });
   for (const f of doc.fixtures || []) if (f.pick) add("machine", f, f.pick, f.live, `m:${f.fixture_id}`);
   if (fin.one && fin.date === doc.date) add("one", fin.one, fin.one, fin.one.live, `o:${fin.one.fixture_id}`);
+  for (const f of doc.carried || [])     // yesterday's late kickoffs: still watched until they settle
+    add(f.product === "Admin's One" ? "one" : f.product === "The Number" ? "number_carried" : "machine", f, f.pick, f.live, `c:${f.from}:${f.product}:${f.fixture_id}`);
   if (num.date === doc.date) (num.legs || []).forEach((l, k) => add("number", l, l, l.live, `n:${k}:${l.fixture_id}`));
   const slugs = [...new Set(calls.map(c => c.live?.slug).filter(Boolean))];
   const ev = slugs.length ? await live(slugs, ctx) : {};

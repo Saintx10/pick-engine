@@ -113,3 +113,21 @@ def test_machine_never_speaks_below_the_odds_floor_and_silent_matches_get_a_lean
     assert finch.lean({"survivors": [low, ok], "rows": {}})["id"] == "b"
     assert finch.lean({"survivors": [], "rows": {"x": {**ok, "id": "x", "above_normal": 0.05}}})["lean_kind"] == "below its bar"
     assert finch.lean({"survivors": [], "rows": {"y": {**ok, "id": "y@Some Player"}}}) is None   # never a goalscorer
+
+
+def test_late_kickoffs_carry_over_and_are_never_decided_twice(tmp_path, monkeypatch):
+    import json
+    from machine import finch
+    monkeypatch.setattr(finch, "PICKS", tmp_path)
+    pick = {"id": "1x2-home", "market": "1X2", "selection": "Home", "min_odds": 1.5, "p_base": 0.6, "normal": 0.45}
+    rec = lambda fid, ko, cls="RELEVANT": {"fixture_id": fid, "kickoff": ko, "competition": "Brasileirao", "league_id": 71,
+                                           "home": "A", "away": "B", "classification": cls, "pick": pick if cls == "RELEVANT" else None,
+                                           "options": [pick], "prediction": {"score": "1-0"}}
+    (tmp_path / "2026-12-02.json").write_text(json.dumps({"date": "2026-12-02", "fixtures": [
+        rec(1, "2026-12-02T15:00:00+01:00"),            # long finished by the next board
+        rec(2, "2026-12-03T01:30:00+01:00"),            # after midnight: carried
+        rec(3, "2026-12-02T22:30:00+01:00"),            # late evening, may still be playing: carried
+        rec(4, "2026-12-03T02:00:00+01:00", "IRRELEVANT")]}))
+    c = finch.carried("2026-12-03")
+    assert sorted(x["fixture_id"] for x in c) == [2, 3] and all(x["product"] == "Machine" for x in c)
+    assert finch.yesterdays_matches("2026-12-03") == {1, 2, 3, 4}

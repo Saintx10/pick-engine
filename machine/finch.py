@@ -21,7 +21,7 @@ import os
 import math
 import re
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 import numpy as np
 import pandas as pd
@@ -120,9 +120,13 @@ def espn_teamsheet(d: dict) -> dict | None:
     slug = _slug(d["competition"]["id"])
     if not slug:
         return None
-    day = datetime.fromisoformat(d["kickoff"]).astimezone(timezone.utc).strftime("%Y%m%d")
-    sb, _ = hget(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={day}")
-    for ev in sb.get("events", []):
+    from zoneinfo import ZoneInfo as _Z
+    ko = datetime.fromisoformat(d["kickoff"])
+    events = []
+    for day in dict.fromkeys([ko.astimezone(timezone.utc).strftime("%Y%m%d"), ko.astimezone(_Z("America/New_York")).strftime("%Y%m%d")]):
+        sb, _ = hget(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={day}")
+        events += sb.get("events", [])   # ESPN files late kickoffs under the American date
+    for ev in events:
         comp = ev["competitions"][0]
         side = {x["homeAway"]: x["team"]["displayName"] for x in comp["competitors"]}
         if match(d["home"]["name"], [side.get("home", "")]) and match(d["away"]["name"], [side.get("away", "")]):
@@ -421,7 +425,7 @@ def run(day: str | None = None):
     # a re-run studies what it hasn't studied yet (what it has is frozen anyway)
     done = {r["fixture_id"] for r in json.loads((PICKS / f"{day}.json").read_text()).get("fixtures", [])} \
         if (PICKS / f"{day}.json").exists() and os.environ.get("VIGIL_REBUILD_DAY") != "1" else set()
-    seen, elig = set(done), []
+    seen, elig = set(done) | yesterdays_matches(day), []   # a match studied yesterday is not decided again
     for f in pool:
         if f["league"]["id"] in ALL_COMPS and in_scope(f) and f["fixture"]["status"]["short"] == "NS" and f["fixture"]["id"] not in seen \
                 and now < datetime.fromisoformat(f["fixture"]["date"]) <= until:
@@ -960,6 +964,53 @@ def live_rule(r: dict, c: dict) -> dict | None:
     return {"slug": slug, "event": str(r["fixture_id"]), "win": rule["win"], "push": rule.get("push"), "player": who or None}
 
 
+CARRY_FROM_HOURS = 3   # yesterday's calls kicking off within 3 hours before midnight, or after it
+
+
+def carried(day: str) -> list[dict]:
+    """The day before's calls on matches still to play (or in play) when this day's board is made:
+    a 01:30 kickoff picked yesterday stays visible, graded and live-coloured until it is settled."""
+    prev = (date.fromisoformat(day) - timedelta(days=1)).isoformat()
+    p = PICKS / f"{prev}.json"
+    if not p.exists():
+        return []
+    doc = json.loads(p.read_text())
+    start = datetime.fromisoformat(f"{day}T00:00:00").replace(tzinfo=TZ) - timedelta(hours=CARRY_FROM_HOURS)
+    late = lambda r: datetime.fromisoformat(r["kickoff"]) >= start
+    by_id = {r["fixture_id"]: r for r in doc.get("fixtures", [])}
+    out = []
+    for r in doc.get("fixtures", []):
+        if r.get("classification") == "RELEVANT" and r.get("pick") and late(r):
+            out.append(("Machine", r, r["pick"]))
+    o = doc.get("the_one")
+    if o and o.get("fixture_id") in by_id and late(by_id[o["fixture_id"]]):
+        r = by_id[o["fixture_id"]]
+        c = next((c for c in [r.get("pick")] + list(r.get("options") or []) if c and c.get("id") == o.get("id")), o)
+        out.append(("Admin's One", r, c))
+    sp = ROOT / "data" / "v1" / "slips" / f"number-{prev}.json"
+    if sp.exists():
+        for leg in json.loads(sp.read_text()).get("legs") or []:
+            r = by_id.get(leg["fixture_id"])
+            if r and late(r):
+                c = next((c for c in list(r.get("options") or []) if c.get("id") == leg["id"]), leg)
+                out.append(("The Number", r, c))
+    return [{k: r.get(k) for k in ("fixture_id", "kickoff", "competition", "home", "away", "final_score")} |
+            {"from": prev, "product": prod,
+             "pick": {"market": c["market"], "selection": c["selection"], "min_odds": c.get("min_odds"),
+                      "result": c.get("result"), "withdrawn": c.get("withdrawn", False),
+                      "chance": c.get("p_base"), "normal": c.get("normal")},
+             "live": live_rule(r, c), "prediction": _pub_prediction(r["prediction"]) if r.get("prediction") else None}
+            for prod, r, c in out]
+
+
+def yesterdays_matches(day: str) -> set:
+    """Every match the day before already studied and kicking off on this day: decided once, never twice."""
+    prev = PICKS / f"{(date.fromisoformat(day) - timedelta(days=1)).isoformat()}.json"
+    if not prev.exists():
+        return set()
+    return {r["fixture_id"] for r in json.loads(prev.read_text()).get("fixtures", [])}
+
+
 def public(doc: dict):
     """Black box: market pick (min odds), goalscorers, correct score. Nothing else."""
     core = {}
@@ -995,7 +1046,7 @@ def public(doc: dict):
                                "result": graded.get("result")},
                       "live": live_rule(r, ln), "prediction": _pub_prediction(r["prediction"]) if r.get("prediction") else None})
     pub = {"date": doc["date"], "generated_at": doc["generated_at"], "core": core, "studied": doc["studied"], "pick_bar": doc.get("pick_bar"),
-           "eligible": doc.get("eligible"), "fixtures": fx, "irrelevant": quiet}
+           "eligible": doc.get("eligible"), "fixtures": fx, "irrelevant": quiet, "carried": carried(doc["date"])}
     (ROOT / "app" / "latest.json").write_text(json.dumps(pub, indent=1, default=float))
     _settle_slip(ROOT / "app" / "number.json", doc, number)
     try:   # an outside clock on the day's calls (OpenTimestamps)
@@ -1149,7 +1200,10 @@ def grade(days_back: int = 3):
                 if not slug:
                     continue
                 m = None
-                for dd in {ko.astimezone(timezone.utc).date().isoformat(), ko.date().isoformat()}:
+                # ESPN files a match under its American date: a late kickoff in Lagos is the day before there
+                from zoneinfo import ZoneInfo as _Z
+                for dd in {ko.astimezone(timezone.utc).date().isoformat(), ko.date().isoformat(),
+                           ko.astimezone(_Z("America/New_York")).date().isoformat()}:
                     key = (slug, dd)
                     if key not in cache:
                         try:
@@ -1218,13 +1272,22 @@ def grade(days_back: int = 3):
             o = doc.get("the_one")
             if o:
                 r1 = next((f for f in doc["fixtures"] if f["fixture_id"] == o["fixture_id"]), None)
-                if r1 and (r1.get("pick") or {}).get("result"):
-                    o["result"] = r1["pick"]["result"]
+                c1 = next((c for c in [(r1 or {}).get("pick")] + list((r1 or {}).get("options") or [])
+                           if c and c.get("id") == o.get("id")), None)    # its own call, never the Machine's
+                if c1 and c1.get("result"):
+                    o["result"] = c1["result"]
                 ledger(day, o)
             path.write_text(json.dumps(doc, indent=1, default=float))
             if json.loads((PICKS / "latest.json").read_text()).get("date") == day:
                 (PICKS / "latest.json").write_text(path.read_text())
                 public(doc)
+            else:      # yesterday's late matches live on today's board: refresh their results there
+                try:
+                    today_doc = json.loads((PICKS / "latest.json").read_text())
+                    if today_doc.get("fixtures") is not None and today_doc.get("date", "") > day:
+                        public(today_doc)
+                except Exception as exc:
+                    print("republish after grading", exc)
     summarise()
 
 

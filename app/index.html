@@ -339,6 +339,7 @@ async function renderBrief(){
       <div class="y"><b>${won}</b><span>Landed</span></div>
       <div class="r"><b>${done.length - won}</b><span>Missed</span></div></div>`
       : `<p class="lead">The Machine publishes after its midnight run, around 01:15.</p>`}
+    ${(DOC?.carried || []).filter(f => !f.pick.result).length ? `<h2>From yesterday, still to settle</h2>${DOC.carried.filter(f => !f.pick.result).map(carriedHTML).join("")}` : ""}
     ${next ? `<h2>Next relevant</h2>${callHTML(next)}` : ""}
     <h2>Admin and The Number</h2>
     <div class="duo">
@@ -396,6 +397,16 @@ function typeOut(el, text){   // the one moment of motion: the greeting is typed
 }
 
 /* ------------------------------------------------------------- the Machine */
+function carriedHTML(f){
+  const p = f.pick;
+  return `<article class="subject ${p.result || ""}"${liveAttr(f.live, p.result)}>
+    <div class="head"><span>${hhmm(f.kickoff)} / ${esc(f.competition)}</span><span class="st">${f.final_score ? esc(f.final_score) + " / " : ""}${p.result ? RESULT[p.result] : esc(f.product)}</span></div>
+    <div class="match">${esc(f.home)} v ${esc(f.away)}</div>
+    <div class="say">${esc(sideName(p.selection, {...f, market: p.market}))}</div>
+    <div class="nowline"></div>
+    <div class="mk">${esc(mkName(p.market, f))}${odds(p)}${p.chance != null ? `, <b>${Math.round(100 * p.chance)}%</b>` : ""}. ${esc(f.product)}, called ${fmt(f.from + "T12:00:00Z", {weekday:"short", day:"numeric", month:"short"})}.</div>
+  </article>`;
+}
 function leanHTML(q){
   const l = q.lean;
   return `<article class="subject quiet lean ${l.result || ""}" data-lean="${esc(q.fixture_id)}" tabindex="0"${liveAttr(q.live, l.result)}>
@@ -418,6 +429,8 @@ function renderMachine(){
   const calls = (DOC?.fixtures || []).filter(f => f.pick).sort((a, b) => a.kickoff.localeCompare(b.kickoff));
   const r = SUM?.record || {};
   let h = `<p class="lbl" style="margin-top:6px">The Machine</p><h1>Relevant</h1><p class="date">${DOC ? `${DOC.studied} observed / ${calls.length} relevant / ${DOC.studied - calls.length} irrelevant` : "Waiting for the midnight run"}</p>`;
+  const carry = (DOC?.carried || []).slice().sort((a, b) => a.kickoff.localeCompare(b.kickoff));
+  if (carry.length) h += `<h2>Still in play from yesterday</h2>${carry.map(carriedHTML).join("")}<h2>Today</h2>`;
   h += calls.length ? calls.map(callHTML).join("") : `<div class="subject quiet"><div class="silent">No relevant numbers.</div><p class="note">Nothing was strong enough today. The Machine stays silent rather than guess.</p></div>`;
   const quiet = (DOC?.irrelevant || []).slice().sort((a, b) => a.kickoff.localeCompare(b.kickoff));
   if (quiet.length) h += `<h2>Irrelevant</h2><p class="note" style="margin-top:0">Matches it observed and knows nothing special about. Its lean on each, for what it's worth: not a call, never counted as one, kept as the control its real calls are measured against.</p>${quiet.map(leanHTML).join("")}`;
