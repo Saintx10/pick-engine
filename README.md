@@ -25,7 +25,7 @@ and delivers one evidence-backed pick per fixture (or **NO BET**), plus a
 | Historical memory (top 5 leagues, 2019/20 onward) | `machine/history.py` | ✅ |
 | Base team models (goals, corners, shots, SOT, fouls, cards) | `machine/models.py` | ✅ |
 | Walk-forward backtest vs closing odds | `machine/backtest.py` | ✅ |
-| Live data (API-Football) with daily request budget | `machine/apifootball.py`, `machine/daily.py` | ✅ |
+| Live data from free feeds (ESPN, football-data.org) | `machine/freefeed.py`, `machine/daily.py` | ✅ |
 | Six parameters, market anchoring, devil's advocate, gates | `machine/parameters.py`, `machine/market.py`, `machine/decide.py` | ✅ |
 | Lineup thesis check (hourly) | `machine/thesis.py` | ✅ |
 | Grading, ledger, learning, champion vs challenger | `machine/grade.py`, `machine/learn.py` | ✅ |

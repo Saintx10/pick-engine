@@ -31,13 +31,12 @@ from . import players as PL
 from .funnel import N
 from .v1.engine import MIN_ODDS
 from .anomaly import scan
-from .apifootball import ApiFootball as _ApiFootball
 from .freefeed import FreeFeed
 
 
-def ApiFootball(day=None):
-    """API-Football only if asked for (USE_API_FOOTBALL=1); otherwise the free feeds."""
-    return _ApiFootball(day=day) if os.environ.get("USE_API_FOOTBALL") == "1" else FreeFeed(day=day)
+def feed(day=None):
+    """Fixtures, line-ups and results: the free feeds (ESPN and football-data.org). No paid API."""
+    return FreeFeed(day=day)
 from .config import COMPETITIONS, MLS, TIMEZONE
 from .daily import (ALL_COMPS, NATIONAL_COMPS, NEUTRAL_COMPS, PICKS, ROOT, TZ, apply_elo, gather, save_dossiers,
                     load_dossiers, window_end)
@@ -198,7 +197,7 @@ def teamsheet(lo: int = 25, hi: int = 95):
     history = load(refresh_current=False)
     models = {code: fit_league(history, code, pd.Timestamp(day)) for code in {c[2] for c in ALL_COMPS.values() if c[2]}}
     ds = {d["fixture_id"]: d for d in load_dossiers(day, models)}
-    api = ApiFootball(day=day)
+    api = feed(day=day)
     from .market import parse_odds
     for r in soon:
         d = ds.get(r["fixture_id"])
@@ -417,7 +416,7 @@ def run(day: str | None = None):
     history = load(refresh_current=True)
     JU.use(history)
     models = {code: fit_league(history, code, pd.Timestamp(day)) for code in {c[2] for c in ALL_COMPS.values() if c[2]}}
-    api = ApiFootball(day=day)
+    api = feed(day=day)
     until = window_end(day)
     pool = api.get("fixtures", date=day, timezone=TIMEZONE)
     try:
@@ -1147,7 +1146,7 @@ def recheck(window_h: float = 5.0):
     if not path.exists():
         return
     doc = json.loads(path.read_text())
-    api = ApiFootball(day=day)
+    api = feed(day=day)
     from .market import parse_odds
     changed = False
     with db.session() as c:

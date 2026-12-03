@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 
 import numpy as np
 
-from .apifootball import ApiFootball
+from .freefeed import FreeFeed
 from .config import RESERVED_REQUESTS, TIMEZONE
 
 # grading must leave enough requests for the morning research and checks
@@ -151,7 +151,7 @@ def rows_for(day: str, doc: dict, brain: str, results: dict) -> list[dict]:
     return rows
 
 
-def grade_day(day: str, api: ApiFootball) -> int:
+def grade_day(day: str, api: FreeFeed) -> int:
     picks_path = ROOT / "data" / "picks" / f"{day}.json"
     if not picks_path.exists():
         return 0
@@ -232,7 +232,7 @@ def main():
     a = ap.parse_args()
     today = datetime.now(ZoneInfo(TIMEZONE)).date()
     days = [a.date] if a.date else [(today - timedelta(days=k)).isoformat() for k in (3, 2, 1)]
-    api = ApiFootball(day=today.isoformat())
+    api = FreeFeed(day=today.isoformat())
     for d in days:
         print(d, "graded rows:", grade_day(d, api))
 

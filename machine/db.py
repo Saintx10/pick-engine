@@ -125,9 +125,9 @@ def point_in_time(c: sqlite3.Connection, table: str, match_id: str, kickoff_utc:
 
 
 # ------------------------------------------------------------------ quotas
-QUOTAS = {"api_football": ("day", 100), "odds_api": ("month", 500), "football_data_org": ("minute", 10),
+QUOTAS = {"odds_api": ("month", 500), "football_data_org": ("minute", 10),
           "oddspapi": ("month", 250), "gdelt": ("day", 2000)}
-RESERVE = {"api_football": 6, "odds_api": 20}
+RESERVE = {"odds_api": 20}
 
 
 def period(source: str) -> str:

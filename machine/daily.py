@@ -1,6 +1,6 @@
 """The 9am run: observe today's fixtures, research them, decide, publish.
 
-    python -m machine.daily            # live (needs API_FOOTBALL_KEY)
+    python -m machine.daily            # live (free feeds)
     python -m machine.daily --date 2026-11-22
 """
 from __future__ import annotations
@@ -17,7 +17,11 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 
 from . import parameters as P
-from .apifootball import ApiFootball, BudgetExceeded
+from .freefeed import FreeFeed
+
+
+class BudgetExceeded(Exception):
+    """A feed ran out of requests for today."""
 from .config import (COMPETITIONS, GATES, MAX_FIXTURES, MLS, MLS_MAX, MLS_MIN, OVERNIGHT_UNTIL,
                      RESERVED_REQUESTS, TIMEZONE, WEIGHTS)
 from . import elo
@@ -157,7 +161,7 @@ def form_from_history(history: pd.DataFrame, code: str, team: str, day: str) -> 
 RESULTS = ROOT / "data" / "results"
 
 
-def archive_results(api: ApiFootball, day: str, days_back: int = 1) -> list[dict]:
+def archive_results(api: FreeFeed, day: str, days_back: int = 1) -> list[dict]:
     """Keep a compact archive of finished top-competition fixtures (all
     competitions, including Europe and internationals). One request per day
     not yet archived; later runs reuse the archive."""
@@ -258,7 +262,7 @@ def apply_elo(d: dict, models: dict | None = None) -> None:
                 "home_as": e["home"][0], "away_as": e["away"][0]}
 
 
-def gather(api: ApiFootball, day: str, now: datetime, models: dict, history: pd.DataFrame,
+def gather(api: FreeFeed, day: str, now: datetime, models: dict, history: pd.DataFrame,
            existing: dict | None = None, fixtures: list | None = None, lineup_api: bool = True) -> list[dict]:
     until = window_end(day)
     pool = [] if fixtures is not None else api.get("fixtures", date=day, timezone=TIMEZONE)
@@ -557,7 +561,7 @@ def main():
         path = publish(day, dossiers, decisions, old.get("requests_used", 0), state)
         print(f"{day}: replayed {len(dossiers)} fixtures ({keep} already started kept as published) -> {path}")
         return
-    api = ApiFootball(day=day)
+    api = FreeFeed(day=day)
     existing = {d["fixture_id"]: d for d in load_dossiers(day, models)} if a.refresh else None
     dossiers = gather(api, day, now, models, history, existing)
     save_dossiers(day, dossiers)
