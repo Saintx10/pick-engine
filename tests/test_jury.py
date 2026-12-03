@@ -15,7 +15,7 @@ def _dossier():
 
 
 def _rows():
-    return {cid: {"id": cid, "market": cid, "selection": cid, "min_odds": 1.5} for cid in JU.SETTLE}
+    return {cid: {"id": cid, "market": cid, "selection": cid, "min_odds": 1.5} for cid in JU.SETTLE_IDS}
 
 
 def test_unanimous_home_or_draw_and_juror_8():
@@ -26,7 +26,7 @@ def test_unanimous_home_or_draw_and_juror_8():
     verdicts, _ = JU.hear(_dossier(), _rows(), 1.30)
     ids = [c["id"] for c in verdicts]
     assert "1x2-home" in ids and "double-chance-draw-or-away" not in ids
-    assert all(all(j["yes"] for j in c["jury"]) for c in verdicts)
+    assert all(all(j["yes"] is not False for j in c["jury"]) for c in verdicts)
     assert all(c["min_odds"] >= 1.30 for c in verdicts)
     # Juror 8: they met last month and the away side won, so a home call is now hung
     JU.use(_hist(rows + [("2026-11-20", "A", "H", 1, 0)]))

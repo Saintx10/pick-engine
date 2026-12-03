@@ -29,17 +29,23 @@
    "from": "2026-12-04",
    "fingerprint": "e9b8f6524e4e185d",
    "note": "Admin, 3 Dec: NO MORE CALC. The Machine now decides by the Jury (machine/jury.py, inspired by 12 Angry Men): each call is put to jurors who check plain facts from the clubs' last six games, plus Juror 8 (the last meeting). A call is made only on a unanimous verdict, at a price of at least 1.30, the shortest such price per match. A call short by one juror is shown as a hung jury in the Irrelevant slot, never counted. Admin's One and The Number are unchanged. Supersedes R4 before it published anything."
+  },
+  {
+   "version": "R6",
+   "from": "2026-12-04",
+   "fingerprint": "5441b355857a38ea",
+   "note": "Admin, 4 Dec: each juror has its own mentality and its own evidence, and the Jury is written in JavaScript (machine/jury.js). Seven jurors: the Accountant (record at this ground), the Form Reader (last 3), the Skeptic (the one bad sign), the Historian (last two meetings), the Traveller (rest), the Doctor (team news), the Crowd (bookmakers). Silent when they have nothing to go on; a call needs no No and at least three voices. Supersedes R5 before it published anything."
   }
  ],
- "version": "R5",
- "fingerprint": "e9b8f6524e4e185d",
+ "version": "R6",
+ "fingerprint": "5441b355857a38ea",
  "rules": {
   "doctrine": "DOCTRINE D2\n# Written by Admin on 3 December 2026: the Machine speaks only at odds of 1.30 or more; Admin's One sits between 1.50 and 2.50.\nSPEAK WHEN ABOVE NORMAL >= 0.14\nSPEAK ONLY AT ODDS >= 1.30\nLIMIT CARDS TO 3 PER DAY\nLIMIT CORNERS TO 3 PER DAY\nLIMIT OTHERS TO 3 PER DAY\nLISTEN early_prices\nLISTEN team_sheets\nLISTEN table_and_form\nLISTEN shots_and_rates\nLISTEN cup_history\nNUMBER SURE 0.70 LEGS 6 KINDS 2\nONE ODDS 1.50 TO 2.50 HOLD 0.90\nMUTABLE LIMIT LISTEN SPEAK\n",
   "machine": {
    "pick_bar_from": "the Doctrine's SPEAK statement",
    "choose_by": "honest chance x strength",
    "decides_by": "the Jury",
-   "jury": "266df5da5fdbf19e",
+   "jury": "91fe73e408daf199",
    "family_lift": 0.08,
    "family_keep": 0.75,
    "strong": 0.2,

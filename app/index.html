@@ -98,7 +98,7 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .meter.big{height:12px;margin-top:18px} .meter.big b{top:3px;bottom:3px}
 .lean .lean-say{font-size:26px;color:var(--dim)}
 .lean .meter b{background:var(--text)}
-.jury .yes{color:var(--win)} .jury .no{color:var(--threat)}
+.jury .yes{color:var(--win)} .jury .no{color:var(--threat)} .jury .sil{color:var(--dim)} .jury b{font-weight:600}
 .subject[data-dossier],.subject[data-lean]{cursor:pointer}
 /* the boot: once a session, the Machine comes online */
 .boot{position:fixed;inset:0;z-index:90;background:var(--void);display:flex;flex-direction:column;justify-content:center;
@@ -255,8 +255,8 @@ function scorerLine(f){     // the projected score only: Relevant never predicts
   return `<div class="fut">Projected <b>${esc(pr.score)}</b>${pr.score === "0-0" ? ", no goals" : ""}</div>`;
 }
 let REMIND = JSON.parse(store.get("vigil.remind", "{}"));
-const votes = j => { const y = j.filter(x => x.yes).length; return `${y}–${j.length - y}`; };
-function verdictLine(p){ return p.jury ? (p.jury.every(x => x.yes) ? `Unanimous, ${votes(p.jury)}` : `Hung jury, ${votes(p.jury)}`) : ""; }
+const votes = j => `${j.filter(x => x.yes === true).length}–${j.filter(x => x.yes === false).length}`;
+function verdictLine(p){ return p.jury ? (p.jury.some(x => x.yes === false) ? `Hung jury, ${votes(p.jury)}` : `Unanimous, ${votes(p.jury)}`) : ""; }
 function odds(p){ return p.min_odds ? `, at least <b>${Number(p.min_odds).toFixed(2)}</b>` : ""; }
 function callHTML(f){
   const p = f.pick, gone = p.withdrawn, live = new Date(f.kickoff) > Date.now();
@@ -410,10 +410,10 @@ function juryDossier(f, c, isLean){
     <p class="date">${fmt(f.kickoff, {weekday:"long", day:"numeric", month:"long"})}, ${hhmm(f.kickoff)}</p>
     <ul class="cal" style="margin-top:16px">${rows.map(([a, b]) => `<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join("")}</ul>
     <h2>The jury</h2>
-    <ul class="cal jury">${c.jury.map(j => `<li><span>${esc(j.said)}</span><span class="${j.yes ? "yes" : "no"}">${j.yes ? "Yes" : "No"}</span></li>`).join("")}</ul>
+    <ul class="cal jury">${c.jury.map(j => `<li><span>${j.juror ? `<b>${esc(j.juror)}</b><br>` : ""}${esc(j.said)}</span><span class="${j.yes === true ? "yes" : j.yes === false ? "no" : "sil"}">${j.yes === true ? "Yes" : j.yes === false ? "No" : "Silent"}</span></li>`).join("")}</ul>
     <p class="journal" style="margin-top:18px">${isLean
       ? "Hung jury: every juror but one agreed. One doubter is enough, so this is not a call and is never counted as one."
-      : "Relevant: every juror agreed. Each one checked a plain fact from the clubs' last six games, and Juror 8 checked the last time they met. No models, no percentages."}</p>`;
+      : "Relevant: nobody on the jury said no. Seven jurors, each looking at something different: the record at this ground, the last three games, the one bad sign, the last meetings, rest, team news and the bookmakers. A juror with nothing to go on stays silent. No models, no percentages."}</p>`;
   openLayer("dossier");
 }
 let TYPED = false;

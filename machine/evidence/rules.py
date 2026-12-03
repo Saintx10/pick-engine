@@ -39,7 +39,7 @@ def current() -> dict:
 
 def _jury() -> str:
     """The Jury's text itself: any change to a juror is a new rules version."""
-    return hashlib.sha256((ROOT / "machine" / "jury.py").read_bytes()).hexdigest()[:16]
+    return hashlib.sha256((ROOT / "machine" / "jury.js").read_bytes() + (ROOT / "machine" / "jury.py").read_bytes()).hexdigest()[:16]
 
 
 def _choose_by() -> str:
