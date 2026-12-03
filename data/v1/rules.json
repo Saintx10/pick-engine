@@ -17,14 +17,21 @@
    "from": "2026-12-04",
    "fingerprint": "8377e01478264c86",
    "note": "Admin, 3 Dec: the Machine speaks only at odds of 1.30 or more; Admin's One between 1.50 and 2.50; no goalscorer calls; every stated chance is honest (pulled back toward normal by what its kind of market really delivered on unseen matches); silent matches get a marked lean, kept as the control group. Doctrine D2."
+  },
+  {
+   "version": "R4",
+   "from": "2026-12-04",
+   "fingerprint": "78f7e78f43238e31",
+   "note": "Admin, 3 Dec (\"upgrade it\"): among the calls it trusts on a match, the Machine now chooses by honest chance x strength instead of strength alone. Blind test on 17,093 unseen league matches (models trained before July 2022), search and confirm halves, 10,000 paired resamples: 64.0% landed instead of 57.6%, the same edge over an ordinary match (+0.004, 90% interval 0 to +0.009), about 5 points better per unit at real closing prices; typical price 1.47 instead of 1.61, always at least 1.30. Everything else as R3. Tested and rejected the same night: the Precogs (four-witness agreement) as the brain, as a veto, and as a blend."
   }
  ],
- "version": "R3",
- "fingerprint": "8377e01478264c86",
+ "version": "R4",
+ "fingerprint": "78f7e78f43238e31",
  "rules": {
   "doctrine": "DOCTRINE D2\n# Written by Admin on 3 December 2026: the Machine speaks only at odds of 1.30 or more; Admin's One sits between 1.50 and 2.50.\nSPEAK WHEN ABOVE NORMAL >= 0.14\nSPEAK ONLY AT ODDS >= 1.30\nLIMIT CARDS TO 3 PER DAY\nLIMIT CORNERS TO 3 PER DAY\nLIMIT OTHERS TO 3 PER DAY\nLISTEN early_prices\nLISTEN team_sheets\nLISTEN table_and_form\nLISTEN shots_and_rates\nLISTEN cup_history\nNUMBER SURE 0.70 LEGS 6 KINDS 2\nONE ODDS 1.50 TO 2.50 HOLD 0.90\nMUTABLE LIMIT LISTEN SPEAK\n",
   "machine": {
    "pick_bar_from": "the Doctrine's SPEAK statement",
+   "choose_by": "honest chance x strength",
    "family_lift": 0.08,
    "family_keep": 0.75,
    "strong": 0.2,

@@ -86,7 +86,7 @@ def _family(market: str) -> str:
 def contribution(C: pd.DataFrame, n: int, d: L.Doctrine, keep_rows: bool = False):
     """Per match (n of them): what the Doctrine delivered there (landed - normal), 0 if silent.
     keep_rows: the spoken calls themselves instead."""
-    s = C[C["above"] >= d.speak].sort_values(["date", "strength"], ascending=[True, False])
+    s = C[C["above"] >= d.speak].sort_values(["date", "rank" if "rank" in C else "strength"], ascending=[True, False])
     out = np.zeros(n)
     used, kept = {}, []
     for r in s.itertuples():

@@ -44,8 +44,10 @@ G = ["goals and result", "cards", "corners"]
 
 
 def _choose(idx, df, X, A, B, fam, thr, rel) -> pd.DataFrame:
-    """Replay the Machine's choice on each match in idx: its strongest call (blind models)."""
+    """Replay the Machine's choice on each match in idx (blind models): among the calls it trusts, the one
+    with the highest honest chance x strength (engine.rank, R4)."""
     lg = df["league"].to_numpy()[idx]
+    br = np.full(len(idx), -1.0)
     bs, ba, by, bg, bp, bb = (np.full(len(idx), -1.0), np.zeros(len(idx)), np.zeros(len(idx)), np.zeros(len(idx), int),
                               np.zeros(len(idx)), np.zeros(len(idx)))
     bmk = np.empty(len(idx), dtype=object)
@@ -64,13 +66,16 @@ def _choose(idx, df, X, A, B, fam, thr, rel) -> pd.DataFrame:
             y, ok = MK.labels(entries[mid], A)
             base = np.array([nr.get(l, nr["_all"]) for l in lg])
             above = p[:, j] - base
-            s = np.maximum(above, 0) * min(rel.get(name, 0), 1)
-            win = ok[idx] & (above >= thr[name]) & (s > bs)
+            r_ = min(max(rel.get(name, 0), 0), 1)
+            s = np.maximum(above, 0) * r_
+            rk = (base + r_ * above) * s                       # honest chance x strength
+            win = ok[idx] & (above >= thr[name]) & (rk > br)
+            br[win] = rk[win]
             bs[win], ba[win], by[win], bp[win], bb[win] = s[win], above[win], y[idx][win], p[win, j], base[win]
             bg[win] = G.index(_group(entries[mid]["market"]))
             bmk[win] = entries[mid]["market"]
     m = bs >= 0
-    return pd.DataFrame({"strength": bs[m], "above": ba[m], "y": by[m], "group": [G[g] for g in bg[m]],
+    return pd.DataFrame({"strength": bs[m], "rank": br[m], "above": ba[m], "y": by[m], "group": [G[g] for g in bg[m]],
                          "p": bp[m], "base": bb[m], "league": lg[m], "pos": np.asarray(idx)[m],
                          "date": df["date"].to_numpy()[np.asarray(idx)[m]], "market": bmk[m]})
 

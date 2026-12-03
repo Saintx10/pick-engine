@@ -595,7 +595,7 @@ def diversify(sims: list[dict]) -> None:
     survivor from another family (if they have one)."""
     used: dict[str, int] = {}
     order = sorted([s for s in sims if s and s.get("survivors")],
-                   key=lambda s: -s["survivors"][0].get("strength", s["survivors"][0]["room"]))
+                   key=lambda s: -s["survivors"][0].get("rank", s["survivors"][0].get("strength", s["survivors"][0]["room"])))
     for s in order:
         s["pick"] = next((c for c in s["survivors"] if used.get(_family(c["market"]), 0) < cap_for(_family(c["market"]))
                           and (c.get("min_odds") or 0) >= DOCTRINE.min_odds), None)

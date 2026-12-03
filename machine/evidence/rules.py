@@ -22,7 +22,7 @@ def current() -> dict:
     from ..doctrine.lang import current as doctrine
     return {
         "doctrine": doctrine().text(),
-        "machine": {"pick_bar_from": "the Doctrine's SPEAK statement",
+        "machine": {"pick_bar_from": "the Doctrine's SPEAK statement", "choose_by": _choose_by(),
                     "family_lift": MK.LIFT, "family_keep": MK.KEEP, "strong": SEL.STRONG,
                     "family_cap": FI.FAMILY_CAP, "study": [FI.MIN_STUDY, FI.MAX_STUDY], "frozen_days": FI.FROZEN,
                     "cups_min_blind_calls": SEL.MIN_CUP,
@@ -35,6 +35,11 @@ def current() -> dict:
         "independence": {"min_losing_futures": FI.MIN_LOSING_FUTURES,
                          "reads": "lower of this match's futures and 240k real matches"},
     }
+
+
+def _choose_by() -> str:
+    from ..v1 import engine as V1E
+    return V1E.CHOOSE_BY
 
 
 def fingerprint(rules: dict | None = None) -> str:
