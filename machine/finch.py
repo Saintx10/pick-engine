@@ -50,6 +50,7 @@ from .registry import live as live_model
 from .statlines import anchor_stats
 from .future import one_future
 from .v1 import engine as V1E
+from . import jury as JU
 from .v1 import memory_v1 as V1M
 from .v1 import score as V1S
 from .brain import ratings as RT
@@ -414,6 +415,7 @@ def run(day: str | None = None):
         raise SystemExit("No sealed LIVE brain: run `python -m machine.brain build` then `python -m machine.registry init`")
     art, version = lm_
     history = load(refresh_current=True)
+    JU.use(history)
     models = {code: fit_league(history, code, pd.Timestamp(day)) for code in {c[2] for c in ALL_COMPS.values() if c[2]}}
     api = ApiFootball(day=day)
     until = window_end(day)
@@ -527,7 +529,7 @@ def independence(sim: dict) -> None:
         are judged on how real matches behave, not on the simulation).
     Finch and The Number may only use a call that still holds there."""
     masks, pick = sim.pop("_masks", {}), sim.get("pick")
-    for c in sim.get("survivors") or []:
+    for c in (sim.get("survivors") or []) + (sim.get("machine_survivors") or []):
         c["is_pick"] = bool(pick) and c["id"] == pick["id"]
         c["p_if_pick_loses"] = None
         if not pick or c["is_pick"]:
@@ -581,6 +583,8 @@ def lean(sim: dict) -> dict | None:
     held = [c for c in sim.get("survivors") or [] if (c.get("min_odds") or 0) >= floor]
     if held:
         return {**held[0], "lean_kind": "held back"}
+    if "hung" in sim:            # R5: the Jury's near-verdict, short by one juror; nothing else
+        return {**sim["hung"], "lean_kind": "hung jury"} if sim["hung"] else None
     rows = [c for c in (sim.get("rows") or {}).values() if "@" not in c["id"] and (c.get("min_odds") or 0) >= floor
             and (c.get("p_base") or 0) >= 0.45 and (c.get("above_normal") or 0) > 0]
     if not rows:
@@ -620,16 +624,25 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
         if sim is None:
             items.append((d, {}, None, {}))
             continue
+        # R5: the Jury decides (machine/jury.py). The models' reads stay only as the pool
+        # Admin's One and The Number choose from, and for the numbers shown beside a call.
+        verdicts, hung = JU.hear(d, sim.get("rows") or {}, DOCTRINE.min_odds)
+        vid = {c["id"] for c in verdicts}
+        sim["machine_survivors"] = [c for c in sim.get("survivors") or [] if c["id"] not in vid]
+        sim["survivors"], sim["hung"] = verdicts, hung
+        sim["classification"] = "RELEVANT" if verdicts else "IRRELEVANT"
+        sim["pick"] = verdicts[0] if verdicts else None
         known = {s_: bool(((d.get("lineup") or {}).get(s_) or {}).get("known")) for s_ in ("home", "away")}
         tell = lambda c: one_future(sim["F"], [], 0.0, c, CATALOG.get(c["id"].partition("@")[0], {}).get("rule") if c else None,
                                     known, doubt_scores=sim["doubt_scores"], chance=sim["chance"], name_p=V1E.NAME_P,
                                     tail=(sart or {}).get("constants", {}).get("tail"))
-        sim["futures"] = {c["id"]: tell(c) for c in (sim.get("survivors") or [])[:8]}
+        sim["futures"] = {c["id"]: tell(c) for c in (sim.get("survivors") or [])[:8]
+                          + ([sim["hung"]] if sim.get("hung") else [])}
         sim["futures"][None] = tell(None)
         # where each call wins, future by future (to keep Finch and The Number free of the Machine's pick)
         from .future import _pick_mask
         sim["_masks"] = {}
-        for c in sim.get("survivors") or []:
+        for c in (sim.get("survivors") or []) + sim["machine_survivors"]:
             m = _pick_mask(sim["F"], c, CATALOG.get(c["id"].partition("@")[0], {}).get("rule"))
             if m is not None:
                 sim["_masks"][c["id"]] = np.packbits(m)
@@ -665,14 +678,15 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
                                                          "room", "odds_seen", "priced", "min_odds", "memory", "knows",
                                                          "reliability", "normal", "above_normal",
                                                          "p_if_pick_loses", "is_pick")}
-                                  for c in ((sim.get("survivors") or [])[:8]
+                                  for c in ((sim.get("survivors") or [])[:4] + (sim.get("machine_survivors") or [])[:8]
                                             + [l for l in (sim.get("legs") or []) if (l.get("min_odds") or 0) >= 1.45][:8]
                                             + (sim.get("legs") or [])[:4])]
                 if sim.get("lean"):     # graded with the options, published apart, never one of its calls
                     lid = sim["lean"]["id"]
                     rec["lean"] = {k: sim["lean"].get(k) for k in ("id", "market", "selection", "p_base", "p_worst",
                                                                    "normal", "above_normal", "min_odds", "odds_seen",
-                                                                   "priced", "knows", "reliability", "lean_kind")}
+                                                                   "priced", "knows", "reliability", "lean_kind", "jury",
+                                                                   "verdict")}
                     if lid not in {o["id"] for o in rec["options"]}:
                         rec["options"].append({k: sim["lean"].get(k) for k in rec["options"][0].keys()} if rec["options"]
                                               else {k: sim["lean"].get(k) for k in ("id", "market", "selection", "p_base")})
@@ -1031,7 +1045,7 @@ def public(doc: dict):
                             "result": p.get("result"), "withdrawn": p.get("withdrawn", False),
                             "proven_value": p.get("proven_value", False),
                             "chance": p.get("p_base"), "normal": p.get("normal"), "above_normal": p.get("above_normal"),
-                            "reliability": p.get("reliability")},
+                            "reliability": p.get("reliability"), "jury": p.get("jury"), "verdict": p.get("verdict")},
                    "live": live_rule(r, p),
                    "prediction": _pub_prediction(pr)})
     quiet = []     # the matches it observed and stayed silent on: its lean, clearly not a call
@@ -1043,6 +1057,7 @@ def public(doc: dict):
         quiet.append({k: r.get(k) for k in ("fixture_id", "kickoff", "competition", "home", "away", "final_score")} |
                      {"lean": {"market": ln["market"], "selection": ln["selection"], "min_odds": ln.get("min_odds"),
                                "chance": ln.get("p_base"), "normal": ln.get("normal"), "kind": ln.get("lean_kind"),
+                               "jury": ln.get("jury"),
                                "result": graded.get("result")},
                       "live": live_rule(r, ln), "prediction": _pub_prediction(r["prediction"]) if r.get("prediction") else None})
     pub = {"date": doc["date"], "generated_at": doc["generated_at"], "core": core, "studied": doc["studied"], "pick_bar": doc.get("pick_bar"),

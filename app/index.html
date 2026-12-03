@@ -98,6 +98,7 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .meter.big{height:12px;margin-top:18px} .meter.big b{top:3px;bottom:3px}
 .lean .lean-say{font-size:26px;color:var(--dim)}
 .lean .meter b{background:var(--text)}
+.jury .yes{color:var(--win)} .jury .no{color:var(--threat)}
 .subject[data-dossier],.subject[data-lean]{cursor:pointer}
 /* the boot: once a session, the Machine comes online */
 .boot{position:fixed;inset:0;z-index:90;background:var(--void);display:flex;flex-direction:column;justify-content:center;
@@ -254,6 +255,8 @@ function scorerLine(f){     // the projected score only: Relevant never predicts
   return `<div class="fut">Projected <b>${esc(pr.score)}</b>${pr.score === "0-0" ? ", no goals" : ""}</div>`;
 }
 let REMIND = JSON.parse(store.get("vigil.remind", "{}"));
+const votes = j => { const y = j.filter(x => x.yes).length; return `${y}–${j.length - y}`; };
+function verdictLine(p){ return p.jury ? (p.jury.every(x => x.yes) ? `Unanimous, ${votes(p.jury)}` : `Hung jury, ${votes(p.jury)}`) : ""; }
 function odds(p){ return p.min_odds ? `, at least <b>${Number(p.min_odds).toFixed(2)}</b>` : ""; }
 function callHTML(f){
   const p = f.pick, gone = p.withdrawn, live = new Date(f.kickoff) > Date.now();
@@ -263,8 +266,8 @@ function callHTML(f){
     <div class="match">${esc(f.home)} v ${esc(f.away)}</div>
     <div class="say">${esc(sideName(p.selection, {...f, market: p.market}))}</div>
     <div class="nowline"></div>
-    ${p.chance != null ? `<div class="meter" aria-hidden="true"><i style="width:${Math.round(100 * p.normal)}%"></i><b style="width:${Math.round(100 * p.chance)}%"></b></div>` : ""}
-    <div class="mk">${esc(mkName(p.market, f))}${odds(p)}${p.chance != null ? `, <b>${Math.round(100 * p.chance)}%</b> vs ${Math.round(100 * p.normal)}% normal` : ""}${gone ? ", withdrawn before kickoff" : ""}${live && !gone ? `<button class="bell" data-r="${esc(f.fixture_id)}" aria-pressed="${!!REMIND[f.fixture_id]}">${REMIND[f.fixture_id] ? "Reminder set" : "Remind me"}</button>` : ""}</div>
+    ${p.chance != null && !p.jury ? `<div class="meter" aria-hidden="true"><i style="width:${Math.round(100 * p.normal)}%"></i><b style="width:${Math.round(100 * p.chance)}%"></b></div>` : ""}
+    <div class="mk">${esc(mkName(p.market, f))}${odds(p)}${p.jury ? `. <b>${verdictLine(p)}</b>` : p.chance != null ? `, <b>${Math.round(100 * p.chance)}%</b> vs ${Math.round(100 * p.normal)}% normal` : ""}${gone ? ", withdrawn before kickoff" : ""}${live && !gone ? `<button class="bell" data-r="${esc(f.fixture_id)}" aria-pressed="${!!REMIND[f.fixture_id]}">${REMIND[f.fixture_id] ? "Reminder set" : "Remind me"}</button>` : ""}</div>
     ${scorerLine(f)}
   </article>`;
 }
@@ -371,6 +374,7 @@ function openDossier(id, isLean){
   if (!f) return;
   const c = isLean ? f.lean : f.pick;
   const pct = x => x == null ? "–" : `${Math.round(100 * x)}%`;
+  if (c.jury) return juryDossier(f, c, isLean);
   const rows = [
     ["Classification", isLean ? "Irrelevant" : "Relevant"],
     ["The call", `${sideName(c.selection, {...f, market: c.market})}, ${mkName(c.market, f)}`],
@@ -391,6 +395,25 @@ function openDossier(id, isLean){
     <p class="journal" style="margin-top:18px">${isLean
       ? "The Machine knows nothing special about this match. This is the strongest thing it reads, held to the same odds floor, shown because you asked to see it. It is not a call and is never counted as one; it is the control group its real calls must beat."
       : "Relevant: on this match the Machine reads something an ordinary match doesn't have, by more than its Doctrine demands, in a kind of market that kept its word on matches it had never seen. Its chance is stated honestly: pulled back by exactly what that kind of market has overstated before."}</p>`;
+  openLayer("dossier");
+}
+function juryDossier(f, c, isLean){
+  const rows = [
+    ["Classification", isLean ? "Irrelevant" : "Relevant"],
+    ["The call", `${sideName(c.selection, {...f, market: c.market})}, ${mkName(c.market, f)}`],
+    ["The verdict", verdictLine(c)],
+    ["Price", c.min_odds ? Number(c.min_odds).toFixed(2) : "–"],
+    ...(f.final_score ? [["Full time (90 minutes)", f.final_score]] : []),
+    ...(c.result ? [["Outcome", RESULT[c.result]]] : []),
+  ];
+  $("#dbody").innerHTML = `<p class="lbl">Subject / ${esc(f.competition)}</p><h1>${esc(f.home)} v ${esc(f.away)}</h1>
+    <p class="date">${fmt(f.kickoff, {weekday:"long", day:"numeric", month:"long"})}, ${hhmm(f.kickoff)}</p>
+    <ul class="cal" style="margin-top:16px">${rows.map(([a, b]) => `<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join("")}</ul>
+    <h2>The jury</h2>
+    <ul class="cal jury">${c.jury.map(j => `<li><span>${esc(j.said)}</span><span class="${j.yes ? "yes" : "no"}">${j.yes ? "Yes" : "No"}</span></li>`).join("")}</ul>
+    <p class="journal" style="margin-top:18px">${isLean
+      ? "Hung jury: every juror but one agreed. One doubter is enough, so this is not a call and is never counted as one."
+      : "Relevant: every juror agreed. Each one checked a plain fact from the clubs' last six games, and Juror 8 checked the last time they met. No models, no percentages."}</p>`;
   openLayer("dossier");
 }
 let TYPED = false;
@@ -420,7 +443,7 @@ function leanHTML(q){
     <div class="match">${esc(q.home)} v ${esc(q.away)}</div>
     <div class="say lean-say">${esc(sideName(l.selection, {...q, market: l.market}))}</div>
     <div class="nowline"></div>
-    <div class="mk">Lean: ${esc(mkName(l.market, q))}${odds(l)}${l.chance != null ? `, ${Math.round(100 * l.chance)}%` : ""}. Not a call.</div>
+    <div class="mk">Lean: ${esc(mkName(l.market, q))}${odds(l)}${l.jury ? `. ${verdictLine(l)}` : l.chance != null ? `, ${Math.round(100 * l.chance)}%` : ""}. Not a call.</div>
   </article>`;
 }
 function bindDossiers(root){

@@ -22,7 +22,7 @@ def current() -> dict:
     from ..doctrine.lang import current as doctrine
     return {
         "doctrine": doctrine().text(),
-        "machine": {"pick_bar_from": "the Doctrine's SPEAK statement", "choose_by": _choose_by(),
+        "machine": {"pick_bar_from": "the Doctrine's SPEAK statement", "choose_by": _choose_by(), "decides_by": "the Jury", "jury": _jury(),
                     "family_lift": MK.LIFT, "family_keep": MK.KEEP, "strong": SEL.STRONG,
                     "family_cap": FI.FAMILY_CAP, "study": [FI.MIN_STUDY, FI.MAX_STUDY], "frozen_days": FI.FROZEN,
                     "cups_min_blind_calls": SEL.MIN_CUP,
@@ -35,6 +35,11 @@ def current() -> dict:
         "independence": {"min_losing_futures": FI.MIN_LOSING_FUTURES,
                          "reads": "lower of this match's futures and 240k real matches"},
     }
+
+
+def _jury() -> str:
+    """The Jury's text itself: any change to a juror is a new rules version."""
+    return hashlib.sha256((ROOT / "machine" / "jury.py").read_bytes()).hexdigest()[:16]
 
 
 def _choose_by() -> str:
