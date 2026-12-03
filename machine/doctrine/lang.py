@@ -4,6 +4,7 @@ A Doctrine is a text the Machine can read and write. One statement per line:
 
     DOCTRINE D1                                   its version
     SPEAK WHEN ABOVE NORMAL >= 0.14               a call must beat normal by this much (worst case)
+    SPEAK ONLY AT ODDS >= 1.30                    and be worth at least this price (Admin's)
     LIMIT CARDS TO 3 PER DAY                      at most this many cards calls a day
     LIMIT CORNERS TO 3 PER DAY
     LIMIT OTHERS TO 3 PER DAY                     any other kind of market (Draw No Bet, totals...)
@@ -33,6 +34,7 @@ MUTABLE_OK = {"SPEAK", "LIMIT", "LISTEN"}
 class Doctrine:
     version: str = "D1"
     speak: float = 0.14
+    min_odds: float = 1.0
     limits: dict = field(default_factory=lambda: {"cards": 3, "corners": 3, "others": 3})
     ignore: frozenset = frozenset()
     number_sure: float = 0.70
@@ -51,6 +53,7 @@ class Doctrine:
         L = [f"DOCTRINE {self.version}"]
         L += [f"# {n}" for n in self.notes]
         L.append(f"SPEAK WHEN ABOVE NORMAL >= {self.speak:.2f}")
+        L.append(f"SPEAK ONLY AT ODDS >= {self.min_odds:.2f}")
         for k in ("cards", "corners", "others"):
             L.append(f"LIMIT {k.upper()} TO {self.limits[k]} PER DAY")
         for g in GROUPS:
@@ -64,6 +67,7 @@ class Doctrine:
 PATTERNS = [
     (r"DOCTRINE (D\d+)", lambda d, m: replace(d, version=m[1])),
     (r"SPEAK WHEN ABOVE NORMAL >= (0\.\d+)", lambda d, m: replace(d, speak=float(m[1]))),
+    (r"SPEAK ONLY AT ODDS >= (\d\.\d+)", lambda d, m: replace(d, min_odds=float(m[1]))),
     (r"LIMIT (CARDS|CORNERS|OTHERS) TO (\d) PER DAY", lambda d, m: replace(d, limits={**d.limits, m[1].lower(): int(m[2])})),
     (r"(LISTEN|IGNORE) (\w+)", lambda d, m: _listen(d, m[1], m[2])),
     (r"NUMBER SURE (0\.\d+) LEGS (\d) KINDS (\d)",
@@ -105,6 +109,7 @@ def parse(text: str) -> Doctrine:
 def validate(d: Doctrine) -> None:
     """The bounds no Doctrine may cross, whoever wrote it."""
     assert 0.06 <= d.speak <= 0.40, "SPEAK out of bounds"
+    assert 1.0 <= d.min_odds <= 3.0, "odds floor out of bounds"
     assert all(1 <= v <= 6 for v in d.limits.values()), "LIMIT out of bounds"
     assert len(d.ignore) <= 3, "it may not stop listening to most of what it knows"
     assert 0.55 <= d.number_sure <= 0.95 and 2 <= d.number_legs <= 8 and 1 <= d.number_kinds <= 4

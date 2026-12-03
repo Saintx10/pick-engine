@@ -259,17 +259,22 @@ def analyse(d: dict, entries: list[dict], by_id: dict, art: dict, R, cal: dict |
     rows = []
     for mid, (p, normal, thr, rel, fam) in base_read.items():
         e = by_id.get(mid)
-        if e is None or e.get("tier") not in (1, 2):
-            continue
+        if e is None or e.get("tier") not in (1, 2) or "@" in mid:
+            continue                      # no goalscorer calls: the Machine doesn't name players
         worst, why = p, "as seen"
         for name, rd in reads.items():   # the learned doubt: whichever unknown hurts this call most
             if rd[mid][0] < worst:
                 worst, why = rd[mid][0], name
         above = worst - normal            # how far from an ordinary match, in its worst case
+        # honest chances: on matches it never saw, this kind of market delivered `rel` of the edge it
+        # claimed, so what it states is pulled back toward normal by exactly that much (the decision
+        # to speak still reads the model; what it says it believes is what it has earned)
+        shrink = min(max(rel, 0.0), 1.0) if thr is not None else 1.0
+        p_true, w_true = normal + shrink * (p - normal), normal + shrink * (worst - normal)
         need = None if thr is None else max(thr, pick_bar)
         odds = (quotes.get(mid) or {}).get("median")
         rows.append({"id": mid, "market": e["market"], "selection": e["selection"], "tier": e["tier"], "family": fam,
-                     "p_said": round(p, 4), "p_base": round(p, 4), "p_worst": round(worst, 4),
+                     "p_said": round(p, 4), "p_raw": round(p, 4), "p_base": round(p_true, 4), "p_worst": round(w_true, 4),
                      "normal": round(normal, 4), "above_normal": round(above, 4), "threshold": need,
                      "reliability": round(rel, 3), "knows": need is not None and above >= need and not silent,
                      "bar": round(normal + (need if need is not None else 1.0), 4),
@@ -277,7 +282,7 @@ def analyse(d: dict, entries: list[dict], by_id: dict, art: dict, R, cal: dict |
                      "strength": round(max(above, 0) * min(rel, 1.0), 4), "memory": thr is not None,
                      "odds_seen": odds, "priced": bool(odds), "branch": why,
                      "p_novig": (quotes.get(mid) or {}).get("novig"),
-                     "min_odds": round(odds if odds else MARGIN / max(p, 1e-6), 2)})
+                     "min_odds": round(odds if odds else MARGIN / max(p_true, 1e-6), 2)})
     rows.sort(key=lambda r: -r["strength"])
     survivors = [r for r in rows if r["knows"]]
     for k in force:   # a published call being re-checked

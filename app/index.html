@@ -85,6 +85,22 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .bell{margin-left:12px;color:var(--dim);font-size:11px;letter-spacing:.06em;text-decoration:underline;text-underline-offset:3px}
 .bell[aria-pressed="true"]{color:var(--admin)}
 
+/* the Machine's belief against an ordinary match */
+.meter{position:relative;height:6px;background:var(--line);margin:10px 0 2px}
+.meter i{position:absolute;left:0;top:0;bottom:0;background:#3A4047}
+.meter b{position:absolute;left:0;top:2px;bottom:2px;background:var(--admin)}
+.meter.big{height:12px;margin-top:18px} .meter.big b{top:3px;bottom:3px}
+.lean .lean-say{font-size:26px;color:var(--dim)}
+.lean .meter b{background:var(--text)}
+.subject[data-dossier],.subject[data-lean]{cursor:pointer}
+/* the boot: once a session, the Machine comes online */
+.boot{position:fixed;inset:0;z-index:90;background:var(--void);display:flex;flex-direction:column;justify-content:center;
+  padding:0 28px;font-size:13px;letter-spacing:.08em;transition:opacity .45s ease}
+.boot p{margin:4px 0;color:var(--dim);white-space:pre}
+.boot p b{color:var(--admin);font-weight:500}
+.boot.done{opacity:0;pointer-events:none}
+.boot img{width:44px;height:44px;margin-bottom:22px}
+
 /* readouts */
 .readout{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:16px}
 .readout div{background:var(--void);padding:10px 10px 8px}
@@ -133,6 +149,7 @@ nav button[aria-current="page"]::before{content:"";position:absolute;left:50%;to
 </style>
 </head>
 <body>
+<div class="boot" id="boot" hidden></div>
 <header class="sys"><div><span class="brand"><img src="logo.svg" alt="">RELEVANT</span><span class="clock" id="clock"></span></div></header>
 <main>
   <section data-tab="brief" id="tab-brief"></section>
@@ -156,6 +173,10 @@ nav button[aria-current="page"]::before{content:"";position:absolute;left:50%;to
     <input class="field" id="name" maxlength="30" autocomplete="given-name" aria-label="Your name" required>
     <button class="btn">Continue</button>
   </form>
+</div>
+
+<div class="sheet" id="dossier" hidden>
+  <div class="box"><button class="me" id="dclose">Back</button><div id="dbody"></div></div>
 </div>
 
 <div class="sheet" id="evidence" hidden>
@@ -187,7 +208,8 @@ const NATIVE = window.VigilApp || null;  // the Android shell, when present
 const RESULT = {win:"LANDED", lose:"MISSED", push:"VOID"};
 const UNIT = m => /card/i.test(m) ? " cards" : /booking/i.test(m) ? " bookings" : /corner/i.test(m) ? " corners" : /goal/i.test(m) ? " goals" : "";
 const sideName = (sel, f) => sel === "Home" ? f.home : sel === "Away" ? f.away : sel === "Draw" ? "Draw"
-  : (/^\d[\d.+-]*$/.test(sel) || /^(Over|Under) [\d.]+$/.test(sel)) && f.market ? sel + UNIT(f.market) : sel;
+  : (/^\d[\d.+-]*$/.test(sel) || /^(Over|Under) [\d.]+$/.test(sel)) && f.market ? sel + UNIT(f.market)
+  : /^(Yes|No)\b/.test(sel) && f.market ? `${/GG\/NG|Both Teams/i.test(f.market) ? "Both teams to score" : f.market}: ${sel}` : sel;
 const mkName = (m, f) => m.replace(/^Home Team\b/, f.home).replace(/^Away Team\b/, f.away).replace(/^Home\b/, f.home).replace(/^Away\b/, f.away);
 const tag = r => r ? `<span class="tag ${r}">${RESULT[r]}</span>` : "";
 async function getJSON(u){ const r = await fetch(u, {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
@@ -197,7 +219,7 @@ let DOC = null, SUM = null, NUMBER = null, FINCH = null, REPORT = null, UPDATE =
 /* ------------------------------------------------------------- navigation */
 /* every tab and sheet is a step in history: the phone's back button returns
    to the screen you were on, and only leaves the app from the first one */
-const LAYERS = ["settings", "evidence"];
+const LAYERS = ["settings", "evidence", "dossier"];
 let CUR = null;
 function openLayer(id){ LAYERS.forEach(l => $("#" + l).hidden = l !== id); history.pushState({tab: CUR, layer: id}, ""); }
 function closeLayer(){ if (history.state?.layer) history.back(); else LAYERS.forEach(l => $("#" + l).hidden = true); }
@@ -220,31 +242,23 @@ function show(tab, fromHistory){
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => show(b.dataset.go));
 
 /* ------------------------------------------------------------- a call */
-function scorerLine(f){
-  const pr = f.prediction || {}, sc = pr.scorers || {}, un = pr.unnamed || {};
+function scorerLine(f){     // the projected score only: Relevant never predicts goalscorers
+  const pr = f.prediction || {};
   if (!pr.score) return "";
-  const res = Object.fromEntries(((pr.result || {}).scorers || []).map(s => [s.name, s.result]));
-  const named = n => Object.entries(n.reduce((m, x) => (m[x] = (m[x] || 0) + 1, m), {}))
-    .map(([x, k]) => `${esc(x)}${k > 1 ? ` x${k}` : ""}`);
-  const sides = ["home", "away"].map(s => {
-    const n = sc[s] || [], u = un[s] || 0;
-    if (!n.length && !u) return "";
-    const team = s === "home" ? f.home : f.away;
-    return `${esc(team)}: ${[...named(n), ...(u ? [`${u === 1 ? "a goal" : u + " goals"}, scorer unknown`] : [])].join(", ")}`;
-  }).filter(Boolean);
-  return `<div class="fut">Projected <b>${esc(pr.score)}</b>${pr.score === "0-0" ? ", no goals" : ""}${sides.length ? `<br>${sides.join("<br>")}` : ""}</div>`;
+  return `<div class="fut">Projected <b>${esc(pr.score)}</b>${pr.score === "0-0" ? ", no goals" : ""}</div>`;
 }
 let REMIND = JSON.parse(store.get("vigil.remind", "{}"));
 function odds(p){ return p.min_odds ? `, at least <b>${Number(p.min_odds).toFixed(2)}</b>` : ""; }
 function callHTML(f){
   const p = f.pick, gone = p.withdrawn, live = new Date(f.kickoff) > Date.now();
   const st = gone ? "void" : p.result ? RESULT[p.result] : "relevant";
-  return `<article class="subject ${gone ? "gone" : p.result || ""}"${liveAttr(f.live, p.result || gone)}>
+  return `<article class="subject ${gone ? "gone" : p.result || ""}" data-dossier="${esc(f.fixture_id)}" tabindex="0"${liveAttr(f.live, p.result || gone)}>
     <div class="head"><span>${hhmm(f.kickoff)} / ${esc(f.competition)}</span><span class="st">${f.final_score ? esc(f.final_score) + " / " : ""}${st}</span></div>
     <div class="match">${esc(f.home)} v ${esc(f.away)}</div>
     <div class="say">${esc(sideName(p.selection, {...f, market: p.market}))}</div>
     <div class="nowline"></div>
-    <div class="mk">${esc(mkName(p.market, f))}${odds(p)}${gone ? ", withdrawn before kickoff" : ""}${live && !gone ? `<button class="bell" data-r="${esc(f.fixture_id)}" aria-pressed="${!!REMIND[f.fixture_id]}">${REMIND[f.fixture_id] ? "Reminder set" : "Remind me"}</button>` : ""}</div>
+    ${p.chance != null ? `<div class="meter" aria-hidden="true"><i style="width:${Math.round(100 * p.normal)}%"></i><b style="width:${Math.round(100 * p.chance)}%"></b></div>` : ""}
+    <div class="mk">${esc(mkName(p.market, f))}${odds(p)}${p.chance != null ? `, <b>${Math.round(100 * p.chance)}%</b> vs ${Math.round(100 * p.normal)}% normal` : ""}${gone ? ", withdrawn before kickoff" : ""}${live && !gone ? `<button class="bell" data-r="${esc(f.fixture_id)}" aria-pressed="${!!REMIND[f.fixture_id]}">${REMIND[f.fixture_id] ? "Reminder set" : "Remind me"}</button>` : ""}</div>
     ${scorerLine(f)}
   </article>`;
 }
@@ -342,6 +356,35 @@ async function renderBrief(){
   $("#upd")?.addEventListener("click", () => { store.set("vigil.update.seen", UPDATE.id); show("machine"); });
   box.querySelectorAll("[data-go2]").forEach(b => b.onclick = () => show(b.dataset.go2));
   bindBells(box);
+  bindDossiers(box);
+}
+function openDossier(id, isLean){
+  const f = isLean ? (DOC?.irrelevant || []).find(x => String(x.fixture_id) === String(id))
+                   : (DOC?.fixtures || []).find(x => String(x.fixture_id) === String(id));
+  if (!f) return;
+  const c = isLean ? f.lean : f.pick;
+  const pct = x => x == null ? "–" : `${Math.round(100 * x)}%`;
+  const rows = [
+    ["Classification", isLean ? "Irrelevant" : "Relevant"],
+    ["The call", `${sideName(c.selection, {...f, market: c.market})}, ${mkName(c.market, f)}`],
+    ["Its honest chance", pct(c.chance)],
+    ["In an ordinary match", pct(c.normal)],
+    ...(c.chance != null && c.normal != null ? [["Above ordinary", `${Math.round(100 * (c.chance - c.normal))} points`]] : []),
+    ...(!isLean && c.reliability != null ? [["Its kind of market, on unseen matches", `delivered ${Math.round(100 * Math.min(c.reliability, 1.5))}% of the edge it claimed`]] : []),
+    ["Worth at least", c.min_odds ? Number(c.min_odds).toFixed(2) : "–"],
+    ...(f.prediction?.score ? [["Projected score", f.prediction.score]] : []),
+    ...(f.final_score ? [["Full time (90 minutes)", f.final_score]] : []),
+    ...(c.result ? [["Outcome", RESULT[c.result]]] : []),
+  ];
+  $("#dbody").innerHTML = `<p class="lbl">Subject / ${esc(f.competition)}</p><h1>${esc(f.home)} v ${esc(f.away)}</h1>
+    <p class="date">${fmt(f.kickoff, {weekday:"long", day:"numeric", month:"long"})}, ${hhmm(f.kickoff)}</p>
+    ${c.chance != null ? `<div class="meter big" aria-hidden="true"><i style="width:${Math.round(100 * c.normal)}%"></i><b style="width:${Math.round(100 * c.chance)}%"></b></div>
+      <p class="note" style="margin-top:6px">Grey: an ordinary match. ${isLean ? "White" : "Yellow"}: what the Machine believes here.</p>` : ""}
+    <ul class="cal" style="margin-top:16px">${rows.map(([a, b]) => `<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join("")}</ul>
+    <p class="journal" style="margin-top:18px">${isLean
+      ? "The Machine knows nothing special about this match. This is the strongest thing it reads, held to the same odds floor, shown because you asked to see it. It is not a call and is never counted as one; it is the control group its real calls must beat."
+      : "Relevant: on this match the Machine reads something an ordinary match doesn't have, by more than its Doctrine demands, in a kind of market that kept its word on matches it had never seen. Its chance is stated honestly: pulled back by exactly what that kind of market has overstated before."}</p>`;
+  openLayer("dossier");
 }
 let TYPED = false;
 function typeOut(el, text){   // the one moment of motion: the greeting is typed, once per visit
@@ -353,16 +396,36 @@ function typeOut(el, text){   // the one moment of motion: the greeting is typed
 }
 
 /* ------------------------------------------------------------- the Machine */
+function leanHTML(q){
+  const l = q.lean;
+  return `<article class="subject quiet lean ${l.result || ""}" data-lean="${esc(q.fixture_id)}" tabindex="0"${liveAttr(q.live, l.result)}>
+    <div class="head"><span>${hhmm(q.kickoff)} / ${esc(q.competition)}</span><span class="st">${q.final_score ? esc(q.final_score) + " / " : ""}${l.result ? RESULT[l.result] : "irrelevant"}</span></div>
+    <div class="match">${esc(q.home)} v ${esc(q.away)}</div>
+    <div class="say lean-say">${esc(sideName(l.selection, {...q, market: l.market}))}</div>
+    <div class="nowline"></div>
+    <div class="mk">Lean: ${esc(mkName(l.market, q))}${odds(l)}${l.chance != null ? `, ${Math.round(100 * l.chance)}%` : ""}. Not a call.</div>
+  </article>`;
+}
+function bindDossiers(root){
+  root.querySelectorAll("[data-dossier],[data-lean]").forEach(el => {
+    const go = () => openDossier(el.dataset.dossier || el.dataset.lean, !!el.dataset.lean);
+    el.onclick = e => { if (!e.target.closest("button")) go(); };
+    el.onkeydown = e => { if (e.key === "Enter") go(); };
+  });
+}
 function renderMachine(){
   const box = $("#tab-machine");
   const calls = (DOC?.fixtures || []).filter(f => f.pick).sort((a, b) => a.kickoff.localeCompare(b.kickoff));
   const r = SUM?.record || {};
   let h = `<p class="lbl" style="margin-top:6px">The Machine</p><h1>Relevant</h1><p class="date">${DOC ? `${DOC.studied} observed / ${calls.length} relevant / ${DOC.studied - calls.length} irrelevant` : "Waiting for the midnight run"}</p>`;
   h += calls.length ? calls.map(callHTML).join("") : `<div class="subject quiet"><div class="silent">No relevant numbers.</div><p class="note">Nothing was strong enough today. The Machine stays silent rather than guess.</p></div>`;
+  const quiet = (DOC?.irrelevant || []).slice().sort((a, b) => a.kickoff.localeCompare(b.kickoff));
+  if (quiet.length) h += `<h2>Irrelevant</h2><p class="note" style="margin-top:0">Matches it observed and knows nothing special about. Its lean on each, for what it's worth: not a call, never counted as one, kept as the control its real calls are measured against.</p>${quiet.map(leanHTML).join("")}`;
   if (r.graded) h += `<h2>Record</h2><div class="stats"><div><b>${r.wins}/${r.graded}</b><span>landed</span></div><div><b>${Math.round(100 * r.wins / r.graded)}%</b><span>hit rate</span></div></div>`;
   h += `<div id="report"></div>`;
   box.innerHTML = h;
   bindBells(box);
+  bindDossiers(box);
   drawReport();
 }
 function drawReport(){
@@ -422,7 +485,7 @@ function renderFinch(){
     ${(r.last || []).length ? `<ul class="cal" style="margin-top:14px">${r.last.map(x =>
       `<li><span>${fmt(x.date + "T12:00:00Z", {day:"numeric", month:"short"})}, ${esc(x.match)}</span><span>${tag(x.result)}</span></li>`).join("")}</ul>` : ""}
     ${doctrineHTML()}
-    <p class="note" style="margin-top:22px">One call a day, the one Finch would put his name on. At about 2.00, from every match the Machine observed: the strongest call at that price, never the Machine's own pick nor one that falls with it, from a kind of market that kept its word on matches it had never seen. Every One stays on his record, landed or not.</p>`;
+    <p class="note" style="margin-top:22px">One call a day, the one Finch would put his name on. Priced between 1.50 and 2.50, from every match the Machine observed: the strongest call at that price, never the Machine's own pick nor one that falls with it, from a kind of market that kept its word on matches it had never seen. Every One stays on his record, landed or not.</p>`;
 }
 
 /* ------------------------------------------------------------- settings */
@@ -493,6 +556,7 @@ function openSettings(){
 }
 $("#sdone").onclick = () => closeLayer();
 $("#eclose").onclick = () => closeLayer();
+$("#dclose").onclick = () => closeLayer();
 $("#rename").onclick = () => { closeLayer(); $("#hello").hidden = false; $("#name").value = NAME || ""; $("#name").focus(); };
 $("#hello-form").onsubmit = e => { e.preventDefault(); const v = $("#name").value.trim(); if (!v) return;
   NAME = v.slice(0, 30); store.set("vigil.name", NAME); $("#hello").hidden = true; if (CUR === "brief") renderBrief(); };
@@ -502,12 +566,34 @@ function tick(){ const d = new Date(); $("#clock").innerHTML = `<b>${fmt(d, {hou
 tick(); setInterval(tick, 1000);
 
 /* ------------------------------------------------------------- boot */
+function bootSequence(){
+  // once a session the Machine comes online: what it observed, what it found, who it answers to
+  const el = $("#boot");
+  if (!el || sessionStorage.getItem("relevant.booted") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  sessionStorage.setItem("relevant.booted", "1");
+  const n = DOC?.studied || 0, rel = (DOC?.fixtures || []).length;
+  const lines = [["RELEVANT", "SYSTEM ONLINE"], ["OBSERVING", `${n} MATCHES`], ["RELEVANT", String(rel)],
+                 ["IRRELEVANT", String(Math.max(n - rel, 0))], ["ADMIN", (NAME || "UNKNOWN").toUpperCase()]];
+  el.hidden = false;
+  el.innerHTML = `<img src="logo.svg" alt="">`;
+  let i = 0;
+  const end = () => { el.classList.add("done"); setTimeout(() => { el.hidden = true; }, 500); };
+  el.onclick = end;
+  const step = () => {
+    if (i >= lines.length) { setTimeout(end, 450); return; }
+    const [a, b] = lines[i++];
+    el.insertAdjacentHTML("beforeend", `<p>${a.padEnd(12, " ")}<b>${esc(b)}</b></p>`);
+    setTimeout(step, 230);
+  };
+  setTimeout(step, 250);
+}
 async function boot(){
   store.set("vigil.prefs", JSON.stringify(PREFS)); sendPrefs();
   [DOC, SUM, NUMBER, FINCH, REPORT, UPDATE, DOCTRINE] = await Promise.all(["latest.json", "summary.json", "number.json", "finch.json",
     "report.json", "update.json", "doctrine.json"].map(u => getJSON(u).catch(() => null)));
   const t = (location.hash || "").slice(1) || store.get("vigil.tab", "brief");
   show(["brief", "machine", "finch", "number"].includes(t) ? t : "brief");
+  if (NAME) bootSequence();
   if (!NAME) $("#hello").hidden = false;
 }
 boot();

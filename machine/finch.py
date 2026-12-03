@@ -567,6 +567,24 @@ def free_of_pick(r: dict, c: dict, bar: float | None = None, hold: float | None 
     return p_if >= bar
 
 
+def lean(sim: dict) -> dict | None:
+    """Where the Machine stays silent, its strongest read anyway, clearly marked as such.
+    What it knows but held back (the day was full of that kind, or the price under the floor)
+    comes first; otherwise the call furthest above an ordinary match at a price of at least
+    the floor with an honest chance of 45% or more. Never counted as one of its calls; kept
+    as the control group the evidence compares the real calls against."""
+    floor = DOCTRINE.min_odds
+    held = [c for c in sim.get("survivors") or [] if (c.get("min_odds") or 0) >= floor]
+    if held:
+        return {**held[0], "lean_kind": "held back"}
+    rows = [c for c in (sim.get("rows") or {}).values() if "@" not in c["id"] and (c.get("min_odds") or 0) >= floor
+            and (c.get("p_base") or 0) >= 0.45 and (c.get("above_normal") or 0) > 0]
+    if not rows:
+        return None
+    best = max(rows, key=lambda c: c["above_normal"])
+    return {**best, "lean_kind": "below its bar"}
+
+
 def diversify(sims: list[dict]) -> None:
     """Greedy across the day: the most robust picks claim their market family
     first; once a family has FAMILY_CAP picks, later matches take their next
@@ -575,8 +593,9 @@ def diversify(sims: list[dict]) -> None:
     order = sorted([s for s in sims if s and s.get("survivors")],
                    key=lambda s: -s["survivors"][0].get("strength", s["survivors"][0]["room"]))
     for s in order:
-        s["pick"] = next((c for c in s["survivors"] if used.get(_family(c["market"]), 0) < cap_for(_family(c["market"]))), None)
-        if s["pick"] is None:     # everything it knows here is of a kind the day already has three of
+        s["pick"] = next((c for c in s["survivors"] if used.get(_family(c["market"]), 0) < cap_for(_family(c["market"]))
+                          and (c.get("min_odds") or 0) >= DOCTRINE.min_odds), None)
+        if s["pick"] is None:     # all it knows here is of a kind the day is full of, or priced below the floor
             s["classification"] = "IRRELEVANT"
             continue
         used[_family(s["pick"]["market"])] = used.get(_family(s["pick"]["market"]), 0) + 1
@@ -618,6 +637,8 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
     for _, _, s_, _ in items:
         if s_:
             independence(s_)
+            if not s_.get("pick"):
+                s_["lean"] = lean(s_)
     for _, _, s_, _ in items:
         if s_:
             fut = s_["futures"].get((s_.get("pick") or {}).get("id")) or s_["futures"][None]
@@ -643,6 +664,14 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
                                   for c in ((sim.get("survivors") or [])[:8]
                                             + [l for l in (sim.get("legs") or []) if (l.get("min_odds") or 0) >= 1.45][:8]
                                             + (sim.get("legs") or [])[:4])]
+                if sim.get("lean"):     # graded with the options, published apart, never one of its calls
+                    lid = sim["lean"]["id"]
+                    rec["lean"] = {k: sim["lean"].get(k) for k in ("id", "market", "selection", "p_base", "p_worst",
+                                                                   "normal", "above_normal", "min_odds", "odds_seen",
+                                                                   "priced", "knows", "reliability", "lean_kind")}
+                    if lid not in {o["id"] for o in rec["options"]}:
+                        rec["options"].append({k: sim["lean"].get(k) for k in rec["options"][0].keys()} if rec["options"]
+                                              else {k: sim["lean"].get(k) for k in ("id", "market", "selection", "p_base")})
                 rec["seen"] = x
                 rec["slate"] = sim.get("slate") or []
                 rec["_rows"] = {k: v for k, v in sim["rows"].items() if k in (force or {}).get(d["fixture_id"], ())}
@@ -915,8 +944,8 @@ def _pub_prediction(pr: dict) -> dict:
     if "score" not in pr:
         score = ((pr.get("scores") or [{}])[0]).get("score") or "0-0"
         h, a = (int(x) for x in score.split("-"))
-        return {"score": score, "scorers": {"home": [], "away": []}, "unnamed": {"home": h, "away": a}}
-    return {"score": pr["score"], "scorers": pr["scorers"], "unnamed": pr.get("unnamed"), "result": pr.get("result")}
+        return {"score": score}
+    return {"score": pr["score"], "result": pr.get("result")}     # the score only: no goalscorer predictions
 
 
 def live_rule(r: dict, c: dict) -> dict | None:
@@ -949,11 +978,24 @@ def public(doc: dict):
                   {"corner": "main",
                    "pick": {"market": p["market"], "selection": p["selection"], "min_odds": p["min_odds"],
                             "result": p.get("result"), "withdrawn": p.get("withdrawn", False),
-                            "proven_value": p.get("proven_value", False)},
+                            "proven_value": p.get("proven_value", False),
+                            "chance": p.get("p_base"), "normal": p.get("normal"), "above_normal": p.get("above_normal"),
+                            "reliability": p.get("reliability")},
                    "live": live_rule(r, p),
                    "prediction": _pub_prediction(pr)})
+    quiet = []     # the matches it observed and stayed silent on: its lean, clearly not a call
+    for r in doc["fixtures"]:
+        if r["classification"] == "RELEVANT" or not r.get("lean"):
+            continue
+        ln = r["lean"]
+        graded = next((o for o in r.get("options") or [] if o.get("id") == ln["id"]), {})
+        quiet.append({k: r.get(k) for k in ("fixture_id", "kickoff", "competition", "home", "away", "final_score")} |
+                     {"lean": {"market": ln["market"], "selection": ln["selection"], "min_odds": ln.get("min_odds"),
+                               "chance": ln.get("p_base"), "normal": ln.get("normal"), "kind": ln.get("lean_kind"),
+                               "result": graded.get("result")},
+                      "live": live_rule(r, ln), "prediction": _pub_prediction(r["prediction"]) if r.get("prediction") else None})
     pub = {"date": doc["date"], "generated_at": doc["generated_at"], "core": core, "studied": doc["studied"], "pick_bar": doc.get("pick_bar"),
-           "eligible": doc.get("eligible"), "fixtures": fx}
+           "eligible": doc.get("eligible"), "fixtures": fx, "irrelevant": quiet}
     (ROOT / "app" / "latest.json").write_text(json.dumps(pub, indent=1, default=float))
     _settle_slip(ROOT / "app" / "number.json", doc, number)
     try:   # an outside clock on the day's calls (OpenTimestamps)
@@ -1120,7 +1162,8 @@ def grade(days_back: int = 3):
                 if not m:
                     continue
                 F = actual(m)
-                r["final_score"] = f"{m['hg']}-{m['ag']}"
+                # the score markets settle on: 90 minutes (a cup tie's extra time is left out)
+                r["final_score"] = f"{int(np.ravel(F['hg'])[0])}-{int(np.ravel(F['ag'])[0])}" if "hg" in F else f"{m['hg']}-{m['ag']}"
                 c.execute("UPDATE matches SET status='FT', home_goals=?, away_goals=?, home_corners=?, away_corners=?, "
                           "home_cards=?, away_cards=? WHERE id=?",
                           (m["hg"], m["ag"], int(F["hc"][0]) if "hc" in F else None, int(F["ac"][0]) if "ac" in F else None,

@@ -1,6 +1,6 @@
 {
  "written": "2026-12-02",
- "rules": "R2",
+ "rules": "R3",
  "principle": "Verdicts come from these thresholds, checked only at the checkpoints below, never from how a few days felt. Hit rate is shown but never decides.",
  "counted": "Calls published before kickoff under the rule version in force (R2), graded win or lose. Voids (pushes, withdrawn) are left out. Stated chance = p_base (the Machine's central chance). Intervals are 90% bootstrap intervals.",
  "products": {
@@ -64,5 +64,5 @@
   "value_of_waiting": "on graded calls with an hour-before read: log loss of that read minus the 01:05 read; reported only, never changes a published call",
   "where_relevant": "groups (competition, kind of market) with 30+ calls; one-sided test against the closing line, Benjamini-Hochberg at 10%; only survivors are called found"
  },
- "note_on_versions": "R1 (frozen 2 Dec) was replaced by R2 before it published a single day, at the owner's request (scope). The thresholds below are unchanged and apply to R2."
+ "note_on_versions": "R1 (frozen 2 Dec) was replaced by R2 before it published a single day, at the owner's request (scope). The thresholds below are unchanged and apply to R2. R3 (4 Dec) applies Admin changes of 3 Dec; thresholds unchanged."
 }

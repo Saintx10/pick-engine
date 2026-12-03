@@ -64,7 +64,7 @@ def _call(product: str, day: str, doc: dict, r: dict, c: dict, extra: dict | Non
             "fixture_id": r["fixture_id"], "competition": r.get("competition"), "league_id": r.get("league_id"),
             "home": r["home"], "away": r["away"], "kickoff": r["kickoff"], "final_score": r.get("final_score"),
             "id": c.get("id"), "market": c.get("market"), "selection": c.get("selection"),
-            "p_base": c.get("p_base"), "p_worst": c.get("p_worst"),
+            "p_base": c.get("p_base"), "p_worst": c.get("p_worst"), "normal": c.get("normal"),
             "odds": c.get("odds_seen") if c.get("priced") and c.get("odds_seen") else c.get("min_odds"),
             "priced": bool(c.get("priced")), "result": res, "y": RESULT.get(res),
             "p_t60": (c.get("teamsheet_check") or {}).get("p_base_t60"),
@@ -97,6 +97,10 @@ def build() -> list[dict]:
         for r in doc.get("fixtures", []):
             if r.get("classification") == "RELEVANT" and r.get("pick"):
                 add(_call("Machine", day, doc, r, r["pick"]))
+        for r in doc.get("fixtures", []):      # the control group: its leans where it stayed silent
+            if r.get("classification") != "RELEVANT" and r.get("lean"):
+                g = next((o for o in r.get("options") or [] if o.get("id") == r["lean"]["id"]), {})
+                add(_call("Lean", day, doc, r, {**r["lean"], "result": g.get("result")}))
         one = doc.get("the_one")
         if one:
             r, c = _find(doc, one["fixture_id"], one["id"])

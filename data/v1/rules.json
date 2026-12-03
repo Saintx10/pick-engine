@@ -11,12 +11,18 @@
    "from": "2026-12-03",
    "fingerprint": "4ed0b5758f9a7f13",
    "note": "Scope: top flights and the Championship; Champions, Europa and Conference League at every stage; domestic cups and international tournaments from the quarter-finals only; no lower divisions, friendlies or qualifiers. Asked for by the owner on 2 Dec. R1 evidence is kept apart. The Machine's way of thinking is now written in the Doctrine (D1, identical settings)."
+  },
+  {
+   "version": "R3",
+   "from": "2026-12-04",
+   "fingerprint": "8377e01478264c86",
+   "note": "Admin, 3 Dec: the Machine speaks only at odds of 1.30 or more; Admin's One between 1.50 and 2.50; no goalscorer calls; every stated chance is honest (pulled back toward normal by what its kind of market really delivered on unseen matches); silent matches get a marked lean, kept as the control group. Doctrine D2."
   }
  ],
- "version": "R2",
- "fingerprint": "4ed0b5758f9a7f13",
+ "version": "R3",
+ "fingerprint": "8377e01478264c86",
  "rules": {
-  "doctrine": "DOCTRINE D1\n# The first Doctrine: the Machine as it stood on 2 December 2026 (rules R2).\nSPEAK WHEN ABOVE NORMAL >= 0.14\nLIMIT CARDS TO 3 PER DAY\nLIMIT CORNERS TO 3 PER DAY\nLIMIT OTHERS TO 3 PER DAY\nLISTEN early_prices\nLISTEN team_sheets\nLISTEN table_and_form\nLISTEN shots_and_rates\nLISTEN cup_history\nNUMBER SURE 0.70 LEGS 6 KINDS 2\nONE ODDS 1.85 TO 2.20 HOLD 0.90\nMUTABLE LIMIT LISTEN SPEAK\n",
+  "doctrine": "DOCTRINE D2\n# Written by Admin on 3 December 2026: the Machine speaks only at odds of 1.30 or more; Admin's One sits between 1.50 and 2.50.\nSPEAK WHEN ABOVE NORMAL >= 0.14\nSPEAK ONLY AT ODDS >= 1.30\nLIMIT CARDS TO 3 PER DAY\nLIMIT CORNERS TO 3 PER DAY\nLIMIT OTHERS TO 3 PER DAY\nLISTEN early_prices\nLISTEN team_sheets\nLISTEN table_and_form\nLISTEN shots_and_rates\nLISTEN cup_history\nNUMBER SURE 0.70 LEGS 6 KINDS 2\nONE ODDS 1.50 TO 2.50 HOLD 0.90\nMUTABLE LIMIT LISTEN SPEAK\n",
   "machine": {
    "pick_bar_from": "the Doctrine's SPEAK statement",
    "family_lift": 0.08,
@@ -71,8 +77,8 @@
   },
   "the_one": {
    "odds": [
-    1.85,
-    2.2
+    1.5,
+    2.5
    ],
    "hold": 0.9,
    "reliability": 0.85,

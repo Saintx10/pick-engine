@@ -1,6 +1,7 @@
-DOCTRINE D1
-# The first Doctrine: the Machine as it stood on 2 December 2026 (rules R2).
+DOCTRINE D2
+# Written by Admin on 3 December 2026: the Machine speaks only at odds of 1.30 or more; Admin's One sits between 1.50 and 2.50.
 SPEAK WHEN ABOVE NORMAL >= 0.14
+SPEAK ONLY AT ODDS >= 1.30
 LIMIT CARDS TO 3 PER DAY
 LIMIT CORNERS TO 3 PER DAY
 LIMIT OTHERS TO 3 PER DAY
@@ -10,5 +11,5 @@ LISTEN table_and_form
 LISTEN shots_and_rates
 LISTEN cup_history
 NUMBER SURE 0.70 LEGS 6 KINDS 2
-ONE ODDS 1.85 TO 2.20 HOLD 0.90
+ONE ODDS 1.50 TO 2.50 HOLD 0.90
 MUTABLE LIMIT LISTEN SPEAK

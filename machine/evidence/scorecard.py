@@ -90,6 +90,14 @@ def build() -> dict:
                                   "scores": s, "vs_closing_line": S.versus([r for r in mine if r.get("score_settled")], "p_close"),
                                   "vs_dixon_coles": S.versus([r for r in mine if r.get("score_settled")], "p_dc")}
         card["before_r1"][prod] = S.summary([r for r in rows if r["product"] == prod and r["rules"] != cur])
+    lean = [r for r in r1 if r["product"] == "Lean"]
+    card["control"] = {"what": "The Machine's leans on matches it stayed silent on. If its real calls know "
+                               "something, they should land clearly further above normal than these.",
+                       "leans": S.summary(lean),
+                       "calls_above_normal": S.boot_mean([r["y"] - r["normal"] for r in r1 if r["product"] == "Machine"
+                                                          and r.get("y") is not None and r.get("normal") is not None]),
+                       "leans_above_normal": S.boot_mean([r["y"] - r["normal"] for r in lean
+                                                          if r.get("y") is not None and r.get("normal") is not None])}
     sl = [s for s in C.slips() if s["day"] and C._doc(s["day"]) and (C._doc(s["day"]).get("rules") == cur)]
     ss = S.slips(sl)
     card["products"]["The Number"] = {"verdict": verdict("The Number", ss.get("slips", 0), ss.get("landed_minus_said"), proto),
