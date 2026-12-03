@@ -625,7 +625,11 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
             continue
         # R5: the Jury decides (machine/jury.py). The models' reads stay only as the pool
         # Admin's One and The Number choose from, and for the numbers shown beside a call.
-        verdicts, hung = JU.hear(d, sim.get("rows") or {}, DOCTRINE.min_odds)
+        try:
+            verdicts, hung = JU.hear(d, sim.get("rows") or {}, DOCTRINE.min_odds)
+        except Exception as exc:      # a jury that can't sit makes no call; the run goes on
+            print("jury", d["home"]["name"], "v", d["away"]["name"], repr(exc))
+            verdicts, hung = [], None
         vid = {c["id"] for c in verdicts}
         sim["machine_survivors"] = [c for c in sim.get("survivors") or [] if c["id"] not in vid]
         sim["survivors"], sim["hung"] = verdicts, hung

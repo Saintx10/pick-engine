@@ -1,6 +1,7 @@
 """Bridge to the Jury (machine/jury.js), which decides. This file only fetches
-what the jurors look at (results, meetings, rest, team news, prices) and hands
-it over; every decision is made in JavaScript."""
+what the jurors look at (each club's past games, the table, this fixture at this
+ground, rest, team news, prices) and hands it over; every decision is made in
+JavaScript."""
 from __future__ import annotations
 
 import json
@@ -11,8 +12,8 @@ from pathlib import Path
 import pandas as pd
 
 JS = Path(__file__).with_name("jury.js")
-LAST = 6
-_HIST = {"df": None}
+KEEP = 40                     # each club's last 40 games, anywhere
+_HIST = {"df": None, "half": {}}
 SETTLE_IDS = ("double-chance-home-or-draw", "double-chance-draw-or-away", "1x2-home", "1x2-away",
               "over-under-over-1-5", "over-under-over-2-5", "over-under-under-2-5", "over-under-under-3-5",
               "gg-ng-yes", "gg-ng-no")
@@ -26,22 +27,48 @@ def history() -> pd.DataFrame:
 
 
 def use(df: pd.DataFrame) -> None:
-    _HIST["df"] = df
+    _HIST["df"], _HIST["half"] = df, {}
 
 
-def _games(h, team, day, where):
-    g = h[h["home"] == team] if where == "home" else h[h["away"] == team] if where == "away" \
-        else h[(h["home"] == team) | (h["away"] == team)]
-    g = g[g["date"] < day].dropna(subset=["hg", "ag"]).sort_values("date").tail(LAST)
-    return [[int(r.hg), int(r.ag)] if r.home == team else [int(r.ag), int(r.hg)] for r in g.itertuples()]
+def _num(x):
+    return None if pd.isna(x) else int(x)
 
 
-def _meetings(h, home, away, day):
-    g = h[(((h["home"] == home) & (h["away"] == away)) | ((h["home"] == away) & (h["away"] == home)))
-          & (h["date"] < day) & (h["date"] >= day - pd.Timedelta(days=3 * 365))].dropna(subset=["hg", "ag"])
-    g = g.sort_values("date").tail(2)
-    return [[int(r.hg), int(r.ag), str(pd.Timestamp(r.date).date())] if r.home == home
-            else [int(r.ag), int(r.hg), str(pd.Timestamp(r.date).date())] for r in g.itertuples()]
+def _club(h, team, day):
+    g = h[((h["home"] == team) | (h["away"] == team)) & (h["date"] < day)].dropna(subset=["hg", "ag"])
+    g = g.sort_values("date").tail(KEEP)
+    out = []
+    for r in g.itertuples():
+        home = r.home == team
+        hg1, ag1 = _num(getattr(r, "hg1", None)), _num(getattr(r, "ag1", None))
+        out.append({"d": str(pd.Timestamp(r.date).date()), "v": "h" if home else "a",
+                    "s": int(r.hg if home else r.ag), "c": int(r.ag if home else r.hg),
+                    "s1": (hg1 if home else ag1) if hg1 is not None and ag1 is not None else None,
+                    "c1": (ag1 if home else hg1) if hg1 is not None and ag1 is not None else None,
+                    "o": r.away if home else r.home})
+    return out
+
+
+def _halves(h, league, day):
+    """Each club's half of its league table this season (points per game, counted from results)."""
+    key = (league, str(day.date()))
+    if key not in _HIST["half"]:
+        g = h[(h["league"] == league) & (h["date"] < day) & (h["date"] >= day - pd.Timedelta(days=300))].dropna(subset=["hg", "ag"])
+        if "season" in g and len(g):
+            g = g[g["season"] == g["season"].max()]
+        pts, n = {}, {}
+        for r in g.itertuples():
+            for t, s, c in ((r.home, r.hg, r.ag), (r.away, r.ag, r.hg)):
+                pts[t] = pts.get(t, 0) + (3 if s > c else 1 if s == c else 0)
+                n[t] = n.get(t, 0) + 1
+        order = sorted([t for t in pts if n[t] >= 3], key=lambda t: -pts[t] / n[t])
+        _HIST["half"][key] = {t: ("top" if i < len(order) / 2 else "bottom") for i, t in enumerate(order)}
+    return _HIST["half"][key]
+
+
+def _league_of(h, team):
+    g = h[(h["home"] == team) | (h["away"] == team)]
+    return g.sort_values("date")["league"].iloc[-1] if len(g) else None
 
 
 def facts(d: dict, rows: dict, floor: float) -> dict | None:
@@ -49,16 +76,21 @@ def facts(d: dict, rows: dict, floor: float) -> dict | None:
     if not (H and A):
         return None
     h, day = history(), pd.Timestamp(d["kickoff"][:10])
+    half = {}
+    for t in (H, A):
+        lg = _league_of(h, t)
+        if lg:
+            half.update(_halves(h, lg, day))
+    echo = h[(h["home"] == H) & (h["away"] == A) & (h["date"] < day)
+             & (h["date"] >= day - pd.Timedelta(days=5 * 365))].dropna(subset=["hg", "ag"]).sort_values("date").tail(3)
     inj = d.get("injuries") or {}
     reported = bool((inj.get("home") or []) or (inj.get("away") or []))
-    return {"home": d["home"]["name"], "away": d["away"]["name"],
-            "games": {"hh": _games(h, H, day, "home"), "aa": _games(h, A, day, "away"),
-                      "ha": _games(h, H, day, None), "at": _games(h, A, day, None)},
-            "meetings": _meetings(h, H, A, day), "quotes": d.get("quotes") or {},
-            "rest": d.get("rest_days") or {},
+    return {"home": d["home"]["name"], "away": d["away"]["name"], "fd": {"home": H, "away": A},
+            "clubs": {"home": _club(h, H, day), "away": _club(h, A, day)}, "half": half,
+            "echo": [[int(r.hg), int(r.ag), str(pd.Timestamp(r.date).date())] for r in echo.itertuples()],
+            "quotes": d.get("quotes") or {}, "rest": d.get("rest_days") or {},
             "out": {"home": len(inj.get("home") or []), "away": len(inj.get("away") or [])} if reported else {},
-            "floor": floor,
-            "prices": {c: (rows[c].get("min_odds") if c in rows else None) for c in SETTLE_IDS if c in rows}}
+            "floor": floor, "prices": {c: rows[c].get("min_odds") for c in SETTLE_IDS if c in rows}}
 
 
 def _node(payload):

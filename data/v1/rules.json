@@ -35,17 +35,23 @@
    "from": "2026-12-04",
    "fingerprint": "5441b355857a38ea",
    "note": "Admin, 4 Dec: each juror has its own mentality and its own evidence, and the Jury is written in JavaScript (machine/jury.js). Seven jurors: the Accountant (record at this ground), the Form Reader (last 3), the Skeptic (the one bad sign), the Historian (last two meetings), the Traveller (rest), the Doctor (team news), the Crowd (bookmakers). Silent when they have nothing to go on; a call needs no No and at least three voices. Supersedes R5 before it published anything."
+  },
+  {
+   "version": "R7",
+   "from": "2026-12-04",
+   "fingerprint": "142af4eb4a1b1942",
+   "note": "Admin, 4 Dec: twelve jurors, as in the film, each asking would this call have won of a different slice of the past (the Routine, the Form Reader, the Mood, the Witness, the Skeptic, the Second Half, the Traveller, Juror 8, the Doctor, the Crowd, the Doubter, the Foreman). Verdict: at least 7 Yes, at most 1 No, the Foreman agreeing; hung (lean, never counted): at least 6 Yes, at most 2 No. JavaScript. Supersedes R5 and R6 before they published anything."
   }
  ],
- "version": "R6",
- "fingerprint": "5441b355857a38ea",
+ "version": "R7",
+ "fingerprint": "142af4eb4a1b1942",
  "rules": {
   "doctrine": "DOCTRINE D2\n# Written by Admin on 3 December 2026: the Machine speaks only at odds of 1.30 or more; Admin's One sits between 1.50 and 2.50.\nSPEAK WHEN ABOVE NORMAL >= 0.14\nSPEAK ONLY AT ODDS >= 1.30\nLIMIT CARDS TO 3 PER DAY\nLIMIT CORNERS TO 3 PER DAY\nLIMIT OTHERS TO 3 PER DAY\nLISTEN early_prices\nLISTEN team_sheets\nLISTEN table_and_form\nLISTEN shots_and_rates\nLISTEN cup_history\nNUMBER SURE 0.70 LEGS 6 KINDS 2\nONE ODDS 1.50 TO 2.50 HOLD 0.90\nMUTABLE LIMIT LISTEN SPEAK\n",
   "machine": {
    "pick_bar_from": "the Doctrine's SPEAK statement",
    "choose_by": "honest chance x strength",
    "decides_by": "the Jury",
-   "jury": "91fe73e408daf199",
+   "jury": "140a83de5256e013",
    "family_lift": 0.08,
    "family_keep": 0.75,
    "strong": 0.2,
