@@ -3,7 +3,7 @@
  "generated_at": "2026-12-03T01:10+01:00",
  "core": {
   "version": "V5",
-  "sealed_at": "2026-12-03T01:05+01:00"
+  "sealed_at": "2026-12-03T23:01+01:00"
  },
  "studied": 15,
  "pick_bar": 0.14,
@@ -434,7 +434,7 @@
     "market": "Home To Win Either Half",
     "selection": "Yes",
     "min_odds": 1.15,
-    "result": null,
+    "result": "win",
     "withdrawn": false,
     "chance": 0.8266,
     "normal": 0.5798
@@ -514,7 +514,7 @@
     "market": "2nd Half - Handicap",
     "selection": "Home (-0.5)",
     "min_odds": 1.74,
-    "result": null,
+    "result": "win",
     "withdrawn": false,
     "chance": 0.5446,
     "normal": 0.3723
@@ -547,7 +547,7 @@
     "market": "Draw No Bet",
     "selection": "Away",
     "min_odds": 1.27,
-    "result": null,
+    "result": "win",
     "withdrawn": false,
     "chance": 0.7509,
     "normal": 0.3608
@@ -585,7 +585,7 @@
     "market": "Handicap",
     "selection": "Home (-1.5)",
     "min_odds": 1.27,
-    "result": null,
+    "result": "lose",
     "withdrawn": false,
     "chance": 0.7451,
     "normal": 0.213
@@ -664,7 +664,7 @@
     "market": "Home Team Exact Goals",
     "selection": "3+",
     "min_odds": 2.35,
-    "result": null,
+    "result": "win",
     "withdrawn": false,
     "chance": 0.4036,
     "normal": 0.167
@@ -768,7 +768,7 @@
     "market": "Home Team Exact Goals",
     "selection": "3+",
     "min_odds": 2.66,
-    "result": null,
+    "result": "lose",
     "withdrawn": false,
     "chance": 0.357,
     "normal": 0.167
@@ -839,7 +839,7 @@
     "market": "Exact Bookings",
     "selection": "0-3",
     "min_odds": 1.5,
-    "result": null,
+    "result": "lose",
     "withdrawn": false,
     "chance": 0.6325,
     "normal": 0.3896
@@ -872,7 +872,7 @@
     "market": "Double Chance",
     "selection": "Draw or Away",
     "min_odds": 1.34,
-    "result": null,
+    "result": "lose",
     "withdrawn": false,
     "chance": 0.7074,
     "normal": 0.5305
