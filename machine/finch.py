@@ -1194,7 +1194,8 @@ def grade(days_back: int = 3):
             graded = {r[0] for r in c.execute("SELECT output_id FROM audit_ledger")}
             for r in doc["fixtures"]:
                 ko = datetime.fromisoformat(r["kickoff"])
-                if ko.astimezone(timezone.utc) + timedelta(hours=2, minutes=30) > now or r.get("final_score"):
+                settled = r.get("final_score") and (not r.get("pick") or r["pick"].get("result"))
+                if ko.astimezone(timezone.utc) + timedelta(hours=2, minutes=30) > now or settled:
                     continue
                 slug = _slug(r.get("competition_id"))
                 if not slug:
@@ -1252,6 +1253,9 @@ def grade(days_back: int = 3):
                         cn["result"] = grade_rule({**F, **(player_actual(m, cw) if cw else {})}, CATALOG[cb]["rule"])
                 p = r.get("pick")
                 oid = f"o:{r['fixture_id']}"
+                if p and oid in graded and not p.get("result"):     # the pick's own record always gets its result
+                    bid, _, who = p["id"].partition("@")
+                    p["result"] = grade_rule(F, CATALOG[bid]["rule"]) if bid in CATALOG and not who else None
                 if p and oid not in graded:
                     bid, _, who = p["id"].partition("@")
                     if who and bid in CATALOG:
