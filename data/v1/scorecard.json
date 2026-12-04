@@ -1,5 +1,5 @@
 {
- "built": "2026-12-04T09:51+01:00",
+ "built": "2026-12-04T16:51+01:00",
  "rules": "R7",
  "products": {
   "Machine": {
@@ -22,14 +22,38 @@
   },
   "The One": {
    "verdict": {
-    "graded": 0,
+    "graded": 1,
     "needed": 100,
     "checkpoint": null,
     "status": "not enough evidence yet",
-    "line": "0 of 100 needed. Too early to say anything; the numbers below are not a verdict."
+    "line": "1 of 100 needed. Too early to say anything; the numbers below are not a verdict."
    },
    "scores": {
-    "graded": 0
+    "graded": 1,
+    "said": 0.6172,
+    "landed": 0.0,
+    "landed_minus_said": {
+     "n": 1,
+     "mean": -0.6172,
+     "lo": -0.6172,
+     "hi": -0.6172
+    },
+    "log_loss": 0.9602,
+    "brier": 0.3809,
+    "calibration": [
+     {
+      "said": "60-70%",
+      "n": 1,
+      "said_mean": 0.617,
+      "landed": 0.0
+     }
+    ],
+    "return_per_unit": {
+     "n": 1,
+     "mean": -1.0,
+     "lo": -1.0,
+     "hi": -1.0
+    }
    },
    "vs_closing_line": {
     "n": 0
@@ -298,7 +322,7 @@
   "all inputs log loss": 2.8315
  },
  "stamps": {
-  "stamped_files": 6,
+  "stamped_files": 7,
   "in_bitcoin": 6
  },
  "not_judged_by_outsiders": "Cards, corners, halves and player calls: no outside price or model here, so they are judged on calibration only."

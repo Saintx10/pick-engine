@@ -1,0 +1,177 @@
+{
+ "date": "2026-12-04",
+ "machine": [
+  {
+   "away": "FC Groningen",
+   "competition": "Eredivisie",
+   "fixture_id": 401875522,
+   "home": "Telstar",
+   "id": "over-under-over-2-5",
+   "kickoff": "2026-12-04T20:00:00+01:00",
+   "market": "Over/Under",
+   "min_odds": 1.75,
+   "p_base": 0.5431,
+   "p_worst": 0.5431,
+   "selection": "Over 2.5"
+  }
+ ],
+ "model": "V5",
+ "rules": "R7",
+ "the_number": {
+  "date": "2026-12-04",
+  "generated_at": "2026-12-04T01:11+01:00",
+  "legs": [
+   {
+    "away": "Caykur Rizespor",
+    "competition": "Super Lig",
+    "fixture_id": 401888231,
+    "home": "Galatasaray",
+    "id": "draw-no-bet-home",
+    "kickoff": "2026-12-04T18:00:00+01:00",
+    "live": {
+     "event": "401888231",
+     "player": null,
+     "push": "(hg == ag)",
+     "slug": "tur.1",
+     "win": "(hg > ag)"
+    },
+    "market": "Draw No Bet",
+    "min_odds": 1.06,
+    "p_base": 0.8998,
+    "p_worst": 0.899,
+    "priced": false,
+    "selection": "Home"
+   },
+   {
+    "away": "Viking FK",
+    "competition": "Eliteserien",
+    "fixture_id": 401843502,
+    "home": "Molde",
+    "id": "handicap-away-plus-1-0",
+    "kickoff": "2026-12-04T19:00:00+01:00",
+    "live": {
+     "event": "401843502",
+     "player": null,
+     "push": "((ag + 1.0) == hg)",
+     "slug": "nor.1",
+     "win": "((ag + 1.0) > hg)"
+    },
+    "market": "Handicap",
+    "min_odds": 1.1,
+    "p_base": 0.8649,
+    "p_worst": 0.865,
+    "priced": false,
+    "selection": "Away (+1.0)"
+   },
+   {
+    "away": "FC Groningen",
+    "competition": "Eredivisie",
+    "fixture_id": 401875522,
+    "home": "Telstar",
+    "id": "handicap-away-plus-1-0",
+    "kickoff": "2026-12-04T20:00:00+01:00",
+    "live": {
+     "event": "401875522",
+     "player": null,
+     "push": "((ag + 1.0) == hg)",
+     "slug": "ned.1",
+     "win": "((ag + 1.0) > hg)"
+    },
+    "market": "Handicap",
+    "min_odds": 1.12,
+    "p_base": 0.8445,
+    "p_worst": 0.845,
+    "priced": false,
+    "selection": "Away (+1.0)"
+   },
+   {
+    "away": "SC Paderborn 07",
+    "competition": "Bundesliga",
+    "fixture_id": 401884718,
+    "home": "Bayern Munich",
+    "id": "draw-no-bet-home",
+    "kickoff": "2026-12-04T20:30:00+01:00",
+    "live": {
+     "event": "401884718",
+     "player": null,
+     "push": "(hg == ag)",
+     "slug": "ger.1",
+     "win": "(hg > ag)"
+    },
+    "market": "Draw No Bet",
+    "min_odds": 0.99,
+    "p_base": 0.9568,
+    "p_worst": 0.957,
+    "priced": false,
+    "selection": "Home"
+   },
+   {
+    "away": "Paris Saint-Germain",
+    "competition": "Ligue 1",
+    "fixture_id": 401876378,
+    "home": "Toulouse",
+    "id": "handicap-away-0-1",
+    "kickoff": "2026-12-04T20:45:00+01:00",
+    "live": {
+     "event": "401876378",
+     "player": null,
+     "push": null,
+     "slug": "fra.1",
+     "win": "((hg + 0) < (ag + 1))"
+    },
+    "market": "Handicap",
+    "min_odds": 1.05,
+    "p_base": 0.9037,
+    "p_worst": 0.904,
+    "priced": false,
+    "selection": "Away (0:1)"
+   },
+   {
+    "away": "Kashima Antlers",
+    "competition": "J1 League",
+    "fixture_id": 401877514,
+    "home": "JEF United Ichihara-Chiba",
+    "id": "double-chance-draw-or-away",
+    "kickoff": "2026-12-05T05:00:00+01:00",
+    "live": {
+     "event": "401877514",
+     "player": null,
+     "push": null,
+     "slug": "jpn.1",
+     "win": "((hg == ag) | (hg < ag))"
+    },
+    "market": "Double Chance",
+    "min_odds": 1.14,
+    "p_base": 0.8367,
+    "p_worst": 0.837,
+    "priced": false,
+    "selection": "Draw or Away"
+   }
+  ],
+  "number": 1.55
+ },
+ "the_one": {
+  "away": "Kawasaki Frontale",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7112.png",
+  "competition": "J1 League",
+  "fixture_id": 401877522,
+  "home": "FC Tokyo",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3384.png",
+  "id": "home-o-u-over-1-5",
+  "kickoff": "2026-12-04T10:30:00+01:00",
+  "live": {
+   "event": "401877522",
+   "player": null,
+   "push": null,
+   "slug": "jpn.1",
+   "win": "(hg > 1.5)"
+  },
+  "market": "Home O/U",
+  "min_odds": 1.54,
+  "p_base": 0.6172,
+  "p_worst": 0.6172,
+  "priced": false,
+  "result": "lose",
+  "selection": "Over 1.5"
+ }
+}

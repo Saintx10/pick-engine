@@ -21,13 +21,22 @@
    "win": "(hg > 1.5)",
    "push": null,
    "player": null
-  }
+  },
+  "result": "lose",
+  "final_score": "1-0"
  },
  "record": {
-  "calls": 2,
+  "calls": 3,
   "landed": 2,
-  "streak": 2,
+  "streak": 0,
   "last": [
+   {
+    "date": "2026-12-04",
+    "match": "FC Tokyo v Kawasaki Frontale",
+    "call": "Home O/U: Over 1.5",
+    "result": "lose",
+    "odds": 1.54
+   },
    {
     "date": "2026-12-02",
     "match": "Gr\u00eamio v Mirassol",
