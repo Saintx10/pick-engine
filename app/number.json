@@ -1,6 +1,133 @@
 {
- "date": "2026-12-03",
- "number": null,
- "legs": [],
- "note": "silent"
+ "date": "2026-12-04",
+ "generated_at": "2026-12-04T01:11+01:00",
+ "number": 1.55,
+ "legs": [
+  {
+   "fixture_id": 401888231,
+   "kickoff": "2026-12-04T18:00:00+01:00",
+   "competition": "Super Lig",
+   "home": "Galatasaray",
+   "away": "Caykur Rizespor",
+   "market": "Draw No Bet",
+   "selection": "Home",
+   "min_odds": 1.06,
+   "p_worst": 0.899,
+   "p_base": 0.8998,
+   "priced": false,
+   "id": "draw-no-bet-home",
+   "live": {
+    "slug": "tur.1",
+    "event": "401888231",
+    "win": "(hg > ag)",
+    "push": "(hg == ag)",
+    "player": null
+   }
+  },
+  {
+   "fixture_id": 401843502,
+   "kickoff": "2026-12-04T19:00:00+01:00",
+   "competition": "Eliteserien",
+   "home": "Molde",
+   "away": "Viking FK",
+   "market": "Handicap",
+   "selection": "Away (+1.0)",
+   "min_odds": 1.1,
+   "p_worst": 0.865,
+   "p_base": 0.8649,
+   "priced": false,
+   "id": "handicap-away-plus-1-0",
+   "live": {
+    "slug": "nor.1",
+    "event": "401843502",
+    "win": "((ag + 1.0) > hg)",
+    "push": "((ag + 1.0) == hg)",
+    "player": null
+   }
+  },
+  {
+   "fixture_id": 401875522,
+   "kickoff": "2026-12-04T20:00:00+01:00",
+   "competition": "Eredivisie",
+   "home": "Telstar",
+   "away": "FC Groningen",
+   "market": "Handicap",
+   "selection": "Away (+1.0)",
+   "min_odds": 1.12,
+   "p_worst": 0.845,
+   "p_base": 0.8445,
+   "priced": false,
+   "id": "handicap-away-plus-1-0",
+   "live": {
+    "slug": "ned.1",
+    "event": "401875522",
+    "win": "((ag + 1.0) > hg)",
+    "push": "((ag + 1.0) == hg)",
+    "player": null
+   }
+  },
+  {
+   "fixture_id": 401884718,
+   "kickoff": "2026-12-04T20:30:00+01:00",
+   "competition": "Bundesliga",
+   "home": "Bayern Munich",
+   "away": "SC Paderborn 07",
+   "market": "Draw No Bet",
+   "selection": "Home",
+   "min_odds": 0.99,
+   "p_worst": 0.957,
+   "p_base": 0.9568,
+   "priced": false,
+   "id": "draw-no-bet-home",
+   "live": {
+    "slug": "ger.1",
+    "event": "401884718",
+    "win": "(hg > ag)",
+    "push": "(hg == ag)",
+    "player": null
+   }
+  },
+  {
+   "fixture_id": 401876378,
+   "kickoff": "2026-12-04T20:45:00+01:00",
+   "competition": "Ligue 1",
+   "home": "Toulouse",
+   "away": "Paris Saint-Germain",
+   "market": "Handicap",
+   "selection": "Away (0:1)",
+   "min_odds": 1.05,
+   "p_worst": 0.904,
+   "p_base": 0.9037,
+   "priced": false,
+   "id": "handicap-away-0-1",
+   "live": {
+    "slug": "fra.1",
+    "event": "401876378",
+    "win": "((hg + 0) < (ag + 1))",
+    "push": null,
+    "player": null
+   }
+  },
+  {
+   "fixture_id": 401877514,
+   "kickoff": "2026-12-05T05:00:00+01:00",
+   "competition": "J1 League",
+   "home": "JEF United Ichihara-Chiba",
+   "away": "Kashima Antlers",
+   "market": "Double Chance",
+   "selection": "Draw or Away",
+   "min_odds": 1.14,
+   "p_worst": 0.837,
+   "p_base": 0.8367,
+   "priced": false,
+   "id": "double-chance-draw-or-away",
+   "live": {
+    "slug": "jpn.1",
+    "event": "401877514",
+    "win": "((hg == ag) | (hg < ag))",
+    "push": null,
+    "player": null
+   }
+  }
+ ]
 }

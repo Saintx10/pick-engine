@@ -1,982 +1,204 @@
 {
- "date": "2026-12-03",
- "generated_at": "2026-12-03T01:10+01:00",
+ "date": "2026-12-04",
+ "generated_at": "2026-12-04T01:11+01:00",
  "core": {
   "version": "V5",
-  "sealed_at": "2026-12-03T23:03+01:00"
+  "sealed_at": "2026-12-04T01:06+01:00"
  },
- "studied": 15,
+ "studied": 14,
  "pick_bar": 0.14,
- "eligible": 15,
+ "eligible": 14,
  "fixtures": [
   {
-   "fixture_id": 401841342,
-   "kickoff": "2026-12-03T01:30:00+01:00",
-   "competition": "Brasileirao Serie A",
-   "round": "2026-brasileiro-serie-a",
-   "home": "Vasco da Gama",
-   "away": "Vit\u00f3ria",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3454.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3457.png",
-   "final_score": "3-0",
+   "fixture_id": 401875522,
+   "kickoff": "2026-12-04T20:00:00+01:00",
+   "competition": "Eredivisie",
+   "round": "regular-season",
+   "home": "Telstar",
+   "away": "FC Groningen",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3735.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/145.png",
+   "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "Home To Win Either Half",
-    "selection": "Yes",
-    "min_odds": 1.14,
-    "result": "win",
+    "market": "Over/Under",
+    "selection": "Over 2.5",
+    "min_odds": 1.75,
+    "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.8354,
-    "normal": 0.5798,
-    "above_normal": 0.2538,
-    "reliability": 1.056,
-    "jury": null,
-    "verdict": null
+    "chance": 0.5431,
+    "normal": 0.5869,
+    "above_normal": -0.0463,
+    "reliability": 0.947,
+    "jury": [
+     {
+      "juror": "The Routine",
+      "said": "Last 6 at this kind of ground that went the call's way: Telstar 6 of 6, FC Groningen 5 of 6",
+      "yes": true
+     },
+     {
+      "juror": "The Form Reader",
+      "said": "Last 3 games that went the call's way: Telstar 2 of 3, FC Groningen 2 of 3",
+      "yes": true
+     },
+     {
+      "juror": "The Mood",
+      "said": "Coming off a defeat (Telstar) and a draw (FC Groningen), the next game went the call's way: Telstar 4 of 6, FC Groningen 4 of 6",
+      "yes": true
+     },
+     {
+      "juror": "The Witness",
+      "said": "Against sides from the same half of the table as today's opponent: Telstar 6 of 6, FC Groningen 4 of 6",
+      "yes": true
+     },
+     {
+      "juror": "The Skeptic",
+      "said": "Looked for more than two games with one goal or none: none",
+      "yes": true
+     },
+     {
+      "juror": "The Second Half",
+      "said": "Games where the call stood at half time and was lost after it: 0 of 12",
+      "yes": true
+     },
+     {
+      "juror": "The Traveller",
+      "said": "Not a question of legs",
+      "yes": null
+     },
+     {
+      "juror": "Juror 8",
+      "said": "At this ground: 0-2 (2026)",
+      "yes": false
+     },
+     {
+      "juror": "The Doctor",
+      "said": "Not a question of who's missing",
+      "yes": null
+     },
+     {
+      "juror": "The Crowd",
+      "said": "The bookmakers don't price this here",
+      "yes": null
+     },
+     {
+      "juror": "The Doubter",
+      "said": "No spread of bookmakers to compare",
+      "yes": null
+     },
+     {
+      "juror": "The Foreman",
+      "said": "7 of 11 jurors could see the case",
+      "yes": true
+     }
+    ],
+    "verdict": "7-1"
    },
    "live": {
-    "slug": "bra.1",
-    "event": "401841342",
-    "win": "((hg1 > ag1) | (hg2 > ag2))",
+    "slug": "ned.1",
+    "event": "401875522",
+    "win": "(tg > 2.5)",
     "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-0",
-    "result": {
-     "score": "lose",
-     "scorers": [
-      {
-       "name": "Bruno Duarte",
-       "result": "lose"
-      }
-     ]
-    }
-   }
-  },
-  {
-   "fixture_id": 401841346,
-   "kickoff": "2026-12-03T01:30:00+01:00",
-   "competition": "Brasileirao Serie A",
-   "round": "2026-brasileiro-serie-a",
-   "home": "Santos",
-   "away": "Botafogo",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2674.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6086.png",
-   "final_score": "4-0",
-   "corner": "main",
-   "pick": {
-    "market": "Handicap",
-    "selection": "Home (-1.0)",
-    "min_odds": 2.05,
-    "result": "win",
-    "withdrawn": false,
-    "proven_value": false,
-    "chance": 0.4639,
-    "normal": 0.2862,
-    "above_normal": 0.1777,
-    "reliability": 1.064,
-    "jury": null,
-    "verdict": null
-   },
-   "live": {
-    "slug": "bra.1",
-    "event": "401841346",
-    "win": "((hg + -1.0) > ag)",
-    "push": "((hg + -1.0) == ag)",
-    "player": null
-   },
-   "prediction": {
-    "score": "2-0",
-    "result": {
-     "score": "lose",
-     "scorers": []
-    }
-   }
-  },
-  {
-   "fixture_id": 401841347,
-   "kickoff": "2026-12-03T01:30:00+01:00",
-   "competition": "Brasileirao Serie A",
-   "round": "2026-brasileiro-serie-a",
-   "home": "Gr\u00eamio",
-   "away": "Mirassol",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6273.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9169.png",
-   "final_score": "1-0",
-   "corner": "main",
-   "pick": {
-    "market": "Total Booking Points",
-    "selection": "Under 25.5",
-    "min_odds": 2.59,
-    "result": "win",
-    "withdrawn": false,
-    "proven_value": false,
-    "chance": 0.3668,
-    "normal": 0.2246,
-    "above_normal": 0.1422,
-    "reliability": 0.944,
-    "jury": null,
-    "verdict": null
-   },
-   "live": {
-    "slug": "bra.1",
-    "event": "401841347",
-    "win": "(bp < 25.5)",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-0",
-    "result": {
-     "score": "win",
-     "scorers": []
-    }
-   }
-  },
-  {
-   "fixture_id": 401841345,
-   "kickoff": "2026-12-03T01:30:00+01:00",
-   "competition": "Brasileirao Serie A",
-   "round": "2026-brasileiro-serie-a",
-   "home": "Remo",
-   "away": "Corinthians",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4936.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/874.png",
-   "final_score": "0-3",
-   "corner": "main",
-   "pick": {
-    "market": "Handicap",
-    "selection": "Away (0)",
-    "min_odds": 1.36,
-    "result": "win",
-    "withdrawn": false,
-    "proven_value": false,
-    "chance": 0.6965,
-    "normal": 0.3608,
-    "above_normal": 0.3356,
-    "reliability": 1.064,
-    "jury": null,
-    "verdict": null
-   },
-   "live": {
-    "slug": "bra.1",
-    "event": "401841345",
-    "win": "((ag + 0.0) > hg)",
-    "push": "((ag + 0.0) == hg)",
     "player": null
    },
    "prediction": {
     "score": "1-2",
-    "result": {
-     "score": "lose",
-     "scorers": [
-      {
-       "name": "Kaio",
-       "result": "win"
-      }
-     ]
-    }
-   }
-  },
-  {
-   "fixture_id": 401841341,
-   "kickoff": "2026-12-03T01:30:00+01:00",
-   "competition": "Brasileirao Serie A",
-   "round": "2026-brasileiro-serie-a",
-   "home": "Flamengo",
-   "away": "Chapecoense",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/819.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9318.png",
-   "final_score": "0-0",
-   "corner": "main",
-   "pick": {
-    "market": "Handicap",
-    "selection": "Home (-1.5)",
-    "min_odds": 1.27,
-    "result": "lose",
-    "withdrawn": false,
-    "proven_value": false,
-    "chance": 0.7466,
-    "normal": 0.213,
-    "above_normal": 0.5336,
-    "reliability": 1.064,
-    "jury": null,
-    "verdict": null
-   },
-   "live": {
-    "slug": "bra.1",
-    "event": "401841341",
-    "win": "((hg + -1.5) > ag)",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "4-0",
-    "result": {
-     "score": "lose",
-     "scorers": [
-      {
-       "name": "Joaquin Freitas",
-       "result": "lose"
-      },
-      {
-       "name": "Luiz Ara\u00fajo",
-       "result": "lose"
-      }
-     ]
-    }
-   }
-  },
-  {
-   "fixture_id": 401841340,
-   "kickoff": "2026-12-03T01:30:00+01:00",
-   "competition": "Brasileirao Serie A",
-   "round": "2026-brasileiro-serie-a",
-   "home": "Cruzeiro",
-   "away": "Internacional",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2022.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1936.png",
-   "final_score": "3-2",
-   "corner": "main",
-   "pick": {
-    "market": "Home Team Exact Goals",
-    "selection": "3+",
-    "min_odds": 2.34,
-    "result": "win",
-    "withdrawn": false,
-    "proven_value": false,
-    "chance": 0.4062,
-    "normal": 0.167,
-    "above_normal": 0.2345,
-    "reliability": 0.999,
-    "jury": null,
-    "verdict": null
-   },
-   "live": {
-    "slug": "bra.1",
-    "event": "401841340",
-    "win": "(hg >= 3)",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "3-1",
-    "result": {
-     "score": "lose",
-     "scorers": [
-      {
-       "name": "Kaio Jorge",
-       "result": "win"
-      }
-     ]
-    }
-   }
-  },
-  {
-   "fixture_id": 401841339,
-   "kickoff": "2026-12-03T01:30:00+01:00",
-   "competition": "Brasileirao Serie A",
-   "round": "2026-brasileiro-serie-a",
-   "home": "Bahia",
-   "away": "Atl\u00e9tico-MG",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9967.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7632.png",
-   "final_score": "2-1",
-   "corner": "main",
-   "pick": {
-    "market": "Exact Bookings",
-    "selection": "0-3",
-    "min_odds": 1.64,
-    "result": "lose",
-    "withdrawn": false,
-    "proven_value": false,
-    "chance": 0.5788,
-    "normal": 0.3896,
-    "above_normal": 0.1892,
-    "reliability": 0.784,
-    "jury": null,
-    "verdict": null
-   },
-   "live": {
-    "slug": "bra.1",
-    "event": "401841339",
-    "win": "((bk >= 0) & (bk <= 3))",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-0",
-    "result": {
-     "score": "lose",
-     "scorers": []
-    }
-   }
-  },
-  {
-   "fixture_id": 401841343,
-   "kickoff": "2026-12-03T01:30:00+01:00",
-   "competition": "Brasileirao Serie A",
-   "round": "2026-brasileiro-serie-a",
-   "home": "Palmeiras",
-   "away": "Coritiba",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2029.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3456.png",
-   "final_score": "1-1",
-   "corner": "main",
-   "pick": {
-    "market": "Home Team Exact Goals",
-    "selection": "3+",
-    "min_odds": 2.58,
-    "result": "lose",
-    "withdrawn": false,
-    "proven_value": false,
-    "chance": 0.3684,
-    "normal": 0.167,
-    "above_normal": 0.197,
-    "reliability": 0.999,
-    "jury": null,
-    "verdict": null
-   },
-   "live": {
-    "slug": "bra.1",
-    "event": "401841343",
-    "win": "(hg >= 3)",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "3-1",
-    "result": {
-     "score": "lose",
-     "scorers": [
-      {
-       "name": "Ram\u00f3n Sosa",
-       "result": "lose"
-      }
-     ]
-    }
-   }
-  },
-  {
-   "fixture_id": 401841338,
-   "kickoff": "2026-12-03T01:30:00+01:00",
-   "competition": "Brasileirao Serie A",
-   "round": "2026-brasileiro-serie-a",
-   "home": "Athletico-PR",
-   "away": "S\u00e3o Paulo",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3458.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2026.png",
-   "final_score": "1-1",
-   "corner": "main",
-   "pick": {
-    "market": "Exact Bookings",
-    "selection": "0-3",
-    "min_odds": 1.5,
-    "result": "lose",
-    "withdrawn": false,
-    "proven_value": false,
-    "chance": 0.6325,
-    "normal": 0.3896,
-    "above_normal": 0.2429,
-    "reliability": 0.784,
-    "jury": null,
-    "verdict": null
-   },
-   "live": {
-    "slug": "bra.1",
-    "event": "401841338",
-    "win": "((bk >= 0) & (bk <= 3))",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-0",
-    "result": {
-     "score": "lose",
-     "scorers": []
-    }
-   }
-  },
-  {
-   "fixture_id": 401841344,
-   "kickoff": "2026-12-03T01:30:00+01:00",
-   "competition": "Brasileirao Serie A",
-   "round": "2026-brasileiro-serie-a",
-   "home": "Red Bull Bragantino",
-   "away": "Fluminense",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6079.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3445.png",
-   "final_score": "2-1",
-   "corner": "main",
-   "pick": {
-    "market": "Double Chance",
-    "selection": "Draw or Away",
-    "min_odds": 1.34,
-    "result": "lose",
-    "withdrawn": false,
-    "proven_value": false,
-    "chance": 0.7074,
-    "normal": 0.5305,
-    "above_normal": 0.1769,
-    "reliability": 1.027,
-    "jury": null,
-    "verdict": null
-   },
-   "live": {
-    "slug": "bra.1",
-    "event": "401841344",
-    "win": "((hg == ag) | (hg < ag))",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-1",
-    "result": {
-     "score": "lose",
-     "scorers": []
-    }
+    "result": null
    }
   }
  ],
- "irrelevant": [],
- "carried": [
+ "irrelevant": [
   {
-   "fixture_id": 401841342,
-   "kickoff": "2026-12-03T01:30:00+01:00",
-   "competition": "Brasileirao Serie A",
-   "home": "Vasco da Gama",
-   "away": "Vit\u00f3ria",
-   "final_score": "3-0",
-   "from": "2026-12-02",
-   "product": "Machine",
-   "pick": {
-    "market": "Home To Win Either Half",
-    "selection": "Yes",
-    "min_odds": 1.15,
-    "result": "win",
-    "withdrawn": false,
-    "chance": 0.8266,
-    "normal": 0.5798
-   },
-   "live": {
-    "slug": "bra.1",
-    "event": "401841342",
-    "win": "((hg1 > ag1) | (hg2 > ag2))",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-0",
-    "result": {
-     "score": "lose",
-     "scorers": [
-      {
-       "name": "Bruno Duarte",
-       "result": "lose"
-      }
-     ]
-    }
-   }
-  },
-  {
-   "fixture_id": 401882700,
-   "kickoff": "2026-12-02T21:30:00+01:00",
-   "competition": "La Liga",
-   "home": "Barcelona",
-   "away": "Atl\u00e9tico Madrid",
-   "final_score": "2-1",
-   "from": "2026-12-02",
-   "product": "Machine",
-   "pick": {
-    "market": "1X2 & Over/Under",
-    "selection": "Home & Over 1.5",
+   "fixture_id": 401843502,
+   "kickoff": "2026-12-04T19:00:00+01:00",
+   "competition": "Eliteserien",
+   "home": "Molde",
+   "away": "Viking FK",
+   "final_score": null,
+   "lean": {
+    "market": "Over/Under",
+    "selection": "Over 2.5",
     "min_odds": 1.47,
-    "result": "win",
-    "withdrawn": false,
-    "chance": 0.6441,
-    "normal": 0.3307
+    "chance": 0.6462,
+    "normal": 0.5978,
+    "kind": "hung jury",
+    "jury": [
+     {
+      "juror": "The Routine",
+      "said": "Last 6 at this kind of ground that went the call's way: Molde 5 of 6, Viking FK 4 of 6",
+      "yes": true
+     },
+     {
+      "juror": "The Form Reader",
+      "said": "Last 3 games that went the call's way: Molde 3 of 3, Viking FK 3 of 3",
+      "yes": true
+     },
+     {
+      "juror": "The Mood",
+      "said": "Coming off a defeat (Molde) and a win (Viking FK), the next game went the call's way: Molde 6 of 6, Viking FK 5 of 6",
+      "yes": true
+     },
+     {
+      "juror": "The Witness",
+      "said": "Against sides from the same half of the table as today's opponent: Molde 6 of 6, Viking FK 5 of 6",
+      "yes": true
+     },
+     {
+      "juror": "The Skeptic",
+      "said": "Looked for more than two games with one goal or none: none",
+      "yes": true
+     },
+     {
+      "juror": "The Second Half",
+      "said": "No half-time scores to read",
+      "yes": null
+     },
+     {
+      "juror": "The Traveller",
+      "said": "Not a question of legs",
+      "yes": null
+     },
+     {
+      "juror": "Juror 8",
+      "said": "At this ground: 4-0 (2023), 2-2 (2024), 0-1 (2025)",
+      "yes": false
+     },
+     {
+      "juror": "The Doctor",
+      "said": "Not a question of who's missing",
+      "yes": null
+     },
+     {
+      "juror": "The Crowd",
+      "said": "The bookmakers don't price this here",
+      "yes": null
+     },
+     {
+      "juror": "The Doubter",
+      "said": "No spread of bookmakers to compare",
+      "yes": null
+     },
+     {
+      "juror": "The Foreman",
+      "said": "6 of 11 jurors could see the case",
+      "yes": true
+     }
+    ],
+    "result": null
    },
    "live": {
-    "slug": "esp.1",
-    "event": "401882700",
-    "win": "((hg > ag) & (tg > 1.5))",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "2-1",
-    "result": {
-     "score": "win",
-     "scorers": [
-      {
-       "name": "Raphinha",
-       "result": "win"
-      },
-      {
-       "name": "Anthony Gordon",
-       "result": "lose"
-      }
-     ]
-    }
-   }
-  },
-  {
-   "fixture_id": 401841346,
-   "kickoff": "2026-12-03T01:30:00+01:00",
-   "competition": "Brasileirao Serie A",
-   "home": "Santos",
-   "away": "Botafogo",
-   "final_score": "4-0",
-   "from": "2026-12-02",
-   "product": "Machine",
-   "pick": {
-    "market": "2nd Half - Handicap",
-    "selection": "Home (-0.5)",
-    "min_odds": 1.74,
-    "result": "win",
-    "withdrawn": false,
-    "chance": 0.5446,
-    "normal": 0.3723
-   },
-   "live": {
-    "slug": "bra.1",
-    "event": "401841346",
-    "win": "((hg2 + -0.5) > ag2)",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-0",
-    "result": {
-     "score": "lose",
-     "scorers": []
-    }
-   }
-  },
-  {
-   "fixture_id": 401841345,
-   "kickoff": "2026-12-03T01:30:00+01:00",
-   "competition": "Brasileirao Serie A",
-   "home": "Remo",
-   "away": "Corinthians",
-   "final_score": "0-3",
-   "from": "2026-12-02",
-   "product": "Machine",
-   "pick": {
-    "market": "Draw No Bet",
-    "selection": "Away",
-    "min_odds": 1.27,
-    "result": "win",
-    "withdrawn": false,
-    "chance": 0.7509,
-    "normal": 0.3608
-   },
-   "live": {
-    "slug": "bra.1",
-    "event": "401841345",
-    "win": "(hg < ag)",
-    "push": "(hg == ag)",
-    "player": null
-   },
-   "prediction": {
-    "score": "1-2",
-    "result": {
-     "score": "lose",
-     "scorers": [
-      {
-       "name": "Kaio",
-       "result": "win"
-      }
-     ]
-    }
-   }
-  },
-  {
-   "fixture_id": 401841341,
-   "kickoff": "2026-12-03T01:30:00+01:00",
-   "competition": "Brasileirao Serie A",
-   "home": "Flamengo",
-   "away": "Chapecoense",
-   "final_score": "0-0",
-   "from": "2026-12-02",
-   "product": "Machine",
-   "pick": {
-    "market": "Handicap",
-    "selection": "Home (-1.5)",
-    "min_odds": 1.27,
-    "result": "lose",
-    "withdrawn": false,
-    "chance": 0.7451,
-    "normal": 0.213
-   },
-   "live": {
-    "slug": "bra.1",
-    "event": "401841341",
-    "win": "((hg + -1.5) > ag)",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "4-0",
-    "result": {
-     "score": "lose",
-     "scorers": [
-      {
-       "name": "Pedro",
-       "result": "lose"
-      },
-      {
-       "name": "Joaquin Freitas",
-       "result": "lose"
-      },
-      {
-       "name": "Luiz Ara\u00fajo",
-       "result": "lose"
-      }
-     ]
-    }
-   }
-  },
-  {
-   "fixture_id": 401878750,
-   "kickoff": "2026-12-02T21:15:00+01:00",
-   "competition": "Premier League",
-   "home": "Brentford",
-   "away": "Arsenal",
-   "final_score": "1-1",
-   "from": "2026-12-02",
-   "product": "Machine",
-   "pick": {
-    "market": "1st Half - Handicap",
-    "selection": "Away (0)",
-    "min_odds": 1.44,
-    "result": "win",
-    "withdrawn": false,
-    "chance": 0.6613,
-    "normal": 0.4193
-   },
-   "live": {
-    "slug": "eng.1",
-    "event": "401878750",
-    "win": "((ag1 + 0.0) > hg1)",
-    "push": "((ag1 + 0.0) == hg1)",
-    "player": null
-   },
-   "prediction": {
-    "score": "0-1",
-    "result": {
-     "score": "lose",
-     "scorers": []
-    }
-   }
-  },
-  {
-   "fixture_id": 401841340,
-   "kickoff": "2026-12-03T01:30:00+01:00",
-   "competition": "Brasileirao Serie A",
-   "home": "Cruzeiro",
-   "away": "Internacional",
-   "final_score": "3-2",
-   "from": "2026-12-02",
-   "product": "Machine",
-   "pick": {
-    "market": "Home Team Exact Goals",
-    "selection": "3+",
-    "min_odds": 2.35,
-    "result": "win",
-    "withdrawn": false,
-    "chance": 0.4036,
-    "normal": 0.167
-   },
-   "live": {
-    "slug": "bra.1",
-    "event": "401841340",
-    "win": "(hg >= 3)",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "3-1",
-    "result": {
-     "score": "lose",
-     "scorers": [
-      {
-       "name": "Kaio Jorge",
-       "result": "win"
-      }
-     ]
-    }
-   }
-  },
-  {
-   "fixture_id": 401879223,
-   "kickoff": "2026-12-02T21:15:00+01:00",
-   "competition": "Premier League",
-   "home": "AFC Bournemouth",
-   "away": "Brighton & Hove Albion",
-   "final_score": "0-0",
-   "from": "2026-12-02",
-   "product": "Machine",
-   "pick": {
-    "market": "Home To Win Both Halves",
-    "selection": "Yes",
-    "min_odds": 3.2,
-    "result": "lose",
-    "withdrawn": false,
-    "chance": 0.2969,
-    "normal": 0.1377
-   },
-   "live": {
-    "slug": "eng.1",
-    "event": "401879223",
-    "win": "((hg1 > ag1) & (hg2 > ag2))",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-0",
-    "result": {
-     "score": "lose",
-     "scorers": []
-    }
-   }
-  },
-  {
-   "fixture_id": 401879217,
-   "kickoff": "2026-12-02T21:15:00+01:00",
-   "competition": "Premier League",
-   "home": "Newcastle United",
-   "away": "Manchester United",
-   "final_score": "2-1",
-   "from": "2026-12-02",
-   "product": "Machine",
-   "pick": {
-    "market": "Match Cards",
-    "selection": "4+",
-    "min_odds": 1.23,
-    "result": "win",
-    "withdrawn": false,
-    "chance": 0.7718,
-    "normal": 0.5607
-   },
-   "live": {
-    "slug": "eng.1",
-    "event": "401879217",
-    "win": "(cd >= 4)",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-1",
-    "result": {
-     "score": "lose",
-     "scorers": []
-    }
-   }
-  },
-  {
-   "fixture_id": 401841343,
-   "kickoff": "2026-12-03T01:30:00+01:00",
-   "competition": "Brasileirao Serie A",
-   "home": "Palmeiras",
-   "away": "Coritiba",
-   "final_score": "1-1",
-   "from": "2026-12-02",
-   "product": "Machine",
-   "pick": {
-    "market": "Home Team Exact Goals",
-    "selection": "3+",
-    "min_odds": 2.66,
-    "result": "lose",
-    "withdrawn": false,
-    "chance": 0.357,
-    "normal": 0.167
-   },
-   "live": {
-    "slug": "bra.1",
-    "event": "401841343",
-    "win": "(hg >= 3)",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "3-1",
-    "result": {
-     "score": "lose",
-     "scorers": [
-      {
-       "name": "Ram\u00f3n Sosa",
-       "result": "lose"
-      }
-     ]
-    }
-   }
-  },
-  {
-   "fixture_id": 401933719,
-   "kickoff": "2026-12-03T01:00:00+01:00",
-   "competition": "MLS",
-   "home": "New England Revolution",
-   "away": "Philadelphia Union",
-   "final_score": "2-1",
-   "from": "2026-12-02",
-   "product": "Machine",
-   "pick": {
-    "market": "1st Half - Handicap",
-    "selection": "Away (0)",
-    "min_odds": 1.6,
-    "result": "push",
-    "withdrawn": false,
-    "chance": 0.5925,
-    "normal": 0.4292
-   },
-   "live": {
-    "slug": "usa.1",
-    "event": "401933719",
-    "win": "((ag1 + 0.0) > hg1)",
-    "push": "((ag1 + 0.0) == hg1)",
-    "player": null
-   },
-   "prediction": {
-    "score": "1-1",
-    "result": {
-     "score": "lose",
-     "scorers": []
-    }
-   }
-  },
-  {
-   "fixture_id": 401841338,
-   "kickoff": "2026-12-03T01:30:00+01:00",
-   "competition": "Brasileirao Serie A",
-   "home": "Athletico-PR",
-   "away": "S\u00e3o Paulo",
-   "final_score": "1-1",
-   "from": "2026-12-02",
-   "product": "Machine",
-   "pick": {
-    "market": "Exact Bookings",
-    "selection": "0-3",
-    "min_odds": 1.5,
-    "result": "lose",
-    "withdrawn": false,
-    "chance": 0.6325,
-    "normal": 0.3896
-   },
-   "live": {
-    "slug": "bra.1",
-    "event": "401841338",
-    "win": "((bk >= 0) & (bk <= 3))",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-0",
-    "result": {
-     "score": "lose",
-     "scorers": []
-    }
-   }
-  },
-  {
-   "fixture_id": 401841344,
-   "kickoff": "2026-12-03T01:30:00+01:00",
-   "competition": "Brasileirao Serie A",
-   "home": "Red Bull Bragantino",
-   "away": "Fluminense",
-   "final_score": "2-1",
-   "from": "2026-12-02",
-   "product": "Machine",
-   "pick": {
-    "market": "Double Chance",
-    "selection": "Draw or Away",
-    "min_odds": 1.34,
-    "result": "lose",
-    "withdrawn": false,
-    "chance": 0.7074,
-    "normal": 0.5305
-   },
-   "live": {
-    "slug": "bra.1",
-    "event": "401841344",
-    "win": "((hg == ag) | (hg < ag))",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-1",
-    "result": {
-     "score": "lose",
-     "scorers": []
-    }
-   }
-  },
-  {
-   "fixture_id": 401841347,
-   "kickoff": "2026-12-03T01:30:00+01:00",
-   "competition": "Brasileirao Serie A",
-   "home": "Gr\u00eamio",
-   "away": "Mirassol",
-   "final_score": "1-0",
-   "from": "2026-12-02",
-   "product": "Admin's One",
-   "pick": {
-    "market": "Away Team Exact Bookings",
-    "selection": "0-1",
-    "min_odds": 1.99,
-    "result": "win",
-    "withdrawn": false,
-    "chance": 0.4772,
-    "normal": 0.329
-   },
-   "live": {
-    "slug": "bra.1",
-    "event": "401841347",
-    "win": "((abk >= 0) & (abk <= 1))",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-0",
-    "result": {
-     "score": "win",
-     "scorers": []
-    }
-   }
-  },
-  {
-   "fixture_id": 401878750,
-   "kickoff": "2026-12-02T21:15:00+01:00",
-   "competition": "Premier League",
-   "home": "Brentford",
-   "away": "Arsenal",
-   "final_score": "1-1",
-   "from": "2026-12-02",
-   "product": "The Number",
-   "pick": {
-    "market": "Home Team Total Corners",
-    "selection": "Under 5.5",
-    "min_odds": 1.26,
-    "result": "win",
-    "withdrawn": false,
-    "chance": 0.7528,
-    "normal": 0.5389
-   },
-   "live": {
-    "slug": "eng.1",
-    "event": "401878750",
-    "win": "(hc < 5.5)",
+    "slug": "nor.1",
+    "event": "401843502",
+    "win": "(tg > 2.5)",
     "push": null,
     "player": null
    },
    "prediction": {
     "score": "0-1",
-    "result": {
-     "score": "lose",
-     "scorers": []
-    }
+    "result": null
    }
   }
- ]
+ ],
+ "carried": []
 }

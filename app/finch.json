@@ -1,7 +1,28 @@
 {
- "date": "2026-12-03",
- "one": null,
- "note": "silent",
+ "date": "2026-12-04",
+ "one": {
+  "fixture_id": 401877522,
+  "kickoff": "2026-12-04T10:30:00+01:00",
+  "competition": "J1 League",
+  "home": "FC Tokyo",
+  "away": "Kawasaki Frontale",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3384.png",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7112.png",
+  "market": "Home O/U",
+  "selection": "Over 1.5",
+  "min_odds": 1.54,
+  "id": "home-o-u-over-1-5",
+  "p_base": 0.6172,
+  "p_worst": 0.6172,
+  "priced": false,
+  "live": {
+   "slug": "jpn.1",
+   "event": "401877522",
+   "win": "(hg > 1.5)",
+   "push": null,
+   "player": null
+  }
+ },
  "record": {
   "calls": 2,
   "landed": 2,
