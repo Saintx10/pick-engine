@@ -315,10 +315,12 @@ async function pollLive(){
   const slugs = [...new Set(ids.map(id => LIVE[id].slug))].join(",");
   const r = await getJSON(`/api/live?slugs=${slugs}`).catch(() => null);
   if (!r) return;
+  setTimeout(() => { if (!document.querySelector("[data-carried]")) document.querySelectorAll(".carry-h").forEach(h => h.remove()); });
   nodes.forEach(n => {
     const l = LIVE[n.dataset.live], ev = r.events[n.dataset.live];
     n.classList.remove("livewin", "livelose", "livevoid");
     const line = n.querySelector(".nowline");
+    if (ev && ev.state === "post" && n.dataset.carried) { FINISHED.add(n.dataset.carried); n.remove(); return; }
     if (!ev || ev.state === "pre") { if (line) line.textContent = ""; return; }
     const s = standing(l, ev);
     if (s) n.classList.add("live" + s);
@@ -349,7 +351,7 @@ async function renderBrief(){
       <div class="g"><b>${won}</b><span>Landed</span></div>
       <div class="r"><b>${done.length - won}</b><span>Missed</span></div></div>`
       : `<p class="lead">The Machine publishes after its midnight run, around 01:15.</p>`}
-    ${(DOC?.carried || []).filter(f => !f.pick.result).length ? `<h2>From yesterday, still to settle</h2>${DOC.carried.filter(f => !f.pick.result).map(carriedHTML).join("")}` : ""}
+    ${stillOpen().length ? `<h2 class="carry-h">From yesterday, still to settle</h2>${stillOpen().map(carriedHTML).join("")}` : ""}
     ${next ? `<h2>Next relevant</h2>${callHTML(next)}` : ""}
     <h2>Admin and The Number</h2>
     <div class="duo">
@@ -427,9 +429,14 @@ function typeOut(el, text){   // the one moment of motion: the greeting is typed
 }
 
 /* ------------------------------------------------------------- the Machine */
+const FINISHED = new Set();     // carried matches the live feed has seen finish
+function stillOpen(){
+  return (DOC?.carried || []).filter(f => !f.pick.result && !FINISHED.has(String(f.fixture_id))
+    && Date.now() - new Date(f.kickoff).getTime() < 3 * 3600e3);
+}
 function carriedHTML(f){
   const p = f.pick;
-  return `<article class="subject ${p.result || ""}"${liveAttr(f.live, p.result)}>
+  return `<article class="subject ${p.result || ""}" data-carried="${esc(f.fixture_id)}"${liveAttr(f.live, p.result)}>
     <div class="head"><span>${hhmm(f.kickoff)} / ${esc(f.competition)}</span><span class="st">${f.final_score ? esc(f.final_score) + " / " : ""}${p.result ? RESULT[p.result] : esc(f.product)}</span></div>
     <div class="match">${esc(f.home)} v ${esc(f.away)}</div>
     <div class="say">${esc(sideName(p.selection, {...f, market: p.market}))}</div>
@@ -459,8 +466,10 @@ function renderMachine(){
   const calls = (DOC?.fixtures || []).filter(f => f.pick).sort((a, b) => a.kickoff.localeCompare(b.kickoff));
   const r = SUM?.record || {};
   let h = `<p class="lbl" style="margin-top:6px">The Machine</p><h1>Relevant</h1><p class="date">${DOC ? `${DOC.studied} observed / ${calls.length} relevant / ${DOC.studied - calls.length} irrelevant` : "Waiting for the midnight run"}</p>`;
-  const carry = (DOC?.carried || []).slice().sort((a, b) => a.kickoff.localeCompare(b.kickoff));
-  if (carry.length) h += `<h2>Still in play from yesterday</h2>${carry.map(carriedHTML).join("")}<h2>Today</h2>`;
+  // yesterday's late kickoffs stay only while they can still be in play: gone once graded, finished
+  // live, or three hours after kick-off
+  const carry = stillOpen().sort((a, b) => a.kickoff.localeCompare(b.kickoff));
+  if (carry.length) h += `<h2 class="carry-h">Still in play from yesterday</h2>${carry.map(carriedHTML).join("")}<h2 class="carry-h">Today</h2>`;
   h += calls.length ? calls.map(callHTML).join("") : `<div class="subject quiet"><div class="silent">No relevant numbers.</div><p class="note">Nothing was strong enough today. The Machine stays silent rather than guess.</p></div>`;
   const quiet = (DOC?.irrelevant || []).slice().sort((a, b) => a.kickoff.localeCompare(b.kickoff));
   if (quiet.length) h += `<h2>Irrelevant</h2><p class="note" style="margin-top:0">Matches it observed and knows nothing special about. Its lean on each, for what it's worth: not a call, never counted as one, kept as the control its real calls are measured against.</p>${quiet.map(leanHTML).join("")}`;

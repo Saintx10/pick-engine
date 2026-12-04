@@ -38,7 +38,8 @@ jobs:
         run: |
           DAY=$(TZ=Africa/Lagos date +%F)
           if [ -f "data/picks/$DAY.json" ] && grep -q '"fixtures": \[' "data/picks/$DAY.json" && grep -q '"pick_bar": [0-9]' "data/picks/$DAY.json"; then
-            echo "SKIP=true" >> "$GITHUB_ENV"; echo "Today's run exists"; fi
+            # today's board exists: grade instead (settles last night's late kickoffs, republishes today)
+            echo "MODE=grade" >> "$GITHUB_ENV"; echo "Today's run exists: grading instead"; fi
       - uses: actions/setup-python@v5
         if: env.SKIP != 'true'
         with:
@@ -101,4 +102,20 @@ jobs:
           git config user.email "the-machine@users.noreply.github.com"
           git add data app
           git diff --cached --quiet || git commit -m "Machine: $MODE $(TZ=Africa/Lagos date +%F)"
+          git pull --rebase -X theirs && git push
+      - name: Make sure the app is serving the board it just made
+        if: always()
+        run: |
+          # Cloudflare rebuilds the app on every push, but it has skipped one before (4 Dec):
+          # if the live app still shows an older board a few minutes later, push again to wake it.
+          MINE=$(python3 -c "import json;print(json.load(open('app/latest.json')).get('generated_at',''))")
+          for i in 1 2 3 4 5 6; do
+            sleep 60
+            LIVE=$(curl -s "https://the-machine.showemimomichael99.workers.dev/latest.json?t=$(date +%s)" | python3 -c "import json,sys;print(json.load(sys.stdin).get('generated_at',''))" || true)
+            [ "$LIVE" = "$MINE" ] && { echo "The app serves $MINE"; exit 0; }
+          done
+          echo "The app serves '$LIVE', the board is '$MINE': redeploying"
+          git config user.name "the-machine"
+          git config user.email "the-machine@users.noreply.github.com"
+          git commit --allow-empty -m "Redeploy: the app was serving $LIVE, the board is $MINE"
           git pull --rebase -X theirs && git push
