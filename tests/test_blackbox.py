@@ -79,6 +79,7 @@ def test_or_calls_are_one_line_and_booking_points_are_gone():
     assert allowed("Home Team Or Over X.5", "Yes (2.5)") and not allowed("Home Team Or Over X.5", "No (2.5)")
     assert allowed("Draw Or Over X.5", "Yes (2.5)") and allowed("Away Team Or Over X.5", "Yes (2.5)")
     assert not allowed("Home Team Or Over X.5", "Yes (1.5)") and not allowed("Home Team Or Over X.5", "Yes (3.5)")
-    assert not allowed("Home Team Or Under X.5", "Yes (1.5)") and not allowed("Draw Or Under X.5", "Yes (2.5)")
+    assert allowed("Home Team Or Under X.5", "Yes (2.5)") and allowed("Draw Or Under X.5", "Yes (2.5)")
+    assert not allowed("Away Team Or Under X.5", "Yes (0.5)") and not allowed("Draw Or Under X.5", "Yes (1.5)")
     assert not allowed("Total Booking Points", "Over 15.5") and not allowed("Booking Points 1X2", "Home")
     assert allowed("Bookings - Over/Under", "Over 3.5") and allowed("Double Chance", "Home or Draw")
