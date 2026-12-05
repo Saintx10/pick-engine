@@ -1,6 +1,6 @@
 {
- "built": "2026-12-05T20:59+01:00",
- "rules": "R11",
+ "built": "2026-12-05T22:44+01:00",
+ "rules": "R12",
  "products": {
   "Machine": {
    "verdict": {
@@ -56,17 +56,17 @@
  },
  "before_r1": {
   "Machine": {
-   "graded": 89,
-   "said": 0.682,
-   "landed": 0.6404,
+   "graded": 94,
+   "said": 0.6845,
+   "landed": 0.6383,
    "landed_minus_said": {
-    "n": 89,
-    "mean": -0.0415,
-    "lo": -0.1221,
-    "hi": 0.0368
+    "n": 94,
+    "mean": -0.0462,
+    "lo": -0.1232,
+    "hi": 0.0302
    },
-   "log_loss": 0.6104,
-   "brier": 0.2121,
+   "log_loss": 0.6159,
+   "brier": 0.2145,
    "calibration": [
     {
      "said": "0-50%",
@@ -88,9 +88,9 @@
     },
     {
      "said": "70-80%",
-     "n": 47,
-     "said_mean": 0.745,
-     "landed": 0.702
+     "n": 52,
+     "said_mean": 0.744,
+     "landed": 0.692
     },
     {
      "said": "80-90%",
@@ -100,24 +100,24 @@
     }
    ],
    "return_per_unit": {
-    "n": 89,
-    "mean": -0.0968,
-    "lo": -0.221,
-    "hi": 0.0212
+    "n": 94,
+    "mean": -0.1032,
+    "lo": -0.2225,
+    "hi": 0.0174
    }
   },
   "The One": {
-   "graded": 4,
-   "said": 0.6366,
-   "landed": 0.75,
+   "graded": 3,
+   "said": 0.6469,
+   "landed": 0.6667,
    "landed_minus_said": {
-    "n": 4,
-    "mean": 0.1134,
-    "lo": -0.2318,
-    "hi": 0.4305
+    "n": 3,
+    "mean": 0.0197,
+    "lo": -0.3603,
+    "hi": 0.3997
    },
-   "log_loss": 0.5921,
-   "brier": 0.2084,
+   "log_loss": 0.6223,
+   "brier": 0.2259,
    "calibration": [
     {
      "said": "0-50%",
@@ -127,9 +127,9 @@
     },
     {
      "said": "60-70%",
-     "n": 2,
-     "said_mean": 0.611,
-     "landed": 0.5
+     "n": 1,
+     "said_mean": 0.617,
+     "landed": 0.0
     },
     {
      "said": "80-90%",
@@ -139,10 +139,10 @@
     }
    ],
    "return_per_unit": {
-    "n": 4,
-    "mean": 0.17,
-    "lo": -0.44,
-    "hi": 0.675
+    "n": 3,
+    "mean": 0.0367,
+    "lo": -0.6267,
+    "hi": 0.7
    }
   },
   "The Number": {
@@ -153,13 +153,13 @@
     "n": 4,
     "mean": -0.0749,
     "lo": -0.3804,
-    "hi": 0.2523
+    "hi": 0.3308
    },
    "legs_move_together": {
     "n": 31,
     "mean": 0.0116,
-    "lo": -0.0292,
-    "hi": 0.0591
+    "lo": -0.029,
+    "hi": 0.0585
    }
   }
  },
@@ -304,8 +304,8 @@
   "all inputs log loss": 2.8315
  },
  "stamps": {
-  "stamped_files": 16,
-  "in_bitcoin": 15
+  "stamped_files": 17,
+  "in_bitcoin": 17
  },
  "not_judged_by_outsiders": "Cards, corners, halves and player calls: no outside price or model here, so they are judged on calibration only."
 }
