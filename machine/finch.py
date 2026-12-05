@@ -642,6 +642,8 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
         sim["machine_survivors"] = []
         if sim["survivors"]:
             sim["pick"] = sim["survivors"][0]
+        else:                         # nothing it trusts is more likely than not: silent
+            sim["pick"], sim["classification"] = None, "IRRELEVANT"
         try:
             notes = JU.notes(d, sim.get("rows") or {})
         except Exception as exc:      # a jury that can't sit changes nothing
