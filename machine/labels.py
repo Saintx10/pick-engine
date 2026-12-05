@@ -3,10 +3,11 @@
     label(market, selection, home, away)    "Chelsea or Over 2.5 Goals", "Over 9.5 Corners",
                                             "Arsenal to win and Both Teams to Score"
     allowed(market, selection)              False for what the Machine never offers:
-                                            booking points, goalscorer markets, and the "No"
-                                            side of OR markets (an OR call is only its one line:
+                                            booking points, goalscorer markets, the "No" side of
+                                            OR markets, and any OR-with-goals call other than
+                                            "... or Over 2.5 Goals" (no "or Under", no other line).
                                             "Home or Over 2.5 Goals" wins if Home win OR the match
-                                            has 3+ goals)
+                                            has 3+ goals
 
 Every Over/Under says what it counts (Goals, Corners, Bookings, Cards) and which half
 when it is a half.
@@ -22,6 +23,10 @@ def allowed(market: str, selection: str) -> bool:
         return False
     if re.search(r"\bor\b", m) and "double chance" not in m and "res or match res" not in m \
             and selection.strip().lower().startswith("no"):
+        return False
+    if re.search(r"\bor under\b", m):            # Admin, 5 Dec: an OR call with goals is "... or Over 2.5 Goals", nothing else
+        return False
+    if re.search(r"\bor over\b", m) and "(2.5)" not in selection:
         return False
     return True
 
