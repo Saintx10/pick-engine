@@ -1,9 +1,9 @@
 {
  "date": "2026-12-05",
- "generated_at": "2026-12-05T08:25+01:00",
+ "generated_at": "2026-12-05T10:23+01:00",
  "core": {
   "version": "V5",
-  "sealed_at": "2026-12-05T08:20+01:00"
+  "sealed_at": "2026-12-05T10:14+01:00"
  },
  "studied": 41,
  "pick_bar": 0.14,
@@ -21,139 +21,28 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "Home Team Or Under X.5",
-    "selection": "Yes (0.5)",
-    "min_odds": 1.26,
+    "market": "2nd Half DC and Over/Under",
+    "selection": "Home/Draw & Under 2.5",
+    "min_odds": 1.31,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.7539,
-    "normal": 0.4962,
-    "above_normal": 0.2576,
-    "reliability": 1.011,
+    "chance": 0.7269,
+    "normal": 0.6022,
+    "above_normal": 0.0367,
+    "reliability": 1.0,
     "jury": null,
     "verdict": null
    },
    "live": {
     "slug": "por.1",
     "event": "401885382",
-    "win": "((hg > ag) | (tg < 0.5))",
+    "win": "(((hg2 > ag2) | (hg2 == ag2)) & (tg2 < 2.5))",
     "push": null,
     "player": null
    },
    "prediction": {
     "score": "1-0",
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401879210,
-   "kickoff": "2026-12-05T16:00:00+01:00",
-   "competition": "Premier League",
-   "round": "2026-27-english-premier-league",
-   "home": "Manchester United",
-   "away": "Coventry City",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
-   "final_score": null,
-   "corner": "main",
-   "pick": {
-    "market": "Corners 1X2",
-    "selection": "Home",
-    "min_odds": 1.25,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false,
-    "chance": 0.7598,
-    "normal": 0.5377,
-    "above_normal": 0.2222,
-    "reliability": 1.066,
-    "jury": null,
-    "verdict": null
-   },
-   "live": {
-    "slug": "eng.1",
-    "event": "401879210",
-    "win": "(hc > ac)",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-0",
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401876381,
-   "kickoff": "2026-12-05T20:45:00+01:00",
-   "competition": "Ligue 1",
-   "round": "2026-27-ligue-1",
-   "home": "Paris FC",
-   "away": "Le Mans",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6851.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2697.png",
-   "final_score": null,
-   "corner": "main",
-   "pick": {
-    "market": "1st H Res Or Match Res",
-    "selection": "Home",
-    "min_odds": 1.26,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false,
-    "chance": 0.7562,
-    "normal": 0.5048,
-    "above_normal": 0.2486,
-    "reliability": 1.049,
-    "jury": null,
-    "verdict": null
-   },
-   "live": {
-    "slug": "fra.1",
-    "event": "401876381",
-    "win": "((hg1 > ag1) | (hg > ag))",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-0",
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401879211,
-   "kickoff": "2026-12-05T16:00:00+01:00",
-   "competition": "Premier League",
-   "round": "2026-27-english-premier-league",
-   "home": "Leeds United",
-   "away": "Ipswich Town",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
-   "final_score": null,
-   "corner": "main",
-   "pick": {
-    "market": "Away To Win Either Half",
-    "selection": "No",
-    "min_odds": 1.26,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false,
-    "chance": 0.7563,
-    "normal": 0.5241,
-    "above_normal": 0.2321,
-    "reliability": 1.054,
-    "jury": null,
-    "verdict": null
-   },
-   "live": {
-    "slug": "eng.1",
-    "event": "401879211",
-    "win": "(~((hg1 < ag1) | (hg2 < ag2)))",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "2-0",
     "result": null
    }
   },
@@ -169,28 +58,102 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "1st H Res Or Match Res",
-    "selection": "Away",
-    "min_odds": 1.25,
+    "market": "Corners - Over/Under",
+    "selection": "Under 11.5",
+    "min_odds": 1.3,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.7616,
-    "normal": 0.3978,
-    "above_normal": 0.3606,
-    "reliability": 1.049,
+    "chance": 0.73,
+    "normal": 0.7086,
+    "above_normal": -0.0314,
+    "reliability": 1.0,
     "jury": null,
     "verdict": null
    },
    "live": {
     "slug": "por.1",
     "event": "401885377",
-    "win": "((hg1 < ag1) | (hg < ag))",
+    "win": "(tc < 11.5)",
     "push": null,
     "player": null
    },
    "prediction": {
     "score": "0-1",
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401879210,
+   "kickoff": "2026-12-05T16:00:00+01:00",
+   "competition": "Premier League",
+   "round": "2026-27-english-premier-league",
+   "home": "Manchester United",
+   "away": "Coventry City",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "Excluded Goals - Home",
+    "selection": "1",
+    "min_odds": 1.3,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false,
+    "chance": 0.7294,
+    "normal": 0.6937,
+    "above_normal": 0.011,
+    "reliability": 1.0,
+    "jury": null,
+    "verdict": null
+   },
+   "live": {
+    "slug": "eng.1",
+    "event": "401879210",
+    "win": "(~(hg == 1))",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "2-1",
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401876381,
+   "kickoff": "2026-12-05T20:45:00+01:00",
+   "competition": "Ligue 1",
+   "round": "2026-27-ligue-1",
+   "home": "Paris FC",
+   "away": "Le Mans",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6851.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2697.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "1st Half - Over/Under",
+    "selection": "Over 0.5",
+    "min_odds": 1.3,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false,
+    "chance": 0.7287,
+    "normal": 0.7198,
+    "above_normal": 0.029,
+    "reliability": 1.0,
+    "jury": null,
+    "verdict": null
+   },
+   "live": {
+    "slug": "fra.1",
+    "event": "401876381",
+    "win": "(tg1 > 0.5)",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "1-0",
     "result": null
    }
   },
@@ -206,84 +169,23 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "1X2",
-    "selection": "Away",
-    "min_odds": 1.44,
+    "market": "Total Booking Points",
+    "selection": "Over 22.5",
+    "min_odds": 1.3,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.7051,
-    "normal": 0.3227,
-    "above_normal": 0.3824,
-    "reliability": 1.075,
-    "jury": [
-     {
-      "juror": "The Routine",
-      "said": "Last 6 at this kind of ground that went the call's way: Monza 3 of 6, Como 4 of 6",
-      "yes": false
-     },
-     {
-      "juror": "The Form Reader",
-      "said": "Last 3 games that went the call's way: Monza 2 of 3, Como 2 of 3",
-      "yes": true
-     },
-     {
-      "juror": "The Mood",
-      "said": "Coming off a defeat (Monza) and a win (Como), the next game went the call's way: Monza 3 of 6, Como 4 of 6",
-      "yes": false
-     },
-     {
-      "juror": "The Witness",
-      "said": "Against sides from the same half of the table as today's opponent: Monza 6 of 6, Como 6 of 6",
-      "yes": true
-     },
-     {
-      "juror": "The Skeptic",
-      "said": "Looked for Como failing to score away more than once: found it",
-      "yes": false
-     },
-     {
-      "juror": "The Second Half",
-      "said": "Games where the call stood at half time and was lost after it: 0 of 12",
-      "yes": true
-     },
-     {
-      "juror": "The Traveller",
-      "said": "Como last played 6 days ago",
-      "yes": true
-     },
-     {
-      "juror": "Juror 8",
-      "said": "At this ground: 1-3 (2025)",
-      "yes": true
-     },
-     {
-      "juror": "The Doctor",
-      "said": "No team news yet",
-      "yes": null
-     },
-     {
-      "juror": "The Crowd",
-      "said": "Bookmakers: Monza 6.775, Como 1.44",
-      "yes": true
-     },
-     {
-      "juror": "The Doubter",
-      "said": "The bookmakers agree with each other",
-      "yes": true
-     },
-     {
-      "juror": "The Foreman",
-      "said": "10 of 11 jurors could see the case",
-      "yes": true
-     }
-    ],
-    "verdict": "8-3"
+    "chance": 0.7301,
+    "normal": 0.8027,
+    "above_normal": -0.1088,
+    "reliability": 1.0,
+    "jury": null,
+    "verdict": null
    },
    "live": {
     "slug": "ita.1",
     "event": "401874975",
-    "win": "(hg < ag)",
+    "win": "(bp > 22.5)",
     "push": null,
     "player": null
    },
@@ -293,34 +195,34 @@
    }
   },
   {
-   "fixture_id": 401888365,
-   "kickoff": "2026-12-05T14:00:00+01:00",
-   "competition": "Super Lig",
-   "round": "2026-27-turkish-super-lig",
-   "home": "Amed SFK",
-   "away": "Alanyaspor",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132335.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9078.png",
+   "fixture_id": 401879211,
+   "kickoff": "2026-12-05T16:00:00+01:00",
+   "competition": "Premier League",
+   "round": "2026-27-english-premier-league",
+   "home": "Leeds United",
+   "away": "Ipswich Town",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "Away To Win Either Half",
-    "selection": "No",
-    "min_odds": 1.31,
+    "market": "2nd Half - Multigoals",
+    "selection": "1-3",
+    "min_odds": 1.3,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.7257,
-    "normal": 0.5478,
-    "above_normal": 0.1737,
-    "reliability": 1.054,
+    "chance": 0.7301,
+    "normal": 0.7387,
+    "above_normal": -0.0363,
+    "reliability": 1.0,
     "jury": null,
     "verdict": null
    },
    "live": {
-    "slug": "tur.1",
-    "event": "401888365",
-    "win": "(~((hg1 < ag1) | (hg2 < ag2)))",
+    "slug": "eng.1",
+    "event": "401879211",
+    "win": "((tg2 >= 1) & (tg2 <= 3))",
     "push": null,
     "player": null
    },
@@ -341,22 +243,59 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "Away To Win Either Half",
-    "selection": "No",
-    "min_odds": 1.25,
+    "market": "Home Team Or Under X.5",
+    "selection": "Yes (1.5)",
+    "min_odds": 1.3,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.7571,
-    "normal": 0.5297,
-    "above_normal": 0.2274,
-    "reliability": 1.054,
+    "chance": 0.7284,
+    "normal": 0.5739,
+    "above_normal": 0.1823,
+    "reliability": 1.0,
     "jury": null,
     "verdict": null
    },
    "live": {
     "slug": "fra.1",
     "event": "401876384",
+    "win": "((hg > ag) | (tg < 1.5))",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "1-0",
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401888365,
+   "kickoff": "2026-12-05T14:00:00+01:00",
+   "competition": "Super Lig",
+   "round": "2026-27-turkish-super-lig",
+   "home": "Amed SFK",
+   "away": "Alanyaspor",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132335.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9078.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "Away To Win Either Half",
+    "selection": "No",
+    "min_odds": 1.32,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false,
+    "chance": 0.718,
+    "normal": 0.5478,
+    "above_normal": 0.1659,
+    "reliability": 1.054,
+    "jury": null,
+    "verdict": null
+   },
+   "live": {
+    "slug": "tur.1",
+    "event": "401888365",
     "win": "(~((hg1 < ag1) | (hg2 < ag2)))",
     "push": null,
     "player": null
@@ -378,28 +317,28 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "Goal Bounds - Home",
-    "selection": "2-3+",
-    "min_odds": 1.59,
+    "market": "Bookings Handicap",
+    "selection": "Away +0.5",
+    "min_odds": 1.3,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.5972,
-    "normal": 0.4546,
-    "above_normal": 0.1426,
-    "reliability": 1.18,
+    "chance": 0.7296,
+    "normal": 0.6709,
+    "above_normal": 0.0421,
+    "reliability": 1.0,
     "jury": null,
     "verdict": null
    },
    "live": {
     "slug": "mex.1",
     "event": "401931985",
-    "win": "(hg >= 2)",
+    "win": "((abk + 0.5) > hbk)",
     "push": null,
     "player": null
    },
    "prediction": {
-    "score": "2-1",
+    "score": "1-1",
     "result": null
    }
   },
@@ -415,28 +354,28 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "Handicap",
-    "selection": "Home (-1.0)",
-    "min_odds": 1.34,
+    "market": "Goal Bounds - Home",
+    "selection": "0-2",
+    "min_odds": 1.31,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.7067,
-    "normal": 0.2988,
-    "above_normal": 0.4079,
-    "reliability": 1.064,
+    "chance": 0.7255,
+    "normal": 0.7821,
+    "above_normal": -0.0975,
+    "reliability": 1.0,
     "jury": null,
     "verdict": null
    },
    "live": {
     "slug": "eng.1",
     "event": "401879216",
-    "win": "((hg + -1.0) > ag)",
-    "push": "((hg + -1.0) == ag)",
+    "win": "((hg >= 0) & (hg <= 2))",
+    "push": null,
     "player": null
    },
    "prediction": {
-    "score": "2-0",
+    "score": "1-0",
     "result": null
    }
   },
@@ -452,126 +391,28 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "1X2",
-    "selection": "Home",
-    "min_odds": 1.34,
+    "market": "Multigoals",
+    "selection": "2-5",
+    "min_odds": 1.3,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.7346,
-    "normal": 0.4123,
-    "above_normal": 0.3223,
-    "reliability": 1.075,
-    "jury": [
-     {
-      "juror": "The Routine",
-      "said": "Last 6 at this kind of ground that went the call's way: Napoli 3 of 6, Lecce 4 of 6",
-      "yes": false
-     },
-     {
-      "juror": "The Form Reader",
-      "said": "Last 3 games that went the call's way: Napoli 1 of 3, Lecce 2 of 3",
-      "yes": false
-     },
-     {
-      "juror": "The Mood",
-      "said": "Coming off a draw (Napoli) and a defeat (Lecce), the next game went the call's way: Napoli 3 of 6, Lecce 4 of 6",
-      "yes": false
-     },
-     {
-      "juror": "The Witness",
-      "said": "Against sides from the same half of the table as today's opponent: Napoli 3 of 6, Lecce 6 of 6",
-      "yes": false
-     },
-     {
-      "juror": "The Skeptic",
-      "said": "Looked for Napoli failing to score at home more than once: none",
-      "yes": true
-     },
-     {
-      "juror": "The Second Half",
-      "said": "Games where the call stood at half time and was lost after it: 1 of 12",
-      "yes": true
-     },
-     {
-      "juror": "The Traveller",
-      "said": "Napoli last played 6 days ago",
-      "yes": true
-     },
-     {
-      "juror": "Juror 8",
-      "said": "At this ground: 0-0 (2024), 1-0 (2024), 2-1 (2026)",
-      "yes": false
-     },
-     {
-      "juror": "The Doctor",
-      "said": "No team news yet",
-      "yes": null
-     },
-     {
-      "juror": "The Crowd",
-      "said": "Bookmakers: Napoli 1.34, Lecce 8.165",
-      "yes": true
-     },
-     {
-      "juror": "The Doubter",
-      "said": "The bookmakers agree with each other",
-      "yes": true
-     },
-     {
-      "juror": "The Foreman",
-      "said": "10 of 11 jurors could see the case",
-      "yes": true
-     }
-    ],
-    "verdict": "6-5"
+    "chance": 0.7302,
+    "normal": 0.6998,
+    "above_normal": 0.0354,
+    "reliability": 1.0,
+    "jury": null,
+    "verdict": null
    },
    "live": {
     "slug": "ita.1",
     "event": "401874788",
-    "win": "(hg > ag)",
+    "win": "((tg >= 2) & (tg <= 5))",
     "push": null,
     "player": null
    },
    "prediction": {
     "score": "2-1",
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401876385,
-   "kickoff": "2026-12-05T20:45:00+01:00",
-   "competition": "Ligue 1",
-   "round": "2026-27-ligue-1",
-   "home": "Lens",
-   "away": "Le Havre AC",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/175.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3236.png",
-   "final_score": null,
-   "corner": "main",
-   "pick": {
-    "market": "Halftime/Fulltime",
-    "selection": "Home/Home",
-    "min_odds": 1.53,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false,
-    "chance": 0.6189,
-    "normal": 0.2675,
-    "above_normal": 0.337,
-    "reliability": 1.052,
-    "jury": null,
-    "verdict": null
-   },
-   "live": {
-    "slug": "fra.1",
-    "event": "401876385",
-    "win": "((hg1 > ag1) & (hg > ag))",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-0",
     "result": null
    }
   },
@@ -587,23 +428,60 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "Corners 1X2",
-    "selection": "Home",
-    "min_odds": 1.26,
+    "market": "Home Team Or GG/NG",
+    "selection": "Yes (NG)",
+    "min_odds": 1.3,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.7516,
-    "normal": 0.5377,
-    "above_normal": 0.212,
-    "reliability": 1.066,
+    "chance": 0.7306,
+    "normal": 0.6645,
+    "above_normal": 0.0743,
+    "reliability": 1.0,
     "jury": null,
     "verdict": null
    },
    "live": {
     "slug": "eng.1",
     "event": "401879215",
-    "win": "(hc > ac)",
+    "win": "((hg > ag) | ((hg == 0) | (ag == 0)))",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "1-0",
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401876385,
+   "kickoff": "2026-12-05T20:45:00+01:00",
+   "competition": "Ligue 1",
+   "round": "2026-27-ligue-1",
+   "home": "Lens",
+   "away": "Le Havre AC",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/175.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3236.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "Handicap",
+    "selection": "Away (+2.5)",
+    "min_odds": 1.3,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false,
+    "chance": 0.7302,
+    "normal": 0.9041,
+    "above_normal": -0.187,
+    "reliability": 1.0,
+    "jury": null,
+    "verdict": null
+   },
+   "live": {
+    "slug": "fra.1",
+    "event": "401876385",
+    "win": "((ag + 2.5) > hg)",
     "push": null,
     "player": null
    },
@@ -624,126 +502,28 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "1st Half - Handicap",
-    "selection": "Home (-0.5)",
-    "min_odds": 1.34,
+    "market": "1st Half - Over/Under",
+    "selection": "Over 1",
+    "min_odds": 1.3,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.707,
-    "normal": 0.3588,
-    "above_normal": 0.3482,
-    "reliability": 1.212,
+    "chance": 0.7305,
+    "normal": 0.631,
+    "above_normal": 0.0907,
+    "reliability": 1.0,
     "jury": null,
     "verdict": null
    },
    "live": {
     "slug": "ger.1",
     "event": "401884716",
-    "win": "((hg1 + -0.5) > ag1)",
-    "push": null,
+    "win": "(tg1 > 1.0)",
+    "push": "(tg1 == 1)",
     "player": null
    },
    "prediction": {
     "score": "2-1",
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401876382,
-   "kickoff": "2026-12-05T20:45:00+01:00",
-   "competition": "Ligue 1",
-   "round": "2026-27-ligue-1",
-   "home": "AS Monaco",
-   "away": "Angers",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/174.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7868.png",
-   "final_score": null,
-   "corner": "main",
-   "pick": {
-    "market": "1X2",
-    "selection": "Home",
-    "min_odds": 1.25,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false,
-    "chance": 0.7727,
-    "normal": 0.4361,
-    "above_normal": 0.3366,
-    "reliability": 1.075,
-    "jury": [
-     {
-      "juror": "The Routine",
-      "said": "Last 6 at this kind of ground that went the call's way: AS Monaco 2 of 6, Angers 3 of 6",
-      "yes": false
-     },
-     {
-      "juror": "The Form Reader",
-      "said": "Last 3 games that went the call's way: AS Monaco 1 of 3, Angers 3 of 3",
-      "yes": false
-     },
-     {
-      "juror": "The Mood",
-      "said": "Coming off a win (AS Monaco) and a defeat (Angers), the next game went the call's way: AS Monaco 2 of 6, Angers 4 of 6",
-      "yes": false
-     },
-     {
-      "juror": "The Witness",
-      "said": "Against sides from the same half of the table as today's opponent: AS Monaco 1 of 6, Angers 6 of 6",
-      "yes": false
-     },
-     {
-      "juror": "The Skeptic",
-      "said": "Looked for AS Monaco failing to score at home more than once: none",
-      "yes": true
-     },
-     {
-      "juror": "The Second Half",
-      "said": "Games where the call stood at half time and was lost after it: 1 of 12",
-      "yes": true
-     },
-     {
-      "juror": "The Traveller",
-      "said": "AS Monaco last played 6 days ago",
-      "yes": true
-     },
-     {
-      "juror": "Juror 8",
-      "said": "At this ground: 2-0 (2022), 0-1 (2024), 2-0 (2026)",
-      "yes": false
-     },
-     {
-      "juror": "The Doctor",
-      "said": "No team news yet",
-      "yes": null
-     },
-     {
-      "juror": "The Crowd",
-      "said": "Bookmakers: AS Monaco 1.25, Angers 10.65",
-      "yes": true
-     },
-     {
-      "juror": "The Doubter",
-      "said": "The bookmakers agree with each other",
-      "yes": true
-     },
-     {
-      "juror": "The Foreman",
-      "said": "10 of 11 jurors could see the case",
-      "yes": true
-     }
-    ],
-    "verdict": "6-5"
-   },
-   "live": {
-    "slug": "fra.1",
-    "event": "401876382",
-    "win": "(hg > ag)",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-0",
     "result": null
    }
   },
@@ -759,28 +539,65 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "Match Cards",
-    "selection": "5+",
-    "min_odds": 1.59,
+    "market": "Draw Or Over X.5",
+    "selection": "Yes (2.5)",
+    "min_odds": 1.3,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.5967,
-    "normal": 0.3622,
-    "above_normal": 0.2345,
-    "reliability": 1.016,
+    "chance": 0.7287,
+    "normal": 0.6873,
+    "above_normal": 0.0519,
+    "reliability": 1.0,
     "jury": null,
     "verdict": null
    },
    "live": {
     "slug": "eng.2",
     "event": "401880113",
-    "win": "(cd >= 5)",
+    "win": "((hg == ag) | (tg > 2.5))",
     "push": null,
     "player": null
    },
    "prediction": {
     "score": "1-1",
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401876382,
+   "kickoff": "2026-12-05T20:45:00+01:00",
+   "competition": "Ligue 1",
+   "round": "2026-27-ligue-1",
+   "home": "AS Monaco",
+   "away": "Angers",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/174.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7868.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "Goal Bounds - 1st Half",
+    "selection": "1-3+",
+    "min_odds": 1.3,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false,
+    "chance": 0.7295,
+    "normal": 0.7198,
+    "above_normal": -0.0425,
+    "reliability": 1.0,
+    "jury": null,
+    "verdict": null
+   },
+   "live": {
+    "slug": "fra.1",
+    "event": "401876382",
+    "win": "(tg1 >= 1)",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "1-0",
     "result": null
    }
   },
@@ -796,24 +613,24 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "Draw No Bet",
-    "selection": "Home",
-    "min_odds": 1.27,
+    "market": "Away Team Or Under X.5",
+    "selection": "Yes (3.5)",
+    "min_odds": 1.3,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.7494,
-    "normal": 0.5898,
-    "above_normal": 0.1595,
-    "reliability": 1.033,
+    "chance": 0.7281,
+    "normal": 0.8219,
+    "above_normal": -0.1195,
+    "reliability": 1.0,
     "jury": null,
     "verdict": null
    },
    "live": {
     "slug": "eng.2",
     "event": "401880121",
-    "win": "(hg > ag)",
-    "push": "(hg == ag)",
+    "win": "((hg < ag) | (tg < 3.5))",
+    "push": null,
     "player": null
    },
    "prediction": {
@@ -822,39 +639,39 @@
    }
   },
   {
-   "fixture_id": 401843506,
-   "kickoff": "2026-12-05T16:00:00+01:00",
-   "competition": "Eliteserien",
-   "round": "2026-eliteserien",
-   "home": "Aalesund",
-   "away": "Bodo/Glimt",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3278.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2980.png",
+   "fixture_id": 401882779,
+   "kickoff": "2026-12-05T16:15:00+01:00",
+   "competition": "La Liga",
+   "round": "2026-27-laliga",
+   "home": "Rayo Vallecano",
+   "away": "Levante",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/101.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png",
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "1X2 & Over/Under",
-    "selection": "Away & Over 2.5",
-    "min_odds": 1.43,
+    "market": "2nd Half - Multigoals",
+    "selection": "1-3",
+    "min_odds": 1.3,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.6629,
-    "normal": 0.2027,
-    "above_normal": 0.4602,
-    "reliability": 1.121,
+    "chance": 0.7293,
+    "normal": 0.7246,
+    "above_normal": -0.0028,
+    "reliability": 1.0,
     "jury": null,
     "verdict": null
    },
    "live": {
-    "slug": "nor.1",
-    "event": "401843506",
-    "win": "((hg < ag) & (tg > 2.5))",
+    "slug": "esp.1",
+    "event": "401882779",
+    "win": "((tg2 >= 1) & (tg2 <= 3))",
     "push": null,
     "player": null
    },
    "prediction": {
-    "score": "1-2",
+    "score": "1-0",
     "result": null
    }
   },
@@ -870,28 +687,65 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "Handicap",
-    "selection": "Home (-1.0)",
-    "min_odds": 1.3,
+    "market": "Away Team Total Corners",
+    "selection": "Under 4.5",
+    "min_odds": 1.31,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.7314,
-    "normal": 0.2675,
-    "above_normal": 0.4639,
-    "reliability": 1.064,
+    "chance": 0.7254,
+    "normal": 0.5459,
+    "above_normal": 0.2279,
+    "reliability": 1.0,
     "jury": null,
     "verdict": null
    },
    "live": {
     "slug": "eng.2",
     "event": "401880119",
-    "win": "((hg + -1.0) > ag)",
-    "push": "((hg + -1.0) == ag)",
+    "win": "(ac < 4.5)",
+    "push": null,
     "player": null
    },
    "prediction": {
     "score": "2-0",
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401843506,
+   "kickoff": "2026-12-05T16:00:00+01:00",
+   "competition": "Eliteserien",
+   "round": "2026-eliteserien",
+   "home": "Aalesund",
+   "away": "Bodo/Glimt",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3278.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2980.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "2nd Half - GG/NG",
+    "selection": "No",
+    "min_odds": 1.3,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false,
+    "chance": 0.7292,
+    "normal": 0.7404,
+    "above_normal": -0.0044,
+    "reliability": 1.0,
+    "jury": null,
+    "verdict": null
+   },
+   "live": {
+    "slug": "nor.1",
+    "event": "401843506",
+    "win": "(~((hg2 > 0) & (ag2 > 0)))",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "0-2",
     "result": null
    }
   },
@@ -907,102 +761,28 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "Corner Handicap",
-    "selection": "Home (-2.5)",
-    "min_odds": 1.28,
+    "market": "Excluded Goals - Home",
+    "selection": "2",
+    "min_odds": 1.3,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.7394,
-    "normal": 0.3562,
-    "above_normal": 0.382,
-    "reliability": 1.093,
+    "chance": 0.7297,
+    "normal": 0.7431,
+    "above_normal": -0.001,
+    "reliability": 1.0,
     "jury": null,
     "verdict": null
    },
    "live": {
     "slug": "sco.1",
     "event": "401878319",
-    "win": "((hc + -2.5) > ac)",
+    "win": "(~(hg == 2))",
     "push": null,
     "player": null
    },
    "prediction": {
-    "score": "2-0",
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401843500,
-   "kickoff": "2026-12-05T18:00:00+01:00",
-   "competition": "Eliteserien",
-   "round": "2026-eliteserien",
-   "home": "V\u00e5lerenga",
-   "away": "Rosenborg",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2791.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/438.png",
-   "final_score": null,
-   "corner": "main",
-   "pick": {
-    "market": "Away Team Or Under X.5",
-    "selection": "Yes (0.5)",
-    "min_odds": 1.42,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false,
-    "chance": 0.668,
-    "normal": 0.3583,
-    "above_normal": 0.3097,
-    "reliability": 1.032,
-    "jury": null,
-    "verdict": null
-   },
-   "live": {
-    "slug": "nor.1",
-    "event": "401843500",
-    "win": "((hg < ag) | (tg < 0.5))",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-2",
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401880118,
-   "kickoff": "2026-12-05T16:00:00+01:00",
-   "competition": "Championship",
-   "round": "regular-season",
-   "home": "Norwich City",
-   "away": "Wrexham",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/381.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/352.png",
-   "final_score": null,
-   "corner": "main",
-   "pick": {
-    "market": "Home Team Or Under X.5",
-    "selection": "Yes (0.5)",
-    "min_odds": 1.44,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false,
-    "chance": 0.6594,
-    "normal": 0.5092,
-    "above_normal": 0.1502,
-    "reliability": 1.011,
-    "jury": null,
-    "verdict": null
-   },
-   "live": {
-    "slug": "eng.2",
-    "event": "401880118",
-    "win": "((hg > ag) | (tg < 0.5))",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-0",
+    "score": "4-0",
     "result": null
    }
   },
@@ -1018,23 +798,97 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "2nd Half - Handicap",
-    "selection": "Home (-0.5)",
-    "min_odds": 1.82,
+    "market": "Away Team Total Corners",
+    "selection": "Under 5.5",
+    "min_odds": 1.3,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.5218,
-    "normal": 0.3723,
-    "above_normal": 0.1495,
-    "reliability": 1.111,
+    "chance": 0.7303,
+    "normal": 0.6996,
+    "above_normal": 0.0296,
+    "reliability": 1.0,
     "jury": null,
     "verdict": null
    },
    "live": {
     "slug": "aut.1",
     "event": "401881735",
-    "win": "((hg2 + -0.5) > ag2)",
+    "win": "(ac < 5.5)",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "2-1",
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401880118,
+   "kickoff": "2026-12-05T16:00:00+01:00",
+   "competition": "Championship",
+   "round": "regular-season",
+   "home": "Norwich City",
+   "away": "Wrexham",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/381.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/352.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "Corners - Over/Under",
+    "selection": "Under 12.5",
+    "min_odds": 1.3,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false,
+    "chance": 0.7306,
+    "normal": 0.7622,
+    "above_normal": 0.0132,
+    "reliability": 1.0,
+    "jury": null,
+    "verdict": null
+   },
+   "live": {
+    "slug": "eng.2",
+    "event": "401880118",
+    "win": "(tc < 12.5)",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "1-1",
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401884715,
+   "kickoff": "2026-12-05T15:30:00+01:00",
+   "competition": "Bundesliga",
+   "round": "2026-27-german-bundesliga",
+   "home": "SC Freiburg",
+   "away": "TSG Hoffenheim",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/126.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7911.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "Handicap",
+    "selection": "Away (+1.5)",
+    "min_odds": 1.3,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false,
+    "chance": 0.7307,
+    "normal": 0.7406,
+    "above_normal": -0.0152,
+    "reliability": 1.0,
+    "jury": null,
+    "verdict": null
+   },
+   "live": {
+    "slug": "ger.1",
+    "event": "401884715",
+    "win": "((ag + 1.5) > hg)",
     "push": null,
     "player": null
    },
@@ -1055,23 +909,23 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "1X2 & Over/Under",
-    "selection": "Away & Over 1.5",
-    "min_odds": 1.36,
+    "market": "DC & 2nd Half Both Teams Score",
+    "selection": "Draw/Away & No",
+    "min_odds": 1.3,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.6972,
-    "normal": 0.2318,
-    "above_normal": 0.4654,
-    "reliability": 1.121,
+    "chance": 0.7304,
+    "normal": 0.4185,
+    "above_normal": 0.2952,
+    "reliability": 1.0,
     "jury": null,
     "verdict": null
    },
    "live": {
     "slug": "por.1",
     "event": "401885379",
-    "win": "((hg < ag) & (tg > 1.5))",
+    "win": "(((hg == ag) | (hg < ag)) & (~((hg2 > 0) & (ag2 > 0))))",
     "push": null,
     "player": null
    },
@@ -1092,28 +946,102 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "Handicap",
-    "selection": "Home (0:1)",
-    "min_odds": 1.39,
+    "market": "Total Booking Points",
+    "selection": "Over 27.5",
+    "min_odds": 1.3,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.6838,
-    "normal": 0.2071,
-    "above_normal": 0.4767,
-    "reliability": 1.064,
+    "chance": 0.7292,
+    "normal": 0.8344,
+    "above_normal": -0.2939,
+    "reliability": 1.0,
     "jury": null,
     "verdict": null
    },
    "live": {
     "slug": "esp.1",
     "event": "401882783",
-    "win": "((hg + 0) > (ag + 1))",
+    "win": "(bp > 27.5)",
     "push": null,
     "player": null
    },
    "prediction": {
     "score": "2-0",
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401843500,
+   "kickoff": "2026-12-05T18:00:00+01:00",
+   "competition": "Eliteserien",
+   "round": "2026-eliteserien",
+   "home": "V\u00e5lerenga",
+   "away": "Rosenborg",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2791.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/438.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "Handicap",
+    "selection": "Away (0)",
+    "min_odds": 1.3,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false,
+    "chance": 0.7307,
+    "normal": 0.4002,
+    "above_normal": 0.3843,
+    "reliability": 1.0,
+    "jury": null,
+    "verdict": null
+   },
+   "live": {
+    "slug": "nor.1",
+    "event": "401843500",
+    "win": "((ag + 0.0) > hg)",
+    "push": "((ag + 0.0) == hg)",
+    "player": null
+   },
+   "prediction": {
+    "score": "1-2",
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401878316,
+   "kickoff": "2026-12-05T16:00:00+01:00",
+   "competition": "Scottish Premiership",
+   "round": "first-phase",
+   "home": "Motherwell",
+   "away": "Kilmarnock",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/266.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/260.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "Draw Or Over X.5",
+    "selection": "Yes (2.5)",
+    "min_odds": 1.31,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false,
+    "chance": 0.7276,
+    "normal": 0.7048,
+    "above_normal": 0.0235,
+    "reliability": 1.0,
+    "jury": null,
+    "verdict": null
+   },
+   "live": {
+    "slug": "sco.1",
+    "event": "401878316",
+    "win": "((hg == ag) | (tg > 2.5))",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "2-1",
     "result": null
    }
   },
@@ -1129,28 +1057,89 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "Draw No Bet",
-    "selection": "Away",
-    "min_odds": 1.38,
+    "market": "Over/Under",
+    "selection": "Over 1.5",
+    "min_odds": 1.3,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.6909,
-    "normal": 0.4102,
-    "above_normal": 0.2807,
-    "reliability": 1.033,
-    "jury": null,
-    "verdict": null
+    "chance": 0.7301,
+    "normal": 0.7324,
+    "above_normal": 0.0228,
+    "reliability": 1.0,
+    "jury": [
+     {
+      "juror": "The Routine",
+      "said": "Last 6 at this kind of ground that went the call's way: Charlton Athletic 4 of 6, Birmingham City 3 of 6",
+      "yes": false
+     },
+     {
+      "juror": "The Form Reader",
+      "said": "Last 3 games that went the call's way: Charlton Athletic 2 of 3, Birmingham City 2 of 3",
+      "yes": false
+     },
+     {
+      "juror": "The Mood",
+      "said": "Coming off a defeat (Charlton Athletic) and a defeat (Birmingham City), the next game went the call's way: Charlton Athletic 5 of 6, Birmingham City 5 of 6",
+      "yes": true
+     },
+     {
+      "juror": "The Witness",
+      "said": "Against sides from the same half of the table as today's opponent: Charlton Athletic 4 of 6, Birmingham City 5 of 6",
+      "yes": false
+     },
+     {
+      "juror": "The Skeptic",
+      "said": "Looked for a 0-0: found it",
+      "yes": false
+     },
+     {
+      "juror": "The Second Half",
+      "said": "Games where the call stood at half time and was lost after it: 0 of 12",
+      "yes": true
+     },
+     {
+      "juror": "The Traveller",
+      "said": "Not a question of legs",
+      "yes": null
+     },
+     {
+      "juror": "Juror 8",
+      "said": "At this ground: 1-0 (2024), 1-0 (2026)",
+      "yes": false
+     },
+     {
+      "juror": "The Doctor",
+      "said": "Not a question of who's missing",
+      "yes": null
+     },
+     {
+      "juror": "The Crowd",
+      "said": "The bookmakers don't price this here",
+      "yes": null
+     },
+     {
+      "juror": "The Doubter",
+      "said": "No spread of bookmakers to compare",
+      "yes": null
+     },
+     {
+      "juror": "The Foreman",
+      "said": "7 of 11 jurors could see the case",
+      "yes": true
+     }
+    ],
+    "verdict": "3-5"
    },
    "live": {
     "slug": "eng.2",
     "event": "401880120",
-    "win": "(hg < ag)",
-    "push": "(hg == ag)",
+    "win": "(tg > 1.5)",
+    "push": null,
     "player": null
    },
    "prediction": {
-    "score": "0-1",
+    "score": "1-1",
     "result": null
    }
   },
@@ -1166,28 +1155,28 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "Goal Bounds - Home",
-    "selection": "2-3+",
-    "min_odds": 1.68,
+    "market": "1st Half - Over/Under",
+    "selection": "Over 0.5",
+    "min_odds": 1.3,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.5648,
-    "normal": 0.4191,
-    "above_normal": 0.1456,
-    "reliability": 1.18,
+    "chance": 0.7308,
+    "normal": 0.6766,
+    "above_normal": 0.0417,
+    "reliability": 1.0,
     "jury": null,
     "verdict": null
    },
    "live": {
     "slug": "esp.1",
     "event": "401882777",
-    "win": "(hg >= 2)",
+    "win": "(tg1 > 0.5)",
     "push": null,
     "player": null
    },
    "prediction": {
-    "score": "2-1",
+    "score": "1-0",
     "result": null
    }
   },
@@ -1203,24 +1192,24 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "Bookings - Over/Under",
-    "selection": "Over 4.5",
-    "min_odds": 1.51,
+    "market": "2nd Half - Total",
+    "selection": "Under 2",
+    "min_odds": 1.3,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.6295,
-    "normal": 0.3942,
-    "above_normal": 0.2461,
-    "reliability": 0.956,
+    "chance": 0.7289,
+    "normal": 0.7092,
+    "above_normal": -0.0559,
+    "reliability": 1.0,
     "jury": null,
     "verdict": null
    },
    "live": {
     "slug": "eng.1",
     "event": "401879213",
-    "win": "(bk > 4.5)",
-    "push": null,
+    "win": "(tg2 < 2.0)",
+    "push": "(tg2 == 2)",
     "player": null
    },
    "prediction": {
@@ -1240,28 +1229,200 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "Draw No Bet",
-    "selection": "Away",
-    "min_odds": 1.45,
+    "market": "Excluded Goals - Away",
+    "selection": "2",
+    "min_odds": 1.3,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.6563,
-    "normal": 0.4181,
-    "above_normal": 0.2382,
-    "reliability": 1.033,
+    "chance": 0.7298,
+    "normal": 0.7753,
+    "above_normal": -0.0399,
+    "reliability": 1.0,
     "jury": null,
     "verdict": null
    },
    "live": {
     "slug": "eng.1",
     "event": "401879214",
-    "win": "(hg < ag)",
-    "push": "(hg == ag)",
+    "win": "(~(ag == 2))",
+    "push": null,
     "player": null
    },
    "prediction": {
     "score": "0-1",
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401884714,
+   "kickoff": "2026-12-05T18:30:00+01:00",
+   "competition": "Bundesliga",
+   "round": "2026-27-german-bundesliga",
+   "home": "Eintracht Frankfurt",
+   "away": "Werder Bremen",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/125.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/137.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "Double Chance",
+    "selection": "Home or Draw",
+    "min_odds": 1.31,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false,
+    "chance": 0.7279,
+    "normal": 0.6922,
+    "above_normal": 0.0128,
+    "reliability": 1.0,
+    "jury": [
+     {
+      "juror": "The Routine",
+      "said": "Last 6 at this kind of ground that went the call's way: Eintracht Frankfurt 5 of 6, Werder Bremen 5 of 6",
+      "yes": true
+     },
+     {
+      "juror": "The Form Reader",
+      "said": "Last 3 games that went the call's way: Eintracht Frankfurt 3 of 3, Werder Bremen 2 of 3",
+      "yes": false
+     },
+     {
+      "juror": "The Mood",
+      "said": "Coming off a draw (Eintracht Frankfurt) and a draw (Werder Bremen), the next game went the call's way: Eintracht Frankfurt 3 of 6, Werder Bremen 4 of 6",
+      "yes": false
+     },
+     {
+      "juror": "The Witness",
+      "said": "Against sides from the same half of the table as today's opponent: Eintracht Frankfurt 3 of 6, Werder Bremen 4 of 6",
+      "yes": false
+     },
+     {
+      "juror": "The Skeptic",
+      "said": "Looked for Eintracht Frankfurt losing at home by 2+: found it",
+      "yes": false
+     },
+     {
+      "juror": "The Second Half",
+      "said": "Games where the call stood at half time and was lost after it: 1 of 12",
+      "yes": true
+     },
+     {
+      "juror": "The Traveller",
+      "said": "Eintracht Frankfurt last played 7 days ago",
+      "yes": true
+     },
+     {
+      "juror": "Juror 8",
+      "said": "At this ground: 1-1 (2024), 1-0 (2024), 4-1 (2025)",
+      "yes": true
+     },
+     {
+      "juror": "The Doctor",
+      "said": "No team news yet",
+      "yes": null
+     },
+     {
+      "juror": "The Crowd",
+      "said": "Bookmakers: Eintracht Frankfurt 2.1, Werder Bremen 3.13",
+      "yes": true
+     },
+     {
+      "juror": "The Doubter",
+      "said": "The bookmakers agree with each other",
+      "yes": true
+     },
+     {
+      "juror": "The Foreman",
+      "said": "10 of 11 jurors could see the case",
+      "yes": true
+     }
+    ],
+    "verdict": "7-4"
+   },
+   "live": {
+    "slug": "ger.1",
+    "event": "401884714",
+    "win": "((hg > ag) | (hg == ag))",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "1-1",
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401876379,
+   "kickoff": "2026-12-05T20:45:00+01:00",
+   "competition": "Ligue 1",
+   "round": "2026-27-ligue-1",
+   "home": "Strasbourg",
+   "away": "Lorient",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/180.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/273.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "Double Chance",
+    "selection": "Home or Away",
+    "min_odds": 1.3,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false,
+    "chance": 0.7302,
+    "normal": 0.7543,
+    "above_normal": -0.0237,
+    "reliability": 1.0,
+    "jury": null,
+    "verdict": null
+   },
+   "live": {
+    "slug": "fra.1",
+    "event": "401876379",
+    "win": "((hg > ag) | (hg < ag))",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "2-1",
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401880117,
+   "kickoff": "2026-12-05T16:00:00+01:00",
+   "competition": "Championship",
+   "round": "regular-season",
+   "home": "Portsmouth",
+   "away": "West Bromwich Albion",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/385.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/383.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "Corner Handicap",
+    "selection": "Away (+1.5)",
+    "min_odds": 1.31,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false,
+    "chance": 0.7256,
+    "normal": 0.5461,
+    "above_normal": 0.1384,
+    "reliability": 1.0,
+    "jury": null,
+    "verdict": null
+   },
+   "live": {
+    "slug": "eng.2",
+    "event": "401880117",
+    "win": "((ac + 1.5) > hc)",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "1-1",
     "result": null
    }
   },
@@ -1277,23 +1438,23 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "1st H Res Or Match Res",
-    "selection": "Away",
-    "min_odds": 1.6,
+    "market": "Away Team Total Corners",
+    "selection": "Over 3.5",
+    "min_odds": 1.3,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.5947,
-    "normal": 0.4026,
-    "above_normal": 0.1921,
-    "reliability": 1.049,
+    "chance": 0.7301,
+    "normal": 0.604,
+    "above_normal": 0.1766,
+    "reliability": 1.0,
     "jury": null,
     "verdict": null
    },
    "live": {
     "slug": "ned.1",
     "event": "401875523",
-    "win": "((hg1 < ag1) | (hg < ag))",
+    "win": "(ac > 3.5)",
     "push": null,
     "player": null
    },
@@ -1314,24 +1475,61 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "1st Half - Handicap",
-    "selection": "Away (0)",
-    "min_odds": 1.57,
+    "market": "Draw Or GG/NG",
+    "selection": "Yes (GG)",
+    "min_odds": 1.3,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.6036,
-    "normal": 0.4328,
-    "above_normal": 0.1708,
-    "reliability": 1.212,
+    "chance": 0.7285,
+    "normal": 0.6196,
+    "above_normal": 0.098,
+    "reliability": 1.0,
     "jury": null,
     "verdict": null
    },
    "live": {
     "slug": "ned.1",
     "event": "401875527",
-    "win": "((ag1 + 0.0) > hg1)",
-    "push": "((ag1 + 0.0) == hg1)",
+    "win": "((hg == ag) | ((hg > 0) & (ag > 0)))",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "1-1",
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401875526,
+   "kickoff": "2026-12-05T21:00:00+01:00",
+   "competition": "Eredivisie",
+   "round": "regular-season",
+   "home": "Fortuna Sittard",
+   "away": "PEC Zwolle",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/143.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2565.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "Corners - Over/Under",
+    "selection": "Under 12.5",
+    "min_odds": 1.31,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false,
+    "chance": 0.7246,
+    "normal": 0.7586,
+    "above_normal": -0.0617,
+    "reliability": 1.0,
+    "jury": null,
+    "verdict": null
+   },
+   "live": {
+    "slug": "ned.1",
+    "event": "401875526",
+    "win": "(tc < 12.5)",
+    "push": null,
     "player": null
    },
    "prediction": {
@@ -1351,23 +1549,60 @@
    "final_score": null,
    "corner": "main",
    "pick": {
-    "market": "Bookings - Over/Under",
-    "selection": "Over 4.5",
-    "min_odds": 1.42,
+    "market": "Away Team Clean Sheet",
+    "selection": "No",
+    "min_odds": 1.3,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.6672,
-    "normal": 0.3793,
-    "above_normal": 0.3007,
-    "reliability": 0.956,
+    "chance": 0.7305,
+    "normal": 0.7637,
+    "above_normal": -0.0519,
+    "reliability": 1.0,
     "jury": null,
     "verdict": null
    },
    "live": {
     "slug": "eng.2",
     "event": "401880114",
-    "win": "(bk > 4.5)",
+    "win": "(~(hg == 0))",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "1-1",
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401878320,
+   "kickoff": "2026-12-05T16:00:00+01:00",
+   "competition": "Scottish Premiership",
+   "round": "first-phase",
+   "home": "Aberdeen",
+   "away": "Dundee United",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/263.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/264.png",
+   "final_score": null,
+   "corner": "main",
+   "pick": {
+    "market": "Home Team Multigoals",
+    "selection": "1-3",
+    "min_odds": 1.3,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false,
+    "chance": 0.7286,
+    "normal": 0.7051,
+    "above_normal": 0.0286,
+    "reliability": 1.0,
+    "jury": null,
+    "verdict": null
+   },
+   "live": {
+    "slug": "sco.1",
+    "event": "401878320",
+    "win": "((hg >= 1) & (hg <= 3))",
     "push": null,
     "player": null
    },
@@ -1384,7 +1619,7 @@
    "competition": "J1 League",
    "home": "Cerezo Osaka",
    "away": "Mito Hollyhock",
-   "final_score": null,
+   "final_score": "1-1",
    "lean": {
     "market": "Handicap",
     "selection": "Home (1:0)",
@@ -1393,7 +1628,7 @@
     "normal": 0.6833,
     "kind": "below its bar",
     "jury": null,
-    "result": null
+    "result": "win"
    },
    "live": {
     "slug": "jpn.1",
@@ -1404,239 +1639,10 @@
    },
    "prediction": {
     "score": "1-0",
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401882779,
-   "kickoff": "2026-12-05T16:15:00+01:00",
-   "competition": "La Liga",
-   "home": "Rayo Vallecano",
-   "away": "Levante",
-   "final_score": null,
-   "lean": {
-    "market": "2nd Half - Handicap",
-    "selection": "Home (-0.5)",
-    "min_odds": 1.83,
-    "chance": 0.518,
-    "normal": 0.3778,
-    "kind": "below its bar",
-    "jury": null,
-    "result": null
-   },
-   "live": {
-    "slug": "esp.1",
-    "event": "401882779",
-    "win": "((hg2 + -0.5) > ag2)",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-0",
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401884715,
-   "kickoff": "2026-12-05T15:30:00+01:00",
-   "competition": "Bundesliga",
-   "home": "SC Freiburg",
-   "away": "TSG Hoffenheim",
-   "final_score": null,
-   "lean": {
-    "market": "DC & 2nd Half Both Teams Score",
-    "selection": "Home/Draw & No",
-    "min_odds": 1.57,
-    "chance": 0.6069,
-    "normal": 0.48,
-    "kind": "below its bar",
-    "jury": null,
-    "result": null
-   },
-   "live": {
-    "slug": "ger.1",
-    "event": "401884715",
-    "win": "(((hg > ag) | (hg == ag)) & (~((hg2 > 0) & (ag2 > 0))))",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "2-1",
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401878316,
-   "kickoff": "2026-12-05T16:00:00+01:00",
-   "competition": "Scottish Premiership",
-   "home": "Motherwell",
-   "away": "Kilmarnock",
-   "final_score": null,
-   "lean": {
-    "market": "Home Team Total Bookings",
-    "selection": "Under 1.5",
-    "min_odds": 1.72,
-    "chance": 0.5508,
-    "normal": 0.429,
-    "kind": "below its bar",
-    "jury": null,
-    "result": null
-   },
-   "live": {
-    "slug": "sco.1",
-    "event": "401878316",
-    "win": "(hbk < 1.5)",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-0",
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401884714,
-   "kickoff": "2026-12-05T18:30:00+01:00",
-   "competition": "Bundesliga",
-   "home": "Eintracht Frankfurt",
-   "away": "Werder Bremen",
-   "final_score": null,
-   "lean": {
-    "market": "1st Half - Over/Under",
-    "selection": "Under 1.5",
-    "min_odds": 1.44,
-    "chance": 0.6613,
-    "normal": 0.5778,
-    "kind": "below its bar",
-    "jury": null,
-    "result": null
-   },
-   "live": {
-    "slug": "ger.1",
-    "event": "401884714",
-    "win": "(tg1 < 1.5)",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-1",
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401876379,
-   "kickoff": "2026-12-05T20:45:00+01:00",
-   "competition": "Ligue 1",
-   "home": "Strasbourg",
-   "away": "Lorient",
-   "final_score": null,
-   "lean": {
-    "market": "Away Team Total Bookings",
-    "selection": "Under 1.5",
-    "min_odds": 2.06,
-    "chance": 0.4617,
-    "normal": 0.3512,
-    "kind": "below its bar",
-    "jury": null,
-    "result": null
-   },
-   "live": {
-    "slug": "fra.1",
-    "event": "401876379",
-    "win": "(abk < 1.5)",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-1",
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401880117,
-   "kickoff": "2026-12-05T16:00:00+01:00",
-   "competition": "Championship",
-   "home": "Portsmouth",
-   "away": "West Bromwich Albion",
-   "final_score": null,
-   "lean": {
-    "market": "Corners 1X2",
-    "selection": "Away",
-    "min_odds": 1.9,
-    "chance": 0.5011,
-    "normal": 0.3555,
-    "kind": "held back",
-    "jury": null,
-    "result": null
-   },
-   "live": {
-    "slug": "eng.2",
-    "event": "401880117",
-    "win": "(hc < ac)",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-1",
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401875526,
-   "kickoff": "2026-12-05T21:00:00+01:00",
-   "competition": "Eredivisie",
-   "home": "Fortuna Sittard",
-   "away": "PEC Zwolle",
-   "final_score": null,
-   "lean": {
-    "market": "Away Team Total Corners",
-    "selection": "Over 4.5",
-    "min_odds": 1.71,
-    "chance": 0.5571,
-    "normal": 0.4517,
-    "kind": "below its bar",
-    "jury": null,
-    "result": null
-   },
-   "live": {
-    "slug": "ned.1",
-    "event": "401875526",
-    "win": "(ac > 4.5)",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-1",
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401878320,
-   "kickoff": "2026-12-05T16:00:00+01:00",
-   "competition": "Scottish Premiership",
-   "home": "Aberdeen",
-   "away": "Dundee United",
-   "final_score": null,
-   "lean": {
-    "market": "Away Team Total Corners",
-    "selection": "Over 4.5",
-    "min_odds": 1.6,
-    "chance": 0.5919,
-    "normal": 0.4784,
-    "kind": "below its bar",
-    "jury": null,
-    "result": null
-   },
-   "live": {
-    "slug": "sco.1",
-    "event": "401878320",
-    "win": "(ac > 4.5)",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-1",
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    }
   }
  ],
