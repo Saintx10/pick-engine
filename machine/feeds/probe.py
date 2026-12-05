@@ -35,3 +35,24 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def referees():
+    from ..daily import load_dossiers
+    from ..ingestors import football_data_org
+    from ..teams import match
+    ds = load_dossiers("2026-12-05")
+    fdo = football_data_org.matches("2026-12-05", "2026-12-06")
+    print("fdo returned", None if fdo is None else len(fdo), (fdo or [None])[0])
+    hit = 0
+    for d in ds:
+        for m in fdo or []:
+            if m.get("referee") and m["kickoff"][:10] == d["kickoff"][:10] and match(d["home"]["name"], [m["home"]]) \
+                    and match(d["away"]["name"], [m["away"]]):
+                hit += 1
+                break
+    print("dossiers", len(ds), "matched with a referee", hit)
+
+
+if __name__ == "__main__":
+    referees()
