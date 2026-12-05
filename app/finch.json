@@ -1,30 +1,7 @@
 {
  "date": "2026-12-05",
- "one": {
-  "fixture_id": 401888365,
-  "kickoff": "2026-12-05T14:00:00+01:00",
-  "competition": "Super Lig",
-  "home": "Amed SFK",
-  "away": "Alanyaspor",
-  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132335.png",
-  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9078.png",
-  "market": "Corner Handicap",
-  "selection": "Home (-1.5)",
-  "min_odds": 1.57,
-  "id": "corner-handicap-home-1-5",
-  "p_base": 0.6055,
-  "p_worst": 0.6035,
-  "priced": false,
-  "live": {
-   "slug": "tur.1",
-   "event": "401888365",
-   "win": "((hc + -1.5) > ac)",
-   "push": null,
-   "player": null
-  },
-  "result": "win",
-  "final_score": "1-1"
- },
+ "one": null,
+ "note": "silent",
  "record": {
   "calls": 4,
   "landed": 3,
