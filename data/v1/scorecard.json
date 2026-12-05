@@ -1,5 +1,5 @@
 {
- "built": "2026-12-05T01:08+01:00",
+ "built": "2026-12-05T01:36+01:00",
  "rules": "R7",
  "products": {
   "Machine": {
@@ -41,16 +41,7 @@
     "n": 0
    },
    "vs_dixon_coles": {
-    "n": 1,
-    "machine": 0.7833,
-    "p_dc": 1.0081,
-    "machine_minus_p_dc": {
-     "n": 1,
-     "mean": -0.2248,
-     "lo": -0.2248,
-     "hi": -0.2248
-    },
-    "machine_said_more_than_p_dc": -0.092
+    "n": 0
    }
   },
   "The One": {
@@ -92,16 +83,7 @@
     "n": 0
    },
    "vs_dixon_coles": {
-    "n": 1,
-    "machine": 0.9602,
-    "p_dc": 1.1279,
-    "machine_minus_p_dc": {
-     "n": 1,
-     "mean": -0.1677,
-     "lo": -0.1677,
-     "hi": -0.1677
-    },
-    "machine_said_more_than_p_dc": -0.0591
+    "n": 0
    }
   },
   "The Number": {
@@ -425,7 +407,7 @@
   "all inputs log loss": 2.8315
  },
  "stamps": {
-  "stamped_files": 8,
+  "stamped_files": 9,
   "in_bitcoin": 7
  },
  "not_judged_by_outsiders": "Cards, corners, halves and player calls: no outside price or model here, so they are judged on calibration only."
