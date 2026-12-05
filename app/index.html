@@ -152,6 +152,23 @@ nav div{display:flex;max-width:560px;width:100%}
 nav button{flex:1;padding:15px 0 17px;font-size:11px;letter-spacing:.14em;color:var(--dim);position:relative}
 nav button[aria-current="page"]{color:var(--text)}
 nav button[aria-current="page"]::before{content:"";position:absolute;left:50%;top:7px;width:5px;height:5px;margin-left:-2.5px;background:var(--admin)}
+/* the BRAIN screen: the Machine at work */
+.pipe{list-style:none;padding:0;margin:16px 0 0;border-left:1px solid var(--line)}
+.pipe li{position:relative;padding:0 0 14px 18px;font-size:12.5px;color:var(--dim)}
+.pipe li::before{content:"";position:absolute;left:-4px;top:6px;width:7px;height:7px;background:var(--admin)}
+.pipe li b{display:block;color:var(--text);font-weight:500;font-size:13px;letter-spacing:.04em}
+.mem{display:flex;gap:3px;align-items:center;margin:6px 0 0;font-size:11px;color:var(--dim)}
+.mem i{width:14px;height:14px;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:9px;color:var(--void);font-weight:600}
+.mem .W{background:var(--win)} .mem .D{background:var(--void)} .mem .L{background:var(--threat)}
+.mem span{min-width:92px;max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:6px}
+.bar3{display:flex;height:10px;margin:10px 0 4px;gap:2px}
+.bar3 i{display:block;height:100%} .bar3 .h{background:var(--admin)} .bar3 .d{background:#3A4047} .bar3 .a{background:var(--text)}
+.leg{display:flex;justify-content:space-between;font-size:11px;color:var(--dim)}
+.simline{font-size:12px;color:var(--dim);margin-top:8px}
+.simline b{color:var(--text);font-weight:500}
+.num{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);font-size:12.5px}
+.num b{font:600 22px/1 var(--say);color:var(--admin);margin-right:8px}
+.subject.quiet .num b{color:var(--dim)}
 @media (prefers-reduced-motion: reduce){ .type::after,.nowline::before{animation:none} }
 </style>
 </head>
@@ -163,6 +180,7 @@ nav button[aria-current="page"]::before{content:"";position:absolute;left:50%;to
   <section data-tab="machine" id="tab-machine" hidden></section>
   <section data-tab="finch" id="tab-finch" hidden></section>
   <section data-tab="number" id="tab-number" hidden></section>
+  <section data-tab="brain" id="tab-brain" hidden></section>
 </main>
 
 <nav aria-label="Relevant"><div>
@@ -170,6 +188,7 @@ nav button[aria-current="page"]::before{content:"";position:absolute;left:50%;to
   <button data-go="machine">RELEVANT</button>
   <button data-go="finch">ADMIN</button>
   <button data-go="number">NUMBER</button>
+  <button data-go="brain">BRAIN</button>
 </div></nav>
 
 <div class="sheet" id="hello" hidden>
@@ -236,7 +255,7 @@ window.addEventListener("popstate", e => {
   if (s.tab && s.tab !== CUR) show(s.tab, true);
 });
 function show(tab, fromHistory){
-  if (!["brief", "machine", "finch", "number"].includes(tab)) tab = "brief";
+  if (!["brief", "machine", "finch", "number", "brain"].includes(tab)) tab = "brief";
   if (!fromHistory && CUR && CUR !== tab) history.pushState({tab}, "");
   else if (!CUR) history.replaceState({tab}, "");
   CUR = tab;
@@ -244,7 +263,7 @@ function show(tab, fromHistory){
   document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "page" : "false"));
   store.set("vigil.tab", tab);
   window.scrollTo(0, 0);
-  Promise.resolve(({brief: renderBrief, machine: renderMachine, finch: () => renderSlip("finch"), number: () => renderSlip("number")})[tab]()).then(pollLive);
+  Promise.resolve(({brief: renderBrief, machine: renderMachine, finch: () => renderSlip("finch"), number: () => renderSlip("number"), brain: renderBrain})[tab]()).then(pollLive);
 }
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => show(b.dataset.go));
 
@@ -495,6 +514,79 @@ function drawReport(){
 }
 
 /* ------------------------------------------------------------- The Number and Finch */
+let BRAIN = null;
+const memStrip = (name, m) => `<div class="mem"><span>${esc(name)}</span>${(m || []).map(g =>
+  `<i class="${g.r}" title="${esc(g.d)}: ${g.v === "H" ? "v" : "at"} ${esc(g.o)} ${g.s}-${g.c}">${g.r}</i>`).join("")}</div>`;
+const n0 = x => Number(x).toLocaleString("en-GB");
+function brainCard(s){
+  const r = s.reading, m = s.sims, pc = x => Math.round(100 * x);
+  const n = s.number;
+  return `<article class="subject ${n ? "" : "quiet"}" data-brain="${esc(s.fixture_id)}" style="cursor:pointer">
+    <div class="head"><span>${esc(s.competition)}, ${hhmm(s.kickoff)}</span><span class="st">${n ? "Relevant" : "Irrelevant"}</span></div>
+    <div class="match">${esc(s.home)} v ${esc(s.away)}</div>
+    ${memStrip(s.home, s.memory.home)}${memStrip(s.away, s.memory.away)}
+    <div class="bar3" aria-hidden="true"><i class="h" style="width:${pc(r.home)}%"></i><i class="d" style="width:${pc(r.draw)}%"></i><i class="a" style="width:${pc(r.away)}%"></i></div>
+    <div class="leg"><span>${esc(s.home)} ${pc(r.home)}%</span><span>Draw ${pc(r.draw)}%</span><span>${esc(s.away)} ${pc(r.away)}%</span></div>
+    <div class="simline">Played ${n0(m.n)} times: <b>${n0(m.home)}</b> home wins, <b>${n0(m.draw)}</b> draws, <b>${n0(m.away)}</b> away wins. Most often <b>${esc(m.common[0][0])}</b>.</div>
+    <div class="num">${n ? `<b>${esc(sideName(n.selection, {...s, market: n.market}))}</b>${esc(mkName(n.market, s))}${n.odds ? `, ${Number(n.odds).toFixed(2)}` : ""}${tag(n.result)}`
+                         : `<b>No number</b>Nothing here it trusts enough`}</div>
+  </article>`;
+}
+function openBrain(id){
+  const s = (BRAIN?.subjects || []).find(x => String(x.fixture_id) === String(id));
+  if (!s) return;
+  const r = s.reading, m = s.sims, pc = x => Math.round(100 * x);
+  const memList = (name, mm) => `<h2>${esc(name)}: what it remembers</h2><ul class="cal">${(mm || []).slice().reverse().map(g =>
+    `<li><span>${fmt(g.d, {day:"numeric", month:"short"})}, ${g.v === "H" ? "v" : "at"} ${esc(g.o)}</span><span class="${g.r === "W" ? "yes" : g.r === "L" ? "no" : ""}">${g.s}-${g.c}</span></li>`).join("")}</ul>`;
+  $("#dbody").innerHTML = `<p class="lbl">Subject / ${esc(s.competition)}</p><h1>${esc(s.home)} v ${esc(s.away)}</h1>
+    <p class="date">${fmt(s.kickoff, {weekday:"long", day:"numeric", month:"long"})}, ${hhmm(s.kickoff)}</p>
+    <h2>What it read</h2>
+    <ul class="cal">
+      <li><span>${esc(s.home)} / draw / ${esc(s.away)}</span><span>${pc(r.home)}% / ${pc(r.draw)}% / ${pc(r.away)}%</span></li>
+      <li><span>Expected goals</span><span>${r.xg[0].toFixed(1)} – ${r.xg[1].toFixed(1)}</span></li>
+      <li><span>3 or more goals</span><span>${pc(r.over25)}%</span></li>
+      <li><span>Both teams score</span><span>${pc(r.btts)}%</span></li>
+      <li><span>Likeliest scorelines</span><span>${r.top.map(([sc, p]) => `${sc} (${pc(p)}%)`).join(", ")}</span></li>
+      <li><span>Corners / cards expected</span><span>${r.corners[0]}–${r.corners[1]} / ${r.cards[0]}–${r.cards[1]}</span></li>
+    </ul>
+    <h2>${n0(m.n)} simulated matches</h2>
+    <ul class="cal">
+      <li><span>${esc(s.home)} won</span><span>${n0(m.home)}</span></li><li><span>Draw</span><span>${n0(m.draw)}</span></li>
+      <li><span>${esc(s.away)} won</span><span>${n0(m.away)}</span></li><li><span>3 or more goals</span><span>${n0(m.over25)}</span></li>
+      <li><span>Both teams scored</span><span>${n0(m.btts)}</span></li>
+      <li><span>Most common scores</span><span>${m.common.map(([sc, c]) => `${sc} ×${n0(c)}`).join(", ")}</span></li>
+    </ul>
+    <h2>The number</h2>
+    <p class="journal">${s.number ? `${esc(sideName(s.number.selection, {...s, market: s.number.market}))}, ${esc(mkName(s.number.market, s))}${s.number.odds ? ` at ${Number(s.number.odds).toFixed(2)}` : ""}.`
+      : "No number. Nothing on this match was both well above an ordinary match and more likely than not."}</p>
+    ${memList(s.home, s.memory.home)}${memList(s.away, s.memory.away)}`;
+  openLayer("dossier");
+}
+async function renderBrain(){
+  const box = $("#tab-brain");
+  BRAIN = BRAIN || await getJSON("brain.json").catch(() => null);
+  if (!BRAIN) { box.innerHTML = `<p class="lbl">The Machine</p><h1>Not awake yet</h1><p class="lead">The new brain publishes its first reading after the night run.</p>`; return; }
+  const f = BRAIN.feeds || {}, S = BRAIN.subjects || [], rel = S.filter(s => s.number).length;
+  const v = (BRAIN.versions || []).filter(x => x.adopted), cur = v[v.length - 1];
+  box.innerHTML = `<p class="lbl" style="margin-top:6px">The Machine</p>
+    <h1>It studied ${S.length} matches tonight.</h1>
+    <p class="lead">${rel} were relevant. Everything below is what it saw and did, in order.</p>
+    <div class="readout"><div><b>${n0(f.matches || 0)}</b><span>Matches in memory</span></div><div><b>${n0(f.clubs || 0)}</b><span>Clubs watched</span></div>
+      <div class="y"><b>${S.length}</b><span>Studied</span></div><div class="g"><b>${rel}</b><span>Relevant</span></div></div>
+    <ol class="pipe">
+      <li><b>Feeds</b>Every match on record in ${f.leagues || "–"} competitions, up to ${f.latest ? fmt(f.latest, {day:"numeric", month:"long"}) : "–"}: goals, half-times, shots, corners, cards and what the bookmakers expected.</li>
+      <li><b>Memory</b>Each club is remembered through its last 20 matches. What to keep and what to forget, it learned by itself; nobody wrote it.</li>
+      <li><b>Reading</b>Both memories read together: every scoreline from 0-0 to 6-6, corners and cards.</li>
+      <li><b>Simulations</b>Each match played 10,000 times from that reading.</li>
+      <li><b>The number</b>Relevant only where a call is well above an ordinary match and more likely than not. Then one number.</li>
+    </ol>
+    <h2>Tonight</h2>${S.map(brainCard).join("") || `<p class="note">Nothing to study tonight.</p>`}
+    <h2>How it upgrades itself</h2>
+    <p class="note">Every night it watches the results and every club's memory moves on. Every week it rebuilds itself from scratch, and the new version takes over only if it reads the most recent weeks at least as well.</p>
+    <ul class="cal" style="margin-top:12px">${(BRAIN.versions || []).slice().reverse().map(x => `<li><span>${esc(x.version)}, ${fmt(x.date, {day:"numeric", month:"short", year:"numeric"})}</span><span>${x.adopted ? "Took over" : "Kept the current one"}${x.judged_on ? `, judged on ${n0(x.judged_on)} matches` : ""}</span></li>`).join("")}</ul>
+    ${cur ? `<p class="note">Live now: ${esc(cur.version)}, built ${fmt(cur.date, {day:"numeric", month:"long"})}.</p>` : ""}`;
+  box.querySelectorAll("[data-brain]").forEach(a => a.onclick = () => openBrain(a.dataset.brain));
+}
 async function renderSlip(kind){
   if (kind === "finch") return renderFinch();
   const box = $("#tab-number"), s = NUMBER;

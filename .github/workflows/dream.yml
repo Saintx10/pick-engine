@@ -30,6 +30,8 @@ jobs:
           key: history-${{ github.run_id }}
           restore-keys: history-
       - run: pip install -r requirements.txt
+      - name: The new brain's engine (PyTorch, CPU build)
+        run: pip install torch --index-url https://download.pytorch.org/whl/cpu
       - name: Fetch the sealed score model (models branch)
         run: |
           git fetch -q origin models --depth 1
@@ -57,6 +59,9 @@ jobs:
         continue-on-error: true
       - name: Re-audit goal-order and card markets on real timelines
         run: python -m machine.timeline
+        continue-on-error: true
+      - name: The new brain rebuilds itself from scratch (takes over only if it reads the last 8 weeks at least as well)
+        run: python -m machine.blackbox.live retrain
         continue-on-error: true
       - name: Seal the core
         run: python -m machine.core seal weekly dream

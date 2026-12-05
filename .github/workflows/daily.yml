@@ -54,6 +54,8 @@ jobs:
           key: history-${{ github.run_id }}
           restore-keys: history-
       - run: pip install -r requirements.txt
+      - name: The new brain's engine (PyTorch, CPU build)
+        run: pip install torch --index-url https://download.pytorch.org/whl/cpu
       - name: Fetch the sealed score model (models branch)
         run: |
           git fetch -q origin models --depth 1

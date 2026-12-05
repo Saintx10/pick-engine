@@ -250,6 +250,14 @@ def analyse(d: dict, entries: list[dict], by_id: dict, art: dict, R, cal: dict |
     Xs = scenarios(X, d)
     P = _predict_all(art, Xs)
     story = _mean(P["as seen"])
+    bb = d.get("_blackbox")
+    if bb:                                         # R9: the simulations run on the new brain's reading
+        g = np.asarray(bb["grid"])
+        g5 = np.zeros((5, 5))
+        for i in range(g.shape[0]):
+            for j in range(g.shape[1]):
+                g5[min(i, 4), min(j, 4)] += g[i, j]
+        story = {**story, "score": g5.reshape(1, 25)}
     xh, xa = SCO.team_xg(story["score"], "h")[0], SCO.team_xg(story["score"], "a")[0]
     players, chance = players_for(d, xh, xa)
     cup = cup_of(d)
@@ -261,6 +269,11 @@ def analyse(d: dict, entries: list[dict], by_id: dict, art: dict, R, cal: dict |
     mart = MK.load()
     quotes = d.get("quotes") or {}
     reads = {name: MK.read(Xv, lg, mart) for name, Xv in Xs.items()}
+    if bb:                                         # R9: goals and results are read by the new brain
+        for rd in reads.values():
+            for mid, pb in bb["chances"].items():
+                if mid in rd:
+                    rd[mid] = (pb,) + tuple(rd[mid][1:])
     from ..doctrine.lang import current as doctrine
     pick_bar = doctrine().speak       # SPEAK WHEN ABOVE NORMAL >= ... (the Doctrine; only a blind-tested revision changes it)
     base_read = reads["as seen"]
@@ -292,6 +305,7 @@ def analyse(d: dict, entries: list[dict], by_id: dict, art: dict, R, cal: dict |
                      "room": round(above - (need if need is not None else 1.0), 4),
                      "strength": round(max(above, 0) * min(rel, 1.0), 4), "memory": thr is not None,
                      "odds_seen": odds, "priced": bool(odds), "branch": why,
+                     "brain": "new" if bb and mid in bb["chances"] else "models",
                      "p_novig": (quotes.get(mid) or {}).get("novig"),
                      "min_odds": round(odds if odds else MARGIN / max(p_true, 1e-6), 2)})
         rows[-1]["rank"] = round(rank(rows[-1]), 5)

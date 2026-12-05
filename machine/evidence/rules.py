@@ -22,7 +22,8 @@ def current() -> dict:
     from ..doctrine.lang import current as doctrine
     return {
         "doctrine": doctrine().text(),
-        "machine": {"pick_bar_from": "the Doctrine's SPEAK statement", "choose_by": _choose_by(), "decides_by": "the Machine (the Jury is a second opinion)", "jury": _jury(),
+        "machine": {"pick_bar_from": "the Doctrine's SPEAK statement", "choose_by": _choose_by(), "decides_by": "the Machine (the Jury is a second opinion)",
+                    "reads_goals_and_results": "the new brain (machine/blackbox), weights rebuilt weekly by its own challenger", "jury": _jury(),
                     "prefer_odds": _finch("PREFER_ODDS"), "sure": _finch("SURE"),
                     "family_lift": MK.LIFT, "family_keep": MK.KEEP, "strong": SEL.STRONG,
                     "family_cap": FI.FAMILY_CAP, "study": [FI.MIN_STUDY, FI.MAX_STUDY], "frozen_days": FI.FROZEN,

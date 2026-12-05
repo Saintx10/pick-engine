@@ -47,16 +47,23 @@
    "from": "2026-12-05",
    "fingerprint": "63ce8c550e11823b",
    "note": "Admin, 5 Dec (\"dismantle and re-ask\"): the Machine decides again, as on the busy days (26 Nov-3 Dec: 7-24 calls a day, 56 won / 33 lost), keeping R4's choice by honest chance x strength; every market. No odds minimum (Doctrine D3), but a pick must be more likely to land than not (honest chance 50%+), and on a match a trusted call at 1.25 or more comes before a lower one. The Jury's twelve votes ride along as a second opinion and decide nothing. The night run starts 00:00 Lagos, does the heavy work first and decides at 01:45 with the freshest prices and team news; publishes about 02:00."
+  },
+  {
+   "version": "R9",
+   "from": "2026-12-05",
+   "fingerprint": "06e417e029b012ce",
+   "note": "Admin, 5 Dec (\"a new brain, like Finch's Machine\"): the new brain (machine/blackbox) reads goals and results. Raw feeds only; each club remembered through its last 20 matches by a learned recurrent memory; every scoreline 0-0..6-6; simulations run on its reading. Blind test, retrained before each season like the old brain, 27,196 unseen matches Jul 2024-Nov 2026: better than the old brain on 1X2, O/U 1.5/2.5/3.5 and BTTS; picks under R8's rules landed 68.0% vs 66.5% with +0.024 more edge (10,000 paired resamples, all ahead). Corners, cards and specialist markets stay with the old models. It rebuilds itself weekly and takes over only if it reads the last 8 weeks at least as well."
   }
  ],
- "version": "R8",
- "fingerprint": "63ce8c550e11823b",
+ "version": "R9",
+ "fingerprint": "06e417e029b012ce",
  "rules": {
   "doctrine": "DOCTRINE D3\n# Written by Admin on 5 December 2026: no odds minimum (the Machine prefers a trusted call at 1.25 or more on a match over a lower one); Admin's One sits between 1.50 and 2.50.\nSPEAK WHEN ABOVE NORMAL >= 0.14\nSPEAK ONLY AT ODDS >= 1.00\nLIMIT CARDS TO 3 PER DAY\nLIMIT CORNERS TO 3 PER DAY\nLIMIT OTHERS TO 3 PER DAY\nLISTEN early_prices\nLISTEN team_sheets\nLISTEN table_and_form\nLISTEN shots_and_rates\nLISTEN cup_history\nNUMBER SURE 0.70 LEGS 6 KINDS 2\nONE ODDS 1.50 TO 2.50 HOLD 0.90\nMUTABLE LIMIT LISTEN SPEAK\n",
   "machine": {
    "pick_bar_from": "the Doctrine's SPEAK statement",
    "choose_by": "honest chance x strength",
    "decides_by": "the Machine (the Jury is a second opinion)",
+   "reads_goals_and_results": "the new brain (machine/blackbox), weights rebuilt weekly by its own challenger",
    "jury": "c3414e0c5458aef4",
    "prefer_odds": 1.25,
    "sure": 0.5,

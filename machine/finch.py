@@ -50,6 +50,7 @@ from .statlines import anchor_stats
 from .future import one_future
 from .v1 import engine as V1E
 from . import jury as JU
+from .blackbox import live as BB
 
 PREFER_ODDS = 1.25     # Admin, 5 Dec: no minimum, but no chasing tiny prices when a fair one is trusted
 
@@ -627,8 +628,16 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
     items = []  # (dossier, what it saw, sim, no-vig)
     R = RT.load_state()
     sart, cal = V1S.load(), V1M.model()
+    # R9: the new brain (machine/blackbox) reads every match first; its reading of goals and
+    # results replaces the old models' for those markets (blind test, 5 Dec 2026)
+    try:
+        brain = BB.read(dossiers)
+    except Exception as exc:          # a brain that can't read leaves the old models in charge
+        print("blackbox", repr(exc))
+        brain = {}
     for d in dossiers:
         sim = None
+        d["_blackbox"] = brain.get(d["fixture_id"])
         try:
             sim = V1E.analyse(d, ACTIVE, CATALOG, sart, R, cal, force=tuple((force or {}).get(d["fixture_id"], ())))
         except Exception as exc:
@@ -692,6 +701,11 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
                    "competition_id": d["competition"]["id"], "round": d.get("round"),
                    "home": d["home"]["name"], "away": d["away"]["name"], "home_logo": d["home"].get("logo"),
                    "away_logo": d["away"].get("logo"), "classification": cls["classification"], "run_id": run_id}
+            if d.get("_blackbox"):
+                try:
+                    rec["brain"] = BB.view(d["_blackbox"], seed=int(d["fixture_id"]) % 100000)
+                except Exception as exc:
+                    print("brain view", repr(exc))
             if sim:
                 rec["contender"] = sim.get("contender")
                 rec["lam"] = [round(v, 3) for v in sim["lam"]]
@@ -1047,6 +1061,26 @@ def yesterdays_matches(day: str) -> set:
     return {r["fixture_id"] for r in json.loads(prev.read_text()).get("fixtures", [])}
 
 
+def brain_view(doc: dict) -> None:
+    """app/brain.json: the Machine at work, for the BRAIN screen. Every match it studied tonight,
+    what it remembers of both clubs, what it read, 10,000 simulated matches, and the number."""
+    subjects = []
+    for r in doc["fixtures"]:
+        b = r.get("brain")
+        if not b:
+            continue
+        p = r.get("pick") if r["classification"] == "RELEVANT" else None
+        subjects.append({"fixture_id": r["fixture_id"], "kickoff": r["kickoff"], "competition": r["competition"],
+                         "home": r["home"], "away": r["away"], "classification": r["classification"],
+                         "number": {"market": p["market"], "selection": p["selection"], "odds": p.get("min_odds"),
+                                    "chance": p.get("p_base"), "brain": p.get("brain"), "result": p.get("result")} if p else None,
+                         **b})
+    subjects.sort(key=lambda x: x["kickoff"])
+    out = {"date": doc["date"], "generated_at": datetime.now(TZ).isoformat(timespec="minutes"),
+           "feeds": BB.STATS, "versions": BB.versions(), "rules": doc.get("rules"), "subjects": subjects}
+    (ROOT / "app" / "brain.json").write_text(json.dumps(out, default=float))
+
+
 def public(doc: dict):
     """Black box: market pick (min odds), goalscorers, correct score. Nothing else."""
     core = {}
@@ -1085,6 +1119,7 @@ def public(doc: dict):
     pub = {"date": doc["date"], "generated_at": doc["generated_at"], "core": core, "studied": doc["studied"], "pick_bar": doc.get("pick_bar"),
            "eligible": doc.get("eligible"), "fixtures": fx, "irrelevant": quiet, "carried": carried(doc["date"])}
     (ROOT / "app" / "latest.json").write_text(json.dumps(pub, indent=1, default=float))
+    brain_view(doc)
     _settle_slip(ROOT / "app" / "number.json", doc, number)
     try:   # an outside clock on the day's calls (OpenTimestamps)
         from .evidence.stamp import record
