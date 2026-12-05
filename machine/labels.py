@@ -79,7 +79,7 @@ def _range(sel: str, what: str) -> str:
     if "-" in s:
         a, b = s.split("-", 1)
         return f"{a} to {b} {what}"
-    return f"Exactly {s} {what}"
+    return f"Exactly {s} {what[:-1] if s == '1' else what}"
 
 
 def label(market: str, selection: str, home: str = "Home", away: str = "Away") -> str:
