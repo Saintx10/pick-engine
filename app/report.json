@@ -1,37 +1,37 @@
 {
  "date": "2026-12-05",
  "version": "V5, built 2026-12-01",
- "journal": "I am V5. I learned the game from 134,000 matches I was not allowed to see in advance. On who wins, I read matches almost as well as the morning odds (1.0023 against 0.9999, lower is sharper). My single most likely score was the real score 12% of the time. The player I rate most likely to score for a team scored 25% of the time; when I give him 40% or more, 44%. I only name a scorer when I am serious about him. My Goal Range calls run hot (52% said, 46% landed); I mark myself down there. My Double Chance & GG/NG calls run hot (55% said, 51% landed); I mark myself down there. This week 40 of 66 of my calls landed. I was confidently wrong 12 times this week; each is written down and part of my memory. When the signal is weak I say nothing.",
+ "journal": "I am V5. I learned the game from 134,000 matches I was not allowed to see in advance. On who wins, I read matches almost as well as the morning odds (1.0023 against 0.9999, lower is sharper). My single most likely score was the real score 12% of the time. The player I rate most likely to score for a team scored 25% of the time; when I give him 40% or more, 44%. I only name a scorer when I am serious about him. My Goal Range calls run hot (52% said, 46% landed); I mark myself down there. My Double Chance & GG/NG calls run hot (55% said, 51% landed); I mark myself down there. This week 51 of 80 of my calls landed. I was confidently wrong 12 times this week; each is written down and part of my memory. When the signal is weak I say nothing.",
  "calibration": [
   {
    "family": "2nd Half",
    "said": 0.6704,
-   "won": 0.67
+   "won": 0.6699
   },
   {
    "family": "1st Half",
    "said": 0.6667,
-   "won": 0.6656
+   "won": 0.6654
   },
   {
    "family": "Goal Bounds",
    "said": 0.6752,
-   "won": 0.6724
+   "won": 0.6725
   },
   {
    "family": "Excluded Goals",
    "said": 0.7425,
-   "won": 0.7435
+   "won": 0.7436
   },
   {
    "family": "Total Booking Points",
    "said": 0.6765,
-   "won": 0.6774
+   "won": 0.6773
   },
   {
    "family": "Handicap",
    "said": 0.7109,
-   "won": 0.7104
+   "won": 0.7105
   },
   {
    "family": "Multigoals",
@@ -40,8 +40,8 @@
   },
   {
    "family": "Double Chance & Total",
-   "said": 0.5997,
-   "won": 0.5941
+   "said": 0.5998,
+   "won": 0.5943
   },
   {
    "family": "Over/Under",
@@ -152,13 +152,13 @@
  ],
  "record": {
   "week": {
-   "graded": 66,
-   "wins": 40,
+   "graded": 80,
+   "wins": 51,
    "withdrawn": 0
   },
   "all_time": {
-   "graded": 81,
-   "wins": 50,
+   "graded": 95,
+   "wins": 61,
    "withdrawn": 5
   }
  }
