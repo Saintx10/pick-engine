@@ -3,7 +3,7 @@
  "generated_at": "2026-12-05T10:23+01:00",
  "core": {
   "version": "V5",
-  "sealed_at": "2026-12-05T18:51+01:00"
+  "sealed_at": "2026-12-05T19:51+01:00"
  },
  "studied": 41,
  "pick_bar": 0.14,
@@ -92,13 +92,13 @@
    "away": "Coventry City",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
-   "final_score": null,
+   "final_score": "3-1",
    "corner": "main",
    "pick": {
     "market": "Excluded Goals - Home",
     "selection": "1",
     "min_odds": 1.3,
-    "result": null,
+    "result": "win",
     "withdrawn": false,
     "proven_value": false,
     "chance": 0.7294,
@@ -117,7 +117,10 @@
    },
    "prediction": {
     "score": "2-1",
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    }
   },
   {
@@ -246,13 +249,13 @@
    "away": "AJ Auxerre",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/166.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/172.png",
-   "final_score": null,
+   "final_score": "1-1",
    "corner": "main",
    "pick": {
     "market": "Home Team Or Under X.5",
     "selection": "Yes (1.5)",
     "min_odds": 1.3,
-    "result": null,
+    "result": "lose",
     "withdrawn": false,
     "proven_value": false,
     "chance": 0.7284,
@@ -271,7 +274,10 @@
    },
    "prediction": {
     "score": "1-0",
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    }
   },
   {
@@ -853,13 +859,13 @@
    "away": "Grazer AK",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6907.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21846.png",
-   "final_score": null,
+   "final_score": "1-2",
    "corner": "main",
    "pick": {
     "market": "Away Team Total Corners",
     "selection": "Under 5.5",
     "min_odds": 1.3,
-    "result": null,
+    "result": "win",
     "withdrawn": false,
     "proven_value": false,
     "chance": 0.7303,
@@ -878,7 +884,15 @@
    },
    "prediction": {
     "score": "2-1",
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": [
+      {
+       "name": "Marco Hoffman",
+       "result": "lose"
+      }
+     ]
+    }
    }
   },
   {
@@ -970,13 +984,13 @@
    "away": "Benfica",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3472.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
-   "final_score": null,
+   "final_score": "0-4",
    "corner": "main",
    "pick": {
     "market": "DC & 2nd Half Both Teams Score",
     "selection": "Draw/Away & No",
     "min_odds": 1.3,
-    "result": null,
+    "result": "win",
     "withdrawn": false,
     "proven_value": false,
     "chance": 0.7304,
@@ -995,7 +1009,19 @@
    },
    "prediction": {
     "score": "0-3",
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": [
+      {
+       "name": "Vangelis Pavlidis",
+       "result": "win"
+      },
+      {
+       "name": "Gianluca Prestianni",
+       "result": "win"
+      }
+     ]
+    }
    }
   },
   {

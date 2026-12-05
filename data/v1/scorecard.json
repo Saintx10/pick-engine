@@ -1,5 +1,5 @@
 {
- "built": "2026-12-05T18:51+01:00",
+ "built": "2026-12-05T19:51+01:00",
  "rules": "R11",
  "products": {
   "Machine": {
@@ -56,17 +56,17 @@
  },
  "before_r1": {
   "Machine": {
-   "graded": 85,
-   "said": 0.6797,
-   "landed": 0.6353,
+   "graded": 89,
+   "said": 0.682,
+   "landed": 0.6404,
    "landed_minus_said": {
-    "n": 85,
-    "mean": -0.0444,
-    "lo": -0.1266,
-    "hi": 0.0381
+    "n": 89,
+    "mean": -0.0415,
+    "lo": -0.1221,
+    "hi": 0.0368
    },
-   "log_loss": 0.6127,
-   "brier": 0.2132,
+   "log_loss": 0.6104,
+   "brier": 0.2121,
    "calibration": [
     {
      "said": "0-50%",
@@ -88,9 +88,9 @@
     },
     {
      "said": "70-80%",
-     "n": 43,
-     "said_mean": 0.747,
-     "landed": 0.698
+     "n": 47,
+     "said_mean": 0.745,
+     "landed": 0.702
     },
     {
      "said": "80-90%",
@@ -100,10 +100,10 @@
     }
    ],
    "return_per_unit": {
-    "n": 85,
-    "mean": -0.1002,
-    "lo": -0.2362,
-    "hi": 0.0323
+    "n": 89,
+    "mean": -0.0968,
+    "lo": -0.221,
+    "hi": 0.0212
    }
   },
   "The One": {
@@ -113,7 +113,7 @@
    "landed_minus_said": {
     "n": 4,
     "mean": 0.1134,
-    "lo": -0.3322,
+    "lo": -0.2318,
     "hi": 0.4305
    },
    "log_loss": 0.5921,
@@ -141,8 +141,8 @@
    "return_per_unit": {
     "n": 4,
     "mean": 0.17,
-    "lo": -0.4431,
-    "hi": 0.7725
+    "lo": -0.44,
+    "hi": 0.675
    }
   },
   "The Number": {
@@ -158,8 +158,8 @@
    "legs_move_together": {
     "n": 31,
     "mean": 0.0116,
-    "lo": -0.0293,
-    "hi": 0.0579
+    "lo": -0.0292,
+    "hi": 0.0591
    }
   }
  },
@@ -305,7 +305,7 @@
  },
  "stamps": {
   "stamped_files": 16,
-  "in_bitcoin": 14
+  "in_bitcoin": 15
  },
  "not_judged_by_outsiders": "Cards, corners, halves and player calls: no outside price or model here, so they are judged on calibration only."
 }
