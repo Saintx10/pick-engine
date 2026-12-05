@@ -28,6 +28,8 @@ jobs:
           key: history-${{ github.run_id }}
           restore-keys: history-
       - run: pip install -r requirements.txt
+      - name: The match history (the feeds match names against it)
+        run: python -m machine.brain refresh
       - run: python -m machine.feeds update
         env:
           FOOTBALL_DATA_ORG_KEY: ${{ secrets.FOOTBALL_DATA_ORG_KEY }}
@@ -39,4 +41,5 @@ jobs:
           git config user.email "the-machine@users.noreply.github.com"
           git add data/v1/feeds data/v1/cup_rows_live.csv.gz
           git diff --cached --quiet || git commit -m "Machine: feeds $(TZ=Africa/Lagos date +%F)"
+          git stash -u -q || true
           git pull --rebase -X theirs && git push

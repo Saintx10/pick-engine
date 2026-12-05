@@ -77,11 +77,14 @@ jobs:
         if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
         run: python -m machine.elo
         continue-on-error: true
+      - name: The own brain's picture of every team (latest results, point in time)
+        if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
+        run: python -m machine.brain refresh
       - name: The feeds (cup and European results from ESPN, managers, injuries; each one's health recorded)
-        if: env.SKIP != 'true' && env.MODE != 'recheck'
+        if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
         run: python -m machine.feeds update
         continue-on-error: true
-      - name: The own brain's picture of every team (latest results, point in time)
+      - name: The picture again, with tonight's new cup and European results
         if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
         run: python -m machine.brain refresh
       - name: The evidence (call log, outside benchmarks, scorecard; pending timestamps finished)

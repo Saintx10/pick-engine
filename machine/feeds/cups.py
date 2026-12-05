@@ -23,7 +23,7 @@ START = date(2026, 5, 8)                     # the day after the last cup match 
 SLUGS = {"UCL": "uefa.champions", "UEL": "uefa.europa", "UECL": "uefa.europa.conf", "FAC": "eng.fa",
          "EFLC": "eng.league_cup", "CDR": "esp.copa_del_rey", "CIT": "ita.coppa_italia", "DFB": "ger.dfb_pokal",
          "SFA": "sco.tennents", "KNVB": "ned.cup"}
-SB = "https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={a}-{b}&limit=400"
+SB = "https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={a}-{b}&limit=200"
 
 
 def _get(url):
@@ -82,12 +82,18 @@ def fetch(since: date, until: date) -> pd.DataFrame:
     for code, slug in SLUGS.items():
         a = since
         while a <= until:
-            b = min(a + timedelta(days=30), until)
+            b = min(a + timedelta(days=9), until)
             try:
                 body = _get(SB.format(slug=slug, a=a.strftime("%Y%m%d"), b=b.strftime("%Y%m%d")))
                 out += [r for r in (_event(code, ev) for ev in body.get("events", [])) if r]
             except Exception as exc:
-                print("cups", slug, a, repr(exc)[:120])
+                try:                                   # some cups refuse a range: ask day by day
+                    for k in range((b - a).days + 1):
+                        dd = (a + timedelta(days=k)).strftime("%Y%m%d")
+                        body = _get(SB.format(slug=slug, a=dd, b=dd).replace(f"{dd}-{dd}", dd))
+                        out += [r for r in (_event(code, ev) for ev in body.get("events", [])) if r]
+                except Exception as exc2:
+                    print("cups", slug, a, repr(exc)[:80], repr(exc2)[:80])
             a = b + timedelta(days=1)
     return pd.DataFrame(out)
 
