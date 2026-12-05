@@ -91,6 +91,18 @@ jobs:
         if: env.SKIP != 'true' && env.MODE != 'recheck'
         run: python -m machine.evidence.scorecard --upgrade
         continue-on-error: true
+      - name: Tonight's fixtures for the research agent (it reads the news while the Machine waits)
+        if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
+        continue-on-error: true
+        run: |
+          python -m machine.reader fixtures
+          git config user.name "the-machine"
+          git config user.email "the-machine@users.noreply.github.com"
+          git stash -u -q || true
+          git pull -q --rebase -X theirs || true
+          git stash pop -q || true
+          git add data/v1/reader/fixtures-*.json
+          git diff --cached --quiet || { git commit -q -m "Machine: tonight's fixtures for the agent"; git push -q || true; }
       - name: Take the time (decide as late as possible, with the freshest prices and team news)
         if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
         run: |
@@ -99,6 +111,13 @@ jobs:
           now=$(date -u +%s); h=$(date -u +%H)
           if [ "$h" = "23" ]; then target=$(date -u -d "tomorrow 00:45" +%s); elif [ "$h" = "00" ]; then target=$(date -u -d "today 00:45" +%s); else target=$now; fi
           wait=$(( target - now )); [ $wait -gt 0 ] && { echo "Studying until 01:45 Lagos ($wait s)"; sleep $wait; } || echo "Deciding now"
+      - name: Collect the research agent's notes
+        if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
+        continue-on-error: true
+        run: |
+          git fetch -q origin main
+          git checkout origin/main -- data/v1/reader/ 2>/dev/null || true
+          ls data/v1/reader/ 2>/dev/null | tail -5
       - name: Midnight run (reset, verify, scan, simulate, publish)
         if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
         run: python -m machine.finch run

@@ -43,3 +43,16 @@ def test_when_the_api_fails_it_stops_quietly(tmp_path, monkeypatch):
         raise OSError("401")
     monkeypatch.setattr(RD, "_call", boom)
     assert RD.read_day("2026-12-06", [_d(1)]) == {}
+
+
+def test_the_agents_notes_come_first_and_cost_nothing(tmp_path, monkeypatch):
+    import json
+    _setup(tmp_path, monkeypatch)
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    note = {"home": "Arsenal FC", "away": "Chelsea FC", "kickoff": "2026-12-06T15:00:00Z",
+            "facts": {"home": {"manager": "Mikel Arteta", "out": [{"player": "Saka", "reason": "injury", "until": "2026-12-20"}]},
+                      "away": {"manager": "Enzo Maresca", "out": []}, "context": "A London derby."}}
+    (tmp_path / "agent-2026-12-06.jsonl").write_text(json.dumps(note) + "\n")
+    got = RD.read_day("2026-12-06", [_d(1), _d(2, "Leeds", "Wolves")])
+    assert set(got) == {1} and got[1]["by"] == "agent" and got[1]["home"]["out"][0]["player"] == "Saka"
+    assert RD.managers()["Arsenal"] == "Mikel Arteta" and RD.budget()["spent"] == 0

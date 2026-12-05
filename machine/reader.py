@@ -96,9 +96,92 @@ def _call(prompt: str) -> tuple[dict | None, float]:
         return None, cost
 
 
+# ------------------------------------------------------------------ the agent (Admin's nightly scheduled task)
+def fixtures(day: str | None = None) -> list[dict]:
+    """Tonight's fixtures for the agent to research, written early in the night run:
+    data/v1/reader/fixtures-<day>.json."""
+    from . import finch as FI
+    from datetime import datetime as _dt
+    day = day or _dt.now(FI.TZ).date().isoformat()
+    api = FI.feed(day=day)
+    until = FI.window_end(day)
+    now = _dt.now(FI.TZ)
+    pool = api.get("fixtures", date=day, timezone=FI.TIMEZONE)
+    try:
+        pool += api.get("fixtures", date=until.date().isoformat(), timezone=FI.TIMEZONE)
+    except Exception as exc:
+        print("tomorrow:", exc)
+    out, seen = [], set()
+    for f in pool:
+        if f["league"]["id"] in FI.ALL_COMPS and FI.in_scope(f) and f["fixture"]["status"]["short"] == "NS" \
+                and f["fixture"]["id"] not in seen and now < _dt.fromisoformat(f["fixture"]["date"]) <= until:
+            seen.add(f["fixture"]["id"])
+            out.append({"home": f["teams"]["home"]["name"], "away": f["teams"]["away"]["name"],
+                        "competition": f["league"].get("name"), "kickoff": f["fixture"]["date"]})
+    out.sort(key=lambda x: x["kickoff"])
+    DIR.mkdir(parents=True, exist_ok=True)
+    (DIR / f"fixtures-{day}.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    print(f"{len(out)} fixtures for the agent")
+    return out
+
+
+def agent_notes(day: str, dossiers: list[dict]) -> dict:
+    """{fixture_id: facts} from the agent's file data/v1/reader/agent-<day>.jsonl, matched by club names."""
+    from .teams import match
+    p = DIR / f"agent-{day}.jsonl"
+    if not p.exists():
+        return {}
+    notes = []
+    for line in p.read_text().splitlines():
+        try:
+            notes.append(json.loads(line))
+        except Exception:
+            continue
+    out = {}
+    for d in dossiers:
+        for n in notes:
+            if match(d["home"]["name"], [n.get("home", "")]) and match(d["away"]["name"], [n.get("away", "")]) \
+                    and isinstance(n.get("facts"), dict):
+                out[d["fixture_id"]] = {**n["facts"], "by": "agent"}
+                break
+    return out
+
+
 def read_day(day: str, dossiers: list[dict], order: list[int] | None = None) -> dict:
-    """Read as many of tonight's matches as the budget allows (in `order`, fixture ids first-come).
-    Returns {fixture_id: facts}. Never raises: without a key, or out of budget, it reads nothing."""
+    """The agent's notes first (free), then the API for what's left, as far as the budget allows.
+    Returns {fixture_id: facts}. Never raises: without notes or a key it reads nothing."""
+    got = {}
+    try:
+        got = agent_notes(day, dossiers)
+        if got:
+            _remember(dossiers, got)
+            print(f"reader: the agent's notes cover {len(got)} matches")
+    except Exception as exc:
+        print("agent notes", repr(exc))
+    if not available():
+        return got
+    rest = [d for d in dossiers if d["fixture_id"] not in got]
+    return {**got, **_read_api(day, rest, order)}
+
+
+def _remember(dossiers: list[dict], facts: dict) -> None:
+    """What was read about each club goes into the notebook, whoever read it."""
+    book = notebook()
+    now = datetime.now(timezone.utc).isoformat(timespec="minutes")
+    for d in dossiers:
+        f = facts.get(d["fixture_id"])
+        if not f:
+            continue
+        for side in ("home", "away"):
+            club = d[side].get("fd_name") or d[side]["name"]
+            s = f.get(side) or {}
+            book[club] = {"manager": s.get("manager") or (book.get(club) or {}).get("manager"),
+                          "out": s.get("out") or [], "read": now}
+    DIR.mkdir(parents=True, exist_ok=True)
+    NOTEBOOK.write_text(json.dumps(book, indent=1, ensure_ascii=False))
+
+
+def _read_api(day: str, dossiers: list[dict], order: list[int] | None = None) -> dict:
     if not available():
         return {}
     b = budget()
@@ -147,3 +230,9 @@ def read_day(day: str, dossiers: list[dict], order: list[int] | None = None) -> 
 
 def missing(facts: dict | None, side: str) -> int:
     return len(((facts or {}).get(side) or {}).get("out") or [])
+
+
+if __name__ == "__main__":
+    import sys
+    if sys.argv[1:2] == ["fixtures"]:
+        fixtures(sys.argv[2] if len(sys.argv) > 2 else None)
