@@ -27,6 +27,7 @@ DIR = ROOT / "data" / "v1" / "blackbox"
 LOG = DIR / "versions.json"
 SEEDS = (7, 11)
 G = 11                                 # the market grid (scores 0..10), as in evidence.baseline
+MARGIN_FAIR = 0.95                     # a fair price leaves the bookmaker a 5% margin, like the engine's own
 
 _MIND, _MARKETS = {}, {}
 STATS = {}            # what tonight's reading saw: matches in memory, clubs, leagues
@@ -89,10 +90,37 @@ def minds():
     return _MIND["minds"], _MIND["leagues"]
 
 
+_NAMES = {}
+
+
+def name_in_history(name: str, league: str | None, hist: pd.DataFrame | None = None) -> str | None:
+    """A club the feed names differently ("Leeds United" for "Leeds"): the closest name in our match
+    history, preferring the same league; None if nothing is close enough."""
+    from ..v1.tm import _norm, _sim
+    first = lambda x: (_norm(x).split() or [""])[0]
+    if not _NAMES:
+        h = history() if hist is None else hist
+        last = pd.concat([h[["home", "league", "date"]].rename(columns={"home": "team"}),
+                          h[["away", "league", "date"]].rename(columns={"away": "team"})])
+        last = last.sort_values("date").groupby("team").tail(1)
+        _NAMES.update(dict(zip(last["team"], last["league"])))
+    best, score = None, 0.0
+    for team, lg in _NAMES.items():
+        if first(name) != first(team):          # "Manchester United" is never "Chester"
+            continue
+        s = _sim(name, team) + (0.05 if league and lg == league else 0)
+        if s > score:
+            best, score = team, s
+    return best if score >= 0.85 else None
+
+
 def _fixture_rows(dossiers: list[dict]) -> pd.DataFrame:
     from ..v1 import cups as CU
     rows = []
     for d in dossiers:
+        for side in ("home", "away"):
+            if not d[side].get("fd_name"):
+                d[side]["fd_name"] = name_in_history(d[side]["name"], d.get("league_code"))
         H, A = d["home"].get("fd_name"), d["away"].get("fd_name")
         if not (H and A):
             continue

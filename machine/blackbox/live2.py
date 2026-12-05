@@ -1,0 +1,252 @@
+"""Brain v2 at work: every market read the same way, and the call it is most sure of.
+
+    python -m machine.blackbox.live2 retrain [YYYY-MM-DD]     # the weekly challenger
+
+For each match tonight it gets: both clubs' last 20 matches, the fixture's last 8 meetings,
+the detective file (runs and records, managers, the table, rest) and the morning prices.
+It answers with a chance for every one of the 1,143 markets it knows, and then:
+
+    the number    the call with the highest chance among those priced at 1.30 or more
+                  (the bookmakers' price where they quote it, its own fair price otherwise)
+    relevant      when that chance is at least SURE
+    no favourites no market needs a bigger edge, has its chance trimmed, or is capped per day
+"""
+from __future__ import annotations
+
+import json
+import sys
+from collections import defaultdict
+from datetime import date
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from . import context as CX
+from . import feed as FD
+from .live import DIR, MARGIN_FAIR, _fixture_rows, history, view  # noqa: F401
+
+SEEDS = (7, 11)
+LOG = DIR / "versions2.json"
+FLOOR = 1.30
+SURE = 0.65
+_M = {}
+
+
+def minds():
+    if not _M:
+        import torch
+        from .model import BlackBox2
+        ms, meta = [], None
+        for s in SEEDS:
+            f = DIR / f"v2-mind-{s}.pt"
+            if not f.exists():
+                continue
+            ck = torch.load(f, map_location="cpu")
+            m = BlackBox2(len(ck["leagues"]), len(ck["ids"]), ck["n_now"])
+            m.load_state_dict(ck["state"])
+            m.eval()
+            ms.append(m)
+            meta = ck
+        _M.update(minds=ms, meta=meta)
+    return _M["minds"], _M["meta"]
+
+
+def ready() -> bool:
+    return bool(minds()[0])
+
+
+def _labels(frame: pd.DataFrame, ids: list[str]):
+    from ..brain import memory as BM
+    from ..v1 import markets as MK
+    cat = {e["id"]: e for e in BM.GRADEABLE}
+    A = MK.actuals(frame)
+    Y = np.zeros((len(frame), len(ids)), np.uint8)
+    OK = np.zeros_like(Y)
+    for k, i in enumerate(ids):
+        y, ok = MK.labels(cat[i], A)
+        Y[:, k], OK[:, k] = y, ok
+    return Y, OK
+
+
+def market_ids() -> list[str]:
+    from ..brain import memory as BM
+    return [e["id"] for e in BM.GRADEABLE if e.get("tier") in (1, 2) and "@" not in e["id"]]
+
+
+def _facts(fr: pd.DataFrame, i: int, mgr_live: dict) -> dict:
+    """The detective file in words, for the app: meetings, runs and records, managers, the table."""
+    H, A, day = fr.at[i, "home"], fr.at[i, "away"], fr.at[i, "date"]
+    past = fr[(fr["date"] < day)].dropna(subset=["hg", "ag"])
+    meet = past[((past["home"] == H) & (past["away"] == A)) | ((past["home"] == A) & (past["away"] == H))].tail(5)
+    meetings = [{"d": str(pd.Timestamp(r.date).date()), "home": r.home, "away": r.away, "score": f"{int(r.hg)}-{int(r.ag)}"}
+                for r in meet.itertuples()][::-1]
+    runs = {}
+    for side, team in (("home", H), ("away", A)):
+        g = past[(past["home"] == team) | (past["away"] == team)]
+        gf = np.where(g["home"] == team, g["hg"], g["ag"])
+        ga = np.where(g["home"] == team, g["ag"], g["hg"])
+        tests = {"unbeaten": gf >= ga, "without a win": gf <= ga, "scoring": gf > 0, "keeping clean sheets": ga == 0,
+                 "conceding": ga > 0, "with both teams scoring": (gf > 0) & (ga > 0), "with 3+ goals": gf + ga >= 3}
+        notes = []
+        for name, hit in tests.items():
+            cur = 0
+            for h in hit[::-1]:
+                if not h:
+                    break
+                cur += 1
+            best = run = 0
+            for h in hit:
+                run = run + 1 if h else 0
+                best = max(best, run)
+            if cur >= 3:
+                notes.append({"run": name, "now": int(cur), "record": int(best)})
+        runs[side] = sorted(notes, key=lambda x: -x["now"])[:4]
+    lg = fr.at[i, "league"]
+    season = past[(past["league"] == lg) & (past["date"] >= day - pd.Timedelta(days=300))]
+    if "season" in season and len(season):
+        season = season[season["season"] == season["season"].max()]
+    pts, n = defaultdict(float), defaultdict(int)
+    for r in season.itertuples():
+        for t, a, b in ((r.home, r.hg, r.ag), (r.away, r.ag, r.hg)):
+            pts[t] += 3 if a > b else 1 if a == b else 0
+            n[t] += 1
+    order = sorted([t for t in n if n[t] >= 3], key=lambda t: -pts[t] / n[t])
+    table = {s: ({"pos": order.index(t) + 1, "of": len(order), "ppg": round(pts[t] / n[t], 2)} if t in order else None)
+             for s, t in (("home", H), ("away", A))}
+    return {"meetings": meetings, "runs": runs, "table": table,
+            "managers": {"home": mgr_live.get(H), "away": mgr_live.get(A)}}
+
+
+def _live_managers(hist: pd.DataFrame) -> dict:
+    """Each club's latest manager: Transfermarkt's latest record, overwritten by the Reader's notebook."""
+    out = {}
+    try:
+        mg = CX.managers(hist)
+        if mg is not None:
+            for col, side in (("mgr_h", "home"), ("mgr_a", "away")):
+                s = pd.DataFrame({"team": hist[side], "date": hist["date"], "m": mg[col]}).dropna()
+                out.update(s.sort_values("date").groupby("team")["m"].last().to_dict())
+    except Exception as exc:
+        print("managers", repr(exc))
+    try:
+        from .. import reader as RD
+        out.update(RD.managers())
+    except Exception:
+        pass
+    return out
+
+
+def read(dossiers: list[dict], hist: pd.DataFrame | None = None) -> dict:
+    """{fixture_id: {"chances": {market id: p}, "grid": 7x7, "rates": [...], "memory": ..., "file": ...}}"""
+    import torch
+    ms, meta = minds()
+    if not ms:
+        return {}
+    T = _fixture_rows(dossiers)
+    if T.empty:
+        return {}
+    hist = history() if hist is None else hist
+    both = pd.concat([hist, T.drop(columns=["fixture_id"])], ignore_index=True)
+    both["_fx"] = np.r_[np.full(len(hist), -1), T["fixture_id"].to_numpy()]
+    D = FD.build(both, meta["leagues"])
+    fr = D["frame"]
+    mgr_live = _live_managers(hist)
+    K = CX.build(fr, D["step"], CX.managers(fr), live_mgr=mgr_live)
+    fx = fr["_fx"].to_numpy()
+    idx = np.where(fx >= 0)[0]
+    idx = idx[(D["seq_h"][idx, :, -1].sum(1) >= 5) & (D["seq_a"][idx, :, -1].sum(1) >= 5)]
+    if not len(idx):
+        return {}
+    t = lambda a: torch.as_tensor(a[idx], dtype=torch.float32)
+    now = torch.cat([t(D["now"]), t(K["now"])], 1)
+    with torch.no_grad():
+        outs = [m(t(D["seq_h"]), t(D["seq_a"]), t(K["fixture"]), now, torch.as_tensor(np.clip(D["league"][idx], 0, None)))
+                for m in ms]
+    P = np.mean([torch.sigmoid(o[2]).numpy() for o in outs], 0)
+    G = np.mean([torch.softmax(o[0], 1).numpy() for o in outs], 0).reshape(-1, FD.GOALS, FD.GOALS)
+    R = np.mean([torch.exp(o[1]).numpy() for o in outs], 0)
+    from .live import _memory
+    out = {}
+    for k, i in enumerate(idx):
+        out[int(fx[i])] = {"chances": dict(zip(meta["ids"], P[k].tolist())), "grid": G[k], "rates": R[k].tolist(),
+                           "memory": {"home": _memory(fr, i, "home"), "away": _memory(fr, i, "away")},
+                           "file": _facts(fr, i, mgr_live)}
+    return out
+
+
+def decide(bb: dict, quotes: dict, by_id: dict) -> tuple[dict | None, list[dict]]:
+    """(the number or None, the five surest calls at 1.30+). Every market is read the same way."""
+    calls = []
+    for mid, p in bb["chances"].items():
+        e = by_id.get(mid)
+        if e is None:
+            continue
+        booked = (quotes.get(mid) or {}).get("median")
+        price = float(booked) if booked else MARGIN_FAIR / max(p, 1e-6)
+        if price < FLOOR:
+            continue
+        calls.append({"id": mid, "market": e["market"], "selection": e["selection"], "p": round(p, 4),
+                      "price": round(price, 2), "booked": bool(booked)})
+    calls.sort(key=lambda c: -c["p"])
+    top = calls[:5]
+    return (top[0] if top and top[0]["p"] >= SURE else None), top
+
+
+# ------------------------------------------------------------------ the weekly challenger
+def retrain(today: str | None = None, epochs: int = 12) -> dict:
+    import torch
+    from . import train2 as TR
+    today = np.datetime64(today or str(date.today()))
+    hist = history()
+    D = FD.build(hist)
+    K = CX.build(D["frame"], D["step"], CX.managers(D["frame"]))
+    D.update(ctx=K["now"], fixture=K["fixture"])
+    ids = market_ids()
+    Y, OK = _labels(D["frame"], ids)
+    L = {"Y": Y, "OK": OK}
+    when = D["frame"]["date"].to_numpy("datetime64[D]")
+    ok = D["scored"] & (when >= np.datetime64("2002-01-01"))
+    judge = np.where(ok & (when >= today - np.timedelta64(56, "D")) & (when < today))[0]
+    pool = np.where(ok & (when < today - np.timedelta64(56, "D")))[0]
+    last = pool[when[pool] >= when[pool].max() - np.timedelta64(365, "D")]
+    stop = np.random.default_rng(0).choice(last, len(last) // 10, replace=False)
+    train_idx = np.setdiff1d(pool, stop)
+
+    def loss(ms):
+        if not ms:
+            return float("inf")
+        Ps = [TR.predict(m, D, L, judge)[0] for m in ms]
+        P = np.clip(np.mean(Ps, 0), 1e-6, 1 - 1e-6)
+        y, o = L["Y"][judge].astype(float), L["OK"][judge].astype(bool)
+        return float(-np.mean((y * np.log(P) + (1 - y) * np.log(1 - P))[o]))
+
+    new = [TR.fit(D, L, train_idx, stop, epochs=epochs, seed=s, log=lambda x: print(x, flush=True))[0] for s in SEEDS]
+    cur, meta = minds()
+    same = meta is not None and meta.get("ids") == ids
+    l_new, l_cur = loss(new), (loss(cur) if same else float("inf"))
+    adopt = l_new <= l_cur + 1e-5
+    log = json.loads(LOG.read_text()) if LOG.exists() else []
+    entry = {"date": str(today), "challenger_loss": round(l_new, 5), "current_loss": round(l_cur, 5) if np.isfinite(l_cur) else None,
+             "judged_on": int(len(judge)), "adopted": bool(adopt),
+             "version": f"V2.{sum(1 for e in log if e.get('adopted')) + (1 if adopt else 0)}"}
+    if adopt:
+        DIR.mkdir(parents=True, exist_ok=True)
+        n_now = D["now"].shape[1] + D["ctx"].shape[1]
+        for s, m in zip(SEEDS, new):
+            torch.save({"state": m.state_dict(), "leagues": D["leagues"], "ids": ids, "n_now": n_now,
+                        "trained_until": str(today)}, DIR / f"v2-mind-{s}.pt")
+        _M.clear()
+    log.append(entry)
+    LOG.write_text(json.dumps(log, indent=1))
+    print(json.dumps(entry))
+    return entry
+
+
+def versions() -> list[dict]:
+    return json.loads(LOG.read_text()) if LOG.exists() else []
+
+
+if __name__ == "__main__":
+    if sys.argv[1:2] == ["retrain"]:
+        retrain(sys.argv[2] if len(sys.argv) > 2 else None)

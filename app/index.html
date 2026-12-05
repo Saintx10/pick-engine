@@ -286,8 +286,8 @@ function callHTML(f){
     <div class="match">${esc(f.home)} v ${esc(f.away)}</div>
     <div class="say">${esc(sideName(p.selection, {...f, market: p.market}))}</div>
     <div class="nowline"></div>
-    ${p.chance != null ? `<div class="meter" aria-hidden="true"><i style="width:${Math.round(100 * p.normal)}%"></i><b style="width:${Math.round(100 * p.chance)}%"></b></div>` : ""}
-    <div class="mk">${esc(mkName(p.market, f))}${odds(p)}${p.chance != null ? `, <b>${Math.round(100 * p.chance)}%</b> vs ${Math.round(100 * p.normal)}% normal` : ""}${p.jury ? `. Jury ${votes(p.jury)}` : ""}${gone ? ", withdrawn before kickoff" : ""}${live && !gone ? `<button class="bell" data-r="${esc(f.fixture_id)}" aria-pressed="${!!REMIND[f.fixture_id]}">${REMIND[f.fixture_id] ? "Reminder set" : "Remind me"}</button>` : ""}</div>
+    ${p.chance != null ? `<div class="meter" aria-hidden="true"><i style="width:${Math.round(100 * (p.normal || 0))}%"></i><b style="width:${Math.round(100 * p.chance)}%"></b></div>` : ""}
+    <div class="mk">${esc(mkName(p.market, f))}${odds(p)}${p.chance != null ? `, <b>${Math.round(100 * p.chance)}%</b>${p.normal != null ? ` vs ${Math.round(100 * p.normal)}% normal` : " sure"}` : ""}${p.jury ? `. Jury ${votes(p.jury)}` : ""}${gone ? ", withdrawn before kickoff" : ""}${live && !gone ? `<button class="bell" data-r="${esc(f.fixture_id)}" aria-pressed="${!!REMIND[f.fixture_id]}">${REMIND[f.fixture_id] ? "Reminder set" : "Remind me"}</button>` : ""}</div>
     ${scorerLine(f)}
   </article>`;
 }
@@ -532,6 +532,30 @@ function brainCard(s){
                          : `<b>No number</b>Nothing here it trusts enough`}</div>
   </article>`;
 }
+function fileHTML(s){
+  const f = s.file;
+  if (!f) return "";
+  const name = side => side === "home" ? s.home : s.away;
+  const runs = side => (f.runs?.[side] || []).map(r => `<li><span>${esc(name(side))} ${esc(r.run)} in ${r.now}</span><span>${r.now >= r.record ? "<b>a record in our files</b>" : `record ${r.record}`}</span></li>`).join("");
+  const tbl = side => f.table?.[side] ? `${f.table[side].pos} of ${f.table[side].of}, ${f.table[side].ppg} points a game` : "no table";
+  return `<h2>The file</h2>
+    <ul class="cal">
+      <li><span>${esc(s.home)}</span><span>${f.managers?.home ? esc(f.managers.home) + ", " : ""}${tbl("home")}</span></li>
+      <li><span>${esc(s.away)}</span><span>${f.managers?.away ? esc(f.managers.away) + ", " : ""}${tbl("away")}</span></li>
+      ${runs("home")}${runs("away")}
+    </ul>
+    ${(f.meetings || []).length ? `<h2>Last meetings</h2><ul class="cal">${f.meetings.map(m => `<li><span>${fmt(m.d, {day:"numeric", month:"short", year:"numeric"})}</span><span>${esc(m.home)} ${esc(m.score)} ${esc(m.away)}</span></li>`).join("")}</ul>` : ""}`;
+}
+function readerHTML(s){
+  const r = s.reader;
+  if (!r) return "";
+  const out = side => ((r[side] || {}).out || []).map(o => `${esc(o.player)} (${esc(o.reason)}${o.until ? `, back ${esc(o.until)}` : ""})`).join(", ") || "nobody reported";
+  const sideInfo = (name, side) => { const x = r[side] || {};
+    return `<li><span>${esc(name)}${x.manager ? `, ${esc(x.manager)}` : ""}</span><span>Out: ${out(side)}</span></li>`; };
+  return `<h2>What the Reader found</h2>
+    ${r.context ? `<p class="journal">${esc(r.context)}</p>` : ""}
+    <ul class="cal">${sideInfo(s.home, "home")}${sideInfo(s.away, "away")}</ul>`;
+}
 function openBrain(id){
   const s = (BRAIN?.subjects || []).find(x => String(x.fixture_id) === String(id));
   if (!s) return;
@@ -556,6 +580,10 @@ function openBrain(id){
       <li><span>Both teams scored</span><span>${n0(m.btts)}</span></li>
       <li><span>Most common scores</span><span>${m.common.map(([sc, c]) => `${sc} ×${n0(c)}`).join(", ")}</span></li>
     </ul>
+    ${fileHTML(s)}
+    ${(s.top || []).length ? `<h2>Its surest calls tonight</h2><ul class="cal">${s.top.map((c, i) =>
+      `<li><span>${i ? "" : "<b>The number:</b> "}${esc(sideName(c.selection, {...s, market: c.market}))}, ${esc(mkName(c.market, s))}</span><span>${Math.round(100 * c.p)}% at ${Number(c.price).toFixed(2)}</span></li>`).join("")}</ul>` : ""}
+    ${readerHTML(s)}
     <h2>The number</h2>
     <p class="journal">${s.number ? `${esc(sideName(s.number.selection, {...s, market: s.number.market}))}, ${esc(mkName(s.number.market, s))}${s.number.odds ? ` at ${Number(s.number.odds).toFixed(2)}` : ""}.`
       : "No number. Nothing on this match was both well above an ordinary match and more likely than not."}</p>
@@ -578,9 +606,14 @@ async function renderBrain(){
       <li><b>Memory</b>Each club is remembered through its last 20 matches. What to keep and what to forget, it learned by itself; nobody wrote it.</li>
       <li><b>Reading</b>Both memories read together: every scoreline from 0-0 to 6-6, corners and cards.</li>
       <li><b>Simulations</b>Each match played 10,000 times from that reading.</li>
-      <li><b>The number</b>Relevant only where a call is well above an ordinary match and more likely than not. Then one number.</li>
+      <li><b>The file</b>The fixture's last meetings, both clubs' runs against their records, the managers, the table, rest and pile-ups.</li>
+      <li><b>The number</b>Every market read the same way, none favoured. The pick is the call it is most sure of at 1.30 or more, by its own price; bookmakers' numbers play no part in the choice.</li>
     </ol>
     <h2>Tonight</h2>${S.map(brainCard).join("") || `<p class="note">Nothing to study tonight.</p>`}
+    <h2>The Reader</h2>
+    ${BRAIN.reader?.on
+      ? `<p class="note">On. It reads team news, injuries and the managers for tonight's matches with your API key: $${BRAIN.reader.spent.toFixed(2)} of $${BRAIN.reader.cap} used, ${BRAIN.reader.matches} matches read. It stops by itself at the limit. What it learns about each club (manager, who's out) is kept in its notebook after the key runs out.</p>`
+      : `<p class="note">Off. The Machine works fully without it. To switch it on, add a GitHub secret named <b>ANTHROPIC_API_KEY</b> (repository Settings, then Secrets and variables, then Actions). It turns itself on at the next night run, and stops by itself before your credit runs out.</p>`}
     <h2>How it upgrades itself</h2>
     <p class="note">Every night it watches the results and every club's memory moves on. Every week it rebuilds itself from scratch, and the new version takes over only if it reads the most recent weeks at least as well.</p>
     <ul class="cal" style="margin-top:12px">${(BRAIN.versions || []).slice().reverse().map(x => `<li><span>${esc(x.version)}, ${fmt(x.date, {day:"numeric", month:"short", year:"numeric"})}</span><span>${x.adopted ? "Took over" : "Kept the current one"}${x.judged_on ? `, judged on ${n0(x.judged_on)} matches` : ""}</span></li>`).join("")}</ul>

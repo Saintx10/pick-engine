@@ -49,3 +49,21 @@ def test_view_simulates_real_draws():
     s = v["sims"]
     assert s["home"] + s["draw"] + s["away"] == s["n"] == 10000
     assert 5700 < s["home"] < 6300 and s["away"] == 0 and s["common"][0][0] == "1-0"
+
+
+def test_brain_v2_takes_its_surest_call_at_its_own_price_never_the_bookmakers():
+    from machine.blackbox import live2 as L2
+    by_id = {k: {"market": "M", "selection": k} for k in ("a", "b", "c", "d")}
+    bb = {"chances": {"a": 0.95, "b": 0.72, "c": 0.70, "d": 0.40}}
+    num, top = L2.decide(bb, {}, by_id)
+    assert num["id"] == "b"                              # 0.95 is priced 1.00 by its own price: under 1.30
+    assert [c["id"] for c in top] == ["b", "c", "d"]
+    assert num["price"] == round(0.95 / 0.72, 2) and not num["booked"]
+    assert L2.decide({"chances": {"d": 0.40}}, {}, by_id)[0] is None      # nothing sure enough: no number
+
+
+def test_club_names_the_feed_spells_differently(monkeypatch):
+    monkeypatch.setattr(BB, "_NAMES", {"Leeds": "E0", "West Brom": "E1", "Chester": "E5", "Man United": "E0"})
+    assert BB.name_in_history("Leeds United", "E0") == "Leeds"
+    assert BB.name_in_history("West Bromwich Albion", "E1") == "West Brom"
+    assert BB.name_in_history("Manchester United", "E0") is None     # never "Chester"

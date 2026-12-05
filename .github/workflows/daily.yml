@@ -29,6 +29,8 @@ jobs:
       ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
       FOOTBALL_DATA_ORG_KEY: ${{ secrets.FOOTBALL_DATA_ORG_KEY }}
       ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+      # the Reader (machine/reader.py): reads team news only while this secret exists, inside its budget
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       MODE: ${{ github.event.inputs.mode || 'auto' }}
       VIGIL_REBUILD_DAY: ${{ github.event.inputs.rebuild == 'yes' && '1' || '0' }}
     steps:

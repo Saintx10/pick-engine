@@ -115,7 +115,7 @@ def build(df: pd.DataFrame, leagues: dict | None = None) -> dict:
     for lg in d["league"].unique():
         leagues.setdefault(lg, len(leagues) + 1)                     # 0 = a league it has never seen
     lg = d["league"].map(leagues).fillna(0).to_numpy(np.int64)
-    return {"frame": d, "seq_h": sh_, "seq_a": sa_, "now": now, "league": lg, "leagues": leagues,
+    return {"frame": d, "seq_h": sh_, "seq_a": sa_, "now": now, "league": lg, "leagues": leagues, "step": step,
             "hg": np.clip(_f(hg), 0, GOALS - 1).astype(np.int64), "ag": np.clip(_f(ag), 0, GOALS - 1).astype(np.int64),
             "corners": co.astype("float32"), "cards": cards.astype("float32"),
             "scored": ~(np.isnan(hg) | np.isnan(ag))}

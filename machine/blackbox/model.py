@@ -40,3 +40,28 @@ class BlackBox(nn.Module):
         z = torch.cat([mh, ma, mh * ma, self.league(league), now], 1)
         z = self.read(z)
         return self.score(z), self.rates(z), (mh, ma)
+
+
+class BlackBox2(nn.Module):
+    """Brain v2: three memories (each club's matches and the fixture's own meetings), the detective
+    file, and one answer for every market at once, all read the same way: no market is favoured."""
+
+    def __init__(self, n_leagues: int, n_markets: int, n_now: int, hidden: int = HIDDEN):
+        super().__init__()
+        self.memory = nn.GRU(len(STEP), hidden, batch_first=True)
+        self.fixture = nn.GRU(len(STEP), 32, batch_first=True)
+        self.league = nn.Embedding(n_leagues + 64, 16)
+        width = 3 * hidden + 32 + 16 + n_now
+        self.read = nn.Sequential(nn.Linear(width, 384), nn.GELU(), nn.Dropout(0.1),
+                                  nn.Linear(384, 256), nn.GELU())
+        self.score = nn.Linear(256, GOALS * GOALS)
+        self.rates = nn.Linear(256, 4)
+        self.markets = nn.Linear(256, n_markets)
+
+    def forward(self, seq_h, seq_a, fx, now, league):
+        _, h1 = self.memory(seq_h)
+        _, h2 = self.memory(seq_a)
+        _, h3 = self.fixture(fx)
+        mh, ma = h1[-1], h2[-1]
+        z = self.read(torch.cat([mh, ma, mh * ma, h3[-1], self.league(league), now], 1))
+        return self.score(z), self.rates(z), self.markets(z)

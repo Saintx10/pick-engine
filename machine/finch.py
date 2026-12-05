@@ -614,6 +614,10 @@ def diversify(sims: list[dict]) -> None:
     order = sorted([s for s in sims if s and s.get("survivors")],
                    key=lambda s: -s["survivors"][0].get("rank", s["survivors"][0].get("strength", s["survivors"][0]["room"])))
     for s in order:
+        if s["survivors"][0].get("branch") == "brain2":       # R10: no caps, no favourites: its surest call stands
+            if s.get("pick") is None:
+                s["classification"] = "IRRELEVANT"
+            continue
         s["pick"] = next((c for c in s["survivors"] if used.get(_family(c["market"]), 0) < cap_for(_family(c["market"]))
                           and (c.get("min_odds") or 0) >= DOCTRINE.min_odds), None)
         if s["pick"] is None:     # all it knows here is of a kind the day is full of, or priced below the floor
@@ -630,6 +634,20 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
     sart, cal = V1S.load(), V1M.model()
     # R9: the new brain (machine/blackbox) reads every match first; its reading of goals and
     # results replaces the old models' for those markets (blind test, 5 Dec 2026)
+    # the Reader reads team news first (only with a key, inside its budget; nothing depends on it)
+    try:
+        from . import reader as RD
+        news = RD.read_day(datetime.now(TZ).date().isoformat(), dossiers)
+    except Exception as exc:
+        print("reader", repr(exc))
+        news = {}
+    # R10: brain v2 decides (machine/blackbox/live2.py): every market read the same way
+    try:
+        from .blackbox import live2 as L2
+        brain2 = L2.read(dossiers) if L2.ready() else {}
+    except Exception as exc:          # if v2 can't read, the Machine carries on as before
+        print("brain v2", repr(exc))
+        brain2 = {}
     try:
         brain = BB.read(dossiers)
     except Exception as exc:          # a brain that can't read leaves the old models in charge
@@ -638,6 +656,8 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
     for d in dossiers:
         sim = None
         d["_blackbox"] = brain.get(d["fixture_id"])
+        d["_reader"] = news.get(d["fixture_id"])
+        d["_brain2"] = brain2.get(d["fixture_id"])
         try:
             sim = V1E.analyse(d, ACTIVE, CATALOG, sart, R, cal, force=tuple((force or {}).get(d["fixture_id"], ())))
         except Exception as exc:
@@ -653,6 +673,22 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
             sim["pick"] = sim["survivors"][0]
         else:                         # nothing it trusts is more likely than not: silent
             sim["pick"], sim["classification"] = None, "IRRELEVANT"
+        if d.get("_brain2"):          # R10: the call it is most sure of at 1.30+, by its own price; no bookmaker numbers
+            from .blackbox import live2 as L2
+            num, top = L2.decide(d["_brain2"], {}, CATALOG)
+            rows = sim.get("rows") or {}
+
+            def as_call(c):
+                base = rows.get(c["id"], {})
+                return {**base, "id": c["id"], "market": c["market"], "selection": c["selection"],
+                        "p_said": c["p"], "p_raw": c["p"], "p_base": c["p"], "p_worst": c["p"],
+                        "normal": base.get("normal"), "above_normal": base.get("above_normal"),
+                        "min_odds": c["price"], "odds_seen": None, "priced": False, "knows": True,
+                        "reliability": 1.0, "strength": c["p"], "rank": c["p"], "room": 0.0, "branch": "brain2"}
+            sim["survivors"] = [as_call(c) for c in top]
+            sim["pick"] = sim["survivors"][0] if num else None
+            sim["classification"] = "RELEVANT" if num else "IRRELEVANT"
+            sim["top"] = top
         try:
             notes = JU.notes(d, sim.get("rows") or {})
         except Exception as exc:      # a jury that can't sit changes nothing
@@ -701,6 +737,11 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
                    "competition_id": d["competition"]["id"], "round": d.get("round"),
                    "home": d["home"]["name"], "away": d["away"]["name"], "home_logo": d["home"].get("logo"),
                    "away_logo": d["away"].get("logo"), "classification": cls["classification"], "run_id": run_id}
+            if d.get("_reader"):
+                rec["reader"] = d["_reader"]
+            if d.get("_brain2"):
+                rec["file"] = d["_brain2"].get("file")
+                rec["top"] = (sim or {}).get("top")
             if d.get("_blackbox"):
                 try:
                     rec["brain"] = BB.view(d["_blackbox"], seed=int(d["fixture_id"]) % 100000)
@@ -1061,6 +1102,24 @@ def yesterdays_matches(day: str) -> set:
     return {r["fixture_id"] for r in json.loads(prev.read_text()).get("fixtures", [])}
 
 
+def _versions() -> list[dict]:
+    try:
+        from .blackbox import live2 as L2
+        v2 = [{**v, "brain": "v2"} for v in L2.versions()]
+    except Exception:
+        v2 = []
+    return sorted(BB.versions() + v2, key=lambda v: v["date"])
+
+
+def _reader_status() -> dict:
+    try:
+        from . import reader as RD
+        b = RD.budget()
+        return {"on": b["on"], "spent": round(b["spent"], 2), "cap": b["total_cap"], "left": b["left"], "matches": b["matches"]}
+    except Exception:
+        return {"on": False}
+
+
 def brain_view(doc: dict) -> None:
     """app/brain.json: the Machine at work, for the BRAIN screen. Every match it studied tonight,
     what it remembers of both clubs, what it read, 10,000 simulated matches, and the number."""
@@ -1074,10 +1133,10 @@ def brain_view(doc: dict) -> None:
                          "home": r["home"], "away": r["away"], "classification": r["classification"],
                          "number": {"market": p["market"], "selection": p["selection"], "odds": p.get("min_odds"),
                                     "chance": p.get("p_base"), "brain": p.get("brain"), "result": p.get("result")} if p else None,
-                         **b})
+                         "reader": r.get("reader"), "file": r.get("file"), "top": r.get("top"), **b})
     subjects.sort(key=lambda x: x["kickoff"])
     out = {"date": doc["date"], "generated_at": datetime.now(TZ).isoformat(timespec="minutes"),
-           "feeds": BB.STATS, "versions": BB.versions(), "rules": doc.get("rules"), "subjects": subjects}
+           "feeds": BB.STATS, "versions": _versions(), "reader": _reader_status(), "rules": doc.get("rules"), "subjects": subjects}
     (ROOT / "app" / "brain.json").write_text(json.dumps(out, default=float))
 
 

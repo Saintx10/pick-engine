@@ -22,7 +22,8 @@ def current() -> dict:
     from ..doctrine.lang import current as doctrine
     return {
         "doctrine": doctrine().text(),
-        "machine": {"pick_bar_from": "the Doctrine's SPEAK statement", "choose_by": _choose_by(), "decides_by": "the Machine (the Jury is a second opinion)",
+        "machine": {"pick_bar_from": "the Doctrine's SPEAK statement", "choose_by": _choose_by(), "decides_by": "brain v2 (machine/blackbox/live2.py): the call it is most sure of at its own price of 1.30 or more; every market read the same way; no bookmaker numbers in the choice; the Jury is a second opinion",
+                    "v2_floor": _v2("FLOOR"), "v2_sure": _v2("SURE"),
                     "reads_goals_and_results": "the new brain (machine/blackbox), weights rebuilt weekly by its own challenger", "jury": _jury(),
                     "prefer_odds": _finch("PREFER_ODDS"), "sure": _finch("SURE"),
                     "family_lift": MK.LIFT, "family_keep": MK.KEEP, "strong": SEL.STRONG,
@@ -37,6 +38,11 @@ def current() -> dict:
         "independence": {"min_losing_futures": FI.MIN_LOSING_FUTURES,
                          "reads": "lower of this match's futures and 240k real matches"},
     }
+
+
+def _v2(name: str):
+    from ..blackbox import live2
+    return getattr(live2, name)
 
 
 def _finch(name: str):
