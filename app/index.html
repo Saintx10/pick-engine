@@ -236,7 +236,7 @@ const store = { get(k, d=null){ try { const v = localStorage.getItem(k); return 
                 set(k, v){ try { localStorage.setItem(k, v); } catch {} } };
 const NATIVE = window.VigilApp || null;  // the Android shell, when present
 const RESULT = {win:"LANDED", lose:"MISSED", push:"VOID"};
-const UNIT = m => /card/i.test(m) ? " cards" : /booking/i.test(m) ? " bookings" : /corner/i.test(m) ? " corners" : /goal/i.test(m) ? " goals" : "";
+const UNIT = m => /card/i.test(m) ? " cards" : /booking/i.test(m) ? " bookings" : /corner/i.test(m) ? " corners" : " goals";
 const sideName = (sel, f) => sel === "Home" ? f.home : sel === "Away" ? f.away : sel === "Draw" ? "Draw"
   : (/^\d[\d.+-]*$/.test(sel) || /^(Over|Under) [\d.]+$/.test(sel)) && f.market ? sel + UNIT(f.market)
   : /^(Yes|No)\b/.test(sel) && f.market ? `${/GG\/NG|Both Teams/i.test(f.market) ? "Both teams to score" : f.market}: ${sel}` : sel;
@@ -281,10 +281,12 @@ let REMIND = JSON.parse(store.get("vigil.remind", "{}"));
 const votes = j => `${j.filter(x => x.yes === true).length}–${j.filter(x => x.yes === false).length}`;
 function verdictLine(p){ if (!p.jury) return ""; const n = p.jury.filter(x => x.yes === false).length;
   return `${p.kind === "hung jury" || p.lean_kind === "hung jury" ? "Hung jury" : n ? "Verdict" : "Unanimous"}, ${votes(p.jury)}`; }
-// the Machine names every call in one plain line (machine/labels.py): "Chelsea or Over 2.5 Goals"
-const callName = (c, f) => c.label || sideName(c.selection, {...f, market: c.market});
-const mkOdds = (c, f) => c.label ? (c.min_odds ? `At least <b>${Number(c.min_odds).toFixed(2)}</b>` : "")
-                                 : `${esc(mkName(c.market, f))}${odds(c)}`;
+// names as they always were; only OR calls read as one line ("Chelsea or Over 2.5 Goals", machine/labels.py)
+const isOr = m => /\bor\b/i.test(m || "") && !/double chance|res or match res/i.test(m);
+const orLine = c => isOr(c.market) ? c.label : null;
+const callName = (c, f) => orLine(c) || sideName(c.selection, {...f, market: c.market});
+const mkOdds = (c, f) => orLine(c) ? (c.min_odds ? `At least <b>${Number(c.min_odds).toFixed(2)}</b>` : "")
+                                   : `${esc(mkName(c.market, f))}${odds(c)}`;
 function odds(p){ return p.min_odds ? `, at least <b>${Number(p.min_odds).toFixed(2)}</b>` : ""; }
 function callHTML(f){
   const p = f.pick, gone = p.withdrawn, live = new Date(f.kickoff) > Date.now();
@@ -406,7 +408,7 @@ function openDossier(id, isLean){
   const pct = x => x == null ? "–" : `${Math.round(100 * x)}%`;
   const rows = [
     ["Classification", isLean ? "Irrelevant" : "Relevant"],
-    ["The call", c.label || `${sideName(c.selection, {...f, market: c.market})}, ${mkName(c.market, f)}`],
+    ["The call", orLine(c) || `${sideName(c.selection, {...f, market: c.market})}, ${mkName(c.market, f)}`],
     ["Its honest chance", pct(c.chance)],
     ["In an ordinary match", pct(c.normal)],
     ...(c.chance != null && c.normal != null ? [["Above ordinary", `${Math.round(100 * (c.chance - c.normal))} points`]] : []),
@@ -432,7 +434,7 @@ function openDossier(id, isLean){
 function juryDossier(f, c, isLean){
   const rows = [
     ["Classification", isLean ? "Irrelevant" : "Relevant"],
-    ["The call", c.label || `${sideName(c.selection, {...f, market: c.market})}, ${mkName(c.market, f)}`],
+    ["The call", orLine(c) || `${sideName(c.selection, {...f, market: c.market})}, ${mkName(c.market, f)}`],
     ["The verdict", verdictLine(c)],
     ["Price", c.min_odds ? Number(c.min_odds).toFixed(2) : "–"],
     ...(f.final_score ? [["Full time (90 minutes)", f.final_score]] : []),
@@ -536,7 +538,7 @@ function brainCard(s){
     <div class="bar3" aria-hidden="true"><i class="h" style="width:${pc(r.home)}%"></i><i class="d" style="width:${pc(r.draw)}%"></i><i class="a" style="width:${pc(r.away)}%"></i></div>
     <div class="leg"><span>${esc(s.home)} ${pc(r.home)}%</span><span>Draw ${pc(r.draw)}%</span><span>${esc(s.away)} ${pc(r.away)}%</span></div>
     <div class="simline">Played ${n0(m.n)} times: <b>${n0(m.home)}</b> home wins, <b>${n0(m.draw)}</b> draws, <b>${n0(m.away)}</b> away wins. Most often <b>${esc(m.common[0][0])}</b>.</div>
-    <div class="num">${n ? `<b>${esc(n.label || sideName(n.selection, {...s, market: n.market}))}</b>${n.label ? "" : esc(mkName(n.market, s))}${n.odds ? `, ${Number(n.odds).toFixed(2)}` : ""}${tag(n.result)}`
+    <div class="num">${n ? `<b>${esc(orLine(n) || sideName(n.selection, {...s, market: n.market}))}</b>${orLine(n) ? "" : esc(mkName(n.market, s))}${n.odds ? `, ${Number(n.odds).toFixed(2)}` : ""}${tag(n.result)}`
                          : `<b>No number</b>Nothing here it trusts enough`}</div>
   </article>`;
 }
@@ -590,10 +592,10 @@ function openBrain(id){
     </ul>
     ${fileHTML(s)}
     ${(s.top || []).length ? `<h2>Its surest calls tonight</h2><ul class="cal">${s.top.map((c, i) =>
-      `<li><span>${i ? "" : "<b>The number:</b> "}${esc(c.label || `${sideName(c.selection, {...s, market: c.market})}, ${mkName(c.market, s)}`)}</span><span>${Math.round(100 * c.p)}% at ${Number(c.price).toFixed(2)}</span></li>`).join("")}</ul>` : ""}
+      `<li><span>${i ? "" : "<b>The number:</b> "}${esc(orLine(c) || `${sideName(c.selection, {...s, market: c.market})}, ${mkName(c.market, s)}`)}</span><span>${Math.round(100 * c.p)}% at ${Number(c.price).toFixed(2)}</span></li>`).join("")}</ul>` : ""}
     ${readerHTML(s)}
     <h2>The number</h2>
-    <p class="journal">${s.number ? `${esc(s.number.label || `${sideName(s.number.selection, {...s, market: s.number.market})}, ${mkName(s.number.market, s)}`)}${s.number.odds ? ` at ${Number(s.number.odds).toFixed(2)}` : ""}.`
+    <p class="journal">${s.number ? `${esc(orLine(s.number) || `${sideName(s.number.selection, {...s, market: s.number.market})}, ${mkName(s.number.market, s)}`)}${s.number.odds ? ` at ${Number(s.number.odds).toFixed(2)}` : ""}.`
       : "No number. Nothing on this match was both well above an ordinary match and more likely than not."}</p>
     ${memList(s.home, s.memory.home)}${memList(s.away, s.memory.away)}`;
   openLayer("dossier");
@@ -665,7 +667,7 @@ function renderFinch(){
     ${o ? `<div class="subject ${o.result || ""}"${liveAttr(o.live, o.result)}>
         <div class="head"><span>${hhmm(o.kickoff)} / ${esc(o.competition)}</span><span class="st">${o.final_score ? esc(o.final_score) + " / " : ""}${o.result ? RESULT[o.result] : "the one"}</span></div>
         <div class="match">${esc(o.home)} v ${esc(o.away)}</div>
-        <div class="total ${o.result || ""}" style="font-size:${o.label && o.label.length > 14 ? "clamp(28px,8vw,40px)" : "clamp(52px,15vw,80px)"};margin:10px 0 6px">${esc(callName(o, o))}</div>
+        <div class="total ${o.result || ""}" style="font-size:${orLine(o) && orLine(o).length > 14 ? "clamp(28px,8vw,40px)" : "clamp(52px,15vw,80px)"};margin:10px 0 6px">${esc(callName(o, o))}</div>
         <div class="nowline"></div>
         <div class="mk">${mkOdds(o, o)}</div></div>`
       : `<div class="subject quiet"><div class="silent">Silent today.</div><p class="note">Nothing met Admin's standard. He would rather say nothing.</p></div>`}

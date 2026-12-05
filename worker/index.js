@@ -122,14 +122,15 @@ function standing(l, ev) {
   const run = expr => Function(...Object.keys(F), `return (${pyToJs(expr)});`)(...Object.values(F));
   try { if (l.push && run(l.push)) return "void"; return run(l.win) ? "win" : "lose"; } catch { return null; }
 }
+const orLine = p => (/\bor\b/i.test(p.market || "") && !/double chance|res or match res/i.test(p.market) && p.label) || null;
 async function today(env, ctx) {
   const asset = async f => { try { return await (await env.ASSETS.fetch(new Request(`https://assets/${f}`))).json(); } catch { return {}; } };
   const [doc, num, fin] = await Promise.all([asset("latest.json"), asset("number.json"), asset("finch.json")]);
   const calls = [];
   const add = (product, f, p, live, key) => calls.push({ key, product, fixture_id: f.fixture_id, match: `${f.home} v ${f.away}`,
-    home: f.home, away: f.away, kickoff: f.kickoff, label: p.label || null,
-    // the plain line (machine/labels.py); phones on the older app read selection + market, so it reads "Chelsea or Over 2.5 Goals, at 1.45"
-    selection: p.label || p.selection, market: p.label ? (p.min_odds ? `at ${Number(p.min_odds).toFixed(2)}` : "the call") : p.market,
+    home: f.home, away: f.away, kickoff: f.kickoff, label: orLine(p),
+    // names as they always were; only an OR call reads as one line ("Chelsea or Over 2.5 Goals")
+    selection: orLine(p) || p.selection, market: orLine(p) ? (p.min_odds ? `at ${Number(p.min_odds).toFixed(2)}` : "the call") : p.market,
     odds: p.min_odds ?? null,
     result: p.result || null, withdrawn: !!p.withdrawn, live });
   for (const f of doc.fixtures || []) if (f.pick) add("machine", f, f.pick, f.live, `m:${f.fixture_id}`);

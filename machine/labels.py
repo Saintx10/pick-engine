@@ -85,7 +85,15 @@ def _range(sel: str, what: str) -> str:
     return f"Exactly {s} {what[:-1] if s == '1' else what}"
 
 
-def label(market: str, selection: str, home: str = "Home", away: str = "Away") -> str:
+def label(market: str, selection: str, home: str = "Home", away: str = "Away") -> str | None:
+    """The one-line name, for OR calls only (Admin, 6 Dec: every other call keeps its original name)."""
+    m = market.lower()
+    if not re.search(r"\bor\b", m) or "double chance" in m or "res or match res" in m:
+        return None
+    return _line(market, selection, home, away)
+
+
+def _line(market: str, selection: str, home: str = "Home", away: str = "Away") -> str:
     H, A, sel = home, away, selection.strip()
     pre, m = _period(market)
     ml = m.lower()
