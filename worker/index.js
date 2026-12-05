@@ -157,7 +157,7 @@ const REPO = "Saintx10/pick-engine";
 // UTC. 00:05 midnight run (+00:35 retry), Monday shadow review, and an hourly
 // look at the day's picks: when one kicks off within the next 25-95 minutes,
 // the team-sheet check runs (confirmed XI + a fresh price).
-const ALARMS = { "5 0 * * *": ["daily.yml", { mode: "auto" }], "35 0 * * *": ["daily.yml", { mode: "auto" }],
+const ALARMS = { "0 23 * * *": ["daily.yml", { mode: "auto" }], "35 23 * * *": ["daily.yml", { mode: "auto" }],
   "41 2 * * 1": ["dream.yml", null], "50 * * * *": ["daily.yml", { mode: "teamsheet" }] };
 
 async function dayNeedsRedo(env) {
@@ -183,10 +183,11 @@ async function soonPicks(env) {
 
 async function ring(env, cron) {
   // A day made without the blind-tested bar published nothing by mistake: the Machine redoes it itself.
-  const redo = cron === "50 * * * *" && new Date().getUTCHours() !== 0 && await dayNeedsRedo(env);
-  if (redo) cron = "5 0 * * *";
-  else if (cron === "50 * * * *" && new Date().getUTCHours() !== 0 && !(await soonPicks(env))) return { ok: true, skipped: "no kickoff soon" };
-  if (cron === "50 * * * *" && new Date().getUTCHours() === 0) return { ok: true, skipped: "midnight run hour" };
+  const night = [23, 0, 1].includes(new Date().getUTCHours());   // the night run is at work (00:00-02:00 Lagos)
+  const redo = cron === "50 * * * *" && !night && await dayNeedsRedo(env);
+  if (redo) cron = "0 23 * * *";
+  else if (cron === "50 * * * *" && night) return { ok: true, skipped: "the night run is at work" };
+  else if (cron === "50 * * * *" && !(await soonPicks(env))) return { ok: true, skipped: "no kickoff soon" };
   const [workflow, inputs] = ALARMS[cron] || [];
   if (!workflow || !env.GH_TOKEN) return { ok: false, reason: env.GH_TOKEN ? "no alarm for " + cron : "GH_TOKEN not set" };
   const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${workflow}/dispatches`, {

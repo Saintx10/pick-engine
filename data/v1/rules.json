@@ -41,17 +41,25 @@
    "from": "2026-12-04",
    "fingerprint": "142af4eb4a1b1942",
    "note": "Admin, 4 Dec: twelve jurors, as in the film, each asking would this call have won of a different slice of the past (the Routine, the Form Reader, the Mood, the Witness, the Skeptic, the Second Half, the Traveller, Juror 8, the Doctor, the Crowd, the Doubter, the Foreman). Verdict: at least 7 Yes, at most 1 No, the Foreman agreeing; hung (lean, never counted): at least 6 Yes, at most 2 No. JavaScript. Supersedes R5 and R6 before they published anything."
+  },
+  {
+   "version": "R8",
+   "from": "2026-12-05",
+   "fingerprint": "63ce8c550e11823b",
+   "note": "Admin, 5 Dec (\"dismantle and re-ask\"): the Machine decides again, as on the busy days (26 Nov-3 Dec: 7-24 calls a day, 56 won / 33 lost), keeping R4's choice by honest chance x strength; every market. No odds minimum (Doctrine D3), but a pick must be more likely to land than not (honest chance 50%+), and on a match a trusted call at 1.25 or more comes before a lower one. The Jury's twelve votes ride along as a second opinion and decide nothing. The night run starts 00:00 Lagos, does the heavy work first and decides at 01:45 with the freshest prices and team news; publishes about 02:00."
   }
  ],
- "version": "R7",
- "fingerprint": "142af4eb4a1b1942",
+ "version": "R8",
+ "fingerprint": "63ce8c550e11823b",
  "rules": {
-  "doctrine": "DOCTRINE D2\n# Written by Admin on 3 December 2026: the Machine speaks only at odds of 1.30 or more; Admin's One sits between 1.50 and 2.50.\nSPEAK WHEN ABOVE NORMAL >= 0.14\nSPEAK ONLY AT ODDS >= 1.30\nLIMIT CARDS TO 3 PER DAY\nLIMIT CORNERS TO 3 PER DAY\nLIMIT OTHERS TO 3 PER DAY\nLISTEN early_prices\nLISTEN team_sheets\nLISTEN table_and_form\nLISTEN shots_and_rates\nLISTEN cup_history\nNUMBER SURE 0.70 LEGS 6 KINDS 2\nONE ODDS 1.50 TO 2.50 HOLD 0.90\nMUTABLE LIMIT LISTEN SPEAK\n",
+  "doctrine": "DOCTRINE D3\n# Written by Admin on 5 December 2026: no odds minimum (the Machine prefers a trusted call at 1.25 or more on a match over a lower one); Admin's One sits between 1.50 and 2.50.\nSPEAK WHEN ABOVE NORMAL >= 0.14\nSPEAK ONLY AT ODDS >= 1.00\nLIMIT CARDS TO 3 PER DAY\nLIMIT CORNERS TO 3 PER DAY\nLIMIT OTHERS TO 3 PER DAY\nLISTEN early_prices\nLISTEN team_sheets\nLISTEN table_and_form\nLISTEN shots_and_rates\nLISTEN cup_history\nNUMBER SURE 0.70 LEGS 6 KINDS 2\nONE ODDS 1.50 TO 2.50 HOLD 0.90\nMUTABLE LIMIT LISTEN SPEAK\n",
   "machine": {
    "pick_bar_from": "the Doctrine's SPEAK statement",
    "choose_by": "honest chance x strength",
-   "decides_by": "the Jury",
-   "jury": "140a83de5256e013",
+   "decides_by": "the Machine (the Jury is a second opinion)",
+   "jury": "c3414e0c5458aef4",
+   "prefer_odds": 1.25,
+   "sure": 0.5,
    "family_lift": 0.08,
    "family_keep": 0.75,
    "strong": 0.2,

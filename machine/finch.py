@@ -50,6 +50,19 @@ from .statlines import anchor_stats
 from .future import one_future
 from .v1 import engine as V1E
 from . import jury as JU
+
+PREFER_ODDS = 1.25     # Admin, 5 Dec: no minimum, but no chasing tiny prices when a fair one is trusted
+
+
+SURE = 0.50            # Admin, 5 Dec: "as long as it's confident and sure": more likely to land than not
+
+
+def prefer(survivors: list[dict]) -> list[dict]:
+    """The trusted calls on one match that are more likely to land than not, best first, with any
+    priced at PREFER_ODDS or more ahead of lower-priced ones (each group keeps the Machine's order)."""
+    survivors = [c for c in survivors if (c.get("p_base") or 0) >= SURE]
+    return [c for c in survivors if (c.get("min_odds") or 0) >= PREFER_ODDS] + \
+           [c for c in survivors if (c.get("min_odds") or 0) < PREFER_ODDS]
 from .v1 import memory_v1 as V1M
 from .v1 import score as V1S
 from .brain import ratings as RT
@@ -623,18 +636,22 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
         if sim is None:
             items.append((d, {}, None, {}))
             continue
-        # R5: the Jury decides (machine/jury.py). The models' reads stay only as the pool
-        # Admin's One and The Number choose from, and for the numbers shown beside a call.
+        # R8: the Machine decides again. On a match, a trusted call at PREFER_ODDS or more comes
+        # before a lower-priced one; the Jury's twelve votes ride along as a second opinion only.
+        sim["survivors"] = prefer(sim.get("survivors") or [])
+        sim["machine_survivors"] = []
+        if sim["survivors"]:
+            sim["pick"] = sim["survivors"][0]
         try:
-            verdicts, hung = JU.hear(d, sim.get("rows") or {}, DOCTRINE.min_odds)
-        except Exception as exc:      # a jury that can't sit makes no call; the run goes on
+            notes = JU.notes(d, sim.get("rows") or {})
+        except Exception as exc:      # a jury that can't sit changes nothing
             print("jury", d["home"]["name"], "v", d["away"]["name"], repr(exc))
-            verdicts, hung = [], None
-        vid = {c["id"] for c in verdicts}
-        sim["machine_survivors"] = [c for c in sim.get("survivors") or [] if c["id"] not in vid]
-        sim["survivors"], sim["hung"] = verdicts, hung
-        sim["classification"] = "RELEVANT" if verdicts else "IRRELEVANT"
-        sim["pick"] = verdicts[0] if verdicts else None
+            notes = {}
+        for c in sim["survivors"]:
+            if c["id"] in notes:
+                js = notes[c["id"]]
+                c["jury"] = js
+                c["verdict"] = f"{sum(j['yes'] is True for j in js)}-{sum(j['yes'] is False for j in js)}"
         known = {s_: bool(((d.get("lineup") or {}).get(s_) or {}).get("known")) for s_ in ("home", "away")}
         tell = lambda c: one_future(sim["F"], [], 0.0, c, CATALOG.get(c["id"].partition("@")[0], {}).get("rule") if c else None,
                                     known, doubt_scores=sim["doubt_scores"], chance=sim["chance"], name_p=V1E.NAME_P,
@@ -681,7 +698,7 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
                                                          "room", "odds_seen", "priced", "min_odds", "memory", "knows",
                                                          "reliability", "normal", "above_normal",
                                                          "p_if_pick_loses", "is_pick")}
-                                  for c in ((sim.get("survivors") or [])[:4] + (sim.get("machine_survivors") or [])[:8]
+                                  for c in ((sim.get("survivors") or [])[:8]
                                             + [l for l in (sim.get("legs") or []) if (l.get("min_odds") or 0) >= 1.45][:8]
                                             + (sim.get("legs") or [])[:4])]
                 if sim.get("lean"):     # graded with the options, published apart, never one of its calls

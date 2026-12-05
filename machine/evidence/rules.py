@@ -22,7 +22,8 @@ def current() -> dict:
     from ..doctrine.lang import current as doctrine
     return {
         "doctrine": doctrine().text(),
-        "machine": {"pick_bar_from": "the Doctrine's SPEAK statement", "choose_by": _choose_by(), "decides_by": "the Jury", "jury": _jury(),
+        "machine": {"pick_bar_from": "the Doctrine's SPEAK statement", "choose_by": _choose_by(), "decides_by": "the Machine (the Jury is a second opinion)", "jury": _jury(),
+                    "prefer_odds": _finch("PREFER_ODDS"), "sure": _finch("SURE"),
                     "family_lift": MK.LIFT, "family_keep": MK.KEEP, "strong": SEL.STRONG,
                     "family_cap": FI.FAMILY_CAP, "study": [FI.MIN_STUDY, FI.MAX_STUDY], "frozen_days": FI.FROZEN,
                     "cups_min_blind_calls": SEL.MIN_CUP,
@@ -35,6 +36,11 @@ def current() -> dict:
         "independence": {"min_losing_futures": FI.MIN_LOSING_FUTURES,
                          "reads": "lower of this match's futures and 240k real matches"},
     }
+
+
+def _finch(name: str):
+    from .. import finch
+    return getattr(finch, name)
 
 
 def _jury() -> str:

@@ -176,6 +176,15 @@ function hear(m) {
 
 if (require.main === module) {
   let s = "";
-  process.stdin.on("data", d => s += d).on("end", () => process.stdout.write(JSON.stringify(hear(JSON.parse(s)))));
+  process.stdin.on("data", d => s += d).on("end", () => {
+    const m = JSON.parse(s);
+    // notes: every call's votes as a second opinion (R8); otherwise a verdict
+    if (m.notes) {
+      const out = {};
+      if (m.clubs.home.length && m.clubs.away.length)
+        for (const k of Object.keys(CALLS)) if (k in m.prices) out[k] = jurors(m, k);
+      process.stdout.write(JSON.stringify(out));
+    } else process.stdout.write(JSON.stringify(hear(m)));
+  });
 }
 module.exports = {hear, CALLS, jurors};

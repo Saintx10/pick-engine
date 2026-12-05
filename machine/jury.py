@@ -115,3 +115,12 @@ def hear(d: dict, rows: dict, floor: float) -> tuple[list[dict], dict | None]:
                 "priced": v["booked"], "knows": True, "rank": 0.0, "branch": "jury", "jury": v["jury"],
                 "verdict": v["verdict"]}
     return [call(v) for v in out["verdicts"]], (call(out["hung"]) if out["hung"] else None)
+
+
+def notes(d: dict, rows: dict) -> dict:
+    """R8: the Jury as a second opinion. Every plain call's twelve votes, deciding nothing."""
+    f = facts(d, rows, 1.0)
+    if f is None:
+        return {}
+    f["notes"] = True
+    return _node(f)

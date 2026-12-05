@@ -3,7 +3,7 @@ name: Machine (midnight run, late price checks)
 on:
   # Cloudflare's alarm clock starts these on time; GitHub's schedule is a late backup.
   schedule:
-    - cron: "5 0 * * *"
+    - cron: "0 23 * * *"       # 00:00 Lagos: the deep night run starts; it publishes about 02:00
     - cron: "17 5 * * *"
   workflow_dispatch:
     inputs:
@@ -24,7 +24,7 @@ concurrency:
 jobs:
   machine:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 170
     env:
       ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
       FOOTBALL_DATA_ORG_KEY: ${{ secrets.FOOTBALL_DATA_ORG_KEY }}
@@ -80,6 +80,14 @@ jobs:
         if: env.SKIP != 'true' && env.MODE != 'recheck'
         run: python -m machine.evidence.scorecard --upgrade
         continue-on-error: true
+      - name: Take the time (decide as late as possible, with the freshest prices and team news)
+        if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
+        run: |
+          # The night run starts at 00:00 Lagos and does the heavy work first (grading, the memory,
+          # every team's picture, the evidence). It decides at 01:45 Lagos and publishes about 02:00.
+          now=$(date -u +%s); h=$(date -u +%H)
+          if [ "$h" = "23" ]; then target=$(date -u -d "tomorrow 00:45" +%s); elif [ "$h" = "00" ]; then target=$(date -u -d "today 00:45" +%s); else target=$now; fi
+          wait=$(( target - now )); [ $wait -gt 0 ] && { echo "Studying until 01:45 Lagos ($wait s)"; sleep $wait; } || echo "Deciding now"
       - name: Midnight run (reset, verify, scan, simulate, publish)
         if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
         run: python -m machine.finch run

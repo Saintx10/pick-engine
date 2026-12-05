@@ -100,17 +100,18 @@ def test_history_says_draw_no_bet_falls_with_the_win_and_corners_do_not():
     assert 0.9 < finch._history_pair("1x2-home", "home-team-total-corners-over-4-5") < 1.1
 
 
-def test_machine_never_speaks_below_the_odds_floor_and_silent_matches_get_a_lean():
+def test_no_odds_floor_but_a_fair_price_comes_first_and_silent_matches_get_a_lean():
     from machine import finch
     low = {"id": "a", "market": "Double Chance", "selection": "Home/Draw", "min_odds": 1.12, "strength": 0.5, "room": 0.1,
            "p_base": 0.9, "above_normal": 0.2}
     ok = {"id": "b", "market": "Handicap", "selection": "Home (-1.0)", "min_odds": 1.55, "strength": 0.3, "room": 0.05,
           "p_base": 0.6, "above_normal": 0.15}
-    sims = [{"survivors": [low, ok]}, {"survivors": [low]}]
+    assert finch.DOCTRINE.min_odds == 1.0                    # D3: no minimum
+    sims = [{"survivors": finch.prefer([low, ok])}, {"survivors": [low]}]
     finch.diversify(sims)
-    assert sims[0]["pick"]["id"] == "b"                      # the 1.12 call is passed over
-    assert sims[1]["pick"] is None and sims[1]["classification"] == "IRRELEVANT"
-    assert finch.lean({"survivors": [low, ok], "rows": {}})["id"] == "b"
+    assert sims[0]["pick"]["id"] == "b"                      # a trusted 1.55 comes before a 1.12
+    assert sims[1]["pick"]["id"] == "a"                      # but a 1.12 alone is still a call
+    assert finch.prefer([{**ok, "p_base": 0.32}]) == []      # never a long shot: more likely to land than not
     assert finch.lean({"survivors": [], "rows": {"x": {**ok, "id": "x", "above_normal": 0.05}}})["lean_kind"] == "below its bar"
     assert finch.lean({"survivors": [], "rows": {"y": {**ok, "id": "y@Some Player"}}}) is None   # never a goalscorer
 
