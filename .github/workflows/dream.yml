@@ -60,12 +60,6 @@ jobs:
       - name: Re-audit goal-order and card markets on real timelines
         run: python -m machine.timeline
         continue-on-error: true
-      - name: The new brain rebuilds itself from scratch (takes over only if it reads the last 8 weeks at least as well)
-        run: python -m machine.blackbox.live retrain
-        continue-on-error: true
-      - name: Brain v2 rebuilds itself from scratch (takes over only if it reads the last 8 weeks at least as well)
-        run: python -m machine.blackbox.live2 retrain
-        continue-on-error: true
       - name: Seal the core
         run: python -m machine.core seal weekly dream
       - run: |

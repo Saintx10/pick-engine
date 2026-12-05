@@ -1,0 +1,74 @@
+name: Self-upgrade (every 3 days, both brains rebuild themselves from scratch, judged blind)
+
+on:
+  schedule:
+    - cron: "17 3 * * *"     # 04:17 Lagos every morning; it rebuilds only when 3 days have passed since the last time
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Rebuild now even if 3 days haven't passed (yes/no)"
+        default: "no"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: machine
+  cancel-in-progress: false
+
+jobs:
+  upgrade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+      - name: Is it time? (3 days since the last rebuild)
+        run: |
+          last=$(python3 - <<'E'
+          import json, pathlib
+          d = []
+          for f in ("data/v1/blackbox/versions.json", "data/v1/blackbox/versions2.json"):
+              p = pathlib.Path(f)
+              if p.exists():
+                  d += [e["date"] for e in json.loads(p.read_text())]
+          print(max(d) if d else "2000-01-01")
+          E
+          )
+          days=$(( ( $(date -u +%s) - $(date -u -d "$last" +%s) ) / 86400 ))
+          echo "Last rebuild $last, $days days ago"
+          if [ "$days" -lt 3 ] && [ "${{ github.event.inputs.force }}" != "yes" ]; then echo "SKIP=true" >> "$GITHUB_ENV"; fi
+      - uses: actions/setup-python@v5
+        if: env.SKIP != 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/cache@v4
+        if: env.SKIP != 'true'
+        with:
+          path: |
+            data/history
+            data/brain/raw
+          key: history-${{ github.run_id }}
+          restore-keys: history-
+      - if: env.SKIP != 'true'
+        run: pip install -r requirements.txt
+      - name: The brains' engine (PyTorch, CPU build)
+        if: env.SKIP != 'true'
+        run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: The latest results
+        if: env.SKIP != 'true'
+        run: python -m machine.brain refresh
+      - name: Brain v2 rebuilds itself (takes over only if it reads the last 8 weeks at least as well)
+        if: env.SKIP != 'true'
+        run: python -m machine.blackbox.live2 retrain
+      - name: The simulation brain rebuilds itself (same rule)
+        if: env.SKIP != 'true'
+        run: python -m machine.blackbox.live retrain
+      - name: Save the new minds and their record
+        if: env.SKIP != 'true'
+        run: |
+          git config user.name "the-machine"
+          git config user.email "the-machine@users.noreply.github.com"
+          git add data/v1/blackbox
+          git diff --cached --quiet || git commit -m "Machine: self-upgrade $(TZ=Africa/Lagos date +%F)"
+          git pull --rebase -X theirs && git push

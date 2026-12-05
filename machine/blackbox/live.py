@@ -6,7 +6,7 @@
     the markets      every goals-and-results call read straight off that reading
 
 Weights live in data/v1/blackbox/ (two minds trained with different seeds; they
-vote by averaging). The weekly challenger (python -m machine.blackbox.live retrain)
+vote by averaging). The self-upgrade every 3 days (python -m machine.blackbox.live retrain, .github/workflows/upgrade.yml)
 rebuilds them from scratch on everything up to that day and replaces them only if
 it reads the most recent unseen weeks at least as well.
 """
@@ -214,7 +214,7 @@ def versions() -> list[dict]:
     return json.loads(LOG.read_text()) if LOG.exists() else []
 
 
-# ------------------------------------------------------------------ the weekly challenger
+# ------------------------------------------------------------------ the self-upgrade, every 3 days (.github/workflows/upgrade.yml)
 def retrain(today: str | None = None, epochs: int = 13) -> dict:
     """Rebuild both minds from scratch on everything before `today`; adopt them only if they read the
     last 8 weeks (which neither the challenger's training nor its stopping saw) at least as well."""
