@@ -281,6 +281,10 @@ let REMIND = JSON.parse(store.get("vigil.remind", "{}"));
 const votes = j => `${j.filter(x => x.yes === true).length}–${j.filter(x => x.yes === false).length}`;
 function verdictLine(p){ if (!p.jury) return ""; const n = p.jury.filter(x => x.yes === false).length;
   return `${p.kind === "hung jury" || p.lean_kind === "hung jury" ? "Hung jury" : n ? "Verdict" : "Unanimous"}, ${votes(p.jury)}`; }
+// the Machine names every call in one plain line (machine/labels.py): "Chelsea or Over 2.5 Goals"
+const callName = (c, f) => c.label || sideName(c.selection, {...f, market: c.market});
+const mkOdds = (c, f) => c.label ? (c.min_odds ? `At least <b>${Number(c.min_odds).toFixed(2)}</b>` : "")
+                                 : `${esc(mkName(c.market, f))}${odds(c)}`;
 function odds(p){ return p.min_odds ? `, at least <b>${Number(p.min_odds).toFixed(2)}</b>` : ""; }
 function callHTML(f){
   const p = f.pick, gone = p.withdrawn, live = new Date(f.kickoff) > Date.now();
@@ -288,10 +292,10 @@ function callHTML(f){
   return `<article class="subject ${gone ? "gone" : p.result || ""}" data-dossier="${esc(f.fixture_id)}" tabindex="0"${liveAttr(f.live, p.result || gone)}>
     <div class="head"><span>${hhmm(f.kickoff)} / ${esc(f.competition)}</span><span class="st">${f.final_score ? esc(f.final_score) + " / " : ""}${st}</span></div>
     <div class="match">${esc(f.home)} v ${esc(f.away)}</div>
-    <div class="say">${esc(sideName(p.selection, {...f, market: p.market}))}</div>
+    <div class="say">${esc(callName(p, f))}</div>
     <div class="nowline"></div>
     ${p.chance != null ? `<div class="meter" aria-hidden="true"><i style="width:${Math.round(100 * (p.normal || 0))}%"></i><b style="width:${Math.round(100 * p.chance)}%"></b></div>` : ""}
-    <div class="mk">${esc(mkName(p.market, f))}${odds(p)}${p.chance != null ? `, <b>${Math.round(100 * p.chance)}%</b>${p.normal != null ? ` vs ${Math.round(100 * p.normal)}% normal` : " sure"}` : ""}${p.jury ? `. Jury ${votes(p.jury)}` : ""}${gone ? ", withdrawn before kickoff" : ""}${live && !gone ? `<button class="bell" data-r="${esc(f.fixture_id)}" aria-pressed="${!!REMIND[f.fixture_id]}">${REMIND[f.fixture_id] ? "Reminder set" : "Remind me"}</button>` : ""}</div>
+    <div class="mk">${mkOdds(p, f)}${p.chance != null ? `, <b>${Math.round(100 * p.chance)}%</b>${p.normal != null ? ` vs ${Math.round(100 * p.normal)}% normal` : " sure"}` : ""}${p.jury ? `. Jury ${votes(p.jury)}` : ""}${gone ? ", withdrawn before kickoff" : ""}${live && !gone ? `<button class="bell" data-r="${esc(f.fixture_id)}" aria-pressed="${!!REMIND[f.fixture_id]}">${REMIND[f.fixture_id] ? "Reminder set" : "Remind me"}</button>` : ""}</div>
     ${scorerLine(f)}
   </article>`;
 }
@@ -379,7 +383,7 @@ async function renderBrief(){
     <h2>Admin and The Number</h2>
     <div class="duo">
       <button class="subject ${one ? one.result || "" : "quiet"}" data-go2="finch"><div class="head"><span>Admin's One</span></div>
-        <div class="say" style="margin-top:10px">${one ? esc(sideName(one.selection, one)) : "Silent"}</div>
+        <div class="say" style="margin-top:10px">${one ? esc(callName(one, one)) : "Silent"}</div>
         <div class="mk">${one ? `${esc(one.home)} v ${esc(one.away)}${one.min_odds ? `, ${one.min_odds.toFixed(2)}` : ""}` : "Nothing qualified"}</div></button>
       <button class="subject ${s?.number ? s.result || "" : "quiet"}" data-go2="number"><div class="head"><span>The Number</span></div>
         <div class="say" style="margin-top:10px">${s?.number ? s.number.toFixed(2) : "Silent"}</div>
@@ -402,7 +406,7 @@ function openDossier(id, isLean){
   const pct = x => x == null ? "–" : `${Math.round(100 * x)}%`;
   const rows = [
     ["Classification", isLean ? "Irrelevant" : "Relevant"],
-    ["The call", `${sideName(c.selection, {...f, market: c.market})}, ${mkName(c.market, f)}`],
+    ["The call", c.label || `${sideName(c.selection, {...f, market: c.market})}, ${mkName(c.market, f)}`],
     ["Its honest chance", pct(c.chance)],
     ["In an ordinary match", pct(c.normal)],
     ...(c.chance != null && c.normal != null ? [["Above ordinary", `${Math.round(100 * (c.chance - c.normal))} points`]] : []),
@@ -428,7 +432,7 @@ function openDossier(id, isLean){
 function juryDossier(f, c, isLean){
   const rows = [
     ["Classification", isLean ? "Irrelevant" : "Relevant"],
-    ["The call", `${sideName(c.selection, {...f, market: c.market})}, ${mkName(c.market, f)}`],
+    ["The call", c.label || `${sideName(c.selection, {...f, market: c.market})}, ${mkName(c.market, f)}`],
     ["The verdict", verdictLine(c)],
     ["Price", c.min_odds ? Number(c.min_odds).toFixed(2) : "–"],
     ...(f.final_score ? [["Full time (90 minutes)", f.final_score]] : []),
@@ -464,9 +468,9 @@ function carriedHTML(f){
   return `<article class="subject ${p.result || ""}" data-carried="${esc(f.fixture_id)}"${liveAttr(f.live, p.result)}>
     <div class="head"><span>${hhmm(f.kickoff)} / ${esc(f.competition)}</span><span class="st">${f.final_score ? esc(f.final_score) + " / " : ""}${p.result ? RESULT[p.result] : esc(f.product)}</span></div>
     <div class="match">${esc(f.home)} v ${esc(f.away)}</div>
-    <div class="say">${esc(sideName(p.selection, {...f, market: p.market}))}</div>
+    <div class="say">${esc(callName(p, f))}</div>
     <div class="nowline"></div>
-    <div class="mk">${esc(mkName(p.market, f))}${odds(p)}${p.chance != null ? `, <b>${Math.round(100 * p.chance)}%</b>` : ""}. ${esc(f.product)}, called ${fmt(f.from + "T12:00:00Z", {weekday:"short", day:"numeric", month:"short"})}.</div>
+    <div class="mk">${mkOdds(p, f)}${p.chance != null ? `, <b>${Math.round(100 * p.chance)}%</b>` : ""}. ${esc(f.product)}, called ${fmt(f.from + "T12:00:00Z", {weekday:"short", day:"numeric", month:"short"})}.</div>
   </article>`;
 }
 function leanHTML(q){
@@ -474,9 +478,9 @@ function leanHTML(q){
   return `<article class="subject quiet lean ${l.result || ""}" data-lean="${esc(q.fixture_id)}" tabindex="0"${liveAttr(q.live, l.result)}>
     <div class="head"><span>${hhmm(q.kickoff)} / ${esc(q.competition)}</span><span class="st">${q.final_score ? esc(q.final_score) + " / " : ""}${l.result ? RESULT[l.result] : "irrelevant"}</span></div>
     <div class="match">${esc(q.home)} v ${esc(q.away)}</div>
-    <div class="say lean-say">${esc(sideName(l.selection, {...q, market: l.market}))}</div>
+    <div class="say lean-say">${esc(callName(l, q))}</div>
     <div class="nowline"></div>
-    <div class="mk">Lean: ${esc(mkName(l.market, q))}${odds(l)}${l.chance != null ? `, ${Math.round(100 * l.chance)}%` : ""}. Not a call.</div>
+    <div class="mk">Lean: ${mkOdds(l, q)}${l.chance != null ? `, ${Math.round(100 * l.chance)}%` : ""}. Not a call.</div>
   </article>`;
 }
 function bindDossiers(root){
@@ -532,7 +536,7 @@ function brainCard(s){
     <div class="bar3" aria-hidden="true"><i class="h" style="width:${pc(r.home)}%"></i><i class="d" style="width:${pc(r.draw)}%"></i><i class="a" style="width:${pc(r.away)}%"></i></div>
     <div class="leg"><span>${esc(s.home)} ${pc(r.home)}%</span><span>Draw ${pc(r.draw)}%</span><span>${esc(s.away)} ${pc(r.away)}%</span></div>
     <div class="simline">Played ${n0(m.n)} times: <b>${n0(m.home)}</b> home wins, <b>${n0(m.draw)}</b> draws, <b>${n0(m.away)}</b> away wins. Most often <b>${esc(m.common[0][0])}</b>.</div>
-    <div class="num">${n ? `<b>${esc(sideName(n.selection, {...s, market: n.market}))}</b>${esc(mkName(n.market, s))}${n.odds ? `, ${Number(n.odds).toFixed(2)}` : ""}${tag(n.result)}`
+    <div class="num">${n ? `<b>${esc(n.label || sideName(n.selection, {...s, market: n.market}))}</b>${n.label ? "" : esc(mkName(n.market, s))}${n.odds ? `, ${Number(n.odds).toFixed(2)}` : ""}${tag(n.result)}`
                          : `<b>No number</b>Nothing here it trusts enough`}</div>
   </article>`;
 }
@@ -586,10 +590,10 @@ function openBrain(id){
     </ul>
     ${fileHTML(s)}
     ${(s.top || []).length ? `<h2>Its surest calls tonight</h2><ul class="cal">${s.top.map((c, i) =>
-      `<li><span>${i ? "" : "<b>The number:</b> "}${esc(sideName(c.selection, {...s, market: c.market}))}, ${esc(mkName(c.market, s))}</span><span>${Math.round(100 * c.p)}% at ${Number(c.price).toFixed(2)}</span></li>`).join("")}</ul>` : ""}
+      `<li><span>${i ? "" : "<b>The number:</b> "}${esc(c.label || `${sideName(c.selection, {...s, market: c.market})}, ${mkName(c.market, s)}`)}</span><span>${Math.round(100 * c.p)}% at ${Number(c.price).toFixed(2)}</span></li>`).join("")}</ul>` : ""}
     ${readerHTML(s)}
     <h2>The number</h2>
-    <p class="journal">${s.number ? `${esc(sideName(s.number.selection, {...s, market: s.number.market}))}, ${esc(mkName(s.number.market, s))}${s.number.odds ? ` at ${Number(s.number.odds).toFixed(2)}` : ""}.`
+    <p class="journal">${s.number ? `${esc(s.number.label || `${sideName(s.number.selection, {...s, market: s.number.market})}, ${mkName(s.number.market, s)}`)}${s.number.odds ? ` at ${Number(s.number.odds).toFixed(2)}` : ""}.`
       : "No number. Nothing on this match was both well above an ordinary match and more likely than not."}</p>
     ${memList(s.home, s.memory.home)}${memList(s.away, s.memory.away)}`;
   openLayer("dossier");
@@ -636,9 +640,9 @@ async function renderSlip(kind){
       ${s.legs.map(l => `<div class="subject ${l.result || ""}"${liveAttr(l.live, l.result)}>
         <div class="head"><span>${hhmm(l.kickoff)} / ${esc(l.competition)}</span><span class="st">${l.final_score ? esc(l.final_score) + " / " : ""}${l.result ? RESULT[l.result] : "leg"}</span></div>
         <div class="match">${esc(l.home)} v ${esc(l.away)}</div>
-        <div class="say" style="font-size:28px">${esc(sideName(l.selection, l))}</div>
+        <div class="say" style="font-size:28px">${esc(callName(l, l))}</div>
         <div class="nowline"></div>
-        <div class="mk">${esc(mkName(l.market, l))}${odds(l)}</div></div>`).join("")}`
+        <div class="mk">${mkOdds(l, l)}</div></div>`).join("")}`
     : `<div class="subject quiet"><div class="silent">Silent today.</div></div>`}
     <p class="note" style="margin-top:22px">The odds the day deserves. Every call the Machine is very sure of today, one per match, up to six. Never the Machine's own pick, and never one that falls with it: on a match the Machine picked, a leg must still hold where that pick loses. Never Admin's match. A strong day makes a long slip, a thin day a short one. Fewer than two, and it stays silent.</p>`;
 }
@@ -661,9 +665,9 @@ function renderFinch(){
     ${o ? `<div class="subject ${o.result || ""}"${liveAttr(o.live, o.result)}>
         <div class="head"><span>${hhmm(o.kickoff)} / ${esc(o.competition)}</span><span class="st">${o.final_score ? esc(o.final_score) + " / " : ""}${o.result ? RESULT[o.result] : "the one"}</span></div>
         <div class="match">${esc(o.home)} v ${esc(o.away)}</div>
-        <div class="total ${o.result || ""}" style="font-size:clamp(52px,15vw,80px);margin:10px 0 6px">${esc(sideName(o.selection, o))}</div>
+        <div class="total ${o.result || ""}" style="font-size:${o.label && o.label.length > 14 ? "clamp(28px,8vw,40px)" : "clamp(52px,15vw,80px)"};margin:10px 0 6px">${esc(callName(o, o))}</div>
         <div class="nowline"></div>
-        <div class="mk">${esc(mkName(o.market, o))}${odds(o)}</div></div>`
+        <div class="mk">${mkOdds(o, o)}</div></div>`
       : `<div class="subject quiet"><div class="silent">Silent today.</div><p class="note">Nothing met Admin's standard. He would rather say nothing.</p></div>`}
     <h2>His record</h2>
     <div class="stats"><div><b>${r.calls ? `${r.landed}/${r.calls}` : "–"}</b><span>landed</span></div>

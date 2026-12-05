@@ -22,6 +22,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from .. import labels as LB
 from . import context as CX
 from . import feed as FD
 from .live import DIR, MARGIN_FAIR, _fixture_rows, history, view  # noqa: F401
@@ -185,7 +186,7 @@ def decide(bb: dict, quotes: dict, by_id: dict) -> tuple[dict | None, list[dict]
     calls = []
     for mid, p in bb["chances"].items():
         e = by_id.get(mid)
-        if e is None:
+        if e is None or not LB.allowed(e["market"], e["selection"]):   # no booking points, no "No" side of an OR call
             continue
         booked = (quotes.get(mid) or {}).get("median")
         price = float(booked) if booked else MARGIN_FAIR / max(p, 1e-6)

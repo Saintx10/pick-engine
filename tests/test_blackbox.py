@@ -67,3 +67,15 @@ def test_club_names_the_feed_spells_differently(monkeypatch):
     assert BB.name_in_history("Leeds United", "E0") == "Leeds"
     assert BB.name_in_history("West Bromwich Albion", "E1") == "West Brom"
     assert BB.name_in_history("Manchester United", "E0") is None     # never "Chester"
+
+
+def test_or_calls_are_one_line_and_booking_points_are_gone():
+    from machine.labels import allowed, label
+    assert label("Home Team Or Over X.5", "Yes (2.5)", "Chelsea", "Arsenal") == "Chelsea or Over 2.5 Goals"
+    assert label("Draw Or GG/NG", "Yes (GG)", "Chelsea", "Arsenal") == "Draw or Both Teams to Score"
+    assert label("Corners - Over/Under", "Over 9.5", "Chelsea", "Arsenal") == "Over 9.5 Corners"
+    assert label("1st Half - Over/Under", "Over 1.5", "Chelsea", "Arsenal") == "1st Half: Over 1.5 Goals"
+    assert label("Double Chance & Total", "Home/Draw & Under 2.5", "Chelsea", "Arsenal") == "Chelsea or Draw, and Under 2.5 Goals"
+    assert allowed("Home Team Or Over X.5", "Yes (2.5)") and not allowed("Home Team Or Over X.5", "No (2.5)")
+    assert not allowed("Total Booking Points", "Over 15.5") and not allowed("Booking Points 1X2", "Home")
+    assert allowed("Bookings - Over/Under", "Over 3.5") and allowed("Double Chance", "Home or Draw")

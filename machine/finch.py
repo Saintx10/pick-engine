@@ -50,6 +50,7 @@ from .statlines import anchor_stats
 from .future import one_future
 from .v1 import engine as V1E
 from . import jury as JU
+from . import labels as LB
 from .blackbox import live as BB
 
 PREFER_ODDS = 1.25     # Admin, 5 Dec: no minimum, but no chasing tiny prices when a fair one is trusted
@@ -904,7 +905,7 @@ def slip(doc: dict, lo: float, hi: float, max_legs: int, leg_ok=lambda c: True) 
         out.append({"fixture_id": r["fixture_id"], "kickoff": r["kickoff"], "competition": r["competition"],
                     "home": r["home"], "away": r["away"], "home_logo": r.get("home_logo"), "away_logo": r.get("away_logo"),
                     "market": c["market"], "selection": c["selection"], "min_odds": round(odds, 2), "id": c["id"],
-                    "live": live_rule(r, c)})
+                    "label": LB.label(c["market"], c["selection"], r["home"], r["away"]), "live": live_rule(r, c)})
     return {"date": doc["date"], "generated_at": doc["generated_at"], "number": round(total, 2), "legs": out}
 
 
@@ -946,6 +947,7 @@ def number(doc: dict) -> dict:
         total *= odds
         out.append({"fixture_id": r["fixture_id"], "kickoff": r["kickoff"], "competition": r["competition"],
                     "home": r["home"], "away": r["away"], "market": c["market"], "selection": c["selection"],
+                    "label": LB.label(c["market"], c["selection"], r["home"], r["away"]),
                     "min_odds": round(odds, 2), "p_worst": round(c["p_worst"], 3), "p_base": c.get("p_base"),
                     "priced": bool(c.get("priced")), "id": c["id"], "live": live_rule(r, c)})
     return {"date": doc["date"], "generated_at": doc["generated_at"], "number": round(total, 2), "legs": out}
@@ -977,6 +979,7 @@ def the_one(doc: dict) -> dict:
             "one": {"fixture_id": r["fixture_id"], "kickoff": r["kickoff"], "competition": r["competition"],
                     "home": r["home"], "away": r["away"], "home_logo": r.get("home_logo"), "away_logo": r.get("away_logo"),
                     "market": c["market"], "selection": c["selection"], "min_odds": round(odds, 2), "id": c["id"],
+                    "label": LB.label(c["market"], c["selection"], r["home"], r["away"]),
                     "p_base": c.get("p_base"), "p_worst": c.get("p_worst"), "priced": bool(c.get("priced")),
                     "live": live_rule(r, c)}}
 
@@ -1097,6 +1100,7 @@ def carried(day: str) -> list[dict]:
     return [{k: r.get(k) for k in ("fixture_id", "kickoff", "competition", "home", "away", "final_score")} |
             {"from": prev, "product": prod,
              "pick": {"market": c["market"], "selection": c["selection"], "min_odds": c.get("min_odds"),
+                      "label": LB.label(c["market"], c["selection"], r["home"], r["away"]),
                       "result": c.get("result"), "withdrawn": c.get("withdrawn", False),
                       "chance": c.get("p_base"), "normal": c.get("normal")},
              "live": live_rule(r, c), "prediction": _pub_prediction(r["prediction"]) if r.get("prediction") else None}
@@ -1150,8 +1154,11 @@ def brain_view(doc: dict) -> None:
         subjects.append({"fixture_id": r["fixture_id"], "kickoff": r["kickoff"], "competition": r["competition"],
                          "home": r["home"], "away": r["away"], "classification": r["classification"],
                          "number": {"market": p["market"], "selection": p["selection"], "odds": p.get("min_odds"),
+                                    "label": LB.label(p["market"], p["selection"], r["home"], r["away"]),
                                     "chance": p.get("p_base"), "brain": p.get("brain"), "result": p.get("result")} if p else None,
-                         "reader": r.get("reader"), "file": r.get("file"), "top": r.get("top"), **b})
+                         "reader": r.get("reader"), "file": r.get("file"),
+                         "top": [{**c, "label": LB.label(c["market"], c["selection"], r["home"], r["away"])} for c in r.get("top") or []],
+                         **b})
     subjects.sort(key=lambda x: x["kickoff"])
     out = {"date": doc["date"], "generated_at": datetime.now(TZ).isoformat(timespec="minutes"),
            "feeds": BB.STATS, "versions": _versions(), "reader": _reader_status(), "health": _feed_board(), "rules": doc.get("rules"), "subjects": subjects}
@@ -1175,6 +1182,7 @@ def public(doc: dict):
                                          "home_logo", "away_logo", "final_score")} |
                   {"corner": "main",
                    "pick": {"market": p["market"], "selection": p["selection"], "min_odds": p["min_odds"],
+                            "label": LB.label(p["market"], p["selection"], r["home"], r["away"]),
                             "result": p.get("result"), "withdrawn": p.get("withdrawn", False),
                             "proven_value": p.get("proven_value", False),
                             "chance": p.get("p_base"), "normal": p.get("normal"), "above_normal": p.get("above_normal"),
@@ -1189,6 +1197,7 @@ def public(doc: dict):
         graded = next((o for o in r.get("options") or [] if o.get("id") == ln["id"]), {})
         quiet.append({k: r.get(k) for k in ("fixture_id", "kickoff", "competition", "home", "away", "final_score")} |
                      {"lean": {"market": ln["market"], "selection": ln["selection"], "min_odds": ln.get("min_odds"),
+                               "label": LB.label(ln["market"], ln["selection"], r["home"], r["away"]),
                                "chance": ln.get("p_base"), "normal": ln.get("normal"), "kind": ln.get("lean_kind"),
                                "jury": ln.get("jury"),
                                "result": graded.get("result")},

@@ -53,6 +53,8 @@ class Watch(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, param
     }
 
     private fun pick(c: JSONObject): String {
+        val label = c.optString("label")
+        if (label.isNotEmpty() && label != "null") return label     // the Machine's plain line
         val sel = c.optString("selection")
         val who = when (sel) { "Home" -> c.optString("home"); "Away" -> c.optString("away"); else -> sel }
         return "$who, ${c.optString("market")}"

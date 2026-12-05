@@ -24,6 +24,7 @@ def current() -> dict:
         "doctrine": doctrine().text(),
         "machine": {"pick_bar_from": "the Doctrine's SPEAK statement", "choose_by": _choose_by(), "decides_by": "brain v2 (machine/blackbox/live2.py): the call it is most sure of at its own price of 1.30 or more; every market read the same way; no bookmaker numbers in the choice; the Jury is a second opinion",
                     "v2_floor": _v2("FLOOR"), "v2_sure": _v2("SURE"),
+                    "never_offered": "booking points; goalscorer markets; the No side of an OR call (machine/labels.allowed)",
                     "reads_goals_and_results": "the new brain (machine/blackbox), weights rebuilt every 3 days by its own challenger", "jury": _jury(),
                     "prefer_odds": _finch("PREFER_ODDS"), "sure": _finch("SURE"),
                     "family_lift": MK.LIFT, "family_keep": MK.KEEP, "strong": SEL.STRONG,

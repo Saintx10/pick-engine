@@ -36,6 +36,8 @@ from datetime import datetime
 from pathlib import Path
 
 import numpy as np
+
+from .. import labels as LB
 import pandas as pd
 
 from ..brain import ratings as RT
@@ -285,6 +287,8 @@ def analyse(d: dict, entries: list[dict], by_id: dict, art: dict, R, cal: dict |
         e = by_id.get(mid)
         if e is None or e.get("tier") not in (1, 2) or "@" in mid:
             continue                      # no goalscorer calls: the Machine doesn't name players
+        if not LB.allowed(e["market"], e["selection"]):
+            continue                      # no booking points, no "No" side of an OR call (Admin, 5 Dec)
         worst, why = p, "as seen"
         for name, rd in reads.items():   # the learned doubt: whichever unknown hurts this call most
             if rd[mid][0] < worst:
