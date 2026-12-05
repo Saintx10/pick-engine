@@ -104,6 +104,11 @@ def name_in_history(name: str, league: str | None, hist: pd.DataFrame | None = N
                           h[["away", "league", "date"]].rename(columns={"away": "team"})])
         last = last.sort_values("date").groupby("team").tail(1)
         _NAMES.update(dict(zip(last["team"], last["league"])))
+    if name in _NAMES:                          # the same name: no guessing
+        return name
+    exact = [t for t in _NAMES if _norm(t) == _norm(name)]
+    if len(exact) == 1:
+        return exact[0]
     best, score = None, 0.0
     for team, lg in _NAMES.items():
         if first(name) != first(team):          # "Manchester United" is never "Chester"

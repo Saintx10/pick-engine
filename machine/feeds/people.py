@@ -27,6 +27,9 @@ INJURIES = DIR / "injuries.json"
 FDO = "https://api.football-data.org/v4"
 COMPS = ["PL", "ELC", "PD", "SA", "BL1", "FL1", "DED", "PPL", "CL", "BSA"]
 FPL = "https://fantasy.premierleague.com/api/bootstrap-static/"
+ALIAS = {"FC Bayern München": "Bayern Munich", "Deportivo Alavés": "Alaves", "Club Atlético de Madrid": "Ath Madrid",
+         "Athletic Club": "Ath Bilbao", "RCD Espanyol de Barcelona": "Espanol", "Borussia Dortmund": "Dortmund",
+         "FC Internazionale Milano": "Inter", "Sport Lisboa e Benfica": "Benfica", "FC Porto": "Porto"}
 FPL_ALIAS = {"Man Utd": "Man United", "Spurs": "Tottenham", "Nott'm Forest": "Nott'm Forest", "Man City": "Man City",
              "Wolves": "Wolves", "Newcastle": "Newcastle", "Brighton": "Brighton", "West Ham": "West Ham"}
 
@@ -48,9 +51,13 @@ def _hist_name(name: str, league: str | None = None) -> str | None:
     from ..blackbox.live import name_in_history
     from ..elo import ESPN_ALIAS, norm
     alias = {norm(k): v for k, v in ESPN_ALIAS.items()}
-    for cand in (name, name.replace(" FC", "").replace("FC ", "").strip()):
+    if name in ALIAS:
+        return ALIAS[name]
+    cands = [name, name.replace(" FC", "").replace("FC ", "").strip()]
+    for cand in cands:                          # a known alias first ("Paris Saint-Germain" is "Paris SG")
         if norm(cand) in alias:
             return alias[norm(cand)]
+    for cand in cands:
         hit = name_in_history(cand, league)
         if hit:
             return hit
@@ -63,7 +70,7 @@ def coaches() -> dict:
         return {"ok": False, "why": "no FOOTBALL_DATA_ORG_KEY"}
     book = _load(COACHES, {})
     today = date.today().isoformat()
-    seen, changed = 0, []
+    seen, changed, tonight = 0, [], {}
     for k, comp in enumerate(COMPS):
         if k and k % 9 == 0:
             time.sleep(62)                            # the free tier allows 10 calls a minute
@@ -74,8 +81,11 @@ def coaches() -> dict:
             continue
         for t in body.get("teams", []):
             coach = (t.get("coach") or {}).get("name")
-            club = _hist_name(t.get("shortName") or t["name"]) or _hist_name(t["name"])
+            club = _hist_name(t["name"]) or _hist_name(t.get("shortName") or "")
             if not (coach and club):
+                continue
+            if tonight.setdefault(club, t["id"]) != t["id"]:
+                tonight[club] = None              # two clubs claim one name: trust neither
                 continue
             seen += 1
             old = book.get(club) or {}
@@ -85,6 +95,10 @@ def coaches() -> dict:
                 book[club] = {"coach": coach, "since_seen": today if old.get("coach") else old.get("since_seen", today),
                               "previous": old.get("coach")}
             book[club]["checked"] = today
+    for club, tid in tonight.items():            # undo a name two clubs claimed
+        if tid is None:
+            book.pop(club, None)
+            changed = [c for c in changed if c["club"] != club]
     DIR.mkdir(parents=True, exist_ok=True)
     COACHES.write_text(json.dumps(book, indent=1, ensure_ascii=False))
     return {"ok": seen > 0, "clubs": seen, "changes": changed}
