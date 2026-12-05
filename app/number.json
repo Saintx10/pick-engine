@@ -22,7 +22,9 @@
     "win": "((hg < ag) | (tg < 0.5))",
     "push": null,
     "player": null
-   }
+   },
+   "result": "lose",
+   "final_score": "2-0"
   },
   {
    "fixture_id": 401884715,
@@ -129,5 +131,6 @@
     "player": null
    }
   }
- ]
+ ],
+ "result": "lose"
 }
