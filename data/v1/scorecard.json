@@ -1,6 +1,6 @@
 {
- "built": "2026-12-05T10:17+01:00",
- "rules": "R10",
+ "built": "2026-12-05T12:51+01:00",
+ "rules": "R11",
  "products": {
   "Machine": {
    "verdict": {
@@ -166,31 +166,7 @@
  "control": {
   "what": "The Machine's leans on matches it stayed silent on. If its real calls know something, they should land clearly further above normal than these.",
   "leans": {
-   "graded": 1,
-   "said": 0.8089,
-   "landed": 1.0,
-   "landed_minus_said": {
-    "n": 1,
-    "mean": 0.1911,
-    "lo": 0.1911,
-    "hi": 0.1911
-   },
-   "log_loss": 0.2121,
-   "brier": 0.0365,
-   "calibration": [
-    {
-     "said": "80-90%",
-     "n": 1,
-     "said_mean": 0.809,
-     "landed": 1.0
-    }
-   ],
-   "return_per_unit": {
-    "n": 1,
-    "mean": 0.17,
-    "lo": 0.17,
-    "hi": 0.17
-   }
+   "graded": 0
   },
   "calls_above_normal": {
    "n": 0,
@@ -199,10 +175,10 @@
    "hi": null
   },
   "leans_above_normal": {
-   "n": 1,
-   "mean": 0.3167,
-   "lo": 0.3167,
-   "hi": 0.3167
+   "n": 0,
+   "mean": null,
+   "lo": null,
+   "hi": null
   }
  },
  "knew_first": {
@@ -328,8 +304,8 @@
   "all inputs log loss": 2.8315
  },
  "stamps": {
-  "stamped_files": 12,
-  "in_bitcoin": 12
+  "stamped_files": 13,
+  "in_bitcoin": 13
  },
  "not_judged_by_outsiders": "Cards, corners, halves and player calls: no outside price or model here, so they are judged on calibration only."
 }

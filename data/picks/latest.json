@@ -12167,9 +12167,21 @@
     "min_odds": 1.32,
     "rank": 0.11912,
     "is_pick": true,
-    "p_if_pick_loses": null
+    "p_if_pick_loses": null,
+    "teamsheet_check": {
+     "withdraw": false,
+     "reason": "no new information",
+     "checked_at": "2026-12-05T11:52:05+00:00",
+     "p_base_t60": 0.718,
+     "p_worst_t60": 0.7136,
+     "confirmed_xi": false
+    }
    },
-   "published_at": "2026-12-05T10:23+01:00"
+   "published_at": "2026-12-05T10:23+01:00",
+   "teamsheet": {
+    "checked_at": "2026-12-05T11:52:05+00:00",
+    "confirmed_xi": false
+   }
   },
   {
    "fixture_id": 401931985,
@@ -27927,9 +27939,20 @@
     "min_odds": 1.31,
     "rank": 0.7254,
     "is_pick": true,
-    "p_if_pick_loses": null
+    "p_if_pick_loses": null,
+    "teamsheet_check": {
+     "withdraw": false,
+     "p_worst_now": 0.6735,
+     "reason": "5 predicted starters not in the confirmed XI -> still holds",
+     "checked_at": "2026-12-05T11:52:07+00:00",
+     "confirmed_xi": true
+    }
    },
-   "published_at": "2026-12-05T10:23+01:00"
+   "published_at": "2026-12-05T10:23+01:00",
+   "teamsheet": {
+    "checked_at": "2026-12-05T11:52:07+00:00",
+    "confirmed_xi": true
+   }
   },
   {
    "fixture_id": 401843506,
@@ -45231,9 +45254,22 @@
     "min_odds": 1.3,
     "rank": 0.7289,
     "is_pick": true,
-    "p_if_pick_loses": null
+    "p_if_pick_loses": null,
+    "teamsheet_check": {
+     "withdraw": true,
+     "p_worst_now": 0.6555,
+     "reason": "3 predicted starters not in the confirmed XI -> worst case below bar",
+     "checked_at": "2026-12-05T11:52:12+00:00",
+     "p_base_t60": 0.6555,
+     "p_worst_t60": 0.6555,
+     "confirmed_xi": true
+    }
    },
-   "published_at": "2026-12-05T10:23+01:00"
+   "published_at": "2026-12-05T10:23+01:00",
+   "teamsheet": {
+    "checked_at": "2026-12-05T11:52:12+00:00",
+    "confirmed_xi": true
+   }
   },
   {
    "fixture_id": 401879214,
@@ -56741,9 +56777,19 @@
     "min_odds": 1.3,
     "rank": 0.7305,
     "is_pick": true,
-    "p_if_pick_loses": null
+    "p_if_pick_loses": null,
+    "teamsheet_check": {
+     "withdraw": false,
+     "reason": "no new information",
+     "checked_at": "2026-12-05T11:52:14+00:00",
+     "confirmed_xi": true
+    }
    },
-   "published_at": "2026-12-05T10:23+01:00"
+   "published_at": "2026-12-05T10:23+01:00",
+   "teamsheet": {
+    "checked_at": "2026-12-05T11:52:14+00:00",
+    "confirmed_xi": true
+   }
   },
   {
    "fixture_id": 401878320,
