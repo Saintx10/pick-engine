@@ -1,0 +1,215 @@
+{
+ "date": "2026-12-05",
+ "machine": [
+  {
+   "away": "Crystal Palace",
+   "competition": "Premier League",
+   "fixture_id": 401879215,
+   "home": "Aston Villa",
+   "id": "over-under-over-2-5",
+   "kickoff": "2026-12-05T16:00:00+01:00",
+   "market": "Over/Under",
+   "min_odds": 1.66,
+   "p_base": 0.5731,
+   "p_worst": 0.566,
+   "selection": "Over 2.5"
+  },
+  {
+   "away": "Le Havre AC",
+   "competition": "Ligue 1",
+   "fixture_id": 401876385,
+   "home": "Lens",
+   "id": "gg-ng-yes",
+   "kickoff": "2026-12-05T20:45:00+01:00",
+   "market": "GG/NG",
+   "min_odds": 1.8,
+   "p_base": 0.528,
+   "p_worst": 0.5166,
+   "selection": "Yes"
+  },
+  {
+   "away": "NEC Nijmegen",
+   "competition": "Eredivisie",
+   "fixture_id": 401875523,
+   "home": "Sparta Rotterdam",
+   "id": "over-under-over-2-5",
+   "kickoff": "2026-12-05T18:45:00+01:00",
+   "market": "Over/Under",
+   "min_odds": 1.75,
+   "p_base": 0.5418,
+   "p_worst": 0.5418,
+   "selection": "Over 2.5"
+  },
+  {
+   "away": "PEC Zwolle",
+   "competition": "Eredivisie",
+   "fixture_id": 401875526,
+   "home": "Fortuna Sittard",
+   "id": "gg-ng-yes",
+   "kickoff": "2026-12-05T21:00:00+01:00",
+   "market": "GG/NG",
+   "min_odds": 1.64,
+   "p_base": 0.5805,
+   "p_worst": 0.5727,
+   "selection": "Yes"
+  }
+ ],
+ "model": "V5",
+ "rules": "R7",
+ "the_number": {
+  "date": "2026-12-05",
+  "generated_at": "2026-12-05T01:12+01:00",
+  "legs": [
+   {
+    "away": "Derby County",
+    "competition": "Championship",
+    "fixture_id": 401880119,
+    "home": "Middlesbrough",
+    "id": "draw-no-bet-home",
+    "kickoff": "2026-12-05T13:30:00+01:00",
+    "live": {
+     "event": "401880119",
+     "player": null,
+     "push": "(hg == ag)",
+     "slug": "eng.2",
+     "win": "(hg > ag)"
+    },
+    "market": "Draw No Bet",
+    "min_odds": 1.01,
+    "p_base": 0.9385,
+    "p_worst": 0.939,
+    "priced": false,
+    "selection": "Home"
+   },
+   {
+    "away": "Borussia M\u00f6nchengladbach",
+    "competition": "Bundesliga",
+    "fixture_id": 401884716,
+    "home": "Bayer Leverkusen",
+    "id": "draw-no-bet-home",
+    "kickoff": "2026-12-05T15:30:00+01:00",
+    "live": {
+     "event": "401884716",
+     "player": null,
+     "push": "(hg == ag)",
+     "slug": "ger.1",
+     "win": "(hg > ag)"
+    },
+    "market": "Draw No Bet",
+    "min_odds": 1.03,
+    "p_base": 0.922,
+    "p_worst": 0.922,
+    "priced": false,
+    "selection": "Home"
+   },
+   {
+    "away": "St Johnstone",
+    "competition": "Scottish Premiership",
+    "fixture_id": 401878319,
+    "home": "Celtic",
+    "id": "draw-no-bet-home",
+    "kickoff": "2026-12-05T16:00:00+01:00",
+    "live": {
+     "event": "401878319",
+     "player": null,
+     "push": "(hg == ag)",
+     "slug": "sco.1",
+     "win": "(hg > ag)"
+    },
+    "market": "Draw No Bet",
+    "min_odds": 1.0,
+    "p_base": 0.9476,
+    "p_worst": 0.948,
+    "priced": false,
+    "selection": "Home"
+   },
+   {
+    "away": "Hull City",
+    "competition": "Premier League",
+    "fixture_id": 401879216,
+    "home": "AFC Bournemouth",
+    "id": "draw-no-bet-home",
+    "kickoff": "2026-12-05T16:00:00+01:00",
+    "live": {
+     "event": "401879216",
+     "player": null,
+     "push": "(hg == ag)",
+     "slug": "eng.1",
+     "win": "(hg > ag)"
+    },
+    "market": "Draw No Bet",
+    "min_odds": 1.03,
+    "p_base": 0.9181,
+    "p_worst": 0.918,
+    "priced": false,
+    "selection": "Home"
+   },
+   {
+    "away": "Angers",
+    "competition": "Ligue 1",
+    "fixture_id": 401876382,
+    "home": "AS Monaco",
+    "id": "draw-no-bet-home",
+    "kickoff": "2026-12-05T20:45:00+01:00",
+    "live": {
+     "event": "401876382",
+     "player": null,
+     "push": "(hg == ag)",
+     "slug": "fra.1",
+     "win": "(hg > ag)"
+    },
+    "market": "Draw No Bet",
+    "min_odds": 1.02,
+    "p_base": 0.9277,
+    "p_worst": 0.928,
+    "priced": false,
+    "selection": "Home"
+   },
+   {
+    "away": "Celta Vigo",
+    "competition": "La Liga",
+    "fixture_id": 401882783,
+    "home": "Barcelona",
+    "id": "draw-no-bet-home",
+    "kickoff": "2026-12-05T21:00:00+01:00",
+    "live": {
+     "event": "401882783",
+     "player": null,
+     "push": "(hg == ag)",
+     "slug": "esp.1",
+     "win": "(hg > ag)"
+    },
+    "market": "Draw No Bet",
+    "min_odds": 1.0,
+    "p_base": 0.9485,
+    "p_worst": 0.948,
+    "priced": false,
+    "selection": "Home"
+   }
+  ],
+  "number": 1.09
+ },
+ "the_one": {
+  "away": "Arouca",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/15784.png",
+  "competition": "Primeira Liga",
+  "fixture_id": 401885382,
+  "home": "Braga",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+  "id": "1x2-home",
+  "kickoff": "2026-12-05T21:30:00+01:00",
+  "live": {
+   "event": "401885382",
+   "player": null,
+   "push": null,
+   "slug": "por.1",
+   "win": "(hg > ag)"
+  },
+  "market": "1X2",
+  "min_odds": 1.56,
+  "p_base": 0.6478,
+  "p_worst": 0.6478,
+  "priced": true,
+  "selection": "Home"
+ }
+}

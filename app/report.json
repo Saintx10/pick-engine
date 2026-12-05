@@ -1,7 +1,7 @@
 {
- "date": "2026-12-04",
+ "date": "2026-12-05",
  "version": "V5, built 2026-12-01",
- "journal": "I am V5. I learned the game from 134,000 matches I was not allowed to see in advance. On who wins, I read matches almost as well as the morning odds (1.0023 against 0.9999, lower is sharper). My single most likely score was the real score 12% of the time. The player I rate most likely to score for a team scored 25% of the time; when I give him 40% or more, 44%. I only name a scorer when I am serious about him. My Goal Range calls run hot (52% said, 46% landed); I mark myself down there. My Double Chance & GG/NG calls run hot (55% said, 51% landed); I mark myself down there. This week 44 of 71 of my calls landed. I was confidently wrong 12 times this week; each is written down and part of my memory. When the signal is weak I say nothing.",
+ "journal": "I am V5. I learned the game from 134,000 matches I was not allowed to see in advance. On who wins, I read matches almost as well as the morning odds (1.0023 against 0.9999, lower is sharper). My single most likely score was the real score 12% of the time. The player I rate most likely to score for a team scored 25% of the time; when I give him 40% or more, 44%. I only name a scorer when I am serious about him. My Goal Range calls run hot (52% said, 46% landed); I mark myself down there. My Double Chance & GG/NG calls run hot (55% said, 51% landed); I mark myself down there. This week 39 of 63 of my calls landed. I was confidently wrong 12 times this week; each is written down and part of my memory. When the signal is weak I say nothing.",
  "calibration": [
   {
    "family": "2nd Half",
@@ -30,13 +30,13 @@
   },
   {
    "family": "Handicap",
-   "said": 0.7108,
-   "won": 0.7106
+   "said": 0.7109,
+   "won": 0.7107
   },
   {
    "family": "Multigoals",
    "said": 0.6896,
-   "won": 0.6845
+   "won": 0.6844
   },
   {
    "family": "Double Chance & Total",
@@ -56,7 +56,7 @@
   {
    "family": "Draw Or Under X.5",
    "said": 0.6823,
-   "won": 0.68
+   "won": 0.6799
   },
   {
    "family": "Corners",
@@ -65,34 +65,6 @@
   }
  ],
  "blind_spots": [
-  {
-   "day": "2026-11-27",
-   "match": "OH Leuven v Kortrijk",
-   "final": "2-2",
-   "what": "70% on 2nd Half - GG/NG No",
-   "was_pick": true
-  },
-  {
-   "day": "2026-11-27",
-   "match": "Nottingham Forest v Chelsea",
-   "final": "3-2",
-   "what": "63% on Away O/U Under 1.5",
-   "was_pick": true
-  },
-  {
-   "day": "2026-11-27",
-   "match": "Venezia v Bologna",
-   "final": "0-0",
-   "what": "70% on Away Team Clean Sheet No",
-   "was_pick": true
-  },
-  {
-   "day": "2026-11-27",
-   "match": "Leganes v Sabadell",
-   "final": "0-0",
-   "what": "68% on Over/Under Over 1.5",
-   "was_pick": true
-  },
   {
    "day": "2026-11-28",
    "match": "Frosinone v Parma",
@@ -148,16 +120,44 @@
    "final": "0-4",
    "what": "90% on Away Team Win To Nil No",
    "was_pick": false
+  },
+  {
+   "day": "2026-11-28",
+   "match": "Stockport County v Leyton Orient",
+   "final": "1-2",
+   "what": "90% on Handicap Home (0)",
+   "was_pick": false
+  },
+  {
+   "day": "2026-11-28",
+   "match": "Elche v Atletico Madrid",
+   "final": "2-3",
+   "what": "89% on Corner Handicap Away (+2.5)",
+   "was_pick": false
+  },
+  {
+   "day": "2026-11-28",
+   "match": "Paris Saint Germain v Lorient",
+   "final": "2-0",
+   "what": "80% on Excluded Goals 2",
+   "was_pick": false
+  },
+  {
+   "day": "2026-11-28",
+   "match": "Philadelphia Union v New England Revolution",
+   "final": "1-0",
+   "what": "89% on Away Team Or Over X.5 Yes (1.5)",
+   "was_pick": false
   }
  ],
  "record": {
   "week": {
-   "graded": 71,
-   "wins": 44,
+   "graded": 63,
+   "wins": 39,
    "withdrawn": 0
   },
   "all_time": {
-   "graded": 76,
+   "graded": 77,
    "wins": 48,
    "withdrawn": 5
   }

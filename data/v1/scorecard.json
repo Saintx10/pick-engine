@@ -1,23 +1,56 @@
 {
- "built": "2026-12-04T19:51+01:00",
+ "built": "2026-12-05T01:08+01:00",
  "rules": "R7",
  "products": {
   "Machine": {
    "verdict": {
-    "graded": 0,
+    "graded": 1,
     "needed": 400,
     "checkpoint": null,
     "status": "not enough evidence yet",
-    "line": "0 of 400 needed. Too early to say anything; the numbers below are not a verdict."
+    "line": "1 of 400 needed. Too early to say anything; the numbers below are not a verdict."
    },
    "scores": {
-    "graded": 0
+    "graded": 1,
+    "said": 0.5431,
+    "landed": 0.0,
+    "landed_minus_said": {
+     "n": 1,
+     "mean": -0.5431,
+     "lo": -0.5431,
+     "hi": -0.5431
+    },
+    "log_loss": 0.7833,
+    "brier": 0.295,
+    "calibration": [
+     {
+      "said": "50-60%",
+      "n": 1,
+      "said_mean": 0.543,
+      "landed": 0.0
+     }
+    ],
+    "return_per_unit": {
+     "n": 1,
+     "mean": -1.0,
+     "lo": -1.0,
+     "hi": -1.0
+    }
    },
    "vs_closing_line": {
     "n": 0
    },
    "vs_dixon_coles": {
-    "n": 0
+    "n": 1,
+    "machine": 0.7833,
+    "p_dc": 1.0081,
+    "machine_minus_p_dc": {
+     "n": 1,
+     "mean": -0.2248,
+     "lo": -0.2248,
+     "hi": -0.2248
+    },
+    "machine_said_more_than_p_dc": -0.092
    }
   },
   "The One": {
@@ -59,7 +92,16 @@
     "n": 0
    },
    "vs_dixon_coles": {
-    "n": 0
+    "n": 1,
+    "machine": 0.9602,
+    "p_dc": 1.1279,
+    "machine_minus_p_dc": {
+     "n": 1,
+     "mean": -0.1677,
+     "lo": -0.1677,
+     "hi": -0.1677
+    },
+    "machine_said_more_than_p_dc": -0.0591
    }
   },
   "The Number": {
@@ -74,7 +116,37 @@
     "slips": 0
    },
    "legs": {
-    "graded": 0
+    "graded": 5,
+    "said": 0.8939,
+    "landed": 1.0,
+    "landed_minus_said": {
+     "n": 5,
+     "mean": 0.1061,
+     "lo": 0.0763,
+     "hi": 0.1322
+    },
+    "log_loss": 0.113,
+    "brier": 0.0127,
+    "calibration": [
+     {
+      "said": "80-90%",
+      "n": 3,
+      "said_mean": 0.87,
+      "landed": 1.0
+     },
+     {
+      "said": "90-100%",
+      "n": 2,
+      "said_mean": 0.93,
+      "landed": 1.0
+     }
+    ],
+    "return_per_unit": {
+     "n": 5,
+     "mean": 0.064,
+     "lo": 0.03,
+     "hi": 0.096
+    }
    }
   }
  },
@@ -176,27 +248,51 @@
    "legs_move_together": {
     "n": 16,
     "mean": 0.0435,
-    "lo": -0.0356,
-    "hi": 0.1267
+    "lo": -0.0364,
+    "hi": 0.1294
    }
   }
  },
  "control": {
   "what": "The Machine's leans on matches it stayed silent on. If its real calls know something, they should land clearly further above normal than these.",
   "leans": {
-   "graded": 0
+   "graded": 1,
+   "said": 0.6462,
+   "landed": 1.0,
+   "landed_minus_said": {
+    "n": 1,
+    "mean": 0.3538,
+    "lo": 0.3538,
+    "hi": 0.3538
+   },
+   "log_loss": 0.4366,
+   "brier": 0.1252,
+   "calibration": [
+    {
+     "said": "60-70%",
+     "n": 1,
+     "said_mean": 0.646,
+     "landed": 1.0
+    }
+   ],
+   "return_per_unit": {
+    "n": 1,
+    "mean": 0.47,
+    "lo": 0.47,
+    "hi": 0.47
+   }
   },
   "calls_above_normal": {
-   "n": 0,
-   "mean": null,
-   "lo": null,
-   "hi": null
+   "n": 1,
+   "mean": -0.5869,
+   "lo": -0.5869,
+   "hi": -0.5869
   },
   "leans_above_normal": {
-   "n": 0,
-   "mean": null,
-   "lo": null,
-   "hi": null
+   "n": 1,
+   "mean": 0.4022,
+   "lo": 0.4022,
+   "hi": 0.4022
   }
  },
  "knew_first": {
@@ -204,7 +300,14 @@
   "needed": 150,
   "n": 0,
   "waiting": {
-   "n": 0
+   "n": 1,
+   "t60_minus_0105": {
+    "n": 1,
+    "mean": -0.0115,
+    "lo": -0.0115,
+    "hi": -0.0115
+   },
+   "confirmed_xi": 0.0
   },
   "where": {
    "calls": 0,
@@ -322,7 +425,7 @@
   "all inputs log loss": 2.8315
  },
  "stamps": {
-  "stamped_files": 7,
+  "stamped_files": 8,
   "in_bitcoin": 7
  },
  "not_judged_by_outsiders": "Cards, corners, halves and player calls: no outside price or model here, so they are judged on calibration only."

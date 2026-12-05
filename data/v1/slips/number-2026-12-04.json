@@ -22,7 +22,9 @@
     "win": "(hg > ag)",
     "push": "(hg == ag)",
     "player": null
-   }
+   },
+   "result": "win",
+   "final_score": "3-2"
   },
   {
    "fixture_id": 401843502,
@@ -43,7 +45,9 @@
     "win": "((ag + 1.0) > hg)",
     "push": "((ag + 1.0) == hg)",
     "player": null
-   }
+   },
+   "result": "win",
+   "final_score": "3-5"
   },
   {
    "fixture_id": 401875522,
@@ -64,7 +68,9 @@
     "win": "((ag + 1.0) > hg)",
     "push": "((ag + 1.0) == hg)",
     "player": null
-   }
+   },
+   "result": "win",
+   "final_score": "1-1"
   },
   {
    "fixture_id": 401884718,
@@ -85,7 +91,9 @@
     "win": "(hg > ag)",
     "push": "(hg == ag)",
     "player": null
-   }
+   },
+   "result": "win",
+   "final_score": "1-0"
   },
   {
    "fixture_id": 401876378,
@@ -106,7 +114,9 @@
     "win": "((hg + 0) < (ag + 1))",
     "push": null,
     "player": null
-   }
+   },
+   "result": "win",
+   "final_score": "0-2"
   },
   {
    "fixture_id": 401877514,
