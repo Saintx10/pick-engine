@@ -1,52 +1,37 @@
-"""Print the shape of ESPN's data so the feeds can be written against it (run on GitHub)."""
+"""Check the outside feeds from GitHub (where they can be reached): keys, coaches, referees, injuries."""
 import json
+import os
 import urllib.request
 
-E = "https://site.api.espn.com/apis/site/v2/sports/soccer"
+from ..ingestors.http import get
 
 
-def get(u):
-    with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=30) as r:
-        return json.loads(r.read())
-
-
-def keys(x, depth=0, maxd=3, pre=""):
-    if depth > maxd:
-        return
-    if isinstance(x, dict):
-        for k, v in list(x.items())[:40]:
-            print("  " * depth + pre + k, type(v).__name__, (str(v)[:80] if not isinstance(v, (dict, list)) else ""))
-            keys(v, depth + 1, maxd)
-    elif isinstance(x, list) and x:
-        keys(x[0], depth, maxd, pre="[0].")
-
-
-sb = get(f"{E}/uefa.champions/scoreboard?dates=20261125")
-ev = sb["events"][0]
-print("=== scoreboard event"); keys(ev, maxd=4)
-sm = get(f"{E}/uefa.champions/summary?event={ev['id']}")
-print("=== summary top", list(sm.keys()))
-print("=== boxscore"); keys(sm.get("boxscore", {}), maxd=4)
-print("=== gameInfo"); keys(sm.get("gameInfo", {}), maxd=3)
-print("=== header.competitions[0]"); keys(sm.get("header", {}).get("competitions", [{}])[0], maxd=3)
-tid = ev["competitions"][0]["competitors"][0]["team"]["id"]
-for u in (f"{E}/eng.1/teams/{tid}", f"{E}/uefa.champions/teams/{tid}/roster"):
+def main():
+    from .. import probe_keys
+    probe_keys.main()
+    k = os.environ.get("FOOTBALL_DATA_ORG_KEY")
+    if k:
+        h = {"X-Auth-Token": k}
+        for path in ("/competitions/PL/teams", "/matches?dateFrom=2026-12-05&dateTo=2026-12-06"):
+            try:
+                body, _ = get("https://api.football-data.org/v4" + path, headers=h)
+                if "teams" in body:
+                    t = body["teams"][0]
+                    print(path, len(body["teams"]), "teams; first:", t.get("name"), "coach:", json.dumps(t.get("coach"))[:200])
+                else:
+                    ms = body.get("matches", [])
+                    print(path, len(ms), "matches;", sum(1 for m in ms if m.get("referees")), "with referees;",
+                          json.dumps((ms[0] if ms else {}).get("referees"))[:200], sorted({m["competition"]["code"] for m in ms}))
+            except Exception as e:
+                print(path, "failed", repr(e)[:200])
     try:
-        t = get(u)
-        print("===", u.split("soccer/")[1], list(t.keys()))
-        for k in ("coach", "coaches"):
-            if k in t:
-                print(k, json.dumps(t[k])[:300])
-        if "team" in t:
-            print("team keys", list(t["team"].keys()))
-            for k in ("coach", "coaches", "staff"):
-                if k in t["team"]:
-                    print(k, json.dumps(t["team"][k])[:300])
+        req = urllib.request.Request("https://fantasy.premierleague.com/api/bootstrap-static/", headers={"User-Agent": "Mozilla/5.0"})
+        b = json.loads(urllib.request.urlopen(req, timeout=30).read())
+        out = [e for e in b["elements"] if e["status"] != "a"]
+        print("FPL:", len(b["elements"]), "players,", len(out), "not fully available; e.g.", [(e["web_name"], e["status"], e["news"][:40]) for e in out[:3]])
     except Exception as e:
-        print(u, repr(e))
-for lg, d in (("eng.1", "20261129"), ("esp.1", "20261129")):
-    s = get(f"{E}/{lg}/scoreboard?dates={d}")["events"][0]
-    sm = get(f"{E}/{lg}/summary?event={s['id']}")
-    print("===", lg, "officials", json.dumps(sm.get("gameInfo", {}).get("officials"))[:300])
-    print("injuries key", "injuries" in sm, json.dumps(sm.get("injuries"))[:300])
-    print("rosters coach", [json.dumps((r.get("coach") or r.get("team", {}).get("coach")))[:120] for r in sm.get("rosters", [])])
+        print("FPL failed", repr(e)[:200])
+
+
+if __name__ == "__main__":
+    main()
