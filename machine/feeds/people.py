@@ -179,7 +179,11 @@ def apply(dossiers: list[dict], day: str, until: str) -> dict:
             club = d[side].get("fd_name") or _hist_name(d[side]["name"])
             got = absences(club)
             if got and not inj.get(side):
-                inj[side] = got
+                # the shape the rest of the Machine reads (a "Missing Fixture" also leaves the predicted XI)
+                inj[side] = [{"name": a["player"], "player": a["player"],
+                              "type": "Missing Fixture" if a["reason"] in ("injury", "suspension", "unavailable")
+                              or a.get("chance") == 0 else "Questionable",
+                              "reason": a.get("news") or a["reason"]} for a in got]
         if inj.get("home") or inj.get("away"):
             d["injuries"] = inj
             n_out += 1

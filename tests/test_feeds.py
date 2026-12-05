@@ -42,3 +42,16 @@ def test_the_feed_board_lights(tmp_path, monkeypatch):
     F.record("injuries", False, "failed")
     lights = {b["feed"]: b["light"] for b in F.board()}
     assert lights["cups"] == "green" and lights["managers"] == "yellow" and lights["injuries"] == "red"
+
+
+def test_absences_reach_the_match_file_in_the_shape_the_machine_reads(monkeypatch):
+    from machine.feeds import people
+    monkeypatch.setattr(people, "referees", lambda day, until: [])
+    monkeypatch.setattr(people, "absences", lambda club: [{"player": "Saka", "reason": "injury", "news": "Thigh", "chance": 0},
+                                                          {"player": "Rice", "reason": "doubtful", "news": "Knock", "chance": 75}]
+                        if club == "Arsenal" else [])
+    d = {"home": {"name": "Arsenal", "fd_name": "Arsenal"}, "away": {"name": "Chelsea", "fd_name": "Chelsea"},
+         "kickoff": "2026-12-06T15:00:00+00:00"}
+    people.apply([d], "2026-12-06", "2026-12-07")
+    out = d["injuries"]["home"]
+    assert out[0]["name"] == "Saka" and out[0]["type"] == "Missing Fixture" and out[1]["type"] == "Questionable"
