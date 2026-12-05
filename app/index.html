@@ -153,6 +153,10 @@ nav button{flex:1;padding:15px 0 17px;font-size:11px;letter-spacing:.14em;color:
 nav button[aria-current="page"]{color:var(--text)}
 nav button[aria-current="page"]::before{content:"";position:absolute;left:50%;top:7px;width:5px;height:5px;margin-left:-2.5px;background:var(--admin)}
 /* the BRAIN screen: the Machine at work */
+.feeds small{color:var(--dim);font-size:11px}
+.light{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px;background:var(--dim)}
+.light.green{background:var(--win)} .light.yellow{background:var(--admin)} .light.red{background:var(--threat)}
+.light.off{background:transparent;outline:1px solid var(--dim)}
 .pipe{list-style:none;padding:0;margin:16px 0 0;border-left:1px solid var(--line)}
 .pipe li{position:relative;padding:0 0 14px 18px;font-size:12.5px;color:var(--dim)}
 .pipe li::before{content:"";position:absolute;left:-4px;top:6px;width:7px;height:7px;background:var(--admin)}
@@ -609,6 +613,9 @@ async function renderBrain(){
       <li><b>The file</b>The fixture's last meetings, both clubs' runs against their records, the managers, the table, rest and pile-ups.</li>
       <li><b>The number</b>Every market read the same way, none favoured. The pick is the call it is most sure of at 1.30 or more, by its own price; bookmakers' numbers play no part in the choice.</li>
     </ol>
+    ${(BRAIN.health || []).length ? `<h2>Its feeds</h2>
+    <ul class="cal feeds">${BRAIN.health.map(h => `<li><span><i class="light ${h.light}" aria-hidden="true"></i>${esc(h.name)}<br><small>${esc(h.detail || "")}</small></span><span>${h.light === "off" ? "Off" : h.latest ? fmt(h.latest, {day:"numeric", month:"short"}) : "Never"}</span></li>`).join("")}</ul>
+    <p class="note">Green: fresh. Yellow: late. Red: dark. The Machine checks every feed every night.</p>` : ""}
     <h2>Tonight</h2>${S.map(brainCard).join("") || `<p class="note">Nothing to study tonight.</p>`}
     <h2>The Reader</h2>
     ${BRAIN.reader?.on

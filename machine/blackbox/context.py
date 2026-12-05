@@ -50,8 +50,17 @@ def _runs(team_rows):
     return out
 
 
+HISTORY = __import__("pathlib").Path(__file__).resolve().parents[2] / "data" / "v1" / "feeds" / "managers_history.csv.gz"
+
+
 def managers(frame: pd.DataFrame) -> pd.DataFrame | None:
-    """Manager names per match side, from Transfermarkt games mapped onto our matches."""
+    """Manager names per match side: the packed history (data/v1/feeds/managers_history.csv.gz, from
+    Transfermarkt to July 2026), or Transfermarkt itself where its raw files are present."""
+    if HISTORY.exists():
+        m = pd.read_csv(HISTORY, parse_dates=["date"])
+        key = frame[["date", "home", "away"]].reset_index()
+        j = key.merge(m, on=["date", "home", "away"], how="left").drop_duplicates("index").set_index("index")
+        return j.reindex(frame.index)[["mgr_h", "mgr_a"]].astype(object).where(lambda x: x.notna(), None)
     try:
         from ..v1 import tm
         t = tm.build()

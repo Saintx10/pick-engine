@@ -463,6 +463,15 @@ def run(day: str | None = None):
             d["referee"] = referee_profile(d["referee_name"])
     for d in dossiers:
         apply_team_news(d)
+    try:                               # referees (football-data.org) and absences (FPL) into every match file
+        from .feeds import people as PF
+        from .feeds.__main__ import record
+        got = PF.apply(dossiers, day, until.date().isoformat())
+        record("referees", got["referees"] > 0, f"{got['referees']} of {got['matches']} matches tonight", day if got["referees"] else None)
+        record("line-ups", True, f"{sum(1 for d in dossiers if d.get('lineup'))} of {len(dossiers)} matches with a predicted XI", day)
+        print("feeds", got)
+    except Exception as exc:
+        print("feeds", repr(exc))
     save_dossiers(day, dossiers)
     out = analyse(dossiers, art, version, models)
     # a re-run during the day keeps every match that has already kicked off as it was published
@@ -1102,6 +1111,15 @@ def yesterdays_matches(day: str) -> set:
     return {r["fixture_id"] for r in json.loads(prev.read_text()).get("fixtures", [])}
 
 
+def _feed_board() -> list[dict]:
+    try:
+        from .feeds.__main__ import board
+        return board()
+    except Exception as exc:
+        print("feed board", repr(exc))
+        return []
+
+
 def _versions() -> list[dict]:
     try:
         from .blackbox import live2 as L2
@@ -1136,7 +1154,7 @@ def brain_view(doc: dict) -> None:
                          "reader": r.get("reader"), "file": r.get("file"), "top": r.get("top"), **b})
     subjects.sort(key=lambda x: x["kickoff"])
     out = {"date": doc["date"], "generated_at": datetime.now(TZ).isoformat(timespec="minutes"),
-           "feeds": BB.STATS, "versions": _versions(), "reader": _reader_status(), "rules": doc.get("rules"), "subjects": subjects}
+           "feeds": BB.STATS, "versions": _versions(), "reader": _reader_status(), "health": _feed_board(), "rules": doc.get("rules"), "subjects": subjects}
     (ROOT / "app" / "brain.json").write_text(json.dumps(out, default=float))
 
 

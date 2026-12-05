@@ -130,8 +130,13 @@ def _live_managers(hist: pd.DataFrame) -> dict:
     except Exception as exc:
         print("managers", repr(exc))
     try:
+        from ..feeds import people
+        out.update(people.managers_now())          # football-data.org: today's coaches
+    except Exception as exc:
+        print("coaches", repr(exc))
+    try:
         from .. import reader as RD
-        out.update(RD.managers())
+        out.update(RD.managers())                  # the Reader's notebook, when it has read the club
     except Exception:
         pass
     return out

@@ -1,19 +1,42 @@
-name: Feeds (probe)
+name: Feeds (refresh every feed now; the night run also does this)
 
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
+concurrency:
+  group: machine
+  cancel-in-progress: false
+
 jobs:
-  probe:
+  feeds:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
+      - uses: actions/cache@v4
+        with:
+          path: |
+            data/history
+            data/brain/raw
+          key: history-${{ github.run_id }}
+          restore-keys: history-
       - run: pip install -r requirements.txt
-      - run: python -m machine.feeds.probe
+      - run: python -m machine.feeds update
         env:
           FOOTBALL_DATA_ORG_KEY: ${{ secrets.FOOTBALL_DATA_ORG_KEY }}
-          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - run: python -m machine.feeds board
+      - name: Save
+        run: |
+          git config user.name "the-machine"
+          git config user.email "the-machine@users.noreply.github.com"
+          git add data/v1/feeds data/v1/cup_rows_live.csv.gz
+          git diff --cached --quiet || git commit -m "Machine: feeds $(TZ=Africa/Lagos date +%F)"
+          git pull --rebase -X theirs && git push

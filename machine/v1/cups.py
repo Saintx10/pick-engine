@@ -184,6 +184,12 @@ def with_cups(df: pd.DataFrame) -> pd.DataFrame:
     from ..brain import ratings as RT
     if not ROWS.exists():
         return df
-    C = RT._cards(pd.read_csv(ROWS, parse_dates=["date"]))
+    C = pd.read_csv(ROWS, parse_dates=["date"])
+    live = ROWS.with_name("cup_rows_live.csv.gz")          # this season's cups from ESPN (machine/feeds/cups.py)
+    if live.exists():
+        L = pd.read_csv(live, parse_dates=["date"])
+        L = L[L["date"] > C["date"].max()][list(C.columns.intersection(L.columns))]
+        C = pd.concat([C, L], ignore_index=True)
+    C = RT._cards(C)
     out = pd.concat([df.assign(knockout=0), C], ignore_index=True)
     return out.sort_values("date", kind="stable").reset_index(drop=True)
