@@ -3,7 +3,7 @@
  "generated_at": "2026-12-06T01:50+01:00",
  "core": {
   "version": "V5",
-  "sealed_at": "2026-12-06T17:51+01:00"
+  "sealed_at": "2026-12-06T19:51+01:00"
  },
  "studied": 40,
  "pick_bar": 0.14,
@@ -138,14 +138,14 @@
    "away": "IK Start",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5270.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6750.png",
-   "final_score": null,
+   "final_score": "5-0",
    "corner": "main",
    "pick": {
     "market": "Away Team Total Corners",
     "selection": "Under 5.5",
     "min_odds": 1.3,
     "label": null,
-    "result": null,
+    "result": "win",
     "withdrawn": false,
     "proven_value": false,
     "chance": 0.7302,
@@ -164,7 +164,10 @@
    },
    "prediction": {
     "score": "2-1",
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    }
   },
   {
@@ -331,14 +334,14 @@
    "away": "Borussia Dortmund",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/124.png",
-   "final_score": null,
+   "final_score": "0-1",
    "corner": "main",
    "pick": {
     "market": "Draw Or Over X.5",
     "selection": "Yes (2.5)",
     "min_odds": 1.32,
     "label": "Draw or Over 2.5 Goals",
-    "result": null,
+    "result": "lose",
     "withdrawn": false,
     "proven_value": false,
     "chance": 0.7221,
@@ -357,7 +360,10 @@
    },
    "prediction": {
     "score": "1-2",
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    }
   },
   {
@@ -369,14 +375,14 @@
    "away": "\u00c7orum FK",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/997.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132334.png",
-   "final_score": null,
+   "final_score": "3-0",
    "corner": "main",
    "pick": {
     "market": "2nd Half - GG/NG",
     "selection": "No",
     "min_odds": 1.3,
     "label": null,
-    "result": null,
+    "result": "win",
     "withdrawn": false,
     "proven_value": false,
     "chance": 0.7292,
@@ -395,7 +401,19 @@
    },
    "prediction": {
     "score": "2-1",
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": [
+      {
+       "name": "Mohamed Salah",
+       "result": "win"
+      },
+      {
+       "name": "Noah Saviolo",
+       "result": "lose"
+      }
+     ]
+    }
    }
   },
   {
@@ -655,14 +673,14 @@
    "away": "Austria Vienna",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3746.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1382.png",
-   "final_score": null,
+   "final_score": "1-0",
    "corner": "main",
    "pick": {
     "market": "Away O/U",
     "selection": "Under 1.5",
     "min_odds": 1.3,
     "label": null,
-    "result": null,
+    "result": "win",
     "withdrawn": false,
     "proven_value": false,
     "chance": 0.7304,
@@ -681,7 +699,10 @@
    },
    "prediction": {
     "score": "1-1",
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    }
   },
   {
@@ -731,14 +752,14 @@
    "away": "Iraklis",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1010.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2575.png",
-   "final_score": null,
+   "final_score": "2-0",
    "corner": "main",
    "pick": {
     "market": "Corners - Over/Under",
     "selection": "Under 10.5",
     "min_odds": 1.3,
     "label": null,
-    "result": null,
+    "result": "win",
     "withdrawn": false,
     "proven_value": false,
     "chance": 0.7307,
@@ -757,7 +778,10 @@
    },
    "prediction": {
     "score": "1-0",
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    }
   },
   {
@@ -1105,14 +1129,14 @@
    "away": "Brest",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/169.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6997.png",
-   "final_score": null,
+   "final_score": "4-3",
    "corner": "main",
    "pick": {
     "market": "Excluded Goals - Home",
     "selection": "2",
     "min_odds": 1.3,
     "label": null,
-    "result": null,
+    "result": "win",
     "withdrawn": false,
     "proven_value": false,
     "chance": 0.7305,
@@ -1131,7 +1155,10 @@
    },
    "prediction": {
     "score": "1-1",
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    }
   },
   {
@@ -1286,14 +1313,14 @@
    "away": "Casa Pia",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3822.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21581.png",
-   "final_score": null,
+   "final_score": "2-2",
    "corner": "main",
    "pick": {
     "market": "Away Team Total Corners",
     "selection": "Over 2.5",
     "min_odds": 1.3,
     "label": null,
-    "result": null,
+    "result": "win",
     "withdrawn": false,
     "proven_value": false,
     "chance": 0.73,
@@ -1312,7 +1339,10 @@
    },
    "prediction": {
     "score": "1-1",
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    }
   },
   {
@@ -1645,14 +1675,14 @@
    "away": "Lillestrom",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6672.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/987.png",
-   "final_score": null,
+   "final_score": "4-0",
    "corner": "main",
    "pick": {
     "market": "Handicap",
     "selection": "Away (0:1)",
     "min_odds": 1.31,
     "label": null,
-    "result": null,
+    "result": "lose",
     "withdrawn": false,
     "proven_value": false,
     "chance": 0.726,
@@ -1671,7 +1701,10 @@
    },
    "prediction": {
     "score": "1-1",
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    }
   },
   {
@@ -1683,14 +1716,14 @@
    "away": "Gil Vicente",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21610.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3699.png",
-   "final_score": null,
+   "final_score": "1-0",
    "corner": "main",
    "pick": {
     "market": "1st Half - Over/Under",
     "selection": "Under 1.5",
     "min_odds": 1.31,
     "label": null,
-    "result": null,
+    "result": "win",
     "withdrawn": false,
     "proven_value": false,
     "chance": 0.7254,
@@ -1709,7 +1742,10 @@
    },
    "prediction": {
     "score": "1-1",
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    }
   },
   {
