@@ -3,7 +3,7 @@
  "generated_at": "2026-12-06T01:50+01:00",
  "core": {
   "version": "V5",
-  "sealed_at": "2026-12-06T16:51+01:00"
+  "sealed_at": "2026-12-06T17:51+01:00"
  },
  "studied": 40,
  "pick_bar": 0.14,
@@ -535,14 +535,14 @@
    "away": "Sunderland",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
-   "final_score": null,
+   "final_score": "0-1",
    "corner": "main",
    "pick": {
     "market": "Double Chance & Total",
     "selection": "Home/Draw & Under 4.5",
     "min_odds": 1.3,
     "label": null,
-    "result": null,
+    "result": "lose",
     "withdrawn": false,
     "proven_value": false,
     "chance": 0.7304,
@@ -561,7 +561,10 @@
    },
    "prediction": {
     "score": "1-0",
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    }
   },
   {
@@ -865,14 +868,14 @@
    "away": "Lyon",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/170.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/167.png",
-   "final_score": null,
+   "final_score": "1-2",
    "corner": "main",
    "pick": {
     "market": "Handicap",
     "selection": "Away (+0.5)",
     "min_odds": 1.3,
     "label": null,
-    "result": null,
+    "result": "win",
     "withdrawn": false,
     "proven_value": false,
     "chance": 0.7293,
@@ -891,7 +894,10 @@
    },
    "prediction": {
     "score": "1-1",
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    }
   },
   {
@@ -1017,14 +1023,14 @@
    "away": "Atalanta",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/105.png",
-   "final_score": null,
+   "final_score": "2-2",
    "corner": "main",
    "pick": {
     "market": "2nd Half - Multigoals",
     "selection": "1-3",
     "min_odds": 1.3,
     "label": null,
-    "result": null,
+    "result": "win",
     "withdrawn": false,
     "proven_value": false,
     "chance": 0.7287,
@@ -1043,7 +1049,10 @@
    },
    "prediction": {
     "score": "2-1",
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    }
   },
   {
@@ -1134,14 +1143,14 @@
    "away": "SK Brann",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5002.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/620.png",
-   "final_score": null,
+   "final_score": "3-2",
    "corner": "main",
    "pick": {
     "market": "Double Chance",
     "selection": "Home or Away",
     "min_odds": 1.3,
     "label": null,
-    "result": null,
+    "result": "win",
     "withdrawn": false,
     "proven_value": false,
     "chance": 0.7303,
@@ -1160,7 +1169,10 @@
    },
    "prediction": {
     "score": "2-1",
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    }
   },
   {
@@ -1172,14 +1184,14 @@
    "away": "Austria Lustenau",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/13294.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21540.png",
-   "final_score": null,
+   "final_score": "5-1",
    "corner": "main",
    "pick": {
     "market": "Over/Under",
     "selection": "Under 3.5",
     "min_odds": 1.3,
     "label": null,
-    "result": null,
+    "result": "lose",
     "withdrawn": false,
     "proven_value": false,
     "chance": 0.7302,
@@ -1259,7 +1271,10 @@
    },
    "prediction": {
     "score": "1-1",
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    }
   },
   {
@@ -1490,14 +1505,14 @@
    "away": "Fulham",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
-   "final_score": null,
+   "final_score": "2-2",
    "corner": "main",
    "pick": {
     "market": "Over/Under",
     "selection": "Over 1.5",
     "min_odds": 1.32,
     "label": null,
-    "result": null,
+    "result": "win",
     "withdrawn": false,
     "proven_value": false,
     "chance": 0.7199,
@@ -1577,7 +1592,10 @@
    },
    "prediction": {
     "score": "1-1",
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    }
   },
   {
