@@ -1,39 +1,39 @@
 {
- "built": "2026-12-06T15:28+01:00",
+ "built": "2026-12-06T15:51+01:00",
  "rules": "R13",
  "products": {
   "Machine": {
    "verdict": {
-    "graded": 4,
+    "graded": 5,
     "needed": 400,
     "checkpoint": null,
     "status": "not enough evidence yet",
-    "line": "4 of 400 needed. Too early to say anything; the numbers below are not a verdict."
+    "line": "5 of 400 needed. Too early to say anything; the numbers below are not a verdict."
    },
    "scores": {
-    "graded": 4,
-    "said": 0.7303,
-    "landed": 0.75,
+    "graded": 5,
+    "said": 0.7301,
+    "landed": 0.8,
     "landed_minus_said": {
-     "n": 4,
-     "mean": 0.0197,
-     "lo": -0.4802,
-     "hi": 0.2697
+     "n": 5,
+     "mean": 0.0699,
+     "lo": -0.33,
+     "hi": 0.2702
     },
-    "log_loss": 0.5632,
-    "brier": 0.1878,
+    "log_loss": 0.5137,
+    "brier": 0.1649,
     "calibration": [
      {
       "said": "70-80%",
-      "n": 4,
+      "n": 5,
       "said_mean": 0.73,
-      "landed": 0.75
+      "landed": 0.8
      }
     ],
     "return_per_unit": {
-     "n": 4,
-     "mean": -0.025,
-     "lo": -0.35,
+     "n": 5,
+     "mean": 0.04,
+     "lo": -0.48,
      "hi": 0.3
     }
    },
@@ -110,8 +110,8 @@
    "landed_minus_said": {
     "n": 106,
     "mean": -0.0575,
-    "lo": -0.1345,
-    "hi": 0.0145
+    "lo": -0.1333,
+    "hi": 0.0166
    },
    "log_loss": 0.6285,
    "brier": 0.2201,
@@ -150,8 +150,8 @@
    "return_per_unit": {
     "n": 106,
     "mean": -0.1188,
-    "lo": -0.2302,
-    "hi": -0.0056
+    "lo": -0.2353,
+    "hi": -0.0073
    }
   },
   "The One": {
@@ -201,13 +201,13 @@
     "n": 5,
     "mean": 0.0846,
     "lo": -0.2645,
-    "hi": 0.4607
+    "hi": 0.4608
    },
    "legs_move_together": {
     "n": 37,
     "mean": 0.022,
-    "lo": -0.0131,
-    "hi": 0.0598
+    "lo": -0.0135,
+    "hi": 0.0596
    }
   }
  },
@@ -217,10 +217,10 @@
    "graded": 0
   },
   "calls_above_normal": {
-   "n": 4,
-   "mean": 0.0005,
-   "lo": -0.2869,
-   "hi": 0.2847
+   "n": 5,
+   "mean": 0.0348,
+   "lo": -0.1954,
+   "hi": 0.2624
   },
   "leans_above_normal": {
    "n": 0,
