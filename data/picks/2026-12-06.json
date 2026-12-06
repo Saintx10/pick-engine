@@ -17868,9 +17868,19 @@
     "min_odds": 1.3,
     "rank": 0.7292,
     "is_pick": true,
-    "p_if_pick_loses": null
+    "p_if_pick_loses": null,
+    "teamsheet_check": {
+     "withdraw": false,
+     "reason": "no new information",
+     "checked_at": "2026-12-06T10:52:10+00:00",
+     "confirmed_xi": false
+    }
    },
-   "published_at": "2026-12-06T01:50+01:00"
+   "published_at": "2026-12-06T01:50+01:00",
+   "teamsheet": {
+    "checked_at": "2026-12-06T10:52:10+00:00",
+    "confirmed_xi": false
+   }
   },
   {
    "fixture_id": 401888230,
@@ -46006,9 +46016,20 @@
     ],
     "verdict": "6-5",
     "is_pick": true,
-    "p_if_pick_loses": null
+    "p_if_pick_loses": null,
+    "teamsheet_check": {
+     "withdraw": true,
+     "p_worst_now": 0.7322,
+     "reason": "4 predicted starters not in the confirmed XI -> worst case below bar",
+     "checked_at": "2026-12-06T10:52:14+00:00",
+     "confirmed_xi": true
+    }
    },
-   "published_at": "2026-12-06T01:50+01:00"
+   "published_at": "2026-12-06T01:50+01:00",
+   "teamsheet": {
+    "checked_at": "2026-12-06T10:52:14+00:00",
+    "confirmed_xi": true
+   }
   },
   {
    "fixture_id": 401877511,
