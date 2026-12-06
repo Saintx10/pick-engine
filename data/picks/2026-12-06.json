@@ -1455,9 +1455,19 @@
     "min_odds": 1.3,
     "rank": 0.7302,
     "is_pick": true,
-    "p_if_pick_loses": null
+    "p_if_pick_loses": null,
+    "teamsheet_check": {
+     "withdraw": false,
+     "reason": "no new information",
+     "checked_at": "2026-12-06T20:52:52+00:00",
+     "confirmed_xi": false
+    }
    },
-   "published_at": "2026-12-06T01:50+01:00"
+   "published_at": "2026-12-06T01:50+01:00",
+   "teamsheet": {
+    "checked_at": "2026-12-06T20:52:52+00:00",
+    "confirmed_xi": false
+   }
   },
   {
    "fixture_id": 401877521,
@@ -61485,7 +61495,8 @@
      "normal": 0.7094,
      "above_normal": 0.0247,
      "p_if_pick_loses": null,
-     "is_pick": true
+     "is_pick": true,
+     "result": "win"
     },
     {
      "id": "sending-off-no",
@@ -61505,7 +61516,8 @@
      "normal": 0.7848,
      "above_normal": -0.029,
      "p_if_pick_loses": 0.7306,
-     "is_pick": false
+     "is_pick": false,
+     "result": "lose"
     },
     {
      "id": "bookings-over-under-over-4-5",
@@ -61525,7 +61537,8 @@
      "normal": 0.5432,
      "above_normal": 0.1272,
      "p_if_pick_loses": 0.6604,
-     "is_pick": false
+     "is_pick": false,
+     "result": "win"
     },
     {
      "id": "2nd-half-double-chance-home-or-draw",
@@ -61545,7 +61558,8 @@
      "normal": 0.7275,
      "above_normal": -0.0084,
      "p_if_pick_loses": 0.6789,
-     "is_pick": false
+     "is_pick": false,
+     "result": "lose"
     },
     {
      "id": "2nd-half-handicap-x-y-home-1-0",
@@ -61565,7 +61579,8 @@
      "normal": 0.7275,
      "above_normal": 0.018,
      "p_if_pick_loses": 0.6789,
-     "is_pick": false
+     "is_pick": false,
+     "result": "lose"
     },
     {
      "id": "home-or-any-clean-sheet-yes",
@@ -61585,7 +61600,8 @@
      "normal": 0.6788,
      "above_normal": -0.0237,
      "p_if_pick_loses": null,
-     "is_pick": null
+     "is_pick": null,
+     "result": "win"
     },
     {
      "id": "home-team-or-gg-ng-yes-ng",
@@ -61605,7 +61621,8 @@
      "normal": 0.6788,
      "above_normal": -0.0237,
      "p_if_pick_loses": null,
-     "is_pick": null
+     "is_pick": null,
+     "result": "win"
     },
     {
      "id": "away-team-multigoals-1-3",
@@ -61625,7 +61642,8 @@
      "normal": 0.6452,
      "above_normal": 0.0096,
      "p_if_pick_loses": null,
-     "is_pick": null
+     "is_pick": null,
+     "result": "win"
     },
     {
      "id": "multigoals-2-5",
@@ -61645,7 +61663,8 @@
      "normal": 0.6685,
      "above_normal": -0.0157,
      "p_if_pick_loses": null,
-     "is_pick": null
+     "is_pick": null,
+     "result": "win"
     },
     {
      "id": "draw-or-under-x-5-yes-2-5",
@@ -61665,7 +61684,8 @@
      "normal": 0.5707,
      "above_normal": 0.0814,
      "p_if_pick_loses": null,
-     "is_pick": null
+     "is_pick": null,
+     "result": "lose"
     },
     {
      "id": "2nd-half-dc-and-over-under-home-draw-under-2-5",
@@ -61685,7 +61705,8 @@
      "normal": 0.603,
      "above_normal": 0.0445,
      "p_if_pick_loses": null,
-     "is_pick": null
+     "is_pick": null,
+     "result": "lose"
     },
     {
      "id": "double-chance-total-home-draw-under-4-5",
@@ -61705,7 +61726,8 @@
      "normal": 0.621,
      "above_normal": 0.0222,
      "p_if_pick_loses": null,
-     "is_pick": null
+     "is_pick": null,
+     "result": "lose"
     },
     {
      "id": "goal-bounds-1st-half-1-3",
@@ -61725,7 +61747,8 @@
      "normal": 0.6766,
      "above_normal": -0.0373,
      "p_if_pick_loses": null,
-     "is_pick": null
+     "is_pick": null,
+     "result": "lose"
     },
     {
      "id": "over-under-under-10",
@@ -61745,7 +61768,8 @@
      "normal": 1.0,
      "above_normal": -0.0,
      "p_if_pick_loses": null,
-     "is_pick": null
+     "is_pick": null,
+     "result": "win"
     },
     {
      "id": "over-under-under-9-5",
@@ -61765,7 +61789,8 @@
      "normal": 0.9999,
      "above_normal": -0.0,
      "p_if_pick_loses": null,
-     "is_pick": null
+     "is_pick": null,
+     "result": "win"
     },
     {
      "id": "over-under-under-8",
@@ -61785,7 +61810,8 @@
      "normal": 0.9993,
      "above_normal": 0.0002,
      "p_if_pick_loses": null,
-     "is_pick": null
+     "is_pick": null,
+     "result": "win"
     },
     {
      "id": "over-under-under-8-5",
@@ -61805,7 +61831,8 @@
      "normal": 0.9993,
      "above_normal": 0.0002,
      "p_if_pick_loses": null,
-     "is_pick": null
+     "is_pick": null,
+     "result": "win"
     }
    ],
    "seen": {
@@ -61828,7 +61855,8 @@
      "selection": "Away (0)",
      "p_said": 0.5598,
      "p_base": 0.5598,
-     "normal": 0.4025
+     "normal": 0.4025,
+     "result": "push"
     },
     {
      "id": "2nd-half-handicap-x-y-away-0-1",
@@ -61836,7 +61864,8 @@
      "selection": "Away (0:1)",
      "p_said": 0.7409,
      "p_base": 0.7409,
-     "normal": 0.6222
+     "normal": 0.6222,
+     "result": "win"
     },
     {
      "id": "bookings-over-under-over-3-5",
@@ -61844,7 +61873,8 @@
      "selection": "Over 3.5",
      "p_said": 0.8058,
      "p_base": 0.801,
-     "normal": 0.6956
+     "normal": 0.6956,
+     "result": "win"
     },
     {
      "id": "match-cards-4",
@@ -61852,7 +61882,8 @@
      "selection": "4+",
      "p_said": 0.8017,
      "p_base": 0.8017,
-     "normal": 0.6848
+     "normal": 0.6848,
+     "result": "win"
     },
     {
      "id": "home-team-total-bookings-over-2-5",
@@ -61860,7 +61891,8 @@
      "selection": "Over 2.5",
      "p_said": 0.5951,
      "p_base": 0.5773,
-     "normal": 0.4288
+     "normal": 0.4288,
+     "result": "win"
     },
     {
      "id": "bookings-over-under-over-4-5",
@@ -61868,7 +61900,8 @@
      "selection": "Over 4.5",
      "p_said": 0.6704,
      "p_base": 0.6648,
-     "normal": 0.5432
+     "normal": 0.5432,
+     "result": "win"
     },
     {
      "id": "bookings-over-under-over-5-5",
@@ -61876,7 +61909,8 @@
      "selection": "Over 5.5",
      "p_said": 0.5505,
      "p_base": 0.5437,
-     "normal": 0.3955
+     "normal": 0.3955,
+     "result": "win"
     },
     {
      "id": "handicap-away-plus-1-0",
@@ -61884,7 +61918,8 @@
      "selection": "Away (+1.0)",
      "p_said": 0.8195,
      "p_base": 0.8195,
-     "normal": 0.7255
+     "normal": 0.7255,
+     "result": "win"
     },
     {
      "id": "match-cards-5",
@@ -61892,7 +61927,8 @@
      "selection": "5+",
      "p_said": 0.6556,
      "p_base": 0.6556,
-     "normal": 0.5218
+     "normal": 0.5218,
+     "result": "win"
     },
     {
      "id": "2nd-half-handicap-away-0-5",
@@ -61900,7 +61936,8 @@
      "selection": "Away (+0.5)",
      "p_said": 0.7266,
      "p_base": 0.7266,
-     "normal": 0.6222
+     "normal": 0.6222,
+     "result": "win"
     },
     {
      "id": "excluded-goals-home-3",
@@ -61908,7 +61945,8 @@
      "selection": "3+",
      "p_said": 0.8921,
      "p_base": 0.8921,
-     "normal": 0.8095
+     "normal": 0.8095,
+     "result": "win"
     },
     {
      "id": "goal-bounds-home-0-2",
@@ -61916,7 +61954,8 @@
      "selection": "0-2",
      "p_said": 0.8921,
      "p_base": 0.8921,
-     "normal": 0.8095
+     "normal": 0.8095,
+     "result": "win"
     },
     {
      "id": "home-o-u-under-2-5",
@@ -61924,7 +61963,8 @@
      "selection": "Under 2.5",
      "p_said": 0.8921,
      "p_base": 0.8921,
-     "normal": 0.8095
+     "normal": 0.8095,
+     "result": "win"
     },
     {
      "id": "home-team-total-bookings-over-1-5",
@@ -61932,7 +61972,8 @@
      "selection": "Over 1.5",
      "p_said": 0.7894,
      "p_base": 0.7778,
-     "normal": 0.6807
+     "normal": 0.6807,
+     "result": "win"
     },
     {
      "id": "home-to-score-in-both-halves-no",
@@ -61940,7 +61981,8 @@
      "selection": "No",
      "p_said": 0.8259,
      "p_base": 0.824,
-     "normal": 0.7382
+     "normal": 0.7382,
+     "result": "win"
     },
     {
      "id": "over-under-under-3",
@@ -61948,7 +61990,8 @@
      "selection": "Under 3",
      "p_said": 0.7542,
      "p_base": 0.7494,
-     "normal": 0.6636
+     "normal": 0.6636,
+     "result": "push"
     },
     {
      "id": "goal-bounds-home-0-1",
@@ -61956,7 +61999,8 @@
      "selection": "0-1",
      "p_said": 0.6703,
      "p_base": 0.6703,
-     "normal": 0.5809
+     "normal": 0.5809,
+     "result": "win"
     },
     {
      "id": "home-o-u-under-1-5",
@@ -61964,7 +62008,8 @@
      "selection": "Under 1.5",
      "p_said": 0.6703,
      "p_base": 0.6703,
-     "normal": 0.5809
+     "normal": 0.5809,
+     "result": "win"
     },
     {
      "id": "handicap-away-0-2",
@@ -61972,7 +62017,8 @@
      "selection": "Away (0:2)",
      "p_said": 0.8623,
      "p_base": 0.8623,
-     "normal": 0.7929
+     "normal": 0.7929,
+     "result": "win"
     },
     {
      "id": "handicap-away-1-5",
@@ -61980,7 +62026,8 @@
      "selection": "Away (+1.5)",
      "p_said": 0.8623,
      "p_base": 0.8623,
-     "normal": 0.7929
+     "normal": 0.7929,
+     "result": "win"
     },
     {
      "id": "match-cards-3",
@@ -61988,7 +62035,8 @@
      "selection": "3+",
      "p_said": 0.8995,
      "p_base": 0.8995,
-     "normal": 0.827
+     "normal": 0.827,
+     "result": "win"
     },
     {
      "id": "away-team-or-under-x-5-yes-2-5",
@@ -61996,7 +62044,8 @@
      "selection": "Yes (2.5)",
      "p_said": 0.7571,
      "p_base": 0.7571,
-     "normal": 0.6792
+     "normal": 0.6792,
+     "result": "win"
     },
     {
      "id": "handicap-away-plus-2-0",
@@ -62004,7 +62053,8 @@
      "selection": "Away (+2.0)",
      "p_said": 0.9541,
      "p_base": 0.9541,
-     "normal": 0.8934
+     "normal": 0.8934,
+     "result": "win"
     },
     {
      "id": "over-under-under-4",
@@ -62012,7 +62062,8 @@
      "selection": "Under 4",
      "p_said": 0.9075,
      "p_base": 0.904,
-     "normal": 0.8425
+     "normal": 0.8425,
+     "result": "win"
     },
     {
      "id": "corner-handicap-away-2-5",
@@ -62020,7 +62071,8 @@
      "selection": "Away (+2.5)",
      "p_said": 0.7123,
      "p_base": 0.7123,
-     "normal": 0.6363
+     "normal": 0.6363,
+     "result": "lose"
     },
     {
      "id": "draw-or-under-x-5-yes-2-5",
@@ -62028,7 +62080,8 @@
      "selection": "Yes (2.5)",
      "p_said": 0.6521,
      "p_base": 0.6521,
-     "normal": 0.5707
+     "normal": 0.5707,
+     "result": "lose"
     },
     {
      "id": "double-chance-total-draw-away-under-4-5",
@@ -62036,7 +62089,8 @@
      "selection": "Draw/Away & Under 4.5",
      "p_said": 0.5822,
      "p_base": 0.5822,
-     "normal": 0.4914
+     "normal": 0.4914,
+     "result": "win"
     },
     {
      "id": "goal-bounds-0-3",
@@ -62044,7 +62098,8 @@
      "selection": "0-3",
      "p_said": 0.8053,
      "p_base": 0.8053,
-     "normal": 0.74
+     "normal": 0.74,
+     "result": "win"
     },
     {
      "id": "excluded-goals-5",
@@ -62052,7 +62107,8 @@
      "selection": "5+",
      "p_said": 0.9179,
      "p_base": 0.9179,
-     "normal": 0.8619
+     "normal": 0.8619,
+     "result": "win"
     },
     {
      "id": "goal-bounds-0-4",
@@ -62060,7 +62116,8 @@
      "selection": "0-4",
      "p_said": 0.9179,
      "p_base": 0.9179,
-     "normal": 0.8619
+     "normal": 0.8619,
+     "result": "win"
     },
     {
      "id": "handicap-away-0-3",
@@ -62068,7 +62125,8 @@
      "selection": "Away (0:3)",
      "p_said": 0.9585,
      "p_base": 0.9585,
-     "normal": 0.9055
+     "normal": 0.9055,
+     "result": "win"
     },
     {
      "id": "handicap-away-2-5",
@@ -62076,7 +62134,8 @@
      "selection": "Away (+2.5)",
      "p_said": 0.9585,
      "p_base": 0.9585,
-     "normal": 0.9055
+     "normal": 0.9055,
+     "result": "win"
     },
     {
      "id": "over-under-under-3-5",
@@ -62084,7 +62143,8 @@
      "selection": "Under 3.5",
      "p_said": 0.8053,
      "p_base": 0.8019,
-     "normal": 0.74
+     "normal": 0.74,
+     "result": "win"
     },
     {
      "id": "goal-bounds-0-2",
@@ -62092,7 +62152,8 @@
      "selection": "0-2",
      "p_said": 0.5973,
      "p_base": 0.5973,
-     "normal": 0.516
+     "normal": 0.516,
+     "result": "lose"
     },
     {
      "id": "over-under-under-4-5",
@@ -62100,7 +62161,8 @@
      "selection": "Under 4.5",
      "p_said": 0.9179,
      "p_base": 0.9149,
-     "normal": 0.8619
+     "normal": 0.8619,
+     "result": "win"
     },
     {
      "id": "double-chance-draw-or-away",
@@ -62108,7 +62170,8 @@
      "selection": "Draw or Away",
      "p_said": 0.6252,
      "p_base": 0.6252,
-     "normal": 0.5478
+     "normal": 0.5478,
+     "result": "win"
     },
     {
      "id": "handicap-away-0-1",
@@ -62116,7 +62179,8 @@
      "selection": "Away (0:1)",
      "p_said": 0.6252,
      "p_base": 0.6252,
-     "normal": 0.5478
+     "normal": 0.5478,
+     "result": "win"
     },
     {
      "id": "handicap-away-plus-0-5",
@@ -62124,7 +62188,8 @@
      "selection": "Away (+0.5)",
      "p_said": 0.6252,
      "p_base": 0.6252,
-     "normal": 0.5478
+     "normal": 0.5478,
+     "result": "win"
     },
     {
      "id": "away-team-total-bookings-over-1-5",
@@ -62132,7 +62197,8 @@
      "selection": "Over 1.5",
      "p_said": 0.7909,
      "p_base": 0.7865,
-     "normal": 0.7248
+     "normal": 0.7248,
+     "result": "lose"
     },
     {
      "id": "1st-half-home-o-u-under-0-5",
@@ -62140,7 +62206,8 @@
      "selection": "Under 0.5",
      "p_said": 0.5976,
      "p_base": 0.5976,
-     "normal": 0.5209
+     "normal": 0.5209,
+     "result": "win"
     },
     {
      "id": "corner-handicap-away-3-5",
@@ -62148,7 +62215,8 @@
      "selection": "Away (+3.5)",
      "p_said": 0.7772,
      "p_base": 0.7772,
-     "normal": 0.7178
+     "normal": 0.7178,
+     "result": "lose"
     },
     {
      "id": "over-under-under-2-5",
@@ -62156,7 +62224,8 @@
      "selection": "Under 2.5",
      "p_said": 0.5973,
      "p_base": 0.5929,
-     "normal": 0.516
+     "normal": 0.516,
+     "result": "lose"
     },
     {
      "id": "away-team-total-bookings-over-2-5",
@@ -62164,7 +62233,8 @@
      "selection": "Over 2.5",
      "p_said": 0.5638,
      "p_base": 0.5579,
-     "normal": 0.4731
+     "normal": 0.4731,
+     "result": "lose"
     },
     {
      "id": "1st-half-handicap-away-0-5",
@@ -62172,7 +62242,8 @@
      "selection": "Away (+0.5)",
      "p_said": 0.7246,
      "p_base": 0.7246,
-     "normal": 0.6623
+     "normal": 0.6623,
+     "result": "win"
     },
     {
      "id": "home-o-u-under-3-5",
@@ -62180,7 +62251,8 @@
      "selection": "Under 3.5",
      "p_said": 0.974,
      "p_base": 0.974,
-     "normal": 0.9278
+     "normal": 0.9278,
+     "result": "win"
     },
     {
      "id": "2nd-half-handicap-away-1-0",
@@ -62188,7 +62260,8 @@
      "selection": "Away (+1.0)",
      "p_said": 0.8876,
      "p_base": 0.8876,
-     "normal": 0.8363
+     "normal": 0.8363,
+     "result": "win"
     },
     {
      "id": "2nd-half-draw-no-bet-away",
@@ -62196,7 +62269,8 @@
      "selection": "Away",
      "p_said": 0.5078,
      "p_base": 0.5078,
-     "normal": 0.4197
+     "normal": 0.4197,
+     "result": "win"
     },
     {
      "id": "both-halves-over-x-5-no-0-5",
@@ -62204,7 +62278,8 @@
      "selection": "No (0.5)",
      "p_said": 0.5571,
      "p_base": 0.5521,
-     "normal": 0.4708
+     "normal": 0.4708,
+     "result": "win"
     },
     {
      "id": "1st-h-res-or-match-res-draw",
@@ -62212,7 +62287,8 @@
      "selection": "Draw",
      "p_said": 0.616,
      "p_base": 0.616,
-     "normal": 0.5404
+     "normal": 0.5404,
+     "result": "win"
     },
     {
      "id": "1st-half-handicap-away-0-1",
@@ -62220,7 +62296,8 @@
      "selection": "Away (0:1)",
      "p_said": 0.7208,
      "p_base": 0.7208,
-     "normal": 0.6623
+     "normal": 0.6623,
+     "result": "win"
     },
     {
      "id": "bookings-over-under-over-2-5",
@@ -62228,7 +62305,8 @@
      "selection": "Over 2.5",
      "p_said": 0.8841,
      "p_base": 0.8819,
-     "normal": 0.8344
+     "normal": 0.8344,
+     "result": "win"
     },
     {
      "id": "corner-handicap-away-4-5",
@@ -62236,7 +62314,8 @@
      "selection": "Away (+4.5)",
      "p_said": 0.8356,
      "p_base": 0.8356,
-     "normal": 0.7854
+     "normal": 0.7854,
+     "result": "lose"
     },
     {
      "id": "double-chance-total-draw-away-under-3-5",
@@ -62244,7 +62323,8 @@
      "selection": "Draw/Away & Under 3.5",
      "p_said": 0.5057,
      "p_base": 0.5057,
-     "normal": 0.4235
+     "normal": 0.4235,
+     "result": "win"
     },
     {
      "id": "away-no-bet-draw",
@@ -62252,7 +62332,8 @@
      "selection": "Draw",
      "p_said": 0.4563,
      "p_base": 0.4563,
-     "normal": 0.3658
+     "normal": 0.3658,
+     "result": "push"
     },
     {
      "id": "match-cards-6",
@@ -62260,7 +62341,8 @@
      "selection": "6+",
      "p_said": 0.4669,
      "p_base": 0.4669,
-     "normal": 0.3659
+     "normal": 0.3659,
+     "result": "lose"
     },
     {
      "id": "home-team-total-corners-under-7-5",
@@ -62268,7 +62350,8 @@
      "selection": "Under 7.5",
      "p_said": 0.8316,
      "p_base": 0.8311,
-     "normal": 0.7855
+     "normal": 0.7855,
+     "result": "win"
     },
     {
      "id": "1st-half-home-o-u-under-1-5",
@@ -62276,7 +62359,8 @@
      "selection": "Under 1.5",
      "p_said": 0.894,
      "p_base": 0.894,
-     "normal": 0.8528
+     "normal": 0.8528,
+     "result": "win"
     },
     {
      "id": "over-under-under-2",
@@ -62284,7 +62368,8 @@
      "selection": "Under 2",
      "p_said": 0.4425,
      "p_base": 0.438,
-     "normal": 0.3572
+     "normal": 0.3572,
+     "result": "lose"
     },
     {
      "id": "home-team-exact-bookings-4",
@@ -62292,7 +62377,8 @@
      "selection": "4+",
      "p_said": 0.3592,
      "p_base": 0.3393,
-     "normal": 0.2357
+     "normal": 0.2357,
+     "result": "win"
     },
     {
      "id": "1st-half-draw-no-bet-away",
@@ -62300,7 +62386,8 @@
      "selection": "Away",
      "p_said": 0.4752,
      "p_base": 0.4752,
-     "normal": 0.4025
+     "normal": 0.4025,
+     "result": "push"
     },
     {
      "id": "corners-1x2-away",
@@ -62308,7 +62395,8 @@
      "selection": "Away",
      "p_said": 0.4323,
      "p_base": 0.4323,
-     "normal": 0.3444
+     "normal": 0.3444,
+     "result": "lose"
     },
     {
      "id": "home-team-total-corners-under-6-5",
@@ -62316,7 +62404,8 @@
      "selection": "Under 6.5",
      "p_said": 0.7426,
      "p_base": 0.742,
-     "normal": 0.6957
+     "normal": 0.6957,
+     "result": "win"
     },
     {
      "id": "over-under-under-5",
@@ -62324,7 +62413,8 @@
      "selection": "Under 5",
      "p_said": 0.9709,
      "p_base": 0.9689,
-     "normal": 0.9338
+     "normal": 0.9338,
+     "result": "win"
     },
     {
      "id": "2nd-half-dc-and-over-under-draw-away-under-1-5",
@@ -62332,7 +62422,8 @@
      "selection": "Draw/Away & Under 1.5",
      "p_said": 0.4486,
      "p_base": 0.4486,
-     "normal": 0.3734
+     "normal": 0.3734,
+     "result": "lose"
     },
     {
      "id": "home-team-total-bookings-over-0-5",
@@ -62340,7 +62431,8 @@
      "selection": "Over 0.5",
      "p_said": 0.9345,
      "p_base": 0.9301,
-     "normal": 0.8927
+     "normal": 0.8927,
+     "result": "win"
     },
     {
      "id": "double-chance-total-draw-away-under-2-5",
@@ -62348,7 +62440,8 @@
      "selection": "Draw/Away & Under 2.5",
      "p_said": 0.4105,
      "p_base": 0.4105,
-     "normal": 0.33
+     "normal": 0.33,
+     "result": "lose"
     },
     {
      "id": "2nd-half-home-team-total-under-0-5",
@@ -62356,7 +62449,8 @@
      "selection": "Under 0.5",
      "p_said": 0.5086,
      "p_base": 0.5086,
-     "normal": 0.444
+     "normal": 0.444,
+     "result": "win"
     },
     {
      "id": "home-highest-scoring-half-equal",
@@ -62364,7 +62458,8 @@
      "selection": "Equal",
      "p_said": 0.4366,
      "p_base": 0.4338,
-     "normal": 0.3568
+     "normal": 0.3568,
+     "result": "win"
     },
     {
      "id": "home-to-win-both-halves-no",
@@ -62372,7 +62467,8 @@
      "selection": "No",
      "p_said": 0.9138,
      "p_base": 0.9138,
-     "normal": 0.8779
+     "normal": 0.8779,
+     "result": "win"
     },
     {
      "id": "home-team-total-bookings-over-3-5",
@@ -62380,7 +62476,8 @@
      "selection": "Over 3.5",
      "p_said": 0.3489,
      "p_base": 0.3368,
-     "normal": 0.2357
+     "normal": 0.2357,
+     "result": "win"
     },
     {
      "id": "2nd-half-total-under-1",
@@ -62388,7 +62485,8 @@
      "selection": "Under 1",
      "p_said": 0.4159,
      "p_base": 0.4159,
-     "normal": 0.3379
+     "normal": 0.3379,
+     "result": "lose"
     },
     {
      "id": "both-halves-over-x-5-no-1-5",
@@ -62396,7 +62494,8 @@
      "selection": "No (1.5)",
      "p_said": 0.8936,
      "p_base": 0.8913,
-     "normal": 0.8552
+     "normal": 0.8552,
+     "result": "win"
     },
     {
      "id": "home-to-win-either-half-no",
@@ -62404,7 +62503,8 @@
      "selection": "No",
      "p_said": 0.476,
      "p_base": 0.476,
-     "normal": 0.4066
+     "normal": 0.4066,
+     "result": "win"
     },
     {
      "id": "excluded-goals-1st-half-0",
@@ -62412,7 +62512,8 @@
      "selection": "0",
      "p_said": 0.721,
      "p_base": 0.721,
-     "normal": 0.6766
+     "normal": 0.6766,
+     "result": "lose"
     },
     {
      "id": "draw-or-gg-ng-yes-ng",
@@ -62420,7 +62521,8 @@
      "selection": "Yes (NG)",
      "p_said": 0.7102,
      "p_base": 0.7078,
-     "normal": 0.6642
+     "normal": 0.6642,
+     "result": "win"
     },
     {
      "id": "over-under-under-5-5",
@@ -62428,7 +62530,8 @@
      "selection": "Under 5.5",
      "p_said": 0.9724,
      "p_base": 0.9707,
-     "normal": 0.9389
+     "normal": 0.9389,
+     "result": "win"
     },
     {
      "id": "1st-half-multigoals-1-2",
@@ -62436,7 +62539,8 @@
      "selection": "1-2",
      "p_said": 0.6089,
      "p_base": 0.6089,
-     "normal": 0.5591
+     "normal": 0.5591,
+     "result": "lose"
     },
     {
      "id": "2nd-half-dc-gg-ng-draw-away-no",
@@ -62444,7 +62548,8 @@
      "selection": "Draw/Away & No",
      "p_said": 0.5031,
      "p_base": 0.5031,
-     "normal": 0.444
+     "normal": 0.444,
+     "result": "win"
     },
     {
      "id": "no-draw-both-teams-to-score-y-n-no",
@@ -62452,7 +62557,8 @@
      "selection": "No",
      "p_said": 0.7102,
      "p_base": 0.7062,
-     "normal": 0.6642
+     "normal": 0.6642,
+     "result": "win"
     },
     {
      "id": "2nd-half-handicap-away-1-5",
@@ -62460,7 +62566,8 @@
      "selection": "Away (+1.5)",
      "p_said": 0.9111,
      "p_base": 0.9111,
-     "normal": 0.8786
+     "normal": 0.8786,
+     "result": "win"
     }
    ],
    "prediction": {
@@ -62475,7 +62582,11 @@
     },
     "p_score": 0.1233,
     "p_score_worst": 0.125,
-    "p_scorer": {}
+    "p_scorer": {},
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    },
    "pick": {
     "id": "ht-home-to-win-to-nil-yes-no-no",
@@ -62511,13 +62622,15 @@
      "reason": "21 predicted starters not in the confirmed XI -> worst case below bar",
      "checked_at": "2026-12-06T16:52:18+00:00",
      "confirmed_xi": true
-    }
+    },
+    "result": "win"
    },
    "published_at": "2026-12-06T01:50+01:00",
    "teamsheet": {
     "checked_at": "2026-12-06T16:52:18+00:00",
     "confirmed_xi": true
-   }
+   },
+   "final_score": "0-3"
   }
  ],
  "pick_bar": 0.14,
