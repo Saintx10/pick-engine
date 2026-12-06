@@ -22,6 +22,10 @@ jobs:
     timeout-minutes: 170
     steps:
       - uses: actions/checkout@v4
+        with:
+          # a run queued behind another Machine run must start from main as it is now,
+          # not from the commit it was dispatched at (6 Dec: stale db vs new sealed models)
+          ref: main
       - name: Is it time? (3 days since the last rebuild)
         run: |
           last=$(python3 - <<'E'

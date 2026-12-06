@@ -23,6 +23,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # a run queued behind another Machine run must start from main as it is now,
+          # not from the commit it was dispatched at (6 Dec: stale db vs new sealed models)
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

@@ -35,6 +35,10 @@ jobs:
       VIGIL_REBUILD_DAY: ${{ github.event.inputs.rebuild == 'yes' && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # a run queued behind another Machine run must start from main as it is now,
+          # not from the commit it was dispatched at (6 Dec: stale db vs new sealed models)
+          ref: main
       - name: Already ran today?
         if: env.MODE == 'auto'
         run: |
@@ -98,11 +102,14 @@ jobs:
           python -m machine.reader fixtures
           git config user.name "the-machine"
           git config user.email "the-machine@users.noreply.github.com"
-          git stash -u -q || true
-          git pull -q --rebase -X theirs || true
-          git stash pop -q || true
-          git add data/v1/reader/fixtures-*.json
-          git diff --cached --quiet || { git commit -q -m "Machine: tonight's fixtures for the agent"; git push -q || true; }
+          # commit the fixtures from a side worktree on the latest main: the run's own tree is never
+          # stashed or rebased mid-run (6 Dec: a conflicted stash pop left markers in core.lock)
+          git fetch -q origin main
+          rm -rf /tmp/fx && git worktree add -q --detach /tmp/fx origin/main
+          mkdir -p /tmp/fx/data/v1/reader && cp data/v1/reader/fixtures-*.json /tmp/fx/data/v1/reader/
+          cd /tmp/fx && git add data/v1/reader/fixtures-*.json
+          git diff --cached --quiet || { git commit -q -m "Machine: tonight's fixtures for the agent"; git push -q origin HEAD:main || true; }
+          cd - >/dev/null && git worktree remove --force /tmp/fx
       - name: Take the time (decide as late as possible, with the freshest prices and team news)
         if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
         run: |
