@@ -4,7 +4,7 @@
   "prior": 2.9146,
   "passed": true
  },
- "blind_matches": 134000,
+ "blind_matches": 134057,
  "scoreline_logloss": 2.8123,
  "exact_score_hit_top1": 0.1246,
  "model_1x2_logloss": 1.0023,
@@ -66,9 +66,9 @@
    "logloss": 2.8269
   },
   "2026": {
-   "n": 4761,
-   "exact_hit": 0.1155,
-   "logloss": 2.8809
+   "n": 4818,
+   "exact_hit": 0.1158,
+   "logloss": 2.878
   }
  },
  "per_season_league": {
@@ -117,8 +117,8 @@
    "logloss": 2.8219
   },
   "2026": {
-   "n": 4761,
-   "logloss": 2.8809
+   "n": 4818,
+   "logloss": 2.878
   }
  },
  "cups": {
@@ -164,10 +164,10 @@
   }
  },
  "dispersion": {
-  "corners_h": 14.943919334912596,
-  "corners_a": 13.009779288411385,
+  "corners_h": 14.953567812333736,
+  "corners_a": 13.00635619117322,
   "cards_h": 200.0,
   "cards_a": 200.0
  },
- "built": "2026-12-01"
+ "built": "2026-12-06"
 }

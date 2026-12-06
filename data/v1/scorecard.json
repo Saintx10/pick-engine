@@ -1,5 +1,5 @@
 {
- "built": "2026-12-06T00:08+01:00",
+ "built": "2026-12-06T05:54+01:00",
  "rules": "R13",
  "products": {
   "Machine": {
@@ -62,8 +62,8 @@
    "landed_minus_said": {
     "n": 103,
     "mean": -0.0476,
-    "lo": -0.1288,
-    "hi": 0.0217
+    "lo": -0.1211,
+    "hi": 0.0314
    },
    "log_loss": 0.6184,
    "brier": 0.2154,
@@ -102,8 +102,8 @@
    "return_per_unit": {
     "n": 103,
     "mean": -0.1059,
-    "lo": -0.2202,
-    "hi": 0.0088
+    "lo": -0.2135,
+    "hi": 0.0038
    }
   },
   "The One": {
@@ -152,14 +152,14 @@
    "landed_minus_said": {
     "n": 4,
     "mean": -0.0749,
-    "lo": -0.3804,
-    "hi": 0.2523
+    "lo": -0.402,
+    "hi": 0.2562
    },
    "legs_move_together": {
     "n": 31,
     "mean": 0.0116,
-    "lo": -0.0284,
-    "hi": 0.0579
+    "lo": -0.0302,
+    "hi": 0.059
    }
   }
  },
@@ -202,56 +202,56 @@
    2025,
    2026
   ],
-  "matches": 15947,
+  "matches": 16004,
   "1x2": {
    "vs_dixon_coles": {
-    "n": 15514,
-    "machine": 1.0091,
-    "dixon_coles": 1.0342,
+    "n": 15571,
+    "machine": 1.0087,
+    "dixon_coles": 1.0339,
     "machine_minus_dc": {
-     "n": 15514,
-     "mean": -0.0251,
-     "lo": -0.0288,
-     "hi": -0.0215
+     "n": 15571,
+     "mean": -0.0252,
+     "lo": -0.0291,
+     "hi": -0.0216
     }
    },
    "vs_closing_line": {
-    "n": 15947,
-    "machine": 1.0101,
-    "closing": 0.9985,
+    "n": 16004,
+    "machine": 1.0097,
+    "closing": 0.9983,
     "machine_minus_closing": {
-     "n": 15947,
-     "mean": 0.0116,
-     "lo": 0.0098,
-     "hi": 0.0136
+     "n": 16004,
+     "mean": 0.0115,
+     "lo": 0.0096,
+     "hi": 0.0133
     }
    }
   },
   "over_under_2_5": {
    "vs_dixon_coles": {
-    "n": 15514,
-    "machine": 0.678,
-    "dixon_coles": 0.6959,
+    "n": 15571,
+    "machine": 0.6779,
+    "dixon_coles": 0.6956,
     "machine_minus_dc": {
-     "n": 15514,
-     "mean": -0.0179,
-     "lo": -0.0216,
-     "hi": -0.014
+     "n": 15571,
+     "mean": -0.0177,
+     "lo": -0.0214,
+     "hi": -0.0141
     }
    },
    "vs_closing_line": {
-    "n": 9987,
-    "machine": 0.6784,
-    "closing": 0.675,
+    "n": 10029,
+    "machine": 0.6782,
+    "closing": 0.6748,
     "machine_minus_closing": {
-     "n": 9987,
+     "n": 10029,
      "mean": 0.0035,
      "lo": 0.0022,
-     "hi": 0.0048
+     "hi": 0.0047
     }
    }
   },
-  "built": "2026-12-02T17:00+01:00"
+  "built": "2026-12-06T05:54+01:00"
  },
  "ablation": {
   "seasons": [
@@ -304,7 +304,7 @@
   "all inputs log loss": 2.8315
  },
  "stamps": {
-  "stamped_files": 18,
+  "stamped_files": 19,
   "in_bitcoin": 17
  },
  "not_judged_by_outsiders": "Cards, corners, halves and player calls: no outside price or model here, so they are judged on calibration only."

@@ -1,152 +1,152 @@
 {
- "date": "2026-12-05",
- "version": "V5, built 2026-12-01",
- "journal": "I am V5. I learned the game from 134,000 matches I was not allowed to see in advance. On who wins, I read matches almost as well as the morning odds (1.0023 against 0.9999, lower is sharper). My single most likely score was the real score 12% of the time. The player I rate most likely to score for a team scored 25% of the time; when I give him 40% or more, 44%. I only name a scorer when I am serious about him. My Goal Range calls run hot (52% said, 46% landed); I mark myself down there. My Double Chance & GG/NG calls run hot (55% said, 51% landed); I mark myself down there. This week 60 of 95 of my calls landed. I was confidently wrong 12 times this week; each is written down and part of my memory. When the signal is weak I say nothing.",
+ "date": "2026-12-06",
+ "version": "V6, built 2026-12-06",
+ "journal": "I am V6. I learned the game from 134,057 matches I was not allowed to see in advance. On who wins, I read matches almost as well as the morning odds (1.0023 against 0.9999, lower is sharper). My single most likely score was the real score 12% of the time. The player I rate most likely to score for a team scored 25% of the time; when I give him 40% or more, 44%. I only name a scorer when I am serious about him. My Goal Range calls run hot (52% said, 47% landed); I mark myself down there. My Double Chance & GG/NG calls run hot (55% said, 51% landed); I mark myself down there. This week 60 of 95 of my calls landed. I was confidently wrong 12 times this week; each is written down and part of my memory. When the signal is weak I say nothing.",
  "calibration": [
   {
    "family": "2nd Half",
-   "said": 0.6704,
-   "won": 0.67
+   "said": 0.6703,
+   "won": 0.6681
   },
   {
    "family": "1st Half",
    "said": 0.6667,
-   "won": 0.6654
+   "won": 0.6657
   },
   {
    "family": "Goal Bounds",
-   "said": 0.6753,
-   "won": 0.6725
+   "said": 0.6752,
+   "won": 0.6726
   },
   {
    "family": "Excluded Goals",
-   "said": 0.7425,
-   "won": 0.7435
+   "said": 0.7426,
+   "won": 0.7438
   },
   {
    "family": "Total Booking Points",
-   "said": 0.6765,
-   "won": 0.6774
+   "said": 0.6766,
+   "won": 0.6761
   },
   {
    "family": "Handicap",
    "said": 0.7108,
-   "won": 0.7105
+   "won": 0.7106
   },
   {
    "family": "Multigoals",
-   "said": 0.6896,
-   "won": 0.6845
+   "said": 0.6894,
+   "won": 0.6841
   },
   {
    "family": "Double Chance & Total",
-   "said": 0.5999,
-   "won": 0.5943
+   "said": 0.5995,
+   "won": 0.5918
   },
   {
    "family": "Over/Under",
    "said": 0.705,
-   "won": 0.7033
+   "won": 0.703
   },
   {
    "family": "Bookings Handicap",
    "said": 0.703,
-   "won": 0.7313
+   "won": 0.7285
   },
   {
    "family": "Draw Or Under X.5",
-   "said": 0.6823,
-   "won": 0.68
+   "said": 0.6822,
+   "won": 0.6789
   },
   {
    "family": "Corners",
-   "said": 0.65,
-   "won": 0.6546
+   "said": 0.6502,
+   "won": 0.6564
   }
  ],
  "blind_spots": [
   {
-   "day": "2026-11-28",
-   "match": "Frosinone v Parma",
+   "day": "2026-11-29",
+   "match": "Fortuna Sittard v Heerenveen",
+   "final": "1-2",
+   "what": "84% on Total Booking Points Over 15.5",
+   "was_pick": false
+  },
+  {
+   "day": "2026-11-29",
+   "match": "Malmo FF v IF Brommapojkarna",
+   "final": "1-1",
+   "what": "89% on 1st Half - Total Bookings Under 2.5",
+   "was_pick": false
+  },
+  {
+   "day": "2026-11-29",
+   "match": "Swansea v Cardiff",
    "final": "3-0",
-   "what": "89% on 2nd Half - Handicap Away (+2.5)",
+   "what": "90% on Handicap Away (0:3)",
    "was_pick": false
   },
   {
-   "day": "2026-11-28",
-   "match": "Real Betis v Rayo Vallecano",
-   "final": "0-1",
-   "what": "90% on Away Team Clean Sheet No",
+   "day": "2026-11-29",
+   "match": "Eintracht Braunschweig v VfL Wolfsburg",
+   "final": "1-1",
+   "what": "84% on 1st Half - Away Total Bookings Under 1.5",
    "was_pick": false
   },
   {
-   "day": "2026-11-28",
-   "match": "Peterborough v Cambridge United",
-   "final": "1-2",
-   "what": "86% on Away Team Total Corners Over 2.5",
+   "day": "2026-11-29",
+   "match": "Vasteras SK FK v Hammarby FF",
+   "final": "1-0",
+   "what": "89% on HT Home to Win to Nil Yes/No No",
    "was_pick": false
   },
   {
-   "day": "2026-11-28",
-   "match": "Dundee Utd v ST Johnstone",
-   "final": "2-7",
-   "what": "89% on 2nd Half - Away Team Total Under 1.5",
+   "day": "2026-11-29",
+   "match": "Fredrikstad v Aalesund",
+   "final": "4-3",
+   "what": "90% on Player Not to Score Home Player (Samuel Leach Holm)",
    "was_pick": false
   },
   {
-   "day": "2026-11-28",
-   "match": "Salford City v Gillingham",
-   "final": "1-2",
-   "what": "89% on Away To Score In Both Halves No",
+   "day": "2026-11-29",
+   "match": "Modena v Padova",
+   "final": "3-0",
+   "what": "85% on 1st Half - Total Bookings Under 2.5",
    "was_pick": false
   },
   {
-   "day": "2026-11-28",
-   "match": "FSV Mainz 05 v Union Berlin",
+   "day": "2026-11-29",
+   "match": "Halmstad v Mjallby AIF",
    "final": "2-1",
-   "what": "88% on HT Away to Win to Nil Yes/No No",
+   "what": "90% on Goal Bounds - 1st Half 0-2",
    "was_pick": false
   },
   {
-   "day": "2026-11-28",
-   "match": "Leicester v Mansfield Town",
-   "final": "1-0",
-   "what": "89% on Away Team Or Over X.5 Yes (1.5)",
+   "day": "2026-11-29",
+   "match": "SC Freiburg v RB Leipzig",
+   "final": "2-2",
+   "what": "89% on Player Not to Score Away Player (Christoph Baumgartner)",
    "was_pick": false
   },
   {
-   "day": "2026-11-28",
-   "match": "Manchester United v Brentford",
-   "final": "0-4",
-   "what": "90% on Away Team Win To Nil No",
+   "day": "2026-11-29",
+   "match": "PEC Zwolle v AZ Alkmaar",
+   "final": "1-1",
+   "what": "89% on 1st Half - Total Bookings Under 2.5",
    "was_pick": false
   },
   {
-   "day": "2026-11-28",
-   "match": "Stockport County v Leyton Orient",
+   "day": "2026-11-29",
+   "match": "Rosario Central v Barracas Central",
+   "final": "2-2",
+   "what": "90% on Home Team Or Under X.5 Yes (2.5)",
+   "was_pick": false
+  },
+  {
+   "day": "2026-11-29",
+   "match": "Borussia Dortmund v Bayer Leverkusen",
    "final": "1-2",
-   "what": "90% on Handicap Home (0)",
-   "was_pick": false
-  },
-  {
-   "day": "2026-11-28",
-   "match": "Elche v Atletico Madrid",
-   "final": "2-3",
-   "what": "89% on Corner Handicap Away (+2.5)",
-   "was_pick": false
-  },
-  {
-   "day": "2026-11-28",
-   "match": "Paris Saint Germain v Lorient",
-   "final": "2-0",
-   "what": "80% on Excluded Goals 2",
-   "was_pick": false
-  },
-  {
-   "day": "2026-11-28",
-   "match": "Philadelphia Union v New England Revolution",
-   "final": "1-0",
-   "what": "89% on Away Team Or Over X.5 Yes (1.5)",
+   "what": "82% on Match Cards 2nd Half 2+",
    "was_pick": false
   }
  ],
