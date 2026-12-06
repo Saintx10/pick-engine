@@ -73,3 +73,6 @@
 
 ## 2026-12-05 midnight
 - Short-term memory wiped (0 files). Rebuilt from core vV5 sealed 2026-12-05T01:06+01:00.
+
+## 2026-12-06 midnight
+- Short-term memory wiped (132 files). Rebuilt from core vV5 sealed 2026-12-06T00:01+01:00.

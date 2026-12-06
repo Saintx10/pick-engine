@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T19:57+00:00",
+ "updated": "2026-12-05T23:05+00:00",
  "clubs": {
   "Arsenal": [
    {
@@ -221,12 +221,6 @@
   ],
   "Crystal Palace": [
    {
-    "player": "Guessand",
-    "reason": "unavailable",
-    "news": "Ineligible to face parent club - Expected back 13 Dec",
-    "chance": 0
-   },
-   {
     "player": "Mitchell",
     "reason": "doubtful",
     "news": "Unspecified injury - 75% chance of playing",
@@ -431,6 +425,14 @@
     "chance": 0
    }
   ],
+  "Man City": [
+   {
+    "player": "Kovačić",
+    "reason": "doubtful",
+    "news": "Unspecified injury - 75% chance of playing",
+    "chance": 75
+   }
+  ],
   "Man United": [
    {
     "player": "Baleba",
@@ -441,14 +443,20 @@
    {
     "player": "Maguire",
     "reason": "doubtful",
-    "news": "Unspecified injury - 75% chance of playing",
-    "chance": 75
+    "news": "Unspecified injury - 50% chance of playing",
+    "chance": 50
    },
    {
     "player": "Yoro",
     "reason": "doubtful",
-    "news": "Hamstring injury - 75% chance of playing",
-    "chance": 75
+    "news": "Hamstring injury - 50% chance of playing",
+    "chance": 50
+   },
+   {
+    "player": "Shaw",
+    "reason": "doubtful",
+    "news": "Unspecified injury - 50% chance of playing",
+    "chance": 50
    },
    {
     "player": "Rashford",
