@@ -85,3 +85,9 @@ def test_managers_read_plainly_from_every_kind_of_page():
     assert W._person("曺貴裁") is None and W._person("Ιμανόλ Αλγουαθίλ}}") is None   # not Latin letters
     assert W._person("Eugen Polanski Jan-Moritz Lichte Alexander Blessin") is None
     assert W.same_person("Ferran Costa Pinazo", "Ferran Costa")
+
+
+def test_a_manager_with_an_end_date_has_left():
+    assert W._person("José Luis Mendilibar / (1 June 2026 - 9 September 2026)", last=True) is None
+    assert W._person("Pierre Sage / (until 12 November) / Thomas Frank / (from 16 November)", last=True) == "Thomas Frank"
+    assert W._person("Paolo Vanoli", last=True) == "Paolo Vanoli"

@@ -444,7 +444,7 @@ def update() -> dict:
             continue
         book[club] = rec
         was = old.get(club)
-        if was:
+        if was and was.get("wikidata") == rec["wikidata"]:    # the same club as before (not a corrected match)
             if was.get("manager") and rec["manager"] and not same_person(_person(was["manager"]), rec["manager"]):
                 changes.append({"day": today, "club": club, "what": "manager", "from": was["manager"], "to": rec["manager"]})
             if was.get("squad") and rec["squad"]:
@@ -526,6 +526,8 @@ def _person(s: str | None, last: bool = False) -> str | None:
     the season's managers in order, so today's is the last."""
     if not s or VACANT.search(s):
         return None
+    if last and re.search(r"\((?:[^()]*\buntil\b[^()]*|[^()]*\d{4}\s*[-\u2013]\s*\d{1,2}\s+\w+\s+\d{4}[^()]*)\)\s*/?\s*$", s, re.I):
+        return None                       # the season page's last name has an end date: he has left
     s = re.sub(r"\s*\(.*?\)|\s*\[.*?\]|[{}|=]", " ", s).strip(" ,;/")
     parts = [x.strip() for x in re.split(r"\s*(?:/|;|,| and | & )\s*", s) if x.strip()]
     if not parts:
