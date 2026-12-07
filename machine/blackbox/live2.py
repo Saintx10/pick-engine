@@ -120,7 +120,8 @@ def _facts(fr: pd.DataFrame, i: int, mgr_live: dict) -> dict:
 
 
 def _live_managers(hist: pd.DataFrame) -> dict:
-    """Each club's latest manager: Transfermarkt's latest record, overwritten by the Reader's notebook."""
+    """Each club's latest manager: Transfermarkt's latest record, then football-data.org, Wikipedia and the
+    research notes, each later one replacing a manager only when it names a different person."""
     out = {}
     try:
         mg = CX.managers(hist)
@@ -130,14 +131,27 @@ def _live_managers(hist: pd.DataFrame) -> dict:
                 out.update(s.sort_values("date").groupby("team")["m"].last().to_dict())
     except Exception as exc:
         print("managers", repr(exc))
+    from ..feeds.wiki import same_person
+
+    def take(newer: dict) -> None:
+        # a later source replaces a manager only when it names a different person: another spelling of
+        # the same man ('Inigo Perez' for 'Iñigo Pérez') must not look like a new manager (found 7 Dec)
+        for team, name in newer.items():
+            if name and not same_person(out.get(team), name):
+                out[team] = name
     try:
         from ..feeds import people
-        out.update(people.managers_now())          # football-data.org: today's coaches
+        take(people.managers_now())                # football-data.org: today's coaches (can lag weeks)
     except Exception as exc:
         print("coaches", repr(exc))
     try:
+        from ..feeds import wiki
+        take(wiki.managers_now())                  # Wikipedia, read every day (7 Dec: caught Palace's new manager)
+    except Exception as exc:
+        print("wiki managers", repr(exc))
+    try:
         from .. import reader as RD
-        out.update(RD.managers())                  # the Reader's notebook, when it has read the club
+        take(RD.managers())                        # the research notes, when they have read the club
     except Exception:
         pass
     return out

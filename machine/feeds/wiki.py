@@ -54,10 +54,15 @@ MANAGER_FIELDS = {"en": ["manager", "head coach", "headcoach", "coach"], "es": [
                   "tr": ["teknik direktör", "teknikdirektör", "antrenör"], "el": ["προπονητής"], "da": ["træner", "cheftræner"],
                   "no": ["trener", "hovedtrener"], "sv": ["tränare", "huvudtränare"], "ja": ["監督"], "ro": ["antrenor"],
                   "fi": ["valmentaja", "päävalmentaja"], "zh": ["主教练", "主教練"]}
-CLUB_WORDS = ("football club", "soccer club", "football team", "association football", "fußballverein", "club de fútbol")
+CLUB_WORDS = ("football club", "soccer club", "football team", "association football", "fußballverein", "club de fútbol",
+              "sports club", "multi-sport", "multisport", "sport club", "sporting club", "soccer team")
+NOT_A_CLUB = re.compile(r"player|footballer|stadium|arena|league|season|match|competition|manager|coach|"
+                        r"basketball club|ice hockey|handball club|rugby|volleyball", re.I)
 NOT_FIRST_TEAM = re.compile(r"women|femen|ladies|frauen|féminin|femminile|under-\d|u-?\d\d|youth|academy|reserve|"
                             r"\bb team\b|\bii\b|juvenil|primavera|jong|futsal", re.I)
 
+FD_NAME: dict = {}        # the Machine's club name -> the match history's spelling (filled by our_clubs)
+VACANT = re.compile(r"vacan|vacat|not filled|vakant|ledig|tba\b|tbd\b|to be (?:announced|determined)", re.I)
 _token = os.environ.get("WIKIMEDIA_TOKEN")
 _last = [0.0]
 _spent = {"requests": 0, "refused": 0}
@@ -115,6 +120,8 @@ def our_clubs(days: int = 60) -> dict:
             comp = comp.get("name") if isinstance(comp, dict) else comp
             for side in ("home", "away"):
                 out[d[side]["name"]] = comp
+                if d[side].get("fd_name"):
+                    FD_NAME[d[side]["name"]] = d[side]["fd_name"]
     for f in sorted(glob.glob(str(ROOT / "data" / "v1" / "reader" / "fixtures-*.json")))[-3:]:
         for m in _load(Path(f), []):
             out.setdefault(m["home"], m.get("competition"))
@@ -134,7 +141,8 @@ def resolve(name: str) -> dict | None:
         for hit in body.get("search", []):
             desc = (hit.get("description") or "").lower()
             label = hit.get("label") or ""
-            if any(w in desc for w in CLUB_WORDS) and not NOT_FIRST_TEAM.search(desc + " " + label):
+            if any(w in desc for w in CLUB_WORDS) and not NOT_FIRST_TEAM.search(desc + " " + label) \
+                    and not NOT_A_CLUB.search(desc):
                 return {"qid": hit["id"], "label": label, "found_by": q}
     return None
 
@@ -269,10 +277,13 @@ def update() -> dict:
     DIR.mkdir(parents=True, exist_ok=True)
     titles, old = _load(TITLES, {}), _load(CLUBS, {})
     clubs = our_clubs()
-    new = [c for c in clubs if c not in titles][:NEW_PER_RUN]
+    today_ = date.today().isoformat()
+    retry = (date.today() - timedelta(days=2)).isoformat()
+    new = [c for c in clubs if c not in titles or (not titles[c].get("qid") and titles[c].get("tried", "") < retry)]
+    new = new[:NEW_PER_RUN]
     try:
         for c in new:
-            titles[c] = resolve(c) or {"qid": None}
+            titles[c] = resolve(c) or {"qid": None, "tried": today_}
     except Refused:
         print("wiki: Wikidata refused the look-ups; the rest wait for tomorrow")
     TITLES.write_text(json.dumps(titles, indent=1, ensure_ascii=False, sort_keys=True))
@@ -331,7 +342,9 @@ def update() -> dict:
         # the latest word: the page edited most recently wins; Wikidata when neither page says
         said = [(p["edited"], m, src) for p, m, src in ((en, en_manager, "en"), (home, home_manager, (t.get("home") or [""])[0]))
                 if p and m]
-        manager = max(said)[1] if said else wd_manager
+        latest = max(said) if said else None              # the page edited most recently has the latest word
+        vacant = bool(latest and VACANT.search(latest[1]))
+        manager = _person(latest[1]) if latest else _person(wd_manager)
         sq = squad(en["text"]) if en else {"first_team": [], "on_loan": []}
         if not sq["first_team"] and home:
             sq = squad(home["text"])
@@ -339,8 +352,8 @@ def update() -> dict:
         v = venues.get(vid) or {}
         city = _val(_current(_claims(v, "P131")) or {}) if v else None
         rec = {
-            "wikidata": t["qid"], "en_page": t.get("en"), "home_page": t.get("home"),
-            "manager": manager, "manager_by": {"en": en_manager, "home": home_manager, "wikidata": wd_manager},
+            "wikidata": t["qid"], "en_page": t.get("en"), "home_page": t.get("home"), "fd_name": FD_NAME.get(club),
+            "manager": manager, "manager_post_vacant": vacant, "manager_by": {"en": en_manager, "home": home_manager, "wikidata": wd_manager},
             "manager_since": _qual(coach_c, "P580") if coach_c and wd_manager and manager and
                              wd_manager.split()[-1].lower() in manager.lower() else None,
             "squad": sq["first_team"], "on_loan": sq["on_loan"],
@@ -385,6 +398,35 @@ def update() -> dict:
             "unfound": sorted(c for c in clubs if c in titles and not titles[c].get("qid")), **_spent}
 
 
+def _person(s: str | None) -> str | None:
+    """A manager's name as a page gives it, without '(caretaker)' and the like; None for a vacant post."""
+    if not s or VACANT.search(s):
+        return None
+    s = re.sub(r"\s*\(.*?\)|\s*\[.*?\]", "", s).strip(" ,;/")
+    s = re.split(r"\s*(?:/|;| and | & )\s*", s)[0]
+    return s if 2 <= len(s) <= 60 and not re.search(r"\d{3}", s) else None
+
+
+def same_person(a: str | None, b: str | None) -> bool:
+    """Two spellings of one manager ('Iñigo Pérez' and 'Inigo Perez', 'Míchel' and 'Michel')."""
+    a, b = _norm(a or ""), _norm(b or "")
+    if not a or not b:
+        return False
+    if a == b:
+        return True
+    ta, tb = a.split(), b.split()
+    if ta[-1] != tb[-1]:
+        return False
+    return len(ta) == 1 or len(tb) == 1 or ta[0][0] == tb[0][0]     # Simone and Filippo Inzaghi are two men
+
+
+def managers_now(days: int = 3) -> dict:
+    """club (as the match history spells it) -> today's manager by Wikipedia, read in the last few days."""
+    cut = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
+    return {(v.get("fd_name") or c): v["manager"] for c, v in _load(CLUBS, {}).items()
+            if v.get("manager") and (v.get("read") or "") >= cut}
+
+
 def _norm(s: str) -> str:
     import unicodedata
     s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
@@ -416,6 +458,7 @@ def board(day: str | None = None) -> dict:
         b = book.get(club) or {}
         ch = [c for c in recent if c["club"] == club]
         return {"club": club, "manager": b.get("manager"), "manager_since": b.get("manager_since"),
+                "vacant": b.get("manager_post_vacant"),
                 "squad_size": len(b.get("squad") or []), "on_loan": len(b.get("on_loan") or []),
                 "ground": b.get("ground"), "capacity": b.get("capacity"), "city": b.get("city"),
                 "altitude_m": b.get("altitude_m"), "page": b.get("en_page"), "changes": ch}
@@ -430,6 +473,9 @@ def board(day: str | None = None) -> dict:
             for c in s["changes"]:
                 facts.append(f"{s['club']}: " + (f"manager {c['from']} to {c['to']}" if c["what"] == "manager"
                                                  else f"{c['player']} {c['what']}"))
+        for s_ in (h, a):
+            if s_.get("vacant"):
+                facts.append(f"{s_['club']}: the manager's post is vacant")
         if h.get("city") and h["city"] == a.get("city"):
             facts.append(f"Same city ({h['city']}): a local derby")
         if h.get("altitude_m") and h["altitude_m"] >= 1500:

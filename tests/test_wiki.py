@@ -36,3 +36,28 @@ def test_the_current_claim_is_the_one_without_an_end():
            "qualifiers": {"P580": [{"datavalue": {"value": {"time": "+2025-06-02T00:00:00Z"}}}]}}
     c = W._current([old, new])
     assert W._val(c) == "Q2" and W._qual(c, "P580") == "2025-06-02"
+
+
+def test_one_manager_spelt_two_ways_is_one_manager():
+    assert W.same_person("Iñigo Pérez", "Inigo Perez") and W.same_person("Míchel", "Michel")
+    assert W.same_person("Bruno Génésio", "Bruno Genesio")
+    assert not W.same_person("Simone Inzaghi", "Filippo Inzaghi")
+    assert not W.same_person("Pierre Sage", "Thomas Frank") and not W.same_person(None, "Thomas Frank")
+
+
+def test_a_vacant_post_or_a_caretaker_note_is_read_plainly():
+    assert W._person("Vacante") is None and W._person("position not filled") is None
+    assert W._person("Thomas Frank (caretaker)") == "Thomas Frank"
+
+
+def test_the_brain_keeps_a_manager_spelt_differently_but_takes_a_new_one(monkeypatch):
+    from machine.blackbox import live2 as L2
+    from machine.feeds import people
+    from machine import reader as RD
+    import pandas as pd
+    monkeypatch.setattr(L2.CX, "managers", lambda h: None)
+    monkeypatch.setattr(people, "managers_now", lambda: {"Villarreal": "Inigo Perez", "Crystal Palace": "Pierre Sage"})
+    monkeypatch.setattr(W, "managers_now", lambda: {"Villarreal": "Iñigo Pérez", "Crystal Palace": "Thomas Frank"})
+    monkeypatch.setattr(RD, "managers", lambda: {})
+    got = L2._live_managers(pd.DataFrame())
+    assert got == {"Villarreal": "Inigo Perez", "Crystal Palace": "Thomas Frank"}
