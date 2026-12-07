@@ -1,0 +1,42 @@
+name: Self-upgrade dry run (trains both brains exactly as the real upgrade does; saves nothing)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: upgrade-check          # not the Machine's queue: nothing here waits for it or is changed by it
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/history
+            data/brain/raw
+            data/brain/matches.csv.gz
+          key: history-none
+          restore-keys: history-
+      - run: pip install -r requirements.txt
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: The latest results
+        run: time python -m machine.brain refresh
+      - name: Brain v2 rebuilds itself (thrown away afterwards)
+        run: time python -m machine.blackbox.live2 retrain
+      - name: The simulation brain rebuilds itself (thrown away afterwards)
+        run: time python -m machine.blackbox.live retrain
+      - name: Nothing is saved
+        run: echo "Dry run finished; this runner and everything it built are discarded."
