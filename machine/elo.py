@@ -289,8 +289,10 @@ def fit_goals(log: pd.DataFrame, since: str) -> dict:
 
 
 def probs_1x2(lh: float, la: float) -> tuple[float, float, float]:
-    from .simulate import dixon_coles_matrix
-    m = dixon_coles_matrix(lh, la, -0.05)
+    from scipy.stats import poisson
+    g = np.arange(11)
+    m = np.outer(poisson.pmf(g, lh), poisson.pmf(g, la))
+    m = m / m.sum()
     return float(np.tril(m, -1).sum()), float(np.trace(m)), float(np.triu(m, 1).sum())
 
 

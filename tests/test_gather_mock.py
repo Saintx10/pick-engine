@@ -64,6 +64,5 @@ def test_gather_live_paths(tmp_path, monkeypatch):
     ars = ds[0]
     assert not ars["data_gaps"], ars["data_gaps"]
     assert ars["lineup"]["home"]["known"] and ars["lineup"]["home"]["out"][0]["name"] == "B. Saka"
-    out = daily.analyse(ds, daily.load_state())
-    assert all(o["verdict"] == "PICK" for o in out)
-    assert out[0]["prediction"]["scores"] and "why" in out[0]["pick"]
+    # the old engine (daily.analyse) ran on the Dixon-Coles market fit, removed on Admin's word (7 Dec 2026)
+    assert all(d.get("fair") and not d.get("anchored") for d in ds)

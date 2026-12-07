@@ -709,7 +709,7 @@ function evidenceHTML(E){
   const P = E.products || {};
   const prod = (name, p) => {
     const v = p.verdict || {}, s = p.scores || p.slips || {};
-    const vc = p.vs_closing_line || {}, vd = p.vs_dixon_coles || {};
+    const vc = p.vs_closing_line || {};
     const graded = s.graded ?? s.slips ?? 0;
     return `<h2>${esc(name)}</h2>
       <p class="journal"><b>${esc((v.status || "").replace(/^./, c => c.toUpperCase()))}</b>. ${esc(v.line || "")}</p>
@@ -719,15 +719,13 @@ function evidenceHTML(E){
         <li><span>Landed minus said</span><span>${iv(s.landed_minus_said)}</span></li>` : ""}
         ${s.log_loss != null ? `<li><span>Log loss (lower is better)</span><span>${s.log_loss.toFixed(3)}</span></li>` : ""}
         ${vc.n ? `<li><span>Against the closing line (${vc.n})</span><span>${iv(vc.machine_minus_p_close)}</span></li>` : ""}
-        ${vd.n ? `<li><span>Against Dixon-Coles (${vd.n})</span><span>${iv(vd.machine_minus_p_dc)}</span></li>` : ""}
         ${s.legs_move_together?.n ? `<li><span>Legs move together</span><span>${iv(s.legs_move_together)}</span></li>` : ""}
       </ul>`;
   };
   const H = E.history_benchmark, A = E.ablation;
   const hb = H ? ["1x2", "over_under_2_5"].map(k => { const x = H[k]; if (!x) return "";
       const lab = k === "1x2" ? "Match result" : "Over/under 2.5";
-      return `<li><span>${lab}: vs Dixon-Coles</span><span>${iv(x.vs_dixon_coles.machine_minus_dc)}</span></li>
-              <li><span>${lab}: vs closing line</span><span>${iv(x.vs_closing_line.machine_minus_closing)}</span></li>`; }).join("") : "";
+      return `<li><span>${lab}: vs closing line</span><span>${iv(x.vs_closing_line.machine_minus_closing)}</span></li>`; }).join("") : "";
   const ab = A ? Object.entries(A.groups || {}).map(([g, x]) => `<li><span>${esc(g)}</span><span>${iv(x.costs_when_removed)}</span></li>`).join("") : "";
   const K = E.knew_first || {};
   const kf = `<h2>Did it know first?</h2><p class="journal"><b>${esc((K.status || "not enough evidence yet").replace(/^./, c => c.toUpperCase()))}</b>. ${K.n || 0} of ${K.needed || 150} calls with a morning and a closing price.</p>

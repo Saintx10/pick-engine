@@ -25,21 +25,6 @@ def test_score_matrix_settles_calls_like_the_markets_do():
     assert BL.score_settled("draw-no-bet-home") and not BL.score_settled("match-cards-4")
 
 
-def test_dixon_coles_learns_who_is_stronger():
-    rng = np.random.default_rng(1)
-    teams = [f"T{i}" for i in range(10)]
-    strength = dict(zip(teams, np.linspace(-0.5, 0.5, 10)))
-    rows = []
-    for d in range(400):
-        h, a = rng.choice(teams, 2, replace=False)
-        rows.append({"date": pd.Timestamp("2025-01-01") + pd.Timedelta(days=d), "home": h, "away": a,
-                     "hg": rng.poisson(np.exp(0.3 + strength[h] - strength[a])),
-                     "ag": rng.poisson(np.exp(0.1 + strength[a] - strength[h]))})
-    fit = BL.fit_dc(pd.DataFrame(rows), pd.Timestamp("2026-03-01"))
-    strong, weak = BL.dc_matrix(fit, "T9", "T0"), BL.dc_matrix(fit, "T0", "T9")
-    assert BL.chance("1x2-home", strong) > 0.6 > BL.chance("1x2-home", weak)
-
-
 def test_closing_line_implied_matrix_matches_its_prices():
     c = {"h": 0.5, "d": 0.27, "a": 0.23, "o25": 0.52}
     M = BL.implied_matrix(c)

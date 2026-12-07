@@ -61,9 +61,6 @@ jobs:
       - name: The Machine revises its Doctrine (blind trials; adopts at most one change every 28 days)
         run: python -m machine.doctrine.evolve
         continue-on-error: true
-      - name: Re-audit goal-order and card markets on real timelines
-        run: python -m machine.timeline
-        continue-on-error: true
       - name: Seal the core
         run: python -m machine.core seal weekly dream
       - run: |

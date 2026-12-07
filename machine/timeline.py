@@ -6,7 +6,8 @@ markets for thousands of past matches and check whether its simulator prices
 them honestly. Goal expectations come from Pinnacle's closing odds, so the
 test isolates the timing logic, not team strength.
 
-    python -m machine.timeline          # writes data/state/market_audit.json
+    (the audit itself ran on the Dixon-Coles market fit and was removed on 7 Dec 2026;
+     its last report stays in data/state/market_audit.json)
 """
 from __future__ import annotations
 
@@ -22,7 +23,6 @@ import numpy as np
 import pandas as pd
 
 from .history import CACHE as HCACHE, load
-from .market import anchor_goals
 from .simulate import MatchExpectation, simulate
 from .teams import match
 
@@ -219,91 +219,6 @@ def joined() -> list[dict]:
     return out
 
 
-def _one(args):
-    m, rules, card_means = args
-    exp, _ = anchor_goals(m["fair"], -0.05, 0.44, (1.4, 1.1))
-    yh, ya = card_means
-    exp = MatchExpectation(exp.lam_h, exp.lam_a, rho=-0.05, goal_1h_share=0.44,
-                           stats={"yellows": (yh, ya, 20.0, 0.33)})
-    F = simulate(exp, n=4000, seed=hash((m["date"], m["home"])) % 2**32)
-    A = actual(m)
-    env = {"__builtins__": {}}
-    res = []
-    for mid, rule, vars_ in rules:
-        if not vars_ <= set(A):
-            continue
-        try:
-            w = np.asarray(eval(rule["win"], env, F), bool)
-            pu = np.asarray(eval(rule["push"], env, F), bool) if "push" in rule else np.zeros_like(w)
-            aw = bool(np.asarray(eval(rule["win"], env, A), bool)[0])
-            ap = bool(np.asarray(eval(rule["push"], env, A), bool)[0]) if "push" in rule else False
-        except Exception:
-            continue
-        res.append((mid, float((w & ~pu).mean()), float(pu.mean()), aw and not ap, ap))
-    return res
-
-
-def audit(workers: int = 8) -> dict:
-    cat = json.loads(CATALOG.read_text())
-    rules = []
-    for e in cat:
-        if "rule" not in e:
-            continue
-        v = set(re.findall(r"[a-z_][a-z_0-9]*", e["rule"]["win"] + e["rule"].get("push", "")))
-        if v <= SETTLEABLE and not v <= GOALS:  # goals-only markets were verified by the main backtest
-            rules.append((e["id"], e["rule"], v))
-    ms = joined()
-    print("matches joined:", len(ms), "markets under test:", len(rules))
-    # card means: league-season averages per side (the test is about timing/shape)
-    acc = defaultdict(lambda: [0.0, 0.0, 0])
-    for m in ms:
-        if m["yel"][0] is not None:
-            a = acc[(m["league"], m["date"][:4])]
-            a[0] += m["yel"][0]; a[1] += m["yel"][1]; a[2] += 1
-    jobs = []
-    for m in ms:
-        a = acc.get((m["league"], m["date"][:4]))
-        cm = (a[0] / a[2], a[1] / a[2]) if a and a[2] else (1.9, 2.1)
-        jobs.append((m, rules, cm))
-    per = defaultdict(list)
-    with ProcessPoolExecutor(workers) as ex:
-        for res in ex.map(_one, jobs, chunksize=20):
-            for mid, p, pu, w, ap in res:
-                per[mid].append((p, pu, w, ap))
-    byid = {e["id"]: e for e in cat}
-    report = {}
-    for mid, rows in per.items():
-        a = np.array(rows, dtype=float)
-        live = a[:, 3] == 0
-        p = a[live, 0] / np.maximum(1 - a[live, 1], 1e-9)  # win chance given no refund
-        y = a[live, 2]
-        if len(y) < 300:
-            continue
-        base = y.mean()
-        brier, brier0 = float(np.mean((p - y) ** 2)), float(np.mean((base - y) ** 2))
-        bins = np.clip((p * 10).astype(int), 0, 9)
-        ece = float(sum(abs(p[bins == b].mean() - y[bins == b].mean()) * (bins == b).sum()
-                        for b in range(10) if (bins == b).any()) / len(y))
-        report[mid] = {"market": byid[mid]["market"], "selection": byid[mid]["selection"],
-                       "n": int(len(y)), "pred": round(float(p.mean()), 4), "hit": round(float(base), 4),
-                       "brier": round(brier, 5), "brier_base": round(brier0, 5), "ece": round(ece, 4)}
-    return report
-
-
 def verdict(r: dict) -> bool:
     """Honest enough to bet: calibrated, and no worse than knowing the base rate."""
     return r["n"] >= 500 and r["ece"] <= 0.03 and abs(r["pred"] - r["hit"]) <= 0.025 and r["brier"] <= r["brier_base"] * 1.005
-
-
-if __name__ == "__main__":
-    rep = audit()
-    for k, v in rep.items():
-        v["pass"] = verdict(v)
-    AUDIT.parent.mkdir(parents=True, exist_ok=True)
-    AUDIT.write_text(json.dumps(rep, indent=0))
-    fam = defaultdict(lambda: [0, 0])
-    for v in rep.values():
-        fam[v["market"]][0] += 1; fam[v["market"]][1] += v["pass"]
-    for k, (n, ok) in sorted(fam.items()):
-        print(f"{ok:3}/{n:<3} {k}")
-    print("passed", sum(v["pass"] for v in rep.values()), "of", len(rep))

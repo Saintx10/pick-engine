@@ -31,7 +31,7 @@ from .statlines import anchor_stats
 from .anomaly import calls, scan
 from .decide import accumulator, evaluate, pick_of_the_day
 from .history import load
-from .market import anchor_goals, market_probs, parse_odds
+from .market import market_probs, parse_odds
 from .models import fit_league
 from .teams import match
 
@@ -347,11 +347,7 @@ def gather(api: FreeFeed, day: str, now: datetime, models: dict, history: pd.Dat
             def mkt():
                 d["quotes"] = parse_odds(api.get("odds", fixture=d["fixture_id"]))
                 d["fair"] = market_probs(d["quotes"])
-                rho = lm.rho if lm else -0.05
-                half1 = lm.stats["goals"].half1 if lm else 0.45
-                prior = (d["base"].lam_h, d["base"].lam_a) if d.get("base") else (1.45, 1.15)
-                d["anchored"], d["anchor_error"] = anchor_goals(d["fair"], rho, half1, prior)
-                d["anchored"].stats = d["base"].stats if d.get("base") else {}
+                # (the Dixon-Coles fit of the market, "anchored", was removed on Admin's word, 7 Dec 2026)
             attempt("odds", mkt)
 
             def standings():

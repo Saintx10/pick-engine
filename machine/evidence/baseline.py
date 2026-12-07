@@ -92,60 +92,6 @@ def matrix(lh: float, la: float, rho: float = 0.0) -> np.ndarray:
     return M / M.sum()
 
 
-# ------------------------------------------------------------------ Dixon-Coles
-def fit_dc(m: pd.DataFrame, day: pd.Timestamp) -> dict | None:
-    """Fit one league on matches strictly before `day` (two seasons, time-weighted)."""
-    m = m[(m["date"] < day) & (m["date"] >= day - pd.Timedelta(days=730))].dropna(subset=["hg", "ag"])
-    if len(m) < 150:
-        return None
-    teams = sorted(set(m["home"]) | set(m["away"]))
-    ix = {t: i for i, t in enumerate(teams)}
-    h, a = m["home"].map(ix).to_numpy(), m["away"].map(ix).to_numpy()
-    x, y = m["hg"].to_numpy(float), m["ag"].to_numpy(float)
-    w = np.exp(-XI * (day - m["date"]).dt.days.to_numpy())
-    n = len(teams)
-
-    def nll(p):
-        mu, ha, att, dfn = p[0], p[1], p[2:2 + n], p[2 + n:]
-        llh = mu + ha + att[h] - dfn[a]
-        lla = mu + att[a] - dfn[h]
-        lh, la = np.exp(llh), np.exp(lla)
-        f = np.sum(w * (lh - x * llh + la - y * lla)) + 0.5 * 1e-3 * (att @ att + dfn @ dfn)
-        rh, ra = w * (lh - x), w * (la - y)
-        g = np.zeros_like(p)
-        g[0] = rh.sum() + ra.sum()
-        g[1] = rh.sum()
-        g[2:2 + n] = np.bincount(h, rh, n) + np.bincount(a, ra, n) + 1e-3 * att
-        g[2 + n:] = -np.bincount(a, rh, n) - np.bincount(h, ra, n) + 1e-3 * dfn
-        return f, g
-
-    p0 = np.zeros(2 + 2 * n)
-    p0[0] = np.log(max(y.mean(), 0.3))
-    r = minimize(nll, p0, jac=True, method="L-BFGS-B")
-    p = r.x
-    mu, ha, att, dfn = p[0], p[1], p[2:2 + n], p[2 + n:]
-    lh, la = np.exp(mu + ha + att[h] - dfn[a]), np.exp(mu + att[a] - dfn[h])
-
-    def neg_tau(rho):
-        t = np.ones(len(m))
-        t = np.where((x == 0) & (y == 0), 1 - lh * la * rho, t)
-        t = np.where((x == 0) & (y == 1), 1 + lh * rho, t)
-        t = np.where((x == 1) & (y == 0), 1 + la * rho, t)
-        t = np.where((x == 1) & (y == 1), 1 - rho, t)
-        return -np.sum(w * np.log(np.clip(t, 1e-9, None)))
-
-    rho = minimize_scalar(neg_tau, bounds=(-0.2, 0.2), method="bounded").x
-    return {"mu": mu, "ha": ha, "att": dict(zip(teams, att)), "dfn": dict(zip(teams, dfn)), "rho": float(rho)}
-
-
-def dc_matrix(fit: dict | None, home: str, away: str) -> np.ndarray | None:
-    if not fit or home not in fit["att"] or away not in fit["att"]:
-        return None
-    lh = np.exp(fit["mu"] + fit["ha"] + fit["att"][home] - fit["dfn"][away])
-    la = np.exp(fit["mu"] + fit["att"][away] - fit["dfn"][home])
-    return matrix(lh, la, fit["rho"])
-
-
 # ------------------------------------------------------------------ the market at kickoff
 def closing(row) -> dict | None:
     """No-margin closing chances from a football-data row (closing prices only)."""
@@ -181,24 +127,18 @@ def implied_matrix(c: dict) -> np.ndarray | None:
 
 # ------------------------------------------------------------------ per call
 def for_calls(rows: list[dict], hist: pd.DataFrame) -> list[dict]:
-    """Add p_dc and p_close to every score-settled league call we can find in football-data."""
+    """Add p_close (the closing line) to every score-settled league call we can find in football-data.
+    (Dixon-Coles was removed as a yardstick on Admin's word, 7 Dec 2026.)"""
     hist = hist.copy()
     hist["day"] = hist["date"].dt.strftime("%Y-%m-%d")
     by_key = {(r.league, r.day, r.home, r.away): r._asdict() for r in hist.itertuples(index=False)}
-    fits = {}
     for x in rows:
-        x["p_dc"] = x["p_close"] = x["p_morning"] = x["clv"] = None
+        x["p_close"] = x["p_morning"] = x["clv"] = None
         x["score_settled"] = score_settled(x.get("id"))
         fd = x.get("fd") or (None, None, None)
         if not x["score_settled"] or not fd[0] or not fd[1] or not fd[2]:
             continue
         day = x["kickoff"][:10]
-        key = (fd[0], day)
-        if key not in fits:
-            fits[key] = fit_dc(hist[hist["league"] == fd[0]], pd.Timestamp(day))
-        M = dc_matrix(fits[key], fd[1], fd[2])
-        if M is not None:
-            x["p_dc"] = chance(x["id"], M)
         row = by_key.get((fd[0], day, fd[1], fd[2]))
         if row:
             M2 = implied_matrix(closing(row))
@@ -217,7 +157,7 @@ def for_calls(rows: list[dict], hist: pd.DataFrame) -> list[dict]:
 # ------------------------------------------------------------------ the learned score model, blind seasons
 def history(blind: pd.DataFrame, hist: pd.DataFrame, seasons: int = 2) -> dict:
     """On the last `seasons` blind seasons (league matches): the learned score model vs
-    Dixon-Coles (refitted monthly per league, past matches only) vs the closing line,
+    the closing line,
     on match result (1X2) and over/under 2.5. Log loss: lower is better."""
     from .scoring import boot_diff
     b = blind[blind["block"] >= blind["block"].max() - seasons + 1].copy()
@@ -229,18 +169,12 @@ def history(blind: pd.DataFrame, hist: pd.DataFrame, seasons: int = 2) -> dict:
     hh, aa = i // 5, i % 5
     mod = np.stack([S[:, hh > aa].sum(1), S[:, hh == aa].sum(1), S[:, hh < aa].sum(1)], 1)
     mod_o = S[:, hh + aa > 2].sum(1)
-    dc, dco, cl, clo = (np.full((len(b), 3), np.nan), np.full(len(b), np.nan),
-                        np.full((len(b), 3), np.nan), np.full(len(b), np.nan))
+    cl, clo = np.full((len(b), 3), np.nan), np.full(len(b), np.nan)
     b["month"] = b["date"].dt.to_period("M")
     g = _grid()
     for (lg, mo), grp in b.groupby(["league", "month"]):
-        fit = fit_dc(hist[hist["league"] == lg], mo.to_timestamp())
         for k, r in zip(grp.index, grp.itertuples()):
             pos = b.index.get_loc(k)
-            M = dc_matrix(fit, r.home, r.away)
-            if M is not None:
-                dc[pos] = [M[g["hg"] > g["ag"]].sum(), M[g["hg"] == g["ag"]].sum(), M[g["hg"] < g["ag"]].sum()]
-                dco[pos] = M[g["tg"] > 2].sum()
             c = closing(r._asdict())
             if c:
                 cl[pos] = [c["h"], c["d"], c["a"]]
@@ -251,12 +185,9 @@ def history(blind: pd.DataFrame, hist: pd.DataFrame, seasons: int = 2) -> dict:
     ll3 = lambda P: -np.log(np.clip(P[np.arange(len(P)), y], 1e-9, 1))
     ll2 = lambda p: -np.log(np.clip(np.where(yo, p, 1 - p), 1e-9, 1))
     out = {"seasons": sorted(int(s) for s in b["block"].unique()), "matches": int(len(b))}
-    for name, M_, D_, C_ in (("1x2", ll3(mod), ll3(dc), ll3(cl)), ("over_under_2_5", ll2(mod_o), ll2(dco), ll2(clo))):
-        ok_dc, ok_cl = ~np.isnan(D_), ~np.isnan(C_)
+    for name, M_, C_ in (("1x2", ll3(mod), ll3(cl)), ("over_under_2_5", ll2(mod_o), ll2(clo))):
+        ok_cl = ~np.isnan(C_)
         out[name] = {
-            "vs_dixon_coles": {"n": int(ok_dc.sum()), "machine": round(float(M_[ok_dc].mean()), 4),
-                               "dixon_coles": round(float(D_[ok_dc].mean()), 4),
-                               "machine_minus_dc": boot_diff(M_[ok_dc], D_[ok_dc])},
             "vs_closing_line": {"n": int(ok_cl.sum()), "machine": round(float(M_[ok_cl].mean()), 4),
                                 "closing": round(float(C_[ok_cl].mean()), 4),
                                 "machine_minus_closing": boot_diff(M_[ok_cl], C_[ok_cl])}}

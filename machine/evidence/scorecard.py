@@ -87,8 +87,7 @@ def build() -> dict:
         mine = [r for r in r1 if r["product"] == prod]
         s = S.summary(mine)
         card["products"][prod] = {"verdict": verdict(prod, s.get("graded", 0), s.get("landed_minus_said"), proto),
-                                  "scores": s, "vs_closing_line": S.versus([r for r in mine if r.get("score_settled")], "p_close"),
-                                  "vs_dixon_coles": S.versus([r for r in mine if r.get("score_settled")], "p_dc")}
+                                  "scores": s, "vs_closing_line": S.versus([r for r in mine if r.get("score_settled")], "p_close")}
         card["before_r1"][prod] = S.summary([r for r in rows if r["product"] == prod and r["rules"] != cur])
     lean = [r for r in r1 if r["product"] == "Lean"]
     card["control"] = {"what": "The Machine's leans on matches it stayed silent on. If its real calls know "

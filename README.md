@@ -4,7 +4,25 @@ An autonomous football intelligence that researches the day's top fixtures
 and delivers one evidence-backed pick per fixture (or **NO BET**), plus a
 **Pick of the Day**, ready by 9:00 (Lagos time) every morning.
 
-## How it thinks
+## Admin's standing rules (read these first; never undo them)
+1. **No Dixon-Coles, anywhere.** Removed on 7 Dec 2026 from the scorecard, the league models, the
+   market fit and every fallback. The simulator needs the brain's learned scorelines and refuses to
+   run without them.
+2. **A published pick is final.** Nothing withdraws or changes it (`FROZEN = True` in
+   `machine/finch.py`); later checks are recorded only.
+3. **The Reader is paused** (`ON = False` in `machine/reader.py`); the Anthropic key stays set.
+4. **Wikipedia is read every day** (`machine/feeds/wiki.py`): facts, never a calculation.
+
+## How it decides today (since 5 Dec 2026)
+Brain v2 (`machine/blackbox/live2.py`), two neural networks averaged, reads each match from both
+clubs' last 20 matches (goals, half-times, shots, corners, cards, and what the bookmakers' closing
+prices said before each one) plus the fixture's context (last meetings, runs, table, managers, rest,
+the morning price) and gives a chance for every market. The pick is the market it is surest of among
+those whose own fair price (0.95 / chance) is 1.30 or more, i.e. a chance of 73% or less, and only
+if that chance is at least 65%; otherwise no pick. Bookmakers' prices are among what it reads, but
+the choosing rule uses only its own chances. Matches brain v2 cannot read fall back to the V1 engine's learned models.
+
+## How it thought before (the old engine, kept for its history; not run)
 1. **Observe**: fixtures, stats, injuries, lineups, referee, schedule, odds, weather.
 2. **Understand**: six parameters, each scored 0–100 with a coverage figure:
    S = Σ Wᵢ·Rᵢ (Context 10, Performance 25, Squad 20, Tactical 15, External 10,

@@ -18,17 +18,18 @@ PENALTY_SHARE = 0.10
 
 @dataclass
 class MatchExpectation:
-    """Expected values for one fixture. Goals use a Dixon-Coles model;
-    everything else is a negative binomial with dispersion k."""
+    """Expected values for one fixture. Goals come from a learned scoreline distribution
+    (score_probs); everything else is a negative binomial with dispersion k.
+    Dixon-Coles was removed on Admin's word (7 Dec 2026): no learned scores, no simulation."""
     lam_h: float
     lam_a: float
-    rho: float = -0.05            # Dixon-Coles low-score correlation
+    rho: float = -0.05            # unused since Dixon-Coles was removed (kept so old files still load)
     goal_1h_share: float = 0.44   # share of goals in the 1st half
     stats: dict = field(default_factory=dict)
     # goalscorers: {"home": [(name, share_of_team_goals)], "away": [...]}; the
     # rest of each team's goals belong to "someone else" (incl. own goals)
     players: dict = field(default_factory=dict)
-    # V1: a LEARNED scoreline distribution replaces Dixon-Coles when given:
+    # V1: the LEARNED scoreline distribution (required):
     # 25 probabilities (home 0..4+ x away 0..4+), how "4+" splits (from
     # history), and when goals happen (a histogram of real goal minutes)
     score_probs: object = None
@@ -47,16 +48,6 @@ DEFAULT_STATS = {
     "fouls": (11.0, 11.5, 20.0, 0.48),
     "offsides": (1.9, 1.7, 6.0, 0.50),
 }
-
-
-def dixon_coles_matrix(lam_h: float, lam_a: float, rho: float) -> np.ndarray:
-    g = np.arange(MAX_GOALS + 1)
-    m = np.outer(poisson.pmf(g, lam_h), poisson.pmf(g, lam_a))
-    m[0, 0] *= max(1 - lam_h * lam_a * rho, 1e-9)
-    m[0, 1] *= max(1 + lam_h * rho, 1e-9)
-    m[1, 0] *= max(1 + lam_a * rho, 1e-9)
-    m[1, 1] *= max(1 - rho, 1e-9)
-    return m / m.sum()
 
 
 def _nb(rng, mean, k, size):
@@ -93,9 +84,7 @@ def simulate(exp: MatchExpectation, n: int = 20000, seed: int | None = None) -> 
             hg = np.where(hg == 4, rng.choice(ks, size=n, p=ps), hg)
             ag = np.where(ag == 4, rng.choice(ks, size=n, p=ps), ag)
     else:
-        m = dixon_coles_matrix(exp.lam_h, exp.lam_a, exp.rho)
-        idx = rng.choice(m.size, size=n, p=m.ravel())
-        hg, ag = np.divmod(idx, MAX_GOALS + 1)
+        raise ValueError("no learned scoreline distribution: the Machine no longer falls back to Dixon-Coles")
     hg1 = rng.binomial(hg, exp.goal_1h_share)
     ag1 = rng.binomial(ag, exp.goal_1h_share)
     F.update(hg=hg, ag=ag, tg=hg + ag, hg1=hg1, ag1=ag1, tg1=hg1 + ag1,

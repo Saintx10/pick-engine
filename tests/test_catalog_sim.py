@@ -8,7 +8,16 @@ from machine.simulate import MatchExpectation, simulate, settle, price_all
 
 CAT = [e for e in json.loads((Path(__file__).parents[1] / "machine/catalog/markets.json").read_text())
        if not (e.get("rule") or {}).get("player_slot")]  # player rules: see test_catalog_v2
-F = simulate(MatchExpectation(1.6, 1.1), n=40000, seed=1)
+def _scores(lh, la):
+    """A plain scoreline distribution in the brain's shape: home 0..4+ by away 0..4+ (independent goals)."""
+    from scipy.stats import poisson
+    def side(lam):
+        p = poisson.pmf(np.arange(4), lam)
+        return np.append(p, 1 - p.sum())
+    return np.outer(side(lh), side(la)).ravel()
+
+
+F = simulate(MatchExpectation(1.6, 1.1, score_probs=_scores(1.6, 1.1), tail={4: 0.6, 5: 0.3, 6: 0.1}), n=40000, seed=1)
 
 
 def test_every_rule_evaluates():

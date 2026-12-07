@@ -18,7 +18,7 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import minimize
 
-from .simulate import MatchExpectation, dixon_coles_matrix
+from .simulate import MatchExpectation
 
 STATS = {  # stat -> (home column, away column)
     "goals": ("hg", "ag"), "corners": ("hc", "ac"), "shots": ("hs", "as_"),
@@ -107,25 +107,6 @@ def fit_stat(df: pd.DataFrame, stat: str, as_of: pd.Timestamp) -> StatModel | No
     return m
 
 
-def fit_dc_rho(df: pd.DataFrame, gm: StatModel, as_of: pd.Timestamp) -> float:
-    """Low-score correction, estimated by 1-D likelihood over recent matches."""
-    d = df[(df["date"] < as_of) & (df["date"] >= as_of - pd.Timedelta(days=3 * 365))]
-    d = d[d["home"].isin(gm.teams) & d["away"].isin(gm.teams)]
-    lams = [gm.means(r.home, r.away) for r in d.itertuples()]
-    hg = d["hg"].astype(int).to_numpy(); ag = d["ag"].astype(int).to_numpy()
-    best, best_ll = 0.0, -np.inf
-    for rho in np.linspace(-0.2, 0.1, 31):
-        ll = 0.0
-        for (lh, la), x, y in zip(lams, hg, ag):
-            if x <= 1 and y <= 1:
-                tau = {(0, 0): 1 - lh * la * rho, (0, 1): 1 + lh * rho,
-                       (1, 0): 1 + la * rho, (1, 1): 1 - rho}[(x, y)]
-                ll += np.log(max(tau, 1e-9))
-        if ll > best_ll:
-            best, best_ll = rho, ll
-    return float(best)
-
-
 @dataclass
 class LeagueModel:
     league: str
@@ -162,15 +143,7 @@ def fit_league(df: pd.DataFrame, league: str, as_of: pd.Timestamp, with_rho: boo
     d = df[df["league"] == league]
     stats = {s: fit_stat(d, s, as_of) for s in STATS}
     stats = {k: v for k, v in stats.items() if v is not None}
-    rho = fit_dc_rho(d, stats["goals"], as_of) if with_rho else -0.05
+    rho = -0.05                        # no Dixon-Coles correction is fitted any more (removed 7 Dec 2026)
     return LeagueModel(league, as_of, stats, rho)
 
 
-def goal_probs(exp: MatchExpectation) -> dict:
-    """Exact (non-simulated) probabilities for the main goal markets."""
-    m = dixon_coles_matrix(exp.lam_h, exp.lam_a, exp.rho)
-    g = np.arange(m.shape[0])
-    tot = g[:, None] + g[None, :]
-    return {"home": float(np.tril(m, -1).sum()), "draw": float(np.trace(m)),
-            "away": float(np.triu(m, 1).sum()), "over25": float(m[tot > 2.5].sum()),
-            "btts": float(m[1:, 1:].sum())}

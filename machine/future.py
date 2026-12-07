@@ -30,7 +30,6 @@ from collections import Counter
 
 import numpy as np
 
-from .simulate import dixon_coles_matrix
 
 MIN_SHARE = 0.02      # a scoreline must happen in at least 2% of the futures
 NAME_BAR = 0.25       # a named scorer must score in 25% of the futures with that exact score
@@ -75,7 +74,7 @@ def one_future(F: dict, branch_lams: list, rho: float, pick: dict | None = None,
     if doubt_scores is not None:   # V1: the learned scoreline chances of every doubting mind
         mats = [np.asarray(s, float).reshape(5, 5) for s in doubt_scores]
     else:
-        mats = [dixon_coles_matrix(lh, la, rho) for lh, la in branch_lams] or [None]
+        mats = [None]                  # no learned scorelines: no Dixon-Coles stand-in (removed 7 Dec 2026)
     best = None
     for v, c in zip(vals, counts):
         if c / n < MIN_SHARE:

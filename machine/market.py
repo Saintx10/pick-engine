@@ -9,7 +9,6 @@ from collections import defaultdict
 import numpy as np
 from scipy.optimize import minimize
 
-from .models import goal_probs
 from .simulate import MatchExpectation
 
 # API-Football bet name -> function(value) -> catalog selection id (or None)
@@ -295,23 +294,3 @@ def market_probs(quotes: dict) -> dict:
     return out
 
 
-def anchor_goals(fair: dict, rho: float, half1: float, prior: tuple[float, float]) -> tuple[MatchExpectation, float]:
-    """Find (lam_h, lam_a) whose Dixon-Coles prices best match the market's
-    1X2 and over/under 2.5. Returns the expectation and the fit error."""
-    targets = {}
-    for k_cat, k_mod in (("1x2-home", "home"), ("1x2-away", "away"),
-                         ("over-under-over-2-5", "over25"), ("gg-ng-yes", "btts")):
-        if k_cat in fair:
-            targets[k_mod] = fair[k_cat]
-    if len(targets) < 2:
-        return MatchExpectation(*prior, rho=rho, goal_1h_share=half1), float("nan")
-
-    def loss(x):
-        e = MatchExpectation(float(np.exp(x[0])), float(np.exp(x[1])), rho=rho)
-        p = goal_probs(e)
-        return sum((np.log(p[k] / (1 - p[k])) - np.log(v / (1 - v))) ** 2 for k, v in targets.items())
-
-    x0 = np.log(np.maximum(prior, 0.2))
-    res = minimize(loss, x0, method="Nelder-Mead", options={"xatol": 1e-4, "fatol": 1e-8})
-    lh, la = np.exp(res.x)
-    return MatchExpectation(float(lh), float(la), rho=rho, goal_1h_share=half1), float(res.fun)
