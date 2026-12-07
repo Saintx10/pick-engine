@@ -600,6 +600,18 @@ function openBrain(id){
     ${memList(s.home, s.memory.home)}${memList(s.away, s.memory.away)}`;
   openLayer("dossier");
 }
+async function renderWiki(){
+  // facts from Wikipedia and Wikidata (managers, squads, grounds): read every day, never a calculation
+  const el = $("#wikibox"); if (!el) return;
+  const W = await getJSON("wiki.json").catch(() => null);
+  if (!W || !W.clubs_known) return;
+  const facts = (W.matches || []).filter(m => m.facts.length);
+  const ch = (W.changes || []).slice(0, 15);
+  el.innerHTML = `<h2>From Wikipedia</h2>
+    <p class="note">${n0(W.clubs_known)} clubs read fresh every day: managers, squads, grounds. An edit counts once it has stood three hours.</p>
+    ${facts.length ? `<ul class="cal feeds">${facts.map(m => `<li><span>${esc(m.home.club)} v ${esc(m.away.club)}<br><small>${m.facts.map(esc).join("<br>")}</small></span><span></span></li>`).join("")}</ul>` : ""}
+    ${ch.length ? `<p class="lbl" style="margin-top:12px">What changed lately</p><ul class="cal feeds">${ch.map(c => `<li><span>${esc(c.club)}<br><small>${esc(c.what === "manager" ? `Manager: ${c.from} to ${c.to}` : `${c.player} ${c.what}`)}</small></span><span>${fmt(c.day, {day:"numeric", month:"short"})}</span></li>`).join("")}</ul>` : ""}`;
+}
 async function renderBrain(){
   const box = $("#tab-brain");
   BRAIN = BRAIN || await getJSON("brain.json").catch(() => null);
@@ -622,6 +634,7 @@ async function renderBrain(){
     ${(BRAIN.health || []).length ? `<h2>Its feeds</h2>
     <ul class="cal feeds">${BRAIN.health.map(h => `<li><span><i class="light ${h.light}" aria-hidden="true"></i>${esc(h.name)}<br><small>${esc(h.detail || "")}</small></span><span>${h.light === "off" ? "Off" : h.latest ? fmt(h.latest, {day:"numeric", month:"short"}) : "Never"}</span></li>`).join("")}</ul>
     <p class="note">Green: fresh. Yellow: late. Red: dark. The Machine checks every feed every night.</p>` : ""}
+    <div id="wikibox"></div>
     <h2>Tonight</h2>${S.map(brainCard).join("") || `<p class="note">Nothing to study tonight.</p>`}
     <h2>The Reader</h2>
     ${BRAIN.reader?.on
@@ -632,6 +645,7 @@ async function renderBrain(){
     <ul class="cal" style="margin-top:12px">${(BRAIN.versions || []).slice().reverse().map(x => `<li><span>${esc(x.version)}, ${fmt(x.date, {day:"numeric", month:"short", year:"numeric"})}</span><span>${x.adopted ? "Took over" : "Kept the current one"}${x.judged_on ? `, judged on ${n0(x.judged_on)} matches` : ""}</span></li>`).join("")}</ul>
     ${cur ? `<p class="note">Live now: ${esc(cur.version)}, built ${fmt(cur.date, {day:"numeric", month:"long"})}.</p>` : ""}`;
   box.querySelectorAll("[data-brain]").forEach(a => a.onclick = () => openBrain(a.dataset.brain));
+  renderWiki();
 }
 async function renderSlip(kind){
   if (kind === "finch") return renderFinch();

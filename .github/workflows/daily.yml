@@ -136,6 +136,10 @@ jobs:
       - name: Midnight run (reset, verify, scan, simulate, publish)
         if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
         run: python -m machine.finch run
+      - name: Tonight's clubs as Wikipedia knows them (app/wiki.json; facts only, never a pick)
+        if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full' || env.MODE == 'feeds')
+        run: python -m machine.feeds.wiki board
+        continue-on-error: true
       - name: Republish today from archived odds (no API calls)
         if: env.MODE == 'republish'
         run: python -m machine.finch republish

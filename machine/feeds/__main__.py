@@ -15,10 +15,10 @@ ROOT = Path(__file__).resolve().parents[2]
 STATUS = ROOT / "data" / "v1" / "feeds" / "status.json"
 # how old a feed may get before it is yellow, then red (days)
 LIMITS = {"results": (2, 5), "cups": (4, 10), "managers": (3, 8), "injuries": (2, 5), "referees": (2, 5),
-          "line-ups": (2, 5), "reader": (2, 7)}
+          "line-ups": (2, 5), "reader": (2, 7), "wiki": (1, 3)}
 NAMES = {"results": "League results", "cups": "Cup and European results", "managers": "Managers",
          "injuries": "Injuries and suspensions (Premier League)", "referees": "Referees", "line-ups": "Line-ups",
-         "reader": "The Reader (news)"}
+         "reader": "The Reader (news)", "wiki": "Wikipedia (managers, squads, grounds)"}
 
 
 def load() -> dict:

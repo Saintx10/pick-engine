@@ -1,0 +1,459 @@
+"""Wikipedia and Wikidata: what the world's editors know about every club the Machine meets,
+read fresh every day. Facts only: nothing here is a calculation, and nothing here changes a pick.
+
+    python -m machine.feeds.wiki update    every club: manager, squad, loans, ground, aliases (daily)
+    python -m machine.feeds.wiki board     app/wiki.json: tonight's clubs and the last fortnight's changes
+
+What it keeps (data/v1/wiki/):
+    titles.json      the Machine's club name -> Wikidata id and Wikipedia titles (edit by hand to correct one)
+    clubs.json       per club: manager (English page, home-language page, Wikidata), manager since,
+                     first-team squad, players out on loan, ground, capacity, city, altitude, league,
+                     every name the club goes by, and when each page was last edited
+    changes.jsonl    one line per change seen: a new manager, a player in or out of the squad
+
+The latest, but not the newest minute: a page edit counts only once it has stood for STOOD hours,
+so a vandal's edit (usually reverted within minutes) never reaches the Machine.
+
+Wikimedia asks automated readers to say who they are and to go slowly; this reads one request
+a second, in batches of 50, and backs off when asked. A WIKIMEDIA_TOKEN secret (a free personal
+API token) raises the limits; without one it still works, more slowly if refused.
+"""
+from __future__ import annotations
+
+import glob
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+DIR = ROOT / "data" / "v1" / "wiki"
+TITLES, CLUBS, CHANGES = DIR / "titles.json", DIR / "clubs.json", DIR / "changes.jsonl"
+APP = ROOT / "app" / "wiki.json"
+UA = "pick-engine/1.0 (https://github.com/Saintx10/pick-engine; football research, one request a second)"
+STOOD = 3                 # hours an edit must have stood before the Machine believes it
+PAUSE = 1.0               # seconds between requests
+NEW_PER_RUN = 150         # clubs looked up for the first time per run (the rest wait for tomorrow)
+WD = "https://www.wikidata.org/w/api.php"
+
+# the home-language Wikipedia for each country (Wikidata id of the country -> language code)
+LANG = {"Q29": "es", "Q38": "it", "Q183": "de", "Q142": "fr", "Q45": "pt", "Q55": "nl", "Q43": "tr", "Q41": "el",
+        "Q35": "da", "Q20": "no", "Q34": "sv", "Q155": "pt", "Q414": "es", "Q96": "es", "Q17": "ja", "Q31": "nl",
+        "Q40": "de", "Q39": "de", "Q218": "ro", "Q33": "fi", "Q148": "zh", "Q27": "en", "Q30": "en", "Q16": "en",
+        "Q21": "en", "Q22": "en", "Q145": "en", "Q25": "en"}
+# the manager's line in each language's club infobox
+MANAGER_FIELDS = {"en": ["manager", "head coach", "headcoach", "coach"], "es": ["entrenador", "director técnico"],
+                  "it": ["allenatore"], "de": ["trainer", "cheftrainer"], "fr": ["entraîneur", "entraineur"],
+                  "pt": ["treinador", "técnico"], "nl": ["trainer", "hoofdtrainer", "coach"],
+                  "tr": ["teknik direktör", "teknikdirektör", "antrenör"], "el": ["προπονητής"], "da": ["træner", "cheftræner"],
+                  "no": ["trener", "hovedtrener"], "sv": ["tränare", "huvudtränare"], "ja": ["監督"], "ro": ["antrenor"],
+                  "fi": ["valmentaja", "päävalmentaja"], "zh": ["主教练", "主教練"]}
+CLUB_WORDS = ("football club", "soccer club", "football team", "association football", "fußballverein", "club de fútbol")
+NOT_FIRST_TEAM = re.compile(r"women|femen|ladies|frauen|féminin|femminile|under-\d|u-?\d\d|youth|academy|reserve|"
+                            r"\bb team\b|\bii\b|juvenil|primavera|jong|futsal", re.I)
+
+_token = os.environ.get("WIKIMEDIA_TOKEN")
+_last = [0.0]
+_spent = {"requests": 0, "refused": 0}
+
+
+class Refused(Exception):
+    """Wikimedia said no more for now."""
+
+
+def _get(url: str, params: dict) -> dict:
+    wait = PAUSE - (time.time() - _last[0])
+    if wait > 0:
+        time.sleep(wait)
+    q = urllib.parse.urlencode({**params, "format": "json", "formatversion": 2, "maxlag": 5})
+    headers = {"User-Agent": UA, "Accept-Encoding": "identity"}
+    if _token:
+        headers["Authorization"] = f"Bearer {_token}"
+    for attempt in range(4):
+        _last[0] = time.time()
+        _spent["requests"] += 1
+        try:
+            with urllib.request.urlopen(urllib.request.Request(f"{url}?{q}", headers=headers), timeout=60) as r:
+                body = json.loads(r.read())
+            if (body.get("error") or {}).get("code") == "maxlag":
+                time.sleep(10)
+                continue
+            return body
+        except urllib.error.HTTPError as exc:
+            if exc.code in (429, 503):
+                _spent["refused"] += 1
+                time.sleep(min(int(exc.headers.get("Retry-After") or 0) or 20 * (attempt + 1), 120))
+                continue
+            raise
+    raise Refused(url)
+
+
+def _load(p: Path, default):
+    try:
+        return json.loads(p.read_text())
+    except Exception:
+        return default
+
+
+# ------------------------------------------------------------------ which clubs, and which pages
+def our_clubs(days: int = 60) -> dict:
+    """Every club the Machine has studied in the last `days` days (its name -> competition)."""
+    out = {}
+    cut = (date.today() - timedelta(days=days)).isoformat()
+    for f in sorted(glob.glob(str(ROOT / "data" / "dossiers" / "*.json"))):
+        if Path(f).stem < cut:
+            continue
+        ds = _load(Path(f), [])
+        for d in (ds if isinstance(ds, list) else ds.get("dossiers", [])):
+            comp = d.get("competition")
+            comp = comp.get("name") if isinstance(comp, dict) else comp
+            for side in ("home", "away"):
+                out[d[side]["name"]] = comp
+    for f in sorted(glob.glob(str(ROOT / "data" / "v1" / "reader" / "fixtures-*.json")))[-3:]:
+        for m in _load(Path(f), []):
+            out.setdefault(m["home"], m.get("competition"))
+            out.setdefault(m["away"], m.get("competition"))
+    return out
+
+
+def _clean_name(name: str) -> str:
+    return re.sub(r"\b(FC|CF|SC|AC|AFC|FK|SK|IF|BK|CD|SD|UD|RC|SSC|AS|US)\b\.?", "", name).strip() or name
+
+
+def resolve(name: str) -> dict | None:
+    """The club's Wikidata id, found by name: the first search hit described as a football club
+    that isn't a women's, youth or reserve side."""
+    for q in dict.fromkeys([name, _clean_name(name)]):
+        body = _get(WD, {"action": "wbsearchentities", "search": q, "language": "en", "type": "item", "limit": 10})
+        for hit in body.get("search", []):
+            desc = (hit.get("description") or "").lower()
+            label = hit.get("label") or ""
+            if any(w in desc for w in CLUB_WORDS) and not NOT_FIRST_TEAM.search(desc + " " + label):
+                return {"qid": hit["id"], "label": label, "found_by": q}
+    return None
+
+
+# ------------------------------------------------------------------ Wikidata: the structured facts
+def _claims(e: dict, prop: str) -> list[dict]:
+    return [c for c in (e.get("claims") or {}).get(prop, []) if c.get("rank") != "deprecated"]
+
+
+def _val(c: dict):
+    v = ((c.get("mainsnak") or {}).get("datavalue") or {}).get("value")
+    if isinstance(v, dict) and "id" in v:
+        return v["id"]
+    if isinstance(v, dict) and "time" in v:
+        return v["time"].lstrip("+")[:10]
+    if isinstance(v, dict) and "amount" in v:
+        return float(v["amount"])
+    if isinstance(v, dict) and "latitude" in v:
+        return [v["latitude"], v["longitude"]]
+    return v
+
+
+def _qual(c: dict, prop: str):
+    for q in (c.get("qualifiers") or {}).get(prop, []):
+        v = (q.get("datavalue") or {}).get("value")
+        if isinstance(v, dict) and "time" in v:
+            return v["time"].lstrip("+")[:10]
+    return None
+
+
+def _current(cs: list[dict]) -> dict | None:
+    """The claim that holds today: no end date, the preferred one first, the latest start first."""
+    live = [c for c in cs if not _qual(c, "P582")]
+    live.sort(key=lambda c: (c.get("rank") == "preferred", _qual(c, "P580") or ""), reverse=True)
+    return live[0] if live else None
+
+
+def entities(ids: list[str], props: str = "claims|sitelinks|aliases|labels") -> dict:
+    out = {}
+    for i in range(0, len(ids), 50):
+        body = _get(WD, {"action": "wbgetentities", "ids": "|".join(ids[i:i + 50]), "props": props})
+        out.update(body.get("entities") or {})
+    return out
+
+
+def labels(ids: list[str]) -> dict:
+    ents = entities(sorted(set(i for i in ids if i)), props="labels")
+    return {k: ((v.get("labels") or {}).get("en") or next(iter((v.get("labels") or {}).values()), {})).get("value")
+            for k, v in ents.items()}
+
+
+# ------------------------------------------------------------------ Wikipedia: the pages
+def _strip(s: str) -> str:
+    s = re.sub(r"<ref[^>]*/>|<ref[^>]*>.*?</ref>|<!--.*?-->", "", s, flags=re.S)
+    s = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", s)
+    s = re.sub(r"\{\{(?:nowrap|nobr|small)\|([^{}]*)\}\}", r"\1", s, flags=re.I)
+    s = re.sub(r"\{\{[^{}]*\}\}", "", s)
+    s = re.sub(r"<[^>]+>|'''?", "", s)
+    return re.sub(r"\s+", " ", s).strip(" ,;")
+
+
+def infobox(text: str, field: str) -> str | None:
+    m = re.search(r"^\s*\|\s*" + re.escape(field) + r"\s*=\s*(.*)$", text, re.I | re.M)
+    if not m:
+        return None
+    v = _strip(m.group(1))
+    return v or None
+
+
+def squad(text: str) -> dict:
+    """First-team squad and players out on loan, from the squad templates on the page."""
+    first, loan = [], []
+    heads = [(m.start(), m.group(1).lower()) for m in re.finditer(r"^=+\s*(.*?)\s*=+\s*$", text, re.M)]
+    tpl = re.compile(r"\{\{\s*(?:fs player|football squad player|fs2 player|nat fs player|nat fs g player)\s*\|"
+                     r"((?:[^{}]|\{\{[^{}]*\}\})*)\}\}", re.I)
+    squad_head = None            # the first team is the first section listing players; later ones are B teams
+    for m in tpl.finditer(text):
+        head = next((h for pos, h in reversed(heads) if pos < m.start()), "")
+        if NOT_FIRST_TEAM.search(head) or "former" in head or "retired" in head or "notable" in head:
+            continue
+        if "loan" not in head:
+            squad_head = head if squad_head is None else squad_head
+            if head != squad_head:
+                continue
+        body = re.sub(r"\[\[([^\]|]*)\|([^\]]*)\]\]", r"[[\2]]", m.group(1))     # a link's own pipe isn't a field
+        f = {}
+        for part in body.split("|"):
+            k, _, v = part.partition("=")
+            if _:
+                f[k.strip().lower()] = _strip(v)
+        name = f.get("name")
+        if not name:
+            continue
+        p = {"name": name, "pos": f.get("pos"), "no": f.get("no"), "nat": f.get("nat")}
+        if f.get("other"):
+            p["note"] = f["other"]
+        (loan if "loan" in head else first).append(p)
+    return {"first_team": first, "on_loan": loan}
+
+
+def pages(lang: str, titles: list[str]) -> dict:
+    """{title: {"text", "edited"}}: each page as it stood STOOD hours ago at the latest."""
+    api = f"https://{lang}.wikipedia.org/w/api.php"
+    out, recent = {}, []
+    cut = datetime.now(timezone.utc) - timedelta(hours=STOOD)
+    for i in range(0, len(titles), 50):
+        body = _get(api, {"action": "query", "prop": "revisions", "rvprop": "content|timestamp", "rvslots": "main",
+                          "titles": "|".join(titles[i:i + 50]), "redirects": 1})
+        back = {r["to"]: r["from"] for r in (body.get("query") or {}).get("redirects", [])}
+        for p in (body.get("query") or {}).get("pages", []):
+            if p.get("missing") or not p.get("revisions"):
+                continue
+            title = back.get(p["title"], p["title"])
+            rev = p["revisions"][0]
+            if datetime.fromisoformat(rev["timestamp"].replace("Z", "+00:00")) > cut:
+                recent.append((title, p["title"]))
+            else:
+                out[title] = {"text": rev["slots"]["main"]["content"], "edited": rev["timestamp"]}
+    for title, real in recent:                       # edited in the last few hours: the version before it
+        body = _get(api, {"action": "query", "prop": "revisions", "rvprop": "content|timestamp", "rvslots": "main",
+                          "titles": real, "rvlimit": 1, "rvdir": "older",
+                          "rvstart": cut.strftime("%Y-%m-%dT%H:%M:%SZ")})
+        for p in (body.get("query") or {}).get("pages", []):
+            if p.get("revisions"):
+                rev = p["revisions"][0]
+                out[title] = {"text": rev["slots"]["main"]["content"], "edited": rev["timestamp"], "newer_edit_waiting": True}
+    return out
+
+
+# ------------------------------------------------------------------ the daily read
+def update() -> dict:
+    DIR.mkdir(parents=True, exist_ok=True)
+    titles, old = _load(TITLES, {}), _load(CLUBS, {})
+    clubs = our_clubs()
+    new = [c for c in clubs if c not in titles][:NEW_PER_RUN]
+    try:
+        for c in new:
+            titles[c] = resolve(c) or {"qid": None}
+    except Refused:
+        print("wiki: Wikidata refused the look-ups; the rest wait for tomorrow")
+    TITLES.write_text(json.dumps(titles, indent=1, ensure_ascii=False, sort_keys=True))
+    known = {c: t for c, t in titles.items() if t.get("qid") and c in clubs}
+    if not known:
+        return {"ok": False, "clubs": 0, **_spent}
+    ents = entities(sorted({t["qid"] for t in known.values()}))
+    # the venues (where, how big, how high) and every name that needs a label
+    venue_ids = {q: _val(_current(_claims(e, "P115")) or {}) for q, e in ents.items() if _current(_claims(e, "P115"))}
+    venues = entities(sorted(set(v for v in venue_ids.values() if v)), props="claims|labels") if venue_ids else {}
+    need = []
+    for e in ents.values():
+        for p in ("P286", "P118", "P17"):
+            c = _current(_claims(e, p))
+            if c:
+                need.append(_val(c))
+    for v in venues.values():
+        c = _current(_claims(v, "P131"))
+        if c:
+            need.append(_val(c))
+    names = labels(need)
+    # the pages: English, then each club's home language
+    by_lang = {}
+    for club, t in known.items():
+        e = ents.get(t["qid"]) or {}
+        links = e.get("sitelinks") or {}
+        country = _val(_current(_claims(e, "P17")) or {})
+        lang = LANG.get(country)
+        t["en"] = (links.get("enwiki") or {}).get("title")
+        t["home"] = (lang, (links.get(f"{lang}wiki") or {}).get("title")) if lang and lang != "en" else None
+        if t["en"]:
+            by_lang.setdefault("en", []).append(t["en"])
+        if t["home"] and t["home"][1]:
+            by_lang.setdefault(t["home"][0], []).append(t["home"][1])
+    text = {}
+    for lang, ts in by_lang.items():
+        try:
+            text[lang] = pages(lang, sorted(set(ts)))
+        except Refused:
+            print(f"wiki: {lang}.wikipedia refused; its pages wait for tomorrow")
+            text[lang] = {}
+    today = date.today().isoformat()
+    now = datetime.now(timezone.utc).isoformat(timespec="minutes")
+    book, changes = {}, []
+    for club, t in known.items():
+        e = ents.get(t["qid"]) or {}
+        en = text.get("en", {}).get(t.get("en") or "")
+        home = text.get((t.get("home") or [None])[0] or "", {}).get((t.get("home") or [None, None])[1] or "")
+        coach_c = _current(_claims(e, "P286"))
+        wd_manager = names.get(_val(coach_c)) if coach_c else None
+        en_manager = next((infobox(en["text"], f) for f in MANAGER_FIELDS["en"] if en and infobox(en["text"], f)), None)
+        home_manager = None
+        if home:
+            lang = t["home"][0]
+            home_manager = next((infobox(home["text"], f) for f in MANAGER_FIELDS.get(lang, []) if infobox(home["text"], f)), None)
+        # the latest word: the page edited most recently wins; Wikidata when neither page says
+        said = [(p["edited"], m, src) for p, m, src in ((en, en_manager, "en"), (home, home_manager, (t.get("home") or [""])[0]))
+                if p and m]
+        manager = max(said)[1] if said else wd_manager
+        sq = squad(en["text"]) if en else {"first_team": [], "on_loan": []}
+        if not sq["first_team"] and home:
+            sq = squad(home["text"])
+        vid = venue_ids.get(t["qid"])
+        v = venues.get(vid) or {}
+        city = _val(_current(_claims(v, "P131")) or {}) if v else None
+        rec = {
+            "wikidata": t["qid"], "en_page": t.get("en"), "home_page": t.get("home"),
+            "manager": manager, "manager_by": {"en": en_manager, "home": home_manager, "wikidata": wd_manager},
+            "manager_since": _qual(coach_c, "P580") if coach_c and wd_manager and manager and
+                             wd_manager.split()[-1].lower() in manager.lower() else None,
+            "squad": sq["first_team"], "on_loan": sq["on_loan"],
+            "ground": ((v.get("labels") or {}).get("en") or {}).get("value") if v else
+                      (infobox(en["text"], "ground") if en else None),
+            "capacity": _val(_current(_claims(v, "P1083")) or {}) if v else None,
+            "city": names.get(city), "coords": _val(_current(_claims(v, "P625")) or {}) if v else None,
+            "altitude_m": _val(_current(_claims(v, "P2044")) or {}) if v else None,
+            "league": names.get(_val(_current(_claims(e, "P118")) or {})),
+            "names": sorted({a["value"] for lang in ("en", (t.get("home") or ["en"])[0]) for a in (e.get("aliases") or {}).get(lang, [])}
+                            | {((e.get("labels") or {}).get("en") or {}).get("value") or club}),
+            "edited": {"en": en and en["edited"], "home": home and home["edited"]},
+            "read": now,
+        }
+        if not (en or home):                       # nothing could be read today: keep yesterday's
+            if club in old:
+                book[club] = old[club]
+            continue
+        book[club] = rec
+        was = old.get(club)
+        if was:
+            if was.get("manager") and rec["manager"] and _norm(was["manager"]) != _norm(rec["manager"]):
+                changes.append({"day": today, "club": club, "what": "manager", "from": was["manager"], "to": rec["manager"]})
+            if was.get("squad") and rec["squad"]:
+                a, b = {_norm(p["name"]) for p in was["squad"]}, {_norm(p["name"]) for p in rec["squad"]}
+                for p in rec["squad"]:
+                    if _norm(p["name"]) not in a:
+                        changes.append({"day": today, "club": club, "what": "joined the squad", "player": p["name"]})
+                for p in was["squad"]:
+                    if _norm(p["name"]) not in b:
+                        changes.append({"day": today, "club": club, "what": "left the squad", "player": p["name"]})
+    for c in old:
+        book.setdefault(c, old[c])                 # clubs not studied lately stay as they were last read
+    CLUBS.write_text(json.dumps(book, indent=1, ensure_ascii=False, sort_keys=True))
+    TITLES.write_text(json.dumps(titles, indent=1, ensure_ascii=False, sort_keys=True))
+    if changes:
+        with CHANGES.open("a") as fh:
+            for c in changes:
+                fh.write(json.dumps(c, ensure_ascii=False) + "\n")
+    read = sum(1 for c in known if book.get(c, {}).get("read") == now)
+    return {"ok": read > 0, "clubs": len(clubs), "found": len(known), "read": read, "changes": len(changes),
+            "unfound": sorted(c for c in clubs if c in titles and not titles[c].get("qid")), **_spent}
+
+
+def _norm(s: str) -> str:
+    import unicodedata
+    s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z ]", "", s).strip()
+
+
+# ------------------------------------------------------------------ for the app
+def board(day: str | None = None) -> dict:
+    """app/wiki.json: tonight's clubs as Wikipedia knows them, and the last fortnight's changes."""
+    from zoneinfo import ZoneInfo
+    day = day or datetime.now(ZoneInfo("Africa/Lagos")).date().isoformat()
+    book = _load(CLUBS, {})
+    picks = _load(ROOT / "data" / "picks" / f"{day}.json", {}).get("fixtures") or []
+    if not picks:
+        picks = [{"home": m["home"], "away": m["away"], "kickoff": m["kickoff"], "competition": m.get("competition")}
+                 for m in _load(DIR.parent / "reader" / f"fixtures-{day}.json", [])]
+    since = (date.fromisoformat(day) - timedelta(days=14)).isoformat()
+    recent = []
+    if CHANGES.exists():
+        for line in CHANGES.read_text().splitlines():
+            try:
+                c = json.loads(line)
+            except Exception:
+                continue
+            if c.get("day", "") >= since:
+                recent.append(c)
+
+    def side(club):
+        b = book.get(club) or {}
+        ch = [c for c in recent if c["club"] == club]
+        return {"club": club, "manager": b.get("manager"), "manager_since": b.get("manager_since"),
+                "squad_size": len(b.get("squad") or []), "on_loan": len(b.get("on_loan") or []),
+                "ground": b.get("ground"), "capacity": b.get("capacity"), "city": b.get("city"),
+                "altitude_m": b.get("altitude_m"), "page": b.get("en_page"), "changes": ch}
+
+    matches = []
+    for r in picks:
+        h, a = side(r["home"]), side(r["away"])
+        facts = []
+        for s in (h, a):
+            if s["manager_since"] and (date.fromisoformat(day) - date.fromisoformat(s["manager_since"])).days <= 60:
+                facts.append(f"{s['club']}: new manager, {s['manager']} (since {s['manager_since']})")
+            for c in s["changes"]:
+                facts.append(f"{s['club']}: " + (f"manager {c['from']} to {c['to']}" if c["what"] == "manager"
+                                                 else f"{c['player']} {c['what']}"))
+        if h.get("city") and h["city"] == a.get("city"):
+            facts.append(f"Same city ({h['city']}): a local derby")
+        if h.get("altitude_m") and h["altitude_m"] >= 1500:
+            facts.append(f"Played at {int(h['altitude_m']):,} m above sea level")
+        matches.append({"home": h, "away": a, "kickoff": r.get("kickoff"), "facts": facts})
+    doc = {"date": day, "generated_at": datetime.now(timezone.utc).isoformat(timespec="minutes"),
+           "matches": matches, "changes": sorted(recent, key=lambda c: c["day"], reverse=True)[:60],
+           "clubs_known": len(book)}
+    APP.write_text(json.dumps(doc, indent=1, ensure_ascii=False))
+    return doc
+
+
+if __name__ == "__main__":
+    if sys.argv[1:2] == ["update"]:
+        from .__main__ import record
+        try:
+            r = update()
+            record("wiki", r["ok"], f"{r.get('read', 0)} of {r.get('clubs', 0)} clubs read; {r.get('changes', 0)} changes"
+                   + (f"; {len(r['unfound'])} clubs not found" if r.get("unfound") else ""),
+                   date.today().isoformat() if r["ok"] else None)
+            print(json.dumps(r, ensure_ascii=False)[:3000])
+        except Exception as exc:
+            record("wiki", False, f"failed: {repr(exc)[:100]}")
+            raise
+        board()
+    elif sys.argv[1:2] == ["board"]:
+        print(json.dumps(board(sys.argv[2] if len(sys.argv) > 2 else None), ensure_ascii=False)[:2000])
