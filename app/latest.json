@@ -360,7 +360,7 @@
    "competition": "Liga Profesional Argentina",
    "home": "River Plate",
    "away": "Independiente",
-   "final_score": null,
+   "final_score": "6-1",
    "from": "2026-12-06",
    "product": "Machine",
    "pick": {
@@ -368,7 +368,7 @@
     "selection": "Over 0.5",
     "min_odds": 1.3,
     "label": null,
-    "result": null,
+    "result": "win",
     "withdrawn": false,
     "chance": 0.7302,
     "normal": 0.788
@@ -382,7 +382,10 @@
    },
    "prediction": {
     "score": "1-0",
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    }
   },
   {
@@ -594,7 +597,7 @@
    "competition": "Liga Profesional Argentina",
    "home": "River Plate",
    "away": "Independiente",
-   "final_score": null,
+   "final_score": "6-1",
    "from": "2026-12-06",
    "product": "The Number",
    "pick": {
@@ -602,7 +605,7 @@
     "selection": "Home/Draw & No",
     "min_odds": 1.3,
     "label": null,
-    "result": null,
+    "result": "lose",
     "withdrawn": false,
     "chance": 0.73,
     "normal": 0.5083
@@ -616,7 +619,10 @@
    },
    "prediction": {
     "score": "1-0",
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    }
   }
  ]
