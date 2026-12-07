@@ -80,15 +80,15 @@
   },
   {
    "version": "R14",
-   "from": "2026-12-08",
-   "fingerprint": "ae6cc648b0ef466b",
-   "note": "Admin, 7 Dec: a pick is never chosen because its price is short (\"less risky\"). Every call at odds of 1.30 or more (Relevant, Irrelevant, The Number; Doctrine D3 SPEAK ONLY AT ODDS >= 1.30), Admin's One between 1.50 and 2.50. Among the calls it trusts (more likely to land than not), brain v2, the V1 fallback and Admin's One all choose the one furthest above an ordinary match, never by chance or price. Dixon-Coles removed everywhere the same day (no rule constant; the scorecard compares with the closing line only). R13 evidence is kept apart."
+   "from": "2026-12-07",
+   "fingerprint": "8c01706ec397c0ea",
+   "note": "Admin, 7 Dec: a pick is never chosen because its price is short (\"less risky\"). Every call at odds of 1.30 or more (Relevant, Irrelevant, The Number; Doctrine D3 SPEAK ONLY AT ODDS >= 1.30); Admin's One at 1.50 or more, no upper limit. Among the calls it trusts (more likely to land than not), brain v2, the V1 fallback, Admin's One and every leg of The Number are chosen as the call furthest above an ordinary match, never by chance or price (The Number's 70% rule is gone: NUMBER SURE 0.50). In force from 7 Dec by Admin's word: the day was re-decided at about 18:00 Lagos; matches already under way kept their R13 calls. Dixon-Coles removed everywhere the same day. R13 evidence is kept apart."
   }
  ],
  "version": "R14",
- "fingerprint": "ae6cc648b0ef466b",
+ "fingerprint": "8c01706ec397c0ea",
  "rules": {
-  "doctrine": "DOCTRINE D3\n# Written by Admin on 5 December 2026: Admin's One sits between 1.50 and 2.50.\n# Admin, 7 December 2026: every call (Relevant, Irrelevant, The Number) at odds of 1.30 or more; a pick is never chosen because its price is short (\"less risky\"): among the calls it trusts, the one furthest above an ordinary match.\nSPEAK WHEN ABOVE NORMAL >= 0.14\nSPEAK ONLY AT ODDS >= 1.30\nLIMIT CARDS TO 3 PER DAY\nLIMIT CORNERS TO 3 PER DAY\nLIMIT OTHERS TO 3 PER DAY\nLISTEN early_prices\nLISTEN team_sheets\nLISTEN table_and_form\nLISTEN shots_and_rates\nLISTEN cup_history\nNUMBER SURE 0.70 LEGS 6 KINDS 2\nONE ODDS 1.50 TO 2.50 HOLD 0.90\nMUTABLE LIMIT LISTEN SPEAK\n",
+  "doctrine": "DOCTRINE D3\n# Written by Admin on 5 December 2026; Admin, 7 December: Admin's One at 1.50 or more, no upper limit; The Number by the same rule as every pick.\n# Admin, 7 December 2026: every call (Relevant, Irrelevant, The Number) at odds of 1.30 or more; a pick is never chosen because its price is short (\"less risky\"): among the calls it trusts, the one furthest above an ordinary match.\nSPEAK WHEN ABOVE NORMAL >= 0.14\nSPEAK ONLY AT ODDS >= 1.30\nLIMIT CARDS TO 3 PER DAY\nLIMIT CORNERS TO 3 PER DAY\nLIMIT OTHERS TO 3 PER DAY\nLISTEN early_prices\nLISTEN team_sheets\nLISTEN table_and_form\nLISTEN shots_and_rates\nLISTEN cup_history\nNUMBER SURE 0.50 LEGS 6 KINDS 2\nONE ODDS 1.50 OR MORE HOLD 0.90\nMUTABLE LIMIT LISTEN SPEAK\n",
   "machine": {
    "pick_bar_from": "the Doctrine's SPEAK statement",
    "choose_by": "strength (how far above an ordinary match)",
@@ -145,7 +145,7 @@
    ]
   },
   "number": {
-   "sure": 0.7,
+   "sure": 0.5,
    "max_legs": 6,
    "kind_cap": 2,
    "independence": "p_if_machine_loses >= sure; never Finch's match"
@@ -153,7 +153,7 @@
   "the_one": {
    "odds": [
     1.5,
-    2.5
+    Infinity
    ],
    "hold": 0.9,
    "reliability": 0.85,

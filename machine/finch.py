@@ -949,11 +949,10 @@ NUMBER_SURE, NUMBER_MAX = DOCTRINE.number_sure, DOCTRINE.number_legs
 
 
 def number(doc: dict) -> dict:
-    """The Number: the odds the day deserves. No target: every call the
-    Machine is very sure of today (it knows something, and it holds at 70%+
-    in its worst case), one per match, up to six, strongest first. A strong
-    day gives a long slip, a thin day a short one; fewer than two and The
-    Number is silent."""
+    """The Number: the odds the day deserves. No target. Admin, 7 Dec: the same rule as every pick:
+    on each match, of the calls it trusts at 1.30 or more that are more likely to land than not, the
+    one furthest above an ordinary match (never the safest-looking); one per match, up to six, the
+    furthest above normal first. Fewer than two and The Number is silent."""
     now = datetime.now(TZ)
     best = []
     one = doc.get("the_one") or {}
@@ -961,10 +960,11 @@ def number(doc: dict) -> dict:
         if datetime.fromisoformat(r["kickoff"]) <= now or r["fixture_id"] == one.get("fixture_id"):
             continue                       # Finch's match is his alone
         cands = [c for c in list(r.get("options") or []) if c and c.get("knows")
-                 and (c.get("p_worst") or 0) >= NUMBER_SURE and not c.get("withdrawn") and free_of_pick(r, c, NUMBER_SURE)]
+                 and (c.get("p_worst") or 0) >= NUMBER_SURE and not c.get("withdrawn") and free_of_pick(r, c, NUMBER_SURE)
+                 and ((c["odds_seen"] if c.get("priced") and c.get("odds_seen") else c.get("min_odds")) or 0) >= DOCTRINE.min_odds]
         if cands:
-            c = max(cands, key=lambda c: c["p_worst"])
-            best.append((c["p_worst"], r, c))
+            c = max(cands, key=lambda c: c.get("above_normal") or 0)
+            best.append((c.get("above_normal") or 0, r, c))
     best.sort(key=lambda x: -x[0])
     kinds, legs = {}, []
     for pw, r, c in best:
@@ -992,7 +992,7 @@ def number(doc: dict) -> dict:
 FINCH_LEDGER = ROOT / "data" / "v1" / "finch_ledger.json"
 
 
-FINCH_LO, FINCH_HI = DOCTRINE.one_lo, DOCTRINE.one_hi   # The One is a call at about 2.00
+FINCH_LO, FINCH_HI = DOCTRINE.one_lo, DOCTRINE.one_hi   # Admin's One: 1.50 or more, no upper limit (7 Dec)
 FINCH_HOLD = DOCTRINE.one_hold  # on a match the Machine picked: keeps 90% of its chance even where the Machine's pick loses
 
 

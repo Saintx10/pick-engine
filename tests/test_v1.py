@@ -38,9 +38,9 @@ def test_number_and_the_one_from_sure_calls():
     from machine import finch
     fx = []
     for i in range(8):
-        c = {"id": f"m{i}", "market": "Over/Under", "selection": "Over 1.5", "p_base": 0.75, "p_worst": 0.66 + 0.01 * i,
+        c = {"id": f"m{i}", "market": "Over/Under", "selection": "Over 1.5", "p_base": 0.75, "p_worst": 0.45 + 0.03 * i,
              "bar": 0.6, "room": 0.04, "odds_seen": 1.35, "priced": True, "min_odds": 1.35, "knows": True,
-             "reliability": 0.9}
+             "reliability": 0.9, "above_normal": 0.30 - 0.03 * i}       # the less sure, the more it knows
         fx.append({"fixture_id": i, "kickoff": "2030-01-01T20:00:00+01:00", "competition": "X", "home": f"H{i}",
                    "away": f"A{i}", "pick": None, "options": [c]})
     two = {"id": "two", "market": "1X2", "selection": "Draw", "p_worst": 0.5, "min_odds": 2.0, "knows": True,
@@ -54,7 +54,8 @@ def test_number_and_the_one_from_sure_calls():
     doc["the_one"] = one
     n = finch.number(doc)
     ids = [l["fixture_id"] for l in n["legs"]]
-    assert all(i >= 4 for i in ids) and 7 not in ids and 2 <= len(ids) <= 6   # 70%+ calls, never Finch's match
+    # more likely than not (matches 2..), furthest above normal first, never Finch's match, at most six
+    assert sorted(ids) == [2, 3, 4, 5, 6] and 7 not in ids
 
 
 def test_finch_and_number_never_ride_on_the_machines_pick():

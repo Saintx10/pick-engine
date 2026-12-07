@@ -59,7 +59,8 @@ class Doctrine:
         for g in GROUPS:
             L.append(f"{'IGNORE' if g in self.ignore else 'LISTEN'} {g}")
         L.append(f"NUMBER SURE {self.number_sure:.2f} LEGS {self.number_legs} KINDS {self.number_kinds}")
-        L.append(f"ONE ODDS {self.one_lo:.2f} TO {self.one_hi:.2f} HOLD {self.one_hold:.2f}")
+        L.append(f"ONE ODDS {self.one_lo:.2f} OR MORE HOLD {self.one_hold:.2f}" if self.one_hi == float("inf")
+                 else f"ONE ODDS {self.one_lo:.2f} TO {self.one_hi:.2f} HOLD {self.one_hold:.2f}")
         L.append("MUTABLE " + " ".join(sorted(self.mutable)))
         return "\n".join(L) + "\n"
 
@@ -72,6 +73,8 @@ PATTERNS = [
     (r"(LISTEN|IGNORE) (\w+)", lambda d, m: _listen(d, m[1], m[2])),
     (r"NUMBER SURE (0\.\d+) LEGS (\d) KINDS (\d)",
      lambda d, m: replace(d, number_sure=float(m[1]), number_legs=int(m[2]), number_kinds=int(m[3]))),
+    (r"ONE ODDS (\d\.\d+) OR MORE HOLD (0\.\d+)",
+     lambda d, m: replace(d, one_lo=float(m[1]), one_hi=float("inf"), one_hold=float(m[2]))),
     (r"ONE ODDS (\d\.\d+) TO (\d\.\d+) HOLD (0\.\d+)",
      lambda d, m: replace(d, one_lo=float(m[1]), one_hi=float(m[2]), one_hold=float(m[3]))),
     (r"MUTABLE ([A-Z ]+)", lambda d, m: replace(d, mutable=frozenset(m[1].split()))),
@@ -112,8 +115,8 @@ def validate(d: Doctrine) -> None:
     assert 1.0 <= d.min_odds <= 3.0, "odds floor out of bounds"
     assert all(1 <= v <= 6 for v in d.limits.values()), "LIMIT out of bounds"
     assert len(d.ignore) <= 3, "it may not stop listening to most of what it knows"
-    assert 0.55 <= d.number_sure <= 0.95 and 2 <= d.number_legs <= 8 and 1 <= d.number_kinds <= 4
-    assert 1.20 <= d.one_lo < d.one_hi <= 5.0 and 0.5 <= d.one_hold <= 1.0
+    assert 0.50 <= d.number_sure <= 0.95 and 2 <= d.number_legs <= 8 and 1 <= d.number_kinds <= 4
+    assert 1.20 <= d.one_lo < d.one_hi and (d.one_hi <= 5.0 or d.one_hi == float("inf")) and 0.5 <= d.one_hold <= 1.0
     assert d.mutable <= MUTABLE_OK, "the Machine may never be given more than SPEAK, LIMIT and LISTEN"
 
 
