@@ -214,6 +214,7 @@ def teamsheet(lo: int = 25, hi: int = 95):
     ds = {d["fixture_id"]: d for d in load_dossiers(day, models)}
     api = feed(day=day)
     from .market import parse_odds
+    refs = _late_referees(day, [ds[r["fixture_id"]] for r in soon if r["fixture_id"] in ds])
     for r in soon:
         d = ds.get(r["fixture_id"])
         if not d:
@@ -238,7 +239,7 @@ def teamsheet(lo: int = 25, hi: int = 95):
                 print("odds", exc)
         ids = tuple(x["id"] for x in (r.get("pick"),) if x)
         new = analyse([d], art, version, models, force={r["fixture_id"]: ids}, record=False)[0]
-        r["teamsheet"] = {"checked_at": db.now(), "confirmed_xi": bool(xi)}
+        r["teamsheet"] = {"checked_at": db.now(), "confirmed_xi": bool(xi), "referee": refs.get(r["fixture_id"])}
         # the correct score and scorers, re-read with the real XI, still telling the same story as the pick
         fut = (new.get("_futures") or {}).get((r.get("pick") or {}).get("id")) or new.get("prediction")
         if fut and not FROZEN:
@@ -287,6 +288,41 @@ def blind_spots(day: str, r: dict) -> None:
                              "seen": r.get("seen"), "was_pick": bool(r.get("pick") and r["pick"].get("result") == "lose"),
                              "missed": [{"market": o["market"], "selection": o.get("selection"), "p": o.get("p_base")}
                                         for o in lost[:6]]}) + "\n")
+
+
+def _late_referees(day: str, dossiers: list[dict]) -> dict:
+    """football-data.org names referees only on match day, after the night run has decided
+    (7 Dec: none at 00:47 or 09:18 UTC, all 42 by 20:01 UTC). The team-sheet check, about
+    an hour before kickoff, asks again for the matches that still have none.
+    Returns {fixture_id: referee name}; never raises."""
+    todo = [d for d in dossiers if not d.get("referee_name")]
+    out = {d["fixture_id"]: d["referee_name"] for d in dossiers if d.get("referee_name")}
+    if not todo:
+        return out
+    try:
+        fdo = football_data_org.matches(day, window_end(day).date().isoformat()) or []
+    except Exception as exc:
+        print("late referees", repr(exc)[:120])
+        return out
+    for d in todo:
+        for m in fdo:
+            if m.get("referee") and m["kickoff"][:10] == d["kickoff"][:10] \
+                    and match(d["home"]["name"], [m["home"]]) and match(d["away"]["name"], [m["away"]]):
+                d["referee_name"] = m["referee"]
+                try:
+                    d["referee"] = referee_profile(m["referee"]) or d.get("referee")
+                except Exception:
+                    pass
+                out[d["fixture_id"]] = m["referee"]
+                break
+    try:
+        from .feeds.__main__ import record
+        if out:
+            record("referees", True, f"{len(out)} of {len(dossiers)} matches kicking off soon (team-sheet check)", day)
+    except Exception:
+        pass
+    print(f"late referees: {len(out)} of {len(dossiers)}")
+    return out
 
 
 def referee_profile(name: str) -> dict | None:
