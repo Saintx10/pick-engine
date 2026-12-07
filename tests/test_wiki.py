@@ -76,3 +76,12 @@ def test_the_season_and_the_club_history():
     assert h["last_season"]["moved"] == "promoted" and h["last_season"]["finish"].startswith("Championship, 1st")
     assert h["this_season"]["position"] == "9th" and h["this_season"]["league"] == "Premier League"
     assert h["this_season"]["top_scorer"] == "A. Striker (7)"
+
+
+def test_managers_read_plainly_from_every_kind_of_page():
+    season = "{{Infobox football club season\n| manager = [[Paulo Fonseca]]<br>[[Jorge Maciel]] (caretaker)<br>[[Carlos Vicens]]\n| stadium_title =\n| stadium = Groupama\n}}"
+    assert W._person(W.infobox(season, "manager"), last=True) == "Carlos Vicens"    # the season's latest
+    assert W.infobox(season, "stadium_title") is None                              # an empty line stays empty
+    assert W._person("曺貴裁") is None and W._person("Ιμανόλ Αλγουαθίλ}}") is None   # not Latin letters
+    assert W._person("Eugen Polanski Jan-Moritz Lichte Alexander Blessin") is None
+    assert W.same_person("Ferran Costa Pinazo", "Ferran Costa")

@@ -167,7 +167,7 @@ def resolve(name: str, competition: str | None = None) -> dict | None:
         for p in hits:
             qid = (p.get("pageprops") or {}).get("wikibase_item")
             if qid and _is_club(p.get("description"), p.get("title")) \
-                    and _norm(_clean_name(name)).split()[0] in _norm(p.get("title", "")):
+                    and _norm(_clean_name(name)).split()[0] in _norm(p.get("title", "")).split():
                 return {"qid": qid, "label": p.get("title"), "found_by": f"wikipedia: {q}"}
     return None
 
@@ -225,12 +225,13 @@ def _strip(s: str) -> str:
     s = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", s)
     s = re.sub(r"\{\{(?:nowrap|nobr|small)\|([^{}]*)\}\}", r"\1", s, flags=re.I)
     s = re.sub(r"\{\{[^{}]*\}\}", "", s)
+    s = re.sub(r"<br\s*/?>|\{\{\s*(?:plainlist|ubl|unbulleted list)\s*\|", " / ", s, flags=re.I)
     s = re.sub(r"<[^>]+>|'''?", "", s)
     return re.sub(r"\s+", " ", s).strip(" ,;")
 
 
 def infobox(text: str, field: str) -> str | None:
-    m = re.search(r"^\s*\|\s*" + re.escape(field) + r"\s*=\s*(.*)$", text, re.I | re.M)
+    m = re.search(r"^[ \t]*\|[ \t]*" + re.escape(field) + r"[ \t]*=[ \t]*(.*)$", text, re.I | re.M)
     if not m:
         return None
     v = _strip(m.group(1))
@@ -401,10 +402,11 @@ def update() -> dict:
         season_manager = next((infobox(sp["text"], f) for f in ("manager", "head coach", "headcoach", "coach")
                                if sp and infobox(sp["text"], f)), None)
         said = [(p["edited"], m, src) for p, m, src in ((en, en_manager, "en"), (home, home_manager, (t.get("home") or [""])[0]),
-                                                         (sp, season_manager, "season page")) if p and m]
+                                                         (sp, season_manager, "season page"))
+                if p and m and (VACANT.search(m) or _person(m, last=src == "season page"))]
         latest = max(said) if said else None              # the page edited most recently has the latest word
         vacant = bool(latest and VACANT.search(latest[1]))
-        manager = _person(latest[1]) if latest else _person(wd_manager)
+        manager = _person(latest[1], last=latest[2] == "season page") if latest else _person(wd_manager)
         sq = squad(en["text"]) if en else {"first_team": [], "on_loan": []}
         if not sq["first_team"] and home:
             sq = squad(home["text"])
@@ -498,13 +500,23 @@ def history(e: dict, en: dict | None, season: dict | None, season_title: str | N
     return h
 
 
-def _person(s: str | None) -> str | None:
-    """A manager's name as a page gives it, without '(caretaker)' and the like; None for a vacant post."""
+def _person(s: str | None, last: bool = False) -> str | None:
+    """A manager's name as a page gives it, without '(caretaker)' and the like; None for a vacant post,
+    for anything that isn't a plausible name, and for a name not written in Latin letters (a Japanese or
+    Greek page's spelling of the same man would look like a new manager). `last`: a season page lists
+    the season's managers in order, so today's is the last."""
     if not s or VACANT.search(s):
         return None
-    s = re.sub(r"\s*\(.*?\)|\s*\[.*?\]", "", s).strip(" ,;/")
-    s = re.split(r"\s*(?:/|;| and | & )\s*", s)[0]
-    return s if 2 <= len(s) <= 60 and not re.search(r"\d{3}", s) else None
+    s = re.sub(r"\s*\(.*?\)|\s*\[.*?\]|[{}|=]", " ", s).strip(" ,;/")
+    parts = [x.strip() for x in re.split(r"\s*(?:/|;|,| and | & )\s*", s) if x.strip()]
+    if not parts:
+        return None
+    s = parts[-1] if last else parts[0]
+    if not (2 <= len(s) <= 40 and 1 <= len(s.split()) <= 4 and not re.search(r"\d", s)):
+        return None
+    if len(_norm(s).replace(" ", "")) < 0.8 * len(re.sub(r"[\s.'-]", "", s)):
+        return None                       # not Latin letters
+    return s
 
 
 def same_person(a: str | None, b: str | None) -> bool:
@@ -515,6 +527,8 @@ def same_person(a: str | None, b: str | None) -> bool:
     if a == b:
         return True
     ta, tb = a.split(), b.split()
+    if len(ta) >= 2 and len(tb) >= 2 and (set(ta) <= set(tb) or set(tb) <= set(ta)):
+        return True
     if ta[-1] != tb[-1]:
         return False
     return len(ta) == 1 or len(tb) == 1 or ta[0][0] == tb[0][0]     # Simone and Filippo Inzaghi are two men
