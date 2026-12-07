@@ -76,27 +76,37 @@ def _get(url: str, params: dict) -> dict:
     wait = PAUSE - (time.time() - _last[0])
     if wait > 0:
         time.sleep(wait)
-    q = urllib.parse.urlencode({**params, "format": "json", "formatversion": 2, "maxlag": 5})
+    # maxlag 30: Wikidata's servers often lag past 5 s, and with 5 it refused us all day (7 Dec)
+    q = urllib.parse.urlencode({**params, "format": "json", "formatversion": 2, "maxlag": 30})
     headers = {"User-Agent": UA, "Accept-Encoding": "identity"}
     if _token:
         headers["Authorization"] = f"Bearer {_token}"
-    for attempt in range(4):
+    why = None
+    for attempt in range(5):
         _last[0] = time.time()
         _spent["requests"] += 1
         try:
             with urllib.request.urlopen(urllib.request.Request(f"{url}?{q}", headers=headers), timeout=60) as r:
                 body = json.loads(r.read())
-            if (body.get("error") or {}).get("code") == "maxlag":
-                time.sleep(10)
+                wait = int(r.headers.get("Retry-After") or 0)
+            err = (body.get("error") or {}).get("code") or ""
+            if err == "maxlag":
+                why = f"maxlag: {(body.get('error') or {}).get('info', '')[:80]}"
+                time.sleep(max(wait, 15))
+                continue
+            if err.startswith("mwoauth"):                  # the token was refused: carry on without it
+                print("wiki: Wikimedia refused the token:", err, "- reading without it")
+                headers.pop("Authorization", None)
                 continue
             return body
         except urllib.error.HTTPError as exc:
             if exc.code in (429, 503):
                 _spent["refused"] += 1
+                why = f"HTTP {exc.code}"
                 time.sleep(min(int(exc.headers.get("Retry-After") or 0) or 30 * (attempt + 1), 180))
                 continue
             raise
-    raise Refused(url)
+    raise Refused(f"{url} ({why})")
 
 
 def _load(p: Path, default):
@@ -288,8 +298,20 @@ def pages(lang: str, titles: list[str]) -> dict:
 
 
 # ------------------------------------------------------------------ the daily read
+def whoami() -> str | None:
+    """With a token: the Wikimedia account it reads as (None when it reads anonymously)."""
+    if not _token:
+        return None
+    try:
+        u = (_get("https://meta.wikimedia.org/w/api.php", {"action": "query", "meta": "userinfo"}).get("query") or {}).get("userinfo") or {}
+        return None if u.get("anon") is not None else u.get("name")
+    except Exception:
+        return None
+
+
 def update() -> dict:
     DIR.mkdir(parents=True, exist_ok=True)
+    print("wiki: reading as", whoami() or "anonymous")
     titles, old = _load(TITLES, {}), _load(CLUBS, {})
     clubs = our_clubs()
     today_ = date.today().isoformat()
@@ -299,17 +321,17 @@ def update() -> dict:
     try:
         for c in new:
             titles[c] = resolve(c, clubs.get(c)) or {"qid": None, "tried": today_}
-    except Refused:
-        print("wiki: Wikidata refused the look-ups; the rest wait for tomorrow")
+    except Refused as exc:
+        print("wiki: Wikidata refused the look-ups; the rest wait for tomorrow:", exc)
     TITLES.write_text(json.dumps(titles, indent=1, ensure_ascii=False, sort_keys=True))
     known = {c: t for c, t in titles.items() if t.get("qid") and c in clubs}
     if not known:
         return {"ok": False, "clubs": 0, **_spent}
     try:
         ents = entities(sorted({t["qid"] for t in known.values()}))
-    except Refused:                     # Wikimedia said no for now: yesterday's facts stand, the light goes yellow
-        print("wiki: Wikidata refused; yesterday's facts stand")
-        return {"ok": False, "refused": True, "clubs": len(clubs), "found": len(known), "read": 0, "changes": 0, **_spent}
+    except Refused as exc:              # Wikimedia said no for now: yesterday's facts stand, the light goes yellow
+        print("wiki: Wikidata refused; yesterday's facts stand:", exc)
+        return {"ok": False, "refused_today": True, "clubs": len(clubs), "found": len(known), "read": 0, "changes": 0, **_spent}
     # the venues (where, how big, how high) and every name that needs a label
     venue_ids = {q: _val(_current(_claims(e, "P115")) or {}) for q, e in ents.items() if _current(_claims(e, "P115"))}
     try:
@@ -581,7 +603,7 @@ if __name__ == "__main__":
         from .__main__ import record
         try:
             r = update()
-            record("wiki", r["ok"], ("Wikimedia refused today's reading; yesterday's facts stand" if r.get("refused") else
+            record("wiki", r["ok"], ("Wikimedia refused today's reading; yesterday's facts stand" if r.get("refused_today") else
                                      f"{r.get('read', 0)} of {r.get('clubs', 0)} clubs read; {r.get('changes', 0)} changes")
                    + (f"; {len(r['unfound'])} clubs not found" if r.get("unfound") else ""),
                    date.today().isoformat() if r["ok"] else None)
