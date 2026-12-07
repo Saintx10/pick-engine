@@ -78,8 +78,10 @@ def managers() -> dict:
 
 
 def _call(prompt: str) -> tuple[dict | None, float]:
-    body = {"model": MODEL, "max_tokens": 900,
-            "tools": [{"type": "web_search_20260209", "name": "web_search", "max_uses": SEARCHES}],
+    # web_search_20250305: with Haiku 5.5 the 20260209 tool rejected every query (invalid_tool_input,
+    # 7 Dec), so the Reader searched nothing. Haiku thinks first: 900 tokens ran out before the JSON.
+    body = {"model": MODEL, "max_tokens": 3000,
+            "tools": [{"type": "web_search_20250305", "name": "web_search", "max_uses": SEARCHES}],
             "messages": [{"role": "user", "content": prompt}]}
     req = urllib.request.Request(API, data=json.dumps(body).encode(), method="POST", headers={
         "x-api-key": os.environ["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01", "content-type": "application/json"})
