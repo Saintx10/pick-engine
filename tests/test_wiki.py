@@ -61,3 +61,18 @@ def test_the_brain_keeps_a_manager_spelt_differently_but_takes_a_new_one(monkeyp
     monkeypatch.setattr(RD, "managers", lambda: {})
     got = L2._live_managers(pd.DataFrame())
     assert got == {"Villarreal": "Inigo Perez", "Crystal Palace": "Thomas Frank"}
+
+
+def test_the_season_and_the_club_history():
+    from datetime import date
+    assert W.season_now("Q145", date(2026, 12, 7)) == "2026–27"      # England: August to May
+    assert W.season_now("Q155", date(2026, 12, 7)) == "2026"              # Brazil: the calendar year
+    assert W.season_now("Q29", date(2027, 3, 1)) == "2026–27"
+    page = {"text": "{{Infobox football club\n| season = 2025–26\n| position = [[EFL Championship|Championship]], 1st of 24 (promoted)\n}}",
+            "edited": "2026-12-06T10:00:00Z"}
+    season = {"text": "{{Infobox football club season\n| league = [[Premier League]]\n| league result = 9th\n| league topscorer = [[A. Striker]] (7)\n}}",
+              "edited": "2026-12-07T08:00:00Z"}
+    h = W.history({}, page, season, "2026–27 Club F.C. season")
+    assert h["last_season"]["moved"] == "promoted" and h["last_season"]["finish"].startswith("Championship, 1st")
+    assert h["this_season"]["position"] == "9th" and h["this_season"]["league"] == "Premier League"
+    assert h["this_season"]["top_scorer"] == "A. Striker (7)"

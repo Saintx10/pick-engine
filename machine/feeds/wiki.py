@@ -133,17 +133,32 @@ def _clean_name(name: str) -> str:
     return re.sub(r"\b(FC|CF|SC|AC|AFC|FK|SK|IF|BK|CD|SD|UD|RC|SSC|AS|US)\b\.?", "", name).strip() or name
 
 
-def resolve(name: str) -> dict | None:
-    """The club's Wikidata id, found by name: the first search hit described as a football club
-    that isn't a women's, youth or reserve side."""
+def _is_club(desc: str, label: str) -> bool:
+    desc = (desc or "").lower()
+    return any(w in desc for w in CLUB_WORDS) and not NOT_FIRST_TEAM.search(desc + " " + (label or "")) \
+        and not NOT_A_CLUB.search(desc)
+
+
+def resolve(name: str, competition: str | None = None) -> dict | None:
+    """The club's Wikidata id. First Wikidata's own search (the first hit described as a football
+    club that isn't a women's, youth or reserve side); then Wikipedia's full-text search for
+    '<name> football club' (and the competition), which finds clubs whose short name is mostly a
+    city or a word ('Braga', 'Bahia', 'Start')."""
     for q in dict.fromkeys([name, _clean_name(name)]):
-        body = _get(WD, {"action": "wbsearchentities", "search": q, "language": "en", "type": "item", "limit": 10})
+        body = _get(WD, {"action": "wbsearchentities", "search": q, "language": "en", "type": "item", "limit": 30})
         for hit in body.get("search", []):
-            desc = (hit.get("description") or "").lower()
-            label = hit.get("label") or ""
-            if any(w in desc for w in CLUB_WORDS) and not NOT_FIRST_TEAM.search(desc + " " + label) \
-                    and not NOT_A_CLUB.search(desc):
-                return {"qid": hit["id"], "label": label, "found_by": q}
+            if _is_club(hit.get("description"), hit.get("label")):
+                return {"qid": hit["id"], "label": hit.get("label"), "found_by": q}
+    for q in dict.fromkeys([f"{name} football club {competition or ''}".strip(), f"{name} football club"]):
+        body = _get("https://en.wikipedia.org/w/api.php", {
+            "action": "query", "generator": "search", "gsrsearch": q, "gsrlimit": 8, "gsrnamespace": 0,
+            "prop": "pageprops|description", "ppprop": "wikibase_item"})
+        hits = sorted((body.get("query") or {}).get("pages", []), key=lambda p: p.get("index", 99))
+        for p in hits:
+            qid = (p.get("pageprops") or {}).get("wikibase_item")
+            if qid and _is_club(p.get("description"), p.get("title")) \
+                    and _norm(_clean_name(name)).split()[0] in _norm(p.get("title", "")):
+                return {"qid": qid, "label": p.get("title"), "found_by": f"wikipedia: {q}"}
     return None
 
 
@@ -283,7 +298,7 @@ def update() -> dict:
     new = new[:NEW_PER_RUN]
     try:
         for c in new:
-            titles[c] = resolve(c) or {"qid": None, "tried": today_}
+            titles[c] = resolve(c, clubs.get(c)) or {"qid": None, "tried": today_}
     except Refused:
         print("wiki: Wikidata refused the look-ups; the rest wait for tomorrow")
     TITLES.write_text(json.dumps(titles, indent=1, ensure_ascii=False, sort_keys=True))
@@ -325,6 +340,16 @@ def update() -> dict:
         except Refused:
             print(f"wiki: {lang}.wikipedia refused; its pages wait for tomorrow")
             text[lang] = {}
+    seasons = {}
+    for club, t in known.items():
+        if t.get("en"):
+            country = _val(_current(_claims(ents.get(t["qid"]) or {}, "P17")) or {})
+            seasons[club] = f"{season_now(country)} {t['en']} season"
+    try:
+        text["season"] = pages("en", sorted(set(seasons.values()))) if seasons else {}
+    except Refused:
+        print("wiki: the season pages wait for tomorrow")
+        text["season"] = {}
     today = date.today().isoformat()
     now = datetime.now(timezone.utc).isoformat(timespec="minutes")
     book, changes = {}, []
@@ -340,8 +365,11 @@ def update() -> dict:
             lang = t["home"][0]
             home_manager = next((infobox(home["text"], f) for f in MANAGER_FIELDS.get(lang, []) if infobox(home["text"], f)), None)
         # the latest word: the page edited most recently wins; Wikidata when neither page says
-        said = [(p["edited"], m, src) for p, m, src in ((en, en_manager, "en"), (home, home_manager, (t.get("home") or [""])[0]))
-                if p and m]
+        sp = text["season"].get(seasons.get(club) or "")
+        season_manager = next((infobox(sp["text"], f) for f in ("manager", "head coach", "headcoach", "coach")
+                               if sp and infobox(sp["text"], f)), None)
+        said = [(p["edited"], m, src) for p, m, src in ((en, en_manager, "en"), (home, home_manager, (t.get("home") or [""])[0]),
+                                                         (sp, season_manager, "season page")) if p and m]
         latest = max(said) if said else None              # the page edited most recently has the latest word
         vacant = bool(latest and VACANT.search(latest[1]))
         manager = _person(latest[1]) if latest else _person(wd_manager)
@@ -353,7 +381,8 @@ def update() -> dict:
         city = _val(_current(_claims(v, "P131")) or {}) if v else None
         rec = {
             "wikidata": t["qid"], "en_page": t.get("en"), "home_page": t.get("home"), "fd_name": FD_NAME.get(club),
-            "manager": manager, "manager_post_vacant": vacant, "manager_by": {"en": en_manager, "home": home_manager, "wikidata": wd_manager},
+            "manager": manager, "manager_post_vacant": vacant,
+            "manager_by": {"en": en_manager, "home": home_manager, "season page": season_manager, "wikidata": wd_manager},
             "manager_since": _qual(coach_c, "P580") if coach_c and wd_manager and manager and
                              wd_manager.split()[-1].lower() in manager.lower() else None,
             "squad": sq["first_team"], "on_loan": sq["on_loan"],
@@ -365,7 +394,8 @@ def update() -> dict:
             "league": names.get(_val(_current(_claims(e, "P118")) or {})),
             "names": sorted({a["value"] for lang in ("en", (t.get("home") or ["en"])[0]) for a in (e.get("aliases") or {}).get(lang, [])}
                             | {((e.get("labels") or {}).get("en") or {}).get("value") or club}),
-            "edited": {"en": en and en["edited"], "home": home and home["edited"]},
+            "history": history(e, en, sp, seasons.get(club)),
+            "edited": {"en": en and en["edited"], "home": home and home["edited"], "season": sp and sp["edited"]},
             "read": now,
         }
         if not (en or home):                       # nothing could be read today: keep yesterday's
@@ -396,6 +426,44 @@ def update() -> dict:
     read = sum(1 for c in known if book.get(c, {}).get("read") == now)
     return {"ok": read > 0, "clubs": len(clubs), "found": len(known), "read": read, "changes": len(changes),
             "unfound": sorted(c for c in clubs if c in titles and not titles[c].get("qid")), **_spent}
+
+
+CALENDAR = {"Q155", "Q414", "Q30", "Q17", "Q20", "Q34", "Q33", "Q27", "Q148", "Q96"}   # leagues played Jan-Dec
+
+
+def season_now(country: str | None, today: date | None = None) -> str:
+    """'2026-27' for August-to-May leagues (from July), '2026' for calendar-year leagues."""
+    t = today or date.today()
+    if country in CALENDAR:
+        return str(t.year)
+    y = t.year if t.month >= 7 else t.year - 1
+    return f"{y}\u2013{(y + 1) % 100:02d}"
+
+
+def history(e: dict, en: dict | None, season: dict | None, season_title: str | None) -> dict:
+    """Short and current: founded, how last season ended (promoted? relegated?), managers in two
+    years, and this season so far from its own Wikipedia page."""
+    h = {}
+    founded = _val(_current(_claims(e, "P571")) or {}) if e else None
+    if founded:
+        h["founded"] = str(founded)[:4]
+    if en:
+        last, pos = infobox(en["text"], "season"), infobox(en["text"], "position")
+        if pos:
+            h["last_season"] = {"season": last, "finish": pos}
+            low = pos.lower()
+            h["last_season"]["moved"] = "promoted" if "promot" in low else "relegated" if "relegat" in low else None
+    cut = (date.today() - timedelta(days=730)).isoformat()
+    starts = [_qual(c, "P580") for c in _claims(e or {}, "P286")]
+    h["managers_in_two_years"] = sum(1 for d in starts if d and d >= cut)
+    if season:
+        t = season["text"]
+        h["this_season"] = {"page": season_title, "edited": season["edited"],
+                            "league": infobox(t, "league"),
+                            "position": infobox(t, "league result") or infobox(t, "league_result"),
+                            "top_scorer": infobox(t, "league topscorer") or infobox(t, "season topscorer")
+                            or infobox(t, "top goalscorer")}
+    return h
 
 
 def _person(s: str | None) -> str | None:
@@ -474,6 +542,16 @@ def board(day: str | None = None) -> dict:
                 facts.append(f"{s['club']}: " + (f"manager {c['from']} to {c['to']}" if c["what"] == "manager"
                                                  else f"{c['player']} {c['what']}"))
         for s_ in (h, a):
+            hist_ = (book.get(s_["club"]) or {}).get("history") or {}
+            moved = (hist_.get("last_season") or {}).get("moved")
+            if moved:
+                facts.append(f"{s_['club']}: {moved} last season")
+            ts = hist_.get("this_season") or {}
+            if ts.get("position"):
+                facts.append(f"{s_['club']}: {ts['position']} so far ({ts.get('league') or 'league'})"
+                             + (f", top scorer {ts['top_scorer']}" if ts.get("top_scorer") else ""))
+            if (hist_.get("managers_in_two_years") or 0) >= 3:
+                facts.append(f"{s_['club']}: {hist_['managers_in_two_years']} managers in two years")
             if s_.get("vacant"):
                 facts.append(f"{s_['club']}: the manager's post is vacant")
         if h.get("city") and h["city"] == a.get("city"):
