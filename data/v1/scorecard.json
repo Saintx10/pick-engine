@@ -1,5 +1,5 @@
 {
- "built": "2026-12-07T14:39+01:00",
+ "built": "2026-12-07T16:10+01:00",
  "rules": "R13",
  "products": {
   "Machine": {
@@ -17,8 +17,8 @@
     "landed_minus_said": {
      "n": 39,
      "mean": 0.0148,
-     "lo": -0.1129,
-     "hi": 0.1177
+     "lo": -0.0897,
+     "hi": 0.1179
     },
     "log_loss": 0.5694,
     "brier": 0.1907,
@@ -39,18 +39,6 @@
    },
    "vs_closing_line": {
     "n": 0
-   },
-   "vs_dixon_coles": {
-    "n": 18,
-    "machine": 0.6994,
-    "p_dc": 0.6836,
-    "machine_minus_p_dc": {
-     "n": 18,
-     "mean": 0.0158,
-     "lo": -0.0641,
-     "hi": 0.1016
-    },
-    "machine_said_more_than_p_dc": 0.0645
    }
   },
   "The One": {
@@ -65,9 +53,6 @@
     "graded": 0
    },
    "vs_closing_line": {
-    "n": 0
-   },
-   "vs_dixon_coles": {
     "n": 0
    }
   },
@@ -119,8 +104,8 @@
    "landed_minus_said": {
     "n": 106,
     "mean": -0.0575,
-    "lo": -0.1306,
-    "hi": 0.0127
+    "lo": -0.1297,
+    "hi": 0.0187
    },
    "log_loss": 0.6285,
    "brier": 0.2201,
@@ -159,8 +144,8 @@
    "return_per_unit": {
     "n": 106,
     "mean": -0.1188,
-    "lo": -0.233,
-    "hi": -0.0066
+    "lo": -0.2331,
+    "hi": -0.0021
    }
   },
   "The One": {
@@ -210,13 +195,13 @@
     "n": 5,
     "mean": 0.0846,
     "lo": -0.2645,
-    "hi": 0.4584
+    "hi": 0.4632
    },
    "legs_move_together": {
     "n": 37,
     "mean": 0.022,
-    "lo": -0.0138,
-    "hi": 0.0608
+    "lo": -0.0157,
+    "hi": 0.0619
    }
   }
  },
@@ -228,8 +213,8 @@
   "calls_above_normal": {
    "n": 39,
    "mean": 0.038,
-   "lo": -0.0791,
-   "hi": 0.148
+   "lo": -0.079,
+   "hi": 0.1558
   },
   "leans_above_normal": {
    "n": 0,
@@ -248,7 +233,7 @@
     "n": 5,
     "mean": -0.0227,
     "lo": -0.1161,
-    "hi": 0.0708
+    "hi": 0.0707
    },
    "confirmed_xi": 0.6
   },
@@ -369,7 +354,7 @@
  },
  "stamps": {
   "stamped_files": 25,
-  "in_bitcoin": 24
+  "in_bitcoin": 25
  },
  "not_judged_by_outsiders": "Cards, corners, halves and player calls: no outside price or model here, so they are judged on calibration only."
 }
