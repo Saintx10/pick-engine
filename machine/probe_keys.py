@@ -53,6 +53,22 @@ def anthropic():
     except Exception as exc:
         print("ANTHROPIC_API_KEY: failed", repr(exc)[:200])
         return
+    for tool in ("web_search_20260209", "web_search_20250305"):    # which search tool answers, and why not
+        body = {"model": RD.MODEL, "max_tokens": 300,
+                "tools": [{"type": tool, "name": "web_search", "max_uses": 1}],
+                "messages": [{"role": "user", "content": "Search the web once: who manages Arsenal today? One line."}]}
+        req = urllib.request.Request(RD.API, data=json.dumps(body).encode(), method="POST", headers={
+            "x-api-key": os.environ["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01", "content-type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                out = json.loads(r.read())
+            blocks = [(b.get("type"), (b.get("content") or {}).get("error_code") if isinstance(b.get("content"), dict) else
+                       len(b.get("content") or []) if isinstance(b.get("content"), list) else None) for b in out["content"]]
+            print(f"SEARCH {tool}: blocks {blocks}; stop {out.get('stop_reason')}; "
+                  f"searches {(out.get('usage') or {}).get('server_tool_use')}; text "
+                  f"{''.join(b.get('text', '') for b in out['content'] if b.get('type') == 'text')[:200]!r}")
+        except urllib.error.HTTPError as exc:
+            print(f"SEARCH {tool}: failed", exc.code, exc.read()[:300].decode(errors="replace"))
     try:
         facts, cost = RD._call(RD.ASK.format(home="Arsenal", away="Aston Villa", competition="Premier League",
                                              kickoff="next fixture"))
