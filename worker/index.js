@@ -185,20 +185,31 @@ async function soonPicks(env) {
   } catch { return false; }
 }
 
-async function ring(env, cron) {
-  // A day made without the blind-tested bar published nothing by mistake: the Machine redoes it itself.
-  const night = [23, 0, 1].includes(new Date().getUTCHours());   // the night run is at work (00:00-02:00 Lagos)
-  const redo = cron === "50 * * * *" && !night && await dayNeedsRedo(env);
-  if (redo) cron = "0 23 * * *";
-  else if (cron === "50 * * * *" && night) return { ok: true, skipped: "the night run is at work" };
-  else if (cron === "50 * * * *" && !(await soonPicks(env))) return { ok: true, skipped: "no kickoff soon" };
-  const [workflow, inputs] = ALARMS[cron] || [];
-  if (!workflow || !env.GH_TOKEN) return { ok: false, reason: env.GH_TOKEN ? "no alarm for " + cron : "GH_TOKEN not set" };
+// GitHub's own timer has started these 8-10 hours late (Dec 2026), so the hourly alarm starts them on time:
+// Wikipedia at 22:50 Lagos (before the night run), the self-upgrade check at 04:50 Lagos (after it).
+// Both are safe to start twice: the upgrade skips until 3 days have passed, Wikipedia just reads again.
+const DAILY_EXTRAS = { 21: "wiki.yml", 3: "upgrade.yml" };
+
+async function dispatch(env, workflow, inputs) {
   const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${workflow}/dispatches`, {
     method: "POST",
     headers: { Authorization: `Bearer ${env.GH_TOKEN}`, Accept: "application/vnd.github+json", "User-Agent": "vigil-alarm" },
     body: JSON.stringify(inputs ? { ref: "main", inputs } : { ref: "main" }) });
-  return { ok: r.status === 204, status: r.status };
+  return r.status === 204;
+}
+
+async function ring(env, cron) {
+  const extra = cron === "50 * * * *" && env.GH_TOKEN ? DAILY_EXTRAS[new Date().getUTCHours()] : null;
+  if (extra) await dispatch(env, extra, null);
+  // A day made without the blind-tested bar published nothing by mistake: the Machine redoes it itself.
+  const night = [23, 0, 1].includes(new Date().getUTCHours());   // the night run is at work (00:00-02:00 Lagos)
+  const redo = cron === "50 * * * *" && !night && await dayNeedsRedo(env);
+  if (redo) cron = "0 23 * * *";
+  else if (cron === "50 * * * *" && night) return { ok: true, skipped: "the night run is at work", extra };
+  else if (cron === "50 * * * *" && !(await soonPicks(env))) return { ok: true, skipped: "no kickoff soon", extra };
+  const [workflow, inputs] = ALARMS[cron] || [];
+  if (!workflow || !env.GH_TOKEN) return { ok: false, reason: env.GH_TOKEN ? "no alarm for " + cron : "GH_TOKEN not set" };
+  return { ok: await dispatch(env, workflow, inputs), extra };
 }
 
 // ---------------------------------------------------------------------- route
