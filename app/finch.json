@@ -1,7 +1,29 @@
 {
- "date": "2026-12-06",
- "one": null,
- "note": "silent",
+ "date": "2026-12-07",
+ "one": {
+  "fixture_id": 401874729,
+  "kickoff": "2026-12-07T19:00:00+01:00",
+  "competition": "Danish Superliga",
+  "home": "Viborg FF",
+  "away": "S\u00f8nderjyske Fodbold",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3153.png",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8118.png",
+  "market": "1X2",
+  "selection": "Home",
+  "min_odds": 1.54,
+  "id": "1x2-home",
+  "label": null,
+  "p_base": 0.6154,
+  "p_worst": 0.6154,
+  "priced": false,
+  "live": {
+   "slug": "den.1",
+   "event": "401874729",
+   "win": "(hg > ag)",
+   "push": null,
+   "player": null
+  }
+ },
  "record": {
   "calls": 4,
   "landed": 3,

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T23:05+00:00",
+ "updated": "2026-12-06T23:06+00:00",
  "clubs": {
   "Arsenal": [
    {
@@ -22,6 +22,12 @@
    }
   ],
   "Aston Villa": [
+   {
+    "player": "Mings",
+    "reason": "doubtful",
+    "news": "Hamstring injury - 75% chance of playing",
+    "chance": 75
+   },
    {
     "player": "Onana",
     "reason": "injury",
@@ -59,7 +65,7 @@
    {
     "player": "Collins",
     "reason": "injury",
-    "news": "Knee injury - Expected back 5 Dec",
+    "news": "Knee injury - Expected back 12 Dec",
     "chance": 0
    },
    {
@@ -71,13 +77,13 @@
    {
     "player": "Hickey",
     "reason": "injury",
-    "news": "Hamstring injury - Expected back 5 Dec",
+    "news": "Hamstring injury - Expected back 12 Dec",
     "chance": 0
    },
    {
     "player": "Milambo",
     "reason": "injury",
-    "news": "Lack of match fitness - Expected back 5 Dec",
+    "news": "Lack of match fitness - Expected back 12 Dec",
     "chance": 0
    },
    {
@@ -89,7 +95,7 @@
    {
     "player": "Wilson",
     "reason": "injury",
-    "news": "Ankle injury - Expected back 5 Dec",
+    "news": "Ankle injury - Expected back 12 Dec",
     "chance": 0
    }
   ],
@@ -235,7 +241,7 @@
    {
     "player": "Sarr",
     "reason": "injury",
-    "news": "Groin injury - Expected back 5 Dec",
+    "news": "Groin injury - Expected back 13 Dec",
     "chance": 0
    },
    {
@@ -257,12 +263,6 @@
     "reason": "injury",
     "news": "Achilles injury - Unknown return date",
     "chance": 0
-   },
-   {
-    "player": "Tarkowski",
-    "reason": "suspension",
-    "news": "Suspended until 13 Dec",
-    "chance": 0
    }
   ],
   "Fulham": [
@@ -279,6 +279,12 @@
     "chance": 0
    },
    {
+    "player": "Bassey",
+    "reason": "suspension",
+    "news": "Suspended until 19 Dec",
+    "chance": 0
+   },
+   {
     "player": "Smith Rowe",
     "reason": "injury",
     "news": "Hip injury - Expected back 12 Dec",
@@ -289,6 +295,24 @@
     "reason": "injury",
     "news": "Groin injury - Expected back 16 Jan",
     "chance": 0
+   },
+   {
+    "player": "King",
+    "reason": "doubtful",
+    "news": "Ankle injury - 75% chance of playing",
+    "chance": 75
+   },
+   {
+    "player": "Sessegnon",
+    "reason": "doubtful",
+    "news": "Thigh injury - 75% chance of playing",
+    "chance": 75
+   },
+   {
+    "player": "Larsson",
+    "reason": "doubtful",
+    "news": "Unspecified injury - 75% chance of playing",
+    "chance": 75
    }
   ],
   "Hull": [
@@ -397,7 +421,7 @@
    {
     "player": "Gakpo",
     "reason": "injury",
-    "news": "Calf injury - Expected back 5 Dec",
+    "news": "Calf injury - Expected back 12 Dec",
     "chance": 0
    },
    {
@@ -465,6 +489,12 @@
     "chance": 0
    },
    {
+    "player": "Mainoo",
+    "reason": "doubtful",
+    "news": "Illness - 75% chance of playing",
+    "chance": 75
+   },
+   {
     "player": "Ugarte",
     "reason": "injury",
     "news": "Knee injury - Unknown return date",
@@ -485,10 +515,10 @@
     "chance": 0
    },
    {
-    "player": "Joelinton",
+    "player": "Livramento",
     "reason": "doubtful",
-    "news": "Unspecified injury - 50% chance of playing",
-    "chance": 50
+    "news": "Hamstring injury - 75% chance of playing",
+    "chance": 75
    },
    {
     "player": "Steur",
@@ -497,10 +527,10 @@
     "chance": 75
    },
    {
-    "player": "Fernandez-Pardo",
-    "reason": "doubtful",
-    "news": "Foot injury - 75% chance of playing",
-    "chance": 75
+    "player": "Dedić",
+    "reason": "suspension",
+    "news": "Suspended until 19 Dec",
+    "chance": 0
    }
   ],
   "Nott'm Forest": [
@@ -539,7 +569,7 @@
    {
     "player": "Tel",
     "reason": "injury",
-    "news": "Ankle injury - Expected back 6 Dec",
+    "news": "Ankle injury - Unknown return date",
     "chance": 0
    },
    {
@@ -567,12 +597,6 @@
     "reason": "injury",
     "news": "Hamstring injury - Unknown return date",
     "chance": 0
-   },
-   {
-    "player": "Mukiele",
-    "reason": "doubtful",
-    "news": "Leg injury - 75% chance of playing",
-    "chance": 75
    },
    {
     "player": "Alderete",
