@@ -76,8 +76,9 @@ def _get(url: str, params: dict) -> dict:
     wait = PAUSE - (time.time() - _last[0])
     if wait > 0:
         time.sleep(wait)
-    # maxlag 30: Wikidata's servers often lag past 5 s, and with 5 it refused us all day (7 Dec)
-    q = urllib.parse.urlencode({**params, "format": "json", "formatversion": 2, "maxlag": 30})
+    # no maxlag: it protects servers from editing bots, and Wikidata counts its query service's lag in it
+    # (23 minutes on 7 Dec), so a reader asking for it is refused for nothing
+    q = urllib.parse.urlencode({**params, "format": "json", "formatversion": 2})
     headers = {"User-Agent": UA, "Accept-Encoding": "identity"}
     if _token:
         headers["Authorization"] = f"Bearer {_token}"
@@ -154,11 +155,16 @@ def resolve(name: str, competition: str | None = None) -> dict | None:
     club that isn't a women's, youth or reserve side); then Wikipedia's full-text search for
     '<name> football club' (and the competition), which finds clubs whose short name is mostly a
     city or a word ('Braga', 'Bahia', 'Start')."""
+    want = COMP_COUNTRY.get(competition or "")
     for q in dict.fromkeys([name, _clean_name(name)]):
         body = _get(WD, {"action": "wbsearchentities", "search": q, "language": "en", "type": "item", "limit": 30})
-        for hit in body.get("search", []):
-            if _is_club(hit.get("description"), hit.get("label")):
-                return {"qid": hit["id"], "label": hit.get("label"), "found_by": q}
+        hits = [h for h in body.get("search", []) if _is_club(h.get("description"), h.get("label"))][:6]
+        if hits and want:                 # a league club comes from the league's country ('Braga' is also Bragantino)
+            ents = _get(WD, {"action": "wbgetentities", "ids": "|".join(h["id"] for h in hits), "props": "claims"})
+            hits = [h for h in hits if _val(_current(_claims((ents.get("entities") or {}).get(h["id"]) or {}, "P17")) or {})
+                    in want]
+        if hits:
+            return {"qid": hits[0]["id"], "label": hits[0].get("label"), "found_by": q}
     for q in dict.fromkeys([f"{name} football club {competition or ''}".strip(), f"{name} football club"]):
         body = _get("https://en.wikipedia.org/w/api.php", {
             "action": "query", "generator": "search", "gsrsearch": q, "gsrlimit": 8, "gsrnamespace": 0,
@@ -462,6 +468,19 @@ def update() -> dict:
             "unfound": sorted(c for c in clubs if c in titles and not titles[c].get("qid")), **_spent}
 
 
+_UK = {"Q145", "Q21", "Q22", "Q25"}
+COMP_COUNTRY = {**{c: _UK for c in ("Premier League", "Championship", "League One", "League Two", "National League",
+                                    "Scottish Premiership", "Scottish Championship", "FA Cup", "EFL Cup")},
+                **{c: {"Q29"} for c in ("La Liga", "Segunda Division", "Copa del Rey")},
+                **{c: {"Q38"} for c in ("Serie A", "Serie B", "Coppa Italia")},
+                **{c: {"Q183"} for c in ("Bundesliga", "2. Bundesliga", "DFB-Pokal")},
+                **{c: {"Q142"} for c in ("Ligue 1", "Ligue 2", "Coupe de France")},
+                **{c: {"Q55"} for c in ("Eredivisie", "KNVB Beker")},
+                "Primeira Liga": {"Q45"}, "Super Lig": {"Q43"}, "Greek Super League": {"Q41"},
+                "Danish Superliga": {"Q35"}, "Eliteserien": {"Q20"}, "Allsvenskan": {"Q34"},
+                "Swiss Super League": {"Q39"}, "Belgian Pro League": {"Q31"}, "Austrian Bundesliga": {"Q40"},
+                "MLS": {"Q30", "Q16"}, "Brasileirao Serie A": {"Q155"}, "Liga Profesional Argentina": {"Q414"},
+                "Liga MX": {"Q96"}, "J1 League": {"Q17"}, "Liga I": {"Q218"}}
 CALENDAR = {"Q155", "Q414", "Q30", "Q17", "Q20", "Q34", "Q33", "Q27", "Q148", "Q96"}   # leagues played Jan-Dec
 
 
