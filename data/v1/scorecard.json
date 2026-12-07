@@ -1,5 +1,5 @@
 {
- "built": "2026-12-07T17:54+01:00",
+ "built": "2026-12-07T18:06+01:00",
  "rules": "R14",
  "products": {
   "Machine": {
@@ -68,31 +68,7 @@
     "slips": 0
    },
    "legs": {
-    "graded": 1,
-    "said": 0.7282,
-    "landed": 1.0,
-    "landed_minus_said": {
-     "n": 1,
-     "mean": 0.2718,
-     "lo": 0.2718,
-     "hi": 0.2718
-    },
-    "log_loss": 0.3172,
-    "brier": 0.0739,
-    "calibration": [
-     {
-      "said": "70-80%",
-      "n": 1,
-      "said_mean": 0.728,
-      "landed": 1.0
-     }
-    ],
-    "return_per_unit": {
-     "n": 1,
-     "mean": 0.3,
-     "lo": 0.3,
-     "hi": 0.3
-    }
+    "graded": 0
    }
   }
  },
@@ -324,7 +300,7 @@
   "all inputs log loss": 2.8315
  },
  "stamps": {
-  "stamped_files": 25,
+  "stamped_files": 26,
   "in_bitcoin": 25
  },
  "not_judged_by_outsiders": "Cards, corners, halves and player calls: no outside price or model here, so they are judged on calibration only."
