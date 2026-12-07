@@ -17,7 +17,7 @@
    "kill_early": "at any checkpoint: the whole interval of landed minus said is below -0.05 (it says clearly more than it lands)",
    "keep": "at 400: the interval's lower end is above -0.05",
    "fix": "at 400: neither keep nor kill",
-   "outsiders": "on score-settled calls with a closing price (judged once there are 150): Machine log loss minus closing-line log loss, and minus Dixon-Coles. 'Beats the market' only if the whole interval is below 0; 'adds nothing over Dixon-Coles' if the whole interval is above 0."
+   "outsiders": "on score-settled calls with a closing price (judged once there are 150): Machine log loss minus closing-line log loss. 'Beats the market' only if the whole interval is below 0. (The Dixon-Coles comparison was removed on Admin's word, 7 Dec 2026.)"
   },
   "The One": {
    "unit": "one daily call at about 2.00",
@@ -49,7 +49,7 @@
   }
  },
  "frozen_until_verdict": "No rule changes under R1 until each product's verdict. Exception: something broken (a bug). Every exception is written in data/v1/rules.json with its date and starts a new version; the evidence for each version is counted apart.",
- "history_benchmark": "Weekly, on the two most recent blind seasons of league matches: the learned score model against Dixon-Coles (refitted monthly) and the closing line, on match result and over/under 2.5 log loss.",
+ "history_benchmark": "Weekly, on the two most recent blind seasons of league matches: the learned score model against the closing line, on match result and over/under 2.5 log loss. (Dixon-Coles removed on Admin's word, 7 Dec 2026.)",
  "knew_first": {
   "added": "2026-12-02, before any R1 result existed",
   "unit": "a published Machine call settled by the score, with a morning match-result price and a closing price for its match",
