@@ -71,6 +71,12 @@ jobs:
           git show FETCH_HEAD:market_models.pkl.gz > data/v1/market_models.pkl.gz
           ls -la data/v1/*.pkl.gz
         if: env.SKIP != 'true'
+      - name: The match history for the brains (daytime runs, when the cache didn't bring it)
+        # without data/brain/matches.csv.gz both brains failed to read in every team-sheet run
+        # (FileNotFoundError), so the T-60 re-judge ran on the old models alone (found 7 Dec)
+        if: env.SKIP != 'true' && env.MODE != 'auto' && env.MODE != 'full'
+        run: "[ -f data/brain/matches.csv.gz ] || python -m machine.brain refresh"
+        continue-on-error: true
       - name: Grade (free, ESPN) into the append-only ledger
         if: env.SKIP != 'true' && env.MODE != 'recheck'
         run: python -m machine.finch grade
