@@ -10,6 +10,7 @@ def _setup(tmp_path, monkeypatch):
     monkeypatch.setattr(RD, "DIR", tmp_path)
     monkeypatch.setattr(RD, "NOTEBOOK", tmp_path / "notebook.json")
     monkeypatch.setattr(RD, "BUDGET", tmp_path / "budget.json")
+    monkeypatch.setattr(RD, "ON", True)       # the switch Admin can turn off; the tests check the Reader itself
 
 
 def test_without_a_key_it_reads_nothing_and_nothing_breaks(tmp_path, monkeypatch):

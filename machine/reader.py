@@ -37,6 +37,7 @@ NIGHT_CAP = 0.60
 TOTAL_CAP = 22.00                     # of the $25 Admin put on the key: a margin is kept
 SEARCHES = 2
 API = "https://api.anthropic.com/v1/messages"
+ON = False                            # Admin paused the Reader on 7 Dec 2026 (the key stays set): True turns it back on
 
 ASK = """You are the Reader for a football analysis system. Find the latest team news for this match and answer ONLY with JSON.
 
@@ -52,7 +53,7 @@ JSON shape:
 
 
 def available() -> bool:
-    return bool(os.environ.get("ANTHROPIC_API_KEY"))
+    return ON and bool(os.environ.get("ANTHROPIC_API_KEY"))
 
 
 def _load(p: Path, default):

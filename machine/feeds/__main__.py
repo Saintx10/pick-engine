@@ -92,7 +92,8 @@ def update() -> None:
     try:
         from .. import reader as RD
         b = RD.budget()
-        record("reader", b["on"], (f"on, ${b['spent']:.2f} of ${b['total_cap']:.0f} used" if b["on"] else "off: no ANTHROPIC_API_KEY"),
+        record("reader", b["on"], (f"on, ${b['spent']:.2f} of ${b['total_cap']:.0f} used" if b["on"] else
+                                "off: paused by Admin" if not RD.ON else "off: no ANTHROPIC_API_KEY"),
                None)
     except Exception:
         pass

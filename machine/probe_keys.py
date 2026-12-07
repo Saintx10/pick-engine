@@ -37,6 +37,9 @@ def anthropic():
     import urllib.error
     import urllib.request
     from . import reader as RD
+    if not RD.ON:
+        print("ANTHROPIC_API_KEY: not checked (the Reader is paused)")
+        return
     if not RD.available():
         print("ANTHROPIC_API_KEY: missing")
         return
