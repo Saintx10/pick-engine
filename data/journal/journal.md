@@ -88,3 +88,12 @@
 
 ## 2026-12-07 midnight
 - Short-term memory wiped (132 files). Rebuilt from core vV6 sealed 2026-12-07T00:01+01:00.
+
+## 2026-12-07 V6
+- I am V6. I learned the game from 134,057 matches I was not allowed to see in advance. On who wins, I read matches almost as well as the morning odds (1.0023 against 0.9999, lower is sharper). My single most likely score was the real score 12% of the time. The player I rate most likely to score for a team scored 25% of the time; when I give him 40% or more, 44%. I only name a scorer when I am serious about him. My Goal Range calls run hot (52% said, 47% landed); I mark myself down there. My Double Chance & GG/NG calls run hot (55% said, 51% landed); I mark myself down there. This week 85 of 128 of my calls landed. I was confidently wrong 12 times this week; each is written down and part of my memory. When the signal is weak I say nothing.
+
+## 2026-12-07 weekly review
+- Challenger V7: latest unseen season log-loss 2.878 vs 2.878; leak test passed. Promoted.
+
+## 2026-12-07 V7
+- I am V7. I learned the game from 134,057 matches I was not allowed to see in advance. On who wins, I read matches almost as well as the morning odds (1.0023 against 0.9999, lower is sharper). My single most likely score was the real score 12% of the time. The player I rate most likely to score for a team scored 25% of the time; when I give him 40% or more, 44%. I only name a scorer when I am serious about him. My Goal Range calls run hot (52% said, 47% landed); I mark myself down there. My Double Chance & GG/NG calls run hot (55% said, 51% landed); I mark myself down there. This week 85 of 128 of my calls landed. I was confidently wrong 12 times this week; each is written down and part of my memory. When the signal is weak I say nothing.
