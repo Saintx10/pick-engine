@@ -70,6 +70,13 @@ def remember_rows(key: str, when: str, rows: list[dict]) -> None:
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps({"fixture_id": key, "date": when, "rows": rows}))
+    else:   # the other club's players join the file (before 7 Dec they were dropped: only the first club was kept)
+        doc = json.loads(path.read_text())
+        have = {r["team"] for r in doc["rows"]}
+        new = [r for r in rows if r["team"] not in have]
+        if new:
+            doc["rows"] += new
+            path.write_text(json.dumps(doc))
     index = STORE / "team_matches.json"
     idx = json.loads(index.read_text()) if index.exists() else {}
     for tid in {r["team"] for r in rows}:
@@ -196,3 +203,35 @@ def scorers(pred: dict, team_xg: float, top: int = 3) -> list[dict]:
         out.append({"name": pl[pid]["name"], "p": round(1 - math.exp(-lam), 3),
                     "penalties": pid == taker_id, "starts": pid in {p["id"] for p in pred["xi"]}})
     return sorted(out, key=lambda x: -x["p"])[:top]
+
+
+def repair_from_espn_cache() -> dict:
+    """Rebuild the player rows lost before 7 Dec (only the first club of each match was kept) from the ESPN
+    match summaries already cached in data/players/espn. No download."""
+    from .espn import CACHE, match_rows
+    from .freefeed import OFFSET
+    idx = json.loads((STORE / "team_matches.json").read_text())
+    fixed = 0
+    for tid, lst in idx.items():
+        for x in lst:
+            key = x["id"] if isinstance(x, dict) else x
+            if not str(key).startswith("espn-"):
+                continue
+            p = _match_path(key)
+            if not p.exists():
+                continue
+            doc = json.loads(p.read_text())
+            if any(str(r["team"]) == str(tid) for r in doc["rows"]):
+                continue
+            eid = str(key)[5:]
+            if not (CACHE / f"{eid}.json").exists():
+                continue
+            try:
+                _, rows = match_rows("", eid, str(int(tid) - OFFSET), int(tid), {})
+            except Exception:
+                continue
+            if rows:
+                doc["rows"] += rows
+                p.write_text(json.dumps(doc))
+                fixed += 1
+    return {"matches_repaired": fixed}

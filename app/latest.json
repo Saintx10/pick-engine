@@ -20,6 +20,7 @@
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/220.png",
    "final_score": "1-1",
    "corner": "main",
+   "absences": null,
    "pick": {
     "market": "Home Team Total Corners",
     "selection": "Under 7.5",
@@ -61,6 +62,33 @@
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/257.png",
    "final_score": null,
    "corner": "main",
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "Joe Newell",
+       "reason": "suspension",
+       "role": "regular starter, 6% of the goal threat",
+       "key": false,
+       "regular": true
+      }
+     ],
+     "level": null,
+     "regulars_out": 1
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Lawrence Shankland",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      }
+     ],
+     "level": null,
+     "regulars_out": 0
+    },
+    "warning": null
+   },
    "pick": {
     "market": "1st Half - Handicap",
     "selection": "Away (0)",
@@ -99,6 +127,67 @@
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/99.png",
    "final_score": null,
    "corner": "main",
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "Jos\u00e9 \u00c1ngel Carmona",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Alfonso Gonz\u00e1lez",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Marc\u00e3o",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Miguel Sierra",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      }
+     ],
+     "level": null,
+     "regulars_out": 0
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Carlos Dotor",
+       "reason": "reported out",
+       "role": "regular starter",
+       "key": false,
+       "regular": true
+      },
+      {
+       "name": "Rafa Garrido",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Julen Lobete",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Aar\u00f3n Ochoa",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      }
+     ],
+     "level": null,
+     "regulars_out": 1
+    },
+    "warning": null
+   },
    "pick": {
     "market": "Handicap",
     "selection": "Home (-1.0)",
@@ -137,6 +226,47 @@
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2925.png",
    "final_score": null,
    "corner": "main",
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "Marin Pongracic",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Viery",
+       "reason": "injury",
+       "role": "regular starter",
+       "key": false,
+       "regular": true
+      }
+     ],
+     "level": null,
+     "regulars_out": 1
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Yerry Mina",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Raphael Kofler",
+       "reason": "injury",
+       "role": "regular starter, 4% of the goal threat",
+       "key": false,
+       "regular": true
+      }
+     ],
+     "level": null,
+     "regulars_out": 1
+    },
+    "warning": null
+   },
    "pick": {
     "market": "Handicap",
     "selection": "Home (-0.5)",
@@ -175,6 +305,42 @@
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3696.png",
    "final_score": null,
    "corner": "main",
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "Chiquinho",
+       "reason": "suspension",
+       "role": "regular starter, 16% of the goal threat",
+       "key": true,
+       "regular": true
+      },
+      {
+       "name": "Yahya Bojang",
+       "reason": "suspension",
+       "role": "regular starter, 5% of the goal threat",
+       "key": false,
+       "regular": true
+      }
+     ],
+     "level": "key",
+     "regulars_out": 2
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Gilberto Batista",
+       "reason": "suspension",
+       "role": "regular starter, 5% of the goal threat",
+       "key": false,
+       "regular": true
+      }
+     ],
+     "level": null,
+     "regulars_out": 1
+    },
+    "warning": "Alverca without Chiquinho (regular starter, 16% of the goal threat); 2 regular starters out in all"
+   },
    "pick": {
     "market": "Double Chance & Total",
     "selection": "Home/Draw & Under 3.5",
@@ -213,6 +379,17 @@
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6790.png",
    "final_score": null,
    "corner": "main",
+   "absences": {
+    "home": {
+     "out": [],
+     "level": null
+    },
+    "away": {
+     "out": [],
+     "level": null
+    },
+    "warning": null
+   },
    "pick": {
     "market": "Handicap",
     "selection": "Away (0)",
@@ -251,6 +428,51 @@
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8118.png",
    "final_score": null,
    "corner": "main",
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "Gr\u00f8nning",
+       "reason": "suspension",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Mitchell",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Riahi",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Fri\u00f0riksson",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Freriks",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      }
+     ],
+     "level": null,
+     "regulars_out": 0
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Duru",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      }
+     ],
+     "level": null,
+     "regulars_out": 0
+    },
+    "warning": null
+   },
    "pick": {
     "market": "Handicap",
     "selection": "Home (-1.0)",
@@ -287,6 +509,70 @@
    "home": "Venezia",
    "away": "Sassuolo",
    "final_score": null,
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "Thierry Correia",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Bartol Franjic",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Marin Sverko",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      }
+     ],
+     "level": null,
+     "regulars_out": 0
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Stefano Turati",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Nico Paz",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Daniel Boloca",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Ibrahim Kone",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Filip Leysen",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Vasilije Adzic",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      }
+     ],
+     "level": null,
+     "regulars_out": 0
+    },
+    "warning": null
+   },
    "lean": {
     "market": "Bookings - Over/Under",
     "selection": "Over 4.5",
@@ -317,6 +603,26 @@
    "home": "Kasimpasa",
    "away": "Goztepe",
    "final_score": null,
+   "absences": {
+    "home": {
+     "out": [],
+     "level": null
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Alex Matos",
+       "reason": "suspension",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      }
+     ],
+     "level": null,
+     "regulars_out": 0
+    },
+    "warning": null
+   },
    "lean": {
     "market": "Match Cards",
     "selection": "5+",

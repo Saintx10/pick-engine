@@ -154,6 +154,7 @@ nav button[aria-current="page"]{color:var(--text)}
 nav button[aria-current="page"]::before{content:"";position:absolute;left:50%;top:7px;width:5px;height:5px;margin-left:-2.5px;background:var(--admin)}
 /* the BRAIN screen: the Machine at work */
 .feeds small{color:var(--dim);font-size:11px}
+.warn{margin-top:8px;padding:6px 8px;border-left:2px solid var(--threat);font-size:12px;line-height:1.45;color:var(--text)}
 .light{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px;background:var(--dim)}
 .light.green{background:var(--win)} .light.yellow{background:var(--admin)} .light.red{background:var(--threat)}
 .light.off{background:transparent;outline:1px solid var(--dim)}
@@ -298,8 +299,22 @@ function callHTML(f){
     <div class="nowline"></div>
     ${p.chance != null ? `<div class="meter" aria-hidden="true"><i style="width:${Math.round(100 * (p.normal || 0))}%"></i><b style="width:${Math.round(100 * p.chance)}%"></b></div>` : ""}
     <div class="mk">${mkOdds(p, f)}${p.chance != null ? `, <b>${Math.round(100 * p.chance)}%</b>${p.normal != null ? ` vs ${Math.round(100 * p.normal)}% normal` : " sure"}` : ""}${p.jury ? `. Jury ${votes(p.jury)}` : ""}${gone ? ", withdrawn before kickoff" : ""}${live && !gone ? `<button class="bell" data-r="${esc(f.fixture_id)}" aria-pressed="${!!REMIND[f.fixture_id]}">${REMIND[f.fixture_id] ? "Reminder set" : "Remind me"}</button>` : ""}</div>
+    ${absenceLine(f)}
     ${scorerLine(f)}
   </article>`;
+}
+function absenceLine(f){      // a warning beside the call, never part of it
+  const w = f.absences?.warning;
+  return w ? `<div class="warn">Missing: ${esc(w)}</div>` : "";
+}
+function absenceHTML(f){
+  const a = f.absences; if (!a) return "";
+  const side = (name, x) => (x?.out || []).length ? `<li><span>${esc(name)}</span><span>${x.out.map(o => `${esc(o.name)} (${esc(o.role)})`).join(", ")}</span></li>` : "";
+  const rows = side(f.home, a.home) + side(f.away, a.away);
+  return rows ? `<h2>Who's missing</h2>
+    ${a.warning ? `<p class="journal">${esc(a.warning)}</p>` : `<p class="note">Nobody who has been starting lately: these absences change little.</p>`}
+    <ul class="cal">${rows}</ul>
+    <p class="note">Judged against each club's recent line-ups. A warning only: it never changes the call.</p>` : "";
 }
 function bindBells(root){
   root.querySelectorAll("[data-r]").forEach(b => b.onclick = () => {
@@ -425,7 +440,8 @@ function openDossier(id, isLean){
     <ul class="cal" style="margin-top:16px">${rows.map(([a, b]) => `<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join("")}</ul>
     <p class="journal" style="margin-top:18px">${isLean
       ? "The Machine knows nothing special about this match. This is the strongest thing it reads, held to the same odds floor, shown because you asked to see it. It is not a call and is never counted as one; it is the control group its real calls must beat."
-      : "Relevant: on this match the Machine reads something an ordinary match doesn't have, by more than its Doctrine demands, in a kind of market that kept its word on matches it had never seen. Its chance is stated honestly: pulled back by exactly what that kind of market has overstated before."}</p>`;
+      : "Relevant: on this match the Machine reads something an ordinary match doesn't have, by more than its Doctrine demands, in a kind of market that kept its word on matches it had never seen. Its chance is stated honestly: pulled back by exactly what that kind of market has overstated before."}</p>
+    ${absenceHTML(f)}`;
   if (c.jury) $("#dbody").insertAdjacentHTML("beforeend", `<h2>Second opinion: the jury, ${votes(c.jury)}</h2>
     <p class="note">Twelve jurors asking whether this call would have won in different slices of the past. They don't decide anything; the Machine does.</p>
     <ul class="cal jury">${c.jury.map(j => `<li><span><b>${esc(j.juror)}</b><br>${esc(j.said)}</span><span class="${j.yes === true ? "yes" : j.yes === false ? "no" : "sil"}">${j.yes === true ? "Yes" : j.yes === false ? "No" : "Silent"}</span></li>`).join("")}</ul>`);
@@ -483,6 +499,7 @@ function leanHTML(q){
     <div class="say lean-say">${esc(callName(l, q))}</div>
     <div class="nowline"></div>
     <div class="mk">Lean: ${mkOdds(l, q)}${l.chance != null ? `, ${Math.round(100 * l.chance)}%` : ""}. Not a call.</div>
+    ${absenceLine(q)}
   </article>`;
 }
 function bindDossiers(root){

@@ -3062,6 +3062,33 @@
     "checked_at": "2026-12-07T18:52:36+00:00",
     "confirmed_xi": false,
     "referee": null
+   },
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "Joe Newell",
+       "reason": "suspension",
+       "role": "regular starter, 6% of the goal threat",
+       "key": false,
+       "regular": true
+      }
+     ],
+     "level": null,
+     "regulars_out": 1
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Lawrence Shankland",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      }
+     ],
+     "level": null,
+     "regulars_out": 0
+    },
+    "warning": null
    }
   },
   {
@@ -4592,6 +4619,67 @@
     "checked_at": "2026-12-07T18:53:02+00:00",
     "confirmed_xi": false,
     "referee": "Francisco Hern\u00e1ndez Maeso"
+   },
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "Jos\u00e9 \u00c1ngel Carmona",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Alfonso Gonz\u00e1lez",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Marc\u00e3o",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Miguel Sierra",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      }
+     ],
+     "level": null,
+     "regulars_out": 0
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Carlos Dotor",
+       "reason": "reported out",
+       "role": "regular starter",
+       "key": false,
+       "regular": true
+      },
+      {
+       "name": "Rafa Garrido",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Julen Lobete",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Aar\u00f3n Ochoa",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      }
+     ],
+     "level": null,
+     "regulars_out": 1
+    },
+    "warning": null
    }
   },
   {
@@ -6084,6 +6172,47 @@
     "checked_at": "2026-12-07T18:53:28+00:00",
     "confirmed_xi": false,
     "referee": null
+   },
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "Marin Pongracic",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Viery",
+       "reason": "injury",
+       "role": "regular starter",
+       "key": false,
+       "regular": true
+      }
+     ],
+     "level": null,
+     "regulars_out": 1
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Yerry Mina",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Raphael Kofler",
+       "reason": "injury",
+       "role": "regular starter, 4% of the goal threat",
+       "key": false,
+       "regular": true
+      }
+     ],
+     "level": null,
+     "regulars_out": 1
+    },
+    "warning": null
    }
   },
   {
@@ -7562,6 +7691,42 @@
     "checked_at": "2026-12-07T18:53:55+00:00",
     "confirmed_xi": false,
     "referee": "Anzhony Rodrigues"
+   },
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "Chiquinho",
+       "reason": "suspension",
+       "role": "regular starter, 16% of the goal threat",
+       "key": true,
+       "regular": true
+      },
+      {
+       "name": "Yahya Bojang",
+       "reason": "suspension",
+       "role": "regular starter, 5% of the goal threat",
+       "key": false,
+       "regular": true
+      }
+     ],
+     "level": "key",
+     "regulars_out": 2
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Gilberto Batista",
+       "reason": "suspension",
+       "role": "regular starter, 5% of the goal threat",
+       "key": false,
+       "regular": true
+      }
+     ],
+     "level": null,
+     "regulars_out": 1
+    },
+    "warning": "Alverca without Chiquinho (regular starter, 16% of the goal threat); 2 regular starters out in all"
    }
   },
   {
@@ -9018,7 +9183,18 @@
     "is_pick": true,
     "p_if_pick_loses": null
    },
-   "published_at": "2026-12-07T17:57+01:00"
+   "published_at": "2026-12-07T17:57+01:00",
+   "absences": {
+    "home": {
+     "out": [],
+     "level": null
+    },
+    "away": {
+     "out": [],
+     "level": null
+    },
+    "warning": null
+   }
   },
   {
    "fixture_id": 401875011,
@@ -10484,7 +10660,71 @@
     "p_score_worst": 0.1037,
     "p_scorer": {}
    },
-   "published_at": "2026-12-07T17:57+01:00"
+   "published_at": "2026-12-07T17:57+01:00",
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "Thierry Correia",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Bartol Franjic",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Marin Sverko",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      }
+     ],
+     "level": null,
+     "regulars_out": 0
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Stefano Turati",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Nico Paz",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Daniel Boloca",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Ibrahim Kone",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Filip Leysen",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Vasilije Adzic",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      }
+     ],
+     "level": null,
+     "regulars_out": 0
+    },
+    "warning": null
+   }
   },
   {
    "fixture_id": 401888235,
@@ -11928,7 +12168,27 @@
     "p_score_worst": 0.1154,
     "p_scorer": {}
    },
-   "published_at": "2026-12-07T17:57+01:00"
+   "published_at": "2026-12-07T17:57+01:00",
+   "absences": {
+    "home": {
+     "out": [],
+     "level": null
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Alex Matos",
+       "reason": "suspension",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      }
+     ],
+     "level": null,
+     "regulars_out": 0
+    },
+    "warning": null
+   }
   },
   {
    "fixture_id": 401874729,
@@ -13094,7 +13354,52 @@
     "is_pick": true,
     "p_if_pick_loses": null
    },
-   "published_at": "2026-12-07T17:57+01:00"
+   "published_at": "2026-12-07T17:57+01:00",
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "Gr\u00f8nning",
+       "reason": "suspension",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Mitchell",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Riahi",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Fri\u00f0riksson",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Freriks",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      }
+     ],
+     "level": null,
+     "regulars_out": 0
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Duru",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      }
+     ],
+     "level": null,
+     "regulars_out": 0
+    },
+    "warning": null
+   }
   }
  ],
  "pick_bar": 0.14,

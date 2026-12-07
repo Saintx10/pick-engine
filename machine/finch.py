@@ -785,6 +785,11 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
                    "away_logo": d["away"].get("logo"), "classification": cls["classification"], "run_id": run_id}
             if d.get("_reader"):
                 rec["reader"] = d["_reader"]
+            try:                       # who's missing and whether it matters: a warning only, never the pick
+                from . import absences as AB
+                rec["absences"] = AB.judge(d, d.get("_reader"))
+            except Exception as exc:
+                print("absences", d["home"]["name"], repr(exc)[:120])
             if d.get("_brain2"):
                 rec["file"] = d["_brain2"].get("file")
                 rec["top"] = (sim or {}).get("top")
@@ -1217,7 +1222,7 @@ def public(doc: dict):
         p, pr = r["pick"], r["prediction"]
         fx.append({k: r.get(k) for k in ("fixture_id", "kickoff", "competition", "round", "home", "away",
                                          "home_logo", "away_logo", "final_score")} |
-                  {"corner": "main",
+                  {"corner": "main", "absences": r.get("absences"),
                    "pick": {"market": p["market"], "selection": p["selection"], "min_odds": p["min_odds"],
                             "label": LB.label(p["market"], p["selection"], r["home"], r["away"]),
                             "result": p.get("result"), "withdrawn": p.get("withdrawn", False),
@@ -1232,7 +1237,7 @@ def public(doc: dict):
             continue
         ln = r["lean"]
         graded = next((o for o in r.get("options") or [] if o.get("id") == ln["id"]), {})
-        quiet.append({k: r.get(k) for k in ("fixture_id", "kickoff", "competition", "home", "away", "final_score")} |
+        quiet.append({k: r.get(k) for k in ("fixture_id", "kickoff", "competition", "home", "away", "final_score", "absences")} |
                      {"lean": {"market": ln["market"], "selection": ln["selection"], "min_odds": ln.get("min_odds"),
                                "label": LB.label(ln["market"], ln["selection"], r["home"], r["away"]),
                                "chance": ln.get("p_base"), "normal": ln.get("normal"), "kind": ln.get("lean_kind"),
