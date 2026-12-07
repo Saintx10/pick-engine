@@ -38,7 +38,7 @@ TITLES, CLUBS, CHANGES = DIR / "titles.json", DIR / "clubs.json", DIR / "changes
 APP = ROOT / "app" / "wiki.json"
 UA = "pick-engine/1.0 (https://github.com/Saintx10/pick-engine; football research, one request a second)"
 STOOD = 3                 # hours an edit must have stood before the Machine believes it
-PAUSE = 1.0               # seconds between requests
+PAUSE = 1.5               # seconds between requests (GitHub's machines share addresses with other bots)
 NEW_PER_RUN = 150         # clubs looked up for the first time per run (the rest wait for tomorrow)
 WD = "https://www.wikidata.org/w/api.php"
 
@@ -93,7 +93,7 @@ def _get(url: str, params: dict) -> dict:
         except urllib.error.HTTPError as exc:
             if exc.code in (429, 503):
                 _spent["refused"] += 1
-                time.sleep(min(int(exc.headers.get("Retry-After") or 0) or 20 * (attempt + 1), 120))
+                time.sleep(min(int(exc.headers.get("Retry-After") or 0) or 30 * (attempt + 1), 180))
                 continue
             raise
     raise Refused(url)
@@ -305,10 +305,17 @@ def update() -> dict:
     known = {c: t for c, t in titles.items() if t.get("qid") and c in clubs}
     if not known:
         return {"ok": False, "clubs": 0, **_spent}
-    ents = entities(sorted({t["qid"] for t in known.values()}))
+    try:
+        ents = entities(sorted({t["qid"] for t in known.values()}))
+    except Refused:                     # Wikimedia said no for now: yesterday's facts stand, the light goes yellow
+        print("wiki: Wikidata refused; yesterday's facts stand")
+        return {"ok": False, "refused": True, "clubs": len(clubs), "found": len(known), "read": 0, "changes": 0, **_spent}
     # the venues (where, how big, how high) and every name that needs a label
     venue_ids = {q: _val(_current(_claims(e, "P115")) or {}) for q, e in ents.items() if _current(_claims(e, "P115"))}
-    venues = entities(sorted(set(v for v in venue_ids.values() if v)), props="claims|labels") if venue_ids else {}
+    try:
+        venues = entities(sorted(set(v for v in venue_ids.values() if v)), props="claims|labels") if venue_ids else {}
+    except Refused:
+        venues = {}
     need = []
     for e in ents.values():
         for p in ("P286", "P118", "P17"):
@@ -319,7 +326,10 @@ def update() -> dict:
         c = _current(_claims(v, "P131"))
         if c:
             need.append(_val(c))
-    names = labels(need)
+    try:
+        names = labels(need)
+    except Refused:
+        names = {}
     # the pages: English, then each club's home language
     by_lang = {}
     for club, t in known.items():
@@ -571,7 +581,8 @@ if __name__ == "__main__":
         from .__main__ import record
         try:
             r = update()
-            record("wiki", r["ok"], f"{r.get('read', 0)} of {r.get('clubs', 0)} clubs read; {r.get('changes', 0)} changes"
+            record("wiki", r["ok"], ("Wikimedia refused today's reading; yesterday's facts stand" if r.get("refused") else
+                                     f"{r.get('read', 0)} of {r.get('clubs', 0)} clubs read; {r.get('changes', 0)} changes")
                    + (f"; {len(r['unfound'])} clubs not found" if r.get("unfound") else ""),
                    date.today().isoformat() if r["ok"] else None)
             print(json.dumps(r, ensure_ascii=False)[:3000])
