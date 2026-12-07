@@ -8908,9 +8908,20 @@
     "min_odds": 1.3,
     "rank": 0.729,
     "is_pick": true,
-    "p_if_pick_loses": null
+    "p_if_pick_loses": null,
+    "teamsheet_check": {
+     "withdraw": false,
+     "reason": "no new information",
+     "checked_at": "2026-12-07T15:53:13+00:00",
+     "confirmed_xi": false
+    }
    },
-   "published_at": "2026-12-07T01:47+01:00"
+   "published_at": "2026-12-07T01:47+01:00",
+   "teamsheet": {
+    "checked_at": "2026-12-07T15:53:13+00:00",
+    "confirmed_xi": false,
+    "referee": null
+   }
   },
   {
    "fixture_id": 401875011,
@@ -11822,9 +11833,22 @@
     "min_odds": 1.3,
     "rank": 0.7298,
     "is_pick": true,
-    "p_if_pick_loses": null
+    "p_if_pick_loses": null,
+    "teamsheet_check": {
+     "withdraw": false,
+     "reason": "no new information",
+     "checked_at": "2026-12-07T15:53:55+00:00",
+     "p_base_t60": 0.7298,
+     "p_worst_t60": 0.7298,
+     "confirmed_xi": false
+    }
    },
-   "published_at": "2026-12-07T01:47+01:00"
+   "published_at": "2026-12-07T01:47+01:00",
+   "teamsheet": {
+    "checked_at": "2026-12-07T15:53:55+00:00",
+    "confirmed_xi": false,
+    "referee": null
+   }
   },
   {
    "fixture_id": 401874729,
