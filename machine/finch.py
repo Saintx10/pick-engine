@@ -53,18 +53,16 @@ from . import jury as JU
 from . import labels as LB
 from .blackbox import live as BB
 
-PREFER_ODDS = 1.25     # Admin, 5 Dec: no minimum, but no chasing tiny prices when a fair one is trusted
 
 
 SURE = 0.50            # Admin, 5 Dec: "as long as it's confident and sure": more likely to land than not
 
 
 def prefer(survivors: list[dict]) -> list[dict]:
-    """The trusted calls on one match that are more likely to land than not, best first, with any
-    priced at PREFER_ODDS or more ahead of lower-priced ones (each group keeps the Machine's order)."""
-    survivors = [c for c in survivors if (c.get("p_base") or 0) >= SURE]
-    return [c for c in survivors if (c.get("min_odds") or 0) >= PREFER_ODDS] + \
-           [c for c in survivors if (c.get("min_odds") or 0) < PREFER_ODDS]
+    """The trusted calls on one match that are more likely to land than not, at the odds floor or more,
+    furthest above an ordinary match first. Admin, 7 Dec: the price never orders them."""
+    survivors = [c for c in survivors if (c.get("p_base") or 0) >= SURE and (c.get("min_odds") or 0) >= DOCTRINE.min_odds]
+    return sorted(survivors, key=lambda c: -(c.get("above_normal") or 0))
 from .v1 import memory_v1 as V1M
 from .v1 import score as V1S
 from .brain import ratings as RT
@@ -711,26 +709,28 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
         if sim is None:
             items.append((d, {}, None, {}))
             continue
-        # R8: the Machine decides again. On a match, a trusted call at PREFER_ODDS or more comes
-        # before a lower-priced one; the Jury's twelve votes ride along as a second opinion only.
+        # R8: the Machine decides again: of the trusted calls at the odds floor or more, the one furthest
+        # above an ordinary match (Admin, 7 Dec: never the shortest price); the Jury rides along only.
         sim["survivors"] = prefer(sim.get("survivors") or [])
         sim["machine_survivors"] = []
         if sim["survivors"]:
             sim["pick"] = sim["survivors"][0]
         else:                         # nothing it trusts is more likely than not: silent
             sim["pick"], sim["classification"] = None, "IRRELEVANT"
-        if d.get("_brain2"):          # R10: the call it is most sure of at 1.30+, by its own price; no bookmaker numbers
+        if d.get("_brain2"):          # Admin, 7 Dec: the call furthest above an ordinary match at 1.30+, by its own price
             from .blackbox import live2 as L2
-            num, top = L2.decide(d["_brain2"], {}, CATALOG)
             rows = sim.get("rows") or {}
+            num, top = L2.decide(d["_brain2"], {}, CATALOG, {k: v.get("normal") for k, v in rows.items()},
+                                 bar=DOCTRINE.speak, floor=DOCTRINE.min_odds)
 
             def as_call(c):
                 base = rows.get(c["id"], {})
                 return {**base, "id": c["id"], "market": c["market"], "selection": c["selection"],
                         "p_said": c["p"], "p_raw": c["p"], "p_base": c["p"], "p_worst": c["p"],
-                        "normal": base.get("normal"), "above_normal": base.get("above_normal"),
+                        "normal": c["normal"], "above_normal": c["above_normal"],
                         "min_odds": c["price"], "odds_seen": None, "priced": False, "knows": True,
-                        "reliability": 1.0, "strength": c["p"], "rank": c["p"], "room": 0.0, "branch": "brain2"}
+                        "reliability": 1.0, "strength": c["above_normal"], "rank": c["above_normal"],
+                        "room": round(c["above_normal"] - DOCTRINE.speak, 4), "branch": "brain2"}
             sim["survivors"] = [as_call(c) for c in top]
             sim["pick"] = sim["survivors"][0] if num else None
             sim["classification"] = "RELEVANT" if num else "IRRELEVANT"
@@ -998,12 +998,13 @@ FINCH_HOLD = DOCTRINE.one_hold  # on a match the Machine picked: keeps 90% of it
 
 def the_one(doc: dict) -> dict:
     """Finch's own place: The One. Of every match the Machine studied today,
-    the single call Finch would put his name on, at about 2.00 (1.85 to 2.20):
+    the single call Finch would put his name on, in Admin's band (the Doctrine's ONE ODDS, 1.50 to 2.50):
     it knows something, its kind of market kept 85%+ of what it claimed on
-    unseen matches, and of the calls at that price its worst case is the highest. Never the Machine's own pick, never one
+    unseen matches, and of the calls in that band it stands furthest above an ordinary match
+    (Admin, 7 Dec: never the shortest price). Never the Machine's own pick, never one
     that falls with it, never a match in The Number. If none qualifies, silence."""
     now = datetime.now(TZ)
-    cands = [(c["p_worst"], r, c) for r in doc["fixtures"] if datetime.fromisoformat(r["kickoff"]) > now
+    cands = [(c.get("above_normal") or 0, r, c) for r in doc["fixtures"] if datetime.fromisoformat(r["kickoff"]) > now
              for c in (r.get("options") or []) if c.get("knows") and not c.get("withdrawn")
              and FINCH_LO <= (c.get("min_odds") or 0) <= FINCH_HI
              and (c.get("reliability") or 0) >= 0.85 and free_of_pick(r, c, hold=FINCH_HOLD)]

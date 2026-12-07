@@ -51,15 +51,17 @@ def test_view_simulates_real_draws():
     assert 5700 < s["home"] < 6300 and s["away"] == 0 and s["common"][0][0] == "1-0"
 
 
-def test_brain_v2_takes_its_surest_call_at_its_own_price_never_the_bookmakers():
+def test_brain_v2_never_chooses_a_call_because_its_price_is_short():
     from machine.blackbox import live2 as L2
-    by_id = {k: {"market": "M", "selection": k} for k in ("a", "b", "c", "d")}
-    bb = {"chances": {"a": 0.95, "b": 0.72, "c": 0.70, "d": 0.40}}
-    num, top = L2.decide(bb, {}, by_id)
-    assert num["id"] == "b"                              # 0.95 is priced 1.00 by its own price: under 1.30
-    assert [c["id"] for c in top] == ["b", "c", "d"]
-    assert num["price"] == round(0.95 / 0.72, 2) and not num["booked"]
-    assert L2.decide({"chances": {"d": 0.40}}, {}, by_id)[0] is None      # nothing sure enough: no number
+    by_id = {k: {"market": "M", "selection": k} for k in ("a", "b", "c", "d", "e")}
+    # b: 72% where an ordinary match gives 66% (+0.06, priced 1.32: "safe"); c: 55% where normal is 30%
+    # (+0.25, priced 1.73); a: priced under 1.30; d: less likely than not; e: no ordinary match to compare
+    bb = {"chances": {"a": 0.95, "b": 0.72, "c": 0.55, "d": 0.40, "e": 0.60}}
+    normal = {"a": 0.80, "b": 0.66, "c": 0.30, "d": 0.10}
+    pick, top = L2.decide(bb, {}, by_id, normal, bar=0.14)
+    assert pick["id"] == "c" and [c["id"] for c in top] == ["c", "b"]
+    assert pick["price"] == round(0.95 / 0.55, 2) and not pick["booked"]
+    assert L2.decide({"chances": {"b": 0.72}}, {}, by_id, normal, bar=0.14)[0] is None   # nothing far enough above normal
 
 
 def test_club_names_the_feed_spells_differently(monkeypatch):

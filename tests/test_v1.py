@@ -44,13 +44,13 @@ def test_number_and_the_one_from_sure_calls():
         fx.append({"fixture_id": i, "kickoff": "2030-01-01T20:00:00+01:00", "competition": "X", "home": f"H{i}",
                    "away": f"A{i}", "pick": None, "options": [c]})
     two = {"id": "two", "market": "1X2", "selection": "Draw", "p_worst": 0.5, "min_odds": 2.0, "knows": True,
-           "reliability": 0.9, "priced": True, "odds_seen": 2.0}
-    weak = {**two, "id": "weak", "p_worst": 0.45}
+           "reliability": 0.9, "priced": True, "odds_seen": 2.0, "above_normal": 0.2}
+    weak = {**two, "id": "weak", "p_worst": 0.55, "above_normal": 0.1}      # more likely, but knows less
     fx[7]["options"].append(two)
     fx[6]["options"].append(weak)
     doc = {"date": "2030-01-01", "generated_at": "x", "fixtures": fx}
     one = finch.the_one(doc)["one"]
-    assert (one["fixture_id"], one["id"]) == (7, "two")              # about 2.00, the strongest at that price
+    assert (one["fixture_id"], one["id"]) == (7, "two")              # in Admin's band, the furthest above normal
     doc["the_one"] = one
     n = finch.number(doc)
     ids = [l["fixture_id"] for l in n["legs"]]
@@ -100,18 +100,22 @@ def test_history_says_draw_no_bet_falls_with_the_win_and_corners_do_not():
     assert 0.9 < finch._history_pair("1x2-home", "home-team-total-corners-over-4-5") < 1.1
 
 
-def test_no_odds_floor_but_a_fair_price_comes_first_and_silent_matches_get_a_lean():
+def test_a_pick_is_never_chosen_because_its_price_is_short_and_silent_matches_get_a_lean():
     from machine import finch
     low = {"id": "a", "market": "Double Chance", "selection": "Home/Draw", "min_odds": 1.12, "strength": 0.5, "room": 0.1,
            "p_base": 0.9, "above_normal": 0.2}
-    ok = {"id": "b", "market": "Handicap", "selection": "Home (-1.0)", "min_odds": 1.55, "strength": 0.3, "room": 0.05,
-          "p_base": 0.6, "above_normal": 0.15}
-    assert finch.DOCTRINE.min_odds == 1.0                    # D3: no minimum
-    sims = [{"survivors": finch.prefer([low, ok])}, {"survivors": [low]}]
+    safe = {"id": "s", "market": "Over/Under", "selection": "Over 1.5", "min_odds": 1.32, "strength": 0.15, "room": 0.01,
+            "p_base": 0.72, "above_normal": 0.15}
+    two = {"id": "b", "market": "1X2", "selection": "Away", "min_odds": 1.95, "strength": 0.25, "room": 0.11,
+           "p_base": 0.52, "above_normal": 0.25}
+    assert finch.DOCTRINE.min_odds == 1.30                   # Admin, 7 Dec: every call at 1.30 or more
+    assert [c["id"] for c in finch.prefer([low, safe, two])] == ["b", "s"]   # under 1.30 never; 1.95 knows more
+    sims = [{"survivors": finch.prefer([low, safe, two])}, {"survivors": [low]}]
     finch.diversify(sims)
-    assert sims[0]["pick"]["id"] == "b"                      # a trusted 1.55 comes before a 1.12
-    assert sims[1]["pick"]["id"] == "a"                      # but a 1.12 alone is still a call
-    assert finch.prefer([{**ok, "p_base": 0.32}]) == []      # never a long shot: more likely to land than not
+    assert sims[0]["pick"]["id"] == "b"                      # the 1.95 call that knows more beats the "safer" 1.32
+    assert sims[1]["pick"] is None                           # a 1.12 alone is no call
+    assert finch.prefer([{**two, "p_base": 0.32}]) == []     # never a long shot: more likely to land than not
+    ok = {**two, "min_odds": 1.55}
     assert finch.lean({"survivors": [], "rows": {"x": {**ok, "id": "x", "above_normal": 0.05}}})["lean_kind"] == "below its bar"
     assert finch.lean({"survivors": [], "rows": {"y": {**ok, "id": "y@Some Player"}}}) is None   # never a goalscorer
 

@@ -235,11 +235,14 @@ def _mean(preds: list[dict]) -> dict:
 # unseen matches, search and confirm halves): its honest chance times its strength. Against strength
 # alone, on the same matches: 64.0% landed instead of 57.6%, the same edge over an ordinary match,
 # and about 5 points better per unit at real closing prices.
-CHOOSE_BY = "honest chance x strength"
+# Admin, 7 Dec 2026: no longer. Multiplying by the chance favours the shortest price ("less risky"); the
+# Machine now chooses by strength alone: how far above an ordinary match. (R4's blind test found chance x
+# strength landed more often, 64.0% against 57.6%, with the same edge: Admin chose the edge.)
+CHOOSE_BY = "strength (how far above an ordinary match)"
 
 
 def rank(r: dict) -> float:
-    return r["p_base"] * r["strength"]
+    return r["strength"]
 
 
 def family(market: str) -> str:

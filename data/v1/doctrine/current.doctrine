@@ -1,7 +1,8 @@
 DOCTRINE D3
-# Written by Admin on 5 December 2026: no odds minimum (the Machine prefers a trusted call at 1.25 or more on a match over a lower one); Admin's One sits between 1.50 and 2.50.
+# Written by Admin on 5 December 2026: Admin's One sits between 1.50 and 2.50.
+# Admin, 7 December 2026: every call (Relevant, Irrelevant, The Number) at odds of 1.30 or more; a pick is never chosen because its price is short ("less risky"): among the calls it trusts, the one furthest above an ordinary match.
 SPEAK WHEN ABOVE NORMAL >= 0.14
-SPEAK ONLY AT ODDS >= 1.00
+SPEAK ONLY AT ODDS >= 1.30
 LIMIT CARDS TO 3 PER DAY
 LIMIT CORNERS TO 3 PER DAY
 LIMIT OTHERS TO 3 PER DAY

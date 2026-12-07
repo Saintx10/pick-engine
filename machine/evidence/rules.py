@@ -22,11 +22,11 @@ def current() -> dict:
     from ..doctrine.lang import current as doctrine
     return {
         "doctrine": doctrine().text(),
-        "machine": {"pick_bar_from": "the Doctrine's SPEAK statement", "choose_by": _choose_by(), "decides_by": "brain v2 (machine/blackbox/live2.py): the call it is most sure of at its own price of 1.30 or more; every market read the same way; no bookmaker numbers in the choice; the Jury is a second opinion",
-                    "v2_floor": _v2("FLOOR"), "v2_sure": _v2("SURE"),
+        "machine": {"pick_bar_from": "the Doctrine's SPEAK statement", "choose_by": _choose_by(), "decides_by": "brain v2 (machine/blackbox/live2.py): of the calls at its own price of 1.30 or more that are more likely to land than not, the one furthest above an ordinary match, if it clears the Doctrine's bar; never chosen because its price is short; no bookmaker numbers in the choice; the Jury is a second opinion",
+                    "v2_floor": _v2("FLOOR"), "v2_more_likely": _v2("MORE_LIKELY"),
                     "never_offered": "booking points; goalscorer markets; the No side of an OR call; any OR-with-goals call off the 2.5 line (machine/labels.allowed)",
                     "reads_goals_and_results": "the new brain (machine/blackbox), weights rebuilt every 3 days by its own challenger", "jury": _jury(),
-                    "prefer_odds": _finch("PREFER_ODDS"), "sure": _finch("SURE"),
+                    "sure": _finch("SURE"), "the_one_chooses_by": "furthest above an ordinary match",
                     "family_lift": MK.LIFT, "family_keep": MK.KEEP, "strong": SEL.STRONG,
                     "family_cap": FI.FAMILY_CAP, "study": [FI.MIN_STUDY, FI.MAX_STUDY], "frozen_days": FI.FROZEN,
                     "cups_min_blind_calls": SEL.MIN_CUP,

@@ -30,7 +30,7 @@ from .live import DIR, MARGIN_FAIR, _fixture_rows, history, view  # noqa: F401
 SEEDS = (7, 11)
 LOG = DIR / "versions2.json"
 FLOOR = 1.30
-SURE = 0.65
+MORE_LIKELY = 0.50      # Admin, 5 Dec: a call must be more likely to land than not
 _M = {}
 
 
@@ -195,22 +195,28 @@ def read(dossiers: list[dict], hist: pd.DataFrame | None = None) -> dict:
     return out
 
 
-def decide(bb: dict, quotes: dict, by_id: dict) -> tuple[dict | None, list[dict]]:
-    """(the number or None, the five surest calls at 1.30+). Every market is read the same way."""
+def decide(bb: dict, quotes: dict, by_id: dict, normal: dict, bar: float, floor: float = FLOOR) -> tuple[dict | None, list[dict]]:
+    """(the pick or None, its five strongest calls). Admin, 7 Dec 2026: a pick is never chosen because its
+    price is short. Every call at `floor` or more (by its own price) that is more likely to land than not
+    is weighed by one thing: how far its chance stands above an ordinary match's (`normal`: what this
+    market does in an ordinary match). The furthest wins, if it clears the Doctrine's bar; a 2.00 call
+    that knows something beats a 1.30 call that only looks safe."""
     calls = []
     for mid, p in bb["chances"].items():
         e = by_id.get(mid)
         if e is None or not LB.allowed(e["market"], e["selection"]):   # no booking points, no "No" side of an OR call
             continue
-        booked = (quotes.get(mid) or {}).get("median")
-        price = float(booked) if booked else MARGIN_FAIR / max(p, 1e-6)
-        if price < FLOOR:
+        if normal.get(mid) is None:          # without an ordinary match to measure against, it can't be judged
+            continue
+        price = MARGIN_FAIR / max(p, 1e-6)     # its own price; the bookmakers' never decides
+        if price < floor or p < MORE_LIKELY:
             continue
         calls.append({"id": mid, "market": e["market"], "selection": e["selection"], "p": round(p, 4),
-                      "price": round(price, 2), "booked": bool(booked)})
-    calls.sort(key=lambda c: -c["p"])
+                      "price": round(price, 2), "booked": False, "normal": round(normal[mid], 4),
+                      "above_normal": round(p - normal[mid], 4)})
+    calls.sort(key=lambda c: -c["above_normal"])
     top = calls[:5]
-    return (top[0] if top and top[0]["p"] >= SURE else None), top
+    return (top[0] if top and top[0]["above_normal"] >= bar else None), top
 
 
 # ------------------------------------------------------------------ the self-upgrade, every 3 days (.github/workflows/upgrade.yml)
