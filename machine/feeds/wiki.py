@@ -375,7 +375,7 @@ def update() -> dict:
         book[club] = rec
         was = old.get(club)
         if was:
-            if was.get("manager") and rec["manager"] and _norm(was["manager"]) != _norm(rec["manager"]):
+            if was.get("manager") and rec["manager"] and not same_person(_person(was["manager"]), rec["manager"]):
                 changes.append({"day": today, "club": club, "what": "manager", "from": was["manager"], "to": rec["manager"]})
             if was.get("squad") and rec["squad"]:
                 a, b = {_norm(p["name"]) for p in was["squad"]}, {_norm(p["name"]) for p in rec["squad"]}
