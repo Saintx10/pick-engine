@@ -11601,9 +11601,23 @@
     "min_odds": 1.65,
     "rank": 0.4263,
     "is_pick": true,
-    "p_if_pick_loses": null
+    "p_if_pick_loses": null,
+    "teamsheet_check": {
+     "withdraw": false,
+     "p_worst_now": 0.6373,
+     "reason": "9 predicted starters not in the confirmed XI -> still holds",
+     "checked_at": "2026-12-08T16:52:37+00:00",
+     "p_base_t60": 0.5625,
+     "p_worst_t60": 0.5625,
+     "confirmed_xi": true
+    }
    },
-   "published_at": "2026-12-08T13:55+01:00"
+   "published_at": "2026-12-08T13:55+01:00",
+   "teamsheet": {
+    "checked_at": "2026-12-08T16:52:37+00:00",
+    "confirmed_xi": true,
+    "referee": "Irfan Peljto"
+   }
   },
   {
    "fixture_id": 401915286,
@@ -26627,9 +26641,23 @@
     "min_odds": 1.65,
     "rank": 0.2059,
     "is_pick": true,
-    "p_if_pick_loses": null
+    "p_if_pick_loses": null,
+    "teamsheet_check": {
+     "withdraw": false,
+     "p_worst_now": 0.5963,
+     "reason": "4 predicted starters not in the confirmed XI -> still holds",
+     "checked_at": "2026-12-08T16:53:04+00:00",
+     "p_base_t60": 0.5758,
+     "p_worst_t60": 0.5758,
+     "confirmed_xi": true
+    }
    },
-   "published_at": "2026-12-08T13:55+01:00"
+   "published_at": "2026-12-08T13:55+01:00",
+   "teamsheet": {
+    "checked_at": "2026-12-08T16:53:04+00:00",
+    "confirmed_xi": true,
+    "referee": "Andrea Colombo"
+   }
   },
   {
    "fixture_id": 401915288,
