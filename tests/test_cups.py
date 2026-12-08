@@ -73,3 +73,19 @@ def test_a_cup_speaks_only_when_proven_and_both_clubs_are_known():
     assert not EN.speaks(d, {"proven_comps": ["UCL"]})
     league = {"competition": {"id": 39}, "home": {"fd_name": "Arsenal"}, "away": {"fd_name": "Spurs"}}
     assert EN.speaks(league, {})
+
+
+def test_update_does_not_double_a_match_seen_again_in_the_overlap(tmp_path, monkeypatch):
+    """The saved file reads ids back as numbers while ESPN sends text: the overlap must still de-duplicate."""
+    from machine.feeds import cups as C
+    p = tmp_path / "cups.csv.gz"
+    monkeypatch.setattr(C, "LIVE_ROWS", p)
+    row = {"league": "FAC", "home_espn": "Port Vale", "away_espn": "Leyton Orient", "date": pd.Timestamp("2026-12-05"),
+           "season": 2026, "hg": 2, "ag": 2, "hg1": 1, "ag1": 1, "hy": 0, "ay": 0, "hr": 0, "ar": 0,
+           "knockout": 1, "espn_id": "401933788"}
+    monkeypatch.setattr(C, "fetch", lambda a, b: pd.DataFrame([dict(row)]))
+    import machine.elo as E
+    monkeypatch.setattr(E, "resolve_all", lambda names, hist: {})
+    C.update(hist_names=["Port Vale", "Leyton Orient"])
+    r = C.update(hist_names=["Port Vale", "Leyton Orient"])
+    assert r["total"] == 1 and r["added"] == 0

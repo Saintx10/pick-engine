@@ -114,6 +114,11 @@ def update(hist_names: list[str] | None = None) -> dict:
     names = pd.concat([new["home_espn"], new["away_espn"]]).value_counts().to_dict()
     to = resolve_all(names, hist_names)
     new["home"], new["away"] = new["home_espn"].map(to).fillna(new["home_espn"]), new["away_espn"].map(to).fillna(new["away_espn"])
+    # ESPN sends ids as text but the saved file reads them back as numbers: compare them as text, or the
+    # 3-day overlap is never de-duplicated and those cup matches are counted twice (8 Dec: 29 doubles)
+    for df in (old, new):
+        if "espn_id" in df:
+            df["espn_id"] = df["espn_id"].astype(str)
     allr = pd.concat([old, new], ignore_index=True).drop_duplicates(subset=["espn_id"], keep="last")
     allr = allr[allr["home"] != allr["away"]].sort_values("date", kind="stable")
     LIVE_ROWS.parent.mkdir(parents=True, exist_ok=True)
