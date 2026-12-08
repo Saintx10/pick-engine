@@ -52,6 +52,8 @@ def board() -> list[dict]:
         light = "red" if age is None or age > dark else "yellow" if age > warn else "green"
         if feed == "reader" and "off" in (e.get("detail") or ""):
             light = "off"
+        if feed == "referees" and light == "green" and (when or "")[:10] != today.isoformat():
+            light = "yellow"     # none named for today yet: they come with the check an hour before each kickoff
         out.append({"feed": feed, "name": NAMES[feed], "light": light, "latest": when or None,
                     "detail": e.get("detail"), "checked": e.get("checked")})
     return out

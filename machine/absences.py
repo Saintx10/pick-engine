@@ -1,27 +1,33 @@
-"""Who's missing, and whether it matters: a warning beside a pick, never a part of it.
+"""Who's missing, and whether it matters: a warning beside a call, never a part of it.
 
-Admin, 7 Dec 2026: only when the absences are many or key. Some injuries don't touch a team at all
-and some are overrated, so each absent player is judged against his club's own recent line-ups
-(the player memory, machine/players.py):
+Admin, 8 Dec 2026: judge a player by what actually happened without him, not by whether he starts
+(an impact sub, a rotated man or one just back can matter as much as a regular starter). For each
+absent player, over his club's whole season so far (the season's line-ups and scores, backfilled
+from ESPN into the player memory):
 
-    regular starter   started at least 60% of the club's recent matches (recency-weighted)
-    goal threat       his share of the team's shots on target, shots and goals, per 90 minutes
-                      (only once he has 3+ appearances on record; before that it is a positional guess)
+    with / without    the club's points a game, goals for and against, in the matches he played
+                      against the matches he didn't (both need 3+ games before it says anything)
+    involvement       his share of the season's minutes (from the bench too) and of the club's goals
 
-    KEY ABSENCE       a regular starter carrying 15%+ of the goal threat, or the first-choice goalkeeper
-    HEAVY ABSENCES    three or more regular starters out
-    not a warning     anyone who hasn't been starting lately: his absence changes little, whatever the
-                      headlines say
+    MATTERS           the club takes at least half a point a game fewer without him (3+ games each way),
+                      or he has scored a fifth or more of its goals
+    LITTLE DIFFERENCE 3+ games each way, under 0.2 points a game between them, and under a tenth of the goals
+    CAN'T TELL        too few games either way to say (he played nearly every game, or hardly any)
 
-Absences come from the Premier League's own list (FPL), the club headlines (team news) and the
-nightly research agent's notes, which cover every league. Nothing here changes a pick or a chance.
+The warning names every player who MATTERS, and also speaks when three or more of the absentees each
+had 40%+ of the season's minutes, whatever the record says. Nothing here changes a pick or a chance.
+Absences come from the Premier League's own list (FPL), the club headlines and the nightly research
+agent's notes, which cover every league.
 """
 from __future__ import annotations
 
-REGULAR = 0.60          # share of recent starts that makes a regular starter
-KEY_THREAT = 0.15       # share of the team's goal threat that makes a key attacker
-MIN_APPS = 3            # appearances on record before his threat share means anything
-HEAVY = 3               # regular starters out that make a heavy list
+MIN_GAMES = 3          # games with and without before the record says anything
+MATTERS_PPG = 0.5      # points a game fewer without him
+SMALL_PPG = 0.2
+GOAL_SHARE = 0.20      # a fifth of the club's goals
+SMALL_GOALS = 0.10
+BIG_MINUTES = 0.40     # of the season's minutes
+MANY = 3
 
 
 def _absent_names(d: dict, notes: dict | None, side: str) -> dict:
@@ -39,52 +45,92 @@ def _absent_names(d: dict, notes: dict | None, side: str) -> dict:
     return {k: v for k, v in out.items() if k}
 
 
-def _find(name: str, players: dict) -> dict | None:
+def _pts(gf: int, ga: int) -> int:
+    return 3 if gf > ga else 1 if gf == ga else 0
+
+
+def record(name: str, games: list[dict]) -> dict | None:
+    """His season: with/without, minutes and goal shares. None if he never appears in the club's games."""
     from .feeds.wiki import same_person
-    for p in players.values():
-        if same_person(p.get("name"), name):
-            return p
-    return None
+    played, missed, minutes, goals, found = [], [], 0, 0, None
+    for g in games:
+        me = next((r for r in g["rows"] if same_person(r["name"], name)), None)
+        if me and me.get("minutes"):
+            played.append(g)
+            minutes += me["minutes"]
+            goals += me.get("goals") or 0
+            found = found or me["name"]
+        else:
+            missed.append(g)
+    if not found:
+        return None
+    ppg = lambda gs: round(sum(_pts(g["gf"], g["ga"]) for g in gs) / len(gs), 2) if gs else None
+    per = lambda gs, k: round(sum(g[k] for g in gs) / len(gs), 2) if gs else None
+    team_goals = sum(g["gf"] for g in games) or 0
+    return {"name": found, "games": len(games), "played": len(played), "missed": len(missed),
+            "ppg_with": ppg(played), "ppg_without": ppg(missed),
+            "gf_with": per(played, "gf"), "gf_without": per(missed, "gf"),
+            "ga_with": per(played, "ga"), "ga_without": per(missed, "ga"),
+            "minutes_share": round(minutes / (90 * len(games)), 2) if games else 0.0,
+            "goals": goals, "goal_share": round(goals / team_goals, 2) if team_goals else 0.0}
 
 
-def judge(d: dict, notes: dict | None = None) -> dict:
-    """{"home": {...}, "away": {...}, "warning": "one plain line" or None}."""
+def verdict(r: dict) -> tuple[str, str]:
+    """('matters' | 'little difference' | "can't tell", one plain reason)."""
+    both = r["played"] >= MIN_GAMES and r["missed"] >= MIN_GAMES
+    drop = (r["ppg_with"] - r["ppg_without"]) if both else None
+    goals = f"{round(100 * r['goal_share'])}% of their goals" if r["goal_share"] else None
+    rec = (f"{r['ppg_with']:.1f} points a game with him, {r['ppg_without']:.1f} without "
+           f"({r['played']} and {r['missed']} games)") if both else None
+    if (drop is not None and drop >= MATTERS_PPG) or r["goal_share"] >= GOAL_SHARE:
+        return "matters", "; ".join(x for x in (rec, goals) if x)
+    if drop is not None and drop < SMALL_PPG and r["goal_share"] < SMALL_GOALS:
+        return "little difference", rec
+    why = (f"played {r['played']} of {r['games']} games" if r["missed"] < MIN_GAMES
+           else f"only {r['played']} games this season")
+    return "can't tell", "; ".join(x for x in (why, f"{round(100 * r['minutes_share'])}% of the minutes", goals) if x)
+
+
+def judge(d: dict, notes: dict | None = None, backfill: bool = True) -> dict:
+    """{"home": {...}, "away": {...}, "warning": "plain lines" or None}."""
+    from . import espn as ES
     from . import players as PL
     res, lines = {}, []
+    code = d.get("league_code")
     for side in ("home", "away"):
         names = _absent_names(d, notes, side)
         team = d[side]["name"]
         if not names:
             res[side] = {"out": [], "level": None}
             continue
-        try:
-            prof = PL.profile(d[side]["id"])
-        except Exception:
-            prof = {"matches": 0, "players": {}}
-        known = prof.get("matches", 0) >= 3
-        rows, regulars, key = [], [], []
+        lc = code or d[side].get("fd_league")
+        if backfill:
+            try:
+                ES.remember_season(d[side]["id"], lc, (d.get("competition") or {}).get("id"))
+            except Exception as exc:
+                print("absences: season backfill", team, repr(exc)[:100])
+        games = PL.season(d[side]["id"], ES.season_start(lc).isoformat())
+        rows, matters, big = [], [], []
         for n, why in names.items():
-            p = _find(n, prof["players"]) if known else None
-            if p is None:
-                rows.append({"name": n, "reason": why, "role": "not in the recent line-ups" if known else "unknown (too few matches on record)"})
+            r = record(n, games) if len(games) >= 2 * MIN_GAMES else None
+            if r is None:
+                rows.append({"name": n, "reason": why, "verdict": "can't tell",
+                             "why": "not in this season's line-ups on record" if len(games) >= 2 * MIN_GAMES
+                             else f"only {len(games)} of the club's games on record"})
                 continue
-            regular = p.get("start_rate", 0) >= REGULAR
-            threat = p.get("share90") if p.get("apps", 0) >= MIN_APPS else None
-            is_key = regular and ((threat or 0) >= KEY_THREAT or p.get("pos") == "G")
-            role = ("first-choice goalkeeper" if regular and p.get("pos") == "G" else
-                    f"regular starter, {round(100 * threat)}% of the goal threat" if regular and threat is not None else
-                    "regular starter" if regular else "squad player")
-            rows.append({"name": p["name"], "reason": why, "role": role, "key": is_key, "regular": regular})
-            if regular:
-                regulars.append(p["name"])
-            if is_key:
-                key.append((p["name"], role))
-        level = "key" if key else "heavy" if len(regulars) >= HEAVY else None
-        res[side] = {"out": rows, "level": level, "regulars_out": len(regulars)}
-        if key:
-            lines.append(f"{team} without " + ", ".join(f"{n} ({r})" for n, r in key)
-                         + (f"; {len(regulars)} regular starters out in all" if len(regulars) > len(key) else ""))
-        elif level == "heavy":
-            lines.append(f"{team} without {len(regulars)} regular starters: " + ", ".join(regulars))
+            if any(x.get("record", {}).get("name") == r["name"] for x in rows):
+                continue                    # the same man under two spellings (two sources)
+            v, because = verdict(r)
+            rows.append({"name": r["name"], "reason": why, "verdict": v, "why": because, "record": r})
+            if v == "matters":
+                matters.append((r["name"], because))
+            if r["minutes_share"] >= BIG_MINUTES:
+                big.append(r["name"])
+        level = "matters" if matters else "many" if len(big) >= MANY else None
+        res[side] = {"out": rows, "level": level, "games_on_record": len(games)}
+        if matters:
+            lines.append(f"{team} without " + "; ".join(f"{n} ({b})" for n, b in matters))
+        if len(big) >= MANY:
+            lines.append(f"{team} without {len(big)} players who had 40%+ of the season's minutes: " + ", ".join(big))
     res["warning"] = ". ".join(lines) or None
     return res

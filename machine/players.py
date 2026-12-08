@@ -235,3 +235,53 @@ def repair_from_espn_cache() -> dict:
                 p.write_text(json.dumps(doc))
                 fixed += 1
     return {"matches_repaired": fixed}
+
+
+def has_match(key: str, team_id: int) -> bool:
+    """Stored already, with this club's rows and the final score?"""
+    p = _match_path(key)
+    if not p.exists():
+        return False
+    doc = json.loads(p.read_text())
+    return bool(doc.get("score")) and any(r["team"] == team_id for r in doc["rows"])
+
+
+def remember_score(key: str, score: dict) -> None:
+    p = _match_path(key)
+    if p.exists() and score:
+        doc = json.loads(p.read_text())
+        doc["score"] = {str(k): v for k, v in score.items()}
+        p.write_text(json.dumps(doc))
+
+
+def season(team_id: int, since: str) -> list[dict]:
+    """The club's stored matches since `since`, oldest first: {"date", "rows" (its players), "gf", "ga"}.
+    Goals from the stored score, or (older files) from the players' goals."""
+    index = STORE / "team_matches.json"
+    if not index.exists():
+        return []
+    out, seen = [], set()
+    for x in json.loads(index.read_text()).get(str(team_id), []):
+        key = x["id"] if isinstance(x, dict) else x
+        p = _match_path(key)
+        if not p.exists():
+            continue
+        doc = json.loads(p.read_text())
+        when = str((x.get("date") if isinstance(x, dict) else None) or doc.get("date", ""))
+        if when[:10] < since or when[:10] in seen:
+            continue
+        mine = [r for r in doc["rows"] if r["team"] == team_id]
+        if not mine:
+            continue
+        seen.add(when[:10])
+        sc = doc.get("score") or {}
+        others = [k for k in sc if k != str(team_id)]
+        if str(team_id) in sc and others:
+            gf, ga = sc[str(team_id)], sc[others[0]]
+        else:
+            opp = [r for r in doc["rows"] if r["team"] != team_id]
+            if not opp:
+                continue                   # no opponent rows and no score: the result is unknown
+            gf, ga = sum(r["goals"] for r in mine), sum(r["goals"] for r in opp)
+        out.append({"date": when[:10], "rows": mine, "gf": gf, "ga": ga})
+    return sorted(out, key=lambda m: m["date"])

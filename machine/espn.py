@@ -108,6 +108,11 @@ def recent_events(slugs: list[str], tid: str, n: int = 5) -> list[tuple[str, dic
 def match_rows(slug: str, event_id: str, espn_tid: str, team_key: int, pos: dict) -> tuple[str, list]:
     """Player rows for one team in one finished match (memory format)."""
     s = _get(f"{ESPN}/{slug}/summary?event={event_id}", cache_name=f"{event_id}.json")
+    return parse_rows(s, espn_tid, team_key, pos)
+
+
+def parse_rows(s: dict, espn_tid: str, team_key: int, pos: dict) -> tuple[str, list]:
+    """Player rows for one team from a match summary already in hand."""
     when = s.get("header", {}).get("competitions", [{}])[0].get("date", "")
     pens = {}
     for k in s.get("keyEvents", []):
@@ -161,3 +166,69 @@ def remember_team(team_key: int, name: str, league_code: str | None, comp_id: in
             PL.remember_rows(f"espn-{e['id']}", when, rows)
             stored += 1
     return {"found": True, "espn_id": tid, "matches": stored}
+
+
+# ---------------------------------------------------------------------- the whole season (Admin, 8 Dec)
+def match_all(slug: str, event_id: str, keep_raw: bool = False) -> tuple[str, dict, dict]:
+    """(date, {team_key: rows}, {team_key: goals}) for both clubs of one finished match. The raw summary
+    is kept only if it was cached already: the season backfill stores just the compact rows and the score."""
+    from .freefeed import OFFSET
+    cached = (CACHE / f"{event_id}.json").exists()
+    s = _get(f"{ESPN}/{slug}/summary?event={event_id}", cache_name=f"{event_id}.json" if (keep_raw or cached) else None)
+    comp = s.get("header", {}).get("competitions", [{}])[0]
+    when = comp.get("date", "")
+    score = {}
+    for c in comp.get("competitors", []):
+        try:
+            score[OFFSET + int(c["team"]["id"])] = int(c.get("score"))
+        except Exception:
+            pass
+    rows = {}
+    for team in s.get("rosters", []):
+        tid = str(team.get("team", {}).get("id") or "")
+        if tid.isdigit():
+            key = OFFSET + int(tid)
+            rows[key] = parse_rows(s, tid, key, {})[1]
+    return when, rows, score
+
+
+def season_start(league_code: str | None, today: date | None = None) -> date:
+    """1 January for leagues played in the calendar year, 1 July for August-to-May ones."""
+    t = today or date.today()
+    if (league_code or "") in CALENDAR_CODES:
+        return date(t.year, 1, 1)
+    return date(t.year if t.month >= 7 else t.year - 1, 7, 1)
+
+
+CALENDAR_CODES = {"BRA", "ARG", "USA", "JPN", "NOR", "SWE", "FIN", "IRL", "CHN"}
+
+
+def remember_season(team_key: int, league_code: str | None, comp_id: int | None, limit: int = 45) -> dict:
+    """Every finished match of the club's season into the player memory (both clubs' rows and the score).
+    Matches already stored with this club's rows and a score are not fetched again."""
+    from . import players as PL
+    from .freefeed import OFFSET
+    slugs = list(CLUB_SLUGS.get(league_code or "", []))
+    if comp_id in COMP_SLUG and COMP_SLUG[comp_id] not in slugs:
+        slugs.append(COMP_SLUG[comp_id])
+    if not slugs:
+        return {"found": False}
+    tid = str(int(team_key) - OFFSET)
+    since = season_start(league_code).isoformat()
+    added = 0
+    for slug, e in recent_events(slugs, tid, limit):
+        if e["date"][:10] < since:
+            continue
+        key = f"espn-{e['id']}"
+        if PL.has_match(key, team_key):
+            continue
+        try:
+            when, rows, score = match_all(slug, e["id"])
+        except Exception:
+            continue
+        all_rows = [r for rs in rows.values() for r in rs]
+        if all_rows:
+            PL.remember_rows(key, when, all_rows)
+            PL.remember_score(key, score)
+            added += 1
+    return {"found": True, "added": added, "since": since}

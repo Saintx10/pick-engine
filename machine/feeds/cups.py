@@ -123,5 +123,8 @@ def update(hist_names: list[str] | None = None) -> dict:
     allr = allr[allr["home"] != allr["away"]].sort_values("date", kind="stable")
     LIVE_ROWS.parent.mkdir(parents=True, exist_ok=True)
     allr.to_csv(LIVE_ROWS, index=False, compression="gzip")
-    return {"added": int(len(allr) - len(old)), "total": int(len(allr)), "latest": str(allr["date"].max().date()),
+    before = set(old["espn_id"]) if "espn_id" in old else set()
+    # new matches are the ones not saved before (not the change in the total, which goes negative when
+    # duplicates are cleared: "-16 new" on 8 Dec)
+    return {"added": int(len(set(allr["espn_id"]) - before)), "total": int(len(allr)), "latest": str(allr["date"].max().date()),
             "matched_names": int(sum(1 for k in names if k in to))}

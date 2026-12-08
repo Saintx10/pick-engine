@@ -309,12 +309,12 @@ function absenceLine(f){      // a warning beside the call, never part of it
 }
 function absenceHTML(f){
   const a = f.absences; if (!a) return "";
-  const side = (name, x) => (x?.out || []).length ? `<li><span>${esc(name)}</span><span>${x.out.map(o => `${esc(o.name)} (${esc(o.role)})`).join(", ")}</span></li>` : "";
+  const side = (name, x) => (x?.out || []).map(o => `<li><span>${esc(o.name)}<br><small>${esc(name)}</small></span><span><b>${esc(o.verdict || o.role || "")}</b>${o.why ? `<br><small>${esc(o.why)}</small>` : ""}</span></li>`).join("");
   const rows = side(f.home, a.home) + side(f.away, a.away);
   return rows ? `<h2>Who's missing</h2>
-    ${a.warning ? `<p class="journal">${esc(a.warning)}</p>` : `<p class="note">Nobody who has been starting lately: these absences change little.</p>`}
+    ${a.warning ? `<p class="journal">${esc(a.warning)}</p>` : `<p class="note">Nobody whose absence has clearly cost the club this season.</p>`}
     <ul class="cal">${rows}</ul>
-    <p class="note">Judged against each club's recent line-ups. A warning only: it never changes the call.</p>` : "";
+    <p class="note">Judged by what happened this season with and without each player. A warning only: it never changes the call.</p>` : "";
 }
 function bindBells(root){
   root.querySelectorAll("[data-r]").forEach(b => b.onclick = () => {

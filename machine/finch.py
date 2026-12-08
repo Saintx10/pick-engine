@@ -502,7 +502,10 @@ def run(day: str | None = None):
         from .feeds import people as PF
         from .feeds.__main__ import record
         got = PF.apply(dossiers, day, until.date().isoformat())
-        record("referees", got["referees"] > 0, f"{got['referees']} of {got['matches']} matches tonight", day if got["referees"] else None)
+        record("referees", got["referees"] > 0,
+               f"{got['referees']} of {got['matches']} matches tonight" if got["referees"] else
+               f"none named yet for tonight's {got['matches']} matches; they come with the check an hour before kickoff",
+               day if got["referees"] else None)
         record("line-ups", True, f"{sum(1 for d in dossiers if d.get('lineup'))} of {len(dossiers)} matches with a predicted XI", day)
         print("feeds", got)
     except Exception as exc:
