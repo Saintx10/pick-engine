@@ -182,6 +182,8 @@ def with_cups(df: pd.DataFrame) -> pd.DataFrame:
     """League history plus the saved cup and European matches, in date order
     (exactly what the models were trained on), for the nightly team picture."""
     from ..brain import ratings as RT
+    from ..feeds import leagues as LG
+    df = LG.top_up(df)      # this week's league results from ESPN until football-data posts them
     if not ROWS.exists():
         return df
     C = pd.read_csv(ROWS, parse_dates=["date"])

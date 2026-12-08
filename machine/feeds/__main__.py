@@ -86,9 +86,19 @@ def update() -> None:
         record("injuries", False, f"failed: {repr(exc)[:100]}")
     try:
         from ..brain import data as D
+        from . import leagues as LG
         h = D.load()
         latest = str(h["date"].max().date())
-        record("results", True, f"{len(h):,} league matches on record", latest)
+        try:                                   # this week's results from ESPN until football-data posts them
+            r = LG.update(h)
+            print("leagues", r)
+            extra = f"; {r['waiting']} newer from ESPN" + (f" ({r['unplaced']} not placed)" if r["unplaced"] else "")
+            latest = max(latest, r["latest"] or latest)
+        except Exception as exc:
+            print("leagues failed", repr(exc))
+            extra = f"; ESPN top-up failed: {repr(exc)[:60]}"
+        record("results", True, f"{len(h):,} league matches on record (football-data to {str(h['date'].max().date())})"
+               + extra, latest)
     except Exception as exc:
         record("results", False, f"failed: {repr(exc)[:100]}")
     try:

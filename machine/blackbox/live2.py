@@ -224,7 +224,7 @@ def retrain(today: str | None = None, epochs: int = 12) -> dict:
     import torch
     from . import train2 as TR
     today = np.datetime64(today or str(date.today()))
-    hist = history()
+    hist = history(training=True)
     D = FD.build(hist)
     K = CX.build(D["frame"], D["step"], CX.managers(D["frame"]))
     D.update(ctx=K["now"], fixture=K["fixture"])

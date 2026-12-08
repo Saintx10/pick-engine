@@ -33,10 +33,13 @@ _MIND, _MARKETS = {}, {}
 STATS = {}            # what tonight's reading saw: matches in memory, clubs, leagues
 
 
-def history() -> pd.DataFrame:
+def history(training: bool = False) -> pd.DataFrame:
     from ..brain import data as D
     from ..v1 import cups as CU
-    return CU.with_cups(D.load())
+    h = CU.with_cups(D.load())
+    if training and "src" in h:      # the brains learn only from football-data's record, never the ESPN top-up
+        h = h[h["src"] != "espn"].reset_index(drop=True)
+    return h
 
 
 def markets():
@@ -226,7 +229,7 @@ def retrain(today: str | None = None, epochs: int = 13) -> dict:
     import torch
     from . import train as TR
     today = np.datetime64(today or str(date.today()))
-    hist = history()
+    hist = history(training=True)
     D = FD.build(hist)
     when = D["frame"]["date"].to_numpy("datetime64[D]")
     ok = D["scored"] & (when >= np.datetime64("2002-01-01"))
