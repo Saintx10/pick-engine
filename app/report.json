@@ -1,7 +1,7 @@
 {
- "date": "2026-12-07",
+ "date": "2026-12-08",
  "version": "V7, built 2026-12-07",
- "journal": "I am V7. I learned the game from 134,057 matches I was not allowed to see in advance. On who wins, I read matches almost as well as the morning odds (1.0023 against 0.9999, lower is sharper). My single most likely score was the real score 12% of the time. The player I rate most likely to score for a team scored 25% of the time; when I give him 40% or more, 44%. I only name a scorer when I am serious about him. My Goal Range calls run hot (52% said, 47% landed); I mark myself down there. My Double Chance & GG/NG calls run hot (55% said, 51% landed); I mark myself down there. This week 89 of 134 of my calls landed. I was confidently wrong 12 times this week; each is written down and part of my memory. When the signal is weak I say nothing.",
+ "journal": "I am V7. I learned the game from 134,057 matches I was not allowed to see in advance. On who wins, I read matches almost as well as the morning odds (1.0023 against 0.9999, lower is sharper). My single most likely score was the real score 12% of the time. The player I rate most likely to score for a team scored 25% of the time; when I give him 40% or more, 44%. I only name a scorer when I am serious about him. My Goal Range calls run hot (52% said, 47% landed); I mark myself down there. My Double Chance & GG/NG calls run hot (55% said, 51% landed); I mark myself down there. This week 83 of 126 of my calls landed. I was confidently wrong 12 times this week; each is written down and part of my memory. When the signal is weak I say nothing.",
  "calibration": [
   {
    "family": "2nd Half",
@@ -66,62 +66,6 @@
  ],
  "blind_spots": [
   {
-   "day": "2026-11-30",
-   "match": "Goztepe v Trabzonspor",
-   "final": "0-1",
-   "what": "77% on Corner Handicap Away (+2.5)",
-   "was_pick": false
-  },
-  {
-   "day": "2026-11-30",
-   "match": "Casa Pia v Braga",
-   "final": "1-1",
-   "what": "76% on 1st H Res Or Match Res Away",
-   "was_pick": false
-  },
-  {
-   "day": "2026-11-30",
-   "match": "Real Oviedo v RC Celta Fortuna",
-   "final": "2-2",
-   "what": "72% on Home Team Total Corners Over 4.5",
-   "was_pick": false
-  },
-  {
-   "day": "2026-11-30",
-   "match": "Lecce v Atalanta",
-   "final": "1-2",
-   "what": "81% on Corner Handicap Away (+2.5)",
-   "was_pick": false
-  },
-  {
-   "day": "2026-11-30",
-   "match": "Odense Boldklub v FC Nordsj\u00e6lland",
-   "final": "2-1",
-   "what": "72% on Total Booking Points Under 45.5",
-   "was_pick": false
-  },
-  {
-   "day": "2026-11-30",
-   "match": "Catanzaro v US Avellino",
-   "final": "2-1",
-   "what": "72% on Bookings - Over/Under Under 5.5",
-   "was_pick": false
-  },
-  {
-   "day": "2026-11-30",
-   "match": "Guadalajara v Pachuca",
-   "final": "4-1",
-   "what": "79% on Bookings Handicap Away +0.5",
-   "was_pick": false
-  },
-  {
-   "day": "2026-11-30",
-   "match": "Cruz Azul v Le\u00f3n",
-   "final": "2-2",
-   "what": "77% on Away O/U Under 1.5",
-   "was_pick": false
-  },
-  {
    "day": "2026-12-01",
    "match": "Huddersfield Town v Stevenage",
    "final": "1-0",
@@ -148,12 +92,68 @@
    "final": "2-1",
    "what": "72% on Away To Win Either Half No",
    "was_pick": false
+  },
+  {
+   "day": "2026-12-01",
+   "match": "Barnet v Rotherham United",
+   "final": "3-0",
+   "what": "75% on Away Team Total Corners Under 4.5",
+   "was_pick": false
+  },
+  {
+   "day": "2026-12-01",
+   "match": "Notts County v AFC Wimbledon",
+   "final": "1-1",
+   "what": "79% on 2nd Half - Double Chance Home or Draw",
+   "was_pick": false
+  },
+  {
+   "day": "2026-12-01",
+   "match": "Mansfield Town v Stockport County",
+   "final": "0-2",
+   "what": "76% on Corner Handicap Away (+1.5)",
+   "was_pick": false
+  },
+  {
+   "day": "2026-12-01",
+   "match": "Cambridge United v Leicester City",
+   "final": "3-0",
+   "what": "75% on Double Chance Draw or Away",
+   "was_pick": false
+  },
+  {
+   "day": "2026-12-01",
+   "match": "Accrington Stanley v Crewe Alexandra",
+   "final": "0-2",
+   "what": "76% on Double Chance Home or Draw",
+   "was_pick": false
+  },
+  {
+   "day": "2026-12-01",
+   "match": "Bradford City v Milton Keynes Dons",
+   "final": "1-1",
+   "what": "76% on Away Team Total Corners Under 5.5",
+   "was_pick": false
+  },
+  {
+   "day": "2026-12-01",
+   "match": "Leyton Orient v Peterborough United",
+   "final": "2-1",
+   "what": "75% on Bookings Handicap Away +0.5",
+   "was_pick": false
+  },
+  {
+   "day": "2026-12-01",
+   "match": "Cheltenham Town v Rochdale",
+   "final": "1-2",
+   "what": "77% on Bookings Handicap Home +1.5",
+   "was_pick": false
   }
  ],
  "record": {
   "week": {
-   "graded": 134,
-   "wins": 89,
+   "graded": 126,
+   "wins": 83,
    "withdrawn": 0
   },
   "all_time": {
