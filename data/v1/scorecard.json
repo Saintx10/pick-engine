@@ -1,5 +1,5 @@
 {
- "built": "2026-12-08T12:26+01:00",
+ "built": "2026-12-08T13:51+01:00",
  "rules": "R14",
  "products": {
   "Machine": {
@@ -50,7 +50,16 @@
     }
    },
    "vs_closing_line": {
-    "n": 0
+    "n": 4,
+    "machine": 0.7967,
+    "p_close": 0.7451,
+    "machine_minus_p_close": {
+     "n": 4,
+     "mean": 0.0515,
+     "lo": -0.0203,
+     "hi": 0.1136
+    },
+    "machine_said_more_than_p_close": 0.0294
    }
   },
   "The One": {
@@ -149,8 +158,8 @@
    "landed_minus_said": {
     "n": 144,
     "mean": -0.0402,
-    "lo": -0.1049,
-    "hi": 0.0219
+    "lo": -0.1031,
+    "hi": 0.0229
    },
    "log_loss": 0.6147,
    "brier": 0.2131,
@@ -189,8 +198,8 @@
    "return_per_unit": {
     "n": 144,
     "mean": -0.0981,
-    "lo": -0.1955,
-    "hi": -0.0147
+    "lo": -0.1918,
+    "hi": -0.0102
    }
   },
   "The One": {
@@ -245,8 +254,8 @@
    "legs_move_together": {
     "n": 37,
     "mean": 0.022,
-    "lo": -0.014,
-    "hi": 0.0618
+    "lo": -0.0137,
+    "hi": 0.0623
    }
   }
  },
@@ -282,8 +291,8 @@
   "calls_above_normal": {
    "n": 7,
    "mean": 0.279,
-   "lo": -0.0231,
-   "hi": 0.5595
+   "lo": -0.016,
+   "hi": 0.574
   },
   "leans_above_normal": {
    "n": 2,
@@ -295,7 +304,14 @@
  "knew_first": {
   "status": "not enough evidence yet",
   "needed": 150,
-  "n": 0,
+  "n": 4,
+  "clv": {
+   "n": 4,
+   "mean": -0.0248,
+   "lo": -0.0363,
+   "hi": -0.0123
+  },
+  "moved_toward": 0.0,
   "waiting": {
    "n": 4,
    "t60_minus_0105": {
@@ -307,7 +323,7 @@
    "confirmed_xi": 0.0
   },
   "where": {
-   "calls": 0,
+   "calls": 4,
    "groups_tested": 0,
    "found": [],
    "all": [],
