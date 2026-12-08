@@ -23,7 +23,9 @@
     "win": "(bk > 4.5)",
     "push": null,
     "player": null
-   }
+   },
+   "result": "win",
+   "final_score": "2-1"
   },
   {
    "fixture_id": 401878317,
@@ -45,7 +47,10 @@
     "win": "(hg2 < ag2)",
     "push": "(hg2 == ag2)",
     "player": null
-   }
+   },
+   "result": "push",
+   "final_score": "1-2"
   }
- ]
+ ],
+ "result": "win"
 }

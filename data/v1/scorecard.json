@@ -1,40 +1,52 @@
 {
- "built": "2026-12-07T19:51+01:00",
+ "built": "2026-12-08T00:07+01:00",
  "rules": "R14",
  "products": {
   "Machine": {
    "verdict": {
-    "graded": 1,
+    "graded": 7,
     "needed": 400,
     "checkpoint": null,
     "status": "not enough evidence yet",
-    "line": "1 of 400 needed. Too early to say anything; the numbers below are not a verdict."
+    "line": "7 of 400 needed. Too early to say anything; the numbers below are not a verdict."
    },
    "scores": {
-    "graded": 1,
-    "said": 0.7303,
-    "landed": 1.0,
+    "graded": 7,
+    "said": 0.6269,
+    "landed": 0.7143,
     "landed_minus_said": {
-     "n": 1,
-     "mean": 0.2697,
-     "lo": 0.2697,
-     "hi": 0.2697
+     "n": 7,
+     "mean": 0.0874,
+     "lo": -0.2228,
+     "hi": 0.3771
     },
-    "log_loss": 0.3143,
-    "brier": 0.0727,
+    "log_loss": 0.6414,
+    "brier": 0.2261,
     "calibration": [
      {
+      "said": "50-60%",
+      "n": 3,
+      "said_mean": 0.551,
+      "landed": 1.0
+     },
+     {
+      "said": "60-70%",
+      "n": 2,
+      "said_mean": 0.642,
+      "landed": 0.0
+     },
+     {
       "said": "70-80%",
-      "n": 1,
-      "said_mean": 0.73,
+      "n": 2,
+      "said_mean": 0.726,
       "landed": 1.0
      }
     ],
     "return_per_unit": {
-     "n": 1,
-     "mean": 0.3,
-     "lo": 0.3,
-     "hi": 0.3
+     "n": 7,
+     "mean": 0.1143,
+     "lo": -0.3586,
+     "hi": 0.5544
     }
    },
    "vs_closing_line": {
@@ -43,14 +55,38 @@
   },
   "The One": {
    "verdict": {
-    "graded": 0,
+    "graded": 1,
     "needed": 100,
     "checkpoint": null,
     "status": "not enough evidence yet",
-    "line": "0 of 100 needed. Too early to say anything; the numbers below are not a verdict."
+    "line": "1 of 100 needed. Too early to say anything; the numbers below are not a verdict."
    },
    "scores": {
-    "graded": 0
+    "graded": 1,
+    "said": 0.5699,
+    "landed": 0.0,
+    "landed_minus_said": {
+     "n": 1,
+     "mean": -0.5699,
+     "lo": -0.5699,
+     "hi": -0.5699
+    },
+    "log_loss": 0.8437,
+    "brier": 0.3248,
+    "calibration": [
+     {
+      "said": "50-60%",
+      "n": 1,
+      "said_mean": 0.57,
+      "landed": 0.0
+     }
+    ],
+    "return_per_unit": {
+     "n": 1,
+     "mean": -1.0,
+     "lo": -1.0,
+     "hi": -1.0
+    }
    },
    "vs_closing_line": {
     "n": 0
@@ -58,17 +94,50 @@
   },
   "The Number": {
    "verdict": {
-    "graded": 0,
+    "graded": 1,
     "needed": 40,
     "checkpoint": null,
     "status": "not enough evidence yet",
-    "line": "0 of 40 needed. Too early to say anything; the numbers below are not a verdict."
+    "line": "1 of 40 needed. Too early to say anything; the numbers below are not a verdict."
    },
    "slips": {
-    "slips": 0
+    "slips": 1,
+    "said": 0.5232,
+    "landed": 1.0,
+    "landed_minus_said": {
+     "n": 1,
+     "mean": 0.4768,
+     "lo": 0.4768,
+     "hi": 0.4768
+    },
+    "legs_move_together": null
    },
    "legs": {
-    "graded": 0
+    "graded": 1,
+    "said": 0.5232,
+    "landed": 1.0,
+    "landed_minus_said": {
+     "n": 1,
+     "mean": 0.4768,
+     "lo": 0.4768,
+     "hi": 0.4768
+    },
+    "log_loss": 0.6478,
+    "brier": 0.2273,
+    "calibration": [
+     {
+      "said": "50-60%",
+      "n": 1,
+      "said_mean": 0.523,
+      "landed": 1.0
+     }
+    ],
+    "return_per_unit": {
+     "n": 1,
+     "mean": 0.82,
+     "lo": 0.82,
+     "hi": 0.82
+    }
    }
   }
  },
@@ -80,8 +149,8 @@
    "landed_minus_said": {
     "n": 144,
     "mean": -0.0402,
-    "lo": -0.1031,
-    "hi": 0.0211
+    "lo": -0.1049,
+    "hi": 0.0219
    },
    "log_loss": 0.6147,
    "brier": 0.2131,
@@ -120,8 +189,8 @@
    "return_per_unit": {
     "n": 144,
     "mean": -0.0981,
-    "lo": -0.1918,
-    "hi": -0.0124
+    "lo": -0.1955,
+    "hi": -0.0147
    }
   },
   "The One": {
@@ -170,33 +239,57 @@
    "landed_minus_said": {
     "n": 5,
     "mean": 0.0846,
-    "lo": -0.2645,
-    "hi": 0.4584
+    "lo": -0.2819,
+    "hi": 0.4607
    },
    "legs_move_together": {
     "n": 37,
     "mean": 0.022,
-    "lo": -0.0133,
-    "hi": 0.063
+    "lo": -0.014,
+    "hi": 0.0618
    }
   }
  },
  "control": {
   "what": "The Machine's leans on matches it stayed silent on. If its real calls know something, they should land clearly further above normal than these.",
   "leans": {
-   "graded": 0
+   "graded": 2,
+   "said": 0.5465,
+   "landed": 0.5,
+   "landed_minus_said": {
+    "n": 2,
+    "mean": -0.0465,
+    "lo": -0.5699,
+    "hi": 0.4768
+   },
+   "log_loss": 0.7458,
+   "brier": 0.2761,
+   "calibration": [
+    {
+     "said": "50-60%",
+     "n": 2,
+     "said_mean": 0.547,
+     "landed": 0.5
+    }
+   ],
+   "return_per_unit": {
+    "n": 2,
+    "mean": -0.09,
+    "lo": -1.0,
+    "hi": 0.82
+   }
   },
   "calls_above_normal": {
-   "n": 1,
-   "mean": 0.2125,
-   "lo": 0.2125,
-   "hi": 0.2125
+   "n": 7,
+   "mean": 0.279,
+   "lo": -0.0231,
+   "hi": 0.5595
   },
   "leans_above_normal": {
-   "n": 0,
-   "mean": null,
-   "lo": null,
-   "hi": null
+   "n": 2,
+   "mean": 0.0367,
+   "lo": -0.4745,
+   "hi": 0.5479
   }
  },
  "knew_first": {
@@ -204,7 +297,14 @@
   "needed": 150,
   "n": 0,
   "waiting": {
-   "n": 0
+   "n": 4,
+   "t60_minus_0105": {
+    "n": 4,
+    "mean": 0.0007,
+    "lo": -0.0014,
+    "hi": 0.0021
+   },
+   "confirmed_xi": 0.0
   },
   "where": {
    "calls": 0,
@@ -300,7 +400,7 @@
   "all inputs log loss": 2.8315
  },
  "stamps": {
-  "stamped_files": 26,
+  "stamped_files": 27,
   "in_bitcoin": 26
  },
  "not_judged_by_outsiders": "Cards, corners, halves and player calls: no outside price or model here, so they are judged on calibration only."

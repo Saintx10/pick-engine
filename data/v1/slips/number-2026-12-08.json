@@ -1,0 +1,139 @@
+{
+ "date": "2026-12-08",
+ "generated_at": "2026-12-08T01:48+01:00",
+ "number": 16.59,
+ "legs": [
+  {
+   "fixture_id": 401915290,
+   "kickoff": "2026-12-08T18:45:00+01:00",
+   "competition": "UEFA Champions League",
+   "home": "Viking FK",
+   "away": "Feyenoord Rotterdam",
+   "market": "Away Team Total Corners",
+   "selection": "Over 4.5",
+   "label": null,
+   "min_odds": 1.68,
+   "p_worst": 0.565,
+   "p_base": 0.5652,
+   "priced": false,
+   "id": "away-team-total-corners-over-4-5",
+   "live": {
+    "slug": "uefa.champions",
+    "event": "401915290",
+    "win": "(ac > 4.5)",
+    "push": null,
+    "player": null
+   }
+  },
+  {
+   "fixture_id": 401880108,
+   "kickoff": "2026-12-08T20:45:00+01:00",
+   "competition": "Championship",
+   "home": "Swansea City",
+   "away": "Bolton Wanderers",
+   "market": "Handicap",
+   "selection": "Home (0)",
+   "label": null,
+   "min_odds": 1.35,
+   "p_worst": 0.703,
+   "p_base": 0.7025,
+   "priced": false,
+   "id": "handicap-home-0",
+   "live": {
+    "slug": "eng.2",
+    "event": "401880108",
+    "win": "((hg + 0.0) > ag)",
+    "push": "((hg + 0.0) == ag)",
+    "player": null
+   }
+  },
+  {
+   "fixture_id": 401880105,
+   "kickoff": "2026-12-08T20:45:00+01:00",
+   "competition": "Championship",
+   "home": "Wrexham",
+   "away": "Charlton Athletic",
+   "market": "Home No Bet",
+   "selection": "Draw",
+   "label": null,
+   "min_odds": 1.67,
+   "p_worst": 0.567,
+   "p_base": 0.5672,
+   "priced": false,
+   "id": "home-no-bet-draw",
+   "live": {
+    "slug": "eng.2",
+    "event": "401880105",
+    "win": "(hg == ag)",
+    "push": "(hg > ag)",
+    "player": null
+   }
+  },
+  {
+   "fixture_id": 401915289,
+   "kickoff": "2026-12-08T21:00:00+01:00",
+   "competition": "UEFA Champions League",
+   "home": "AEK Athens",
+   "away": "Galatasaray",
+   "market": "Draw No Bet",
+   "selection": "Away",
+   "label": null,
+   "min_odds": 1.8,
+   "p_worst": 0.529,
+   "p_base": 0.529,
+   "priced": false,
+   "id": "draw-no-bet-away",
+   "live": {
+    "slug": "uefa.champions",
+    "event": "401915289",
+    "win": "(hg < ag)",
+    "push": "(hg == ag)",
+    "player": null
+   }
+  },
+  {
+   "fixture_id": 401915287,
+   "kickoff": "2026-12-08T21:00:00+01:00",
+   "competition": "UEFA Champions League",
+   "home": "Napoli",
+   "away": "Club Brugge",
+   "market": "GG/NG",
+   "selection": "Yes",
+   "label": null,
+   "min_odds": 1.54,
+   "p_worst": 0.616,
+   "p_base": 0.6155,
+   "priced": false,
+   "id": "gg-ng-yes",
+   "live": {
+    "slug": "uefa.champions",
+    "event": "401915287",
+    "win": "((hg > 0) & (ag > 0))",
+    "push": null,
+    "player": null
+   }
+  },
+  {
+   "fixture_id": 401880106,
+   "kickoff": "2026-12-08T21:00:00+01:00",
+   "competition": "Championship",
+   "home": "West Ham United",
+   "away": "Middlesbrough",
+   "market": "Which Team To Score",
+   "selection": "Both teams",
+   "label": null,
+   "min_odds": 1.58,
+   "p_worst": 0.602,
+   "p_base": 0.6021,
+   "priced": false,
+   "id": "which-team-to-score-both-teams",
+   "live": {
+    "slug": "eng.2",
+    "event": "401880106",
+    "win": "((hg > 0) & (ag > 0))",
+    "push": null,
+    "player": null
+   }
+  }
+ ]
+}

@@ -1,0 +1,179 @@
+{
+ "date": "2026-12-07",
+ "machine": [
+  {
+   "away": "Monterrey",
+   "competition": "Liga MX",
+   "fixture_id": 401931987,
+   "home": "Guadalajara",
+   "id": "home-team-total-corners-under-7-5",
+   "kickoff": "2026-12-07T03:07:00+01:00",
+   "market": "Home Team Total Corners",
+   "min_odds": 1.3,
+   "p_base": 0.7303,
+   "p_worst": 0.7303,
+   "selection": "Under 7.5"
+  },
+  {
+   "away": "Rangers",
+   "competition": "Scottish Premiership",
+   "fixture_id": 401878317,
+   "home": "Hibernian",
+   "id": "1st-half-handicap-away-0",
+   "kickoff": "2026-12-07T21:00:00+01:00",
+   "market": "1st Half - Handicap",
+   "min_odds": 1.31,
+   "p_base": 0.7225,
+   "p_worst": 0.7225,
+   "selection": "Away (0)"
+  },
+  {
+   "away": "M\u00e1laga",
+   "competition": "La Liga",
+   "fixture_id": 401882778,
+   "home": "Sevilla",
+   "id": "handicap-home-minus-1-0",
+   "kickoff": "2026-12-07T21:00:00+01:00",
+   "market": "Handicap",
+   "min_odds": 1.76,
+   "p_base": 0.5402,
+   "p_worst": 0.5402,
+   "selection": "Home (-1.0)"
+  },
+  {
+   "away": "Cagliari",
+   "competition": "Serie A",
+   "fixture_id": 401875107,
+   "home": "Fiorentina",
+   "id": "handicap-home-minus-0-5",
+   "kickoff": "2026-12-07T20:45:00+01:00",
+   "market": "Handicap",
+   "min_odds": 1.59,
+   "p_base": 0.5974,
+   "p_worst": 0.5974,
+   "selection": "Home (-0.5)"
+  },
+  {
+   "away": "Moreirense",
+   "competition": "Primeira Liga",
+   "fixture_id": 401885384,
+   "home": "Alverca",
+   "id": "double-chance-total-home-draw-under-3-5",
+   "kickoff": "2026-12-07T21:15:00+01:00",
+   "market": "Double Chance & Total",
+   "min_odds": 1.53,
+   "p_base": 0.6195,
+   "p_worst": 0.6195,
+   "selection": "Home/Draw & Under 3.5"
+  },
+  {
+   "away": "Atromitos",
+   "competition": "Greek Super League",
+   "fixture_id": 401896715,
+   "home": "Panetolikos",
+   "id": "handicap-away-0",
+   "kickoff": "2026-12-07T18:00:00+01:00",
+   "market": "Handicap",
+   "min_odds": 1.43,
+   "p_base": 0.6636,
+   "p_worst": 0.6636,
+   "selection": "Away (0)"
+  },
+  {
+   "away": "S\u00f8nderjyske Fodbold",
+   "competition": "Danish Superliga",
+   "fixture_id": 401874729,
+   "home": "Viborg FF",
+   "id": "handicap-home-minus-1-0",
+   "kickoff": "2026-12-07T19:00:00+01:00",
+   "market": "Handicap",
+   "min_odds": 1.84,
+   "p_base": 0.5149,
+   "p_worst": 0.5149,
+   "selection": "Home (-1.0)"
+  }
+ ],
+ "model": "V7",
+ "rules": "R14",
+ "the_number": {
+  "date": "2026-12-07",
+  "generated_at": "2026-12-07T17:57+01:00",
+  "legs": [
+   {
+    "away": "Sassuolo",
+    "competition": "Serie A",
+    "final_score": "2-1",
+    "fixture_id": 401875011,
+    "home": "Venezia",
+    "id": "bookings-over-under-over-4-5",
+    "kickoff": "2026-12-07T18:30:00+01:00",
+    "label": null,
+    "live": {
+     "event": "401875011",
+     "player": null,
+     "push": null,
+     "slug": "ita.1",
+     "win": "(bk > 4.5)"
+    },
+    "market": "Bookings - Over/Under",
+    "min_odds": 1.82,
+    "p_base": 0.5232,
+    "p_worst": 0.523,
+    "priced": false,
+    "result": "win",
+    "selection": "Over 4.5"
+   },
+   {
+    "away": "Rangers",
+    "competition": "Scottish Premiership",
+    "final_score": "1-2",
+    "fixture_id": 401878317,
+    "home": "Hibernian",
+    "id": "2nd-half-draw-no-bet-away",
+    "kickoff": "2026-12-07T21:00:00+01:00",
+    "label": null,
+    "live": {
+     "event": "401878317",
+     "player": null,
+     "push": "(hg2 == ag2)",
+     "slug": "sco.1",
+     "win": "(hg2 < ag2)"
+    },
+    "market": "2nd Half - Draw No Bet",
+    "min_odds": 1.31,
+    "p_base": 0.724,
+    "p_worst": 0.724,
+    "priced": false,
+    "result": "push",
+    "selection": "Away"
+   }
+  ],
+  "number": 2.38,
+  "result": "win"
+ },
+ "the_one": {
+  "away": "Goztepe",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/789.png",
+  "competition": "Super Lig",
+  "fixture_id": 401888235,
+  "home": "Kasimpasa",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6870.png",
+  "id": "match-cards-5",
+  "kickoff": "2026-12-07T18:00:00+01:00",
+  "label": null,
+  "live": {
+   "event": "401888235",
+   "player": null,
+   "push": null,
+   "slug": "tur.1",
+   "win": "(cd >= 5)"
+  },
+  "market": "Match Cards",
+  "min_odds": 1.67,
+  "p_base": 0.5699,
+  "p_worst": 0.5699,
+  "priced": false,
+  "result": "lose",
+  "selection": "5+"
+ }
+}

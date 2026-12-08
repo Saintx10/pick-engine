@@ -1,76 +1,39 @@
 {
- "date": "2026-12-07",
- "generated_at": "2026-12-07T17:57+01:00",
+ "date": "2026-12-08",
+ "generated_at": "2026-12-08T01:48+01:00",
  "core": {
   "version": "V7",
-  "sealed_at": "2026-12-07T19:51+01:00"
+  "sealed_at": "2026-12-08T00:01+01:00"
  },
- "studied": 9,
+ "studied": 17,
  "pick_bar": 0.14,
- "eligible": 8,
+ "eligible": 17,
  "fixtures": [
   {
-   "fixture_id": 401931987,
-   "kickoff": "2026-12-07T03:07:00+01:00",
-   "competition": "Liga MX",
-   "round": "apertura---semifinals",
-   "home": "Guadalajara",
-   "away": "Monterrey",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/219.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/220.png",
-   "final_score": "1-1",
-   "corner": "main",
-   "absences": null,
-   "pick": {
-    "market": "Home Team Total Corners",
-    "selection": "Under 7.5",
-    "min_odds": 1.3,
-    "label": null,
-    "result": "win",
-    "withdrawn": false,
-    "proven_value": false,
-    "chance": 0.7303,
-    "normal": 0.7875,
-    "above_normal": -0.106,
-    "reliability": 1.0,
-    "jury": null,
-    "verdict": null
-   },
-   "live": {
-    "slug": "mex.1",
-    "event": "401931987",
-    "win": "(hc < 7.5)",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-0",
-    "result": {
-     "score": "lose",
-     "scorers": []
-    }
-   }
-  },
-  {
-   "fixture_id": 401878317,
-   "kickoff": "2026-12-07T21:00:00+01:00",
-   "competition": "Scottish Premiership",
-   "round": "first-phase",
-   "home": "Hibernian",
-   "away": "Rangers",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/258.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/257.png",
+   "fixture_id": 401880112,
+   "kickoff": "2026-12-08T21:00:00+01:00",
+   "competition": "Championship",
+   "round": "regular-season",
+   "home": "Birmingham City",
+   "away": "Watford",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/392.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/395.png",
    "final_score": null,
    "corner": "main",
    "absences": {
     "home": {
      "out": [
       {
-       "name": "Joe Newell",
-       "reason": "suspension",
-       "role": "regular starter, 6% of the goal threat",
+       "name": "Ethan Laird",
+       "reason": "reported out",
+       "role": "regular starter, 12% of the goal threat",
        "key": false,
        "regular": true
+      },
+      {
+       "name": "Marc Leonard",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
       }
      ],
      "level": null,
@@ -79,9 +42,49 @@
     "away": {
      "out": [
       {
-       "name": "Lawrence Shankland",
+       "name": "Marc Bola",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Soumaila Coulibaly",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Kr\u00e9pin Diatta",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Antonio",
        "reason": "injury",
        "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Chikovani",
+       "reason": "other",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Jeremy Ngakia",
+       "reason": "other",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Edoardo Bove",
+       "reason": "other",
+       "role": "squad player",
+       "key": false,
+       "regular": false
       }
      ],
      "level": null,
@@ -90,65 +93,185 @@
     "warning": null
    },
    "pick": {
-    "market": "1st Half - Handicap",
-    "selection": "Away (0)",
-    "min_odds": 1.31,
+    "market": "Away To Win Either Half",
+    "selection": "No",
+    "min_odds": 1.34,
     "label": null,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.7225,
-    "normal": 0.4194,
-    "above_normal": 0.3031,
+    "chance": 0.7106,
+    "normal": 0.5409,
+    "above_normal": 0.1697,
     "reliability": 1.0,
     "jury": null,
     "verdict": null
    },
    "live": {
-    "slug": "sco.1",
-    "event": "401878317",
-    "win": "((ag1 + 0.0) > hg1)",
-    "push": "((ag1 + 0.0) == hg1)",
+    "slug": "eng.2",
+    "event": "401880112",
+    "win": "(~((hg1 < ag1) | (hg2 < ag2)))",
+    "push": null,
     "player": null
    },
    "prediction": {
-    "score": "0-1",
+    "score": "1-0",
     "result": null
    }
   },
   {
-   "fixture_id": 401882778,
-   "kickoff": "2026-12-07T21:00:00+01:00",
-   "competition": "La Liga",
-   "round": "2026-27-laliga",
-   "home": "Sevilla",
-   "away": "M\u00e1laga",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/243.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/99.png",
+   "fixture_id": 401880107,
+   "kickoff": "2026-12-08T20:45:00+01:00",
+   "competition": "Championship",
+   "round": "regular-season",
+   "home": "West Bromwich Albion",
+   "away": "Cardiff City",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/383.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/347.png",
    "final_score": null,
    "corner": "main",
    "absences": {
     "home": {
      "out": [
       {
-       "name": "Jos\u00e9 \u00c1ngel Carmona",
+       "name": "Galves",
        "reason": "injury",
        "role": "not in the recent line-ups"
       },
       {
-       "name": "Alfonso Gonz\u00e1lez",
+       "name": "Isaac Price",
        "reason": "injury",
        "role": "squad player",
        "key": false,
        "regular": false
       },
       {
-       "name": "Marc\u00e3o",
+       "name": "Ousmane Diakite",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Toby Collyer",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      }
+     ],
+     "level": null,
+     "regulars_out": 0
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Alex Robertson",
+       "reason": "suspension",
+       "role": "regular starter, 7% of the goal threat",
+       "key": false,
+       "regular": true
+      },
+      {
+       "name": "Chambers",
        "reason": "injury",
        "role": "not in the recent line-ups"
       },
       {
-       "name": "Miguel Sierra",
+       "name": "Perry Ng",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Davies",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Osho",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Lawlor",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      }
+     ],
+     "level": null,
+     "regulars_out": 1
+    },
+    "warning": null
+   },
+   "pick": {
+    "market": "Corners 1X2",
+    "selection": "Home",
+    "min_odds": 1.31,
+    "label": null,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false,
+    "chance": 0.7265,
+    "normal": 0.5438,
+    "above_normal": 0.1827,
+    "reliability": 1.042,
+    "jury": null,
+    "verdict": null
+   },
+   "live": {
+    "slug": "eng.2",
+    "event": "401880107",
+    "win": "(hc > ac)",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "1-0",
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401915372,
+   "kickoff": "2026-12-08T18:45:00+01:00",
+   "competition": "UEFA Champions League",
+   "round": "league-phase",
+   "home": "Villarreal",
+   "away": "Sabah FK",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21922.png",
+   "final_score": null,
+   "corner": "main",
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "Renato Veiga",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Alassane Diatta",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Nathan Saliba",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Juan Foyth",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Ilias Akhomach",
        "reason": "injury",
        "role": "not in the recent line-ups"
       }
@@ -159,28 +282,18 @@
     "away": {
      "out": [
       {
-       "name": "Carlos Dotor",
-       "reason": "reported out",
+       "name": "Aden McCarthy",
+       "reason": "suspension",
        "role": "regular starter",
        "key": false,
        "regular": true
       },
       {
-       "name": "Rafa Garrido",
+       "name": "Aleksey Isayev",
        "reason": "injury",
        "role": "squad player",
        "key": false,
        "regular": false
-      },
-      {
-       "name": "Julen Lobete",
-       "reason": "injury",
-       "role": "not in the recent line-ups"
-      },
-      {
-       "name": "Aar\u00f3n Ochoa",
-       "reason": "injury",
-       "role": "not in the recent line-ups"
       }
      ],
      "level": null,
@@ -190,52 +303,99 @@
    },
    "pick": {
     "market": "Handicap",
-    "selection": "Home (-1.0)",
-    "min_odds": 1.76,
+    "selection": "Home (0:1)",
+    "min_odds": 1.53,
     "label": null,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.5402,
-    "normal": 0.2744,
-    "above_normal": 0.2658,
+    "chance": 0.6216,
+    "normal": 0.2598,
+    "above_normal": 0.3618,
     "reliability": 1.0,
     "jury": null,
     "verdict": null
    },
    "live": {
-    "slug": "esp.1",
-    "event": "401882778",
-    "win": "((hg + -1.0) > ag)",
-    "push": "((hg + -1.0) == ag)",
+    "slug": "uefa.champions",
+    "event": "401915372",
+    "win": "((hg + 0) > (ag + 1))",
+    "push": null,
     "player": null
    },
    "prediction": {
-    "score": "3-0",
+    "score": "2-0",
     "result": null
    }
   },
   {
-   "fixture_id": 401875107,
-   "kickoff": "2026-12-07T20:45:00+01:00",
-   "competition": "Serie A",
-   "round": "2026-27-italian-serie-a",
-   "home": "Fiorentina",
-   "away": "Cagliari",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/109.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2925.png",
+   "fixture_id": 401915284,
+   "kickoff": "2026-12-08T21:00:00+01:00",
+   "competition": "UEFA Champions League",
+   "round": "league-phase",
+   "home": "Bayern Munich",
+   "away": "Slavia Prague",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/494.png",
    "final_score": null,
    "corner": "main",
    "absences": {
     "home": {
      "out": [
       {
-       "name": "Marin Pongracic",
+       "name": "Harry Kane",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Jamal Musiala",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Manuel Neuer",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Alphonso Davies",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Serge Gnabry",
        "reason": "injury",
        "role": "not in the recent line-ups"
       },
       {
-       "name": "Viery",
+       "name": "Konrad Laimer",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Ismael Saibari",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Jonas Urbig",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Dayot Upamecano",
        "reason": "injury",
        "role": "regular starter",
        "key": false,
@@ -248,14 +408,276 @@
     "away": {
      "out": [
       {
-       "name": "Yerry Mina",
+       "name": "Danijel Sturm",
+       "reason": "injury",
+       "role": "regular starter",
+       "key": false,
+       "regular": true
+      },
+      {
+       "name": "Kol\u00e1\u0159",
+       "reason": "other",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Ogbu",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Step\u00e1n Chaloupek",
        "reason": "injury",
        "role": "squad player",
        "key": false,
        "regular": false
       },
       {
-       "name": "Raphael Kofler",
+       "name": "David Moses",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Kant\u00e9",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Ouanda",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Luk\u00e1s Provod",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Tom\u00e1s Chor\u00fd",
+       "reason": "other",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Toumani Diakit\u00e9",
+       "reason": "other",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      }
+     ],
+     "level": null,
+     "regulars_out": 1
+    },
+    "warning": null
+   },
+   "pick": {
+    "market": "Handicap",
+    "selection": "Home (-2.0)",
+    "min_odds": 1.34,
+    "label": null,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false,
+    "chance": 0.7113,
+    "normal": 0.1485,
+    "above_normal": 0.5628,
+    "reliability": 1.0,
+    "jury": null,
+    "verdict": null
+   },
+   "live": {
+    "slug": "uefa.champions",
+    "event": "401915284",
+    "win": "((hg + -2.0) > ag)",
+    "push": "((hg + -2.0) == ag)",
+    "player": null
+   },
+   "prediction": {
+    "score": "4-0",
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401915286,
+   "kickoff": "2026-12-08T21:00:00+01:00",
+   "competition": "UEFA Champions League",
+   "round": "league-phase",
+   "home": "Aston Villa",
+   "away": "Paris Saint-Germain",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png",
+   "final_score": null,
+   "corner": "main",
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "Onana",
+       "reason": "Knee injury - Unknown return date",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Ruggeri",
+       "reason": "Hamstring injury - Expected back 13 Dec",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Matteo Ruggeri",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Amadou Onana",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Tyrone Mings",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      }
+     ],
+     "level": null,
+     "regulars_out": 0
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Khvicha Kvaratskhelia",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "D\u00e9sir\u00e9 Dou\u00e9",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Alessandro Longoni",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Fabi\u00e1n Ruiz",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      }
+     ],
+     "level": null,
+     "regulars_out": 0
+    },
+    "warning": null
+   },
+   "pick": {
+    "market": "Draw No Bet",
+    "selection": "Away",
+    "min_odds": 1.35,
+    "label": null,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false,
+    "chance": 0.704,
+    "normal": 0.405,
+    "above_normal": 0.299,
+    "reliability": 1.0,
+    "jury": null,
+    "verdict": null
+   },
+   "live": {
+    "slug": "uefa.champions",
+    "event": "401915286",
+    "win": "(hg < ag)",
+    "push": "(hg == ag)",
+    "player": null
+   },
+   "prediction": {
+    "score": "0-2",
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401915285,
+   "kickoff": "2026-12-08T21:00:00+01:00",
+   "competition": "UEFA Champions League",
+   "round": "league-phase",
+   "home": "Barcelona",
+   "away": "Manchester City",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
+   "final_score": null,
+   "corner": "main",
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "Pedri",
+       "reason": "injury",
+       "role": "regular starter, 5% of the goal threat",
+       "key": false,
+       "regular": true
+      },
+      {
+       "name": "Lamine Yamal",
+       "reason": "injury",
+       "role": "regular starter",
+       "key": false,
+       "regular": true
+      },
+      {
+       "name": "Frenkie de Jong",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Andreas Christensen",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Xavi Espart",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Roony Bardghji",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Hamza Abdelkarim",
+       "reason": "other",
+       "role": "not in the recent line-ups"
+      }
+     ],
+     "level": null,
+     "regulars_out": 2
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Mateo Kovacic",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Matheus Nunes",
        "reason": "injury",
        "role": "regular starter, 4% of the goal threat",
        "key": false,
@@ -269,145 +691,394 @@
    },
    "pick": {
     "market": "Handicap",
-    "selection": "Home (-0.5)",
-    "min_odds": 1.59,
+    "selection": "Home (-1.0)",
+    "min_odds": 1.56,
     "label": null,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.5974,
-    "normal": 0.4123,
-    "above_normal": 0.1851,
+    "chance": 0.6072,
+    "normal": 0.3241,
+    "above_normal": 0.2831,
     "reliability": 1.0,
     "jury": null,
     "verdict": null
    },
    "live": {
-    "slug": "ita.1",
-    "event": "401875107",
-    "win": "((hg + -0.5) > ag)",
-    "push": null,
+    "slug": "uefa.champions",
+    "event": "401915285",
+    "win": "((hg + -1.0) > ag)",
+    "push": "((hg + -1.0) == ag)",
     "player": null
    },
    "prediction": {
-    "score": "2-1",
+    "score": "3-1",
     "result": null
    }
   },
   {
-   "fixture_id": 401885384,
-   "kickoff": "2026-12-07T21:15:00+01:00",
-   "competition": "Primeira Liga",
-   "round": "2026-27-portuguese-primeira-liga",
-   "home": "Alverca",
-   "away": "Moreirense",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21613.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3696.png",
+   "fixture_id": 401915371,
+   "kickoff": "2026-12-08T21:00:00+01:00",
+   "competition": "UEFA Champions League",
+   "round": "league-phase",
+   "home": "Manchester United",
+   "away": "RB Leipzig",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11420.png",
    "final_score": null,
    "corner": "main",
    "absences": {
     "home": {
      "out": [
       {
-       "name": "Chiquinho",
-       "reason": "suspension",
-       "role": "regular starter, 16% of the goal threat",
-       "key": true,
+       "name": "Leny Yoro",
+       "reason": "reported out",
+       "role": "regular starter, 1% of the goal threat",
+       "key": false,
        "regular": true
       },
       {
-       "name": "Yahya Bojang",
+       "name": "Youri Tielemans",
        "reason": "suspension",
-       "role": "regular starter, 5% of the goal threat",
+       "role": "regular starter, 7% of the goal threat",
        "key": false,
        "regular": true
+      },
+      {
+       "name": "Marcus Rashford",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Lisandro Mart\u00ednez",
+       "reason": "injury",
+       "role": "regular starter, 2% of the goal threat",
+       "key": false,
+       "regular": true
+      },
+      {
+       "name": "Carlos Baleba",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Benjamin Sesko",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
       }
      ],
-     "level": "key",
-     "regulars_out": 2
+     "level": "heavy",
+     "regulars_out": 3
     },
     "away": {
      "out": [
       {
-       "name": "Gilberto Batista",
-       "reason": "suspension",
-       "role": "regular starter, 5% of the goal threat",
+       "name": "Marc Guiu",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Santiago Seiwald",
+       "reason": "other",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Maxime Est\u00e8ve",
+       "reason": "other",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      }
+     ],
+     "level": null,
+     "regulars_out": 0
+    },
+    "warning": "Manchester United without 3 regular starters: Leny Yoro, Youri Tielemans, Lisandro Mart\u00ednez"
+   },
+   "pick": {
+    "market": "Draw No Bet",
+    "selection": "Away",
+    "min_odds": 1.36,
+    "label": null,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false,
+    "chance": 0.6977,
+    "normal": 0.405,
+    "above_normal": 0.2927,
+    "reliability": 1.0,
+    "jury": null,
+    "verdict": null
+   },
+   "live": {
+    "slug": "uefa.champions",
+    "event": "401915371",
+    "win": "(hg < ag)",
+    "push": "(hg == ag)",
+    "player": null
+   },
+   "prediction": {
+    "score": "0-2",
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401880111,
+   "kickoff": "2026-12-08T20:45:00+01:00",
+   "competition": "Championship",
+   "round": "regular-season",
+   "home": "Blackburn Rovers",
+   "away": "Norwich City",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/365.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/381.png",
+   "final_score": null,
+   "corner": "main",
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "Balazs Toth",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Adam Forshaw",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Mathias Jorgensen",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Ryan Alebiosu",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Lewis Miller",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Hayden Carter",
+       "reason": "injury",
+       "role": "regular starter",
        "key": false,
        "regular": true
+      },
+      {
+       "name": "Dapo Afolayan",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Tom Atcheson",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
       }
      ],
      "level": null,
      "regulars_out": 1
     },
-    "warning": "Alverca without Chiquinho (regular starter, 16% of the goal threat); 2 regular starters out in all"
-   },
-   "pick": {
-    "market": "Double Chance & Total",
-    "selection": "Home/Draw & Under 3.5",
-    "min_odds": 1.53,
-    "label": null,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false,
-    "chance": 0.6195,
-    "normal": 0.4723,
-    "above_normal": 0.1472,
-    "reliability": 1.0,
-    "jury": null,
-    "verdict": null
-   },
-   "live": {
-    "slug": "por.1",
-    "event": "401885384",
-    "win": "(((hg > ag) | (hg == ag)) & (tg < 3.5))",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-1",
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401896715,
-   "kickoff": "2026-12-07T18:00:00+01:00",
-   "competition": "Greek Super League",
-   "round": "regular-season",
-   "home": "Panetolikos",
-   "away": "Atromitos",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11431.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6790.png",
-   "final_score": null,
-   "corner": "main",
-   "absences": {
-    "home": {
-     "out": [],
-     "level": null
-    },
     "away": {
-     "out": [],
-     "level": null
+     "out": [
+      {
+       "name": "Pelle Mattsson",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Mohamed Toure",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Ahmed",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Oscar Schwartau",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Papa Diallo",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Topic",
+       "reason": "other",
+       "role": "not in the recent line-ups"
+      }
+     ],
+     "level": null,
+     "regulars_out": 0
     },
     "warning": null
    },
    "pick": {
     "market": "Handicap",
     "selection": "Away (0)",
-    "min_odds": 1.43,
+    "min_odds": 1.52,
     "label": null,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.6636,
-    "normal": 0.4242,
-    "above_normal": 0.2394,
+    "chance": 0.6239,
+    "normal": 0.4102,
+    "above_normal": 0.2137,
     "reliability": 1.0,
     "jury": null,
     "verdict": null
    },
    "live": {
-    "slug": "gre.1",
-    "event": "401896715",
+    "slug": "eng.2",
+    "event": "401880111",
+    "win": "((ag + 0.0) > hg)",
+    "push": "((ag + 0.0) == hg)",
+    "player": null
+   },
+   "prediction": {
+    "score": "1-2",
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401880109,
+   "kickoff": "2026-12-08T20:45:00+01:00",
+   "competition": "Championship",
+   "round": "regular-season",
+   "home": "Queens Park Rangers",
+   "away": "Wolverhampton Wanderers",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/334.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/380.png",
+   "final_score": null,
+   "corner": "main",
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "Dennis Cirkin",
+       "reason": "reported out",
+       "role": "regular starter",
+       "key": false,
+       "regular": true
+      },
+      {
+       "name": "Kwame Poku",
+       "reason": "reported out",
+       "role": "regular starter, 7% of the goal threat",
+       "key": false,
+       "regular": true
+      },
+      {
+       "name": "Jake Clarke-Salter",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Jimmy Dunne",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Amadou Salif Mbengue",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Lloyd",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      }
+     ],
+     "level": null,
+     "regulars_out": 2
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Mateus Man\u00e9",
+       "reason": "injury",
+       "role": "regular starter, 19% of the goal threat",
+       "key": true,
+       "regular": true
+      },
+      {
+       "name": "Jordan James",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Nasser Djiga",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Raul Jimenez",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Ghislain Konan",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Jean-Ricner Bellegarde",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      }
+     ],
+     "level": "key",
+     "regulars_out": 1
+    },
+    "warning": "Wolverhampton Wanderers without Mateus Man\u00e9 (regular starter, 19% of the goal threat)"
+   },
+   "pick": {
+    "market": "Handicap",
+    "selection": "Away (0)",
+    "min_odds": 1.37,
+    "label": null,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false,
+    "chance": 0.6957,
+    "normal": 0.4102,
+    "above_normal": 0.2856,
+    "reliability": 1.051,
+    "jury": null,
+    "verdict": null
+   },
+   "live": {
+    "slug": "eng.2",
+    "event": "401880109",
     "win": "((ag + 0.0) > hg)",
     "push": "((ag + 0.0) == hg)",
     "player": null
@@ -418,43 +1089,52 @@
    }
   },
   {
-   "fixture_id": 401874729,
-   "kickoff": "2026-12-07T19:00:00+01:00",
-   "competition": "Danish Superliga",
+   "fixture_id": 401880110,
+   "kickoff": "2026-12-08T20:45:00+01:00",
+   "competition": "Championship",
    "round": "regular-season",
-   "home": "Viborg FF",
-   "away": "S\u00f8nderjyske Fodbold",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3153.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8118.png",
+   "home": "Millwall",
+   "away": "Sheffield United",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/391.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/398.png",
    "final_score": null,
    "corner": "main",
    "absences": {
     "home": {
      "out": [
       {
-       "name": "Gr\u00f8nning",
-       "reason": "suspension",
-       "role": "not in the recent line-ups"
-      },
-      {
-       "name": "Mitchell",
+       "name": "Tristan Crama",
        "reason": "injury",
        "role": "not in the recent line-ups"
       },
       {
-       "name": "Riahi",
+       "name": "Ryan Leonard",
        "reason": "injury",
        "role": "not in the recent line-ups"
       },
       {
-       "name": "Fri\u00f0riksson",
+       "name": "Massimo Luongo",
        "reason": "injury",
        "role": "not in the recent line-ups"
       },
       {
-       "name": "Freriks",
+       "name": "Jordi Osei-Tutu",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Filip Marschall",
        "reason": "injury",
        "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Mathis Servais",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
       }
      ],
      "level": null,
@@ -463,180 +1143,77 @@
     "away": {
      "out": [
       {
-       "name": "Duru",
+       "name": "Romelle Donovan",
+       "reason": "injury",
+       "role": "regular starter, 9% of the goal threat",
+       "key": false,
+       "regular": true
+      },
+      {
+       "name": "Tahith Chong",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Ryan One",
        "reason": "injury",
        "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Matt Doherty",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Jamie Shackleton",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Joe Rothwell",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Femi Seriki",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Liam Kitching",
+       "reason": "injury",
+       "role": "regular starter, 3% of the goal threat",
+       "key": false,
+       "regular": true
       }
      ],
      "level": null,
-     "regulars_out": 0
+     "regulars_out": 2
     },
     "warning": null
    },
    "pick": {
-    "market": "Handicap",
-    "selection": "Home (-1.0)",
-    "min_odds": 1.84,
+    "market": "Match Cards",
+    "selection": "5+",
+    "min_odds": 1.89,
     "label": null,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.5149,
-    "normal": 0.2569,
-    "above_normal": 0.2581,
-    "reliability": 1.051,
+    "chance": 0.5023,
+    "normal": 0.3622,
+    "above_normal": 0.1401,
+    "reliability": 1.0,
     "jury": null,
     "verdict": null
    },
    "live": {
-    "slug": "den.1",
-    "event": "401874729",
-    "win": "((hg + -1.0) > ag)",
-    "push": "((hg + -1.0) == ag)",
-    "player": null
-   },
-   "prediction": {
-    "score": "2-0",
-    "result": null
-   }
-  }
- ],
- "irrelevant": [
-  {
-   "fixture_id": 401875011,
-   "kickoff": "2026-12-07T18:30:00+01:00",
-   "competition": "Serie A",
-   "home": "Venezia",
-   "away": "Sassuolo",
-   "final_score": null,
-   "absences": {
-    "home": {
-     "out": [
-      {
-       "name": "Thierry Correia",
-       "reason": "injury",
-       "role": "not in the recent line-ups"
-      },
-      {
-       "name": "Bartol Franjic",
-       "reason": "injury",
-       "role": "not in the recent line-ups"
-      },
-      {
-       "name": "Marin Sverko",
-       "reason": "injury",
-       "role": "not in the recent line-ups"
-      }
-     ],
-     "level": null,
-     "regulars_out": 0
-    },
-    "away": {
-     "out": [
-      {
-       "name": "Stefano Turati",
-       "reason": "injury",
-       "role": "squad player",
-       "key": false,
-       "regular": false
-      },
-      {
-       "name": "Nico Paz",
-       "reason": "injury",
-       "role": "not in the recent line-ups"
-      },
-      {
-       "name": "Daniel Boloca",
-       "reason": "injury",
-       "role": "not in the recent line-ups"
-      },
-      {
-       "name": "Ibrahim Kone",
-       "reason": "injury",
-       "role": "not in the recent line-ups"
-      },
-      {
-       "name": "Filip Leysen",
-       "reason": "injury",
-       "role": "not in the recent line-ups"
-      },
-      {
-       "name": "Vasilije Adzic",
-       "reason": "injury",
-       "role": "squad player",
-       "key": false,
-       "regular": false
-      }
-     ],
-     "level": null,
-     "regulars_out": 0
-    },
-    "warning": null
-   },
-   "lean": {
-    "market": "Bookings - Over/Under",
-    "selection": "Over 4.5",
-    "min_odds": 1.82,
-    "label": null,
-    "chance": 0.5232,
-    "normal": 0.4521,
-    "kind": "held back",
-    "jury": null,
-    "result": null
-   },
-   "live": {
-    "slug": "ita.1",
-    "event": "401875011",
-    "win": "(bk > 4.5)",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-1",
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401888235,
-   "kickoff": "2026-12-07T18:00:00+01:00",
-   "competition": "Super Lig",
-   "home": "Kasimpasa",
-   "away": "Goztepe",
-   "final_score": null,
-   "absences": {
-    "home": {
-     "out": [],
-     "level": null
-    },
-    "away": {
-     "out": [
-      {
-       "name": "Alex Matos",
-       "reason": "suspension",
-       "role": "squad player",
-       "key": false,
-       "regular": false
-      }
-     ],
-     "level": null,
-     "regulars_out": 0
-    },
-    "warning": null
-   },
-   "lean": {
-    "market": "Match Cards",
-    "selection": "5+",
-    "min_odds": 1.67,
-    "label": null,
-    "chance": 0.5699,
-    "normal": 0.4745,
-    "kind": "held back",
-    "jury": null,
-    "result": null
-   },
-   "live": {
-    "slug": "tur.1",
-    "event": "401888235",
+    "slug": "eng.2",
+    "event": "401880110",
     "win": "(cd >= 5)",
     "push": null,
     "player": null
@@ -647,181 +1224,813 @@
    }
   }
  ],
- "carried": [
+ "irrelevant": [
   {
-   "fixture_id": 401937453,
-   "kickoff": "2026-12-06T23:00:00+01:00",
-   "competition": "Liga Profesional Argentina",
-   "home": "River Plate",
-   "away": "Independiente",
-   "final_score": "6-1",
-   "from": "2026-12-06",
-   "product": "Machine",
-   "pick": {
-    "market": "2nd Half - Total",
-    "selection": "Over 0.5",
-    "min_odds": 1.3,
-    "label": null,
-    "result": "win",
-    "withdrawn": false,
-    "chance": 0.7302,
-    "normal": 0.788
-   },
-   "live": {
-    "slug": "arg.1",
-    "event": "401937453",
-    "win": "(tg2 > 0.5)",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-0",
-    "result": {
-     "score": "lose",
-     "scorers": []
-    }
-   }
-  },
-  {
-   "fixture_id": 401937447,
-   "kickoff": "2026-12-07T00:30:00+01:00",
-   "competition": "MLS",
-   "home": "Vancouver Whitecaps",
-   "away": "San Jose Earthquakes",
-   "final_score": "4-2",
-   "from": "2026-12-06",
-   "product": "Machine",
-   "pick": {
-    "market": "Both Halves Under X.5",
-    "selection": "No (1.5)",
-    "min_odds": 1.31,
-    "label": null,
-    "result": "win",
-    "withdrawn": false,
-    "chance": 0.7279,
-    "normal": 0.6334
-   },
-   "live": {
-    "slug": "usa.1",
-    "event": "401937447",
-    "win": "(~((tg1 < 1.5) & (tg2 < 1.5)))",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "2-1",
-    "result": {
-     "score": "lose",
-     "scorers": [
+   "fixture_id": 401880108,
+   "kickoff": "2026-12-08T20:45:00+01:00",
+   "competition": "Championship",
+   "home": "Swansea City",
+   "away": "Bolton Wanderers",
+   "final_score": null,
+   "absences": {
+    "home": {
+     "out": [
       {
-       "name": "Emmanuel Sabbi",
-       "result": "lose"
+       "name": "Burgess",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Adam Idah",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Gon\u00e7alo Franco",
+       "reason": "other",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Moussa Yeo",
+       "reason": "other",
+       "role": "squad player",
+       "key": false,
+       "regular": false
       }
-     ]
-    }
+     ],
+     "level": null,
+     "regulars_out": 0
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Josh Sheehan",
+       "reason": "suspension",
+       "role": "regular starter, 5% of the goal threat",
+       "key": false,
+       "regular": true
+      },
+      {
+       "name": "Hardie",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "McAtee",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Nelson",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Toal",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Ethan Erhahon",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      }
+     ],
+     "level": null,
+     "regulars_out": 1
+    },
+    "warning": null
+   },
+   "lean": {
+    "market": "Handicap",
+    "selection": "Home (0)",
+    "min_odds": 1.35,
+    "label": null,
+    "chance": 0.7025,
+    "normal": 0.5898,
+    "kind": "held back",
+    "jury": null,
+    "result": null
+   },
+   "live": {
+    "slug": "eng.2",
+    "event": "401880108",
+    "win": "((hg + 0.0) > ag)",
+    "push": "((hg + 0.0) == ag)",
+    "player": null
+   },
+   "prediction": {
+    "score": "1-1",
+    "result": null
    }
   },
   {
-   "fixture_id": 401882784,
-   "kickoff": "2026-12-06T21:00:00+01:00",
-   "competition": "La Liga",
-   "home": "Atl\u00e9tico Madrid",
-   "away": "Real Betis",
-   "final_score": "5-6",
-   "from": "2026-12-06",
-   "product": "Machine",
-   "pick": {
-    "market": "Home To Win Either Half",
+   "fixture_id": 401880105,
+   "kickoff": "2026-12-08T20:45:00+01:00",
+   "competition": "Championship",
+   "home": "Wrexham",
+   "away": "Charlton Athletic",
+   "final_score": null,
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "Windass",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Smith",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "O'Hare",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Cacace",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Revan",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Ben Sheaf",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Broadhead",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Issa Kabor\u00e9",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      }
+     ],
+     "level": null,
+     "regulars_out": 0
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Sichenje",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Nathaniel Chalobah",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Apter",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "William Mannion",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Mbick",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Kayne Ramsay",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      }
+     ],
+     "level": null,
+     "regulars_out": 0
+    },
+    "warning": null
+   },
+   "lean": {
+    "market": "Home No Bet",
+    "selection": "Draw",
+    "min_odds": 1.67,
+    "label": null,
+    "chance": 0.5672,
+    "normal": 0.4619,
+    "kind": "held back",
+    "jury": null,
+    "result": null
+   },
+   "live": {
+    "slug": "eng.2",
+    "event": "401880105",
+    "win": "(hg == ag)",
+    "push": "(hg > ag)",
+    "player": null
+   },
+   "prediction": {
+    "score": "1-1",
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401915287,
+   "kickoff": "2026-12-08T21:00:00+01:00",
+   "competition": "UEFA Champions League",
+   "home": "Napoli",
+   "away": "Club Brugge",
+   "final_score": null,
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "Alex Meret",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Antonio Vergara",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Luca Marianucci",
+       "reason": "other",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Buongiorno",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Lobotka",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Alisson Santos",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Badiashile",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Giovanni Di Lorenzo",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Ngonge",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Folorunsho",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      }
+     ],
+     "level": null,
+     "regulars_out": 0
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Ordo\u00f1ez",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      }
+     ],
+     "level": null,
+     "regulars_out": 0
+    },
+    "warning": null
+   },
+   "lean": {
+    "market": "GG/NG",
     "selection": "Yes",
-    "min_odds": 1.3,
+    "min_odds": 1.54,
     "label": null,
-    "result": "win",
-    "withdrawn": false,
-    "chance": 0.7299,
-    "normal": 0.5934
+    "chance": 0.6155,
+    "normal": 0.5295,
+    "kind": "held back",
+    "jury": [
+     {
+      "juror": "The Routine",
+      "said": "Last 6 at this kind of ground that went the call's way: Napoli 2 of 6, Club Brugge 5 of 6",
+      "yes": false
+     },
+     {
+      "juror": "The Form Reader",
+      "said": "Last 3 games that went the call's way: Napoli 0 of 3, Club Brugge 3 of 3",
+      "yes": false
+     },
+     {
+      "juror": "The Mood",
+      "said": "Coming off a defeat (Napoli) and a defeat (Club Brugge), the next game went the call's way: Napoli 3 of 6, Club Brugge 4 of 6",
+      "yes": false
+     },
+     {
+      "juror": "The Witness",
+      "said": "Against sides from the same half of the table as today's opponent: Napoli 3 of 6, Club Brugge 3 of 6",
+      "yes": false
+     },
+     {
+      "juror": "The Skeptic",
+      "said": "Looked for a side failing to score twice in its last 3: none",
+      "yes": true
+     },
+     {
+      "juror": "The Second Half",
+      "said": "Games where the call stood at half time and was lost after it: 0 of 12",
+      "yes": true
+     },
+     {
+      "juror": "The Traveller",
+      "said": "Not a question of legs",
+      "yes": null
+     },
+     {
+      "juror": "Juror 8",
+      "said": "These clubs haven't met at this ground in five years",
+      "yes": null
+     },
+     {
+      "juror": "The Doctor",
+      "said": "Not a question of who's missing",
+      "yes": null
+     },
+     {
+      "juror": "The Crowd",
+      "said": "The bookmakers don't price this here",
+      "yes": null
+     },
+     {
+      "juror": "The Doubter",
+      "said": "No spread of bookmakers to compare",
+      "yes": null
+     },
+     {
+      "juror": "The Foreman",
+      "said": "6 of 11 jurors could see the case",
+      "yes": true
+     }
+    ],
+    "result": null
    },
    "live": {
-    "slug": "esp.1",
-    "event": "401882784",
-    "win": "((hg1 > ag1) | (hg2 > ag2))",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-0",
-    "result": {
-     "score": "lose",
-     "scorers": []
-    }
-   }
-  },
-  {
-   "fixture_id": 401937600,
-   "kickoff": "2026-12-06T21:30:00+01:00",
-   "competition": "MLS",
-   "home": "FC Dallas",
-   "away": "St. Louis CITY SC",
-   "final_score": "0-2",
-   "from": "2026-12-06",
-   "product": "Machine",
-   "pick": {
-    "market": "Excluded Goals - 1st Half",
-    "selection": "0",
-    "min_odds": 1.3,
-    "label": null,
-    "result": "lose",
-    "withdrawn": false,
-    "chance": 0.73,
-    "normal": 0.7086
-   },
-   "live": {
-    "slug": "usa.1",
-    "event": "401937600",
-    "win": "(~(tg1 == 0))",
+    "slug": "uefa.champions",
+    "event": "401915287",
+    "win": "((hg > 0) & (ag > 0))",
     "push": null,
     "player": null
    },
    "prediction": {
     "score": "2-1",
-    "result": {
-     "score": "lose",
-     "scorers": [
-      {
-       "name": "Petar Musa",
-       "result": "lose"
-      }
-     ]
-    }
+    "result": null
    }
   },
   {
-   "fixture_id": 401885380,
-   "kickoff": "2026-12-06T21:30:00+01:00",
-   "competition": "Primeira Liga",
-   "home": "FC Famalicao",
-   "away": "Acad\u00e9mico de Viseu",
-   "final_score": "3-1",
-   "from": "2026-12-06",
-   "product": "Machine",
-   "pick": {
-    "market": "Draw No Bet",
-    "selection": "Home",
-    "min_odds": 1.31,
+   "fixture_id": 401880106,
+   "kickoff": "2026-12-08T21:00:00+01:00",
+   "competition": "Championship",
+   "home": "West Ham United",
+   "away": "Middlesbrough",
+   "final_score": null,
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "Jarrod Bowen",
+       "reason": "injury",
+       "role": "regular starter, 15% of the goal threat",
+       "key": true,
+       "regular": true
+      },
+      {
+       "name": "Kyle Walker-Peters",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Alphonse Areola",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Keiber Lamadrid",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Edson \u00c1lvarez",
+       "reason": "other",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      }
+     ],
+     "level": "key",
+     "regulars_out": 1
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Luke Ayling",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Alfie Jones",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Riley McGree",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Aidan Morris",
+       "reason": "injury",
+       "role": "regular starter, 7% of the goal threat",
+       "key": false,
+       "regular": true
+      },
+      {
+       "name": "Myles Peart-Harris",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Pukstas",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Barron",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      }
+     ],
+     "level": null,
+     "regulars_out": 1
+    },
+    "warning": "West Ham United without Jarrod Bowen (regular starter, 15% of the goal threat)"
+   },
+   "lean": {
+    "market": "Which Team To Score",
+    "selection": "Both teams",
+    "min_odds": 1.58,
     "label": null,
-    "result": "win",
-    "withdrawn": false,
-    "chance": 0.7275,
-    "normal": 0.5743
+    "chance": 0.6021,
+    "normal": 0.5194,
+    "kind": "held back",
+    "jury": null,
+    "result": null
    },
    "live": {
-    "slug": "por.1",
-    "event": "401885380",
-    "win": "(hg > ag)",
+    "slug": "eng.2",
+    "event": "401880106",
+    "win": "((hg > 0) & (ag > 0))",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "1-1",
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401915289,
+   "kickoff": "2026-12-08T21:00:00+01:00",
+   "competition": "UEFA Champions League",
+   "home": "AEK Athens",
+   "away": "Galatasaray",
+   "final_score": null,
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "Aboubakary Koita",
+       "reason": "suspension",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Oleksandr Zubkov",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Ariaga",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Barnab\u00e1s Varga",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      }
+     ],
+     "level": null,
+     "regulars_out": 0
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Rafael Le\u00e3o",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Victor Osimhen",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      }
+     ],
+     "level": null,
+     "regulars_out": 0
+    },
+    "warning": null
+   },
+   "lean": {
+    "market": "Draw No Bet",
+    "selection": "Away",
+    "min_odds": 1.8,
+    "label": null,
+    "chance": 0.529,
+    "normal": 0.405,
+    "kind": "held back",
+    "jury": null,
+    "result": null
+   },
+   "live": {
+    "slug": "uefa.champions",
+    "event": "401915289",
+    "win": "(hg < ag)",
     "push": "(hg == ag)",
     "player": null
    },
    "prediction": {
-    "score": "1-0",
+    "score": "1-1",
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401915290,
+   "kickoff": "2026-12-08T18:45:00+01:00",
+   "competition": "UEFA Champions League",
+   "home": "Viking FK",
+   "away": "Feyenoord Rotterdam",
+   "final_score": null,
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "Sondre Bj\u00f8rshol",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Martin Roseth",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Nicholas D'Agostino",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      }
+     ],
+     "level": null,
+     "regulars_out": 0
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Anis Hadj Moussa",
+       "reason": "reported out",
+       "role": "regular starter, 32% of the goal threat",
+       "key": true,
+       "regular": true
+      },
+      {
+       "name": "Jerry St. Juste",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Jordan Bos",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Bart Nieuwkoop",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Thomas Beelen",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Jivayno Zinhagel",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Tijme Wessels",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      }
+     ],
+     "level": "key",
+     "regulars_out": 1
+    },
+    "warning": "Feyenoord Rotterdam without Anis Hadj Moussa (regular starter, 32% of the goal threat)"
+   },
+   "lean": {
+    "market": "Away Team Total Corners",
+    "selection": "Over 4.5",
+    "min_odds": 1.68,
+    "label": null,
+    "chance": 0.5652,
+    "normal": 0.435,
+    "kind": "held back",
+    "jury": null,
+    "result": null
+   },
+   "live": {
+    "slug": "uefa.champions",
+    "event": "401915290",
+    "win": "(ac > 4.5)",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "2-1",
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401915288,
+   "kickoff": "2026-12-08T21:00:00+01:00",
+   "competition": "UEFA Champions League",
+   "home": "AS Roma",
+   "away": "Sporting CP",
+   "final_score": null,
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "Wesley",
+       "reason": "injury",
+       "role": "regular starter, 3% of the goal threat",
+       "key": false,
+       "regular": true
+      },
+      {
+       "name": "Lorenzo Pellegrini",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      },
+      {
+       "name": "Devyne Rensch",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      }
+     ],
+     "level": null,
+     "regulars_out": 1
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Fotis Ioannidis",
+       "reason": "injury",
+       "role": "squad player",
+       "key": false,
+       "regular": false
+      },
+      {
+       "name": "Nuno Santos",
+       "reason": "injury",
+       "role": "not in the recent line-ups"
+      }
+     ],
+     "level": null,
+     "regulars_out": 0
+    },
+    "warning": null
+   },
+   "lean": {
+    "market": "Handicap",
+    "selection": "Home (-1.5)",
+    "min_odds": 1.49,
+    "label": null,
+    "chance": 0.6396,
+    "normal": 0.2598,
+    "kind": "below its bar",
+    "jury": null,
+    "result": null
+   },
+   "live": {
+    "slug": "uefa.champions",
+    "event": "401915288",
+    "win": "((hg + -1.5) > ag)",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "4-0",
+    "result": null
+   }
+  }
+ ],
+ "carried": [
+  {
+   "fixture_id": 401878317,
+   "kickoff": "2026-12-07T21:00:00+01:00",
+   "competition": "Scottish Premiership",
+   "home": "Hibernian",
+   "away": "Rangers",
+   "final_score": "1-2",
+   "from": "2026-12-07",
+   "product": "Machine",
+   "pick": {
+    "market": "1st Half - Handicap",
+    "selection": "Away (0)",
+    "min_odds": 1.31,
+    "label": null,
+    "result": "win",
+    "withdrawn": false,
+    "chance": 0.7225,
+    "normal": 0.4194
+   },
+   "live": {
+    "slug": "sco.1",
+    "event": "401878317",
+    "win": "((ag1 + 0.0) > hg1)",
+    "push": "((ag1 + 0.0) == hg1)",
+    "player": null
+   },
+   "prediction": {
+    "score": "0-1",
     "result": {
      "score": "lose",
      "scorers": []
@@ -829,28 +2038,71 @@
    }
   },
   {
-   "fixture_id": 401937487,
-   "kickoff": "2026-12-07T02:00:00+01:00",
-   "competition": "Liga Profesional Argentina",
-   "home": "Rosario Central",
-   "away": "Boca Juniors",
-   "final_score": "2-0",
-   "from": "2026-12-06",
+   "fixture_id": 401882778,
+   "kickoff": "2026-12-07T21:00:00+01:00",
+   "competition": "La Liga",
+   "home": "Sevilla",
+   "away": "M\u00e1laga",
+   "final_score": "6-1",
+   "from": "2026-12-07",
    "product": "Machine",
    "pick": {
-    "market": "2nd Half - Double Chance",
-    "selection": "Home or Draw",
-    "min_odds": 1.3,
+    "market": "Handicap",
+    "selection": "Home (-1.0)",
+    "min_odds": 1.76,
     "label": null,
     "result": "win",
     "withdrawn": false,
-    "chance": 0.7293,
-    "normal": 0.719
+    "chance": 0.5402,
+    "normal": 0.2744
    },
    "live": {
-    "slug": "arg.1",
-    "event": "401937487",
-    "win": "((hg2 > ag2) | (hg2 == ag2))",
+    "slug": "esp.1",
+    "event": "401882778",
+    "win": "((hg + -1.0) > ag)",
+    "push": "((hg + -1.0) == ag)",
+    "player": null
+   },
+   "prediction": {
+    "score": "3-0",
+    "result": {
+     "score": "lose",
+     "scorers": [
+      {
+       "name": "Robbie Ure",
+       "result": "lose"
+      },
+      {
+       "name": "Peque",
+       "result": "win"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fixture_id": 401885384,
+   "kickoff": "2026-12-07T21:15:00+01:00",
+   "competition": "Primeira Liga",
+   "home": "Alverca",
+   "away": "Moreirense",
+   "final_score": "4-2",
+   "from": "2026-12-07",
+   "product": "Machine",
+   "pick": {
+    "market": "Double Chance & Total",
+    "selection": "Home/Draw & Under 3.5",
+    "min_odds": 1.53,
+    "label": null,
+    "result": "lose",
+    "withdrawn": false,
+    "chance": 0.6195,
+    "normal": 0.4723
+   },
+   "live": {
+    "slug": "por.1",
+    "event": "401885384",
+    "win": "(((hg > ag) | (hg == ag)) & (tg < 3.5))",
     "push": null,
     "player": null
    },
@@ -863,67 +2115,33 @@
    }
   },
   {
-   "fixture_id": 401882784,
-   "kickoff": "2026-12-06T21:00:00+01:00",
-   "competition": "La Liga",
-   "home": "Atl\u00e9tico Madrid",
-   "away": "Real Betis",
-   "final_score": "5-6",
-   "from": "2026-12-06",
+   "fixture_id": 401878317,
+   "kickoff": "2026-12-07T21:00:00+01:00",
+   "competition": "Scottish Premiership",
+   "home": "Hibernian",
+   "away": "Rangers",
+   "final_score": "1-2",
+   "from": "2026-12-07",
    "product": "The Number",
    "pick": {
-    "market": "Draw Or Over X.5",
-    "selection": "Yes (2.5)",
-    "min_odds": 1.3,
-    "label": "Draw or Over 2.5 Goals",
-    "result": "win",
-    "withdrawn": false,
-    "chance": 0.7296,
-    "normal": 0.6899
-   },
-   "live": {
-    "slug": "esp.1",
-    "event": "401882784",
-    "win": "((hg == ag) | (tg > 2.5))",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-0",
-    "result": {
-     "score": "lose",
-     "scorers": []
-    }
-   }
-  },
-  {
-   "fixture_id": 401937453,
-   "kickoff": "2026-12-06T23:00:00+01:00",
-   "competition": "Liga Profesional Argentina",
-   "home": "River Plate",
-   "away": "Independiente",
-   "final_score": "6-1",
-   "from": "2026-12-06",
-   "product": "The Number",
-   "pick": {
-    "market": "DC & 2nd Half Both Teams Score",
-    "selection": "Home/Draw & No",
-    "min_odds": 1.3,
+    "market": "2nd Half - Draw No Bet",
+    "selection": "Away",
+    "min_odds": 1.31,
     "label": null,
-    "result": "lose",
+    "result": "push",
     "withdrawn": false,
-    "chance": 0.73,
-    "normal": 0.5083
+    "chance": 0.724,
+    "normal": 0.4232
    },
    "live": {
-    "slug": "arg.1",
-    "event": "401937453",
-    "win": "(((hg > ag) | (hg == ag)) & (~((hg2 > 0) & (ag2 > 0))))",
-    "push": null,
+    "slug": "sco.1",
+    "event": "401878317",
+    "win": "(hg2 < ag2)",
+    "push": "(hg2 == ag2)",
     "player": null
    },
    "prediction": {
-    "score": "1-0",
+    "score": "0-1",
     "result": {
      "score": "lose",
      "scorers": []
