@@ -14,6 +14,8 @@ jobs:
     timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -37,4 +39,4 @@ jobs:
           git add data/v1/benchmark.json data/v1/ablation.json data/v1/scorecard.json app/scorecard.json
           git diff --cached --quiet || git commit -m "Evidence $(TZ=Africa/Lagos date +%F)"
           git reset -q --hard && git clean -qfd     # working files of the run are not saved
-          git pull --rebase -X theirs && git push
+          for i in 1 2 3; do git pull -q --rebase -X theirs && git push && break; sleep 20; done   # another run may push first

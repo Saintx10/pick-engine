@@ -7,7 +7,7 @@
   // keep variables set in the Cloudflare dashboard (e.g. GH_TOKEN) across deploys
   "keep_vars": true,
   // alarm clock (UTC): 00:05 midnight run (+00:35 retry), Monday shadow review, hourly team-sheet watch
-  "triggers": { "crons": ["0 23 * * *", "35 23 * * *", "41 2 * * 1", "50 * * * *"] },
+  "triggers": { "crons": ["0 23 * * *", "35 23 * * *", "41 2 * * MON", "50 * * * *"] },
   // Workers AI (free daily allowance) writes the Following newspaper
   "ai": { "binding": "AI" },
   "assets": {

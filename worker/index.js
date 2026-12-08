@@ -157,12 +157,13 @@ async function today(env, ctx) {
 // Needs the secret GH_TOKEN (a GitHub token allowed to run this repo's Actions).
 const REPO = "Saintx10/pick-engine";
 // UTC times: 00:15 and 00:45 UTC = 01:15 and 01:45 Lagos, just after the
-// API's daily quota resets; Monday 02:41 UTC = weekly dream
+// API's daily quota resets; Monday 02:41 UTC = weekly dream (written MON: Cloudflare counts weekdays from
+// Sunday = 1, so "1" ran it on Sundays until 8 Dec)
 // UTC. 00:05 midnight run (+00:35 retry), Monday shadow review, and an hourly
 // look at the day's picks: when one kicks off within the next 25-95 minutes,
 // the team-sheet check runs (confirmed XI + a fresh price).
 const ALARMS = { "0 23 * * *": ["daily.yml", { mode: "auto" }], "35 23 * * *": ["daily.yml", { mode: "auto" }],
-  "41 2 * * 1": ["dream.yml", null], "50 * * * *": ["daily.yml", { mode: "teamsheet" }] };
+  "41 2 * * MON": ["dream.yml", null], "50 * * * *": ["daily.yml", { mode: "teamsheet" }] };
 
 async function dayNeedsRedo(env) {
   try {
