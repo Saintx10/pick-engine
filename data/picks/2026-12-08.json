@@ -1734,9 +1734,22 @@
     ],
     "verdict": "7-4",
     "is_pick": true,
-    "p_if_pick_loses": null
+    "p_if_pick_loses": null,
+    "teamsheet_check": {
+     "withdraw": false,
+     "reason": "no new information",
+     "checked_at": "2026-12-08T18:52:57+00:00",
+     "p_base_t60": 0.6243,
+     "p_worst_t60": 0.6243,
+     "confirmed_xi": false
+    }
    },
-   "published_at": "2026-12-08T13:55+01:00"
+   "published_at": "2026-12-08T13:55+01:00",
+   "teamsheet": {
+    "checked_at": "2026-12-08T18:52:57+00:00",
+    "confirmed_xi": false,
+    "referee": null
+   }
   },
   {
    "fixture_id": 401880108,
@@ -3479,7 +3492,12 @@
      "Eom Ji-Sung": 0.374
     }
    },
-   "published_at": "2026-12-08T13:55+01:00"
+   "published_at": "2026-12-08T13:55+01:00",
+   "teamsheet": {
+    "checked_at": "2026-12-08T18:53:31+00:00",
+    "confirmed_xi": true,
+    "referee": null
+   }
   },
   {
    "fixture_id": 401880107,
@@ -6557,9 +6575,23 @@
     "min_odds": 1.54,
     "rank": 0.1531,
     "is_pick": true,
-    "p_if_pick_loses": null
+    "p_if_pick_loses": null,
+    "teamsheet_check": {
+     "withdraw": true,
+     "p_worst_now": 0.5736,
+     "reason": "9 predicted starters not in the confirmed XI -> worst case below bar",
+     "checked_at": "2026-12-08T18:54:05+00:00",
+     "p_base_t60": 0.622,
+     "p_worst_t60": 0.622,
+     "confirmed_xi": true
+    }
    },
-   "published_at": "2026-12-08T13:55+01:00"
+   "published_at": "2026-12-08T13:55+01:00",
+   "teamsheet": {
+    "checked_at": "2026-12-08T18:54:05+00:00",
+    "confirmed_xi": true,
+    "referee": null
+   }
   },
   {
    "fixture_id": 401915284,
@@ -8316,9 +8348,22 @@
     "min_odds": 1.36,
     "rank": 0.551,
     "is_pick": true,
-    "p_if_pick_loses": null
+    "p_if_pick_loses": null,
+    "teamsheet_check": {
+     "withdraw": false,
+     "reason": "no new information",
+     "checked_at": "2026-12-08T18:54:39+00:00",
+     "p_base_t60": 0.7082,
+     "p_worst_t60": 0.7082,
+     "confirmed_xi": false
+    }
    },
-   "published_at": "2026-12-08T13:55+01:00"
+   "published_at": "2026-12-08T13:55+01:00",
+   "teamsheet": {
+    "checked_at": "2026-12-08T18:54:39+00:00",
+    "confirmed_xi": false,
+    "referee": null
+   }
   },
   {
    "fixture_id": 401915287,
@@ -10008,9 +10053,22 @@
     "min_odds": 1.57,
     "rank": 0.1668,
     "is_pick": true,
-    "p_if_pick_loses": null
+    "p_if_pick_loses": null,
+    "teamsheet_check": {
+     "withdraw": false,
+     "reason": "no new information",
+     "checked_at": "2026-12-08T18:55:15+00:00",
+     "p_base_t60": 0.6025,
+     "p_worst_t60": 0.6025,
+     "confirmed_xi": false
+    }
    },
-   "published_at": "2026-12-08T13:55+01:00"
+   "published_at": "2026-12-08T13:55+01:00",
+   "teamsheet": {
+    "checked_at": "2026-12-08T18:55:15+00:00",
+    "confirmed_xi": false,
+    "referee": "Felix Zwayer"
+   }
   },
   {
    "fixture_id": 401915372,
@@ -13319,9 +13377,22 @@
     ],
     "verdict": "5-6",
     "is_pick": true,
-    "p_if_pick_loses": null
+    "p_if_pick_loses": null,
+    "teamsheet_check": {
+     "withdraw": false,
+     "reason": "no new information",
+     "checked_at": "2026-12-08T18:55:49+00:00",
+     "p_base_t60": 0.6686,
+     "p_worst_t60": 0.6686,
+     "confirmed_xi": false
+    }
    },
-   "published_at": "2026-12-08T13:55+01:00"
+   "published_at": "2026-12-08T13:55+01:00",
+   "teamsheet": {
+    "checked_at": "2026-12-08T18:55:49+00:00",
+    "confirmed_xi": false,
+    "referee": "Alejandro Hern\u00e1ndez Hern\u00e1ndez"
+   }
   },
   {
    "fixture_id": 401915371,
@@ -15012,9 +15083,22 @@
     "min_odds": 1.36,
     "rank": 0.2916,
     "is_pick": true,
-    "p_if_pick_loses": null
+    "p_if_pick_loses": null,
+    "teamsheet_check": {
+     "withdraw": false,
+     "reason": "no new information",
+     "checked_at": "2026-12-08T18:56:24+00:00",
+     "p_base_t60": 0.7058,
+     "p_worst_t60": 0.7058,
+     "confirmed_xi": false
+    }
    },
-   "published_at": "2026-12-08T13:55+01:00"
+   "published_at": "2026-12-08T13:55+01:00",
+   "teamsheet": {
+    "checked_at": "2026-12-08T18:56:24+00:00",
+    "confirmed_xi": false,
+    "referee": "Davide Massa"
+   }
   },
   {
    "fixture_id": 401915285,
@@ -16734,9 +16818,22 @@
     "min_odds": 1.85,
     "rank": 0.159,
     "is_pick": true,
-    "p_if_pick_loses": null
+    "p_if_pick_loses": null,
+    "teamsheet_check": {
+     "withdraw": false,
+     "reason": "no new information",
+     "checked_at": "2026-12-08T18:56:58+00:00",
+     "p_base_t60": 0.5175,
+     "p_worst_t60": 0.5175,
+     "confirmed_xi": false
+    }
    },
-   "published_at": "2026-12-08T13:55+01:00"
+   "published_at": "2026-12-08T13:55+01:00",
+   "teamsheet": {
+    "checked_at": "2026-12-08T18:56:58+00:00",
+    "confirmed_xi": false,
+    "referee": "Cl\u00e9ment Turpin"
+   }
   },
   {
    "fixture_id": 401880111,
@@ -18498,9 +18595,23 @@
     "min_odds": 1.44,
     "rank": 0.2473,
     "is_pick": true,
-    "p_if_pick_loses": null
+    "p_if_pick_loses": null,
+    "teamsheet_check": {
+     "withdraw": false,
+     "p_worst_now": 0.6802,
+     "reason": "9 predicted starters not in the confirmed XI -> still holds",
+     "checked_at": "2026-12-08T18:57:32+00:00",
+     "p_base_t60": 0.6675,
+     "p_worst_t60": 0.6675,
+     "confirmed_xi": true
+    }
    },
-   "published_at": "2026-12-08T13:55+01:00"
+   "published_at": "2026-12-08T13:55+01:00",
+   "teamsheet": {
+    "checked_at": "2026-12-08T18:57:32+00:00",
+    "confirmed_xi": true,
+    "referee": null
+   }
   },
   {
    "fixture_id": 401880109,
@@ -19948,9 +20059,23 @@
     "min_odds": 1.35,
     "rank": 0.2945,
     "is_pick": true,
-    "p_if_pick_loses": null
+    "p_if_pick_loses": null,
+    "teamsheet_check": {
+     "withdraw": false,
+     "p_worst_now": 0.7046,
+     "reason": "8 predicted starters not in the confirmed XI -> still holds",
+     "checked_at": "2026-12-08T18:58:05+00:00",
+     "p_base_t60": 0.7046,
+     "p_worst_t60": 0.7046,
+     "confirmed_xi": true
+    }
    },
-   "published_at": "2026-12-08T13:55+01:00"
+   "published_at": "2026-12-08T13:55+01:00",
+   "teamsheet": {
+    "checked_at": "2026-12-08T18:58:05+00:00",
+    "confirmed_xi": true,
+    "referee": null
+   }
   },
   {
    "fixture_id": 401880106,
@@ -21689,7 +21814,12 @@
     "p_score_worst": 0.125,
     "p_scorer": {}
    },
-   "published_at": "2026-12-08T13:55+01:00"
+   "published_at": "2026-12-08T13:55+01:00",
+   "teamsheet": {
+    "checked_at": "2026-12-08T18:58:44+00:00",
+    "confirmed_xi": false,
+    "referee": null
+   }
   },
   {
    "fixture_id": 401915289,
@@ -23232,9 +23362,22 @@
     "min_odds": 1.45,
     "rank": 0.2507,
     "is_pick": true,
-    "p_if_pick_loses": null
+    "p_if_pick_loses": null,
+    "teamsheet_check": {
+     "withdraw": false,
+     "reason": "no new information",
+     "checked_at": "2026-12-08T18:59:18+00:00",
+     "p_base_t60": 0.6483,
+     "p_worst_t60": 0.6483,
+     "confirmed_xi": false
+    }
    },
-   "published_at": "2026-12-08T13:55+01:00"
+   "published_at": "2026-12-08T13:55+01:00",
+   "teamsheet": {
+    "checked_at": "2026-12-08T18:59:18+00:00",
+    "confirmed_xi": false,
+    "referee": null
+   }
   },
   {
    "fixture_id": 401880110,
@@ -25073,9 +25216,22 @@
     "min_odds": 1.67,
     "rank": 0.1912,
     "is_pick": true,
-    "p_if_pick_loses": null
+    "p_if_pick_loses": null,
+    "teamsheet_check": {
+     "withdraw": false,
+     "reason": "no new information",
+     "checked_at": "2026-12-08T18:59:54+00:00",
+     "p_base_t60": 0.5696,
+     "p_worst_t60": 0.5696,
+     "confirmed_xi": false
+    }
    },
-   "published_at": "2026-12-08T13:55+01:00"
+   "published_at": "2026-12-08T13:55+01:00",
+   "teamsheet": {
+    "checked_at": "2026-12-08T18:59:54+00:00",
+    "confirmed_xi": false,
+    "referee": null
+   }
   },
   {
    "fixture_id": 401915290,
