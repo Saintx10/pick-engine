@@ -617,6 +617,15 @@ function openBrain(id){
     ${memList(s.home, s.memory.home)}${memList(s.away, s.memory.away)}`;
   openLayer("dossier");
 }
+async function renderPrinciples(){
+  const el = $("#principlesbox"); if (!el) return;
+  const D = DOCTRINE || await getJSON("doctrine.json").catch(() => null);
+  const P = D?.principles || []; if (!P.length) return;
+  el.innerHTML = `<h2>How it thinks</h2>
+    <p class="note">Its first principles, written by Admin as Finch taught his Machine with chess. It can never change them.</p>
+    <ul class="cal feeds">${P.map(t => { const [head, ...rest] = t.split(". ");
+      return `<li><span><b>${esc(head)}.</b><br><small>${esc(rest.join(". "))}</small></span><span></span></li>`; }).join("")}</ul>`;
+}
 async function renderWiki(){
   // facts from Wikipedia and Wikidata (managers, squads, grounds): read every day, never a calculation
   const el = $("#wikibox"); if (!el) return;
@@ -651,6 +660,7 @@ async function renderBrain(){
     ${(BRAIN.health || []).length ? `<h2>Its feeds</h2>
     <ul class="cal feeds">${BRAIN.health.map(h => `<li><span><i class="light ${h.light}" aria-hidden="true"></i>${esc(h.name)}<br><small>${esc(h.detail || "")}</small></span><span>${h.light === "off" ? "Off" : h.latest ? fmt(h.latest, {day:"numeric", month:"short"}) : "Never"}</span></li>`).join("")}</ul>
     <p class="note">Green: fresh. Yellow: late. Red: dark. The Machine checks every feed every night.</p>` : ""}
+    <div id="principlesbox"></div>
     <div id="wikibox"></div>
     <h2>Tonight</h2>${S.map(brainCard).join("") || `<p class="note">Nothing to study tonight.</p>`}
     <h2>The Reader</h2>
@@ -662,6 +672,7 @@ async function renderBrain(){
     <ul class="cal" style="margin-top:12px">${(BRAIN.versions || []).slice().reverse().map(x => `<li><span>${esc(x.version)}, ${fmt(x.date, {day:"numeric", month:"short", year:"numeric"})}</span><span>${x.adopted ? "Took over" : "Kept the current one"}${x.judged_on ? `, judged on ${n0(x.judged_on)} matches` : ""}</span></li>`).join("")}</ul>
     ${cur ? `<p class="note">Live now: ${esc(cur.version)}, built ${fmt(cur.date, {day:"numeric", month:"long"})}.</p>` : ""}`;
   box.querySelectorAll("[data-brain]").forEach(a => a.onclick = () => openBrain(a.dataset.brain));
+  renderPrinciples();
   renderWiki();
 }
 async function renderSlip(kind){
@@ -684,7 +695,11 @@ function doctrineHTML(){
   const lines = esc(D.text || "").split("\n").map(l => l.startsWith("#") ? `<span class="c">${l}</span>`
     : l.replace(/^(DOCTRINE|SPEAK WHEN ABOVE NORMAL|LIMIT|LISTEN|IGNORE|NUMBER SURE|ONE ODDS|MUTABLE)/, m => `<span class="k">${m}</span>`)).join("\n");
   const tr = (D.trials || []).slice(0, 6).map(x => `<li><span>${esc(x.change)}</span><span>${x.wins ? "passed" : "rejected"}</span></li>`).join("");
-  return `<h2>The Doctrine</h2>
+  const pr = (D.principles || []).map(t => { const [head, ...rest] = t.split(". "); return `<li><span><b>${esc(head)}.</b><br><small>${esc(rest.join(". "))}</small></span><span></span></li>`; }).join("");
+  return `${pr ? `<h2>Its first principles</h2>
+    <p class="note" style="margin-top:0">Written by Admin, as Finch taught his Machine with chess: how it thinks before any number. It can never change them.</p>
+    <ul class="cal feeds">${pr}</ul>` : ""}
+    <h2>The Doctrine</h2>
     <p class="note" style="margin-top:0">How the Machine thinks, in its own language. It may revise the parts marked MUTABLE, one step at a time, at most every 28 days, and only when the change beats the current Doctrine blind on two separate halves of seasons it never saw.</p>
     <div class="doctrine">${lines}</div>
     ${D.adopted ? `<p class="note">Last revision: ${esc(D.adopted.change)} (${esc(D.adopted.doctrine)}, from ${esc(D.adopted.from)}).</p>` : ""}

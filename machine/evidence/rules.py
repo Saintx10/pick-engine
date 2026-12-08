@@ -21,7 +21,7 @@ def current() -> dict:
     from ..v1 import selection as SEL
     from ..doctrine.lang import current as doctrine
     return {
-        "doctrine": doctrine().text(),
+        "doctrine": doctrine().text(principles=False),     # principles change no rule
         "machine": {"pick_bar_from": "the Doctrine's SPEAK statement", "choose_by": _choose_by(), "decides_by": "brain v2 (machine/blackbox/live2.py): of the calls at its own price of 1.30 or more that are more likely to land than not, the one furthest above an ordinary match, if it clears the Doctrine's bar; never chosen because its price is short; no bookmaker numbers in the choice; the Jury is a second opinion",
                     "v2_floor": _v2("FLOOR"), "v2_more_likely": _v2("MORE_LIKELY"),
                     "never_offered": "booking points; goalscorer markets; the No side of an OR call; any OR-with-goals call off the 2.5 line (machine/labels.allowed)",

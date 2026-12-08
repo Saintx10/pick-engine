@@ -210,7 +210,8 @@ def revise(df=None, X=None) -> dict:
                  "winners": [r["change"] for r in winners]})
     HISTORY.write_text(json.dumps(hist[-200:], indent=1))
     TRIALS.write_text(json.dumps(out, indent=1, default=str))
-    (ROOT / "app" / "doctrine.json").write_text(json.dumps({"text": L.current().text(), **out}, default=str))
+    (ROOT / "app" / "doctrine.json").write_text(json.dumps({"text": L.current().text(), "principles": list(L.current().principles),
+                                                            **out}, default=str))
     return out
 
 
@@ -235,7 +236,7 @@ def rollback() -> dict:
     UPDATE.write_text(json.dumps({"id": f"doctrine-{new.version}", "title": f"Doctrine rolled back ({new.version})",
                                   "text": f"Admin undid {cur.version}. The Machine thinks as it did under {prev.version}, counted as rules {rv}."}))
     doc = json.loads((ROOT / "app" / "doctrine.json").read_text()) if (ROOT / "app" / "doctrine.json").exists() else {}
-    doc["text"] = L.current().text()
+    doc["text"], doc["principles"] = L.current().text(), list(L.current().principles)
     (ROOT / "app" / "doctrine.json").write_text(json.dumps(doc, default=str))
     return {"rolled_back": True, "doctrine": new.version, "rules": rv, "adopts_before": len(adopts)}
 

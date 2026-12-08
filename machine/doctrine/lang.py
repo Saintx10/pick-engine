@@ -13,6 +13,8 @@ A Doctrine is a text the Machine can read and write. One statement per line:
     NUMBER SURE 0.70 LEGS 6 KINDS 2               The Number: sure bar, most legs, most of one kind
     ONE ODDS 1.85 TO 2.20 HOLD 0.90               Admin's One: its price band, independence hold
     MUTABLE SPEAK LIMIT LISTEN                    what the Machine itself may change
+    PRINCIPLE <plain words>                       Admin's first principles: how it thinks. They change no
+                                                  number, and the Machine can never change or drop them
     # comments start with a hash
 
 Anything else is refused: the Machine cannot write itself a new kind of power.
@@ -44,14 +46,17 @@ class Doctrine:
     one_hi: float = 2.20
     one_hold: float = 0.90
     mutable: frozenset = frozenset(MUTABLE_OK)
+    principles: tuple = ()
     notes: tuple = ()
 
     def listens(self, group: str) -> bool:
         return group not in self.ignore
 
-    def text(self) -> str:
+    def text(self, principles: bool = True) -> str:
         L = [f"DOCTRINE {self.version}"]
         L += [f"# {n}" for n in self.notes]
+        if principles:
+            L += [f"PRINCIPLE {p}" for p in self.principles]
         L.append(f"SPEAK WHEN ABOVE NORMAL >= {self.speak:.2f}")
         L.append(f"SPEAK ONLY AT ODDS >= {self.min_odds:.2f}")
         for k in ("cards", "corners", "others"):
@@ -78,6 +83,7 @@ PATTERNS = [
     (r"ONE ODDS (\d\.\d+) TO (\d\.\d+) HOLD (0\.\d+)",
      lambda d, m: replace(d, one_lo=float(m[1]), one_hi=float(m[2]), one_hold=float(m[3]))),
     (r"MUTABLE ([A-Z ]+)", lambda d, m: replace(d, mutable=frozenset(m[1].split()))),
+    (r"PRINCIPLE (.{10,400})", lambda d, m: replace(d, principles=d.principles + (m[1].strip(),))),
 ]
 
 
