@@ -1,8 +1,30 @@
 {
  "date": "2026-12-09",
- "generated_at": "2026-12-09T01:49+01:00",
- "number": 10.43,
+ "generated_at": "2026-12-09T02:07+01:00",
+ "number": 15.35,
  "legs": [
+  {
+   "fixture_id": 401915282,
+   "kickoff": "2026-12-09T18:45:00+01:00",
+   "competition": "UEFA Champions League",
+   "home": "Slovan Bratislava",
+   "away": "Shakhtar Donetsk",
+   "market": "2nd Half - DC & GG/NG",
+   "selection": "Draw/Away & No",
+   "label": null,
+   "min_odds": 1.47,
+   "p_worst": 0.645,
+   "p_base": 0.6453,
+   "priced": false,
+   "id": "2nd-half-dc-gg-ng-draw-away-no",
+   "live": {
+    "slug": "uefa.champions",
+    "event": "401915282",
+    "win": "(((hg2 == ag2) | (hg2 < ag2)) & (~((hg2 > 0) & (ag2 > 0))))",
+    "push": null,
+    "player": null
+   }
+  },
   {
    "fixture_id": 401882849,
    "kickoff": "2026-12-09T20:00:00+01:00",
@@ -70,24 +92,46 @@
    }
   },
   {
-   "fixture_id": 401880104,
-   "kickoff": "2026-12-09T20:45:00+01:00",
-   "competition": "Championship",
-   "home": "Derby County",
-   "away": "Bristol City",
-   "market": "Handicap",
-   "selection": "Away (0)",
+   "fixture_id": 401915368,
+   "kickoff": "2026-12-09T21:00:00+01:00",
+   "competition": "UEFA Champions League",
+   "home": "Borussia Dortmund",
+   "away": "Internazionale",
+   "market": "Home Team Total Bookings",
+   "selection": "Under 1.5",
    "label": null,
-   "min_odds": 1.86,
-   "p_worst": 0.511,
-   "p_base": 0.5111,
+   "min_odds": 1.37,
+   "p_worst": 0.694,
+   "p_base": 0.6935,
    "priced": false,
-   "id": "handicap-away-0",
+   "id": "home-team-total-bookings-under-1-5",
    "live": {
-    "slug": "eng.2",
-    "event": "401880104",
-    "win": "((ag + 0.0) > hg)",
-    "push": "((ag + 0.0) == hg)",
+    "slug": "uefa.champions",
+    "event": "401915368",
+    "win": "(hbk < 1.5)",
+    "push": null,
+    "player": null
+   }
+  },
+  {
+   "fixture_id": 401915365,
+   "kickoff": "2026-12-09T21:00:00+01:00",
+   "competition": "UEFA Champions League",
+   "home": "VfB Stuttgart",
+   "away": "Lille",
+   "market": "Double Chance & Total",
+   "selection": "Home/Draw & Under 4.5",
+   "label": null,
+   "min_odds": 1.36,
+   "p_worst": 0.699,
+   "p_base": 0.6989,
+   "priced": false,
+   "id": "double-chance-total-home-draw-under-4-5",
+   "live": {
+    "slug": "uefa.champions",
+    "event": "401915365",
+    "win": "(((hg > ag) | (hg == ag)) & (tg < 4.5))",
+    "push": null,
     "player": null
    }
   }
