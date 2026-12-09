@@ -20,7 +20,7 @@ object Notify {
         "one" to "Admin's One",
         "results" to "Results",
         "evidence" to "Evidence verdicts",
-        "updates" to "Updates to Relevant",
+        "updates" to "Updates to BLACKBOX",
         "kickoffs" to "Your kick-off reminders",
     )
 

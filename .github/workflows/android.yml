@@ -1,4 +1,4 @@
-name: Build the Relevant Android app
+name: Build the BLACKBOX Android app
 
 on:
   push:
@@ -51,7 +51,7 @@ jobs:
       - name: Name it
         run: |
           mkdir -p out
-          cp android/app/build/outputs/apk/release/app-release.apk "out/Relevant-1.0.${GITHUB_RUN_NUMBER}.apk"
+          cp android/app/build/outputs/apk/release/app-release.apk "out/BLACKBOX-1.0.${GITHUB_RUN_NUMBER}.apk"
           ls -la out
           echo "Signing: $SIGNING"
       - uses: actions/upload-artifact@v4
@@ -63,5 +63,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "app-v1.0.${GITHUB_RUN_NUMBER}" out/*.apk \
-            --title "Relevant 1.0.${GITHUB_RUN_NUMBER}" \
-            --notes "Android app for Relevant (signing: ${SIGNING}). Install the APK on your phone."
+            --title "BLACKBOX 1.0.${GITHUB_RUN_NUMBER}" \
+            --notes "Android app for BLACKBOX (signing: ${SIGNING}). Install the APK on your phone."
