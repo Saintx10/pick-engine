@@ -219,6 +219,32 @@ def decide(bb: dict, quotes: dict, by_id: dict, normal: dict, bar: float, floor:
     return (top[0] if top and top[0]["above_normal"] >= bar else None), top
 
 
+def pool(bb: dict, by_id: dict, normal: dict, floor: float = FLOOR, n: int = 16) -> list[dict]:
+    """The calls Admin's One and The Number choose from on this match (9 Dec 2026): brain v2's own, by the same
+    rule as decide (more likely than not, its own price at `floor`+, furthest above an ordinary match first),
+    with room for the One's 1.50+ band. Blind test, 9 Dec, Jul 2024-Nov 2026: the One 58.1% landed vs 56.1%
+    from the old models at the same 1.65; every call at 1.30+ 62.7% vs 60.7%."""
+    calls = []
+    for mid, p in bb["chances"].items():
+        e = by_id.get(mid)
+        if e is None or not LB.allowed(e["market"], e["selection"]) or normal.get(mid) is None:
+            continue
+        price = MARGIN_FAIR / max(p, 1e-6)
+        if price < floor or p < MORE_LIKELY:
+            continue
+        calls.append({"id": mid, "market": e["market"], "selection": e["selection"], "p": round(p, 4),
+                      "price": round(price, 2), "booked": False, "normal": round(normal[mid], 4),
+                      "above_normal": round(p - normal[mid], 4)})
+    calls.sort(key=lambda c: -c["above_normal"])
+    wide = [c for c in calls if c["price"] >= 1.50]
+    out, seen = [], set()
+    for c in calls[:n] + wide[:n // 2]:
+        if c["id"] not in seen:
+            seen.add(c["id"])
+            out.append(c)
+    return out
+
+
 # ------------------------------------------------------------------ the self-upgrade, every 3 days (.github/workflows/upgrade.yml)
 def retrain(today: str | None = None, epochs: int = 12) -> dict:
     import torch

@@ -723,7 +723,8 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
         if d.get("_brain2"):          # Admin, 7 Dec: the call furthest above an ordinary match at 1.30+, by its own price
             from .blackbox import live2 as L2
             rows = sim.get("rows") or {}
-            num, top = L2.decide(d["_brain2"], {}, CATALOG, {k: v.get("normal") for k, v in rows.items()},
+            normal_now = {k: v.get("normal") for k, v in rows.items()}
+            num, top = L2.decide(d["_brain2"], {}, CATALOG, normal_now,
                                  bar=DOCTRINE.speak, floor=DOCTRINE.min_odds)
 
             def as_call(c):
@@ -735,6 +736,11 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
                         "reliability": 1.0, "strength": c["above_normal"], "rank": c["above_normal"],
                         "room": round(c["above_normal"] - DOCTRINE.speak, 4), "branch": "brain2"}
             sim["survivors"] = [as_call(c) for c in top]
+            # 9 Dec: Admin's One and The Number choose from brain v2's own calls too (blind-tested; see live2.pool)
+            ids_top = {c["id"] for c in top}
+            sim["machine_survivors"] = [as_call(c) for c in L2.pool(d["_brain2"], CATALOG, normal_now)
+                                        if c["id"] not in ids_top]
+            sim["v2_pool"] = True
             sim["pick"] = sim["survivors"][0] if num else None
             sim["classification"] = "RELEVANT" if num else "IRRELEVANT"
             sim["top"] = top
@@ -809,9 +815,11 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
                                                          "room", "odds_seen", "priced", "min_odds", "memory", "knows",
                                                          "reliability", "normal", "above_normal",
                                                          "p_if_pick_loses", "is_pick")}
-                                  for c in ((sim.get("survivors") or [])[:8]
-                                            + [l for l in (sim.get("legs") or []) if (l.get("min_odds") or 0) >= 1.45][:8]
-                                            + (sim.get("legs") or [])[:4])]
+                                  for c in (((sim.get("survivors") or []) + (sim.get("machine_survivors") or []))
+                                            if sim.get("v2_pool") else
+                                            ((sim.get("survivors") or [])[:8]
+                                             + [l for l in (sim.get("legs") or []) if (l.get("min_odds") or 0) >= 1.45][:8]
+                                             + (sim.get("legs") or [])[:4]))]
                 if sim.get("lean"):     # graded with the options, published apart, never one of its calls
                     lid = sim["lean"]["id"]
                     rec["lean"] = {k: sim["lean"].get(k) for k in ("id", "market", "selection", "p_base", "p_worst",
