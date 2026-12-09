@@ -1244,7 +1244,8 @@ def public(doc: dict):
                             "result": p.get("result"), "withdrawn": p.get("withdrawn", False),
                             "proven_value": p.get("proven_value", False),
                             "chance": p.get("p_base"), "normal": p.get("normal"), "above_normal": p.get("above_normal"),
-                            "jury": p.get("jury"), "verdict": p.get("verdict"), "questions": p.get("questions")},
+                            "jury": p.get("jury"), "verdict": p.get("verdict"), "questions": p.get("questions"),
+                            "withdrawn_reason": p.get("withdrawn_reason"), "manager_check": p.get("manager_check")},
                    "file": r.get("file"), "context": (r.get("reader") or {}).get("context"),
                    "live": live_rule(r, p),
                    "prediction": _pub_prediction(pr)})

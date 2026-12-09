@@ -1,0 +1,53 @@
+name: Manager watch (today's clubs, every 2 hours)
+
+on:
+  schedule:
+    - cron: "13 7-21/2 * * *"   # 08:13 to 22:13 Lagos, every 2 hours: a sacking reaches today's calls the same day
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  # its own queue: it must never push a Machine run out of the Machine's queue
+  group: managerwatch
+  cancel-in-progress: true
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: The new brain's engine (PyTorch, CPU build)
+        run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/history
+            data/brain/matches.csv.gz
+          key: history-${{ github.run_id }}
+          restore-keys: history-
+      - name: The match history for brain v2 (if the cache didn't bring it)
+        run: "[ -f data/brain/matches.csv.gz ] || python -m machine.brain refresh"
+        continue-on-error: true
+      - name: Read today's clubs again; re-read any call whose club changed manager since it was made
+        run: python -m machine.feeds.wiki update today
+        env:
+          WIKIMEDIA_TOKEN: ${{ secrets.WIKIMEDIA_TOKEN }}
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "the-machine"
+          git config user.email "the-machine@users.noreply.github.com"
+          git add data/v1/wiki data/v1/feeds/status.json data/picks app 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Machine: manager watch $(TZ=Africa/Lagos date +%H:%M)"
+          for i in 1 2 3; do git pull -q --rebase -X theirs && git push -q && exit 0; sleep 20; done; exit 1

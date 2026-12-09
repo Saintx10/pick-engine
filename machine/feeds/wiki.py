@@ -329,11 +329,14 @@ def whoami() -> str | None:
         return None
 
 
-def update() -> dict:
+def update(only: set | None = None) -> dict:
+    """Read every club studied lately; with `only`, just those clubs (the daytime watch on today's clubs)."""
     DIR.mkdir(parents=True, exist_ok=True)
     print("wiki: reading as", whoami() or "anonymous")
     titles, old = _load(TITLES, {}), _load(CLUBS, {})
     clubs = our_clubs()
+    if only is not None:
+        clubs = {c: v for c, v in clubs.items() if c in only}
     today_ = date.today().isoformat()
     retry = (date.today() - timedelta(days=2)).isoformat()
     new = [c for c in clubs if c not in titles or (not titles[c].get("qid") and titles[c].get("tried", "") < retry)]
@@ -459,7 +462,7 @@ def update() -> dict:
         was = old.get(club)
         if was and was.get("wikidata") == rec["wikidata"]:    # the same club as before (not a corrected match)
             if was.get("manager") and rec["manager"] and not same_person(_person(was["manager"]), rec["manager"]):
-                changes.append({"day": today, "club": club, "what": "manager", "from": was["manager"], "to": rec["manager"]})
+                changes.append({"day": today, "at": now, "club": club, "what": "manager", "from": was["manager"], "to": rec["manager"]})
             if was.get("squad") and rec["squad"]:
                 a, b = {_norm(p["name"]) for p in was["squad"]}, {_norm(p["name"]) for p in rec["squad"]}
                 for p in rec["squad"]:
@@ -678,7 +681,10 @@ def board(day: str | None = None) -> dict:
 
 
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["update"]:
+    if sys.argv[1:3] == ["update", "today"]:     # the daytime watch: today's clubs only (machine/managerwatch.py)
+        from .. import managerwatch
+        print(json.dumps(managerwatch.run(), ensure_ascii=False))
+    elif sys.argv[1:2] == ["update"]:
         from .__main__ import record
         try:
             r = update()
