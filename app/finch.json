@@ -1,39 +1,39 @@
 {
  "date": "2026-12-09",
  "one": {
-  "fixture_id": 401915369,
+  "fixture_id": 401915365,
   "kickoff": "2026-12-09T21:00:00+01:00",
   "competition": "UEFA Champions League",
-  "home": "Liverpool",
-  "away": "FC Porto",
-  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
-  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/437.png",
-  "market": "Home Team Corner Range",
-  "selection": "7+",
-  "min_odds": 1.82,
-  "id": "home-team-corner-range-7",
+  "home": "VfB Stuttgart",
+  "away": "Lille",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/166.png",
+  "market": "Home No Bet",
+  "selection": "Draw",
+  "min_odds": 1.72,
+  "id": "home-no-bet-draw",
   "label": null,
-  "p_base": 0.5214,
-  "p_worst": 0.5214,
+  "p_base": 0.5519,
+  "p_worst": 0.5519,
   "priced": false,
-  "normal": 0.3123,
+  "normal": 0.4143,
   "questions": [
    {
     "q": "Without this fixture's past meetings?",
-    "p": 0.5214,
+    "p": 0.5519,
     "fell": 0.0,
     "held": true
    },
    {
     "q": "Without the file (managers, table, rest, runs)?",
-    "p": 0.5198,
-    "fell": 0.0016,
+    "p": 0.5579,
+    "fell": -0.006,
     "held": true
    },
    {
     "q": "On the last five matches only?",
-    "p": 0.5107,
-    "fell": 0.0108,
+    "p": 0.53,
+    "fell": 0.022,
     "held": true
    }
   ],
@@ -43,30 +43,65 @@
     "home": [
      {
       "run": "conceding",
+      "now": 4,
+      "record": 18
+     },
+     {
+      "run": "scoring",
+      "now": 3,
+      "record": 25
+     },
+     {
+      "run": "with both teams scoring",
+      "now": 3,
+      "record": 11
+     },
+     {
+      "run": "with 3+ goals",
+      "now": 3,
+      "record": 11
+     }
+    ],
+    "away": [
+     {
+      "run": "conceding",
+      "now": 5,
+      "record": 19
+     },
+     {
+      "run": "scoring",
+      "now": 3,
+      "record": 26
+     },
+     {
+      "run": "with both teams scoring",
       "now": 3,
       "record": 12
      }
-    ],
-    "away": []
+    ]
    },
    "table": {
     "home": {
-     "pos": 4,
+     "pos": 17,
      "of": 36,
-     "ppg": 2.4
+     "ppg": 1.4
     },
-    "away": null
+    "away": {
+     "pos": 28,
+     "of": 36,
+     "ppg": 0.8
+    }
    },
    "managers": {
-    "home": "Andoni Iraola",
-    "away": "Francesco Farioli"
+    "home": "Sebastian Hoene\u00df",
+    "away": "Davide Ancelotti"
    }
   },
   "live": {
    "slug": "uefa.champions",
-   "event": "401915369",
-   "win": "(hc >= 7)",
-   "push": null,
+   "event": "401915365",
+   "win": "(hg == ag)",
+   "push": "(hg > ag)",
    "player": null
   }
  },

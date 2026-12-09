@@ -1,9 +1,9 @@
 {
  "date": "2026-12-09",
- "generated_at": "2026-12-09T11:22+01:00",
+ "generated_at": "2026-12-09T13:28+01:00",
  "core": {
   "version": "V7",
-  "sealed_at": "2026-12-09T11:11+01:00"
+  "sealed_at": "2026-12-09T13:18+01:00"
  },
  "studied": 14,
  "pick_bar": 0.14,
@@ -190,46 +190,77 @@
       }
      ],
      "level": null,
-     "games_on_record": 8
+     "games_on_record": 18
     },
     "warning": "Liverpool without 3 players who had 40%+ of the season's minutes: Alexis Mac Allister, Bradley Barcola, Cody Gakpo"
    },
    "pick": {
-    "market": "Handicap",
-    "selection": "Home (-1.0)",
-    "min_odds": 1.52,
+    "market": "Double Chance & Total",
+    "selection": "Home/Draw & Over 1.5",
+    "min_odds": 1.38,
     "label": null,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.6234,
-    "normal": 0.3241,
-    "above_normal": 0.2993,
+    "chance": 0.6878,
+    "normal": 0.5263,
+    "above_normal": 0.1615,
     "jury": null,
     "verdict": null,
     "questions": [
      {
       "q": "Without this fixture's past meetings?",
-      "p": 0.6234,
-      "fell": 0.0,
+      "p": 0.6139,
+      "fell": 0.0739,
       "held": true
      },
      {
       "q": "Without the file (managers, table, rest, runs)?",
-      "p": 0.5868,
-      "fell": 0.0367,
+      "p": 0.7074,
+      "fell": -0.0196,
       "held": true
      },
      {
       "q": "On the last five matches only?",
-      "p": 0.5869,
-      "fell": 0.0365,
+      "p": 0.7154,
+      "fell": -0.0276,
       "held": true
      }
     ]
    },
    "file": {
-    "meetings": [],
+    "meetings": [
+     {
+      "d": "2021-11-24",
+      "home": "Liverpool",
+      "away": "Porto",
+      "score": "2-0"
+     },
+     {
+      "d": "2021-09-28",
+      "home": "Porto",
+      "away": "Liverpool",
+      "score": "1-5"
+     },
+     {
+      "d": "2019-04-17",
+      "home": "Porto",
+      "away": "Liverpool",
+      "score": "1-4"
+     },
+     {
+      "d": "2019-04-09",
+      "home": "Liverpool",
+      "away": "Porto",
+      "score": "2-0"
+     },
+     {
+      "d": "2018-03-06",
+      "home": "Liverpool",
+      "away": "Porto",
+      "score": "0-0"
+     }
+    ],
     "runs": {
      "home": [
       {
@@ -238,7 +269,18 @@
        "record": 12
       }
      ],
-     "away": []
+     "away": [
+      {
+       "run": "unbeaten",
+       "now": 7,
+       "record": 55
+      },
+      {
+       "run": "scoring",
+       "now": 7,
+       "record": 44
+      }
+     ]
     },
     "table": {
      "home": {
@@ -246,7 +288,11 @@
       "of": 36,
       "ppg": 2.4
      },
-     "away": null
+     "away": {
+      "pos": 23,
+      "of": 36,
+      "ppg": 1.2
+     }
     },
     "managers": {
      "home": "Andoni Iraola",
@@ -257,12 +303,12 @@
    "live": {
     "slug": "uefa.champions",
     "event": "401915369",
-    "win": "((hg + -1.0) > ag)",
-    "push": "((hg + -1.0) == ag)",
+    "win": "(((hg > ag) | (hg == ag)) & (tg > 1.5))",
+    "push": null,
     "player": null
    },
    "prediction": {
-    "score": "2-0",
+    "score": "2-1",
     "result": null
    }
   },
@@ -649,27 +695,27 @@
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.6984,
+    "chance": 0.7003,
     "normal": 0.4074,
-    "above_normal": 0.291,
+    "above_normal": 0.2929,
     "jury": null,
     "verdict": null,
     "questions": [
      {
       "q": "Without this fixture's past meetings?",
-      "p": 0.6984,
+      "p": 0.7003,
       "fell": 0.0,
       "held": true
      },
      {
       "q": "Without the file (managers, table, rest, runs)?",
-      "p": 0.6854,
+      "p": 0.6873,
       "fell": 0.013,
       "held": true
      },
      {
       "q": "On the last five matches only?",
-      "p": 0.6984,
+      "p": 0.7003,
       "fell": 0.0,
       "held": true
      }
@@ -1031,292 +1077,6 @@
    }
   },
   {
-   "fixture_id": 401915365,
-   "kickoff": "2026-12-09T21:00:00+01:00",
-   "competition": "UEFA Champions League",
-   "round": "league-phase",
-   "home": "VfB Stuttgart",
-   "away": "Lille",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/166.png",
-   "final_score": null,
-   "corner": "main",
-   "absences": {
-    "home": {
-     "out": [
-      {
-       "name": "Jeff Chabot",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "played 18 of 20 games; 83% of the minutes; 3% of their goals",
-       "record": {
-        "name": "Jeff Chabot",
-        "games": 20,
-        "played": 18,
-        "missed": 2,
-        "ppg_with": 1.5,
-        "ppg_without": 1.5,
-        "gf_with": 1.61,
-        "gf_without": 2.0,
-        "ga_with": 1.28,
-        "ga_without": 3.0,
-        "minutes_share": 0.83,
-        "goals": 1,
-        "goal_share": 0.03
-       }
-      },
-      {
-       "name": "Yanik Spalt",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.2 points a game with him, 1.6 without (6 and 14 games)",
-       "record": {
-        "name": "Yanik Spalt",
-        "games": 20,
-        "played": 6,
-        "missed": 14,
-        "ppg_with": 1.17,
-        "ppg_without": 1.64,
-        "gf_with": 1.0,
-        "gf_without": 1.93,
-        "ga_with": 1.17,
-        "ga_without": 1.57,
-        "minutes_share": 0.17,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Maximilian Mittelst\u00e4dt",
-       "reason": "injury",
-       "verdict": "matters",
-       "why": "1.6 points a game with him, 1.0 without (17 and 3 games); 6% of their goals",
-       "record": {
-        "name": "Maximilian Mittelst\u00e4dt",
-        "games": 20,
-        "played": 17,
-        "missed": 3,
-        "ppg_with": 1.59,
-        "ppg_without": 1.0,
-        "gf_with": 1.65,
-        "gf_without": 1.67,
-        "ga_with": 1.35,
-        "ga_without": 2.0,
-        "minutes_share": 0.79,
-        "goals": 2,
-        "goal_share": 0.06
-       }
-      },
-      {
-       "name": "Finn Jeltsch",
-       "reason": "injury",
-       "verdict": "matters",
-       "why": "1.7 points a game with him, 1.0 without (15 and 5 games)",
-       "record": {
-        "name": "Finn Jeltsch",
-        "games": 20,
-        "played": 15,
-        "missed": 5,
-        "ppg_with": 1.67,
-        "ppg_without": 1.0,
-        "gf_with": 1.8,
-        "gf_without": 1.2,
-        "ga_with": 1.27,
-        "ga_without": 2.0,
-        "minutes_share": 0.58,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      }
-     ],
-     "level": "matters",
-     "games_on_record": 20
-    },
-    "away": {
-     "out": [
-      {
-       "name": "Tiago Santos",
-       "reason": "injury",
-       "verdict": "matters",
-       "why": "1.9 points a game with him, 1.2 without (7 and 11 games); 9% of their goals",
-       "record": {
-        "name": "Tiago Santos",
-        "games": 18,
-        "played": 7,
-        "missed": 11,
-        "ppg_with": 1.86,
-        "ppg_without": 1.18,
-        "gf_with": 1.57,
-        "gf_without": 1.0,
-        "ga_with": 1.0,
-        "ga_without": 1.36,
-        "minutes_share": 0.38,
-        "goals": 2,
-        "goal_share": 0.09
-       }
-      },
-      {
-       "name": "Tanguy Nianzou",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.3 points a game with him, 1.6 without (7 and 11 games)",
-       "record": {
-        "name": "Tanguy Nianzou",
-        "games": 18,
-        "played": 7,
-        "missed": 11,
-        "ppg_with": 1.29,
-        "ppg_without": 1.55,
-        "gf_with": 1.0,
-        "gf_without": 1.36,
-        "ga_with": 1.14,
-        "ga_without": 1.27,
-        "minutes_share": 0.33,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Hamza Igamane",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "not in this season's line-ups on record"
-      },
-      {
-       "name": "Ayase Ueda",
-       "reason": "injury",
-       "verdict": "matters",
-       "why": "1.3 points a game with him, 1.6 without (10 and 8 games); 27% of their goals",
-       "record": {
-        "name": "Ayase Ueda",
-        "games": 18,
-        "played": 10,
-        "missed": 8,
-        "ppg_with": 1.3,
-        "ppg_without": 1.62,
-        "gf_with": 1.1,
-        "gf_without": 1.38,
-        "ga_with": 1.3,
-        "ga_without": 1.12,
-        "minutes_share": 0.37,
-        "goals": 6,
-        "goal_share": 0.27
-       }
-      }
-     ],
-     "level": "matters",
-     "games_on_record": 18
-    },
-    "warning": "VfB Stuttgart without Maximilian Mittelst\u00e4dt (1.6 points a game with him, 1.0 without (17 and 3 games); 6% of their goals); Finn Jeltsch (1.7 points a game with him, 1.0 without (15 and 5 games)). VfB Stuttgart without 3 players who had 40%+ of the season's minutes: Jeff Chabot, Maximilian Mittelst\u00e4dt, Finn Jeltsch. Lille without Tiago Santos (1.9 points a game with him, 1.2 without (7 and 11 games); 9% of their goals); Ayase Ueda (1.3 points a game with him, 1.6 without (10 and 8 games); 27% of their goals)"
-   },
-   "pick": {
-    "market": "Home No Bet",
-    "selection": "Draw",
-    "min_odds": 1.71,
-    "label": null,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false,
-    "chance": 0.557,
-    "normal": 0.4143,
-    "above_normal": 0.1427,
-    "jury": null,
-    "verdict": null,
-    "questions": [
-     {
-      "q": "Without this fixture's past meetings?",
-      "p": 0.557,
-      "fell": 0.0,
-      "held": true
-     },
-     {
-      "q": "Without the file (managers, table, rest, runs)?",
-      "p": 0.5634,
-      "fell": -0.0064,
-      "held": true
-     },
-     {
-      "q": "On the last five matches only?",
-      "p": 0.5354,
-      "fell": 0.0216,
-      "held": true
-     }
-    ]
-   },
-   "file": {
-    "meetings": [],
-    "runs": {
-     "home": [
-      {
-       "run": "conceding",
-       "now": 4,
-       "record": 18
-      },
-      {
-       "run": "scoring",
-       "now": 3,
-       "record": 25
-      },
-      {
-       "run": "with both teams scoring",
-       "now": 3,
-       "record": 11
-      },
-      {
-       "run": "with 3+ goals",
-       "now": 3,
-       "record": 11
-      }
-     ],
-     "away": [
-      {
-       "run": "conceding",
-       "now": 5,
-       "record": 19
-      },
-      {
-       "run": "scoring",
-       "now": 3,
-       "record": 26
-      },
-      {
-       "run": "with both teams scoring",
-       "now": 3,
-       "record": 12
-      }
-     ]
-    },
-    "table": {
-     "home": {
-      "pos": 17,
-      "of": 36,
-      "ppg": 1.4
-     },
-     "away": {
-      "pos": 28,
-      "of": 36,
-      "ppg": 0.8
-     }
-    },
-    "managers": {
-     "home": "Sebastian Hoene\u00df",
-     "away": "Davide Ancelotti"
-    }
-   },
-   "context": "Stuttgart (17th, 7 pts) have lost two straight UCL games and are winless in three Bundesliga games with several defenders doubtful (Mittelst\u00e4dt, Jeltsch, Hendriks late calls), while Lille (29th) are two points off the top 24 after beating Bayern.",
-   "live": {
-    "slug": "uefa.champions",
-    "event": "401915365",
-    "win": "(hg == ag)",
-    "push": "(hg > ag)",
-    "player": null
-   },
-   "prediction": {
-    "score": "1-1",
-    "result": null
-   }
-  },
-  {
    "fixture_id": 401915367,
    "kickoff": "2026-12-09T21:00:00+01:00",
    "competition": "UEFA Champions League",
@@ -1460,20 +1220,20 @@
     "questions": [
      {
       "q": "Without this fixture's past meetings?",
-      "p": 0.5823,
-      "fell": -0.0114,
+      "p": 0.5825,
+      "fell": -0.0117,
       "held": true
      },
      {
       "q": "Without the file (managers, table, rest, runs)?",
-      "p": 0.5987,
-      "fell": -0.0277,
+      "p": 0.5988,
+      "fell": -0.028,
       "held": true
      },
      {
       "q": "On the last five matches only?",
-      "p": 0.464,
-      "fell": 0.1069,
+      "p": 0.4641,
+      "fell": 0.1067,
       "held": false
      }
     ]
@@ -1572,32 +1332,47 @@
        "name": "Odsonne \u00c9douard",
        "reason": "injury",
        "verdict": "can't tell",
-       "why": "only 3 games this season; 7% of the minutes",
+       "why": "only 9 games this season; 19% of the minutes; 3% of their goals",
        "record": {
         "name": "Odsonne \u00c9douard",
-        "games": 12,
-        "played": 3,
-        "missed": 9,
-        "ppg_with": 1.0,
-        "ppg_without": 0.78,
-        "gf_with": 1.0,
-        "gf_without": 1.44,
-        "ga_with": 2.33,
-        "ga_without": 2.67,
-        "minutes_share": 0.07,
-        "goals": 0,
-        "goal_share": 0.0
+        "games": 20,
+        "played": 9,
+        "missed": 11,
+        "ppg_with": 1.44,
+        "ppg_without": 1.0,
+        "gf_with": 1.78,
+        "gf_without": 1.45,
+        "ga_with": 1.78,
+        "ga_without": 2.27,
+        "minutes_share": 0.19,
+        "goals": 1,
+        "goal_share": 0.03
        }
       },
       {
        "name": "Maik Nawrocki",
        "reason": "injury",
        "verdict": "can't tell",
-       "why": "not in this season's line-ups on record"
+       "why": "only 2 games this season; 9% of the minutes",
+       "record": {
+        "name": "Maik Nawrocki",
+        "games": 20,
+        "played": 2,
+        "missed": 18,
+        "ppg_with": 1.5,
+        "ppg_without": 1.17,
+        "gf_with": 3.0,
+        "gf_without": 1.44,
+        "ga_with": 2.0,
+        "ga_without": 2.06,
+        "minutes_share": 0.09,
+        "goals": 0,
+        "goal_share": 0.0
+       }
       }
      ],
      "level": null,
-     "games_on_record": 12
+     "games_on_record": 20
     },
     "away": {
      "out": [
@@ -1652,33 +1427,33 @@
    "pick": {
     "market": "Draw No Bet",
     "selection": "Away",
-    "min_odds": 1.37,
+    "min_odds": 1.54,
     "label": null,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.6935,
+    "chance": 0.6182,
     "normal": 0.405,
-    "above_normal": 0.2885,
+    "above_normal": 0.2132,
     "jury": null,
     "verdict": null,
     "questions": [
      {
       "q": "Without this fixture's past meetings?",
-      "p": 0.6935,
+      "p": 0.6182,
       "fell": 0.0,
       "held": true
      },
      {
       "q": "Without the file (managers, table, rest, runs)?",
-      "p": 0.6018,
-      "fell": 0.0917,
+      "p": 0.5155,
+      "fell": 0.1026,
       "held": true
      },
      {
       "q": "On the last five matches only?",
-      "p": 0.6553,
-      "fell": 0.0382,
+      "p": 0.5462,
+      "fell": 0.072,
       "held": true
      }
     ]
@@ -1688,9 +1463,9 @@
     "runs": {
      "home": [
       {
-       "run": "without a win",
-       "now": 3,
-       "record": 13
+       "run": "conceding",
+       "now": 18,
+       "record": 18
       }
      ],
      "away": [
@@ -1707,7 +1482,11 @@
      ]
     },
     "table": {
-     "home": null,
+     "home": {
+      "pos": 33,
+      "of": 36,
+      "ppg": 0.6
+     },
      "away": {
       "pos": 19,
       "of": 36,
@@ -1728,7 +1507,7 @@
     "player": null
    },
    "prediction": {
-    "score": "0-1",
+    "score": "1-2",
     "result": null
    }
   },
@@ -1872,32 +1651,32 @@
    "pick": {
     "market": "Draw No Bet",
     "selection": "Away",
-    "min_odds": 1.68,
+    "min_odds": 1.66,
     "label": null,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.5669,
+    "chance": 0.572,
     "normal": 0.405,
-    "above_normal": 0.1619,
+    "above_normal": 0.167,
     "jury": null,
     "verdict": null,
     "questions": [
      {
       "q": "Without this fixture's past meetings?",
-      "p": 0.5669,
+      "p": 0.572,
       "fell": 0.0,
       "held": true
      },
      {
       "q": "Without the file (managers, table, rest, runs)?",
-      "p": 0.5447,
+      "p": 0.5497,
       "fell": 0.0223,
       "held": true
      },
      {
       "q": "On the last five matches only?",
-      "p": 0.5518,
+      "p": 0.5568,
       "fell": 0.0151,
       "held": true
      }
@@ -2077,110 +1856,129 @@
     "away": {
      "out": [
       {
+       "name": "Carlos Augusto",
+       "reason": "reported out",
+       "verdict": "matters",
+       "why": "2.2 points a game with him, 1.2 without (15 and 9 games); 7% of their goals",
+       "record": {
+        "name": "Carlos Augusto",
+        "games": 24,
+        "played": 15,
+        "missed": 9,
+        "ppg_with": 2.2,
+        "ppg_without": 1.22,
+        "gf_with": 2.67,
+        "gf_without": 1.67,
+        "ga_with": 1.47,
+        "ga_without": 2.22,
+        "minutes_share": 0.51,
+        "goals": 4,
+        "goal_share": 0.07
+       }
+      },
+      {
        "name": "Alessandro Bastoni",
        "reason": "other",
        "verdict": "matters",
-       "why": "1.9 points a game with him, 0.8 without (7 and 6 games)",
+       "why": "2.1 points a game with him, 1.5 without (14 and 10 games); 2% of their goals",
        "record": {
         "name": "Alessandro Bastoni",
-        "games": 13,
-        "played": 7,
-        "missed": 6,
-        "ppg_with": 1.86,
-        "ppg_without": 0.83,
-        "gf_with": 2.0,
-        "gf_without": 1.5,
-        "ga_with": 1.43,
-        "ga_without": 2.5,
-        "minutes_share": 0.48,
-        "goals": 0,
-        "goal_share": 0.0
+        "games": 24,
+        "played": 14,
+        "missed": 10,
+        "ppg_with": 2.07,
+        "ppg_without": 1.5,
+        "gf_with": 2.43,
+        "gf_without": 2.1,
+        "ga_with": 1.64,
+        "ga_without": 1.9,
+        "minutes_share": 0.52,
+        "goals": 1,
+        "goal_share": 0.02
        }
       },
       {
        "name": "Hakan \u00c7alhanoglu",
        "reason": "other",
        "verdict": "matters",
-       "why": "2.0 points a game with him, 0.9 without (6 and 7 games)",
+       "why": "2.1 points a game with him, 1.4 without (13 and 11 games); 5% of their goals",
        "record": {
         "name": "Hakan \u00c7alhanoglu",
-        "games": 13,
-        "played": 6,
-        "missed": 7,
-        "ppg_with": 2.0,
-        "ppg_without": 0.86,
-        "gf_with": 2.17,
-        "gf_without": 1.43,
-        "ga_with": 1.33,
-        "ga_without": 2.43,
-        "minutes_share": 0.31,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Carlos Augusto",
-       "reason": "injury",
-       "verdict": "matters",
-       "why": "2.3 points a game with him, 0.3 without (7 and 6 games); 9% of their goals",
-       "record": {
-        "name": "Carlos Augusto",
-        "games": 13,
-        "played": 7,
-        "missed": 6,
-        "ppg_with": 2.29,
-        "ppg_without": 0.33,
-        "gf_with": 2.0,
-        "gf_without": 1.5,
-        "ga_with": 0.86,
-        "ga_without": 3.17,
-        "minutes_share": 0.41,
-        "goals": 2,
-        "goal_share": 0.09
+        "games": 24,
+        "played": 13,
+        "missed": 11,
+        "ppg_with": 2.15,
+        "ppg_without": 1.45,
+        "gf_with": 2.38,
+        "gf_without": 2.18,
+        "ga_with": 1.38,
+        "ga_without": 2.18,
+        "minutes_share": 0.37,
+        "goals": 3,
+        "goal_share": 0.05
        }
       }
      ],
      "level": "matters",
-     "games_on_record": 13
+     "games_on_record": 24
     },
-    "warning": "Internazionale without Alessandro Bastoni (1.9 points a game with him, 0.8 without (7 and 6 games)); Hakan \u00c7alhanoglu (2.0 points a game with him, 0.9 without (6 and 7 games)); Carlos Augusto (2.3 points a game with him, 0.3 without (7 and 6 games); 9% of their goals)"
+    "warning": "Internazionale without Carlos Augusto (2.2 points a game with him, 1.2 without (15 and 9 games); 7% of their goals); Alessandro Bastoni (2.1 points a game with him, 1.5 without (14 and 10 games); 2% of their goals); Hakan \u00c7alhanoglu (2.1 points a game with him, 1.4 without (13 and 11 games); 5% of their goals)"
    },
    "pick": {
-    "market": "Handicap",
-    "selection": "Home (-1.0)",
-    "min_odds": 1.32,
+    "market": "Draw No Bet",
+    "selection": "Away",
+    "min_odds": 1.72,
     "label": null,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.7193,
-    "normal": 0.3241,
-    "above_normal": 0.3952,
+    "chance": 0.5526,
+    "normal": 0.405,
+    "above_normal": 0.1476,
     "jury": null,
     "verdict": null,
     "questions": [
      {
       "q": "Without this fixture's past meetings?",
-      "p": 0.7193,
-      "fell": 0.0,
+      "p": 0.5451,
+      "fell": 0.0075,
       "held": true
      },
      {
       "q": "Without the file (managers, table, rest, runs)?",
-      "p": 0.6332,
-      "fell": 0.0861,
-      "held": true
+      "p": 0.4842,
+      "fell": 0.0684,
+      "held": false
      },
      {
       "q": "On the last five matches only?",
-      "p": 0.6467,
-      "fell": 0.0726,
+      "p": 0.5543,
+      "fell": -0.0017,
       "held": true
      }
     ]
    },
    "file": {
-    "meetings": [],
+    "meetings": [
+     {
+      "d": "2026-01-28",
+      "home": "Dortmund",
+      "away": "Inter",
+      "score": "0-2"
+     },
+     {
+      "d": "2019-11-05",
+      "home": "Dortmund",
+      "away": "Inter",
+      "score": "3-2"
+     },
+     {
+      "d": "2019-10-23",
+      "home": "Inter",
+      "away": "Dortmund",
+      "score": "2-0"
+     }
+    ],
     "runs": {
      "home": [
       {
@@ -2192,8 +1990,13 @@
      "away": [
       {
        "run": "scoring",
+       "now": 32,
+       "record": 32
+      },
+      {
+       "run": "unbeaten",
        "now": 7,
-       "record": 16
+       "record": 35
       }
      ]
     },
@@ -2203,7 +2006,11 @@
       "of": 36,
       "ppg": 2.0
      },
-     "away": null
+     "away": {
+      "pos": 10,
+      "of": 36,
+      "ppg": 1.8
+     }
     },
     "managers": {
      "home": "Niko Kovac",
@@ -2214,12 +2021,12 @@
    "live": {
     "slug": "uefa.champions",
     "event": "401915368",
-    "win": "((hg + -1.0) > ag)",
-    "push": "((hg + -1.0) == ag)",
+    "win": "(hg < ag)",
+    "push": "(hg == ag)",
     "player": null
    },
    "prediction": {
-    "score": "3-0",
+    "score": "1-2",
     "result": null
    }
   },
@@ -2241,17 +2048,32 @@
        "name": "Harakat\u00e9",
        "reason": "injury",
        "verdict": "can't tell",
-       "why": "only 5 of the club's games on record"
+       "why": "not in this season's line-ups on record"
       },
       {
-       "name": "Andrade",
+       "name": "Andr\u00e9s Andrade",
        "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 5 of the club's games on record"
+       "verdict": "little difference",
+       "why": "1.9 points a game with him, 2.0 without (15 and 5 games)",
+       "record": {
+        "name": "Andr\u00e9s Andrade",
+        "games": 20,
+        "played": 15,
+        "missed": 5,
+        "ppg_with": 1.87,
+        "ppg_without": 2.0,
+        "gf_with": 2.27,
+        "gf_without": 2.0,
+        "ga_with": 1.53,
+        "ga_without": 0.8,
+        "minutes_share": 0.73,
+        "goals": 2,
+        "goal_share": 0.05
+       }
       }
      ],
      "level": null,
-     "games_on_record": 5
+     "games_on_record": 20
     },
     "away": {
      "out": [
@@ -2701,6 +2523,204 @@
  ],
  "irrelevant": [
   {
+   "fixture_id": 401915365,
+   "kickoff": "2026-12-09T21:00:00+01:00",
+   "competition": "UEFA Champions League",
+   "home": "VfB Stuttgart",
+   "away": "Lille",
+   "final_score": null,
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "Jeff Chabot",
+       "reason": "injury",
+       "verdict": "can't tell",
+       "why": "played 18 of 20 games; 83% of the minutes; 3% of their goals",
+       "record": {
+        "name": "Jeff Chabot",
+        "games": 20,
+        "played": 18,
+        "missed": 2,
+        "ppg_with": 1.5,
+        "ppg_without": 1.5,
+        "gf_with": 1.61,
+        "gf_without": 2.0,
+        "ga_with": 1.28,
+        "ga_without": 3.0,
+        "minutes_share": 0.83,
+        "goals": 1,
+        "goal_share": 0.03
+       }
+      },
+      {
+       "name": "Yanik Spalt",
+       "reason": "injury",
+       "verdict": "little difference",
+       "why": "1.2 points a game with him, 1.6 without (6 and 14 games)",
+       "record": {
+        "name": "Yanik Spalt",
+        "games": 20,
+        "played": 6,
+        "missed": 14,
+        "ppg_with": 1.17,
+        "ppg_without": 1.64,
+        "gf_with": 1.0,
+        "gf_without": 1.93,
+        "ga_with": 1.17,
+        "ga_without": 1.57,
+        "minutes_share": 0.17,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
+      {
+       "name": "Maximilian Mittelst\u00e4dt",
+       "reason": "injury",
+       "verdict": "matters",
+       "why": "1.6 points a game with him, 1.0 without (17 and 3 games); 6% of their goals",
+       "record": {
+        "name": "Maximilian Mittelst\u00e4dt",
+        "games": 20,
+        "played": 17,
+        "missed": 3,
+        "ppg_with": 1.59,
+        "ppg_without": 1.0,
+        "gf_with": 1.65,
+        "gf_without": 1.67,
+        "ga_with": 1.35,
+        "ga_without": 2.0,
+        "minutes_share": 0.79,
+        "goals": 2,
+        "goal_share": 0.06
+       }
+      },
+      {
+       "name": "Finn Jeltsch",
+       "reason": "injury",
+       "verdict": "matters",
+       "why": "1.7 points a game with him, 1.0 without (15 and 5 games)",
+       "record": {
+        "name": "Finn Jeltsch",
+        "games": 20,
+        "played": 15,
+        "missed": 5,
+        "ppg_with": 1.67,
+        "ppg_without": 1.0,
+        "gf_with": 1.8,
+        "gf_without": 1.2,
+        "ga_with": 1.27,
+        "ga_without": 2.0,
+        "minutes_share": 0.58,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      }
+     ],
+     "level": "matters",
+     "games_on_record": 20
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Tiago Santos",
+       "reason": "injury",
+       "verdict": "matters",
+       "why": "1.9 points a game with him, 1.2 without (7 and 11 games); 9% of their goals",
+       "record": {
+        "name": "Tiago Santos",
+        "games": 18,
+        "played": 7,
+        "missed": 11,
+        "ppg_with": 1.86,
+        "ppg_without": 1.18,
+        "gf_with": 1.57,
+        "gf_without": 1.0,
+        "ga_with": 1.0,
+        "ga_without": 1.36,
+        "minutes_share": 0.38,
+        "goals": 2,
+        "goal_share": 0.09
+       }
+      },
+      {
+       "name": "Tanguy Nianzou",
+       "reason": "injury",
+       "verdict": "little difference",
+       "why": "1.3 points a game with him, 1.6 without (7 and 11 games)",
+       "record": {
+        "name": "Tanguy Nianzou",
+        "games": 18,
+        "played": 7,
+        "missed": 11,
+        "ppg_with": 1.29,
+        "ppg_without": 1.55,
+        "gf_with": 1.0,
+        "gf_without": 1.36,
+        "ga_with": 1.14,
+        "ga_without": 1.27,
+        "minutes_share": 0.33,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
+      {
+       "name": "Hamza Igamane",
+       "reason": "injury",
+       "verdict": "can't tell",
+       "why": "not in this season's line-ups on record"
+      },
+      {
+       "name": "Ayase Ueda",
+       "reason": "injury",
+       "verdict": "matters",
+       "why": "1.3 points a game with him, 1.6 without (10 and 8 games); 27% of their goals",
+       "record": {
+        "name": "Ayase Ueda",
+        "games": 18,
+        "played": 10,
+        "missed": 8,
+        "ppg_with": 1.3,
+        "ppg_without": 1.62,
+        "gf_with": 1.1,
+        "gf_without": 1.38,
+        "ga_with": 1.3,
+        "ga_without": 1.12,
+        "minutes_share": 0.37,
+        "goals": 6,
+        "goal_share": 0.27
+       }
+      }
+     ],
+     "level": "matters",
+     "games_on_record": 18
+    },
+    "warning": "VfB Stuttgart without Maximilian Mittelst\u00e4dt (1.6 points a game with him, 1.0 without (17 and 3 games); 6% of their goals); Finn Jeltsch (1.7 points a game with him, 1.0 without (15 and 5 games)). VfB Stuttgart without 3 players who had 40%+ of the season's minutes: Jeff Chabot, Maximilian Mittelst\u00e4dt, Finn Jeltsch. Lille without Tiago Santos (1.9 points a game with him, 1.2 without (7 and 11 games); 9% of their goals); Ayase Ueda (1.3 points a game with him, 1.6 without (10 and 8 games); 27% of their goals)"
+   },
+   "lean": {
+    "market": "Home No Bet",
+    "selection": "Draw",
+    "min_odds": 1.72,
+    "label": null,
+    "chance": 0.5519,
+    "normal": 0.4143,
+    "kind": "held back",
+    "jury": null,
+    "result": null
+   },
+   "live": {
+    "slug": "uefa.champions",
+    "event": "401915365",
+    "win": "(hg == ag)",
+    "push": "(hg > ag)",
+    "player": null
+   },
+   "prediction": {
+    "score": "1-1",
+    "result": null
+   }
+  },
+  {
    "fixture_id": 401880103,
    "kickoff": "2026-12-09T20:45:00+01:00",
    "competition": "Championship",
@@ -2828,11 +2848,11 @@
     "warning": "Lincoln City without Conor McGrandles (1.3 points a game with him, 0.6 without (13 and 9 games))"
    },
    "lean": {
-    "market": "Handicap",
-    "selection": "Away (0)",
-    "min_odds": 1.77,
+    "market": "Draw No Bet",
+    "selection": "Away",
+    "min_odds": 1.85,
     "label": null,
-    "chance": 0.5378,
+    "chance": 0.5135,
     "normal": 0.4102,
     "kind": "held back",
     "jury": null,
@@ -2841,8 +2861,8 @@
    "live": {
     "slug": "eng.2",
     "event": "401880103",
-    "win": "((ag + 0.0) > hg)",
-    "push": "((ag + 0.0) == hg)",
+    "win": "(hg < ag)",
+    "push": "(hg == ag)",
     "player": null
    },
    "prediction": {
@@ -3402,7 +3422,7 @@
     "selection": "Away (0)",
     "min_odds": 1.84,
     "label": null,
-    "chance": 0.5168,
+    "chance": 0.5155,
     "normal": 0.4102,
     "kind": "held back",
     "jury": null,

@@ -1,7 +1,7 @@
 {
  "date": "2026-12-09",
- "generated_at": "2026-12-09T11:22+01:00",
- "number": 17.26,
+ "generated_at": "2026-12-09T13:28+01:00",
+ "number": 23.41,
  "legs": [
   {
    "fixture_id": 401915282,
@@ -12,9 +12,9 @@
    "market": "2nd Half - DC & GG/NG",
    "selection": "Draw/Away & No",
    "label": null,
-   "min_odds": 1.48,
-   "p_worst": 0.644,
-   "p_base": 0.644,
+   "min_odds": 1.47,
+   "p_worst": 0.645,
+   "p_base": 0.645,
    "priced": false,
    "id": "2nd-half-dc-gg-ng-draw-away-no",
    "live": {
@@ -27,20 +27,62 @@
    "questions": [
     {
      "q": "Without this fixture's past meetings?",
-     "p": 0.644,
+     "p": 0.645,
      "fell": 0.0,
      "held": true
     },
     {
      "q": "Without the file (managers, table, rest, runs)?",
-     "p": 0.6766,
-     "fell": -0.0327,
+     "p": 0.6775,
+     "fell": -0.0325,
      "held": true
     },
     {
      "q": "On the last five matches only?",
-     "p": 0.644,
+     "p": 0.645,
      "fell": 0.0,
+     "held": true
+    }
+   ]
+  },
+  {
+   "fixture_id": 401915283,
+   "kickoff": "2026-12-09T18:45:00+01:00",
+   "competition": "UEFA Champions League",
+   "home": "Real Betis",
+   "away": "Como",
+   "market": "Corner Handicap",
+   "selection": "Away (+1.5)",
+   "label": null,
+   "min_odds": 1.42,
+   "p_worst": 0.668,
+   "p_base": 0.6676,
+   "priced": false,
+   "id": "corner-handicap-away-1-5",
+   "live": {
+    "slug": "uefa.champions",
+    "event": "401915283",
+    "win": "((ac + 1.5) > hc)",
+    "push": null,
+    "player": null
+   },
+   "questions": [
+    {
+     "q": "Without this fixture's past meetings?",
+     "p": 0.6676,
+     "fell": 0.0,
+     "held": true
+    },
+    {
+     "q": "Without the file (managers, table, rest, runs)?",
+     "p": 0.6505,
+     "fell": 0.017,
+     "held": true
+    },
+    {
+     "q": "On the last five matches only?",
+     "p": 0.6587,
+     "fell": 0.0089,
      "held": true
     }
    ]
@@ -88,48 +130,6 @@
    ]
   },
   {
-   "fixture_id": 401880103,
-   "kickoff": "2026-12-09T20:45:00+01:00",
-   "competition": "Championship",
-   "home": "Lincoln City",
-   "away": "Stoke City",
-   "market": "Handicap",
-   "selection": "Away (0)",
-   "label": null,
-   "min_odds": 1.77,
-   "p_worst": 0.538,
-   "p_base": 0.5378,
-   "priced": false,
-   "id": "handicap-away-0",
-   "live": {
-    "slug": "eng.2",
-    "event": "401880103",
-    "win": "((ag + 0.0) > hg)",
-    "push": "((ag + 0.0) == hg)",
-    "player": null
-   },
-   "questions": [
-    {
-     "q": "Without this fixture's past meetings?",
-     "p": 0.5231,
-     "fell": 0.0147,
-     "held": true
-    },
-    {
-     "q": "Without the file (managers, table, rest, runs)?",
-     "p": 0.5458,
-     "fell": -0.008,
-     "held": true
-    },
-    {
-     "q": "On the last five matches only?",
-     "p": 0.5318,
-     "fell": 0.006,
-     "held": true
-    }
-   ]
-  },
-  {
    "fixture_id": 401880102,
    "kickoff": "2026-12-09T20:45:00+01:00",
    "competition": "Championship",
@@ -172,86 +172,86 @@
    ]
   },
   {
-   "fixture_id": 401915368,
-   "kickoff": "2026-12-09T21:00:00+01:00",
-   "competition": "UEFA Champions League",
-   "home": "Borussia Dortmund",
-   "away": "Internazionale",
-   "market": "Home Team Total Bookings",
-   "selection": "Under 1.5",
+   "fixture_id": 401880104,
+   "kickoff": "2026-12-09T20:45:00+01:00",
+   "competition": "Championship",
+   "home": "Derby County",
+   "away": "Bristol City",
+   "market": "Handicap",
+   "selection": "Away (0)",
    "label": null,
-   "min_odds": 1.37,
-   "p_worst": 0.694,
-   "p_base": 0.6935,
+   "min_odds": 1.84,
+   "p_worst": 0.515,
+   "p_base": 0.5155,
    "priced": false,
-   "id": "home-team-total-bookings-under-1-5",
+   "id": "handicap-away-0",
    "live": {
-    "slug": "uefa.champions",
-    "event": "401915368",
-    "win": "(hbk < 1.5)",
-    "push": null,
+    "slug": "eng.2",
+    "event": "401880104",
+    "win": "((ag + 0.0) > hg)",
+    "push": "((ag + 0.0) == hg)",
     "player": null
    },
    "questions": [
     {
      "q": "Without this fixture's past meetings?",
-     "p": 0.6935,
-     "fell": 0.0,
+     "p": 0.5014,
+     "fell": 0.0141,
      "held": true
     },
     {
      "q": "Without the file (managers, table, rest, runs)?",
-     "p": 0.6334,
-     "fell": 0.0601,
+     "p": 0.5512,
+     "fell": -0.0356,
      "held": true
     },
     {
      "q": "On the last five matches only?",
-     "p": 0.6789,
-     "fell": 0.0147,
-     "held": true
+     "p": 0.4939,
+     "fell": 0.0217,
+     "held": false
     }
    ]
   },
   {
-   "fixture_id": 401915365,
-   "kickoff": "2026-12-09T21:00:00+01:00",
-   "competition": "UEFA Champions League",
-   "home": "VfB Stuttgart",
-   "away": "Lille",
-   "market": "Corners 1X2",
-   "selection": "Home",
+   "fixture_id": 401880103,
+   "kickoff": "2026-12-09T20:45:00+01:00",
+   "competition": "Championship",
+   "home": "Lincoln City",
+   "away": "Stoke City",
+   "market": "Draw No Bet",
+   "selection": "Away",
    "label": null,
-   "min_odds": 1.46,
-   "p_worst": 0.651,
-   "p_base": 0.6515,
+   "min_odds": 1.85,
+   "p_worst": 0.513,
+   "p_base": 0.5135,
    "priced": false,
-   "id": "corners-1x2-home",
+   "id": "draw-no-bet-away",
    "live": {
-    "slug": "uefa.champions",
-    "event": "401915365",
-    "win": "(hc > ac)",
-    "push": null,
+    "slug": "eng.2",
+    "event": "401880103",
+    "win": "(hg < ag)",
+    "push": "(hg == ag)",
     "player": null
    },
    "questions": [
     {
      "q": "Without this fixture's past meetings?",
-     "p": 0.6515,
+     "p": 0.5135,
      "fell": 0.0,
      "held": true
     },
     {
      "q": "Without the file (managers, table, rest, runs)?",
-     "p": 0.6283,
-     "fell": 0.0232,
+     "p": 0.5861,
+     "fell": -0.0726,
      "held": true
     },
     {
      "q": "On the last five matches only?",
-     "p": 0.6283,
-     "fell": 0.0232,
-     "held": true
+     "p": 0.4966,
+     "fell": 0.0169,
+     "held": false
     }
    ]
   }
