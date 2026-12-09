@@ -91,3 +91,12 @@ def test_a_manager_with_an_end_date_has_left():
     assert W._person("José Luis Mendilibar / (1 June 2026 - 9 September 2026)", last=True) is None
     assert W._person("Pierre Sage / (until 12 November) / Thomas Frank / (from 16 November)", last=True) == "Thomas Frank"
     assert W._person("Paolo Vanoli", last=True) == "Paolo Vanoli"
+
+
+def test_a_start_date_known_only_to_the_year_or_month_is_not_a_day():
+    from machine.feeds.wiki import _full_date
+    from datetime import date
+    assert _full_date("2026-11-20") == date(2026, 11, 20)
+    assert _full_date("2026-00-00") is None
+    assert _full_date("2026-05-00") is None
+    assert _full_date(None) is None

@@ -204,6 +204,15 @@ def _qual(c: dict, prop: str):
     return None
 
 
+def _full_date(s: str | None) -> date | None:
+    """A Wikidata start date as a day, or None when Wikidata only knows the year or month
+    (it writes those as 2026-00-00 or 2026-05-00, which no calendar has)."""
+    try:
+        return date.fromisoformat(s) if s else None
+    except ValueError:
+        return None
+
+
 def _current(cs: list[dict]) -> dict | None:
     """The claim that holds today: no end date, the preferred one first, the latest start first."""
     live = [c for c in cs if not _qual(c, "P582")]
@@ -603,7 +612,8 @@ def board(day: str | None = None) -> dict:
         h, a = side(r["home"]), side(r["away"])
         facts = []
         for s in (h, a):
-            if s["manager_since"] and (date.fromisoformat(day) - date.fromisoformat(s["manager_since"])).days <= 60:
+            since = _full_date(s["manager_since"])
+            if since and (date.fromisoformat(day) - since).days <= 60:
                 facts.append(f"{s['club']}: new manager, {s['manager']} (since {s['manager_since']})")
             for c in s["changes"]:
                 facts.append(f"{s['club']}: " + (f"manager {c['from']} to {c['to']}" if c["what"] == "manager"
