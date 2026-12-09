@@ -442,6 +442,7 @@ async function pollLive(){
     const line = n.querySelector(".nowline");
     if (ev && ev.state === "post" && n.dataset.carried) { FINISHED.add(n.dataset.carried); n.remove(); return; }
     if (!ev || ev.state === "pre") { if (line) line.textContent = ""; return; }
+    if (ev.state === "halt") { if (line) line.textContent = `${(ev.detail || "Suspended").toUpperCase()} / not judged`; return; }
     const s = standing(l, ev);
     if (s) n.classList.add("live" + s);
     if (line) line.textContent = `${ev.state === "post" ? "FULL TIME" : (ev.clock || ev.detail || "LIVE")} / ${ev.score}${s ? (s === "win" ? " / STANDING" : s === "lose" ? " / NOT STANDING" : " / VOID") : ""}`;

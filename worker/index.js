@@ -85,7 +85,11 @@ function liveFacts(e) {
   const hc = stat(side.home, "wonCorners"), ac = stat(side.away, "wonCorners");
   if (hc !== null && ac !== null) Object.assign(F, { hc, ac, tc: hc + ac });
   const st = c.status?.type || e.status?.type || {};
-  return { state: st.state, detail: st.shortDetail || st.detail, clock: c.status?.displayClock,
+  // 9 Dec 2026: ESPN calls a suspended, postponed or abandoned match "post" but not completed (Rayo v
+  // Athletic showed FULL TIME 0-0 before kickoff). Such a match is "halt": no score is judged.
+  const halt = st.state === "post" && st.completed === false;
+  return { state: halt ? "halt" : st.state, detail: halt ? (st.description || st.detail || "Suspended") : (st.shortDetail || st.detail),
+           clock: c.status?.displayClock,
            score: `${F.hg}-${F.ag}`, F, scorers: scorers.filter(s => !s[5]).map(s => [s[0], s[1], s[2], s[3]]) };
 }
 
@@ -144,7 +148,7 @@ async function today(env, ctx) {
     const e = c.live && ev[c.live.event];
     c.state = e?.state || (c.result ? "post" : "pre");
     c.score = e?.score || null;
-    c.standing = c.result || (e && e.state !== "pre" ? standing(c.live, e) : null);
+    c.standing = c.result || (e && e.state !== "pre" && e.state !== "halt" ? standing(c.live, e) : null);
     delete c.live;
   }
   return { date: doc.date, generated_at: doc.generated_at, studied: doc.studied, number: num.date === doc.date ? num.number : null,
