@@ -97,10 +97,10 @@ _NAMES = {}
 
 
 def name_in_history(name: str, league: str | None, hist: pd.DataFrame | None = None) -> str | None:
-    """A club the feed names differently ("Leeds United" for "Leeds"): the closest name in our match
-    history, preferring the same league; None if nothing is close enough."""
-    from ..v1.tm import _norm, _sim
-    first = lambda x: (_norm(x).split() or [""])[0]
+    """A club the feed names differently ("Leeds United" for "Leeds"): its name in our match history by the
+    careful matcher (machine/teams.match, strict), its own league's clubs first; None if nothing is surely it.
+    9 Dec 2026: the old look-alike read FC Porto as Morton, Lens as a Spanish club, Stoke City as Bristol City."""
+    from ..teams import match
     if not _NAMES:
         h = history() if hist is None else hist
         last = pd.concat([h[["home", "league", "date"]].rename(columns={"home": "team"}),
@@ -109,17 +109,28 @@ def name_in_history(name: str, league: str | None, hist: pd.DataFrame | None = N
         _NAMES.update(dict(zip(last["team"], last["league"])))
     if name in _NAMES:                          # the same name: no guessing
         return name
-    exact = [t for t in _NAMES if _norm(t) == _norm(name)]
-    if len(exact) == 1:
-        return exact[0]
-    best, score = None, 0.0
-    for team, lg in _NAMES.items():
-        if first(name) != first(team):          # "Manchester United" is never "Chester"
-            continue
-        s = _sim(name, team) + (0.05 if league and lg == league else 0)
-        if s > score:
-            best, score = team, s
-    return best if score >= 0.85 else None
+    own = [t for t, lg in _NAMES.items() if league and lg == league]
+    for careful in (False, True):               # exact names and aliases everywhere before any look-alike
+        for pool in ((own, list(_NAMES)) if own else (list(_NAMES),)):
+            hit = match(name, pool, strict=True, fuzzy=careful)
+            if hit:
+                return hit
+    return None
+
+
+def checked_name(d: dict, side: str) -> str | None:
+    """The dossier's history name, only if it really is this club; otherwise found again carefully."""
+    from ..teams import ALIASES, _same_club, norm
+    name, fd = d[side]["name"], d[side].get("fd_name")
+    if fd and (norm(fd) == norm(name) or _same_club(norm(name), norm(fd))
+               or norm(fd) == ALIASES.get(norm(name)) or norm(fd) == ALIASES.get(_strip(norm(name)))):
+        return fd
+    return name_in_history(name, d.get("league_code"))
+
+
+def _strip(n: str) -> str:
+    import re
+    return re.sub(r"\b(fc|cf|ac|afc|sc|ss|us|as|sv|rc|ogc|1\.)\b", "", n).strip()
 
 
 def _fixture_rows(dossiers: list[dict]) -> pd.DataFrame:
@@ -127,8 +138,10 @@ def _fixture_rows(dossiers: list[dict]) -> pd.DataFrame:
     rows = []
     for d in dossiers:
         for side in ("home", "away"):
-            if not d[side].get("fd_name"):
-                d[side]["fd_name"] = name_in_history(d[side]["name"], d.get("league_code"))
+            fixed = checked_name(d, side)
+            if fixed != d[side].get("fd_name"):
+                print("name", d[side]["name"], ":", d[side].get("fd_name"), "->", fixed)
+            d[side]["fd_name"] = fixed
         H, A = d["home"].get("fd_name"), d["away"].get("fd_name")
         if not (H and A):
             continue

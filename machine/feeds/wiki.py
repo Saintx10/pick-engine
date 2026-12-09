@@ -131,8 +131,12 @@ def our_clubs(days: int = 60) -> dict:
             comp = comp.get("name") if isinstance(comp, dict) else comp
             for side in ("home", "away"):
                 out[d[side]["name"]] = comp
-                if d[side].get("fd_name"):
-                    FD_NAME[d[side]["name"]] = d[side]["fd_name"]
+                fd = d[side].get("fd_name")
+                # only a name that really is this club (9 Dec 2026: old dossiers had Manchester United as
+                # 'Minnesota United', Internazionale as Brazil's 'Internacional')
+                from ..teams import _same_club, norm
+                if fd and (_same_club(norm(d[side]["name"]), norm(fd)) or norm(fd) == norm(_alias(d[side]["name"]))):
+                    FD_NAME[d[side]["name"]] = fd
     for f in sorted(glob.glob(str(ROOT / "data" / "v1" / "reader" / "fixtures-*.json")))[-3:]:
         for m in _load(Path(f), []):
             out.setdefault(m["home"], m.get("competition"))
@@ -564,10 +568,28 @@ def same_person(a: str | None, b: str | None) -> bool:
     return len(ta) == 1 or len(tb) == 1 or ta[0][0] == tb[0][0]     # Simone and Filippo Inzaghi are two men
 
 
+def _alias(name: str) -> str:
+    from ..teams import ALIASES, norm
+    return ALIASES.get(norm(name), name)
+
+
+def history_name(club: str) -> str | None:
+    """The club as the match history spells it, by the careful matcher (machine/teams.match, strict)."""
+    from ..blackbox.live import history
+    from ..teams import match
+    if not _HIST:
+        h = history()
+        _HIST.extend(sorted(set(h["home"]) | set(h["away"])))
+    return match(club, _HIST, strict=True)
+
+
+_HIST: list = []
+
+
 def managers_now(days: int = 3) -> dict:
     """club (as the match history spells it) -> today's manager by Wikipedia, read in the last few days."""
     cut = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
-    return {(v.get("fd_name") or c): v["manager"] for c, v in _load(CLUBS, {}).items()
+    return {(v.get("fd_name") or history_name(c) or c): v["manager"] for c, v in _load(CLUBS, {}).items()
             if v.get("manager") and (v.get("read") or "") >= cut}
 
 

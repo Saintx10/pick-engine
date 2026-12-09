@@ -325,8 +325,8 @@ def gather(api: FreeFeed, day: str, now: datetime, models: dict, history: pd.Dat
             def names():
                 if lm:
                     teams = lm.stats["goals"].teams
-                    d["home"]["fd_name"] = match(home["name"], teams)
-                    d["away"]["fd_name"] = match(away["name"], teams)
+                    d["home"]["fd_name"] = match(home["name"], teams, strict=True)
+                    d["away"]["fd_name"] = match(away["name"], teams, strict=True)
                     d["league_model"] = lm
                     if d["home"]["fd_name"] and d["away"]["fd_name"]:
                         d["base"] = lm.expectation(d["home"]["fd_name"], d["away"]["fd_name"])
@@ -336,10 +336,13 @@ def gather(api: FreeFeed, day: str, now: datetime, models: dict, history: pd.Dat
                     first = CU.HOME.get(CU.CODE_OF.get(lid)) or []     # a domestic cup: its own country's leagues first
                     order = sorted(models.items(), key=lambda kv: kv[0] not in first)
                     for side, t in (("home", home), ("away", away)):
-                        for code, m in order:
-                            nm = match(t["name"], m.stats["goals"].teams)
-                            if nm:
-                                d[side]["fd_name"], d[side]["fd_league"] = nm, code
+                        # every league by exact name or alias first, then a careful look-alike (9 Dec 2026:
+                        # the first close name anywhere made Internazionale Brazil's Internacional)
+                        for careful in (False, True):
+                            hit = next(((nm, code) for code, m in order
+                                        if (nm := match(t["name"], m.stats["goals"].teams, strict=True, fuzzy=careful))), None)
+                            if hit:
+                                d[side]["fd_name"], d[side]["fd_league"] = hit
                                 break
                     apply_elo(d, models)  # ...and put both on one scale with the Vigil Elo
             attempt("history", names)

@@ -68,7 +68,8 @@ def test_club_names_the_feed_spells_differently(monkeypatch):
     monkeypatch.setattr(BB, "_NAMES", {"Leeds": "E0", "West Brom": "E1", "Chester": "E5", "Man United": "E0"})
     assert BB.name_in_history("Leeds United", "E0") == "Leeds"
     assert BB.name_in_history("West Bromwich Albion", "E1") == "West Brom"
-    assert BB.name_in_history("Manchester United", "E0") is None     # never "Chester"
+    assert BB.name_in_history("Manchester United", "E0") == "Man United"     # by its alias, never "Chester"
+    assert BB.name_in_history("Manchester City", "E0") is None             # not in this list: no guess
 
 
 def test_or_calls_are_one_line_and_booking_points_are_gone():
