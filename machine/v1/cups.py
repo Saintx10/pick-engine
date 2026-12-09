@@ -183,7 +183,12 @@ def with_cups(df: pd.DataFrame) -> pd.DataFrame:
     (exactly what the models were trained on), for the nightly team picture."""
     from ..brain import ratings as RT
     from ..feeds import leagues as LG
-    df = LG.top_up(df)      # this week's league results from ESPN until football-data posts them
+    base = set(df["home"]) | set(df["away"])               # the league history's own names: the canonical ones
+    if not _LG:
+        last = pd.concat([df[["home", "league", "date"]].rename(columns={"home": "t"}),
+                          df[["away", "league", "date"]].rename(columns={"away": "t"})]).sort_values("date")
+        _LG.update(last.groupby("t")["league"].last().to_dict())
+    df = _one_name(LG.top_up(df), base)      # this week's league results from ESPN until football-data posts them
     if not ROWS.exists():
         return df
     C = pd.read_csv(ROWS, parse_dates=["date"])
@@ -193,5 +198,41 @@ def with_cups(df: pd.DataFrame) -> pd.DataFrame:
         L = L[L["date"] > C["date"].max()][list(C.columns.intersection(L.columns))]
         C = pd.concat([C, L], ignore_index=True)
     C = RT._cards(C)
+    C = _one_name(C, base)
     out = pd.concat([df.assign(knockout=0), C], ignore_index=True)
     return out.sort_values("date", kind="stable").reset_index(drop=True)
+
+
+_ONE: dict = {}
+_LG: dict = {}
+
+
+def _LEAGUE_OF(base: set) -> dict:
+    """club -> its latest league in the league history (filled once by with_cups)."""
+    return _LG
+
+
+def _one_name(rows: pd.DataFrame, base: set) -> pd.DataFrame:
+    """One club, one name (9 Dec 2026): cup and European rows came with ESPN's spelling, so 'FC Nordsjælland'
+    and 'Nordsjaelland', 'Heart of Midlothian' and 'Hearts' were two clubs, each with half a memory. Every
+    name the league history doesn't know is mapped to its league name by the careful matcher, if it surely is one."""
+    from ..teams import match
+    names = (set(rows["home"]) | set(rows["away"])) - base
+    todo = [n for n in names if n not in _ONE and isinstance(n, str)]
+    if todo:
+        pool = sorted(base)
+        for n in todo:
+            _ONE[n] = match(n, pool, strict=True, prefix=False)     # renaming history: no shortening
+    # a domestic cup's club must be a club of that country's leagues
+    country = {}
+    if "league" in rows:
+        for side in ("home", "away"):
+            for n, lg in zip(rows[side], rows["league"]):
+                if n in names and HOME.get(lg):
+                    country.setdefault(n, set()).update(HOME[lg])
+    lg_of = _LEAGUE_OF(base)
+    ren = {n: _ONE[n] for n in names if _ONE.get(n) and _ONE[n] != n
+           and (n not in country or lg_of.get(_ONE[n]) in country[n])}
+    if not ren:
+        return rows
+    return rows.assign(home=rows["home"].replace(ren), away=rows["away"].replace(ren))

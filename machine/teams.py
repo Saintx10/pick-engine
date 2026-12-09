@@ -16,6 +16,17 @@ ALIASES = {
     "real sociedad": "sociedad", "deportivo alaves": "alaves", "alaves": "alaves",
     "espanyol": "espanol", "real oviedo": "oviedo", "elche": "elche",
     "inter": "inter", "internazionale": "inter", "fc internazionale milano": "inter", "inter milan": "inter",
+    "botafogo": "botafogo rj", "flamengo": "flamengo rj", "bsc young boys": "young boys", "rb salzburg": "salzburg",
+    "nec nijmegen": "nijmegen", "pec zwolle": "zwolle", "rkc waalwijk": "waalwijk", "ado den haag": "den haag",
+    "union st. gilloise": "st. gilloise", "union saint gilloise": "st. gilloise", "royale union saint gilloise": "st. gilloise",
+    "1. fc magdeburg": "magdeburg", "dynamo dresden": "dresden", "eintracht braunschweig": "braunschweig",
+    "energie cottbus": "cottbus", "scr altach": "altach", "jagiellonia": "jagiellonia bialystok",
+    "sarpsborg fk": "sarpsborg 08", "sarpsborg 08 ff": "sarpsborg 08", "ik start": "start",
+    "academico de viseu": "academico viseu", "fagiano okayama": "okayama", "jef united ichihara chiba": "chiba",
+    "racing santander": "santander", "real racing club": "santander", "sc paderborn 07": "paderborn",
+    "sv darmstadt 98": "darmstadt", "standard liege": "standard", "club brugge kv": "club brugge",
+    "viborg ff": "viborg", "lyngby boldklub": "lyngby", "odense boldklub": "odense", "mjallby aif": "mjallby",
+    "hammarby ff": "hammarby",
     "west bromwich albion": "west brom", "queens park rangers": "qpr", "sheffield wednesday": "sheffield weds",
     "brighton & hove albion": "brighton", "brighton and hove albion": "brighton", "afc bournemouth": "bournemouth",
     "tokyo verdy 1969": "verdy", "tokyo verdy": "verdy", "ac milan": "milan",
@@ -57,22 +68,40 @@ def norm(name: str) -> str:
 
 def _words(n: str) -> list[str]:
     n = re.sub(r"\b(fc|cf|ac|afc|sc|ss|us|as|sv|rc|ogc|cd|ca|fk|sk|if|bk|1\.)\b", " ", n)
-    return [w for w in re.sub(r"\b(18|19|20)\d\d\b", " ", n).split() if w]
+    same = {"utd": "united", "rvs": "rovers", "ath": "athletic", "wdrs": "wanderers"}
+    return [same.get(w, w) for w in re.sub(r"\b(18|19|20)\d\d\b", " ", n).split() if w]
 
 
-def _same_club(a: str, b: str) -> bool:
-    """A careful look-alike test: the first real word must be the same ("Manchester United" is never
-    "Minnesota United", "Internazionale" never "Internacional", "Stoke City" never "Bristol City"),
-    or one name must be the other with words added ("Stoke City" and "Stoke")."""
-    wa, wb = _words(a), _words(b)
-    if not wa or not wb:
+GENERIC = {"city", "united", "utd", "town", "county", "athletic", "albion", "rovers", "rvs", "wanderers",
+           "hotspur", "club", "football", "calcio", "the"}
+
+
+def _core(n: str) -> list[str]:
+    return [w for w in _words(n) if w not in GENERIC]
+
+
+def _same_club(a: str, b: str, prefix: bool = False) -> bool:
+    """A careful look-alike test. Only words that name no club ('City', 'United', 'County', 'FC'...) may be
+    dropped: "Stoke City" is "Stoke", but "York City" is never "New York City", "Lincoln Red Imps" never
+    "Lincoln", "FC Eindhoven" never "PSV Eindhoven". Otherwise the same words, spelled nearly the same, in
+    the same order, and the same first word ("Manchester United" is never "Minnesota United",
+    "Internazionale" never "Internacional")."""
+    ca, cb = _core(a), _core(b)
+    if not ca or not cb:
         return False
-    if set(wa) <= set(wb) or set(wb) <= set(wa):
+    ga, gb = set(_words(a)) & GENERIC, set(_words(b)) & GENERIC
+    if ga and gb and not (ga & gb):          # "Oxford United" is never "Oxford City"
+        return False
+    if ca == cb:
         return True
-    return wa[0] == wb[0] and difflib.SequenceMatcher(None, " ".join(wa), " ".join(wb)).ratio() >= 0.80
+    if prefix and len(cb) < len(ca) and ca[:len(cb)] == cb:      # "Preston North End" -> "Preston"
+        return True
+    return (len(ca) == len(cb) and ca[0] == cb[0]
+            and difflib.SequenceMatcher(None, " ".join(ca), " ".join(cb)).ratio() >= 0.85)
 
 
-def match(api_name: str, candidates: list[str], strict: bool = False, fuzzy: bool = True) -> str | None:
+def match(api_name: str, candidates: list[str], strict: bool = False, fuzzy: bool = True,
+          prefix: bool = True) -> str | None:
     """Best football-data name for an API-Football name, or None. strict: a look-alike must pass
     _same_club and be the only one that does (9 Dec 2026: Internazionale was read as Brazil's
     Internacional, Manchester United as Minnesota United). fuzzy=False: exact names and aliases only."""
@@ -90,7 +119,7 @@ def match(api_name: str, candidates: list[str], strict: bool = False, fuzzy: boo
     if not fuzzy:
         return None
     if strict:
-        ok = [k for k in lookup if _same_club(n, k)]
+        ok = [k for k in lookup if _same_club(n, k, prefix)]
         if len(ok) == 1:
             return lookup[ok[0]]
         if len(ok) > 1:              # several: the closest, only if clearly closer than the next
