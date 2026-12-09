@@ -23,7 +23,27 @@
     "win": "(((hg2 == ag2) | (hg2 < ag2)) & (~((hg2 > 0) & (ag2 > 0))))",
     "push": null,
     "player": null
-   }
+   },
+   "questions": [
+    {
+     "q": "Without this fixture's past meetings?",
+     "p": 0.644,
+     "fell": 0.0,
+     "held": true
+    },
+    {
+     "q": "Without the file (managers, table, rest, runs)?",
+     "p": 0.6766,
+     "fell": -0.0327,
+     "held": true
+    },
+    {
+     "q": "On the last five matches only?",
+     "p": 0.644,
+     "fell": 0.0,
+     "held": true
+    }
+   ]
   },
   {
    "fixture_id": 401882849,
@@ -45,7 +65,27 @@
     "win": "(ac > 4.5)",
     "push": null,
     "player": null
-   }
+   },
+   "questions": [
+    {
+     "q": "Without this fixture's past meetings?",
+     "p": 0.5218,
+     "fell": 0.0041,
+     "held": true
+    },
+    {
+     "q": "Without the file (managers, table, rest, runs)?",
+     "p": 0.5477,
+     "fell": -0.0218,
+     "held": true
+    },
+    {
+     "q": "On the last five matches only?",
+     "p": 0.5182,
+     "fell": 0.0077,
+     "held": true
+    }
+   ]
   },
   {
    "fixture_id": 401880103,
@@ -67,7 +107,27 @@
     "win": "((ag + 0.0) > hg)",
     "push": "((ag + 0.0) == hg)",
     "player": null
-   }
+   },
+   "questions": [
+    {
+     "q": "Without this fixture's past meetings?",
+     "p": 0.5231,
+     "fell": 0.0147,
+     "held": true
+    },
+    {
+     "q": "Without the file (managers, table, rest, runs)?",
+     "p": 0.5458,
+     "fell": -0.008,
+     "held": true
+    },
+    {
+     "q": "On the last five matches only?",
+     "p": 0.5318,
+     "fell": 0.006,
+     "held": true
+    }
+   ]
   },
   {
    "fixture_id": 401880102,
@@ -89,7 +149,27 @@
     "win": "(hg < ag)",
     "push": "(hg == ag)",
     "player": null
-   }
+   },
+   "questions": [
+    {
+     "q": "Without this fixture's past meetings?",
+     "p": 0.5128,
+     "fell": 0.0101,
+     "held": true
+    },
+    {
+     "q": "Without the file (managers, table, rest, runs)?",
+     "p": 0.5795,
+     "fell": -0.0566,
+     "held": true
+    },
+    {
+     "q": "On the last five matches only?",
+     "p": 0.5007,
+     "fell": 0.0222,
+     "held": true
+    }
+   ]
   },
   {
    "fixture_id": 401915368,
@@ -111,7 +191,27 @@
     "win": "(hbk < 1.5)",
     "push": null,
     "player": null
-   }
+   },
+   "questions": [
+    {
+     "q": "Without this fixture's past meetings?",
+     "p": 0.6935,
+     "fell": 0.0,
+     "held": true
+    },
+    {
+     "q": "Without the file (managers, table, rest, runs)?",
+     "p": 0.6334,
+     "fell": 0.0601,
+     "held": true
+    },
+    {
+     "q": "On the last five matches only?",
+     "p": 0.6789,
+     "fell": 0.0147,
+     "held": true
+    }
+   ]
   },
   {
    "fixture_id": 401915365,
@@ -133,7 +233,27 @@
     "win": "(hc > ac)",
     "push": null,
     "player": null
-   }
+   },
+   "questions": [
+    {
+     "q": "Without this fixture's past meetings?",
+     "p": 0.6515,
+     "fell": 0.0,
+     "held": true
+    },
+    {
+     "q": "Without the file (managers, table, rest, runs)?",
+     "p": 0.6283,
+     "fell": 0.0232,
+     "held": true
+    },
+    {
+     "q": "On the last five matches only?",
+     "p": 0.6283,
+     "fell": 0.0232,
+     "held": true
+    }
+   ]
   }
  ]
 }
