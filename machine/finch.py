@@ -1250,6 +1250,13 @@ def public(doc: dict):
     pub = {"date": doc["date"], "generated_at": doc["generated_at"], "core": core, "studied": doc["studied"], "pick_bar": doc.get("pick_bar"),
            "eligible": doc.get("eligible"), "fixtures": fx, "irrelevant": quiet, "carried": carried(doc["date"])}
     (ROOT / "app" / "latest.json").write_text(json.dumps(pub, indent=1, default=float))
+    try:                                  # the live track record and its own light (machine/trackrecord.py)
+        from . import trackrecord as TR
+        from .feeds.__main__ import record
+        ok, line = TR.light()
+        record("track", ok, line, datetime.now(TZ).date().isoformat())
+    except Exception as exc:
+        print("track record", repr(exc))
     brain_view(doc)
     _settle_slip(ROOT / "app" / "number.json", doc, number)
     try:   # an outside clock on the day's calls (OpenTimestamps)

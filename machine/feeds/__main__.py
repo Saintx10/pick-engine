@@ -15,10 +15,11 @@ ROOT = Path(__file__).resolve().parents[2]
 STATUS = ROOT / "data" / "v1" / "feeds" / "status.json"
 # how old a feed may get before it is yellow, then red (days)
 LIMITS = {"results": (2, 5), "cups": (4, 10), "managers": (3, 8), "injuries": (2, 5), "referees": (2, 5),
-          "line-ups": (2, 5), "reader": (2, 7), "wiki": (1, 3)}
+          "line-ups": (2, 5), "reader": (2, 7), "wiki": (1, 3), "track": (2, 5)}
 NAMES = {"results": "League results", "cups": "Cup and European results", "managers": "Managers",
          "injuries": "Injuries and suspensions (Premier League)", "referees": "Referees", "line-ups": "Line-ups",
-         "reader": "The Reader (news)", "wiki": "Wikipedia (managers, squads, grounds)"}
+         "reader": "The Reader (news)", "wiki": "Wikipedia (managers, squads, grounds)",
+         "track": "Its own track record (what it said against what landed)"}
 
 
 def load() -> dict:
@@ -52,6 +53,8 @@ def board() -> list[dict]:
         light = "red" if age is None or age > dark else "yellow" if age > warn else "green"
         if feed == "reader" and "off" in (e.get("detail") or ""):
             light = "off"
+        if feed == "track" and "drifting" in (e.get("detail") or ""):
+            light = "red"                         # its picks land clearly below what it says: the morning check reports it
         if feed == "referees" and light == "green" and (when or "")[:10] != today.isoformat():
             light = "yellow"     # none named for today yet: they come with the check an hour before each kickoff
         out.append({"feed": feed, "name": NAMES[feed], "light": light, "latest": when or None,

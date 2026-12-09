@@ -541,7 +541,20 @@ function drawReport(){
 }
 
 /* ------------------------------------------------------------- The Number and Finch */
-let BRAIN = null;
+let BRAIN = null, TRACK = null;
+function trackHTML(){
+  const t = TRACK, a = t?.all;
+  if (!a?.graded) return "";
+  const pc = x => Math.round(100 * x);
+  const word = s => s === "below" ? "below what it said" : s === "above" ? "better than it said" : "as it said";
+  const row = (name, x) => `<li><span>${esc(name)}<br><small>${x.graded} graded, average odds ${x.avg_odds ?? "–"}</small></span><span class="${x.state === "below" ? "no" : "yes"}">said ${pc(x.said)}%, landed ${pc(x.landed)}%</span></li>`;
+  return `<h2>Its track record</h2>
+    <div class="readout"><div><b>${a.graded}</b><span>Picks graded</span></div><div class="y"><b>${pc(a.said)}%</b><span>It said</span></div>
+      <div class="g"><b>${pc(a.landed)}%</b><span>Landed</span></div><div><b>${pc(t.recent.landed)}%</b><span>Last ${t.recent.graded}</span></div></div>
+    <p class="note">Since brain v2 took over on 5 December. Landing ${word(a.state)}: for this many picks, anything from ${pc(a.low)}% to ${pc(a.high)}% is normal. If the last ${t.recent.of} land clearly below what it said, it flags itself.</p>
+    <ul class="cal jury">${Object.entries(t.rules).filter(([, x]) => x.graded).map(([k, x]) => row(`Rules ${k}`, x)).join("")}
+      ${(t.kinds || []).slice(0, 8).map(x => row(x.kind, x)).join("")}</ul>`;
+}
 const memStrip = (name, m) => `<div class="mem"><span>${esc(name)}</span>${(m || []).map(g =>
   `<i class="${g.r}" title="${esc(g.d)}: ${g.v === "H" ? "v" : "at"} ${esc(g.o)} ${g.s}-${g.c}">${g.r}</i>`).join("")}</div>`;
 const n0 = x => Number(x).toLocaleString("en-GB");
@@ -641,6 +654,7 @@ async function renderWiki(){
 async function renderBrain(){
   const box = $("#tab-brain");
   BRAIN = BRAIN || await getJSON("brain.json").catch(() => null);
+  TRACK = TRACK || await getJSON("track.json").catch(() => null);
   if (!BRAIN) { box.innerHTML = `<p class="lbl">The Machine</p><h1>Not awake yet</h1><p class="lead">The new brain publishes its first reading after the night run.</p>`; return; }
   const f = BRAIN.feeds || {}, S = BRAIN.subjects || [], rel = S.filter(s => s.number).length;
   const v = (BRAIN.versions || []).filter(x => x.adopted), cur = v[v.length - 1];
@@ -662,6 +676,7 @@ async function renderBrain(){
     <p class="note">Green: fresh. Yellow: late. Red: dark. The Machine checks every feed every night.</p>` : ""}
     <div id="principlesbox"></div>
     <div id="wikibox"></div>
+    ${trackHTML()}
     <h2>Tonight</h2>${S.map(brainCard).join("") || `<p class="note">Nothing to study tonight.</p>`}
     <h2>The Reader</h2>
     ${BRAIN.reader?.on
