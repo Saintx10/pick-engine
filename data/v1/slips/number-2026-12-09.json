@@ -1,0 +1,95 @@
+{
+ "date": "2026-12-09",
+ "generated_at": "2026-12-09T01:49+01:00",
+ "number": 10.43,
+ "legs": [
+  {
+   "fixture_id": 401882849,
+   "kickoff": "2026-12-09T20:00:00+01:00",
+   "competition": "La Liga",
+   "home": "Rayo Vallecano",
+   "away": "Athletic Club",
+   "market": "Away Team Total Corners",
+   "selection": "Over 4.5",
+   "label": null,
+   "min_odds": 1.81,
+   "p_worst": 0.526,
+   "p_base": 0.5259,
+   "priced": false,
+   "id": "away-team-total-corners-over-4-5",
+   "live": {
+    "slug": "esp.1",
+    "event": "401882849",
+    "win": "(ac > 4.5)",
+    "push": null,
+    "player": null
+   }
+  },
+  {
+   "fixture_id": 401880102,
+   "kickoff": "2026-12-09T20:45:00+01:00",
+   "competition": "Championship",
+   "home": "Preston North End",
+   "away": "Portsmouth",
+   "market": "Draw No Bet",
+   "selection": "Away",
+   "label": null,
+   "min_odds": 1.73,
+   "p_worst": 0.549,
+   "p_base": 0.5486,
+   "priced": false,
+   "id": "draw-no-bet-away",
+   "live": {
+    "slug": "eng.2",
+    "event": "401880102",
+    "win": "(hg < ag)",
+    "push": "(hg == ag)",
+    "player": null
+   }
+  },
+  {
+   "fixture_id": 401880103,
+   "kickoff": "2026-12-09T20:45:00+01:00",
+   "competition": "Championship",
+   "home": "Lincoln City",
+   "away": "Stoke City",
+   "market": "Handicap",
+   "selection": "Away (0)",
+   "label": null,
+   "min_odds": 1.79,
+   "p_worst": 0.53,
+   "p_base": 0.5298,
+   "priced": false,
+   "id": "handicap-away-0",
+   "live": {
+    "slug": "eng.2",
+    "event": "401880103",
+    "win": "((ag + 0.0) > hg)",
+    "push": "((ag + 0.0) == hg)",
+    "player": null
+   }
+  },
+  {
+   "fixture_id": 401880104,
+   "kickoff": "2026-12-09T20:45:00+01:00",
+   "competition": "Championship",
+   "home": "Derby County",
+   "away": "Bristol City",
+   "market": "Handicap",
+   "selection": "Away (0)",
+   "label": null,
+   "min_odds": 1.86,
+   "p_worst": 0.511,
+   "p_base": 0.5111,
+   "priced": false,
+   "id": "handicap-away-0",
+   "live": {
+    "slug": "eng.2",
+    "event": "401880104",
+    "win": "((ag + 0.0) > hg)",
+    "push": "((ag + 0.0) == hg)",
+    "player": null
+   }
+  }
+ ]
+}

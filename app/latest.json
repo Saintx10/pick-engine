@@ -1,265 +1,219 @@
 {
- "date": "2026-12-08",
- "generated_at": "2026-12-08T13:55+01:00",
+ "date": "2026-12-09",
+ "generated_at": "2026-12-09T01:49+01:00",
  "core": {
   "version": "V7",
-  "sealed_at": "2026-12-08T19:51+01:00"
+  "sealed_at": "2026-12-09T00:01+01:00"
  },
- "studied": 17,
+ "studied": 14,
  "pick_bar": 0.14,
- "eligible": 17,
+ "eligible": 14,
  "fixtures": [
   {
-   "fixture_id": 401880112,
-   "kickoff": "2026-12-08T21:00:00+01:00",
-   "competition": "Championship",
-   "round": "regular-season",
-   "home": "Birmingham City",
-   "away": "Watford",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/392.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/395.png",
+   "fixture_id": 401915369,
+   "kickoff": "2026-12-09T21:00:00+01:00",
+   "competition": "UEFA Champions League",
+   "round": "league-phase",
+   "home": "Liverpool",
+   "away": "FC Porto",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/437.png",
    "final_score": null,
    "corner": "main",
    "absences": {
     "home": {
      "out": [
       {
-       "name": "Ethan Laird",
-       "reason": "reported out",
-       "verdict": "little difference",
-       "why": "1.5 points a game with him, 2.2 without (15 and 6 games)",
+       "name": "Jaros",
+       "reason": "Knee injury - Unknown return date",
+       "verdict": "can't tell",
+       "why": "not in this season's line-ups on record"
+      },
+      {
+       "name": "Bradley",
+       "reason": "Knee injury - Expected back 12 Dec",
+       "verdict": "can't tell",
+       "why": "not in this season's line-ups on record"
+      },
+      {
+       "name": "Leoni",
+       "reason": "Knee injury - Expected back 12 Dec",
+       "verdict": "can't tell",
+       "why": "not in this season's line-ups on record"
+      },
+      {
+       "name": "Ryan Gravenberch",
+       "reason": "Foot injury - Unknown return date",
+       "verdict": "can't tell",
+       "why": "only 12 games this season; 37% of the minutes",
        "record": {
-        "name": "Ethan Laird",
+        "name": "Ryan Gravenberch",
         "games": 21,
-        "played": 15,
-        "missed": 6,
-        "ppg_with": 1.47,
-        "ppg_without": 2.17,
-        "gf_with": 1.47,
-        "gf_without": 2.17,
-        "ga_with": 1.27,
-        "ga_without": 1.33,
-        "minutes_share": 0.31,
-        "goals": 1,
-        "goal_share": 0.03
+        "played": 12,
+        "missed": 9,
+        "ppg_with": 2.08,
+        "ppg_without": 1.78,
+        "gf_with": 2.08,
+        "gf_without": 1.89,
+        "ga_with": 1.33,
+        "ga_without": 1.22,
+        "minutes_share": 0.37,
+        "goals": 0,
+        "goal_share": 0.0
        }
       },
       {
-       "name": "Marc Leonard",
+       "name": "Alexis Mac Allister",
+       "reason": "Suspended until 19 Dec",
+       "verdict": "can't tell",
+       "why": "played 21 of 21 games; 73% of the minutes; 12% of their goals",
+       "record": {
+        "name": "Alexis Mac Allister",
+        "games": 21,
+        "played": 21,
+        "missed": 0,
+        "ppg_with": 1.95,
+        "ppg_without": null,
+        "gf_with": 2.0,
+        "gf_without": null,
+        "ga_with": 1.29,
+        "ga_without": null,
+        "minutes_share": 0.73,
+        "goals": 5,
+        "goal_share": 0.12
+       }
+      },
+      {
+       "name": "Ekitik\u00e9",
+       "reason": "Achilles injury - Unknown return date",
+       "verdict": "can't tell",
+       "why": "not in this season's line-ups on record"
+      },
+      {
+       "name": "Bradley Barcola",
+       "reason": "Suspended until 19 Dec",
+       "verdict": "can't tell",
+       "why": "played 19 of 21 games; 61% of the minutes; 10% of their goals",
+       "record": {
+        "name": "Bradley Barcola",
+        "games": 21,
+        "played": 19,
+        "missed": 2,
+        "ppg_with": 2.05,
+        "ppg_without": 1.0,
+        "gf_with": 2.0,
+        "gf_without": 2.0,
+        "ga_with": 1.21,
+        "ga_without": 2.0,
+        "minutes_share": 0.61,
+        "goals": 4,
+        "goal_share": 0.1
+       }
+      },
+      {
+       "name": "Hugo Ekitike",
+       "reason": "injury",
+       "verdict": "can't tell",
+       "why": "not in this season's line-ups on record"
+      },
+      {
+       "name": "Giovanni Leoni",
+       "reason": "injury",
+       "verdict": "can't tell",
+       "why": "not in this season's line-ups on record"
+      },
+      {
+       "name": "Conor Bradley",
+       "reason": "injury",
+       "verdict": "can't tell",
+       "why": "not in this season's line-ups on record"
+      },
+      {
+       "name": "Cody Gakpo",
+       "reason": "injury",
+       "verdict": "little difference",
+       "why": "1.8 points a game with him, 2.1 without (12 and 9 games)",
+       "record": {
+        "name": "Cody Gakpo",
+        "games": 21,
+        "played": 12,
+        "missed": 9,
+        "ppg_with": 1.83,
+        "ppg_without": 2.11,
+        "gf_with": 1.83,
+        "gf_without": 2.22,
+        "ga_with": 1.17,
+        "ga_without": 1.44,
+        "minutes_share": 0.47,
+        "goals": 3,
+        "goal_share": 0.07
+       }
+      },
+      {
+       "name": "Jeremie Frimpong",
+       "reason": "other",
+       "verdict": "can't tell",
+       "why": "only 12 games this season; 33% of the minutes; 2% of their goals",
+       "record": {
+        "name": "Jeremie Frimpong",
+        "games": 21,
+        "played": 12,
+        "missed": 9,
+        "ppg_with": 2.08,
+        "ppg_without": 1.78,
+        "gf_with": 2.25,
+        "gf_without": 1.67,
+        "ga_with": 1.25,
+        "ga_without": 1.33,
+        "minutes_share": 0.33,
+        "goals": 1,
+        "goal_share": 0.02
+       }
+      }
+     ],
+     "level": "many",
+     "games_on_record": 21
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Vasco Sousa",
+       "reason": "injury",
+       "verdict": "can't tell",
+       "why": "not in this season's line-ups on record"
+      },
+      {
+       "name": "Chris Smalling",
        "reason": "injury",
        "verdict": "can't tell",
        "why": "not in this season's line-ups on record"
       }
      ],
      "level": null,
-     "games_on_record": 21
+     "games_on_record": 8
     },
-    "away": {
-     "out": [
-      {
-       "name": "Marc Bola",
-       "reason": "injury",
-       "verdict": "matters",
-       "why": "1.3 points a game with him, 0.6 without (10 and 11 games); 6% of their goals",
-       "record": {
-        "name": "Marc Bola",
-        "games": 21,
-        "played": 10,
-        "missed": 11,
-        "ppg_with": 1.3,
-        "ppg_without": 0.55,
-        "gf_with": 0.9,
-        "gf_without": 0.64,
-        "ga_with": 1.5,
-        "ga_without": 1.82,
-        "minutes_share": 0.3,
-        "goals": 1,
-        "goal_share": 0.06
-       }
-      },
-      {
-       "name": "Soumaila Coulibaly",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "0.9 points a game with him, 0.9 without (8 and 13 games)",
-       "record": {
-        "name": "Soumaila Coulibaly",
-        "games": 21,
-        "played": 8,
-        "missed": 13,
-        "ppg_with": 0.88,
-        "ppg_without": 0.92,
-        "gf_with": 0.62,
-        "gf_without": 0.85,
-        "ga_with": 1.62,
-        "ga_without": 1.69,
-        "minutes_share": 0.3,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Kr\u00e9pin Diatta",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 6 games this season; 17% of the minutes",
-       "record": {
-        "name": "Kr\u00e9pin Diatta",
-        "games": 21,
-        "played": 6,
-        "missed": 15,
-        "ppg_with": 1.17,
-        "ppg_without": 0.8,
-        "gf_with": 1.0,
-        "gf_without": 0.67,
-        "ga_with": 1.5,
-        "ga_without": 1.73,
-        "minutes_share": 0.17,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Antonio",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "not in this season's line-ups on record"
-      },
-      {
-       "name": "Chikovani",
-       "reason": "other",
-       "verdict": "can't tell",
-       "why": "not in this season's line-ups on record"
-      },
-      {
-       "name": "Jeremy Ngakia",
-       "reason": "other",
-       "verdict": "can't tell",
-       "why": "only 1 games this season; 1% of the minutes",
-       "record": {
-        "name": "Jeremy Ngakia",
-        "games": 21,
-        "played": 1,
-        "missed": 20,
-        "ppg_with": 0.0,
-        "ppg_without": 0.95,
-        "gf_with": 1.0,
-        "gf_without": 0.75,
-        "ga_with": 2.0,
-        "ga_without": 1.65,
-        "minutes_share": 0.01,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Edoardo Bove",
-       "reason": "other",
-       "verdict": "little difference",
-       "why": "0.8 points a game with him, 1.0 without (10 and 11 games)",
-       "record": {
-        "name": "Edoardo Bove",
-        "games": 21,
-        "played": 10,
-        "missed": 11,
-        "ppg_with": 0.8,
-        "ppg_without": 1.0,
-        "gf_with": 0.7,
-        "gf_without": 0.82,
-        "ga_with": 1.8,
-        "ga_without": 1.55,
-        "minutes_share": 0.31,
-        "goals": 1,
-        "goal_share": 0.06
-       }
-      }
-     ],
-     "level": "matters",
-     "games_on_record": 21
-    },
-    "warning": "Watford without Marc Bola (1.3 points a game with him, 0.6 without (10 and 11 games); 6% of their goals)"
+    "warning": "Liverpool without 3 players who had 40%+ of the season's minutes: Alexis Mac Allister, Bradley Barcola, Cody Gakpo"
    },
    "pick": {
-    "market": "1X2",
-    "selection": "Home",
-    "min_odds": 1.55,
+    "market": "Handicap",
+    "selection": "Home (-1.0)",
+    "min_odds": 1.52,
     "label": null,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.6121,
-    "normal": 0.4361,
-    "above_normal": 0.176,
+    "chance": 0.6265,
+    "normal": 0.3241,
+    "above_normal": 0.3024,
     "reliability": 1.0,
-    "jury": [
-     {
-      "juror": "The Routine",
-      "said": "Last 6 at this kind of ground that went the call's way: Birmingham City 4 of 6, Watford 5 of 6",
-      "yes": true
-     },
-     {
-      "juror": "The Form Reader",
-      "said": "Last 3 games that went the call's way: Birmingham City 1 of 3, Watford 2 of 3",
-      "yes": false
-     },
-     {
-      "juror": "The Mood",
-      "said": "Coming off a defeat (Birmingham City) and a defeat (Watford), the next game went the call's way: Birmingham City 4 of 6, Watford 3 of 6",
-      "yes": false
-     },
-     {
-      "juror": "The Witness",
-      "said": "Against sides from the same half of the table as today's opponent: Birmingham City 3 of 6, Watford 5 of 6",
-      "yes": false
-     },
-     {
-      "juror": "The Skeptic",
-      "said": "Looked for Birmingham City failing to score at home more than once: none",
-      "yes": true
-     },
-     {
-      "juror": "The Second Half",
-      "said": "Games where the call stood at half time and was lost after it: 0 of 12",
-      "yes": true
-     },
-     {
-      "juror": "The Traveller",
-      "said": "Birmingham City last played 3 days ago",
-      "yes": true
-     },
-     {
-      "juror": "Juror 8",
-      "said": "At this ground: 1-1 (2022), 0-1 (2024), 2-1 (2025)",
-      "yes": false
-     },
-     {
-      "juror": "The Doctor",
-      "said": "No team news yet",
-      "yes": null
-     },
-     {
-      "juror": "The Crowd",
-      "said": "Bookmakers: Birmingham City 1.44, Watford 6.75",
-      "yes": true
-     },
-     {
-      "juror": "The Doubter",
-      "said": "The bookmakers agree with each other",
-      "yes": true
-     },
-     {
-      "juror": "The Foreman",
-      "said": "10 of 11 jurors could see the case",
-      "yes": true
-     }
-    ],
-    "verdict": "7-4"
+    "jury": null,
+    "verdict": null
    },
    "live": {
-    "slug": "eng.2",
-    "event": "401880112",
-    "win": "(hg > ag)",
-    "push": null,
+    "slug": "uefa.champions",
+    "event": "401915369",
+    "win": "((hg + -1.0) > ag)",
+    "push": "((hg + -1.0) == ag)",
     "player": null
    },
    "prediction": {
@@ -268,981 +222,21 @@
    }
   },
   {
-   "fixture_id": 401880105,
-   "kickoff": "2026-12-08T20:45:00+01:00",
-   "competition": "Championship",
-   "round": "regular-season",
-   "home": "Wrexham",
-   "away": "Charlton Athletic",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/352.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/372.png",
-   "final_score": null,
-   "corner": "main",
-   "absences": {
-    "home": {
-     "out": [
-      {
-       "name": "Josh Windass",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 6 games this season; 18% of the minutes",
-       "record": {
-        "name": "Josh Windass",
-        "games": 20,
-        "played": 6,
-        "missed": 14,
-        "ppg_with": 1.5,
-        "ppg_without": 1.21,
-        "gf_with": 1.33,
-        "gf_without": 1.0,
-        "ga_with": 0.83,
-        "ga_without": 1.29,
-        "minutes_share": 0.18,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Sam Smith",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.0 points a game with him, 2.0 without (14 and 6 games)",
-       "record": {
-        "name": "Sam Smith",
-        "games": 20,
-        "played": 14,
-        "missed": 6,
-        "ppg_with": 1.0,
-        "ppg_without": 2.0,
-        "gf_with": 1.07,
-        "gf_without": 1.17,
-        "ga_with": 1.43,
-        "ga_without": 0.5,
-        "minutes_share": 0.32,
-        "goals": 1,
-        "goal_share": 0.05
-       }
-      },
-      {
-       "name": "Callum O'Hare",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.1 points a game with him, 1.4 without (8 and 12 games)",
-       "record": {
-        "name": "Callum O'Hare",
-        "games": 20,
-        "played": 8,
-        "missed": 12,
-        "ppg_with": 1.12,
-        "ppg_without": 1.42,
-        "gf_with": 1.12,
-        "gf_without": 1.08,
-        "ga_with": 1.75,
-        "ga_without": 0.75,
-        "minutes_share": 0.34,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Cacace",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "not in this season's line-ups on record"
-      },
-      {
-       "name": "Revan",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "not in this season's line-ups on record"
-      },
-      {
-       "name": "Ben Sheaf",
-       "reason": "injury",
-       "verdict": "matters",
-       "why": "1.8 points a game with him, 1.0 without (8 and 12 games)",
-       "record": {
-        "name": "Ben Sheaf",
-        "games": 20,
-        "played": 8,
-        "missed": 12,
-        "ppg_with": 1.75,
-        "ppg_without": 1.0,
-        "gf_with": 1.0,
-        "gf_without": 1.17,
-        "ga_with": 0.75,
-        "ga_without": 1.42,
-        "minutes_share": 0.18,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Nathan Broadhead",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "0.5 points a game with him, 1.5 without (4 and 16 games)",
-       "record": {
-        "name": "Nathan Broadhead",
-        "games": 20,
-        "played": 4,
-        "missed": 16,
-        "ppg_with": 0.5,
-        "ppg_without": 1.5,
-        "gf_with": 0.75,
-        "gf_without": 1.19,
-        "ga_with": 1.25,
-        "ga_without": 1.12,
-        "minutes_share": 0.15,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Issa Kabor\u00e9",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.3 points a game with him, 1.2 without (15 and 5 games)",
-       "record": {
-        "name": "Issa Kabor\u00e9",
-        "games": 20,
-        "played": 15,
-        "missed": 5,
-        "ppg_with": 1.33,
-        "ppg_without": 1.2,
-        "gf_with": 1.2,
-        "gf_without": 0.8,
-        "ga_with": 1.27,
-        "ga_without": 0.8,
-        "minutes_share": 0.51,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      }
-     ],
-     "level": "matters",
-     "games_on_record": 20
-    },
-    "away": {
-     "out": [
-      {
-       "name": "Collins Sichenje",
-       "reason": "injury",
-       "verdict": "matters",
-       "why": "2.2 points a game with him, 1.0 without (4 and 17 games)",
-       "record": {
-        "name": "Collins Sichenje",
-        "games": 21,
-        "played": 4,
-        "missed": 17,
-        "ppg_with": 2.25,
-        "ppg_without": 1.0,
-        "gf_with": 2.0,
-        "gf_without": 0.94,
-        "ga_with": 2.0,
-        "ga_without": 1.47,
-        "minutes_share": 0.07,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Nathaniel Chalobah",
-       "reason": "injury",
-       "verdict": "matters",
-       "why": "2.0 points a game with him, 0.9 without (6 and 15 games)",
-       "record": {
-        "name": "Nathaniel Chalobah",
-        "games": 21,
-        "played": 6,
-        "missed": 15,
-        "ppg_with": 2.0,
-        "ppg_without": 0.93,
-        "gf_with": 1.33,
-        "gf_without": 1.07,
-        "ga_with": 1.17,
-        "ga_without": 1.73,
-        "minutes_share": 0.19,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Robert Apter",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 2 games this season; 6% of the minutes",
-       "record": {
-        "name": "Robert Apter",
-        "games": 21,
-        "played": 2,
-        "missed": 19,
-        "ppg_with": 0.0,
-        "ppg_without": 1.37,
-        "gf_with": 0.5,
-        "gf_without": 1.21,
-        "ga_with": 4.5,
-        "ga_without": 1.26,
-        "minutes_share": 0.06,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "William Mannion",
-       "reason": "injury",
-       "verdict": "matters",
-       "why": "1.8 points a game with him, 1.1 without (5 and 16 games)",
-       "record": {
-        "name": "William Mannion",
-        "games": 21,
-        "played": 5,
-        "missed": 16,
-        "ppg_with": 1.8,
-        "ppg_without": 1.06,
-        "gf_with": 1.6,
-        "gf_without": 1.0,
-        "ga_with": 1.2,
-        "ga_without": 1.69,
-        "minutes_share": 0.24,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Micah Mbick",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.1 points a game with him, 1.3 without (9 and 12 games)",
-       "record": {
-        "name": "Micah Mbick",
-        "games": 21,
-        "played": 9,
-        "missed": 12,
-        "ppg_with": 1.11,
-        "ppg_without": 1.33,
-        "gf_with": 1.0,
-        "gf_without": 1.25,
-        "ga_with": 1.89,
-        "ga_without": 1.33,
-        "minutes_share": 0.17,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Kayne Ramsay",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "0.8 points a game with him, 1.4 without (6 and 15 games)",
-       "record": {
-        "name": "Kayne Ramsay",
-        "games": 21,
-        "played": 6,
-        "missed": 15,
-        "ppg_with": 0.83,
-        "ppg_without": 1.4,
-        "gf_with": 1.0,
-        "gf_without": 1.2,
-        "ga_with": 2.0,
-        "ga_without": 1.4,
-        "minutes_share": 0.2,
-        "goals": 1,
-        "goal_share": 0.04
-       }
-      }
-     ],
-     "level": "matters",
-     "games_on_record": 21
-    },
-    "warning": "Wrexham without Ben Sheaf (1.8 points a game with him, 1.0 without (8 and 12 games)). Charlton Athletic without Collins Sichenje (2.2 points a game with him, 1.0 without (4 and 17 games)); Nathaniel Chalobah (2.0 points a game with him, 0.9 without (6 and 15 games)); William Mannion (1.8 points a game with him, 1.1 without (5 and 16 games))"
-   },
-   "pick": {
-    "market": "Home No Bet",
-    "selection": "Draw",
-    "min_odds": 1.54,
-    "label": null,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false,
-    "chance": 0.615,
-    "normal": 0.4619,
-    "above_normal": 0.1531,
-    "reliability": 1.0,
-    "jury": null,
-    "verdict": null
-   },
-   "live": {
-    "slug": "eng.2",
-    "event": "401880105",
-    "win": "(hg == ag)",
-    "push": "(hg > ag)",
-    "player": null
-   },
-   "prediction": {
-    "score": "1-1",
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401915284,
-   "kickoff": "2026-12-08T21:00:00+01:00",
+   "fixture_id": 401915282,
+   "kickoff": "2026-12-09T18:45:00+01:00",
    "competition": "UEFA Champions League",
    "round": "league-phase",
-   "home": "Bayern Munich",
-   "away": "Slavia Prague",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/494.png",
+   "home": "Slovan Bratislava",
+   "away": "Shakhtar Donetsk",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/521.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/493.png",
    "final_score": null,
    "corner": "main",
    "absences": {
     "home": {
      "out": [
       {
-       "name": "Harry Kane",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 15 games this season; 65% of the minutes; 17% of their goals",
-       "record": {
-        "name": "Harry Kane",
-        "games": 20,
-        "played": 15,
-        "missed": 5,
-        "ppg_with": 2.2,
-        "ppg_without": 2.0,
-        "gf_with": 3.07,
-        "gf_without": 2.8,
-        "ga_with": 1.07,
-        "ga_without": 0.8,
-        "minutes_share": 0.65,
-        "goals": 10,
-        "goal_share": 0.17
-       }
-      },
-      {
-       "name": "Jamal Musiala",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.8 points a game with him, 2.3 without (6 and 14 games)",
-       "record": {
-        "name": "Jamal Musiala",
-        "games": 20,
-        "played": 6,
-        "missed": 14,
-        "ppg_with": 1.83,
-        "ppg_without": 2.29,
-        "gf_with": 2.67,
-        "gf_without": 3.14,
-        "ga_with": 0.67,
-        "ga_without": 1.14,
-        "minutes_share": 0.14,
-        "goals": 2,
-        "goal_share": 0.03
-       }
-      },
-      {
-       "name": "Manuel Neuer",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "2.2 points a game with him, 2.1 without (8 and 12 games)",
-       "record": {
-        "name": "Manuel Neuer",
-        "games": 20,
-        "played": 8,
-        "missed": 12,
-        "ppg_with": 2.25,
-        "ppg_without": 2.08,
-        "gf_with": 3.12,
-        "gf_without": 2.92,
-        "ga_with": 0.75,
-        "ga_without": 1.17,
-        "minutes_share": 0.39,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Alphonso Davies",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 14 games this season; 42% of the minutes; 5% of their goals",
-       "record": {
-        "name": "Alphonso Davies",
-        "games": 20,
-        "played": 14,
-        "missed": 6,
-        "ppg_with": 2.29,
-        "ppg_without": 1.83,
-        "gf_with": 3.21,
-        "gf_without": 2.5,
-        "ga_with": 1.07,
-        "ga_without": 0.83,
-        "minutes_share": 0.42,
-        "goals": 3,
-        "goal_share": 0.05
-       }
-      },
-      {
-       "name": "Serge Gnabry",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "2.1 points a game with him, 2.1 without (7 and 13 games)",
-       "record": {
-        "name": "Serge Gnabry",
-        "games": 20,
-        "played": 7,
-        "missed": 13,
-        "ppg_with": 2.14,
-        "ppg_without": 2.15,
-        "gf_with": 4.0,
-        "gf_without": 2.46,
-        "ga_with": 1.29,
-        "ga_without": 0.85,
-        "minutes_share": 0.19,
-        "goals": 1,
-        "goal_share": 0.02
-       }
-      },
-      {
-       "name": "Konrad Laimer",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "2.0 points a game with him, 2.6 without (15 and 5 games)",
-       "record": {
-        "name": "Konrad Laimer",
-        "games": 20,
-        "played": 15,
-        "missed": 5,
-        "ppg_with": 2.0,
-        "ppg_without": 2.6,
-        "gf_with": 2.8,
-        "gf_without": 3.6,
-        "ga_with": 1.07,
-        "ga_without": 0.8,
-        "minutes_share": 0.6,
-        "goals": 2,
-        "goal_share": 0.03
-       }
-      },
-      {
-       "name": "Ismael Saibari",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 13 games this season; 37% of the minutes; 5% of their goals",
-       "record": {
-        "name": "Ismael Saibari",
-        "games": 20,
-        "played": 13,
-        "missed": 7,
-        "ppg_with": 2.23,
-        "ppg_without": 2.0,
-        "gf_with": 3.62,
-        "gf_without": 1.86,
-        "ga_with": 1.15,
-        "ga_without": 0.71,
-        "minutes_share": 0.37,
-        "goals": 3,
-        "goal_share": 0.05
-       }
-      },
-      {
-       "name": "Jonas Urbig",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "2.1 points a game with him, 2.2 without (12 and 8 games)",
-       "record": {
-        "name": "Jonas Urbig",
-        "games": 20,
-        "played": 12,
-        "missed": 8,
-        "ppg_with": 2.08,
-        "ppg_without": 2.25,
-        "gf_with": 3.0,
-        "gf_without": 3.0,
-        "ga_with": 1.25,
-        "ga_without": 0.62,
-        "minutes_share": 0.55,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Dayot Upamecano",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "2.1 points a game with him, 2.5 without (16 and 4 games)",
-       "record": {
-        "name": "Dayot Upamecano",
-        "games": 20,
-        "played": 16,
-        "missed": 4,
-        "ppg_with": 2.06,
-        "ppg_without": 2.5,
-        "gf_with": 3.06,
-        "gf_without": 2.75,
-        "ga_with": 1.12,
-        "ga_without": 0.5,
-        "minutes_share": 0.73,
-        "goals": 5,
-        "goal_share": 0.08
-       }
-      }
-     ],
-     "level": "many",
-     "games_on_record": 20
-    },
-    "away": {
-     "out": [
-      {
-       "name": "\u0160turm",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 5 of the club's games on record"
-      },
-      {
-       "name": "Kol\u00e1\u0159",
-       "reason": "other",
-       "verdict": "can't tell",
-       "why": "only 5 of the club's games on record"
-      },
-      {
-       "name": "Ogbu",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 5 of the club's games on record"
-      },
-      {
-       "name": "Chaloupek",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 5 of the club's games on record"
-      },
-      {
-       "name": "Moses",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 5 of the club's games on record"
-      },
-      {
-       "name": "Kant\u00e9",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 5 of the club's games on record"
-      },
-      {
-       "name": "Ouanda",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 5 of the club's games on record"
-      },
-      {
-       "name": "Provod",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 5 of the club's games on record"
-      },
-      {
-       "name": "Chor\u00fd",
-       "reason": "other",
-       "verdict": "can't tell",
-       "why": "only 5 of the club's games on record"
-      },
-      {
-       "name": "Diakit\u00e9",
-       "reason": "other",
-       "verdict": "can't tell",
-       "why": "only 5 of the club's games on record"
-      }
-     ],
-     "level": null,
-     "games_on_record": 5
-    },
-    "warning": "Bayern Munich without 5 players who had 40%+ of the season's minutes: Harry Kane, Alphonso Davies, Konrad Laimer, Jonas Urbig, Dayot Upamecano"
-   },
-   "pick": {
-    "market": "Handicap",
-    "selection": "Home (-2.0)",
-    "min_odds": 1.36,
-    "label": null,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false,
-    "chance": 0.6995,
-    "normal": 0.1485,
-    "above_normal": 0.551,
-    "reliability": 1.0,
-    "jury": null,
-    "verdict": null
-   },
-   "live": {
-    "slug": "uefa.champions",
-    "event": "401915284",
-    "win": "((hg + -2.0) > ag)",
-    "push": "((hg + -2.0) == ag)",
-    "player": null
-   },
-   "prediction": {
-    "score": "4-0",
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401915287,
-   "kickoff": "2026-12-08T21:00:00+01:00",
-   "competition": "UEFA Champions League",
-   "round": "league-phase",
-   "home": "Napoli",
-   "away": "Club Brugge",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/570.png",
-   "final_score": null,
-   "corner": "main",
-   "absences": {
-    "home": {
-     "out": [
-      {
-       "name": "Alex Meret",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.0 points a game with him, 1.4 without (10 and 9 games)",
-       "record": {
-        "name": "Alex Meret",
-        "games": 19,
-        "played": 10,
-        "missed": 9,
-        "ppg_with": 1.0,
-        "ppg_without": 1.44,
-        "gf_with": 1.6,
-        "gf_without": 1.22,
-        "ga_with": 1.9,
-        "ga_without": 1.0,
-        "minutes_share": 0.51,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Antonio Vergara",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 10 games this season; 27% of the minutes; 4% of their goals",
-       "record": {
-        "name": "Antonio Vergara",
-        "games": 19,
-        "played": 10,
-        "missed": 9,
-        "ppg_with": 1.4,
-        "ppg_without": 1.0,
-        "gf_with": 1.5,
-        "gf_without": 1.33,
-        "ga_with": 1.5,
-        "ga_without": 1.44,
-        "minutes_share": 0.27,
-        "goals": 1,
-        "goal_share": 0.04
-       }
-      },
-      {
-       "name": "Luca Marianucci",
-       "reason": "other",
-       "verdict": "little difference",
-       "why": "1.0 points a game with him, 1.2 without (3 and 16 games)",
-       "record": {
-        "name": "Luca Marianucci",
-        "games": 19,
-        "played": 3,
-        "missed": 16,
-        "ppg_with": 1.0,
-        "ppg_without": 1.25,
-        "gf_with": 1.33,
-        "gf_without": 1.44,
-        "ga_with": 1.33,
-        "ga_without": 1.5,
-        "minutes_share": 0.08,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Buongiorno",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "not in this season's line-ups on record"
-      },
-      {
-       "name": "Stanislav Lobotka",
-       "reason": "injury",
-       "verdict": "matters",
-       "why": "1.4 points a game with him, 0.9 without (12 and 7 games); 4% of their goals",
-       "record": {
-        "name": "Stanislav Lobotka",
-        "games": 19,
-        "played": 12,
-        "missed": 7,
-        "ppg_with": 1.42,
-        "ppg_without": 0.86,
-        "gf_with": 1.83,
-        "gf_without": 0.71,
-        "ga_with": 1.5,
-        "ga_without": 1.43,
-        "minutes_share": 0.45,
-        "goals": 1,
-        "goal_share": 0.04
-       }
-      },
-      {
-       "name": "Alisson Santos",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "0.6 points a game with him, 1.4 without (5 and 14 games)",
-       "record": {
-        "name": "Alisson Santos",
-        "games": 19,
-        "played": 5,
-        "missed": 14,
-        "ppg_with": 0.6,
-        "ppg_without": 1.43,
-        "gf_with": 1.0,
-        "gf_without": 1.57,
-        "ga_with": 1.4,
-        "ga_without": 1.5,
-        "minutes_share": 0.15,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Beno\u00eet Badiashile",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "0.8 points a game with him, 1.4 without (5 and 14 games)",
-       "record": {
-        "name": "Beno\u00eet Badiashile",
-        "games": 19,
-        "played": 5,
-        "missed": 14,
-        "ppg_with": 0.8,
-        "ppg_without": 1.36,
-        "gf_with": 1.8,
-        "gf_without": 1.29,
-        "ga_with": 2.0,
-        "ga_without": 1.29,
-        "minutes_share": 0.21,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Giovanni Di Lorenzo",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.2 points a game with him, 1.2 without (14 and 5 games)",
-       "record": {
-        "name": "Giovanni Di Lorenzo",
-        "games": 19,
-        "played": 14,
-        "missed": 5,
-        "ppg_with": 1.21,
-        "ppg_without": 1.2,
-        "gf_with": 1.57,
-        "gf_without": 1.0,
-        "ga_with": 1.5,
-        "ga_without": 1.4,
-        "minutes_share": 0.71,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Ngonge",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "not in this season's line-ups on record"
-      },
-      {
-       "name": "Folorunsho",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "not in this season's line-ups on record"
-      }
-     ],
-     "level": "matters",
-     "games_on_record": 19
-    },
-    "away": {
-     "out": [
-      {
-       "name": "Ordo\u00f1ez",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "not in this season's line-ups on record"
-      }
-     ],
-     "level": null,
-     "games_on_record": 18
-    },
-    "warning": "Napoli without Stanislav Lobotka (1.4 points a game with him, 0.9 without (12 and 7 games); 4% of their goals). Napoli without 3 players who had 40%+ of the season's minutes: Alex Meret, Stanislav Lobotka, Giovanni Di Lorenzo"
-   },
-   "pick": {
-    "market": "Over/Under",
-    "selection": "Over 3",
-    "min_odds": 1.57,
-    "label": null,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false,
-    "chance": 0.6037,
-    "normal": 0.4369,
-    "above_normal": 0.1668,
-    "reliability": 1.0,
-    "jury": null,
-    "verdict": null
-   },
-   "live": {
-    "slug": "uefa.champions",
-    "event": "401915287",
-    "win": "(tg > 3.0)",
-    "push": "(tg == 3)",
-    "player": null
-   },
-   "prediction": {
-    "score": "2-2",
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401915372,
-   "kickoff": "2026-12-08T18:45:00+01:00",
-   "competition": "UEFA Champions League",
-   "round": "league-phase",
-   "home": "Villarreal",
-   "away": "Sabah FK",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21922.png",
-   "final_score": null,
-   "corner": "main",
-   "absences": {
-    "home": {
-     "out": [
-      {
-       "name": "Renato Veiga",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.3 points a game with him, 2.5 without (18 and 4 games)",
-       "record": {
-        "name": "Renato Veiga",
-        "games": 22,
-        "played": 18,
-        "missed": 4,
-        "ppg_with": 1.28,
-        "ppg_without": 2.5,
-        "gf_with": 1.67,
-        "gf_without": 2.5,
-        "ga_with": 1.83,
-        "ga_without": 0.5,
-        "minutes_share": 0.81,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Alassane Diatta",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 2 games this season; 6% of the minutes; 3% of their goals",
-       "record": {
-        "name": "Alassane Diatta",
-        "games": 22,
-        "played": 2,
-        "missed": 20,
-        "ppg_with": 1.5,
-        "ppg_without": 1.5,
-        "gf_with": 3.5,
-        "gf_without": 1.65,
-        "ga_with": 1.5,
-        "ga_without": 1.6,
-        "minutes_share": 0.06,
-        "goals": 1,
-        "goal_share": 0.03
-       }
-      },
-      {
-       "name": "Nathan Saliba",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.3 points a game with him, 1.7 without (10 and 12 games)",
-       "record": {
-        "name": "Nathan Saliba",
-        "games": 22,
-        "played": 10,
-        "missed": 12,
-        "ppg_with": 1.3,
-        "ppg_without": 1.67,
-        "gf_with": 1.9,
-        "gf_without": 1.75,
-        "ga_with": 1.6,
-        "ga_without": 1.58,
-        "minutes_share": 0.29,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Juan Foyth",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.1 points a game with him, 1.7 without (8 and 14 games)",
-       "record": {
-        "name": "Juan Foyth",
-        "games": 22,
-        "played": 8,
-        "missed": 14,
-        "ppg_with": 1.12,
-        "ppg_without": 1.71,
-        "gf_with": 1.5,
-        "gf_without": 2.0,
-        "ga_with": 1.5,
-        "ga_without": 1.64,
-        "minutes_share": 0.27,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Ilias Akhomach",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.3 points a game with him, 1.6 without (9 and 13 games)",
-       "record": {
-        "name": "Ilias Akhomach",
-        "games": 22,
-        "played": 9,
-        "missed": 13,
-        "ppg_with": 1.33,
-        "ppg_without": 1.62,
-        "gf_with": 1.56,
-        "gf_without": 2.0,
-        "ga_with": 1.33,
-        "ga_without": 1.77,
-        "minutes_share": 0.22,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      }
-     ],
-     "level": null,
-     "games_on_record": 22
-    },
-    "away": {
-     "out": [
-      {
-       "name": "Aden McCarthy",
-       "reason": "suspension",
-       "verdict": "can't tell",
-       "why": "only 5 of the club's games on record"
-      },
-      {
-       "name": "Aleksey Isayev",
+       "name": "Andra\u017e \u0160porar",
        "reason": "injury",
        "verdict": "can't tell",
        "why": "only 5 of the club's games on record"
@@ -1251,471 +245,31 @@
      "level": null,
      "games_on_record": 5
     },
-    "warning": null
-   },
-   "pick": {
-    "market": "Handicap",
-    "selection": "Home (-2.0)",
-    "min_odds": 1.65,
-    "label": null,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false,
-    "chance": 0.5748,
-    "normal": 0.1485,
-    "above_normal": 0.4263,
-    "reliability": 1.0,
-    "jury": null,
-    "verdict": null
-   },
-   "live": {
-    "slug": "uefa.champions",
-    "event": "401915372",
-    "win": "((hg + -2.0) > ag)",
-    "push": "((hg + -2.0) == ag)",
-    "player": null
-   },
-   "prediction": {
-    "score": "3-0",
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401915286,
-   "kickoff": "2026-12-08T21:00:00+01:00",
-   "competition": "UEFA Champions League",
-   "round": "league-phase",
-   "home": "Aston Villa",
-   "away": "Paris Saint-Germain",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png",
-   "final_score": null,
-   "corner": "main",
-   "absences": {
-    "home": {
-     "out": [
-      {
-       "name": "Onana",
-       "reason": "Knee injury - Unknown return date",
-       "verdict": "can't tell",
-       "why": "not in this season's line-ups on record"
-      },
-      {
-       "name": "Matteo Ruggeri",
-       "reason": "Hamstring injury - Expected back 13 Dec",
-       "verdict": "little difference",
-       "why": "1.6 points a game with him, 1.4 without (5 and 16 games)",
-       "record": {
-        "name": "Matteo Ruggeri",
-        "games": 21,
-        "played": 5,
-        "missed": 16,
-        "ppg_with": 1.6,
-        "ppg_without": 1.44,
-        "gf_with": 1.6,
-        "gf_without": 1.75,
-        "ga_with": 1.8,
-        "ga_without": 1.56,
-        "minutes_share": 0.16,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Amadou Onana",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "not in this season's line-ups on record"
-      },
-      {
-       "name": "Tyrone Mings",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.4 points a game with him, 1.6 without (10 and 11 games)",
-       "record": {
-        "name": "Tyrone Mings",
-        "games": 21,
-        "played": 10,
-        "missed": 11,
-        "ppg_with": 1.4,
-        "ppg_without": 1.55,
-        "gf_with": 1.3,
-        "gf_without": 2.09,
-        "ga_with": 1.6,
-        "ga_without": 1.64,
-        "minutes_share": 0.41,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      }
-     ],
-     "level": null,
-     "games_on_record": 21
-    },
     "away": {
      "out": [
       {
-       "name": "Khvicha Kvaratskhelia",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "2.2 points a game with him, 2.8 without (9 and 9 games)",
-       "record": {
-        "name": "Khvicha Kvaratskhelia",
-        "games": 18,
-        "played": 9,
-        "missed": 9,
-        "ppg_with": 2.22,
-        "ppg_without": 2.78,
-        "gf_with": 2.44,
-        "gf_without": 3.22,
-        "ga_with": 1.44,
-        "ga_without": 0.67,
-        "minutes_share": 0.3,
-        "goals": 1,
-        "goal_share": 0.02
-       }
-      },
-      {
-       "name": "D\u00e9sir\u00e9 Dou\u00e9",
-       "reason": "injury",
+       "name": "Kaua Elias",
+       "reason": "other",
        "verdict": "can't tell",
-       "why": "only 13 games this season; 49% of the minutes; 10% of their goals",
-       "record": {
-        "name": "D\u00e9sir\u00e9 Dou\u00e9",
-        "games": 18,
-        "played": 13,
-        "missed": 5,
-        "ppg_with": 2.46,
-        "ppg_without": 2.6,
-        "gf_with": 2.62,
-        "gf_without": 3.4,
-        "ga_with": 1.15,
-        "ga_without": 0.8,
-        "minutes_share": 0.49,
-        "goals": 5,
-        "goal_share": 0.1
-       }
+       "why": "only 5 of the club's games on record"
       },
       {
-       "name": "Alessandro Longoni",
-       "reason": "injury",
+       "name": "Pedrinho",
+       "reason": "other",
        "verdict": "can't tell",
-       "why": "not in this season's line-ups on record"
+       "why": "only 5 of the club's games on record"
       },
       {
-       "name": "Fabi\u00e1n Ruiz",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "2.4 points a game with him, 3.0 without (14 and 4 games)",
-       "record": {
-        "name": "Fabi\u00e1n Ruiz",
-        "games": 18,
-        "played": 14,
-        "missed": 4,
-        "ppg_with": 2.36,
-        "ppg_without": 3.0,
-        "gf_with": 2.79,
-        "gf_without": 3.0,
-        "ga_with": 1.21,
-        "ga_without": 0.5,
-        "minutes_share": 0.59,
-        "goals": 4,
-        "goal_share": 0.08
-       }
+       "name": "Eguinaldo",
+       "reason": "other",
+       "verdict": "can't tell",
+       "why": "only 5 of the club's games on record"
       }
      ],
      "level": null,
-     "games_on_record": 18
+     "games_on_record": 5
     },
     "warning": null
-   },
-   "pick": {
-    "market": "1X2",
-    "selection": "Away",
-    "min_odds": 1.44,
-    "label": null,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false,
-    "chance": 0.6598,
-    "normal": 0.3183,
-    "above_normal": 0.3415,
-    "reliability": 1.0,
-    "jury": [
-     {
-      "juror": "The Routine",
-      "said": "Last 6 at this kind of ground that went the call's way: Aston Villa 0 of 6, Paris Saint-Germain 6 of 6",
-      "yes": false
-     },
-     {
-      "juror": "The Form Reader",
-      "said": "Last 3 games that went the call's way: Aston Villa 0 of 3, Paris Saint-Germain 3 of 3",
-      "yes": false
-     },
-     {
-      "juror": "The Mood",
-      "said": "Coming off a draw (Aston Villa) and a win (Paris Saint-Germain), the next game went the call's way: Aston Villa 1 of 6, Paris Saint-Germain 6 of 6",
-      "yes": false
-     },
-     {
-      "juror": "The Witness",
-      "said": "Against sides from the same half of the table as today's opponent: Aston Villa 2 of 6, Paris Saint-Germain 6 of 6",
-      "yes": false
-     },
-     {
-      "juror": "The Skeptic",
-      "said": "Looked for Paris Saint-Germain failing to score away more than once: none",
-      "yes": true
-     },
-     {
-      "juror": "The Second Half",
-      "said": "Games where the call stood at half time and was lost after it: 2 of 12",
-      "yes": false
-     },
-     {
-      "juror": "The Traveller",
-      "said": "Paris Saint-Germain last played 4 days ago",
-      "yes": true
-     },
-     {
-      "juror": "Juror 8",
-      "said": "These clubs haven't met at this ground in five years",
-      "yes": null
-     },
-     {
-      "juror": "The Doctor",
-      "said": "Paris Saint-Germain missing 0, the other side 3",
-      "yes": true
-     },
-     {
-      "juror": "The Crowd",
-      "said": "Bookmakers: Aston Villa 3.54, Paris Saint-Germain 2",
-      "yes": false
-     },
-     {
-      "juror": "The Doubter",
-      "said": "The bookmakers agree with each other",
-      "yes": true
-     },
-     {
-      "juror": "The Foreman",
-      "said": "10 of 11 jurors could see the case",
-      "yes": true
-     }
-    ],
-    "verdict": "5-6"
-   },
-   "live": {
-    "slug": "uefa.champions",
-    "event": "401915286",
-    "win": "(hg < ag)",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "0-2",
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401915371,
-   "kickoff": "2026-12-08T21:00:00+01:00",
-   "competition": "UEFA Champions League",
-   "round": "league-phase",
-   "home": "Manchester United",
-   "away": "RB Leipzig",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11420.png",
-   "final_score": null,
-   "corner": "main",
-   "absences": {
-    "home": {
-     "out": [
-      {
-       "name": "Youri Tielemans",
-       "reason": "reported out",
-       "verdict": "can't tell",
-       "why": "played 10 of 10 games; 76% of the minutes; 7% of their goals",
-       "record": {
-        "name": "Youri Tielemans",
-        "games": 10,
-        "played": 10,
-        "missed": 0,
-        "ppg_with": 0.8,
-        "ppg_without": null,
-        "gf_with": 1.5,
-        "gf_without": null,
-        "ga_with": 2.9,
-        "ga_without": null,
-        "minutes_share": 0.76,
-        "goals": 1,
-        "goal_share": 0.07
-       }
-      },
-      {
-       "name": "Leny Yoro",
-       "reason": "reported out",
-       "verdict": "can't tell",
-       "why": "played 8 of 10 games; 80% of the minutes",
-       "record": {
-        "name": "Leny Yoro",
-        "games": 10,
-        "played": 8,
-        "missed": 2,
-        "ppg_with": 1.0,
-        "ppg_without": 0.0,
-        "gf_with": 1.75,
-        "gf_without": 0.5,
-        "ga_with": 3.0,
-        "ga_without": 2.5,
-        "minutes_share": 0.8,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Marcus Rashford",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 2 games this season; 15% of the minutes",
-       "record": {
-        "name": "Marcus Rashford",
-        "games": 10,
-        "played": 2,
-        "missed": 8,
-        "ppg_with": 0.0,
-        "ppg_without": 1.0,
-        "gf_with": 0.0,
-        "gf_without": 1.88,
-        "ga_with": 1.5,
-        "ga_without": 3.25,
-        "minutes_share": 0.15,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Lisandro Mart\u00ednez",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "played 8 of 10 games; 68% of the minutes; 7% of their goals",
-       "record": {
-        "name": "Lisandro Mart\u00ednez",
-        "games": 10,
-        "played": 8,
-        "missed": 2,
-        "ppg_with": 0.88,
-        "ppg_without": 0.5,
-        "gf_with": 1.25,
-        "gf_without": 2.5,
-        "ga_with": 2.62,
-        "ga_without": 4.0,
-        "minutes_share": 0.68,
-        "goals": 1,
-        "goal_share": 0.07
-       }
-      },
-      {
-       "name": "Carlos Baleba",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 3 games this season; 18% of the minutes",
-       "record": {
-        "name": "Carlos Baleba",
-        "games": 10,
-        "played": 3,
-        "missed": 7,
-        "ppg_with": 1.0,
-        "ppg_without": 0.71,
-        "gf_with": 1.33,
-        "gf_without": 1.57,
-        "ga_with": 2.67,
-        "ga_without": 3.0,
-        "minutes_share": 0.18,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Benjamin Sesko",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 2 games this season; 10% of the minutes; 7% of their goals",
-       "record": {
-        "name": "Benjamin Sesko",
-        "games": 10,
-        "played": 2,
-        "missed": 8,
-        "ppg_with": 1.5,
-        "ppg_without": 0.62,
-        "gf_with": 2.0,
-        "gf_without": 1.38,
-        "ga_with": 0.5,
-        "ga_without": 3.5,
-        "minutes_share": 0.1,
-        "goals": 1,
-        "goal_share": 0.07
-       }
-      }
-     ],
-     "level": "many",
-     "games_on_record": 10
-    },
-    "away": {
-     "out": [
-      {
-       "name": "Marc Guiu",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 2 games this season; 5% of the minutes",
-       "record": {
-        "name": "Marc Guiu",
-        "games": 20,
-        "played": 2,
-        "missed": 18,
-        "ppg_with": 0.0,
-        "ppg_without": 2.06,
-        "gf_with": 1.0,
-        "gf_without": 3.0,
-        "ga_with": 3.5,
-        "ga_without": 1.61,
-        "minutes_share": 0.05,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Santiago Seiwald",
-       "reason": "other",
-       "verdict": "can't tell",
-       "why": "not in this season's line-ups on record"
-      },
-      {
-       "name": "Maxime Est\u00e8ve",
-       "reason": "other",
-       "verdict": "little difference",
-       "why": "1.8 points a game with him, 1.9 without (9 and 11 games)",
-       "record": {
-        "name": "Maxime Est\u00e8ve",
-        "games": 20,
-        "played": 9,
-        "missed": 11,
-        "ppg_with": 1.78,
-        "ppg_without": 1.91,
-        "gf_with": 2.89,
-        "gf_without": 2.73,
-        "ga_with": 1.89,
-        "ga_without": 1.73,
-        "minutes_share": 0.32,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      }
-     ],
-     "level": null,
-     "games_on_record": 20
-    },
-    "warning": "Manchester United without 3 players who had 40%+ of the season's minutes: Youri Tielemans, Leny Yoro, Lisandro Mart\u00ednez"
    },
    "pick": {
     "market": "1st Half - Handicap",
@@ -1725,1243 +279,18 @@
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.699,
+    "chance": 0.7011,
     "normal": 0.4074,
-    "above_normal": 0.2916,
+    "above_normal": 0.2937,
     "reliability": 1.0,
     "jury": null,
     "verdict": null
    },
    "live": {
     "slug": "uefa.champions",
-    "event": "401915371",
+    "event": "401915282",
     "win": "((ag1 + 0.0) > hg1)",
     "push": "((ag1 + 0.0) == hg1)",
-    "player": null
-   },
-   "prediction": {
-    "score": "0-2",
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401915285,
-   "kickoff": "2026-12-08T21:00:00+01:00",
-   "competition": "UEFA Champions League",
-   "round": "league-phase",
-   "home": "Barcelona",
-   "away": "Manchester City",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
-   "final_score": null,
-   "corner": "main",
-   "absences": {
-    "home": {
-     "out": [
-      {
-       "name": "Pedri",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "played 21 of 21 games; 76% of the minutes; 1% of their goals",
-       "record": {
-        "name": "Pedri",
-        "games": 21,
-        "played": 21,
-        "missed": 0,
-        "ppg_with": 2.71,
-        "ppg_without": null,
-        "gf_with": 3.81,
-        "gf_without": null,
-        "ga_with": 1.19,
-        "ga_without": null,
-        "minutes_share": 0.76,
-        "goals": 1,
-        "goal_share": 0.01
-       }
-      },
-      {
-       "name": "Lamine Yamal",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "played 19 of 21 games; 85% of the minutes; 19% of their goals",
-       "record": {
-        "name": "Lamine Yamal",
-        "games": 21,
-        "played": 19,
-        "missed": 2,
-        "ppg_with": 2.68,
-        "ppg_without": 3.0,
-        "gf_with": 3.79,
-        "gf_without": 4.0,
-        "ga_with": 1.21,
-        "ga_without": 1.0,
-        "minutes_share": 0.85,
-        "goals": 15,
-        "goal_share": 0.19
-       }
-      },
-      {
-       "name": "Frenkie de Jong",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "2.6 points a game with him, 2.8 without (7 and 14 games)",
-       "record": {
-        "name": "Frenkie de Jong",
-        "games": 21,
-        "played": 7,
-        "missed": 14,
-        "ppg_with": 2.57,
-        "ppg_without": 2.79,
-        "gf_with": 3.43,
-        "gf_without": 4.0,
-        "ga_with": 1.14,
-        "ga_without": 1.21,
-        "minutes_share": 0.19,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Andreas Christensen",
-       "reason": "injury",
-       "verdict": "matters",
-       "why": "3.0 points a game with him, 2.5 without (10 and 11 games)",
-       "record": {
-        "name": "Andreas Christensen",
-        "games": 21,
-        "played": 10,
-        "missed": 11,
-        "ppg_with": 3.0,
-        "ppg_without": 2.45,
-        "gf_with": 4.3,
-        "gf_without": 3.36,
-        "ga_with": 1.1,
-        "ga_without": 1.27,
-        "minutes_share": 0.29,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Xavi Espart",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "2.3 points a game with him, 3.0 without (9 and 12 games)",
-       "record": {
-        "name": "Xavi Espart",
-        "games": 21,
-        "played": 9,
-        "missed": 12,
-        "ppg_with": 2.33,
-        "ppg_without": 3.0,
-        "gf_with": 3.56,
-        "gf_without": 4.0,
-        "ga_with": 1.33,
-        "ga_without": 1.08,
-        "minutes_share": 0.39,
-        "goals": 2,
-        "goal_share": 0.03
-       }
-      },
-      {
-       "name": "Roony Bardghji",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "not in this season's line-ups on record"
-      },
-      {
-       "name": "Hamza Abdelkarim",
-       "reason": "other",
-       "verdict": "can't tell",
-       "why": "only 2 games this season; 3% of the minutes",
-       "record": {
-        "name": "Hamza Abdelkarim",
-        "games": 21,
-        "played": 2,
-        "missed": 19,
-        "ppg_with": 3.0,
-        "ppg_without": 2.68,
-        "gf_with": 4.0,
-        "gf_without": 3.79,
-        "ga_with": 1.0,
-        "ga_without": 1.21,
-        "minutes_share": 0.03,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      }
-     ],
-     "level": "matters",
-     "games_on_record": 21
-    },
-    "away": {
-     "out": [
-      {
-       "name": "Mateo Kovacic",
-       "reason": "injury",
-       "verdict": "matters",
-       "why": "2.4 points a game with him, 1.6 without (10 and 11 games); 2% of their goals",
-       "record": {
-        "name": "Mateo Kovacic",
-        "games": 21,
-        "played": 10,
-        "missed": 11,
-        "ppg_with": 2.4,
-        "ppg_without": 1.55,
-        "gf_with": 2.6,
-        "gf_without": 2.0,
-        "ga_with": 1.1,
-        "ga_without": 1.55,
-        "minutes_share": 0.24,
-        "goals": 1,
-        "goal_share": 0.02
-       }
-      },
-      {
-       "name": "Matheus Nunes",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.9 points a game with him, 2.0 without (14 and 7 games)",
-       "record": {
-        "name": "Matheus Nunes",
-        "games": 21,
-        "played": 14,
-        "missed": 7,
-        "ppg_with": 1.93,
-        "ppg_without": 2.0,
-        "gf_with": 2.07,
-        "gf_without": 2.71,
-        "ga_with": 1.5,
-        "ga_without": 1.0,
-        "minutes_share": 0.54,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      }
-     ],
-     "level": "matters",
-     "games_on_record": 21
-    },
-    "warning": "Barcelona without Andreas Christensen (3.0 points a game with him, 2.5 without (10 and 11 games)). Manchester City without Mateo Kovacic (2.4 points a game with him, 1.6 without (10 and 11 games); 2% of their goals)"
-   },
-   "pick": {
-    "market": "Double Chance & Total",
-    "selection": "Home/Draw & Over 2.5",
-    "min_odds": 1.85,
-    "label": null,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false,
-    "chance": 0.5132,
-    "normal": 0.3542,
-    "above_normal": 0.159,
-    "reliability": 1.0,
-    "jury": null,
-    "verdict": null
-   },
-   "live": {
-    "slug": "uefa.champions",
-    "event": "401915285",
-    "win": "(((hg > ag) | (hg == ag)) & (tg > 2.5))",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "2-1",
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401880111,
-   "kickoff": "2026-12-08T20:45:00+01:00",
-   "competition": "Championship",
-   "round": "regular-season",
-   "home": "Blackburn Rovers",
-   "away": "Norwich City",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/365.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/381.png",
-   "final_score": null,
-   "corner": "main",
-   "absences": {
-    "home": {
-     "out": [
-      {
-       "name": "Balazs Toth",
-       "reason": "injury",
-       "verdict": "matters",
-       "why": "1.8 points a game with him, 1.0 without (13 and 8 games)",
-       "record": {
-        "name": "Balazs Toth",
-        "games": 21,
-        "played": 13,
-        "missed": 8,
-        "ppg_with": 1.77,
-        "ppg_without": 1.0,
-        "gf_with": 1.69,
-        "gf_without": 1.0,
-        "ga_with": 1.54,
-        "ga_without": 1.38,
-        "minutes_share": 0.62,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Adam Forshaw",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.3 points a game with him, 1.5 without (6 and 15 games)",
-       "record": {
-        "name": "Adam Forshaw",
-        "games": 21,
-        "played": 6,
-        "missed": 15,
-        "ppg_with": 1.33,
-        "ppg_without": 1.53,
-        "gf_with": 1.33,
-        "gf_without": 1.47,
-        "ga_with": 1.33,
-        "ga_without": 1.53,
-        "minutes_share": 0.17,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Mathias Jorgensen",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "not in this season's line-ups on record"
-      },
-      {
-       "name": "Ryan Alebiosu",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "not in this season's line-ups on record"
-      },
-      {
-       "name": "Lewis Miller",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "not in this season's line-ups on record"
-      },
-      {
-       "name": "Hayden Carter",
-       "reason": "injury",
-       "verdict": "matters",
-       "why": "1.7 points a game with him, 0.8 without (15 and 6 games)",
-       "record": {
-        "name": "Hayden Carter",
-        "games": 21,
-        "played": 15,
-        "missed": 6,
-        "ppg_with": 1.73,
-        "ppg_without": 0.83,
-        "gf_with": 1.53,
-        "gf_without": 1.17,
-        "ga_with": 1.4,
-        "ga_without": 1.67,
-        "minutes_share": 0.57,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Dapo Afolayan",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "not in this season's line-ups on record"
-      },
-      {
-       "name": "Tom Atcheson",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.2 points a game with him, 1.9 without (13 and 8 games)",
-       "record": {
-        "name": "Tom Atcheson",
-        "games": 21,
-        "played": 13,
-        "missed": 8,
-        "ppg_with": 1.23,
-        "ppg_without": 1.88,
-        "gf_with": 1.46,
-        "gf_without": 1.38,
-        "ga_with": 1.77,
-        "ga_without": 1.0,
-        "minutes_share": 0.57,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      }
-     ],
-     "level": "matters",
-     "games_on_record": 21
-    },
-    "away": {
-     "out": [
-      {
-       "name": "Pelle Mattsson",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.3 points a game with him, 2.0 without (15 and 7 games)",
-       "record": {
-        "name": "Pelle Mattsson",
-        "games": 22,
-        "played": 15,
-        "missed": 7,
-        "ppg_with": 1.27,
-        "ppg_without": 2.0,
-        "gf_with": 1.8,
-        "gf_without": 2.29,
-        "ga_with": 1.67,
-        "ga_without": 1.43,
-        "minutes_share": 0.58,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Mohamed Toure",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 9 games this season; 30% of the minutes; 14% of their goals",
-       "record": {
-        "name": "Mohamed Toure",
-        "games": 22,
-        "played": 9,
-        "missed": 13,
-        "ppg_with": 1.0,
-        "ppg_without": 1.85,
-        "gf_with": 2.0,
-        "gf_without": 1.92,
-        "ga_with": 2.44,
-        "ga_without": 1.0,
-        "minutes_share": 0.3,
-        "goals": 6,
-        "goal_share": 0.14
-       }
-      },
-      {
-       "name": "Ahmed",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "not in this season's line-ups on record"
-      },
-      {
-       "name": "Oscar Schwartau",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.4 points a game with him, 2.3 without (19 and 3 games)",
-       "record": {
-        "name": "Oscar Schwartau",
-        "games": 22,
-        "played": 19,
-        "missed": 3,
-        "ppg_with": 1.37,
-        "ppg_without": 2.33,
-        "gf_with": 1.89,
-        "gf_without": 2.33,
-        "ga_with": 1.63,
-        "ga_without": 1.33,
-        "minutes_share": 0.5,
-        "goals": 1,
-        "goal_share": 0.02
-       }
-      },
-      {
-       "name": "Pape Diallo",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.3 points a game with him, 1.6 without (7 and 15 games)",
-       "record": {
-        "name": "Pape Diallo",
-        "games": 22,
-        "played": 7,
-        "missed": 15,
-        "ppg_with": 1.29,
-        "ppg_without": 1.6,
-        "gf_with": 1.43,
-        "gf_without": 2.2,
-        "ga_with": 2.0,
-        "ga_without": 1.4,
-        "minutes_share": 0.13,
-        "goals": 1,
-        "goal_share": 0.02
-       }
-      },
-      {
-       "name": "Topic",
-       "reason": "other",
-       "verdict": "can't tell",
-       "why": "not in this season's line-ups on record"
-      }
-     ],
-     "level": null,
-     "games_on_record": 22
-    },
-    "warning": "Blackburn Rovers without Balazs Toth (1.8 points a game with him, 1.0 without (13 and 8 games)); Hayden Carter (1.7 points a game with him, 0.8 without (15 and 6 games)). Blackburn Rovers without 3 players who had 40%+ of the season's minutes: Balazs Toth, Hayden Carter, Tom Atcheson"
-   },
-   "pick": {
-    "market": "Handicap",
-    "selection": "Away (0)",
-    "min_odds": 1.44,
-    "label": null,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false,
-    "chance": 0.6575,
-    "normal": 0.4102,
-    "above_normal": 0.2473,
-    "reliability": 1.0,
-    "jury": null,
-    "verdict": null
-   },
-   "live": {
-    "slug": "eng.2",
-    "event": "401880111",
-    "win": "((ag + 0.0) > hg)",
-    "push": "((ag + 0.0) == hg)",
-    "player": null
-   },
-   "prediction": {
-    "score": "1-2",
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401880109,
-   "kickoff": "2026-12-08T20:45:00+01:00",
-   "competition": "Championship",
-   "round": "regular-season",
-   "home": "Queens Park Rangers",
-   "away": "Wolverhampton Wanderers",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/334.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/380.png",
-   "final_score": null,
-   "corner": "main",
-   "absences": {
-    "home": {
-     "out": [
-      {
-       "name": "Jake Clarke-Salter",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "not in this season's line-ups on record"
-      },
-      {
-       "name": "Dennis Cirkin",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.5 points a game with him, 1.5 without (14 and 6 games)",
-       "record": {
-        "name": "Dennis Cirkin",
-        "games": 20,
-        "played": 14,
-        "missed": 6,
-        "ppg_with": 1.5,
-        "ppg_without": 1.5,
-        "gf_with": 1.29,
-        "gf_without": 1.67,
-        "ga_with": 1.0,
-        "ga_without": 1.33,
-        "minutes_share": 0.42,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Kwame Poku",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.5 points a game with him, 1.7 without (17 and 3 games)",
-       "record": {
-        "name": "Kwame Poku",
-        "games": 20,
-        "played": 17,
-        "missed": 3,
-        "ppg_with": 1.47,
-        "ppg_without": 1.67,
-        "gf_with": 1.47,
-        "gf_without": 1.0,
-        "ga_with": 1.18,
-        "ga_without": 0.67,
-        "minutes_share": 0.54,
-        "goals": 1,
-        "goal_share": 0.04
-       }
-      },
-      {
-       "name": "Jimmy Dunne",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 15 games this season; 74% of the minutes; 11% of their goals",
-       "record": {
-        "name": "Jimmy Dunne",
-        "games": 20,
-        "played": 15,
-        "missed": 5,
-        "ppg_with": 1.6,
-        "ppg_without": 1.2,
-        "gf_with": 1.6,
-        "gf_without": 0.8,
-        "ga_with": 1.2,
-        "ga_without": 0.8,
-        "minutes_share": 0.74,
-        "goals": 3,
-        "goal_share": 0.11
-       }
-      },
-      {
-       "name": "Amadou Salif Mbengue",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 11 games this season; 37% of the minutes",
-       "record": {
-        "name": "Amadou Salif Mbengue",
-        "games": 20,
-        "played": 11,
-        "missed": 9,
-        "ppg_with": 1.64,
-        "ppg_without": 1.33,
-        "gf_with": 1.45,
-        "gf_without": 1.33,
-        "ga_with": 0.91,
-        "ga_without": 1.33,
-        "minutes_share": 0.37,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Alfie Lloyd",
-       "reason": "injury",
-       "verdict": "matters",
-       "why": "1.8 points a game with him, 1.3 without (9 and 11 games); 4% of their goals",
-       "record": {
-        "name": "Alfie Lloyd",
-        "games": 20,
-        "played": 9,
-        "missed": 11,
-        "ppg_with": 1.78,
-        "ppg_without": 1.27,
-        "gf_with": 1.78,
-        "gf_without": 1.09,
-        "ga_with": 1.33,
-        "ga_without": 0.91,
-        "minutes_share": 0.19,
-        "goals": 1,
-        "goal_share": 0.04
-       }
-      }
-     ],
-     "level": "matters",
-     "games_on_record": 20
-    },
-    "away": {
-     "out": [
-      {
-       "name": "Mateus Man\u00e9",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "played 21 of 22 games; 62% of the minutes; 5% of their goals",
-       "record": {
-        "name": "Mateus Man\u00e9",
-        "games": 22,
-        "played": 21,
-        "missed": 1,
-        "ppg_with": 2.1,
-        "ppg_without": 0.0,
-        "gf_with": 1.9,
-        "gf_without": 0.0,
-        "ga_with": 0.95,
-        "ga_without": 1.0,
-        "minutes_share": 0.62,
-        "goals": 2,
-        "goal_share": 0.05
-       }
-      },
-      {
-       "name": "Jordan James",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.9 points a game with him, 2.2 without (17 and 5 games)",
-       "record": {
-        "name": "Jordan James",
-        "games": 22,
-        "played": 17,
-        "missed": 5,
-        "ppg_with": 1.94,
-        "ppg_without": 2.2,
-        "gf_with": 1.76,
-        "gf_without": 2.0,
-        "ga_with": 0.94,
-        "ga_without": 1.0,
-        "minutes_share": 0.34,
-        "goals": 2,
-        "goal_share": 0.05
-       }
-      },
-      {
-       "name": "Nasser Djiga",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.8 points a game with him, 2.7 without (16 and 6 games)",
-       "record": {
-        "name": "Nasser Djiga",
-        "games": 22,
-        "played": 16,
-        "missed": 6,
-        "ppg_with": 1.75,
-        "ppg_without": 2.67,
-        "gf_with": 1.62,
-        "gf_without": 2.33,
-        "ga_with": 1.0,
-        "ga_without": 0.83,
-        "minutes_share": 0.64,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Ra\u00fal Jim\u00e9nez",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.9 points a game with him, 2.1 without (9 and 13 games)",
-       "record": {
-        "name": "Ra\u00fal Jim\u00e9nez",
-        "games": 22,
-        "played": 9,
-        "missed": 13,
-        "ppg_with": 1.89,
-        "ppg_without": 2.08,
-        "gf_with": 2.11,
-        "gf_without": 1.62,
-        "ga_with": 1.22,
-        "ga_without": 0.77,
-        "minutes_share": 0.22,
-        "goals": 3,
-        "goal_share": 0.07
-       }
-      },
-      {
-       "name": "Ghislain Konan",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.0 points a game with him, 2.2 without (3 and 19 games)",
-       "record": {
-        "name": "Ghislain Konan",
-        "games": 22,
-        "played": 3,
-        "missed": 19,
-        "ppg_with": 1.0,
-        "ppg_without": 2.16,
-        "gf_with": 1.0,
-        "gf_without": 1.95,
-        "ga_with": 1.67,
-        "ga_without": 0.84,
-        "minutes_share": 0.09,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Jean-Ricner Bellegarde",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.7 points a game with him, 2.2 without (10 and 12 games)",
-       "record": {
-        "name": "Jean-Ricner Bellegarde",
-        "games": 22,
-        "played": 10,
-        "missed": 12,
-        "ppg_with": 1.7,
-        "ppg_without": 2.25,
-        "gf_with": 1.2,
-        "gf_without": 2.33,
-        "ga_with": 0.9,
-        "ga_without": 1.0,
-        "minutes_share": 0.22,
-        "goals": 1,
-        "goal_share": 0.03
-       }
-      }
-     ],
-     "level": null,
-     "games_on_record": 22
-    },
-    "warning": "Queens Park Rangers without Alfie Lloyd (1.8 points a game with him, 1.3 without (9 and 11 games); 4% of their goals). Queens Park Rangers without 3 players who had 40%+ of the season's minutes: Dennis Cirkin, Kwame Poku, Jimmy Dunne"
-   },
-   "pick": {
-    "market": "Handicap",
-    "selection": "Away (0)",
-    "min_odds": 1.35,
-    "label": null,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false,
-    "chance": 0.7046,
-    "normal": 0.4102,
-    "above_normal": 0.2945,
-    "reliability": 1.051,
-    "jury": null,
-    "verdict": null
-   },
-   "live": {
-    "slug": "eng.2",
-    "event": "401880109",
-    "win": "((ag + 0.0) > hg)",
-    "push": "((ag + 0.0) == hg)",
-    "player": null
-   },
-   "prediction": {
-    "score": "0-1",
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401915289,
-   "kickoff": "2026-12-08T21:00:00+01:00",
-   "competition": "UEFA Champions League",
-   "round": "league-phase",
-   "home": "AEK Athens",
-   "away": "Galatasaray",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/887.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/432.png",
-   "final_score": null,
-   "corner": "main",
-   "absences": {
-    "home": {
-     "out": [
-      {
-       "name": "Aboubakary Koita",
-       "reason": "suspension",
-       "verdict": "can't tell",
-       "why": "only 5 of the club's games on record"
-      },
-      {
-       "name": "Zubkov",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 5 of the club's games on record"
-      },
-      {
-       "name": "Ariaga",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 5 of the club's games on record"
-      },
-      {
-       "name": "Barnabas Varga",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 5 of the club's games on record"
-      }
-     ],
-     "level": null,
-     "games_on_record": 5
-    },
-    "away": {
-     "out": [
-      {
-       "name": "Rafael Le\u00e3o",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "2.2 points a game with him, 2.5 without (11 and 8 games)",
-       "record": {
-        "name": "Rafael Le\u00e3o",
-        "games": 19,
-        "played": 11,
-        "missed": 8,
-        "ppg_with": 2.18,
-        "ppg_without": 2.5,
-        "gf_with": 2.0,
-        "gf_without": 2.5,
-        "ga_with": 1.64,
-        "ga_without": 1.25,
-        "minutes_share": 0.35,
-        "goals": 2,
-        "goal_share": 0.05
-       }
-      },
-      {
-       "name": "Victor Osimhen",
-       "reason": "injury",
-       "verdict": "matters",
-       "why": "2.5 points a game with him, 2.0 without (11 and 8 games); 24% of their goals",
-       "record": {
-        "name": "Victor Osimhen",
-        "games": 19,
-        "played": 11,
-        "missed": 8,
-        "ppg_with": 2.55,
-        "ppg_without": 2.0,
-        "gf_with": 2.64,
-        "gf_without": 1.62,
-        "ga_with": 1.27,
-        "ga_without": 1.75,
-        "minutes_share": 0.49,
-        "goals": 10,
-        "goal_share": 0.24
-       }
-      }
-     ],
-     "level": "matters",
-     "games_on_record": 19
-    },
-    "warning": "Galatasaray without Victor Osimhen (2.5 points a game with him, 2.0 without (11 and 8 games); 24% of their goals)"
-   },
-   "pick": {
-    "market": "Draw No Bet",
-    "selection": "Away",
-    "min_odds": 1.45,
-    "label": null,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false,
-    "chance": 0.6557,
-    "normal": 0.405,
-    "above_normal": 0.2507,
-    "reliability": 1.0,
-    "jury": null,
-    "verdict": null
-   },
-   "live": {
-    "slug": "uefa.champions",
-    "event": "401915289",
-    "win": "(hg < ag)",
-    "push": "(hg == ag)",
-    "player": null
-   },
-   "prediction": {
-    "score": "1-2",
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401880110,
-   "kickoff": "2026-12-08T20:45:00+01:00",
-   "competition": "Championship",
-   "round": "regular-season",
-   "home": "Millwall",
-   "away": "Sheffield United",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/391.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/398.png",
-   "final_score": null,
-   "corner": "main",
-   "absences": {
-    "home": {
-     "out": [
-      {
-       "name": "Tristan Crama",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 5 games this season; 13% of the minutes",
-       "record": {
-        "name": "Tristan Crama",
-        "games": 22,
-        "played": 5,
-        "missed": 17,
-        "ppg_with": 1.4,
-        "ppg_without": 1.06,
-        "gf_with": 1.6,
-        "gf_without": 1.18,
-        "ga_with": 1.2,
-        "ga_without": 1.65,
-        "minutes_share": 0.13,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Ryan Leonard",
-       "reason": "injury",
-       "verdict": "matters",
-       "why": "1.8 points a game with him, 0.9 without (6 and 16 games)",
-       "record": {
-        "name": "Ryan Leonard",
-        "games": 22,
-        "played": 6,
-        "missed": 16,
-        "ppg_with": 1.83,
-        "ppg_without": 0.88,
-        "gf_with": 1.83,
-        "gf_without": 1.06,
-        "ga_with": 1.0,
-        "ga_without": 1.75,
-        "minutes_share": 0.15,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Massimo Luongo",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "not in this season's line-ups on record"
-      },
-      {
-       "name": "Jordi Osei-Tutu",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "0.8 points a game with him, 1.6 without (13 and 9 games)",
-       "record": {
-        "name": "Jordi Osei-Tutu",
-        "games": 22,
-        "played": 13,
-        "missed": 9,
-        "ppg_with": 0.85,
-        "ppg_without": 1.56,
-        "gf_with": 1.08,
-        "gf_without": 1.56,
-        "ga_with": 1.62,
-        "ga_without": 1.44,
-        "minutes_share": 0.42,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Filip Marschall",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.0 points a game with him, 1.2 without (5 and 17 games)",
-       "record": {
-        "name": "Filip Marschall",
-        "games": 22,
-        "played": 5,
-        "missed": 17,
-        "ppg_with": 1.0,
-        "ppg_without": 1.18,
-        "gf_with": 1.0,
-        "gf_without": 1.35,
-        "ga_with": 1.2,
-        "ga_without": 1.65,
-        "minutes_share": 0.22,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Mathis Servais",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 2 games this season; 2% of the minutes",
-       "record": {
-        "name": "Mathis Servais",
-        "games": 22,
-        "played": 2,
-        "missed": 20,
-        "ppg_with": 2.0,
-        "ppg_without": 1.05,
-        "gf_with": 2.0,
-        "gf_without": 1.2,
-        "ga_with": 1.5,
-        "ga_without": 1.55,
-        "minutes_share": 0.02,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      }
-     ],
-     "level": "matters",
-     "games_on_record": 22
-    },
-    "away": {
-     "out": [
-      {
-       "name": "Romelle Donovan",
-       "reason": "injury",
-       "verdict": "matters",
-       "why": "1.7 points a game with him, 0.7 without (19 and 3 games); 6% of their goals",
-       "record": {
-        "name": "Romelle Donovan",
-        "games": 22,
-        "played": 19,
-        "missed": 3,
-        "ppg_with": 1.68,
-        "ppg_without": 0.67,
-        "gf_with": 1.68,
-        "gf_without": 0.33,
-        "ga_with": 1.16,
-        "ga_without": 0.67,
-        "minutes_share": 0.57,
-        "goals": 2,
-        "goal_share": 0.06
-       }
-      },
-      {
-       "name": "Tahith Chong",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 13 games this season; 40% of the minutes; 3% of their goals",
-       "record": {
-        "name": "Tahith Chong",
-        "games": 22,
-        "played": 13,
-        "missed": 9,
-        "ppg_with": 1.69,
-        "ppg_without": 1.33,
-        "gf_with": 1.69,
-        "gf_without": 1.22,
-        "ga_with": 0.92,
-        "ga_without": 1.33,
-        "minutes_share": 0.4,
-        "goals": 1,
-        "goal_share": 0.03
-       }
-      },
-      {
-       "name": "Ryan One",
-       "reason": "injury",
-       "verdict": "matters",
-       "why": "2.5 points a game with him, 1.3 without (4 and 18 games)",
-       "record": {
-        "name": "Ryan One",
-        "games": 22,
-        "played": 4,
-        "missed": 18,
-        "ppg_with": 2.5,
-        "ppg_without": 1.33,
-        "gf_with": 1.75,
-        "gf_without": 1.44,
-        "ga_with": 0.0,
-        "ga_without": 1.33,
-        "minutes_share": 0.05,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Matt Doherty",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 5 games this season; 11% of the minutes",
-       "record": {
-        "name": "Matt Doherty",
-        "games": 22,
-        "played": 5,
-        "missed": 17,
-        "ppg_with": 1.8,
-        "ppg_without": 1.47,
-        "gf_with": 1.4,
-        "gf_without": 1.53,
-        "ga_with": 0.8,
-        "ga_without": 1.18,
-        "minutes_share": 0.11,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Jamie Shackleton",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "0.8 points a game with him, 1.8 without (6 and 16 games)",
-       "record": {
-        "name": "Jamie Shackleton",
-        "games": 22,
-        "played": 6,
-        "missed": 16,
-        "ppg_with": 0.83,
-        "ppg_without": 1.81,
-        "gf_with": 1.17,
-        "gf_without": 1.62,
-        "ga_with": 1.67,
-        "ga_without": 0.88,
-        "minutes_share": 0.07,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Joe Rothwell",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.5 points a game with him, 1.6 without (10 and 12 games)",
-       "record": {
-        "name": "Joe Rothwell",
-        "games": 22,
-        "played": 10,
-        "missed": 12,
-        "ppg_with": 1.5,
-        "ppg_without": 1.58,
-        "gf_with": 1.4,
-        "gf_without": 1.58,
-        "ga_with": 0.9,
-        "ga_without": 1.25,
-        "minutes_share": 0.32,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Femi Seriki",
-       "reason": "injury",
-       "verdict": "matters",
-       "why": "1.9 points a game with him, 1.4 without (8 and 14 games)",
-       "record": {
-        "name": "Femi Seriki",
-        "games": 22,
-        "played": 8,
-        "missed": 14,
-        "ppg_with": 1.88,
-        "ppg_without": 1.36,
-        "gf_with": 1.38,
-        "gf_without": 1.57,
-        "ga_with": 0.75,
-        "ga_without": 1.29,
-        "minutes_share": 0.19,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Liam Kitching",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.4 points a game with him, 1.9 without (14 and 8 games)",
-       "record": {
-        "name": "Liam Kitching",
-        "games": 22,
-        "played": 14,
-        "missed": 8,
-        "ppg_with": 1.36,
-        "ppg_without": 1.88,
-        "gf_with": 1.43,
-        "gf_without": 1.62,
-        "ga_with": 1.14,
-        "ga_without": 1.0,
-        "minutes_share": 0.63,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      }
-     ],
-     "level": "matters",
-     "games_on_record": 22
-    },
-    "warning": "Millwall without Ryan Leonard (1.8 points a game with him, 0.9 without (6 and 16 games)). Sheffield United without Romelle Donovan (1.7 points a game with him, 0.7 without (19 and 3 games); 6% of their goals); Ryan One (2.5 points a game with him, 1.3 without (4 and 18 games)); Femi Seriki (1.9 points a game with him, 1.4 without (8 and 14 games)). Sheffield United without 3 players who had 40%+ of the season's minutes: Romelle Donovan, Tahith Chong, Liam Kitching"
-   },
-   "pick": {
-    "market": "Bookings - Over/Under",
-    "selection": "Over 4.5",
-    "min_odds": 1.67,
-    "label": null,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false,
-    "chance": 0.5704,
-    "normal": 0.3792,
-    "above_normal": 0.1912,
-    "reliability": 1.0,
-    "jury": null,
-    "verdict": null
-   },
-   "live": {
-    "slug": "eng.2",
-    "event": "401880110",
-    "win": "(bk > 4.5)",
-    "push": null,
     "player": null
    },
    "prediction": {
@@ -2970,366 +299,241 @@
    }
   },
   {
-   "fixture_id": 401915290,
-   "kickoff": "2026-12-08T18:45:00+01:00",
-   "competition": "UEFA Champions League",
-   "round": "league-phase",
-   "home": "Viking FK",
-   "away": "Feyenoord Rotterdam",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/510.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/142.png",
+   "fixture_id": 401880101,
+   "kickoff": "2026-12-09T21:00:00+01:00",
+   "competition": "Championship",
+   "round": "regular-season",
+   "home": "Southampton",
+   "away": "Burnley",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/376.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/379.png",
    "final_score": null,
    "corner": "main",
    "absences": {
     "home": {
      "out": [
       {
-       "name": "Sondre Bj\u00f8rshol",
+       "name": "Flynn Downes",
        "reason": "injury",
-       "verdict": "can't tell",
-       "why": "not in this season's line-ups on record"
-      },
-      {
-       "name": "Martin Roseth",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "not in this season's line-ups on record"
-      },
-      {
-       "name": "Nicholas D'Agostino",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "not in this season's line-ups on record"
-      }
-     ],
-     "level": null,
-     "games_on_record": 34
-    },
-    "away": {
-     "out": [
-      {
-       "name": "Anis Hadj Moussa",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 5 of the club's games on record"
-      },
-      {
-       "name": "Jeremiah St. Juste",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 5 of the club's games on record"
-      },
-      {
-       "name": "Jordan Bos",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 5 of the club's games on record"
-      },
-      {
-       "name": "Bart Nieuwkoop",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 5 of the club's games on record"
-      },
-      {
-       "name": "Thomas Beelen",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 5 of the club's games on record"
-      },
-      {
-       "name": "Jivayno Zinhagel",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 5 of the club's games on record"
-      },
-      {
-       "name": "Tijme Wessels",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 5 of the club's games on record"
-      }
-     ],
-     "level": null,
-     "games_on_record": 5
-    },
-    "warning": null
-   },
-   "pick": {
-    "market": "Goal Bounds - Away",
-    "selection": "2-3+",
-    "min_odds": 1.65,
-    "label": null,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false,
-    "chance": 0.5758,
-    "normal": 0.3699,
-    "above_normal": 0.2059,
-    "reliability": 1.0,
-    "jury": null,
-    "verdict": null
-   },
-   "live": {
-    "slug": "uefa.champions",
-    "event": "401915290",
-    "win": "(ag >= 2)",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "2-2",
-    "result": null
-   }
-  }
- ],
- "irrelevant": [
-  {
-   "fixture_id": 401880108,
-   "kickoff": "2026-12-08T20:45:00+01:00",
-   "competition": "Championship",
-   "home": "Swansea City",
-   "away": "Bolton Wanderers",
-   "final_score": null,
-   "absences": {
-    "home": {
-     "out": [
-      {
-       "name": "Cameron Burgess",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 1 games this season; 5% of the minutes",
+       "verdict": "matters",
+       "why": "1.9 points a game with him, 1.3 without (18 and 3 games)",
        "record": {
-        "name": "Cameron Burgess",
-        "games": 20,
-        "played": 1,
-        "missed": 19,
-        "ppg_with": 0.0,
-        "ppg_without": 1.74,
-        "gf_with": 0.0,
-        "gf_without": 1.68,
-        "ga_with": 1.0,
-        "ga_without": 1.26,
-        "minutes_share": 0.05,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Adam Idah",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 17 games this season; 59% of the minutes; 12% of their goals",
-       "record": {
-        "name": "Adam Idah",
-        "games": 20,
-        "played": 17,
+        "name": "Flynn Downes",
+        "games": 21,
+        "played": 18,
         "missed": 3,
-        "ppg_with": 1.59,
-        "ppg_without": 2.0,
-        "gf_with": 1.53,
-        "gf_without": 2.0,
-        "ga_with": 1.24,
-        "ga_without": 1.33,
-        "minutes_share": 0.59,
-        "goals": 4,
-        "goal_share": 0.12
-       }
-      },
-      {
-       "name": "Gon\u00e7alo Franco",
-       "reason": "other",
-       "verdict": "little difference",
-       "why": "1.7 points a game with him, 1.6 without (9 and 11 games)",
-       "record": {
-        "name": "Gon\u00e7alo Franco",
-        "games": 20,
-        "played": 9,
-        "missed": 11,
-        "ppg_with": 1.67,
-        "ppg_without": 1.64,
-        "gf_with": 1.56,
-        "gf_without": 1.64,
-        "ga_with": 1.56,
-        "ga_without": 1.0,
-        "minutes_share": 0.24,
+        "ppg_with": 1.89,
+        "ppg_without": 1.33,
+        "gf_with": 1.89,
+        "gf_without": 1.33,
+        "ga_with": 1.0,
+        "ga_without": 2.0,
+        "minutes_share": 0.75,
         "goals": 0,
         "goal_share": 0.0
        }
       },
       {
-       "name": "Moussa Yeo",
-       "reason": "other",
-       "verdict": "can't tell",
-       "why": "only 14 games this season; 50% of the minutes; 12% of their goals",
-       "record": {
-        "name": "Moussa Yeo",
-        "games": 20,
-        "played": 14,
-        "missed": 6,
-        "ppg_with": 1.71,
-        "ppg_without": 1.5,
-        "gf_with": 1.36,
-        "gf_without": 2.17,
-        "ga_with": 0.93,
-        "ga_without": 2.0,
-        "minutes_share": 0.5,
-        "goals": 4,
-        "goal_share": 0.12
-       }
-      }
-     ],
-     "level": null,
-     "games_on_record": 20
-    },
-    "away": {
-     "out": [
-      {
-       "name": "Josh Sheehan",
+       "name": "Ryan Manning",
        "reason": "suspension",
        "verdict": "can't tell",
-       "why": "played 20 of 20 games; 99% of the minutes; 7% of their goals",
+       "why": "played 19 of 21 games; 77% of the minutes; 5% of their goals",
        "record": {
-        "name": "Josh Sheehan",
-        "games": 20,
-        "played": 20,
-        "missed": 0,
-        "ppg_with": 1.2,
-        "ppg_without": null,
-        "gf_with": 1.45,
-        "gf_without": null,
-        "ga_with": 1.85,
-        "ga_without": null,
-        "minutes_share": 0.99,
+        "name": "Ryan Manning",
+        "games": 21,
+        "played": 19,
+        "missed": 2,
+        "ppg_with": 1.95,
+        "ppg_without": 0.5,
+        "gf_with": 1.89,
+        "gf_without": 1.0,
+        "ga_with": 1.0,
+        "ga_without": 2.5,
+        "minutes_share": 0.77,
         "goals": 2,
-        "goal_share": 0.07
+        "goal_share": 0.05
        }
-      },
+      }
+     ],
+     "level": "matters",
+     "games_on_record": 21
+    },
+    "away": {
+     "out": [
       {
-       "name": "Ryan Hardie",
+       "name": "Hjalmar Ekdal",
        "reason": "injury",
        "verdict": "little difference",
-       "why": "0.9 points a game with him, 1.4 without (8 and 12 games)",
+       "why": "0.8 points a game with him, 0.8 without (13 and 8 games)",
        "record": {
-        "name": "Ryan Hardie",
-        "games": 20,
-        "played": 8,
-        "missed": 12,
-        "ppg_with": 0.88,
-        "ppg_without": 1.42,
-        "gf_with": 0.88,
-        "gf_without": 1.83,
-        "ga_with": 2.0,
-        "ga_without": 1.75,
-        "minutes_share": 0.11,
+        "name": "Hjalmar Ekdal",
+        "games": 21,
+        "played": 13,
+        "missed": 8,
+        "ppg_with": 0.85,
+        "ppg_without": 0.75,
+        "gf_with": 1.23,
+        "gf_without": 1.38,
+        "ga_with": 1.62,
+        "ga_without": 2.0,
+        "minutes_share": 0.49,
         "goals": 0,
         "goal_share": 0.0
        }
       },
       {
-       "name": "John Mcatee",
+       "name": "Mike Tr\u00e9sor",
+       "reason": "other",
+       "verdict": "can't tell",
+       "why": "only 4 games this season; 7% of the minutes",
+       "record": {
+        "name": "Mike Tr\u00e9sor",
+        "games": 21,
+        "played": 4,
+        "missed": 17,
+        "ppg_with": 1.0,
+        "ppg_without": 0.76,
+        "gf_with": 1.0,
+        "gf_without": 1.35,
+        "ga_with": 1.0,
+        "ga_without": 1.94,
+        "minutes_share": 0.07,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
+      {
+       "name": "Armando Broja",
        "reason": "injury",
        "verdict": "little difference",
-       "why": "0.6 points a game with him, 1.5 without (7 and 13 games)",
+       "why": "0.7 points a game with him, 0.9 without (10 and 11 games)",
        "record": {
-        "name": "John Mcatee",
-        "games": 20,
+        "name": "Armando Broja",
+        "games": 21,
+        "played": 10,
+        "missed": 11,
+        "ppg_with": 0.7,
+        "ppg_without": 0.91,
+        "gf_with": 1.4,
+        "gf_without": 1.18,
+        "ga_with": 1.9,
+        "ga_without": 1.64,
+        "minutes_share": 0.2,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
+      {
+       "name": "Barnes",
+       "reason": "injury",
+       "verdict": "can't tell",
+       "why": "not in this season's line-ups on record"
+      },
+      {
+       "name": "Dastan Satpaev",
+       "reason": "injury",
+       "verdict": "little difference",
+       "why": "0.7 points a game with him, 0.9 without (7 and 14 games)",
+       "record": {
+        "name": "Dastan Satpaev",
+        "games": 21,
         "played": 7,
-        "missed": 13,
+        "missed": 14,
+        "ppg_with": 0.71,
+        "ppg_without": 0.86,
+        "gf_with": 1.29,
+        "gf_without": 1.29,
+        "ga_with": 2.0,
+        "ga_without": 1.64,
+        "minutes_share": 0.19,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
+      {
+       "name": "Hannibal Mejbri",
+       "reason": "injury",
+       "verdict": "little difference",
+       "why": "0.6 points a game with him, 0.9 without (7 and 14 games)",
+       "record": {
+        "name": "Hannibal Mejbri",
+        "games": 21,
+        "played": 7,
+        "missed": 14,
         "ppg_with": 0.57,
-        "ppg_without": 1.54,
-        "gf_with": 0.86,
-        "gf_without": 1.77,
+        "ppg_without": 0.93,
+        "gf_with": 1.0,
+        "gf_without": 1.43,
         "ga_with": 1.86,
-        "ga_without": 1.85,
+        "ga_without": 1.71,
         "minutes_share": 0.22,
         "goals": 0,
         "goal_share": 0.0
        }
       },
       {
-       "name": "Jayden Nelson",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.0 points a game with him, 1.3 without (6 and 14 games)",
-       "record": {
-        "name": "Jayden Nelson",
-        "games": 20,
-        "played": 6,
-        "missed": 14,
-        "ppg_with": 1.0,
-        "ppg_without": 1.29,
-        "gf_with": 1.5,
-        "gf_without": 1.43,
-        "ga_with": 1.67,
-        "ga_without": 1.93,
-        "minutes_share": 0.08,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Eoin Toal",
+       "name": "Sambo",
        "reason": "injury",
        "verdict": "can't tell",
-       "why": "only 9 games this season; 38% of the minutes",
+       "why": "not in this season's line-ups on record"
+      },
+      {
+       "name": "Jacob Bruun Larsen",
+       "reason": "injury",
+       "verdict": "little difference",
+       "why": "0.8 points a game with him, 0.8 without (11 and 10 games)",
        "record": {
-        "name": "Eoin Toal",
-        "games": 20,
-        "played": 9,
-        "missed": 11,
-        "ppg_with": 1.44,
-        "ppg_without": 1.0,
-        "gf_with": 1.56,
-        "gf_without": 1.36,
-        "ga_with": 1.78,
-        "ga_without": 1.91,
-        "minutes_share": 0.38,
-        "goals": 0,
-        "goal_share": 0.0
+        "name": "Jacob Bruun Larsen",
+        "games": 21,
+        "played": 11,
+        "missed": 10,
+        "ppg_with": 0.82,
+        "ppg_without": 0.8,
+        "gf_with": 1.36,
+        "gf_without": 1.2,
+        "ga_with": 1.64,
+        "ga_without": 1.9,
+        "minutes_share": 0.36,
+        "goals": 2,
+        "goal_share": 0.07
        }
       },
       {
-       "name": "Ethan Erhahon",
-       "reason": "injury",
-       "verdict": "matters",
-       "why": "1.4 points a game with him, 0.9 without (12 and 8 games); 3% of their goals",
-       "record": {
-        "name": "Ethan Erhahon",
-        "games": 20,
-        "played": 12,
-        "missed": 8,
-        "ppg_with": 1.42,
-        "ppg_without": 0.88,
-        "gf_with": 1.58,
-        "gf_without": 1.25,
-        "ga_with": 1.67,
-        "ga_without": 2.12,
-        "minutes_share": 0.42,
-        "goals": 1,
-        "goal_share": 0.03
-       }
+       "name": "Obafemi",
+       "reason": "other",
+       "verdict": "can't tell",
+       "why": "not in this season's line-ups on record"
+      },
+      {
+       "name": "Amos",
+       "reason": "other",
+       "verdict": "can't tell",
+       "why": "not in this season's line-ups on record"
       }
      ],
-     "level": "matters",
-     "games_on_record": 20
+     "level": null,
+     "games_on_record": 21
     },
-    "warning": "Bolton Wanderers without Ethan Erhahon (1.4 points a game with him, 0.9 without (12 and 8 games); 3% of their goals)"
+    "warning": "Southampton without Flynn Downes (1.9 points a game with him, 1.3 without (18 and 3 games))"
    },
-   "lean": {
+   "pick": {
     "market": "Double Chance & Total",
     "selection": "Home/Draw & Over 1.5",
-    "min_odds": 1.45,
+    "min_odds": 1.44,
     "label": null,
-    "chance": 0.654,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false,
+    "chance": 0.6589,
     "normal": 0.5161,
-    "kind": "held back",
+    "above_normal": 0.1428,
+    "reliability": 1.0,
     "jury": null,
-    "result": null
+    "verdict": null
    },
    "live": {
     "slug": "eng.2",
-    "event": "401880108",
+    "event": "401880101",
     "win": "(((hg > ag) | (hg == ag)) & (tg > 1.5))",
     "push": null,
     "player": null
@@ -3340,98 +544,469 @@
    }
   },
   {
-   "fixture_id": 401880107,
-   "kickoff": "2026-12-08T20:45:00+01:00",
-   "competition": "Championship",
-   "home": "West Bromwich Albion",
-   "away": "Cardiff City",
+   "fixture_id": 401915365,
+   "kickoff": "2026-12-09T21:00:00+01:00",
+   "competition": "UEFA Champions League",
+   "round": "league-phase",
+   "home": "VfB Stuttgart",
+   "away": "Lille",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/166.png",
    "final_score": null,
+   "corner": "main",
    "absences": {
     "home": {
      "out": [
       {
-       "name": "Nolan Galves",
+       "name": "Jeff Chabot",
        "reason": "injury",
-       "verdict": "matters",
-       "why": "2.3 points a game with him, 1.8 without (7 and 14 games)",
+       "verdict": "can't tell",
+       "why": "played 18 of 20 games; 83% of the minutes; 3% of their goals",
        "record": {
-        "name": "Nolan Galves",
-        "games": 21,
-        "played": 7,
-        "missed": 14,
-        "ppg_with": 2.29,
-        "ppg_without": 1.79,
-        "gf_with": 1.86,
-        "gf_without": 1.71,
-        "ga_with": 1.0,
-        "ga_without": 1.07,
-        "minutes_share": 0.29,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Isaac Price",
-       "reason": "injury",
-       "verdict": "matters",
-       "why": "1.8 points a game with him, 3.0 without (18 and 3 games); 24% of their goals",
-       "record": {
-        "name": "Isaac Price",
-        "games": 21,
+        "name": "Jeff Chabot",
+        "games": 20,
         "played": 18,
-        "missed": 3,
-        "ppg_with": 1.78,
-        "ppg_without": 3.0,
-        "gf_with": 1.72,
+        "missed": 2,
+        "ppg_with": 1.5,
+        "ppg_without": 1.5,
+        "gf_with": 1.61,
         "gf_without": 2.0,
-        "ga_with": 1.17,
-        "ga_without": 0.33,
-        "minutes_share": 0.79,
-        "goals": 9,
-        "goal_share": 0.24
+        "ga_with": 1.28,
+        "ga_without": 3.0,
+        "minutes_share": 0.83,
+        "goals": 1,
+        "goal_share": 0.03
        }
       },
       {
-       "name": "Ousmane Diakite",
+       "name": "Yanik Spalt",
        "reason": "injury",
        "verdict": "little difference",
-       "why": "1.8 points a game with him, 2.5 without (17 and 4 games)",
+       "why": "1.2 points a game with him, 1.6 without (6 and 14 games)",
        "record": {
-        "name": "Ousmane Diakite",
-        "games": 21,
-        "played": 17,
-        "missed": 4,
-        "ppg_with": 1.82,
-        "ppg_without": 2.5,
-        "gf_with": 1.71,
-        "gf_without": 2.0,
-        "ga_with": 1.12,
-        "ga_without": 0.75,
-        "minutes_share": 0.67,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Toby Collyer",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.7 points a game with him, 2.1 without (6 and 15 games)",
-       "record": {
-        "name": "Toby Collyer",
-        "games": 21,
+        "name": "Yanik Spalt",
+        "games": 20,
         "played": 6,
-        "missed": 15,
-        "ppg_with": 1.67,
-        "ppg_without": 2.07,
-        "gf_with": 1.33,
+        "missed": 14,
+        "ppg_with": 1.17,
+        "ppg_without": 1.64,
+        "gf_with": 1.0,
         "gf_without": 1.93,
-        "ga_with": 1.0,
-        "ga_without": 1.07,
+        "ga_with": 1.17,
+        "ga_without": 1.57,
         "minutes_share": 0.17,
         "goals": 0,
         "goal_share": 0.0
        }
+      },
+      {
+       "name": "Maximilian Mittelst\u00e4dt",
+       "reason": "injury",
+       "verdict": "matters",
+       "why": "1.6 points a game with him, 1.0 without (17 and 3 games); 6% of their goals",
+       "record": {
+        "name": "Maximilian Mittelst\u00e4dt",
+        "games": 20,
+        "played": 17,
+        "missed": 3,
+        "ppg_with": 1.59,
+        "ppg_without": 1.0,
+        "gf_with": 1.65,
+        "gf_without": 1.67,
+        "ga_with": 1.35,
+        "ga_without": 2.0,
+        "minutes_share": 0.79,
+        "goals": 2,
+        "goal_share": 0.06
+       }
+      },
+      {
+       "name": "Finn Jeltsch",
+       "reason": "injury",
+       "verdict": "matters",
+       "why": "1.7 points a game with him, 1.0 without (15 and 5 games)",
+       "record": {
+        "name": "Finn Jeltsch",
+        "games": 20,
+        "played": 15,
+        "missed": 5,
+        "ppg_with": 1.67,
+        "ppg_without": 1.0,
+        "gf_with": 1.8,
+        "gf_without": 1.2,
+        "ga_with": 1.27,
+        "ga_without": 2.0,
+        "minutes_share": 0.58,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      }
+     ],
+     "level": "matters",
+     "games_on_record": 20
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Tiago Santos",
+       "reason": "injury",
+       "verdict": "matters",
+       "why": "1.9 points a game with him, 1.2 without (7 and 11 games); 9% of their goals",
+       "record": {
+        "name": "Tiago Santos",
+        "games": 18,
+        "played": 7,
+        "missed": 11,
+        "ppg_with": 1.86,
+        "ppg_without": 1.18,
+        "gf_with": 1.57,
+        "gf_without": 1.0,
+        "ga_with": 1.0,
+        "ga_without": 1.36,
+        "minutes_share": 0.38,
+        "goals": 2,
+        "goal_share": 0.09
+       }
+      },
+      {
+       "name": "Tanguy Nianzou",
+       "reason": "injury",
+       "verdict": "little difference",
+       "why": "1.3 points a game with him, 1.6 without (7 and 11 games)",
+       "record": {
+        "name": "Tanguy Nianzou",
+        "games": 18,
+        "played": 7,
+        "missed": 11,
+        "ppg_with": 1.29,
+        "ppg_without": 1.55,
+        "gf_with": 1.0,
+        "gf_without": 1.36,
+        "ga_with": 1.14,
+        "ga_without": 1.27,
+        "minutes_share": 0.33,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
+      {
+       "name": "Hamza Igamane",
+       "reason": "injury",
+       "verdict": "can't tell",
+       "why": "not in this season's line-ups on record"
+      },
+      {
+       "name": "Ayase Ueda",
+       "reason": "injury",
+       "verdict": "matters",
+       "why": "1.3 points a game with him, 1.6 without (10 and 8 games); 27% of their goals",
+       "record": {
+        "name": "Ayase Ueda",
+        "games": 18,
+        "played": 10,
+        "missed": 8,
+        "ppg_with": 1.3,
+        "ppg_without": 1.62,
+        "gf_with": 1.1,
+        "gf_without": 1.38,
+        "ga_with": 1.3,
+        "ga_without": 1.12,
+        "minutes_share": 0.37,
+        "goals": 6,
+        "goal_share": 0.27
+       }
+      }
+     ],
+     "level": "matters",
+     "games_on_record": 18
+    },
+    "warning": "VfB Stuttgart without Maximilian Mittelst\u00e4dt (1.6 points a game with him, 1.0 without (17 and 3 games); 6% of their goals); Finn Jeltsch (1.7 points a game with him, 1.0 without (15 and 5 games)). VfB Stuttgart without 3 players who had 40%+ of the season's minutes: Jeff Chabot, Maximilian Mittelst\u00e4dt, Finn Jeltsch. Lille without Tiago Santos (1.9 points a game with him, 1.2 without (7 and 11 games); 9% of their goals); Ayase Ueda (1.3 points a game with him, 1.6 without (10 and 8 games); 27% of their goals)"
+   },
+   "pick": {
+    "market": "Handicap",
+    "selection": "Home (-1.0)",
+    "min_odds": 1.9,
+    "label": null,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false,
+    "chance": 0.5005,
+    "normal": 0.3241,
+    "above_normal": 0.1764,
+    "reliability": 1.0,
+    "jury": null,
+    "verdict": null
+   },
+   "live": {
+    "slug": "uefa.champions",
+    "event": "401915365",
+    "win": "((hg + -1.0) > ag)",
+    "push": "((hg + -1.0) == ag)",
+    "player": null
+   },
+   "prediction": {
+    "score": "2-0",
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401915366,
+   "kickoff": "2026-12-09T21:00:00+01:00",
+   "competition": "UEFA Champions League",
+   "round": "league-phase",
+   "home": "PSV Eindhoven",
+   "away": "Atl\u00e9tico Madrid",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/148.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
+   "final_score": null,
+   "corner": "main",
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "Sven Mijnans",
+       "reason": "reported out",
+       "verdict": "can't tell",
+       "why": "played 18 of 20 games; 64% of the minutes; 19% of their goals",
+       "record": {
+        "name": "Sven Mijnans",
+        "games": 20,
+        "played": 18,
+        "missed": 2,
+        "ppg_with": 1.94,
+        "ppg_without": 2.0,
+        "gf_with": 2.67,
+        "gf_without": 3.0,
+        "ga_with": 1.33,
+        "ga_without": 1.0,
+        "minutes_share": 0.64,
+        "goals": 10,
+        "goal_share": 0.19
+       }
+      },
+      {
+       "name": "Jerdy Schouten",
+       "reason": "injury",
+       "verdict": "can't tell",
+       "why": "not in this season's line-ups on record"
+      },
+      {
+       "name": "Mauro J\u00fanior",
+       "reason": "injury",
+       "verdict": "can't tell",
+       "why": "only 16 games this season; 71% of the minutes; 4% of their goals",
+       "record": {
+        "name": "Mauro J\u00fanior",
+        "games": 20,
+        "played": 16,
+        "missed": 4,
+        "ppg_with": 2.0,
+        "ppg_without": 1.75,
+        "gf_with": 2.88,
+        "gf_without": 2.0,
+        "ga_with": 1.19,
+        "ga_without": 1.75,
+        "minutes_share": 0.71,
+        "goals": 2,
+        "goal_share": 0.04
+       }
+      },
+      {
+       "name": "Alassane Pl\u00e9a",
+       "reason": "injury",
+       "verdict": "can't tell",
+       "why": "only 1 games this season; 1% of the minutes",
+       "record": {
+        "name": "Alassane Pl\u00e9a",
+        "games": 20,
+        "played": 1,
+        "missed": 19,
+        "ppg_with": 1.0,
+        "ppg_without": 2.0,
+        "gf_with": 2.0,
+        "gf_without": 2.74,
+        "ga_with": 2.0,
+        "ga_without": 1.26,
+        "minutes_share": 0.01,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
+      {
+       "name": "Adamo Nagalo",
+       "reason": "other",
+       "verdict": "can't tell",
+       "why": "not in this season's line-ups on record"
+      },
+      {
+       "name": "Sami Ouaissa",
+       "reason": "other",
+       "verdict": "can't tell",
+       "why": "not in this season's line-ups on record"
+      }
+     ],
+     "level": null,
+     "games_on_record": 20
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Cristian Romero",
+       "reason": "other",
+       "verdict": "can't tell",
+       "why": "only 8 games this season; 30% of the minutes; 2% of their goals",
+       "record": {
+        "name": "Cristian Romero",
+        "games": 21,
+        "played": 8,
+        "missed": 13,
+        "ppg_with": 2.25,
+        "ppg_without": 1.77,
+        "gf_with": 1.88,
+        "gf_without": 2.0,
+        "ga_with": 0.88,
+        "ga_without": 1.38,
+        "minutes_share": 0.3,
+        "goals": 1,
+        "goal_share": 0.02
+       }
+      },
+      {
+       "name": "Alexander S\u00f8rloth",
+       "reason": "injury",
+       "verdict": "little difference",
+       "why": "2.0 points a game with him, 1.9 without (8 and 13 games)",
+       "record": {
+        "name": "Alexander S\u00f8rloth",
+        "games": 21,
+        "played": 8,
+        "missed": 13,
+        "ppg_with": 2.0,
+        "ppg_without": 1.92,
+        "gf_with": 1.5,
+        "gf_without": 2.23,
+        "ga_with": 0.75,
+        "ga_without": 1.46,
+        "minutes_share": 0.15,
+        "goals": 1,
+        "goal_share": 0.02
+       }
+      },
+      {
+       "name": "Ademola Lookman",
+       "reason": "injury",
+       "verdict": "matters",
+       "why": "2.1 points a game with him, 1.5 without (15 and 6 games); 5% of their goals",
+       "record": {
+        "name": "Ademola Lookman",
+        "games": 21,
+        "played": 15,
+        "missed": 6,
+        "ppg_with": 2.13,
+        "ppg_without": 1.5,
+        "gf_with": 1.73,
+        "gf_without": 2.5,
+        "ga_with": 0.87,
+        "ga_without": 2.0,
+        "minutes_share": 0.41,
+        "goals": 2,
+        "goal_share": 0.05
+       }
+      }
+     ],
+     "level": "matters",
+     "games_on_record": 21
+    },
+    "warning": "Atl\u00e9tico Madrid without Ademola Lookman (2.1 points a game with him, 1.5 without (15 and 6 games); 5% of their goals)"
+   },
+   "pick": {
+    "market": "Draw No Bet",
+    "selection": "Away",
+    "min_odds": 1.59,
+    "label": null,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false,
+    "chance": 0.5959,
+    "normal": 0.405,
+    "above_normal": 0.1909,
+    "reliability": 1.0,
+    "jury": null,
+    "verdict": null
+   },
+   "live": {
+    "slug": "uefa.champions",
+    "event": "401915366",
+    "win": "(hg < ag)",
+    "push": "(hg == ag)",
+    "player": null
+   },
+   "prediction": {
+    "score": "1-2",
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401915367,
+   "kickoff": "2026-12-09T21:00:00+01:00",
+   "competition": "UEFA Champions League",
+   "round": "league-phase",
+   "home": "Arsenal",
+   "away": "Real Madrid",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+   "final_score": null,
+   "corner": "main",
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "Bukayo Saka",
+       "reason": "Thigh injury - Expected back 20 Dec",
+       "verdict": "matters",
+       "why": "2.5 points a game with him, 1.9 without (10 and 11 games); 11% of their goals",
+       "record": {
+        "name": "Bukayo Saka",
+        "games": 21,
+        "played": 10,
+        "missed": 11,
+        "ppg_with": 2.5,
+        "ppg_without": 1.91,
+        "gf_with": 1.7,
+        "gf_without": 1.64,
+        "ga_with": 0.7,
+        "ga_without": 1.0,
+        "minutes_share": 0.38,
+        "goals": 4,
+        "goal_share": 0.11
+       }
+      },
+      {
+       "name": "Mart\u00edn Zubimendi",
+       "reason": "Hamstring injury - Expected back 13 Dec",
+       "verdict": "matters",
+       "why": "2.5 points a game with him, 1.8 without (11 and 10 games)",
+       "record": {
+        "name": "Mart\u00edn Zubimendi",
+        "games": 21,
+        "played": 11,
+        "missed": 10,
+        "ppg_with": 2.55,
+        "ppg_without": 1.8,
+        "gf_with": 1.73,
+        "gf_without": 1.6,
+        "ga_with": 0.73,
+        "ga_without": 1.0,
+        "minutes_share": 0.22,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
+      {
+       "name": "Nelson",
+       "reason": "has departed the club as a free agent.",
+       "verdict": "can't tell",
+       "why": "not in this season's line-ups on record"
       }
      ],
      "level": "matters",
@@ -3440,112 +1015,55 @@
     "away": {
      "out": [
       {
-       "name": "Alex Robertson",
-       "reason": "suspension",
-       "verdict": "can't tell",
-       "why": "played 21 of 21 games; 94% of the minutes; 3% of their goals",
-       "record": {
-        "name": "Alex Robertson",
-        "games": 21,
-        "played": 21,
-        "missed": 0,
-        "ppg_with": 1.14,
-        "ppg_without": null,
-        "gf_with": 1.67,
-        "gf_without": null,
-        "ga_with": 2.0,
-        "ga_without": null,
-        "minutes_share": 0.94,
-        "goals": 1,
-        "goal_share": 0.03
-       }
-      },
-      {
-       "name": "Chambers",
+       "name": "Rodrygo",
        "reason": "injury",
        "verdict": "can't tell",
        "why": "not in this season's line-ups on record"
       },
       {
-       "name": "Perry Ng",
+       "name": "Ra\u00fal Asencio",
        "reason": "injury",
        "verdict": "can't tell",
-       "why": "only 16 games this season; 75% of the minutes; 3% of their goals",
+       "why": "not in this season's line-ups on record"
+      },
+      {
+       "name": "Kylian Mbapp\u00e9",
+       "reason": "injury",
+       "verdict": "matters",
+       "why": "35% of their goals",
        "record": {
-        "name": "Perry Ng",
+        "name": "Kylian Mbapp\u00e9",
+        "games": 21,
+        "played": 21,
+        "missed": 0,
+        "ppg_with": 2.48,
+        "ppg_without": null,
+        "gf_with": 2.71,
+        "gf_without": null,
+        "ga_with": 1.05,
+        "ga_without": null,
+        "minutes_share": 0.91,
+        "goals": 20,
+        "goal_share": 0.35
+       }
+      },
+      {
+       "name": "Ibrahima Konat\u00e9",
+       "reason": "injury",
+       "verdict": "little difference",
+       "why": "2.4 points a game with him, 2.6 without (16 and 5 games)",
+       "record": {
+        "name": "Ibrahima Konat\u00e9",
         "games": 21,
         "played": 16,
         "missed": 5,
-        "ppg_with": 1.25,
-        "ppg_without": 0.8,
-        "gf_with": 1.81,
-        "gf_without": 1.2,
-        "ga_with": 1.81,
-        "ga_without": 2.6,
-        "minutes_share": 0.75,
-        "goals": 1,
-        "goal_share": 0.03
-       }
-      },
-      {
-       "name": "Isaak Davies",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 10 games this season; 17% of the minutes",
-       "record": {
-        "name": "Isaak Davies",
-        "games": 21,
-        "played": 10,
-        "missed": 11,
-        "ppg_with": 1.3,
-        "ppg_without": 1.0,
-        "gf_with": 1.9,
-        "gf_without": 1.45,
-        "ga_with": 1.6,
-        "ga_without": 2.36,
-        "minutes_share": 0.17,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Gabriel Osho",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.2 points a game with him, 1.1 without (11 and 10 games)",
-       "record": {
-        "name": "Gabriel Osho",
-        "games": 21,
-        "played": 11,
-        "missed": 10,
-        "ppg_with": 1.18,
-        "ppg_without": 1.1,
-        "gf_with": 1.73,
-        "gf_without": 1.6,
-        "ga_with": 1.55,
-        "ga_without": 2.5,
-        "minutes_share": 0.51,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Dylan Lawlor",
-       "reason": "injury",
-       "verdict": "matters",
-       "why": "2.0 points a game with him, 1.0 without (3 and 18 games)",
-       "record": {
-        "name": "Dylan Lawlor",
-        "games": 21,
-        "played": 3,
-        "missed": 18,
-        "ppg_with": 2.0,
-        "ppg_without": 1.0,
-        "gf_with": 3.0,
-        "gf_without": 1.44,
-        "ga_with": 1.33,
-        "ga_without": 2.11,
-        "minutes_share": 0.08,
+        "ppg_with": 2.44,
+        "ppg_without": 2.6,
+        "gf_with": 2.56,
+        "gf_without": 3.2,
+        "ga_with": 1.12,
+        "ga_without": 0.8,
+        "minutes_share": 0.73,
         "goals": 0,
         "goal_share": 0.0
        }
@@ -3554,23 +1072,27 @@
      "level": "matters",
      "games_on_record": 21
     },
-    "warning": "West Bromwich Albion without Nolan Galves (2.3 points a game with him, 1.8 without (7 and 14 games)); Isaac Price (1.8 points a game with him, 3.0 without (18 and 3 games); 24% of their goals). Cardiff City without Dylan Lawlor (2.0 points a game with him, 1.0 without (3 and 18 games)). Cardiff City without 3 players who had 40%+ of the season's minutes: Alex Robertson, Perry Ng, Gabriel Osho"
+    "warning": "Arsenal without Bukayo Saka (2.5 points a game with him, 1.9 without (10 and 11 games); 11% of their goals); Mart\u00edn Zubimendi (2.5 points a game with him, 1.8 without (11 and 10 games)). Real Madrid without Kylian Mbapp\u00e9 (35% of their goals)"
    },
-   "lean": {
-    "market": "Halftime/Fulltime",
-    "selection": "Home/Home",
-    "min_odds": 2.07,
+   "pick": {
+    "market": "Match Cards",
+    "selection": "5+",
+    "min_odds": 1.67,
     "label": null,
-    "chance": 0.4589,
-    "normal": 0.2555,
-    "kind": "below its bar",
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false,
+    "chance": 0.5702,
+    "normal": 0.4125,
+    "above_normal": 0.1577,
+    "reliability": 1.0,
     "jury": null,
-    "result": null
+    "verdict": null
    },
    "live": {
-    "slug": "eng.2",
-    "event": "401880107",
-    "win": "((hg1 > ag1) & (hg > ag))",
+    "slug": "uefa.champions",
+    "event": "401915367",
+    "win": "(cd >= 5)",
     "push": null,
     "player": null
    },
@@ -3580,104 +1102,188 @@
    }
   },
   {
-   "fixture_id": 401880106,
-   "kickoff": "2026-12-08T21:00:00+01:00",
-   "competition": "Championship",
-   "home": "West Ham United",
-   "away": "Middlesbrough",
+   "fixture_id": 401915370,
+   "kickoff": "2026-12-09T21:00:00+01:00",
+   "competition": "UEFA Champions League",
+   "round": "league-phase",
+   "home": "Lens",
+   "away": "Bodo/Glimt",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/175.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2980.png",
    "final_score": null,
+   "corner": "main",
    "absences": {
     "home": {
      "out": [
       {
-       "name": "Jarrod Bowen",
+       "name": "Odsonne \u00c9douard",
        "reason": "injury",
        "verdict": "can't tell",
-       "why": "played 21 of 22 games; 84% of the minutes; 18% of their goals",
+       "why": "only 3 games this season; 7% of the minutes",
        "record": {
-        "name": "Jarrod Bowen",
-        "games": 22,
-        "played": 21,
-        "missed": 1,
-        "ppg_with": 1.57,
-        "ppg_without": 1.0,
-        "gf_with": 2.29,
-        "gf_without": 1.0,
-        "ga_with": 1.43,
-        "ga_without": 1.0,
-        "minutes_share": 0.84,
-        "goals": 9,
-        "goal_share": 0.18
-       }
-      },
-      {
-       "name": "Kyle Walker-Peters",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.5 points a game with him, 1.7 without (13 and 9 games)",
-       "record": {
-        "name": "Kyle Walker-Peters",
-        "games": 22,
-        "played": 13,
+        "name": "Odsonne \u00c9douard",
+        "games": 12,
+        "played": 3,
         "missed": 9,
-        "ppg_with": 1.46,
-        "ppg_without": 1.67,
-        "gf_with": 2.62,
-        "gf_without": 1.67,
-        "ga_with": 1.69,
-        "ga_without": 1.0,
-        "minutes_share": 0.45,
-        "goals": 1,
-        "goal_share": 0.02
+        "ppg_with": 1.0,
+        "ppg_without": 0.78,
+        "gf_with": 1.0,
+        "gf_without": 1.44,
+        "ga_with": 2.33,
+        "ga_without": 2.67,
+        "minutes_share": 0.07,
+        "goals": 0,
+        "goal_share": 0.0
        }
       },
       {
-       "name": "Alphonse Areola",
+       "name": "Maik Nawrocki",
        "reason": "injury",
        "verdict": "can't tell",
        "why": "not in this season's line-ups on record"
-      },
+      }
+     ],
+     "level": null,
+     "games_on_record": 12
+    },
+    "away": {
+     "out": [
       {
-       "name": "Keiber Lamadrid",
+       "name": "August Mikkelsen",
        "reason": "injury",
        "verdict": "can't tell",
-       "why": "only 2 games this season; 5% of the minutes",
+       "why": "only 1 games this season; 1% of the minutes",
        "record": {
-        "name": "Keiber Lamadrid",
-        "games": 22,
-        "played": 2,
-        "missed": 20,
+        "name": "August Mikkelsen",
+        "games": 34,
+        "played": 1,
+        "missed": 33,
         "ppg_with": 3.0,
-        "ppg_without": 1.4,
-        "gf_with": 4.0,
-        "gf_without": 2.05,
-        "ga_with": 1.5,
-        "ga_without": 1.4,
-        "minutes_share": 0.05,
+        "ppg_without": 2.27,
+        "gf_with": 3.0,
+        "gf_without": 2.39,
+        "ga_with": 0.0,
+        "ga_without": 1.06,
+        "minutes_share": 0.01,
         "goals": 0,
         "goal_share": 0.0
        }
       },
       {
-       "name": "Edson \u00c1lvarez",
-       "reason": "other",
-       "verdict": "can't tell",
-       "why": "only 4 games this season; 15% of the minutes",
+       "name": "Hakon Evjen",
+       "reason": "injury",
+       "verdict": "little difference",
+       "why": "2.2 points a game with him, 2.3 without (13 and 21 games)",
        "record": {
-        "name": "Edson \u00c1lvarez",
+        "name": "Hakon Evjen",
+        "games": 34,
+        "played": 13,
+        "missed": 21,
+        "ppg_with": 2.23,
+        "ppg_without": 2.33,
+        "gf_with": 2.38,
+        "gf_without": 2.43,
+        "ga_with": 0.85,
+        "ga_without": 1.14,
+        "minutes_share": 0.25,
+        "goals": 5,
+        "goal_share": 0.06
+       }
+      }
+     ],
+     "level": null,
+     "games_on_record": 34
+    },
+    "warning": null
+   },
+   "pick": {
+    "market": "Draw No Bet",
+    "selection": "Away",
+    "min_odds": 1.4,
+    "label": null,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false,
+    "chance": 0.681,
+    "normal": 0.405,
+    "above_normal": 0.276,
+    "reliability": 1.0,
+    "jury": null,
+    "verdict": null
+   },
+   "live": {
+    "slug": "uefa.champions",
+    "event": "401915370",
+    "win": "(hg < ag)",
+    "push": "(hg == ag)",
+    "player": null
+   },
+   "prediction": {
+    "score": "0-1",
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401915283,
+   "kickoff": "2026-12-09T18:45:00+01:00",
+   "competition": "UEFA Champions League",
+   "round": "league-phase",
+   "home": "Real Betis",
+   "away": "Como",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png",
+   "final_score": null,
+   "corner": "main",
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "H\u00e9ctor Beller\u00edn",
+       "reason": "injury",
+       "verdict": "can't tell",
+       "why": "only 17 games this season; 64% of the minutes",
+       "record": {
+        "name": "H\u00e9ctor Beller\u00edn",
         "games": 22,
-        "played": 4,
-        "missed": 18,
-        "ppg_with": 1.75,
-        "ppg_without": 1.5,
-        "gf_with": 1.25,
-        "gf_without": 2.44,
-        "ga_with": 0.75,
-        "ga_without": 1.56,
-        "minutes_share": 0.15,
+        "played": 17,
+        "missed": 5,
+        "ppg_with": 2.24,
+        "ppg_without": 2.0,
+        "gf_with": 2.0,
+        "gf_without": 1.8,
+        "ga_with": 1.53,
+        "ga_without": 1.0,
+        "minutes_share": 0.64,
         "goals": 0,
         "goal_share": 0.0
        }
+      },
+      {
+       "name": "Giovani Lo Celso",
+       "reason": "injury",
+       "verdict": "little difference",
+       "why": "2.0 points a game with him, 2.2 without (5 and 17 games)",
+       "record": {
+        "name": "Giovani Lo Celso",
+        "games": 22,
+        "played": 5,
+        "missed": 17,
+        "ppg_with": 2.0,
+        "ppg_without": 2.24,
+        "gf_with": 1.6,
+        "gf_without": 2.06,
+        "ga_with": 1.6,
+        "ga_without": 1.35,
+        "minutes_share": 0.11,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
+      {
+       "name": "Iker Losada",
+       "reason": "other",
+       "verdict": "can't tell",
+       "why": "not in this season's line-ups on record"
       }
      ],
      "level": null,
@@ -3686,153 +1292,1723 @@
     "away": {
      "out": [
       {
-       "name": "Luke Ayling",
+       "name": "Moise Kean",
+       "reason": "injury",
+       "verdict": "can't tell",
+       "why": "only 1 games this season; 3% of the minutes",
+       "record": {
+        "name": "Moise Kean",
+        "games": 10,
+        "played": 1,
+        "missed": 9,
+        "ppg_with": 3.0,
+        "ppg_without": 2.0,
+        "gf_with": 4.0,
+        "gf_without": 2.56,
+        "ga_with": 1.0,
+        "ga_without": 0.89,
+        "minutes_share": 0.03,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
+      {
+       "name": "Luis Milla",
+       "reason": "injury",
+       "verdict": "can't tell",
+       "why": "played 10 of 10 games; 83% of the minutes; 4% of their goals",
+       "record": {
+        "name": "Luis Milla",
+        "games": 10,
+        "played": 10,
+        "missed": 0,
+        "ppg_with": 2.1,
+        "ppg_without": null,
+        "gf_with": 2.7,
+        "gf_without": null,
+        "ga_with": 0.9,
+        "ga_without": null,
+        "minutes_share": 0.83,
+        "goals": 1,
+        "goal_share": 0.04
+       }
+      },
+      {
+       "name": "Jes\u00fas Rodriguez",
+       "reason": "injury",
+       "verdict": "can't tell",
+       "why": "only 2 games this season; 5% of the minutes",
+       "record": {
+        "name": "Jes\u00fas Rodriguez",
+        "games": 10,
+        "played": 2,
+        "missed": 8,
+        "ppg_with": 0.5,
+        "ppg_without": 2.5,
+        "gf_with": 1.0,
+        "gf_without": 3.12,
+        "ga_with": 1.5,
+        "ga_without": 0.75,
+        "minutes_share": 0.05,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      }
+     ],
+     "level": null,
+     "games_on_record": 10
+    },
+    "warning": null
+   },
+   "pick": {
+    "market": "Draw No Bet",
+    "selection": "Away",
+    "min_odds": 1.71,
+    "label": null,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false,
+    "chance": 0.554,
+    "normal": 0.405,
+    "above_normal": 0.149,
+    "reliability": 1.0,
+    "jury": null,
+    "verdict": null
+   },
+   "live": {
+    "slug": "uefa.champions",
+    "event": "401915283",
+    "win": "(hg < ag)",
+    "push": "(hg == ag)",
+    "player": null
+   },
+   "prediction": {
+    "score": "1-2",
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401915368,
+   "kickoff": "2026-12-09T21:00:00+01:00",
+   "competition": "UEFA Champions League",
+   "round": "league-phase",
+   "home": "Borussia Dortmund",
+   "away": "Internazionale",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/124.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
+   "final_score": null,
+   "corner": "main",
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "Emre Can",
+       "reason": "injury",
+       "verdict": "can't tell",
+       "why": "not in this season's line-ups on record"
+      },
+      {
+       "name": "Giannis Konstantelias",
+       "reason": "injury",
+       "verdict": "can't tell",
+       "why": "only 1 games this season; 4% of the minutes",
+       "record": {
+        "name": "Giannis Konstantelias",
+        "games": 20,
+        "played": 1,
+        "missed": 19,
+        "ppg_with": 3.0,
+        "ppg_without": 2.11,
+        "gf_with": 2.0,
+        "gf_without": 1.84,
+        "ga_with": 0.0,
+        "ga_without": 1.16,
+        "minutes_share": 0.04,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
+      {
+       "name": "Samuele In\u00e1cio",
        "reason": "injury",
        "verdict": "little difference",
-       "why": "1.9 points a game with him, 2.0 without (18 and 4 games)",
+       "why": "1.8 points a game with him, 2.2 without (4 and 16 games)",
        "record": {
-        "name": "Luke Ayling",
+        "name": "Samuele In\u00e1cio",
+        "games": 20,
+        "played": 4,
+        "missed": 16,
+        "ppg_with": 1.75,
+        "ppg_without": 2.25,
+        "gf_with": 2.25,
+        "gf_without": 1.75,
+        "ga_with": 0.75,
+        "ga_without": 1.19,
+        "minutes_share": 0.1,
+        "goals": 2,
+        "goal_share": 0.05
+       }
+      },
+      {
+       "name": "Daniel Svensson",
+       "reason": "injury",
+       "verdict": "can't tell",
+       "why": "played 19 of 20 games; 86% of the minutes; 5% of their goals",
+       "record": {
+        "name": "Daniel Svensson",
+        "games": 20,
+        "played": 19,
+        "missed": 1,
+        "ppg_with": 2.11,
+        "ppg_without": 3.0,
+        "gf_with": 1.89,
+        "gf_without": 1.0,
+        "ga_with": 1.16,
+        "ga_without": 0.0,
+        "minutes_share": 0.86,
+        "goals": 2,
+        "goal_share": 0.05
+       }
+      },
+      {
+       "name": "Konstantinos Karetsas",
+       "reason": "injury",
+       "verdict": "little difference",
+       "why": "2.0 points a game with him, 2.5 without (14 and 6 games)",
+       "record": {
+        "name": "Konstantinos Karetsas",
+        "games": 20,
+        "played": 14,
+        "missed": 6,
+        "ppg_with": 2.0,
+        "ppg_without": 2.5,
+        "gf_with": 1.79,
+        "gf_without": 2.0,
+        "ga_with": 1.0,
+        "ga_without": 1.33,
+        "minutes_share": 0.36,
+        "goals": 1,
+        "goal_share": 0.03
+       }
+      },
+      {
+       "name": "Waldemar Anton",
+       "reason": "other",
+       "verdict": "can't tell",
+       "why": "played 19 of 20 games; 89% of the minutes",
+       "record": {
+        "name": "Waldemar Anton",
+        "games": 20,
+        "played": 19,
+        "missed": 1,
+        "ppg_with": 2.11,
+        "ppg_without": 3.0,
+        "gf_with": 1.89,
+        "gf_without": 1.0,
+        "ga_with": 1.16,
+        "ga_without": 0.0,
+        "minutes_share": 0.89,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      }
+     ],
+     "level": null,
+     "games_on_record": 20
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Alessandro Bastoni",
+       "reason": "other",
+       "verdict": "matters",
+       "why": "1.7 points a game with him, 0.8 without (6 and 6 games)",
+       "record": {
+        "name": "Alessandro Bastoni",
+        "games": 12,
+        "played": 6,
+        "missed": 6,
+        "ppg_with": 1.67,
+        "ppg_without": 0.83,
+        "gf_with": 2.0,
+        "gf_without": 1.5,
+        "ga_with": 1.67,
+        "ga_without": 2.5,
+        "minutes_share": 0.44,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
+      {
+       "name": "Hakan \u00c7alhanoglu",
+       "reason": "other",
+       "verdict": "matters",
+       "why": "1.8 points a game with him, 0.9 without (5 and 7 games)",
+       "record": {
+        "name": "Hakan \u00c7alhanoglu",
+        "games": 12,
+        "played": 5,
+        "missed": 7,
+        "ppg_with": 1.8,
+        "ppg_without": 0.86,
+        "gf_with": 2.2,
+        "gf_without": 1.43,
+        "ga_with": 1.6,
+        "ga_without": 2.43,
+        "minutes_share": 0.27,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
+      {
+       "name": "Carlos Augusto",
+       "reason": "injury",
+       "verdict": "matters",
+       "why": "2.2 points a game with him, 0.3 without (6 and 6 games); 10% of their goals",
+       "record": {
+        "name": "Carlos Augusto",
+        "games": 12,
+        "played": 6,
+        "missed": 6,
+        "ppg_with": 2.17,
+        "ppg_without": 0.33,
+        "gf_with": 2.0,
+        "gf_without": 1.5,
+        "ga_with": 1.0,
+        "ga_without": 3.17,
+        "minutes_share": 0.36,
+        "goals": 2,
+        "goal_share": 0.1
+       }
+      }
+     ],
+     "level": "matters",
+     "games_on_record": 12
+    },
+    "warning": "Internazionale without Alessandro Bastoni (1.7 points a game with him, 0.8 without (6 and 6 games)); Hakan \u00c7alhanoglu (1.8 points a game with him, 0.9 without (5 and 7 games)); Carlos Augusto (2.2 points a game with him, 0.3 without (6 and 6 games); 10% of their goals)"
+   },
+   "pick": {
+    "market": "Handicap",
+    "selection": "Home (-1.0)",
+    "min_odds": 1.32,
+    "label": null,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false,
+    "chance": 0.7193,
+    "normal": 0.3241,
+    "above_normal": 0.3952,
+    "reliability": 1.0,
+    "jury": null,
+    "verdict": null
+   },
+   "live": {
+    "slug": "uefa.champions",
+    "event": "401915368",
+    "win": "((hg + -1.0) > ag)",
+    "push": "((hg + -1.0) == ag)",
+    "player": null
+   },
+   "prediction": {
+    "score": "2-0",
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401915281,
+   "kickoff": "2026-12-09T21:00:00+01:00",
+   "competition": "UEFA Champions League",
+   "round": "league-phase",
+   "home": "LASK Linz",
+   "away": "Fenerbahce",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4411.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/436.png",
+   "final_score": null,
+   "corner": "main",
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "Harakat\u00e9",
+       "reason": "injury",
+       "verdict": "can't tell",
+       "why": "only 5 of the club's games on record"
+      },
+      {
+       "name": "Andrade",
+       "reason": "injury",
+       "verdict": "can't tell",
+       "why": "only 5 of the club's games on record"
+      }
+     ],
+     "level": null,
+     "games_on_record": 5
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Oosterwolde",
+       "reason": "injury",
+       "verdict": "can't tell",
+       "why": "not in this season's line-ups on record"
+      },
+      {
+       "name": "Marco Asensio",
+       "reason": "injury",
+       "verdict": "can't tell",
+       "why": "only 3 games this season; 12% of the minutes; 5% of their goals",
+       "record": {
+        "name": "Marco Asensio",
+        "games": 19,
+        "played": 3,
+        "missed": 16,
+        "ppg_with": 2.0,
+        "ppg_without": 1.62,
+        "gf_with": 2.67,
+        "gf_without": 2.19,
+        "ga_with": 1.33,
+        "ga_without": 1.31,
+        "minutes_share": 0.12,
+        "goals": 2,
+        "goal_share": 0.05
+       }
+      },
+      {
+       "name": "Nathan Ak\u00e9",
+       "reason": "injury",
+       "verdict": "little difference",
+       "why": "1.6 points a game with him, 1.9 without (12 and 7 games)",
+       "record": {
+        "name": "Nathan Ak\u00e9",
+        "games": 19,
+        "played": 12,
+        "missed": 7,
+        "ppg_with": 1.58,
+        "ppg_without": 1.86,
+        "gf_with": 2.25,
+        "gf_without": 2.29,
+        "ga_with": 1.42,
+        "ga_without": 1.14,
+        "minutes_share": 0.58,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      }
+     ],
+     "level": null,
+     "games_on_record": 19
+    },
+    "warning": null
+   },
+   "pick": {
+    "market": "Draw No Bet",
+    "selection": "Away",
+    "min_odds": 1.46,
+    "label": null,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false,
+    "chance": 0.6517,
+    "normal": 0.405,
+    "above_normal": 0.2467,
+    "reliability": 1.0,
+    "jury": null,
+    "verdict": null
+   },
+   "live": {
+    "slug": "uefa.champions",
+    "event": "401915281",
+    "win": "(hg < ag)",
+    "push": "(hg == ag)",
+    "player": null
+   },
+   "prediction": {
+    "score": "0-1",
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401882849,
+   "kickoff": "2026-12-09T20:00:00+01:00",
+   "competition": "La Liga",
+   "round": "2026-27-laliga",
+   "home": "Rayo Vallecano",
+   "away": "Athletic Club",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/101.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
+   "final_score": null,
+   "corner": "main",
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "Augusto Batalla",
+       "reason": "injury",
+       "verdict": "can't tell",
+       "why": "only 2 games this season; 11% of the minutes",
+       "record": {
+        "name": "Augusto Batalla",
+        "games": 16,
+        "played": 2,
+        "missed": 14,
+        "ppg_with": 0.5,
+        "ppg_without": 1.5,
+        "gf_with": 1.0,
+        "gf_without": 1.64,
+        "ga_with": 1.5,
+        "ga_without": 1.86,
+        "minutes_share": 0.11,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
+      {
+       "name": "Luiz Felipe",
+       "reason": "injury",
+       "verdict": "can't tell",
+       "why": "not in this season's line-ups on record"
+      },
+      {
+       "name": "Mujaid Sadick",
+       "reason": "other",
+       "verdict": "little difference",
+       "why": "1.0 points a game with him, 1.9 without (9 and 7 games)",
+       "record": {
+        "name": "Mujaid Sadick",
+        "games": 16,
+        "played": 9,
+        "missed": 7,
+        "ppg_with": 1.0,
+        "ppg_without": 1.86,
+        "gf_with": 1.33,
+        "gf_without": 1.86,
+        "ga_with": 1.78,
+        "ga_without": 1.86,
+        "minutes_share": 0.47,
+        "goals": 1,
+        "goal_share": 0.04
+       }
+      }
+     ],
+     "level": null,
+     "games_on_record": 16
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Dani Vivian",
+       "reason": "injury",
+       "verdict": "matters",
+       "why": "2.3 points a game with him, 1.5 without (3 and 13 games)",
+       "record": {
+        "name": "Dani Vivian",
+        "games": 16,
+        "played": 3,
+        "missed": 13,
+        "ppg_with": 2.33,
+        "ppg_without": 1.46,
+        "gf_with": 2.33,
+        "gf_without": 1.62,
+        "ga_with": 0.67,
+        "ga_without": 1.15,
+        "minutes_share": 0.19,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
+      {
+       "name": "Christian Imga",
+       "reason": "other",
+       "verdict": "can't tell",
+       "why": "only 2 games this season; 3% of the minutes; 4% of their goals",
+       "record": {
+        "name": "Christian Imga",
+        "games": 16,
+        "played": 2,
+        "missed": 14,
+        "ppg_with": 3.0,
+        "ppg_without": 1.43,
+        "gf_with": 5.0,
+        "gf_without": 1.29,
+        "ga_with": 0.5,
+        "ga_without": 1.14,
+        "minutes_share": 0.03,
+        "goals": 1,
+        "goal_share": 0.04
+       }
+      },
+      {
+       "name": "Maroan Sannadi",
+       "reason": "injury",
+       "verdict": "little difference",
+       "why": "1.5 points a game with him, 1.8 without (8 and 8 games)",
+       "record": {
+        "name": "Maroan Sannadi",
+        "games": 16,
+        "played": 8,
+        "missed": 8,
+        "ppg_with": 1.5,
+        "ppg_without": 1.75,
+        "gf_with": 1.88,
+        "gf_without": 1.62,
+        "ga_with": 1.12,
+        "ga_without": 1.0,
+        "minutes_share": 0.27,
+        "goals": 1,
+        "goal_share": 0.04
+       }
+      },
+      {
+       "name": "Gorka Guruzeta",
+       "reason": "injury",
+       "verdict": "little difference",
+       "why": "1.4 points a game with him, 1.7 without (5 and 11 games)",
+       "record": {
+        "name": "Gorka Guruzeta",
+        "games": 16,
+        "played": 5,
+        "missed": 11,
+        "ppg_with": 1.4,
+        "ppg_without": 1.73,
+        "gf_with": 1.2,
+        "gf_without": 2.0,
+        "ga_with": 1.0,
+        "ga_without": 1.09,
+        "minutes_share": 0.14,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
+      {
+       "name": "Unai Egiluz",
+       "reason": "injury",
+       "verdict": "can't tell",
+       "why": "not in this season's line-ups on record"
+      },
+      {
+       "name": "Be\u00f1at Gerenabarrena",
+       "reason": "suspension",
+       "verdict": "can't tell",
+       "why": "only 13 games this season; 55% of the minutes",
+       "record": {
+        "name": "Be\u00f1at Gerenabarrena",
+        "games": 16,
+        "played": 13,
+        "missed": 3,
+        "ppg_with": 1.69,
+        "ppg_without": 1.33,
+        "gf_with": 1.92,
+        "gf_without": 1.0,
+        "ga_with": 1.08,
+        "ga_without": 1.0,
+        "minutes_share": 0.55,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      }
+     ],
+     "level": "matters",
+     "games_on_record": 16
+    },
+    "warning": "Athletic Club without Dani Vivian (2.3 points a game with him, 1.5 without (3 and 13 games))"
+   },
+   "pick": {
+    "market": "Match Cards",
+    "selection": "5+",
+    "min_odds": 1.41,
+    "label": null,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false,
+    "chance": 0.6737,
+    "normal": 0.5214,
+    "above_normal": 0.1523,
+    "reliability": 1.0,
+    "jury": null,
+    "verdict": null
+   },
+   "live": {
+    "slug": "esp.1",
+    "event": "401882849",
+    "win": "(cd >= 5)",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "1-1",
+    "result": null
+   }
+  }
+ ],
+ "irrelevant": [
+  {
+   "fixture_id": 401880103,
+   "kickoff": "2026-12-09T20:45:00+01:00",
+   "competition": "Championship",
+   "home": "Lincoln City",
+   "away": "Stoke City",
+   "final_score": null,
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "Mikkel Ladefoged",
+       "reason": "injury",
+       "verdict": "can't tell",
+       "why": "only 13 games this season; 31% of the minutes; 13% of their goals",
+       "record": {
+        "name": "Mikkel Ladefoged",
         "games": 22,
+        "played": 13,
+        "missed": 9,
+        "ppg_with": 0.54,
+        "ppg_without": 1.67,
+        "gf_with": 0.92,
+        "gf_without": 1.22,
+        "ga_with": 2.0,
+        "ga_without": 1.56,
+        "minutes_share": 0.31,
+        "goals": 3,
+        "goal_share": 0.13
+       }
+      },
+      {
+       "name": "Tendayi Darikwa",
+       "reason": "other",
+       "verdict": "little difference",
+       "why": "1.0 points a game with him, 1.0 without (3 and 19 games)",
+       "record": {
+        "name": "Tendayi Darikwa",
+        "games": 22,
+        "played": 3,
+        "missed": 19,
+        "ppg_with": 1.0,
+        "ppg_without": 1.0,
+        "gf_with": 1.33,
+        "gf_without": 1.0,
+        "ga_with": 2.0,
+        "ga_without": 1.79,
+        "minutes_share": 0.11,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
+      {
+       "name": "Conor McGrandles",
+       "reason": "other",
+       "verdict": "matters",
+       "why": "1.3 points a game with him, 0.6 without (13 and 9 games)",
+       "record": {
+        "name": "Conor McGrandles",
+        "games": 22,
+        "played": 13,
+        "missed": 9,
+        "ppg_with": 1.31,
+        "ppg_without": 0.56,
+        "gf_with": 1.08,
+        "gf_without": 1.0,
+        "ga_with": 1.62,
+        "ga_without": 2.11,
+        "minutes_share": 0.55,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      }
+     ],
+     "level": "matters",
+     "games_on_record": 22
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Djibril Soumar\u00e9",
+       "reason": "injury",
+       "verdict": "little difference",
+       "why": "2.0 points a game with him, 2.0 without (18 and 3 games)",
+       "record": {
+        "name": "Djibril Soumar\u00e9",
+        "games": 21,
         "played": 18,
-        "missed": 4,
-        "ppg_with": 1.89,
+        "missed": 3,
+        "ppg_with": 2.0,
         "ppg_without": 2.0,
-        "gf_with": 1.67,
-        "gf_without": 2.25,
-        "ga_with": 1.39,
-        "ga_without": 0.5,
+        "gf_with": 1.56,
+        "gf_without": 1.0,
+        "ga_with": 1.06,
+        "ga_without": 0.67,
         "minutes_share": 0.62,
         "goals": 0,
         "goal_share": 0.0
        }
       },
       {
-       "name": "Alfie Jones",
+       "name": "Lamine Cisse",
        "reason": "injury",
-       "verdict": "matters",
-       "why": "2.3 points a game with him, 1.7 without (7 and 15 games); 3% of their goals",
+       "verdict": "can't tell",
+       "why": "only 9 games this season; 29% of the minutes; 3% of their goals",
        "record": {
-        "name": "Alfie Jones",
-        "games": 22,
-        "played": 7,
-        "missed": 15,
-        "ppg_with": 2.29,
-        "ppg_without": 1.73,
-        "gf_with": 2.0,
-        "gf_without": 1.67,
-        "ga_with": 1.43,
-        "ga_without": 1.13,
-        "minutes_share": 0.18,
+        "name": "Lamine Cisse",
+        "games": 21,
+        "played": 9,
+        "missed": 12,
+        "ppg_with": 2.22,
+        "ppg_without": 1.83,
+        "gf_with": 1.78,
+        "gf_without": 1.25,
+        "ga_with": 0.78,
+        "ga_without": 1.17,
+        "minutes_share": 0.29,
         "goals": 1,
         "goal_share": 0.03
        }
-      },
+      }
+     ],
+     "level": null,
+     "games_on_record": 21
+    },
+    "warning": "Lincoln City without Conor McGrandles (1.3 points a game with him, 0.6 without (13 and 9 games))"
+   },
+   "lean": {
+    "market": "Handicap",
+    "selection": "Away (0)",
+    "min_odds": 1.79,
+    "label": null,
+    "chance": 0.5298,
+    "normal": 0.4102,
+    "kind": "held back",
+    "jury": null,
+    "result": null
+   },
+   "live": {
+    "slug": "eng.2",
+    "event": "401880103",
+    "win": "((ag + 0.0) > hg)",
+    "push": "((ag + 0.0) == hg)",
+    "player": null
+   },
+   "prediction": {
+    "score": "1-1",
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401880102,
+   "kickoff": "2026-12-09T20:45:00+01:00",
+   "competition": "Championship",
+   "home": "Preston North End",
+   "away": "Portsmouth",
+   "final_score": null,
+   "absences": {
+    "home": {
+     "out": [
       {
-       "name": "Riley McGree",
+       "name": "Callum Lang",
        "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.9 points a game with him, 1.8 without (18 and 4 games)",
+       "verdict": "can't tell",
+       "why": "played 20 of 21 games; 63% of the minutes; 19% of their goals",
        "record": {
-        "name": "Riley McGree",
-        "games": 22,
-        "played": 18,
-        "missed": 4,
-        "ppg_with": 1.94,
-        "ppg_without": 1.75,
-        "gf_with": 1.89,
-        "gf_without": 1.25,
-        "ga_with": 1.22,
-        "ga_without": 1.25,
-        "minutes_share": 0.52,
-        "goals": 0,
-        "goal_share": 0.0
+        "name": "Callum Lang",
+        "games": 21,
+        "played": 20,
+        "missed": 1,
+        "ppg_with": 0.7,
+        "ppg_without": 1.0,
+        "gf_with": 1.0,
+        "gf_without": 1.0,
+        "ga_with": 1.85,
+        "ga_without": 1.0,
+        "minutes_share": 0.63,
+        "goals": 4,
+        "goal_share": 0.19
        }
       },
       {
-       "name": "Aidan Morris",
+       "name": "Liam Lindsay",
        "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.8 points a game with him, 2.3 without (19 and 3 games)",
+       "verdict": "can't tell",
+       "why": "only 11 games this season; 42% of the minutes; 5% of their goals",
        "record": {
-        "name": "Aidan Morris",
-        "games": 22,
-        "played": 19,
-        "missed": 3,
-        "ppg_with": 1.84,
-        "ppg_without": 2.33,
-        "gf_with": 1.84,
-        "gf_without": 1.33,
-        "ga_with": 1.32,
-        "ga_without": 0.67,
-        "minutes_share": 0.82,
-        "goals": 2,
+        "name": "Liam Lindsay",
+        "games": 21,
+        "played": 11,
+        "missed": 10,
+        "ppg_with": 0.82,
+        "ppg_without": 0.6,
+        "gf_with": 1.27,
+        "gf_without": 0.7,
+        "ga_with": 1.73,
+        "ga_without": 1.9,
+        "minutes_share": 0.42,
+        "goals": 1,
         "goal_share": 0.05
        }
       },
       {
-       "name": "Myles Peart-Harris",
+       "name": "Johnny Kenny",
        "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.8 points a game with him, 2.3 without (19 and 3 games)",
+       "verdict": "can't tell",
+       "why": "only 8 games this season; 26% of the minutes; 10% of their goals",
        "record": {
-        "name": "Myles Peart-Harris",
-        "games": 22,
-        "played": 19,
-        "missed": 3,
-        "ppg_with": 1.84,
-        "ppg_without": 2.33,
-        "gf_with": 1.79,
-        "gf_without": 1.67,
-        "ga_with": 1.26,
-        "ga_without": 1.0,
-        "minutes_share": 0.39,
-        "goals": 1,
-        "goal_share": 0.03
+        "name": "Johnny Kenny",
+        "games": 21,
+        "played": 8,
+        "missed": 13,
+        "ppg_with": 0.62,
+        "ppg_without": 0.77,
+        "gf_with": 1.12,
+        "gf_without": 0.92,
+        "ga_with": 2.0,
+        "ga_without": 1.69,
+        "minutes_share": 0.26,
+        "goals": 2,
+        "goal_share": 0.1
        }
       },
       {
-       "name": "Rokas Pukstas",
+       "name": "Jusef Erabi",
        "reason": "injury",
        "verdict": "can't tell",
-       "why": "only 2 games this season; 2% of the minutes",
+       "why": "only 15 games this season; 32% of the minutes; 10% of their goals",
        "record": {
-        "name": "Rokas Pukstas",
-        "games": 22,
-        "played": 2,
-        "missed": 20,
-        "ppg_with": 1.5,
-        "ppg_without": 1.95,
-        "gf_with": 0.5,
-        "gf_without": 1.9,
-        "ga_with": 1.5,
-        "ga_without": 1.2,
-        "minutes_share": 0.02,
+        "name": "Jusef Erabi",
+        "games": 21,
+        "played": 15,
+        "missed": 6,
+        "ppg_with": 0.4,
+        "ppg_without": 1.5,
+        "gf_with": 0.87,
+        "gf_without": 1.33,
+        "ga_with": 2.07,
+        "ga_without": 1.17,
+        "minutes_share": 0.32,
+        "goals": 2,
+        "goal_share": 0.1
+       }
+      },
+      {
+       "name": "Alistair McCann",
+       "reason": "injury",
+       "verdict": "little difference",
+       "why": "0.2 points a game with him, 0.8 without (4 and 17 games)",
+       "record": {
+        "name": "Alistair McCann",
+        "games": 21,
+        "played": 4,
+        "missed": 17,
+        "ppg_with": 0.25,
+        "ppg_without": 0.82,
+        "gf_with": 0.75,
+        "gf_without": 1.06,
+        "ga_with": 2.5,
+        "ga_without": 1.65,
+        "minutes_share": 0.16,
         "goals": 0,
         "goal_share": 0.0
        }
       },
       {
-       "name": "Barron",
+       "name": "Liam Gibbs",
+       "reason": "injury",
+       "verdict": "little difference",
+       "why": "0.8 points a game with him, 0.7 without (5 and 16 games)",
+       "record": {
+        "name": "Liam Gibbs",
+        "games": 21,
+        "played": 5,
+        "missed": 16,
+        "ppg_with": 0.8,
+        "ppg_without": 0.69,
+        "gf_with": 1.0,
+        "gf_without": 1.0,
+        "ga_with": 2.0,
+        "ga_without": 1.75,
+        "minutes_share": 0.11,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
+      {
+       "name": "Pol Valent\u00edn",
+       "reason": "injury",
+       "verdict": "little difference",
+       "why": "0.4 points a game with him, 0.8 without (5 and 16 games)",
+       "record": {
+        "name": "Pol Valent\u00edn",
+        "games": 21,
+        "played": 5,
+        "missed": 16,
+        "ppg_with": 0.4,
+        "ppg_without": 0.81,
+        "gf_with": 0.8,
+        "gf_without": 1.06,
+        "ga_with": 2.0,
+        "ga_without": 1.75,
+        "minutes_share": 0.14,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      }
+     ],
+     "level": null,
+     "games_on_record": 21
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Madiodio Dia",
+       "reason": "suspension",
+       "verdict": "little difference",
+       "why": "1.3 points a game with him, 1.4 without (15 and 5 games)",
+       "record": {
+        "name": "Madiodio Dia",
+        "games": 20,
+        "played": 15,
+        "missed": 5,
+        "ppg_with": 1.27,
+        "ppg_without": 1.4,
+        "gf_with": 1.07,
+        "gf_without": 1.4,
+        "ga_with": 1.2,
+        "ga_without": 1.4,
+        "minutes_share": 0.71,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
+      {
+       "name": "Conor Shaughnessy",
+       "reason": "injury",
+       "verdict": "little difference",
+       "why": "1.4 points a game with him, 1.2 without (8 and 12 games)",
+       "record": {
+        "name": "Conor Shaughnessy",
+        "games": 20,
+        "played": 8,
+        "missed": 12,
+        "ppg_with": 1.38,
+        "ppg_without": 1.25,
+        "gf_with": 1.38,
+        "gf_without": 1.0,
+        "ga_with": 1.38,
+        "ga_without": 1.17,
+        "minutes_share": 0.35,
+        "goals": 1,
+        "goal_share": 0.04
+       }
+      },
+      {
+       "name": "Colby Bishop",
+       "reason": "injury",
+       "verdict": "little difference",
+       "why": "1.1 points a game with him, 1.5 without (10 and 10 games)",
+       "record": {
+        "name": "Colby Bishop",
+        "games": 20,
+        "played": 10,
+        "missed": 10,
+        "ppg_with": 1.1,
+        "ppg_without": 1.5,
+        "gf_with": 1.3,
+        "gf_without": 1.0,
+        "ga_with": 1.6,
+        "ga_without": 0.9,
+        "minutes_share": 0.32,
+        "goals": 1,
+        "goal_share": 0.04
+       }
+      },
+      {
+       "name": "Connor Ogilvie",
+       "reason": "injury",
+       "verdict": "can't tell",
+       "why": "not in this season's line-ups on record"
+      },
+      {
+       "name": "Marko Milovanovic",
+       "reason": "injury",
+       "verdict": "matters",
+       "why": "1.5 points a game with him, 0.9 without (13 and 7 games); 13% of their goals",
+       "record": {
+        "name": "Marko Milovanovic",
+        "games": 20,
+        "played": 13,
+        "missed": 7,
+        "ppg_with": 1.54,
+        "ppg_without": 0.86,
+        "gf_with": 1.38,
+        "gf_without": 0.71,
+        "ga_with": 1.31,
+        "ga_without": 1.14,
+        "minutes_share": 0.34,
+        "goals": 3,
+        "goal_share": 0.13
+       }
+      },
+      {
+       "name": "Thomas Waddingham",
+       "reason": "injury",
+       "verdict": "little difference",
+       "why": "1.4 points a game with him, 1.2 without (8 and 12 games)",
+       "record": {
+        "name": "Thomas Waddingham",
+        "games": 20,
+        "played": 8,
+        "missed": 12,
+        "ppg_with": 1.38,
+        "ppg_without": 1.25,
+        "gf_with": 1.12,
+        "gf_without": 1.17,
+        "ga_with": 1.12,
+        "ga_without": 1.33,
+        "minutes_share": 0.13,
+        "goals": 2,
+        "goal_share": 0.09
+       }
+      }
+     ],
+     "level": "matters",
+     "games_on_record": 20
+    },
+    "warning": "Portsmouth without Marko Milovanovic (1.5 points a game with him, 0.9 without (13 and 7 games); 13% of their goals)"
+   },
+   "lean": {
+    "market": "Draw No Bet",
+    "selection": "Away",
+    "min_odds": 1.73,
+    "label": null,
+    "chance": 0.5486,
+    "normal": 0.4102,
+    "kind": "held back",
+    "jury": null,
+    "result": null
+   },
+   "live": {
+    "slug": "eng.2",
+    "event": "401880102",
+    "win": "(hg < ag)",
+    "push": "(hg == ag)",
+    "player": null
+   },
+   "prediction": {
+    "score": "1-1",
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401880104,
+   "kickoff": "2026-12-09T20:45:00+01:00",
+   "competition": "Championship",
+   "home": "Derby County",
+   "away": "Bristol City",
+   "final_score": null,
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "David Ozoh",
+       "reason": "reported out",
+       "verdict": "little difference",
+       "why": "0.6 points a game with him, 0.7 without (14 and 6 games)",
+       "record": {
+        "name": "David Ozoh",
+        "games": 20,
+        "played": 14,
+        "missed": 6,
+        "ppg_with": 0.57,
+        "ppg_without": 0.67,
+        "gf_with": 0.71,
+        "gf_without": 1.0,
+        "ga_with": 1.79,
+        "ga_without": 2.17,
+        "minutes_share": 0.57,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
+      {
+       "name": "Carlton Morris",
+       "reason": "reported out",
+       "verdict": "little difference",
+       "why": "0.6 points a game with him, 0.8 without (16 and 4 games)",
+       "record": {
+        "name": "Carlton Morris",
+        "games": 20,
+        "played": 16,
+        "missed": 4,
+        "ppg_with": 0.56,
+        "ppg_without": 0.75,
+        "gf_with": 0.88,
+        "gf_without": 0.5,
+        "ga_with": 1.94,
+        "ga_without": 1.75,
+        "minutes_share": 0.71,
+        "goals": 1,
+        "goal_share": 0.06
+       }
+      },
+      {
+       "name": "Craig Forsyth",
+       "reason": "injury",
+       "verdict": "can't tell",
+       "why": "only 3 games this season; 9% of the minutes",
+       "record": {
+        "name": "Craig Forsyth",
+        "games": 20,
+        "played": 3,
+        "missed": 17,
+        "ppg_with": 1.0,
+        "ppg_without": 0.53,
+        "gf_with": 1.33,
+        "gf_without": 0.71,
+        "ga_with": 1.33,
+        "ga_without": 2.0,
+        "minutes_share": 0.09,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
+      {
+       "name": "Sondre Langas",
+       "reason": "injury",
+       "verdict": "little difference",
+       "why": "0.6 points a game with him, 0.7 without (11 and 9 games)",
+       "record": {
+        "name": "Sondre Langas",
+        "games": 20,
+        "played": 11,
+        "missed": 9,
+        "ppg_with": 0.55,
+        "ppg_without": 0.67,
+        "gf_with": 0.91,
+        "gf_without": 0.67,
+        "ga_with": 1.91,
+        "ga_without": 1.89,
+        "minutes_share": 0.54,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
+      {
+       "name": "Henrik Meister",
+       "reason": "injury",
+       "verdict": "little difference",
+       "why": "0.2 points a game with him, 1.0 without (10 and 10 games)",
+       "record": {
+        "name": "Henrik Meister",
+        "games": 20,
+        "played": 10,
+        "missed": 10,
+        "ppg_with": 0.2,
+        "ppg_without": 1.0,
+        "gf_with": 0.5,
+        "gf_without": 1.1,
+        "ga_with": 2.3,
+        "ga_without": 1.5,
+        "minutes_share": 0.26,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
+      {
+       "name": "Kane Wilson",
+       "reason": "injury",
+       "verdict": "can't tell",
+       "why": "not in this season's line-ups on record"
+      },
+      {
+       "name": "Charlie Taylor",
+       "reason": "injury",
+       "verdict": "little difference",
+       "why": "0.4 points a game with him, 0.9 without (12 and 8 games)",
+       "record": {
+        "name": "Charlie Taylor",
+        "games": 20,
+        "played": 12,
+        "missed": 8,
+        "ppg_with": 0.42,
+        "ppg_without": 0.88,
+        "gf_with": 0.67,
+        "gf_without": 1.0,
+        "ga_with": 1.83,
+        "ga_without": 2.0,
+        "minutes_share": 0.45,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
+      {
+       "name": "Lewis Travis",
+       "reason": "injury",
+       "verdict": "little difference",
+       "why": "0.5 points a game with him, 0.7 without (8 and 12 games)",
+       "record": {
+        "name": "Lewis Travis",
+        "games": 20,
+        "played": 8,
+        "missed": 12,
+        "ppg_with": 0.5,
+        "ppg_without": 0.67,
+        "gf_with": 1.0,
+        "gf_without": 0.67,
+        "ga_with": 2.38,
+        "ga_without": 1.58,
+        "minutes_share": 0.29,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
+      {
+       "name": "Murkin",
        "reason": "injury",
        "verdict": "can't tell",
        "why": "not in this season's line-ups on record"
       }
      ],
-     "level": "matters",
-     "games_on_record": 22
+     "level": "many",
+     "games_on_record": 20
     },
-    "warning": "Middlesbrough without Alfie Jones (2.3 points a game with him, 1.7 without (7 and 15 games); 3% of their goals). Middlesbrough without 3 players who had 40%+ of the season's minutes: Luke Ayling, Riley McGree, Aidan Morris"
+    "away": {
+     "out": [
+      {
+       "name": "Noah Eile",
+       "reason": "reported out",
+       "verdict": "matters",
+       "why": "1.8 points a game with him, 0.7 without (5 and 15 games)",
+       "record": {
+        "name": "Noah Eile",
+        "games": 20,
+        "played": 5,
+        "missed": 15,
+        "ppg_with": 1.8,
+        "ppg_without": 0.67,
+        "gf_with": 1.6,
+        "gf_without": 0.73,
+        "ga_with": 1.4,
+        "ga_without": 1.73,
+        "minutes_share": 0.14,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
+      {
+       "name": "Cameron Pring",
+       "reason": "injury",
+       "verdict": "matters",
+       "why": "1.1 points a game with him, 0.2 without (16 and 4 games); 5% of their goals",
+       "record": {
+        "name": "Cameron Pring",
+        "games": 20,
+        "played": 16,
+        "missed": 4,
+        "ppg_with": 1.12,
+        "ppg_without": 0.25,
+        "gf_with": 0.94,
+        "gf_without": 1.0,
+        "ga_with": 1.5,
+        "ga_without": 2.25,
+        "minutes_share": 0.58,
+        "goals": 1,
+        "goal_share": 0.05
+       }
+      },
+      {
+       "name": "Luke McNally",
+       "reason": "injury",
+       "verdict": "little difference",
+       "why": "1.0 points a game with him, 0.9 without (6 and 14 games)",
+       "record": {
+        "name": "Luke McNally",
+        "games": 20,
+        "played": 6,
+        "missed": 14,
+        "ppg_with": 1.0,
+        "ppg_without": 0.93,
+        "gf_with": 1.0,
+        "gf_without": 0.93,
+        "ga_with": 1.17,
+        "ga_without": 1.86,
+        "minutes_share": 0.29,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      }
+     ],
+     "level": "matters",
+     "games_on_record": 20
+    },
+    "warning": "Derby County without 4 players who had 40%+ of the season's minutes: David Ozoh, Carlton Morris, Sondre Langas, Charlie Taylor. Bristol City without Noah Eile (1.8 points a game with him, 0.7 without (5 and 15 games)); Cameron Pring (1.1 points a game with him, 0.2 without (16 and 4 games); 5% of their goals)"
    },
    "lean": {
+    "market": "Handicap",
+    "selection": "Away (0)",
+    "min_odds": 1.86,
+    "label": null,
+    "chance": 0.5111,
+    "normal": 0.4102,
+    "kind": "held back",
+    "jury": null,
+    "result": null
+   },
+   "live": {
+    "slug": "eng.2",
+    "event": "401880104",
+    "win": "((ag + 0.0) > hg)",
+    "push": "((ag + 0.0) == hg)",
+    "player": null
+   },
+   "prediction": {
+    "score": "1-1",
+    "result": null
+   }
+  }
+ ],
+ "carried": [
+  {
+   "fixture_id": 401880112,
+   "kickoff": "2026-12-08T21:00:00+01:00",
+   "competition": "Championship",
+   "home": "Birmingham City",
+   "away": "Watford",
+   "final_score": "3-3",
+   "from": "2026-12-08",
+   "product": "Machine",
+   "pick": {
+    "market": "1X2",
+    "selection": "Home",
+    "min_odds": 1.55,
+    "label": null,
+    "result": "lose",
+    "withdrawn": false,
+    "chance": 0.6121,
+    "normal": 0.4361
+   },
+   "live": {
+    "slug": "eng.2",
+    "event": "401880112",
+    "win": "(hg > ag)",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "2-0",
+    "result": {
+     "score": "lose",
+     "scorers": [
+      {
+       "name": "Jay Stansfield",
+       "result": "lose"
+      },
+      {
+       "name": "August Priske",
+       "result": "win"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fixture_id": 401915284,
+   "kickoff": "2026-12-08T21:00:00+01:00",
+   "competition": "UEFA Champions League",
+   "home": "Bayern Munich",
+   "away": "Slavia Prague",
+   "final_score": "3-5",
+   "from": "2026-12-08",
+   "product": "Machine",
+   "pick": {
+    "market": "Handicap",
+    "selection": "Home (-2.0)",
+    "min_odds": 1.36,
+    "label": null,
+    "result": "lose",
+    "withdrawn": false,
+    "chance": 0.6995,
+    "normal": 0.1485
+   },
+   "live": {
+    "slug": "uefa.champions",
+    "event": "401915284",
+    "win": "((hg + -2.0) > ag)",
+    "push": "((hg + -2.0) == ag)",
+    "player": null
+   },
+   "prediction": {
+    "score": "4-0",
+    "result": {
+     "score": "lose",
+     "scorers": [
+      {
+       "name": "Noah Codjo-Evora",
+       "result": "lose"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fixture_id": 401915287,
+   "kickoff": "2026-12-08T21:00:00+01:00",
+   "competition": "UEFA Champions League",
+   "home": "Napoli",
+   "away": "Club Brugge",
+   "final_score": "2-1",
+   "from": "2026-12-08",
+   "product": "Machine",
+   "pick": {
+    "market": "Over/Under",
+    "selection": "Over 3",
+    "min_odds": 1.57,
+    "label": null,
+    "result": "push",
+    "withdrawn": false,
+    "chance": 0.6037,
+    "normal": 0.4369
+   },
+   "live": {
+    "slug": "uefa.champions",
+    "event": "401915287",
+    "win": "(tg > 3.0)",
+    "push": "(tg == 3)",
+    "player": null
+   },
+   "prediction": {
+    "score": "2-2",
+    "result": {
+     "score": "lose",
+     "scorers": [
+      {
+       "name": "Noa Lang",
+       "result": "lose"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fixture_id": 401915286,
+   "kickoff": "2026-12-08T21:00:00+01:00",
+   "competition": "UEFA Champions League",
+   "home": "Aston Villa",
+   "away": "Paris Saint-Germain",
+   "final_score": "1-1",
+   "from": "2026-12-08",
+   "product": "Machine",
+   "pick": {
+    "market": "1X2",
+    "selection": "Away",
+    "min_odds": 1.44,
+    "label": null,
+    "result": "lose",
+    "withdrawn": false,
+    "chance": 0.6598,
+    "normal": 0.3183
+   },
+   "live": {
+    "slug": "uefa.champions",
+    "event": "401915286",
+    "win": "(hg < ag)",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "0-2",
+    "result": {
+     "score": "lose",
+     "scorers": [
+      {
+       "name": "Ferran Torres",
+       "result": "lose"
+      },
+      {
+       "name": "Ousmane Demb\u00e9l\u00e9",
+       "result": "lose"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fixture_id": 401915371,
+   "kickoff": "2026-12-08T21:00:00+01:00",
+   "competition": "UEFA Champions League",
+   "home": "Manchester United",
+   "away": "RB Leipzig",
+   "final_score": "1-1",
+   "from": "2026-12-08",
+   "product": "Machine",
+   "pick": {
+    "market": "1st Half - Handicap",
+    "selection": "Away (0)",
+    "min_odds": 1.36,
+    "label": null,
+    "result": "lose",
+    "withdrawn": false,
+    "chance": 0.699,
+    "normal": 0.4074
+   },
+   "live": {
+    "slug": "uefa.champions",
+    "event": "401915371",
+    "win": "((ag1 + 0.0) > hg1)",
+    "push": "((ag1 + 0.0) == hg1)",
+    "player": null
+   },
+   "prediction": {
+    "score": "0-2",
+    "result": {
+     "score": "lose",
+     "scorers": [
+      {
+       "name": "Christopher Nkunku",
+       "result": "lose"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fixture_id": 401915285,
+   "kickoff": "2026-12-08T21:00:00+01:00",
+   "competition": "UEFA Champions League",
+   "home": "Barcelona",
+   "away": "Manchester City",
+   "final_score": "2-1",
+   "from": "2026-12-08",
+   "product": "Machine",
+   "pick": {
+    "market": "Double Chance & Total",
+    "selection": "Home/Draw & Over 2.5",
+    "min_odds": 1.85,
+    "label": null,
+    "result": "win",
+    "withdrawn": false,
+    "chance": 0.5132,
+    "normal": 0.3542
+   },
+   "live": {
+    "slug": "uefa.champions",
+    "event": "401915285",
+    "win": "(((hg > ag) | (hg == ag)) & (tg > 2.5))",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "2-1",
+    "result": {
+     "score": "win",
+     "scorers": [
+      {
+       "name": "Anthony Gordon",
+       "result": "lose"
+      },
+      {
+       "name": "Erling Haaland",
+       "result": "win"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fixture_id": 401915289,
+   "kickoff": "2026-12-08T21:00:00+01:00",
+   "competition": "UEFA Champions League",
+   "home": "AEK Athens",
+   "away": "Galatasaray",
+   "final_score": "3-3",
+   "from": "2026-12-08",
+   "product": "Machine",
+   "pick": {
+    "market": "Draw No Bet",
+    "selection": "Away",
+    "min_odds": 1.45,
+    "label": null,
+    "result": "push",
+    "withdrawn": false,
+    "chance": 0.6557,
+    "normal": 0.405
+   },
+   "live": {
+    "slug": "uefa.champions",
+    "event": "401915289",
+    "win": "(hg < ag)",
+    "push": "(hg == ag)",
+    "player": null
+   },
+   "prediction": {
+    "score": "1-2",
+    "result": {
+     "score": "lose",
+     "scorers": [
+      {
+       "name": "Baris Alper Yilmaz",
+       "result": "win"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fixture_id": 401880112,
+   "kickoff": "2026-12-08T21:00:00+01:00",
+   "competition": "Championship",
+   "home": "Birmingham City",
+   "away": "Watford",
+   "final_score": "3-3",
+   "from": "2026-12-08",
+   "product": "The Number",
+   "pick": {
+    "market": "Home No Bet",
+    "selection": "Draw",
+    "min_odds": 1.51,
+    "label": null,
+    "result": "win",
+    "withdrawn": false,
+    "chance": 0.631,
+    "normal": 0.4619
+   },
+   "live": {
+    "slug": "eng.2",
+    "event": "401880112",
+    "win": "(hg == ag)",
+    "push": "(hg > ag)",
+    "player": null
+   },
+   "prediction": {
+    "score": "2-0",
+    "result": {
+     "score": "lose",
+     "scorers": [
+      {
+       "name": "Jay Stansfield",
+       "result": "lose"
+      },
+      {
+       "name": "August Priske",
+       "result": "win"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fixture_id": 401880106,
+   "kickoff": "2026-12-08T21:00:00+01:00",
+   "competition": "Championship",
+   "home": "West Ham United",
+   "away": "Middlesbrough",
+   "final_score": "0-2",
+   "from": "2026-12-08",
+   "product": "The Number",
+   "pick": {
     "market": "Match Cards",
     "selection": "4+",
     "min_odds": 1.51,
     "label": null,
+    "result": "lose",
+    "withdrawn": false,
     "chance": 0.628,
-    "normal": 0.5475,
-    "kind": "held back",
-    "jury": null,
-    "result": null
+    "normal": 0.5475
    },
    "live": {
     "slug": "eng.2",
@@ -3843,285 +3019,6 @@
    },
    "prediction": {
     "score": "1-1",
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401915288,
-   "kickoff": "2026-12-08T21:00:00+01:00",
-   "competition": "UEFA Champions League",
-   "home": "AS Roma",
-   "away": "Sporting CP",
-   "final_score": null,
-   "absences": {
-    "home": {
-     "out": [
-      {
-       "name": "Wesley",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "played 18 of 19 games; 77% of the minutes",
-       "record": {
-        "name": "Wesley",
-        "games": 19,
-        "played": 18,
-        "missed": 1,
-        "ppg_with": 1.94,
-        "ppg_without": 3.0,
-        "gf_with": 2.78,
-        "gf_without": 2.0,
-        "ga_with": 1.22,
-        "ga_without": 0.0,
-        "minutes_share": 0.77,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Lorenzo Pellegrini",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.8 points a game with him, 2.1 without (4 and 15 games)",
-       "record": {
-        "name": "Lorenzo Pellegrini",
-        "games": 19,
-        "played": 4,
-        "missed": 15,
-        "ppg_with": 1.75,
-        "ppg_without": 2.07,
-        "gf_with": 2.25,
-        "gf_without": 2.87,
-        "ga_with": 1.0,
-        "ga_without": 1.2,
-        "minutes_share": 0.11,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Devyne Rensch",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.9 points a game with him, 2.1 without (10 and 9 games)",
-       "record": {
-        "name": "Devyne Rensch",
-        "games": 19,
-        "played": 10,
-        "missed": 9,
-        "ppg_with": 1.9,
-        "ppg_without": 2.11,
-        "gf_with": 2.5,
-        "gf_without": 3.0,
-        "ga_with": 1.3,
-        "ga_without": 1.0,
-        "minutes_share": 0.24,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      }
-     ],
-     "level": null,
-     "games_on_record": 19
-    },
-    "away": {
-     "out": [
-      {
-       "name": "Fotis Ioannidis",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "played 7 of 8 games; 29% of the minutes",
-       "record": {
-        "name": "Fotis Ioannidis",
-        "games": 8,
-        "played": 7,
-        "missed": 1,
-        "ppg_with": 2.29,
-        "ppg_without": 0.0,
-        "gf_with": 1.86,
-        "gf_without": 0.0,
-        "ga_with": 0.86,
-        "ga_without": 2.0,
-        "minutes_share": 0.29,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Nuno Santos",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "not in this season's line-ups on record"
-      }
-     ],
-     "level": null,
-     "games_on_record": 8
-    },
-    "warning": null
-   },
-   "lean": {
-    "market": "Handicap",
-    "selection": "Home (-1.5)",
-    "min_odds": 1.48,
-    "label": null,
-    "chance": 0.6425,
-    "normal": 0.2598,
-    "kind": "below its bar",
-    "jury": null,
-    "result": null
-   },
-   "live": {
-    "slug": "uefa.champions",
-    "event": "401915288",
-    "win": "((hg + -1.5) > ag)",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "4-0",
-    "result": null
-   }
-  }
- ],
- "carried": [
-  {
-   "fixture_id": 401878317,
-   "kickoff": "2026-12-07T21:00:00+01:00",
-   "competition": "Scottish Premiership",
-   "home": "Hibernian",
-   "away": "Rangers",
-   "final_score": "1-2",
-   "from": "2026-12-07",
-   "product": "Machine",
-   "pick": {
-    "market": "1st Half - Handicap",
-    "selection": "Away (0)",
-    "min_odds": 1.31,
-    "label": null,
-    "result": "win",
-    "withdrawn": false,
-    "chance": 0.7225,
-    "normal": 0.4194
-   },
-   "live": {
-    "slug": "sco.1",
-    "event": "401878317",
-    "win": "((ag1 + 0.0) > hg1)",
-    "push": "((ag1 + 0.0) == hg1)",
-    "player": null
-   },
-   "prediction": {
-    "score": "0-1",
-    "result": {
-     "score": "lose",
-     "scorers": []
-    }
-   }
-  },
-  {
-   "fixture_id": 401882778,
-   "kickoff": "2026-12-07T21:00:00+01:00",
-   "competition": "La Liga",
-   "home": "Sevilla",
-   "away": "M\u00e1laga",
-   "final_score": "6-1",
-   "from": "2026-12-07",
-   "product": "Machine",
-   "pick": {
-    "market": "Handicap",
-    "selection": "Home (-1.0)",
-    "min_odds": 1.76,
-    "label": null,
-    "result": "win",
-    "withdrawn": false,
-    "chance": 0.5402,
-    "normal": 0.2744
-   },
-   "live": {
-    "slug": "esp.1",
-    "event": "401882778",
-    "win": "((hg + -1.0) > ag)",
-    "push": "((hg + -1.0) == ag)",
-    "player": null
-   },
-   "prediction": {
-    "score": "3-0",
-    "result": {
-     "score": "lose",
-     "scorers": [
-      {
-       "name": "Robbie Ure",
-       "result": "lose"
-      },
-      {
-       "name": "Peque",
-       "result": "win"
-      }
-     ]
-    }
-   }
-  },
-  {
-   "fixture_id": 401885384,
-   "kickoff": "2026-12-07T21:15:00+01:00",
-   "competition": "Primeira Liga",
-   "home": "Alverca",
-   "away": "Moreirense",
-   "final_score": "4-2",
-   "from": "2026-12-07",
-   "product": "Machine",
-   "pick": {
-    "market": "Double Chance & Total",
-    "selection": "Home/Draw & Under 3.5",
-    "min_odds": 1.53,
-    "label": null,
-    "result": "lose",
-    "withdrawn": false,
-    "chance": 0.6195,
-    "normal": 0.4723
-   },
-   "live": {
-    "slug": "por.1",
-    "event": "401885384",
-    "win": "(((hg > ag) | (hg == ag)) & (tg < 3.5))",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-1",
-    "result": {
-     "score": "lose",
-     "scorers": []
-    }
-   }
-  },
-  {
-   "fixture_id": 401878317,
-   "kickoff": "2026-12-07T21:00:00+01:00",
-   "competition": "Scottish Premiership",
-   "home": "Hibernian",
-   "away": "Rangers",
-   "final_score": "1-2",
-   "from": "2026-12-07",
-   "product": "The Number",
-   "pick": {
-    "market": "2nd Half - Draw No Bet",
-    "selection": "Away",
-    "min_odds": 1.31,
-    "label": null,
-    "result": "push",
-    "withdrawn": false,
-    "chance": 0.724,
-    "normal": 0.4232
-   },
-   "live": {
-    "slug": "sco.1",
-    "event": "401878317",
-    "win": "(hg2 < ag2)",
-    "push": "(hg2 == ag2)",
-    "player": null
-   },
-   "prediction": {
-    "score": "0-1",
     "result": {
      "score": "lose",
      "scorers": []
