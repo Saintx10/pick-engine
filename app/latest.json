@@ -1,9 +1,9 @@
 {
  "date": "2026-12-09",
- "generated_at": "2026-12-09T02:07+01:00",
+ "generated_at": "2026-12-09T11:22+01:00",
  "core": {
   "version": "V7",
-  "sealed_at": "2026-12-09T01:56+01:00"
+  "sealed_at": "2026-12-09T11:11+01:00"
  },
  "studied": 14,
  "pick_bar": 0.14,
@@ -202,13 +202,58 @@
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.6265,
+    "chance": 0.6234,
     "normal": 0.3241,
-    "above_normal": 0.3024,
-    "reliability": 1.0,
+    "above_normal": 0.2993,
     "jury": null,
-    "verdict": null
+    "verdict": null,
+    "questions": [
+     {
+      "q": "Without this fixture's past meetings?",
+      "p": 0.6234,
+      "fell": 0.0,
+      "held": true
+     },
+     {
+      "q": "Without the file (managers, table, rest, runs)?",
+      "p": 0.5868,
+      "fell": 0.0367,
+      "held": true
+     },
+     {
+      "q": "On the last five matches only?",
+      "p": 0.5869,
+      "fell": 0.0365,
+      "held": true
+     }
+    ]
    },
+   "file": {
+    "meetings": [],
+    "runs": {
+     "home": [
+      {
+       "run": "conceding",
+       "now": 3,
+       "record": 12
+      }
+     ],
+     "away": []
+    },
+    "table": {
+     "home": {
+      "pos": 4,
+      "of": 36,
+      "ppg": 2.4
+     },
+     "away": null
+    },
+    "managers": {
+     "home": "Andoni Iraola",
+     "away": "Francesco Farioli"
+    }
+   },
+   "context": "Liverpool (12 pts) come off a 3-0 loss at Chelsea and need points to stay in the top eight, against a Porto side unbeaten in nine and top of the Portuguese league.",
    "live": {
     "slug": "uefa.champions",
     "event": "401915369",
@@ -218,83 +263,6 @@
    },
    "prediction": {
     "score": "2-0",
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401915282,
-   "kickoff": "2026-12-09T18:45:00+01:00",
-   "competition": "UEFA Champions League",
-   "round": "league-phase",
-   "home": "Slovan Bratislava",
-   "away": "Shakhtar Donetsk",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/521.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/493.png",
-   "final_score": null,
-   "corner": "main",
-   "absences": {
-    "home": {
-     "out": [
-      {
-       "name": "Andra\u017e \u0160porar",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 5 of the club's games on record"
-      }
-     ],
-     "level": null,
-     "games_on_record": 5
-    },
-    "away": {
-     "out": [
-      {
-       "name": "Kaua Elias",
-       "reason": "other",
-       "verdict": "can't tell",
-       "why": "only 5 of the club's games on record"
-      },
-      {
-       "name": "Pedrinho",
-       "reason": "other",
-       "verdict": "can't tell",
-       "why": "only 5 of the club's games on record"
-      },
-      {
-       "name": "Eguinaldo",
-       "reason": "other",
-       "verdict": "can't tell",
-       "why": "only 5 of the club's games on record"
-      }
-     ],
-     "level": null,
-     "games_on_record": 5
-    },
-    "warning": null
-   },
-   "pick": {
-    "market": "1st Half - Handicap",
-    "selection": "Away (0)",
-    "min_odds": 1.36,
-    "label": null,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false,
-    "chance": 0.7011,
-    "normal": 0.4074,
-    "above_normal": 0.2937,
-    "reliability": 1.0,
-    "jury": null,
-    "verdict": null
-   },
-   "live": {
-    "slug": "uefa.champions",
-    "event": "401915282",
-    "win": "((ag1 + 0.0) > hg1)",
-    "push": "((ag1 + 0.0) == hg1)",
-    "player": null
-   },
-   "prediction": {
-    "score": "1-1",
     "result": null
    }
   },
@@ -524,13 +492,93 @@
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.6594,
+    "chance": 0.6598,
     "normal": 0.5161,
-    "above_normal": 0.1433,
-    "reliability": 1.0,
+    "above_normal": 0.1437,
     "jury": null,
-    "verdict": null
+    "verdict": null,
+    "questions": [
+     {
+      "q": "Without this fixture's past meetings?",
+      "p": 0.6417,
+      "fell": 0.018,
+      "held": true
+     },
+     {
+      "q": "Without the file (managers, table, rest, runs)?",
+      "p": 0.6609,
+      "fell": -0.0012,
+      "held": true
+     },
+     {
+      "q": "On the last five matches only?",
+      "p": 0.6483,
+      "fell": 0.0114,
+      "held": true
+     }
+    ]
    },
+   "file": {
+    "meetings": [
+     {
+      "d": "2025-02-08",
+      "home": "Southampton",
+      "away": "Burnley",
+      "score": "0-1"
+     },
+     {
+      "d": "2022-04-21",
+      "home": "Burnley",
+      "away": "Southampton",
+      "score": "2-0"
+     },
+     {
+      "d": "2021-10-23",
+      "home": "Southampton",
+      "away": "Burnley",
+      "score": "2-2"
+     },
+     {
+      "d": "2021-04-04",
+      "home": "Southampton",
+      "away": "Burnley",
+      "score": "3-2"
+     },
+     {
+      "d": "2020-09-26",
+      "home": "Burnley",
+      "away": "Southampton",
+      "score": "0-1"
+     }
+    ],
+    "runs": {
+     "home": [
+      {
+       "run": "scoring",
+       "now": 4,
+       "record": 37
+      }
+     ],
+     "away": []
+    },
+    "table": {
+     "home": {
+      "pos": 5,
+      "of": 24,
+      "ppg": 1.84
+     },
+     "away": {
+      "pos": 22,
+      "of": 24,
+      "ppg": 0.79
+     }
+    },
+    "managers": {
+     "home": "Tonda Eckert",
+     "away": "Fabio Celestini"
+    }
+   },
+   "context": "Seventh-placed Southampton, strong at home and seven points off first, host a Burnley side in the relegation zone with a long injury list under Celestini, appointed in late October.",
    "live": {
     "slug": "eng.2",
     "event": "401880101",
@@ -540,6 +588,445 @@
    },
    "prediction": {
     "score": "2-1",
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401915282,
+   "kickoff": "2026-12-09T18:45:00+01:00",
+   "competition": "UEFA Champions League",
+   "round": "league-phase",
+   "home": "Slovan Bratislava",
+   "away": "Shakhtar Donetsk",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/521.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/493.png",
+   "final_score": null,
+   "corner": "main",
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "Andra\u017e \u0160porar",
+       "reason": "injury",
+       "verdict": "can't tell",
+       "why": "only 5 of the club's games on record"
+      }
+     ],
+     "level": null,
+     "games_on_record": 5
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Kaua Elias",
+       "reason": "other",
+       "verdict": "can't tell",
+       "why": "only 5 of the club's games on record"
+      },
+      {
+       "name": "Pedrinho",
+       "reason": "other",
+       "verdict": "can't tell",
+       "why": "only 5 of the club's games on record"
+      },
+      {
+       "name": "Eguinaldo",
+       "reason": "other",
+       "verdict": "can't tell",
+       "why": "only 5 of the club's games on record"
+      }
+     ],
+     "level": null,
+     "games_on_record": 5
+    },
+    "warning": null
+   },
+   "pick": {
+    "market": "1st Half - Handicap",
+    "selection": "Away (0)",
+    "min_odds": 1.36,
+    "label": null,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false,
+    "chance": 0.6984,
+    "normal": 0.4074,
+    "above_normal": 0.291,
+    "jury": null,
+    "verdict": null,
+    "questions": [
+     {
+      "q": "Without this fixture's past meetings?",
+      "p": 0.6984,
+      "fell": 0.0,
+      "held": true
+     },
+     {
+      "q": "Without the file (managers, table, rest, runs)?",
+      "p": 0.6854,
+      "fell": 0.013,
+      "held": true
+     },
+     {
+      "q": "On the last five matches only?",
+      "p": 0.6984,
+      "fell": 0.0,
+      "held": true
+     }
+    ]
+   },
+   "file": {
+    "meetings": [],
+    "runs": {
+     "home": [
+      {
+       "run": "without a win",
+       "now": 5,
+       "record": 5
+      },
+      {
+       "run": "conceding",
+       "now": 5,
+       "record": 5
+      }
+     ],
+     "away": [
+      {
+       "run": "conceding",
+       "now": 5,
+       "record": 5
+      },
+      {
+       "run": "without a win",
+       "now": 3,
+       "record": 3
+      }
+     ]
+    },
+    "table": {
+     "home": {
+      "pos": 36,
+      "of": 36,
+      "ppg": 0.0
+     },
+     "away": {
+      "pos": 30,
+      "of": 36,
+      "ppg": 0.8
+     }
+    },
+    "managers": {
+     "home": "Yaya Tour\u00e9",
+     "away": "Arda Turan"
+    }
+   },
+   "context": "Slovan are bottom of the league phase with 0 points (1-19 goal difference) while Shakhtar (4 pts) are winless in six, with fans protesting 'where are the results?' at Turan and a heavy schedule every three or four days.",
+   "live": {
+    "slug": "uefa.champions",
+    "event": "401915282",
+    "win": "((ag1 + 0.0) > hg1)",
+    "push": "((ag1 + 0.0) == hg1)",
+    "player": null
+   },
+   "prediction": {
+    "score": "1-1",
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401915366,
+   "kickoff": "2026-12-09T21:00:00+01:00",
+   "competition": "UEFA Champions League",
+   "round": "league-phase",
+   "home": "PSV Eindhoven",
+   "away": "Atl\u00e9tico Madrid",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/148.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
+   "final_score": null,
+   "corner": "main",
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "Sven Mijnans",
+       "reason": "reported out",
+       "verdict": "can't tell",
+       "why": "played 18 of 20 games; 64% of the minutes; 19% of their goals",
+       "record": {
+        "name": "Sven Mijnans",
+        "games": 20,
+        "played": 18,
+        "missed": 2,
+        "ppg_with": 1.94,
+        "ppg_without": 2.0,
+        "gf_with": 2.67,
+        "gf_without": 3.0,
+        "ga_with": 1.33,
+        "ga_without": 1.0,
+        "minutes_share": 0.64,
+        "goals": 10,
+        "goal_share": 0.19
+       }
+      },
+      {
+       "name": "Jerdy Schouten",
+       "reason": "injury",
+       "verdict": "can't tell",
+       "why": "not in this season's line-ups on record"
+      },
+      {
+       "name": "Mauro J\u00fanior",
+       "reason": "injury",
+       "verdict": "can't tell",
+       "why": "only 16 games this season; 71% of the minutes; 4% of their goals",
+       "record": {
+        "name": "Mauro J\u00fanior",
+        "games": 20,
+        "played": 16,
+        "missed": 4,
+        "ppg_with": 2.0,
+        "ppg_without": 1.75,
+        "gf_with": 2.88,
+        "gf_without": 2.0,
+        "ga_with": 1.19,
+        "ga_without": 1.75,
+        "minutes_share": 0.71,
+        "goals": 2,
+        "goal_share": 0.04
+       }
+      },
+      {
+       "name": "Alassane Pl\u00e9a",
+       "reason": "injury",
+       "verdict": "can't tell",
+       "why": "only 1 games this season; 1% of the minutes",
+       "record": {
+        "name": "Alassane Pl\u00e9a",
+        "games": 20,
+        "played": 1,
+        "missed": 19,
+        "ppg_with": 1.0,
+        "ppg_without": 2.0,
+        "gf_with": 2.0,
+        "gf_without": 2.74,
+        "ga_with": 2.0,
+        "ga_without": 1.26,
+        "minutes_share": 0.01,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
+      {
+       "name": "Adamo Nagalo",
+       "reason": "other",
+       "verdict": "can't tell",
+       "why": "not in this season's line-ups on record"
+      },
+      {
+       "name": "Sami Ouaissa",
+       "reason": "other",
+       "verdict": "can't tell",
+       "why": "not in this season's line-ups on record"
+      }
+     ],
+     "level": null,
+     "games_on_record": 20
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Cristian Romero",
+       "reason": "other",
+       "verdict": "can't tell",
+       "why": "only 8 games this season; 30% of the minutes; 2% of their goals",
+       "record": {
+        "name": "Cristian Romero",
+        "games": 21,
+        "played": 8,
+        "missed": 13,
+        "ppg_with": 2.25,
+        "ppg_without": 1.77,
+        "gf_with": 1.88,
+        "gf_without": 2.0,
+        "ga_with": 0.88,
+        "ga_without": 1.38,
+        "minutes_share": 0.3,
+        "goals": 1,
+        "goal_share": 0.02
+       }
+      },
+      {
+       "name": "Alexander S\u00f8rloth",
+       "reason": "injury",
+       "verdict": "little difference",
+       "why": "2.0 points a game with him, 1.9 without (8 and 13 games)",
+       "record": {
+        "name": "Alexander S\u00f8rloth",
+        "games": 21,
+        "played": 8,
+        "missed": 13,
+        "ppg_with": 2.0,
+        "ppg_without": 1.92,
+        "gf_with": 1.5,
+        "gf_without": 2.23,
+        "ga_with": 0.75,
+        "ga_without": 1.46,
+        "minutes_share": 0.15,
+        "goals": 1,
+        "goal_share": 0.02
+       }
+      },
+      {
+       "name": "Ademola Lookman",
+       "reason": "injury",
+       "verdict": "matters",
+       "why": "2.1 points a game with him, 1.5 without (15 and 6 games); 5% of their goals",
+       "record": {
+        "name": "Ademola Lookman",
+        "games": 21,
+        "played": 15,
+        "missed": 6,
+        "ppg_with": 2.13,
+        "ppg_without": 1.5,
+        "gf_with": 1.73,
+        "gf_without": 2.5,
+        "ga_with": 0.87,
+        "ga_without": 2.0,
+        "minutes_share": 0.41,
+        "goals": 2,
+        "goal_share": 0.05
+       }
+      }
+     ],
+     "level": "matters",
+     "games_on_record": 21
+    },
+    "warning": "Atl\u00e9tico Madrid without Ademola Lookman (2.1 points a game with him, 1.5 without (15 and 6 games); 5% of their goals)"
+   },
+   "pick": {
+    "market": "Draw No Bet",
+    "selection": "Away",
+    "min_odds": 1.53,
+    "label": null,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false,
+    "chance": 0.62,
+    "normal": 0.405,
+    "above_normal": 0.215,
+    "jury": null,
+    "verdict": null,
+    "questions": [
+     {
+      "q": "Without this fixture's past meetings?",
+      "p": 0.6088,
+      "fell": 0.0112,
+      "held": true
+     },
+     {
+      "q": "Without the file (managers, table, rest, runs)?",
+      "p": 0.5855,
+      "fell": 0.0345,
+      "held": true
+     },
+     {
+      "q": "On the last five matches only?",
+      "p": 0.6513,
+      "fell": -0.0312,
+      "held": true
+     }
+    ]
+   },
+   "file": {
+    "meetings": [
+     {
+      "d": "2025-12-09",
+      "home": "PSV Eindhoven",
+      "away": "Ath Madrid",
+      "score": "2-3"
+     },
+     {
+      "d": "2016-11-23",
+      "home": "Ath Madrid",
+      "away": "PSV Eindhoven",
+      "score": "2-0"
+     },
+     {
+      "d": "2016-09-13",
+      "home": "PSV Eindhoven",
+      "away": "Ath Madrid",
+      "score": "0-1"
+     },
+     {
+      "d": "2016-02-24",
+      "home": "PSV Eindhoven",
+      "away": "Ath Madrid",
+      "score": "0-0"
+     }
+    ],
+    "runs": {
+     "home": [
+      {
+       "run": "scoring",
+       "now": 11,
+       "record": 43
+      },
+      {
+       "run": "unbeaten",
+       "now": 3,
+       "record": 35
+      }
+     ],
+     "away": [
+      {
+       "run": "scoring",
+       "now": 6,
+       "record": 18
+      },
+      {
+       "run": "conceding",
+       "now": 3,
+       "record": 12
+      },
+      {
+       "run": "with both teams scoring",
+       "now": 3,
+       "record": 8
+      },
+      {
+       "run": "with 3+ goals",
+       "now": 3,
+       "record": 9
+      }
+     ]
+    },
+    "table": {
+     "home": {
+      "pos": 29,
+      "of": 36,
+      "ppg": 0.8
+     },
+     "away": {
+      "pos": 18,
+      "of": 36,
+      "ppg": 1.4
+     }
+    },
+    "managers": {
+     "home": "Peter Bosz",
+     "away": "Diego Simeone"
+    }
+   },
+   "context": "Both sides need the win: PSV (4 pts, one Champions League win, Eredivisie leaders) are outside the qualification places, while Atl\u00e9tico (7 pts, 18th) arrive with Simeone under heavy criticism after back-to-back league defeats to Barcelona and Betis (6-5).",
+   "live": {
+    "slug": "uefa.champions",
+    "event": "401915366",
+    "win": "(hg < ag)",
+    "push": "(hg == ag)",
+    "player": null
+   },
+   "prediction": {
+    "score": "1-2",
     "result": null
    }
   },
@@ -723,226 +1210,109 @@
     "warning": "VfB Stuttgart without Maximilian Mittelst\u00e4dt (1.6 points a game with him, 1.0 without (17 and 3 games); 6% of their goals); Finn Jeltsch (1.7 points a game with him, 1.0 without (15 and 5 games)). VfB Stuttgart without 3 players who had 40%+ of the season's minutes: Jeff Chabot, Maximilian Mittelst\u00e4dt, Finn Jeltsch. Lille without Tiago Santos (1.9 points a game with him, 1.2 without (7 and 11 games); 9% of their goals); Ayase Ueda (1.3 points a game with him, 1.6 without (10 and 8 games); 27% of their goals)"
    },
    "pick": {
-    "market": "Handicap",
-    "selection": "Home (-1.0)",
-    "min_odds": 1.9,
+    "market": "Home No Bet",
+    "selection": "Draw",
+    "min_odds": 1.71,
     "label": null,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.5005,
-    "normal": 0.3241,
-    "above_normal": 0.1764,
-    "reliability": 1.0,
+    "chance": 0.557,
+    "normal": 0.4143,
+    "above_normal": 0.1427,
     "jury": null,
-    "verdict": null
+    "verdict": null,
+    "questions": [
+     {
+      "q": "Without this fixture's past meetings?",
+      "p": 0.557,
+      "fell": 0.0,
+      "held": true
+     },
+     {
+      "q": "Without the file (managers, table, rest, runs)?",
+      "p": 0.5634,
+      "fell": -0.0064,
+      "held": true
+     },
+     {
+      "q": "On the last five matches only?",
+      "p": 0.5354,
+      "fell": 0.0216,
+      "held": true
+     }
+    ]
    },
+   "file": {
+    "meetings": [],
+    "runs": {
+     "home": [
+      {
+       "run": "conceding",
+       "now": 4,
+       "record": 18
+      },
+      {
+       "run": "scoring",
+       "now": 3,
+       "record": 25
+      },
+      {
+       "run": "with both teams scoring",
+       "now": 3,
+       "record": 11
+      },
+      {
+       "run": "with 3+ goals",
+       "now": 3,
+       "record": 11
+      }
+     ],
+     "away": [
+      {
+       "run": "conceding",
+       "now": 5,
+       "record": 19
+      },
+      {
+       "run": "scoring",
+       "now": 3,
+       "record": 26
+      },
+      {
+       "run": "with both teams scoring",
+       "now": 3,
+       "record": 12
+      }
+     ]
+    },
+    "table": {
+     "home": {
+      "pos": 17,
+      "of": 36,
+      "ppg": 1.4
+     },
+     "away": {
+      "pos": 28,
+      "of": 36,
+      "ppg": 0.8
+     }
+    },
+    "managers": {
+     "home": "Sebastian Hoene\u00df",
+     "away": "Davide Ancelotti"
+    }
+   },
+   "context": "Stuttgart (17th, 7 pts) have lost two straight UCL games and are winless in three Bundesliga games with several defenders doubtful (Mittelst\u00e4dt, Jeltsch, Hendriks late calls), while Lille (29th) are two points off the top 24 after beating Bayern.",
    "live": {
     "slug": "uefa.champions",
     "event": "401915365",
-    "win": "((hg + -1.0) > ag)",
-    "push": "((hg + -1.0) == ag)",
+    "win": "(hg == ag)",
+    "push": "(hg > ag)",
     "player": null
    },
    "prediction": {
-    "score": "2-0",
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401915366,
-   "kickoff": "2026-12-09T21:00:00+01:00",
-   "competition": "UEFA Champions League",
-   "round": "league-phase",
-   "home": "PSV Eindhoven",
-   "away": "Atl\u00e9tico Madrid",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/148.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
-   "final_score": null,
-   "corner": "main",
-   "absences": {
-    "home": {
-     "out": [
-      {
-       "name": "Sven Mijnans",
-       "reason": "reported out",
-       "verdict": "can't tell",
-       "why": "played 18 of 20 games; 64% of the minutes; 19% of their goals",
-       "record": {
-        "name": "Sven Mijnans",
-        "games": 20,
-        "played": 18,
-        "missed": 2,
-        "ppg_with": 1.94,
-        "ppg_without": 2.0,
-        "gf_with": 2.67,
-        "gf_without": 3.0,
-        "ga_with": 1.33,
-        "ga_without": 1.0,
-        "minutes_share": 0.64,
-        "goals": 10,
-        "goal_share": 0.19
-       }
-      },
-      {
-       "name": "Jerdy Schouten",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "not in this season's line-ups on record"
-      },
-      {
-       "name": "Mauro J\u00fanior",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 16 games this season; 71% of the minutes; 4% of their goals",
-       "record": {
-        "name": "Mauro J\u00fanior",
-        "games": 20,
-        "played": 16,
-        "missed": 4,
-        "ppg_with": 2.0,
-        "ppg_without": 1.75,
-        "gf_with": 2.88,
-        "gf_without": 2.0,
-        "ga_with": 1.19,
-        "ga_without": 1.75,
-        "minutes_share": 0.71,
-        "goals": 2,
-        "goal_share": 0.04
-       }
-      },
-      {
-       "name": "Alassane Pl\u00e9a",
-       "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 1 games this season; 1% of the minutes",
-       "record": {
-        "name": "Alassane Pl\u00e9a",
-        "games": 20,
-        "played": 1,
-        "missed": 19,
-        "ppg_with": 1.0,
-        "ppg_without": 2.0,
-        "gf_with": 2.0,
-        "gf_without": 2.74,
-        "ga_with": 2.0,
-        "ga_without": 1.26,
-        "minutes_share": 0.01,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Adamo Nagalo",
-       "reason": "other",
-       "verdict": "can't tell",
-       "why": "not in this season's line-ups on record"
-      },
-      {
-       "name": "Sami Ouaissa",
-       "reason": "other",
-       "verdict": "can't tell",
-       "why": "not in this season's line-ups on record"
-      }
-     ],
-     "level": null,
-     "games_on_record": 20
-    },
-    "away": {
-     "out": [
-      {
-       "name": "Cristian Romero",
-       "reason": "other",
-       "verdict": "can't tell",
-       "why": "only 8 games this season; 30% of the minutes; 2% of their goals",
-       "record": {
-        "name": "Cristian Romero",
-        "games": 21,
-        "played": 8,
-        "missed": 13,
-        "ppg_with": 2.25,
-        "ppg_without": 1.77,
-        "gf_with": 1.88,
-        "gf_without": 2.0,
-        "ga_with": 0.88,
-        "ga_without": 1.38,
-        "minutes_share": 0.3,
-        "goals": 1,
-        "goal_share": 0.02
-       }
-      },
-      {
-       "name": "Alexander S\u00f8rloth",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "2.0 points a game with him, 1.9 without (8 and 13 games)",
-       "record": {
-        "name": "Alexander S\u00f8rloth",
-        "games": 21,
-        "played": 8,
-        "missed": 13,
-        "ppg_with": 2.0,
-        "ppg_without": 1.92,
-        "gf_with": 1.5,
-        "gf_without": 2.23,
-        "ga_with": 0.75,
-        "ga_without": 1.46,
-        "minutes_share": 0.15,
-        "goals": 1,
-        "goal_share": 0.02
-       }
-      },
-      {
-       "name": "Ademola Lookman",
-       "reason": "injury",
-       "verdict": "matters",
-       "why": "2.1 points a game with him, 1.5 without (15 and 6 games); 5% of their goals",
-       "record": {
-        "name": "Ademola Lookman",
-        "games": 21,
-        "played": 15,
-        "missed": 6,
-        "ppg_with": 2.13,
-        "ppg_without": 1.5,
-        "gf_with": 1.73,
-        "gf_without": 2.5,
-        "ga_with": 0.87,
-        "ga_without": 2.0,
-        "minutes_share": 0.41,
-        "goals": 2,
-        "goal_share": 0.05
-       }
-      }
-     ],
-     "level": "matters",
-     "games_on_record": 21
-    },
-    "warning": "Atl\u00e9tico Madrid without Ademola Lookman (2.1 points a game with him, 1.5 without (15 and 6 games); 5% of their goals)"
-   },
-   "pick": {
-    "market": "Draw No Bet",
-    "selection": "Away",
-    "min_odds": 1.59,
-    "label": null,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false,
-    "chance": 0.5959,
-    "normal": 0.405,
-    "above_normal": 0.1909,
-    "reliability": 1.0,
-    "jury": null,
-    "verdict": null
-   },
-   "live": {
-    "slug": "uefa.champions",
-    "event": "401915366",
-    "win": "(hg < ag)",
-    "push": "(hg == ag)",
-    "player": null
-   },
-   "prediction": {
-    "score": "1-2",
+    "score": "1-1",
     "result": null
    }
   },
@@ -1077,18 +1447,101 @@
    "pick": {
     "market": "Match Cards",
     "selection": "5+",
-    "min_odds": 1.67,
+    "min_odds": 1.66,
     "label": null,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.5702,
+    "chance": 0.5709,
     "normal": 0.4125,
-    "above_normal": 0.1577,
-    "reliability": 1.0,
+    "above_normal": 0.1584,
     "jury": null,
-    "verdict": null
+    "verdict": null,
+    "questions": [
+     {
+      "q": "Without this fixture's past meetings?",
+      "p": 0.5823,
+      "fell": -0.0114,
+      "held": true
+     },
+     {
+      "q": "Without the file (managers, table, rest, runs)?",
+      "p": 0.5987,
+      "fell": -0.0277,
+      "held": true
+     },
+     {
+      "q": "On the last five matches only?",
+      "p": 0.464,
+      "fell": 0.1069,
+      "held": false
+     }
+    ]
    },
+   "file": {
+    "meetings": [
+     {
+      "d": "2025-04-16",
+      "home": "Real Madrid",
+      "away": "Arsenal",
+      "score": "1-2"
+     },
+     {
+      "d": "2025-04-08",
+      "home": "Arsenal",
+      "away": "Real Madrid",
+      "score": "3-0"
+     }
+    ],
+    "runs": {
+     "home": [
+      {
+       "run": "unbeaten",
+       "now": 14,
+       "record": 44
+      },
+      {
+       "run": "scoring",
+       "now": 14,
+       "record": 55
+      },
+      {
+       "run": "without a win",
+       "now": 5,
+       "record": 8
+      },
+      {
+       "run": "conceding",
+       "now": 5,
+       "record": 13
+      }
+     ],
+     "away": [
+      {
+       "run": "scoring",
+       "now": 17,
+       "record": 61
+      }
+     ]
+    },
+    "table": {
+     "home": {
+      "pos": 7,
+      "of": 36,
+      "ppg": 2.2
+     },
+     "away": {
+      "pos": 1,
+      "of": 36,
+      "ppg": 3.0
+     }
+    },
+    "managers": {
+     "home": "Mikel Arteta",
+     "away": "Jos\u00e9 Mourinho"
+    }
+   },
+   "context": "Arsenal (7th, 11 pts) are five games without a win in all competitions while unbeaten leaders Real Madrid (15 pts) push for a top-eight place, with Mbapp\u00e9 and Konat\u00e9 major doubts.",
    "live": {
     "slug": "uefa.champions",
     "event": "401915367",
@@ -1199,18 +1652,74 @@
    "pick": {
     "market": "Draw No Bet",
     "selection": "Away",
-    "min_odds": 1.32,
+    "min_odds": 1.37,
     "label": null,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.717,
+    "chance": 0.6935,
     "normal": 0.405,
-    "above_normal": 0.312,
-    "reliability": 1.0,
+    "above_normal": 0.2885,
     "jury": null,
-    "verdict": null
+    "verdict": null,
+    "questions": [
+     {
+      "q": "Without this fixture's past meetings?",
+      "p": 0.6935,
+      "fell": 0.0,
+      "held": true
+     },
+     {
+      "q": "Without the file (managers, table, rest, runs)?",
+      "p": 0.6018,
+      "fell": 0.0917,
+      "held": true
+     },
+     {
+      "q": "On the last five matches only?",
+      "p": 0.6553,
+      "fell": 0.0382,
+      "held": true
+     }
+    ]
    },
+   "file": {
+    "meetings": [],
+    "runs": {
+     "home": [
+      {
+       "run": "without a win",
+       "now": 3,
+       "record": 13
+      }
+     ],
+     "away": [
+      {
+       "run": "unbeaten",
+       "now": 7,
+       "record": 23
+      },
+      {
+       "run": "scoring",
+       "now": 5,
+       "record": 40
+      }
+     ]
+    },
+    "table": {
+     "home": null,
+     "away": {
+      "pos": 19,
+      "of": 36,
+      "ppg": 1.4
+     }
+    },
+    "managers": {
+     "home": "Didier Digard",
+     "away": "Kjetil Knutsen"
+    }
+   },
+   "context": "Lens (34th, 3 pts, 11th in Ligue 1 after losing to Le Havre) are in a difficult run and almost must win, while Bodo/Glimt (20th, 7 pts) are fighting to keep a playoff place; Lens play at Nice three days later.",
    "live": {
     "slug": "uefa.champions",
     "event": "401915370",
@@ -1219,7 +1728,7 @@
     "player": null
    },
    "prediction": {
-    "score": "1-2",
+    "score": "0-1",
     "result": null
    }
   },
@@ -1295,19 +1804,19 @@
        "name": "Moise Kean",
        "reason": "injury",
        "verdict": "can't tell",
-       "why": "only 1 games this season; 3% of the minutes",
+       "why": "only 4 games this season; 8% of the minutes",
        "record": {
         "name": "Moise Kean",
-        "games": 10,
-        "played": 1,
-        "missed": 9,
-        "ppg_with": 3.0,
+        "games": 20,
+        "played": 4,
+        "missed": 16,
+        "ppg_with": 2.25,
         "ppg_without": 2.0,
-        "gf_with": 4.0,
-        "gf_without": 2.56,
-        "ga_with": 1.0,
-        "ga_without": 0.89,
-        "minutes_share": 0.03,
+        "gf_with": 2.5,
+        "gf_without": 2.06,
+        "ga_with": 1.25,
+        "ga_without": 0.94,
+        "minutes_share": 0.08,
         "goals": 0,
         "goal_share": 0.0
        }
@@ -1316,65 +1825,114 @@
        "name": "Luis Milla",
        "reason": "injury",
        "verdict": "can't tell",
-       "why": "played 10 of 10 games; 83% of the minutes; 4% of their goals",
+       "why": "played 18 of 20 games; 68% of the minutes; 2% of their goals",
        "record": {
         "name": "Luis Milla",
-        "games": 10,
-        "played": 10,
-        "missed": 0,
-        "ppg_with": 2.1,
-        "ppg_without": null,
-        "gf_with": 2.7,
-        "gf_without": null,
-        "ga_with": 0.9,
-        "ga_without": null,
-        "minutes_share": 0.83,
+        "games": 20,
+        "played": 18,
+        "missed": 2,
+        "ppg_with": 2.28,
+        "ppg_without": 0.0,
+        "gf_with": 2.39,
+        "gf_without": 0.0,
+        "ga_with": 0.89,
+        "ga_without": 2.0,
+        "minutes_share": 0.68,
         "goals": 1,
-        "goal_share": 0.04
+        "goal_share": 0.02
        }
       },
       {
        "name": "Jes\u00fas Rodriguez",
        "reason": "injury",
-       "verdict": "can't tell",
-       "why": "only 2 games this season; 5% of the minutes",
+       "verdict": "little difference",
+       "why": "1.0 points a game with him, 2.4 without (5 and 15 games)",
        "record": {
         "name": "Jes\u00fas Rodriguez",
-        "games": 10,
-        "played": 2,
-        "missed": 8,
-        "ppg_with": 0.5,
-        "ppg_without": 2.5,
+        "games": 20,
+        "played": 5,
+        "missed": 15,
+        "ppg_with": 1.0,
+        "ppg_without": 2.4,
         "gf_with": 1.0,
-        "gf_without": 3.12,
-        "ga_with": 1.5,
-        "ga_without": 0.75,
-        "minutes_share": 0.05,
+        "gf_without": 2.53,
+        "ga_with": 1.4,
+        "ga_without": 0.87,
+        "minutes_share": 0.09,
         "goals": 0,
         "goal_share": 0.0
        }
       }
      ],
      "level": null,
-     "games_on_record": 10
+     "games_on_record": 20
     },
     "warning": null
    },
    "pick": {
     "market": "Draw No Bet",
     "selection": "Away",
-    "min_odds": 1.71,
+    "min_odds": 1.68,
     "label": null,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.554,
+    "chance": 0.5669,
     "normal": 0.405,
-    "above_normal": 0.149,
-    "reliability": 1.0,
+    "above_normal": 0.1619,
     "jury": null,
-    "verdict": null
+    "verdict": null,
+    "questions": [
+     {
+      "q": "Without this fixture's past meetings?",
+      "p": 0.5669,
+      "fell": 0.0,
+      "held": true
+     },
+     {
+      "q": "Without the file (managers, table, rest, runs)?",
+      "p": 0.5447,
+      "fell": 0.0223,
+      "held": true
+     },
+     {
+      "q": "On the last five matches only?",
+      "p": 0.5518,
+      "fell": 0.0151,
+      "held": true
+     }
+    ]
    },
+   "file": {
+    "meetings": [],
+    "runs": {
+     "home": [
+      {
+       "run": "conceding",
+       "now": 3,
+       "record": 18
+      }
+     ],
+     "away": []
+    },
+    "table": {
+     "home": {
+      "pos": 3,
+      "of": 36,
+      "ppg": 2.4
+     },
+     "away": {
+      "pos": 5,
+      "of": 36,
+      "ppg": 2.4
+     }
+    },
+    "managers": {
+     "home": "Manuel Pellegrini",
+     "away": "Cesc F\u00e0bregas"
+    }
+   },
+   "context": "Both sides are level on 12 points chasing a top-8 finish; Betis come in buoyant after a 6-5 win at Atl\u00e9tico while Como have lost two straight (Coppa Italia exit to Cremonese, 2-0 at Monza) and carry fitness concerns (Diao, Baturina).",
    "live": {
     "slug": "uefa.champions",
     "event": "401915283",
@@ -1522,19 +2080,19 @@
        "name": "Alessandro Bastoni",
        "reason": "other",
        "verdict": "matters",
-       "why": "1.7 points a game with him, 0.8 without (6 and 6 games)",
+       "why": "1.9 points a game with him, 0.8 without (7 and 6 games)",
        "record": {
         "name": "Alessandro Bastoni",
-        "games": 12,
-        "played": 6,
+        "games": 13,
+        "played": 7,
         "missed": 6,
-        "ppg_with": 1.67,
+        "ppg_with": 1.86,
         "ppg_without": 0.83,
         "gf_with": 2.0,
         "gf_without": 1.5,
-        "ga_with": 1.67,
+        "ga_with": 1.43,
         "ga_without": 2.5,
-        "minutes_share": 0.44,
+        "minutes_share": 0.48,
         "goals": 0,
         "goal_share": 0.0
        }
@@ -1543,19 +2101,19 @@
        "name": "Hakan \u00c7alhanoglu",
        "reason": "other",
        "verdict": "matters",
-       "why": "1.8 points a game with him, 0.9 without (5 and 7 games)",
+       "why": "2.0 points a game with him, 0.9 without (6 and 7 games)",
        "record": {
         "name": "Hakan \u00c7alhanoglu",
-        "games": 12,
-        "played": 5,
+        "games": 13,
+        "played": 6,
         "missed": 7,
-        "ppg_with": 1.8,
+        "ppg_with": 2.0,
         "ppg_without": 0.86,
-        "gf_with": 2.2,
+        "gf_with": 2.17,
         "gf_without": 1.43,
-        "ga_with": 1.6,
+        "ga_with": 1.33,
         "ga_without": 2.43,
-        "minutes_share": 0.27,
+        "minutes_share": 0.31,
         "goals": 0,
         "goal_share": 0.0
        }
@@ -1564,28 +2122,28 @@
        "name": "Carlos Augusto",
        "reason": "injury",
        "verdict": "matters",
-       "why": "2.2 points a game with him, 0.3 without (6 and 6 games); 10% of their goals",
+       "why": "2.3 points a game with him, 0.3 without (7 and 6 games); 9% of their goals",
        "record": {
         "name": "Carlos Augusto",
-        "games": 12,
-        "played": 6,
+        "games": 13,
+        "played": 7,
         "missed": 6,
-        "ppg_with": 2.17,
+        "ppg_with": 2.29,
         "ppg_without": 0.33,
         "gf_with": 2.0,
         "gf_without": 1.5,
-        "ga_with": 1.0,
+        "ga_with": 0.86,
         "ga_without": 3.17,
-        "minutes_share": 0.36,
+        "minutes_share": 0.41,
         "goals": 2,
-        "goal_share": 0.1
+        "goal_share": 0.09
        }
       }
      ],
      "level": "matters",
-     "games_on_record": 12
+     "games_on_record": 13
     },
-    "warning": "Internazionale without Alessandro Bastoni (1.7 points a game with him, 0.8 without (6 and 6 games)); Hakan \u00c7alhanoglu (1.8 points a game with him, 0.9 without (5 and 7 games)); Carlos Augusto (2.2 points a game with him, 0.3 without (6 and 6 games); 10% of their goals)"
+    "warning": "Internazionale without Alessandro Bastoni (1.9 points a game with him, 0.8 without (7 and 6 games)); Hakan \u00c7alhanoglu (2.0 points a game with him, 0.9 without (6 and 7 games)); Carlos Augusto (2.3 points a game with him, 0.3 without (7 and 6 games); 9% of their goals)"
    },
    "pick": {
     "market": "Handicap",
@@ -1598,10 +2156,61 @@
     "chance": 0.7193,
     "normal": 0.3241,
     "above_normal": 0.3952,
-    "reliability": 1.0,
     "jury": null,
-    "verdict": null
+    "verdict": null,
+    "questions": [
+     {
+      "q": "Without this fixture's past meetings?",
+      "p": 0.7193,
+      "fell": 0.0,
+      "held": true
+     },
+     {
+      "q": "Without the file (managers, table, rest, runs)?",
+      "p": 0.6332,
+      "fell": 0.0861,
+      "held": true
+     },
+     {
+      "q": "On the last five matches only?",
+      "p": 0.6467,
+      "fell": 0.0726,
+      "held": true
+     }
+    ]
    },
+   "file": {
+    "meetings": [],
+    "runs": {
+     "home": [
+      {
+       "run": "scoring",
+       "now": 11,
+       "record": 51
+      }
+     ],
+     "away": [
+      {
+       "run": "scoring",
+       "now": 7,
+       "record": 16
+      }
+     ]
+    },
+    "table": {
+     "home": {
+      "pos": 8,
+      "of": 36,
+      "ppg": 2.0
+     },
+     "away": null
+    },
+    "managers": {
+     "home": "Niko Kovac",
+     "away": "Cristian Chivu"
+    }
+   },
+   "context": "Both sides sit in the play-off places with Dortmund one point ahead of Inter and three league-phase games left, and Dortmund play two days after a derby win at Schalke.",
    "live": {
     "slug": "uefa.champions",
     "event": "401915368",
@@ -1711,10 +2320,64 @@
     "chance": 0.6517,
     "normal": 0.405,
     "above_normal": 0.2467,
-    "reliability": 1.0,
     "jury": null,
-    "verdict": null
+    "verdict": null,
+    "questions": [
+     {
+      "q": "Without this fixture's past meetings?",
+      "p": 0.6517,
+      "fell": 0.0,
+      "held": true
+     },
+     {
+      "q": "Without the file (managers, table, rest, runs)?",
+      "p": 0.6272,
+      "fell": 0.0245,
+      "held": true
+     },
+     {
+      "q": "On the last five matches only?",
+      "p": 0.6787,
+      "fell": -0.0271,
+      "held": true
+     }
+    ]
    },
+   "file": {
+    "meetings": [],
+    "runs": {
+     "home": [],
+     "away": [
+      {
+       "run": "scoring",
+       "now": 10,
+       "record": 28
+      },
+      {
+       "run": "unbeaten",
+       "now": 6,
+       "record": 27
+      }
+     ]
+    },
+    "table": {
+     "home": {
+      "pos": 22,
+      "of": 36,
+      "ppg": 1.2
+     },
+     "away": {
+      "pos": 14,
+      "of": 36,
+      "ppg": 1.6
+     }
+    },
+    "managers": {
+     "home": "Dietmar K\u00fchbauer",
+     "away": "Emre Bel\u00f6zo\u011flu"
+    }
+   },
+   "context": "Both chase a top-24 place: LASK (21st, 6 pts) can overtake Fenerbahce (16th, 8 pts) with a win, while LASK keeper Lukas Jungwirth is a fitness doubt and Bel\u00f6zo\u011flu admits patience at Fenerbahce is running low.",
    "live": {
     "slug": "uefa.champions",
     "event": "401915281",
@@ -1923,10 +2586,106 @@
     "chance": 0.6737,
     "normal": 0.5214,
     "above_normal": 0.1523,
-    "reliability": 1.0,
     "jury": null,
-    "verdict": null
+    "verdict": null,
+    "questions": [
+     {
+      "q": "Without this fixture's past meetings?",
+      "p": 0.6041,
+      "fell": 0.0696,
+      "held": true
+     },
+     {
+      "q": "Without the file (managers, table, rest, runs)?",
+      "p": 0.69,
+      "fell": -0.0164,
+      "held": true
+     },
+     {
+      "q": "On the last five matches only?",
+      "p": 0.6172,
+      "fell": 0.0565,
+      "held": true
+     }
+    ]
    },
+   "file": {
+    "meetings": [
+     {
+      "d": "2026-02-28",
+      "home": "Vallecano",
+      "away": "Ath Bilbao",
+      "score": "1-1"
+     },
+     {
+      "d": "2025-08-25",
+      "home": "Ath Bilbao",
+      "away": "Vallecano",
+      "score": "1-0"
+     },
+     {
+      "d": "2025-04-13",
+      "home": "Ath Bilbao",
+      "away": "Vallecano",
+      "score": "3-1"
+     },
+     {
+      "d": "2024-12-01",
+      "home": "Vallecano",
+      "away": "Ath Bilbao",
+      "score": "1-2"
+     },
+     {
+      "d": "2024-05-25",
+      "home": "Vallecano",
+      "away": "Ath Bilbao",
+      "score": "0-1"
+     }
+    ],
+    "runs": {
+     "home": [
+      {
+       "run": "unbeaten",
+       "now": 3,
+       "record": 16
+      },
+      {
+       "run": "scoring",
+       "now": 3,
+       "record": 28
+      }
+     ],
+     "away": [
+      {
+       "run": "unbeaten",
+       "now": 3,
+       "record": 12
+      },
+      {
+       "run": "scoring",
+       "now": 3,
+       "record": 18
+      }
+     ]
+    },
+    "table": {
+     "home": {
+      "pos": 11,
+      "of": 20,
+      "ppg": 1.29
+     },
+     "away": {
+      "pos": 6,
+      "of": 20,
+      "ppg": 1.43
+     }
+    },
+    "managers": {
+     "home": "Be\u00f1at San Jos\u00e9",
+     "away": "Edin Terzi\u0107"
+    }
+   },
+   "context": "Matchday-8 game suspended on 10 October after Rayo fan protests against the club president resumes from minute 24 at 0-0 behind closed doors, with both sides near the European places and Athletic planning frequent changes before Sunday's trip to Deportivo.",
    "live": {
     "slug": "esp.1",
     "event": "401882849",
@@ -2071,9 +2830,9 @@
    "lean": {
     "market": "Handicap",
     "selection": "Away (0)",
-    "min_odds": 1.79,
+    "min_odds": 1.77,
     "label": null,
-    "chance": 0.5298,
+    "chance": 0.5378,
     "normal": 0.4102,
     "kind": "held back",
     "jury": null,
@@ -2374,9 +3133,9 @@
    "lean": {
     "market": "Draw No Bet",
     "selection": "Away",
-    "min_odds": 1.73,
+    "min_odds": 1.82,
     "label": null,
-    "chance": 0.5486,
+    "chance": 0.5229,
     "normal": 0.4102,
     "kind": "held back",
     "jury": null,
@@ -2641,9 +3400,9 @@
    "lean": {
     "market": "Handicap",
     "selection": "Away (0)",
-    "min_odds": 1.86,
+    "min_odds": 1.84,
     "label": null,
-    "chance": 0.5111,
+    "chance": 0.5168,
     "normal": 0.4102,
     "kind": "held back",
     "jury": null,

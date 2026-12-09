@@ -1,0 +1,359 @@
+{
+ "date": "2026-12-09",
+ "machine": [
+  {
+   "away": "FC Porto",
+   "competition": "UEFA Champions League",
+   "fixture_id": 401915369,
+   "home": "Liverpool",
+   "id": "handicap-home-minus-1-0",
+   "kickoff": "2026-12-09T21:00:00+01:00",
+   "market": "Handicap",
+   "min_odds": 1.52,
+   "p_base": 0.6234,
+   "p_worst": 0.6234,
+   "selection": "Home (-1.0)"
+  },
+  {
+   "away": "Burnley",
+   "competition": "Championship",
+   "fixture_id": 401880101,
+   "home": "Southampton",
+   "id": "double-chance-total-home-draw-over-1-5",
+   "kickoff": "2026-12-09T21:00:00+01:00",
+   "market": "Double Chance & Total",
+   "min_odds": 1.44,
+   "p_base": 0.6598,
+   "p_worst": 0.6598,
+   "selection": "Home/Draw & Over 1.5"
+  },
+  {
+   "away": "Shakhtar Donetsk",
+   "competition": "UEFA Champions League",
+   "fixture_id": 401915282,
+   "home": "Slovan Bratislava",
+   "id": "1st-half-handicap-away-0",
+   "kickoff": "2026-12-09T18:45:00+01:00",
+   "market": "1st Half - Handicap",
+   "min_odds": 1.36,
+   "p_base": 0.6984,
+   "p_worst": 0.6984,
+   "selection": "Away (0)"
+  },
+  {
+   "away": "Atl\u00e9tico Madrid",
+   "competition": "UEFA Champions League",
+   "fixture_id": 401915366,
+   "home": "PSV Eindhoven",
+   "id": "draw-no-bet-away",
+   "kickoff": "2026-12-09T21:00:00+01:00",
+   "market": "Draw No Bet",
+   "min_odds": 1.53,
+   "p_base": 0.62,
+   "p_worst": 0.62,
+   "selection": "Away"
+  },
+  {
+   "away": "Lille",
+   "competition": "UEFA Champions League",
+   "fixture_id": 401915365,
+   "home": "VfB Stuttgart",
+   "id": "home-no-bet-draw",
+   "kickoff": "2026-12-09T21:00:00+01:00",
+   "market": "Home No Bet",
+   "min_odds": 1.71,
+   "p_base": 0.557,
+   "p_worst": 0.557,
+   "selection": "Draw"
+  },
+  {
+   "away": "Real Madrid",
+   "competition": "UEFA Champions League",
+   "fixture_id": 401915367,
+   "home": "Arsenal",
+   "id": "match-cards-5",
+   "kickoff": "2026-12-09T21:00:00+01:00",
+   "market": "Match Cards",
+   "min_odds": 1.66,
+   "p_base": 0.5709,
+   "p_worst": 0.5709,
+   "selection": "5+"
+  },
+  {
+   "away": "Bodo/Glimt",
+   "competition": "UEFA Champions League",
+   "fixture_id": 401915370,
+   "home": "Lens",
+   "id": "draw-no-bet-away",
+   "kickoff": "2026-12-09T21:00:00+01:00",
+   "market": "Draw No Bet",
+   "min_odds": 1.37,
+   "p_base": 0.6935,
+   "p_worst": 0.6935,
+   "selection": "Away"
+  },
+  {
+   "away": "Como",
+   "competition": "UEFA Champions League",
+   "fixture_id": 401915283,
+   "home": "Real Betis",
+   "id": "draw-no-bet-away",
+   "kickoff": "2026-12-09T18:45:00+01:00",
+   "market": "Draw No Bet",
+   "min_odds": 1.68,
+   "p_base": 0.5669,
+   "p_worst": 0.5669,
+   "selection": "Away"
+  },
+  {
+   "away": "Internazionale",
+   "competition": "UEFA Champions League",
+   "fixture_id": 401915368,
+   "home": "Borussia Dortmund",
+   "id": "handicap-home-minus-1-0",
+   "kickoff": "2026-12-09T21:00:00+01:00",
+   "market": "Handicap",
+   "min_odds": 1.32,
+   "p_base": 0.7193,
+   "p_worst": 0.7193,
+   "selection": "Home (-1.0)"
+  },
+  {
+   "away": "Fenerbahce",
+   "competition": "UEFA Champions League",
+   "fixture_id": 401915281,
+   "home": "LASK Linz",
+   "id": "draw-no-bet-away",
+   "kickoff": "2026-12-09T21:00:00+01:00",
+   "market": "Draw No Bet",
+   "min_odds": 1.46,
+   "p_base": 0.6517,
+   "p_worst": 0.6517,
+   "selection": "Away"
+  },
+  {
+   "away": "Athletic Club",
+   "competition": "La Liga",
+   "fixture_id": 401882849,
+   "home": "Rayo Vallecano",
+   "id": "match-cards-5",
+   "kickoff": "2026-12-09T20:00:00+01:00",
+   "market": "Match Cards",
+   "min_odds": 1.41,
+   "p_base": 0.6737,
+   "p_worst": 0.6737,
+   "selection": "5+"
+  }
+ ],
+ "model": "V7",
+ "rules": "R16",
+ "the_number": {
+  "date": "2026-12-09",
+  "generated_at": "2026-12-09T11:22+01:00",
+  "legs": [
+   {
+    "away": "Shakhtar Donetsk",
+    "competition": "UEFA Champions League",
+    "fixture_id": 401915282,
+    "home": "Slovan Bratislava",
+    "id": "2nd-half-dc-gg-ng-draw-away-no",
+    "kickoff": "2026-12-09T18:45:00+01:00",
+    "label": null,
+    "live": {
+     "event": "401915282",
+     "player": null,
+     "push": null,
+     "slug": "uefa.champions",
+     "win": "(((hg2 == ag2) | (hg2 < ag2)) & (~((hg2 > 0) & (ag2 > 0))))"
+    },
+    "market": "2nd Half - DC & GG/NG",
+    "min_odds": 1.48,
+    "p_base": 0.644,
+    "p_worst": 0.644,
+    "priced": false,
+    "selection": "Draw/Away & No"
+   },
+   {
+    "away": "Athletic Club",
+    "competition": "La Liga",
+    "fixture_id": 401882849,
+    "home": "Rayo Vallecano",
+    "id": "away-team-total-corners-over-4-5",
+    "kickoff": "2026-12-09T20:00:00+01:00",
+    "label": null,
+    "live": {
+     "event": "401882849",
+     "player": null,
+     "push": null,
+     "slug": "esp.1",
+     "win": "(ac > 4.5)"
+    },
+    "market": "Away Team Total Corners",
+    "min_odds": 1.81,
+    "p_base": 0.5259,
+    "p_worst": 0.526,
+    "priced": false,
+    "selection": "Over 4.5"
+   },
+   {
+    "away": "Stoke City",
+    "competition": "Championship",
+    "fixture_id": 401880103,
+    "home": "Lincoln City",
+    "id": "handicap-away-0",
+    "kickoff": "2026-12-09T20:45:00+01:00",
+    "label": null,
+    "live": {
+     "event": "401880103",
+     "player": null,
+     "push": "((ag + 0.0) == hg)",
+     "slug": "eng.2",
+     "win": "((ag + 0.0) > hg)"
+    },
+    "market": "Handicap",
+    "min_odds": 1.77,
+    "p_base": 0.5378,
+    "p_worst": 0.538,
+    "priced": false,
+    "selection": "Away (0)"
+   },
+   {
+    "away": "Portsmouth",
+    "competition": "Championship",
+    "fixture_id": 401880102,
+    "home": "Preston North End",
+    "id": "draw-no-bet-away",
+    "kickoff": "2026-12-09T20:45:00+01:00",
+    "label": null,
+    "live": {
+     "event": "401880102",
+     "player": null,
+     "push": "(hg == ag)",
+     "slug": "eng.2",
+     "win": "(hg < ag)"
+    },
+    "market": "Draw No Bet",
+    "min_odds": 1.82,
+    "p_base": 0.5229,
+    "p_worst": 0.523,
+    "priced": false,
+    "selection": "Away"
+   },
+   {
+    "away": "Internazionale",
+    "competition": "UEFA Champions League",
+    "fixture_id": 401915368,
+    "home": "Borussia Dortmund",
+    "id": "home-team-total-bookings-under-1-5",
+    "kickoff": "2026-12-09T21:00:00+01:00",
+    "label": null,
+    "live": {
+     "event": "401915368",
+     "player": null,
+     "push": null,
+     "slug": "uefa.champions",
+     "win": "(hbk < 1.5)"
+    },
+    "market": "Home Team Total Bookings",
+    "min_odds": 1.37,
+    "p_base": 0.6935,
+    "p_worst": 0.694,
+    "priced": false,
+    "selection": "Under 1.5"
+   },
+   {
+    "away": "Lille",
+    "competition": "UEFA Champions League",
+    "fixture_id": 401915365,
+    "home": "VfB Stuttgart",
+    "id": "corners-1x2-home",
+    "kickoff": "2026-12-09T21:00:00+01:00",
+    "label": null,
+    "live": {
+     "event": "401915365",
+     "player": null,
+     "push": null,
+     "slug": "uefa.champions",
+     "win": "(hc > ac)"
+    },
+    "market": "Corners 1X2",
+    "min_odds": 1.46,
+    "p_base": 0.6515,
+    "p_worst": 0.651,
+    "priced": false,
+    "selection": "Home"
+   }
+  ],
+  "number": 17.26
+ },
+ "the_one": {
+  "away": "FC Porto",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/437.png",
+  "competition": "UEFA Champions League",
+  "file": {
+   "managers": {
+    "away": "Francesco Farioli",
+    "home": "Andoni Iraola"
+   },
+   "meetings": [],
+   "runs": {
+    "away": [],
+    "home": [
+     {
+      "now": 3,
+      "record": 12,
+      "run": "conceding"
+     }
+    ]
+   },
+   "table": {
+    "away": null,
+    "home": {
+     "of": 36,
+     "pos": 4,
+     "ppg": 2.4
+    }
+   }
+  },
+  "fixture_id": 401915369,
+  "home": "Liverpool",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+  "id": "home-team-corner-range-7",
+  "kickoff": "2026-12-09T21:00:00+01:00",
+  "label": null,
+  "live": {
+   "event": "401915369",
+   "player": null,
+   "push": null,
+   "slug": "uefa.champions",
+   "win": "(hc >= 7)"
+  },
+  "market": "Home Team Corner Range",
+  "min_odds": 1.82,
+  "normal": 0.3123,
+  "p_base": 0.5214,
+  "p_worst": 0.5214,
+  "priced": false,
+  "questions": [
+   {
+    "fell": 0.0,
+    "held": true,
+    "p": 0.5214,
+    "q": "Without this fixture's past meetings?"
+   },
+   {
+    "fell": 0.0016,
+    "held": true,
+    "p": 0.5198,
+    "q": "Without the file (managers, table, rest, runs)?"
+   },
+   {
+    "fell": 0.0108,
+    "held": true,
+    "p": 0.5107,
+    "q": "On the last five matches only?"
+   }
+  ],
+  "selection": "7+"
+ }
+}

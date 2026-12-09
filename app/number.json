@@ -1,7 +1,7 @@
 {
  "date": "2026-12-09",
- "generated_at": "2026-12-09T02:07+01:00",
- "number": 15.35,
+ "generated_at": "2026-12-09T11:22+01:00",
+ "number": 17.26,
  "legs": [
   {
    "fixture_id": 401915282,
@@ -12,9 +12,9 @@
    "market": "2nd Half - DC & GG/NG",
    "selection": "Draw/Away & No",
    "label": null,
-   "min_odds": 1.47,
-   "p_worst": 0.645,
-   "p_base": 0.6453,
+   "min_odds": 1.48,
+   "p_worst": 0.644,
+   "p_base": 0.644,
    "priced": false,
    "id": "2nd-half-dc-gg-ng-draw-away-no",
    "live": {
@@ -48,28 +48,6 @@
    }
   },
   {
-   "fixture_id": 401880102,
-   "kickoff": "2026-12-09T20:45:00+01:00",
-   "competition": "Championship",
-   "home": "Preston North End",
-   "away": "Portsmouth",
-   "market": "Draw No Bet",
-   "selection": "Away",
-   "label": null,
-   "min_odds": 1.73,
-   "p_worst": 0.549,
-   "p_base": 0.5486,
-   "priced": false,
-   "id": "draw-no-bet-away",
-   "live": {
-    "slug": "eng.2",
-    "event": "401880102",
-    "win": "(hg < ag)",
-    "push": "(hg == ag)",
-    "player": null
-   }
-  },
-  {
    "fixture_id": 401880103,
    "kickoff": "2026-12-09T20:45:00+01:00",
    "competition": "Championship",
@@ -78,9 +56,9 @@
    "market": "Handicap",
    "selection": "Away (0)",
    "label": null,
-   "min_odds": 1.79,
-   "p_worst": 0.53,
-   "p_base": 0.5298,
+   "min_odds": 1.77,
+   "p_worst": 0.538,
+   "p_base": 0.5378,
    "priced": false,
    "id": "handicap-away-0",
    "live": {
@@ -88,6 +66,28 @@
     "event": "401880103",
     "win": "((ag + 0.0) > hg)",
     "push": "((ag + 0.0) == hg)",
+    "player": null
+   }
+  },
+  {
+   "fixture_id": 401880102,
+   "kickoff": "2026-12-09T20:45:00+01:00",
+   "competition": "Championship",
+   "home": "Preston North End",
+   "away": "Portsmouth",
+   "market": "Draw No Bet",
+   "selection": "Away",
+   "label": null,
+   "min_odds": 1.82,
+   "p_worst": 0.523,
+   "p_base": 0.5229,
+   "priced": false,
+   "id": "draw-no-bet-away",
+   "live": {
+    "slug": "eng.2",
+    "event": "401880102",
+    "win": "(hg < ag)",
+    "push": "(hg == ag)",
     "player": null
    }
   },
@@ -119,18 +119,18 @@
    "competition": "UEFA Champions League",
    "home": "VfB Stuttgart",
    "away": "Lille",
-   "market": "Double Chance & Total",
-   "selection": "Home/Draw & Under 4.5",
+   "market": "Corners 1X2",
+   "selection": "Home",
    "label": null,
-   "min_odds": 1.36,
-   "p_worst": 0.699,
-   "p_base": 0.6989,
+   "min_odds": 1.46,
+   "p_worst": 0.651,
+   "p_base": 0.6515,
    "priced": false,
-   "id": "double-chance-total-home-draw-under-4-5",
+   "id": "corners-1x2-home",
    "live": {
     "slug": "uefa.champions",
     "event": "401915365",
-    "win": "(((hg > ag) | (hg == ag)) & (tg < 4.5))",
+    "win": "(hc > ac)",
     "push": null,
     "player": null
    }

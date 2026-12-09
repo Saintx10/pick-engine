@@ -13,9 +13,55 @@
   "min_odds": 1.82,
   "id": "home-team-corner-range-7",
   "label": null,
-  "p_base": 0.523,
-  "p_worst": 0.523,
+  "p_base": 0.5214,
+  "p_worst": 0.5214,
   "priced": false,
+  "normal": 0.3123,
+  "questions": [
+   {
+    "q": "Without this fixture's past meetings?",
+    "p": 0.5214,
+    "fell": 0.0,
+    "held": true
+   },
+   {
+    "q": "Without the file (managers, table, rest, runs)?",
+    "p": 0.5198,
+    "fell": 0.0016,
+    "held": true
+   },
+   {
+    "q": "On the last five matches only?",
+    "p": 0.5107,
+    "fell": 0.0108,
+    "held": true
+   }
+  ],
+  "file": {
+   "meetings": [],
+   "runs": {
+    "home": [
+     {
+      "run": "conceding",
+      "now": 3,
+      "record": 12
+     }
+    ],
+    "away": []
+   },
+   "table": {
+    "home": {
+     "pos": 4,
+     "of": 36,
+     "ppg": 2.4
+    },
+    "away": null
+   },
+   "managers": {
+    "home": "Andoni Iraola",
+    "away": "Francesco Farioli"
+   }
+  },
   "live": {
    "slug": "uefa.champions",
    "event": "401915369",
