@@ -98,6 +98,13 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .meter.big{height:12px;margin-top:18px} .meter.big b{top:3px;bottom:3px}
 .lean .lean-say{font-size:26px;color:var(--dim)}
 .lean .meter b{background:var(--text)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:14px 0 2px;padding-bottom:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font-size:11px;letter-spacing:.06em;padding:6px 10px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+.chip[aria-pressed="true"]{border-color:var(--admin);color:var(--admin)}
+.copyrow{display:flex;justify-content:space-between;align-items:center;margin:12px 0 0;font-size:12px;color:var(--dim)}
+.copy{color:var(--admin);text-decoration:none;border:1px solid var(--admin);padding:5px 12px;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+h2 .cd{order:3;color:var(--admin);letter-spacing:.06em;text-transform:none;font-size:11px}
 .held{font-size:11.5px;letter-spacing:.04em;margin-top:6px;color:var(--dim)}
 .held::before{content:"";display:inline-block;width:6px;height:6px;margin-right:7px;vertical-align:1px;background:var(--win)}
 .held.no::before{background:var(--threat)}
@@ -403,7 +410,7 @@ async function renderBrief(){
       <div class="r"><b>${done.length - won}</b><span>Missed</span></div></div>`
       : `<p class="lead">The Machine publishes after its midnight run, around 01:15.</p>`}
     ${stillOpen().length ? `<h2 class="carry-h">From yesterday, still to settle</h2>${stillOpen().map(carriedHTML).join("")}` : ""}
-    ${next ? `<h2>Next relevant</h2>${callHTML(next)}` : ""}
+    ${next ? `<h2>Next relevant<span class="cd" data-cd="${esc(next.kickoff)}">${countdown(next.kickoff)}</span></h2>${callHTML(next)}` : ""}
     <h2>Admin and The Number</h2>
     <div class="duo">
       <button class="subject ${one ? one.result || "" : "quiet"}" data-go2="finch"><div class="head"><span>Admin's One</span></div>
@@ -511,6 +518,19 @@ function leanHTML(q){
     ${absenceLine(q)}
   </article>`;
 }
+/* copy a slip: the calls as plain lines, ready for the betting app */
+const slipLine = (c, f) => `${f.home} v ${f.away}: ${orLine(c) || `${mkName(c.market, f)}, ${sideName(c.selection, {...f, market: c.market})}`}${c.min_odds ? ` @ ${Number(c.min_odds).toFixed(2)}` : ""}`;
+function copyText(text, btn){
+  const done = ok => { if (btn) { const t = btn.textContent; btn.textContent = ok ? "Copied" : "Copy failed"; setTimeout(() => btn.textContent = t, 1600); } };
+  if (NATIVE?.copy) { try { NATIVE.copy(text); return done(true); } catch {} }
+  (navigator.clipboard?.writeText(text) || Promise.reject()).then(() => done(true)).catch(() => {
+    const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch {} ta.remove(); done(ok); });
+}
+const copyBtn = id => `<button class="me copy" id="${id}">Copy</button>`;
+const countdown = iso => { const m = Math.round((new Date(iso) - Date.now()) / 6e4);
+  return m <= 0 ? "" : m < 60 ? `kicks off in ${m} min` : `kicks off in ${Math.floor(m / 60)}h ${String(m % 60).padStart(2, "0")}m`; };
+let LEAGUE = null;   // the RELEVANT tab's filter: one competition, or all
 function bindDossiers(root){
   root.querySelectorAll("[data-dossier],[data-lean]").forEach(el => {
     const go = () => openDossier(el.dataset.dossier || el.dataset.lean, !!el.dataset.lean);
@@ -527,12 +547,21 @@ function renderMachine(){
   // live, or three hours after kick-off
   const carry = stillOpen().sort((a, b) => a.kickoff.localeCompare(b.kickoff));
   if (carry.length) h += `<h2 class="carry-h">Still in play from yesterday</h2>${carry.map(carriedHTML).join("")}<h2 class="carry-h">Today</h2>`;
-  h += calls.length ? calls.map(callHTML).join("") : `<div class="subject quiet"><div class="silent">No relevant numbers.</div><p class="note">Nothing was strong enough today. The Machine stays silent rather than guess.</p></div>`;
+  const comps = [...new Set(calls.map(f => f.competition))];
+  if (LEAGUE && !comps.includes(LEAGUE)) LEAGUE = null;
+  if (comps.length > 1) h += `<div class="chips" role="group" aria-label="Competition">${["All", ...comps].map(c =>
+    `<button class="chip" data-lg="${esc(c)}" aria-pressed="${(LEAGUE || "All") === c}">${esc(c)}</button>`).join("")}</div>`;
+  const shown = calls.filter(f => !LEAGUE || f.competition === LEAGUE);
+  const open_ = shown.filter(f => !f.pick.withdrawn && !f.pick.result && new Date(f.kickoff) > Date.now());
+  if (open_.length) h += `<div class="copyrow"><span>${open_.length} still to play</span>${copyBtn("copyall")}</div>`;
+  h += shown.length ? shown.map(callHTML).join("") : `<div class="subject quiet"><div class="silent">No relevant numbers.</div><p class="note">Nothing was strong enough today. The Machine stays silent rather than guess.</p></div>`;
   const quiet = (DOC?.irrelevant || []).slice().sort((a, b) => a.kickoff.localeCompare(b.kickoff));
   if (quiet.length) h += `<h2>Irrelevant</h2><p class="note" style="margin-top:0">Matches it observed and knows nothing special about. Its lean on each, for what it's worth: not a call, never counted as one, kept as the control its real calls are measured against.</p>${quiet.map(leanHTML).join("")}`;
   if (r.graded) h += `<h2>Record</h2><div class="stats"><div><b>${r.wins}/${r.graded}</b><span>landed</span></div><div><b>${Math.round(100 * r.wins / r.graded)}%</b><span>hit rate</span></div></div>`;
   h += `<div id="report"></div>`;
   box.innerHTML = h;
+  box.querySelectorAll("[data-lg]").forEach(b => b.onclick = () => { LEAGUE = b.dataset.lg === "All" ? null : b.dataset.lg; renderMachine(); });
+  $("#copyall")?.addEventListener("click", e => copyText(open_.map(f => slipLine(f.pick, f)).join("\n"), e.target));
   bindBells(box);
   bindDossiers(box);
   drawReport();
@@ -745,7 +774,7 @@ async function renderSlip(kind){
   const box = $("#tab-number"), s = NUMBER;
   box.innerHTML = `<p class="lbl" style="margin-top:6px">${fmt(new Date(), {weekday:"long", day:"numeric", month:"long"})}</p><h1>The Number</h1>
     ${s?.number ? `<div class="total ${s.result || ""}">${s.number.toFixed(2)}</div>
-      <p class="note">${s.legs.length} legs${s.result ? `. ${s.result === "win" ? "It landed." : "It fell."}` : ""}</p>
+      <div class="copyrow"><span>${s.legs.length} legs${s.result ? `. ${s.result === "win" ? "It landed." : "It fell."}` : ""}</span>${s.result ? "" : copyBtn("copynum")}</div>
       ${s.legs.map(l => `<div class="subject ${l.withdrawn ? "gone" : l.result || ""}"${liveAttr(l.live, l.result)}>
         <div class="head"><span>${hhmm(l.kickoff)} / ${esc(l.competition)}</span><span class="st">${l.final_score ? esc(l.final_score) + " / " : ""}${l.result ? RESULT[l.result] : "leg"}</span></div>
         <div class="match">${esc(l.home)} v ${esc(l.away)}</div>
@@ -771,7 +800,10 @@ function doctrineHTML(){
     ${D.waiting ? `<p class="note">${esc(D.waiting)}.</p>` : ""}
     ${tr ? `<h2>Its last trials${D.date ? `, ${fmt(D.date + "T12:00:00Z", {day:"numeric", month:"short"})}` : ""}</h2><ul class="cal">${tr}</ul>` : `<p class="note">${esc(D.note || "")}</p>`}
     <p class="note"><a href="https://github.com/Saintx10/pick-engine/actions/workflows/doctrine.yml" style="color:var(--admin)">Admin's veto: roll back the last change</a></p>`;
+  $("#copynum")?.addEventListener("click", e => copyText([...s.legs.filter(l => !l.withdrawn).map(l => slipLine(l, l)),
+    `The Number: ${s.number.toFixed(2)}`].join("\n"), e.target));
 }
+
 function renderFinch(){
   const box = $("#tab-finch"), f = FINCH || {}, o = f.one, r = f.record || {};
   box.innerHTML = `<p class="lbl" style="margin-top:6px">${fmt(new Date(), {weekday:"long", day:"numeric", month:"long"})}</p><h1>Admin's One</h1>
@@ -780,6 +812,7 @@ function renderFinch(){
         <div class="match">${esc(o.home)} v ${esc(o.away)}</div>
         <div class="total ${o.result || ""}" style="font-size:${orLine(o) && orLine(o).length > 14 ? "clamp(28px,8vw,40px)" : "clamp(52px,15vw,80px)"};margin:10px 0 6px">${esc(callName(o, o))}</div>
         <div class="nowline"></div>
+        ${o.result || o.withdrawn ? "" : `<div class="copyrow">${copyBtn("copyone")}</div>`}
         <div class="mk">${mkOdds(o, o)}${o.p_base != null ? `, <b>${Math.round(100 * o.p_base)}%</b>${o.normal != null ? ` vs ${Math.round(100 * o.normal)}% normal` : ""}` : ""}</div></div>
       ${mgrLine(o)}${whyLost({...o, chance: o.p_base}, o)}${questionsHTML(o)}${fileHTML(o)}`
       : `<div class="subject quiet"><div class="silent">Silent today.</div><p class="note">Nothing met Admin's standard. He would rather say nothing.</p></div>`}
@@ -790,6 +823,7 @@ function renderFinch(){
       `<li><span>${fmt(x.date + "T12:00:00Z", {day:"numeric", month:"short"})}, ${esc(x.match)}</span><span>${tag(x.result)}</span></li>`).join("")}</ul>` : ""}
     ${doctrineHTML()}
     <p class="note" style="margin-top:22px">One call a day, the one Finch would put his name on. Priced between 1.50 and 2.50, from every match the Machine observed: the call brain v2 stands furthest above an ordinary match on at that price, every market read the same way, never the Machine's own pick nor one that falls with it. Every One stays on his record, landed or not.</p>`;
+  $("#copyone")?.addEventListener("click", e => copyText(`Admin's One\n${slipLine(o, o)}`, e.target));
 }
 
 /* ------------------------------------------------------------- settings */
@@ -865,7 +899,7 @@ $("#hello-form").onsubmit = e => { e.preventDefault(); const v = $("#name").valu
 
 /* ------------------------------------------------------------- the system clock */
 function tick(){ const d = new Date(); $("#clock").innerHTML = `<b>${fmt(d, {hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:false})}</b> LAGOS`; }
-tick(); setInterval(tick, 1000);
+tick(); setInterval(() => { tick(); document.querySelectorAll("[data-cd]").forEach(e => e.textContent = countdown(e.dataset.cd)); }, 1000);
 
 /* ------------------------------------------------------------- boot */
 function bootSequence(){
