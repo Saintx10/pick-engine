@@ -586,11 +586,23 @@ def history_name(club: str) -> str | None:
 _HIST: list = []
 
 
+def vacant_now() -> list:
+    """Clubs (history spelling) whose manager's post Wikipedia reads as vacant today."""
+    out = []
+    for club, v in _load(CLUBS, {}).items():
+        m = v.get("manager")
+        if v.get("manager_post_vacant") or (isinstance(m, str) and m.strip().lower() in
+                                            {"vago", "vacant", "vacante", "vakant", "vacance"}):
+            out.append(v.get("fd_name") or history_name(club) or club)
+    return out
+
+
 def managers_now(days: int = 3) -> dict:
     """club (as the match history spells it) -> today's manager by Wikipedia, read in the last few days."""
     cut = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
     return {(v.get("fd_name") or history_name(c) or c): v["manager"] for c, v in _load(CLUBS, {}).items()
-            if v.get("manager") and (v.get("read") or "") >= cut}
+            if v.get("manager") and str(v["manager"]).strip().lower() not in {"vago", "vacant", "vacante", "vakant", "vacance"}
+            and (v.get("read") or "") >= cut}
 
 
 def _norm(s: str) -> str:

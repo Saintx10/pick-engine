@@ -71,8 +71,9 @@ def _recent_managers() -> dict:
                     seen[c["club"]] = c["day"]               # the day the feed saw the change: the latest
         from .live import name_in_history
         out = {}
+        from .live2 import real_manager
         for club, v in book.items():
-            if v.get("manager"):
+            if real_manager(v.get("manager")):
                 since = W._full_date(v.get("manager_since"))
                 team = v.get("fd_name") or name_in_history(club, None) or club   # 'Tottenham Hotspur' -> 'Tottenham'
                 out[team] = (v["manager"], pd.Timestamp(since) if since else None,
@@ -80,7 +81,8 @@ def _recent_managers() -> dict:
         try:                       # football-data.org's coaches: no start date, but the same man counts
             from ..feeds import people
             for team, name in people.managers_now().items():
-                out.setdefault(team, (name, None, None))
+                if real_manager(name):
+                    out.setdefault(W.history_name(team) or team, (name, None, None))
         except Exception:
             pass
         return out

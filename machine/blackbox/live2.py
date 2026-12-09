@@ -125,9 +125,17 @@ def _facts(fr: pd.DataFrame, i: int, mgr_live: dict) -> dict:
             "managers": {"home": mgr_live.get(H), "away": mgr_live.get(A)}}
 
 
+VACANT = {"vago", "vacant", "vacante", "vacancy", "vakant", "vacance", "tbd", "tba", "n/a", "none", "-", "—", "?"}
+
+
+def real_manager(name) -> bool:
+    return isinstance(name, str) and len(name.strip()) > 2 and name.strip().lower() not in VACANT
+
+
 def _live_managers(hist: pd.DataFrame) -> dict:
-    """Each club's latest manager: Transfermarkt's latest record, then football-data.org, Wikipedia and the
-    research notes, each later one replacing a manager only when it names a different person."""
+    """Each club's manager today. Weakest to strongest: Transfermarkt's latest record (to July 2026),
+    football-data.org's coaches (lag weeks), the research notes, then Wikipedia read every day, which wins.
+    Where Wikipedia says the post is vacant, the manager is unknown (None), never a man who has left."""
     out = {}
     try:
         mg = CX.managers(hist)
@@ -137,29 +145,43 @@ def _live_managers(hist: pd.DataFrame) -> dict:
                 out.update(s.sort_values("date").groupby("team")["m"].last().to_dict())
     except Exception as exc:
         print("managers", repr(exc))
-    from ..feeds.wiki import same_person
+    from ..feeds.wiki import history_name, same_person
+    names = (set(hist["home"]) | set(hist["away"])) if len(hist.columns) else set()
+    locked = set()
 
-    def take(newer: dict) -> None:
+    def take(newer: dict, lock: bool = False, override: bool = True) -> None:
         # a later source replaces a manager only when it names a different person: another spelling of
-        # the same man ('Inigo Perez' for 'Iñigo Pérez') must not look like a new manager (found 7 Dec)
+        # the same man ('Inigo Perez' for 'Iñigo Pérez') must not look like a new manager (found 7 Dec).
+        # 9 Dec: club names are put in the history's spelling first ('Tottenham Hotspur' -> 'Tottenham'), and
+        # a word for "vacant" ('vago', 'vacante') is never a manager
         for team, name in newer.items():
-            if name and not same_person(out.get(team), name):
-                out[team] = name
+            if not real_manager(name):
+                continue
+            team = team if team in names else (history_name(team) or team)
+            if team in locked and not override:
+                continue
+            if out.get(team) is None or not same_person(out.get(team), name):
+                if override or team not in locked:
+                    out[team] = name
+            if lock:
+                locked.add(team)
     try:
         from ..feeds import people
-        take(people.managers_now())                # football-data.org: today's coaches (can lag weeks)
+        take(people.managers_now())                # football-data.org: today's coaches (lags weeks: Palace, Fenerbahce)
     except Exception as exc:
         print("coaches", repr(exc))
-    try:
-        from ..feeds import wiki
-        take(wiki.managers_now())                  # Wikipedia, read every day (7 Dec: caught Palace's new manager)
-    except Exception as exc:
-        print("wiki managers", repr(exc))
     try:
         from .. import reader as RD
         take(RD.managers())                        # the research notes, when they have read the club
     except Exception:
         pass
+    try:
+        from ..feeds import wiki
+        take(wiki.managers_now(), lock=True)       # Wikipedia, read every day: right where the others lag (9 Dec
+        for team in wiki.vacant_now():             # checked: Pochettino at United, Frank at Palace, Belozoglu at Fenerbahce)
+            out[team] = None
+    except Exception as exc:
+        print("wiki managers", repr(exc))
     return out
 
 
