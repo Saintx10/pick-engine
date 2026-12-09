@@ -73,6 +73,9 @@ COMPETITIONS = {
     7: ("AFC Asian Cup", 1, None),
     22: ("CONCACAF Gold Cup", 1, None),
     536: ("CONCACAF Nations League", 3, None),
+    960: ("Euro Qualifiers", 3, None),
+    36: ("Africa Cup of Nations Qualifiers", 3, None),
+    35: ("Asian Cup Qualifiers", 3, None),
 }
 
 # What the Machine watches (Admin, 9 Dec 2026: fewer leagues, done perfectly). Every league above still
@@ -91,7 +94,8 @@ WATCH_INTERNATIONAL = {1: "World Cup", 4: "Euro", 6: "Africa Cup of Nations", 9:
                        22: "Gold Cup", 5: "UEFA Nations League", 536: "CONCACAF Nations League",
                        32: "World Cup qualifiers (Europe)", 29: "World Cup qualifiers (Africa)",
                        34: "World Cup qualifiers (South America)", 30: "World Cup qualifiers (Asia)",
-                       31: "World Cup qualifiers (CONCACAF)", 10: "International friendlies"}
+                       31: "World Cup qualifiers (CONCACAF)", 960: "Euro qualifiers", 36: "AFCON qualifiers",
+                       35: "Asian Cup qualifiers", 10: "International friendlies"}
 WATCH = set(WATCH_LEAGUES) | set(WATCH_EUROPE) | set(WATCH_CUPS) | set(WATCH_INTERNATIONAL)
 
 # The owner's clubs: their matches always make the list when in the window

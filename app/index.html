@@ -751,7 +751,7 @@ async function renderBrain(){
     <ul class="cal feeds">${BRAIN.health.map(h => `<li><span><i class="light ${h.light}" aria-hidden="true"></i>${esc(h.name)}<br><small>${esc(h.detail || "")}</small></span><span>${h.light === "off" ? "Off" : h.latest ? fmt(h.latest, {day:"numeric", month:"short"}) : "Never"}</span></li>`).join("")}</ul>
     <p class="note">Green: fresh. Yellow: late. Red: dark. The Machine checks every feed every night.</p>` : ""}
     ${BRAIN.watch ? `<h2>What it watches</h2>
-      <p class="note">${BRAIN.watch.leagues.length} leagues, ${esc(BRAIN.watch.europe.join(", "))}, and the ${esc(BRAIN.watch.cups.join(", "))} from the quarter-finals. Fewer leagues, read properly. Every other league it knows still teaches it. Managers for today's clubs are read again every 2 hours: a sacking reaches the calls the same day.</p>
+      <p class="note">${BRAIN.watch.leagues.length} leagues, ${esc(BRAIN.watch.europe.join(", "))}, the ${esc(BRAIN.watch.cups.join(", "))} from the quarter-finals${BRAIN.watch.international ? `, and national teams whenever they play (${BRAIN.watch.international.length} competitions, read by their own brain: goal calls only)` : ""}. Fewer leagues, read properly. Every other league it knows still teaches it. Managers for today's clubs are read again every 2 hours: a sacking reaches the calls the same day.</p>
       <p class="note">${BRAIN.watch.leagues.map(esc).join(" / ")}</p>` : ""}
     <div id="principlesbox"></div>
     <div id="wikibox"></div>

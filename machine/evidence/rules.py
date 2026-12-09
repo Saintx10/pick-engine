@@ -23,6 +23,7 @@ def current() -> dict:
     return {
         "doctrine": doctrine().text(principles=False),     # principles change no rule
         "machine": {"pick_bar_from": "the Doctrine's SPEAK statement", "choose_by": _choose_by(), "decides_by": "brain v2 (machine/blackbox/live2.py): of the calls at its own price of 1.30 or more that are more likely to land than not, the one furthest above an ordinary match, if it clears the Doctrine's bar; never chosen because its price is short; no bookmaker numbers in the choice; the Jury is a second opinion",
+                    "watch": sorted(__import__("machine.config", fromlist=["WATCH"]).WATCH),
                     "v2_floor": _v2("FLOOR"), "v2_more_likely": _v2("MORE_LIKELY"),
                     "questioning": {"asks": list(_v2("QUESTIONS")), "collapse": _v2("COLLAPSE"),
                                     "rule": "a call whose chance falls by collapse or more under any one question is never published"},
