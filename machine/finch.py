@@ -89,8 +89,9 @@ def late_stage(round_name: str | None) -> bool:
 
 
 def in_scope(f: dict) -> bool:
+    from .config import WATCH
     lid = f["league"]["id"]
-    if lid in OUT_OF_SCOPE:
+    if lid not in WATCH or lid in OUT_OF_SCOPE:      # 9 Dec 2026: the watch list (config.WATCH)
         return False
     if lid in LATE_STAGE_ONLY:
         return late_stage(f["league"].get("round"))

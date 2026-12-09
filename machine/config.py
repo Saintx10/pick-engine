@@ -70,6 +70,20 @@ COMPETITIONS = {
     10: ("International Friendlies", 5, None),
 }
 
+# What the Machine watches (Admin, 9 Dec 2026: fewer leagues, done perfectly). Every league above still
+# teaches the brain (its history stays in training); only these are observed and picked.
+WATCH_LEAGUES = {
+    39: "Premier League", 140: "La Liga", 135: "Serie A", 78: "Bundesliga", 61: "Ligue 1",
+    88: "Eredivisie", 94: "Primeira Liga", 144: "Belgian Pro League", 203: "Super Lig", 40: "Championship",
+    179: "Scottish Premiership", 218: "Austrian Bundesliga", 207: "Swiss Super League", 119: "Danish Superliga",
+    197: "Greek Super League", 103: "Eliteserien",                       # Norway: plays through Europe's summer
+    71: "Brasileirao Serie A", 128: "Liga Profesional Argentina", 262: "Liga MX", 253: "MLS",
+}
+WATCH_EUROPE = {2: "UEFA Champions League", 3: "UEFA Europa League", 848: "UEFA Conference League"}
+WATCH_CUPS = {45: "FA Cup", 143: "Copa del Rey", 137: "Coppa Italia", 81: "DFB-Pokal"}   # quarter-finals on only
+WATCH_INTERNATIONAL = {1, 4, 6, 9, 5, 32, 29, 34, 10}    # national teams: only once their own brain is proven
+WATCH = set(WATCH_LEAGUES) | set(WATCH_EUROPE) | set(WATCH_CUPS)
+
 # The owner's clubs: their matches always make the list when in the window
 # (API-Football team ids: Liverpool, Barcelona, Inter Miami, Argentina)
 FOLLOWED_TEAMS = {40, 529, 9568, 26}
