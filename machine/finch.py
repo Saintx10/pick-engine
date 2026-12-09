@@ -1003,7 +1003,8 @@ def number(doc: dict) -> dict:
                     "home": r["home"], "away": r["away"], "market": c["market"], "selection": c["selection"],
                     "label": LB.label(c["market"], c["selection"], r["home"], r["away"]),
                     "min_odds": round(odds, 2), "p_worst": round(c["p_worst"], 3), "p_base": c.get("p_base"),
-                    "priced": bool(c.get("priced")), "id": c["id"], "live": live_rule(r, c)})
+                    "priced": bool(c.get("priced")), "id": c["id"], "live": live_rule(r, c),
+                    "questions": c.get("questions")})
     return {"date": doc["date"], "generated_at": doc["generated_at"], "number": round(total, 2), "legs": out}
 
 
