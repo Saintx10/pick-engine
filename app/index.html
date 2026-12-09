@@ -305,6 +305,7 @@ function callHTML(f){
     ${p.chance != null ? `<div class="meter" aria-hidden="true"><i style="width:${Math.round(100 * (p.normal || 0))}%"></i><b style="width:${Math.round(100 * p.chance)}%"></b></div>` : ""}
     <div class="mk">${mkOdds(p, f)}${p.chance != null ? `, <b>${Math.round(100 * p.chance)}%</b>${p.normal != null ? ` vs ${Math.round(100 * p.normal)}% normal` : " sure"}` : ""}${p.jury ? `. Jury ${votes(p.jury)}` : ""}${gone ? ", withdrawn before kickoff" : ""}${live && !gone ? `<button class="bell" data-r="${esc(f.fixture_id)}" aria-pressed="${!!REMIND[f.fixture_id]}">${REMIND[f.fixture_id] ? "Reminder set" : "Remind me"}</button>` : ""}</div>
     ${heldLine(p)}
+    ${mgrLine(p)}
     ${absenceLine(f)}
     ${scorerLine(f)}
   </article>`;
@@ -597,6 +598,9 @@ function fileHTML(s){
     </ul>
     ${(f.meetings || []).length ? `<h2>Last meetings</h2><ul class="cal">${f.meetings.map(m => `<li><span>${fmt(m.d, {day:"numeric", month:"short", year:"numeric"})}</span><span>${esc(m.home)} ${esc(m.score)} ${esc(m.away)}</span></li>`).join("")}</ul>` : ""}`;
 }
+const mgrLine = c => { const m = c?.manager_check; if (!m) return "";
+  return `<div class="warn">${m.holds ? `New manager today (${esc(m.news)}). Read again: ${esc(m.why)}, the call stands.`
+                                    : `Withdrawn: new manager today (${esc(m.news)}). Read again, ${esc(m.why)}.`}</div>`; };
 const heldLine = c => { const q = c?.questions; if (!q || !q.length) return "";
   const b = q.filter(x => !x.held).length;
   return `<div class="held ${b ? "no" : "yes"}">${b ? `Questioned ${q.length} times, broke under ${b}` : `Questioned ${q.length} times, held every time`}</div>`; };
@@ -711,11 +715,15 @@ async function renderBrain(){
       <li><b>Reading</b>Both memories read together: every scoreline from 0-0 to 6-6, corners and cards.</li>
       <li><b>Simulations</b>Each match played 10,000 times from that reading.</li>
       <li><b>The file</b>The fixture's last meetings, both clubs' runs against their records, the managers, the table, rest and pile-ups.</li>
+      <li><b>The questioning</b>Before it speaks, it asks itself the same question three more times, each time without one thing it leaned on. A call that collapses is never published.</li>
       <li><b>The number</b>Every market read the same way, none favoured. The pick is the call it is most sure of at 1.30 or more, by its own price; bookmakers' numbers play no part in the choice.</li>
     </ol>
     ${(BRAIN.health || []).length ? `<h2>Its feeds</h2>
     <ul class="cal feeds">${BRAIN.health.map(h => `<li><span><i class="light ${h.light}" aria-hidden="true"></i>${esc(h.name)}<br><small>${esc(h.detail || "")}</small></span><span>${h.light === "off" ? "Off" : h.latest ? fmt(h.latest, {day:"numeric", month:"short"}) : "Never"}</span></li>`).join("")}</ul>
     <p class="note">Green: fresh. Yellow: late. Red: dark. The Machine checks every feed every night.</p>` : ""}
+    ${BRAIN.watch ? `<h2>What it watches</h2>
+      <p class="note">${BRAIN.watch.leagues.length} leagues, ${esc(BRAIN.watch.europe.join(", "))}, and the ${esc(BRAIN.watch.cups.join(", "))} from the quarter-finals. Fewer leagues, read properly. Every other league it knows still teaches it. Managers for today's clubs are read again every 2 hours: a sacking reaches the calls the same day.</p>
+      <p class="note">${BRAIN.watch.leagues.map(esc).join(" / ")}</p>` : ""}
     <div id="principlesbox"></div>
     <div id="wikibox"></div>
     ${trackHTML()}
@@ -738,12 +746,12 @@ async function renderSlip(kind){
   box.innerHTML = `<p class="lbl" style="margin-top:6px">${fmt(new Date(), {weekday:"long", day:"numeric", month:"long"})}</p><h1>The Number</h1>
     ${s?.number ? `<div class="total ${s.result || ""}">${s.number.toFixed(2)}</div>
       <p class="note">${s.legs.length} legs${s.result ? `. ${s.result === "win" ? "It landed." : "It fell."}` : ""}</p>
-      ${s.legs.map(l => `<div class="subject ${l.result || ""}"${liveAttr(l.live, l.result)}>
+      ${s.legs.map(l => `<div class="subject ${l.withdrawn ? "gone" : l.result || ""}"${liveAttr(l.live, l.result)}>
         <div class="head"><span>${hhmm(l.kickoff)} / ${esc(l.competition)}</span><span class="st">${l.final_score ? esc(l.final_score) + " / " : ""}${l.result ? RESULT[l.result] : "leg"}</span></div>
         <div class="match">${esc(l.home)} v ${esc(l.away)}</div>
         <div class="say" style="font-size:28px">${esc(callName(l, l))}</div>
         <div class="nowline"></div>
-        <div class="mk">${mkOdds(l, l)}</div>${heldLine(l)}</div>`).join("")}`
+        <div class="mk">${mkOdds(l, l)}${l.withdrawn ? ", withdrawn" : ""}</div>${heldLine(l)}${mgrLine(l)}</div>`).join("")}`
     : `<div class="subject quiet"><div class="silent">Silent today.</div></div>`}
     <p class="note" style="margin-top:22px">The odds the day deserves. Every call the Machine is very sure of today, one per match, up to six. Never the Machine's own pick, and never one that falls with it: on a match the Machine picked, a leg must still hold where that pick loses. Never Admin's match. A strong day makes a long slip, a thin day a short one. Fewer than two, and it stays silent.</p>`;
 }
@@ -767,13 +775,13 @@ function doctrineHTML(){
 function renderFinch(){
   const box = $("#tab-finch"), f = FINCH || {}, o = f.one, r = f.record || {};
   box.innerHTML = `<p class="lbl" style="margin-top:6px">${fmt(new Date(), {weekday:"long", day:"numeric", month:"long"})}</p><h1>Admin's One</h1>
-    ${o ? `<div class="subject ${o.result || ""}"${liveAttr(o.live, o.result)}>
+    ${o ? `<div class="subject ${o.withdrawn ? "gone" : o.result || ""}"${liveAttr(o.live, o.result)}>
         <div class="head"><span>${hhmm(o.kickoff)} / ${esc(o.competition)}</span><span class="st">${o.final_score ? esc(o.final_score) + " / " : ""}${o.result ? RESULT[o.result] : "the one"}</span></div>
         <div class="match">${esc(o.home)} v ${esc(o.away)}</div>
         <div class="total ${o.result || ""}" style="font-size:${orLine(o) && orLine(o).length > 14 ? "clamp(28px,8vw,40px)" : "clamp(52px,15vw,80px)"};margin:10px 0 6px">${esc(callName(o, o))}</div>
         <div class="nowline"></div>
         <div class="mk">${mkOdds(o, o)}${o.p_base != null ? `, <b>${Math.round(100 * o.p_base)}%</b>${o.normal != null ? ` vs ${Math.round(100 * o.normal)}% normal` : ""}` : ""}</div></div>
-      ${whyLost({...o, chance: o.p_base}, o)}${questionsHTML(o)}${fileHTML(o)}`
+      ${mgrLine(o)}${whyLost({...o, chance: o.p_base}, o)}${questionsHTML(o)}${fileHTML(o)}`
       : `<div class="subject quiet"><div class="silent">Silent today.</div><p class="note">Nothing met Admin's standard. He would rather say nothing.</p></div>`}
     <h2>His record</h2>
     <div class="stats"><div><b>${r.calls ? `${r.landed}/${r.calls}` : "–"}</b><span>landed</span></div>

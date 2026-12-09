@@ -1200,6 +1200,12 @@ def _reader_status() -> dict:
         return {"on": False}
 
 
+def _watch() -> dict:
+    from .config import WATCH_CUPS, WATCH_EUROPE, WATCH_LEAGUES
+    return {"leagues": list(WATCH_LEAGUES.values()), "europe": list(WATCH_EUROPE.values()),
+            "cups": list(WATCH_CUPS.values())}
+
+
 def brain_view(doc: dict) -> None:
     """app/brain.json: the Machine at work, for the BRAIN screen. Every match it studied tonight,
     what it remembers of both clubs, what it read, 10,000 simulated matches, and the number."""
@@ -1219,7 +1225,8 @@ def brain_view(doc: dict) -> None:
                          **b})
     subjects.sort(key=lambda x: x["kickoff"])
     out = {"date": doc["date"], "generated_at": datetime.now(TZ).isoformat(timespec="minutes"),
-           "feeds": BB.STATS, "versions": _versions(), "reader": _reader_status(), "health": _feed_board(), "rules": doc.get("rules"), "subjects": subjects}
+           "feeds": BB.STATS, "versions": _versions(), "reader": _reader_status(), "health": _feed_board(), "rules": doc.get("rules"), "subjects": subjects,
+           "watch": _watch()}
     (ROOT / "app" / "brain.json").write_text(json.dumps(out, default=float))
 
 

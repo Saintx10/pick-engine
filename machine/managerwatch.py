@@ -80,6 +80,10 @@ def run(day: str | None = None) -> dict:
         record("manager watch", False, f"failed: {repr(exc)[:100]}")
         raise
     done = apply(day, clubs)
+    try:
+        W.board(day)                            # the app's Wikipedia panel, with the day's changes
+    except Exception as exc:
+        print("wiki board", repr(exc))
     record("manager watch", bool(r.get("ok")),
            f"{r.get('read', 0)} of today's {len(clubs)} clubs read again; "
            + (f"{len(done)} calls re-read after a manager change" if done else "no manager changes since the calls"),
