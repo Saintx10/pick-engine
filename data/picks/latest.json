@@ -2003,7 +2003,15 @@
      }
     ],
     "is_pick": true,
-    "p_if_pick_loses": null
+    "p_if_pick_loses": null,
+    "teamsheet_check": {
+     "withdraw": false,
+     "reason": "no new information",
+     "checked_at": "2026-12-09T18:53:21+00:00",
+     "p_base_t60": 0.646,
+     "p_worst_t60": 0.646,
+     "confirmed_xi": false
+    }
    },
    "published_at": "2026-12-09T13:28+01:00",
    "scores": [
@@ -2023,7 +2031,12 @@
    "xg": [
     1.73,
     1.15
-   ]
+   ],
+   "teamsheet": {
+    "checked_at": "2026-12-09T18:53:21+00:00",
+    "confirmed_xi": false,
+    "referee": "Serdar G\u00f6z\u00fcb\u00fcy\u00fck"
+   }
   },
   {
    "fixture_id": 401880101,
@@ -4108,7 +4121,15 @@
      }
     ],
     "is_pick": true,
-    "p_if_pick_loses": null
+    "p_if_pick_loses": null,
+    "teamsheet_check": {
+     "withdraw": false,
+     "reason": "no new information",
+     "checked_at": "2026-12-09T18:54:07+00:00",
+     "p_base_t60": 0.6525,
+     "p_worst_t60": 0.6525,
+     "confirmed_xi": false
+    }
    },
    "published_at": "2026-12-09T13:28+01:00",
    "scores": [
@@ -4128,7 +4149,12 @@
    "xg": [
     1.77,
     0.92
-   ]
+   ],
+   "teamsheet": {
+    "checked_at": "2026-12-09T18:54:07+00:00",
+    "confirmed_xi": false,
+    "referee": null
+   }
   },
   {
    "fixture_id": 401915282,
@@ -8133,7 +8159,15 @@
      }
     ],
     "is_pick": true,
-    "p_if_pick_loses": null
+    "p_if_pick_loses": null,
+    "teamsheet_check": {
+     "withdraw": false,
+     "reason": "no new information",
+     "checked_at": "2026-12-09T18:54:53+00:00",
+     "p_base_t60": 0.6362,
+     "p_worst_t60": 0.6362,
+     "confirmed_xi": false
+    }
    },
    "published_at": "2026-12-09T13:28+01:00",
    "scores": [
@@ -8153,7 +8187,12 @@
    "xg": [
     1.32,
     1.63
-   ]
+   ],
+   "teamsheet": {
+    "checked_at": "2026-12-09T18:54:53+00:00",
+    "confirmed_xi": false,
+    "referee": null
+   }
   },
   {
    "fixture_id": 401915365,
@@ -12168,7 +12207,15 @@
      }
     ],
     "is_pick": true,
-    "p_if_pick_loses": null
+    "p_if_pick_loses": null,
+    "teamsheet_check": {
+     "withdraw": false,
+     "reason": "no new information",
+     "checked_at": "2026-12-09T18:55:38+00:00",
+     "p_base_t60": 0.5707,
+     "p_worst_t60": 0.5707,
+     "confirmed_xi": false
+    }
    },
    "published_at": "2026-12-09T13:28+01:00",
    "scores": [
@@ -12188,7 +12235,12 @@
    "xg": [
     1.65,
     1.08
-   ]
+   ],
+   "teamsheet": {
+    "checked_at": "2026-12-09T18:55:38+00:00",
+    "confirmed_xi": false,
+    "referee": "Sven Jablonski"
+   }
   },
   {
    "fixture_id": 401880103,
@@ -12259,7 +12311,7 @@
      "out": [
       {
        "name": "Conor McGrandles",
-       "reason": "other",
+       "reason": "not in the starting XI",
        "verdict": "matters",
        "why": "1.3 points a game with him, 0.6 without (13 and 9 games)",
        "record": {
@@ -12323,10 +12375,31 @@
      ],
      "level": "matters",
      "games_on_record": 22,
-     "xi": false
+     "xi": true
     },
     "away": {
      "out": [
+      {
+       "name": "Djibril Soumar\u00e9",
+       "reason": "not in the starting XI",
+       "verdict": "little difference",
+       "why": "2.0 points a game with him, 2.0 without (18 and 3 games)",
+       "record": {
+        "name": "Djibril Soumar\u00e9",
+        "games": 21,
+        "played": 18,
+        "missed": 3,
+        "ppg_with": 2.0,
+        "ppg_without": 2.0,
+        "gf_with": 1.56,
+        "gf_without": 1.0,
+        "ga_with": 1.06,
+        "ga_without": 0.67,
+        "minutes_share": 0.62,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
       {
        "name": "Lamine Cisse",
        "reason": "injury",
@@ -12347,32 +12420,11 @@
         "goals": 1,
         "goal_share": 0.03
        }
-      },
-      {
-       "name": "Djibril Soumar\u00e9",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "2.0 points a game with him, 2.0 without (18 and 3 games)",
-       "record": {
-        "name": "Djibril Soumar\u00e9",
-        "games": 21,
-        "played": 18,
-        "missed": 3,
-        "ppg_with": 2.0,
-        "ppg_without": 2.0,
-        "gf_with": 1.56,
-        "gf_without": 1.0,
-        "ga_with": 1.06,
-        "ga_without": 0.67,
-        "minutes_share": 0.62,
-        "goals": 0,
-        "goal_share": 0.0
-       }
       }
      ],
      "level": null,
      "games_on_record": 21,
-     "xi": false
+     "xi": true
     },
     "warning": "Lincoln City without Conor McGrandles (1.3 points a game with him, 0.6 without (13 and 9 games))"
    },
@@ -14069,7 +14121,40 @@
    "xg": [
     1.13,
     1.21
-   ]
+   ],
+   "teamsheet": {
+    "checked_at": "2026-12-09T18:56:24+00:00",
+    "confirmed_xi": true,
+    "referee": null
+   },
+   "xi": {
+    "home": [
+     "George Wickens",
+     "Sonny Bradley",
+     "Ayodeji Elerewe",
+     "Adam Reach",
+     "Andrei Coubis",
+     "Ivan Varfolomeev",
+     "Recco Hackett-Fairchild",
+     "Dom Jefferies",
+     "Daniel Oyegoke",
+     "Ben House",
+     "Freddie Draper"
+    ],
+    "away": [
+     "Viktor Johansson",
+     "Bosun Lawal",
+     "Luke Graham",
+     "Ben Wilmot",
+     "Ethan Galbraith",
+     "Jack McGlynn",
+     "Luca Bombino",
+     "Ben Johnson",
+     "George Hirst",
+     "Million Manhoef",
+     "Justin Devenny"
+    ]
+   }
   },
   {
    "fixture_id": 401915370,
@@ -15950,7 +16035,15 @@
      }
     ],
     "is_pick": true,
-    "p_if_pick_loses": null
+    "p_if_pick_loses": null,
+    "teamsheet_check": {
+     "withdraw": false,
+     "reason": "no new information",
+     "checked_at": "2026-12-09T18:57:10+00:00",
+     "p_base_t60": 0.605,
+     "p_worst_t60": 0.605,
+     "confirmed_xi": false
+    }
    },
    "published_at": "2026-12-09T13:28+01:00",
    "scores": [
@@ -15970,7 +16063,12 @@
    "xg": [
     1.1,
     1.92
-   ]
+   ],
+   "teamsheet": {
+    "checked_at": "2026-12-09T18:57:10+00:00",
+    "confirmed_xi": false,
+    "referee": null
+   }
   },
   {
    "fixture_id": 401915283,
@@ -18180,8 +18278,29 @@
     "home": {
      "out": [
       {
+       "name": "Andrija Vukcevic",
+       "reason": "not in the starting XI",
+       "verdict": "key",
+       "why": "a regular: 66% of the minutes; they've played only 2 without him",
+       "record": {
+        "name": "Andrija Vukcevic",
+        "games": 21,
+        "played": 19,
+        "missed": 2,
+        "ppg_with": 0.79,
+        "ppg_without": 0.0,
+        "gf_with": 1.05,
+        "gf_without": 0.5,
+        "ga_with": 1.63,
+        "ga_without": 3.5,
+        "minutes_share": 0.66,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
+      {
        "name": "Callum Lang",
-       "reason": "injury",
+       "reason": "not in the starting XI",
        "verdict": "key",
        "why": "a regular: 63% of the minutes; they've played only 1 without him; 19% of their goals",
        "record": {
@@ -18198,6 +18317,48 @@
         "minutes_share": 0.63,
         "goals": 4,
         "goal_share": 0.19
+       }
+      },
+      {
+       "name": "Daniel Iversen",
+       "reason": "not in the starting XI",
+       "verdict": "little difference",
+       "why": "0.4 points a game with him, 1.5 without (15 and 6 games)",
+       "record": {
+        "name": "Daniel Iversen",
+        "games": 21,
+        "played": 15,
+        "missed": 6,
+        "ppg_with": 0.4,
+        "ppg_without": 1.5,
+        "gf_with": 0.87,
+        "gf_without": 1.33,
+        "ga_with": 2.07,
+        "ga_without": 1.17,
+        "minutes_share": 0.71,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
+      {
+       "name": "Leo Leroy",
+       "reason": "not in the starting XI",
+       "verdict": "little difference",
+       "why": "0.3 points a game with him, 1.7 without (15 and 6 games)",
+       "record": {
+        "name": "Leo Leroy",
+        "games": 21,
+        "played": 15,
+        "missed": 6,
+        "ppg_with": 0.33,
+        "ppg_without": 1.67,
+        "gf_with": 0.8,
+        "gf_without": 1.5,
+        "ga_with": 2.27,
+        "ga_without": 0.67,
+        "minutes_share": 0.6,
+        "goals": 1,
+        "goal_share": 0.05
        }
       },
       {
@@ -18329,10 +18490,73 @@
      ],
      "level": "matters",
      "games_on_record": 21,
-     "xi": false
+     "xi": true
     },
     "away": {
      "out": [
+      {
+       "name": "Marlon Pack",
+       "reason": "not in the starting XI",
+       "verdict": "rotation",
+       "why": "59% of the minutes; no clear difference either way",
+       "record": {
+        "name": "Marlon Pack",
+        "games": 20,
+        "played": 18,
+        "missed": 2,
+        "ppg_with": 1.44,
+        "ppg_without": 0.0,
+        "gf_with": 1.17,
+        "gf_without": 1.0,
+        "ga_with": 1.06,
+        "ga_without": 3.0,
+        "minutes_share": 0.59,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
+      {
+       "name": "Ryan Kavuma-Mcqueen",
+       "reason": "not in the starting XI",
+       "verdict": "rotation",
+       "why": "56% of the minutes; no clear difference either way; 4% of their goals",
+       "record": {
+        "name": "Ryan Kavuma-Mcqueen",
+        "games": 20,
+        "played": 18,
+        "missed": 2,
+        "ppg_with": 1.28,
+        "ppg_without": 1.5,
+        "gf_with": 1.06,
+        "gf_without": 2.0,
+        "ga_with": 1.17,
+        "ga_without": 2.0,
+        "minutes_share": 0.56,
+        "goals": 1,
+        "goal_share": 0.04
+       }
+      },
+      {
+       "name": "Madiodio Dia",
+       "reason": "not in the starting XI",
+       "verdict": "little difference",
+       "why": "1.3 points a game with him, 1.4 without (15 and 5 games)",
+       "record": {
+        "name": "Madiodio Dia",
+        "games": 20,
+        "played": 15,
+        "missed": 5,
+        "ppg_with": 1.27,
+        "ppg_without": 1.4,
+        "gf_with": 1.07,
+        "gf_without": 1.4,
+        "ga_with": 1.2,
+        "ga_without": 1.4,
+        "minutes_share": 0.71,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
       {
        "name": "Marko Milovanovic",
        "reason": "injury",
@@ -18352,27 +18576,6 @@
         "minutes_share": 0.34,
         "goals": 3,
         "goal_share": 0.13
-       }
-      },
-      {
-       "name": "Madiodio Dia",
-       "reason": "suspension",
-       "verdict": "little difference",
-       "why": "1.3 points a game with him, 1.4 without (15 and 5 games)",
-       "record": {
-        "name": "Madiodio Dia",
-        "games": 20,
-        "played": 15,
-        "missed": 5,
-        "ppg_with": 1.27,
-        "ppg_without": 1.4,
-        "gf_with": 1.07,
-        "gf_without": 1.4,
-        "ga_with": 1.2,
-        "ga_without": 1.4,
-        "minutes_share": 0.71,
-        "goals": 0,
-        "goal_share": 0.0
        }
       },
       {
@@ -18445,11 +18648,11 @@
        "why": "not in this season's line-ups on record"
       }
      ],
-     "level": "matters",
+     "level": "many",
      "games_on_record": 20,
-     "xi": false
+     "xi": true
     },
-    "warning": "Preston North End without Callum Lang (a regular: 63% of the minutes; they've played only 1 without him; 19% of their goals). Portsmouth without Marko Milovanovic (1.5 points a game with him, 0.9 without (13 and 7 games); 13% of their goals)"
+    "warning": "Preston North End without Andrija Vukcevic (a regular: 66% of the minutes; they've played only 2 without him); Callum Lang (a regular: 63% of the minutes; they've played only 1 without him; 19% of their goals). Preston North End without 4 players who had 40%+ of the season's minutes: Daniel Iversen, Andrija Vukcevic, Callum Lang, Leo Leroy. Portsmouth without 3 players who had 40%+ of the season's minutes: Madiodio Dia, Marlon Pack, Ryan Kavuma-Mcqueen. Preston North End without Callum Lang (a regular: 63% of the minutes; they've played only 1 without him; 19% of their goals). Portsmouth without Marko Milovanovic (1.5 points a game with him, 0.9 without (13 and 7 games); 13% of their goals)"
    },
    "file": {
     "meetings": [
@@ -20176,7 +20379,40 @@
    "xg": [
     1.22,
     1.25
-   ]
+   ],
+   "teamsheet": {
+    "checked_at": "2026-12-09T18:57:58+00:00",
+    "confirmed_xi": true,
+    "referee": null
+   },
+   "xi": {
+    "home": [
+     "Lee Nicholls",
+     "Jordan Storey",
+     "Andrew Hughes",
+     "Odeluga Offiah",
+     "Jordan Thompson",
+     "Greg Docherty",
+     "Andy Moran",
+     "Thierry Small",
+     "Stanley Mills",
+     "Delano Burgzorg",
+     "Alfie Devine"
+    ],
+    "away": [
+     "Nicolas Schmid",
+     "Odin Bailey",
+     "Regan Poole",
+     "Zak Swanson",
+     "Terry Devlin",
+     "Adrian Segecic",
+     "Iyad Mohamed",
+     "Ebrima Adams",
+     "Tyrese Shade",
+     "Josh Murphy",
+     "Abu Kamara"
+    ]
+   }
   },
   {
    "fixture_id": 401880104,
@@ -20276,6 +20512,27 @@
     "home": {
      "out": [
       {
+       "name": "Sammie Szmodics",
+       "reason": "not in the starting XI",
+       "verdict": "matters",
+       "why": "0.5 points a game with him, 1.0 without (16 and 4 games); 25% of their goals",
+       "record": {
+        "name": "Sammie Szmodics",
+        "games": 20,
+        "played": 16,
+        "missed": 4,
+        "ppg_with": 0.5,
+        "ppg_without": 1.0,
+        "gf_with": 0.69,
+        "gf_without": 1.25,
+        "ga_with": 1.88,
+        "ga_without": 2.0,
+        "minutes_share": 0.58,
+        "goals": 4,
+        "goal_share": 0.25
+       }
+      },
+      {
        "name": "Carlton Morris",
        "reason": "reported out",
        "verdict": "little difference",
@@ -20319,7 +20576,7 @@
       },
       {
        "name": "Sondre Langas",
-       "reason": "injury",
+       "reason": "not in the starting XI",
        "verdict": "little difference",
        "why": "0.6 points a game with him, 0.7 without (11 and 9 games)",
        "record": {
@@ -20435,15 +20692,57 @@
        "why": "not in this season's line-ups on record"
       }
      ],
-     "level": "many",
+     "level": "matters",
      "games_on_record": 20,
-     "xi": false
+     "xi": true
     },
     "away": {
      "out": [
       {
+       "name": "Lisav Eissat",
+       "reason": "not in the starting XI",
+       "verdict": "matters",
+       "why": "1.1 points a game with him, 0.4 without (15 and 5 games); 5% of their goals",
+       "record": {
+        "name": "Lisav Eissat",
+        "games": 20,
+        "played": 15,
+        "missed": 5,
+        "ppg_with": 1.13,
+        "ppg_without": 0.4,
+        "gf_with": 1.0,
+        "gf_without": 0.8,
+        "ga_with": 1.6,
+        "ga_without": 1.8,
+        "minutes_share": 0.66,
+        "goals": 1,
+        "goal_share": 0.05
+       }
+      },
+      {
+       "name": "Lorent Tolaj",
+       "reason": "not in the starting XI",
+       "verdict": "matters",
+       "why": "1.1 points a game with him, 0.2 without (16 and 4 games); 11% of their goals",
+       "record": {
+        "name": "Lorent Tolaj",
+        "games": 20,
+        "played": 16,
+        "missed": 4,
+        "ppg_with": 1.12,
+        "ppg_without": 0.25,
+        "gf_with": 1.0,
+        "gf_without": 0.75,
+        "ga_with": 1.62,
+        "ga_without": 1.75,
+        "minutes_share": 0.59,
+        "goals": 2,
+        "goal_share": 0.11
+       }
+      },
+      {
        "name": "Cameron Pring",
-       "reason": "injury",
+       "reason": "not in the starting XI",
        "verdict": "matters",
        "why": "1.1 points a game with him, 0.2 without (16 and 4 games); 5% of their goals",
        "record": {
@@ -20460,6 +20759,27 @@
         "minutes_share": 0.58,
         "goals": 1,
         "goal_share": 0.05
+       }
+      },
+      {
+       "name": "Joe Williams",
+       "reason": "not in the starting XI",
+       "verdict": "matters",
+       "why": "1.2 points a game with him, 0.2 without (15 and 5 games)",
+       "record": {
+        "name": "Joe Williams",
+        "games": 20,
+        "played": 15,
+        "missed": 5,
+        "ppg_with": 1.2,
+        "ppg_without": 0.2,
+        "gf_with": 1.2,
+        "gf_without": 0.2,
+        "ga_with": 1.8,
+        "ga_without": 1.2,
+        "minutes_share": 0.54,
+        "goals": 0,
+        "goal_share": 0.0
        }
       },
       {
@@ -20507,9 +20827,9 @@
      ],
      "level": "matters",
      "games_on_record": 20,
-     "xi": false
+     "xi": true
     },
-    "warning": "Derby County without 4 players who had 40%+ of the season's minutes: David Ozoh, Carlton Morris, Sondre Langas, Charlie Taylor. Bristol City without Noah Eile (1.8 points a game with him, 0.7 without (5 and 15 games)); Cameron Pring (1.1 points a game with him, 0.2 without (16 and 4 games); 5% of their goals)"
+    "warning": "Derby County without Sammie Szmodics (0.5 points a game with him, 1.0 without (16 and 4 games); 25% of their goals). Derby County without 4 players who had 40%+ of the season's minutes: David Ozoh, Carlton Morris, Sammie Szmodics, Sondre Langas. Bristol City without Noah Eile (1.8 points a game with him, 0.7 without (5 and 15 games)); Lisav Eissat (1.1 points a game with him, 0.4 without (15 and 5 games); 5% of their goals); Lorent Tolaj (1.1 points a game with him, 0.2 without (16 and 4 games); 11% of their goals); Cameron Pring (1.1 points a game with him, 0.2 without (16 and 4 games); 5% of their goals); Joe Williams (1.2 points a game with him, 0.2 without (15 and 5 games)). Bristol City without 4 players who had 40%+ of the season's minutes: Lisav Eissat, Lorent Tolaj, Cameron Pring, Joe Williams. Derby County without 4 players who had 40%+ of the season's minutes: David Ozoh, Carlton Morris, Sondre Langas, Charlie Taylor. Bristol City without Noah Eile (1.8 points a game with him, 0.7 without (5 and 15 games)); Cameron Pring (1.1 points a game with him, 0.2 without (16 and 4 games); 5% of their goals)"
    },
    "file": {
     "meetings": [
@@ -22242,7 +22562,40 @@
    "xg": [
     1.17,
     1.21
-   ]
+   ],
+   "teamsheet": {
+    "checked_at": "2026-12-09T18:58:44+00:00",
+    "confirmed_xi": true,
+    "referee": null
+   },
+   "xi": {
+    "home": [
+     "Jacob Widell Zetterstr\u00f6m",
+     "Jack Robinson",
+     "Joe Ward",
+     "Matthew Clarke",
+     "Dion Sanderson",
+     "Ryan Hedges",
+     "Oscar Fraulo",
+     "Patrick Agyemang",
+     "Bobby Clark",
+     "Alex Mowatt",
+     "Carlton Morris"
+    ],
+    "away": [
+     "Sam Tickle",
+     "George Tanner",
+     "Robert Dickie",
+     "Noah Eile",
+     "Robert Atkinson",
+     "Gibson Yah",
+     "Scott Twine",
+     "Elijah Adebayo",
+     "Jason Knight",
+     "Rio Cardines",
+     "Dominic Ballard"
+    ]
+   }
   },
   {
    "fixture_id": 401915368,
@@ -24249,7 +24602,15 @@
      }
     ],
     "is_pick": true,
-    "p_if_pick_loses": null
+    "p_if_pick_loses": null,
+    "teamsheet_check": {
+     "withdraw": false,
+     "reason": "no new information",
+     "checked_at": "2026-12-09T18:59:31+00:00",
+     "p_base_t60": 0.5526,
+     "p_worst_t60": 0.5526,
+     "confirmed_xi": false
+    }
    },
    "published_at": "2026-12-09T13:28+01:00",
    "scores": [
@@ -24269,7 +24630,12 @@
    "xg": [
     1.44,
     1.52
-   ]
+   ],
+   "teamsheet": {
+    "checked_at": "2026-12-09T18:59:31+00:00",
+    "confirmed_xi": false,
+    "referee": "Michael Oliver"
+   }
   },
   {
    "fixture_id": 401915281,
@@ -26136,7 +26502,15 @@
      }
     ],
     "is_pick": true,
-    "p_if_pick_loses": null
+    "p_if_pick_loses": null,
+    "teamsheet_check": {
+     "withdraw": false,
+     "reason": "no new information",
+     "checked_at": "2026-12-09T19:00:18+00:00",
+     "p_base_t60": 0.6517,
+     "p_worst_t60": 0.6517,
+     "confirmed_xi": false
+    }
    },
    "published_at": "2026-12-09T13:28+01:00",
    "scores": [
@@ -26156,7 +26530,12 @@
    "xg": [
     1.63,
     1.4
-   ]
+   ],
+   "teamsheet": {
+    "checked_at": "2026-12-09T19:00:18+00:00",
+    "confirmed_xi": false,
+    "referee": "Jo\u00e3o Pinheiro"
+   }
   },
   {
    "fixture_id": 401882849,
