@@ -734,7 +734,8 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
                         "normal": c["normal"], "above_normal": c["above_normal"],
                         "min_odds": c["price"], "odds_seen": None, "priced": False, "knows": True,
                         "reliability": 1.0, "strength": c["above_normal"], "rank": c["above_normal"],
-                        "room": round(c["above_normal"] - DOCTRINE.speak, 4), "branch": "brain2"}
+                        "room": round(c["above_normal"] - DOCTRINE.speak, 4), "branch": "brain2",
+                        "questions": L2.questioned(d["_brain2"], c["id"])}
             sim["survivors"] = [as_call(c) for c in top]
             # 9 Dec: Admin's One and The Number choose from brain v2's own calls too (blind-tested; see live2.pool)
             ids_top = {c["id"] for c in top}
@@ -814,7 +815,7 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
                 rec["options"] = [{k: c.get(k) for k in ("id", "market", "selection", "p_said", "p_base", "p_worst", "bar",
                                                          "room", "odds_seen", "priced", "min_odds", "memory", "knows",
                                                          "reliability", "normal", "above_normal",
-                                                         "p_if_pick_loses", "is_pick")}
+                                                         "p_if_pick_loses", "is_pick", "questions")}
                                   for c in (((sim.get("survivors") or []) + (sim.get("machine_survivors") or []))
                                             if sim.get("v2_pool") else
                                             ((sim.get("survivors") or [])[:8]
@@ -957,7 +958,8 @@ def slip(doc: dict, lo: float, hi: float, max_legs: int, leg_ok=lambda c: True) 
         out.append({"fixture_id": r["fixture_id"], "kickoff": r["kickoff"], "competition": r["competition"],
                     "home": r["home"], "away": r["away"], "home_logo": r.get("home_logo"), "away_logo": r.get("away_logo"),
                     "market": c["market"], "selection": c["selection"], "min_odds": round(odds, 2), "id": c["id"],
-                    "label": LB.label(c["market"], c["selection"], r["home"], r["away"]), "live": live_rule(r, c)})
+                    "label": LB.label(c["market"], c["selection"], r["home"], r["away"]), "live": live_rule(r, c),
+                    "questions": c.get("questions")})
     return {"date": doc["date"], "generated_at": doc["generated_at"], "number": round(total, 2), "legs": out}
 
 
@@ -1034,6 +1036,7 @@ def the_one(doc: dict) -> dict:
                     "market": c["market"], "selection": c["selection"], "min_odds": round(odds, 2), "id": c["id"],
                     "label": LB.label(c["market"], c["selection"], r["home"], r["away"]),
                     "p_base": c.get("p_base"), "p_worst": c.get("p_worst"), "priced": bool(c.get("priced")),
+                    "normal": c.get("normal"), "questions": c.get("questions"), "file": r.get("file"),
                     "live": live_rule(r, c)}}
 
 
@@ -1239,7 +1242,8 @@ def public(doc: dict):
                             "result": p.get("result"), "withdrawn": p.get("withdrawn", False),
                             "proven_value": p.get("proven_value", False),
                             "chance": p.get("p_base"), "normal": p.get("normal"), "above_normal": p.get("above_normal"),
-                            "reliability": p.get("reliability"), "jury": p.get("jury"), "verdict": p.get("verdict")},
+                            "jury": p.get("jury"), "verdict": p.get("verdict"), "questions": p.get("questions")},
+                   "file": r.get("file"), "context": (r.get("reader") or {}).get("context"),
                    "live": live_rule(r, p),
                    "prediction": _pub_prediction(pr)})
     quiet = []     # the matches it observed and stayed silent on: its lean, clearly not a call

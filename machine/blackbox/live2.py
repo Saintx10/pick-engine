@@ -30,6 +30,12 @@ from .live import DIR, MARGIN_FAIR, _fixture_rows, history, view  # noqa: F401
 SEEDS = (7, 11)
 LOG = DIR / "versions2.json"
 FLOOR = 1.30
+QUESTIONS = {   # the Socratic step: each asks the brain the same thing with one support taken away
+    "no_meetings": "Without this fixture's past meetings?",
+    "no_file": "Without the file (managers, table, rest, runs)?",
+    "last5": "On the last five matches only?",
+}
+COLLAPSE = 0.20         # a call whose chance falls this far under any one question rested on that one support
 MORE_LIKELY = 0.50      # Admin, 5 Dec: a call must be more likely to land than not
 _M = {}
 
@@ -184,15 +190,52 @@ def read(dossiers: list[dict], hist: pd.DataFrame | None = None) -> dict:
         outs = [m(t(D["seq_h"]), t(D["seq_a"]), t(K["fixture"]), now, torch.as_tensor(np.clip(D["league"][idx], 0, None)))
                 for m in ms]
     P = np.mean([torch.sigmoid(o[2]).numpy() for o in outs], 0)
+    # the questioning (Socratic step, 9 Dec 2026): the same question asked again with one support taken away
+    asked = {}
+    hist_rows = np.where(fx < 0)[0]
+    ctx_mean = K["now"][hist_rows[-50000:]].mean(0).astype(np.float32)
+    for how in QUESTIONS:
+        sh, sa, fxx, ctx = t(D["seq_h"]), t(D["seq_a"]), t(K["fixture"]), t(K["now"])
+        if how == "no_meetings":
+            fxx = torch.zeros_like(fxx)
+        elif how == "no_file":
+            ctx = torch.as_tensor(np.broadcast_to(ctx_mean, ctx.shape).copy())
+        elif how == "last5":
+            sh, sa = sh.clone(), sa.clone()
+            sh[:, :-5], sa[:, :-5] = 0, 0
+        with torch.no_grad():
+            o2 = [m(sh, sa, fxx, torch.cat([t(D["now"]), ctx], 1), torch.as_tensor(np.clip(D["league"][idx], 0, None))) for m in ms]
+        asked[how] = np.mean([torch.sigmoid(o[2]).numpy() for o in o2], 0)
     G = np.mean([torch.softmax(o[0], 1).numpy() for o in outs], 0).reshape(-1, FD.GOALS, FD.GOALS)
     R = np.mean([torch.exp(o[1]).numpy() for o in outs], 0)
     from .live import _memory
     out = {}
     for k, i in enumerate(idx):
         out[int(fx[i])] = {"chances": dict(zip(meta["ids"], P[k].tolist())), "grid": G[k], "rates": R[k].tolist(),
+                           "asked": {h: dict(zip(meta["ids"], asked[h][k].tolist())) for h in QUESTIONS},
                            "memory": {"home": _memory(fr, i, "home"), "away": _memory(fr, i, "away")},
                            "file": _facts(fr, i, mgr_live)}
     return out
+
+
+def questioned(bb: dict, mid: str) -> list[dict]:
+    """The questioning of one call, in words: what the brain says when each support is taken away."""
+    p = bb["chances"].get(mid)
+    out = []
+    for how, q in QUESTIONS.items():
+        a = (bb.get("asked") or {}).get(how, {}).get(mid)
+        if p is None or a is None:
+            continue
+        out.append({"q": q, "p": round(a, 4), "fell": round(p - a, 4), "held": bool(a >= MORE_LIKELY and p - a < COLLAPSE)})
+    return out
+
+
+def collapses(bb: dict, mid: str) -> bool:
+    """True when one question alone knocks the call's chance down by COLLAPSE or more. Blind test, 9 Dec 2026,
+    Jul 2024-Nov 2026, 2.9M calls: those said 60% and landed 21% (150 calls); every other call landed as said."""
+    p = bb["chances"].get(mid)
+    return p is not None and any(p - (a.get(mid) if a.get(mid) is not None else p) >= COLLAPSE
+                                 for a in (bb.get("asked") or {}).values())
 
 
 def decide(bb: dict, quotes: dict, by_id: dict, normal: dict, bar: float, floor: float = FLOOR) -> tuple[dict | None, list[dict]]:
@@ -209,7 +252,7 @@ def decide(bb: dict, quotes: dict, by_id: dict, normal: dict, bar: float, floor:
         if normal.get(mid) is None:          # without an ordinary match to measure against, it can't be judged
             continue
         price = MARGIN_FAIR / max(p, 1e-6)     # its own price; the bookmakers' never decides
-        if price < floor or p < MORE_LIKELY:
+        if price < floor or p < MORE_LIKELY or collapses(bb, mid):     # R16: it must survive its own questioning
             continue
         calls.append({"id": mid, "market": e["market"], "selection": e["selection"], "p": round(p, 4),
                       "price": round(price, 2), "booked": False, "normal": round(normal[mid], 4),
@@ -230,7 +273,7 @@ def pool(bb: dict, by_id: dict, normal: dict, floor: float = FLOOR, n: int = 16)
         if e is None or not LB.allowed(e["market"], e["selection"]) or normal.get(mid) is None:
             continue
         price = MARGIN_FAIR / max(p, 1e-6)
-        if price < floor or p < MORE_LIKELY:
+        if price < floor or p < MORE_LIKELY or collapses(bb, mid):     # R16: it must survive its own questioning
             continue
         calls.append({"id": mid, "market": e["market"], "selection": e["selection"], "p": round(p, 4),
                       "price": round(price, 2), "booked": False, "normal": round(normal[mid], 4),
