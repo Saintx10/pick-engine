@@ -3,7 +3,7 @@
  "generated_at": "2026-12-09T13:28+01:00",
  "core": {
   "version": "V7",
-  "sealed_at": "2026-12-09T13:18+01:00"
+  "sealed_at": "2026-12-09T17:51+01:00"
  },
  "studied": 14,
  "pick_bar": 0.14,
@@ -711,27 +711,96 @@
     0.78,
     1.65
    ],
-   "xi": null,
+   "xi": {
+    "home": [
+     "Aleksander Popovic",
+     "Sandro Cruz",
+     "Daiki Matsuoka",
+     "Kenan Bajric",
+     "Svetozar Markovic",
+     "Rahim Ibrahim",
+     "Artur Gajdos",
+     "Peter Pokorny",
+     "Suleiman Camara",
+     "Adam Griger",
+     "Nino Marcelli"
+    ],
+    "away": [
+     "Dmytro Riznyk",
+     "Pedrinho",
+     "Vin\u00edcius Tobias",
+     "Alaa Ghram",
+     "Mykola Matviyenko",
+     "Yehor Nazaryna",
+     "Alisson Santana",
+     "Marlon Gomes",
+     "Oleh Ocheretko",
+     "Gleiker Mendoza",
+     "Luca Meirelles"
+    ]
+   },
    "corner": "main",
    "absences": {
     "home": {
      "out": [
       {
-       "name": "Andra\u017e \u0160porar",
-       "reason": "injury",
+       "name": "C\u00e9sar Blackman",
+       "reason": "not in the starting XI",
+       "verdict": "no record",
+       "why": "only 5 of the club's games on record"
+      },
+      {
+       "name": "Dominik Takac",
+       "reason": "not in the starting XI",
+       "verdict": "no record",
+       "why": "only 5 of the club's games on record"
+      },
+      {
+       "name": "Tigran Barseghyan",
+       "reason": "not in the starting XI",
+       "verdict": "no record",
+       "why": "only 5 of the club's games on record"
+      },
+      {
+       "name": "Andraz Sporar",
+       "reason": "not in the starting XI",
+       "verdict": "no record",
+       "why": "only 5 of the club's games on record"
+      },
+      {
+       "name": "Cristian Mart\u00ednez",
+       "reason": "not in the starting XI",
+       "verdict": "no record",
+       "why": "only 5 of the club's games on record"
+      },
+      {
+       "name": "Alen Mustafic",
+       "reason": "not in the starting XI",
        "verdict": "no record",
        "why": "only 5 of the club's games on record"
       }
      ],
      "level": null,
      "games_on_record": 5,
-     "xi": false
+     "xi": true
     },
     "away": {
      "out": [
       {
-       "name": "Kaua Elias",
-       "reason": "other",
+       "name": "Valeriy Bondar",
+       "reason": "not in the starting XI",
+       "verdict": "no record",
+       "why": "only 5 of the club's games on record"
+      },
+      {
+       "name": "Kau\u00e3 Elias",
+       "reason": "not in the starting XI",
+       "verdict": "no record",
+       "why": "only 5 of the club's games on record"
+      },
+      {
+       "name": "Newertton",
+       "reason": "not in the starting XI",
        "verdict": "no record",
        "why": "only 5 of the club's games on record"
       },
@@ -750,7 +819,7 @@
      ],
      "level": null,
      "games_on_record": 5,
-     "xi": false
+     "xi": true
     },
     "warning": null
    },
@@ -1677,14 +1746,41 @@
     1.33,
     1.62
    ],
-   "xi": null,
+   "xi": {
+    "home": [
+     "\u00c1lvaro Valles",
+     "Diego Llorente",
+     "Natan",
+     "Fran Garc\u00eda",
+     "Aitor Ruibal",
+     "Isco",
+     "Dani Ceballos",
+     "Antony",
+     "Facundo Bernal",
+     "Abde Ezzalzouli",
+     "Troy Parrott"
+    ],
+    "away": [
+     "Jean Butez",
+     "Marc-Oliver Kempf",
+     "Jacobo Ram\u00f3n",
+     "\u00c1lex Valle",
+     "Yan Couto",
+     "Lucas Da Cunha",
+     "Trevoh Chalobah",
+     "Maxence Caqueret",
+     "M\u00e1ximo Perrone",
+     "Nico Paz",
+     "Assane Diao"
+    ]
+   },
    "corner": "main",
    "absences": {
     "home": {
      "out": [
       {
        "name": "H\u00e9ctor Beller\u00edn",
-       "reason": "injury",
+       "reason": "not in the starting XI",
        "verdict": "rotation",
        "why": "64% of the minutes; 2.2 points a game with him, 2.0 without (17 and 5 games)",
        "record": {
@@ -1699,6 +1795,90 @@
         "ga_with": 1.53,
         "ga_without": 1.0,
         "minutes_share": 0.64,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
+      {
+       "name": "Pablo Fornals",
+       "reason": "not in the starting XI",
+       "verdict": "rotation",
+       "why": "62% of the minutes; 2.2 points a game with him, 2.0 without (19 and 3 games); 2% of their goals",
+       "record": {
+        "name": "Pablo Fornals",
+        "games": 22,
+        "played": 19,
+        "missed": 3,
+        "ppg_with": 2.21,
+        "ppg_without": 2.0,
+        "gf_with": 2.05,
+        "gf_without": 1.33,
+        "ga_with": 1.53,
+        "ga_without": 0.67,
+        "minutes_share": 0.62,
+        "goals": 1,
+        "goal_share": 0.02
+       }
+      },
+      {
+       "name": "Marc Bartra",
+       "reason": "not in the starting XI",
+       "verdict": "rotation",
+       "why": "57% of the minutes; 2.2 points a game with him, 2.1 without (15 and 7 games); 12% of their goals",
+       "record": {
+        "name": "Marc Bartra",
+        "games": 22,
+        "played": 15,
+        "missed": 7,
+        "ppg_with": 2.2,
+        "ppg_without": 2.14,
+        "gf_with": 1.87,
+        "gf_without": 2.14,
+        "ga_with": 1.4,
+        "ga_without": 1.43,
+        "minutes_share": 0.57,
+        "goals": 5,
+        "goal_share": 0.12
+       }
+      },
+      {
+       "name": "Nelson Deossa",
+       "reason": "not in the starting XI",
+       "verdict": "rotation",
+       "why": "52% of the minutes; no clear difference either way; 5% of their goals",
+       "record": {
+        "name": "Nelson Deossa",
+        "games": 22,
+        "played": 21,
+        "missed": 1,
+        "ppg_with": 2.14,
+        "ppg_without": 3.0,
+        "gf_with": 1.9,
+        "gf_without": 3.0,
+        "ga_with": 1.38,
+        "ga_without": 2.0,
+        "minutes_share": 0.52,
+        "goals": 2,
+        "goal_share": 0.05
+       }
+      },
+      {
+       "name": "Marc Roca",
+       "reason": "not in the starting XI",
+       "verdict": "little difference",
+       "why": "2.2 points a game with him, 2.2 without (18 and 4 games)",
+       "record": {
+        "name": "Marc Roca",
+        "games": 22,
+        "played": 18,
+        "missed": 4,
+        "ppg_with": 2.17,
+        "ppg_without": 2.25,
+        "gf_with": 2.0,
+        "gf_without": 1.75,
+        "ga_with": 1.33,
+        "ga_without": 1.75,
+        "minutes_share": 0.65,
         "goals": 0,
         "goal_share": 0.0
        }
@@ -1731,15 +1911,36 @@
        "why": "not in this season's line-ups on record"
       }
      ],
-     "level": null,
+     "level": "many",
      "games_on_record": 22,
-     "xi": false
+     "xi": true
     },
     "away": {
      "out": [
       {
+       "name": "Tasos Douvikas",
+       "reason": "not in the starting XI",
+       "verdict": "matters",
+       "why": "30% of their goals",
+       "record": {
+        "name": "Tasos Douvikas",
+        "games": 20,
+        "played": 20,
+        "missed": 0,
+        "ppg_with": 2.05,
+        "ppg_without": null,
+        "gf_with": 2.15,
+        "gf_without": null,
+        "ga_with": 1.0,
+        "ga_without": null,
+        "minutes_share": 0.83,
+        "goals": 13,
+        "goal_share": 0.3
+       }
+      },
+      {
        "name": "Luis Milla",
-       "reason": "injury",
+       "reason": "not in the starting XI",
        "verdict": "key",
        "why": "a regular: 68% of the minutes; they've played only 2 without him; 2% of their goals",
        "record": {
@@ -1756,6 +1957,27 @@
         "minutes_share": 0.68,
         "goals": 1,
         "goal_share": 0.02
+       }
+      },
+      {
+       "name": "Martin Baturina",
+       "reason": "not in the starting XI",
+       "verdict": "rotation",
+       "why": "59% of the minutes; no clear difference either way; 12% of their goals",
+       "record": {
+        "name": "Martin Baturina",
+        "games": 20,
+        "played": 18,
+        "missed": 2,
+        "ppg_with": 2.11,
+        "ppg_without": 1.5,
+        "gf_with": 2.22,
+        "gf_without": 1.5,
+        "ga_with": 0.94,
+        "ga_without": 1.5,
+        "minutes_share": 0.59,
+        "goals": 5,
+        "goal_share": 0.12
        }
       },
       {
@@ -1803,9 +2025,9 @@
      ],
      "level": "matters",
      "games_on_record": 20,
-     "xi": false
+     "xi": true
     },
-    "warning": "Como without Luis Milla (a regular: 68% of the minutes; they've played only 2 without him; 2% of their goals)"
+    "warning": "Real Betis without 5 players who had 40%+ of the season's minutes: Marc Roca, H\u00e9ctor Beller\u00edn, Pablo Fornals, Marc Bartra, Nelson Deossa. Como without Tasos Douvikas (30% of their goals); Luis Milla (a regular: 68% of the minutes; they've played only 2 without him; 2% of their goals). Como without 3 players who had 40%+ of the season's minutes: Tasos Douvikas, Luis Milla, Martin Baturina. Como without Luis Milla (a regular: 68% of the minutes; they've played only 2 without him; 2% of their goals)"
    },
    "pick": {
     "market": "Draw No Bet",
