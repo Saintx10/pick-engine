@@ -4,6 +4,7 @@ on:
   # Cloudflare's alarm clock starts these on time; GitHub's schedule is a late backup.
   schedule:
     - cron: "0 23 * * *"       # 00:00 Lagos: the deep night run starts; it publishes about 02:00
+    - cron: "31 1 * * *"       # 02:31 Lagos: the safety net; if the night's board isn't out, make it now (else it only grades)
     - cron: "17 5 * * *"
   workflow_dispatch:
     inputs:
@@ -91,7 +92,9 @@ jobs:
         continue-on-error: true
       - name: The own brain's picture of every team (latest results, point in time)
         if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
-        run: python -m machine.brain refresh
+        # tried twice; if a source is down the run carries on with the cached picture rather than publish nothing
+        run: for i in 1 2; do python -m machine.brain refresh && exit 0; echo "refresh failed (try $i)"; sleep 45; done; exit 1
+        continue-on-error: true
       - name: The feeds (cup and European results from ESPN, managers, injuries; each one's health recorded)
         if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
         run: python -m machine.feeds update
@@ -99,6 +102,7 @@ jobs:
       - name: The picture again, with tonight's new cup and European results
         if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
         run: python -m machine.brain refresh
+        continue-on-error: true
       - name: The evidence (call log, outside benchmarks, scorecard; pending timestamps finished)
         if: env.SKIP != 'true' && env.MODE != 'recheck'
         run: python -m machine.evidence.scorecard --upgrade
@@ -135,7 +139,8 @@ jobs:
           ls data/v1/reader/ 2>/dev/null | tail -5
       - name: Midnight run (reset, verify, scan, simulate, publish)
         if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
-        run: python -m machine.finch run
+        # a second try after a minute: one flaky source must never leave the night without a board
+        run: python -m machine.finch run || { echo "The run failed once; trying again"; sleep 60; python -m machine.finch run; }
       - name: Tonight's clubs as Wikipedia knows them (app/wiki.json; facts only, never a pick)
         if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full' || env.MODE == 'feeds')
         run: python -m machine.feeds.wiki board
@@ -159,7 +164,8 @@ jobs:
           git config user.email "the-machine@users.noreply.github.com"
           git add data app
           git diff --cached --quiet || git commit -m "Machine: $MODE $(TZ=Africa/Lagos date +%F)"
-          git pull --rebase -X theirs && git push
+          # another job may push at the same moment: try three times before giving up
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; echo "push failed (try $i)"; sleep 20; done; exit 1
       - name: Make sure the app is serving the board it just made
         if: always()
         run: |
