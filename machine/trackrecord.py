@@ -41,7 +41,8 @@ def _picks() -> list[dict]:
             if r.get("classification") != "RELEVANT" or not k or k.get("withdrawn"):
                 continue
             out.append({"day": day, "rules": d.get("rules"), "market": k.get("market") or "", "said": k.get("p_base"),
-                        "odds": k.get("min_odds"), "result": k.get("result"), "kickoff": r.get("kickoff")})
+                        "odds": k.get("min_odds"), "result": k.get("result"), "kickoff": r.get("kickoff"),
+                        "held": (all(q.get("held") for q in k["questions"]) if k.get("questions") else None)})
     return out
 
 
@@ -74,6 +75,9 @@ def build() -> dict:
     out = {"generated_at": datetime.now(timezone.utc).isoformat(timespec="minutes"), "since": SINCE,
            "all": _sum(rows), "recent": {**recent, "of": RECENT},
            "rules": {k: _sum(v) for k, v in sorted(by_rules.items())},
+           # the Socratic step, kept honest (R16, 9 Dec): do picks that broke under a question miss more?
+           "questioning": {"held": _sum([r for r in rows if r["held"] is True]),
+                           "broke": _sum([r for r in rows if r["held"] is False])},
            "kinds": sorted(({"kind": k, **_sum(v)} for k, v in by_kind.items() if _sum(v)["graded"] >= 8),
                            key=lambda x: -x["graded"])}
     OUT.write_text(json.dumps(out, indent=1))

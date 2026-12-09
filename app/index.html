@@ -101,6 +101,7 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .held{font-size:11.5px;letter-spacing:.04em;margin-top:6px;color:var(--dim)}
 .held::before{content:"";display:inline-block;width:6px;height:6px;margin-right:7px;vertical-align:1px;background:var(--win)}
 .held.no::before{background:var(--threat)}
+.why li span{color:var(--text)!important;text-align:left!important}
 .ask .yes{color:var(--win)} .ask .no{color:var(--threat)}
 .jury .yes{color:var(--win)} .jury .no{color:var(--threat)} .jury .sil{color:var(--dim)} .jury b{font-weight:600}
 .subject[data-dossier],.subject[data-lean]{cursor:pointer}
@@ -445,7 +446,7 @@ function openDossier(id, isLean){
     <p class="journal" style="margin-top:18px">${isLean
       ? "The Machine knows nothing special about this match. This is the strongest thing it reads, held to the same odds floor, shown because you asked to see it. It is not a call and is never counted as one; it is the control group its real calls must beat."
       : "Relevant: of every market on this match, all read the same way, this is the call the Machine is most sure of today, furthest above what an ordinary match does, at 1.30 or more."}</p>
-    ${isLean ? "" : questionsHTML(c)}
+    ${isLean ? "" : whyLost(c, f) + questionsHTML(c)}
     ${f.context ? `<h2>The news</h2><p class="journal">${esc(f.context)}</p>` : ""}
     ${fileHTML(f)}
     ${absenceHTML(f)}`;
@@ -560,7 +561,10 @@ function trackHTML(){
       <div class="g"><b>${pc(a.landed)}%</b><span>Landed</span></div><div><b>${pc(t.recent.landed)}%</b><span>Last ${t.recent.graded}</span></div></div>
     <p class="note">Since brain v2 took over on 5 December. Landing ${word(a.state)}: for this many picks, anything from ${pc(a.low)}% to ${pc(a.high)}% is normal. If the last ${t.recent.of} land clearly below what it said, it flags itself.</p>
     <ul class="cal jury">${Object.entries(t.rules).filter(([, x]) => x.graded).map(([k, x]) => row(`Rules ${k}`, x)).join("")}
-      ${(t.kinds || []).slice(0, 8).map(x => row(x.kind, x)).join("")}</ul>`;
+      ${(t.kinds || []).slice(0, 8).map(x => row(x.kind, x)).join("")}</ul>
+    ${t.questioning && (t.questioning.held.graded || t.questioning.broke.graded) ? `<h2>Does the questioning warn it?</h2>
+      <p class="note">Every pick is questioned before kickoff. If the questioning means anything, picks that broke under a question should miss more often than picks that held.</p>
+      <ul class="cal jury">${t.questioning.held.graded ? row("Held under every question", t.questioning.held) : ""}${t.questioning.broke.graded ? row("Broke under at least one", t.questioning.broke) : ""}</ul>` : ""}`;
 }
 const memStrip = (name, m) => `<div class="mem"><span>${esc(name)}</span>${(m || []).map(g =>
   `<i class="${g.r}" title="${esc(g.d)}: ${g.v === "H" ? "v" : "at"} ${esc(g.o)} ${g.s}-${g.c}">${g.r}</i>`).join("")}</div>`;
@@ -596,6 +600,25 @@ function fileHTML(s){
 const heldLine = c => { const q = c?.questions; if (!q || !q.length) return "";
   const b = q.filter(x => !x.held).length;
   return `<div class="held ${b ? "no" : "yes"}">${b ? `Questioned ${q.length} times, broke under ${b}` : `Questioned ${q.length} times, held every time`}</div>`; };
+function nearMiss(c, score){    // goals only, full time: would one goal either way have landed it?
+  const w = c?.live?.win, m = String(score || "").match(/(\d+)\D+(\d+)/);
+  if (!w || !m || (w.match(/[a-z_]\w*/gi) || []).some(v => !["hg", "ag", "tg"].includes(v))) return null;
+  const run = (hg, ag) => { try { return Function("hg", "ag", "tg", `return (${pyToJs(w)});`)(hg, ag, hg + ag); } catch { return null; } };
+  const hg = +m[1], ag = +m[2];
+  const tries = [[hg + 1, ag], [hg, ag + 1], [hg - 1, ag], [hg, ag - 1]].filter(([a, b]) => a >= 0 && b >= 0);
+  const flip = tries.find(([a, b]) => run(a, b));
+  return flip ? `One goal from landing: ${flip[0]}-${flip[1]} would have done it.` : "Not close: one goal either way would not have saved it.";
+}
+function whyLost(c, f){        // the Machine looks back at a miss, in the open
+  if (c?.result !== "lose") return "";
+  const q = c.questions || [], weak = q.find(x => !x.held), p = c.chance ?? c.p_base;
+  const lines = [nearMiss(c, f.final_score),
+    weak ? `It had a weak spot before kickoff: it broke when asked "${weak.q}" (${Math.round(100 * weak.p)}%).`
+         : q.length ? "It held under every question before kickoff: nothing it read pointed this way." : null,
+    p != null ? `It said ${Math.round(100 * p)}%. Roughly ${10 - Math.round(10 * p)} in 10 calls this sure still miss; this was one of them.` : null]
+    .filter(Boolean);
+  return lines.length ? `<h2>Why it lost</h2><ul class="cal why">${lines.map(l => `<li><span>${esc(l)}</span></li>`).join("")}</ul>` : "";
+}
 function questionsHTML(c){     // the Socratic step: the call asked again with one support taken away
   const q = c?.questions;
   if (!q || !q.length) return "";
@@ -750,7 +773,7 @@ function renderFinch(){
         <div class="total ${o.result || ""}" style="font-size:${orLine(o) && orLine(o).length > 14 ? "clamp(28px,8vw,40px)" : "clamp(52px,15vw,80px)"};margin:10px 0 6px">${esc(callName(o, o))}</div>
         <div class="nowline"></div>
         <div class="mk">${mkOdds(o, o)}${o.p_base != null ? `, <b>${Math.round(100 * o.p_base)}%</b>${o.normal != null ? ` vs ${Math.round(100 * o.normal)}% normal` : ""}` : ""}</div></div>
-      ${questionsHTML(o)}${fileHTML(o)}`
+      ${whyLost({...o, chance: o.p_base}, o)}${questionsHTML(o)}${fileHTML(o)}`
       : `<div class="subject quiet"><div class="silent">Silent today.</div><p class="note">Nothing met Admin's standard. He would rather say nothing.</p></div>`}
     <h2>His record</h2>
     <div class="stats"><div><b>${r.calls ? `${r.landed}/${r.calls}` : "–"}</b><span>landed</span></div>
