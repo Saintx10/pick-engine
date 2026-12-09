@@ -122,6 +122,26 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .copyrow{display:flex;justify-content:space-between;align-items:center;margin:12px 0 0;font-size:12px;color:var(--dim)}
 .copy{color:var(--admin);text-decoration:none;border:1px solid var(--admin);padding:5px 12px;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
 h2 .cd{order:3;color:var(--admin);letter-spacing:.06em;text-transform:none;font-size:11px}
+.fut{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.fut .xg{font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+.scores{list-style:none;padding:0;margin:10px 0 0}
+.scores li{display:grid;grid-template-columns:52px 1fr 44px;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+.scores b{font:600 24px/1 var(--say)}
+.scores .bar{height:8px;background:var(--line);position:relative}
+.scores .bar i{position:absolute;inset:0 auto 0 0;background:var(--admin)}
+.scores li span:last-child{font-family:var(--mono);font-size:12.5px;text-align:right;color:var(--dim)}
+.miss{border:1px solid var(--line);margin:12px 0 0;background:var(--panel)}
+.miss-h{display:flex;justify-content:space-between;align-items:baseline;padding:10px 12px;border-bottom:1px solid var(--line)}
+.miss-h span{font:11px var(--mono);letter-spacing:.06em;color:var(--dim)}
+.mrow{display:grid;grid-template-columns:1fr 1.25fr;gap:12px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.mrow:last-child{border-bottom:0}
+.mrow b{display:block;font-weight:500}
+.mrow small{display:block;color:var(--dim);font-size:12px;line-height:1.4;margin-top:2px}
+.vt{font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.vt.bad{color:var(--threat)} .vt.key{color:var(--admin)}
+.also{margin:0;padding:10px 12px;font-size:13px;color:var(--dim);border-top:1px solid var(--line)}
+.also small{display:block;font-size:11.5px}
+.jump{margin-top:16px}
 .held{font-size:11.5px;letter-spacing:.04em;margin-top:6px;color:var(--dim)}
 .held::before{content:"";display:inline-block;width:6px;height:6px;margin-right:7px;vertical-align:1px;background:var(--win)}
 .held.no::before{background:var(--threat)}
@@ -303,10 +323,17 @@ function show(tab, fromHistory){
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => show(b.dataset.go));
 
 /* ------------------------------------------------------------- a call */
-function scorerLine(f){     // the projected score only: Relevant never predicts goalscorers
-  const pr = f.prediction || {};
-  if (!pr.score) return "";
-  return `<div class="fut">Projected <b>${esc(pr.score)}</b>${pr.score === "0-0" ? ", no goals" : ""}</div>`;
+function scorerLine(f){     // the likeliest scores, from the brain's whole score grid (never goalscorers)
+  if (f.scores?.length) return `<div class="fut"><span>Likeliest <b>${esc(f.scores[0].score)}</b> ${pct(f.scores[0].p)}${f.scores.slice(1).map(x => `, ${esc(x.score)} ${pct(x.p)}`).join("")}</span>${f.xg ? `<span class="xg">xG ${f.xg[0].toFixed(1)}-${f.xg[1].toFixed(1)}</span>` : ""}</div>`;
+  const pr = f.prediction; if (!pr?.score) return "";
+  return `<div class="fut">Projected <b>${esc(pr.score)}</b></div>`;
+}
+function scoresHTML(f){
+  if (!f.scores?.length) return "";
+  const top = f.scores[0].p;
+  return `<h2 id="d-scores">Likeliest scores</h2>
+    <ul class="scores">${f.scores.map(x => `<li><b>${esc(x.score)}</b><span class="bar"><i style="width:${Math.round(100 * x.p / top)}%"></i></span><span>${pct(x.p)}</span></li>`).join("")}</ul>
+    ${f.xg ? `<p class="note">Expected goals: ${esc(f.home)} ${f.xg[0].toFixed(2)}, ${esc(f.away)} ${f.xg[1].toFixed(2)}. Even the likeliest score lands only about one match in ${Math.max(2, Math.round(1 / top))}: read these as the shape of the match, not a call.</p>` : ""}`;
 }
 let REMIND = JSON.parse(store.get("vigil.remind", "{}"));
 const votes = j => `${j.filter(x => x.yes === true).length}–${j.filter(x => x.yes === false).length}`;
@@ -346,14 +373,24 @@ function absenceLine(f){      // a warning beside the call, never part of it
   const w = f.absences?.warning;
   return w ? `<div class="warn">Missing: ${esc(w)}</div>` : "";
 }
+const VERDICT = {matters: ["Matters", "bad"], key: ["Key regular", "key"], rotation: ["Rotation", ""],
+  "little difference": ["Little difference", ""], fringe: ["Fringe", ""], "no record": ["No record", ""], "can't tell": ["Unclear", ""]};
 function absenceHTML(f){
   const a = f.absences; if (!a) return "";
-  const side = (name, x) => (x?.out || []).map(o => `<li><span>${esc(o.name)}<br><small>${esc(name)}</small></span><span><b>${esc(o.verdict || o.role || "")}</b>${o.why ? `<br><small>${esc(o.why)}</small>` : ""}</span></li>`).join("");
-  const rows = side(f.home, a.home) + side(f.away, a.away);
-  return rows ? `<h2>Who's missing</h2>
-    ${a.warning ? `<p class="journal">${esc(a.warning)}</p>` : `<p class="note">Nobody whose absence has clearly cost the club this season.</p>`}
-    <ul class="cal">${rows}</ul>
-    <p class="note">Judged by what happened this season with and without each player. A warning only: it never changes the call.</p>` : "";
+  const team = (name, x) => {
+    const out = x?.out || []; if (!out.length) return "";
+    const main = out.filter(o => !["fringe", "no record", "can't tell"].includes(o.verdict) || (o.record?.minutes_share || 0) >= .4);
+    const rest = out.filter(o => !main.includes(o));
+    return `<div class="miss"><div class="miss-h"><b>${esc(name)}</b><span>${x.xi ? "line-up confirmed" : `${out.length} out`}</span></div>
+      ${main.map(o => { const [lab, cls] = VERDICT[o.verdict] || [o.verdict, ""];
+        return `<div class="mrow"><div><b>${esc(o.name)}</b><small>${esc(o.reason || "")}</small></div><div><span class="vt ${cls}">${esc(lab)}</span><small>${esc(o.why || "")}</small></div></div>`; }).join("")}
+      ${rest.length ? `<p class="also">Also out: ${rest.map(o => esc(o.name)).join(", ")} <small>(fringe or no record this season)</small></p>` : ""}</div>`;
+  };
+  const body = team(f.home, a.home) + team(f.away, a.away);
+  return body ? `<h2 id="d-missing">Who's missing</h2>
+    ${a.warning ? `<p class="warn">${esc(a.warning)}</p>` : `<p class="note">Nobody whose absence has clearly cost the club this season.</p>`}
+    ${body}
+    <p class="note">Judged by this season: the club's results with and without each player, his minutes and goals. Once the line-ups are out, every regular left out of the XI is added. A warning only: it never changes the call.</p>` : "";
 }
 function bindBells(root){
   root.querySelectorAll("[data-r]").forEach(b => b.onclick = () => {
@@ -460,33 +497,35 @@ function openDossier(id, isLean){
                    : (DOC?.fixtures || []).find(x => String(x.fixture_id) === String(id));
   if (!f) return;
   const c = isLean ? f.lean : f.pick;
-  const pct = x => x == null ? "–" : `${Math.round(100 * x)}%`;
-  const rows = [
-    ["Classification", isLean ? "Irrelevant" : "Relevant"],
-    ["The call", orLine(c) || `${sideName(c.selection, {...f, market: c.market})}, ${mkName(c.market, f)}`],
-    ["Its honest chance", pct(c.chance)],
-    ["In an ordinary match", pct(c.normal)],
-    ...(c.chance != null && c.normal != null ? [["Above ordinary", `${Math.round(100 * (c.chance - c.normal))} points`]] : []),
-    ["Worth at least", c.min_odds ? Number(c.min_odds).toFixed(2) : "–"],
-    ...(f.prediction?.score ? [["Projected score", f.prediction.score]] : []),
-    ...(f.final_score ? [["Full time (90 minutes)", f.final_score]] : []),
-    ...(c.result ? [["Outcome", RESULT[c.result]]] : []),
-  ];
-  $("#dbody").innerHTML = `<p class="lbl">Subject / ${esc(f.competition)}</p><h1>${esc(f.home)} v ${esc(f.away)}</h1>
-    <p class="date">${fmt(f.kickoff, {weekday:"long", day:"numeric", month:"long"})}, ${hhmm(f.kickoff)}</p>
-    ${c.chance != null ? `<div class="meter big" aria-hidden="true"><i style="width:${Math.round(100 * c.normal)}%"></i><b style="width:${Math.round(100 * c.chance)}%"></b></div>
-      <p class="note" style="margin-top:6px">Grey: an ordinary match. ${isLean ? "White" : "Yellow"}: what the Machine believes here.</p>` : ""}
-    <ul class="cal" style="margin-top:16px">${rows.map(([a, b]) => `<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join("")}</ul>
-    <p class="journal" style="margin-top:18px">${isLean
-      ? "The Machine knows nothing special about this match. This is the strongest thing it reads, held to the same odds floor, shown because you asked to see it. It is not a call and is never counted as one; it is the control group its real calls must beat."
-      : "Relevant: of every market on this match, all read the same way, this is the call the Machine is most sure of today, furthest above what an ordinary match does, at 1.30 or more."}</p>
-    ${isLean ? "" : whyLost(c, f) + questionsHTML(c)}
+  const st = c.withdrawn ? "void" : c.result ? RESULT[c.result] : isLean ? "irrelevant" : "relevant";
+  const jumps = [["d-call", "The call"], ...(f.scores?.length ? [["d-scores", "Scores"]] : []),
+    ...(!isLean && c.questions?.length ? [["d-q", "Questioning"]] : []), ...(f.file ? [["d-file", "The file"]] : []),
+    ...(f.absences?.home?.out?.length || f.absences?.away?.out?.length ? [["d-missing", "Missing"]] : [])];
+  $("#dbody").innerHTML = `<p class="lbl">${esc(f.competition)}</p><h1>${esc(f.home)} v ${esc(f.away)}</h1>
+    <p class="date">${fmt(f.kickoff, {weekday:"long", day:"numeric", month:"long"})}, ${hhmm(f.kickoff)}${f.final_score ? `. Full time (90 minutes) ${esc(f.final_score)}` : ""}</p>
+    ${jumps.length > 2 ? `<div class="chips jump">${jumps.map(([k, t]) => `<button class="chip" data-jump="${k}">${t}</button>`).join("")}</div>` : ""}
+    <div class="subject ${c.withdrawn ? "gone" : c.result || ""} ${isLean ? "quiet lean" : ""}" id="d-call" style="margin-top:18px">
+      <div class="head"><span>${isLean ? "A lean, not a call" : "The Machine's call"}</span><span class="st">${esc(st)}</span></div>
+      ${callBlock(c, f, isLean ? "lean-call" : "big" + (orLine(c) && orLine(c).length > 14 ? " long" : ""))}
+      ${sureBlock(c.chance, c.normal)}
+      ${c.chance != null && c.normal != null ? `<p class="note" style="margin-top:8px">${Math.round(100 * (c.chance - c.normal))} points above an ordinary match.</p>` : ""}
+      ${heldLine(c)}${mgrLine(c)}
+      ${!isLean && !c.result && !c.withdrawn ? `<div class="copyrow">${copyBtn("copyd")}</div>` : ""}
+    </div>
+    <p class="note">${isLean
+      ? "The Machine knows nothing special about this match. This is the strongest thing it reads, shown because you asked; it is never counted as a call."
+      : "Of every market on this match, all read the same way, this is the call the Machine is most sure of today: furthest above what an ordinary match does, at 1.30 or more."}</p>
+    ${isLean ? "" : whyLost(c, f)}
+    ${scoresHTML(f)}
+    ${isLean ? "" : questionsHTML(c).replace("<h2>", '<h2 id="d-q">')}
     ${f.context ? `<h2>The news</h2><p class="journal">${esc(f.context)}</p>` : ""}
-    ${fileHTML(f)}
+    ${fileHTML(f).replace("<h2>", '<h2 id="d-file">')}
     ${absenceHTML(f)}`;
   if (c.jury) $("#dbody").insertAdjacentHTML("beforeend", `<h2>Second opinion: the jury, ${votes(c.jury)}</h2>
     <p class="note">Twelve jurors asking whether this call would have won in different slices of the past. They don't decide anything; the Machine does.</p>
     <ul class="cal jury">${c.jury.map(j => `<li><span><b>${esc(j.juror)}</b><br>${esc(j.said)}</span><span class="${j.yes === true ? "yes" : j.yes === false ? "no" : "sil"}">${j.yes === true ? "Yes" : j.yes === false ? "No" : "Silent"}</span></li>`).join("")}</ul>`);
+  $("#dbody").querySelectorAll("[data-jump]").forEach(b => b.onclick = () => document.getElementById(b.dataset.jump)?.scrollIntoView({behavior: "smooth", block: "start"}));
+  $("#copyd")?.addEventListener("click", e => copyText(slipLine(c, f), e.target));
   openLayer("dossier");
 }
 function juryDossier(f, c, isLean){

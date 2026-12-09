@@ -237,6 +237,23 @@ def teamsheet(lo: int = 25, hi: int = 95):
         ids = tuple(x["id"] for x in (r.get("pick"),) if x)
         new = analyse([d], art, version, models, force={r["fixture_id"]: ids}, record=False)[0]
         r["teamsheet"] = {"checked_at": db.now(), "confirmed_xi": bool(xi), "referee": refs.get(r["fixture_id"])}
+        if xi:                                  # the line-ups are out: every regular left out is named too
+            r["xi"] = xi
+            try:
+                from . import absences as AB
+                from .feeds.wiki import same_person
+                fresh = AB.judge(d, None, backfill=False, xi=xi)
+                old_a = r.get("absences") or {}
+                for side in ("home", "away"):
+                    have = (fresh.get(side) or {}).get("out") or []
+                    keep = [o for o in ((old_a.get(side) or {}).get("out") or [])
+                            if not any(same_person(o["name"], h["name"]) for h in have)]
+                    fresh.setdefault(side, {})["out"] = have + keep
+                lines = [x for x in (fresh.get("warning"), old_a.get("warning")) if x]
+                fresh["warning"] = ". ".join(dict.fromkeys(". ".join(lines).split(". "))) or None
+                r["absences"] = fresh
+            except Exception as exc:
+                print("absences with the XI", r["home"], repr(exc)[:120])
         # the correct score and scorers, re-read with the real XI, still telling the same story as the pick
         fut = (new.get("_futures") or {}).get((r.get("pick") or {}).get("id")) or new.get("prediction")
         if fut and not FROZEN:
@@ -803,6 +820,7 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
                 print("absences", d["home"]["name"], repr(exc)[:120])
             if d.get("_brain2"):
                 rec["file"] = d["_brain2"].get("file")
+                rec.update(score_view(d["_brain2"].get("grid")))
                 rec["top"] = (sim or {}).get("top")
             if d.get("_blackbox"):
                 try:
@@ -1200,6 +1218,20 @@ def _reader_status() -> dict:
         return {"on": False}
 
 
+def score_view(grid) -> dict:
+    """The correct score, honestly (9 Dec 2026): the brain's three likeliest scorelines with their chances, and
+    each side's expected goals, from its whole score grid; one 'projected' score was nearly always 1-1."""
+    if grid is None:
+        return {}
+    g = np.asarray(grid, dtype=float)
+    g = g / g.sum()
+    n = g.shape[0]
+    top = sorted(((g[i, j], i, j) for i in range(n) for j in range(n)), reverse=True)[:3]
+    lab = lambda k: f"{k}+" if k == n - 1 else str(k)
+    return {"scores": [{"score": f"{lab(i)}-{lab(j)}", "p": round(float(p), 3)} for p, i, j in top],
+            "xg": [round(float((g.sum(1) * np.arange(n)).sum()), 2), round(float((g.sum(0) * np.arange(n)).sum()), 2)]}
+
+
 def _watch() -> dict:
     from .config import WATCH_CUPS, WATCH_EUROPE, WATCH_INTERNATIONAL, WATCH_LEAGUES
     return {"leagues": list(WATCH_LEAGUES.values()), "europe": list(WATCH_EUROPE.values()),
@@ -1244,7 +1276,7 @@ def public(doc: dict):
             continue
         p, pr = r["pick"], r["prediction"]
         fx.append({k: r.get(k) for k in ("fixture_id", "kickoff", "competition", "round", "home", "away",
-                                         "home_logo", "away_logo", "final_score")} |
+                                         "home_logo", "away_logo", "final_score", "scores", "xg", "xi")} |
                   {"corner": "main", "absences": r.get("absences"),
                    "pick": {"market": p["market"], "selection": p["selection"], "min_odds": p["min_odds"],
                             "label": LB.label(p["market"], p["selection"], r["home"], r["away"]),
@@ -1262,7 +1294,8 @@ def public(doc: dict):
             continue
         ln = r["lean"]
         graded = next((o for o in r.get("options") or [] if o.get("id") == ln["id"]), {})
-        quiet.append({k: r.get(k) for k in ("fixture_id", "kickoff", "competition", "home", "away", "final_score", "absences")} |
+        quiet.append({k: r.get(k) for k in ("fixture_id", "kickoff", "competition", "home", "away", "final_score", "absences",
+                                            "scores", "xg")} |
                      {"lean": {"market": ln["market"], "selection": ln["selection"], "min_odds": ln.get("min_odds"),
                                "label": LB.label(ln["market"], ln["selection"], r["home"], r["away"]),
                                "chance": ln.get("p_base"), "normal": ln.get("normal"), "kind": ln.get("lean_kind"),

@@ -29,8 +29,13 @@ def test_judged_by_what_happened_without_him_not_by_starting(tmp_path, monkeypat
     r = AB.judge(d, notes, backfill=False)
     v = {o["name"]: o["verdict"] for o in r["home"]["out"]}
     assert v["Super Sub"] == "matters"           # never started, but the club wins with him and loses without
-    assert v["Core Man"] == "can't tell"          # played every game: nothing to compare
-    assert v["Never Seen"] == "can't tell"
+    assert v["Core Man"] == "key"                 # played every game: untested without him, so key (9 Dec)
+    assert v["Never Seen"] == "no record"
     assert r["warning"].startswith("Home FC without Super Sub (3.0 points a game with him, 0.0 without")
+    assert "Core Man (a regular: 100% of the minutes" in r["warning"]
+    # the confirmed XI: a regular left out is named though nobody reported him missing
+    xi = AB.judge(d, {}, backfill=False, xi={"home": ["Goal Man", "Super Sub"], "away": ["Opp"]})
+    out = {o["name"]: o for o in xi["home"]["out"]}
+    assert out["Core Man"]["reason"] == "not in the starting XI" and out["Core Man"]["verdict"] == "key"
     goals = AB.judge(d, {"home": {"out": [{"player": "Goal Man"}]}}, backfill=False)
     assert goals["home"]["out"][0]["verdict"] == "matters"      # half of the club's goals
