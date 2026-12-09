@@ -178,6 +178,12 @@ def read(dossiers: list[dict], hist: pd.DataFrame | None = None) -> dict:
     D = FD.build(both, meta["leagues"])
     fr = D["frame"]
     mgr_live = _live_managers(hist)
+    try:                                   # the night's own record of who is in charge (context.LEDGER)
+        tn = both[both["_fx"] >= 0]
+        CX.remember([(str(r.date.date()), team, mgr_live.get(team)) for r in tn.itertuples()
+                     for team in (r.home, r.away) if mgr_live.get(team)])
+    except Exception as exc:
+        print("managers ledger", repr(exc))
     K = CX.build(fr, D["step"], CX.managers(fr), live_mgr=mgr_live)
     fx = fr["_fx"].to_numpy()
     idx = np.where(fx >= 0)[0]

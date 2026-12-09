@@ -125,10 +125,16 @@ def injuries() -> dict:
         if e["status"] == "u" and "joined" in (e.get("news") or "").lower():
             continue                                  # left the club: not an absence
         out.setdefault(club, []).append({"player": e["web_name"], "reason": st, "news": e.get("news"),
-                                          "chance": e.get("chance_of_playing_next_round")})
+                                          "chance": e.get("chance_of_playing_next_round"),
+                                          "minutes": e.get("minutes"), "starts": e.get("starts")})
     DIR.mkdir(parents=True, exist_ok=True)
-    INJURIES.write_text(json.dumps({"updated": datetime.now(timezone.utc).isoformat(timespec="minutes"), "clubs": out},
-                                   indent=1, ensure_ascii=False))
+    doc = {"updated": datetime.now(timezone.utc).isoformat(timespec="minutes"), "clubs": out}
+    INJURIES.write_text(json.dumps(doc, indent=1, ensure_ascii=False))
+    # kept every day (9 Dec 2026): once a season of these exists, the brain can be taught who was missing
+    import gzip
+    (DIR / "archive").mkdir(exist_ok=True)
+    with gzip.open(DIR / "archive" / f"injuries-{doc['updated'][:10]}.json.gz", "wt", encoding="utf-8") as fh:
+        json.dump(doc, fh, ensure_ascii=False)
     return {"ok": True, "clubs": len(out), "players": sum(len(v) for v in out.values())}
 
 
