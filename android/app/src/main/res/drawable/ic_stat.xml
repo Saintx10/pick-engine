@@ -1,6 +1,7 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
-    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.2" android:fillColor="#00000000"
-        android:pathData="M3.6,3.6h4.8v4.8h-4.8zM9.6,3.6h4.8v4.8h-4.8zM15.6,3.6h4.8v4.8h-4.8zM3.6,9.6h4.8v4.8h-4.8zM9.6,9.6h4.8v4.8h-4.8zM3.6,15.6h4.8v4.8h-4.8zM9.6,15.6h4.8v4.8h-4.8zM15.6,15.6h4.8v4.8h-4.8z" />
-    <path android:fillColor="#FFFFFFFF" android:pathData="M15,9h6v6h-6z" />
+    <!-- the Machine's frame: four corners around the relevant square (9 Dec 2026) -->
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.8" android:fillColor="#00000000"
+        android:pathData="M3,9V3H9M15,3H21V9M21,15V21H15M9,21H3V15" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M8.75,8.75h6.5v6.5h-6.5z" />
 </vector>

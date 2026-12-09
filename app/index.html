@@ -11,22 +11,24 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Relevant. The Machine's view of the football: it observes every match and
-   frames only the relevant ones. Two voices: IBM Plex Mono is the system
-   (labels, data, sentences), Barlow Condensed is what the Machine says (the
-   call, the numbers). Brackets carry meaning: yellow = relevant / landed,
+   frames only the relevant ones. Three voices (9 Dec 2026): IBM Plex Mono is the
+   Machine's readout (times, odds, percentages, labels), IBM Plex Sans is anything
+   you read as a sentence, Barlow Condensed is what the Machine says (the call). Brackets carry meaning: yellow = relevant / landed,
    red = missed / not standing, dashed grey = void or nothing to say. */
 :root{
   --void:#08090B; --panel:#0F1114; --line:#20252A; --text:#E3E6E1; --dim:#7B828A;
   --admin:#F5C518; --threat:#E5484D; --win:#3DDC84; --voided:#F2F4F0;
   --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --sans:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --say:"Barlow Condensed", "Arial Narrow", sans-serif;
   --gut:18px;
 }
 *{box-sizing:border-box}
-html{background:var(--void);color:var(--text);font:400 14px/1.6 var(--mono);-webkit-text-size-adjust:100%}
+html{background:var(--void);color:var(--text);font:400 15px/1.55 var(--sans);-webkit-text-size-adjust:100%}
+.head,.clock,.lbl,h2,.readout span,.nowline,.tag,.copy,.chip,nav button,.price,.sure,.held,.bell,.date,.brand,.boot,.stats span,.copyrow{font-family:var(--mono)}
 body{margin:0;padding:0 0 calc(72px + env(safe-area-inset-bottom));
   background-image:linear-gradient(rgba(227,230,225,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(227,230,225,.025) 1px,transparent 1px);
   background-size:24px 24px}
@@ -50,7 +52,7 @@ h2{font-size:11px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase
 h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .say{font-family:var(--say);font-weight:600;line-height:1}
 .lead{font-size:14px;max-width:46ch;margin:10px 0 0}
-.note{color:var(--dim);font-size:12.5px;margin:10px 0 0;max-width:62ch}
+.note{color:var(--dim);font-size:13.5px;margin:10px 0 0;max-width:62ch}
 .me{color:var(--dim);font-size:12px;letter-spacing:.06em;text-decoration:underline;text-underline-offset:3px}
 .date{color:var(--dim);font-size:12px;margin:0;letter-spacing:.04em}
 .type::after{content:"_";color:var(--admin);animation:blink 1s steps(1) infinite}
@@ -75,11 +77,26 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .subject.gone{opacity:.5}
 .head{display:flex;justify-content:space-between;gap:10px;font-size:11px;letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
 .head .st{color:var(--c);font-weight:600}
-.match{font-size:13px;margin:8px 0 6px;color:var(--text)}
+.match{font-size:14.5px;font-weight:500;margin:8px 0 8px;color:var(--text)}
 .subject .say{font-size:34px;color:var(--text)}
+/* the call: market small, call large, the price to take on the right */
+.call{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-top:2px}
+.c-l{min-width:0}
+.mkt{font-size:12.5px;color:var(--dim);margin-bottom:3px;line-height:1.35}
+.call .say{overflow-wrap:anywhere}
+.price{flex:none;text-align:right;line-height:1}
+.price b{display:block;font:600 30px/1 var(--say);color:var(--text)}
+.price span{font-size:9.5px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+.call.big .say{font-size:clamp(48px,14vw,72px);color:var(--admin)}
+.call.big.long .say{font-size:clamp(28px,8vw,40px)}
+.call.big .price b{font-size:40px}
+.subject.win .call.big .say{color:var(--win)} .subject.lose .call.big .say{color:var(--threat)}
+.lean-call .say{font-size:26px;color:var(--dim)}
+.sure{display:flex;justify-content:space-between;gap:10px;font-size:11px;letter-spacing:.04em;color:var(--dim);margin-top:5px}
+.sure b{color:var(--text);font-weight:600;font-size:12.5px}
 .subject.win .say,.subject.livewin .say{color:var(--win)} .subject.lose .say,.subject.livelose .say{color:var(--threat)}
 .subject.push .say,.subject.livevoid .say{color:var(--voided)}
-.mk{color:var(--dim);font-size:12.5px;margin-top:4px}
+.mk{color:var(--dim);font-size:13px;margin-top:6px}
 .mk b{color:var(--text);font-weight:500}
 .fut{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--dim)}
 .fut b{color:var(--text);font-weight:600;font-size:13px}
@@ -88,7 +105,7 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .livewin .nowline::before,.livelose .nowline::before,.livevoid .nowline::before{content:"";display:inline-block;width:7px;height:7px;background:var(--c);margin-right:7px;vertical-align:1px;animation:blink 1.2s steps(1) infinite}
 .tag{font-size:11px;letter-spacing:.1em;font-weight:600;margin-left:10px;font-family:var(--mono);vertical-align:6px}
 .tag.win{color:var(--win)} .tag.lose{color:var(--threat)} .tag.push{color:var(--voided)}
-.bell{margin-left:12px;color:var(--dim);font-size:11px;letter-spacing:.06em;text-decoration:underline;text-underline-offset:3px}
+.bell{display:inline-block;margin-top:10px;color:var(--dim);font-size:11px;letter-spacing:.06em;border:1px solid var(--line);padding:5px 10px}
 .bell[aria-pressed="true"]{color:var(--admin)}
 
 /* the Machine's belief against an ordinary match */
@@ -148,7 +165,8 @@ details summary{cursor:pointer;color:var(--dim);font-size:12px;letter-spacing:.0
 /* banner, buttons, sheets */
 .banner{display:block;width:100%;text-align:left;padding:12px 14px;border:1px solid var(--admin);margin:16px 0 0;background:rgba(245,197,24,.06)}
 .banner b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--admin);margin-bottom:4px}
-.banner span{font-size:12.5px;color:var(--text)}
+.banner span{font-size:13px;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.banner::after{content:"Tap to read";display:block;margin-top:6px;font:11px var(--mono);letter-spacing:.06em;color:var(--dim)}
 .btn{display:inline-block;padding:10px 16px;border:1px solid var(--admin);color:var(--admin);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-top:18px}
 .sheet{position:fixed;inset:0;background:var(--void);z-index:50;overflow:auto}
 .sheet .box{max-width:560px;margin:0 auto;padding:calc(22px + env(safe-area-inset-top)) var(--gut) 40px}
@@ -161,7 +179,7 @@ details summary{cursor:pointer;color:var(--dim);font-size:12px;letter-spacing:.0
 nav{position:fixed;left:0;right:0;bottom:0;background:rgba(8,9,11,.96);border-top:1px solid var(--line);z-index:40;
     padding:0 6px env(safe-area-inset-bottom);display:flex;justify-content:center}
 nav div{display:flex;max-width:560px;width:100%}
-nav button{flex:1;padding:15px 0 17px;font-size:11px;letter-spacing:.14em;color:var(--dim);position:relative}
+nav button{flex:1;padding:15px 0 17px;font-size:10.5px;letter-spacing:.1em;color:var(--dim);position:relative;white-space:nowrap}
 nav button[aria-current="page"]{color:var(--text)}
 nav button[aria-current="page"]::before{content:"";position:absolute;left:50%;top:7px;width:5px;height:5px;margin-left:-2.5px;background:var(--admin)}
 /* the BRAIN screen: the Machine at work */
@@ -201,9 +219,9 @@ nav button[aria-current="page"]::before{content:"";position:absolute;left:50%;to
 </main>
 
 <nav aria-label="Relevant"><div>
-  <button data-go="brief">FEED</button>
+  <button data-go="brief">TODAY</button>
   <button data-go="machine">RELEVANT</button>
-  <button data-go="finch">ADMIN</button>
+  <button data-go="finch">THE ONE</button>
   <button data-go="number">NUMBER</button>
   <button data-go="brain">BRAIN</button>
 </div></nav>
@@ -300,6 +318,12 @@ const orLine = c => isOr(c.market) ? c.label : null;
 const callName = (c, f) => orLine(c) || sideName(c.selection, {...f, market: c.market});
 const mkOdds = (c, f) => orLine(c) ? (c.min_odds ? `At least <b>${Number(c.min_odds).toFixed(2)}</b>` : "")
                                    : `${esc(mkName(c.market, f))}${odds(c)}`;
+/* one call, the same everywhere: what market (small), the call (large), the price to take (right) */
+const callBlock = (c, f, cls = "") => `<div class="call ${cls}">
+  <div class="c-l">${orLine(c) ? "" : `<div class="mkt">${esc(mkName(c.market, f))}</div>`}<div class="say">${esc(callName(c, f))}</div></div>
+  ${c.min_odds ? `<div class="price"><b>${Number(c.min_odds).toFixed(2)}</b><span>at least</span></div>` : ""}</div>`;
+const sureBlock = (chance, normal) => chance == null ? "" : `<div class="meter" aria-hidden="true"><i style="width:${Math.round(100 * (normal || 0))}%"></i><b style="width:${Math.round(100 * chance)}%"></b></div>
+  <div class="sure"><span><b>${pct(chance)}</b> sure</span>${normal != null ? `<span>an ordinary match ${pct(normal)}</span>` : ""}</div>`;
 function odds(p){ return p.min_odds ? `, at least <b>${Number(p.min_odds).toFixed(2)}</b>` : ""; }
 function callHTML(f){
   const p = f.pick, gone = p.withdrawn, live = new Date(f.kickoff) > Date.now();
@@ -307,11 +331,12 @@ function callHTML(f){
   return `<article class="subject ${gone ? "gone" : p.result || ""}" data-dossier="${esc(f.fixture_id)}" tabindex="0"${liveAttr(f.live, p.result || gone)}>
     <div class="head"><span>${hhmm(f.kickoff)} / ${esc(f.competition)}</span><span class="st">${f.final_score ? esc(f.final_score) + " / " : ""}${st}</span></div>
     <div class="match">${esc(f.home)} v ${esc(f.away)}</div>
-    <div class="say">${esc(callName(p, f))}</div>
+    ${callBlock(p, f)}
     <div class="nowline"></div>
-    ${p.chance != null ? `<div class="meter" aria-hidden="true"><i style="width:${Math.round(100 * (p.normal || 0))}%"></i><b style="width:${Math.round(100 * p.chance)}%"></b></div>` : ""}
-    <div class="mk">${mkOdds(p, f)}${p.chance != null ? `, <b>${Math.round(100 * p.chance)}%</b>${p.normal != null ? ` vs ${Math.round(100 * p.normal)}% normal` : " sure"}` : ""}${p.jury ? `. Jury ${votes(p.jury)}` : ""}${gone ? ", withdrawn before kickoff" : ""}${live && !gone ? `<button class="bell" data-r="${esc(f.fixture_id)}" aria-pressed="${!!REMIND[f.fixture_id]}">${REMIND[f.fixture_id] ? "Reminder set" : "Remind me"}</button>` : ""}</div>
+    ${sureBlock(p.chance, p.normal)}
     ${heldLine(p)}
+    ${gone ? `<div class="mk">Withdrawn before kickoff${p.withdrawn_reason ? `: ${esc(p.withdrawn_reason)}` : ""}.</div>` : ""}
+    ${live && !gone ? `<button class="bell" data-r="${esc(f.fixture_id)}" aria-pressed="${!!REMIND[f.fixture_id]}">${REMIND[f.fixture_id] ? "Reminder set" : "Remind me"}</button>` : ""}
     ${mgrLine(p)}
     ${absenceLine(f)}
     ${scorerLine(f)}
@@ -414,8 +439,9 @@ async function renderBrief(){
     <h2>Admin and The Number</h2>
     <div class="duo">
       <button class="subject ${one ? one.result || "" : "quiet"}" data-go2="finch"><div class="head"><span>Admin's One</span></div>
-        <div class="say" style="margin-top:10px">${one ? esc(callName(one, one)) : "Silent"}</div>
-        <div class="mk">${one ? `${esc(one.home)} v ${esc(one.away)}${one.min_odds ? `, ${one.min_odds.toFixed(2)}` : ""}` : "Nothing qualified"}</div></button>
+        ${one ? `<div class="mkt" style="margin-top:10px">${orLine(one) ? "" : esc(mkName(one.market, one))}</div>` : ""}
+        <div class="say"${one ? "" : ' style="margin-top:10px"'}>${one ? esc(callName(one, one)) : "Silent"}</div>
+        <div class="mk">${one ? `${esc(one.home)} v ${esc(one.away)}${one.min_odds ? `, <b>${one.min_odds.toFixed(2)}</b>` : ""}` : "Nothing qualified"}</div></button>
       <button class="subject ${s?.number ? s.result || "" : "quiet"}" data-go2="number"><div class="head"><span>The Number</span></div>
         <div class="say" style="margin-top:10px">${s?.number ? s.number.toFixed(2) : "Silent"}</div>
         <div class="mk">${s?.number ? `${s.legs.length} legs${s.result ? `, ${s.result === "win" ? "landed" : "fell"}` : ""}` : "Fewer than two sure calls"}</div></button>
@@ -502,9 +528,9 @@ function carriedHTML(f){
   return `<article class="subject ${p.result || ""}" data-carried="${esc(f.fixture_id)}"${liveAttr(f.live, p.result)}>
     <div class="head"><span>${hhmm(f.kickoff)} / ${esc(f.competition)}</span><span class="st">${f.final_score ? esc(f.final_score) + " / " : ""}${p.result ? RESULT[p.result] : esc(f.product)}</span></div>
     <div class="match">${esc(f.home)} v ${esc(f.away)}</div>
-    <div class="say">${esc(callName(p, f))}</div>
+    ${callBlock(p, f)}
     <div class="nowline"></div>
-    <div class="mk">${mkOdds(p, f)}${p.chance != null ? `, <b>${Math.round(100 * p.chance)}%</b>` : ""}. ${esc(f.product)}, called ${fmt(f.from + "T12:00:00Z", {weekday:"short", day:"numeric", month:"short"})}.</div>
+    <div class="mk">${p.chance != null ? `<b>${pct(p.chance)}</b> sure. ` : ""}${esc(f.product)}, called ${fmt(f.from + "T12:00:00Z", {weekday:"short", day:"numeric", month:"short"})}.</div>
   </article>`;
 }
 function leanHTML(q){
@@ -512,9 +538,9 @@ function leanHTML(q){
   return `<article class="subject quiet lean ${l.result || ""}" data-lean="${esc(q.fixture_id)}" tabindex="0"${liveAttr(q.live, l.result)}>
     <div class="head"><span>${hhmm(q.kickoff)} / ${esc(q.competition)}</span><span class="st">${q.final_score ? esc(q.final_score) + " / " : ""}${l.result ? RESULT[l.result] : "irrelevant"}</span></div>
     <div class="match">${esc(q.home)} v ${esc(q.away)}</div>
-    <div class="say lean-say">${esc(callName(l, q))}</div>
+    ${callBlock(l, q, "lean-call")}
     <div class="nowline"></div>
-    <div class="mk">Lean: ${mkOdds(l, q)}${l.chance != null ? `, ${Math.round(100 * l.chance)}%` : ""}. Not a call.</div>
+    <div class="mk">A lean${l.chance != null ? `, ${pct(l.chance)}` : ""}. Not a call.</div>
     ${absenceLine(q)}
   </article>`;
 }
@@ -778,9 +804,9 @@ async function renderSlip(kind){
       ${s.legs.map(l => `<div class="subject ${l.withdrawn ? "gone" : l.result || ""}"${liveAttr(l.live, l.result)}>
         <div class="head"><span>${hhmm(l.kickoff)} / ${esc(l.competition)}</span><span class="st">${l.final_score ? esc(l.final_score) + " / " : ""}${l.result ? RESULT[l.result] : "leg"}</span></div>
         <div class="match">${esc(l.home)} v ${esc(l.away)}</div>
-        <div class="say" style="font-size:28px">${esc(callName(l, l))}</div>
+        ${callBlock(l, l)}
         <div class="nowline"></div>
-        <div class="mk">${mkOdds(l, l)}${l.withdrawn ? ", withdrawn" : ""}</div>${heldLine(l)}${mgrLine(l)}</div>`).join("")}`
+        ${l.withdrawn ? `<div class="mk">Withdrawn.</div>` : ""}${heldLine(l)}${mgrLine(l)}</div>`).join("")}`
     : `<div class="subject quiet"><div class="silent">Silent today.</div></div>`}
     <p class="note" style="margin-top:22px">The odds the day deserves. Every call the Machine is very sure of today, one per match, up to six. Never the Machine's own pick, and never one that falls with it: on a match the Machine picked, a leg must still hold where that pick loses. Never Admin's match. A strong day makes a long slip, a thin day a short one. Fewer than two, and it stays silent.</p>`;
 }
@@ -810,10 +836,10 @@ function renderFinch(){
     ${o ? `<div class="subject ${o.withdrawn ? "gone" : o.result || ""}"${liveAttr(o.live, o.result)}>
         <div class="head"><span>${hhmm(o.kickoff)} / ${esc(o.competition)}</span><span class="st">${o.final_score ? esc(o.final_score) + " / " : ""}${o.result ? RESULT[o.result] : "the one"}</span></div>
         <div class="match">${esc(o.home)} v ${esc(o.away)}</div>
-        <div class="total ${o.result || ""}" style="font-size:${orLine(o) && orLine(o).length > 14 ? "clamp(28px,8vw,40px)" : "clamp(52px,15vw,80px)"};margin:10px 0 6px">${esc(callName(o, o))}</div>
+        ${callBlock(o, o, "big" + (orLine(o) && orLine(o).length > 14 ? " long" : ""))}
         <div class="nowline"></div>
-        ${o.result || o.withdrawn ? "" : `<div class="copyrow">${copyBtn("copyone")}</div>`}
-        <div class="mk">${mkOdds(o, o)}${o.p_base != null ? `, <b>${Math.round(100 * o.p_base)}%</b>${o.normal != null ? ` vs ${Math.round(100 * o.normal)}% normal` : ""}` : ""}</div></div>
+        ${sureBlock(o.p_base, o.normal)}
+        ${o.result || o.withdrawn ? "" : `<div class="copyrow">${copyBtn("copyone")}</div>`}</div>
       ${mgrLine(o)}${whyLost({...o, chance: o.p_base}, o)}${questionsHTML(o)}${fileHTML(o)}`
       : `<div class="subject quiet"><div class="silent">Silent today.</div><p class="note">Nothing met Admin's standard. He would rather say nothing.</p></div>`}
     <h2>His record</h2>
