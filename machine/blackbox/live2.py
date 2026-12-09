@@ -40,13 +40,14 @@ MORE_LIKELY = 0.50      # Admin, 5 Dec: a call must be more likely to land than 
 _M = {}
 
 
-def minds():
-    if not _M:
+def minds(kind: str = "club"):
+    """The brain's weights: 'club' (brain v2) or 'nat' (national teams, machine/blackbox/nations.py)."""
+    if kind not in _M:
         import torch
         from .model import BlackBox2
         ms, meta = [], None
         for s in SEEDS:
-            f = DIR / f"v2-mind-{s}.pt"
+            f = DIR / (f"v2-mind-{s}.pt" if kind == "club" else f"nat-mind-{s}.pt")
             if not f.exists():
                 continue
             ck = torch.load(f, map_location="cpu")
@@ -55,8 +56,8 @@ def minds():
             m.eval()
             ms.append(m)
             meta = ck
-        _M.update(minds=ms, meta=meta)
-    return _M["minds"], _M["meta"]
+        _M[kind] = (ms, meta)
+    return _M[kind]
 
 
 def ready() -> bool:
@@ -185,28 +186,62 @@ def _live_managers(hist: pd.DataFrame) -> dict:
     return out
 
 
+def national(d: dict) -> bool:
+    from ..daily import NATIONAL_COMPS
+    return (d.get("competition") or {}).get("id") in NATIONAL_COMPS
+
+
 def read(dossiers: list[dict], hist: pd.DataFrame | None = None) -> dict:
-    """{fixture_id: {"chances": {market id: p}, "grid": 7x7, "rates": [...], "memory": ..., "file": ...}}"""
+    """{fixture_id: {"chances": {market id: p}, "grid": 7x7, "rates": [...], "memory": ..., "file": ...}}
+    Club matches go to brain v2, national teams to their own brain (9 Dec 2026)."""
+    clubs = [d for d in dossiers if not national(d)]
+    nats = [d for d in dossiers if national(d)]
+    out = {}
+    if clubs and minds("club")[0]:
+        T = _fixture_rows(clubs)
+        if not T.empty:
+            out.update(_think("club", T, history() if hist is None else hist))
+    if nats and minds("nat")[0]:
+        try:
+            out.update(_think("nat", _national_rows(nats), None))
+        except Exception as exc:
+            print("national brain", repr(exc))
+    return out
+
+
+def _national_rows(dossiers: list[dict]) -> pd.DataFrame:
+    from ..daily import NEUTRAL_COMPS
+    from . import nations as N
+    rows = []
+    for d in dossiers:
+        cid = (d.get("competition") or {}).get("id")
+        name = (d.get("competition") or {}).get("name") or ""
+        code = N.kind("Friendly" if cid == 10 else name if "qualif" in name.lower() or "nations league" in name.lower()
+                      else "tournament") + ("N" if cid in NEUTRAL_COMPS else "")
+        rows.append({"fixture_id": d["fixture_id"], "league": code, "home": N.name(d["home"]["name"]),
+                     "away": N.name(d["away"]["name"]), "date": pd.Timestamp(d["kickoff"][:10]), "hg": np.nan, "ag": np.nan,
+                     "knockout": float(code.startswith("INTT"))})
+    return pd.DataFrame(rows)
+
+
+def _think(kind: str, T: pd.DataFrame, hist: pd.DataFrame | None) -> dict:
     import torch
-    ms, meta = minds()
-    if not ms:
-        return {}
-    T = _fixture_rows(dossiers)
-    if T.empty:
-        return {}
-    hist = history() if hist is None else hist
+    ms, meta = minds(kind)
+    if kind == "nat":
+        from . import nations as N
+        hist = N.frame()
     both = pd.concat([hist, T.drop(columns=["fixture_id"])], ignore_index=True)
     both["_fx"] = np.r_[np.full(len(hist), -1), T["fixture_id"].to_numpy()]
     D = FD.build(both, meta["leagues"])
     fr = D["frame"]
-    mgr_live = _live_managers(hist)
+    mgr_live = _live_managers(hist) if kind == "club" else {}
     try:                                   # the night's own record of who is in charge (context.LEDGER)
         tn = both[both["_fx"] >= 0]
         CX.remember([(str(r.date.date()), team, mgr_live.get(team)) for r in tn.itertuples()
                      for team in (r.home, r.away) if mgr_live.get(team)])
     except Exception as exc:
         print("managers ledger", repr(exc))
-    K = CX.build(fr, D["step"], CX.managers(fr), live_mgr=mgr_live)
+    K = CX.build(fr, D["step"], CX.managers(fr) if kind == "club" else None, live_mgr=mgr_live)
     fx = fr["_fx"].to_numpy()
     idx = np.where(fx >= 0)[0]
     idx = idx[(D["seq_h"][idx, :, -1].sum(1) >= 5) & (D["seq_a"][idx, :, -1].sum(1) >= 5)]
@@ -243,6 +278,12 @@ def read(dossiers: list[dict], hist: pd.DataFrame | None = None) -> dict:
                            "asked": {h: dict(zip(meta["ids"], asked[h][k].tolist())) for h in QUESTIONS},
                            "memory": {"home": _memory(fr, i, "home"), "away": _memory(fr, i, "away")},
                            "file": _facts(fr, i, mgr_live)}
+        if kind == "nat":                  # an ordinary international, and only the calls its history can answer
+            ans = set(meta.get("answerable") or [])
+            out[int(fx[i])]["chances"] = {m_: p for m_, p in out[int(fx[i])]["chances"].items() if m_ in ans}
+            out[int(fx[i])]["normal"] = meta.get("normal")
+            out[int(fx[i])]["national"] = True
+            out[int(fx[i])]["file"]["table"] = {"home": None, "away": None}
     return out
 
 
@@ -359,7 +400,7 @@ def retrain(today: str | None = None, epochs: int = 12) -> dict:
         for s, m in zip(SEEDS, new):
             torch.save({"state": m.state_dict(), "leagues": D["leagues"], "ids": ids, "n_now": n_now,
                         "trained_until": str(today)}, DIR / f"v2-mind-{s}.pt")
-        _M.clear()
+        _M.pop("club", None)
     log.append(entry)
     LOG.write_text(json.dumps(log, indent=1))
     print(json.dumps(entry))

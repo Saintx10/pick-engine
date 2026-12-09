@@ -68,6 +68,11 @@ COMPETITIONS = {
     29: ("World Cup Qualifiers - Africa", 3, None),
     34: ("World Cup Qualifiers - South America", 3, None),
     10: ("International Friendlies", 5, None),
+    30: ("World Cup Qualifiers - Asia", 3, None),
+    31: ("World Cup Qualifiers - CONCACAF", 3, None),
+    7: ("AFC Asian Cup", 1, None),
+    22: ("CONCACAF Gold Cup", 1, None),
+    536: ("CONCACAF Nations League", 3, None),
 }
 
 # What the Machine watches (Admin, 9 Dec 2026: fewer leagues, done perfectly). Every league above still
@@ -81,8 +86,13 @@ WATCH_LEAGUES = {
 }
 WATCH_EUROPE = {2: "UEFA Champions League", 3: "UEFA Europa League", 848: "UEFA Conference League"}
 WATCH_CUPS = {45: "FA Cup", 143: "Copa del Rey", 137: "Coppa Italia", 81: "DFB-Pokal"}   # quarter-finals on only
-WATCH_INTERNATIONAL = {1, 4, 6, 9, 5, 32, 29, 34, 10}    # national teams: only once their own brain is proven
-WATCH = set(WATCH_LEAGUES) | set(WATCH_EUROPE) | set(WATCH_CUPS)
+# national teams, whenever they play (9 Dec 2026: their own brain, blind-tested; machine/blackbox/nations.py)
+WATCH_INTERNATIONAL = {1: "World Cup", 4: "Euro", 6: "Africa Cup of Nations", 9: "Copa America", 7: "Asian Cup",
+                       22: "Gold Cup", 5: "UEFA Nations League", 536: "CONCACAF Nations League",
+                       32: "World Cup qualifiers (Europe)", 29: "World Cup qualifiers (Africa)",
+                       34: "World Cup qualifiers (South America)", 30: "World Cup qualifiers (Asia)",
+                       31: "World Cup qualifiers (CONCACAF)", 10: "International friendlies"}
+WATCH = set(WATCH_LEAGUES) | set(WATCH_EUROPE) | set(WATCH_CUPS) | set(WATCH_INTERNATIONAL)
 
 # The owner's clubs: their matches always make the list when in the window
 # (API-Football team ids: Liverpool, Barcelona, Inter Miami, Argentina)

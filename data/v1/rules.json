@@ -95,10 +95,16 @@
    "from": "2026-12-09",
    "fingerprint": "983de167250b84d1",
    "note": "Owner (9 Dec, Admin asked for the Socratic method in the brain): before it speaks, brain v2 questions its own call three ways, each with one support taken away (the fixture's past meetings; the file: managers, table, rest, runs; all but each club's last five matches). A call whose chance falls by 0.20 or more under any one question is never published. Blind test, brain v2 retaught before each season and asked about matches it had never seen, Jul 2024-Nov 2026, 2.9M calls at 1.30+: calls that collapsed said 60% and landed 21% (150 calls); calls that fell less landed as said (gap within 1.5 points). Ranking by the questioned chance instead was also tested and not adopted: it landed about 1 point more each season but only by choosing shorter prices (1.52 vs 1.54), so it knew nothing more. The questioning is shown with every call in the app. Nothing else changes: R14 and R15 choose as before."
+  },
+  {
+   "version": "R17",
+   "from": "2026-12-09",
+   "fingerprint": "266eddde8781f41a",
+   "note": "Admin, 9 Dec (fewer leagues, done perfectly; internationals in the breaks): the Machine watches 20 leagues (Premier League, La Liga, Serie A, Bundesliga, Ligue 1, Eredivisie, Primeira Liga, Belgium, Turkey, Championship, Scotland, Austria, Switzerland, Denmark, Greece, Norway, Brazil, Argentina, Mexico, MLS), the Champions, Europa and Conference Leagues, the FA Cup, Copa del Rey, Coppa Italia and DFB-Pokal from the quarter-finals, and national teams whenever they play (World Cup, Euro, AFCON, Copa America, Asian Cup, Gold Cup, both Nations Leagues, every qualifying zone, friendlies). Every other league still teaches the club brain. National teams have their own brain (brain v2 design, taught on every international since 1994, github.com/martj42/international_results, CC0; goal calls only: their history keeps no corners or cards), with its own ordinary international as the yardstick. Blind test, taught before Jul 2024, asked about 2,624 internationals Jul 2024-Nov 2026: said 55/62/68/72%, landed 55/62/67/71%; its pick on each match (the same rule as the clubs: furthest above an ordinary international, more likely than not, 1.30+) said 63.6%, landed 67.5% (+/-1.8) at 1.51. It rebuilds itself every 3 days by the clubs rule. Nothing else changes."
   }
  ],
- "version": "R16",
- "fingerprint": "983de167250b84d1",
+ "version": "R17",
+ "fingerprint": "266eddde8781f41a",
  "rules": {
   "doctrine": "DOCTRINE D3\n# Written by Admin on 5 December 2026; Admin, 7 December: Admin's One at 1.50 or more, no upper limit; The Number by the same rule as every pick.\n# Admin, 7 December 2026: every call (Relevant, Irrelevant, The Number) at odds of 1.30 or more; a pick is never chosen because its price is short (\"less risky\"): among the calls it trusts, the one furthest above an ordinary match.\nSPEAK WHEN ABOVE NORMAL >= 0.14\nSPEAK ONLY AT ODDS >= 1.30\nLIMIT CARDS TO 3 PER DAY\nLIMIT CORNERS TO 3 PER DAY\nLIMIT OTHERS TO 3 PER DAY\nLISTEN early_prices\nLISTEN team_sheets\nLISTEN table_and_form\nLISTEN shots_and_rates\nLISTEN cup_history\nNUMBER SURE 0.50 LEGS 6 KINDS 2\nONE ODDS 1.50 OR MORE HOLD 0.90\nMUTABLE LIMIT LISTEN SPEAK\n",
   "machine": {
@@ -133,11 +139,6 @@
    "frozen_days": true,
    "cups_min_blind_calls": 40,
    "out_of_scope": [
-    5,
-    10,
-    29,
-    32,
-    34,
     41,
     42,
     43,
@@ -148,10 +149,6 @@
     180
    ],
    "late_stage_only": [
-    1,
-    4,
-    6,
-    9,
     45,
     48,
     81,

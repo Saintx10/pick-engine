@@ -35,9 +35,11 @@ STATUS = {"pre": "NS", "in": "LIVE", "post": "FT"}
 
 def _slugs() -> dict[int, str]:
     """Only what the Machine watches is fetched (config.WATCH): a shorter, surer night."""
-    from .config import WATCH
+    from .config import WATCH, WATCH_INTERNATIONAL
+    from .espn import COMP_SLUG
     from .finch import ESPN_LEAGUE
-    return {k: v for k, v in {**ESPN_LEAGUE, **EUROPE, **CUP_SLUGS}.items() if k in WATCH}
+    nations = {k: COMP_SLUG[k] for k in WATCH_INTERNATIONAL if k in COMP_SLUG}
+    return {k: v for k, v in {**ESPN_LEAGUE, **EUROPE, **CUP_SLUGS, **nations}.items() if k in WATCH}
 
 
 def _get(url: str):

@@ -65,6 +65,10 @@ jobs:
       - name: Brain v2 rebuilds itself (takes over only if it reads the last 8 weeks at least as well)
         if: env.SKIP != 'true'
         run: python -m machine.blackbox.live2 retrain
+      - name: The national teams' brain rebuilds itself (same rule; its history refreshed from GitHub first)
+        if: env.SKIP != 'true'
+        run: python -m machine.blackbox.nations refresh && python -m machine.blackbox.nations retrain
+        continue-on-error: true
       - name: The simulation brain rebuilds itself (same rule)
         if: env.SKIP != 'true'
         run: python -m machine.blackbox.live retrain
@@ -73,7 +77,7 @@ jobs:
         run: |
           git config user.name "the-machine"
           git config user.email "the-machine@users.noreply.github.com"
-          git add data/v1/blackbox
+          git add data/v1/blackbox data/v1/nations
           git diff --cached --quiet || git commit -m "Machine: self-upgrade $(TZ=Africa/Lagos date +%F)"
           # the refresh leaves other files changed; set them aside or the pull refuses (8 Dec: the new
           # brain V2.2 was trained, won, and then lost at this step)

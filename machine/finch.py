@@ -74,10 +74,8 @@ ACTIVE = [e for e in CATALOG.values() if e.get("is_supported") and not e.get("li
 # Scope (R2): top flights and the Championship; the Champions, Europa and Conference
 # League at every stage; domestic cups and international tournaments only from the
 # quarter-finals. No lower divisions, no early cup rounds, no friendlies or qualifiers.
-OUT_OF_SCOPE = {41, 42, 43, 180, 79, 136, 141, 62,          # lower divisions
-                10, 5, 32, 29, 34}                           # friendlies, Nations League, qualifiers
-LATE_STAGE_ONLY = {45, 48, 143, 137, 81, 181, 90,           # domestic cups
-                   1, 4, 6, 9}                               # international tournaments
+OUT_OF_SCOPE = {41, 42, 43, 180, 79, 136, 141, 62}         # lower divisions (national teams: in, 9 Dec 2026)
+LATE_STAGE_ONLY = {45, 48, 143, 137, 81, 181, 90}           # domestic cups
 LATE_STAGES = ("quarter", "semi", "final")
 
 
@@ -725,6 +723,8 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
             from .blackbox import live2 as L2
             rows = sim.get("rows") or {}
             normal_now = {k: v.get("normal") for k, v in rows.items()}
+            if d["_brain2"].get("national"):     # an ordinary international, from the national brain's own history
+                normal_now = d["_brain2"].get("normal") or {}
             num, top = L2.decide(d["_brain2"], {}, CATALOG, normal_now,
                                  bar=DOCTRINE.speak, floor=DOCTRINE.min_odds)
 
@@ -1201,9 +1201,9 @@ def _reader_status() -> dict:
 
 
 def _watch() -> dict:
-    from .config import WATCH_CUPS, WATCH_EUROPE, WATCH_LEAGUES
+    from .config import WATCH_CUPS, WATCH_EUROPE, WATCH_INTERNATIONAL, WATCH_LEAGUES
     return {"leagues": list(WATCH_LEAGUES.values()), "europe": list(WATCH_EUROPE.values()),
-            "cups": list(WATCH_CUPS.values())}
+            "cups": list(WATCH_CUPS.values()), "international": list(WATCH_INTERNATIONAL.values())}
 
 
 def brain_view(doc: dict) -> None:

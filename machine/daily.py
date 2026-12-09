@@ -227,8 +227,8 @@ def build_lineups(d: dict, api=None, fd_code=None, lid=None) -> None:
             "importance_out": PL.importance_out(pred) if pred["known"] else 0.0}
 
 
-NATIONAL_COMPS = {1, 4, 5, 6, 9, 10, 29, 32, 34}
-NEUTRAL_COMPS = {1, 4, 6, 9}
+NATIONAL_COMPS = {1, 4, 5, 6, 9, 10, 29, 32, 34, 30, 31, 7, 22, 536}
+NEUTRAL_COMPS = {1, 4, 6, 9, 7, 22}
 
 
 def apply_elo(d: dict, models: dict | None = None) -> None:

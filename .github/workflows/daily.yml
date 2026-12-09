@@ -99,6 +99,10 @@ jobs:
         if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
         run: python -m machine.feeds update
         continue-on-error: true
+      - name: The national teams' latest results (from GitHub; the brain for internationals)
+        if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
+        run: python -m machine.blackbox.nations refresh
+        continue-on-error: true
       - name: The picture again, with tonight's new cup and European results
         if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
         run: python -m machine.brain refresh
