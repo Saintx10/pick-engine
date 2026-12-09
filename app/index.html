@@ -27,6 +27,7 @@
   --gut:18px;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}   /* 9 Dec 2026: .boot's display:flex beat [hidden]: a fresh install opened on a black screen */
 html{background:var(--void);color:var(--text);font:400 15px/1.55 var(--sans);-webkit-text-size-adjust:100%}
 .head,.clock,.lbl,h2,.readout span,.nowline,.tag,.copy,.chip,nav button,.price,.sure,.held,.bell,.date,.brand,.boot,.stats span,.copyrow{font-family:var(--mono)}
 body{margin:0;padding:0 0 calc(72px + env(safe-area-inset-bottom));
