@@ -31,6 +31,8 @@ EUROPE = {2: "uefa.champions", 3: "uefa.europa", 848: "uefa.europa.conf"}
 CUP_SLUGS = {45: "eng.fa", 48: "eng.league_cup", 143: "esp.copa_del_rey", 137: "ita.coppa_italia",
              81: "ger.dfb_pokal", 181: "sco.tennents", 90: "ned.cup"}
 STATUS = {"pre": "NS", "in": "LIVE", "post": "FT"}
+HALTED = {"STATUS_SUSPENDED", "STATUS_POSTPONED", "STATUS_ABANDONED", "STATUS_CANCELED", "STATUS_DELAYED",
+          "STATUS_FORFEIT", "STATUS_RESCHEDULED"}
 
 
 def _slugs() -> dict[int, str]:
@@ -93,6 +95,15 @@ class FreeFeed:
                         continue
                     st = (e.get("status") or {}).get("type") or {}
                     venue = comp.get("venue") or {}
+                    # 9 Dec 2026: a suspended match resumed later (Rayo v Athletic, abandoned after 52 minutes
+                    # in October, finished on 9 Dec) is not a match the Machine can read: it was picked as a
+                    # fresh 90 minutes. Suspended, postponed, abandoned, or already started: never studied.
+                    halted = st.get("name") in HALTED or (st.get("state") == "post" and st.get("completed") is False)
+                    begun = st.get("state") == "pre" and ((comp.get("status") or e.get("status") or {}).get("period") or 0) > 0
+                    if halted or begun:
+                        print("not a fresh match:", e.get("name"), st.get("name"), "period",
+                              (comp.get("status") or {}).get("period"))
+                        continue
 
                     def side(c):
                         t = c["team"]
