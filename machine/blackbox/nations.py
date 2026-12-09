@@ -31,7 +31,9 @@ ALIAS = {"USA": "United States", "Korea Republic": "South Korea", "South Korea":
          "Cote d'Ivoire": "Ivory Coast", "Republic of Ireland": "Republic of Ireland", "Ireland": "Republic of Ireland",
          "Bosnia-Herzegovina": "Bosnia and Herzegovina", "North Macedonia": "North Macedonia",
          "Cape Verde Islands": "Cape Verde", "Cabo Verde": "Cape Verde", "China PR": "China", "Korea DPR": "North Korea",
-         "Congo DR": "DR Congo", "DR Congo": "DR Congo", "Curacao": "Curaçao", "Kyrgyz Republic": "Kyrgyzstan"}
+         "Congo DR": "DR Congo", "DR Congo": "DR Congo", "Curacao": "Curaçao", "Kyrgyz Republic": "Kyrgyzstan",
+         "Chinese Taipei": "Taiwan", "St. Kitts and Nevis": "Saint Kitts and Nevis", "St. Lucia": "Saint Lucia",
+         "St. Martin": "Saint Martin", "St. Vincent and the Grenadines": "Saint Vincent and the Grenadines"}
 
 
 def refresh() -> int:
