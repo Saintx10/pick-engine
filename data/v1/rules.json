@@ -107,10 +107,16 @@
    "from": "2026-12-10",
    "fingerprint": "a357393af0fa6627",
    "note": "Every market on one scale: the chance the bet WINS (10 Dec, after 9 Dec when five of nine picks were Draw No Bet Away and none won). The brain learns a refund market (Draw No Bet, handicap 0, Home No Bet, whole-number lines) without its refunded matches, so its number there was the chance IF NOT refunded: a Draw No Bet at 57% won about 42%, passed \"more likely than not\", and stood far above an ordinary match on a stretched scale (42% of all picks were refund markets). Now: chance x (1 - chance of a refund), the refund chance from the brain's own score grid where the score settles it, else the market's refund rate in the history; the ordinary match on the same scale; the price unchanged (a refund returns the stake). Blind test, same 28,369 unseen matches Jul 2024-Dec 2026: picks won 61.1% (said 62.7%) vs 53.1% (said 62.1%), refunded 0.8% vs 12.3%, lost 38.1% vs 34.6%, at 1.51 vs 1.55; Admin's One won 54.3% vs 51.3%, lost 45.7% vs 41.9%. The questioning and the manager watch read the same scale. Nothing else changes."
+  },
+  {
+   "version": "R19",
+   "from": "2026-12-10",
+   "fingerprint": "908ac7f614fc1300",
+   "note": "Admin's One: the call most likely to win at 1.50+, not the call furthest above an ordinary match (Admin approved, 10 Dec: \"the call it's most sure of\"). Blind test, 809 unseen days Jul 2024-Dec 2026, brain v2 retaught each season, on the win scale (R18): won 65.0% (said 63.3%) at 1.50 vs 54.3% (said 58.2%) at 1.64; return -2.4% vs -11.5%. Its record before: 2 of 6. Everything else unchanged (machine/evidence/one_blind.py)."
   }
  ],
- "version": "R18",
- "fingerprint": "a357393af0fa6627",
+ "version": "R19",
+ "fingerprint": "908ac7f614fc1300",
  "rules": {
   "doctrine": "DOCTRINE D3\n# Written by Admin on 5 December 2026; Admin, 7 December: Admin's One at 1.50 or more, no upper limit; The Number by the same rule as every pick.\n# Admin, 7 December 2026: every call (Relevant, Irrelevant, The Number) at odds of 1.30 or more; a pick is never chosen because its price is short (\"less risky\"): among the calls it trusts, the one furthest above an ordinary match.\nSPEAK WHEN ABOVE NORMAL >= 0.14\nSPEAK ONLY AT ODDS >= 1.30\nLIMIT CARDS TO 3 PER DAY\nLIMIT CORNERS TO 3 PER DAY\nLIMIT OTHERS TO 3 PER DAY\nLISTEN early_prices\nLISTEN team_sheets\nLISTEN table_and_form\nLISTEN shots_and_rates\nLISTEN cup_history\nNUMBER SURE 0.50 LEGS 6 KINDS 2\nONE ODDS 1.50 OR MORE HOLD 0.90\nMUTABLE LIMIT LISTEN SPEAK\n",
   "machine": {
@@ -118,6 +124,7 @@
    "choose_by": "strength (how far above an ordinary match)",
    "decides_by": "brain v2 (machine/blackbox/live2.py): of the calls at its own price of 1.30 or more that are more likely to land than not, the one furthest above an ordinary match, if it clears the Doctrine's bar; never chosen because its price is short; no bookmaker numbers in the choice; the Jury is a second opinion",
    "scale": "the chance the bet wins (R18: x (1 - refund))",
+   "one_chooses": "the call most likely to win, 1.50+ (R19)",
    "watch": [
     1,
     2,

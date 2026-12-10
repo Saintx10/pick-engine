@@ -44,13 +44,13 @@ def test_number_and_the_one_from_sure_calls():
         fx.append({"fixture_id": i, "kickoff": "2030-01-01T20:00:00+01:00", "competition": "X", "home": f"H{i}",
                    "away": f"A{i}", "pick": None, "options": [c]})
     two = {"id": "two", "market": "1X2", "selection": "Draw", "p_worst": 0.5, "min_odds": 2.0, "knows": True,
-           "reliability": 0.9, "priced": True, "odds_seen": 2.0, "above_normal": 0.2}
-    weak = {**two, "id": "weak", "p_worst": 0.55, "above_normal": 0.1}      # more likely, but knows less
+           "reliability": 0.9, "priced": True, "odds_seen": 2.0, "above_normal": 0.2, "p_base": 0.55}
+    weak = {**two, "id": "weak", "p_worst": 0.55, "above_normal": 0.1, "p_base": 0.62}   # more likely to win, knows less
     fx[7]["options"].append(two)
     fx[6]["options"].append(weak)
     doc = {"date": "2030-01-01", "generated_at": "x", "fixtures": fx}
     one = finch.the_one(doc)["one"]
-    assert (one["fixture_id"], one["id"]) == (7, "two")              # in Admin's band, the furthest above normal
+    assert (one["fixture_id"], one["id"]) == (6, "weak")             # R19: in Admin's band, the most likely to win
     doc["the_one"] = one
     n = finch.number(doc)
     ids = [l["fixture_id"] for l in n["legs"]]

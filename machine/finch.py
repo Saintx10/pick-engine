@@ -1039,11 +1039,12 @@ def the_one(doc: dict) -> dict:
     """Finch's own place: The One. Of every match the Machine studied today,
     the single call Finch would put his name on, in Admin's band (the Doctrine's ONE ODDS, 1.50 to 2.50):
     it knows something, its kind of market kept 85%+ of what it claimed on
-    unseen matches, and of the calls in that band it stands furthest above an ordinary match
-    (Admin, 7 Dec: never the shortest price). Never the Machine's own pick, never one
+    unseen matches, and of the calls in that band it is the one most likely to WIN (R19, Admin 10 Dec:
+    "the call it's most sure of"; blind test, 809 unseen days at 1.50+: won 65.0% vs 54.3% for the call
+    furthest above an ordinary match). Never the Machine's own pick, never one
     that falls with it, never a match in The Number. If none qualifies, silence."""
     now = datetime.now(TZ)
-    cands = [(c.get("above_normal") or 0, r, c) for r in doc["fixtures"] if datetime.fromisoformat(r["kickoff"]) > now
+    cands = [(c.get("p_base") or 0, r, c) for r in doc["fixtures"] if datetime.fromisoformat(r["kickoff"]) > now
              for c in (r.get("options") or []) if c.get("knows") and not c.get("withdrawn")
              and FINCH_LO <= (c.get("min_odds") or 0) <= FINCH_HI
              and (c.get("reliability") or 0) >= 0.85 and free_of_pick(r, c, hold=FINCH_HOLD)]
