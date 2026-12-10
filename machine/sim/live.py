@@ -52,7 +52,7 @@ def play(bb: dict) -> dict:
 
 
 def decide(bb: dict, by_id: dict, home: str, away: str, quotes: dict | None = None, floor: float = FLOOR,
-           sims: dict | None = None) -> dict:
+           sims: dict | None = None, testimonies: list[dict] | None = None) -> dict:
     """{"pick": call or None, "story": words, "parts": pattern, "scenarios": 12, "calls": the qualifiers, surest first}"""
     from ..blackbox import live2 as L2
     ids = market_ids()
@@ -79,7 +79,19 @@ def decide(bb: dict, by_id: dict, home: str, away: str, quotes: dict | None = No
                       "_p": round(pw, 4), "_worst": round(float(worst[j]), 4), "_inside": round(float(inside[j]), 4),
                       "refund": round(L2.refund(bb, mid), 4)})
     calls.sort(key=lambda c: (-c["_p"], -c["_worst"]))
+    # the Hearing (machine/hearing): every call cross-examined by what the fixture says; a seated witness that
+    # contradicts it stops it, an unseated one is only heard
+    if testimonies:
+        from .. import hearing as HR
+        sw = sum(v["win"] for v in sims.values())
+        kept = []
+        for c in calls:
+            c["hearing"] = HR.cross_examine(testimonies, sw, sn, ids.index(c["id"]))
+            if not HR.stopped(c["hearing"]):
+                kept.append(c)
+        calls = kept
     scen = [{"read": READS[h], "tempo": t, "goals": [round(x, 2) for x in v["goals"]]} for (h, t), v in sims.items()]
     return {"pick": calls[0] if calls else None, "story": words(parts, home, away), "parts": parts,
+            "testimony": [{"witness": t["witness"], "says": t["says"]} for t in (testimonies or [])],
             "scenarios": scen, "n_sims": int(sum(v["n"] for v in sims.values())),
             "calls": calls[:12] + [c for c in calls[12:] if c["price"] >= 1.40][:6]}     # room for THE ASSET's band

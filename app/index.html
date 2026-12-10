@@ -189,6 +189,7 @@ h2 .cd{order:3;color:var(--admin);letter-spacing:.06em;text-transform:none;font-
 .scen{list-style:none;margin:10px 0 0;padding:0;font:400 12px/1.4 var(--mono)}
 .scen li{display:grid;grid-template-columns:1fr auto auto;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
 .scen li span:nth-child(2){color:var(--dim)}
+.scen.hear li{grid-template-columns:1fr auto;row-gap:2px} .scen.hear li span:first-child{grid-column:1/-1;font-family:var(--sans);font-size:14px}
 .scen li .yes{color:var(--win)} .scen li .no{color:var(--threat)}
 .held{font-size:11.5px;letter-spacing:.04em;margin-top:6px;color:var(--dim)}
 .held::before{content:"";display:inline-block;width:6px;height:6px;margin-right:7px;vertical-align:1px;background:var(--win)}
@@ -599,7 +600,7 @@ function openDossier(id, isLean){
   if (!f) return;
   const c = isLean ? f.lean : f.pick;
   const st = c.withdrawn ? "void" : c.result ? RESULT[c.result] : isLean ? "irrelevant" : "relevant";
-  const jumps = [["d-call", "The call"], ...(!isLean && f.scenarios?.length ? [["d-scen", "Scenarios"]] : []), ...(f.scores?.length ? [["d-scores", "Scores"]] : []),
+  const jumps = [["d-call", "The call"], ...(!isLean && f.testimony?.length ? [["d-hear", "The fixture"]] : []), ...(!isLean && f.scenarios?.length ? [["d-scen", "Scenarios"]] : []), ...(f.scores?.length ? [["d-scores", "Scores"]] : []),
     ...(!isLean && c.questions?.length ? [["d-q", "Questioning"]] : []), ...(f.file ? [["d-file", "The file"]] : []),
     ...(f.absences?.home?.out?.length || f.absences?.away?.out?.length ? [["d-missing", "Missing"]] : [])];
   $("#dbody").innerHTML = `<p class="lbl">${esc(f.competition)}</p><h1>${esc(f.home)} v ${esc(f.away)}</h1>
@@ -616,6 +617,7 @@ function openDossier(id, isLean){
       ? "The Machine knows nothing special about this match. This is the strongest thing it reads, shown because you asked; it is never counted as a call."
       : "The brain read this match four ways and each reading was played out at three tempos: twelve scenarios, thousands of matches each. The story above is what they kept telling. Every market was settled on every simulated match; this call is backed by the story, held in every scenario, pays 1.30 or more, and is the one the Machine is surest of."}</p>
     ${isLean ? "" : whyLost(c, f)}
+    ${isLean ? "" : hearingHTML(f, c)}
     ${isLean ? "" : scenariosHTML(f, c)}
     ${scoresHTML(f)}
     ${isLean ? "" : questionsHTML(c).replace("<h2>", '<h2 id="d-q">')}
@@ -822,6 +824,16 @@ function whyLost(c, f){        // the Machine looks back at a miss, in the open
     .filter(Boolean);
   return lines.length ? `<h2>Why it lost</h2><ul class="cal why">${lines.map(l => `<li><span>${esc(l)}</span></li>`).join("")}</ul>` : "";
 }
+/* the Hearing: what the fixture itself says, and what each witness made of the call */
+function hearingHTML(f, c){
+  const T = f.testimony || []; if (!T.length) return "";
+  const ex = {}; (c.hearing || []).forEach(e => ex[e.says] = e);
+  const say = {backs: "backs the call", contradicts: "against the call", silent: "neither way"};
+  return `<h2 id="d-hear">What the fixture says</h2>
+    <ul class="scen hear">${T.map(t => { const e = ex[t.says];
+      return `<li><span>${esc(t.says)}</span><span>${esc(t.witness)}${e && !e.seated ? ", not yet proven" : ""}</span><span class="${e ? e.verdict === "backs" ? "yes" : e.verdict === "contradicts" ? "no" : "" : ""}">${e ? say[e.verdict] : "the story"}</span></li>`; }).join("")}</ul>
+    <p class="note">Each witness reads one thing about the fixture. Only a witness that has proven itself on seasons it never saw can stop a call; the rest are heard and shown.</p>`;
+}
 const TEMPO_SAY = {"cagey": "a cagey game", "as read": "at its usual pace", "open": "an open game"};
 function scenariosHTML(f, c){     // R21: the twelve scenarios, each with the goals it played out to
   const sc = f.scenarios; if (!sc?.length) return "";
@@ -990,7 +1002,7 @@ function renderFinch(){
         <div class="nowline"></div>
         ${storyBlock(o, o)}
         ${o.result || o.withdrawn ? "" : `<div class="copyrow">${copyBtn("copyone")}</div>`}</div>
-      ${mgrLine(o)}${whyLost(o, o)}${scenariosHTML(o, o)}${questionsHTML(o)}${fileHTML(o)}`
+      ${mgrLine(o)}${whyLost(o, o)}${hearingHTML(o, o)}${scenariosHTML(o, o)}${questionsHTML(o)}${fileHTML(o)}`
       : `<div class="subject quiet"><div class="silent">No Asset today.</div><p class="note">No call priced between 1.40 and 1.70 held in every scenario. Better nothing than a guess.</p></div>`}
     <h2>His record</h2>
     <div class="stats"><div><b>${r.calls ? `${r.landed}/${r.calls}` : "–"}</b><span>landed</span></div>

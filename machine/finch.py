@@ -747,8 +747,16 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
             # settled on every simulated match; a pick must be backed by the pattern, hold in all 12 scenarios and
             # pay 1.30+ (machine/sim/live.py). Of those, the brain's surest.
             from .sim import live as SL
+            testimonies = None
+            if d["_brain2"].get("_hear"):          # the Hearing: what the fixture itself says (machine/hearing)
+                try:
+                    from . import hearing as HR
+                    fr_, i_, mg_ = d["_brain2"]["_hear"]
+                    testimonies = HR.hear(fr_, i_, mg_, live={"reader": d.get("_reader")})
+                except Exception as exc:
+                    print("hearing", repr(exc)[:160])
             M = SL.decide(d["_brain2"], CATALOG, d["home"]["name"], d["away"]["name"], quotes=d.get("quotes"),
-                          floor=DOCTRINE.min_odds)
+                          floor=DOCTRINE.min_odds, testimonies=testimonies)
 
             def as_call(c):
                 base = rows.get(c["id"], {})
@@ -759,13 +767,15 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
                         "min_odds": c["price"], "odds_seen": c["price"] if book else None, "priced": book,
                         "priced_by": c["priced_by"], "knows": True, "held": c["held"], "held_in": c["held_in"],
                         "reliability": 1.0, "strength": c["_p"], "rank": c["_p"], "room": None, "branch": "sim",
-                        "questions": L2.questioned(d["_brain2"], c["id"]), "refund": c.get("refund") or None}
+                        "questions": L2.questioned(d["_brain2"], c["id"]), "refund": c.get("refund") or None,
+                        "hearing": c.get("hearing")}
             sim["survivors"] = [as_call(c) for c in M["calls"]]
             sim["machine_survivors"] = []
             sim["v2_pool"] = True
             sim["pick"] = sim["survivors"][0] if M["pick"] else None
             sim["classification"] = "RELEVANT" if M["pick"] else "IRRELEVANT"
             sim["story"], sim["scenarios"], sim["n_sims"] = M["story"], M["scenarios"], M["n_sims"]
+            sim["testimony"] = M.get("testimony")
             sim["top"] = M["calls"][:5]
         try:
             notes = JU.notes(d, sim.get("rows") or {})
@@ -828,6 +838,7 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
                 rec["top"] = (sim or {}).get("top")
                 if (sim or {}).get("story"):           # R21: the pattern in words and the 12 scenarios it was tried in
                     rec["story"], rec["scenarios"], rec["n_sims"] = sim["story"], sim["scenarios"], sim["n_sims"]
+                    rec["testimony"] = sim.get("testimony")
             if d.get("_blackbox"):
                 try:
                     rec["brain"] = BB.view(d["_blackbox"], seed=int(d["fixture_id"]) % 100000)
@@ -841,7 +852,7 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
                                                          "room", "odds_seen", "priced", "min_odds", "memory", "knows",
                                                          "reliability", "normal", "above_normal",
                                                          "p_if_pick_loses", "is_pick", "questions", "held", "held_in",
-                                                         "priced_by", "refund")}
+                                                         "priced_by", "refund", "hearing")}
                                   for c in (((sim.get("survivors") or []) + (sim.get("machine_survivors") or []))
                                             if sim.get("v2_pool") else
                                             ((sim.get("survivors") or [])[:8]
@@ -999,6 +1010,7 @@ def _leg(r: dict, c: dict) -> dict:
             "market": c["market"], "selection": c["selection"], "label": LB.label(c["market"], c["selection"], r["home"], r["away"]),
             "min_odds": round(odds, 2), "p_worst": c.get("p_worst"), "p_base": c.get("p_base"), "priced": bool(c.get("priced")),
             "priced_by": c.get("priced_by"), "held": c.get("held"), "held_in": c.get("held_in"), "story": r.get("story"),
+            "testimony": r.get("testimony"), "hearing": c.get("hearing"),
             "scenarios": r.get("scenarios"), "n_sims": r.get("n_sims"), "id": c["id"],
             "live": live_rule(r, c), "questions": c.get("questions"), "refund": c.get("refund")}
 
@@ -1293,8 +1305,8 @@ def public(doc: dict):
                             "jury": p.get("jury"), "verdict": p.get("verdict"), "questions": p.get("questions"),
                             "withdrawn_reason": p.get("withdrawn_reason"), "manager_check": p.get("manager_check"),
                             "refund": p.get("refund"), "held": p.get("held"), "held_in": p.get("held_in"),
-                            "priced_by": p.get("priced_by")},
-                   "story": r.get("story"), "scenarios": r.get("scenarios"), "n_sims": r.get("n_sims"),
+                            "priced_by": p.get("priced_by"), "hearing": p.get("hearing")},
+                   "story": r.get("story"), "testimony": r.get("testimony"), "scenarios": r.get("scenarios"), "n_sims": r.get("n_sims"),
                    "file": r.get("file"), "context": (r.get("reader") or {}).get("context"),
                    "live": live_rule(r, p),
                    "prediction": _pub_prediction(pr)})

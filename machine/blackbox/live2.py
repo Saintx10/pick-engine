@@ -241,7 +241,8 @@ def _think(kind: str, T: pd.DataFrame, hist: pd.DataFrame | None) -> dict:
                      for team in (r.home, r.away) if mgr_live.get(team)])
     except Exception as exc:
         print("managers ledger", repr(exc))
-    K = CX.build(fr, D["step"], CX.managers(fr) if kind == "club" else None, live_mgr=mgr_live)
+    mgr_fr = CX.managers(fr) if kind == "club" else None
+    K = CX.build(fr, D["step"], mgr_fr, live_mgr=mgr_live)
     fx = fr["_fx"].to_numpy()
     idx = np.where(fx >= 0)[0]
     idx = idx[(D["seq_h"][idx, :, -1].sum(1) >= 5) & (D["seq_a"][idx, :, -1].sum(1) >= 5)]
@@ -283,7 +284,8 @@ def _think(kind: str, T: pd.DataFrame, hist: pd.DataFrame | None) -> dict:
                            "reads": {"full": (G[k], R[k].tolist()),
                                      **{h: (read_g[h][k], read_r[h][k].tolist()) for h in QUESTIONS}},
                            "memory": {"home": _memory(fr, i, "home"), "away": _memory(fr, i, "away")},
-                           "file": _facts(fr, i, mgr_live)}
+                           "file": _facts(fr, i, mgr_live),
+                           "_hear": (fr, i, mgr_fr)}       # the Hearing reads the same history (machine/hearing)
         if kind == "nat":                  # an ordinary international, and only the calls its history can answer
             ans = set(meta.get("answerable") or [])
             out[int(fx[i])]["chances"] = {m_: p for m_, p in out[int(fx[i])]["chances"].items() if m_ in ans}
