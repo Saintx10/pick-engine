@@ -1,39 +1,39 @@
 {
  "date": "2026-12-10",
  "one": {
-  "fixture_id": 401938871,
-  "kickoff": "2026-12-11T03:00:00+01:00",
-  "competition": "Liga MX",
-  "home": "Cruz Azul",
-  "away": "Guadalajara",
-  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/218.png",
-  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/219.png",
-  "market": "DC & 1st Half Both Teams Score",
-  "selection": "Home/Draw & No",
+  "fixture_id": 401915486,
+  "kickoff": "2026-12-10T21:00:00+01:00",
+  "competition": "UEFA Europa League",
+  "home": "Lech Poznan",
+  "away": "Ferencvaros",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2990.png",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/622.png",
+  "market": "Excluded Goals - Home",
+  "selection": "1",
   "min_odds": 1.5,
-  "id": "dc-1st-half-both-teams-score-home-draw-no",
+  "id": "excluded-goals-home-1",
   "label": null,
-  "p_base": 0.6339,
-  "p_worst": 0.6339,
+  "p_base": 0.6354,
+  "p_worst": 0.6354,
   "priced": false,
-  "normal": 0.5547,
+  "normal": 0.6806,
   "questions": [
    {
     "q": "Without this fixture's past meetings?",
-    "p": 0.6339,
+    "p": 0.6354,
     "fell": 0.0,
     "held": true
    },
    {
     "q": "Without the file (managers, table, rest, runs)?",
-    "p": 0.6249,
-    "fell": 0.009,
+    "p": 0.614,
+    "fell": 0.0214,
     "held": true
    },
    {
     "q": "On the last five matches only?",
-    "p": 0.6542,
-    "fell": -0.0203,
+    "p": 0.6354,
+    "fell": 0.0,
     "held": true
    }
   ],
@@ -42,31 +42,56 @@
    "runs": {
     "home": [
      {
+      "run": "without a win",
+      "now": 5,
+      "record": 5
+     },
+     {
+      "run": "conceding",
+      "now": 5,
+      "record": 5
+     },
+     {
       "run": "scoring",
-      "now": 4,
-      "record": 24
+      "now": 3,
+      "record": 3
+     },
+     {
+      "run": "with both teams scoring",
+      "now": 3,
+      "record": 3
      }
     ],
-    "away": []
+    "away": [
+     {
+      "run": "unbeaten",
+      "now": 5,
+      "record": 5
+     }
+    ]
    },
    "table": {
     "home": {
-     "pos": 1,
-     "of": 18,
-     "ppg": 1.86
+     "pos": 33,
+     "of": 36,
+     "ppg": 0.4
     },
-    "away": null
+    "away": {
+     "pos": 2,
+     "of": 36,
+     "ppg": 2.6
+    }
    },
    "managers": {
-    "home": "Joel Huiqui",
-    "away": "Miguel Fla\u00f1o"
+    "home": "Niels Frederiksen",
+    "away": "Bal\u00e1zs Borb\u00e9ly"
    }
   },
   "refund": null,
   "live": {
-   "slug": "mex.1",
-   "event": "401938871",
-   "win": "(((hg > ag) | (hg == ag)) & (~((hg1 > 0) & (ag1 > 0))))",
+   "slug": "uefa.europa",
+   "event": "401915486",
+   "win": "(~(hg == 1))",
    "push": null,
    "player": null
   }
