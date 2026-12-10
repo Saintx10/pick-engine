@@ -760,6 +760,12 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
             M = SL.decide(d["_brain2"], CATALOG, d["home"]["name"], d["away"]["name"], quotes=d.get("quotes"),
                           floor=DOCTRINE.min_odds, testimonies=testimonies)
 
+            try:                     # the price ledger: every bookmaker price beside the Machine's own chance (machine/mind/prices.py)
+                from .mind import prices as MP
+                MP.keep(d, d["_brain2"], CATALOG)
+            except Exception as exc:
+                print("price ledger", repr(exc)[:160])
+
             def as_call(c):
                 base = rows.get(c["id"], {})
                 book = c["priced_by"] == "bookmakers"
