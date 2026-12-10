@@ -115,7 +115,9 @@ def apply_team_news(d: dict) -> None:
         names = [p["name"] for p in xi]
         got = teamnews.read(d[side]["name"], names) or {}
         # the Premier League's own availability list outranks the headlines
-        got.update(fpl.read(d[side]["name"], names) or {})
+        from . import mind
+        if mind.trusts("injuries"):          # unless the mind has found it keeps being wrong
+            got.update(fpl.read(d[side]["name"], names) or {})
         news[side] = got
         out = {n for n, v in got.items() if v["status"] == "out"}
         if out and xi:
@@ -839,11 +841,6 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
                 if (sim or {}).get("story"):           # R21: the pattern in words and the 12 scenarios it was tried in
                     rec["story"], rec["scenarios"], rec["n_sims"] = sim["story"], sim["scenarios"], sim["n_sims"]
                     rec["testimony"] = sim.get("testimony")
-            if d.get("_blackbox"):
-                try:
-                    rec["brain"] = BB.view(d["_blackbox"], seed=int(d["fixture_id"]) % 100000)
-                except Exception as exc:
-                    print("brain view", repr(exc))
             if sim:
                 rec["contender"] = sim.get("contender")
                 rec["lam"] = [round(v, 3) for v in sim["lam"]]
@@ -1257,28 +1254,30 @@ def _watch() -> dict:
             "cups": list(WATCH_CUPS.values()), "international": list(WATCH_INTERNATIONAL.values())}
 
 
-def brain_view(doc: dict) -> None:
-    """app/brain.json: the Machine at work, for the BRAIN screen. Every match it studied tonight,
-    what it remembers of both clubs, what it read, 10,000 simulated matches, and the number."""
-    subjects = []
-    for r in doc["fixtures"]:
-        b = r.get("brain")
-        if not b:
-            continue
-        p = r.get("pick") if r["classification"] == "RELEVANT" else None
-        subjects.append({"fixture_id": r["fixture_id"], "kickoff": r["kickoff"], "competition": r["competition"],
-                         "home": r["home"], "away": r["away"], "classification": r["classification"],
-                         "number": {"market": p["market"], "selection": p["selection"], "odds": p.get("min_odds"),
-                                    "label": LB.label(p["market"], p["selection"], r["home"], r["away"]),
-                                    "chance": p.get("p_base"), "brain": p.get("brain"), "result": p.get("result")} if p else None,
-                         "reader": r.get("reader"), "file": r.get("file"),
-                         "top": [{**c, "label": LB.label(c["market"], c["selection"], r["home"], r["away"])} for c in r.get("top") or []],
-                         **b})
-    subjects.sort(key=lambda x: x["kickoff"])
+def mind_view(doc: dict) -> None:
+    """app/mind.json, for the MIND screen: who the Machine listens to and how far it trusts each, its feeds,
+    its witnesses, its rules and its rebuilds. Replaces the old BRAIN screen (brain.json)."""
+    from . import hearing as HR
+    from . import mind
+    rules = []
+    try:
+        hist = json.loads((ROOT / "data" / "v1" / "rules.json").read_text())["history"]
+        rules = [{"version": h["version"], "from": h["from"], "what": h.get("note", "").split(". ")[0][:220]} for h in hist[-6:]][::-1]
+    except Exception as exc:
+        print("rules view", repr(exc))
+    seats = {}
+    for k, v in HR.seats().items():
+        w = k.split(":")[0]
+        x = seats.setdefault(w, {"witness": w, "leans": 0, "seated": 0, "tested": v.get("tested")})
+        x["leans"] += 1
+        x["seated"] += bool(v.get("seat"))
+    feeds = [{k: f.get(k) for k in ("feed", "name", "light", "latest")} | {"detail": None if f["feed"] == "track" else f.get("detail")}
+             for f in _feed_board()]
+    v2 = [v for v in _versions() if v.get("brain") == "v2"]
     out = {"date": doc["date"], "generated_at": datetime.now(TZ).isoformat(timespec="minutes"),
-           "feeds": BB.STATS, "versions": _versions(), "reader": _reader_status(), "health": _feed_board(), "rules": doc.get("rules"), "subjects": subjects,
-           "watch": _watch()}
-    (ROOT / "app" / "brain.json").write_text(json.dumps(out, default=float))
+           "sources": mind.view(), "feeds": feeds, "witnesses": list(seats.values()), "rules": rules,
+           "rebuilds": v2[-5:][::-1], "reader": _reader_status(), "watch": _watch(), "studied": doc.get("studied")}
+    (ROOT / "app" / "mind.json").write_text(json.dumps(out, default=float, ensure_ascii=False))
 
 
 def public(doc: dict):
@@ -1334,7 +1333,7 @@ def public(doc: dict):
         record("track", ok, line, datetime.now(TZ).date().isoformat())
     except Exception as exc:
         print("track record", repr(exc))
-    brain_view(doc)
+    mind_view(doc)
     _settle_slip(ROOT / "app" / "number.json", doc, number)
     try:   # an outside clock on the day's calls (OpenTimestamps)
         from .evidence.stamp import record
@@ -1583,6 +1582,13 @@ def grade(days_back: int = 3):
                         public(today_doc)
                 except Exception as exc:
                     print("republish after grading", exc)
+    try:                     # the mind checks what it was told about the finished days (machine/mind)
+        from . import mind
+        for k in range(1, days_back + 1):
+            mind.check((datetime.now(TZ).date() - timedelta(days=k)).isoformat())
+        (ROOT / "app" / "mind.json").write_text(json.dumps(mind.view(), ensure_ascii=False))
+    except Exception as exc:
+        print("mind", repr(exc)[:200])
     summarise()
 
 

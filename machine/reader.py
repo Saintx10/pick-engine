@@ -154,14 +154,15 @@ def read_day(day: str, dossiers: list[dict], order: list[int] | None = None) -> 
     """The agent's notes first (free), then the API for what's left, as far as the budget allows.
     Returns {fixture_id: facts}. Never raises: without notes or a key it reads nothing."""
     got = {}
+    from . import mind
     try:
-        got = agent_notes(day, dossiers)
+        got = agent_notes(day, dossiers) if mind.trusts("agent") else {}     # a source that keeps being wrong loses its voice
         if got:
             _remember(dossiers, got)
             print(f"reader: the agent's notes cover {len(got)} matches")
     except Exception as exc:
         print("agent notes", repr(exc))
-    if not available():
+    if not available() or not mind.trusts("reader"):
         return got
     rest = [d for d in dossiers if d["fixture_id"] not in got]
     return {**got, **_read_api(day, rest, order)}

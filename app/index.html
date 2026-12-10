@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BLACKBOX</title>
 <meta name="theme-color" content="#08090B">
+<script>try{var t=localStorage.getItem("bb.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="description" content="It observes every match. It speaks only when one is relevant.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -18,9 +19,32 @@
    Machine's readout (times, odds, percentages, labels), IBM Plex Sans is anything
    you read as a sentence, Barlow Condensed is what the Machine says (the call). Brackets carry meaning: yellow = relevant / landed,
    red = missed / not standing, dashed grey = void or nothing to say. */
-:root{
-  --void:#08090B; --panel:#0F1114; --line:#20252A; --text:#E3E6E1; --dim:#7B828A;
+/* themes (10 Dec 2026): every colour comes from these variables. BLACKBOX is the default */
+:root,[data-theme="blackbox"]{
+  --void:#08090B; --panel:#0F1114; --line:#20252A; --text:#E3E6E1; --dim:#7B828A; --mute:var(--mute);
   --admin:#F5C518; --threat:#E5484D; --win:#3DDC84; --voided:#F2F4F0;
+  --grid:rgba(227,230,225,.025); --glass:rgba(8,9,11,.92); --wash:rgba(245,197,24,.06);
+  color-scheme:dark}
+[data-theme="midnight"]{--void:#0A0F1C; --panel:#111829; --line:#1F2940; --text:#E6EAF5; --dim:#8590AD; --mute:#33405E;
+  --admin:#8AB4FF; --threat:#F87171; --win:#4ADE80; --voided:#E6EAF5; --grid:transparent; --glass:rgba(10,15,28,.92); --wash:rgba(138,180,255,.08)}
+[data-theme="graphite"]{--void:#141414; --panel:#1C1C1C; --line:#2C2C2C; --text:#EDEDED; --dim:#8E8E8E; --mute:#444;
+  --admin:#F2F2F2; --threat:#FF6B6B; --win:#7BD88F; --voided:#BDBDBD; --grid:transparent; --glass:rgba(20,20,20,.92); --wash:rgba(255,255,255,.05)}
+[data-theme="paper"]{--void:#F5F3EE; --panel:#FFFFFF; --line:#E3DFD5; --text:#1D1C1A; --dim:#6E6A61; --mute:#CFC9BC;
+  --admin:#9A6B00; --threat:#C2362E; --win:#1D7F46; --voided:#6E6A61; --grid:transparent; --glass:rgba(245,243,238,.94); --wash:rgba(154,107,0,.07);
+  color-scheme:light}
+[data-theme="chalk"]{--void:#EEF1F5; --panel:#FFFFFF; --line:#D6DCE4; --text:#111827; --dim:#5B6472; --mute:#C3CBD6;
+  --admin:#2557D6; --threat:#D02C2C; --win:#13803B; --voided:#5B6472; --grid:transparent; --glass:rgba(238,241,245,.94); --wash:rgba(37,87,214,.07);
+  color-scheme:light}
+[data-theme="pitch"]{--void:#08170F; --panel:#0E2317; --line:#1B3826; --text:#EAF4EC; --dim:#88A894; --mute:#2E5340;
+  --admin:#F4F1DE; --threat:#FF7A6B; --win:#9BE564; --voided:#C9D8CD;
+  --grid:rgba(244,241,222,.035); --glass:rgba(8,23,15,.92); --wash:rgba(244,241,222,.06)}
+[data-theme="floodlights"]{--void:#05070A; --panel:#0C1016; --line:#1A212B; --text:#F4F7FB; --dim:#8A95A5; --mute:#2C3644;
+  --admin:#A5E8FF; --threat:#FF6B81; --win:#62F0A8; --voided:#F4F7FB; --grid:transparent; --glass:rgba(5,7,10,.92); --wash:rgba(165,232,255,.07)}
+[data-theme="aurora"]{--void:#060A13; --panel:#0C1322; --line:#1A2640; --text:#E8F6F2; --dim:#7F96A8; --mute:#2A3A58;
+  --admin:#5EEAD4; --threat:#FB7185; --win:#A3E635; --voided:#C4B5FD; --grid:transparent; --glass:rgba(6,10,19,.9); --wash:rgba(94,234,212,.08)}
+[data-theme="crimson"]{--void:#110608; --panel:#1B0C0F; --line:#33171C; --text:#F7EAEB; --dim:#AA8A8F; --mute:#4D2A30;
+  --admin:#FF4D5E; --threat:#FFB020; --win:#5EE6A0; --voided:#F7EAEB; --grid:transparent; --glass:rgba(17,6,8,.92); --wash:rgba(255,77,94,.08)}
+:root{
   --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
   --sans:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --say:"Barlow Condensed", "Arial Narrow", sans-serif;
@@ -29,20 +53,20 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}   /* 9 Dec 2026: .boot's display:flex beat [hidden]: a fresh install opened on a black screen */
 html{background:var(--void);color:var(--text);font:400 15px/1.55 var(--sans);-webkit-text-size-adjust:100%}
-.head,.clock,.lbl,h2,.readout span,.nowline,.tag,.copy,.chip,nav button,.price,.sure,.held,.bell,.date,.brand,.boot,.stats span,.copyrow{font-family:var(--mono)}
+.head,.clock,.lbl,h2,.readout span,.nowline,.tag,.copy,.chip,nav button,.price,.held,.bell,.date,.brand,.boot,.stats span,.copyrow,.src-h span{font-family:var(--mono)}
 body{margin:0;padding:0 0 calc(72px + env(safe-area-inset-bottom));
-  background-image:linear-gradient(rgba(227,230,225,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(227,230,225,.025) 1px,transparent 1px);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
   background-size:24px 24px}
 main{max-width:560px;margin:0 auto;padding:12px var(--gut) 24px}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 :focus-visible{outline:1px solid var(--admin);outline-offset:3px}
 
 /* the system bar */
-.sys{position:sticky;top:0;z-index:30;background:rgba(8,9,11,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+.sys{position:sticky;top:0;z-index:30;background:var(--glass);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
   padding:calc(10px + env(safe-area-inset-top)) var(--gut) 10px}
 .sys div{max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.18em;font-size:13px}
-.brand img{width:24px;height:24px}
+.brand .logo{width:24px;height:24px}
 .wm{font:700 17px/1 var(--say);letter-spacing:.24em;color:var(--text)}
 .wm i{font-style:normal;color:var(--admin)}
 .clock{color:var(--dim);font-size:12px;letter-spacing:.06em}
@@ -95,8 +119,6 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .call.big .price b{font-size:40px}
 .subject.win .call.big .say{color:var(--win)} .subject.lose .call.big .say{color:var(--threat)}
 .lean-call .say{font-size:26px;color:var(--dim)}
-.sure{display:flex;justify-content:space-between;gap:10px;font-size:11px;letter-spacing:.04em;color:var(--dim);margin-top:5px}
-.sure b{color:var(--text);font-weight:600;font-size:12.5px}
 .subject.win .say,.subject.livewin .say{color:var(--win)} .subject.lose .say,.subject.livelose .say{color:var(--threat)}
 .subject.push .say,.subject.livevoid .say{color:var(--voided)}
 .mk{color:var(--dim);font-size:13px;margin-top:6px}
@@ -111,13 +133,8 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .bell{display:inline-block;margin-top:10px;color:var(--dim);font-size:11px;letter-spacing:.06em;border:1px solid var(--line);padding:5px 10px}
 .bell[aria-pressed="true"]{color:var(--admin)}
 
-/* the Machine's belief against an ordinary match */
-.meter{position:relative;height:6px;background:var(--line);margin:10px 0 2px}
-.meter i{position:absolute;left:0;top:0;bottom:0;background:#3A4047}
-.meter b{position:absolute;left:0;top:2px;bottom:2px;background:var(--admin)}
-.meter.big{height:12px;margin-top:18px} .meter.big b{top:3px;bottom:3px}
 .lean .lean-say{font-size:26px;color:var(--dim)}
-.lean .meter b{background:var(--text)}
+.lean .chips{display:flex;gap:6px;overflow-x:auto;margin:14px 0 2px;padding-bottom:4px;scrollbar-width:none}
 .chips{display:flex;gap:6px;overflow-x:auto;margin:14px 0 2px;padding-bottom:4px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;font-size:11px;letter-spacing:.06em;padding:6px 10px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}
@@ -182,7 +199,7 @@ h2 .cd{order:3;color:var(--admin);letter-spacing:.06em;text-transform:none;font-
 .story{margin-top:12px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center}
 .story .tale{grid-column:1/-1;margin:0 0 6px;font:500 15px/1.4 var(--sans);color:var(--text)}
 .lattice{display:grid;grid-template-columns:repeat(3,9px);grid-auto-rows:9px;gap:3px}
-.lattice i{border:1px solid #3A4047}
+.lattice i{border:1px solid var(--mute)}
 .lattice i.on{background:var(--admin);border-color:var(--admin)}
 .story .how{font:400 11px/1.5 var(--mono);letter-spacing:.03em;color:var(--dim)}
 .story .how b{color:var(--text);font-weight:600}
@@ -204,7 +221,7 @@ h2 .cd{order:3;color:var(--admin);letter-spacing:.06em;text-transform:none;font-
 .boot p{margin:4px 0;color:var(--dim);white-space:pre}
 .boot p b{color:var(--admin);font-weight:500}
 .boot.done{opacity:0;pointer-events:none}
-.boot img{width:56px;height:56px;margin-bottom:18px}
+.boot .logo{width:56px;height:56px;margin-bottom:18px}
 .boot-wm{font-size:34px;letter-spacing:.28em;margin-bottom:26px}
 
 /* readouts */
@@ -224,16 +241,12 @@ h2 .cd{order:3;color:var(--admin);letter-spacing:.06em;text-transform:none;font-
 .stats span{color:var(--dim);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
 .journal{font-size:13.5px;line-height:1.65;max-width:62ch}
 .cal{list-style:none;padding:0;margin:0}
-.doctrine{font:12px/1.7 var(--mono);white-space:pre-wrap;background:var(--panel);border-left:2px solid var(--admin);padding:12px 14px;margin:10px 0 0;color:var(--text);overflow-x:auto}
-.doctrine .k{color:var(--admin)} .doctrine .c{color:var(--dim)}
 .cal li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:12.5px}
-.cal li span:last-child{color:var(--dim);text-align:right}
+.cal li span:last-child{color:var(--dim);text-align:right;white-space:nowrap}
 details summary{cursor:pointer;color:var(--dim);font-size:12px;letter-spacing:.08em;margin-top:28px}
-.teaser{display:block;text-align:left;width:100%;font-size:13px}
-.teaser span{display:block;color:var(--admin);font-size:11px;letter-spacing:.12em;margin-top:6px}
 
 /* banner, buttons, sheets */
-.banner{display:block;width:100%;text-align:left;padding:12px 14px;border:1px solid var(--admin);margin:16px 0 0;background:rgba(245,197,24,.06)}
+.banner{display:block;width:100%;text-align:left;padding:12px 14px;border:1px solid var(--admin);margin:16px 0 0;background:var(--wash)}
 .banner b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--admin);margin-bottom:4px}
 .banner span{font-size:13px;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .banner::after{content:"Tap to read";display:block;margin-top:6px;font:11px var(--mono);letter-spacing:.06em;color:var(--dim)}
@@ -246,7 +259,7 @@ details summary{cursor:pointer;color:var(--dim);font-size:12px;letter-spacing:.0
 .row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
 
 /* tabs */
-nav{position:fixed;left:0;right:0;bottom:0;background:rgba(8,9,11,.96);border-top:1px solid var(--line);z-index:40;
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--glass);backdrop-filter:blur(8px);border-top:1px solid var(--line);z-index:40;
     padding:0 6px env(safe-area-inset-bottom);display:flex;justify-content:center}
 nav div{display:flex;max-width:560px;width:100%}
 nav button{flex:1;padding:9px 0 11px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);position:relative;white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:4px}
@@ -255,7 +268,6 @@ nav svg .f{fill:currentColor;stroke:none}
 nav button[aria-current="page"]{color:var(--text)}
 nav button[aria-current="page"] svg{stroke:var(--admin)} nav button[aria-current="page"] svg .f{fill:var(--admin)}
 nav button[aria-current="page"]::before{content:"";position:absolute;left:30%;right:30%;top:0;height:2px;background:var(--admin)}
-/* the BRAIN screen: the Machine at work */
 .feeds small{color:var(--dim);font-size:11px}
 .warn{margin-top:8px;padding:6px 8px;border-left:2px solid var(--threat);font-size:12px;line-height:1.45;color:var(--text)}
 .light{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px;background:var(--dim)}
@@ -265,30 +277,40 @@ nav button[aria-current="page"]::before{content:"";position:absolute;left:30%;ri
 .pipe li{position:relative;padding:0 0 14px 18px;font-size:12.5px;color:var(--dim)}
 .pipe li::before{content:"";position:absolute;left:-4px;top:6px;width:7px;height:7px;background:var(--admin)}
 .pipe li b{display:block;color:var(--text);font-weight:500;font-size:13px;letter-spacing:.04em}
-.mem{display:flex;gap:3px;align-items:center;margin:6px 0 0;font-size:11px;color:var(--dim)}
-.mem i{width:14px;height:14px;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:9px;color:var(--void);font-weight:600}
-.mem .W{background:var(--win)} .mem .D{background:var(--voided)} .mem .L{background:var(--threat)}
-.mem span{min-width:92px;max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:6px}
-.bar3{display:flex;height:10px;margin:10px 0 4px;gap:2px}
-.bar3 i{display:block;height:100%} .bar3 .h{background:var(--admin)} .bar3 .d{background:#3A4047} .bar3 .a{background:var(--text)}
-.leg{display:flex;justify-content:space-between;font-size:11px;color:var(--dim)}
-.simline{font-size:12px;color:var(--dim);margin-top:8px}
-.simline b{color:var(--text);font-weight:500}
-.num{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);font-size:12.5px}
-.num b{font:600 22px/1 var(--say);color:var(--admin);margin-right:8px}
-.subject.quiet .num b{color:var(--dim)}
+.subject.quiet /* the MIND screen */
+.feeds small{color:var(--dim);font-size:11px}
+.pipe{list-style:none;padding:0;margin:16px 0 0;border-left:1px solid var(--line)}
+.pipe li{position:relative;padding:0 0 14px 18px;font-size:13px;color:var(--dim)}
+.pipe li::before{content:"";position:absolute;left:-4px;top:7px;width:7px;height:7px;background:var(--admin)}
+.pipe li b{display:block;color:var(--text);font-weight:500;font-size:14px}
+.src{padding:14px 0;border-top:1px solid var(--line)}
+.src-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.src-h b{font-weight:500}
+.src-h span{font:12px var(--mono);color:var(--dim);white-space:nowrap}
+.src-h span.no{color:var(--threat)} .src-h span.yes{color:var(--win)}
+.tally{display:flex;gap:2px;margin:10px 0 0;height:6px}
+.tally i{flex:1;background:var(--win)} .tally i.x{background:var(--threat)}
+.src details summary{margin-top:8px;font-size:12px}
+.src details li{font-size:12.5px;color:var(--dim);padding:6px 0;border-top:1px dashed var(--line)}
+.big-num{font:600 56px/1 var(--say);margin:14px 0 2px}
+/* themes */
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.sw{border:1px solid var(--line);padding:10px 8px 8px;text-align:left;font-size:12px;display:flex;flex-direction:column;gap:8px}
+.sw[aria-pressed="true"]{border-color:var(--admin);color:var(--admin)}
+.sw .dots{display:flex;height:18px;outline:1px solid var(--line)}
+.sw .dots i{flex:1}
 @media (prefers-reduced-motion: reduce){ .type::after,.nowline::before{animation:none} }
 </style>
 </head>
 <body>
 <div class="boot" id="boot" hidden></div>
-<header class="sys"><div><span class="brand"><img src="logo.svg" alt=""><span class="wm">BLACK<i>BOX</i></span></span><span class="clock" id="clock"></span></div></header>
+<header class="sys"><div><span class="brand"><svg class="logo" viewBox="0 0 96 96" aria-hidden="true"><path d="M12 36V12H36 M60 12H84V36 M84 60V84H60 M36 84H12V60" fill="none" stroke="var(--admin)" stroke-width="7" stroke-linecap="square"/><rect x="35" y="35" width="26" height="26" fill="var(--admin)"/></svg><span class="wm">BLACK<i>BOX</i></span></span><span class="clock" id="clock"></span></div></header>
 <main>
   <section data-tab="brief" id="tab-brief"></section>
   <section data-tab="machine" id="tab-machine" hidden></section>
   <section data-tab="finch" id="tab-finch" hidden></section>
   <section data-tab="number" id="tab-number" hidden></section>
-  <section data-tab="brain" id="tab-brain" hidden></section>
+  <section data-tab="mind" id="tab-mind" hidden></section>
 </main>
 
 <nav aria-label="BLACKBOX"><div>
@@ -296,7 +318,7 @@ nav button[aria-current="page"]::before{content:"";position:absolute;left:30%;ri
   <button data-go="machine"><svg viewBox="0 0 24 24"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><rect x="9" y="9" width="6" height="6" class="f"/></svg><span>Relevant</span></button>
   <button data-go="finch"><svg viewBox="0 0 24 24"><path d="M12 3.5 19.5 12 12 20.5 4.5 12z"/><path d="M4.5 12h15M12 3.5 9.5 12l2.5 8.5 2.5-8.5z"/></svg><span>Asset</span></button>
   <button data-go="number"><svg viewBox="0 0 24 24"><path d="M3 16c3-3.5 6-3.5 9 0s6 3.5 9 0"/><path d="M3 11c3-3.5 6-3.5 9 0s6 3.5 9 0"/><path d="M3 6c3-3.5 6-3.5 9 0s6 3.5 9 0"/></svg><span>Lights</span></button>
-  <button data-go="brain"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="12" cy="17" r="2.2" class="f"/><circle cx="6" cy="17" r="1.6"/><circle cx="18" cy="17" r="1.6"/><path d="M7.6 8.3 10.6 15.4M16.4 8.3l-3 7.1M8 7h8M7.6 17h2.2M14.2 17h2.2"/></svg><span>Brain</span></button>
+  <button data-go="mind"><svg viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3" class="f"/></svg><span>Mind</span></button>
 </div></nav>
 
 <div class="sheet" id="hello" hidden>
@@ -317,15 +339,14 @@ nav button[aria-current="page"]::before{content:"";position:absolute;left:30%;ri
   <div class="box"><button class="me" id="dclose">Back</button><div id="dbody"></div></div>
 </div>
 
-<div class="sheet" id="evidence" hidden>
-  <div class="box"><button class="me" id="eclose">Back</button><div id="ebody"></div></div>
-</div>
 
 <div class="sheet" id="settings" hidden>
   <div class="box">
     <p class="lbl">Configuration</p>
     <h1>Settings</h1>
     <div class="row"><span id="whoami"></span><button class="me" id="rename">Change name</button></div>
+    <h2>Theme</h2>
+    <div class="themes" id="themes"></div>
     <h2>Notifications</h2>
     <div id="toggles"></div>
     <button class="btn" id="sdone">Done</button>
@@ -352,12 +373,12 @@ const mkName = (m, f) => m.replace(/^Home Team\b/, f.home).replace(/^Away Team\b
 const tag = r => r ? `<span class="tag ${r}">${RESULT[r]}</span>` : "";
 async function getJSON(u){ const r = await fetch(u, {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
 let NAME = store.get("vigil.name");
-let DOC = null, SUM = null, NUMBER = null, FINCH = null, REPORT = null, UPDATE = null, DOCTRINE = null;
+let DOC = null, SUM = null, NUMBER = null, FINCH = null, UPDATE = null, MIND = null;
 
 /* ------------------------------------------------------------- navigation */
 /* every tab and sheet is a step in history: the phone's back button returns
    to the screen you were on, and only leaves the app from the first one */
-const LAYERS = ["settings", "evidence", "dossier", "record"];
+const LAYERS = ["settings", "dossier", "record"];
 let CUR = null;
 function openLayer(id){ LAYERS.forEach(l => $("#" + l).hidden = l !== id); history.pushState({tab: CUR, layer: id}, ""); }
 function closeLayer(){ if (history.state?.layer) history.back(); else LAYERS.forEach(l => $("#" + l).hidden = true); }
@@ -367,7 +388,7 @@ window.addEventListener("popstate", e => {
   if (s.tab && s.tab !== CUR) show(s.tab, true);
 });
 function show(tab, fromHistory){
-  if (!["brief", "machine", "finch", "number", "brain"].includes(tab)) tab = "brief";
+  if (!["brief", "machine", "finch", "number", "mind"].includes(tab)) tab = "brief";
   if (!fromHistory && CUR && CUR !== tab) history.pushState({tab}, "");
   else if (!CUR) history.replaceState({tab}, "");
   CUR = tab;
@@ -375,7 +396,7 @@ function show(tab, fromHistory){
   document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "page" : "false"));
   store.set("vigil.tab", tab);
   window.scrollTo(0, 0);
-  Promise.resolve(({brief: renderBrief, machine: renderMachine, finch: () => renderSlip("finch"), number: () => renderSlip("number"), brain: renderBrain})[tab]()).then(pollLive);
+  Promise.resolve(({brief: renderBrief, machine: renderMachine, finch: () => renderSlip("finch"), number: () => renderSlip("number"), mind: renderMind})[tab]()).then(pollLive);
 }
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => show(b.dataset.go));
 
@@ -543,9 +564,9 @@ async function renderBrief(){
       <button class="tile wide" data-go2="machine"><span class="lbl">Tonight</span><b>${calls.length} ${calls.length === 1 ? "call" : "calls"}</b>
         <small>${DOC.studied || 0} matches watched, ${calls.length} relevant${next ? `. Next: ${esc(next.home)} v ${esc(next.away)}, <span data-cd="${esc(next.kickoff)}">${countdown(next.kickoff)}</span>` : done.length ? `. ${won} landed, ${done.length - won} missed` : ""}</small></button>
       <button class="tile ${one ? one.withdrawn ? "quiet" : one.result || "" : "quiet"}" data-go2="finch"><span class="lbl">The Asset</span>
-        ${one ? `<span class="t-say">${esc(callName(one, one))}</span><small>${orLine(one) ? "" : esc(mkName(one.market, one)) + "<br>"}${esc(one.home)} v ${esc(one.away)}</small><b style="font-size:26px">${one.min_odds ? one.min_odds.toFixed(2) : ""}</b>` : `<b>Silent</b><small>Nothing met his standard</small>`}</button>
+        ${one ? `<span class="t-say">${esc(callName(one, one))}</span><small>${orLine(one) ? "" : esc(mkName(one.market, one)) + "<br>"}${esc(one.home)} v ${esc(one.away)}</small><b style="font-size:26px">${one.min_odds ? one.min_odds.toFixed(2) : ""}</b>` : `<b>Silent</b><small>Nothing in its band held everywhere</small>`}</button>
       <button class="tile ${s?.number ? s.result || "" : "quiet"}" data-go2="number"><span class="lbl">Northern Lights</span>
-        ${s?.number ? `<b>${s.number.toFixed(2)}</b><small>${s.legs.filter(l => !l.withdrawn).length} legs${s.result ? `, ${s.result === "win" ? "landed" : "fell"}` : ""}</small>` : `<b>Silent</b><small>Fewer than two sure calls</small>`}</button>
+        ${s?.number ? `<b>${s.number.toFixed(2)}</b><small>${s.legs.filter(l => !l.withdrawn).length} legs${s.result ? `, ${s.result === "win" ? "landed" : "fell"}` : ""}</small>` : `<b>Silent</b><small>Fewer than six calls held everywhere</small>`}</button>
     </div>
     <div class="readout">
       <div><b>${DOC.studied || 0}</b><span>Observed</span></div>
@@ -557,10 +578,9 @@ async function renderBrief(){
     ${stillOpen().length ? `<h2 class="carry-h">From yesterday, still to settle</h2>${stillOpen().map(carriedHTML).join("")}` : ""}
     ${next ? `<h2>Next up<span class="cd" data-cd="${esc(next.kickoff)}">${countdown(next.kickoff)}</span></h2>${callHTML(next)}` : ""}
     ${calls.length ? `<h2>Tonight's calls</h2><div class="rows">${calls.map(f => rowHTML(f)).join("")}</div>` : ""}
-    <h2>Audit</h2><button class="subject quiet teaser" id="bevid">Is the Machine right? Judged by the market's closing price, a classic model and the results, under rules written down in advance.<span>OPEN THE EVIDENCE</span></button>`;
+`;
   typeOut($("#greet"), `${part}${NAME ? ", " + NAME : ""}.`);
   $("#me").onclick = openSettings;
-  $("#bevid").onclick = openEvidence;
   $("#upd")?.addEventListener("click", () => { store.set("vigil.update.seen", UPDATE.id); show("machine"); });
   box.querySelectorAll("[data-go2]").forEach(b => b.onclick = () => show(b.dataset.go2));
   bindBells(box);
@@ -629,25 +649,6 @@ function openDossier(id, isLean){
     <ul class="cal jury">${c.jury.map(j => `<li><span><b>${esc(j.juror)}</b><br>${esc(j.said)}</span><span class="${j.yes === true ? "yes" : j.yes === false ? "no" : "sil"}">${j.yes === true ? "Yes" : j.yes === false ? "No" : "Silent"}</span></li>`).join("")}</ul>`);
   $("#dbody").querySelectorAll("[data-jump]").forEach(b => b.onclick = () => document.getElementById(b.dataset.jump)?.scrollIntoView({behavior: "smooth", block: "start"}));
   $("#copyd")?.addEventListener("click", e => copyText(slipLine(c, f), e.target));
-  openLayer("dossier");
-}
-function juryDossier(f, c, isLean){
-  const rows = [
-    ["Classification", isLean ? "Irrelevant" : "Relevant"],
-    ["The call", orLine(c) || `${sideName(c.selection, {...f, market: c.market})}, ${mkName(c.market, f)}`],
-    ["The verdict", verdictLine(c)],
-    ["Price", c.min_odds ? Number(c.min_odds).toFixed(2) : "–"],
-    ...(f.final_score ? [["Full time (90 minutes)", f.final_score]] : []),
-    ...(c.result ? [["Outcome", RESULT[c.result]]] : []),
-  ];
-  $("#dbody").innerHTML = `<p class="lbl">Subject / ${esc(f.competition)}</p><h1>${esc(f.home)} v ${esc(f.away)}</h1>
-    <p class="date">${fmt(f.kickoff, {weekday:"long", day:"numeric", month:"long"})}, ${hhmm(f.kickoff)}</p>
-    <ul class="cal" style="margin-top:16px">${rows.map(([a, b]) => `<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join("")}</ul>
-    <h2>The jury</h2>
-    <ul class="cal jury">${c.jury.map(j => `<li><span>${j.juror ? `<b>${esc(j.juror)}</b><br>` : ""}${esc(j.said)}</span><span class="${j.yes === true ? "yes" : j.yes === false ? "no" : "sil"}">${j.yes === true ? "Yes" : j.yes === false ? "No" : "Silent"}</span></li>`).join("")}</ul>
-    <p class="journal" style="margin-top:18px">${isLean
-      ? "Hung jury: close, but short of a verdict. Not a call and never counted as one."
-      : "Relevant: at least seven of the twelve jurors said yes and no more than one said no. Each juror asks the same question, would this call have won, of a different slice of the past: the record at this ground, the last three games, the game after a result like the last one, sides from the same half of the table, the second halves, rest, this fixture at this ground, team news and the bookmakers. The Foreman makes sure enough of them could see the case. No models, no percentages."}</p>`;
   openLayer("dossier");
 }
 let TYPED = false;
@@ -729,62 +730,14 @@ function renderMachine(){
   const quiet = (DOC?.irrelevant || []).slice().sort((a, b) => a.kickoff.localeCompare(b.kickoff));
   if (quiet.length) h += `<h2>Irrelevant</h2><p class="note" style="margin-top:0">Matches it observed and knows nothing special about. Its lean on each, for what it's worth: not a call, never counted as one, kept as the control its real calls are measured against.</p>${quiet.map(leanHTML).join("")}`;
   if (r.graded) h += `<h2>Record</h2><div class="stats"><div><b>${r.wins}/${r.graded}</b><span>landed</span></div><div><b>${r.graded - r.wins}</b><span>missed</span></div></div>`;
-  h += `<div id="report"></div>`;
   box.innerHTML = h;
   box.querySelectorAll("[data-lg]").forEach(b => b.onclick = () => { LEAGUE = b.dataset.lg === "All" ? null : b.dataset.lg; renderMachine(); });
   box.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { VIEW = b.dataset.view; store.set("bb.view", VIEW); renderMachine(); });
   $("#copyall")?.addEventListener("click", e => copyText(open_.map(f => slipLine(f.pick, f)).join("\n"), e.target));
   bindBells(box);
   bindDossiers(box);
-  drawReport();
 }
-function drawReport(){
-  const el = $("#report"), r = REPORT; if (!el || !r) return;
-  el.innerHTML = `<details><summary>The Machine on itself</summary>
-    <p class="journal">${esc(r.journal)}</p>
-    ${r.version ? `<p class="note">${esc(r.version)}</p>` : ""}
-    ${(r.calibration || []).length ? `<h2>Does it land as it expects?</h2><ul class="cal">${r.calibration.slice(0, 10).map(c =>
-      `<li><span>${esc(c.family)}</span><span>${c.won >= c.said - .03 ? "lands as it expects" : "lands below what it expects"}</span></li>`).join("")}</ul>` : ""}
-    ${(r.blind_spots || []).length ? `<h2>Where it was blind</h2><ul class="cal">${r.blind_spots.slice(0, 6).map(b =>
-      `<li><span>${esc(b.match)}, ${esc(b.final || "")}</span><span>${esc(b.what)}</span></li>`).join("")}</ul>` : ""}
-  </details>`;
-}
-
 /* ------------------------------------------------------------- The Number and Finch */
-let BRAIN = null, TRACK = null;
-function trackHTML(){
-  const t = TRACK, a = t?.all;
-  if (!a?.graded) return "";
-  const pc = x => Math.round(100 * x);
-  const word = s => s === "below" ? "below what it said" : s === "above" ? "better than it said" : "as it said";
-  const row = (name, x) => `<li><span>${esc(name)}<br><small>${x.graded} graded, average odds ${x.avg_odds ?? "–"}</small></span><span class="${x.state === "below" ? "no" : "yes"}">${Math.round(x.landed * x.graded)} of ${x.graded} won, ${word(x.state)}</span></li>`;
-  return `<h2>Its track record</h2>
-    <div class="readout"><div><b>${a.graded}</b><span>Picks graded</span></div><div class="g"><b>${Math.round(a.landed * a.graded)}</b><span>Won</span></div>
-      <div><b>${Math.round(t.recent.landed * t.recent.graded)}/${t.recent.graded}</b><span>Lately</span></div></div>
-    <p class="note">Since brain v2 took over on 5 December, landing ${word(a.state)}. If the last ${t.recent.of} land clearly below what it expected, it flags itself.</p>
-    <ul class="cal jury">${Object.entries(t.rules).filter(([, x]) => x.graded).map(([k, x]) => row(`Rules ${k}`, x)).join("")}
-      ${(t.kinds || []).slice(0, 8).map(x => row(x.kind, x)).join("")}</ul>
-    ${t.questioning && (t.questioning.held.graded || t.questioning.broke.graded) ? `<h2>Does the questioning warn it?</h2>
-      <p class="note">Every pick is questioned before kickoff. If the questioning means anything, picks that broke under a question should miss more often than picks that held.</p>
-      <ul class="cal jury">${t.questioning.held.graded ? row("Held under every question", t.questioning.held) : ""}${t.questioning.broke.graded ? row("Broke under at least one", t.questioning.broke) : ""}</ul>` : ""}`;
-}
-const memStrip = (name, m) => `<div class="mem"><span>${esc(name)}</span>${(m || []).map(g =>
-  `<i class="${g.r}" title="${esc(g.d)}: ${g.v === "H" ? "v" : "at"} ${esc(g.o)} ${g.s}-${g.c}">${g.r}</i>`).join("")}</div>`;
-const n0 = x => Number(x).toLocaleString("en-GB");
-function brainCard(s){
-  const r = s.reading, m = s.sims, pc = x => Math.round(100 * x);
-  const n = s.number;
-  return `<article class="subject ${n ? "" : "quiet"}" data-brain="${esc(s.fixture_id)}" style="cursor:pointer">
-    <div class="head"><span>${esc(s.competition)}, ${hhmm(s.kickoff)}</span><span class="st">${n ? "Relevant" : "Irrelevant"}</span></div>
-    <div class="match">${esc(s.home)} v ${esc(s.away)}</div>
-    ${memStrip(s.home, s.memory.home)}${memStrip(s.away, s.memory.away)}
-    <div class="bar3" aria-hidden="true"><i class="h" style="width:${pc(r.home)}%"></i><i class="d" style="width:${pc(r.draw)}%"></i><i class="a" style="width:${pc(r.away)}%"></i></div>
-    <div class="leg"><span>${esc(s.home)}</span><span>Draw</span><span>${esc(s.away)}</span></div>
-    <div class="simline">Played ${n0(m.n)} times: <b>${n0(m.home)}</b> home wins, <b>${n0(m.draw)}</b> draws, <b>${n0(m.away)}</b> away wins. Most often <b>${esc(m.common[0][0])}</b>.</div>
-    <div class="num">${n ? `<b>${esc(orLine(n) || sideName(n.selection, {...s, market: n.market}))}</b>${orLine(n) ? "" : esc(mkName(n.market, s))}${n.odds ? `, ${Number(n.odds).toFixed(2)}` : ""}${tag(n.result)}`
-                         : `<b>No number</b>Nothing here it trusts enough`}</div>
-  </article>`;
-}
 function fileHTML(s){
   const f = s.file;
   if (!f) return "";
@@ -851,111 +804,6 @@ function questionsHTML(c){     // the Socratic step: the call asked again with o
     <ul class="cal ask">${q.map(x => `<li><span>${esc(x.q)}</span><span class="${x.held ? "yes" : "no"}">${x.held ? "held" : "broke"}</span></li>`).join("")}</ul>
     <p class="note">${broke ? `It broke under ${broke === 1 ? "one question" : broke + " questions"}: the call leans on that support.` : "It held under every question: no single thing carries it."}</p>`;
 }
-function readerHTML(s){
-  const r = s.reader;
-  if (!r) return "";
-  const out = side => ((r[side] || {}).out || []).map(o => `${esc(o.player)} (${esc(o.reason)}${o.until ? `, back ${esc(o.until)}` : ""})`).join(", ") || "nobody reported";
-  const sideInfo = (name, side) => { const x = r[side] || {};
-    return `<li><span>${esc(name)}${x.manager ? `, ${esc(x.manager)}` : ""}</span><span>Out: ${out(side)}</span></li>`; };
-  return `<h2>What the Reader found</h2>
-    ${r.context ? `<p class="journal">${esc(r.context)}</p>` : ""}
-    <ul class="cal">${sideInfo(s.home, "home")}${sideInfo(s.away, "away")}</ul>`;
-}
-function openBrain(id){
-  const s = (BRAIN?.subjects || []).find(x => String(x.fixture_id) === String(id));
-  if (!s) return;
-  const r = s.reading, m = s.sims, pc = x => Math.round(100 * x);
-  const memList = (name, mm) => `<h2>${esc(name)}: what it remembers</h2><ul class="cal">${(mm || []).slice().reverse().map(g =>
-    `<li><span>${fmt(g.d, {day:"numeric", month:"short"})}, ${g.v === "H" ? "v" : "at"} ${esc(g.o)}</span><span class="${g.r === "W" ? "yes" : g.r === "L" ? "no" : ""}">${g.s}-${g.c}</span></li>`).join("")}</ul>`;
-  $("#dbody").innerHTML = `<p class="lbl">Subject / ${esc(s.competition)}</p><h1>${esc(s.home)} v ${esc(s.away)}</h1>
-    <p class="date">${fmt(s.kickoff, {weekday:"long", day:"numeric", month:"long"})}, ${hhmm(s.kickoff)}</p>
-    <h2>What it read</h2>
-    <ul class="cal">
-      <li><span>Expected goals</span><span>${r.xg[0].toFixed(1)} – ${r.xg[1].toFixed(1)}</span></li>
-      <li><span>Likeliest scorelines</span><span>${r.top.map(([sc]) => sc).join(", ")}</span></li>
-      <li><span>Corners / cards expected</span><span>${r.corners[0]}–${r.corners[1]} / ${r.cards[0]}–${r.cards[1]}</span></li>
-    </ul>
-    <h2>${n0(m.n)} simulated matches</h2>
-    <ul class="cal">
-      <li><span>${esc(s.home)} won</span><span>${n0(m.home)}</span></li><li><span>Draw</span><span>${n0(m.draw)}</span></li>
-      <li><span>${esc(s.away)} won</span><span>${n0(m.away)}</span></li><li><span>3 or more goals</span><span>${n0(m.over25)}</span></li>
-      <li><span>Both teams scored</span><span>${n0(m.btts)}</span></li>
-      <li><span>Most common scores</span><span>${m.common.map(([sc, c]) => `${sc} ×${n0(c)}`).join(", ")}</span></li>
-    </ul>
-    ${fileHTML(s)}
-    ${(s.top || []).length ? `<h2>Its surest calls tonight</h2><ul class="cal">${s.top.map((c, i) =>
-      `<li><span>${i ? "" : "<b>The number:</b> "}${esc(orLine(c) || `${sideName(c.selection, {...s, market: c.market})}, ${mkName(c.market, s)}`)}</span><span>${Math.round(100 * c.p)}% at ${Number(c.price).toFixed(2)}</span></li>`).join("")}</ul>` : ""}
-    ${readerHTML(s)}
-    <h2>The number</h2>
-    <p class="journal">${s.number ? `${esc(orLine(s.number) || `${sideName(s.number.selection, {...s, market: s.number.market})}, ${mkName(s.number.market, s)}`)}${s.number.odds ? ` at ${Number(s.number.odds).toFixed(2)}` : ""}.`
-      : "No number. Nothing on this match was both well above an ordinary match and more likely than not."}</p>
-    ${memList(s.home, s.memory.home)}${memList(s.away, s.memory.away)}`;
-  openLayer("dossier");
-}
-async function renderPrinciples(){
-  const el = $("#principlesbox"); if (!el) return;
-  const D = DOCTRINE || await getJSON("doctrine.json").catch(() => null);
-  const P = D?.principles || []; if (!P.length) return;
-  el.innerHTML = `<h2>How it thinks</h2>
-    <p class="note">Its first principles, written by Admin as Finch taught his Machine with chess. It can never change them.</p>
-    <ul class="cal feeds">${P.map(t => { const [head, ...rest] = t.split(". ");
-      return `<li><span><b>${esc(head)}.</b><br><small>${esc(rest.join(". "))}</small></span><span></span></li>`; }).join("")}</ul>`;
-}
-async function renderWiki(){
-  // facts from Wikipedia and Wikidata (managers, squads, grounds): read every day, never a calculation
-  const el = $("#wikibox"); if (!el) return;
-  const W = await getJSON("wiki.json").catch(() => null);
-  if (!W || !W.clubs_known) return;
-  const facts = (W.matches || []).filter(m => m.facts.length);
-  const ch = (W.changes || []).slice(0, 15);
-  el.innerHTML = `<h2>From Wikipedia</h2>
-    <p class="note">${n0(W.clubs_known)} clubs read fresh every day: managers, squads, grounds. An edit counts once it has stood three hours.</p>
-    ${facts.length ? `<ul class="cal feeds">${facts.map(m => `<li><span>${esc(m.home.club)} v ${esc(m.away.club)}<br><small>${m.facts.map(esc).join("<br>")}</small></span><span></span></li>`).join("")}</ul>` : ""}
-    ${ch.length ? `<p class="lbl" style="margin-top:12px">What changed lately</p><ul class="cal feeds">${ch.map(c => `<li><span>${esc(c.club)}<br><small>${esc(c.what === "manager" ? `Manager: ${c.from} to ${c.to}` : `${c.player} ${c.what}`)}</small></span><span>${fmt(c.day, {day:"numeric", month:"short"})}</span></li>`).join("")}</ul>` : ""}`;
-}
-async function renderBrain(){
-  const box = $("#tab-brain");
-  BRAIN = BRAIN || await getJSON("brain.json").catch(() => null);
-  TRACK = TRACK || await getJSON("track.json").catch(() => null);
-  if (!BRAIN) { box.innerHTML = `<p class="lbl">The Machine</p><h1>Not awake yet</h1><p class="lead">The new brain publishes its first reading after the night run.</p>`; return; }
-  const f = BRAIN.feeds || {}, S = BRAIN.subjects || [], rel = S.filter(s => s.number).length;
-  const v = (BRAIN.versions || []).filter(x => x.adopted), cur = v[v.length - 1];
-  box.innerHTML = `<p class="lbl" style="margin-top:6px">The Machine</p>
-    <h1>It studied ${S.length} matches tonight.</h1>
-    <p class="lead">${rel} were relevant. Everything below is what it saw and did, in order.</p>
-    <div class="readout"><div><b>${n0(f.matches || 0)}</b><span>Matches in memory</span></div><div><b>${n0(f.clubs || 0)}</b><span>Clubs watched</span></div>
-      <div class="y"><b>${S.length}</b><span>Studied</span></div><div class="g"><b>${rel}</b><span>Relevant</span></div></div>
-    <ol class="pipe">
-      <li><b>Feeds</b>Every match on record in ${f.leagues || "–"} competitions, up to ${f.latest ? fmt(f.latest, {day:"numeric", month:"long"}) : "–"}: goals, half-times, shots, corners, cards and what the bookmakers expected.</li>
-      <li><b>Memory</b>Each club is remembered through its last 20 matches. What to keep and what to forget, it learned by itself; nobody wrote it.</li>
-      <li><b>Reading</b>Both memories read together: every scoreline from 0-0 to 6-6, corners and cards.</li>
-      <li><b>Simulations</b>Each match played 10,000 times from that reading.</li>
-      <li><b>The file</b>The fixture's last meetings, both clubs' runs against their records, the managers, the table, rest and pile-ups.</li>
-      <li><b>The questioning</b>Before it speaks, it asks itself the same question three more times, each time without one thing it leaned on. A call that collapses is never published.</li>
-      <li><b>The number</b>Every market read the same way, none favoured. The pick is the call it is most sure of at 1.30 or more, by its own price; bookmakers' numbers play no part in the choice.</li>
-    </ol>
-    ${(BRAIN.health || []).length ? `<h2>Its feeds</h2>
-    <ul class="cal feeds">${BRAIN.health.map(h => `<li><span><i class="light ${h.light}" aria-hidden="true"></i>${esc(h.name)}<br><small>${esc(h.detail || "")}</small></span><span>${h.light === "off" ? "Off" : h.latest ? fmt(h.latest, {day:"numeric", month:"short"}) : "Never"}</span></li>`).join("")}</ul>
-    <p class="note">Green: fresh. Yellow: late. Red: dark. The Machine checks every feed every night.</p>` : ""}
-    ${BRAIN.watch ? `<h2>What it watches</h2>
-      <p class="note">${BRAIN.watch.leagues.length} leagues, ${esc(BRAIN.watch.europe.join(", "))}, the ${esc(BRAIN.watch.cups.join(", "))} from the quarter-finals${BRAIN.watch.international ? `, and national teams whenever they play (${BRAIN.watch.international.length} competitions, read by their own brain: goal calls only)` : ""}. Fewer leagues, read properly. Every other league it knows still teaches it. Managers for today's clubs are read again every 2 hours: a sacking reaches the calls the same day.</p>
-      <p class="note">${BRAIN.watch.leagues.map(esc).join(" / ")}</p>` : ""}
-    <div id="principlesbox"></div>
-    <div id="wikibox"></div>
-    ${trackHTML()}
-    <h2>Tonight</h2>${S.map(brainCard).join("") || `<p class="note">Nothing to study tonight.</p>`}
-    <h2>The Reader</h2>
-    ${BRAIN.reader?.on
-      ? `<p class="note">On. It reads team news, injuries and the managers for tonight's matches with your API key: $${BRAIN.reader.spent.toFixed(2)} of $${BRAIN.reader.cap} used, ${BRAIN.reader.matches} matches read. It stops by itself at the limit. What it learns about each club (manager, who's out) is kept in its notebook after the key runs out.</p>`
-      : `<p class="note">Off. The Machine works fully without it. To switch it on, add a GitHub secret named <b>ANTHROPIC_API_KEY</b> (repository Settings, then Secrets and variables, then Actions). It turns itself on at the next night run, and stops by itself before your credit runs out.</p>`}
-    <h2>How it upgrades itself</h2>
-    <p class="note">Every night it watches the results and every club's memory moves on. Every night it also rebuilds itself from scratch, and the new version takes over only if it reads the most recent weeks at least as well.</p>
-    <ul class="cal" style="margin-top:12px">${(BRAIN.versions || []).slice().reverse().map(x => `<li><span>${esc(x.version)}, ${fmt(x.date, {day:"numeric", month:"short", year:"numeric"})}</span><span>${x.adopted ? "Took over" : "Kept the current one"}${x.judged_on ? `, judged on ${n0(x.judged_on)} matches` : ""}</span></li>`).join("")}</ul>
-    ${cur ? `<p class="note">Live now: ${esc(cur.version)}, built ${fmt(cur.date, {day:"numeric", month:"long"})}.</p>` : ""}`;
-  box.querySelectorAll("[data-brain]").forEach(a => a.onclick = () => openBrain(a.dataset.brain));
-  renderPrinciples();
-  renderWiki();
-}
 async function renderSlip(kind){
   if (kind === "finch") return renderFinch();
   const box = $("#tab-number"), s = NUMBER;
@@ -971,27 +819,9 @@ async function renderSlip(kind){
         ${l.withdrawn ? `<div class="mk">Withdrawn.</div>` : ""}${mgrLine(l)}</div>`).join("")}`
     : `<div class="subject quiet"><div class="silent">No acca today.</div><p class="note">Fewer than six matches had a call that held in every scenario.</p></div>`}
     <p class="note" style="margin-top:22px">The day's acca: six to eight legs, one per match, never above 10.00. Each leg is that match's surest call, backed by its story and held in all twelve scenarios. The surest legs go in first, as long as the total stays at or under 10.00. Fewer than six, and there is no acca.</p>`;
-}
-function doctrineHTML(){
-  const D = DOCTRINE; if (!D) return "";
-  const lines = esc(D.text || "").split("\n").map(l => l.startsWith("#") ? `<span class="c">${l}</span>`
-    : l.replace(/^(DOCTRINE|SPEAK WHEN ABOVE NORMAL|LIMIT|LISTEN|IGNORE|NUMBER SURE|ONE ODDS|MUTABLE)/, m => `<span class="k">${m}</span>`)).join("\n");
-  const tr = (D.trials || []).slice(0, 6).map(x => `<li><span>${esc(x.change)}</span><span>${x.wins ? "passed" : "rejected"}</span></li>`).join("");
-  const pr = (D.principles || []).map(t => { const [head, ...rest] = t.split(". "); return `<li><span><b>${esc(head)}.</b><br><small>${esc(rest.join(". "))}</small></span><span></span></li>`; }).join("");
-  return `${pr ? `<h2>Its first principles</h2>
-    <p class="note" style="margin-top:0">Written by Admin, as Finch taught his Machine with chess: how it thinks before any number. It can never change them.</p>
-    <ul class="cal feeds">${pr}</ul>` : ""}
-    <h2>The Doctrine</h2>
-    <p class="note" style="margin-top:0">How the Machine thinks, in its own language. It may revise the parts marked MUTABLE, one step at a time, at most every 28 days, and only when the change beats the current Doctrine blind on two separate halves of seasons it never saw.</p>
-    <div class="doctrine">${lines}</div>
-    ${D.adopted ? `<p class="note">Last revision: ${esc(D.adopted.change)} (${esc(D.adopted.doctrine)}, from ${esc(D.adopted.from)}).</p>` : ""}
-    ${D.waiting ? `<p class="note">${esc(D.waiting)}.</p>` : ""}
-    ${tr ? `<h2>Its last trials${D.date ? `, ${fmt(D.date + "T12:00:00Z", {day:"numeric", month:"short"})}` : ""}</h2><ul class="cal">${tr}</ul>` : `<p class="note">${esc(D.note || "")}</p>`}
-    <p class="note"><a href="https://github.com/Saintx10/pick-engine/actions/workflows/doctrine.yml" style="color:var(--admin)">Admin's veto: roll back the last change</a></p>`;
   $("#copynum")?.addEventListener("click", e => copyText([...s.legs.filter(l => !l.withdrawn).map(l => slipLine(l, l)),
     `Northern Lights: ${s.number.toFixed(2)}`].join("\n"), e.target));
 }
-
 function renderFinch(){
   const box = $("#tab-finch"), f = FINCH || {}, o = f.one, r = f.record || {};
   box.innerHTML = `<p class="lbl" style="margin-top:6px">${fmt(new Date(), {weekday:"long", day:"numeric", month:"long"})}</p><h1>The Asset</h1>
@@ -1009,7 +839,6 @@ function renderFinch(){
       <div><b>${r.streak || 0}</b><span>in a row</span></div></div>
     ${(r.last || []).length ? `<ul class="cal" style="margin-top:14px">${r.last.map(x =>
       `<li><span>${fmt(x.date + "T12:00:00Z", {day:"numeric", month:"short"})}, ${esc(x.match)}</span><span>${tag(x.result)}</span></li>`).join("")}</ul>` : ""}
-    ${doctrineHTML()}
     <p class="note" style="margin-top:22px">One call for the day at about 1.50. From every match still to play, the calls priced between 1.40 and 1.70 that are backed by their match's story and held in all twelve scenarios; of those, the one the Machine is surest of. Every Asset stays on the record, landed or not.</p>`;
   $("#copyone")?.addEventListener("click", e => copyText(`The Asset\n${slipLine(o, o)}`, e.target));
 }
@@ -1020,69 +849,90 @@ const PREFS = Object.assign({picks: true, one: true, results: true, evidence: tr
 if (PREFS.updates === undefined) PREFS.updates = true;
 // the installed app's "calls" channel now carries the Machine's update notices
 const sendPrefs = () => NATIVE?.prefs?.(JSON.stringify(PREFS));
-/* ------------------------------------------------------------- the evidence */
-const pct = x => x == null ? "–" : `${Math.round(x * 100)}%`;
-const pts = x => x == null ? "–" : `${x > 0 ? "+" : ""}${Math.round(x * 100)}`;
-const iv = m => m && m.n ? `${pts(m.mean)} points (90% range ${pts(m.lo)} to ${pts(m.hi)})` : "–";
-function evidenceHTML(E){
-  if (!E) return `<p class="lbl">Audit</p><h1>The evidence</h1><p class="note">The first scorecard is built after tonight's grading.</p>`;
-  const P = E.products || {};
-  const prod = (name, p) => {
-    const v = p.verdict || {}, s = p.scores || p.slips || {};
-    const vc = p.vs_closing_line || {};
-    const graded = s.graded ?? s.slips ?? 0;
-    return `<h2>${esc(name)}</h2>
-      <p class="journal"><b>${esc((v.status || "").replace(/^./, c => c.toUpperCase()))}</b>. ${esc(v.line || "")}</p>
-      <ul class="cal">
-        <li><span>${name === "Northern Lights" ? "Accas settled" : "Calls graded"}</span><span>${graded} of ${v.needed ?? "–"}</span></li>
-        ${graded ? `<li><span>Won</span><span>${Math.round((s.landed || 0) * graded)} of ${graded}</span></li>
-        <li><span>Against what it expected</span><span>${(s.landed_minus_said?.mean ?? 0) >= -0.03 ? "as expected" : "below"}</span></li>` : ""}
-        ${s.log_loss != null ? `<li><span>Log loss (lower is better)</span><span>${s.log_loss.toFixed(3)}</span></li>` : ""}
-        ${vc.n ? `<li><span>Against the closing line (${vc.n})</span><span>${iv(vc.machine_minus_p_close)}</span></li>` : ""}
-        ${s.legs_move_together?.n ? `<li><span>Legs move together</span><span>${iv(s.legs_move_together)}</span></li>` : ""}
-      </ul>`;
-  };
-  const H = E.history_benchmark, A = E.ablation;
-  const hb = H ? ["1x2", "over_under_2_5"].map(k => { const x = H[k]; if (!x) return "";
-      const lab = k === "1x2" ? "Match result" : "Over/under 2.5";
-      return `<li><span>${lab}: vs closing line</span><span>${iv(x.vs_closing_line.machine_minus_closing)}</span></li>`; }).join("") : "";
-  const ab = A ? Object.entries(A.groups || {}).map(([g, x]) => `<li><span>${esc(g)}</span><span>${iv(x.costs_when_removed)}</span></li>`).join("") : "";
-  const K = E.knew_first || {};
-  const kf = `<h2>Did it know first?</h2><p class="journal"><b>${esc((K.status || "not enough evidence yet").replace(/^./, c => c.toUpperCase()))}</b>. ${K.n || 0} of ${K.needed || 150} calls with a morning and a closing price.</p>
-    <ul class="cal">${K.n ? `<li><span>Market moved toward the call</span><span>${iv(K.clv)}</span></li>` : ""}
-      ${K.waiting?.n ? `<li><span>Waiting for the line-ups (${K.waiting.n})</span><span>${iv(K.waiting.t60_minus_0105)}</span></li>` : ""}
-      <li><span>Where it beats the market</span><span>${(K.where?.found || []).length ? K.where.found.map(x => esc(x.group)).join(", ") : "nothing proven yet"}</span></li></ul>`;
-  return `<p class="lbl">Audit</p><h1>The evidence</h1><p class="date">Rules ${esc(E.rules)}, built ${fmt(E.built, {weekday:"short", day:"numeric", month:"short"})}</p>
-    <p class="note">Verdicts follow a protocol written before any of these results existed. Below its first checkpoint, nothing here is a verdict.</p>
-    ${prod("The Machine", P.Machine || {})}${prod("The Asset", P["The One"] || {})}${prod("Northern Lights", P["The Number"] || {})}${kf}
-    <h2>Blind seasons</h2>${hb ? `<p class="note">The score model on two seasons it never saw, in log loss points; below 0 means the Machine was sharper.</p><ul class="cal">${hb}</ul>` : `<p class="note">Comes with the next evidence run.</p>`}
-    <h2>What each input adds</h2>${ab ? `<p class="note">Log loss cost of removing it; above 0 means it earns its place.</p><ul class="cal">${ab}</ul>` : `<p class="note">Comes with the next evidence run.</p>`}
-    <h2>Outside clock</h2><p class="note">${E.stamps?.stamped_files || 0} day files stamped with OpenTimestamps, ${E.stamps?.in_bitcoin || 0} already sealed in Bitcoin. Anyone can verify a day's calls existed before kickoff.</p>
-    <p class="note">${esc(E.not_judged_by_outsiders || "")}</p>`;
+/* ------------------------------------------------------------- the mind: who it listens to, and why */
+const n0 = x => Number(x).toLocaleString("en-GB");
+const WITNESS = {meetings: "The meetings", season: "The season so far", stakes: "What's at stake", managers: "The managers",
+  knockout: "The knockout tie", rest: "Rest days", lineups: "The line-ups"};
+function tally(right, checked){      // one mark per checked claim (the latest 60): green right, red wrong
+  const n = Math.min(checked, 60), r = Math.round(right * n / Math.max(checked, 1));
+  return n ? `<div class="tally" aria-hidden="true">${Array.from({length: n}, (_, i) => `<i class="${i < r ? "" : "x"}"></i>`).join("")}</div>` : "";
 }
-async function openEvidence(){
-  $("#ebody").innerHTML = `<p class="lbl">Audit</p><h1>The evidence</h1><p class="note">Loading…</p>`;
-  openLayer("evidence");
-  const E = await getJSON("scorecard.json").catch(() => null);
-  $("#ebody").innerHTML = evidenceHTML(E);
-}
+async function renderMind(){
+  const box = $("#tab-mind");
+  MIND = MIND || await getJSON("mind.json").catch(() => null);
+  const M = MIND || {}, S = (M.sources || {}).sources || {}, last = (M.sources || {}).last;
+  const srcs = Object.entries(S);
+  const live = (M.rebuilds || [])[0];
+  box.innerHTML = `<p class="lbl" style="margin-top:6px">The Machine</p>
+    <h1>Its mind</h1>
+    <p class="lead">What it listens to, how far it trusts each source, and how it decides. Everything here is checked against what actually happened.</p>
 
+    <h2>How it decides</h2>
+    <ol class="pipe">
+      <li><b>It reads</b>Every club through its last twenty matches, and the fixture itself: meetings, table, managers, rest.</li>
+      <li><b>It plays the match out</b>Four readings at three tempos: twelve scenarios, sixty thousand simulated matches, every market settled on each.</li>
+      <li><b>It finds the story</b>Who wins, how many goals, whether both sides score: what the simulations keep saying.</li>
+      <li><b>It hears the fixture</b>Witnesses read the meetings, the stakes, the season, the managers, the tie, the rest and the line-ups.</li>
+      <li><b>It picks, or stays silent</b>A call the story backs, that held in all twelve scenarios, at 1.30 or more. If nothing does, it says nothing.</li>
+    </ol>
+
+    <h2>Who it listens to</h2>
+    ${srcs.length ? srcs.map(([k, x]) => `<div class="src">
+        <div class="src-h"><b>${esc(x.name.replace(/^./, c => c.toUpperCase()))}</b><span class="${x.voice ? "yes" : "no"}">${x.voice ? "heard" : "silenced"}</span></div>
+        <p class="note" style="margin-top:4px">Right ${x.right} of ${x.checked} times it was checked.${x.voice ? "" : " It kept getting it wrong, so its claims no longer reach the Machine until it earns that back."}</p>
+        ${tally(x.recent.right, x.recent.checked)}
+        ${(x.misses || []).length ? `<details><summary>Its latest misses</summary><ul class="cal">${x.misses.slice().reverse().map(m => `<li>${esc(m.said)}. ${m.kind === "rotation" ? "They didn't." : "He played."} <small>${esc(m.match)}, ${fmt(m.day + "T12:00:00Z", {day: "numeric", month: "short"})}</small></li>`).join("")}</ul></details>` : ""}
+      </div>`).join("")
+      : `<p class="note">The first check runs tonight: every claim made before yesterday's matches (who was out, who would rotate) against who actually played.</p>`}
+    ${last?.checked ? `<p class="note">Last checked: ${fmt(M.sources.last_day + "T12:00:00Z", {weekday: "long", day: "numeric", month: "short"})}, ${last.right} of ${last.checked} claims right.</p>` : ""}
+
+    <h2>Its feeds</h2>
+    <ul class="cal feeds">${(M.feeds || []).map(f => `<li><span><i class="light ${f.light}" aria-hidden="true"></i>${esc(f.name)}${f.detail ? `<br><small>${esc(f.detail)}</small>` : ""}</span><span>${f.light === "off" ? "Off" : f.latest ? fmt(f.latest + "T12:00:00Z", {day: "numeric", month: "short"}) : "Never"}</span></li>`).join("")}</ul>
+
+    <h2>Its witnesses</h2>
+    <p class="note" style="margin-top:0">A witness can stop a call only once it has proven itself on seasons the Machine never saw. Until then it is heard and shown, never obeyed.</p>
+    <ul class="cal">${(M.witnesses || []).map(w => `<li><span>${esc(WITNESS[w.witness] || w.witness)}</span><span>${w.seated ? `proven on ${w.seated} of ${w.leans}` : "not yet proven"}</span></li>`).join("")}
+      ${(M.witnesses || []).some(w => w.witness === "lineups") ? "" : `<li><span>${WITNESS.lineups}</span><span>waiting for a record</span></li>`}</ul>
+
+    <h2>The record</h2>
+    <button class="record-btn" id="openrec2">Every day, every call<span>open</span></button>
+
+    <h2>Its rules</h2>
+    <ul class="cal">${(M.rules || []).map(r => `<li><span><b>${esc(r.version)}</b> ${esc(r.what)}</span><span>${fmt(r.from + "T12:00:00Z", {day: "numeric", month: "short"})}</span></li>`).join("")}</ul>
+    <p class="note">A rule changes only after it beats the current one on matches it never saw.</p>
+
+    <h2>How it rebuilds</h2>
+    <p class="note" style="margin-top:0">Every night it rebuilds its brain from scratch. The new one takes over only if it reads the latest weeks at least as well.${live ? ` Live now: built ${fmt(live.date, {day: "numeric", month: "long"})}.` : ""}</p>`;
+}
+const THEMES = [["blackbox", "Blackbox", ["#08090B", "#F5C518", "#E3E6E1"]], ["midnight", "Midnight", ["#0A0F1C", "#8AB4FF", "#E6EAF5"]],
+  ["graphite", "Graphite", ["#141414", "#F2F2F2", "#8E8E8E"]], ["paper", "Paper", ["#F5F3EE", "#9A6B00", "#1D1C1A"]],
+  ["chalk", "Chalk", ["#EEF1F5", "#2557D6", "#111827"]], ["pitch", "Pitch", ["#08170F", "#F4F1DE", "#9BE564"]],
+  ["floodlights", "Floodlights", ["#05070A", "#A5E8FF", "#F4F7FB"]], ["aurora", "Aurora", ["#060A13", "#5EEAD4", "#C4B5FD"]],
+  ["crimson", "Crimson", ["#110608", "#FF4D5E", "#F7EAEB"]]];
+function setTheme(t){
+  document.documentElement.dataset.theme = t; store.set("bb.theme", t);
+  document.querySelector('meta[name="theme-color"]').content = (THEMES.find(x => x[0] === t) || THEMES[0])[2][0];
+  document.querySelectorAll("[data-theme-pick]").forEach(b => b.setAttribute("aria-pressed", b.dataset.themePick === t));
+}
 function openSettings(){
   $("#whoami").textContent = NAME || "";
   const rows = [["picks", "Today's numbers are in"], ["one", "The Asset: kick-off soon, landed or missed"],
-    ["results", "Results: the Machine's tally, Northern Lights"], ["evidence", "Evidence verdicts"], ["updates", "Updates to Relevant"],
+    ["results", "Results: the Machine's tally, Northern Lights"], ["updates", "Updates to the Machine"],
     ["kickoffs", "Reminders you set"]];
-  $("#toggles").innerHTML = (NATIVE ? "" : `<p class="note">Notifications work in the Relevant Android app.</p>`) +
+  $("#toggles").innerHTML = (NATIVE ? "" : `<p class="note">Notifications work in the BLACKBOX Android app.</p>`) +
     rows.map(([k, t]) => `<label class="toggle"><span>${t}</span><input type="checkbox" data-p="${k}" ${PREFS[k] ? "checked" : ""}></label>`).join("");
   $("#toggles").querySelectorAll("[data-p]").forEach(i => i.onchange = () => { PREFS[i.dataset.p] = i.checked;
     store.set("vigil.prefs", JSON.stringify(PREFS)); sendPrefs(); });
+  const cur = store.get("bb.theme", "blackbox");
+  $("#themes").innerHTML = THEMES.map(([k, name, c]) => `<button class="sw" data-theme-pick="${k}" aria-pressed="${k === cur}">
+    <span class="dots">${c.map(x => `<i style="background:${x}"></i>`).join("")}</span>${name}</button>`).join("");
+  $("#themes").querySelectorAll("[data-theme-pick]").forEach(b => b.onclick = () => setTheme(b.dataset.themePick));
   openLayer("settings");
 }
 $("#sdone").onclick = () => closeLayer();
-$("#eclose").onclick = () => closeLayer();
 $("#dclose").onclick = () => closeLayer();
 $("#rclose").onclick = () => closeLayer();
-document.addEventListener("click", e => { if (e.target.closest?.("#openrec")) openRecord(); });
+document.addEventListener("click", e => { if (e.target.closest?.("#openrec, #openrec2")) openRecord(); });
 $("#rename").onclick = () => { closeLayer(); $("#hello").hidden = false; $("#name").value = NAME || ""; $("#name").focus(); };
 $("#hello-form").onsubmit = e => { e.preventDefault(); const v = $("#name").value.trim(); if (!v) return;
   NAME = v.slice(0, 30); store.set("vigil.name", NAME); $("#hello").hidden = true; if (CUR === "brief") renderBrief(); };
@@ -1101,7 +951,7 @@ function bootSequence(){
   const lines = [["RECORDER", "ONLINE"], ["OBSERVED", `${n} MATCHES`], ["RELEVANT", String(rel)],
                  ["IRRELEVANT", String(Math.max(n - rel, 0))], ["ADMIN", (NAME || "UNKNOWN").toUpperCase()]];
   el.hidden = false;
-  el.innerHTML = `<img src="logo.svg" alt=""><div class="wm boot-wm">BLACK<i>BOX</i></div>`;
+  el.innerHTML = `<svg class="logo boot-logo" viewBox="0 0 96 96" aria-hidden="true"><path d="M12 36V12H36 M60 12H84V36 M84 60V84H60 M36 84H12V60" fill="none" stroke="var(--admin)" stroke-width="7" stroke-linecap="square"/><rect x="35" y="35" width="26" height="26" fill="var(--admin)"/></svg>`+`<div class="wm boot-wm">BLACK<i>BOX</i></div>`;
   let i = 0;
   const end = () => { el.classList.add("done"); setTimeout(() => { el.hidden = true; }, 500); };
   el.onclick = end;
@@ -1114,11 +964,12 @@ function bootSequence(){
   setTimeout(step, 250);
 }
 async function boot(){
+  if (store.get("bb.theme")) setTheme(store.get("bb.theme"));
   store.set("vigil.prefs", JSON.stringify(PREFS)); sendPrefs();
-  [DOC, SUM, NUMBER, FINCH, REPORT, UPDATE, DOCTRINE] = await Promise.all(["latest.json", "summary.json", "number.json", "finch.json",
-    "report.json", "update.json", "doctrine.json"].map(u => getJSON(u).catch(() => null)));
+  [DOC, SUM, NUMBER, FINCH, UPDATE] = await Promise.all(["latest.json", "summary.json", "number.json", "finch.json",
+    "update.json"].map(u => getJSON(u).catch(() => null)));
   const t = (location.hash || "").slice(1) || store.get("vigil.tab", "brief");
-  show(["brief", "machine", "finch", "number"].includes(t) ? t : "brief");
+  show(["brief", "machine", "finch", "number", "mind"].includes(t) ? t : "brief");
   if (NAME) bootSequence();
   if (!NAME) $("#hello").hidden = false;
 }
