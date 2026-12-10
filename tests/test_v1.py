@@ -55,7 +55,7 @@ def test_number_and_the_one_from_sure_calls():
     n = finch.number(doc)
     ids = [l["fixture_id"] for l in n["legs"]]
     # more likely than not (matches 2..), furthest above normal first, never Finch's match, at most six
-    assert sorted(ids) == [2, 3, 4, 5, 6] and 7 not in ids
+    assert sorted(ids) == [2, 3, 4, 5, 7] and 6 not in ids      # never the One's match
 
 
 def test_finch_and_number_never_ride_on_the_machines_pick():
