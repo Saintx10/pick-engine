@@ -1,0 +1,259 @@
+{
+ "date": "2026-12-10",
+ "generated_at": "2026-12-10T01:52+01:00",
+ "number": 13.23,
+ "legs": [
+  {
+   "fixture_id": 401915499,
+   "kickoff": "2026-12-10T18:45:00+01:00",
+   "competition": "UEFA Europa League",
+   "home": "Hapoel Be'er",
+   "away": "Juventus",
+   "market": "Goal Bounds - Home",
+   "selection": "0",
+   "label": null,
+   "min_odds": 1.59,
+   "p_worst": 0.596,
+   "p_base": 0.5964,
+   "priced": false,
+   "id": "goal-bounds-home-0",
+   "live": {
+    "slug": "uefa.europa",
+    "event": "401915499",
+    "win": "(hg == 0)",
+    "push": null,
+    "player": null
+   },
+   "questions": [
+    {
+     "q": "Without this fixture's past meetings?",
+     "p": 0.5964,
+     "fell": 0.0,
+     "held": true
+    },
+    {
+     "q": "Without the file (managers, table, rest, runs)?",
+     "p": 0.5259,
+     "fell": 0.0706,
+     "held": true
+    },
+    {
+     "q": "On the last five matches only?",
+     "p": 0.5823,
+     "fell": 0.0141,
+     "held": true
+    }
+   ]
+  },
+  {
+   "fixture_id": 401915797,
+   "kickoff": "2026-12-10T18:45:00+01:00",
+   "competition": "UEFA Conference League",
+   "home": "SK Brann",
+   "away": "Braga",
+   "market": "Away No Bet",
+   "selection": "Draw",
+   "label": null,
+   "min_odds": 1.55,
+   "p_worst": 0.614,
+   "p_base": 0.614,
+   "priced": false,
+   "id": "away-no-bet-draw",
+   "live": {
+    "slug": "uefa.europa.conf",
+    "event": "401915797",
+    "win": "(hg == ag)",
+    "push": "(hg < ag)",
+    "player": null
+   },
+   "questions": [
+    {
+     "q": "Without this fixture's past meetings?",
+     "p": 0.614,
+     "fell": 0.0,
+     "held": true
+    },
+    {
+     "q": "Without the file (managers, table, rest, runs)?",
+     "p": 0.5968,
+     "fell": 0.0172,
+     "held": true
+    },
+    {
+     "q": "On the last five matches only?",
+     "p": 0.6064,
+     "fell": 0.0075,
+     "held": true
+    }
+   ]
+  },
+  {
+   "fixture_id": 401915498,
+   "kickoff": "2026-12-10T18:45:00+01:00",
+   "competition": "UEFA Europa League",
+   "home": "Omonia Nicosia",
+   "away": "Celtic",
+   "market": "Away No Bet",
+   "selection": "Draw",
+   "label": null,
+   "min_odds": 1.76,
+   "p_worst": 0.54,
+   "p_base": 0.5404,
+   "priced": false,
+   "id": "away-no-bet-draw",
+   "live": {
+    "slug": "uefa.europa",
+    "event": "401915498",
+    "win": "(hg == ag)",
+    "push": "(hg < ag)",
+    "player": null
+   },
+   "questions": [
+    {
+     "q": "Without this fixture's past meetings?",
+     "p": 0.5404,
+     "fell": 0.0,
+     "held": true
+    },
+    {
+     "q": "Without the file (managers, table, rest, runs)?",
+     "p": 0.5225,
+     "fell": 0.018,
+     "held": true
+    },
+    {
+     "q": "On the last five matches only?",
+     "p": 0.5398,
+     "fell": 0.0006,
+     "held": true
+    }
+   ]
+  },
+  {
+   "fixture_id": 401915492,
+   "kickoff": "2026-12-10T21:00:00+01:00",
+   "competition": "UEFA Europa League",
+   "home": "Bayer Leverkusen",
+   "away": "Besiktas",
+   "market": "Double Chance & Total",
+   "selection": "Home/Draw & Over 1.5",
+   "label": null,
+   "min_odds": 1.31,
+   "p_worst": 0.724,
+   "p_base": 0.7235,
+   "priced": false,
+   "id": "double-chance-total-home-draw-over-1-5",
+   "live": {
+    "slug": "uefa.europa",
+    "event": "401915492",
+    "win": "(((hg > ag) | (hg == ag)) & (tg > 1.5))",
+    "push": null,
+    "player": null
+   },
+   "questions": [
+    {
+     "q": "Without this fixture's past meetings?",
+     "p": 0.7235,
+     "fell": 0.0,
+     "held": true
+    },
+    {
+     "q": "Without the file (managers, table, rest, runs)?",
+     "p": 0.7287,
+     "fell": -0.0052,
+     "held": true
+    },
+    {
+     "q": "On the last five matches only?",
+     "p": 0.7131,
+     "fell": 0.0104,
+     "held": true
+    }
+   ]
+  },
+  {
+   "fixture_id": 401915493,
+   "kickoff": "2026-12-10T21:00:00+01:00",
+   "competition": "UEFA Europa League",
+   "home": "AC Milan",
+   "away": "Sunderland",
+   "market": "Away Team Total Corners",
+   "selection": "Under 3.5",
+   "label": null,
+   "min_odds": 1.7,
+   "p_worst": 0.557,
+   "p_base": 0.5574,
+   "priced": false,
+   "id": "away-team-total-corners-under-3-5",
+   "live": {
+    "slug": "uefa.europa",
+    "event": "401915493",
+    "win": "(ac < 3.5)",
+    "push": null,
+    "player": null
+   },
+   "questions": [
+    {
+     "q": "Without this fixture's past meetings?",
+     "p": 0.5574,
+     "fell": 0.0,
+     "held": true
+    },
+    {
+     "q": "Without the file (managers, table, rest, runs)?",
+     "p": 0.5272,
+     "fell": 0.0303,
+     "held": true
+    },
+    {
+     "q": "On the last five matches only?",
+     "p": 0.5457,
+     "fell": 0.0118,
+     "held": true
+    }
+   ]
+  },
+  {
+   "fixture_id": 401915732,
+   "kickoff": "2026-12-10T21:00:00+01:00",
+   "competition": "UEFA Conference League",
+   "home": "Brighton & Hove Albion",
+   "away": "AS Monaco",
+   "market": "DC & 1st Half Both Teams Score",
+   "selection": "Home/Draw & No",
+   "label": null,
+   "min_odds": 1.37,
+   "p_worst": 0.694,
+   "p_base": 0.6937,
+   "priced": false,
+   "id": "dc-1st-half-both-teams-score-home-draw-no",
+   "live": {
+    "slug": "uefa.europa.conf",
+    "event": "401915732",
+    "win": "(((hg > ag) | (hg == ag)) & (~((hg1 > 0) & (ag1 > 0))))",
+    "push": null,
+    "player": null
+   },
+   "questions": [
+    {
+     "q": "Without this fixture's past meetings?",
+     "p": 0.6937,
+     "fell": 0.0,
+     "held": true
+    },
+    {
+     "q": "Without the file (managers, table, rest, runs)?",
+     "p": 0.6704,
+     "fell": 0.0233,
+     "held": true
+    },
+    {
+     "q": "On the last five matches only?",
+     "p": 0.6729,
+     "fell": 0.0208,
+     "held": true
+    }
+   ]
+  }
+ ]
+}

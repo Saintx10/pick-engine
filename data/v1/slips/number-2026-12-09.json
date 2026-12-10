@@ -43,7 +43,9 @@
      "fell": 0.0,
      "held": true
     }
-   ]
+   ],
+   "result": "win",
+   "final_score": "0-3"
   },
   {
    "fixture_id": 401915283,
@@ -85,7 +87,9 @@
      "fell": 0.0089,
      "held": true
     }
-   ]
+   ],
+   "result": "win",
+   "final_score": "0-0"
   },
   {
    "fixture_id": 401882849,
@@ -129,7 +133,9 @@
     }
    ],
    "withdrawn": true,
-   "withdrawn_reason": "not a full match: tonight is only the last ~30 minutes of the game abandoned on 10 October; the Machine read it as a fresh 90 minutes"
+   "withdrawn_reason": "not a full match: tonight is only the last ~30 minutes of the game abandoned on 10 October; the Machine read it as a fresh 90 minutes",
+   "result": "win",
+   "final_score": "0-5"
   },
   {
    "fixture_id": 401880102,
@@ -171,7 +177,9 @@
      "fell": 0.0222,
      "held": true
     }
-   ]
+   ],
+   "result": "win",
+   "final_score": "0-1"
   },
   {
    "fixture_id": 401880104,
@@ -213,7 +221,9 @@
      "fell": 0.0217,
      "held": false
     }
-   ]
+   ],
+   "result": "lose",
+   "final_score": "3-0"
   },
   {
    "fixture_id": 401880103,
@@ -255,7 +265,10 @@
      "fell": 0.0169,
      "held": false
     }
-   ]
+   ],
+   "result": "lose",
+   "final_score": "2-0"
   }
- ]
+ ],
+ "result": "lose"
 }

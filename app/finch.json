@@ -1,39 +1,39 @@
 {
- "date": "2026-12-09",
+ "date": "2026-12-10",
  "one": {
-  "fixture_id": 401915365,
-  "kickoff": "2026-12-09T21:00:00+01:00",
-  "competition": "UEFA Champions League",
-  "home": "VfB Stuttgart",
-  "away": "Lille",
-  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png",
-  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/166.png",
-  "market": "Home No Bet",
-  "selection": "Draw",
-  "min_odds": 1.72,
-  "id": "home-no-bet-draw",
+  "fixture_id": 401915491,
+  "kickoff": "2026-12-10T21:00:00+01:00",
+  "competition": "UEFA Europa League",
+  "home": "Benfica",
+  "away": "OFI Crete",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1010.png",
+  "market": "Corner Handicap",
+  "selection": "Home (-3.5)",
+  "min_odds": 1.79,
+  "id": "corner-handicap-home-3-5",
   "label": null,
-  "p_base": 0.5519,
-  "p_worst": 0.5519,
+  "p_base": 0.5316,
+  "p_worst": 0.5316,
   "priced": false,
-  "normal": 0.4143,
+  "normal": 0.2699,
   "questions": [
    {
     "q": "Without this fixture's past meetings?",
-    "p": 0.5519,
+    "p": 0.5316,
     "fell": 0.0,
     "held": true
    },
    {
     "q": "Without the file (managers, table, rest, runs)?",
-    "p": 0.5579,
-    "fell": -0.006,
+    "p": 0.5125,
+    "fell": 0.0191,
     "held": true
    },
    {
     "q": "On the last five matches only?",
-    "p": 0.53,
-    "fell": 0.022,
+    "p": 0.5413,
+    "fell": -0.0098,
     "held": true
    }
   ],
@@ -42,74 +42,56 @@
    "runs": {
     "home": [
      {
-      "run": "conceding",
-      "now": 4,
-      "record": 18
-     },
-     {
-      "run": "scoring",
-      "now": 3,
-      "record": 25
-     },
-     {
-      "run": "with both teams scoring",
-      "now": 3,
-      "record": 11
-     },
-     {
       "run": "with 3+ goals",
-      "now": 3,
+      "now": 5,
       "record": 11
      }
     ],
     "away": [
      {
-      "run": "conceding",
-      "now": 5,
-      "record": 19
-     },
-     {
       "run": "scoring",
       "now": 3,
-      "record": 26
-     },
-     {
-      "run": "with both teams scoring",
-      "now": 3,
-      "record": 12
+      "record": 9
      }
     ]
    },
    "table": {
     "home": {
-     "pos": 17,
+     "pos": 4,
      "of": 36,
-     "ppg": 1.4
+     "ppg": 2.4
     },
     "away": {
-     "pos": 28,
+     "pos": 22,
      "of": 36,
-     "ppg": 0.8
+     "ppg": 1.2
     }
    },
    "managers": {
-    "home": "Sebastian Hoene\u00df",
-    "away": "Davide Ancelotti"
+    "home": "Marco Silva",
+    "away": "Christos Kontis"
    }
   },
   "live": {
-   "slug": "uefa.champions",
-   "event": "401915365",
-   "win": "(hg == ag)",
-   "push": "(hg > ag)",
+   "slug": "uefa.europa",
+   "event": "401915491",
+   "win": "((hc + -3.5) > ac)",
+   "push": null,
    "player": null
   }
  },
  "record": {
-  "calls": 6,
+  "calls": 7,
   "landed": 3,
   "streak": 0,
   "last": [
+   {
+    "date": "2026-12-09",
+    "match": "VfB Stuttgart v Lille",
+    "call": "Home No Bet: Draw",
+    "result": "lose",
+    "odds": 1.72
+   },
    {
     "date": "2026-12-08",
     "match": "West Bromwich Albion v Cardiff City",

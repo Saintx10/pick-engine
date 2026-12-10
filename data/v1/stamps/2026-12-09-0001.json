@@ -1,0 +1,517 @@
+{
+ "date": "2026-12-09",
+ "machine": [
+  {
+   "away": "FC Porto",
+   "competition": "UEFA Champions League",
+   "fixture_id": 401915369,
+   "home": "Liverpool",
+   "id": "double-chance-total-home-draw-over-1-5",
+   "kickoff": "2026-12-09T21:00:00+01:00",
+   "market": "Double Chance & Total",
+   "min_odds": 1.38,
+   "p_base": 0.6878,
+   "p_worst": 0.6878,
+   "selection": "Home/Draw & Over 1.5"
+  },
+  {
+   "away": "Burnley",
+   "competition": "Championship",
+   "fixture_id": 401880101,
+   "home": "Southampton",
+   "id": "double-chance-total-home-draw-over-1-5",
+   "kickoff": "2026-12-09T21:00:00+01:00",
+   "market": "Double Chance & Total",
+   "min_odds": 1.44,
+   "p_base": 0.6598,
+   "p_worst": 0.6598,
+   "selection": "Home/Draw & Over 1.5"
+  },
+  {
+   "away": "Shakhtar Donetsk",
+   "competition": "UEFA Champions League",
+   "fixture_id": 401915282,
+   "home": "Slovan Bratislava",
+   "id": "1st-half-handicap-away-0",
+   "kickoff": "2026-12-09T18:45:00+01:00",
+   "market": "1st Half - Handicap",
+   "min_odds": 1.36,
+   "p_base": 0.7003,
+   "p_worst": 0.7003,
+   "selection": "Away (0)"
+  },
+  {
+   "away": "Atl\u00e9tico Madrid",
+   "competition": "UEFA Champions League",
+   "fixture_id": 401915366,
+   "home": "PSV Eindhoven",
+   "id": "draw-no-bet-away",
+   "kickoff": "2026-12-09T21:00:00+01:00",
+   "market": "Draw No Bet",
+   "min_odds": 1.53,
+   "p_base": 0.62,
+   "p_worst": 0.62,
+   "selection": "Away"
+  },
+  {
+   "away": "Real Madrid",
+   "competition": "UEFA Champions League",
+   "fixture_id": 401915367,
+   "home": "Arsenal",
+   "id": "match-cards-5",
+   "kickoff": "2026-12-09T21:00:00+01:00",
+   "market": "Match Cards",
+   "min_odds": 1.66,
+   "p_base": 0.5709,
+   "p_worst": 0.5709,
+   "selection": "5+"
+  },
+  {
+   "away": "Bodo/Glimt",
+   "competition": "UEFA Champions League",
+   "fixture_id": 401915370,
+   "home": "Lens",
+   "id": "draw-no-bet-away",
+   "kickoff": "2026-12-09T21:00:00+01:00",
+   "market": "Draw No Bet",
+   "min_odds": 1.54,
+   "p_base": 0.6182,
+   "p_worst": 0.6182,
+   "selection": "Away"
+  },
+  {
+   "away": "Como",
+   "competition": "UEFA Champions League",
+   "fixture_id": 401915283,
+   "home": "Real Betis",
+   "id": "draw-no-bet-away",
+   "kickoff": "2026-12-09T18:45:00+01:00",
+   "market": "Draw No Bet",
+   "min_odds": 1.66,
+   "p_base": 0.572,
+   "p_worst": 0.572,
+   "selection": "Away"
+  },
+  {
+   "away": "Internazionale",
+   "competition": "UEFA Champions League",
+   "fixture_id": 401915368,
+   "home": "Borussia Dortmund",
+   "id": "draw-no-bet-away",
+   "kickoff": "2026-12-09T21:00:00+01:00",
+   "market": "Draw No Bet",
+   "min_odds": 1.72,
+   "p_base": 0.5526,
+   "p_worst": 0.5526,
+   "selection": "Away"
+  },
+  {
+   "away": "Fenerbahce",
+   "competition": "UEFA Champions League",
+   "fixture_id": 401915281,
+   "home": "LASK Linz",
+   "id": "draw-no-bet-away",
+   "kickoff": "2026-12-09T21:00:00+01:00",
+   "market": "Draw No Bet",
+   "min_odds": 1.46,
+   "p_base": 0.6517,
+   "p_worst": 0.6517,
+   "selection": "Away"
+  },
+  {
+   "away": "Athletic Club",
+   "competition": "La Liga",
+   "fixture_id": 401882849,
+   "home": "Rayo Vallecano",
+   "id": "match-cards-5",
+   "kickoff": "2026-12-09T20:00:00+01:00",
+   "market": "Match Cards",
+   "min_odds": 1.41,
+   "p_base": 0.6737,
+   "p_worst": 0.6737,
+   "selection": "5+"
+  }
+ ],
+ "model": "V7",
+ "rules": "R16",
+ "the_number": {
+  "date": "2026-12-09",
+  "generated_at": "2026-12-09T13:28+01:00",
+  "legs": [
+   {
+    "away": "Shakhtar Donetsk",
+    "competition": "UEFA Champions League",
+    "final_score": "0-3",
+    "fixture_id": 401915282,
+    "home": "Slovan Bratislava",
+    "id": "2nd-half-dc-gg-ng-draw-away-no",
+    "kickoff": "2026-12-09T18:45:00+01:00",
+    "label": null,
+    "live": {
+     "event": "401915282",
+     "player": null,
+     "push": null,
+     "slug": "uefa.champions",
+     "win": "(((hg2 == ag2) | (hg2 < ag2)) & (~((hg2 > 0) & (ag2 > 0))))"
+    },
+    "market": "2nd Half - DC & GG/NG",
+    "min_odds": 1.47,
+    "p_base": 0.645,
+    "p_worst": 0.645,
+    "priced": false,
+    "questions": [
+     {
+      "fell": 0.0,
+      "held": true,
+      "p": 0.645,
+      "q": "Without this fixture's past meetings?"
+     },
+     {
+      "fell": -0.0325,
+      "held": true,
+      "p": 0.6775,
+      "q": "Without the file (managers, table, rest, runs)?"
+     },
+     {
+      "fell": 0.0,
+      "held": true,
+      "p": 0.645,
+      "q": "On the last five matches only?"
+     }
+    ],
+    "result": "win",
+    "selection": "Draw/Away & No"
+   },
+   {
+    "away": "Como",
+    "competition": "UEFA Champions League",
+    "final_score": "0-0",
+    "fixture_id": 401915283,
+    "home": "Real Betis",
+    "id": "corner-handicap-away-1-5",
+    "kickoff": "2026-12-09T18:45:00+01:00",
+    "label": null,
+    "live": {
+     "event": "401915283",
+     "player": null,
+     "push": null,
+     "slug": "uefa.champions",
+     "win": "((ac + 1.5) > hc)"
+    },
+    "market": "Corner Handicap",
+    "min_odds": 1.42,
+    "p_base": 0.6676,
+    "p_worst": 0.668,
+    "priced": false,
+    "questions": [
+     {
+      "fell": 0.0,
+      "held": true,
+      "p": 0.6676,
+      "q": "Without this fixture's past meetings?"
+     },
+     {
+      "fell": 0.017,
+      "held": true,
+      "p": 0.6505,
+      "q": "Without the file (managers, table, rest, runs)?"
+     },
+     {
+      "fell": 0.0089,
+      "held": true,
+      "p": 0.6587,
+      "q": "On the last five matches only?"
+     }
+    ],
+    "result": "win",
+    "selection": "Away (+1.5)"
+   },
+   {
+    "away": "Athletic Club",
+    "competition": "La Liga",
+    "final_score": "0-5",
+    "fixture_id": 401882849,
+    "home": "Rayo Vallecano",
+    "id": "away-team-total-corners-over-4-5",
+    "kickoff": "2026-12-09T20:00:00+01:00",
+    "label": null,
+    "live": {
+     "event": "401882849",
+     "player": null,
+     "push": null,
+     "slug": "esp.1",
+     "win": "(ac > 4.5)"
+    },
+    "market": "Away Team Total Corners",
+    "min_odds": 1.81,
+    "p_base": 0.5259,
+    "p_worst": 0.526,
+    "priced": false,
+    "questions": [
+     {
+      "fell": 0.0041,
+      "held": true,
+      "p": 0.5218,
+      "q": "Without this fixture's past meetings?"
+     },
+     {
+      "fell": -0.0218,
+      "held": true,
+      "p": 0.5477,
+      "q": "Without the file (managers, table, rest, runs)?"
+     },
+     {
+      "fell": 0.0077,
+      "held": true,
+      "p": 0.5182,
+      "q": "On the last five matches only?"
+     }
+    ],
+    "result": "win",
+    "selection": "Over 4.5",
+    "withdrawn": true,
+    "withdrawn_reason": "not a full match: tonight is only the last ~30 minutes of the game abandoned on 10 October; the Machine read it as a fresh 90 minutes"
+   },
+   {
+    "away": "Portsmouth",
+    "competition": "Championship",
+    "final_score": "0-1",
+    "fixture_id": 401880102,
+    "home": "Preston North End",
+    "id": "draw-no-bet-away",
+    "kickoff": "2026-12-09T20:45:00+01:00",
+    "label": null,
+    "live": {
+     "event": "401880102",
+     "player": null,
+     "push": "(hg == ag)",
+     "slug": "eng.2",
+     "win": "(hg < ag)"
+    },
+    "market": "Draw No Bet",
+    "min_odds": 1.82,
+    "p_base": 0.5229,
+    "p_worst": 0.523,
+    "priced": false,
+    "questions": [
+     {
+      "fell": 0.0101,
+      "held": true,
+      "p": 0.5128,
+      "q": "Without this fixture's past meetings?"
+     },
+     {
+      "fell": -0.0566,
+      "held": true,
+      "p": 0.5795,
+      "q": "Without the file (managers, table, rest, runs)?"
+     },
+     {
+      "fell": 0.0222,
+      "held": true,
+      "p": 0.5007,
+      "q": "On the last five matches only?"
+     }
+    ],
+    "result": "win",
+    "selection": "Away"
+   },
+   {
+    "away": "Bristol City",
+    "competition": "Championship",
+    "final_score": "3-0",
+    "fixture_id": 401880104,
+    "home": "Derby County",
+    "id": "handicap-away-0",
+    "kickoff": "2026-12-09T20:45:00+01:00",
+    "label": null,
+    "live": {
+     "event": "401880104",
+     "player": null,
+     "push": "((ag + 0.0) == hg)",
+     "slug": "eng.2",
+     "win": "((ag + 0.0) > hg)"
+    },
+    "market": "Handicap",
+    "min_odds": 1.84,
+    "p_base": 0.5155,
+    "p_worst": 0.515,
+    "priced": false,
+    "questions": [
+     {
+      "fell": 0.0141,
+      "held": true,
+      "p": 0.5014,
+      "q": "Without this fixture's past meetings?"
+     },
+     {
+      "fell": -0.0356,
+      "held": true,
+      "p": 0.5512,
+      "q": "Without the file (managers, table, rest, runs)?"
+     },
+     {
+      "fell": 0.0217,
+      "held": false,
+      "p": 0.4939,
+      "q": "On the last five matches only?"
+     }
+    ],
+    "result": "lose",
+    "selection": "Away (0)"
+   },
+   {
+    "away": "Stoke City",
+    "competition": "Championship",
+    "final_score": "2-0",
+    "fixture_id": 401880103,
+    "home": "Lincoln City",
+    "id": "draw-no-bet-away",
+    "kickoff": "2026-12-09T20:45:00+01:00",
+    "label": null,
+    "live": {
+     "event": "401880103",
+     "player": null,
+     "push": "(hg == ag)",
+     "slug": "eng.2",
+     "win": "(hg < ag)"
+    },
+    "market": "Draw No Bet",
+    "min_odds": 1.85,
+    "p_base": 0.5135,
+    "p_worst": 0.513,
+    "priced": false,
+    "questions": [
+     {
+      "fell": 0.0,
+      "held": true,
+      "p": 0.5135,
+      "q": "Without this fixture's past meetings?"
+     },
+     {
+      "fell": -0.0726,
+      "held": true,
+      "p": 0.5861,
+      "q": "Without the file (managers, table, rest, runs)?"
+     },
+     {
+      "fell": 0.0169,
+      "held": false,
+      "p": 0.4966,
+      "q": "On the last five matches only?"
+     }
+    ],
+    "result": "lose",
+    "selection": "Away"
+   }
+  ],
+  "number": 12.93,
+  "result": "lose"
+ },
+ "the_one": {
+  "away": "Lille",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/166.png",
+  "competition": "UEFA Champions League",
+  "file": {
+   "managers": {
+    "away": "Davide Ancelotti",
+    "home": "Sebastian Hoene\u00df"
+   },
+   "meetings": [],
+   "runs": {
+    "away": [
+     {
+      "now": 5,
+      "record": 19,
+      "run": "conceding"
+     },
+     {
+      "now": 3,
+      "record": 26,
+      "run": "scoring"
+     },
+     {
+      "now": 3,
+      "record": 12,
+      "run": "with both teams scoring"
+     }
+    ],
+    "home": [
+     {
+      "now": 4,
+      "record": 18,
+      "run": "conceding"
+     },
+     {
+      "now": 3,
+      "record": 25,
+      "run": "scoring"
+     },
+     {
+      "now": 3,
+      "record": 11,
+      "run": "with both teams scoring"
+     },
+     {
+      "now": 3,
+      "record": 11,
+      "run": "with 3+ goals"
+     }
+    ]
+   },
+   "table": {
+    "away": {
+     "of": 36,
+     "pos": 28,
+     "ppg": 0.8
+    },
+    "home": {
+     "of": 36,
+     "pos": 17,
+     "ppg": 1.4
+    }
+   }
+  },
+  "fixture_id": 401915365,
+  "home": "VfB Stuttgart",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png",
+  "id": "home-no-bet-draw",
+  "kickoff": "2026-12-09T21:00:00+01:00",
+  "label": null,
+  "live": {
+   "event": "401915365",
+   "player": null,
+   "push": "(hg > ag)",
+   "slug": "uefa.champions",
+   "win": "(hg == ag)"
+  },
+  "market": "Home No Bet",
+  "min_odds": 1.72,
+  "normal": 0.4143,
+  "p_base": 0.5519,
+  "p_worst": 0.5519,
+  "priced": false,
+  "questions": [
+   {
+    "fell": 0.0,
+    "held": true,
+    "p": 0.5519,
+    "q": "Without this fixture's past meetings?"
+   },
+   {
+    "fell": -0.006,
+    "held": true,
+    "p": 0.5579,
+    "q": "Without the file (managers, table, rest, runs)?"
+   },
+   {
+    "fell": 0.022,
+    "held": true,
+    "p": 0.53,
+    "q": "On the last five matches only?"
+   }
+  ],
+  "result": "lose",
+  "selection": "Draw"
+ }
+}
