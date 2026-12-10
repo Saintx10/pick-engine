@@ -1,14 +1,266 @@
 {
  "date": "2026-12-10",
- "generated_at": "2026-12-10T01:52+01:00",
+ "generated_at": "2026-12-10T02:12+01:00",
  "core": {
   "version": "V7",
-  "sealed_at": "2026-12-10T00:01+01:00"
+  "sealed_at": "2026-12-10T01:58+01:00"
  },
  "studied": 37,
  "pick_bar": 0.14,
  "eligible": 37,
  "fixtures": [
+  {
+   "fixture_id": 401915492,
+   "kickoff": "2026-12-10T21:00:00+01:00",
+   "competition": "UEFA Europa League",
+   "round": "league-phase",
+   "home": "Bayer Leverkusen",
+   "away": "Besiktas",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1895.png",
+   "final_score": null,
+   "scores": [
+    {
+     "score": "2-1",
+     "p": 0.103
+    },
+    {
+     "score": "1-1",
+     "p": 0.101
+    },
+    {
+     "score": "2-0",
+     "p": 0.085
+    }
+   ],
+   "xg": [
+    2.17,
+    1.23
+   ],
+   "xi": null,
+   "corner": "main",
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "Robert Andrich",
+       "reason": "injury",
+       "verdict": "rotation",
+       "why": "32% of the minutes; 2.2 points a game with him, 2.0 without (12 and 8 games); 2% of their goals",
+       "record": {
+        "name": "Robert Andrich",
+        "games": 20,
+        "played": 12,
+        "missed": 8,
+        "ppg_with": 2.25,
+        "ppg_without": 2.0,
+        "gf_with": 2.58,
+        "gf_without": 2.62,
+        "ga_with": 1.17,
+        "ga_without": 1.62,
+        "minutes_share": 0.32,
+        "goals": 1,
+        "goal_share": 0.02
+       }
+      },
+      {
+       "name": "Lucas V\u00e1zquez",
+       "reason": "injury",
+       "verdict": "little difference",
+       "why": "2.0 points a game with him, 2.3 without (11 and 9 games)",
+       "record": {
+        "name": "Lucas V\u00e1zquez",
+        "games": 20,
+        "played": 11,
+        "missed": 9,
+        "ppg_with": 2.0,
+        "ppg_without": 2.33,
+        "gf_with": 2.64,
+        "gf_without": 2.56,
+        "ga_with": 1.09,
+        "ga_without": 1.67,
+        "minutes_share": 0.37,
+        "goals": 2,
+        "goal_share": 0.04
+       }
+      },
+      {
+       "name": "Martin Terrier",
+       "reason": "injury",
+       "verdict": "fringe",
+       "why": "10% of the minutes",
+       "record": {
+        "name": "Martin Terrier",
+        "games": 20,
+        "played": 4,
+        "missed": 16,
+        "ppg_with": 2.5,
+        "ppg_without": 2.06,
+        "gf_with": 3.0,
+        "gf_without": 2.5,
+        "ga_with": 1.25,
+        "ga_without": 1.38,
+        "minutes_share": 0.1,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
+      {
+       "name": "Eichhorn",
+       "reason": "other",
+       "verdict": "no record",
+       "why": "not in this season's line-ups on record"
+      }
+     ],
+     "level": null,
+     "games_on_record": 20,
+     "xi": false
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Emmanuel Agbadou",
+       "reason": "reported out",
+       "verdict": "key",
+       "why": "a regular: 79% of the minutes; they've played only 2 without him",
+       "record": {
+        "name": "Emmanuel Agbadou",
+        "games": 19,
+        "played": 17,
+        "missed": 2,
+        "ppg_with": 2.06,
+        "ppg_without": 2.0,
+        "gf_with": 2.53,
+        "gf_without": 2.0,
+        "ga_with": 1.35,
+        "ga_without": 1.5,
+        "minutes_share": 0.79,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      }
+     ],
+     "level": "matters",
+     "games_on_record": 19,
+     "xi": false
+    },
+    "warning": "Besiktas without Emmanuel Agbadou (a regular: 79% of the minutes; they've played only 2 without him)"
+   },
+   "pick": {
+    "market": "Double Chance & Total",
+    "selection": "Home/Draw & Over 2.5",
+    "min_odds": 1.72,
+    "label": null,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false,
+    "chance": 0.5532,
+    "normal": 0.3657,
+    "above_normal": 0.1875,
+    "jury": null,
+    "verdict": null,
+    "questions": [
+     {
+      "q": "Without this fixture's past meetings?",
+      "p": 0.5532,
+      "fell": 0.0,
+      "held": true
+     },
+     {
+      "q": "Without the file (managers, table, rest, runs)?",
+      "p": 0.5536,
+      "fell": -0.0004,
+      "held": true
+     },
+     {
+      "q": "On the last five matches only?",
+      "p": 0.5382,
+      "fell": 0.015,
+      "held": true
+     }
+    ],
+    "withdrawn_reason": null,
+    "manager_check": null,
+    "refund": null
+   },
+   "file": {
+    "meetings": [],
+    "runs": {
+     "home": [
+      {
+       "run": "unbeaten",
+       "now": 6,
+       "record": 46
+      },
+      {
+       "run": "scoring",
+       "now": 6,
+       "record": 24
+      },
+      {
+       "run": "conceding",
+       "now": 3,
+       "record": 18
+      },
+      {
+       "run": "with both teams scoring",
+       "now": 3,
+       "record": 15
+      }
+     ],
+     "away": [
+      {
+       "run": "scoring",
+       "now": 9,
+       "record": 25
+      },
+      {
+       "run": "unbeaten",
+       "now": 5,
+       "record": 32
+      },
+      {
+       "run": "conceding",
+       "now": 4,
+       "record": 17
+      },
+      {
+       "run": "with both teams scoring",
+       "now": 4,
+       "record": 12
+      }
+     ]
+    },
+    "table": {
+     "home": {
+      "pos": 5,
+      "of": 36,
+      "ppg": 2.4
+     },
+     "away": {
+      "pos": 8,
+      "of": 36,
+      "ppg": 2.0
+     }
+    },
+    "managers": {
+     "home": "Carles Mart\u00ednez",
+     "away": "Vincenzo Italiano"
+    }
+   },
+   "context": "Leverkusen miss Andrich (calf), Terrier (muscle), V\u00e1zquez and the ill Eichhorn, and have a Bundesliga game three days later.",
+   "live": {
+    "slug": "uefa.europa",
+    "event": "401915492",
+    "win": "(((hg > ag) | (hg == ag)) & (tg > 2.5))",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "2-1",
+    "result": null
+   }
+  },
   {
    "fixture_id": 401915732,
    "kickoff": "2026-12-10T21:00:00+01:00",
@@ -291,40 +543,41 @@
     "warning": "Brighton & Hove Albion without Matt O'Riley (2.5 points a game with him, 1.5 without (8 and 12 games); 3% of their goals); Malick Yalcouy\u00e9 (2.2 points a game with him, 1.0 without (15 and 5 games); 10% of their goals). Brighton & Hove Albion without 3 players who had 40%+ of the season's minutes: Lewis Dunk, Malick Yalcouy\u00e9, Chema Andr\u00e9s. AS Monaco without Paris Brunner (2.1 points a game with him, 2.0 without (12 and 5 games); 21% of their goals)"
    },
    "pick": {
-    "market": "Handicap",
-    "selection": "Home (-1.0)",
-    "min_odds": 1.89,
+    "market": "Away To Win Either Half",
+    "selection": "No",
+    "min_odds": 1.34,
     "label": null,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.5029,
-    "normal": 0.2849,
-    "above_normal": 0.218,
+    "chance": 0.7105,
+    "normal": 0.5288,
+    "above_normal": 0.1817,
     "jury": null,
     "verdict": null,
     "questions": [
      {
       "q": "Without this fixture's past meetings?",
-      "p": 0.5029,
+      "p": 0.7105,
       "fell": 0.0,
       "held": true
      },
      {
       "q": "Without the file (managers, table, rest, runs)?",
-      "p": 0.436,
-      "fell": 0.0669,
-      "held": false
+      "p": 0.678,
+      "fell": 0.0325,
+      "held": true
      },
      {
       "q": "On the last five matches only?",
-      "p": 0.4561,
-      "fell": 0.0468,
-      "held": false
+      "p": 0.683,
+      "fell": 0.0276,
+      "held": true
      }
     ],
     "withdrawn_reason": null,
-    "manager_check": null
+    "manager_check": null,
+    "refund": null
    },
    "file": {
     "meetings": [],
@@ -380,263 +633,12 @@
    "live": {
     "slug": "uefa.europa.conf",
     "event": "401915732",
-    "win": "((hg + -1.0) > ag)",
-    "push": "((hg + -1.0) == ag)",
+    "win": "(~((hg1 < ag1) | (hg2 < ag2)))",
+    "push": null,
     "player": null
    },
    "prediction": {
     "score": "2-0",
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401915492,
-   "kickoff": "2026-12-10T21:00:00+01:00",
-   "competition": "UEFA Europa League",
-   "round": "league-phase",
-   "home": "Bayer Leverkusen",
-   "away": "Besiktas",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1895.png",
-   "final_score": null,
-   "scores": [
-    {
-     "score": "2-1",
-     "p": 0.103
-    },
-    {
-     "score": "1-1",
-     "p": 0.101
-    },
-    {
-     "score": "2-0",
-     "p": 0.085
-    }
-   ],
-   "xg": [
-    2.17,
-    1.23
-   ],
-   "xi": null,
-   "corner": "main",
-   "absences": {
-    "home": {
-     "out": [
-      {
-       "name": "Robert Andrich",
-       "reason": "injury",
-       "verdict": "rotation",
-       "why": "32% of the minutes; 2.2 points a game with him, 2.0 without (12 and 8 games); 2% of their goals",
-       "record": {
-        "name": "Robert Andrich",
-        "games": 20,
-        "played": 12,
-        "missed": 8,
-        "ppg_with": 2.25,
-        "ppg_without": 2.0,
-        "gf_with": 2.58,
-        "gf_without": 2.62,
-        "ga_with": 1.17,
-        "ga_without": 1.62,
-        "minutes_share": 0.32,
-        "goals": 1,
-        "goal_share": 0.02
-       }
-      },
-      {
-       "name": "Lucas V\u00e1zquez",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "2.0 points a game with him, 2.3 without (11 and 9 games)",
-       "record": {
-        "name": "Lucas V\u00e1zquez",
-        "games": 20,
-        "played": 11,
-        "missed": 9,
-        "ppg_with": 2.0,
-        "ppg_without": 2.33,
-        "gf_with": 2.64,
-        "gf_without": 2.56,
-        "ga_with": 1.09,
-        "ga_without": 1.67,
-        "minutes_share": 0.37,
-        "goals": 2,
-        "goal_share": 0.04
-       }
-      },
-      {
-       "name": "Martin Terrier",
-       "reason": "injury",
-       "verdict": "fringe",
-       "why": "10% of the minutes",
-       "record": {
-        "name": "Martin Terrier",
-        "games": 20,
-        "played": 4,
-        "missed": 16,
-        "ppg_with": 2.5,
-        "ppg_without": 2.06,
-        "gf_with": 3.0,
-        "gf_without": 2.5,
-        "ga_with": 1.25,
-        "ga_without": 1.38,
-        "minutes_share": 0.1,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Eichhorn",
-       "reason": "other",
-       "verdict": "no record",
-       "why": "not in this season's line-ups on record"
-      }
-     ],
-     "level": null,
-     "games_on_record": 20,
-     "xi": false
-    },
-    "away": {
-     "out": [
-      {
-       "name": "Emmanuel Agbadou",
-       "reason": "reported out",
-       "verdict": "key",
-       "why": "a regular: 79% of the minutes; they've played only 2 without him",
-       "record": {
-        "name": "Emmanuel Agbadou",
-        "games": 19,
-        "played": 17,
-        "missed": 2,
-        "ppg_with": 2.06,
-        "ppg_without": 2.0,
-        "gf_with": 2.53,
-        "gf_without": 2.0,
-        "ga_with": 1.35,
-        "ga_without": 1.5,
-        "minutes_share": 0.79,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      }
-     ],
-     "level": "matters",
-     "games_on_record": 19,
-     "xi": false
-    },
-    "warning": "Besiktas without Emmanuel Agbadou (a regular: 79% of the minutes; they've played only 2 without him)"
-   },
-   "pick": {
-    "market": "Over/Under",
-    "selection": "Over 3",
-    "min_odds": 1.63,
-    "label": null,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false,
-    "chance": 0.5814,
-    "normal": 0.3891,
-    "above_normal": 0.1923,
-    "jury": null,
-    "verdict": null,
-    "questions": [
-     {
-      "q": "Without this fixture's past meetings?",
-      "p": 0.5814,
-      "fell": 0.0,
-      "held": true
-     },
-     {
-      "q": "Without the file (managers, table, rest, runs)?",
-      "p": 0.5728,
-      "fell": 0.0086,
-      "held": true
-     },
-     {
-      "q": "On the last five matches only?",
-      "p": 0.5458,
-      "fell": 0.0356,
-      "held": true
-     }
-    ],
-    "withdrawn_reason": null,
-    "manager_check": null
-   },
-   "file": {
-    "meetings": [],
-    "runs": {
-     "home": [
-      {
-       "run": "unbeaten",
-       "now": 6,
-       "record": 46
-      },
-      {
-       "run": "scoring",
-       "now": 6,
-       "record": 24
-      },
-      {
-       "run": "conceding",
-       "now": 3,
-       "record": 18
-      },
-      {
-       "run": "with both teams scoring",
-       "now": 3,
-       "record": 15
-      }
-     ],
-     "away": [
-      {
-       "run": "scoring",
-       "now": 9,
-       "record": 25
-      },
-      {
-       "run": "unbeaten",
-       "now": 5,
-       "record": 32
-      },
-      {
-       "run": "conceding",
-       "now": 4,
-       "record": 17
-      },
-      {
-       "run": "with both teams scoring",
-       "now": 4,
-       "record": 12
-      }
-     ]
-    },
-    "table": {
-     "home": {
-      "pos": 5,
-      "of": 36,
-      "ppg": 2.4
-     },
-     "away": {
-      "pos": 8,
-      "of": 36,
-      "ppg": 2.0
-     }
-    },
-    "managers": {
-     "home": "Carles Mart\u00ednez",
-     "away": "Vincenzo Italiano"
-    }
-   },
-   "context": "Leverkusen miss Andrich (calf), Terrier (muscle), V\u00e1zquez and the ill Eichhorn, and have a Bundesliga game three days later.",
-   "live": {
-    "slug": "uefa.europa",
-    "event": "401915492",
-    "win": "(tg > 3.0)",
-    "push": "(tg == 3)",
-    "player": null
-   },
-   "prediction": {
-    "score": "3-1",
     "result": null
    }
   },
@@ -713,33 +715,34 @@
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.6948,
+    "chance": 0.6955,
     "normal": 0.2834,
-    "above_normal": 0.4114,
+    "above_normal": 0.4121,
     "jury": null,
     "verdict": null,
     "questions": [
      {
       "q": "Without this fixture's past meetings?",
-      "p": 0.6948,
+      "p": 0.6955,
       "fell": 0.0,
       "held": true
      },
      {
       "q": "Without the file (managers, table, rest, runs)?",
-      "p": 0.6563,
+      "p": 0.657,
       "fell": 0.0385,
       "held": true
      },
      {
       "q": "On the last five matches only?",
-      "p": 0.6749,
+      "p": 0.6757,
       "fell": 0.0199,
       "held": true
      }
     ],
     "withdrawn_reason": null,
-    "manager_check": null
+    "manager_check": null,
+    "refund": null
    },
    "file": {
     "meetings": [],
@@ -920,40 +923,41 @@
     "warning": "AZ Alkmaar without 3 players who had 40%+ of the season's minutes: Lewis Schouten, Weslley Patati, Ayoub Oufkir"
    },
    "pick": {
-    "market": "Handicap",
-    "selection": "Home (-1.0)",
+    "market": "1X2 & Over/Under",
+    "selection": "Home & Over 1.5",
     "min_odds": 1.56,
     "label": null,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.6094,
-    "normal": 0.2999,
-    "above_normal": 0.3095,
+    "chance": 0.6087,
+    "normal": 0.3648,
+    "above_normal": 0.2439,
     "jury": null,
     "verdict": null,
     "questions": [
      {
       "q": "Without this fixture's past meetings?",
-      "p": 0.6094,
+      "p": 0.6087,
       "fell": 0.0,
       "held": true
      },
      {
       "q": "Without the file (managers, table, rest, runs)?",
-      "p": 0.618,
-      "fell": -0.0085,
+      "p": 0.6193,
+      "fell": -0.0106,
       "held": true
      },
      {
       "q": "On the last five matches only?",
-      "p": 0.6015,
-      "fell": 0.008,
+      "p": 0.6006,
+      "fell": 0.0081,
       "held": true
      }
     ],
     "withdrawn_reason": null,
-    "manager_check": null
+    "manager_check": null,
+    "refund": null
    },
    "file": {
     "meetings": [],
@@ -1004,8 +1008,8 @@
    "live": {
     "slug": "uefa.europa",
     "event": "401915494",
-    "win": "((hg + -1.0) > ag)",
-    "push": "((hg + -1.0) == ag)",
+    "win": "((hg > ag) & (tg > 1.5))",
+    "push": null,
     "player": null
    },
    "prediction": {
@@ -1286,40 +1290,41 @@
     "warning": "Crystal Palace without Isma\u00efla Sarr (1.6 points a game with him, 0.9 without (5 and 16 games)); Y\u00e9remy Pino (a regular: 72% of the minutes; they've played only 1 without him; 18% of their goals); Tyrick Mitchell (a regular: 80% of the minutes; they've played only 2 without him; 6% of their goals)"
    },
    "pick": {
-    "market": "Draw No Bet",
-    "selection": "Away",
-    "min_odds": 1.31,
+    "market": "Home To Win Either Half",
+    "selection": "No",
+    "min_odds": 1.44,
     "label": null,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.7266,
-    "normal": 0.3788,
-    "above_normal": 0.3478,
+    "chance": 0.6604,
+    "normal": 0.3977,
+    "above_normal": 0.2627,
     "jury": null,
     "verdict": null,
     "questions": [
      {
       "q": "Without this fixture's past meetings?",
-      "p": 0.7266,
+      "p": 0.6604,
       "fell": 0.0,
       "held": true
      },
      {
       "q": "Without the file (managers, table, rest, runs)?",
-      "p": 0.7036,
-      "fell": 0.023,
+      "p": 0.6337,
+      "fell": 0.0267,
       "held": true
      },
      {
       "q": "On the last five matches only?",
-      "p": 0.7174,
-      "fell": 0.0092,
+      "p": 0.6545,
+      "fell": 0.0059,
       "held": true
      }
     ],
     "withdrawn_reason": null,
-    "manager_check": null
+    "manager_check": null,
+    "refund": null
    },
    "file": {
     "meetings": [],
@@ -1380,8 +1385,8 @@
    "live": {
     "slug": "uefa.europa",
     "event": "401915496",
-    "win": "(hg < ag)",
-    "push": "(hg == ag)",
+    "win": "(~((hg1 > ag1) | (hg2 > ag2)))",
+    "push": null,
     "player": null
    },
    "prediction": {
@@ -1674,7 +1679,8 @@
      }
     ],
     "withdrawn_reason": null,
-    "manager_check": null
+    "manager_check": null,
+    "refund": null
    },
    "file": {
     "meetings": [],
@@ -1879,7 +1885,8 @@
      }
     ],
     "withdrawn_reason": null,
-    "manager_check": null
+    "manager_check": null,
+    "refund": null
    },
    "file": {
     "meetings": [],
@@ -2053,39 +2060,40 @@
    },
    "pick": {
     "market": "Handicap",
-    "selection": "Home (-1.0)",
-    "min_odds": 1.35,
+    "selection": "Home (0:1)",
+    "min_odds": 1.75,
     "label": null,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.7057,
-    "normal": 0.2999,
-    "above_normal": 0.4058,
+    "chance": 0.5419,
+    "normal": 0.2285,
+    "above_normal": 0.3134,
     "jury": null,
     "verdict": null,
     "questions": [
      {
       "q": "Without this fixture's past meetings?",
-      "p": 0.7057,
+      "p": 0.5419,
       "fell": 0.0,
       "held": true
      },
      {
       "q": "Without the file (managers, table, rest, runs)?",
-      "p": 0.7045,
-      "fell": 0.0011,
+      "p": 0.5199,
+      "fell": 0.022,
       "held": true
      },
      {
       "q": "On the last five matches only?",
-      "p": 0.6644,
-      "fell": 0.0413,
+      "p": 0.5078,
+      "fell": 0.0341,
       "held": true
      }
     ],
     "withdrawn_reason": null,
-    "manager_check": null
+    "manager_check": null,
+    "refund": null
    },
    "file": {
     "meetings": [],
@@ -2120,8 +2128,8 @@
    "live": {
     "slug": "uefa.europa",
     "event": "401915488",
-    "win": "((hg + -1.0) > ag)",
-    "push": "((hg + -1.0) == ag)",
+    "win": "((hg + 0) > (ag + 1))",
+    "push": null,
     "player": null
    },
    "prediction": {
@@ -2276,40 +2284,41 @@
     "warning": "Stade Rennais without Mahdi Camara (1.6 points a game with him, 1.0 without (14 and 4 games))"
    },
    "pick": {
-    "market": "Handicap",
-    "selection": "Home (-1.0)",
-    "min_odds": 1.79,
+    "market": "1st H Res Or Match Res",
+    "selection": "Home",
+    "min_odds": 1.31,
     "label": null,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.5322,
-    "normal": 0.2999,
-    "above_normal": 0.2323,
+    "chance": 0.7262,
+    "normal": 0.5324,
+    "above_normal": 0.1938,
     "jury": null,
     "verdict": null,
     "questions": [
      {
       "q": "Without this fixture's past meetings?",
-      "p": 0.5322,
+      "p": 0.7262,
       "fell": 0.0,
       "held": true
      },
      {
       "q": "Without the file (managers, table, rest, runs)?",
-      "p": 0.5424,
-      "fell": -0.0102,
+      "p": 0.7356,
+      "fell": -0.0094,
       "held": true
      },
      {
       "q": "On the last five matches only?",
-      "p": 0.5286,
+      "p": 0.7226,
       "fell": 0.0036,
       "held": true
      }
     ],
     "withdrawn_reason": null,
-    "manager_check": null
+    "manager_check": null,
+    "refund": null
    },
    "file": {
     "meetings": [],
@@ -2359,8 +2368,8 @@
    "live": {
     "slug": "uefa.europa",
     "event": "401915497",
-    "win": "((hg + -1.0) > ag)",
-    "push": "((hg + -1.0) == ag)",
+    "win": "((hg1 > ag1) | (hg > ag))",
+    "push": null,
     "player": null
    },
    "prediction": {
@@ -2585,41 +2594,41 @@
       {
        "name": "Enzo Le F\u00e9e",
        "reason": "Knee injury - Expected back 13 Dec",
-       "verdict": "rotation",
-       "why": "59% of the minutes; 0.8 points a game with him, 2.0 without (12 and 3 games); 14% of their goals",
+       "verdict": "matters",
+       "why": "1.0 points a game with him, 2.2 without (17 and 4 games); 21% of their goals",
        "record": {
         "name": "Enzo Le F\u00e9e",
-        "games": 15,
-        "played": 12,
-        "missed": 3,
-        "ppg_with": 0.83,
-        "ppg_without": 2.0,
-        "gf_with": 0.75,
-        "gf_without": 1.67,
-        "ga_with": 1.58,
-        "ga_without": 1.33,
-        "minutes_share": 0.59,
-        "goals": 2,
-        "goal_share": 0.14
+        "games": 21,
+        "played": 17,
+        "missed": 4,
+        "ppg_with": 1.0,
+        "ppg_without": 2.25,
+        "gf_with": 0.76,
+        "gf_without": 1.5,
+        "ga_with": 1.41,
+        "ga_without": 1.0,
+        "minutes_share": 0.62,
+        "goals": 4,
+        "goal_share": 0.21
        }
       },
       {
        "name": "Granit Xhaka",
        "reason": "Calf injury - Unknown return date",
        "verdict": "little difference",
-       "why": "0.9 points a game with him, 1.3 without (9 and 6 games)",
+       "why": "1.1 points a game with him, 1.6 without (14 and 7 games)",
        "record": {
         "name": "Granit Xhaka",
-        "games": 15,
-        "played": 9,
-        "missed": 6,
-        "ppg_with": 0.89,
-        "ppg_without": 1.33,
-        "gf_with": 0.89,
+        "games": 21,
+        "played": 14,
+        "missed": 7,
+        "ppg_with": 1.07,
+        "ppg_without": 1.57,
+        "gf_with": 0.86,
         "gf_without": 1.0,
-        "ga_with": 1.78,
-        "ga_without": 1.17,
-        "minutes_share": 0.52,
+        "ga_with": 1.5,
+        "ga_without": 1.0,
+        "minutes_share": 0.61,
         "goals": 0,
         "goal_share": 0.0
        }
@@ -2628,19 +2637,19 @@
        "name": "Thomas Meunier",
        "reason": "Suspended until 20 Dec",
        "verdict": "little difference",
-       "why": "1.1 points a game with him, 1.0 without (11 and 4 games)",
+       "why": "1.2 points a game with him, 1.3 without (15 and 6 games)",
        "record": {
         "name": "Thomas Meunier",
-        "games": 15,
-        "played": 11,
-        "missed": 4,
-        "ppg_with": 1.09,
-        "ppg_without": 1.0,
-        "gf_with": 0.91,
-        "gf_without": 1.0,
-        "ga_with": 1.55,
-        "ga_without": 1.5,
-        "minutes_share": 0.47,
+        "games": 21,
+        "played": 15,
+        "missed": 6,
+        "ppg_with": 1.2,
+        "ppg_without": 1.33,
+        "gf_with": 0.93,
+        "gf_without": 0.83,
+        "ga_with": 1.47,
+        "ga_without": 1.0,
+        "minutes_share": 0.48,
         "goals": 0,
         "goal_share": 0.0
        }
@@ -2649,71 +2658,87 @@
        "name": "Danny Ballard",
        "reason": "Hamstring injury - Unknown return date",
        "verdict": "little difference",
-       "why": "1.0 points a game with him, 1.1 without (3 and 12 games)",
+       "why": "1.2 points a game with him, 1.3 without (6 and 15 games)",
        "record": {
         "name": "Danny Ballard",
-        "games": 15,
-        "played": 3,
-        "missed": 12,
-        "ppg_with": 1.0,
-        "ppg_without": 1.08,
-        "gf_with": 1.33,
-        "gf_without": 0.83,
-        "ga_with": 2.33,
-        "ga_without": 1.33,
-        "minutes_share": 0.15,
+        "games": 21,
+        "played": 6,
+        "missed": 15,
+        "ppg_with": 1.17,
+        "ppg_without": 1.27,
+        "gf_with": 1.17,
+        "gf_without": 0.8,
+        "ga_with": 1.67,
+        "ga_without": 1.2,
+        "minutes_share": 0.25,
         "goals": 0,
         "goal_share": 0.0
        }
       },
       {
-       "name": "Mundle",
+       "name": "Romaine Mundle",
        "reason": "Knee injury - Unknown return date",
-       "verdict": "no record",
-       "why": "not in this season's line-ups on record"
+       "verdict": "fringe",
+       "why": "1% of the minutes",
+       "record": {
+        "name": "Romaine Mundle",
+        "games": 21,
+        "played": 1,
+        "missed": 20,
+        "ppg_with": 3.0,
+        "ppg_without": 1.15,
+        "gf_with": 1.0,
+        "gf_without": 0.9,
+        "ga_with": 0.0,
+        "ga_without": 1.4,
+        "minutes_share": 0.01,
+        "goals": 0,
+        "goal_share": 0.0
+       }
       }
      ],
-     "level": "many",
-     "games_on_record": 15,
+     "level": "matters",
+     "games_on_record": 21,
      "xi": false
     },
-    "warning": "AC Milan without Adrien Rabiot (a regular: 70% of the minutes; they've played only 2 without him; 16% of their goals); Luka Modric (2.2 points a game with him, 1.5 without (15 and 4 games)). AC Milan without 3 players who had 40%+ of the season's minutes: Adrien Rabiot, Mario Gila, Luka Modric. Sunderland without 3 players who had 40%+ of the season's minutes: Thomas Meunier, Enzo Le F\u00e9e, Granit Xhaka"
+    "warning": "AC Milan without Adrien Rabiot (a regular: 70% of the minutes; they've played only 2 without him; 16% of their goals); Luka Modric (2.2 points a game with him, 1.5 without (15 and 4 games)). AC Milan without 3 players who had 40%+ of the season's minutes: Adrien Rabiot, Mario Gila, Luka Modric. Sunderland without Enzo Le F\u00e9e (1.0 points a game with him, 2.2 without (17 and 4 games); 21% of their goals). Sunderland without 3 players who had 40%+ of the season's minutes: Thomas Meunier, Enzo Le F\u00e9e, Granit Xhaka"
    },
    "pick": {
-    "market": "Home No Bet",
-    "selection": "Draw",
-    "min_odds": 1.54,
+    "market": "Away Team Total Corners",
+    "selection": "Under 3.5",
+    "min_odds": 1.7,
     "label": null,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.616,
-    "normal": 0.4623,
-    "above_normal": 0.1537,
+    "chance": 0.5572,
+    "normal": 0.4055,
+    "above_normal": 0.1517,
     "jury": null,
     "verdict": null,
     "questions": [
      {
       "q": "Without this fixture's past meetings?",
-      "p": 0.616,
+      "p": 0.5572,
       "fell": 0.0,
       "held": true
      },
      {
       "q": "Without the file (managers, table, rest, runs)?",
-      "p": 0.6358,
-      "fell": -0.0198,
+      "p": 0.5269,
+      "fell": 0.0303,
       "held": true
      },
      {
       "q": "On the last five matches only?",
-      "p": 0.6162,
-      "fell": -0.0002,
+      "p": 0.5454,
+      "fell": 0.0118,
       "held": true
      }
     ],
     "withdrawn_reason": null,
-    "manager_check": null
+    "manager_check": null,
+    "refund": null
    },
    "file": {
     "meetings": [],
@@ -2753,12 +2778,12 @@
    "live": {
     "slug": "uefa.europa",
     "event": "401915493",
-    "win": "(hg == ag)",
-    "push": "(hg > ag)",
+    "win": "(ac < 3.5)",
+    "push": null,
     "player": null
    },
    "prediction": {
-    "score": "1-1",
+    "score": "1-0",
     "result": null
    }
   },
@@ -2976,7 +3001,8 @@
      }
     ],
     "withdrawn_reason": null,
-    "manager_check": null
+    "manager_check": null,
+    "refund": null
    },
    "file": {
     "meetings": [],
@@ -3208,7 +3234,8 @@
      }
     ],
     "withdrawn_reason": null,
-    "manager_check": null
+    "manager_check": null,
+    "refund": null
    },
    "file": {
     "meetings": [],
@@ -3437,39 +3464,40 @@
    },
    "pick": {
     "market": "Handicap",
-    "selection": "Home (-1.0)",
-    "min_odds": 1.31,
+    "selection": "Home (0:1)",
+    "min_odds": 1.67,
     "label": null,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.7267,
-    "normal": 0.2999,
-    "above_normal": 0.4268,
+    "chance": 0.5692,
+    "normal": 0.2285,
+    "above_normal": 0.3407,
     "jury": null,
     "verdict": null,
     "questions": [
      {
       "q": "Without this fixture's past meetings?",
-      "p": 0.7267,
+      "p": 0.5692,
       "fell": 0.0,
       "held": true
      },
      {
       "q": "Without the file (managers, table, rest, runs)?",
-      "p": 0.6864,
-      "fell": 0.0403,
+      "p": 0.5064,
+      "fell": 0.0627,
       "held": true
      },
      {
       "q": "On the last five matches only?",
-      "p": 0.7241,
-      "fell": 0.0026,
+      "p": 0.565,
+      "fell": 0.0042,
       "held": true
      }
     ],
     "withdrawn_reason": null,
-    "manager_check": null
+    "manager_check": null,
+    "refund": null
    },
    "file": {
     "meetings": [],
@@ -3510,8 +3538,8 @@
    "live": {
     "slug": "uefa.europa",
     "event": "401915491",
-    "win": "((hg + -1.0) > ag)",
-    "push": "((hg + -1.0) == ag)",
+    "win": "((hg + 0) > (ag + 1))",
+    "push": null,
     "player": null
    },
    "prediction": {
@@ -3708,40 +3736,41 @@
     "warning": "RB Salzburg without Haris Tabakovic (2.1 points a game with him, 1.8 without (14 and 6 games); 20% of their goals); Dominik Schmid (2.2 points a game with him, 1.8 without (12 and 8 games)). RB Salzburg without 3 players who had 40%+ of the season's minutes: K\u00e9vin Boma, Haris Tabakovic, Dominik Schmid"
    },
    "pick": {
-    "market": "Home No Bet",
-    "selection": "Draw",
-    "min_odds": 1.55,
+    "market": "1st H Res Or Match Res",
+    "selection": "Home",
+    "min_odds": 1.41,
     "label": null,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.612,
-    "normal": 0.4623,
-    "above_normal": 0.1497,
+    "chance": 0.6745,
+    "normal": 0.5324,
+    "above_normal": 0.1421,
     "jury": null,
     "verdict": null,
     "questions": [
      {
       "q": "Without this fixture's past meetings?",
-      "p": 0.612,
+      "p": 0.6745,
       "fell": 0.0,
       "held": true
      },
      {
       "q": "Without the file (managers, table, rest, runs)?",
-      "p": 0.6179,
-      "fell": -0.0059,
+      "p": 0.6783,
+      "fell": -0.0038,
       "held": true
      },
      {
       "q": "On the last five matches only?",
-      "p": 0.595,
-      "fell": 0.017,
+      "p": 0.6282,
+      "fell": 0.0463,
       "held": true
      }
     ],
     "withdrawn_reason": null,
-    "manager_check": null
+    "manager_check": null,
+    "refund": null
    },
    "file": {
     "meetings": [],
@@ -3792,12 +3821,12 @@
    "live": {
     "slug": "uefa.europa",
     "event": "401915489",
-    "win": "(hg == ag)",
-    "push": "(hg > ag)",
+    "win": "((hg1 > ag1) | (hg > ag))",
+    "push": null,
     "player": null
    },
    "prediction": {
-    "score": "1-1",
+    "score": "2-0",
     "result": null
    }
   },
@@ -3978,7 +4007,8 @@
      }
     ],
     "withdrawn_reason": null,
-    "manager_check": null
+    "manager_check": null,
+    "refund": null
    },
    "file": {
     "meetings": [],
@@ -4391,7 +4421,7 @@
      },
      {
       "q": "Without the file (managers, table, rest, runs)?",
-      "p": 0.584,
+      "p": 0.5841,
       "fell": 0.0371,
       "held": true
      },
@@ -4403,7 +4433,8 @@
      }
     ],
     "withdrawn_reason": null,
-    "manager_check": null
+    "manager_check": null,
+    "refund": null
    },
    "file": {
     "meetings": [],
@@ -4557,7 +4588,8 @@
      }
     ],
     "withdrawn_reason": null,
-    "manager_check": null
+    "manager_check": null,
+    "refund": null
    },
    "file": {
     "meetings": [],
@@ -4671,33 +4703,34 @@
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.6914,
-    "normal": 0.3788,
-    "above_normal": 0.3126,
+    "chance": 0.5251,
+    "normal": 0.2789,
+    "above_normal": 0.2461,
     "jury": null,
     "verdict": null,
     "questions": [
      {
       "q": "Without this fixture's past meetings?",
-      "p": 0.6914,
+      "p": 0.5251,
       "fell": 0.0,
       "held": true
      },
      {
       "q": "Without the file (managers, table, rest, runs)?",
-      "p": 0.6835,
-      "fell": 0.0079,
+      "p": 0.519,
+      "fell": 0.006,
       "held": true
      },
      {
       "q": "On the last five matches only?",
-      "p": 0.6338,
-      "fell": 0.0576,
-      "held": true
+      "p": 0.4813,
+      "fell": 0.0438,
+      "held": false
      }
     ],
     "withdrawn_reason": null,
-    "manager_check": null
+    "manager_check": null,
+    "refund": 0.2406
    },
    "file": {
     "meetings": [],
@@ -4831,7 +4864,8 @@
      }
     ],
     "withdrawn_reason": null,
-    "manager_check": null
+    "manager_check": null,
+    "refund": null
    },
    "file": {
     "meetings": [],
@@ -4995,12 +5029,12 @@
     1.05
    ],
    "lean": {
-    "market": "Handicap",
-    "selection": "Home (0)",
-    "min_odds": 1.35,
+    "market": "1st H Res Or Match Res",
+    "selection": "Home",
+    "min_odds": 1.57,
     "label": null,
-    "chance": 0.7043,
-    "normal": 0.601,
+    "chance": 0.606,
+    "normal": 0.5134,
     "kind": "held back",
     "jury": null,
     "result": null
@@ -5008,8 +5042,8 @@
    "live": {
     "slug": "mex.1",
     "event": "401938871",
-    "win": "((hg + 0.0) > ag)",
-    "push": "((hg + 0.0) == ag)",
+    "win": "((hg1 > ag1) | (hg > ag))",
+    "push": null,
     "player": null
    },
    "prediction": {
@@ -5672,12 +5706,12 @@
     1.19
    ],
    "lean": {
-    "market": "Home No Bet",
+    "market": "1st H Res Or Match Res",
     "selection": "Draw",
-    "min_odds": 1.81,
+    "min_odds": 1.74,
     "label": null,
-    "chance": 0.5256,
-    "normal": 0.4517,
+    "chance": 0.5468,
+    "normal": 0.4925,
     "kind": "held back",
     "jury": null,
     "result": null
@@ -5685,8 +5719,8 @@
    "live": {
     "slug": "uefa.europa.conf",
     "event": "401915800",
-    "win": "(hg == ag)",
-    "push": "(hg > ag)",
+    "win": "((hg1 == ag1) | (hg == ag))",
+    "push": null,
     "player": null
    },
    "prediction": {
@@ -5974,9 +6008,9 @@
    "lean": {
     "market": "Handicap",
     "selection": "Home (-1.0)",
-    "min_odds": 1.52,
+    "min_odds": 1.53,
     "label": null,
-    "chance": 0.6247,
+    "chance": 0.6212,
     "normal": 0.2999,
     "kind": "below its bar",
     "jury": null,
@@ -6154,9 +6188,9 @@
    "lean": {
     "market": "Corners 1X2",
     "selection": "Away",
-    "min_odds": 1.68,
+    "min_odds": 1.72,
     "label": null,
-    "chance": 0.5638,
+    "chance": 0.5526,
     "normal": 0.3654,
     "kind": "below its bar",
     "jury": null,
