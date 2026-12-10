@@ -753,7 +753,8 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
                         "min_odds": c["price"], "odds_seen": None, "priced": False, "knows": True,
                         "reliability": 1.0, "strength": c["above_normal"], "rank": c["above_normal"],
                         "room": round(c["above_normal"] - DOCTRINE.speak, 4), "branch": "brain2",
-                        "questions": L2.questioned(d["_brain2"], c["id"])}
+                        "questions": L2.questioned(d["_brain2"], c["id"]),
+                        "refund": c.get("refund") or None}
             sim["survivors"] = [as_call(c) for c in top]
             # 9 Dec: Admin's One and The Number choose from brain v2's own calls too (blind-tested; see live2.pool)
             ids_top = {c["id"] for c in top}
@@ -1023,7 +1024,7 @@ def number(doc: dict) -> dict:
                     "label": LB.label(c["market"], c["selection"], r["home"], r["away"]),
                     "min_odds": round(odds, 2), "p_worst": round(c["p_worst"], 3), "p_base": c.get("p_base"),
                     "priced": bool(c.get("priced")), "id": c["id"], "live": live_rule(r, c),
-                    "questions": c.get("questions")})
+                    "questions": c.get("questions"), "refund": c.get("refund")})
     return {"date": doc["date"], "generated_at": doc["generated_at"], "number": round(total, 2), "legs": out}
 
 
@@ -1056,7 +1057,7 @@ def the_one(doc: dict) -> dict:
                     "market": c["market"], "selection": c["selection"], "min_odds": round(odds, 2), "id": c["id"],
                     "label": LB.label(c["market"], c["selection"], r["home"], r["away"]),
                     "p_base": c.get("p_base"), "p_worst": c.get("p_worst"), "priced": bool(c.get("priced")),
-                    "normal": c.get("normal"), "questions": c.get("questions"), "file": r.get("file"),
+                    "normal": c.get("normal"), "questions": c.get("questions"), "file": r.get("file"), "refund": c.get("refund"),
                     "live": live_rule(r, c)}}
 
 
@@ -1284,7 +1285,8 @@ def public(doc: dict):
                             "proven_value": p.get("proven_value", False),
                             "chance": p.get("p_base"), "normal": p.get("normal"), "above_normal": p.get("above_normal"),
                             "jury": p.get("jury"), "verdict": p.get("verdict"), "questions": p.get("questions"),
-                            "withdrawn_reason": p.get("withdrawn_reason"), "manager_check": p.get("manager_check")},
+                            "withdrawn_reason": p.get("withdrawn_reason"), "manager_check": p.get("manager_check"),
+                            "refund": p.get("refund")},
                    "file": r.get("file"), "context": (r.get("reader") or {}).get("context"),
                    "live": live_rule(r, p),
                    "prediction": _pub_prediction(pr)})

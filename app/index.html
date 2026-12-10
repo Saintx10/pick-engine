@@ -386,12 +386,12 @@ const mkOdds = (c, f) => orLine(c) ? (c.min_odds ? `At least <b>${Number(c.min_o
 const callBlock = (c, f, cls = "") => `<div class="call ${cls}">
   <div class="c-l">${orLine(c) ? "" : `<div class="mkt">${esc(mkName(c.market, f))}</div>`}<div class="say">${esc(callName(c, f))}</div></div>
   ${c.min_odds ? `<div class="price"><b>${Number(c.min_odds).toFixed(2)}</b><span>at least</span></div>` : ""}</div>`;
-const sureBlock = (chance, normal) => chance == null ? "" : `<div class="meter" aria-hidden="true"><i style="width:${Math.round(100 * (normal || 0))}%"></i><b style="width:${Math.round(100 * chance)}%"></b></div>
-  <div class="sure"><span><b>${pct(chance)}</b> sure</span>${normal != null ? `<span>an ordinary match ${pct(normal)}</span>` : ""}</div>`;
+const sureBlock = (chance, normal, refund) => chance == null ? "" : `<div class="meter" aria-hidden="true"><i style="width:${Math.round(100 * (normal || 0))}%"></i><b style="width:${Math.round(100 * chance)}%"></b></div>
+  <div class="sure"><span><b>${pct(chance)}</b> to win${refund > .02 ? `, ${pct(refund)} refunded` : ""}</span>${normal != null ? `<span>an ordinary match ${pct(normal)}</span>` : ""}</div>`;
 function odds(p){ return p.min_odds ? `, at least <b>${Number(p.min_odds).toFixed(2)}</b>` : ""; }
 /* a row: one call in one line, for scanning (tap it for the whole case) */
 function rowHTML(f, c = f.pick){
-  const gone = c.withdrawn, st = gone ? "void" : c.result ? RESULT[c.result] : c.chance != null ? `${pct(c.chance)} sure` : "";
+  const gone = c.withdrawn, st = gone ? "void" : c.result ? RESULT[c.result] : c.chance != null ? `${pct(c.chance)} to win` : "";
   return `<button class="crow ${gone ? "gone" : c.result || ""}" data-dossier="${esc(f.fixture_id)}"${liveAttr(f.live, c.result || gone)}>
     <span class="r-t">${hhmm(f.kickoff)}</span>
     <span class="r-m"><small>${esc(f.home)} v ${esc(f.away)}</small><b>${esc(callName(c, f))}</b>${orLine(c) ? "" : `<small>${esc(mkName(c.market, f))}</small>`}<small class="nowline"></small></span>
@@ -405,7 +405,7 @@ function callHTML(f){
     <div class="match">${esc(f.home)} v ${esc(f.away)}</div>
     ${callBlock(p, f)}
     <div class="nowline"></div>
-    ${sureBlock(p.chance, p.normal)}
+    ${sureBlock(p.chance, p.normal, p.refund)}
     ${heldLine(p)}
     ${gone ? `<div class="mk">Withdrawn before kickoff${p.withdrawn_reason ? `: ${esc(p.withdrawn_reason)}` : ""}.</div>` : ""}
     ${live && !gone ? `<button class="bell" data-r="${esc(f.fixture_id)}" aria-pressed="${!!REMIND[f.fixture_id]}">${REMIND[f.fixture_id] ? "Reminder set" : "Remind me"}</button>` : ""}
@@ -552,7 +552,7 @@ function openDossier(id, isLean){
     <div class="subject ${c.withdrawn ? "gone" : c.result || ""} ${isLean ? "quiet lean" : ""}" id="d-call" style="margin-top:18px">
       <div class="head"><span>${isLean ? "A lean, not a call" : "The Machine's call"}</span><span class="st">${esc(st)}</span></div>
       ${callBlock(c, f, isLean ? "lean-call" : "big" + (orLine(c) && orLine(c).length > 14 ? " long" : ""))}
-      ${sureBlock(c.chance, c.normal)}
+      ${sureBlock(c.chance, c.normal, c.refund)}
       ${c.chance != null && c.normal != null ? `<p class="note" style="margin-top:8px">${Math.round(100 * (c.chance - c.normal))} points above an ordinary match.</p>` : ""}
       ${heldLine(c)}${mgrLine(c)}
       ${!isLean && !c.result && !c.withdrawn ? `<div class="copyrow">${copyBtn("copyd")}</div>` : ""}
@@ -926,7 +926,7 @@ function renderFinch(){
         <div class="match">${esc(o.home)} v ${esc(o.away)}</div>
         ${callBlock(o, o, "big" + (orLine(o) && orLine(o).length > 14 ? " long" : ""))}
         <div class="nowline"></div>
-        ${sureBlock(o.p_base, o.normal)}
+        ${sureBlock(o.p_base, o.normal, o.refund)}
         ${o.result || o.withdrawn ? "" : `<div class="copyrow">${copyBtn("copyone")}</div>`}</div>
       ${mgrLine(o)}${whyLost({...o, chance: o.p_base}, o)}${questionsHTML(o)}${fileHTML(o)}`
       : `<div class="subject quiet"><div class="silent">Silent today.</div><p class="note">Nothing met Admin's standard. He would rather say nothing.</p></div>`}
