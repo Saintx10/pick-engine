@@ -1,39 +1,39 @@
 {
  "date": "2026-12-10",
  "one": {
-  "fixture_id": 401915491,
-  "kickoff": "2026-12-10T21:00:00+01:00",
-  "competition": "UEFA Europa League",
-  "home": "Benfica",
-  "away": "OFI Crete",
-  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
-  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1010.png",
-  "market": "Corner Handicap",
-  "selection": "Home (-3.5)",
-  "min_odds": 1.79,
-  "id": "corner-handicap-home-3-5",
+  "fixture_id": 401938871,
+  "kickoff": "2026-12-11T03:00:00+01:00",
+  "competition": "Liga MX",
+  "home": "Cruz Azul",
+  "away": "Guadalajara",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/218.png",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/219.png",
+  "market": "DC & 1st Half Both Teams Score",
+  "selection": "Home/Draw & No",
+  "min_odds": 1.5,
+  "id": "dc-1st-half-both-teams-score-home-draw-no",
   "label": null,
-  "p_base": 0.5316,
-  "p_worst": 0.5316,
+  "p_base": 0.6339,
+  "p_worst": 0.6339,
   "priced": false,
-  "normal": 0.2699,
+  "normal": 0.5547,
   "questions": [
    {
     "q": "Without this fixture's past meetings?",
-    "p": 0.5316,
+    "p": 0.6339,
     "fell": 0.0,
     "held": true
    },
    {
     "q": "Without the file (managers, table, rest, runs)?",
-    "p": 0.5125,
-    "fell": 0.0191,
+    "p": 0.6249,
+    "fell": 0.009,
     "held": true
    },
    {
     "q": "On the last five matches only?",
-    "p": 0.5413,
-    "fell": -0.0098,
+    "p": 0.6542,
+    "fell": -0.0203,
     "held": true
    }
   ],
@@ -42,41 +42,31 @@
    "runs": {
     "home": [
      {
-      "run": "with 3+ goals",
-      "now": 5,
-      "record": 11
+      "run": "scoring",
+      "now": 4,
+      "record": 24
      }
     ],
-    "away": [
-     {
-      "run": "scoring",
-      "now": 3,
-      "record": 9
-     }
-    ]
+    "away": []
    },
    "table": {
     "home": {
-     "pos": 4,
-     "of": 36,
-     "ppg": 2.4
+     "pos": 1,
+     "of": 18,
+     "ppg": 1.86
     },
-    "away": {
-     "pos": 22,
-     "of": 36,
-     "ppg": 1.2
-    }
+    "away": null
    },
    "managers": {
-    "home": "Marco Silva",
-    "away": "Christos Kontis"
+    "home": "Joel Huiqui",
+    "away": "Miguel Fla\u00f1o"
    }
   },
   "refund": null,
   "live": {
-   "slug": "uefa.europa",
-   "event": "401915491",
-   "win": "((hc + -3.5) > ac)",
+   "slug": "mex.1",
+   "event": "401938871",
+   "win": "(((hg > ag) | (hg == ag)) & (~((hg1 > 0) & (ag1 > 0))))",
    "push": null,
    "player": null
   }

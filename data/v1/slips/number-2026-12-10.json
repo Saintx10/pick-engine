@@ -1,7 +1,7 @@
 {
  "date": "2026-12-10",
- "generated_at": "2026-12-10T02:12+01:00",
- "number": 6.96,
+ "generated_at": "2026-12-10T08:45+01:00",
+ "number": 7.57,
  "legs": [
   {
    "fixture_id": 401915499,
@@ -13,8 +13,8 @@
    "selection": "0",
    "label": null,
    "min_odds": 1.59,
-   "p_worst": 0.596,
-   "p_base": 0.5964,
+   "p_worst": 0.597,
+   "p_base": 0.5973,
    "priced": false,
    "id": "goal-bounds-home-0",
    "live": {
@@ -27,19 +27,19 @@
    "questions": [
     {
      "q": "Without this fixture's past meetings?",
-     "p": 0.5964,
+     "p": 0.5973,
      "fell": 0.0,
      "held": true
     },
     {
      "q": "Without the file (managers, table, rest, runs)?",
-     "p": 0.5259,
+     "p": 0.5267,
      "fell": 0.0706,
      "held": true
     },
     {
      "q": "On the last five matches only?",
-     "p": 0.5823,
+     "p": 0.5831,
      "fell": 0.0141,
      "held": true
     }
@@ -57,7 +57,7 @@
    "label": null,
    "min_odds": 1.3,
    "p_worst": 0.728,
-   "p_base": 0.728,
+   "p_base": 0.7283,
    "priced": false,
    "id": "double-chance-total-draw-away-under-4-5",
    "live": {
@@ -70,19 +70,19 @@
    "questions": [
     {
      "q": "Without this fixture's past meetings?",
-     "p": 0.728,
+     "p": 0.7283,
      "fell": 0.0,
      "held": true
     },
     {
      "q": "Without the file (managers, table, rest, runs)?",
-     "p": 0.7233,
-     "fell": 0.0047,
+     "p": 0.7237,
+     "fell": 0.0046,
      "held": true
     },
     {
      "q": "On the last five matches only?",
-     "p": 0.7235,
+     "p": 0.7239,
      "fell": 0.0045,
      "held": true
     }
@@ -100,7 +100,7 @@
    "label": null,
    "min_odds": 1.34,
    "p_worst": 0.711,
-   "p_base": 0.7111,
+   "p_base": 0.7112,
    "priced": false,
    "id": "away-team-total-corners-under-4-5",
    "live": {
@@ -113,19 +113,19 @@
    "questions": [
     {
      "q": "Without this fixture's past meetings?",
-     "p": 0.7111,
+     "p": 0.7112,
      "fell": 0.0,
      "held": true
     },
     {
      "q": "Without the file (managers, table, rest, runs)?",
      "p": 0.7006,
-     "fell": 0.0105,
+     "fell": 0.0106,
      "held": true
     },
     {
      "q": "On the last five matches only?",
-     "p": 0.7188,
+     "p": 0.719,
      "fell": -0.0078,
      "held": true
     }
@@ -133,43 +133,43 @@
    "refund": null
   },
   {
-   "fixture_id": 401915732,
+   "fixture_id": 401915491,
    "kickoff": "2026-12-10T21:00:00+01:00",
-   "competition": "UEFA Conference League",
-   "home": "Brighton & Hove Albion",
-   "away": "AS Monaco",
-   "market": "Corners 1X2",
-   "selection": "Home",
+   "competition": "UEFA Europa League",
+   "home": "Benfica",
+   "away": "OFI Crete",
+   "market": "Corner Handicap",
+   "selection": "Home (-2.5)",
    "label": null,
-   "min_odds": 1.4,
-   "p_worst": 0.677,
-   "p_base": 0.6773,
+   "min_odds": 1.49,
+   "p_worst": 0.64,
+   "p_base": 0.6397,
    "priced": false,
-   "id": "corners-1x2-home",
+   "id": "corner-handicap-home-2-5",
    "live": {
-    "slug": "uefa.europa.conf",
-    "event": "401915732",
-    "win": "(hc > ac)",
+    "slug": "uefa.europa",
+    "event": "401915491",
+    "win": "((hc + -2.5) > ac)",
     "push": null,
     "player": null
    },
    "questions": [
     {
      "q": "Without this fixture's past meetings?",
-     "p": 0.6773,
+     "p": 0.6397,
      "fell": 0.0,
      "held": true
     },
     {
      "q": "Without the file (managers, table, rest, runs)?",
-     "p": 0.6456,
-     "fell": 0.0317,
+     "p": 0.5988,
+     "fell": 0.0408,
      "held": true
     },
     {
      "q": "On the last five matches only?",
-     "p": 0.6546,
-     "fell": 0.0228,
+     "p": 0.6544,
+     "fell": -0.0147,
      "held": true
     }
    ],
@@ -184,9 +184,9 @@
    "market": "Away To Win Either Half",
    "selection": "No",
    "label": null,
-   "min_odds": 1.37,
-   "p_worst": 0.691,
-   "p_base": 0.691,
+   "min_odds": 1.4,
+   "p_worst": 0.68,
+   "p_base": 0.6805,
    "priced": false,
    "id": "away-to-win-either-half-no",
    "live": {
@@ -199,20 +199,20 @@
    "questions": [
     {
      "q": "Without this fixture's past meetings?",
-     "p": 0.691,
+     "p": 0.6805,
      "fell": 0.0,
      "held": true
     },
     {
      "q": "Without the file (managers, table, rest, runs)?",
-     "p": 0.7258,
-     "fell": -0.0348,
+     "p": 0.7156,
+     "fell": -0.035,
      "held": true
     },
     {
      "q": "On the last five matches only?",
-     "p": 0.6961,
-     "fell": -0.0051,
+     "p": 0.686,
+     "fell": -0.0055,
      "held": true
     }
    ],
@@ -229,7 +229,7 @@
    "label": null,
    "min_odds": 1.31,
    "p_worst": 0.727,
-   "p_base": 0.727,
+   "p_base": 0.7266,
    "priced": false,
    "id": "bookings-over-under-over-3-5",
    "live": {
@@ -242,20 +242,20 @@
    "questions": [
     {
      "q": "Without this fixture's past meetings?",
-     "p": 0.727,
+     "p": 0.7266,
      "fell": 0.0,
      "held": true
     },
     {
      "q": "Without the file (managers, table, rest, runs)?",
-     "p": 0.736,
-     "fell": -0.009,
+     "p": 0.7363,
+     "fell": -0.0097,
      "held": true
     },
     {
      "q": "On the last five matches only?",
-     "p": 0.6606,
-     "fell": 0.0664,
+     "p": 0.6601,
+     "fell": 0.0665,
      "held": true
     }
    ],

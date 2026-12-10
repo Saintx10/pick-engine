@@ -1,266 +1,14 @@
 {
  "date": "2026-12-10",
- "generated_at": "2026-12-10T02:12+01:00",
+ "generated_at": "2026-12-10T08:45+01:00",
  "core": {
   "version": "V7",
-  "sealed_at": "2026-12-10T01:58+01:00"
+  "sealed_at": "2026-12-10T08:13+01:00"
  },
  "studied": 37,
  "pick_bar": 0.14,
  "eligible": 37,
  "fixtures": [
-  {
-   "fixture_id": 401915492,
-   "kickoff": "2026-12-10T21:00:00+01:00",
-   "competition": "UEFA Europa League",
-   "round": "league-phase",
-   "home": "Bayer Leverkusen",
-   "away": "Besiktas",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1895.png",
-   "final_score": null,
-   "scores": [
-    {
-     "score": "2-1",
-     "p": 0.103
-    },
-    {
-     "score": "1-1",
-     "p": 0.101
-    },
-    {
-     "score": "2-0",
-     "p": 0.085
-    }
-   ],
-   "xg": [
-    2.17,
-    1.23
-   ],
-   "xi": null,
-   "corner": "main",
-   "absences": {
-    "home": {
-     "out": [
-      {
-       "name": "Robert Andrich",
-       "reason": "injury",
-       "verdict": "rotation",
-       "why": "32% of the minutes; 2.2 points a game with him, 2.0 without (12 and 8 games); 2% of their goals",
-       "record": {
-        "name": "Robert Andrich",
-        "games": 20,
-        "played": 12,
-        "missed": 8,
-        "ppg_with": 2.25,
-        "ppg_without": 2.0,
-        "gf_with": 2.58,
-        "gf_without": 2.62,
-        "ga_with": 1.17,
-        "ga_without": 1.62,
-        "minutes_share": 0.32,
-        "goals": 1,
-        "goal_share": 0.02
-       }
-      },
-      {
-       "name": "Lucas V\u00e1zquez",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "2.0 points a game with him, 2.3 without (11 and 9 games)",
-       "record": {
-        "name": "Lucas V\u00e1zquez",
-        "games": 20,
-        "played": 11,
-        "missed": 9,
-        "ppg_with": 2.0,
-        "ppg_without": 2.33,
-        "gf_with": 2.64,
-        "gf_without": 2.56,
-        "ga_with": 1.09,
-        "ga_without": 1.67,
-        "minutes_share": 0.37,
-        "goals": 2,
-        "goal_share": 0.04
-       }
-      },
-      {
-       "name": "Martin Terrier",
-       "reason": "injury",
-       "verdict": "fringe",
-       "why": "10% of the minutes",
-       "record": {
-        "name": "Martin Terrier",
-        "games": 20,
-        "played": 4,
-        "missed": 16,
-        "ppg_with": 2.5,
-        "ppg_without": 2.06,
-        "gf_with": 3.0,
-        "gf_without": 2.5,
-        "ga_with": 1.25,
-        "ga_without": 1.38,
-        "minutes_share": 0.1,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Eichhorn",
-       "reason": "other",
-       "verdict": "no record",
-       "why": "not in this season's line-ups on record"
-      }
-     ],
-     "level": null,
-     "games_on_record": 20,
-     "xi": false
-    },
-    "away": {
-     "out": [
-      {
-       "name": "Emmanuel Agbadou",
-       "reason": "reported out",
-       "verdict": "key",
-       "why": "a regular: 79% of the minutes; they've played only 2 without him",
-       "record": {
-        "name": "Emmanuel Agbadou",
-        "games": 19,
-        "played": 17,
-        "missed": 2,
-        "ppg_with": 2.06,
-        "ppg_without": 2.0,
-        "gf_with": 2.53,
-        "gf_without": 2.0,
-        "ga_with": 1.35,
-        "ga_without": 1.5,
-        "minutes_share": 0.79,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      }
-     ],
-     "level": "matters",
-     "games_on_record": 19,
-     "xi": false
-    },
-    "warning": "Besiktas without Emmanuel Agbadou (a regular: 79% of the minutes; they've played only 2 without him)"
-   },
-   "pick": {
-    "market": "Double Chance & Total",
-    "selection": "Home/Draw & Over 2.5",
-    "min_odds": 1.72,
-    "label": null,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false,
-    "chance": 0.5532,
-    "normal": 0.3657,
-    "above_normal": 0.1875,
-    "jury": null,
-    "verdict": null,
-    "questions": [
-     {
-      "q": "Without this fixture's past meetings?",
-      "p": 0.5532,
-      "fell": 0.0,
-      "held": true
-     },
-     {
-      "q": "Without the file (managers, table, rest, runs)?",
-      "p": 0.5536,
-      "fell": -0.0004,
-      "held": true
-     },
-     {
-      "q": "On the last five matches only?",
-      "p": 0.5382,
-      "fell": 0.015,
-      "held": true
-     }
-    ],
-    "withdrawn_reason": null,
-    "manager_check": null,
-    "refund": null
-   },
-   "file": {
-    "meetings": [],
-    "runs": {
-     "home": [
-      {
-       "run": "unbeaten",
-       "now": 6,
-       "record": 46
-      },
-      {
-       "run": "scoring",
-       "now": 6,
-       "record": 24
-      },
-      {
-       "run": "conceding",
-       "now": 3,
-       "record": 18
-      },
-      {
-       "run": "with both teams scoring",
-       "now": 3,
-       "record": 15
-      }
-     ],
-     "away": [
-      {
-       "run": "scoring",
-       "now": 9,
-       "record": 25
-      },
-      {
-       "run": "unbeaten",
-       "now": 5,
-       "record": 32
-      },
-      {
-       "run": "conceding",
-       "now": 4,
-       "record": 17
-      },
-      {
-       "run": "with both teams scoring",
-       "now": 4,
-       "record": 12
-      }
-     ]
-    },
-    "table": {
-     "home": {
-      "pos": 5,
-      "of": 36,
-      "ppg": 2.4
-     },
-     "away": {
-      "pos": 8,
-      "of": 36,
-      "ppg": 2.0
-     }
-    },
-    "managers": {
-     "home": "Carles Mart\u00ednez",
-     "away": "Vincenzo Italiano"
-    }
-   },
-   "context": "Leverkusen miss Andrich (calf), Terrier (muscle), V\u00e1zquez and the ill Eichhorn, and have a Bundesliga game three days later.",
-   "live": {
-    "slug": "uefa.europa",
-    "event": "401915492",
-    "win": "(((hg > ag) | (hg == ag)) & (tg > 2.5))",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "2-1",
-    "result": null
-   }
-  },
   {
    "fixture_id": 401915732,
    "kickoff": "2026-12-10T21:00:00+01:00",
@@ -274,7 +22,7 @@
    "scores": [
     {
      "score": "2-0",
-     "p": 0.124
+     "p": 0.123
     },
     {
      "score": "1-0",
@@ -282,12 +30,12 @@
     },
     {
      "score": "1-1",
-     "p": 0.118
+     "p": 0.119
     }
    ],
    "xg": [
     1.92,
-    0.86
+    0.87
    ],
    "xi": null,
    "corner": "main",
@@ -550,27 +298,27 @@
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.7105,
+    "chance": 0.7082,
     "normal": 0.5288,
-    "above_normal": 0.1817,
+    "above_normal": 0.1794,
     "jury": null,
     "verdict": null,
     "questions": [
      {
       "q": "Without this fixture's past meetings?",
-      "p": 0.7105,
+      "p": 0.7082,
       "fell": 0.0,
       "held": true
      },
      {
       "q": "Without the file (managers, table, rest, runs)?",
-      "p": 0.678,
-      "fell": 0.0325,
+      "p": 0.6758,
+      "fell": 0.0324,
       "held": true
      },
      {
       "q": "On the last five matches only?",
-      "p": 0.683,
+      "p": 0.6806,
       "fell": 0.0276,
       "held": true
      }
@@ -643,6 +391,234 @@
    }
   },
   {
+   "fixture_id": 401915492,
+   "kickoff": "2026-12-10T21:00:00+01:00",
+   "competition": "UEFA Europa League",
+   "round": "league-phase",
+   "home": "Bayer Leverkusen",
+   "away": "Besiktas",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1895.png",
+   "final_score": null,
+   "scores": [
+    {
+     "score": "2-1",
+     "p": 0.104
+    },
+    {
+     "score": "1-1",
+     "p": 0.099
+    },
+    {
+     "score": "2-0",
+     "p": 0.086
+    }
+   ],
+   "xg": [
+    2.21,
+    1.21
+   ],
+   "xi": null,
+   "corner": "main",
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "Robert Andrich",
+       "reason": "injury",
+       "verdict": "rotation",
+       "why": "32% of the minutes; 2.2 points a game with him, 2.0 without (12 and 8 games); 2% of their goals",
+       "record": {
+        "name": "Robert Andrich",
+        "games": 20,
+        "played": 12,
+        "missed": 8,
+        "ppg_with": 2.25,
+        "ppg_without": 2.0,
+        "gf_with": 2.58,
+        "gf_without": 2.62,
+        "ga_with": 1.17,
+        "ga_without": 1.62,
+        "minutes_share": 0.32,
+        "goals": 1,
+        "goal_share": 0.02
+       }
+      },
+      {
+       "name": "Lucas V\u00e1zquez",
+       "reason": "injury",
+       "verdict": "little difference",
+       "why": "2.0 points a game with him, 2.3 without (11 and 9 games)",
+       "record": {
+        "name": "Lucas V\u00e1zquez",
+        "games": 20,
+        "played": 11,
+        "missed": 9,
+        "ppg_with": 2.0,
+        "ppg_without": 2.33,
+        "gf_with": 2.64,
+        "gf_without": 2.56,
+        "ga_with": 1.09,
+        "ga_without": 1.67,
+        "minutes_share": 0.37,
+        "goals": 2,
+        "goal_share": 0.04
+       }
+      },
+      {
+       "name": "Martin Terrier",
+       "reason": "injury",
+       "verdict": "fringe",
+       "why": "10% of the minutes",
+       "record": {
+        "name": "Martin Terrier",
+        "games": 20,
+        "played": 4,
+        "missed": 16,
+        "ppg_with": 2.5,
+        "ppg_without": 2.06,
+        "gf_with": 3.0,
+        "gf_without": 2.5,
+        "ga_with": 1.25,
+        "ga_without": 1.38,
+        "minutes_share": 0.1,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
+      {
+       "name": "Eichhorn",
+       "reason": "other",
+       "verdict": "no record",
+       "why": "not in this season's line-ups on record"
+      }
+     ],
+     "level": null,
+     "games_on_record": 20,
+     "xi": false
+    },
+    "away": {
+     "out": [],
+     "level": null
+    },
+    "warning": null
+   },
+   "pick": {
+    "market": "Double Chance & Total",
+    "selection": "Home/Draw & Over 2.5",
+    "min_odds": 1.69,
+    "label": null,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false,
+    "chance": 0.5631,
+    "normal": 0.3657,
+    "above_normal": 0.1974,
+    "jury": null,
+    "verdict": null,
+    "questions": [
+     {
+      "q": "Without this fixture's past meetings?",
+      "p": 0.5631,
+      "fell": 0.0,
+      "held": true
+     },
+     {
+      "q": "Without the file (managers, table, rest, runs)?",
+      "p": 0.563,
+      "fell": 0.0001,
+      "held": true
+     },
+     {
+      "q": "On the last five matches only?",
+      "p": 0.5475,
+      "fell": 0.0157,
+      "held": true
+     }
+    ],
+    "withdrawn_reason": null,
+    "manager_check": null,
+    "refund": null
+   },
+   "file": {
+    "meetings": [],
+    "runs": {
+     "home": [
+      {
+       "run": "unbeaten",
+       "now": 6,
+       "record": 46
+      },
+      {
+       "run": "scoring",
+       "now": 6,
+       "record": 24
+      },
+      {
+       "run": "conceding",
+       "now": 3,
+       "record": 18
+      },
+      {
+       "run": "with both teams scoring",
+       "now": 3,
+       "record": 15
+      }
+     ],
+     "away": [
+      {
+       "run": "scoring",
+       "now": 9,
+       "record": 25
+      },
+      {
+       "run": "unbeaten",
+       "now": 5,
+       "record": 32
+      },
+      {
+       "run": "conceding",
+       "now": 4,
+       "record": 17
+      },
+      {
+       "run": "with both teams scoring",
+       "now": 4,
+       "record": 12
+      }
+     ]
+    },
+    "table": {
+     "home": {
+      "pos": 5,
+      "of": 36,
+      "ppg": 2.4
+     },
+     "away": {
+      "pos": 8,
+      "of": 36,
+      "ppg": 2.0
+     }
+    },
+    "managers": {
+     "home": "Carles Mart\u00ednez",
+     "away": "Vincenzo Italiano"
+    }
+   },
+   "context": "Leverkusen miss Andrich (calf), Terrier (muscle), V\u00e1zquez and the ill Eichhorn, and have a Bundesliga game three days later.",
+   "live": {
+    "slug": "uefa.europa",
+    "event": "401915492",
+    "win": "(((hg > ag) | (hg == ag)) & (tg > 2.5))",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "2-1",
+    "result": null
+   }
+  },
+  {
    "fixture_id": 401915500,
    "kickoff": "2026-12-10T18:45:00+01:00",
    "competition": "UEFA Europa League",
@@ -668,7 +644,7 @@
    ],
    "xg": [
     0.69,
-    2.13
+    2.12
    ],
    "xi": null,
    "corner": "main",
@@ -715,27 +691,27 @@
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.6955,
+    "chance": 0.694,
     "normal": 0.2834,
-    "above_normal": 0.4121,
+    "above_normal": 0.4106,
     "jury": null,
     "verdict": null,
     "questions": [
      {
       "q": "Without this fixture's past meetings?",
-      "p": 0.6955,
+      "p": 0.694,
       "fell": 0.0,
       "held": true
      },
      {
       "q": "Without the file (managers, table, rest, runs)?",
-      "p": 0.657,
+      "p": 0.6555,
       "fell": 0.0385,
       "held": true
      },
      {
       "q": "On the last five matches only?",
-      "p": 0.6757,
+      "p": 0.674,
       "fell": 0.0199,
       "held": true
      }
@@ -930,27 +906,27 @@
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.6087,
+    "chance": 0.608,
     "normal": 0.3648,
-    "above_normal": 0.2439,
+    "above_normal": 0.2432,
     "jury": null,
     "verdict": null,
     "questions": [
      {
       "q": "Without this fixture's past meetings?",
-      "p": 0.6087,
+      "p": 0.608,
       "fell": 0.0,
       "held": true
      },
      {
       "q": "Without the file (managers, table, rest, runs)?",
-      "p": 0.6193,
+      "p": 0.6186,
       "fell": -0.0106,
       "held": true
      },
      {
       "q": "On the last five matches only?",
-      "p": 0.6006,
+      "p": 0.6,
       "fell": 0.0081,
       "held": true
      }
@@ -1034,16 +1010,16 @@
     },
     {
      "score": "1-1",
-     "p": 0.129
+     "p": 0.13
     },
     {
      "score": "0-0",
-     "p": 0.093
+     "p": 0.094
     }
    ],
    "xg": [
-    0.85,
-    1.54
+    0.86,
+    1.53
    ],
    "xi": null,
    "corner": "main",
@@ -1297,28 +1273,28 @@
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.6604,
+    "chance": 0.6575,
     "normal": 0.3977,
-    "above_normal": 0.2627,
+    "above_normal": 0.2598,
     "jury": null,
     "verdict": null,
     "questions": [
      {
       "q": "Without this fixture's past meetings?",
-      "p": 0.6604,
+      "p": 0.6575,
       "fell": 0.0,
       "held": true
      },
      {
       "q": "Without the file (managers, table, rest, runs)?",
-      "p": 0.6337,
+      "p": 0.6308,
       "fell": 0.0267,
       "held": true
      },
      {
       "q": "On the last five matches only?",
-      "p": 0.6545,
-      "fell": 0.0059,
+      "p": 0.6516,
+      "fell": 0.006,
       "held": true
      }
     ],
@@ -1653,27 +1629,27 @@
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.6207,
+    "chance": 0.6217,
     "normal": 0.2097,
-    "above_normal": 0.411,
+    "above_normal": 0.412,
     "jury": null,
     "verdict": null,
     "questions": [
      {
       "q": "Without this fixture's past meetings?",
-      "p": 0.6207,
+      "p": 0.6217,
       "fell": 0.0,
       "held": true
      },
      {
       "q": "Without the file (managers, table, rest, runs)?",
-      "p": 0.5391,
-      "fell": 0.0817,
+      "p": 0.5398,
+      "fell": 0.0819,
       "held": true
      },
      {
       "q": "On the last five matches only?",
-      "p": 0.6068,
+      "p": 0.6078,
       "fell": 0.0139,
       "held": true
      }
@@ -1784,41 +1760,41 @@
       {
        "name": "Fredrik Gulbrandsen",
        "reason": "injury",
-       "verdict": "little difference",
-       "why": "1.4 points a game with him, 1.7 without (17 and 17 games)",
+       "verdict": "rotation",
+       "why": "37% of the minutes; 1.4 points a game with him, 1.7 without (17 and 6 games); 11% of their goals",
        "record": {
         "name": "Fredrik Gulbrandsen",
-        "games": 34,
+        "games": 23,
         "played": 17,
-        "missed": 17,
+        "missed": 6,
         "ppg_with": 1.41,
-        "ppg_without": 1.71,
+        "ppg_without": 1.67,
         "gf_with": 1.29,
-        "gf_without": 1.35,
+        "gf_without": 1.0,
         "ga_with": 1.82,
-        "ga_without": 1.06,
-        "minutes_share": 0.25,
+        "ga_without": 1.17,
+        "minutes_share": 0.37,
         "goals": 3,
-        "goal_share": 0.07
+        "goal_share": 0.11
        }
       },
       {
        "name": "Daniel Bassi",
        "reason": "injury",
        "verdict": "little difference",
-       "why": "1.4 points a game with him, 1.6 without (10 and 24 games)",
+       "why": "1.4 points a game with him, 1.5 without (10 and 13 games)",
        "record": {
         "name": "Daniel Bassi",
-        "games": 34,
+        "games": 23,
         "played": 10,
-        "missed": 24,
+        "missed": 13,
         "ppg_with": 1.4,
-        "ppg_without": 1.62,
+        "ppg_without": 1.54,
         "gf_with": 1.4,
-        "gf_without": 1.29,
+        "gf_without": 1.08,
         "ga_with": 2.1,
-        "ga_without": 1.17,
-        "minutes_share": 0.18,
+        "ga_without": 1.31,
+        "minutes_share": 0.26,
         "goals": 0,
         "goal_share": 0.0
        }
@@ -1827,18 +1803,18 @@
        "name": "Espen Garnas",
        "reason": "injury",
        "verdict": "little difference",
-       "why": "1.7 points a game with him, 1.5 without (7 and 27 games)",
+       "why": "1.5 points a game with him, 1.5 without (4 and 19 games)",
        "record": {
         "name": "Espen Garnas",
-        "games": 34,
-        "played": 7,
-        "missed": 27,
-        "ppg_with": 1.71,
-        "ppg_without": 1.52,
-        "gf_with": 1.86,
-        "gf_without": 1.19,
-        "ga_with": 1.71,
-        "ga_without": 1.37,
+        "games": 23,
+        "played": 4,
+        "missed": 19,
+        "ppg_with": 1.5,
+        "ppg_without": 1.47,
+        "gf_with": 1.5,
+        "gf_without": 1.16,
+        "ga_with": 2.0,
+        "ga_without": 1.58,
         "minutes_share": 0.13,
         "goals": 0,
         "goal_share": 0.0
@@ -1846,7 +1822,7 @@
       }
      ],
      "level": null,
-     "games_on_record": 34,
+     "games_on_record": 23,
      "xi": false
     },
     "warning": null
@@ -1873,8 +1849,8 @@
      },
      {
       "q": "Without the file (managers, table, rest, runs)?",
-      "p": 0.5179,
-      "fell": 0.0006,
+      "p": 0.518,
+      "fell": 0.0005,
       "held": true
      },
      {
@@ -1945,11 +1921,11 @@
     },
     {
      "score": "3-0",
-     "p": 0.104
+     "p": 0.103
     }
    ],
    "xg": [
-    2.4,
+    2.39,
     0.68
    ],
    "xi": null,
@@ -2061,32 +2037,32 @@
    "pick": {
     "market": "Handicap",
     "selection": "Home (0:1)",
-    "min_odds": 1.75,
+    "min_odds": 1.76,
     "label": null,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.5419,
+    "chance": 0.5406,
     "normal": 0.2285,
-    "above_normal": 0.3134,
+    "above_normal": 0.3121,
     "jury": null,
     "verdict": null,
     "questions": [
      {
       "q": "Without this fixture's past meetings?",
-      "p": 0.5419,
+      "p": 0.5406,
       "fell": 0.0,
       "held": true
      },
      {
       "q": "Without the file (managers, table, rest, runs)?",
-      "p": 0.5199,
+      "p": 0.5187,
       "fell": 0.022,
       "held": true
      },
      {
       "q": "On the last five matches only?",
-      "p": 0.5078,
+      "p": 0.5066,
       "fell": 0.0341,
       "held": true
      }
@@ -2162,7 +2138,7 @@
     }
    ],
    "xg": [
-    2.03,
+    2.04,
     0.81
    ],
    "xi": null,
@@ -2291,28 +2267,28 @@
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.7262,
+    "chance": 0.7265,
     "normal": 0.5324,
-    "above_normal": 0.1938,
+    "above_normal": 0.1941,
     "jury": null,
     "verdict": null,
     "questions": [
      {
       "q": "Without this fixture's past meetings?",
-      "p": 0.7262,
+      "p": 0.7265,
       "fell": 0.0,
       "held": true
      },
      {
       "q": "Without the file (managers, table, rest, runs)?",
-      "p": 0.7356,
-      "fell": -0.0094,
+      "p": 0.736,
+      "fell": -0.0095,
       "held": true
      },
      {
       "q": "On the last five matches only?",
-      "p": 0.7226,
-      "fell": 0.0036,
+      "p": 0.7229,
+      "fell": 0.0035,
       "held": true
      }
     ],
@@ -2378,6 +2354,766 @@
    }
   },
   {
+   "fixture_id": 401915797,
+   "kickoff": "2026-12-10T18:45:00+01:00",
+   "competition": "UEFA Conference League",
+   "round": "league-phase",
+   "home": "SK Brann",
+   "away": "Braga",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/620.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+   "final_score": null,
+   "scores": [
+    {
+     "score": "0-1",
+     "p": 0.14
+    },
+    {
+     "score": "0-2",
+     "p": 0.101
+    },
+    {
+     "score": "1-1",
+     "p": 0.101
+    }
+   ],
+   "xg": [
+    0.88,
+    1.92
+   ],
+   "xi": null,
+   "corner": "main",
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "Kjartan Kjartansson",
+       "reason": "injury",
+       "verdict": "matters",
+       "why": "2.3 points a game with him, 1.4 without (3 and 18 games)",
+       "record": {
+        "name": "Kjartan Kjartansson",
+        "games": 21,
+        "played": 3,
+        "missed": 18,
+        "ppg_with": 2.33,
+        "ppg_without": 1.44,
+        "gf_with": 1.67,
+        "gf_without": 1.89,
+        "ga_with": 0.33,
+        "ga_without": 2.0,
+        "minutes_share": 0.04,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
+      {
+       "name": "Thore Baardsen Pedersen",
+       "reason": "injury",
+       "verdict": "rotation",
+       "why": "56% of the minutes; 1.6 points a game with him, 1.4 without (16 and 5 games)",
+       "record": {
+        "name": "Thore Baardsen Pedersen",
+        "games": 21,
+        "played": 16,
+        "missed": 5,
+        "ppg_with": 1.62,
+        "ppg_without": 1.4,
+        "gf_with": 1.75,
+        "gf_without": 2.2,
+        "ga_with": 1.56,
+        "ga_without": 2.4,
+        "minutes_share": 0.56,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
+      {
+       "name": "Jacob S\u00f8rensen",
+       "reason": "injury",
+       "verdict": "rotation",
+       "why": "51% of the minutes; 1.7 points a game with him, 1.4 without (13 and 8 games)",
+       "record": {
+        "name": "Jacob S\u00f8rensen",
+        "games": 21,
+        "played": 13,
+        "missed": 8,
+        "ppg_with": 1.69,
+        "ppg_without": 1.38,
+        "gf_with": 1.69,
+        "gf_without": 2.12,
+        "ga_with": 1.46,
+        "ga_without": 2.25,
+        "minutes_share": 0.51,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
+      {
+       "name": "Gu\u00f0mundsson",
+       "reason": "injury",
+       "verdict": "no record",
+       "why": "not in this season's line-ups on record"
+      },
+      {
+       "name": "Tronstad",
+       "reason": "injury",
+       "verdict": "no record",
+       "why": "not in this season's line-ups on record"
+      }
+     ],
+     "level": "matters",
+     "games_on_record": 21,
+     "xi": false
+    },
+    "away": {
+     "out": [],
+     "level": null
+    },
+    "warning": "SK Brann without Kjartan Kjartansson (2.3 points a game with him, 1.4 without (3 and 18 games))"
+   },
+   "pick": {
+    "market": "1X2",
+    "selection": "Away",
+    "min_odds": 1.51,
+    "label": null,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false,
+    "chance": 0.6285,
+    "normal": 0.3044,
+    "above_normal": 0.3241,
+    "jury": [
+     {
+      "juror": "The Routine",
+      "said": "Last 6 at this kind of ground that went the call's way: SK Brann 2 of 6, Braga 2 of 6",
+      "yes": false
+     },
+     {
+      "juror": "The Form Reader",
+      "said": "Last 3 games that went the call's way: SK Brann 1 of 3, Braga 2 of 3",
+      "yes": false
+     },
+     {
+      "juror": "The Mood",
+      "said": "Coming off a defeat (SK Brann) and a win (Braga), the next game went the call's way: SK Brann 3 of 6, Braga 2 of 6",
+      "yes": false
+     },
+     {
+      "juror": "The Witness",
+      "said": "Against sides from the same half of the table as today's opponent: SK Brann 3 of 6, Braga 2 of 6",
+      "yes": false
+     },
+     {
+      "juror": "The Skeptic",
+      "said": "Looked for Braga failing to score away more than once: found it",
+      "yes": false
+     },
+     {
+      "juror": "The Second Half",
+      "said": "Games where the call stood at half time and was lost after it: 0 of 6",
+      "yes": true
+     },
+     {
+      "juror": "The Traveller",
+      "said": "No record of Braga's last game",
+      "yes": null
+     },
+     {
+      "juror": "Juror 8",
+      "said": "These clubs haven't met at this ground in five years",
+      "yes": null
+     },
+     {
+      "juror": "The Doctor",
+      "said": "No team news yet",
+      "yes": null
+     },
+     {
+      "juror": "The Crowd",
+      "said": "Bookmakers: SK Brann 4.2, Braga 1.79",
+      "yes": true
+     },
+     {
+      "juror": "The Doubter",
+      "said": "The bookmakers agree with each other",
+      "yes": true
+     },
+     {
+      "juror": "The Foreman",
+      "said": "8 of 11 jurors could see the case",
+      "yes": true
+     }
+    ],
+    "verdict": "4-5",
+    "questions": [
+     {
+      "q": "Without this fixture's past meetings?",
+      "p": 0.6285,
+      "fell": 0.0,
+      "held": true
+     },
+     {
+      "q": "Without the file (managers, table, rest, runs)?",
+      "p": 0.616,
+      "fell": 0.0125,
+      "held": true
+     },
+     {
+      "q": "On the last five matches only?",
+      "p": 0.628,
+      "fell": 0.0004,
+      "held": true
+     }
+    ],
+    "withdrawn_reason": null,
+    "manager_check": null,
+    "refund": null
+   },
+   "file": {
+    "meetings": [],
+    "runs": {
+     "home": [
+      {
+       "run": "scoring",
+       "now": 11,
+       "record": 16
+      }
+     ],
+     "away": [
+      {
+       "run": "unbeaten",
+       "now": 6,
+       "record": 13
+      },
+      {
+       "run": "scoring",
+       "now": 4,
+       "record": 24
+      }
+     ]
+    },
+    "table": {
+     "home": {
+      "pos": 15,
+      "of": 36,
+      "ppg": 1.75
+     },
+     "away": {
+      "pos": 14,
+      "of": 36,
+      "ppg": 1.75
+     }
+    },
+    "managers": {
+     "home": "Eirik Horneland",
+     "away": "Franclim Carvalho"
+    }
+   },
+   "context": "Both sides are level on seven points chasing the top eight, with Brann missing five players (keeper Nilsen doubtful) and Braga under Franclim Carvalho, who replaced the sacked Carlos Vicens in October.",
+   "live": {
+    "slug": "uefa.europa.conf",
+    "event": "401915797",
+    "win": "(hg < ag)",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "1-2",
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401915490,
+   "kickoff": "2026-12-10T21:00:00+01:00",
+   "competition": "UEFA Europa League",
+   "round": "league-phase",
+   "home": "Real Sociedad",
+   "away": "Torreense",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21615.png",
+   "final_score": null,
+   "scores": [
+    {
+     "score": "2-0",
+     "p": 0.122
+    },
+    {
+     "score": "2-1",
+     "p": 0.118
+    },
+    {
+     "score": "3-0",
+     "p": 0.116
+    }
+   ],
+   "xg": [
+    2.68,
+    0.74
+   ],
+   "xi": null,
+   "corner": "main",
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "Ander Barrenetxea",
+       "reason": "injury",
+       "verdict": "matters",
+       "why": "1.5 points a game with him, 0.9 without (14 and 7 games); 6% of their goals",
+       "record": {
+        "name": "Ander Barrenetxea",
+        "games": 21,
+        "played": 14,
+        "missed": 7,
+        "ppg_with": 1.5,
+        "ppg_without": 0.86,
+        "gf_with": 1.5,
+        "gf_without": 2.14,
+        "ga_with": 1.57,
+        "ga_without": 2.57,
+        "minutes_share": 0.41,
+        "goals": 2,
+        "goal_share": 0.06
+       }
+      },
+      {
+       "name": "Yangel Herrera",
+       "reason": "injury",
+       "verdict": "matters",
+       "why": "1.5 points a game with him, 1.0 without (12 and 9 games); 3% of their goals",
+       "record": {
+        "name": "Yangel Herrera",
+        "games": 21,
+        "played": 12,
+        "missed": 9,
+        "ppg_with": 1.5,
+        "ppg_without": 1.0,
+        "gf_with": 1.42,
+        "gf_without": 2.11,
+        "ga_with": 1.67,
+        "ga_without": 2.22,
+        "minutes_share": 0.39,
+        "goals": 1,
+        "goal_share": 0.03
+       }
+      },
+      {
+       "name": "Jon Mart\u00edn",
+       "reason": "suspension",
+       "verdict": "key",
+       "why": "a regular: 82% of the minutes; they've played only 2 without him; 3% of their goals",
+       "record": {
+        "name": "Jon Mart\u00edn",
+        "games": 21,
+        "played": 19,
+        "missed": 2,
+        "ppg_with": 1.42,
+        "ppg_without": 0.0,
+        "gf_with": 1.79,
+        "gf_without": 1.0,
+        "ga_with": 1.79,
+        "ga_without": 3.0,
+        "minutes_share": 0.82,
+        "goals": 1,
+        "goal_share": 0.03
+       }
+      },
+      {
+       "name": "Orri \u00d3skarsson",
+       "reason": "injury",
+       "verdict": "rotation",
+       "why": "50% of the minutes; 1.2 points a game with him, 2.0 without (18 and 3 games); 17% of their goals",
+       "record": {
+        "name": "Orri \u00d3skarsson",
+        "games": 21,
+        "played": 18,
+        "missed": 3,
+        "ppg_with": 1.17,
+        "ppg_without": 2.0,
+        "gf_with": 1.67,
+        "gf_without": 2.0,
+        "ga_with": 1.78,
+        "ga_without": 2.67,
+        "minutes_share": 0.5,
+        "goals": 6,
+        "goal_share": 0.17
+       }
+      },
+      {
+       "name": "Odriozola",
+       "reason": "injury",
+       "verdict": "no record",
+       "why": "not in this season's line-ups on record"
+      }
+     ],
+     "level": "matters",
+     "games_on_record": 21,
+     "xi": false
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Jatta",
+       "reason": "other",
+       "verdict": "no record",
+       "why": "only 5 of the club's games on record"
+      }
+     ],
+     "level": null,
+     "games_on_record": 5,
+     "xi": false
+    },
+    "warning": "Real Sociedad without Jon Mart\u00edn (a regular: 82% of the minutes; they've played only 2 without him; 3% of their goals); Ander Barrenetxea (1.5 points a game with him, 0.9 without (14 and 7 games); 6% of their goals); Yangel Herrera (1.5 points a game with him, 1.0 without (12 and 9 games); 3% of their goals). Real Sociedad without 3 players who had 40%+ of the season's minutes: Jon Mart\u00edn, Ander Barrenetxea, Orri \u00d3skarsson"
+   },
+   "pick": {
+    "market": "Handicap",
+    "selection": "Home (0:1)",
+    "min_odds": 1.61,
+    "label": null,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false,
+    "chance": 0.5904,
+    "normal": 0.2285,
+    "above_normal": 0.3619,
+    "jury": null,
+    "verdict": null,
+    "questions": [
+     {
+      "q": "Without this fixture's past meetings?",
+      "p": 0.5904,
+      "fell": 0.0,
+      "held": true
+     },
+     {
+      "q": "Without the file (managers, table, rest, runs)?",
+      "p": 0.5545,
+      "fell": 0.0359,
+      "held": true
+     },
+     {
+      "q": "On the last five matches only?",
+      "p": 0.5707,
+      "fell": 0.0197,
+      "held": true
+     }
+    ],
+    "withdrawn_reason": null,
+    "manager_check": null,
+    "refund": null
+   },
+   "file": {
+    "meetings": [],
+    "runs": {
+     "home": [
+      {
+       "run": "without a win",
+       "now": 5,
+       "record": 18
+      },
+      {
+       "run": "conceding",
+       "now": 5,
+       "record": 18
+      },
+      {
+       "run": "with 3+ goals",
+       "now": 5,
+       "record": 12
+      }
+     ],
+     "away": [
+      {
+       "run": "scoring",
+       "now": 5,
+       "record": 5
+      },
+      {
+       "run": "conceding",
+       "now": 5,
+       "record": 5
+      },
+      {
+       "run": "with both teams scoring",
+       "now": 5,
+       "record": 5
+      },
+      {
+       "run": "with 3+ goals",
+       "now": 5,
+       "record": 5
+      }
+     ]
+    },
+    "table": {
+     "home": {
+      "pos": 28,
+      "of": 36,
+      "ppg": 1.0
+     },
+     "away": {
+      "pos": 25,
+      "of": 36,
+      "ppg": 1.2
+     }
+    },
+    "managers": {
+     "home": "Pellegrino Matarazzo",
+     "away": "Jo\u00e3o Nuno"
+    }
+   },
+   "context": "Real Sociedad sit 27th with 5 points, outside the top 24, and badly need a home win over European debutants Torreense (23rd, 6 pts), though they have rotated heavily with a La Liga game three days later.",
+   "live": {
+    "slug": "uefa.europa",
+    "event": "401915490",
+    "win": "((hg + 0) > (ag + 1))",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "2-0",
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401915491,
+   "kickoff": "2026-12-10T21:00:00+01:00",
+   "competition": "UEFA Europa League",
+   "round": "league-phase",
+   "home": "Benfica",
+   "away": "OFI Crete",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1010.png",
+   "final_score": null,
+   "scores": [
+    {
+     "score": "2-0",
+     "p": 0.132
+    },
+    {
+     "score": "2-1",
+     "p": 0.108
+    },
+    {
+     "score": "3-0",
+     "p": 0.094
+    }
+   ],
+   "xg": [
+    2.6,
+    0.75
+   ],
+   "xi": null,
+   "corner": "main",
+   "absences": {
+    "home": {
+     "out": [
+      {
+       "name": "Jhon Dur\u00e1n",
+       "reason": "injury",
+       "verdict": "matters",
+       "why": "2.7 points a game with him, 2.0 without (15 and 3 games); 6% of their goals",
+       "record": {
+        "name": "Jhon Dur\u00e1n",
+        "games": 18,
+        "played": 15,
+        "missed": 3,
+        "ppg_with": 2.67,
+        "ppg_without": 2.0,
+        "gf_with": 2.8,
+        "gf_without": 3.0,
+        "ga_with": 0.87,
+        "ga_without": 1.33,
+        "minutes_share": 0.32,
+        "goals": 3,
+        "goal_share": 0.06
+       }
+      },
+      {
+       "name": "Leandro Barreiro",
+       "reason": "injury",
+       "verdict": "little difference",
+       "why": "2.4 points a game with him, 2.7 without (9 and 9 games)",
+       "record": {
+        "name": "Leandro Barreiro",
+        "games": 18,
+        "played": 9,
+        "missed": 9,
+        "ppg_with": 2.44,
+        "ppg_without": 2.67,
+        "gf_with": 2.89,
+        "gf_without": 2.78,
+        "ga_with": 0.78,
+        "ga_without": 1.11,
+        "minutes_share": 0.36,
+        "goals": 2,
+        "goal_share": 0.04
+       }
+      },
+      {
+       "name": "Enzo Barrenechea",
+       "reason": "injury",
+       "verdict": "little difference",
+       "why": "2.3 points a game with him, 2.7 without (7 and 11 games)",
+       "record": {
+        "name": "Enzo Barrenechea",
+        "games": 18,
+        "played": 7,
+        "missed": 11,
+        "ppg_with": 2.29,
+        "ppg_without": 2.73,
+        "gf_with": 2.86,
+        "gf_without": 2.82,
+        "ga_with": 1.29,
+        "ga_without": 0.73,
+        "minutes_share": 0.25,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      }
+     ],
+     "level": "matters",
+     "games_on_record": 18,
+     "xi": false
+    },
+    "away": {
+     "out": [
+      {
+       "name": "Lorenzo Dickmann",
+       "reason": "injury",
+       "verdict": "key",
+       "why": "a regular: 68% of the minutes; they've played only 2 without him",
+       "record": {
+        "name": "Lorenzo Dickmann",
+        "games": 16,
+        "played": 14,
+        "missed": 2,
+        "ppg_with": 1.43,
+        "ppg_without": 3.0,
+        "gf_with": 1.21,
+        "gf_without": 1.5,
+        "ga_with": 1.36,
+        "ga_without": 0.0,
+        "minutes_share": 0.68,
+        "goals": 0,
+        "goal_share": 0.0
+       }
+      },
+      {
+       "name": "Kenan Kodro",
+       "reason": "injury",
+       "verdict": "rotation",
+       "why": "51% of the minutes; 1.7 points a game with him, 1.5 without (12 and 4 games); 15% of their goals",
+       "record": {
+        "name": "Kenan Kodro",
+        "games": 16,
+        "played": 12,
+        "missed": 4,
+        "ppg_with": 1.67,
+        "ppg_without": 1.5,
+        "gf_with": 1.33,
+        "gf_without": 1.0,
+        "ga_with": 1.17,
+        "ga_without": 1.25,
+        "minutes_share": 0.51,
+        "goals": 3,
+        "goal_share": 0.15
+       }
+      }
+     ],
+     "level": "matters",
+     "games_on_record": 16,
+     "xi": false
+    },
+    "warning": "Benfica without Jhon Dur\u00e1n (2.7 points a game with him, 2.0 without (15 and 3 games); 6% of their goals). OFI Crete without Lorenzo Dickmann (a regular: 68% of the minutes; they've played only 2 without him)"
+   },
+   "pick": {
+    "market": "Handicap",
+    "selection": "Home (0:1)",
+    "min_odds": 1.68,
+    "label": null,
+    "result": null,
+    "withdrawn": false,
+    "proven_value": false,
+    "chance": 0.5669,
+    "normal": 0.2285,
+    "above_normal": 0.3384,
+    "jury": null,
+    "verdict": null,
+    "questions": [
+     {
+      "q": "Without this fixture's past meetings?",
+      "p": 0.5669,
+      "fell": 0.0,
+      "held": true
+     },
+     {
+      "q": "Without the file (managers, table, rest, runs)?",
+      "p": 0.5042,
+      "fell": 0.0627,
+      "held": true
+     },
+     {
+      "q": "On the last five matches only?",
+      "p": 0.5628,
+      "fell": 0.004,
+      "held": true
+     }
+    ],
+    "withdrawn_reason": null,
+    "manager_check": null,
+    "refund": null
+   },
+   "file": {
+    "meetings": [],
+    "runs": {
+     "home": [
+      {
+       "run": "with 3+ goals",
+       "now": 5,
+       "record": 11
+      }
+     ],
+     "away": [
+      {
+       "run": "scoring",
+       "now": 3,
+       "record": 9
+      }
+     ]
+    },
+    "table": {
+     "home": {
+      "pos": 4,
+      "of": 36,
+      "ppg": 2.4
+     },
+     "away": {
+      "pos": 22,
+      "of": 36,
+      "ppg": 1.2
+     }
+    },
+    "managers": {
+     "home": "Marco Silva",
+     "away": "Christos Kontis"
+    }
+   },
+   "context": "Benfica had 12 points from 4 league-phase games as of 26 November and are chasing a direct round-of-16 place, though Dur\u00e1n, Barrenechea and Barreiro are out.",
+   "live": {
+    "slug": "uefa.europa",
+    "event": "401915491",
+    "win": "((hg + 0) > (ag + 1))",
+    "push": null,
+    "player": null
+   },
+   "prediction": {
+    "score": "4-0",
+    "result": null
+   }
+  },
+  {
    "fixture_id": 401915493,
    "kickoff": "2026-12-10T21:00:00+01:00",
    "competition": "UEFA Europa League",
@@ -2390,20 +3126,20 @@
    "scores": [
     {
      "score": "1-1",
-     "p": 0.122
+     "p": 0.126
     },
     {
      "score": "1-0",
-     "p": 0.12
+     "p": 0.119
     },
     {
      "score": "2-1",
-     "p": 0.115
+     "p": 0.112
     }
    ],
    "xg": [
-    1.66,
-    0.88
+    1.61,
+    0.89
    ],
    "xi": null,
    "corner": "main",
@@ -2433,7 +3169,7 @@
       },
       {
        "name": "Adrien Rabiot",
-       "reason": "reported out",
+       "reason": "injury",
        "verdict": "key",
        "why": "a regular: 70% of the minutes; they've played only 2 without him; 16% of their goals",
        "record": {
@@ -2706,32 +3442,32 @@
    "pick": {
     "market": "Away Team Total Corners",
     "selection": "Under 3.5",
-    "min_odds": 1.7,
+    "min_odds": 1.73,
     "label": null,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.5572,
+    "chance": 0.549,
     "normal": 0.4055,
-    "above_normal": 0.1517,
+    "above_normal": 0.1435,
     "jury": null,
     "verdict": null,
     "questions": [
      {
       "q": "Without this fixture's past meetings?",
-      "p": 0.5572,
+      "p": 0.549,
       "fell": 0.0,
       "held": true
      },
      {
       "q": "Without the file (managers, table, rest, runs)?",
-      "p": 0.5269,
-      "fell": 0.0303,
+      "p": 0.5181,
+      "fell": 0.031,
       "held": true
      },
      {
       "q": "On the last five matches only?",
-      "p": 0.5454,
+      "p": 0.5373,
       "fell": 0.0118,
       "held": true
      }
@@ -2784,766 +3520,6 @@
    },
    "prediction": {
     "score": "1-0",
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401915797,
-   "kickoff": "2026-12-10T18:45:00+01:00",
-   "competition": "UEFA Conference League",
-   "round": "league-phase",
-   "home": "SK Brann",
-   "away": "Braga",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/620.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
-   "final_score": null,
-   "scores": [
-    {
-     "score": "0-1",
-     "p": 0.14
-    },
-    {
-     "score": "1-1",
-     "p": 0.101
-    },
-    {
-     "score": "0-2",
-     "p": 0.101
-    }
-   ],
-   "xg": [
-    0.88,
-    1.92
-   ],
-   "xi": null,
-   "corner": "main",
-   "absences": {
-    "home": {
-     "out": [
-      {
-       "name": "Jacob S\u00f8rensen",
-       "reason": "injury",
-       "verdict": "matters",
-       "why": "1.6 points a game with him, 1.0 without (22 and 11 games)",
-       "record": {
-        "name": "Jacob S\u00f8rensen",
-        "games": 33,
-        "played": 22,
-        "missed": 11,
-        "ppg_with": 1.59,
-        "ppg_without": 1.0,
-        "gf_with": 1.95,
-        "gf_without": 1.82,
-        "ga_with": 1.45,
-        "ga_without": 2.27,
-        "minutes_share": 0.59,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Thore Baardsen Pedersen",
-       "reason": "injury",
-       "verdict": "matters",
-       "why": "1.5 points a game with him, 1.0 without (26 and 7 games)",
-       "record": {
-        "name": "Thore Baardsen Pedersen",
-        "games": 33,
-        "played": 26,
-        "missed": 7,
-        "ppg_with": 1.5,
-        "ppg_without": 1.0,
-        "gf_with": 1.92,
-        "gf_without": 1.86,
-        "ga_with": 1.54,
-        "ga_without": 2.43,
-        "minutes_share": 0.59,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Kjartan Kjartansson",
-       "reason": "injury",
-       "verdict": "matters",
-       "why": "2.3 points a game with him, 1.3 without (3 and 30 games)",
-       "record": {
-        "name": "Kjartan Kjartansson",
-        "games": 33,
-        "played": 3,
-        "missed": 30,
-        "ppg_with": 2.33,
-        "ppg_without": 1.3,
-        "gf_with": 1.67,
-        "gf_without": 1.93,
-        "ga_with": 0.33,
-        "ga_without": 1.87,
-        "minutes_share": 0.02,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Gu\u00f0mundsson",
-       "reason": "injury",
-       "verdict": "no record",
-       "why": "not in this season's line-ups on record"
-      },
-      {
-       "name": "Tronstad",
-       "reason": "injury",
-       "verdict": "no record",
-       "why": "not in this season's line-ups on record"
-      }
-     ],
-     "level": "matters",
-     "games_on_record": 33,
-     "xi": false
-    },
-    "away": {
-     "out": [],
-     "level": null
-    },
-    "warning": "SK Brann without Jacob S\u00f8rensen (1.6 points a game with him, 1.0 without (22 and 11 games)); Thore Baardsen Pedersen (1.5 points a game with him, 1.0 without (26 and 7 games)); Kjartan Kjartansson (2.3 points a game with him, 1.3 without (3 and 30 games))"
-   },
-   "pick": {
-    "market": "1X2",
-    "selection": "Away",
-    "min_odds": 1.52,
-    "label": null,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false,
-    "chance": 0.627,
-    "normal": 0.3044,
-    "above_normal": 0.3226,
-    "jury": [
-     {
-      "juror": "The Routine",
-      "said": "Last 6 at this kind of ground that went the call's way: SK Brann 2 of 6, Braga 2 of 6",
-      "yes": false
-     },
-     {
-      "juror": "The Form Reader",
-      "said": "Last 3 games that went the call's way: SK Brann 1 of 3, Braga 2 of 3",
-      "yes": false
-     },
-     {
-      "juror": "The Mood",
-      "said": "Coming off a defeat (SK Brann) and a win (Braga), the next game went the call's way: SK Brann 3 of 6, Braga 2 of 6",
-      "yes": false
-     },
-     {
-      "juror": "The Witness",
-      "said": "Against sides from the same half of the table as today's opponent: SK Brann 3 of 6, Braga 2 of 6",
-      "yes": false
-     },
-     {
-      "juror": "The Skeptic",
-      "said": "Looked for Braga failing to score away more than once: found it",
-      "yes": false
-     },
-     {
-      "juror": "The Second Half",
-      "said": "Games where the call stood at half time and was lost after it: 0 of 6",
-      "yes": true
-     },
-     {
-      "juror": "The Traveller",
-      "said": "Braga last played 5 days ago",
-      "yes": true
-     },
-     {
-      "juror": "Juror 8",
-      "said": "These clubs haven't met at this ground in five years",
-      "yes": null
-     },
-     {
-      "juror": "The Doctor",
-      "said": "No team news yet",
-      "yes": null
-     },
-     {
-      "juror": "The Crowd",
-      "said": "Bookmakers: SK Brann 4.2, Braga 1.8",
-      "yes": true
-     },
-     {
-      "juror": "The Doubter",
-      "said": "The bookmakers agree with each other",
-      "yes": true
-     },
-     {
-      "juror": "The Foreman",
-      "said": "9 of 11 jurors could see the case",
-      "yes": true
-     }
-    ],
-    "verdict": "5-5",
-    "questions": [
-     {
-      "q": "Without this fixture's past meetings?",
-      "p": 0.627,
-      "fell": 0.0,
-      "held": true
-     },
-     {
-      "q": "Without the file (managers, table, rest, runs)?",
-      "p": 0.6145,
-      "fell": 0.0125,
-      "held": true
-     },
-     {
-      "q": "On the last five matches only?",
-      "p": 0.6266,
-      "fell": 0.0004,
-      "held": true
-     }
-    ],
-    "withdrawn_reason": null,
-    "manager_check": null,
-    "refund": null
-   },
-   "file": {
-    "meetings": [],
-    "runs": {
-     "home": [
-      {
-       "run": "scoring",
-       "now": 11,
-       "record": 16
-      }
-     ],
-     "away": [
-      {
-       "run": "unbeaten",
-       "now": 6,
-       "record": 13
-      },
-      {
-       "run": "scoring",
-       "now": 4,
-       "record": 24
-      }
-     ]
-    },
-    "table": {
-     "home": {
-      "pos": 15,
-      "of": 36,
-      "ppg": 1.75
-     },
-     "away": {
-      "pos": 14,
-      "of": 36,
-      "ppg": 1.75
-     }
-    },
-    "managers": {
-     "home": "Eirik Horneland",
-     "away": "Franclim Carvalho"
-    }
-   },
-   "context": "Both sides are level on seven points chasing the top eight, with Brann missing five players (keeper Nilsen doubtful) and Braga under Franclim Carvalho, who replaced the sacked Carlos Vicens in October.",
-   "live": {
-    "slug": "uefa.europa.conf",
-    "event": "401915797",
-    "win": "(hg < ag)",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-2",
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401915490,
-   "kickoff": "2026-12-10T21:00:00+01:00",
-   "competition": "UEFA Europa League",
-   "round": "league-phase",
-   "home": "Real Sociedad",
-   "away": "Torreense",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21615.png",
-   "final_score": null,
-   "scores": [
-    {
-     "score": "2-0",
-     "p": 0.122
-    },
-    {
-     "score": "2-1",
-     "p": 0.118
-    },
-    {
-     "score": "3-0",
-     "p": 0.116
-    }
-   ],
-   "xg": [
-    2.68,
-    0.74
-   ],
-   "xi": null,
-   "corner": "main",
-   "absences": {
-    "home": {
-     "out": [
-      {
-       "name": "Ander Barrenetxea",
-       "reason": "injury",
-       "verdict": "matters",
-       "why": "1.5 points a game with him, 0.9 without (14 and 7 games); 6% of their goals",
-       "record": {
-        "name": "Ander Barrenetxea",
-        "games": 21,
-        "played": 14,
-        "missed": 7,
-        "ppg_with": 1.5,
-        "ppg_without": 0.86,
-        "gf_with": 1.5,
-        "gf_without": 2.14,
-        "ga_with": 1.57,
-        "ga_without": 2.57,
-        "minutes_share": 0.41,
-        "goals": 2,
-        "goal_share": 0.06
-       }
-      },
-      {
-       "name": "Yangel Herrera",
-       "reason": "injury",
-       "verdict": "matters",
-       "why": "1.5 points a game with him, 1.0 without (12 and 9 games); 3% of their goals",
-       "record": {
-        "name": "Yangel Herrera",
-        "games": 21,
-        "played": 12,
-        "missed": 9,
-        "ppg_with": 1.5,
-        "ppg_without": 1.0,
-        "gf_with": 1.42,
-        "gf_without": 2.11,
-        "ga_with": 1.67,
-        "ga_without": 2.22,
-        "minutes_share": 0.39,
-        "goals": 1,
-        "goal_share": 0.03
-       }
-      },
-      {
-       "name": "Jon Mart\u00edn",
-       "reason": "suspension",
-       "verdict": "key",
-       "why": "a regular: 82% of the minutes; they've played only 2 without him; 3% of their goals",
-       "record": {
-        "name": "Jon Mart\u00edn",
-        "games": 21,
-        "played": 19,
-        "missed": 2,
-        "ppg_with": 1.42,
-        "ppg_without": 0.0,
-        "gf_with": 1.79,
-        "gf_without": 1.0,
-        "ga_with": 1.79,
-        "ga_without": 3.0,
-        "minutes_share": 0.82,
-        "goals": 1,
-        "goal_share": 0.03
-       }
-      },
-      {
-       "name": "Orri \u00d3skarsson",
-       "reason": "injury",
-       "verdict": "rotation",
-       "why": "50% of the minutes; 1.2 points a game with him, 2.0 without (18 and 3 games); 17% of their goals",
-       "record": {
-        "name": "Orri \u00d3skarsson",
-        "games": 21,
-        "played": 18,
-        "missed": 3,
-        "ppg_with": 1.17,
-        "ppg_without": 2.0,
-        "gf_with": 1.67,
-        "gf_without": 2.0,
-        "ga_with": 1.78,
-        "ga_without": 2.67,
-        "minutes_share": 0.5,
-        "goals": 6,
-        "goal_share": 0.17
-       }
-      },
-      {
-       "name": "Odriozola",
-       "reason": "injury",
-       "verdict": "no record",
-       "why": "not in this season's line-ups on record"
-      }
-     ],
-     "level": "matters",
-     "games_on_record": 21,
-     "xi": false
-    },
-    "away": {
-     "out": [
-      {
-       "name": "Jatta",
-       "reason": "other",
-       "verdict": "no record",
-       "why": "only 5 of the club's games on record"
-      }
-     ],
-     "level": null,
-     "games_on_record": 5,
-     "xi": false
-    },
-    "warning": "Real Sociedad without Jon Mart\u00edn (a regular: 82% of the minutes; they've played only 2 without him; 3% of their goals); Ander Barrenetxea (1.5 points a game with him, 0.9 without (14 and 7 games); 6% of their goals); Yangel Herrera (1.5 points a game with him, 1.0 without (12 and 9 games); 3% of their goals). Real Sociedad without 3 players who had 40%+ of the season's minutes: Jon Mart\u00edn, Ander Barrenetxea, Orri \u00d3skarsson"
-   },
-   "pick": {
-    "market": "Handicap",
-    "selection": "Home (0:1)",
-    "min_odds": 1.62,
-    "label": null,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false,
-    "chance": 0.5878,
-    "normal": 0.2285,
-    "above_normal": 0.3593,
-    "jury": null,
-    "verdict": null,
-    "questions": [
-     {
-      "q": "Without this fixture's past meetings?",
-      "p": 0.5878,
-      "fell": 0.0,
-      "held": true
-     },
-     {
-      "q": "Without the file (managers, table, rest, runs)?",
-      "p": 0.5518,
-      "fell": 0.036,
-      "held": true
-     },
-     {
-      "q": "On the last five matches only?",
-      "p": 0.5681,
-      "fell": 0.0197,
-      "held": true
-     }
-    ],
-    "withdrawn_reason": null,
-    "manager_check": null,
-    "refund": null
-   },
-   "file": {
-    "meetings": [],
-    "runs": {
-     "home": [
-      {
-       "run": "without a win",
-       "now": 5,
-       "record": 18
-      },
-      {
-       "run": "conceding",
-       "now": 5,
-       "record": 18
-      },
-      {
-       "run": "with 3+ goals",
-       "now": 5,
-       "record": 12
-      }
-     ],
-     "away": [
-      {
-       "run": "scoring",
-       "now": 5,
-       "record": 5
-      },
-      {
-       "run": "conceding",
-       "now": 5,
-       "record": 5
-      },
-      {
-       "run": "with both teams scoring",
-       "now": 5,
-       "record": 5
-      },
-      {
-       "run": "with 3+ goals",
-       "now": 5,
-       "record": 5
-      }
-     ]
-    },
-    "table": {
-     "home": {
-      "pos": 28,
-      "of": 36,
-      "ppg": 1.0
-     },
-     "away": {
-      "pos": 25,
-      "of": 36,
-      "ppg": 1.2
-     }
-    },
-    "managers": {
-     "home": "Pellegrino Matarazzo",
-     "away": "Jo\u00e3o Nuno"
-    }
-   },
-   "context": "Real Sociedad sit 27th with 5 points, outside the top 24, and badly need a home win over European debutants Torreense (23rd, 6 pts), though they have rotated heavily with a La Liga game three days later.",
-   "live": {
-    "slug": "uefa.europa",
-    "event": "401915490",
-    "win": "((hg + 0) > (ag + 1))",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "2-0",
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401915491,
-   "kickoff": "2026-12-10T21:00:00+01:00",
-   "competition": "UEFA Europa League",
-   "round": "league-phase",
-   "home": "Benfica",
-   "away": "OFI Crete",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1010.png",
-   "final_score": null,
-   "scores": [
-    {
-     "score": "2-0",
-     "p": 0.133
-    },
-    {
-     "score": "2-1",
-     "p": 0.108
-    },
-    {
-     "score": "3-0",
-     "p": 0.094
-    }
-   ],
-   "xg": [
-    2.61,
-    0.74
-   ],
-   "xi": null,
-   "corner": "main",
-   "absences": {
-    "home": {
-     "out": [
-      {
-       "name": "Jhon Dur\u00e1n",
-       "reason": "injury",
-       "verdict": "matters",
-       "why": "2.7 points a game with him, 2.0 without (15 and 3 games); 6% of their goals",
-       "record": {
-        "name": "Jhon Dur\u00e1n",
-        "games": 18,
-        "played": 15,
-        "missed": 3,
-        "ppg_with": 2.67,
-        "ppg_without": 2.0,
-        "gf_with": 2.8,
-        "gf_without": 3.0,
-        "ga_with": 0.87,
-        "ga_without": 1.33,
-        "minutes_share": 0.32,
-        "goals": 3,
-        "goal_share": 0.06
-       }
-      },
-      {
-       "name": "Leandro Barreiro",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "2.4 points a game with him, 2.7 without (9 and 9 games)",
-       "record": {
-        "name": "Leandro Barreiro",
-        "games": 18,
-        "played": 9,
-        "missed": 9,
-        "ppg_with": 2.44,
-        "ppg_without": 2.67,
-        "gf_with": 2.89,
-        "gf_without": 2.78,
-        "ga_with": 0.78,
-        "ga_without": 1.11,
-        "minutes_share": 0.36,
-        "goals": 2,
-        "goal_share": 0.04
-       }
-      },
-      {
-       "name": "Enzo Barrenechea",
-       "reason": "injury",
-       "verdict": "little difference",
-       "why": "2.3 points a game with him, 2.7 without (7 and 11 games)",
-       "record": {
-        "name": "Enzo Barrenechea",
-        "games": 18,
-        "played": 7,
-        "missed": 11,
-        "ppg_with": 2.29,
-        "ppg_without": 2.73,
-        "gf_with": 2.86,
-        "gf_without": 2.82,
-        "ga_with": 1.29,
-        "ga_without": 0.73,
-        "minutes_share": 0.25,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      }
-     ],
-     "level": "matters",
-     "games_on_record": 18,
-     "xi": false
-    },
-    "away": {
-     "out": [
-      {
-       "name": "Lorenzo Dickmann",
-       "reason": "injury",
-       "verdict": "key",
-       "why": "a regular: 68% of the minutes; they've played only 2 without him",
-       "record": {
-        "name": "Lorenzo Dickmann",
-        "games": 16,
-        "played": 14,
-        "missed": 2,
-        "ppg_with": 1.43,
-        "ppg_without": 3.0,
-        "gf_with": 1.21,
-        "gf_without": 1.5,
-        "ga_with": 1.36,
-        "ga_without": 0.0,
-        "minutes_share": 0.68,
-        "goals": 0,
-        "goal_share": 0.0
-       }
-      },
-      {
-       "name": "Kenan Kodro",
-       "reason": "injury",
-       "verdict": "rotation",
-       "why": "51% of the minutes; 1.7 points a game with him, 1.5 without (12 and 4 games); 15% of their goals",
-       "record": {
-        "name": "Kenan Kodro",
-        "games": 16,
-        "played": 12,
-        "missed": 4,
-        "ppg_with": 1.67,
-        "ppg_without": 1.5,
-        "gf_with": 1.33,
-        "gf_without": 1.0,
-        "ga_with": 1.17,
-        "ga_without": 1.25,
-        "minutes_share": 0.51,
-        "goals": 3,
-        "goal_share": 0.15
-       }
-      }
-     ],
-     "level": "matters",
-     "games_on_record": 16,
-     "xi": false
-    },
-    "warning": "Benfica without Jhon Dur\u00e1n (2.7 points a game with him, 2.0 without (15 and 3 games); 6% of their goals). OFI Crete without Lorenzo Dickmann (a regular: 68% of the minutes; they've played only 2 without him)"
-   },
-   "pick": {
-    "market": "Handicap",
-    "selection": "Home (0:1)",
-    "min_odds": 1.67,
-    "label": null,
-    "result": null,
-    "withdrawn": false,
-    "proven_value": false,
-    "chance": 0.5692,
-    "normal": 0.2285,
-    "above_normal": 0.3407,
-    "jury": null,
-    "verdict": null,
-    "questions": [
-     {
-      "q": "Without this fixture's past meetings?",
-      "p": 0.5692,
-      "fell": 0.0,
-      "held": true
-     },
-     {
-      "q": "Without the file (managers, table, rest, runs)?",
-      "p": 0.5064,
-      "fell": 0.0627,
-      "held": true
-     },
-     {
-      "q": "On the last five matches only?",
-      "p": 0.565,
-      "fell": 0.0042,
-      "held": true
-     }
-    ],
-    "withdrawn_reason": null,
-    "manager_check": null,
-    "refund": null
-   },
-   "file": {
-    "meetings": [],
-    "runs": {
-     "home": [
-      {
-       "run": "with 3+ goals",
-       "now": 5,
-       "record": 11
-      }
-     ],
-     "away": [
-      {
-       "run": "scoring",
-       "now": 3,
-       "record": 9
-      }
-     ]
-    },
-    "table": {
-     "home": {
-      "pos": 4,
-      "of": 36,
-      "ppg": 2.4
-     },
-     "away": {
-      "pos": 22,
-      "of": 36,
-      "ppg": 1.2
-     }
-    },
-    "managers": {
-     "home": "Marco Silva",
-     "away": "Christos Kontis"
-    }
-   },
-   "context": "Benfica had 12 points from 4 league-phase games as of 26 November and are chasing a direct round-of-16 place, though Dur\u00e1n, Barrenechea and Barreiro are out.",
-   "live": {
-    "slug": "uefa.europa",
-    "event": "401915491",
-    "win": "((hg + 0) > (ag + 1))",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "4-0",
     "result": null
    }
   },
@@ -3743,27 +3719,27 @@
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.6745,
+    "chance": 0.6749,
     "normal": 0.5324,
-    "above_normal": 0.1421,
+    "above_normal": 0.1425,
     "jury": null,
     "verdict": null,
     "questions": [
      {
       "q": "Without this fixture's past meetings?",
-      "p": 0.6745,
+      "p": 0.6749,
       "fell": 0.0,
       "held": true
      },
      {
       "q": "Without the file (managers, table, rest, runs)?",
-      "p": 0.6783,
+      "p": 0.6787,
       "fell": -0.0038,
       "held": true
      },
      {
       "q": "On the last five matches only?",
-      "p": 0.6282,
+      "p": 0.6286,
       "fell": 0.0463,
       "held": true
      }
@@ -3847,16 +3823,16 @@
     },
     {
      "score": "1-0",
-     "p": 0.099
+     "p": 0.1
     },
     {
      "score": "0-0",
-     "p": 0.094
+     "p": 0.093
     }
    ],
    "xg": [
-    1.32,
-    1.14
+    1.34,
+    1.13
    ],
    "xi": null,
    "corner": "main",
@@ -3981,28 +3957,28 @@
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.6103,
+    "chance": 0.6096,
     "normal": 0.4539,
-    "above_normal": 0.1564,
+    "above_normal": 0.1557,
     "jury": null,
     "verdict": null,
     "questions": [
      {
       "q": "Without this fixture's past meetings?",
-      "p": 0.6103,
+      "p": 0.6096,
       "fell": 0.0,
       "held": true
      },
      {
       "q": "Without the file (managers, table, rest, runs)?",
-      "p": 0.5952,
-      "fell": 0.0151,
+      "p": 0.594,
+      "fell": 0.0156,
       "held": true
      },
      {
       "q": "On the last five matches only?",
-      "p": 0.5721,
-      "fell": 0.0382,
+      "p": 0.5713,
+      "fell": 0.0384,
       "held": true
      }
     ],
@@ -4098,8 +4074,8 @@
     }
    ],
    "xg": [
-    1.19,
-    1.28
+    1.18,
+    1.29
    ],
    "xi": null,
    "corner": "main",
@@ -4402,33 +4378,33 @@
    "pick": {
     "market": "Double Chance & Total",
     "selection": "Draw/Away & Under 4.5",
-    "min_odds": 1.53,
+    "min_odds": 1.52,
     "label": null,
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.6211,
+    "chance": 0.623,
     "normal": 0.4682,
-    "above_normal": 0.1529,
+    "above_normal": 0.1548,
     "jury": null,
     "verdict": null,
     "questions": [
      {
       "q": "Without this fixture's past meetings?",
-      "p": 0.6211,
+      "p": 0.623,
       "fell": 0.0,
       "held": true
      },
      {
       "q": "Without the file (managers, table, rest, runs)?",
-      "p": 0.5841,
-      "fell": 0.0371,
+      "p": 0.5862,
+      "fell": 0.0369,
       "held": true
      },
      {
       "q": "On the last five matches only?",
-      "p": 0.6319,
-      "fell": -0.0108,
+      "p": 0.6338,
+      "fell": -0.0107,
       "held": true
      }
     ],
@@ -4504,12 +4480,12 @@
     },
     {
      "score": "0-1",
-     "p": 0.107
+     "p": 0.106
     }
    ],
    "xg": [
-    1.16,
-    1.21
+    1.17,
+    1.2
    ],
    "xi": null,
    "corner": "main",
@@ -4562,27 +4538,27 @@
     "result": null,
     "withdrawn": false,
     "proven_value": false,
-    "chance": 0.68,
+    "chance": 0.678,
     "normal": 0.5293,
-    "above_normal": 0.1507,
+    "above_normal": 0.1487,
     "jury": null,
     "verdict": null,
     "questions": [
      {
       "q": "Without this fixture's past meetings?",
-      "p": 0.68,
+      "p": 0.678,
       "fell": 0.0,
       "held": true
      },
      {
       "q": "Without the file (managers, table, rest, runs)?",
-      "p": 0.6951,
-      "fell": -0.0151,
+      "p": 0.6934,
+      "fell": -0.0154,
       "held": true
      },
      {
       "q": "On the last five matches only?",
-      "p": 0.68,
+      "p": 0.678,
       "fell": 0.0,
       "held": true
      }
@@ -4718,7 +4694,7 @@
      {
       "q": "Without the file (managers, table, rest, runs)?",
       "p": 0.519,
-      "fell": 0.006,
+      "fell": 0.0061,
       "held": true
      },
      {
@@ -5013,27 +4989,27 @@
    "scores": [
     {
      "score": "1-1",
-     "p": 0.134
+     "p": 0.133
     },
     {
      "score": "2-1",
-     "p": 0.096
+     "p": 0.097
     },
     {
      "score": "1-0",
-     "p": 0.091
+     "p": 0.092
     }
    ],
    "xg": [
-    1.72,
-    1.05
+    1.75,
+    1.04
    ],
    "lean": {
     "market": "1st H Res Or Match Res",
     "selection": "Home",
-    "min_odds": 1.57,
+    "min_odds": 1.55,
     "label": null,
-    "chance": 0.606,
+    "chance": 0.6132,
     "normal": 0.5134,
     "kind": "held back",
     "jury": null,
@@ -5076,7 +5052,7 @@
     "selection": "Away",
     "min_odds": 1.58,
     "label": null,
-    "chance": 0.6008,
+    "chance": 0.601,
     "normal": 0.3654,
     "kind": "below its bar",
     "jury": null,
@@ -5354,12 +5330,12 @@
    "scores": null,
    "xg": null,
    "lean": {
-    "market": "Away To Score In Both Halves",
-    "selection": "Yes",
-    "min_odds": 1.73,
+    "market": "Draw No Bet",
+    "selection": "Away",
+    "min_odds": 1.35,
     "label": null,
-    "chance": 0.5479,
-    "normal": 0.2011,
+    "chance": 0.7062,
+    "normal": 0.4047,
     "kind": "below its bar",
     "jury": null,
     "result": null
@@ -5367,12 +5343,55 @@
    "live": {
     "slug": "uefa.europa.conf",
     "event": "401915798",
-    "win": "((ag1 > 0) & (ag2 > 0))",
+    "win": "(hg < ag)",
+    "push": "(hg == ag)",
+    "player": null
+   },
+   "prediction": {
+    "score": "0-4",
+    "result": null
+   }
+  },
+  {
+   "fixture_id": 401915629,
+   "kickoff": "2026-12-10T21:00:00+01:00",
+   "competition": "UEFA Conference League",
+   "home": "Egnatia",
+   "away": "Kauno Zalgiris",
+   "final_score": null,
+   "absences": {
+    "home": {
+     "out": [],
+     "level": null
+    },
+    "away": {
+     "out": [],
+     "level": null
+    },
+    "warning": null
+   },
+   "scores": null,
+   "xg": null,
+   "lean": {
+    "market": "Corners 1X2",
+    "selection": "Away",
+    "min_odds": 1.49,
+    "label": null,
+    "chance": 0.6372,
+    "normal": 0.3654,
+    "kind": "below its bar",
+    "jury": null,
+    "result": null
+   },
+   "live": {
+    "slug": "uefa.europa.conf",
+    "event": "401915629",
+    "win": "(hc < ac)",
     "push": null,
     "player": null
    },
    "prediction": {
-    "score": "1-4",
+    "score": "1-0",
     "result": null
    }
   },
@@ -5441,7 +5460,7 @@
     "selection": "Over 4.5",
     "min_odds": 1.71,
     "label": null,
-    "chance": 0.5551,
+    "chance": 0.5554,
     "normal": 0.4529,
     "kind": "held back",
     "jury": null,
@@ -5456,49 +5475,6 @@
    },
    "prediction": {
     "score": "2-1",
-    "result": null
-   }
-  },
-  {
-   "fixture_id": 401915629,
-   "kickoff": "2026-12-10T21:00:00+01:00",
-   "competition": "UEFA Conference League",
-   "home": "Egnatia",
-   "away": "Kauno Zalgiris",
-   "final_score": null,
-   "absences": {
-    "home": {
-     "out": [],
-     "level": null
-    },
-    "away": {
-     "out": [],
-     "level": null
-    },
-    "warning": null
-   },
-   "scores": null,
-   "xg": null,
-   "lean": {
-    "market": "Corners 1X2",
-    "selection": "Away",
-    "min_odds": 1.49,
-    "label": null,
-    "chance": 0.6372,
-    "normal": 0.3654,
-    "kind": "below its bar",
-    "jury": null,
-    "result": null
-   },
-   "live": {
-    "slug": "uefa.europa.conf",
-    "event": "401915629",
-    "win": "(hc < ac)",
-    "push": null,
-    "player": null
-   },
-   "prediction": {
-    "score": "1-0",
     "result": null
    }
   },
@@ -5690,28 +5666,28 @@
    "scores": [
     {
      "score": "1-1",
-     "p": 0.134
-    },
-    {
-     "score": "2-1",
-     "p": 0.101
+     "p": 0.137
     },
     {
      "score": "1-0",
-     "p": 0.097
+     "p": 0.095
+    },
+    {
+     "score": "2-1",
+     "p": 0.085
     }
    ],
    "xg": [
-    1.57,
-    1.19
+    1.32,
+    1.32
    ],
    "lean": {
-    "market": "1st H Res Or Match Res",
-    "selection": "Draw",
-    "min_odds": 1.74,
+    "market": "Bookings - Over/Under",
+    "selection": "Over 4.5",
+    "min_odds": 1.72,
     "label": null,
-    "chance": 0.5468,
-    "normal": 0.4925,
+    "chance": 0.5507,
+    "normal": 0.4529,
     "kind": "held back",
     "jury": null,
     "result": null
@@ -5719,7 +5695,7 @@
    "live": {
     "slug": "uefa.europa.conf",
     "event": "401915800",
-    "win": "((hg1 == ag1) | (hg == ag))",
+    "win": "(bk > 4.5)",
     "push": null,
     "player": null
    },
@@ -5749,12 +5725,12 @@
    "scores": null,
    "xg": null,
    "lean": {
-    "market": "Draw No Bet",
+    "market": "Corners 1X2",
     "selection": "Away",
-    "min_odds": 1.39,
+    "min_odds": 1.69,
     "label": null,
-    "chance": 0.6835,
-    "normal": 0.4047,
+    "chance": 0.5618,
+    "normal": 0.3654,
     "kind": "below its bar",
     "jury": null,
     "result": null
@@ -5762,8 +5738,8 @@
    "live": {
     "slug": "uefa.europa.conf",
     "event": "401915792",
-    "win": "(hg < ag)",
-    "push": "(hg == ag)",
+    "win": "(hc < ac)",
+    "push": null,
     "player": null
    },
    "prediction": {
@@ -6008,9 +5984,9 @@
    "lean": {
     "market": "Handicap",
     "selection": "Home (-1.0)",
-    "min_odds": 1.53,
+    "min_odds": 1.57,
     "label": null,
-    "chance": 0.6212,
+    "chance": 0.6033,
     "normal": 0.2999,
     "kind": "below its bar",
     "jury": null,
@@ -6361,9 +6337,9 @@
    "lean": {
     "market": "Handicap",
     "selection": "Away (0)",
-    "min_odds": 1.47,
+    "min_odds": 1.51,
     "label": null,
-    "chance": 0.6451,
+    "chance": 0.6311,
     "normal": 0.4047,
     "kind": "below its bar",
     "jury": null,
