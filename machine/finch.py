@@ -1110,11 +1110,11 @@ def _settle_slip(path: Path, doc: dict, make) -> None:
     for leg in s.get("legs", []):  # results as they come in
         r = next((f for f in doc["fixtures"] if f["fixture_id"] == leg["fixture_id"]), None)
         o = next((c for c in (r or {}).get("options") or [] if c["id"] == leg["id"]), None) if r else None
-        if o and o.get("result"):
+        if o and o.get("result") and not leg.get("withdrawn"):     # a withdrawn leg is out of the slip
             leg["result"] = o["result"]
         if r and r.get("final_score"):
             leg["final_score"] = r["final_score"]
-    res = [l.get("result") for l in s.get("legs", [])]
+    res = [l.get("result") for l in s.get("legs", []) if not l.get("withdrawn")]
     if res and all(x in ("win", "push") for x in res):
         s["result"] = "win"
     elif "lose" in res:
@@ -1522,7 +1522,8 @@ def grade(days_back: int = 3):
                 oid = f"o:{r['fixture_id']}"
                 if p and oid in graded and not p.get("result"):     # the pick's own record always gets its result
                     bid, _, who = p["id"].partition("@")
-                    p["result"] = grade_rule(F, CATALOG[bid]["rule"]) if bid in CATALOG and not who else None
+                    if not p.get("withdrawn"):
+                        p["result"] = grade_rule(F, CATALOG[bid]["rule"]) if bid in CATALOG and not who else None
                 if p and oid not in graded:
                     bid, _, who = p["id"].partition("@")
                     if who and bid in CATALOG:
@@ -1530,9 +1531,12 @@ def grade(days_back: int = 3):
                         res = grade_rule({**F, **player_actual(m, who)}, CATALOG[bid]["rule"])
                     else:
                         res = grade_rule(F, CATALOG[bid]["rule"]) if bid in CATALOG else None
-                    p["result"] = res
+                    # 10 Dec 2026: a withdrawn call has no result (it was never a call); what it would have done is kept apart
                     if p.get("withdrawn"):
+                        p["result"], p["result_if_played"] = None, res
                         res = f"withdrawn ({res})"
+                    else:
+                        p["result"] = res
                     clv = (p["odds_seen"] / p["odds_late"] - 1) if p.get("odds_late") and p.get("odds_seen") else None
                     db.insert(c, "audit_ledger", {"output_id": oid, "match_id": str(r["fixture_id"]),
                                                   "actual_result": r["final_score"], "market_won": res,
