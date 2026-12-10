@@ -276,6 +276,7 @@ def _think(kind: str, T: pd.DataFrame, hist: pd.DataFrame | None) -> dict:
     for k, i in enumerate(idx):
         out[int(fx[i])] = {"chances": dict(zip(meta["ids"], P[k].tolist())), "grid": G[k], "rates": R[k].tolist(),
                            "asked": {h: dict(zip(meta["ids"], asked[h][k].tolist())) for h in QUESTIONS},
+                           "refund": _grid_refunds(G[k], meta["ids"]),
                            "memory": {"home": _memory(fr, i, "home"), "away": _memory(fr, i, "away")},
                            "file": _facts(fr, i, mgr_live)}
         if kind == "nat":                  # an ordinary international, and only the calls its history can answer
@@ -287,6 +288,82 @@ def _think(kind: str, T: pd.DataFrame, hist: pd.DataFrame | None) -> dict:
     return out
 
 
+# ------------------------------------------------------------------ R18 (10 Dec 2026): one scale, the chance the bet WINS
+REFUNDS = DIR / "refunds.json"     # how often each refund market was refunded in the history (machine.blackbox.live2.refund_rates)
+_RB: dict = {}
+
+
+def refund_rates(kind: str = "club") -> dict:
+    """{market id: how often it was refunded}, for markets with a refund (Draw No Bet, handicap 0, whole lines)."""
+    if not _RB:
+        try:
+            _RB.update(json.loads(REFUNDS.read_text()))
+        except Exception:
+            pass
+    return _RB.get(kind) or {}
+
+
+def save_refund_rates() -> dict:
+    """Count, from the whole history, how often each refund market was refunded (run with every retrain)."""
+    from ..brain import memory as BM
+    from ..v1 import markets as MK
+    from . import nations as N
+    cat = {e["id"]: e for e in BM.GRADEABLE}
+    out = {}
+    for kind, frame in (("club", history(training=True)), ("nat", N.frame())):
+        A = MK.actuals(frame)
+        S = {k: np.nan_to_num(v).astype(int) for k, v in A.items()}
+        rates = {}
+        for mid in market_ids():
+            e = cat[mid]
+            if e["_push"] is None:
+                continue
+            ok = np.ones(len(frame), bool)
+            for v in e["_names"]:
+                ok &= ~np.isnan(A[v])
+            if ok.sum() >= 200:
+                rates[mid] = round(float(np.asarray(eval(e["_push"], {"__builtins__": {}}, S), bool)[ok].mean()), 4)
+        out[kind] = rates
+    REFUNDS.write_text(json.dumps(out))
+    _RB.clear()
+    return {k: len(v) for k, v in out.items()}
+
+
+def _grid_refunds(G: np.ndarray, ids: list[str]) -> dict:
+    """The chance of a refund from the score grid, for markets settled by the full-time score alone."""
+    from ..brain import memory as BM
+    cat = {e["id"]: e for e in BM.GRADEABLE}
+    hg, ag = np.meshgrid(np.arange(FD.GOALS), np.arange(FD.GOALS), indexing="ij")
+    env = {"hg": hg, "ag": ag, "tg": hg + ag}
+    g = np.asarray(G, float).reshape(-1)
+    g = g / g.sum()
+    out = {}
+    for mid in ids:
+        e = cat.get(mid)
+        if e and e["_push"] is not None and e["_names"] <= {"hg", "ag", "tg"}:
+            out[mid] = float(g[np.asarray(eval(e["_push"], {"__builtins__": {}}, env), bool).reshape(-1)].sum())
+    return out
+
+
+def refund(bb: dict, mid: str) -> float:
+    """This match's chance that the call is refunded: from its score grid, else the market's usual rate."""
+    r = (bb.get("refund") or {}).get(mid)
+    if r is None:
+        r = refund_rates("nat" if bb.get("national") else "club").get(mid, 0.0)
+    return float(r)
+
+
+def win_chance(bb: dict, mid: str, p: float | None = None) -> float:
+    """The chance the bet wins. The brain learns a refund market without its refunded matches, so its own
+    number is "if it isn't refunded"; times the chance it isn't refunded, it is the chance of winning."""
+    p = bb["chances"][mid] if p is None else p
+    return p * (1.0 - refund(bb, mid))
+
+
+def normal_win(bb: dict, mid: str, normal: float) -> float:
+    return normal * (1.0 - refund_rates("nat" if bb.get("national") else "club").get(mid, 0.0))
+
+
 def questioned(bb: dict, mid: str) -> list[dict]:
     """The questioning of one call, in words: what the brain says when each support is taken away."""
     p = bb["chances"].get(mid)
@@ -295,7 +372,8 @@ def questioned(bb: dict, mid: str) -> list[dict]:
         a = (bb.get("asked") or {}).get(how, {}).get(mid)
         if p is None or a is None:
             continue
-        out.append({"q": q, "p": round(a, 4), "fell": round(p - a, 4), "held": bool(a >= MORE_LIKELY and p - a < COLLAPSE)})
+        pw, aw = win_chance(bb, mid, p), win_chance(bb, mid, a)          # R18: on the win scale
+        out.append({"q": q, "p": round(aw, 4), "fell": round(pw - aw, 4), "held": bool(aw >= MORE_LIKELY and p - a < COLLAPSE)})
     return out
 
 
@@ -320,12 +398,14 @@ def decide(bb: dict, quotes: dict, by_id: dict, normal: dict, bar: float, floor:
             continue
         if normal.get(mid) is None:          # without an ordinary match to measure against, it can't be judged
             continue
-        price = MARGIN_FAIR / max(p, 1e-6)     # its own price; the bookmakers' never decides
-        if price < floor or p < MORE_LIKELY or collapses(bb, mid):     # R16: it must survive its own questioning
+        price = MARGIN_FAIR / max(p, 1e-6)     # its own price (a refund returns the stake); never the bookmakers'
+        pw, nw = win_chance(bb, mid, p), normal_win(bb, mid, normal[mid])     # R18: the chance the bet WINS
+        if price < floor or pw < MORE_LIKELY or collapses(bb, mid):     # R16: it must survive its own questioning
             continue
-        calls.append({"id": mid, "market": e["market"], "selection": e["selection"], "p": round(p, 4),
-                      "price": round(price, 2), "booked": False, "normal": round(normal[mid], 4),
-                      "above_normal": round(p - normal[mid], 4)})
+        calls.append({"id": mid, "market": e["market"], "selection": e["selection"], "p": round(pw, 4),
+                      "p_if_not_refunded": round(p, 4), "refund": round(refund(bb, mid), 4),
+                      "price": round(price, 2), "booked": False, "normal": round(nw, 4),
+                      "above_normal": round(pw - nw, 4)})
     calls.sort(key=lambda c: -c["above_normal"])
     top = calls[:5]
     return (top[0] if top and top[0]["above_normal"] >= bar else None), top
@@ -341,12 +421,14 @@ def pool(bb: dict, by_id: dict, normal: dict, floor: float = FLOOR, n: int = 16)
         e = by_id.get(mid)
         if e is None or not LB.allowed(e["market"], e["selection"]) or normal.get(mid) is None:
             continue
-        price = MARGIN_FAIR / max(p, 1e-6)
-        if price < floor or p < MORE_LIKELY or collapses(bb, mid):     # R16: it must survive its own questioning
+        price = MARGIN_FAIR / max(p, 1e-6)     
+        pw, nw = win_chance(bb, mid, p), normal_win(bb, mid, normal[mid])     # R18: the chance the bet WINS
+        if price < floor or pw < MORE_LIKELY or collapses(bb, mid):     # R16: it must survive its own questioning
             continue
-        calls.append({"id": mid, "market": e["market"], "selection": e["selection"], "p": round(p, 4),
-                      "price": round(price, 2), "booked": False, "normal": round(normal[mid], 4),
-                      "above_normal": round(p - normal[mid], 4)})
+        calls.append({"id": mid, "market": e["market"], "selection": e["selection"], "p": round(pw, 4),
+                      "p_if_not_refunded": round(p, 4), "refund": round(refund(bb, mid), 4),
+                      "price": round(price, 2), "booked": False, "normal": round(nw, 4),
+                      "above_normal": round(pw - nw, 4)})
     calls.sort(key=lambda c: -c["above_normal"])
     wide = [c for c in calls if c["price"] >= 1.50]
     out, seen = [], set()
@@ -360,6 +442,10 @@ def pool(bb: dict, by_id: dict, normal: dict, floor: float = FLOOR, n: int = 16)
 # ------------------------------------------------------------------ the self-upgrade, every 3 days (.github/workflows/upgrade.yml)
 def retrain(today: str | None = None, epochs: int = 12) -> dict:
     import torch
+    try:
+        save_refund_rates()                     # R18: how often each refund market is refunded, kept current
+    except Exception as exc:
+        print("refund rates", repr(exc))
     from . import train2 as TR
     today = np.datetime64(today or str(date.today()))
     hist = history(training=True)

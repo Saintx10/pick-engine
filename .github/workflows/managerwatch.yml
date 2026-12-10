@@ -1,8 +1,8 @@
 name: Manager watch (today's clubs, every 2 hours)
 
 on:
-  schedule:
-    - cron: "13 7-21/2 * * *"   # 08:13 to 22:13 Lagos, every 2 hours: a sacking reaches today's calls the same day
+  # started by the Cloudflare worker every 2 hours, 08:50 to 22:50 Lagos (worker/index.js DAILY_EXTRAS):
+  # GitHub's own timer skipped every run on 9 Dec
   workflow_dispatch:
 
 permissions:

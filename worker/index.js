@@ -193,7 +193,11 @@ async function soonPicks(env) {
 // GitHub's own timer has started these 8-10 hours late (Dec 2026), so the hourly alarm starts them on time:
 // Wikipedia at 22:50 Lagos (before the night run), the self-upgrade check at 04:50 Lagos (after it).
 // Both are safe to start twice: the upgrade skips until 3 days have passed, Wikipedia just reads again.
-const DAILY_EXTRAS = { 21: "wiki.yml", 3: "upgrade.yml" };
+// 10 Dec 2026: GitHub's own timer skipped every manager watch on 9 Dec, so the worker starts it (every 2 hours,
+// 08:50 to 22:50 Lagos) as it starts the rest
+const DAILY_EXTRAS = { 21: ["wiki.yml", "managerwatch.yml"], 3: ["upgrade.yml"], 7: ["managerwatch.yml"], 9: ["managerwatch.yml"],
+                       11: ["managerwatch.yml"], 13: ["managerwatch.yml"], 15: ["managerwatch.yml"], 17: ["managerwatch.yml"],
+                       19: ["managerwatch.yml"] };
 
 async function dispatch(env, workflow, inputs) {
   const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${workflow}/dispatches`, {
@@ -205,7 +209,7 @@ async function dispatch(env, workflow, inputs) {
 
 async function ring(env, cron) {
   const extra = cron === "50 * * * *" && env.GH_TOKEN ? DAILY_EXTRAS[new Date().getUTCHours()] : null;
-  if (extra) await dispatch(env, extra, null);
+  if (extra) for (const w of extra) await dispatch(env, w, null);
   // A day made without the blind-tested bar published nothing by mistake: the Machine redoes it itself.
   const night = [23, 0, 1].includes(new Date().getUTCHours());   // the night run is at work (00:00-02:00 Lagos)
   const redo = cron === "50 * * * *" && !night && await dayNeedsRedo(env);

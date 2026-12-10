@@ -58,6 +58,8 @@ def verdict(bb: dict, mid: str) -> dict:
     """What brain v2 says of one call, now that it knows the new manager."""
     from .blackbox import live2 as L2
     p = (bb.get("chances") or {}).get(mid)
+    if p is not None:
+        p = L2.win_chance(bb, mid, p)          # R18: the chance the bet wins
     if p is None:
         return {"holds": False, "p": None, "why": "the brain can no longer read this call"}
     if L2.collapses(bb, mid):
