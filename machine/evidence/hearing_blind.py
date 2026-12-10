@@ -38,25 +38,29 @@ def r21_pick(r: dict, n: int) -> int | None:
     return int(j[np.argmax(r["Pw"][j])])
 
 
-def main(feed, caches, write=None):
+def main(feed, caches, write=None, only=None):
+    only = only.split(",") if only else None
     D = pickle.load(open(feed, "rb"))
     fr = D["frame"]
     mgr = CX.managers(fr)
+    from .winscale_blind import catalog
+    cat = None
     per = defaultdict(lambda: defaultdict(lambda: {"c": [], "rest": [], "b": []}))   # key -> season -> lists of won
     talk = defaultdict(int)
     for s_i, path in enumerate(caches.split(",")):
         C = pickle.load(open(path, "rb"))
+        cat = cat or catalog(C["ids"])
         for r in C["rows"]:
             j = r21_pick(r, C["n"])
             if j is None:
                 continue
             won = bool(r["won"][j])
-            T = H.hear(fr, r["i"], mgr)
-            exam = H.cross_examine(T, r["sw"], r["sn"], j)
+            T = H.hear(fr, r["i"], mgr, only=only)
+            exam = H.cross_examine(T, r["sw"], r["sn"], j, market=(cat[j]["market"], cat[j]["selection"]))
             hit = {e["key"]: e["verdict"] for e in exam}
             for t in T:
                 talk[t["witness"]] += 1
-            for key in {H.seat_key(t) for t in T if t["allows"] is not None} | set(per):
+            for key in {H.seat_key(t) for t in T if t["allows"] is not None or t["facts"].get("against")} | set(per):
                 v = hit.get(key)
                 (per[key][s_i]["c"] if v == "contradicts" else per[key][s_i]["rest"]).append(won)
                 if v == "backs":
@@ -79,8 +83,8 @@ def main(feed, caches, write=None):
         print(key, "SEAT" if out[key]["seat"] else "no seat", rows)
     if write:
         H.SEATS.parent.mkdir(parents=True, exist_ok=True)
-        H.SEATS.write_text(json.dumps(out, indent=1))
+        H.SEATS.write_text(json.dumps({**H.seats(), **out}, indent=1))
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:5])

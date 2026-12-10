@@ -620,7 +620,7 @@ function openDossier(id, isLean){
   if (!f) return;
   const c = isLean ? f.lean : f.pick;
   const st = c.withdrawn ? "void" : c.result ? RESULT[c.result] : isLean ? "irrelevant" : "relevant";
-  const jumps = [["d-call", "The call"], ...(!isLean && f.testimony?.length ? [["d-hear", "The fixture"]] : []), ...(!isLean && f.scenarios?.length ? [["d-scen", "Scenarios"]] : []), ...(f.scores?.length ? [["d-scores", "Scores"]] : []),
+  const jumps = [["d-call", "The call"], ...(!isLean && f.testimony?.length ? [["d-hear", "Unusual"]] : []), ...(!isLean && f.scenarios?.length ? [["d-scen", "Scenarios"]] : []), ...(f.scores?.length ? [["d-scores", "Scores"]] : []),
     ...(!isLean && c.questions?.length ? [["d-q", "Questioning"]] : []), ...(f.file ? [["d-file", "The file"]] : []),
     ...(f.absences?.home?.out?.length || f.absences?.away?.out?.length ? [["d-missing", "Missing"]] : [])];
   $("#dbody").innerHTML = `<p class="lbl">${esc(f.competition)}</p><h1>${esc(f.home)} v ${esc(f.away)}</h1>
@@ -782,7 +782,7 @@ function hearingHTML(f, c){
   const T = f.testimony || []; if (!T.length) return "";
   const ex = {}; (c.hearing || []).forEach(e => ex[e.says] = e);
   const say = {backs: "backs the call", contradicts: "against the call", silent: "neither way"};
-  return `<h2 id="d-hear">What the fixture says</h2>
+  return `<h2 id="d-hear">What's unusual here</h2>
     <ul class="scen hear">${T.map(t => { const e = ex[t.says];
       return `<li><span>${esc(t.says)}</span><span>${esc(t.witness)}${e && !e.seated ? ", not yet proven" : ""}</span><span class="${e ? e.verdict === "backs" ? "yes" : e.verdict === "contradicts" ? "no" : "" : ""}">${e ? say[e.verdict] : "the story"}</span></li>`; }).join("")}</ul>
     <p class="note">Each witness reads one thing about the fixture. Only a witness that has proven itself on seasons it never saw can stop a call; the rest are heard and shown.</p>`;
@@ -852,7 +852,7 @@ const sendPrefs = () => NATIVE?.prefs?.(JSON.stringify(PREFS));
 /* ------------------------------------------------------------- the mind: who it listens to, and why */
 const n0 = x => Number(x).toLocaleString("en-GB");
 const WITNESS = {meetings: "The meetings", season: "The season so far", stakes: "What's at stake", managers: "The managers",
-  knockout: "The knockout tie", rest: "Rest days", lineups: "The line-ups"};
+  knockout: "The knockout tie", rest: "Rest days", lineups: "The line-ups", luck: "Finishing luck", style: "Style clashes"};
 function tally(right, checked){      // one mark per checked claim (the latest 60): green right, red wrong
   const n = Math.min(checked, 60), r = Math.round(right * n / Math.max(checked, 1));
   return n ? `<div class="tally" aria-hidden="true">${Array.from({length: n}, (_, i) => `<i class="${i < r ? "" : "x"}"></i>`).join("")}</div>` : "";

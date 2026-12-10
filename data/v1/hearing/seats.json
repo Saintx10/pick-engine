@@ -556,5 +556,315 @@
   ],
   "tested": "2026-12-10",
   "rule": "contradicted picks won at least 8 points less, 10+ of them, in every season (machine/evidence/hearing_blind.py)"
+ },
+ "luck:cold_attack": {
+  "seat": false,
+  "seasons": [
+   {
+    "season": 0,
+    "contradicted": 5,
+    "won_when_contradicted": 0.6,
+    "won_otherwise": 0.743,
+    "backed": 57,
+    "won_when_backed": 0.877
+   },
+   {
+    "season": 1,
+    "contradicted": 11,
+    "won_when_contradicted": 0.455,
+    "won_otherwise": 0.739,
+    "backed": 47,
+    "won_when_backed": 0.723
+   },
+   {
+    "season": 2,
+    "contradicted": 17,
+    "won_when_contradicted": 0.588,
+    "won_otherwise": 0.731,
+    "backed": 72,
+    "won_when_backed": 0.778
+   }
+  ],
+  "tested": "2026-12-11",
+  "rule": "contradicted picks won at least 8 points less, 10+ of them, in every season (machine/evidence/hearing_blind.py)"
+ },
+ "luck:hot_attack": {
+  "seat": false,
+  "seasons": [
+   {
+    "season": 0,
+    "contradicted": 4,
+    "won_when_contradicted": 0.5,
+    "won_otherwise": 0.743,
+    "backed": 47,
+    "won_when_backed": 0.745
+   },
+   {
+    "season": 1,
+    "contradicted": 16,
+    "won_when_contradicted": 0.812,
+    "won_otherwise": 0.736,
+    "backed": 39,
+    "won_when_backed": 0.692
+   },
+   {
+    "season": 2,
+    "contradicted": 27,
+    "won_when_contradicted": 0.741,
+    "won_otherwise": 0.729,
+    "backed": 66,
+    "won_when_backed": 0.727
+   }
+  ],
+  "tested": "2026-12-11",
+  "rule": "contradicted picks won at least 8 points less, 10+ of them, in every season (machine/evidence/hearing_blind.py)"
+ },
+ "luck:lucky_defence": {
+  "seat": false,
+  "seasons": [
+   {
+    "season": 0,
+    "contradicted": 0,
+    "won_when_contradicted": null,
+    "won_otherwise": 0.741,
+    "backed": 49,
+    "won_when_backed": 0.837
+   },
+   {
+    "season": 1,
+    "contradicted": 3,
+    "won_when_contradicted": 0.333,
+    "won_otherwise": 0.738,
+    "backed": 38,
+    "won_when_backed": 0.737
+   },
+   {
+    "season": 2,
+    "contradicted": 2,
+    "won_when_contradicted": 0.0,
+    "won_otherwise": 0.731,
+    "backed": 90,
+    "won_when_backed": 0.789
+   }
+  ],
+  "tested": "2026-12-11",
+  "rule": "contradicted picks won at least 8 points less, 10+ of them, in every season (machine/evidence/hearing_blind.py)"
+ },
+ "luck:unlucky_defence": {
+  "seat": false,
+  "seasons": [
+   {
+    "season": 0,
+    "contradicted": 12,
+    "won_when_contradicted": 0.583,
+    "won_otherwise": 0.745,
+    "backed": 69,
+    "won_when_backed": 0.768
+   },
+   {
+    "season": 1,
+    "contradicted": 11,
+    "won_when_contradicted": 0.727,
+    "won_otherwise": 0.737,
+    "backed": 46,
+    "won_when_backed": 0.826
+   },
+   {
+    "season": 2,
+    "contradicted": 11,
+    "won_when_contradicted": 0.545,
+    "won_otherwise": 0.731,
+    "backed": 81,
+    "won_when_backed": 0.778
+   }
+  ],
+  "tested": "2026-12-11",
+  "rule": "contradicted picks won at least 8 points less, 10+ of them, in every season (machine/evidence/hearing_blind.py)"
+ },
+ "style:cards_high": {
+  "seat": false,
+  "seasons": [
+   {
+    "season": 0,
+    "contradicted": 4,
+    "won_when_contradicted": 0.75,
+    "won_otherwise": 0.742,
+    "backed": 0,
+    "won_when_backed": null
+   },
+   {
+    "season": 1,
+    "contradicted": 1,
+    "won_when_contradicted": 1.0,
+    "won_otherwise": 0.737,
+    "backed": 0,
+    "won_when_backed": null
+   },
+   {
+    "season": 2,
+    "contradicted": 2,
+    "won_when_contradicted": 1.0,
+    "won_otherwise": 0.729,
+    "backed": 0,
+    "won_when_backed": null
+   }
+  ],
+  "tested": "2026-12-11",
+  "rule": "contradicted picks won at least 8 points less, 10+ of them, in every season (machine/evidence/hearing_blind.py)"
+ },
+ "style:cards_low": {
+  "seat": false,
+  "seasons": [
+   {
+    "season": 0,
+    "contradicted": 0,
+    "won_when_contradicted": null,
+    "won_otherwise": 0.744,
+    "backed": 0,
+    "won_when_backed": null
+   },
+   {
+    "season": 1,
+    "contradicted": 0,
+    "won_when_contradicted": null,
+    "won_otherwise": 0.737,
+    "backed": 0,
+    "won_when_backed": null
+   },
+   {
+    "season": 2,
+    "contradicted": 0,
+    "won_when_contradicted": null,
+    "won_otherwise": 0.73,
+    "backed": 0,
+    "won_when_backed": null
+   }
+  ],
+  "tested": "2026-12-11",
+  "rule": "contradicted picks won at least 8 points less, 10+ of them, in every season (machine/evidence/hearing_blind.py)"
+ },
+ "style:corners_high": {
+  "seat": false,
+  "seasons": [
+   {
+    "season": 0,
+    "contradicted": 0,
+    "won_when_contradicted": null,
+    "won_otherwise": 0.738,
+    "backed": 0,
+    "won_when_backed": null
+   },
+   {
+    "season": 1,
+    "contradicted": 1,
+    "won_when_contradicted": 1.0,
+    "won_otherwise": 0.737,
+    "backed": 0,
+    "won_when_backed": null
+   },
+   {
+    "season": 2,
+    "contradicted": 0,
+    "won_when_contradicted": null,
+    "won_otherwise": 0.73,
+    "backed": 0,
+    "won_when_backed": null
+   }
+  ],
+  "tested": "2026-12-11",
+  "rule": "contradicted picks won at least 8 points less, 10+ of them, in every season (machine/evidence/hearing_blind.py)"
+ },
+ "style:corners_low": {
+  "seat": false,
+  "seasons": [
+   {
+    "season": 0,
+    "contradicted": 0,
+    "won_when_contradicted": null,
+    "won_otherwise": 0.742,
+    "backed": 0,
+    "won_when_backed": null
+   },
+   {
+    "season": 1,
+    "contradicted": 0,
+    "won_when_contradicted": null,
+    "won_otherwise": 0.737,
+    "backed": 0,
+    "won_when_backed": null
+   },
+   {
+    "season": 2,
+    "contradicted": 0,
+    "won_when_contradicted": null,
+    "won_otherwise": 0.73,
+    "backed": 0,
+    "won_when_backed": null
+   }
+  ],
+  "tested": "2026-12-11",
+  "rule": "contradicted picks won at least 8 points less, 10+ of them, in every season (machine/evidence/hearing_blind.py)"
+ },
+ "style:ref_lenient": {
+  "seat": false,
+  "seasons": [
+   {
+    "season": 0,
+    "contradicted": 0,
+    "won_when_contradicted": null,
+    "won_otherwise": 0.743,
+    "backed": 0,
+    "won_when_backed": null
+   },
+   {
+    "season": 1,
+    "contradicted": 0,
+    "won_when_contradicted": null,
+    "won_otherwise": 0.737,
+    "backed": 0,
+    "won_when_backed": null
+   },
+   {
+    "season": 2,
+    "contradicted": 0,
+    "won_when_contradicted": null,
+    "won_otherwise": 0.73,
+    "backed": 0,
+    "won_when_backed": null
+   }
+  ],
+  "tested": "2026-12-11",
+  "rule": "contradicted picks won at least 8 points less, 10+ of them, in every season (machine/evidence/hearing_blind.py)"
+ },
+ "style:ref_strict": {
+  "seat": false,
+  "seasons": [
+   {
+    "season": 0,
+    "contradicted": 1,
+    "won_when_contradicted": 1.0,
+    "won_otherwise": 0.74,
+    "backed": 0,
+    "won_when_backed": null
+   },
+   {
+    "season": 1,
+    "contradicted": 0,
+    "won_when_contradicted": null,
+    "won_otherwise": 0.737,
+    "backed": 0,
+    "won_when_backed": null
+   },
+   {
+    "season": 2,
+    "contradicted": 0,
+    "won_when_contradicted": null,
+    "won_otherwise": 0.73,
+    "backed": 0,
+    "won_when_backed": null
+   }
+  ],
+  "tested": "2026-12-11",
+  "rule": "contradicted picks won at least 8 points less, 10+ of them, in every season (machine/evidence/hearing_blind.py)"
  }
 }

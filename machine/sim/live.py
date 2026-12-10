@@ -86,7 +86,7 @@ def decide(bb: dict, by_id: dict, home: str, away: str, quotes: dict | None = No
         sw = sum(v["win"] for v in sims.values())
         kept = []
         for c in calls:
-            c["hearing"] = HR.cross_examine(testimonies, sw, sn, ids.index(c["id"]))
+            c["hearing"] = HR.cross_examine(testimonies, sw, sn, ids.index(c["id"]), market=(c["market"], c["selection"]))
             if not HR.stopped(c["hearing"]):
                 kept.append(c)
         calls = kept

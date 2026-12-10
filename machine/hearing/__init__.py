@@ -278,14 +278,119 @@ def lineups(c: Case) -> list[dict]:
     return out
 
 
+# ------------------------------------------------------------------ the Watcher (11 Dec 2026): what is out of the ordinary
+FORM_N = 10          # each side's last ten matches
+LUCK_GOALS = 4.0     # goals above or below what its shots on target deserve, over those ten, to count as luck
+STYLE_CORNERS, STYLE_CARDS, STYLE_REF = 2.0, 1.0, 1.2
+
+
+def _recent(c: Case, team: str, cols: list[str]) -> pd.DataFrame | None:
+    """The side's last ten matches that carry these numbers (cup and European games often don't)."""
+    g = c.games(team).dropna(subset=cols).tail(FORM_N)
+    if len(g) < FORM_N or (c.day - pd.Timestamp(g["date"].iloc[0])).days > 200:
+        return None
+    return g
+
+
+def _leagues(c: Case, *gs) -> list:
+    return list({x for g in gs if g is not None for x in g["league"].unique()}) or [c.league]
+
+
+def _league_norm(c: Case, a: str, b: str, leagues: list | None = None) -> float | None:
+    """What is normal for these numbers in the leagues the two sides' recent matches come from."""
+    lg = c.past[c.past["league"].isin(leagues or [c.league])].tail(1500).dropna(subset=[a, b])
+    return float((lg[a] + lg[b]).mean()) if len(lg) >= 100 else None
+
+
+def luck(c: Case) -> list[dict]:
+    """Finishing luck: goals scored and conceded against what the shots on target deserved (the league's goals per
+    shot on target), over each side's last ten. Results flatter or wrong a side; the brain reads results."""
+    out = []
+    for team, is_home in ((c.home, True), (c.away, False)):
+        g = _recent(c, team, ["hst", "ast"])
+        if g is None:
+            continue
+        lg = c.past[c.past["league"].isin(_leagues(c, g))].tail(1500).dropna(subset=["hst", "ast"])
+        if len(lg) < 200:
+            continue
+        rate = float((lg["hg"] + lg["ag"]).sum() / max((lg["hst"] + lg["ast"]).sum(), 1))
+        home = g["home"] == team
+        gf, ga = np.where(home, g["hg"], g["ag"]).sum(), np.where(home, g["ag"], g["hg"]).sum()
+        sf, sa = np.where(home, g["hst"], g["ast"]).sum(), np.where(home, g["ast"], g["hst"]).sum()
+        att, dfn = gf - rate * sf, rate * sa - ga             # positive: scoring more / conceding less than deserved
+        if att >= LUCK_GOALS:
+            out.append(testimony("luck", f"{team} have scored {int(gf)} from chances worth about {rate * sf:.0f} in their last ten: running hot",
+                                 _allows("not_win", is_home), lean="hot_attack", team=team))
+        elif att <= -LUCK_GOALS:
+            out.append(testimony("luck", f"{team} have scored {int(gf)} from chances worth about {rate * sf:.0f} in their last ten: due more",
+                                 _allows("not_lose", is_home), lean="cold_attack", team=team))
+        if dfn >= LUCK_GOALS:                                   # conceding far less than deserved: the other side scores
+            other_scores = (BOTH == 1) | (RES == (2 if is_home else 0))
+            out.append(testimony("luck", f"{team} have let in {int(ga)} against chances worth about {rate * sa:.0f}: their defence has been lucky",
+                                 other_scores, lean="lucky_defence", team=team))
+        elif dfn <= -LUCK_GOALS:
+            out.append(testimony("luck", f"{team} have let in {int(ga)} against chances worth about {rate * sa:.0f}: unlucky at the back",
+                                 _allows("not_lose", is_home), lean="unlucky_defence", team=team))
+    return out
+
+
+def _avg(g: pd.DataFrame, team: str, hcol: str, acol: str) -> tuple[float, float]:
+    home = g["home"] == team
+    return float(np.where(home, g[hcol], g[acol]).mean()), float(np.where(home, g[acol], g[hcol]).mean())
+
+
+def style(c: Case) -> list[dict]:
+    """Style clashes: what these two sides do to corners and cards, against what is normal in this league; and a
+    referee far off the league's booking norm. Speaks to the corners and bookings markets only."""
+    out = []
+    gh, ga = _recent(c, c.home, ["hc", "ac"]), _recent(c, c.away, ["hc", "ac"])
+    norm = _league_norm(c, "hc", "ac", _leagues(c, gh, ga))
+    if norm and gh is not None and ga is not None:
+        hf, hagainst = _avg(gh, c.home, "hc", "ac")
+        af, aagainst = _avg(ga, c.away, "hc", "ac")
+        exp = (hf + aagainst) / 2 + (af + hagainst) / 2
+        if exp >= norm + STYLE_CORNERS:
+            out.append(testimony("style", f"Both sides' matches are corner-heavy: about {exp:.0f} expected, {norm:.0f} is normal here", None,
+                                 lean="corners_high", against=["Corners", "Under"]))
+        elif exp <= norm - STYLE_CORNERS:
+            out.append(testimony("style", f"Few corners in both sides' matches: about {exp:.0f} expected, {norm:.0f} is normal here", None,
+                                 lean="corners_low", against=["Corners", "Over"]))
+    gh, ga = _recent(c, c.home, ["hy", "ay"]), _recent(c, c.away, ["hy", "ay"])
+    norm = _league_norm(c, "hy", "ay", _leagues(c, gh, ga))
+    if norm and gh is not None and ga is not None:
+        hf, hagainst = _avg(gh, c.home, "hy", "ay")
+        af, aagainst = _avg(ga, c.away, "hy", "ay")
+        exp = (hf + aagainst) / 2 + (af + hagainst) / 2
+        if exp >= norm + STYLE_CARDS:
+            out.append(testimony("style", f"Both sides' matches are card-heavy: about {exp:.1f} yellows expected, {norm:.1f} is normal here", None,
+                                 lean="cards_high", against=["Bookings", "Under"]))
+        elif exp <= norm - STYLE_CARDS:
+            out.append(testimony("style", f"Quiet matches for cards on both sides: about {exp:.1f} yellows expected, {norm:.1f} is normal", None,
+                                 lean="cards_low", against=["Bookings", "Over"]))
+    ref = c.fr.at[c.i, "referee"] if "referee" in c.fr.columns else None
+    if isinstance(ref, str) and ref and norm:
+        r = c.past[c.past["referee"] == ref].tail(15).dropna(subset=["hy", "ay"])
+        if len(r) >= 10:
+            rv = float((r["hy"] + r["ay"]).mean())
+            if rv >= norm + STYLE_REF:
+                out.append(testimony("style", f"The referee, {ref}, shows about {rv:.1f} yellows a match; {norm:.1f} is normal", None,
+                                     lean="ref_strict", against=["Bookings", "Under"]))
+            elif rv <= norm - STYLE_REF:
+                out.append(testimony("style", f"The referee, {ref}, shows about {rv:.1f} yellows a match; {norm:.1f} is normal", None,
+                                     lean="ref_lenient", against=["Bookings", "Over"]))
+    return out
+
+
 WITNESSES = {"meetings": meetings, "season": season_in_comp, "stakes": stakes, "managers": managers,
-             "knockout": knockout, "rest": rest, "lineups": lineups}
+             "knockout": knockout, "rest": rest, "lineups": lineups, "luck": luck, "style": style}
 
 
-def hear(fr: pd.DataFrame, i, mgr: pd.DataFrame | None = None, live: dict | None = None) -> list[dict]:
+def hear(fr: pd.DataFrame, i, mgr: pd.DataFrame | None = None, live: dict | None = None, only: list | None = None) -> list[dict]:
     c = Case(fr, i, mgr, live)
     out = []
     for name, w in WITNESSES.items():
+        if only and name not in only:
+            continue
         try:
             out += w(c)
         except Exception as exc:          # a witness that can't read the case is simply not heard
@@ -305,13 +410,27 @@ def seat_key(t: dict) -> str:
     return f"{t['witness']}:{t['facts'].get('lean', '')}"
 
 
+def against(t: dict, market: tuple[str, str] | None) -> bool | None:
+    """A witness about a kind of market (corners, bookings): is this call the kind it speaks against?"""
+    a = t["facts"].get("against")
+    if not a or not market:
+        return None
+    return a[0].lower() in market[0].lower() and market[1].lower().startswith(a[1].lower())
+
+
 def cross_examine(testimonies: list[dict], story_win: np.ndarray, story_n: np.ndarray, j: int,
-                  backed: float = 0.80, holds: float = 0.50) -> list[dict]:
+                  backed: float = 0.80, holds: float = 0.50, market: tuple[str, str] | None = None) -> list[dict]:
     """story_win[18, M]: simulated wins per story (all scenarios); story_n[18]: simulated matches per story.
     For call j, each witness that rules stories out is asked: in the matches it believes in, does j win?"""
     out = []
     S = seats()
     for t in testimonies:
+        hit = against(t, market)
+        if hit is not None:
+            if hit:
+                out.append({"witness": t["witness"], "says": t["says"], "verdict": "contradicts",
+                            "seated": bool(S.get(seat_key(t), {}).get("seat")), "key": seat_key(t)})
+            continue
         if t["allows"] is None:
             continue
         m = np.zeros(18, bool)
