@@ -119,10 +119,16 @@
    "from": "2026-12-10",
    "fingerprint": "adef83f8fc85edfa",
    "note": "Admin approved, 10 Dec: the Machine's call on each match is the one most likely to WIN (1.30+), no longer the one furthest above an ordinary match; a match is still relevant only when a call clears the Doctrine's bar above an ordinary match (the Machine must know something). The Number's legs likewise. Blind test, 17,251 relevant unseen matches Jul 2024-Dec 2026, brain v2 retaught each season, on the win scale (R18): won 72.5% (said 72.8%) at 1.31 vs 61.6% (said 63.5%) at 1.49; return -5.3% vs -7.8%. Without the bar, on 28,369: 73.0% vs 61.1%. The trade: prices near the 1.30 floor."
+  },
+  {
+   "version": "R21",
+   "from": "2026-12-11",
+   "fingerprint": "e996d52c22d0ce82",
+   "note": "Admin, 10 Dec: the pick engine rebuilt. The brain reads each match four ways (as it is, without the past meetings, without the file, on the last five only); each reading is played out minute by minute at three tempos (machine/sim/engine.c: goals, corners, cards, red cards, game state), 12 scenarios, 60,000 simulated matches; every market selection is settled on every one. The pattern is what the simulations keep saying (result, goals band, both sides scoring, each where at least half agree). A call is published only when the pattern backs it (it lands in 80%+ of the simulated matches that follow the pattern), it holds in all 12 scenarios (wins in more than half of each) and pays 1.30+ (the bookmakers' price as a gate where they price it, else the Machine's own); of those, the brain's surest. No percentages shown: the story and the scenarios instead. Admin's One becomes THE ASSET (the surest qualifying call priced 1.40-1.70); The Number becomes NORTHERN LIGHTS (6-8 legs, one per match, surest first, at most 10.00). The brain rebuilds every night. Blind test, 3 unseen seasons from Jul 2024, brain v2 retaught before each, whole days sampled: 4,600 matches, won 73.6% at 1.31 vs 73.2% for R20 on the same matches; THE ASSET 96 of 139 days at 1.41; NORTHERN LIGHTS legs 77% won, the acca 15 of 110 days at about 8.1 (6 legs instead: 30 of 110 at 4.9). The simulator alone choosing by its own sums: 57% at 1.68, so the brain stays the judge of chance and the simulations judge the story and the scenarios."
   }
  ],
- "version": "R20",
- "fingerprint": "adef83f8fc85edfa",
+ "version": "R21",
+ "fingerprint": "e996d52c22d0ce82",
  "rules": {
   "doctrine": "DOCTRINE D3\n# Written by Admin on 5 December 2026; Admin, 7 December: Admin's One at 1.50 or more, no upper limit; The Number by the same rule as every pick.\n# Admin, 7 December 2026: every call (Relevant, Irrelevant, The Number) at odds of 1.30 or more; a pick is never chosen because its price is short (\"less risky\"): among the calls it trusts, the one furthest above an ordinary match.\nSPEAK WHEN ABOVE NORMAL >= 0.14\nSPEAK ONLY AT ODDS >= 1.30\nLIMIT CARDS TO 3 PER DAY\nLIMIT CORNERS TO 3 PER DAY\nLIMIT OTHERS TO 3 PER DAY\nLISTEN early_prices\nLISTEN team_sheets\nLISTEN table_and_form\nLISTEN shots_and_rates\nLISTEN cup_history\nNUMBER SURE 0.50 LEGS 6 KINDS 2\nONE ODDS 1.50 OR MORE HOLD 0.90\nMUTABLE LIMIT LISTEN SPEAK\n",
   "machine": {
@@ -131,7 +137,19 @@
    "decides_by": "brain v2 (machine/blackbox/live2.py): of the calls at its own price of 1.30 or more that are more likely to land than not, the one furthest above an ordinary match, if it clears the Doctrine's bar; never chosen because its price is short; no bookmaker numbers in the choice; the Jury is a second opinion",
    "scale": "the chance the bet wins (R18: x (1 - refund))",
    "one_chooses": "the call most likely to win, 1.50+ (R19)",
-   "pick_chooses": "relevant by the bar above an ordinary match; the call most likely to win, 1.30+ (R20)",
+   "pick_chooses": "R21: the brain's four readings x three tempos, simulated (machine/sim); a call must be backed by the pattern, hold in all 12 scenarios and pay 1.30+ (bookmakers' price as a gate, else the Machine's); of those the brain's surest",
+   "sim": {
+    "pattern": 0.5,
+    "backed": 0.8,
+    "holds": 0.5,
+    "tempos": {
+     "cagey": 0.88,
+     "as read": 1.0,
+     "open": 1.12
+    },
+    "n": 5000,
+    "engine": "ec35847c1fcbeba6"
+   },
    "watch": [
     1,
     2,
@@ -191,7 +209,7 @@
    },
    "one_and_number_from": "brain v2's own calls (machine/blackbox/live2.pool), the same rule as its picks",
    "never_offered": "booking points; goalscorer markets; the No side of an OR call; any OR-with-goals call off the 2.5 line (machine/labels.allowed)",
-   "reads_goals_and_results": "the new brain (machine/blackbox), weights rebuilt every 3 days by its own challenger",
+   "reads_goals_and_results": "the new brain (machine/blackbox), weights rebuilt every night by its own challenger",
    "jury": "c3414e0c5458aef4",
    "sure": 0.5,
    "the_one_chooses_by": "furthest above an ordinary match",
@@ -231,19 +249,21 @@
    ]
   },
   "number": {
-   "sure": 0.5,
-   "max_legs": 6,
-   "kind_cap": 2,
-   "independence": "p_if_machine_loses >= sure; never Finch's match"
+   "name": "NORTHERN LIGHTS",
+   "legs": [
+    6,
+    8
+   ],
+   "cap": 10.0,
+   "legs_by": "each match's surest qualifying call, surest first, while the total stays at or under the cap"
   },
   "the_one": {
+   "name": "THE ASSET",
    "odds": [
-    1.5,
-    Infinity
+    1.4,
+    1.7
    ],
-   "hold": 0.9,
-   "reliability": 0.85,
-   "independence": "p_if_machine_loses >= hold x own worst case"
+   "chooses": "the surest qualifying call in the band"
   },
   "independence": {
    "min_losing_futures": 500,

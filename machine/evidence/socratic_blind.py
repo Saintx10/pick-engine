@@ -23,7 +23,7 @@ CUTS = ["2024-07-01", "2025-07-01", "2026-07-01", "2027-07-01"]
 
 def ask(model, D, idx, how, ctx_mean, chunk=4096):
     model.eval()
-    P, G = [], []
+    P, G, R = [], [], []
     with torch.no_grad():
         for s in range(0, len(idx), chunk):
             j = idx[s:s + chunk]
@@ -36,10 +36,11 @@ def ask(model, D, idx, how, ctx_mean, chunk=4096):
             elif how == "last5":
                 sh, sa = sh.clone(), sa.clone()
                 sh[:, :-5], sa[:, :-5] = 0, 0
-            score, _, mk = model(sh, sa, fx, torch.cat([now, ctx], 1), torch.as_tensor(D["league"][j], dtype=torch.long))
+            score, _r, mk = model(sh, sa, fx, torch.cat([now, ctx], 1), torch.as_tensor(D["league"][j], dtype=torch.long))
             P.append(torch.sigmoid(mk).numpy().astype(np.float16))
             G.append(torch.softmax(score, 1).reshape(-1, GOALS, GOALS).numpy().astype(np.float16))
-    return np.concatenate(P), np.concatenate(G)
+            R.append(torch.exp(_r).numpy().astype(np.float32))
+    return np.concatenate(P), np.concatenate(G), np.concatenate(R)
 
 
 def main(feed, labels, out, first="0"):
@@ -49,7 +50,7 @@ def main(feed, labels, out, first="0"):
     when = D["frame"]["date"].to_numpy("datetime64[D]")
     ok = D["scored"] & (when >= np.datetime64("2002-01-01"))
     res = {"ids": list(z["ids"]), "folds": []}
-    for a, b in list(zip(CUTS, CUTS[1:]))[int(first):]:
+    for a, b in list(zip(CUTS, CUTS[1:]))[int(first):int(first) + 1]:
         a, b = np.datetime64(a), np.datetime64(b)
         test = np.where(ok & (when >= a) & (when < b))[0]
         if not len(test):

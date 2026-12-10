@@ -18,17 +18,24 @@ def test_questioned_without_asking_is_empty():
     assert L2.questioned({"chances": {"m": 0.7}}, "m") == []
 
 
+A, B = "over-under-over-1-5", "over-under-under-3-5"
+BY_ID = {A: {"market": "Over/Under", "selection": "Over 1.5"}, B: {"market": "Over/Under", "selection": "Under 3.5"}}
+
+
 def test_collapse_vetoes_the_call():
-    by_id = {"a": {"market": "Total Goals", "selection": "Over 2.5"}, "b": {"market": "Total Goals", "selection": "Under 3.5"}}
-    bb = {"chances": {"a": 0.62, "b": 0.60}, "asked": {"no_file": {"a": 0.40, "b": 0.58}}}
-    num, top = L2.decide(bb, {}, by_id, {"a": 0.40, "b": 0.50}, bar=0.0)
-    assert [c["id"] for c in top] == ["b"]
+    from machine.sim import live as SL
+    from tests.simfake import sims
+    bb = {"chances": {A: 0.62, B: 0.60}, "asked": {"no_file": {A: 0.40, B: 0.58}}}
+    m = SL.decide(bb, BY_ID, "H", "A", sims=sims({A: 0.9, B: 0.9}))
+    assert [c["id"] for c in m["calls"]] == [B]
 
 
 def test_r18_a_refund_market_is_judged_on_its_chance_to_win():
     # Draw No Bet Away at 62% "if not refunded", with a 30% chance of a draw, wins only 43%: never "more likely than not"
-    by_id = {"dnb": {"market": "Draw No Bet", "selection": "Away"}, "ou": {"market": "Total Goals", "selection": "Over 1.5"}}
-    bb = {"chances": {"dnb": 0.62, "ou": 0.56}, "refund": {"dnb": 0.30}, "asked": {}}
-    num, top = L2.decide(bb, {}, by_id, {"dnb": 0.40, "ou": 0.50}, bar=0.0)
-    assert [c["id"] for c in top] == ["ou"]
-    assert abs(L2.win_chance(bb, "dnb") - 0.434) < 1e-3
+    from machine.sim import live as SL
+    from tests.simfake import sims
+    by_id = {"draw-no-bet-away": {"market": "Draw No Bet", "selection": "Away"}, A: BY_ID[A]}
+    bb = {"chances": {"draw-no-bet-away": 0.62, A: 0.56}, "refund": {"draw-no-bet-away": 0.30}, "asked": {}}
+    m = SL.decide(bb, by_id, "H", "A", sims=sims({"draw-no-bet-away": 0.9, A: 0.9}))
+    assert [c["id"] for c in m["calls"]] == [A]
+    assert abs(L2.win_chance(bb, "draw-no-bet-away") - 0.434) < 1e-3

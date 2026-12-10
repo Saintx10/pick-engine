@@ -25,27 +25,44 @@ def current() -> dict:
         "machine": {"pick_bar_from": "the Doctrine's SPEAK statement", "choose_by": _choose_by(), "decides_by": "brain v2 (machine/blackbox/live2.py): of the calls at its own price of 1.30 or more that are more likely to land than not, the one furthest above an ordinary match, if it clears the Doctrine's bar; never chosen because its price is short; no bookmaker numbers in the choice; the Jury is a second opinion",
                     "scale": "the chance the bet wins (R18: x (1 - refund))",
                     "one_chooses": "the call most likely to win, 1.50+ (R19)",
-                    "pick_chooses": "relevant by the bar above an ordinary match; the call most likely to win, 1.30+ (R20)",
+                    "pick_chooses": "R21: the brain's four readings x three tempos, simulated (machine/sim); a call must be backed by the pattern, hold in all 12 scenarios and pay 1.30+ (bookmakers' price as a gate, else the Machine's); of those the brain's surest",
+                    "sim": {"pattern": _sim("PATTERN"), "backed": _simroot("BACKED"), "holds": _simroot("HOLDS"),
+                            "tempos": _simroot("TEMPOS"), "n": _sim("N_LIVE"), "engine": _engine()},
                     "watch": sorted(__import__("machine.config", fromlist=["WATCH"]).WATCH),
                     "v2_floor": _v2("FLOOR"), "v2_more_likely": _v2("MORE_LIKELY"),
                     "questioning": {"asks": list(_v2("QUESTIONS")), "collapse": _v2("COLLAPSE"),
                                     "rule": "a call whose chance falls by collapse or more under any one question is never published"},
                     "one_and_number_from": "brain v2's own calls (machine/blackbox/live2.pool), the same rule as its picks",
                     "never_offered": "booking points; goalscorer markets; the No side of an OR call; any OR-with-goals call off the 2.5 line (machine/labels.allowed)",
-                    "reads_goals_and_results": "the new brain (machine/blackbox), weights rebuilt every 3 days by its own challenger", "jury": _jury(),
+                    "reads_goals_and_results": "the new brain (machine/blackbox), weights rebuilt every night by its own challenger", "jury": _jury(),
                     "sure": _finch("SURE"), "the_one_chooses_by": "furthest above an ordinary match",
                     "family_lift": MK.LIFT, "family_keep": MK.KEEP, "strong": SEL.STRONG,
                     "family_cap": FI.FAMILY_CAP, "study": [FI.MIN_STUDY, FI.MAX_STUDY], "frozen_days": FI.FROZEN,
                     "cups_min_blind_calls": SEL.MIN_CUP,
                     "out_of_scope": sorted(FI.OUT_OF_SCOPE), "late_stage_only": sorted(FI.LATE_STAGE_ONLY),
                     "late_stages": list(FI.LATE_STAGES)},
-        "number": {"sure": FI.NUMBER_SURE, "max_legs": FI.NUMBER_MAX, "kind_cap": FI.SLIP_KIND_CAP,
-                   "independence": "p_if_machine_loses >= sure; never Finch's match"},
-        "the_one": {"odds": [FI.FINCH_LO, FI.FINCH_HI], "hold": FI.FINCH_HOLD, "reliability": 0.85,
-                    "independence": "p_if_machine_loses >= hold x own worst case"},
+        "number": {"name": "NORTHERN LIGHTS", "legs": [FI.LIGHTS_MIN, FI.LIGHTS_MAX], "cap": FI.LIGHTS_CAP,
+                   "legs_by": "each match's surest qualifying call, surest first, while the total stays at or under the cap"},
+        "the_one": {"name": "THE ASSET", "odds": [FI.ASSET_LO, FI.ASSET_HI], "chooses": "the surest qualifying call in the band"},
         "independence": {"min_losing_futures": FI.MIN_LOSING_FUTURES,
                          "reads": "lower of this match's futures and 240k real matches"},
     }
+
+
+def _sim(name: str):
+    from ..sim import live
+    return getattr(live, name)
+
+
+def _simroot(name: str):
+    from .. import sim
+    return getattr(sim, name)
+
+
+def _engine() -> str:
+    """The simulator's own source: any change to how a match is played out is a new rules version."""
+    d = ROOT / "machine" / "sim"
+    return hashlib.sha256((d / "engine.c").read_bytes() + (d / "markets_gen.c").read_bytes()).hexdigest()[:16]
 
 
 def _v2(name: str):

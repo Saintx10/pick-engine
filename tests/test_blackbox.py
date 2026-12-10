@@ -51,18 +51,25 @@ def test_view_simulates_real_draws():
     assert 5700 < s["home"] < 6300 and s["away"] == 0 and s["common"][0][0] == "1-0"
 
 
-def test_brain_v2_relevant_by_the_bar_then_the_call_most_likely_to_win():
-    from machine.blackbox import live2 as L2
-    by_id = {k: {"market": "M", "selection": k} for k in ("a", "b", "c", "d", "e")}
-    # b: 72% where an ordinary match gives 66% (+0.06, priced 1.32: "safe"); c: 55% where normal is 30%
-    # (+0.25, priced 1.73); a: priced under 1.30; d: less likely than not; e: no ordinary match to compare
-    bb = {"chances": {"a": 0.95, "b": 0.72, "c": 0.55, "d": 0.40, "e": 0.60}}
-    normal = {"a": 0.80, "b": 0.66, "c": 0.30, "d": 0.10}
-    pick, top = L2.decide(bb, {}, by_id, normal, bar=0.14)
-    # R20 (Admin, 10 Dec): relevant because c clears the bar; the call is the one most likely to win (b)
-    assert pick["id"] == "b" and [c["id"] for c in top] == ["b", "c"]
-    assert pick["price"] == round(0.95 / 0.72, 2) and not pick["booked"]
-    assert L2.decide({"chances": {"b": 0.72}}, {}, by_id, normal, bar=0.14)[0] is None   # nothing far enough above normal
+def test_r21_backed_by_the_pattern_held_everywhere_then_the_surest():
+    from machine.sim import live as SL
+    from tests.simfake import sims
+    ids = ["over-under-over-1-5", "over-under-under-3-5", "1x2-home", "gg-ng-yes"]
+    by_id = {"over-under-over-1-5": {"market": "Over/Under", "selection": "Over 1.5"},
+             "over-under-under-3-5": {"market": "Over/Under", "selection": "Under 3.5"},
+             "1x2-home": {"market": "1X2", "selection": "Home"}, "gg-ng-yes": {"market": "Both Teams Score", "selection": "Yes"}}
+    bb = {"chances": {"over-under-over-1-5": 0.70, "over-under-under-3-5": 0.74, "1x2-home": 0.60, "gg-ng-yes": 0.66}}
+    # under 3.5 is the surest but breaks in one scenario; BTTS is not backed by the pattern; home is backed and holds
+    shares = {"over-under-over-1-5": 0.95, "over-under-under-3-5": [0.95] * 11 + [0.40], "1x2-home": 0.90,
+              "gg-ng-yes": 0.70}
+    m = SL.decide(bb, by_id, "H", "A", sims=sims(shares, story=2))
+    assert [c["id"] for c in m["calls"]] == ["over-under-over-1-5", "1x2-home"]
+    assert m["pick"]["id"] == "over-under-over-1-5" and m["pick"]["held"] == 12 and m["pick"]["price"] == round(0.95 / 0.70, 2)
+    assert m["story"] == "H win, two or three goals, one side kept out"
+    # the bookmakers' price is a gate only: under 1.30 and it can't be published
+    m = SL.decide(bb, by_id, "H", "A", quotes={"over-under-over-1-5": {"median": 1.22}}, sims=sims(shares, story=2))
+    assert m["pick"]["id"] == "1x2-home" and m["pick"]["priced_by"] == "the Machine"
+    assert SL.decide({"chances": {"1x2-home": 0.45}}, by_id, "H", "A", sims=sims(shares, story=2))["pick"] is None
 
 
 def test_club_names_the_feed_spells_differently(monkeypatch):

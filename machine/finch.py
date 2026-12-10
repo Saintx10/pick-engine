@@ -677,7 +677,7 @@ def diversify(sims: list[dict]) -> None:
     order = sorted([s for s in sims if s and s.get("survivors")],
                    key=lambda s: -s["survivors"][0].get("rank", s["survivors"][0].get("strength", s["survivors"][0]["room"])))
     for s in order:
-        if s["survivors"][0].get("branch") == "brain2":       # R10: no caps, no favourites: its surest call stands
+        if s["survivors"][0].get("branch") in ("brain2", "sim"):       # R10: no caps, no favourites: its surest call stands
             if s.get("pick") is None:
                 s["classification"] = "IRRELEVANT"
             continue
@@ -742,28 +742,31 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
             normal_now = {k: v.get("normal") for k, v in rows.items()}
             if d["_brain2"].get("national"):     # an ordinary international, from the national brain's own history
                 normal_now = d["_brain2"].get("normal") or {}
-            num, top = L2.decide(d["_brain2"], {}, CATALOG, normal_now,
-                                 bar=DOCTRINE.speak, floor=DOCTRINE.min_odds)
+            # R21 (Admin, 10 Dec 2026): the new Machine. The brain's four readings are played out at three tempos
+            # (12 scenarios, 60,000 simulated matches); the pattern is what they keep saying; every selection is
+            # settled on every simulated match; a pick must be backed by the pattern, hold in all 12 scenarios and
+            # pay 1.30+ (machine/sim/live.py). Of those, the brain's surest.
+            from .sim import live as SL
+            M = SL.decide(d["_brain2"], CATALOG, d["home"]["name"], d["away"]["name"], quotes=d.get("quotes"),
+                          floor=DOCTRINE.min_odds)
 
             def as_call(c):
                 base = rows.get(c["id"], {})
+                book = c["priced_by"] == "bookmakers"
                 return {**base, "id": c["id"], "market": c["market"], "selection": c["selection"],
-                        "p_said": c["p"], "p_raw": c["p"], "p_base": c["p"], "p_worst": c["p"],
-                        "normal": c["normal"], "above_normal": c["above_normal"],
-                        "min_odds": c["price"], "odds_seen": None, "priced": False, "knows": True,
-                        "reliability": 1.0, "strength": c["above_normal"], "rank": c["above_normal"],
-                        "room": round(c["above_normal"] - DOCTRINE.speak, 4), "branch": "brain2",
-                        "questions": L2.questioned(d["_brain2"], c["id"]),
-                        "refund": c.get("refund") or None}
-            sim["survivors"] = [as_call(c) for c in top]
-            # 9 Dec: Admin's One and The Number choose from brain v2's own calls too (blind-tested; see live2.pool)
-            ids_top = {c["id"] for c in top}
-            sim["machine_survivors"] = [as_call(c) for c in L2.pool(d["_brain2"], CATALOG, normal_now)
-                                        if c["id"] not in ids_top]
+                        "p_said": c["_p"], "p_raw": c["_p"], "p_base": c["_p"], "p_worst": c["_worst"],
+                        "normal": base.get("normal"), "above_normal": None,
+                        "min_odds": c["price"], "odds_seen": c["price"] if book else None, "priced": book,
+                        "priced_by": c["priced_by"], "knows": True, "held": c["held"], "held_in": c["held_in"],
+                        "reliability": 1.0, "strength": c["_p"], "rank": c["_p"], "room": None, "branch": "sim",
+                        "questions": L2.questioned(d["_brain2"], c["id"]), "refund": c.get("refund") or None}
+            sim["survivors"] = [as_call(c) for c in M["calls"]]
+            sim["machine_survivors"] = []
             sim["v2_pool"] = True
-            sim["pick"] = sim["survivors"][0] if num else None
-            sim["classification"] = "RELEVANT" if num else "IRRELEVANT"
-            sim["top"] = top
+            sim["pick"] = sim["survivors"][0] if M["pick"] else None
+            sim["classification"] = "RELEVANT" if M["pick"] else "IRRELEVANT"
+            sim["story"], sim["scenarios"], sim["n_sims"] = M["story"], M["scenarios"], M["n_sims"]
+            sim["top"] = M["calls"][:5]
         try:
             notes = JU.notes(d, sim.get("rows") or {})
         except Exception as exc:      # a jury that can't sit changes nothing
@@ -823,6 +826,8 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
                 rec["file"] = d["_brain2"].get("file")
                 rec.update(score_view(d["_brain2"].get("grid")))
                 rec["top"] = (sim or {}).get("top")
+                if (sim or {}).get("story"):           # R21: the pattern in words and the 12 scenarios it was tried in
+                    rec["story"], rec["scenarios"], rec["n_sims"] = sim["story"], sim["scenarios"], sim["n_sims"]
             if d.get("_blackbox"):
                 try:
                     rec["brain"] = BB.view(d["_blackbox"], seed=int(d["fixture_id"]) % 100000)
@@ -835,7 +840,8 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
                 rec["options"] = [{k: c.get(k) for k in ("id", "market", "selection", "p_said", "p_base", "p_worst", "bar",
                                                          "room", "odds_seen", "priced", "min_odds", "memory", "knows",
                                                          "reliability", "normal", "above_normal",
-                                                         "p_if_pick_loses", "is_pick", "questions")}
+                                                         "p_if_pick_loses", "is_pick", "questions", "held", "held_in",
+                                                         "priced_by", "refund")}
                                   for c in (((sim.get("survivors") or []) + (sim.get("machine_survivors") or []))
                                             if sim.get("v2_pool") else
                                             ((sim.get("survivors") or [])[:8]
@@ -986,46 +992,54 @@ def slip(doc: dict, lo: float, hi: float, max_legs: int, leg_ok=lambda c: True) 
 NUMBER_SURE, NUMBER_MAX = DOCTRINE.number_sure, DOCTRINE.number_legs
 
 
+def _leg(r: dict, c: dict) -> dict:
+    odds = c["odds_seen"] if c.get("priced") and c.get("odds_seen") else c.get("min_odds")
+    return {"fixture_id": r["fixture_id"], "kickoff": r["kickoff"], "competition": r["competition"],
+            "home": r["home"], "away": r["away"], "home_logo": r.get("home_logo"), "away_logo": r.get("away_logo"),
+            "market": c["market"], "selection": c["selection"], "label": LB.label(c["market"], c["selection"], r["home"], r["away"]),
+            "min_odds": round(odds, 2), "p_worst": c.get("p_worst"), "p_base": c.get("p_base"), "priced": bool(c.get("priced")),
+            "priced_by": c.get("priced_by"), "held": c.get("held"), "held_in": c.get("held_in"), "story": r.get("story"),
+            "scenarios": r.get("scenarios"), "n_sims": r.get("n_sims"), "id": c["id"],
+            "live": live_rule(r, c), "questions": c.get("questions"), "refund": c.get("refund")}
+
+
+def _odds(c: dict) -> float:
+    return (c["odds_seen"] if c.get("priced") and c.get("odds_seen") else c.get("min_odds")) or 0
+
+
 def number(doc: dict) -> dict:
-    """The Number: the odds the day deserves. No target. Admin, 7 Dec: the same rule as every pick:
-    on each match, of the calls it trusts at 1.30 or more that are more likely to land than not, the
-    one furthest above an ordinary match (never the safest-looking); one per match, up to six, the
-    furthest above normal first. Fewer than two and The Number is silent."""
+    """NORTHERN LIGHTS (R21, Admin 10 Dec 2026): an acca of 6 to 8 legs worth at most 10.00. On each match still to
+    start, its surest selection (backed by its pattern, held in all 12 scenarios, 1.30+); the surest legs go in
+    first while the price stays at or under 10.00, up to 8. Fewer than 6 legs and there is no acca that day.
+    Blind test, 82 unseen days: legs won 76%, the whole acca landed 1 day in 6 at about 8.2."""
     now = datetime.now(TZ)
     best = []
-    one = doc.get("the_one") or {}
     for r in doc["fixtures"]:
-        if datetime.fromisoformat(r["kickoff"]) <= now or r["fixture_id"] == one.get("fixture_id"):
-            continue                       # Finch's match is his alone
-        cands = [c for c in list(r.get("options") or []) if c and c.get("knows")
-                 and (c.get("p_worst") or 0) >= NUMBER_SURE and not c.get("withdrawn") and free_of_pick(r, c, NUMBER_SURE)
-                 and ((c["odds_seen"] if c.get("priced") and c.get("odds_seen") else c.get("min_odds")) or 0) >= DOCTRINE.min_odds]
+        if datetime.fromisoformat(r["kickoff"]) <= now:
+            continue
+        cands = [c for c in (r.get("options") or []) if c.get("knows") and not c.get("withdrawn")
+                 and _odds(c) >= DOCTRINE.min_odds and (c.get("p_base") or 0) >= 0.5]
         if cands:
-            c = max(cands, key=lambda c: c.get("p_base") or 0)       # R20: each leg the call most likely to win
+            c = max(cands, key=lambda c: c.get("p_base") or 0)
             best.append((c.get("p_base") or 0, r, c))
     best.sort(key=lambda x: -x[0])
-    kinds, legs = {}, []
-    for pw, r, c in best:
-        k = _family(c["market"])
-        if kinds.get(k, 0) >= SLIP_KIND_CAP and k in ("Cards", "Corners"):
-            continue
-        kinds[k] = kinds.get(k, 0) + 1
-        legs.append((r, c))
-        if len(legs) >= NUMBER_MAX:
+    legs, total = [], 1.0
+    for _, r, c in best:
+        if len(legs) == LIGHTS_MAX:
             break
-    if len(legs) < 2:
+        if total * _odds(c) > LIGHTS_CAP:
+            continue
+        legs.append((r, c))
+        total *= _odds(c)
+    if len(legs) < LIGHTS_MIN:
         return {"date": doc["date"], "number": None, "legs": [], "note": "silent"}
-    total, out = 1.0, []
-    for r, c in sorted(legs, key=lambda x: x[0]["kickoff"]):
-        odds = c["odds_seen"] if c.get("priced") and c.get("odds_seen") else c.get("min_odds")
-        total *= odds
-        out.append({"fixture_id": r["fixture_id"], "kickoff": r["kickoff"], "competition": r["competition"],
-                    "home": r["home"], "away": r["away"], "market": c["market"], "selection": c["selection"],
-                    "label": LB.label(c["market"], c["selection"], r["home"], r["away"]),
-                    "min_odds": round(odds, 2), "p_worst": round(c["p_worst"], 3), "p_base": c.get("p_base"),
-                    "priced": bool(c.get("priced")), "id": c["id"], "live": live_rule(r, c),
-                    "questions": c.get("questions"), "refund": c.get("refund")})
-    return {"date": doc["date"], "generated_at": doc["generated_at"], "number": round(total, 2), "legs": out}
+    out = [_leg(r, c) for r, c in sorted(legs, key=lambda x: x[0]["kickoff"])]
+    return {"date": doc["date"], "generated_at": doc["generated_at"], "number": round(total, 2), "legs": out,
+            "name": "NORTHERN LIGHTS"}
+
+
+LIGHTS_MIN, LIGHTS_MAX, LIGHTS_CAP = 6, 8, 10.0
+ASSET_LO, ASSET_HI = 1.40, 1.70
 
 
 FINCH_LEDGER = ROOT / "data" / "v1" / "finch_ledger.json"
@@ -1036,30 +1050,19 @@ FINCH_HOLD = DOCTRINE.one_hold  # on a match the Machine picked: keeps 90% of it
 
 
 def the_one(doc: dict) -> dict:
-    """Finch's own place: The One. Of every match the Machine studied today,
-    the single call Finch would put his name on, in Admin's band (the Doctrine's ONE ODDS, 1.50 to 2.50):
-    it knows something, its kind of market kept 85%+ of what it claimed on
-    unseen matches, and of the calls in that band it is the one most likely to WIN (R19, Admin 10 Dec:
-    "the call it's most sure of"; blind test, 809 unseen days at 1.50+: won 65.0% vs 54.3% for the call
-    furthest above an ordinary match). Never the Machine's own pick, never one
-    that falls with it, never a match in The Number. If none qualifies, silence."""
+    """THE ASSET (R21, Admin 10 Dec 2026): about 1.50 for the day, one selection. Of every match still to start,
+    the selections the new Machine would publish (backed by the pattern, held in all 12 scenarios) priced 1.40
+    to 1.70; the one the brain is surest of. None in that band: no Asset that day.
+    Blind test, 101 unseen days: won 69% at about 1.41."""
     now = datetime.now(TZ)
     cands = [(c.get("p_base") or 0, r, c) for r in doc["fixtures"] if datetime.fromisoformat(r["kickoff"]) > now
              for c in (r.get("options") or []) if c.get("knows") and not c.get("withdrawn")
-             and FINCH_LO <= (c.get("min_odds") or 0) <= FINCH_HI
-             and (c.get("reliability") or 0) >= 0.85 and free_of_pick(r, c, hold=FINCH_HOLD)]
+             and ASSET_LO <= _odds(c) <= ASSET_HI and (c.get("p_base") or 0) >= 0.5]
     if not cands:
         return {"date": doc["date"], "one": None, "note": "silent"}
     _, r, c = max(cands, key=lambda x: x[0])
-    odds = c["odds_seen"] if c.get("priced") and c.get("odds_seen") else c.get("min_odds")
-    return {"date": doc["date"], "generated_at": doc["generated_at"],
-            "one": {"fixture_id": r["fixture_id"], "kickoff": r["kickoff"], "competition": r["competition"],
-                    "home": r["home"], "away": r["away"], "home_logo": r.get("home_logo"), "away_logo": r.get("away_logo"),
-                    "market": c["market"], "selection": c["selection"], "min_odds": round(odds, 2), "id": c["id"],
-                    "label": LB.label(c["market"], c["selection"], r["home"], r["away"]),
-                    "p_base": c.get("p_base"), "p_worst": c.get("p_worst"), "priced": bool(c.get("priced")),
-                    "normal": c.get("normal"), "questions": c.get("questions"), "file": r.get("file"), "refund": c.get("refund"),
-                    "live": live_rule(r, c)}}
+    return {"date": doc["date"], "generated_at": doc["generated_at"], "name": "THE ASSET",
+            "one": {**_leg(r, c), "normal": c.get("normal"), "file": r.get("file")}}
 
 
 def ledger(day: str, o: dict | None) -> None:
@@ -1289,7 +1292,9 @@ def public(doc: dict):
                             "chance": p.get("p_base"), "normal": p.get("normal"), "above_normal": p.get("above_normal"),
                             "jury": p.get("jury"), "verdict": p.get("verdict"), "questions": p.get("questions"),
                             "withdrawn_reason": p.get("withdrawn_reason"), "manager_check": p.get("manager_check"),
-                            "refund": p.get("refund")},
+                            "refund": p.get("refund"), "held": p.get("held"), "held_in": p.get("held_in"),
+                            "priced_by": p.get("priced_by")},
+                   "story": r.get("story"), "scenarios": r.get("scenarios"), "n_sims": r.get("n_sims"),
                    "file": r.get("file"), "context": (r.get("reader") or {}).get("context"),
                    "live": live_rule(r, p),
                    "prediction": _pub_prediction(pr)})
@@ -1300,7 +1305,7 @@ def public(doc: dict):
         ln = r["lean"]
         graded = next((o for o in r.get("options") or [] if o.get("id") == ln["id"]), {})
         quiet.append({k: r.get(k) for k in ("fixture_id", "kickoff", "competition", "home", "away", "final_score", "absences",
-                                            "scores", "xg")} |
+                                            "scores", "xg", "story", "n_sims")} |
                      {"lean": {"market": ln["market"], "selection": ln["selection"], "min_odds": ln.get("min_odds"),
                                "label": LB.label(ln["market"], ln["selection"], r["home"], r["away"]),
                                "chance": ln.get("p_base"), "normal": ln.get("normal"), "kind": ln.get("lean_kind"),

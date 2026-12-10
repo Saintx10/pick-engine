@@ -254,7 +254,7 @@ def _think(kind: str, T: pd.DataFrame, hist: pd.DataFrame | None) -> dict:
                 for m in ms]
     P = np.mean([torch.sigmoid(o[2]).numpy() for o in outs], 0)
     # the questioning (Socratic step, 9 Dec 2026): the same question asked again with one support taken away
-    asked = {}
+    asked, read_g, read_r = {}, {}, {}
     hist_rows = np.where(fx < 0)[0]
     ctx_mean = K["now"][hist_rows[-50000:]].mean(0).astype(np.float32)
     for how in QUESTIONS:
@@ -269,6 +269,9 @@ def _think(kind: str, T: pd.DataFrame, hist: pd.DataFrame | None) -> dict:
         with torch.no_grad():
             o2 = [m(sh, sa, fxx, torch.cat([t(D["now"]), ctx], 1), torch.as_tensor(np.clip(D["league"][idx], 0, None))) for m in ms]
         asked[how] = np.mean([torch.sigmoid(o[2]).numpy() for o in o2], 0)
+        # the new Machine (10 Dec 2026) plays each reading out: its score grid and its corners and cards too
+        read_g[how] = np.mean([torch.softmax(o[0], 1).numpy() for o in o2], 0).reshape(-1, FD.GOALS, FD.GOALS)
+        read_r[how] = np.mean([torch.exp(o[1]).numpy() for o in o2], 0)
     G = np.mean([torch.softmax(o[0], 1).numpy() for o in outs], 0).reshape(-1, FD.GOALS, FD.GOALS)
     R = np.mean([torch.exp(o[1]).numpy() for o in outs], 0)
     from .live import _memory
@@ -277,6 +280,8 @@ def _think(kind: str, T: pd.DataFrame, hist: pd.DataFrame | None) -> dict:
         out[int(fx[i])] = {"chances": dict(zip(meta["ids"], P[k].tolist())), "grid": G[k], "rates": R[k].tolist(),
                            "asked": {h: dict(zip(meta["ids"], asked[h][k].tolist())) for h in QUESTIONS},
                            "refund": _grid_refunds(G[k], meta["ids"]),
+                           "reads": {"full": (G[k], R[k].tolist()),
+                                     **{h: (read_g[h][k], read_r[h][k].tolist()) for h in QUESTIONS}},
                            "memory": {"home": _memory(fr, i, "home"), "away": _memory(fr, i, "away")},
                            "file": _facts(fr, i, mgr_live)}
         if kind == "nat":                  # an ordinary international, and only the calls its history can answer
@@ -385,62 +390,8 @@ def collapses(bb: dict, mid: str) -> bool:
                                  for a in (bb.get("asked") or {}).values())
 
 
-def decide(bb: dict, quotes: dict, by_id: dict, normal: dict, bar: float, floor: float = FLOOR) -> tuple[dict | None, list[dict]]:
-    """(the pick or None, its five strongest calls). Admin, 7 Dec 2026: a pick is never chosen because its
-    price is short. Every call at `floor` or more (by its own price) that is more likely to land than not
-    is weighed by one thing: how far its chance stands above an ordinary match's (`normal`: what this
-    market does in an ordinary match). The furthest wins, if it clears the Doctrine's bar; a 2.00 call
-    that knows something beats a 1.30 call that only looks safe."""
-    calls = []
-    for mid, p in bb["chances"].items():
-        e = by_id.get(mid)
-        if e is None or not LB.allowed(e["market"], e["selection"]):   # no booking points, no "No" side of an OR call
-            continue
-        if normal.get(mid) is None:          # without an ordinary match to measure against, it can't be judged
-            continue
-        price = MARGIN_FAIR / max(p, 1e-6)     # its own price (a refund returns the stake); never the bookmakers'
-        pw, nw = win_chance(bb, mid, p), normal_win(bb, mid, normal[mid])     # R18: the chance the bet WINS
-        if price < floor or pw < MORE_LIKELY or collapses(bb, mid):     # R16: it must survive its own questioning
-            continue
-        calls.append({"id": mid, "market": e["market"], "selection": e["selection"], "p": round(pw, 4),
-                      "p_if_not_refunded": round(p, 4), "refund": round(refund(bb, mid), 4),
-                      "price": round(price, 2), "booked": False, "normal": round(nw, 4),
-                      "above_normal": round(pw - nw, 4)})
-    # R20 (Admin, 10 Dec): the match is relevant when the Machine knows something (a call clears the Doctrine's
-    # bar above an ordinary match); the call it makes is the one most likely to WIN. Blind test, 17,251 relevant
-    # unseen matches at 1.30+: won 72.5% (said 72.8%) at 1.31 vs 61.6% (said 63.5%) at 1.49
-    relevant = any(c["above_normal"] >= bar for c in calls)
-    calls.sort(key=lambda c: (-c["p"], -c["above_normal"]))
-    top = calls[:5]
-    return (top[0] if top and relevant else None), top
-
-
-def pool(bb: dict, by_id: dict, normal: dict, floor: float = FLOOR, n: int = 16) -> list[dict]:
-    """The calls Admin's One and The Number choose from on this match (9 Dec 2026): brain v2's own, by the same
-    rule as decide (more likely than not, its own price at `floor`+, furthest above an ordinary match first),
-    with room for the One's 1.50+ band. Blind test, 9 Dec, Jul 2024-Nov 2026: the One 58.1% landed vs 56.1%
-    from the old models at the same 1.65; every call at 1.30+ 62.7% vs 60.7%."""
-    calls = []
-    for mid, p in bb["chances"].items():
-        e = by_id.get(mid)
-        if e is None or not LB.allowed(e["market"], e["selection"]) or normal.get(mid) is None:
-            continue
-        price = MARGIN_FAIR / max(p, 1e-6)     
-        pw, nw = win_chance(bb, mid, p), normal_win(bb, mid, normal[mid])     # R18: the chance the bet WINS
-        if price < floor or pw < MORE_LIKELY or collapses(bb, mid):     # R16: it must survive its own questioning
-            continue
-        calls.append({"id": mid, "market": e["market"], "selection": e["selection"], "p": round(pw, 4),
-                      "p_if_not_refunded": round(p, 4), "refund": round(refund(bb, mid), 4),
-                      "price": round(price, 2), "booked": False, "normal": round(nw, 4),
-                      "above_normal": round(pw - nw, 4)})
-    calls.sort(key=lambda c: (-c["p"], -c["above_normal"]))      # R20: most likely to win first
-    wide = [c for c in calls if c["price"] >= 1.50]
-    out, seen = [], set()
-    for c in calls[:n] + wide[:n // 2]:
-        if c["id"] not in seen:
-            seen.add(c["id"])
-            out.append(c)
-    return out
+# 10 Dec 2026 (R21): the old pick rules (decide, pool) are gone. The brain reads; the new Machine
+# (machine/sim/live.py) plays each reading out, finds the pattern and picks.
 
 
 # ------------------------------------------------------------------ the self-upgrade, every night (.github/workflows/upgrade.yml)

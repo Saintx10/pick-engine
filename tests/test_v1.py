@@ -33,47 +33,29 @@ def test_one_future_names_one_scorer_per_goal_or_none():
     assert "Winger" not in fut["scorers"]["home"]      # the model is not serious about him
 
 
-def test_number_and_the_one_from_sure_calls():
-    """Any studied match; never the Machine's pick or a call that falls with it; Finch's match is his alone."""
+def test_the_asset_and_northern_lights():
+    """R21: THE ASSET is the surest selection priced 1.40 to 1.70; NORTHERN LIGHTS is 6 to 8 legs, one per
+    match, surest first, never above 10.00."""
     from machine import finch
     fx = []
-    for i in range(8):
-        c = {"id": f"m{i}", "market": "Over/Under", "selection": "Over 1.5", "p_base": 0.75, "p_worst": 0.45 + 0.03 * i,
-             "bar": 0.6, "room": 0.04, "odds_seen": 1.35, "priced": True, "min_odds": 1.35, "knows": True,
-             "reliability": 0.9, "above_normal": 0.30 - 0.03 * i}       # the less sure, the more it knows
+    for i in range(9):
+        c = {"id": f"m{i}", "market": "Over/Under", "selection": "Over 1.5", "p_base": 0.80 - 0.01 * i, "p_worst": 0.6,
+             "odds_seen": 1.35, "priced": True, "min_odds": 1.35, "knows": True}
         fx.append({"fixture_id": i, "kickoff": "2030-01-01T20:00:00+01:00", "competition": "X", "home": f"H{i}",
                    "away": f"A{i}", "pick": None, "options": [c]})
-    two = {"id": "two", "market": "1X2", "selection": "Draw", "p_worst": 0.5, "min_odds": 2.0, "knows": True,
-           "reliability": 0.9, "priced": True, "odds_seen": 2.0, "above_normal": 0.2, "p_base": 0.55}
-    weak = {**two, "id": "weak", "p_worst": 0.55, "above_normal": 0.1, "p_base": 0.62}   # more likely to win, knows less
-    fx[7]["options"].append(two)
-    fx[6]["options"].append(weak)
+    a = {"id": "a", "market": "1X2", "selection": "Home", "p_base": 0.66, "min_odds": 1.45, "knows": True}
+    b = {**a, "id": "b", "p_base": 0.70, "min_odds": 1.55}
+    far = {**a, "id": "far", "p_base": 0.75, "min_odds": 2.10}            # outside the band
+    fx[3]["options"] += [a, far]
+    fx[5]["options"].append(b)
     doc = {"date": "2030-01-01", "generated_at": "x", "fixtures": fx}
     one = finch.the_one(doc)["one"]
-    assert (one["fixture_id"], one["id"]) == (6, "weak")             # R19: in Admin's band, the most likely to win
-    doc["the_one"] = one
+    assert (one["fixture_id"], one["id"]) == (5, "b")
     n = finch.number(doc)
-    ids = [l["fixture_id"] for l in n["legs"]]
-    # more likely than not (matches 2..), furthest above normal first, never Finch's match, at most six
-    assert sorted(ids) == [2, 3, 4, 5, 7] and 6 not in ids      # never the One's match
-
-
-def test_finch_and_number_never_ride_on_the_machines_pick():
-    from machine import finch
-    pick = {"id": "p", "market": "Match Winner", "selection": "Home", "p_worst": 0.9, "knows": True, "reliability": 0.9,
-            "is_pick": True, "odds_seen": 1.2, "priced": True}
-    rides = {"id": "dnb", "market": "Draw No Bet", "selection": "Home", "p_worst": 0.92, "knows": True,
-             "reliability": 0.9, "p_if_pick_loses": 0.2, "odds_seen": 1.1, "priced": True}
-    free = {"id": "cards", "market": "Cards Over/Under", "selection": "Over 4.5", "p_worst": 0.5, "knows": True,
-            "reliability": 0.9, "p_if_pick_loses": 0.48, "odds_seen": 2.0, "priced": True, "min_odds": 2.0}
-    rides_two = {**free, "id": "rides2", "p_worst": 0.52, "p_if_pick_loses": 0.2}
-    r = {"fixture_id": 1, "kickoff": "2030-01-01T20:00:00+01:00", "competition": "X", "home": "H", "away": "A",
-         "pick": pick, "options": [pick, rides, free]}
-    r["options"].append(rides_two)
-    assert not finch.free_of_pick(r, pick, 0.7) and not finch.free_of_pick(r, rides, 0.7)
-    assert finch.free_of_pick(r, free, hold=0.9) and not finch.free_of_pick(r, rides_two, hold=0.9)
-    one = finch.the_one({"date": "2030-01-01", "generated_at": "x", "fixtures": [r]})["one"]
-    assert one["id"] == "cards"
+    assert 6 <= len(n["legs"]) <= 8 and n["number"] <= 10.0
+    assert [l["fixture_id"] for l in n["legs"]] == list(range(7))        # 1.35^7 = 8.17; an 8th leg would pass 10
+    fewer = {**doc, "fixtures": fx[:5]}
+    assert finch.number(fewer)["number"] is None                         # under 6 legs: no acca
 
 
 def test_independence_reads_the_futures_where_the_pick_loses():

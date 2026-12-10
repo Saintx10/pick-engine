@@ -25,24 +25,25 @@ def _call(cid, p, above, odds=1.6):
             "min_odds": odds, "odds_seen": odds, "priced": True, "knows": True, "reliability": 0.9}
 
 
-def test_no_match_is_sacrificed_or_padded_into_the_number():
+def test_no_leg_under_the_floor_or_less_likely_than_not():
     from machine import finch
-    strong = [_match(i, [_call(f"s{i}", 0.6, 0.30 - 0.01 * i)]) for i in range(3)]
-    weak = _match(9, [_call("w", 0.45, 0.02, odds=3.5)])          # less likely than not: never a leg
+    strong = [_match(i, [_call(f"s{i}", 0.6, 0.30 - 0.01 * i, odds=1.35)]) for i in range(6)]
+    weak = _match(9, [_call("w", 0.45, 0.02, odds=1.4)])          # less likely than not: never a leg
     cheap = _match(8, [_call("c", 0.9, 0.05, odds=1.05)])        # under the 1.30 floor: never a leg
+    for f in strong:
+        f["options"][0]["p_base"] = 0.7
+    weak["options"][0]["p_base"], cheap["options"][0]["p_base"] = 0.45, 0.9
     doc = {"date": "2030-01-01", "generated_at": "x", "fixtures": strong + [weak, cheap]}
-    legs = [l["fixture_id"] for l in finch.number(doc)["legs"]]
-    assert sorted(legs) == [0, 1, 2]                               # no padding to reach a bigger number
-    # each match stands on its own: taking one away changes nothing about the others' legs
-    doc2 = {**doc, "fixtures": strong[1:] + [weak, cheap]}
-    assert sorted(l["fixture_id"] for l in finch.number(doc2)["legs"]) == [1, 2]
-    for f in strong:                                               # and each leg is that match's own best call
-        assert next(l for l in finch.number(doc)["legs"] if l["fixture_id"] == f["fixture_id"])["id"] == f["options"][0]["id"]
+    n = finch.number(doc)
+    assert all(l["fixture_id"] < 6 for l in n["legs"]) and n["legs"]
 
 
 def test_a_match_pick_never_depends_on_the_others():
-    from machine.blackbox import live2 as L2
-    by_id = {k: {"market": "M", "selection": k} for k in ("a", "b")}
-    normal = {"a": 0.3, "b": 0.5}
-    alone = L2.decide({"chances": {"a": 0.55, "b": 0.6}}, {}, by_id, normal, bar=0.14)[0]
-    assert alone["id"] == "b"        # decided from this match's own chances only (R20: the likelier to win); no day-wide input
+    import inspect
+    from machine.sim import live as SL
+    from tests.simfake import sims
+    by_id = {"1x2-home": {"market": "1X2", "selection": "Home"}, "over-under-over-1-5": {"market": "Over/Under", "selection": "Over 1.5"}}
+    alone = SL.decide({"chances": {"1x2-home": 0.55, "over-under-over-1-5": 0.6}}, by_id, "H", "A",
+                      sims=sims({"1x2-home": 0.9, "over-under-over-1-5": 0.9}))["pick"]
+    assert alone["id"] == "over-under-over-1-5"     # this match's own reading and simulations only; no day-wide input
+    assert "doc" not in inspect.signature(SL.decide).parameters
