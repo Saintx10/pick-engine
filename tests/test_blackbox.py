@@ -51,7 +51,7 @@ def test_view_simulates_real_draws():
     assert 5700 < s["home"] < 6300 and s["away"] == 0 and s["common"][0][0] == "1-0"
 
 
-def test_brain_v2_never_chooses_a_call_because_its_price_is_short():
+def test_brain_v2_relevant_by_the_bar_then_the_call_most_likely_to_win():
     from machine.blackbox import live2 as L2
     by_id = {k: {"market": "M", "selection": k} for k in ("a", "b", "c", "d", "e")}
     # b: 72% where an ordinary match gives 66% (+0.06, priced 1.32: "safe"); c: 55% where normal is 30%
@@ -59,8 +59,9 @@ def test_brain_v2_never_chooses_a_call_because_its_price_is_short():
     bb = {"chances": {"a": 0.95, "b": 0.72, "c": 0.55, "d": 0.40, "e": 0.60}}
     normal = {"a": 0.80, "b": 0.66, "c": 0.30, "d": 0.10}
     pick, top = L2.decide(bb, {}, by_id, normal, bar=0.14)
-    assert pick["id"] == "c" and [c["id"] for c in top] == ["c", "b"]
-    assert pick["price"] == round(0.95 / 0.55, 2) and not pick["booked"]
+    # R20 (Admin, 10 Dec): relevant because c clears the bar; the call is the one most likely to win (b)
+    assert pick["id"] == "b" and [c["id"] for c in top] == ["b", "c"]
+    assert pick["price"] == round(0.95 / 0.72, 2) and not pick["booked"]
     assert L2.decide({"chances": {"b": 0.72}}, {}, by_id, normal, bar=0.14)[0] is None   # nothing far enough above normal
 
 

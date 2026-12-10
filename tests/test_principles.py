@@ -45,4 +45,4 @@ def test_a_match_pick_never_depends_on_the_others():
     by_id = {k: {"market": "M", "selection": k} for k in ("a", "b")}
     normal = {"a": 0.3, "b": 0.5}
     alone = L2.decide({"chances": {"a": 0.55, "b": 0.6}}, {}, by_id, normal, bar=0.14)[0]
-    assert alone["id"] == "a"        # decided from this match's own chances only; there is no day-wide input
+    assert alone["id"] == "b"        # decided from this match's own chances only (R20: the likelier to win); no day-wide input

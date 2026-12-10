@@ -113,10 +113,16 @@
    "from": "2026-12-10",
    "fingerprint": "908ac7f614fc1300",
    "note": "Admin's One: the call most likely to win at 1.50+, not the call furthest above an ordinary match (Admin approved, 10 Dec: \"the call it's most sure of\"). Blind test, 809 unseen days Jul 2024-Dec 2026, brain v2 retaught each season, on the win scale (R18): won 65.0% (said 63.3%) at 1.50 vs 54.3% (said 58.2%) at 1.64; return -2.4% vs -11.5%. Its record before: 2 of 6. Everything else unchanged (machine/evidence/one_blind.py)."
+  },
+  {
+   "version": "R20",
+   "from": "2026-12-10",
+   "fingerprint": "adef83f8fc85edfa",
+   "note": "Admin approved, 10 Dec: the Machine's call on each match is the one most likely to WIN (1.30+), no longer the one furthest above an ordinary match; a match is still relevant only when a call clears the Doctrine's bar above an ordinary match (the Machine must know something). The Number's legs likewise. Blind test, 17,251 relevant unseen matches Jul 2024-Dec 2026, brain v2 retaught each season, on the win scale (R18): won 72.5% (said 72.8%) at 1.31 vs 61.6% (said 63.5%) at 1.49; return -5.3% vs -7.8%. Without the bar, on 28,369: 73.0% vs 61.1%. The trade: prices near the 1.30 floor."
   }
  ],
- "version": "R19",
- "fingerprint": "908ac7f614fc1300",
+ "version": "R20",
+ "fingerprint": "adef83f8fc85edfa",
  "rules": {
   "doctrine": "DOCTRINE D3\n# Written by Admin on 5 December 2026; Admin, 7 December: Admin's One at 1.50 or more, no upper limit; The Number by the same rule as every pick.\n# Admin, 7 December 2026: every call (Relevant, Irrelevant, The Number) at odds of 1.30 or more; a pick is never chosen because its price is short (\"less risky\"): among the calls it trusts, the one furthest above an ordinary match.\nSPEAK WHEN ABOVE NORMAL >= 0.14\nSPEAK ONLY AT ODDS >= 1.30\nLIMIT CARDS TO 3 PER DAY\nLIMIT CORNERS TO 3 PER DAY\nLIMIT OTHERS TO 3 PER DAY\nLISTEN early_prices\nLISTEN team_sheets\nLISTEN table_and_form\nLISTEN shots_and_rates\nLISTEN cup_history\nNUMBER SURE 0.50 LEGS 6 KINDS 2\nONE ODDS 1.50 OR MORE HOLD 0.90\nMUTABLE LIMIT LISTEN SPEAK\n",
   "machine": {
@@ -125,6 +131,7 @@
    "decides_by": "brain v2 (machine/blackbox/live2.py): of the calls at its own price of 1.30 or more that are more likely to land than not, the one furthest above an ordinary match, if it clears the Doctrine's bar; never chosen because its price is short; no bookmaker numbers in the choice; the Jury is a second opinion",
    "scale": "the chance the bet wins (R18: x (1 - refund))",
    "one_chooses": "the call most likely to win, 1.50+ (R19)",
+   "pick_chooses": "relevant by the bar above an ordinary match; the call most likely to win, 1.30+ (R20)",
    "watch": [
     1,
     2,

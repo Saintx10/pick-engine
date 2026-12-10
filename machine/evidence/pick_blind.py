@@ -1,0 +1,29 @@
+"""Blind test of the Machine's pick rule (10 Dec 2026, R20): on relevant unseen matches, the call furthest above an ordinary match vs the call most likely to win, 1.30+."""
+import pickle, numpy as np, sys
+sys.path.insert(0,'/home/claude/pick-engine')
+from machine.evidence import winscale_blind as W
+from machine import labels as LB
+from machine.blackbox.live import MARGIN_FAIR
+parts=[pickle.load(open(x,'rb')) for x in ('/tmp/socratic.pkl','/tmp/socratic_b.pkl')]
+ids=parts[0]['ids']; cat=W.catalog(ids)
+allowed=np.array([LB.allowed(e['market'],e['selection']) for e in cat])
+D=pickle.load(open('/tmp/bb_feed_ctx.pkl','rb')); fr=D['frame']; when=fr['date'].to_numpy('datetime64[D]')
+won,push,known=W.outcomes(fr,cat)
+res={}
+for f in [f for r in parts for f in r['folds']]:
+    start=np.datetime64(f['from']); before=np.where(D['scored']&(when<start))[0]; kb=known[before]
+    pb=(push[before]&kb).sum(0)/np.maximum(kb.sum(0),1)
+    t=f['test']; Pc,G=f['full'][0].astype(np.float32),f['full'][1]
+    pp=W.grid_push(cat,G); pp=np.where(np.isnan(pp),pb[None,:],pp)
+    Pw=Pc*(1-pp); nw=f['normal']*(1-pb); price=MARGIN_FAIR/np.maximum(Pc,1e-6)
+    ok=known[t]&allowed[None,:]&(price>=1.30)&(Pw>=0.5)
+    for k in range(len(t)):
+        j=np.where(ok[k])[0]
+        if not len(j): continue
+        i=t[k]
+        if (Pw[k,j]-nw[j]).max() < 0.14: continue      # relevant only when something clears the Doctrine's bar
+        for name,s in (('now: furthest above normal',Pw[k,j]-nw[j]),('most likely to win',Pw[k,j])):
+            b=j[np.argmax(s)]; res.setdefault(name,[]).append((won[i,b],push[i,b],price[k,b],Pw[k,b]))
+for name,r in res.items():
+    a=np.array(r,float); w=a[:,0]; n=len(a)
+    print(f"{name:28s} {n} matches | won {w.mean():.3f} (+/-{1.96*np.sqrt(w.mean()*(1-w.mean())/n):.3f}) said {a[:,3].mean():.3f} | price {a[:,2].mean():.2f} | return {np.mean(w*a[:,2]+a[:,1])-1:+.3f}")

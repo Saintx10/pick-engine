@@ -1001,8 +1001,8 @@ def number(doc: dict) -> dict:
                  and (c.get("p_worst") or 0) >= NUMBER_SURE and not c.get("withdrawn") and free_of_pick(r, c, NUMBER_SURE)
                  and ((c["odds_seen"] if c.get("priced") and c.get("odds_seen") else c.get("min_odds")) or 0) >= DOCTRINE.min_odds]
         if cands:
-            c = max(cands, key=lambda c: c.get("above_normal") or 0)
-            best.append((c.get("above_normal") or 0, r, c))
+            c = max(cands, key=lambda c: c.get("p_base") or 0)       # R20: each leg the call most likely to win
+            best.append((c.get("p_base") or 0, r, c))
     best.sort(key=lambda x: -x[0])
     kinds, legs = {}, []
     for pw, r, c in best:

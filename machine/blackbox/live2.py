@@ -406,9 +406,13 @@ def decide(bb: dict, quotes: dict, by_id: dict, normal: dict, bar: float, floor:
                       "p_if_not_refunded": round(p, 4), "refund": round(refund(bb, mid), 4),
                       "price": round(price, 2), "booked": False, "normal": round(nw, 4),
                       "above_normal": round(pw - nw, 4)})
-    calls.sort(key=lambda c: -c["above_normal"])
+    # R20 (Admin, 10 Dec): the match is relevant when the Machine knows something (a call clears the Doctrine's
+    # bar above an ordinary match); the call it makes is the one most likely to WIN. Blind test, 17,251 relevant
+    # unseen matches at 1.30+: won 72.5% (said 72.8%) at 1.31 vs 61.6% (said 63.5%) at 1.49
+    relevant = any(c["above_normal"] >= bar for c in calls)
+    calls.sort(key=lambda c: (-c["p"], -c["above_normal"]))
     top = calls[:5]
-    return (top[0] if top and top[0]["above_normal"] >= bar else None), top
+    return (top[0] if top and relevant else None), top
 
 
 def pool(bb: dict, by_id: dict, normal: dict, floor: float = FLOOR, n: int = 16) -> list[dict]:
@@ -429,7 +433,7 @@ def pool(bb: dict, by_id: dict, normal: dict, floor: float = FLOOR, n: int = 16)
                       "p_if_not_refunded": round(p, 4), "refund": round(refund(bb, mid), 4),
                       "price": round(price, 2), "booked": False, "normal": round(nw, 4),
                       "above_normal": round(pw - nw, 4)})
-    calls.sort(key=lambda c: -c["above_normal"])
+    calls.sort(key=lambda c: (-c["p"], -c["above_normal"]))      # R20: most likely to win first
     wide = [c for c in calls if c["price"] >= 1.50]
     out, seen = [], set()
     for c in calls[:n] + wide[:n // 2]:
