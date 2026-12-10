@@ -809,7 +809,7 @@
    "away": "NEC Nijmegen",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20024.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/147.png",
-   "final_score": null,
+   "final_score": "2-3",
    "scores": [
     {
      "score": "0-1",
@@ -957,7 +957,7 @@
     "selection": "Under 2.5",
     "min_odds": 1.31,
     "label": null,
-    "result": null,
+    "result": "win",
     "withdrawn": false,
     "proven_value": false,
     "chance": 0.7275,
@@ -1151,7 +1151,10 @@
    },
    "prediction": {
     "score": "0-1",
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    }
   },
   {
@@ -1509,7 +1512,7 @@
    "away": "SK Sturm Graz",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/140.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3746.png",
-   "final_score": null,
+   "final_score": "1-0",
    "scores": [
     {
      "score": "2-0",
@@ -1747,7 +1750,7 @@
     "selection": "Under 12.5",
     "min_odds": 1.3,
     "label": null,
-    "result": null,
+    "result": "lose",
     "withdrawn": false,
     "proven_value": false,
     "chance": 0.7306,
@@ -1952,7 +1955,15 @@
    },
    "prediction": {
     "score": "2-0",
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": [
+      {
+       "name": "Mexx Meerdink",
+       "result": "lose"
+      }
+     ]
+    }
    }
   },
   {
@@ -1964,7 +1975,7 @@
    "away": "Crystal Palace",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11505.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
-   "final_score": null,
+   "final_score": "2-2",
    "scores": [
     {
      "score": "0-1",
@@ -2367,7 +2378,7 @@
     "selection": "Yes (NG)",
     "min_odds": 1.3,
     "label": "Crystal Palace or Not Both Teams to Score",
-    "result": null,
+    "result": "lose",
     "withdrawn": false,
     "proven_value": false,
     "chance": 0.7281,
@@ -2582,7 +2593,15 @@
    },
    "prediction": {
     "score": "0-1",
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": [
+      {
+       "name": "Jean-Philippe Mateta",
+       "result": "lose"
+      }
+     ]
+    }
    }
   },
   {
@@ -2901,7 +2920,7 @@
    "away": "Juventus",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/13083.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
-   "final_score": null,
+   "final_score": "1-5",
    "scores": [
     {
      "score": "0-1",
@@ -3292,7 +3311,7 @@
     "selection": "Home/Away & No",
     "min_odds": 1.31,
     "label": null,
-    "result": null,
+    "result": "win",
     "withdrawn": false,
     "proven_value": false,
     "chance": 0.7277,
@@ -3492,7 +3511,15 @@
    },
    "prediction": {
     "score": "0-4",
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": [
+      {
+       "name": "Nick Woltemade",
+       "result": "lose"
+      }
+     ]
+    }
    }
   },
   {
@@ -3835,7 +3862,7 @@
    "away": "Dinamo Zagreb",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/169.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/597.png",
-   "final_score": null,
+   "final_score": "2-1",
    "scores": [
     {
      "score": "2-0",
@@ -4103,7 +4130,7 @@
     "selection": "Home",
     "min_odds": 1.3,
     "label": null,
-    "result": null,
+    "result": "win",
     "withdrawn": false,
     "proven_value": false,
     "chance": 0.729,
@@ -4307,7 +4334,19 @@
    },
    "prediction": {
     "score": "2-0",
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": [
+      {
+       "name": "Esteban Lepaul",
+       "result": "win"
+      },
+      {
+       "name": "Boulaye Dia",
+       "result": "lose"
+      }
+     ]
+    }
    }
   },
   {
@@ -4319,7 +4358,7 @@
    "away": "Braga",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/620.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
-   "final_score": null,
+   "final_score": "1-0",
    "scores": [
     {
      "score": "0-1",
@@ -4590,7 +4629,7 @@
     "selection": "Under 11.5",
     "min_odds": 1.33,
     "label": null,
-    "result": null,
+    "result": "lose",
     "withdrawn": false,
     "proven_value": false,
     "chance": 0.7156,
@@ -4790,7 +4829,10 @@
    },
    "prediction": {
     "score": "1-1",
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    }
   },
   {
@@ -4802,7 +4844,7 @@
    "away": "Panathinaikos",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/126.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/443.png",
-   "final_score": null,
+   "final_score": "2-1",
    "scores": [
     {
      "score": "1-1",
@@ -5082,7 +5124,7 @@
     "selection": "2-5",
     "min_odds": 1.31,
     "label": null,
-    "result": null,
+    "result": "win",
     "withdrawn": false,
     "proven_value": false,
     "chance": 0.728,
@@ -5292,7 +5334,10 @@
    },
    "prediction": {
     "score": "2-1",
-    "result": null
+    "result": {
+     "score": "win",
+     "scorers": []
+    }
    }
   },
   {
@@ -5304,7 +5349,7 @@
    "away": "FC Lugano",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/909.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7672.png",
-   "final_score": null,
+   "final_score": "1-1",
    "scores": [
     {
      "score": "1-1",
@@ -5548,7 +5593,7 @@
     "selection": "Home +1.5",
     "min_odds": 1.31,
     "label": null,
-    "result": null,
+    "result": "lose",
     "withdrawn": false,
     "proven_value": false,
     "chance": 0.7238,
@@ -5761,7 +5806,10 @@
    },
    "prediction": {
     "score": "1-1",
-    "result": null
+    "result": {
+     "score": "win",
+     "scorers": []
+    }
    }
   },
   {
@@ -7441,7 +7489,7 @@
    "away": "Celta Vigo",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/176.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/85.png",
-   "final_score": null,
+   "final_score": "1-1",
    "scores": [
     {
      "score": "1-1",
@@ -7754,7 +7802,7 @@
     "selection": "2-5+",
     "min_odds": 1.31,
     "label": null,
-    "result": null,
+    "result": "win",
     "withdrawn": false,
     "proven_value": false,
     "chance": 0.7267,
@@ -7964,7 +8012,15 @@
    },
    "prediction": {
     "score": "2-1",
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": [
+      {
+       "name": "Amine Gouiri",
+       "result": "lose"
+      }
+     ]
+    }
    }
   },
   {
@@ -8793,7 +8849,7 @@
    "away": "Olympiacos",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3362.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/435.png",
-   "final_score": null,
+   "final_score": "1-1",
    "scores": [
     {
      "score": "0-1",
@@ -8944,7 +9000,7 @@
     "selection": "Under 11.5",
     "min_odds": 1.3,
     "label": null,
-    "result": null,
+    "result": "win",
     "withdrawn": false,
     "proven_value": false,
     "chance": 0.7281,
@@ -9139,7 +9195,15 @@
    },
    "prediction": {
     "score": "1-1",
-    "result": null
+    "result": {
+     "score": "win",
+     "scorers": [
+      {
+       "name": "Jota Silva",
+       "result": "win"
+      }
+     ]
+    }
    }
   },
   {
@@ -9151,7 +9215,7 @@
    "away": "Celtic",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/617.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/256.png",
-   "final_score": null,
+   "final_score": "2-3",
    "scores": [
     {
      "score": "0-2",
@@ -9254,7 +9318,7 @@
     "selection": "No (1.5)",
     "min_odds": 1.32,
     "label": null,
-    "result": null,
+    "result": "win",
     "withdrawn": false,
     "proven_value": false,
     "chance": 0.7177,
@@ -9479,7 +9543,15 @@
    },
    "prediction": {
     "score": "1-1",
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": [
+      {
+       "name": "Camilo Dur\u00e1n",
+       "result": "win"
+      }
+     ]
+    }
    }
   }
  ],
@@ -9538,7 +9610,7 @@
    "competition": "UEFA Conference League",
    "home": "Riga FC",
    "away": "Atalanta",
-   "final_score": null,
+   "final_score": "1-6",
    "absences": {
     "home": {
      "out": [],
@@ -9635,7 +9707,7 @@
     "normal": 0.2011,
     "kind": "below its bar",
     "jury": null,
-    "result": null
+    "result": "win"
    },
    "live": {
     "slug": "uefa.europa.conf",
@@ -9646,7 +9718,19 @@
    },
    "prediction": {
     "score": "0-4",
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": [
+      {
+       "name": "Nikola Krstovic",
+       "result": "lose"
+      },
+      {
+       "name": "Charles De Ketelaere",
+       "result": "win"
+      }
+     ]
+    }
    }
   },
   {
@@ -9655,7 +9739,7 @@
    "competition": "UEFA Conference League",
    "home": "Trabzonspor",
    "away": "Jablonec",
-   "final_score": null,
+   "final_score": "2-0",
    "absences": {
     "home": {
      "out": [],
@@ -9689,7 +9773,7 @@
     "normal": 0.2849,
     "kind": "below its bar",
     "jury": null,
-    "result": null
+    "result": "win"
    },
    "live": {
     "slug": "uefa.europa.conf",
@@ -9700,7 +9784,19 @@
    },
    "prediction": {
     "score": "2-0",
-    "result": null
+    "result": {
+     "score": "win",
+     "scorers": [
+      {
+       "name": "Mohamed Salah",
+       "result": "lose"
+      },
+      {
+       "name": "Noah Saviolo",
+       "result": "lose"
+      }
+     ]
+    }
    }
   },
   {
@@ -9709,7 +9805,7 @@
    "competition": "UEFA Conference League",
    "home": "Iberia 1999",
    "away": "Red Star Belgrade",
-   "final_score": null,
+   "final_score": "0-1",
    "absences": {
     "home": {
      "out": [],
@@ -9734,7 +9830,7 @@
     "normal": 0.3654,
     "kind": "below its bar",
     "jury": null,
-    "result": null
+    "result": "win"
    },
    "live": {
     "slug": "uefa.europa.conf",
@@ -9745,7 +9841,10 @@
    },
    "prediction": {
     "score": "1-1",
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    }
   },
   {
@@ -9754,7 +9853,7 @@
    "competition": "UEFA Conference League",
    "home": "Lincoln Red Imps",
    "away": "FC Midtjylland",
-   "final_score": null,
+   "final_score": "0-4",
    "absences": {
     "home": {
      "out": [],
@@ -9851,7 +9950,7 @@
     "normal": 0.2011,
     "kind": "below its bar",
     "jury": null,
-    "result": null
+    "result": "win"
    },
    "live": {
     "slug": "uefa.europa.conf",
@@ -9862,7 +9961,23 @@
    },
    "prediction": {
     "score": "1-4",
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": [
+      {
+       "name": "Mileta Rajovic",
+       "result": "win"
+      },
+      {
+       "name": "Cho Gue-Sung",
+       "result": "lose"
+      },
+      {
+       "name": "Friday Etim",
+       "result": "win"
+      }
+     ]
+    }
    }
   },
   {
@@ -9916,7 +10031,7 @@
    "competition": "UEFA Conference League",
    "home": "Getafe",
    "away": "Inter D'Escaldes",
-   "final_score": null,
+   "final_score": "4-1",
    "absences": {
     "home": {
      "out": [
@@ -9977,7 +10092,7 @@
     "normal": 0.2849,
     "kind": "below its bar",
     "jury": null,
-    "result": null
+    "result": "win"
    },
    "live": {
     "slug": "uefa.europa.conf",
@@ -9988,7 +10103,15 @@
    },
    "prediction": {
     "score": "2-0",
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": [
+      {
+       "name": "Mart\u00edn Satriano",
+       "result": "lose"
+      }
+     ]
+    }
    }
   },
   {
@@ -9997,7 +10120,7 @@
    "competition": "UEFA Conference League",
    "home": "KuPS Kuopio",
    "away": "CSKA Sofia",
-   "final_score": null,
+   "final_score": "0-1",
    "absences": {
     "home": {
      "out": [],
@@ -10022,7 +10145,7 @@
     "normal": 0.2849,
     "kind": "below its bar",
     "jury": null,
-    "result": null
+    "result": "lose"
    },
    "live": {
     "slug": "uefa.europa.conf",
@@ -10033,7 +10156,10 @@
    },
    "prediction": {
     "score": "1-0",
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": []
+    }
    }
   },
   {
@@ -10132,7 +10258,7 @@
    "competition": "UEFA Europa League",
    "home": "Anderlecht",
    "away": "TSG Hoffenheim",
-   "final_score": null,
+   "final_score": "1-4",
    "absences": {
     "home": {
      "out": [
@@ -10328,7 +10454,7 @@
     "normal": 0.2999,
     "kind": "below its bar",
     "jury": null,
-    "result": null
+    "result": "lose"
    },
    "live": {
     "slug": "uefa.europa",
@@ -10339,7 +10465,19 @@
    },
    "prediction": {
     "score": "2-0",
-    "result": null
+    "result": {
+     "score": "lose",
+     "scorers": [
+      {
+       "name": "Mihajlo Cvetkovic",
+       "result": "lose"
+      },
+      {
+       "name": "Marten Winkler",
+       "result": "lose"
+      }
+     ]
+    }
    }
   },
   {

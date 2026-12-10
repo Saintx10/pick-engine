@@ -164,7 +164,9 @@
      "held": true
     }
    ],
-   "refund": null
+   "refund": null,
+   "result": "lose",
+   "final_score": "1-0"
   },
   {
    "fixture_id": 401915497,
@@ -327,7 +329,9 @@
      "held": true
     }
    ],
-   "refund": null
+   "refund": null,
+   "result": "win",
+   "final_score": "2-1"
   },
   {
    "fixture_id": 401915496,
@@ -490,7 +494,9 @@
      "held": true
     }
    ],
-   "refund": null
+   "refund": null,
+   "result": "lose",
+   "final_score": "2-2"
   },
   {
    "fixture_id": 401915487,
@@ -653,7 +659,9 @@
      "held": true
     }
    ],
-   "refund": null
+   "refund": null,
+   "result": "win",
+   "final_score": "1-1"
   },
   {
    "fixture_id": 401915490,
@@ -1321,5 +1329,6 @@
    "refund": null
   }
  ],
- "name": "NORTHERN LIGHTS"
+ "name": "NORTHERN LIGHTS",
+ "result": "lose"
 }
