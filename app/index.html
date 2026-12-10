@@ -912,7 +912,7 @@ async function renderBrain(){
       ? `<p class="note">On. It reads team news, injuries and the managers for tonight's matches with your API key: $${BRAIN.reader.spent.toFixed(2)} of $${BRAIN.reader.cap} used, ${BRAIN.reader.matches} matches read. It stops by itself at the limit. What it learns about each club (manager, who's out) is kept in its notebook after the key runs out.</p>`
       : `<p class="note">Off. The Machine works fully without it. To switch it on, add a GitHub secret named <b>ANTHROPIC_API_KEY</b> (repository Settings, then Secrets and variables, then Actions). It turns itself on at the next night run, and stops by itself before your credit runs out.</p>`}
     <h2>How it upgrades itself</h2>
-    <p class="note">Every night it watches the results and every club's memory moves on. Every 3 days it rebuilds itself from scratch, and the new version takes over only if it reads the most recent weeks at least as well.</p>
+    <p class="note">Every night it watches the results and every club's memory moves on. Every night it also rebuilds itself from scratch, and the new version takes over only if it reads the most recent weeks at least as well.</p>
     <ul class="cal" style="margin-top:12px">${(BRAIN.versions || []).slice().reverse().map(x => `<li><span>${esc(x.version)}, ${fmt(x.date, {day:"numeric", month:"short", year:"numeric"})}</span><span>${x.adopted ? "Took over" : "Kept the current one"}${x.judged_on ? `, judged on ${n0(x.judged_on)} matches` : ""}</span></li>`).join("")}</ul>
     ${cur ? `<p class="note">Live now: ${esc(cur.version)}, built ${fmt(cur.date, {day:"numeric", month:"long"})}.</p>` : ""}`;
   box.querySelectorAll("[data-brain]").forEach(a => a.onclick = () => openBrain(a.dataset.brain));

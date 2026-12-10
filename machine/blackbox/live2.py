@@ -1,6 +1,6 @@
 """Brain v2 at work: every market read the same way, and the call it is most sure of.
 
-    python -m machine.blackbox.live2 retrain [YYYY-MM-DD]     # the self-upgrade (every 3 days, .github/workflows/upgrade.yml)
+    python -m machine.blackbox.live2 retrain [YYYY-MM-DD]     # the self-upgrade (every night, .github/workflows/upgrade.yml)
 
 For each match tonight it gets: both clubs' last 20 matches, the fixture's last 8 meetings,
 the detective file (runs and records, managers, the table, rest) and the morning prices.
@@ -443,7 +443,7 @@ def pool(bb: dict, by_id: dict, normal: dict, floor: float = FLOOR, n: int = 16)
     return out
 
 
-# ------------------------------------------------------------------ the self-upgrade, every 3 days (.github/workflows/upgrade.yml)
+# ------------------------------------------------------------------ the self-upgrade, every night (.github/workflows/upgrade.yml)
 def retrain(today: str | None = None, epochs: int = 12) -> dict:
     import torch
     try:

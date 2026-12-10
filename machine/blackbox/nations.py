@@ -109,7 +109,7 @@ def mind_path(seed: int) -> Path:
 
 
 def retrain(epochs: int = 20, judge_days: int = 120, force: bool = False) -> dict:
-    """The national brain rebuilds itself (every 3 days, .github/workflows/upgrade.yml): a challenger taught on
+    """The national brain rebuilds itself (every night, .github/workflows/upgrade.yml): a challenger taught on
     everything but the last `judge_days` days, judged on those against the brain in charge; it takes over only
     if it reads them at least as well (the clubs' rule). Blind test: machine/evidence/nations_blind.py."""
     import json

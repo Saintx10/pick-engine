@@ -1,12 +1,12 @@
-name: Self-upgrade (every 3 days, both brains rebuild themselves from scratch, judged blind)
+name: Self-upgrade (every night, both brains rebuild themselves from scratch, judged blind)
 
 on:
   schedule:
-    - cron: "17 3 * * *"     # 04:17 Lagos every morning; it rebuilds only when 3 days have passed since the last time
+    - cron: "17 3 * * *"     # 04:17 Lagos every morning; after the night run has settled the day, it rebuilds both brains
   workflow_dispatch:
     inputs:
       force:
-        description: "Rebuild now even if 3 days haven't passed (yes/no)"
+        description: "Rebuild now even if it already rebuilt today (yes/no)"
         default: "no"
 
 permissions:
@@ -26,7 +26,7 @@ jobs:
           # a run queued behind another Machine run must start from main as it is now,
           # not from the commit it was dispatched at (6 Dec: stale db vs new sealed models)
           ref: main
-      - name: Is it time? (3 days since the last rebuild)
+      - name: Is it time? (not yet rebuilt today)
         run: |
           last=$(python3 - <<'E'
           import json, pathlib
@@ -40,7 +40,7 @@ jobs:
           )
           days=$(( ( $(date -u +%s) - $(date -u -d "$last" +%s) ) / 86400 ))
           echo "Last rebuild $last, $days days ago"
-          if [ "$days" -lt 3 ] && [ "${{ github.event.inputs.force }}" != "yes" ]; then echo "SKIP=true" >> "$GITHUB_ENV"; fi
+          if [ "$days" -lt 1 ] && [ "${{ github.event.inputs.force }}" != "yes" ]; then echo "SKIP=true" >> "$GITHUB_ENV"; fi
       - uses: actions/setup-python@v5
         if: env.SKIP != 'true'
         with:
