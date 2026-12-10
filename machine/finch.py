@@ -1120,6 +1120,8 @@ def _settle_slip(path: Path, doc: dict, make) -> None:
     elif "lose" in res:
         s["result"] = "lose"
     path.write_text(json.dumps(s, indent=1, default=float))
+    from .record import keep_number
+    keep_number(s)                  # 10 Dec: each day's Number is kept, so the record can settle it
 
 
 def _pub_prediction(pr: dict) -> dict:
@@ -1586,6 +1588,11 @@ def summarise():
         days.append({"date": doc["date"], "picks": len(fx), "settled": len(st),
                      "wins": sum(f["pick"]["result"] == "win" for f in st), "studied": doc.get("studied")})
     (ROOT / "app" / "history.json").write_text(json.dumps({"days": days}, indent=1))
+    try:
+        from .record import build as record_build
+        record_build()              # 10 Dec: app/record.json, every day's calls and how they ended
+    except Exception as exc:
+        print("record", repr(exc))
 
 
 if __name__ == "__main__":

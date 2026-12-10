@@ -1,0 +1,51 @@
+{
+ "date": "2026-12-07",
+ "generated_at": "2026-12-07T17:57+01:00",
+ "number": 2.38,
+ "legs": [
+  {
+   "fixture_id": 401875011,
+   "kickoff": "2026-12-07T18:30:00+01:00",
+   "competition": "Serie A",
+   "home": "Venezia",
+   "away": "Sassuolo",
+   "market": "Bookings - Over/Under",
+   "selection": "Over 4.5",
+   "label": null,
+   "min_odds": 1.82,
+   "p_worst": 0.523,
+   "p_base": 0.5232,
+   "priced": false,
+   "id": "bookings-over-under-over-4-5",
+   "live": {
+    "slug": "ita.1",
+    "event": "401875011",
+    "win": "(bk > 4.5)",
+    "push": null,
+    "player": null
+   }
+  },
+  {
+   "fixture_id": 401878317,
+   "kickoff": "2026-12-07T21:00:00+01:00",
+   "competition": "Scottish Premiership",
+   "home": "Hibernian",
+   "away": "Rangers",
+   "market": "2nd Half - Draw No Bet",
+   "selection": "Away",
+   "label": null,
+   "min_odds": 1.31,
+   "p_worst": 0.724,
+   "p_base": 0.724,
+   "priced": false,
+   "id": "2nd-half-draw-no-bet-away",
+   "live": {
+    "slug": "sco.1",
+    "event": "401878317",
+    "win": "(hg2 < ag2)",
+    "push": "(hg2 == ag2)",
+    "player": null
+   }
+  }
+ ]
+}

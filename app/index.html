@@ -145,6 +145,9 @@ h2 .cd{order:3;color:var(--admin);letter-spacing:.06em;text-transform:none;font-
 .also{margin:0;padding:10px 12px;font-size:13px;color:var(--dim);border-top:1px solid var(--line)}
 .also small{display:block;font-size:11.5px}
 .jump{margin-top:16px}
+.rk{font-weight:600;color:var(--admin)}
+.record-btn{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:14px;padding:14px;border:1px solid var(--line);background:var(--panel);font:500 14px var(--sans);color:var(--text)}
+.record-btn span{font:11px var(--mono);letter-spacing:.06em;color:var(--dim)}
 /* the fast list */
 .rows{margin-top:14px;border-top:1px solid var(--line)}
 .crow{--c:var(--admin);display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;
@@ -293,6 +296,10 @@ nav button[aria-current="page"]::before{content:"";position:absolute;left:30%;ri
   </form>
 </div>
 
+<div class="sheet" id="record" hidden>
+  <div class="box"><button class="me" id="rclose">Back</button><div id="rbody"></div></div>
+</div>
+
 <div class="sheet" id="dossier" hidden>
   <div class="box"><button class="me" id="dclose">Back</button><div id="dbody"></div></div>
 </div>
@@ -337,7 +344,7 @@ let DOC = null, SUM = null, NUMBER = null, FINCH = null, REPORT = null, UPDATE =
 /* ------------------------------------------------------------- navigation */
 /* every tab and sheet is a step in history: the phone's back button returns
    to the screen you were on, and only leaves the app from the first one */
-const LAYERS = ["settings", "evidence", "dossier"];
+const LAYERS = ["settings", "evidence", "dossier", "record"];
 let CUR = null;
 function openLayer(id){ LAYERS.forEach(l => $("#" + l).hidden = l !== id); history.pushState({tab: CUR, layer: id}, ""); }
 function closeLayer(){ if (history.state?.layer) history.back(); else LAYERS.forEach(l => $("#" + l).hidden = true); }
@@ -525,6 +532,7 @@ async function renderBrief(){
       <div class="g"><b>${won}</b><span>Landed</span></div>
       <div class="r"><b>${done.length - won}</b><span>Missed</span></div></div>`
       : `<p class="lead">The Machine publishes after its midnight run, around 02:00.</p>`}
+    <button class="record-btn" id="openrec">The record<span>every day, every call</span></button>
     ${stillOpen().length ? `<h2 class="carry-h">From yesterday, still to settle</h2>${stillOpen().map(carriedHTML).join("")}` : ""}
     ${next ? `<h2>Next up<span class="cd" data-cd="${esc(next.kickoff)}">${countdown(next.kickoff)}</span></h2>${callHTML(next)}` : ""}
     ${calls.length ? `<h2>Tonight's calls</h2><div class="rows">${calls.map(f => rowHTML(f)).join("")}</div>` : ""}
@@ -536,6 +544,34 @@ async function renderBrief(){
   box.querySelectorAll("[data-go2]").forEach(b => b.onclick = () => show(b.dataset.go2));
   bindBells(box);
   bindDossiers(box);
+}
+/* the record: every day, every call, how it ended (app/record.json) */
+const RES_LABEL = {win: "Won", lose: "Lost", push: "Refunded"};
+function recRow(c, kind){
+  const st = c.withdrawn ? "gone" : c.result || "";
+  return `<div class="crow ${st}" style="cursor:default">
+    <span class="r-t">${c.kickoff ? hhmm(c.kickoff) : ""}</span>
+    <span class="r-m"><small>${kind ? `<b class="rk">${kind}</b> ` : ""}${esc(c.home)} v ${esc(c.away)}${c.score ? `, ${esc(c.score)}` : ""}</small><b>${esc(c.label || callName(c, c))}</b>${c.label ? "" : `<small>${esc(mkName(c.market, c))}</small>`}</span>
+    <span class="r-o"><b>${c.odds ? Number(c.odds).toFixed(2) : ""}</b><small>${c.withdrawn ? "withdrawn" : RES_LABEL[c.result] || "to play"}</small></span></div>`;
+}
+async function openRecord(){
+  const r = await getJSON("record.json");
+  const days = r?.days || [];
+  const tot = days.reduce((a, d) => ({w: a.w + d.won, l: a.l + d.lost, p: a.p + d.refunded}), {w: 0, l: 0, p: 0});
+  const ones = days.map(d => d.one).filter(o => o && o.result && o.result !== "push");
+  const nums = days.map(d => d.number).filter(n => n && n.result);
+  $("#rbody").innerHTML = `<p class="lbl">BLACKBOX</p><h1>The record</h1>
+    <p class="lead">Every day the Machine spoke, every call and how it ended. Nothing is taken out: a withdrawn call shows as withdrawn and never counts.</p>
+    <div class="readout" style="margin-top:16px"><div class="g"><b>${tot.w}</b><span>Won</span></div><div class="r"><b>${tot.l}</b><span>Lost</span></div>
+      <div><b>${tot.p}</b><span>Refunded</span></div><div class="y"><b>${tot.w + tot.l ? pct(tot.w / (tot.w + tot.l)) : "-"}</b><span>Won of decided</span></div></div>
+    <p class="note">Admin's One: ${ones.filter(o => o.result === "win").length} of ${ones.length} landed. The Number: ${nums.filter(n => n.result === "win").length} of ${nums.length}.</p>
+    ${days.map(d => `<h2>${fmt(d.date + "T12:00:00Z", {weekday: "short", day: "numeric", month: "short"})}<span class="cd">${d.rules ? esc(d.rules) + ", " : ""}${d.won} won, ${d.lost} lost${d.refunded ? `, ${d.refunded} refunded` : ""}${d.open ? `, ${d.open} to play` : ""}</span></h2>
+      <div class="rows">
+        ${d.one ? recRow(d.one, "Admin's One") : ""}
+        ${d.number ? `<div class="crow ${d.number.result || ""}" style="cursor:default"><span class="r-t"></span><span class="r-m"><small><b class="rk">The Number</b> ${d.number.legs.length} legs</small><b>${d.number.legs.map(l => esc(l.home)).join(", ")}</b></span><span class="r-o"><b>${Number(d.number.number).toFixed(2)}</b><small>${RES_LABEL[d.number.result] || "to play"}</small></span></div>` : ""}
+        ${d.calls.map(c => recRow(c)).join("")}
+      </div>`).join("")}`;
+  openLayer("record");
 }
 function openDossier(id, isLean){
   const f = isLean ? (DOC?.irrelevant || []).find(x => String(x.fixture_id) === String(id))
@@ -1007,6 +1043,8 @@ function openSettings(){
 $("#sdone").onclick = () => closeLayer();
 $("#eclose").onclick = () => closeLayer();
 $("#dclose").onclick = () => closeLayer();
+$("#rclose").onclick = () => closeLayer();
+document.addEventListener("click", e => { if (e.target.closest?.("#openrec")) openRecord(); });
 $("#rename").onclick = () => { closeLayer(); $("#hello").hidden = false; $("#name").value = NAME || ""; $("#name").focus(); };
 $("#hello-form").onsubmit = e => { e.preventDefault(); const v = $("#name").value.trim(); if (!v) return;
   NAME = v.slice(0, 30); store.set("vigil.name", NAME); $("#hello").hidden = true; if (CUR === "brief") renderBrief(); };
