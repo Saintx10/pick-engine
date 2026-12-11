@@ -173,6 +173,14 @@ img{display:block}
 .hi input:focus{border-color:var(--y)}
 .hi .btn{margin-top:28px;padding:15px;width:100%;font-size:12px}
 .hi .btn:disabled{opacity:.35}
+/* build a slip by target odds */
+.build{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:16px}
+.build .in{display:flex;gap:10px;align-items:center;margin-top:12px}
+.build input{flex:1;min-width:0;font-size:24px;font-weight:700;padding:8px 0;border-bottom:1.5px solid #3a3a37;outline:none;font-variant-numeric:tabular-nums}
+.build input:focus{border-color:var(--y)}
+.build .chips{margin:12px 0 0}
+.build .say{font-size:13.5px;color:#c9c8c2;margin-top:14px;line-height:1.5}
+.build .prop{margin-top:10px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -375,14 +383,79 @@ function renderSlip() {
   const n = legs.length, b = $("#tabs [data-tab=slip]");
   b.querySelector(".badge")?.remove();
   if (n) b.insertAdjacentHTML("beforeend", `<span class="badge">${n}</span>`);
-  if (!n) { $("#slip").innerHTML = `<p class="empty" style="padding-top:60px">Your slip is empty.<br>Tap + on any pick in a match to add it.</p>`; return; }
+  if (!n) { $("#slip").innerHTML = buildBox() + `<p class="empty">Your slip is empty.<br>Build one above, or tap + on any pick in a match.</p>`; return; }
   const tot = legs.reduce((a, [, l]) => a * (l.odds || 1), 1), g = group(legs.map(x => x[1]), null);
   $("#slip").innerHTML = `<div class="total"><div><div class="lbl">MY SLIP · ${n} ${n === 1 ? "PICK" : "PICKS"}</div><div class="o num" style="margin-top:10px">${odd(tot)}</div></div>
       <span class="pill ${g.cls === "in" ? "live" : g.cls ? "p-" + g.cls : ""}">${g.word}</span></div>
     <div class="ticket">${legs.map(([k, l]) => `<div class="leg"><div><div class="what ${how(l) ? "c-" + how(l) : ""}">${esc(said(l))}</div>${bkTag(l)}
       <div class="who">${esc(l.home)} v ${esc(l.away)} · ${when(l)}</div></div><div class="r" style="display:flex;align-items:center;gap:10px"><b class="num">${odd(l.odds)}</b>
       <button class="add in" data-add="${esc(k)}" aria-label="Remove">×</button></div></div>`).join("")}</div>
-    <div class="acts"><button class="btn" data-slip="clear">CLEAR</button><button class="btn go" data-slip="copy">COPY</button></div>`;
+    <div class="acts"><button class="btn" data-slip="clear">CLEAR</button><button class="btn go" data-slip="copy">COPY</button></div>
+    <div style="margin-top:22px">${buildBox()}</div>`;
+}
+
+
+// ------------------------------------------------------------ MY SLIP from a target: "give me odds of about 5"
+// Only matches that haven't started. THE MACHINE's own picks first, then where it leans, then its other ways to
+// play a match; one pick per match, never a leg under 1.25; as few legs as it can; the total at the target or
+// just above it. Every case gets a plain answer (see slipFor's "say").
+const FLOOR = 1.25, MAX_TARGET = 200, MAX_LEGS = 10;
+function slipFor(target, picks, now = Date.now()) {
+  if (!Number.isFinite(target) || target <= 1) return {say: "Type the total odds you want, like 2 or 5.", options: []};
+  if (target > MAX_TARGET) return {say: `That's more than ${MAX_TARGET}. A slip that long rarely holds together, so try ${MAX_TARGET} or less.`, options: []};
+  const open = picks.filter(p => st(p) === "" && p.kickoff && new Date(p.kickoff) - now > 5 * 60e3);
+  if (!open.length) return {say: "Every match on today's board has started or finished. The next board comes with tonight's run.", options: []};
+  const rel = new Set(board().relevant.map(p => p.fixture_id));
+  // each match: its choices, best first (rank 0 = THE MACHINE's pick ... 3 = another way on an IRRELEVANT match)
+  const games = open.map(p => {
+    const r = rel.has(p.fixture_id) ? 0 : 1, ch = [];
+    if (p.id && p.odds >= FLOOR) ch.push({p, leg: p, key: legKey(p.fixture_id, p.id), odds: p.odds, rank: r});
+    for (const m of (p.more || []).slice(0, 6)) if (m.id && m.odds >= FLOOR)
+      ch.push({p, leg: {...m, home: p.home, away: p.away, kickoff: p.kickoff, fixture_id: p.fixture_id}, key: legKey(p.fixture_id, m.id), odds: m.odds, rank: r + 2});
+    return ch;
+  }).filter(ch => ch.length).sort((a, b) => a[0].rank - b[0].rank);
+  if (!games.length) return {say: "None of the matches left has a pick at 1.25 or more.", options: []};
+  const goal = Math.max(target, FLOOR);
+  // the biggest total today's matches can reach
+  const most = games.reduce((a, ch) => a * Math.max(...ch.map(c => c.odds)), 1);
+  const aim = Math.min(goal, most);
+  const found = [];
+  let steps = 0;
+  const score = (legs, tot) => legs.length * 1.2 + legs.reduce((a, c) => a + c.rank * 0.45, 0) + Math.abs(Math.log(tot / aim)) * 9 + (tot < aim * 0.999 ? 50 : 0);
+  (function walk(i, legs, tot) {
+    if (++steps > 400000) return;
+    if (legs.length && tot >= aim * 0.999) { found.push({legs: [...legs], tot, sc: score(legs, tot)}); return; }   // reached it: adding more only overshoots
+    if (i >= games.length || legs.length >= MAX_LEGS) { if (legs.length) found.push({legs: [...legs], tot, sc: score(legs, tot)}); return; }
+    for (const c of games[i]) if (tot * c.odds <= aim * 1.35) { legs.push(c); walk(i + 1, legs, tot * c.odds); legs.pop(); }
+    walk(i + 1, legs, tot);   // or leave this match out
+  })(0, [], 1);
+  if (!found.length) return {say: `The smallest pick left today is already above ${odd(target * 1.35)}. The closest is one pick:`, options: [[games.flat().sort((a, b) => a.odds - b.odds)[0]]].map(l => ({legs: l, tot: l[0].odds}))};
+  found.sort((a, b) => a.sc - b.sc);
+  const seen = new Set(), options = [];
+  for (const f of found) { const k = f.legs.map(c => c.key).sort().join(","); if (seen.has(k)) continue; seen.add(k); options.push(f); if (options.length === 3) break; }
+  const best = options[0];
+  let say;
+  if (target < FLOOR) say = `The Machine never takes a leg under 1.25, so the closest is ${odd(best.tot)}.`;
+  else if (most < target * 0.999) say = `The matches left today reach ${odd(most)} at most, so this is the biggest slip it can make.`;
+  else if (best.tot > target * 1.12) say = `It can't hit ${odd(target)} exactly with the matches left. The closest is ${odd(best.tot)}.`;
+  else say = `${best.legs.length} ${best.legs.length === 1 ? "pick" : "picks"} for ${odd(best.tot)}.${best.legs.every(c => c.rank === 0) ? " All of them are THE MACHINE's own picks." : best.legs.some(c => c.rank >= 2) ? " Some are other ways it rates to play a match." : ""}`;
+  return {say, options};
+}
+let built = null, builtI = 0, wanted = store.get("bb-target") || "";
+function buildBox() {
+  const o = built?.options?.[builtI];
+  return `<div class="build"><div class="lbl">BUILD A SLIP</div><div class="say" style="margin-top:8px">How many odds do you want? It builds today's slip from the matches that haven't started.</div>
+    <div class="in"><input id="tgt" inputmode="decimal" placeholder="e.g. 5.00" value="${esc(wanted)}"><button class="btn go" data-build="go">BUILD</button></div>
+    <div class="chips">${[2, 3, 5, 10, 20].map(v => `<button data-build="${v}">${v}.00</button>`).join("")}</div>
+    ${built ? `<div class="say">${esc(built.say)}</div>` : ""}
+    ${o ? `<div class="prop">${o.legs.map(c => `<div class="leg"><div><div class="what">${esc(said(c.leg))}</div>${bkTag(c.leg)}<div class="who">${esc(c.leg.home)} v ${esc(c.leg.away)} · ${hhmm(c.leg.kickoff)}</div></div>
+      <div class="r"><b class="num">${odd(c.odds)}</b></div></div>`).join("")}
+      <div class="total" style="margin:12px 0 0"><span class="lbl">TOTAL</span><span class="o num" style="font-size:26px">${odd(o.tot)}</span></div>
+      <div class="acts">${built.options.length > 1 ? `<button class="btn" data-build="next">ANOTHER</button>` : ""}<button class="btn go" data-build="use">${slip().length ? "REPLACE MY SLIP" : "USE THIS SLIP"}</button></div></div>` : ""}</div>`;
+}
+function runBuild(v) {
+  wanted = String(v).replace(",", ".").trim(); store.set("bb-target", wanted);
+  built = slipFor(parseFloat(wanted), allPicks()); builtI = 0; renderSlip();
 }
 
 // ------------------------------------------------------------ a match, opened
@@ -428,7 +501,8 @@ window.addEventListener("popstate", () => closeMatch());
 // ------------------------------------------------------------ drawing
 function render() {
   if (!T || !T.days) { $("#today").innerHTML = `<p class="empty">Nothing to show yet. The board comes with tonight's run.</p>`; return; }
-  renderToday(); renderPicks(); renderTickets(); renderSlip();
+  renderToday(); renderPicks(); renderTickets();
+  if (document.activeElement?.id !== "tgt") renderSlip();   // never redraw the box while someone is typing in it
   if (openId && $("#sheet")) { const b = $("#sheet .body"), y = b.scrollTop; b.innerHTML = matchView(openId); b.scrollTop = y; }
 }
 function go(t) {
@@ -456,6 +530,13 @@ document.addEventListener("click", e => {
   if (t.closest("[data-name]")) { askName(); return; }
   const sd = t.closest("[data-side]"); if (sd) { buzz(); side = sd.dataset.side; renderPicks(); return; }
   const f = t.closest("[data-f]"); if (f) { buzz(); filter = f.dataset.f; renderPicks(); return; }
+  const bd = t.closest("[data-build]");
+  if (bd) { buzz(); const a = bd.dataset.build;
+    if (a === "go") runBuild($("#tgt")?.value || "");
+    else if (a === "next") { builtI = (builtI + 1) % built.options.length; renderSlip(); }
+    else if (a === "use") { const o = built?.options?.[builtI]; if (o) { saveSlip(o.legs.map(c => c.key)); built = null; render(); window.scrollTo?.(0, 0); } }
+    else runBuild(a);
+    return; }
   const sl = t.closest("[data-slip]");
   if (sl) { buzz();
     if (sl.dataset.slip === "clear") { saveSlip([]); render(); }
@@ -471,6 +552,7 @@ function copy(text, btn) {
 }
 
 // the Android app opens a screen from an alert: show("today"), or #today in the address
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "tgt") runBuild(e.target.value); });
 window.show = t => go({picks: "picks", tickets: "tickets", slip: "slip"}[t] || "today");
 if (location.hash.length > 1) show(location.hash.slice(1));
 const clock = () => { $("#clock").textContent = fmt(Date.now(), {weekday: "short", day: "numeric", month: "short"}).toUpperCase() + " · " + hhmm(Date.now()); countdown(); };
