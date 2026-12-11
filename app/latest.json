@@ -14,10 +14,11 @@
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21540.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6907.png",
    "final_score": null,
+   "id": "handicap-away-0",
    "market": "Handicap",
    "selection": "Away (0)",
    "odds": 1.47,
-   "label": null,
+   "label": "TSV Hartberg 0 Goals",
    "result": null,
    "withdrawn": false,
    "story": null,
@@ -27,7 +28,91 @@
     "win": "((ag + 0.0) > hg)",
     "push": "((ag + 0.0) == hg)",
     "player": null
-   }
+   },
+   "predicted": "0-1",
+   "out": {
+    "home": [
+     "Seydou Diarra"
+    ],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "bookings-handicap-home-plus-0-5",
+     "label": "Austria Lustenau +0.5 Bookings",
+     "market": "Bookings Handicap",
+     "selection": "Home +0.5",
+     "odds": 1.44,
+     "result": null,
+     "live": {
+      "slug": "aut.1",
+      "event": "401881726",
+      "win": "((hbk + 0.5) > abk)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "2nd-half-double-chance-home-or-away",
+     "label": "2nd Half: Austria Lustenau or TSV Hartberg (no draw)",
+     "market": "2nd Half - Double Chance",
+     "selection": "Home or Away",
+     "odds": 1.45,
+     "result": null,
+     "live": {
+      "slug": "aut.1",
+      "event": "401881726",
+      "win": "((hg2 > ag2) | (hg2 < ag2))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "away-team-or-over-x-5-yes-2-5",
+     "label": "TSV Hartberg or Over 2.5 Goals",
+     "market": "Away Team Or Over X.5",
+     "selection": "Yes (2.5)",
+     "odds": 1.45,
+     "result": null,
+     "live": {
+      "slug": "aut.1",
+      "event": "401881726",
+      "win": "((hg < ag) | (tg > 2.5))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "no-draw-both-teams-to-score-y-n-no",
+     "label": "Not (no draw and Both Teams to Score)",
+     "market": "No Draw Both Teams To Score Y/N",
+     "selection": "No",
+     "odds": 1.45,
+     "result": null,
+     "live": {
+      "slug": "aut.1",
+      "event": "401881726",
+      "win": "(~((hg > 0) & (ag > 0) & (hg != ag)))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "draw-or-gg-ng-yes-ng",
+     "label": "Draw or Not Both Teams to Score",
+     "market": "Draw Or GG/NG",
+     "selection": "Yes (NG)",
+     "odds": 1.47,
+     "result": null,
+     "live": {
+      "slug": "aut.1",
+      "event": "401881726",
+      "win": "((hg == ag) | ((hg == 0) | (ag == 0)))",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
   },
   {
    "fixture_id": 401884704,
@@ -38,10 +123,11 @@
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/127.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133.png",
    "final_score": null,
+   "id": "2nd-half-multigoals-1-3",
    "market": "2nd Half - Multigoals",
    "selection": "1-3",
    "odds": 1.3,
-   "label": null,
+   "label": "2nd Half: 1 to 3 Goals",
    "result": null,
    "withdrawn": false,
    "story": "Both sides score",
@@ -51,7 +137,91 @@
     "win": "((tg2 >= 1) & (tg2 <= 3))",
     "push": null,
     "player": null
-   }
+   },
+   "predicted": "1-1",
+   "out": {
+    "home": [],
+    "away": [
+     "Satoshi Tanaka"
+    ]
+   },
+   "more": [
+    {
+     "id": "goal-bounds-away-1-3",
+     "label": "Schalke 04: 1-3 or more Goals",
+     "market": "Goal Bounds - Away",
+     "selection": "1-3+",
+     "odds": 1.3,
+     "result": null,
+     "live": {
+      "slug": "ger.1",
+      "event": "401884704",
+      "win": "(ag >= 1)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "away-team-or-gg-ng-yes-gg",
+     "label": "Schalke 04 or Both Teams to Score",
+     "market": "Away Team Or GG/NG",
+     "selection": "Yes (GG)",
+     "odds": 1.31,
+     "result": null,
+     "live": {
+      "slug": "ger.1",
+      "event": "401884704",
+      "win": "((hg < ag) | ((hg > 0) & (ag > 0)))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "draw-or-over-x-5-yes-2-5",
+     "label": "Draw or Over 2.5 Goals",
+     "market": "Draw Or Over X.5",
+     "selection": "Yes (2.5)",
+     "odds": 1.31,
+     "result": null,
+     "live": {
+      "slug": "ger.1",
+      "event": "401884704",
+      "win": "((hg == ag) | (tg > 2.5))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "home-team-clean-sheet-no",
+     "label": "Schalke 04 to score",
+     "market": "Home Team Clean Sheet",
+     "selection": "No",
+     "odds": 1.31,
+     "result": null,
+     "live": {
+      "slug": "ger.1",
+      "event": "401884704",
+      "win": "(~(ag == 0))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "bookings-over-under-under-5-5",
+     "label": "Under 5.5 Bookings",
+     "market": "Bookings - Over/Under",
+     "selection": "Under 5.5",
+     "odds": 1.31,
+     "result": null,
+     "live": {
+      "slug": "ger.1",
+      "event": "401884704",
+      "win": "(bk < 5.5)",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
   },
   {
    "fixture_id": 401876375,
@@ -62,10 +232,11 @@
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/172.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/179.png",
    "final_score": null,
+   "id": "handicap-away-0",
    "market": "Handicap",
    "selection": "Away (0)",
    "odds": 1.35,
-   "label": null,
+   "label": "Toulouse 0 Goals",
    "result": null,
    "withdrawn": false,
    "story": null,
@@ -75,7 +246,93 @@
     "win": "((ag + 0.0) > hg)",
     "push": "((ag + 0.0) == hg)",
     "player": null
-   }
+   },
+   "predicted": "0-1",
+   "out": {
+    "home": [
+     "K\u00e9vin Danois",
+     "Romain Faivre",
+     "Lamine Sy"
+    ],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "draw-no-bet-away",
+     "label": "Toulouse to win (Draw No Bet)",
+     "market": "Draw No Bet",
+     "selection": "Away",
+     "odds": 1.37,
+     "result": null,
+     "live": {
+      "slug": "fra.1",
+      "event": "401876375",
+      "win": "(hg < ag)",
+      "push": "(hg == ag)",
+      "player": null
+     }
+    },
+    {
+     "id": "1st-half-handicap-away-0",
+     "label": "1st Half: Toulouse 0 Goals",
+     "market": "1st Half - Handicap",
+     "selection": "Away (0)",
+     "odds": 1.39,
+     "result": null,
+     "live": {
+      "slug": "fra.1",
+      "event": "401876375",
+      "win": "((ag1 + 0.0) > hg1)",
+      "push": "((ag1 + 0.0) == hg1)",
+      "player": null
+     }
+    },
+    {
+     "id": "away-to-win-either-half-yes",
+     "label": "Toulouse to win either half",
+     "market": "Away To Win Either Half",
+     "selection": "Yes",
+     "odds": 1.41,
+     "result": null,
+     "live": {
+      "slug": "fra.1",
+      "event": "401876375",
+      "win": "((hg1 < ag1) | (hg2 < ag2))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "draw-or-gg-ng-yes-ng",
+     "label": "Draw or Not Both Teams to Score",
+     "market": "Draw Or GG/NG",
+     "selection": "Yes (NG)",
+     "odds": 1.44,
+     "result": null,
+     "live": {
+      "slug": "fra.1",
+      "event": "401876375",
+      "win": "((hg == ag) | ((hg == 0) | (ag == 0)))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "2nd-half-total-over-1",
+     "label": "2nd Half: Over 1 Goals",
+     "market": "2nd Half - Total",
+     "selection": "Over 1",
+     "odds": 1.45,
+     "result": null,
+     "live": {
+      "slug": "fra.1",
+      "event": "401876375",
+      "win": "(tg2 > 1.0)",
+      "push": "(tg2 == 1)",
+      "player": null
+     }
+    }
+   ]
   },
   {
    "fixture_id": 401874775,
@@ -86,10 +343,11 @@
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/118.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4057.png",
    "final_score": null,
+   "id": "corners-over-under-under-12-5",
    "market": "Corners - Over/Under",
    "selection": "Under 12.5",
    "odds": 1.3,
-   "label": null,
+   "label": "Under 12.5 Corners",
    "result": null,
    "withdrawn": false,
    "story": "Frosinone win, both sides score",
@@ -99,7 +357,91 @@
     "win": "(tc < 12.5)",
     "push": null,
     "player": null
-   }
+   },
+   "predicted": "1-2",
+   "out": {
+    "home": [],
+    "away": [
+     "Giorgi Kvernadze"
+    ]
+   },
+   "more": [
+    {
+     "id": "away-team-or-over-x-5-yes-2-5",
+     "label": "Frosinone or Over 2.5 Goals",
+     "market": "Away Team Or Over X.5",
+     "selection": "Yes (2.5)",
+     "odds": 1.3,
+     "result": null,
+     "live": {
+      "slug": "ita.1",
+      "event": "401874775",
+      "win": "((hg < ag) | (tg > 2.5))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "draw-or-over-x-5-yes-2-5",
+     "label": "Draw or Over 2.5 Goals",
+     "market": "Draw Or Over X.5",
+     "selection": "Yes (2.5)",
+     "odds": 1.34,
+     "result": null,
+     "live": {
+      "slug": "ita.1",
+      "event": "401874775",
+      "win": "((hg == ag) | (tg > 2.5))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "1st-half-over-under-over-0-5",
+     "label": "1st Half: Over 0.5 Goals",
+     "market": "1st Half - Over/Under",
+     "selection": "Over 0.5",
+     "odds": 1.36,
+     "result": null,
+     "live": {
+      "slug": "ita.1",
+      "event": "401874775",
+      "win": "(tg1 > 0.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "multigoals-2-5",
+     "label": "2 to 5 Goals",
+     "market": "Multigoals",
+     "selection": "2-5",
+     "odds": 1.36,
+     "result": null,
+     "live": {
+      "slug": "ita.1",
+      "event": "401874775",
+      "win": "((tg >= 2) & (tg <= 5))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "excluded-goals-1st-half-0",
+     "label": "1st Half: Not exactly 0 Goals",
+     "market": "Excluded Goals - 1st Half",
+     "selection": "0",
+     "odds": 1.37,
+     "result": null,
+     "live": {
+      "slug": "ita.1",
+      "event": "401874775",
+      "win": "(~(tg1 == 0))",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
   },
   {
    "fixture_id": 401878924,
@@ -110,10 +452,11 @@
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/938.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5579.png",
    "final_score": null,
+   "id": "bookings-over-under-under-5-5",
    "market": "Bookings - Over/Under",
    "selection": "Under 5.5",
    "odds": 1.3,
-   "label": null,
+   "label": "Under 5.5 Bookings",
    "result": null,
    "withdrawn": false,
    "story": "Both sides score",
@@ -123,7 +466,89 @@
     "win": "(bk < 5.5)",
     "push": null,
     "player": null
-   }
+   },
+   "predicted": "1-1",
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "draw-or-over-x-5-yes-2-5",
+     "label": "Draw or Over 2.5 Goals",
+     "market": "Draw Or Over X.5",
+     "selection": "Yes (2.5)",
+     "odds": 1.33,
+     "result": null,
+     "live": {
+      "slug": "bel.1",
+      "event": "401878924",
+      "win": "((hg == ag) | (tg > 2.5))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "away-team-multigoals-1-3",
+     "label": "OH Leuven: 1 to 3 Goals",
+     "market": "Away Team Multigoals",
+     "selection": "1-3",
+     "odds": 1.34,
+     "result": null,
+     "live": {
+      "slug": "bel.1",
+      "event": "401878924",
+      "win": "((ag >= 1) & (ag <= 3))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "away-team-clean-sheet-no",
+     "label": "Racing Genk to score",
+     "market": "Away Team Clean Sheet",
+     "selection": "No",
+     "odds": 1.34,
+     "result": null,
+     "live": {
+      "slug": "bel.1",
+      "event": "401878924",
+      "win": "(~(hg == 0))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "excluded-goals-home-0",
+     "label": "Racing Genk: Not exactly 0 Goals",
+     "market": "Excluded Goals - Home",
+     "selection": "0",
+     "odds": 1.34,
+     "result": null,
+     "live": {
+      "slug": "bel.1",
+      "event": "401878924",
+      "win": "(~(hg == 0))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "goal-bounds-home-1-3",
+     "label": "Racing Genk: 1-3 or more Goals",
+     "market": "Goal Bounds - Home",
+     "selection": "1-3+",
+     "odds": 1.34,
+     "result": null,
+     "live": {
+      "slug": "bel.1",
+      "event": "401878924",
+      "win": "(hg >= 1)",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
   },
   {
    "fixture_id": 401882773,
@@ -134,10 +559,11 @@
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3751.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/243.png",
    "final_score": null,
+   "id": "multigoals-2-6",
    "market": "Multigoals",
    "selection": "2-6",
    "odds": 1.3,
-   "label": null,
+   "label": "2 to 6 Goals",
    "result": null,
    "withdrawn": false,
    "story": "Sevilla win, both sides score",
@@ -147,7 +573,89 @@
     "win": "((tg >= 2) & (tg <= 6))",
     "push": null,
     "player": null
-   }
+   },
+   "predicted": "1-1",
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "sending-off-no",
+     "label": "No red card for either side",
+     "market": "Sending Off",
+     "selection": "No",
+     "odds": 1.33,
+     "result": null,
+     "live": {
+      "slug": "esp.1",
+      "event": "401882773",
+      "win": "(~(rd > 0))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "draw-or-over-x-5-yes-2-5",
+     "label": "Draw or Over 2.5 Goals",
+     "market": "Draw Or Over X.5",
+     "selection": "Yes (2.5)",
+     "odds": 1.33,
+     "result": null,
+     "live": {
+      "slug": "esp.1",
+      "event": "401882773",
+      "win": "((hg == ag) | (tg > 2.5))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "away-team-or-over-x-5-yes-2-5",
+     "label": "Sevilla or Over 2.5 Goals",
+     "market": "Away Team Or Over X.5",
+     "selection": "Yes (2.5)",
+     "odds": 1.33,
+     "result": null,
+     "live": {
+      "slug": "esp.1",
+      "event": "401882773",
+      "win": "((hg < ag) | (tg > 2.5))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "away-or-any-clean-sheet-yes",
+     "label": "Sevilla or a Clean Sheet (either side)",
+     "market": "Away Or Any Clean Sheet",
+     "selection": "Yes",
+     "odds": 1.34,
+     "result": null,
+     "live": {
+      "slug": "esp.1",
+      "event": "401882773",
+      "win": "((hg < ag) | (hg == 0) | (ag == 0))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "1st-half-over-under-over-0-5",
+     "label": "1st Half: Over 0.5 Goals",
+     "market": "1st Half - Over/Under",
+     "selection": "Over 0.5",
+     "odds": 1.35,
+     "result": null,
+     "live": {
+      "slug": "esp.1",
+      "event": "401882773",
+      "win": "(tg1 > 0.5)",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
   },
   {
    "fixture_id": 401880099,
@@ -158,10 +666,11 @@
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/358.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/352.png",
    "final_score": null,
+   "id": "over-under-over-1-5",
    "market": "Over/Under",
    "selection": "Over 1.5",
    "odds": 1.33,
-   "label": null,
+   "label": "Over 1.5 Goals",
    "result": null,
    "withdrawn": false,
    "story": "Both sides score",
@@ -171,7 +680,89 @@
     "win": "(tg > 1.5)",
     "push": null,
     "player": null
-   }
+   },
+   "predicted": "1-1",
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "corner-handicap-away-2-5",
+     "label": "Wrexham +2.5 Corners",
+     "market": "Corner Handicap",
+     "selection": "Away (+2.5)",
+     "odds": 1.33,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880099",
+      "win": "((ac + 2.5) > hc)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "away-team-or-gg-ng-yes-gg",
+     "label": "Wrexham or Both Teams to Score",
+     "market": "Away Team Or GG/NG",
+     "selection": "Yes (GG)",
+     "odds": 1.33,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880099",
+      "win": "((hg < ag) | ((hg > 0) & (ag > 0)))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "goal-bounds-2-5",
+     "label": "2-5 or more Goals",
+     "market": "Goal Bounds",
+     "selection": "2-5+",
+     "odds": 1.33,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880099",
+      "win": "(tg >= 2)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "2nd-half-multigoals-1-3",
+     "label": "2nd Half: 1 to 3 Goals",
+     "market": "2nd Half - Multigoals",
+     "selection": "1-3",
+     "odds": 1.33,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880099",
+      "win": "((tg2 >= 1) & (tg2 <= 3))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "away-o-u-over-0-5",
+     "label": "Wrexham Over 0.5 Goals",
+     "market": "Away O/U",
+     "selection": "Over 0.5",
+     "odds": 1.34,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880099",
+      "win": "(ag > 0.5)",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
   },
   {
    "fixture_id": 401885375,
@@ -182,10 +773,11 @@
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21607.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/15784.png",
    "final_score": null,
+   "id": "home-team-total-corners-under-6-5",
    "market": "Home Team Total Corners",
    "selection": "Under 6.5",
    "odds": 1.31,
-   "label": null,
+   "label": "Acad\u00e9mico de Viseu Under 6.5 Corners",
    "result": null,
    "withdrawn": false,
    "story": "One side kept out",
@@ -195,7 +787,89 @@
     "win": "(hc < 6.5)",
     "push": null,
     "player": null
-   }
+   },
+   "predicted": "1-1",
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "sending-off-no",
+     "label": "No red card for either side",
+     "market": "Sending Off",
+     "selection": "No",
+     "odds": 1.31,
+     "result": null,
+     "live": {
+      "slug": "por.1",
+      "event": "401885375",
+      "win": "(~(rd > 0))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "goal-bounds-1st-half-0-1",
+     "label": "1st Half: 0 to 1 Goals",
+     "market": "Goal Bounds - 1st Half",
+     "selection": "0-1",
+     "odds": 1.32,
+     "result": null,
+     "live": {
+      "slug": "por.1",
+      "event": "401885375",
+      "win": "((tg1 >= 0) & (tg1 <= 1))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "corner-handicap-away-2-5",
+     "label": "Arouca +2.5 Corners",
+     "market": "Corner Handicap",
+     "selection": "Away (+2.5)",
+     "odds": 1.32,
+     "result": null,
+     "live": {
+      "slug": "por.1",
+      "event": "401885375",
+      "win": "((ac + 2.5) > hc)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "1st-half-over-under-under-1-5",
+     "label": "1st Half: Under 1.5 Goals",
+     "market": "1st Half - Over/Under",
+     "selection": "Under 1.5",
+     "odds": 1.32,
+     "result": null,
+     "live": {
+      "slug": "por.1",
+      "event": "401885375",
+      "win": "(tg1 < 1.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "draw-or-any-clean-sheet-yes",
+     "label": "Draw or a Clean Sheet (either side)",
+     "market": "Draw Or Any Clean Sheet",
+     "selection": "Yes",
+     "odds": 1.33,
+     "result": null,
+     "live": {
+      "slug": "por.1",
+      "event": "401885375",
+      "win": "((hg == ag) | (hg == 0) | (ag == 0))",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
   }
  ],
  "irrelevant": [
@@ -208,10 +882,11 @@
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132334.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132335.png",
    "final_score": null,
+   "id": "corners-1x2-away",
    "market": "Corners 1X2",
    "selection": "Away",
    "odds": 1.93,
-   "label": null,
+   "label": "Amed SFK more Corners",
    "result": null,
    "withdrawn": false,
    "story": null,
@@ -221,7 +896,93 @@
     "win": "(hc < ac)",
     "push": null,
     "player": null
-   }
+   },
+   "predicted": "1-1",
+   "out": {
+    "home": [],
+    "away": [
+     "Dia Saba",
+     "Ermal Krasniqi",
+     "Furkan Soyalp"
+    ]
+   },
+   "more": [
+    {
+     "id": "away-o-u-under-1-5",
+     "label": "Amed SFK Under 1.5 Goals",
+     "market": "Away O/U",
+     "selection": "Under 1.5",
+     "odds": 1.45,
+     "result": null,
+     "live": {
+      "slug": "tur.1",
+      "event": "401888364",
+      "win": "(ag < 1.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "home-or-any-clean-sheet-yes",
+     "label": "\u00c7orum FK or a Clean Sheet (either side)",
+     "market": "Home Or Any Clean Sheet",
+     "selection": "Yes",
+     "odds": 1.45,
+     "result": null,
+     "live": {
+      "slug": "tur.1",
+      "event": "401888364",
+      "win": "((hg > ag) | (hg == 0) | (ag == 0))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "excluded-goals-home-1",
+     "label": "\u00c7orum FK: Not exactly 1 Goal",
+     "market": "Excluded Goals - Home",
+     "selection": "1",
+     "odds": 1.46,
+     "result": null,
+     "live": {
+      "slug": "tur.1",
+      "event": "401888364",
+      "win": "(~(hg == 1))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "2nd-half-handicap-x-y-away-0-1",
+     "label": "2nd Half: Handicap 0:1: Amed SFK",
+     "market": "2nd Half - Handicap X:Y",
+     "selection": "Away (0:1)",
+     "odds": 1.46,
+     "result": null,
+     "live": {
+      "slug": "tur.1",
+      "event": "401888364",
+      "win": "((hg2 + 0) < (ag2 + 1))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "2nd-half-handicap-x-y-home-1-0",
+     "label": "2nd Half: Handicap 1:0: \u00c7orum FK",
+     "market": "2nd Half - Handicap X:Y",
+     "selection": "Home (1:0)",
+     "odds": 1.46,
+     "result": null,
+     "live": {
+      "slug": "tur.1",
+      "event": "401888364",
+      "win": "((hg2 + 1) > (ag2 + 0))",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
   }
  ]
 }

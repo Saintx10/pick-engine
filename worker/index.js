@@ -145,7 +145,10 @@ async function tickets(env, ctx) {
     delete l.live;
   };
   for (const d of doc.days || []) for (const k of ["climb", "anchor"]) for (const l of (d[k] && d[k].legs) || []) colour(l, d === day);
-  for (const p of picks) colour(p, true);
+  for (const p of picks) {
+    for (const m of p.more || []) { if (m.live) m.live.event = m.live.event || p.live?.event; colour(m, true); }
+    colour(p, true);
+  }
   doc.board = { date: board.date, studied: board.studied, matches: board.matches,
                 relevant: board.fixtures || [], irrelevant: board.irrelevant || [] };
   return doc;

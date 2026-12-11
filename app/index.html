@@ -108,11 +108,46 @@ h2 small{color:var(--dim);letter-spacing:.14em;font-size:10.5px}
 .days i{width:11px;height:11px;border:1px solid var(--line)}
 .days i.win{background:var(--win);border-color:var(--win)} .days i.lose{background:var(--loss);border-color:var(--loss)} .days i.void{background:var(--void)}
 .how{font-size:11.5px;color:var(--dim);margin-top:26px;line-height:1.7;letter-spacing:.02em}
+
+/* 11 Dec: opening a match, the next kickoff, and MY SLIP */
+.next{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.16em;color:var(--dim);margin:-8px 0 14px}
+.next b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+.card{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.card .more{display:none;margin-top:10px;border-top:1px solid var(--faint);padding-top:8px;animation:drop .2s ease-out}
+.card.on .more{display:block}
+.card .chev{color:var(--dim);font-size:11px;margin-left:8px;transition:transform .2s;display:inline-block}
+.card.on .chev{transform:rotate(90deg);color:var(--y)}
+.facts{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:11.5px;color:var(--dim);margin:2px 0 8px}
+.facts b{color:var(--ink);font-weight:500}
+.story{font-size:12.5px;color:#cfcfc9;margin:0 0 8px;line-height:1.55}
+.mh{font-size:10.5px;letter-spacing:.2em;color:var(--y);margin:8px 0 2px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--faint);font-size:13px}
+.opt .x{color:var(--y);font-weight:700;font-variant-numeric:tabular-nums}
+.opt.win span:first-child{color:var(--win)} .opt.lose span:first-child{color:var(--loss)}
+.add{border:1px solid var(--line);color:var(--y);font-size:15px;width:30px;height:30px;line-height:28px;text-align:center;flex:none;margin-left:10px;transition:all .15s}
+.add.in{background:var(--y);color:#000;border-color:var(--y)}
+.pick .add{margin-left:8px}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 12px);width:calc(100% - 28px);max-width:572px;
+  display:flex;justify-content:space-between;align-items:center;padding:13px 16px;background:#0d0d0b;z-index:5;animation:drop .2s ease-out;
+  box-shadow:0 8px 30px rgba(0,0,0,.8)}
+.bar .n{font-size:11px;letter-spacing:.24em;color:var(--y)} .bar .o{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:6;display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.sheet .in{width:100%;max-width:600px;max-height:78vh;overflow:auto;padding:16px 16px calc(env(safe-area-inset-bottom) + 18px);background:#0b0b0a;animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(30px);opacity:.5}}
+.sheet .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.sheet .acts{display:flex;gap:10px;margin-top:14px}
+.sheet .acts button{flex:1;border:1px solid var(--line);padding:11px 0;font-size:11px;letter-spacing:.2em}
+.sheet .acts button.go{background:var(--y);color:#000;border-color:var(--y)}
+.mark{cursor:pointer}
+body.sync .ticker{border-color:var(--y)}
 </style>
 </head>
 <body>
 <header><span class="mark">BLACKBOX</span><span id="clock"></span></header>
 <div class="ticker"><span id="tick">READING THE DAY</span></div>
+<div class="next" id="next"></div>
+<div id="slipbar"></div>
 <main id="main"><p class="empty">Reading today…</p></main>
 <script>
 const $ = s => document.querySelector(s);
@@ -125,11 +160,29 @@ const day = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", {weekday
 const odd = x => x == null ? "" : Number(x).toFixed(2);
 const get = u => fetch(u, {cache: "no-store"}).then(r => r.ok ? r.json() : null).catch(() => null);
 const said = l => l.label || `${l.selection} · ${l.market}`;
-const st = l => l.standing || l.result || (l.state === "in" ? "in" : "");
+// settled: win, lose or void; while a match is played it stays "in" and the word says which way it is going
+const st = l => l.result || (l.state === "in" || l.state === "halt" ? "in" : l.standing || "");
+const word = l => st(l) === "in" ? (l.standing === "win" ? "WINNING" : l.standing === "lose" ? "LOSING" : "LIVE") : WORD[st(l)];
 const WORD = {win: "LANDED", lose: "FELL", void: "VOID", in: "LIVE", "": "TO PLAY"};
 
-let T = null, seen = {}, filter = "all", opened = null, first = true;
-async function load(){ T = (await get("api/tickets")) || (await get("tickets.json")) || T; render(); }
+let T = null, seen = {}, filter = "all", opened = null, first = true, cardOpen = new Set();
+const buzz = () => { try { navigator.vibrate?.(8); } catch {} };
+// MY SLIP: picks the person chooses from the board, kept on this phone for the day
+const slipKey = () => "slip-" + (T?.board?.date || T?.today || "");
+const slip = () => { try { return JSON.parse(localStorage.getItem(slipKey()) || "[]"); } catch { return []; } };
+const saveSlip = s => { try { localStorage.setItem(slipKey(), JSON.stringify(s)); } catch {} };
+const legKey = (fid, id) => fid + "|" + id;
+function findLeg(k){
+  const [fid, id] = k.split("|");
+  for (const p of [...(T?.board?.relevant || []), ...(T?.board?.irrelevant || [])]) {
+    if (String(p.fixture_id) !== fid) continue;
+    if (p.id === id) return {...p, home: p.home, away: p.away};
+    const m = (p.more || []).find(x => x.id === id);
+    if (m) return {...m, home: p.home, away: p.away, kickoff: p.kickoff, fixture_id: p.fixture_id};
+  }
+  return null;
+}
+async function load(){ T = (await get("api/tickets")) || (await get("tickets.json")) || T; render(); nextKick(); }
 
 // numbers settle from noise, like a readout locking on
 function decode(el){
@@ -169,12 +222,43 @@ function card(p, i){
   const s = st(p), id = "p" + p.fixture_id;
   const fl = seen[id] !== undefined && seen[id] !== s ? " flash" : ""; seen[id] = s;
   const logo = u => u ? `<img src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">` : "";
-  return `<div class="card f ${s}${fl}${first ? " rise" : ""}" style="animation-delay:${i * 45}ms">
-    <div class="row"><span class="meta">${esc(p.competition || "")}</span><span class="tag"><span class="dot"></span>${s === "" ? hhmm(p.kickoff) : WORD[s]}</span></div>
+  const mine = new Set(slip());
+  const add = (fid, oid) => `<button class="add ${mine.has(legKey(fid, oid)) ? "in" : ""}" data-add="${esc(legKey(fid, oid))}" aria-label="Add to my slip">${mine.has(legKey(fid, oid)) ? "✓" : "+"}</button>`;
+  const out = [...(p.out?.home || []).map(n => `${n} (${p.home})`), ...(p.out?.away || []).map(n => `${n} (${p.away})`)];
+  const more = (p.more || []).map(m => `<div class="opt ${st(m)}"><span>${esc(said(m))}</span><span style="display:flex;align-items:center"><span class="x">${odd(m.odds)}</span>${add(p.fixture_id, m.id)}</span></div>`).join("");
+  return `<div class="card f ${s}${fl}${first ? " rise" : ""}${cardOpen.has(p.fixture_id) ? " on" : ""}" data-card="${p.fixture_id}" style="animation-delay:${i * 45}ms">
+    <div class="row"><span class="meta">${esc(p.competition || "")}</span><span class="tag"><span class="dot"></span>${s === "" ? hhmm(p.kickoff) : word(p)}<span class="chev">▸</span></span></div>
     <div class="teams"><div class="tm">${logo(p.home_logo)}<span>${esc(p.home)}</span></div>
       <div class="sc">${p.score ? esc(p.score) : "v"}</div>
       <div class="tm a"><span>${esc(p.away)}</span>${logo(p.away_logo)}</div></div>
-    <div class="pick"><span class="w">${esc(said(p))}</span><span class="x">${odd(p.odds)}</span></div></div>`;
+    <div class="pick"><span class="w">${esc(said(p))}</span><span style="display:flex;align-items:center"><span class="x">${odd(p.odds)}</span>${p.id ? add(p.fixture_id, p.id) : ""}</span></div>
+    <div class="more">
+      <div class="facts"><span>KICKOFF <b>${p.kickoff ? fmt(p.kickoff, {weekday: "short", hour: "2-digit", minute: "2-digit"}) : ""}</b></span>${p.predicted ? `<span>ITS SCORE <b>${esc(p.predicted)}</b></span>` : ""}</div>
+      ${out.length ? `<div class="facts"><span>MISSING <b>${esc(out.join(", "))}</b></span></div>` : ""}
+      ${p.story ? `<p class="story">${esc(p.story)}</p>` : ""}
+      ${more ? `<div class="mh">MORE FROM THIS MATCH</div>${more}` : ""}
+    </div></div>`;
+}
+
+function slipBar(){
+  const ks = slip(), legs = ks.map(findLeg).filter(Boolean);
+  const box = $("#slipbar");
+  if (!legs.length) { box.innerHTML = ""; return; }
+  const tot = legs.reduce((a, l) => a * (l.odds || 1), 1);
+  const ss = legs.map(st), s = ss.includes("lose") ? "lose" : ss.every(x => x === "win" || x === "void") && ss.includes("win") ? "win" : ss.includes("in") ? "in" : "";
+  box.innerHTML = `<button class="bar f ${s}" data-slip="open"><span><span class="n">MY SLIP · ${legs.length} ${legs.length === 1 ? "LEG" : "LEGS"}</span><br><small style="color:var(--dim);font-size:10.5px;letter-spacing:.14em">${WORD[s]}</small></span><span class="o" data-v="${odd(tot)}">${odd(tot)}</span></button>`;
+}
+
+function slipSheet(){
+  const ks = slip(), legs = ks.map(k => [k, findLeg(k)]).filter(x => x[1]);
+  const tot = legs.reduce((a, [, l]) => a * (l.odds || 1), 1);
+  const el = document.createElement("div");
+  el.className = "sheet"; el.id = "sheet";
+  el.innerHTML = `<div class="in f"><div class="top"><span class="mark" style="font-size:12px">MY SLIP</span><span class="o" style="font-size:26px;font-weight:700">${odd(tot)}</span></div>
+    ${legs.map(([k, l]) => `<div class="leg ${st(l)}"><div><div class="what">${esc(said(l))}</div><div class="who">${esc(l.home)} v ${esc(l.away)} · ${l.score ? esc(l.score) : hhmm(l.kickoff)}</div></div>
+      <div class="r" style="display:flex;align-items:center">${odd(l.odds)}<button class="add in" data-add="${esc(k)}" aria-label="Remove">×</button></div></div>`).join("")}
+    <div class="acts"><button data-slip="clear">CLEAR</button><button data-slip="copy">COPY</button><button class="go" data-slip="close">DONE</button></div></div>`;
+  document.body.appendChild(el);
 }
 
 function render(){
@@ -208,15 +292,33 @@ function render(){
     const sq = T.days.slice().reverse().map(d => d[k]?.legs?.length ? `<i class="${d[k].result || ""}" title="${d.date}"></i>` : "").join("");
     h += `<div class="rec"><span>${esc(T.tickets[k].name)}</span><span>${r.played ? `${r.landed} of ${r.played} landed` : "no results yet"}</span></div><div class="days">${sq}</div>`;
   }
-  h += `<p class="how">Every match is played out thousands of times before kickoff, across more than 500 markets, using free data only. No bookmaker prices, no tipsters. The board is its pick for each match it rates; the quiet ones show where it leans. CLIMB and ANCHOR are built on top, mixing kinds of bet, never a leg under 1.25. Every night it grades itself and learns.</p>`;
+  h += `<p class="how">Every match is played out thousands of times before kickoff, across more than 500 markets, using free data only. No bookmaker prices, no tipsters. The board is its pick for each match it rates; the quiet ones show where it leans. CLIMB and ANCHOR are built on top, mixing kinds of bet, never a leg under 1.25. Every night it grades itself and learns. Tap a match to see more ways to play it, and + to build your own slip.</p>`;
   box.innerHTML = h;
-  box.querySelectorAll("[data-v]").forEach(decode);
+  slipBar();
+  if ($("#sheet")) { $("#sheet").remove(); if (slip().length) slipSheet(); }
+  document.querySelectorAll("[data-v]").forEach(decode);
   first = false;
 }
 
 document.addEventListener("click", e => {
-  const f = e.target.closest("[data-f]"); if (f) { filter = f.dataset.f; render(); return; }
-  const o = e.target.closest("[data-open]"); if (o) { opened = opened === o.dataset.open ? null : o.dataset.open; render(); return; }
+  const ad = e.target.closest("[data-add]");
+  if (ad) { buzz(); const s = slip(), k = ad.dataset.add, i = s.indexOf(k); if (i >= 0) s.splice(i, 1); else s.push(k); saveSlip(s); render(); return; }
+  const sl = e.target.closest("[data-slip]");
+  if (sl) { buzz(); const a = sl.dataset.slip;
+    if (a === "open") { $("#sheet")?.remove(); slipSheet(); }
+    else if (a === "close") $("#sheet")?.remove();
+    else if (a === "clear") { saveSlip([]); $("#sheet")?.remove(); render(); }
+    else if (a === "copy") { const legs = slip().map(findLeg).filter(Boolean), tot = legs.reduce((x, l) => x * (l.odds || 1), 1);
+      const text = `MY SLIP ${odd(tot)}\n` + legs.map(l => `${l.home} v ${l.away}: ${said(l)} (${odd(l.odds)})`).join("\n");
+      try { if (NATIVE?.copy) NATIVE.copy(text); else navigator.clipboard?.writeText(text); sl.textContent = "COPIED"; } catch {} }
+    return; }
+  if (e.target.classList?.contains("sheet")) { $("#sheet")?.remove(); return; }
+  if (e.target.closest(".mark")) { buzz(); document.body.classList.add("sync"); load().then(() => setTimeout(() => document.body.classList.remove("sync"), 400)); return; }
+  const c = e.target.closest("[data-card]");
+  if (c && !e.target.closest("button")) { buzz(); const id = Number(c.dataset.card); cardOpen.has(id) ? cardOpen.delete(id) : cardOpen.add(id); c.classList.toggle("on"); return; }
+  const f = e.target.closest("[data-f]");
+  if (f) { buzz(); filter = f.dataset.f; render(); return; }
+  const o = e.target.closest("[data-open]"); if (o) { buzz(); opened = opened === o.dataset.open ? null : o.dataset.open; render(); return; }
   const b = e.target.closest("[data-copy]");
   if (!b || !T) return;
   const t = (T.days.find(d => d.date === T.today) || {})[b.dataset.copy];
@@ -224,7 +326,15 @@ document.addEventListener("click", e => {
   const text = `${t.name} ${odd(t.odds)}\n` + t.legs.map(l => `${l.home} v ${l.away}: ${said(l)} (${odd(l.odds)})`).join("\n");
   try { if (NATIVE?.copy) NATIVE.copy(text); else navigator.clipboard?.writeText(text); b.textContent = "COPIED"; } catch {}
 });
-const tick = () => { const n = new Date(); $("#clock").textContent = fmt(n, {weekday: "short", day: "numeric", month: "short"}).toUpperCase() + " " + fmt(n, {hour: "2-digit", minute: "2-digit", second: "2-digit"}); };
+function nextKick(){
+  const all = [...(T?.board?.relevant || []), ...(T?.board?.irrelevant || [])];
+  const now = Date.now(), up = all.filter(p => p.kickoff && new Date(p.kickoff) > now).sort((a, b) => new Date(a.kickoff) - new Date(b.kickoff))[0];
+  const live = all.filter(p => p.state === "in").length;
+  if (!up) { $("#next").innerHTML = live ? `<span>LIVE NOW <b>${live}</b></span><span></span>` : ""; return; }
+  const d = Math.max(0, new Date(up.kickoff) - now), h = Math.floor(d / 36e5), m = Math.floor(d / 6e4) % 60, sec = Math.floor(d / 1e3) % 60;
+  $("#next").innerHTML = `<span>NEXT <b>${esc(up.home)} v ${esc(up.away)}</b></span><span>IN <b>${h ? h + ":" : ""}${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}</b></span>`;
+}
+const tick = () => { const n = new Date(); nextKick(); $("#clock").textContent = fmt(n, {weekday: "short", day: "numeric", month: "short"}).toUpperCase() + " " + fmt(n, {hour: "2-digit", minute: "2-digit", second: "2-digit"}); };
 tick(); setInterval(tick, 1e3);
 load(); setInterval(() => { if (!document.hidden) load(); }, 45e3);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
