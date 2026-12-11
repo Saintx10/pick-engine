@@ -406,13 +406,15 @@ function slipFor(target, picks, now = Date.now()) {
   const open = picks.filter(p => st(p) === "" && p.kickoff && new Date(p.kickoff) - now > 5 * 60e3);
   if (!open.length) return {say: "Every match on today's board has started or finished. The next board comes with tonight's run.", options: []};
   const rel = new Set(board().relevant.map(p => p.fixture_id));
-  // each match: its choices, best first (rank 0 = THE MACHINE's pick ... 3 = another way on an IRRELEVANT match)
+  // each match: its choices, best first. 0 = THE MACHINE's pick on a RELEVANT match, 1 = another way it rates
+  // on a RELEVANT match, 2 = another way on an IRRELEVANT match, 3 = the lean on an IRRELEVANT match last:
+  // in the graded record the leans landed least often (about 4 in 10, against 6 or 7 in 10 for the rest)
   const games = open.map(p => {
-    const r = rel.has(p.fixture_id) ? 0 : 1, ch = [];
-    if (p.id && p.odds >= FLOOR) ch.push({p, leg: p, key: legKey(p.fixture_id, p.id), odds: p.odds, rank: r});
-    for (const m of (p.more || []).slice(0, 6)) if (m.id && m.odds >= FLOOR)
-      ch.push({p, leg: {...m, home: p.home, away: p.away, kickoff: p.kickoff, fixture_id: p.fixture_id}, key: legKey(p.fixture_id, m.id), odds: m.odds, rank: r + 2});
-    return ch;
+    const R = rel.has(p.fixture_id), ch = [];
+    if (p.id && p.odds >= FLOOR) ch.push({p, leg: p, key: legKey(p.fixture_id, p.id), odds: p.odds, rank: R ? 0 : 3});
+    for (const m of (p.more || []).slice(0, 6)) if (m.id && m.odds >= FLOOR && m.id !== p.id)
+      ch.push({p, leg: {...m, home: p.home, away: p.away, kickoff: p.kickoff, fixture_id: p.fixture_id}, key: legKey(p.fixture_id, m.id), odds: m.odds, rank: R ? 1 : 2});
+    return ch.sort((a, b) => a.rank - b.rank);
   }).filter(ch => ch.length).sort((a, b) => a[0].rank - b[0].rank);
   if (!games.length) return {say: "None of the matches left has a pick at 1.25 or more.", options: []};
   const goal = Math.max(target, FLOOR);
@@ -438,7 +440,7 @@ function slipFor(target, picks, now = Date.now()) {
   if (target < FLOOR) say = `The Machine never takes a leg under 1.25, so the closest is ${odd(best.tot)}.`;
   else if (most < target * 0.999) say = `The matches left today reach ${odd(most)} at most, so this is the biggest slip it can make.`;
   else if (best.tot > target * 1.12) say = `It can't hit ${odd(target)} exactly with the matches left. The closest is ${odd(best.tot)}.`;
-  else say = `${best.legs.length} ${best.legs.length === 1 ? "pick" : "picks"} for ${odd(best.tot)}.${best.legs.every(c => c.rank === 0) ? " All of them are THE MACHINE's own picks." : best.legs.some(c => c.rank >= 2) ? " Some are other ways it rates to play a match." : ""}`;
+  else say = `${best.legs.length} ${best.legs.length === 1 ? "pick" : "picks"} for ${odd(best.tot)}.${best.legs.every(c => c.rank === 0) ? " All of them are THE MACHINE's own picks." : best.legs.some(c => c.rank > 0) ? " Some are other ways it rates to play a match." : ""}`;
   return {say, options};
 }
 let built = null, builtI = 0, wanted = store.get("bb-target") || "";
