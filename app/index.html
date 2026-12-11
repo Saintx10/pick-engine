@@ -97,9 +97,8 @@ h2 small{color:var(--dim);letter-spacing:.14em;font-size:10.5px}
 .t-void .pick .w,.leg.t-void .what,.opt.t-void .w{color:var(--void)}
 .f.in.t-win{--c:var(--win)} .f.in.t-lose{--c:var(--loss)}
 .card.in.t-win .tag,.card.in.t-win .sc{color:var(--win)} .card.in.t-lose .tag,.card.in.t-lose .sc{color:var(--loss)}
-.live{display:inline-block;font-size:9.5px;letter-spacing:.2em;color:#000;background:#fff;padding:1px 5px;margin-right:7px;font-weight:700;animation:blink 1.4s steps(1) infinite}
+.live{display:inline-block;font-size:9.5px;letter-spacing:.2em;color:#000;background:var(--y);padding:1px 5px;margin-right:7px;font-weight:700;animation:blink 1.4s steps(1) infinite}
 .bk{display:block;font-size:10px;letter-spacing:.12em;color:var(--dim);font-weight:400;margin-top:2px;text-transform:uppercase}
-.t-win .live{background:var(--win)} .t-lose .live{background:var(--loss)}
 .min{display:block;font-size:10px;letter-spacing:.14em;color:var(--dim);font-weight:400;margin-top:1px}
 .flash{animation:flash .9s ease-out}
 @keyframes flash{0%{box-shadow:0 0 0 0 var(--c)}30%{box-shadow:0 0 22px 2px var(--c)}100%{box-shadow:none}}
@@ -170,7 +169,7 @@ const bkTag = l => bk(l) ? `<span class="bk">${esc(bk(l))}</span>` : "";
 const copyLine = l => `${l.home} v ${l.away}: ${said(l)}${bk(l) ? ` [${bk(l)}]` : ""} (${odd(l.odds)})`;
 // settled: win, lose or void; while a match is played it stays "in" and the word says which way it is going
 const st = l => l.result || (l.state === "in" || l.state === "halt" ? "in" : l.standing || "");
-const word = l => st(l) === "in" ? (l.standing === "win" ? "WINNING" : l.standing === "lose" ? "LOSING" : l.standing === "void" ? "LEVEL" : "LIVE") : WORD[st(l)];
+const word = l => st(l) === "in" ? (l.standing === "win" ? "WINNING" : l.standing === "lose" ? "LOSING" : l.standing === "void" ? "LEVEL" : l.waiting ? "NO STATS YET" : "LIVE") : WORD[st(l)];
 const WORD = {win: "LANDED", lose: "FELL", void: "VOID", in: "LIVE", "": "TO PLAY"};
 // how the pick reads right now: settled, or which way it is going while it is played ("" before kickoff)
 const how = l => l.result || (l.state === "in" && l.standing === "void" ? "" : l.standing || "");
