@@ -1,0 +1,19 @@
+name: Probe live data (read-only)
+on:
+  push:
+    branches: [probe-live]
+    paths: [probe/**, .github/workflows/probe.yml]
+permissions:
+  contents: write
+concurrency: { group: probe, cancel-in-progress: false }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: probe-live }
+      - run: ROUNDS=2 python3 probe/probe.py
+      - run: |
+          git config user.name probe-bot; git config user.email probe-bot@users.noreply.github.com
+          git add -f probe-out && git commit -qm "probe output [skip ci]" && git push origin HEAD:probe-live
