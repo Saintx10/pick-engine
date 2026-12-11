@@ -28,6 +28,7 @@ def _call(r: dict, c: dict) -> dict:
     return {"home": r.get("home"), "away": r.get("away"), "competition": r.get("competition"), "kickoff": r.get("kickoff"),
             "market": c.get("market"), "selection": c.get("selection"), "label": c.get("label"),
             "odds": c.get("min_odds"), "chance": c.get("p_base"), "refund": c.get("refund"),
+            "priced_by": c.get("priced_by"), "edge": c.get("edge"),
             "result": None if c.get("withdrawn") else c.get("result"), "withdrawn": bool(c.get("withdrawn")),
             "score": r.get("final_score")}
 
