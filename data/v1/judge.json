@@ -1,103 +1,105 @@
 {
- "learned_at": "2026-12-11T00:21+00:00",
- "rows": 3299,
+ "learned_at": "2026-12-11T03:19+00:00",
+ "rows": 3541,
  "nights": 14,
  "half_life_days": 21.0,
  "active": true,
  "weights": {
-  "bias": -0.0879,
-  "sureness": -0.0562,
-  "lift": -0.1167,
-  "Corners": 0.1936,
-  "Bookings": -0.127,
-  "First half": -0.0239,
-  "Second half": 0.0715,
-  "Handicap": 0.0191,
-  "Double chance": -0.2074,
-  "Draw no bet": 0.0979,
-  "Result combos": -0.0899,
-  "Goal ranges": 0.0302,
-  "Goals": -0.052
+  "bias": -0.0583,
+  "sureness": -0.0733,
+  "lift": -0.1622,
+  "Corners": 0.1596,
+  "Bookings": -0.1023,
+  "First half": -0.0451,
+  "Second half": -0.0516,
+  "Handicap": 0.0272,
+  "Double chance": -0.2255,
+  "Draw no bet": 0.3727,
+  "Result combos": -0.1254,
+  "Goal ranges": 0.0041,
+  "Goals": -0.072
  },
  "kinds": {
   "Corners": {
-   "n": 316,
-   "said": 0.66,
-   "landed": 0.674,
-   "judged": 0.67
+   "n": 357,
+   "said": 0.661,
+   "landed": 0.672,
+   "judged": 0.667
   },
   "Bookings": {
-   "n": 348,
-   "said": 0.644,
-   "landed": 0.575,
-   "judged": 0.582
+   "n": 361,
+   "said": 0.646,
+   "landed": 0.587,
+   "judged": 0.593
   },
   "First half": {
-   "n": 461,
-   "said": 0.657,
-   "landed": 0.625,
+   "n": 498,
+   "said": 0.659,
+   "landed": 0.624,
    "judged": 0.619
   },
   "Second half": {
-   "n": 500,
-   "said": 0.657,
-   "landed": 0.644,
-   "judged": 0.644
+   "n": 552,
+   "said": 0.658,
+   "landed": 0.621,
+   "judged": 0.619
   },
   "Handicap": {
-   "n": 225,
+   "n": 227,
    "said": 0.67,
-   "landed": 0.636,
-   "judged": 0.628
+   "landed": 0.63,
+   "judged": 0.626
   },
   "Double chance": {
-   "n": 142,
-   "said": 0.657,
-   "landed": 0.563,
-   "judged": 0.569
+   "n": 150,
+   "said": 0.659,
+   "landed": 0.567,
+   "judged": 0.566
   },
   "Draw no bet": {
-   "n": 56,
-   "said": 0.713,
-   "landed": 0.714,
-   "judged": 0.684
+   "n": 58,
+   "said": 0.712,
+   "landed": 0.707,
+   "judged": 0.732
   },
   "Result combos": {
-   "n": 484,
-   "said": 0.662,
-   "landed": 0.603,
-   "judged": 0.603
+   "n": 519,
+   "said": 0.663,
+   "landed": 0.599,
+   "judged": 0.597
   },
   "Goal ranges": {
-   "n": 414,
-   "said": 0.653,
-   "landed": 0.633,
+   "n": 443,
+   "said": 0.655,
+   "landed": 0.634,
    "judged": 0.632
   },
   "Goals": {
-   "n": 353,
-   "said": 0.654,
+   "n": 376,
+   "said": 0.656,
    "landed": 0.609,
    "judged": 0.61
   }
  },
  "lessons": [
-  "Over 3,299 graded options it said 66% on average and 62% won.",
-  "Its double chance won less often than it said: 56% against 66% (142 results).",
-  "Its bookings and cards won less often than it said: 57% against 64% (348 results).",
-  "Its result-and-goals combinations won less often than it said: 60% against 66% (484 results).",
-  "Its goal totals won less often than it said: 61% against 65% (353 results)."
+  "Over 3,541 graded options it said 66% on average and 62% won.",
+  "Its double chance won less often than it said: 57% against 66% (150 results).",
+  "Its result-and-goals combinations won less often than it said: 60% against 66% (519 results).",
+  "Its bookings and cards won less often than it said: 59% against 65% (361 results).",
+  "Its goal totals won less often than it said: 61% against 66% (376 results).",
+  "Its handicaps won less often than it said: 63% against 67% (227 results)."
  ],
  "check": {
   "nights": 3,
   "from": "2026-12-08",
-  "n": 670,
-  "won": 0.57,
-  "said": 0.644,
-  "judged": 0.621,
-  "loss_said": 0.6825,
-  "loss_judged": 0.6793,
+  "n": 912,
+  "won": 0.573,
+  "said": 0.653,
+  "judged": 0.629,
+  "loss_said": 0.6856,
+  "loss_judged": 0.6824,
   "better": true
  },
- "since": "2026-11-27"
+ "since": "2026-11-27",
+ "school": true
 }
