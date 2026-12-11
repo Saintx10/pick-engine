@@ -1022,6 +1022,27 @@ def _said(c: dict, r: dict) -> str | None:
         return None
 
 
+MORE = 5    # other ways to play each match, shown when a card is opened (11 Dec 2026)
+
+
+def _more(r: dict, c: dict) -> list[dict]:
+    """The match's next surest options after its pick, priced by the Machine itself (0.95 / chance),
+    none under the 1.25 floor. Words and odds only."""
+    out = []
+    for o in sorted(r.get("options") or [], key=lambda o: -(o.get("p_said") or 0)):
+        p = o.get("p_said")
+        if not p or o.get("id") == c.get("id") or o.get("withdrawn") or "@" in (o.get("id") or ""):
+            continue
+        odds = round(0.95 / p, 2)
+        if odds < 1.25:
+            continue
+        out.append({"id": o["id"], "label": _said(o, r), "market": o["market"], "selection": o["selection"],
+                    "odds": odds, "result": o.get("result"), "live": live_rule(r, o)})
+        if len(out) == MORE:
+            break
+    return out
+
+
 def public(doc: dict):
     """app/latest.json: the day's board. RELEVANT matches carry the Machine's pick; the matches it
     watched and stayed quiet on (IRRELEVANT) carry its lean. Odds and words only, no chances
@@ -1030,10 +1051,14 @@ def public(doc: dict):
         g = graded or c
         return {k: r.get(k) for k in ("fixture_id", "kickoff", "competition", "home", "away", "home_logo",
                                        "away_logo", "final_score")} | {
-            "market": c["market"], "selection": c["selection"], "odds": c.get("min_odds"),
+            "id": c.get("id"), "market": c["market"], "selection": c["selection"], "odds": c.get("min_odds"),
             "label": _said(c, r),
             "result": None if g.get("withdrawn") else g.get("result"), "withdrawn": bool(c.get("withdrawn")),
-            "story": r.get("story"), "live": live_rule(r, c)}
+            "story": r.get("story"), "live": live_rule(r, c),
+            "predicted": (_pub_prediction(r["prediction"]) or {}).get("score") if r.get("prediction") else None,
+            "out": {side: [x["name"] for x in ((r.get("absences") or {}).get(side) or {}).get("out") or []
+                           if x.get("verdict") == "key"][:4] for side in ("home", "away")},
+            "more": _more(r, c)}
 
     fx, quiet = [], []
     for r in doc.get("fixtures") or []:
