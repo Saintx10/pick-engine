@@ -93,17 +93,32 @@ function liveFacts(e) {
            score: `${F.hg}-${F.ag}`, F, scorers: scorers.filter(s => !s[5]).map(s => [s[0], s[1], s[2], s[3]]) };
 }
 
-async function live(slugs, ctx) {
+async function live(slugs, ctx, want) {
   const today = new Date(Date.now() + 3600e3), y = new Date(today - 864e5);
   const d = x => x.toISOString().slice(0, 10).replace(/-/g, "");
-  const out = {};
+  const out = {}, slugOf = {};
   for (const slug of slugs.slice(0, 20)) {
     for (const day of [d(y), d(today)]) {
       try {
         const j = await cachedFetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${slug}/scoreboard?dates=${day}`, 60, ctx, "json");
-        for (const e of j.events || []) { const f = liveFacts(e); if (f) out[e.id] = f; }
+        for (const e of j.events || []) { const f = liveFacts(e); if (f) { out[e.id] = f; slugOf[e.id] = slug; } }
       } catch (e) { /* that board is unavailable for a minute */ }
     }
+  }
+  // 11 Dec 2026: the scoreboard leaves out corners for some leagues while a match is played (Çorum v
+  // Amed showed none), so the board's own matches read them from the match summary instead
+  for (const id of want || []) {
+    const f = out[id];
+    if (!f || f.state === "pre" || f.F.tc !== undefined) continue;
+    try {
+      const sm = await cachedFetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${slugOf[id]}/summary?event=${id}`, 60, ctx, "json");
+      const c = {};
+      for (const t of sm.boxscore?.teams || []) {
+        const v = (t.statistics || []).find(x => x.name === "wonCorners");
+        if (v && t.homeAway) c[t.homeAway] = Number(v.displayValue);
+      }
+      if (Number.isFinite(c.home) && Number.isFinite(c.away)) Object.assign(f.F, { hc: c.home, ac: c.away, tc: c.home + c.away });
+    } catch (e) { /* the summary is unavailable for a minute */ }
   }
   return out;
 }
@@ -135,7 +150,8 @@ async function tickets(env, ctx) {
   const legs = day ? ["climb", "anchor"].flatMap(k => (day[k] && day[k].legs) || []) : [];
   const picks = [...(board.fixtures || []), ...(board.irrelevant || [])];
   const slugs = [...new Set([...legs, ...picks].map(l => l.live?.slug).filter(Boolean))];
-  const ev = slugs.length ? await live(slugs, ctx) : {};
+  const want = [...new Set([...legs, ...picks].map(l => l.live?.event).filter(Boolean))];
+  const ev = slugs.length ? await live(slugs, ctx, want) : {};
   const colour = (l, today) => {
     const e = today && l.live && ev[l.live.event];
     const res = RES[l.result] || null;
@@ -143,6 +159,7 @@ async function tickets(env, ctx) {
     l.score = e?.score || l.final_score || null;
     l.minute = e && e.state === "in" ? (e.detail || e.clock || null) : null;   // "63'", "HT"
     l.standing = res || (e && e.state !== "pre" && e.state !== "halt" ? standing(l.live, e) : null);
+    l.waiting = !res && !!e && e.state === "in" && l.standing === null;   // its numbers (e.g. corners) are not in yet
     delete l.live;
   };
   for (const d of doc.days || []) for (const k of ["climb", "anchor"]) for (const l of (d[k] && d[k].legs) || []) colour(l, d === day);
