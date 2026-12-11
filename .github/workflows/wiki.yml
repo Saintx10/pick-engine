@@ -1,8 +1,7 @@
 name: Wikipedia (every club's manager, squad and ground, read fresh each day)
 
 on:
-  schedule:
-    - cron: "41 21 * * *"      # 22:41 Lagos: fresh before the night run starts at midnight
+  # 11 Dec 2026: no schedule, to stay inside GitHub's free minutes; start it by hand when wanted
   workflow_dispatch:
 
 permissions:

@@ -137,10 +137,16 @@
    "from": "2026-12-12",
    "fingerprint": "15e034f5841d99ff",
    "note": "The old products removed (every match's call, The One, The Number, the longer ones, the Mind); two tickets a day instead: CLIMB (total odds 6 to 10) and ANCHOR (1.5 or more), legs 1.25+, made once a day by exact search (machine/tickets.py). Michael, 11 December 2026."
+  },
+  {
+   "version": "R24",
+   "from": "2026-12-11",
+   "fingerprint": "e1abfb3961c16aec",
+   "note": "Michael 11 Dec: tickets mix kinds of bet (at most two legs of one kind); 11 Dec tickets remade before any kickoff"
   }
  ],
- "version": "R23",
- "fingerprint": "15e034f5841d99ff",
+ "version": "R24",
+ "fingerprint": "e1abfb3961c16aec",
  "rules": {
   "doctrine": "DOCTRINE D4\n# Written by Admin on 5 December 2026; Admin, 7 December: Admin's One at 1.50 or more, no upper limit; The Number by the same rule as every pick.\n# Admin, 7 December 2026: every call (Relevant, Irrelevant, The Number) at odds of 1.30 or more; a pick is never chosen because its price is short (\"less risky\"): among the calls it trusts, the one furthest above an ordinary match.\n# Michael, 11 December 2026: every call at odds of 1.25 or more (was 1.30).\nSPEAK WHEN ABOVE NORMAL >= 0.14\nSPEAK ONLY AT ODDS >= 1.25\nLIMIT CARDS TO 3 PER DAY\nLIMIT CORNERS TO 3 PER DAY\nLIMIT OTHERS TO 3 PER DAY\nLISTEN early_prices\nLISTEN team_sheets\nLISTEN table_and_form\nLISTEN shots_and_rates\nLISTEN cup_history\nNUMBER SURE 0.50 LEGS 6 KINDS 2\nONE ODDS 1.50 OR MORE HOLD 0.90\nMUTABLE LIMIT LISTEN SPEAK\n",
   "machine": {
@@ -262,6 +268,7 @@
    "leg_odds": "the Machine's own price, 0.95 / chance; no leg under 1.25",
    "leg_chance": "the lower of the main and worst-case simulation, through the judge",
    "chooses": "exact search: the legs with the highest chance that all land, total odds in the window",
+   "mix": "R24: at most 2 legs of one kind (corners, cards, goals, result) unless no mixed ticket fits",
    "windows": {
     "climb": [
      6.0,

@@ -2,10 +2,9 @@ name: Machine (midnight run, late price checks)
 
 on:
   # Cloudflare's alarm clock starts these on time; GitHub's schedule is a late backup.
+  # 11 Dec 2026: GitHub's included minutes ran out; one night run a day, no waiting, one backup
   schedule:
-    - cron: "0 23 * * *"       # 00:00 Lagos: the deep night run starts; it publishes about 02:00
-    - cron: "31 1 * * *"       # 02:31 Lagos: the safety net; if the night's board isn't out, make it now (else it only grades)
-    - cron: "17 5 * * *"
+    - cron: "0 1 * * *"        # 02:00 Lagos: the backup; if the night's board is out it stops at once
   workflow_dispatch:
     inputs:
       mode:
@@ -44,8 +43,8 @@ jobs:
         run: |
           DAY=$(TZ=Africa/Lagos date +%F)
           if [ -f "data/picks/$DAY.json" ] && grep -q '"fixtures": \[' "data/picks/$DAY.json" && grep -q '"pick_bar": [0-9]' "data/picks/$DAY.json"; then
-            # today's board exists: grade instead (settles last night's late kickoffs, republishes today)
-            echo "MODE=grade" >> "$GITHUB_ENV"; echo "Today's run exists: grading instead"; fi
+            # today's board exists: stop at once (11 Dec: every minute counts; the night run grades)
+            echo "SKIP=true" >> "$GITHUB_ENV"; echo "Today's run exists: nothing to do"; fi
       - uses: actions/setup-python@v5
         if: env.SKIP != 'true'
         with:
@@ -130,14 +129,6 @@ jobs:
           cd /tmp/fx && git add data/v1/reader/fixtures-*.json
           git diff --cached --quiet || { git commit -q -m "Machine: tonight's fixtures for the agent"; git push -q origin HEAD:main || true; }
           cd - >/dev/null && git worktree remove --force /tmp/fx
-      - name: Take the time (decide as late as possible, with the freshest prices and team news)
-        if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
-        run: |
-          # The night run starts at 00:00 Lagos and does the heavy work first (grading, the memory,
-          # every team's picture, the evidence). It decides at 01:45 Lagos and publishes about 02:00.
-          now=$(date -u +%s); h=$(date -u +%H)
-          if [ "$h" = "23" ]; then target=$(date -u -d "tomorrow 00:45" +%s); elif [ "$h" = "00" ]; then target=$(date -u -d "today 00:45" +%s); else target=$now; fi
-          wait=$(( target - now )); [ $wait -gt 0 ] && { echo "Studying until 01:45 Lagos ($wait s)"; sleep $wait; } || echo "Deciding now"
       - name: Collect the research agent's notes
         if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
         continue-on-error: true
@@ -179,7 +170,7 @@ jobs:
           # another job may push at the same moment: try three times before giving up
           for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; echo "push failed (try $i)"; sleep 20; done; exit 1
       - name: Make sure the app is serving the board it just made
-        if: always()
+        if: always() && env.SKIP != 'true'
         run: |
           # Cloudflare rebuilds the app on every push, but it has skipped one before (4 Dec):
           # if the live app still shows an older board a few minutes later, push again to wake it.

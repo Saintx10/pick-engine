@@ -1,16 +1,18 @@
 {
  "2026-12-11": {
   "anchor": {
-   "chance": 0.6571,
+   "chance": 0.6566,
    "legs": [
     {
      "away": "Wrexham",
-     "chance": 0.6571,
+     "chance": 0.6566,
      "competition": "Championship",
      "fixture_id": 401880099,
      "home": "Bolton Wanderers",
      "id": "away-team-total-corners-under-5-5",
      "kickoff": "2026-12-11T21:00:00+01:00",
+     "kind": "corners",
+     "label": "Wrexham Under 5.5 Corners",
      "live": {
       "event": "401880099",
       "player": null,
@@ -28,16 +30,39 @@
    "result": null
   },
   "climb": {
-   "chance": 0.148,
+   "chance": 0.1373,
    "legs": [
     {
+     "away": "TSV Hartberg",
+     "chance": 0.6552,
+     "competition": "Austrian Bundesliga",
+     "fixture_id": 401881726,
+     "home": "Austria Lustenau",
+     "id": "draw-no-bet-away",
+     "kickoff": "2026-12-11T19:30:00+01:00",
+     "kind": "result",
+     "label": "TSV Hartberg to win (Draw No Bet)",
+     "live": {
+      "event": "401881726",
+      "player": null,
+      "push": "(hg == ag)",
+      "slug": "aut.1",
+      "win": "(hg < ag)"
+     },
+     "market": "Draw No Bet",
+     "odds": 1.54,
+     "selection": "Away"
+    },
+    {
      "away": "Schalke 04",
-     "chance": 0.642,
+     "chance": 0.638,
      "competition": "Bundesliga",
      "fixture_id": 401884704,
      "home": "Hamburg SV",
      "id": "corners-over-under-under-10-5",
      "kickoff": "2026-12-11T20:30:00+01:00",
+     "kind": "corners",
+     "label": "Under 10.5 Corners",
      "live": {
       "event": "401884704",
       "player": null,
@@ -51,68 +76,74 @@
     },
     {
      "away": "Toulouse",
-     "chance": 0.5344,
+     "chance": 0.7101,
      "competition": "Ligue 1",
      "fixture_id": 401876375,
      "home": "AJ Auxerre",
-     "id": "corners-1x2-away",
+     "id": "draw-no-bet-away",
      "kickoff": "2026-12-11T20:45:00+01:00",
+     "kind": "result",
+     "label": "Toulouse to win (Draw No Bet)",
      "live": {
       "event": "401876375",
       "player": null,
-      "push": null,
+      "push": "(hg == ag)",
       "slug": "fra.1",
-      "win": "(hc < ac)"
+      "win": "(hg < ag)"
      },
-     "market": "Corners 1X2",
-     "odds": 1.79,
+     "market": "Draw No Bet",
+     "odds": 1.37,
      "selection": "Away"
     },
     {
+     "away": "Sevilla",
+     "chance": 0.6807,
+     "competition": "La Liga",
+     "fixture_id": 401882773,
+     "home": "Elche",
+     "id": "sending-off-no",
+     "kickoff": "2026-12-11T21:00:00+01:00",
+     "kind": "cards",
+     "label": "No red card for either side",
+     "live": {
+      "event": "401882773",
+      "player": null,
+      "push": null,
+      "slug": "esp.1",
+      "win": "(~(rd > 0))"
+     },
+     "market": "Sending Off",
+     "odds": 1.33,
+     "selection": "No"
+    },
+    {
      "away": "Wrexham",
-     "chance": 0.6571,
+     "chance": 0.6797,
      "competition": "Championship",
      "fixture_id": 401880099,
      "home": "Bolton Wanderers",
-     "id": "away-team-total-corners-under-5-5",
+     "id": "corners-over-under-under-11-5",
      "kickoff": "2026-12-11T21:00:00+01:00",
+     "kind": "corners",
+     "label": "Under 11.5 Corners",
      "live": {
       "event": "401880099",
       "player": null,
       "push": null,
       "slug": "eng.2",
-      "win": "(ac < 5.5)"
+      "win": "(tc < 11.5)"
      },
-     "market": "Away Team Total Corners",
-     "odds": 1.5,
-     "selection": "Under 5.5"
-    },
-    {
-     "away": "Arouca",
-     "chance": 0.6564,
-     "competition": "Primeira Liga",
-     "fixture_id": 401885375,
-     "home": "Acad\u00e9mico de Viseu",
-     "id": "away-team-total-corners-under-5-5",
-     "kickoff": "2026-12-11T21:15:00+01:00",
-     "live": {
-      "event": "401885375",
-      "player": null,
-      "push": null,
-      "slug": "por.1",
-      "win": "(ac < 5.5)"
-     },
-     "market": "Away Team Total Corners",
-     "odds": 1.5,
-     "selection": "Under 5.5"
+     "market": "Corners - Over/Under",
+     "odds": 1.42,
+     "selection": "Under 11.5"
     }
    ],
    "name": "CLIMB",
-   "odds": 6.12,
+   "odds": 6.06,
    "result": null
   },
   "date": "2026-12-11",
-  "made_at": "2026-12-11T01:56+01:00",
+  "made_at": "2026-12-11T11:33+01:00",
   "matches": 8
  }
 }

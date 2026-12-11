@@ -53,3 +53,13 @@ def test_legs_floor_and_started(monkeypatch):
     out = T.legs(doc, now)
     assert list(out) == [1] and [o["id"] for o in out[1]] == ["y"]
     assert out[1][0]["chance"] == 0.5 and out[1][0]["odds"] == round(0.95 / 0.6, 2)
+
+
+def test_no_more_than_two_legs_of_one_kind():
+    """11 Dec 2026: a ticket mixes kinds; corners alone may fill at most two legs."""
+    by = {i: [{"fixture_id": i, "id": f"c{i}", "market": "Corners - Over/Under", "odds": 1.6, "chance": 0.9,
+               "kickoff": "2026-12-12T20:00:00+01:00"},
+              {"fixture_id": i, "id": f"g{i}", "market": "Over/Under", "odds": 1.6, "chance": 0.6,
+               "kickoff": "2026-12-12T20:00:00+01:00"}] for i in range(6)}
+    ls = T.search(by, 6, 10, 10)
+    assert ls and sum(1 for o in ls if T.kind(o["market"]) == "corners") <= 2
