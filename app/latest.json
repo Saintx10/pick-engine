@@ -183,8 +183,11 @@
     "held": null,
     "held_in": null,
     "priced_by": null,
-    "hearing": null
+    "hearing": null,
+    "judged": 0.6469,
+    "worth_at": 1.55
    },
+   "stretch": null,
    "story": null,
    "testimony": null,
    "scenarios": null,
@@ -425,8 +428,11 @@
       "seated": false,
       "key": "season:not_win"
      }
-    ]
+    ],
+    "judged": 0.704,
+    "worth_at": 1.42
    },
+   "stretch": null,
    "story": "Sevilla win, both sides score",
    "testimony": [
     {
@@ -762,8 +768,11 @@
     "held": null,
     "held_in": null,
     "priced_by": null,
-    "hearing": null
+    "hearing": null,
+    "judged": 0.5996,
+    "worth_at": 1.67
    },
+   "stretch": null,
    "story": null,
    "testimony": null,
    "scenarios": null,
@@ -1015,8 +1024,11 @@
       "seated": false,
       "key": "season:not_win"
      }
-    ]
+    ],
+    "judged": 0.7506,
+    "worth_at": 1.33
    },
+   "stretch": null,
    "story": "Frosinone win, both sides score",
    "testimony": [
     {
@@ -1599,8 +1611,11 @@
       "seated": false,
       "key": "season:not_win"
      }
-    ]
+    ],
+    "judged": 0.7164,
+    "worth_at": 1.4
    },
+   "stretch": null,
    "story": "Both sides score",
    "testimony": [
     {
@@ -2155,8 +2170,11 @@
       "seated": false,
       "key": "season:not_win"
      }
-    ]
+    ],
+    "judged": 0.6773,
+    "worth_at": 1.48
    },
+   "stretch": null,
    "story": "Both sides score",
    "testimony": [
     {
@@ -2491,8 +2509,11 @@
      true
     ],
     "priced_by": "the Machine",
-    "hearing": null
+    "hearing": null,
+    "judged": 0.7322,
+    "worth_at": 1.37
    },
+   "stretch": null,
    "story": "One side kept out",
    "testimony": [],
    "scenarios": [
@@ -2883,8 +2904,11 @@
       "seated": false,
       "key": "season:not_win"
      }
-    ]
+    ],
+    "judged": 0.6709,
+    "worth_at": 1.49
    },
+   "stretch": null,
    "story": "Both sides score",
    "testimony": [
     {
@@ -3281,8 +3305,10 @@
     "normal": 0.3678,
     "kind": "below its bar",
     "jury": null,
+    "judged": 0.5041,
     "result": null
    },
+   "stretch": null,
    "live": {
     "slug": "tur.1",
     "event": "401888364",
