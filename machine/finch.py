@@ -900,8 +900,15 @@ def publish(day: str, recs: list[dict], version: str, eligible_n: int, dossiers:
     # Once the day is published it is final: a later run (or a re-run) can add
     # matches it hadn't studied, never remove or change one already published.
     stamp = datetime.now(TZ).isoformat(timespec="minutes")
+    from . import judge as JG
     for r in recs:                      # when each call first went out (a re-run adds later ones)
         r.setdefault("published_at", stamp)
+        if "stretch" not in r:          # the longer one (machine/judge.py), chosen once and kept with the day
+            try:
+                r["stretch"] = JG.stretch(r)
+            except Exception as exc:
+                print("stretch", repr(exc)[:120])
+                r["stretch"] = None
     from .v1 import markets as MK
     bar = DOCTRINE.speak if (MK.load() or {}).get("families") else None
     if not bar:
@@ -1294,11 +1301,23 @@ def public(doc: dict):
         core = {"version": doc.get("model_version"), "sealed_at": lock.get("sealed_at")}
     except Exception:
         pass
+    from . import judge as JG
+
+    def longer(r):                     # the longer one, with its result once graded
+        st = r.get("stretch")
+        if not st:
+            return None
+        graded = next((o for o in r.get("options") or [] if o.get("id") == st["id"]), {})
+        return {**{k: st.get(k) for k in ("market", "selection", "chance", "worth_at")},
+                "label": LB.label(st["market"], st["selection"], r["home"], r["away"]),
+                "result": None if graded.get("withdrawn") else graded.get("result")}
+
     fx = []
     for r in doc["fixtures"]:
         if r["classification"] != "RELEVANT":
             continue
         p, pr = r["pick"], r["prediction"]
+        jc = JG.judged(p.get("p_base"), p.get("normal"), p.get("market") or "")
         fx.append({k: r.get(k) for k in ("fixture_id", "kickoff", "competition", "round", "home", "away",
                                          "home_logo", "away_logo", "final_score", "scores", "xg", "xi")} |
                   {"corner": "main", "absences": r.get("absences"),
@@ -1310,7 +1329,9 @@ def public(doc: dict):
                             "jury": p.get("jury"), "verdict": p.get("verdict"), "questions": p.get("questions"),
                             "withdrawn_reason": p.get("withdrawn_reason"), "manager_check": p.get("manager_check"),
                             "refund": p.get("refund"), "held": p.get("held"), "held_in": p.get("held_in"),
-                            "priced_by": p.get("priced_by"), "hearing": p.get("hearing")},
+                            "priced_by": p.get("priced_by"), "hearing": p.get("hearing"),
+                            "judged": jc, "worth_at": JG.worth_at(jc)},
+                   "stretch": longer(r),
                    "story": r.get("story"), "testimony": r.get("testimony"), "scenarios": r.get("scenarios"), "n_sims": r.get("n_sims"),
                    "file": r.get("file"), "context": (r.get("reader") or {}).get("context"),
                    "live": live_rule(r, p),
@@ -1327,7 +1348,9 @@ def public(doc: dict):
                                "label": LB.label(ln["market"], ln["selection"], r["home"], r["away"]),
                                "chance": ln.get("p_base"), "normal": ln.get("normal"), "kind": ln.get("lean_kind"),
                                "jury": ln.get("jury"),
+                               "judged": JG.judged(ln.get("p_base"), ln.get("normal"), ln.get("market") or ""),
                                "result": graded.get("result")},
+                      "stretch": longer(r),
                       "live": live_rule(r, ln), "prediction": _pub_prediction(r["prediction"]) if r.get("prediction") else None})
     pub = {"date": doc["date"], "generated_at": doc["generated_at"], "core": core, "studied": doc["studied"], "pick_bar": doc.get("pick_bar"),
            "eligible": doc.get("eligible"), "fixtures": fx, "irrelevant": quiet, "carried": carried(doc["date"])}

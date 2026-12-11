@@ -1,0 +1,50 @@
+name: School (the Machine teaches itself on old matches, blind, then checks the real results)
+
+on:
+  schedule:
+    - cron: "37 11 2 * *"    # the 2nd of every month, 12:37 Lagos: well clear of the night run
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: school               # its own lane: a long school day never holds up the night run
+  cancel-in-progress: false
+
+jobs:
+  school:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/cache@v4
+        with:
+          path: |
+            data/history
+            data/brain/raw
+          key: history-${{ github.run_id }}
+          restore-keys: history-
+      - run: pip install -r requirements.txt
+      - name: The brains' engine (PyTorch, CPU build)
+        run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: The match history (free, football-data.co.uk)
+        run: python -m machine.brain refresh
+      - name: School (each season taught only on the seasons before it, every match checked after)
+        run: python -m machine.school
+      - name: The judge starts again from what the school taught
+        run: python -m machine.judge
+      - name: Save what it learned
+        run: |
+          git config user.name "the-machine"
+          git config user.email "the-machine@users.noreply.github.com"
+          git add data/v1/school.json app/school.json data/v1/judge.json app/judge.json
+          git diff --cached --quiet || git commit -m "Machine: school $(TZ=Africa/Lagos date +%F)"
+          git stash -u -q || true
+          git pull --rebase -X theirs && git push

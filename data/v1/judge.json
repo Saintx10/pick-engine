@@ -1,0 +1,103 @@
+{
+ "learned_at": "2026-12-11T00:21+00:00",
+ "rows": 3299,
+ "nights": 14,
+ "half_life_days": 21.0,
+ "active": true,
+ "weights": {
+  "bias": -0.0879,
+  "sureness": -0.0562,
+  "lift": -0.1167,
+  "Corners": 0.1936,
+  "Bookings": -0.127,
+  "First half": -0.0239,
+  "Second half": 0.0715,
+  "Handicap": 0.0191,
+  "Double chance": -0.2074,
+  "Draw no bet": 0.0979,
+  "Result combos": -0.0899,
+  "Goal ranges": 0.0302,
+  "Goals": -0.052
+ },
+ "kinds": {
+  "Corners": {
+   "n": 316,
+   "said": 0.66,
+   "landed": 0.674,
+   "judged": 0.67
+  },
+  "Bookings": {
+   "n": 348,
+   "said": 0.644,
+   "landed": 0.575,
+   "judged": 0.582
+  },
+  "First half": {
+   "n": 461,
+   "said": 0.657,
+   "landed": 0.625,
+   "judged": 0.619
+  },
+  "Second half": {
+   "n": 500,
+   "said": 0.657,
+   "landed": 0.644,
+   "judged": 0.644
+  },
+  "Handicap": {
+   "n": 225,
+   "said": 0.67,
+   "landed": 0.636,
+   "judged": 0.628
+  },
+  "Double chance": {
+   "n": 142,
+   "said": 0.657,
+   "landed": 0.563,
+   "judged": 0.569
+  },
+  "Draw no bet": {
+   "n": 56,
+   "said": 0.713,
+   "landed": 0.714,
+   "judged": 0.684
+  },
+  "Result combos": {
+   "n": 484,
+   "said": 0.662,
+   "landed": 0.603,
+   "judged": 0.603
+  },
+  "Goal ranges": {
+   "n": 414,
+   "said": 0.653,
+   "landed": 0.633,
+   "judged": 0.632
+  },
+  "Goals": {
+   "n": 353,
+   "said": 0.654,
+   "landed": 0.609,
+   "judged": 0.61
+  }
+ },
+ "lessons": [
+  "Over 3,299 graded options it said 66% on average and 62% won.",
+  "Its double chance won less often than it said: 56% against 66% (142 results).",
+  "Its bookings and cards won less often than it said: 57% against 64% (348 results).",
+  "Its result-and-goals combinations won less often than it said: 60% against 66% (484 results).",
+  "Its goal totals won less often than it said: 61% against 65% (353 results)."
+ ],
+ "check": {
+  "nights": 3,
+  "from": "2026-12-08",
+  "n": 670,
+  "won": 0.57,
+  "said": 0.644,
+  "judged": 0.621,
+  "loss_said": 0.6825,
+  "loss_judged": 0.6793,
+  "better": true
+ },
+ "since": "2026-11-27"
+}
