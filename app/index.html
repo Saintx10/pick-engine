@@ -169,7 +169,7 @@ const bkTag = l => bk(l) ? `<span class="bk">${esc(bk(l))}</span>` : "";
 const copyLine = l => `${l.home} v ${l.away}: ${said(l)}${bk(l) ? ` [${bk(l)}]` : ""} (${odd(l.odds)})`;
 // settled: win, lose or void; while a match is played it stays "in" and the word says which way it is going
 const st = l => l.result || (l.state === "in" || l.state === "halt" ? "in" : l.standing || "");
-const word = l => st(l) === "in" ? (l.standing === "win" ? "WINNING" : l.standing === "lose" ? "LOSING" : l.standing === "void" ? "LEVEL" : l.waiting ? "NO STATS YET" : "LIVE") : WORD[st(l)];
+const word = l => st(l) === "in" ? (l.standing === "win" ? "WINNING" : l.standing === "lose" ? "LOSING" : l.standing === "void" ? "LEVEL" : l.later ? "2ND HALF NEXT" : l.waiting ? "NO STATS YET" : "LIVE") : WORD[st(l)];
 const WORD = {win: "LANDED", lose: "FELL", void: "VOID", in: "LIVE", "": "TO PLAY"};
 // how the pick reads right now: settled, or which way it is going while it is played ("" before kickoff)
 const how = l => l.result || (l.state === "in" && l.standing === "void" ? "" : l.standing || "");
