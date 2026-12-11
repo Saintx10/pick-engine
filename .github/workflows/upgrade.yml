@@ -1,8 +1,8 @@
-name: Self-upgrade (every Monday, both brains rebuild themselves from scratch, judged blind)
+name: The daily duel (every morning each brain is rebuilt from scratch; the new one takes over only if it reads the last two weeks better, blind)
 
 on:
   schedule:
-    - cron: "17 3 * * 1"     # Mondays 04:17 Lagos (11 Dec: weekly, to stay inside GitHub's free minutes)
+    - cron: "17 3 * * *"     # every day, 04:17 Lagos, after the night run (Michael, 11 Dec: daily; the repo is public, minutes are free)
   workflow_dispatch:
     inputs:
       force:
@@ -62,14 +62,14 @@ jobs:
       - name: The latest results
         if: env.SKIP != 'true'
         run: python -m machine.brain refresh
-      - name: Brain v2 rebuilds itself (takes over only if it reads the last 8 weeks at least as well)
+      - name: Brain v2's duel (the new one takes over only if it reads the last two weeks better)
         if: env.SKIP != 'true'
         run: python -m machine.blackbox.live2 retrain
-      - name: The national teams' brain rebuilds itself (same rule; its history refreshed from GitHub first)
+      - name: The national teams' brain's duel (the last 120 days; its history refreshed from GitHub first)
         if: env.SKIP != 'true'
         run: python -m machine.blackbox.nations refresh && python -m machine.blackbox.nations retrain
         continue-on-error: true
-      - name: The simulation brain rebuilds itself (same rule)
+      - name: The simulation brain's duel (same rule)
         if: env.SKIP != 'true'
         run: python -m machine.blackbox.live retrain
       - name: Save the new minds and their record

@@ -149,10 +149,16 @@
    "from": "2026-12-12",
    "fingerprint": "e0c9b9efaf6ad5d0",
    "note": "Michael 11 Dec: the old names back (THE NUMBER, THE ONE); THE ONE is one pick at 1.50+ when one fits"
+  },
+  {
+   "version": "R26",
+   "from": "2026-12-12",
+   "fingerprint": "2724048a29335b49",
+   "note": "Michael 11 Dec: the judge and the school are gone. The mirror takes their place: one correction for how sure the Machine is, the same for every kind of bet, used only when a blind test on the last week says it reads better. The brains duel every day on the last two weeks, and a new brain takes over only if it reads them better."
   }
  ],
- "version": "R25",
- "fingerprint": "e0c9b9efaf6ad5d0",
+ "version": "R26",
+ "fingerprint": "2724048a29335b49",
  "rules": {
   "doctrine": "DOCTRINE D4\n# Written by Admin on 5 December 2026; Admin, 7 December: Admin's One at 1.50 or more, no upper limit; The Number by the same rule as every pick.\n# Admin, 7 December 2026: every call (Relevant, Irrelevant, The Number) at odds of 1.30 or more; a pick is never chosen because its price is short (\"less risky\"): among the calls it trusts, the one furthest above an ordinary match.\n# Michael, 11 December 2026: every call at odds of 1.25 or more (was 1.30).\nSPEAK WHEN ABOVE NORMAL >= 0.14\nSPEAK ONLY AT ODDS >= 1.25\nLIMIT CARDS TO 3 PER DAY\nLIMIT CORNERS TO 3 PER DAY\nLIMIT OTHERS TO 3 PER DAY\nLISTEN early_prices\nLISTEN team_sheets\nLISTEN table_and_form\nLISTEN shots_and_rates\nLISTEN cup_history\nNUMBER SURE 0.50 LEGS 6 KINDS 2\nONE ODDS 1.50 OR MORE HOLD 0.90\nMUTABLE LIMIT LISTEN SPEAK\n",
   "machine": {
@@ -272,7 +278,7 @@
   "tickets": {
    "made": "once a day, never changed; one leg per match; graded from the options' results",
    "leg_odds": "the Machine's own price, 0.95 / chance; no leg under 1.25",
-   "leg_chance": "the lower of the main and worst-case simulation, through the judge",
+   "leg_chance": "the lower of the main and worst-case simulation, through the mirror (R26: one correction for every kind of bet, used only when it reads the last week better)",
    "chooses": "exact search: the legs with the highest chance that all land, total odds in the window",
    "mix": "R24: at most 2 legs of one kind (corners, cards, goals, result) unless no mixed ticket fits",
    "windows": {

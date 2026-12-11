@@ -109,9 +109,9 @@ def mind_path(seed: int) -> Path:
 
 
 def retrain(epochs: int = 20, judge_days: int = 120, force: bool = False) -> dict:
-    """The national brain rebuilds itself (every night, .github/workflows/upgrade.yml): a challenger taught on
+    """The national brain's daily duel (every morning, .github/workflows/upgrade.yml): a challenger taught on
     everything but the last `judge_days` days, judged on those against the brain in charge; it takes over only
-    if it reads them at least as well (the clubs' rule). Blind test: machine/evidence/nations_blind.py."""
+    if it reads them better (the clubs' rule). With too few internationals in that time, no duel. Blind test: machine/evidence/nations_blind.py."""
     import json
     import torch
     from . import context as CX
@@ -149,7 +149,11 @@ def retrain(epochs: int = 20, judge_days: int = 120, force: bool = False) -> dic
     cur, meta = L2.minds("nat")
     same = meta is not None and meta.get("ids") == ids and meta.get("leagues") == D["leagues"]
     l_new, l_cur = loss(new), (loss(cur) if same else float("inf"))
-    adopt = force or l_new <= l_cur + 1e-5
+    cur_ok = bool(cur) and same
+    if len(judge) < 100 and cur_ok and not force:      # too few internationals to judge: the brain stays
+        adopt = False
+    else:
+        adopt = force or (bool(np.isfinite(l_new)) and l_new < l_cur)
     if adopt:
         for s, m in zip(SEEDS, new):
             torch.save({"state": m.state_dict(), "leagues": D["leagues"], "ids": ids, "n_now": n_now,

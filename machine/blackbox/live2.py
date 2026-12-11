@@ -1,6 +1,6 @@
 """Brain v2 at work: every market read the same way, and the call it is most sure of.
 
-    python -m machine.blackbox.live2 retrain [YYYY-MM-DD]     # the self-upgrade (every night, .github/workflows/upgrade.yml)
+    python -m machine.blackbox.live2 retrain [YYYY-MM-DD]     # the daily duel (every morning, .github/workflows/upgrade.yml)
 
 For each match tonight it gets: both clubs' last 20 matches, the fixture's last 8 meetings,
 the detective file (runs and records, managers, the table, rest) and the morning prices.
@@ -396,8 +396,15 @@ def collapses(bb: dict, mid: str) -> bool:
 # (machine/sim/live.py) plays each reading out, finds the pattern and picks.
 
 
-# ------------------------------------------------------------------ the self-upgrade, every night (.github/workflows/upgrade.yml)
+# ------------------------------------------------------------------ the daily duel, every morning (.github/workflows/upgrade.yml)
+EXAM_DAYS = 14          # Michael, 11 Dec 2026: the exam is the last two weeks (was 8), so the brain in charge is never
+                        # more than about two weeks behind; both brains read those weeks blind
+MIN_EXAM = 300          # fewer finished matches than this in the exam (a winter break): no duel, the brain stays
+
+
 def retrain(today: str | None = None, epochs: int = 12) -> dict:
+    """The daily duel: a challenger built from scratch on every result before the last EXAM_DAYS days, and the
+    brain in charge, both read those days blind. The challenger takes over only if it reads them better."""
     import torch
     try:
         save_refund_rates()                     # R18: how often each refund market is refunded, kept current
@@ -414,11 +421,19 @@ def retrain(today: str | None = None, epochs: int = 12) -> dict:
     L = {"Y": Y, "OK": OK}
     when = D["frame"]["date"].to_numpy("datetime64[D]")
     ok = D["scored"] & (when >= np.datetime64("2002-01-01"))
-    judge = np.where(ok & (when >= today - np.timedelta64(56, "D")) & (when < today))[0]
-    pool = np.where(ok & (when < today - np.timedelta64(56, "D")))[0]
+    judge = np.where(ok & (when >= today - np.timedelta64(EXAM_DAYS, "D")) & (when < today))[0]
+    pool = np.where(ok & (when < today - np.timedelta64(EXAM_DAYS, "D")))[0]
     last = pool[when[pool] >= when[pool].max() - np.timedelta64(365, "D")]
     stop = np.random.default_rng(0).choice(last, len(last) // 10, replace=False)
     train_idx = np.setdiff1d(pool, stop)
+    cur, meta = minds()
+    if len(judge) < MIN_EXAM and cur:
+        entry = {"date": str(today), "judged_on": int(len(judge)), "adopted": False, "skipped": "too few matches to judge"}
+        log = json.loads(LOG.read_text()) if LOG.exists() else []
+        log.append(entry)
+        LOG.write_text(json.dumps(log, indent=1))
+        print(json.dumps(entry))
+        return entry
 
     def loss(ms):
         if not ms:
@@ -429,10 +444,9 @@ def retrain(today: str | None = None, epochs: int = 12) -> dict:
         return float(-np.mean((y * np.log(P) + (1 - y) * np.log(1 - P))[o]))
 
     new = [TR.fit(D, L, train_idx, stop, epochs=epochs, seed=s, log=lambda x: print(x, flush=True))[0] for s in SEEDS]
-    cur, meta = minds()
     same = meta is not None and meta.get("ids") == ids
     l_new, l_cur = loss(new), (loss(cur) if same else float("inf"))
-    adopt = l_new <= l_cur + 1e-5
+    adopt = bool(np.isfinite(l_new)) and l_new < l_cur          # only if it reads the exam better
     log = json.loads(LOG.read_text()) if LOG.exists() else []
     entry = {"date": str(today), "challenger_loss": round(l_new, 5), "current_loss": round(l_cur, 5) if np.isfinite(l_cur) else None,
              "judged_on": int(len(judge)), "adopted": bool(adopt),
@@ -442,7 +456,7 @@ def retrain(today: str | None = None, epochs: int = 12) -> dict:
         n_now = D["now"].shape[1] + D["ctx"].shape[1]
         for s, m in zip(SEEDS, new):
             torch.save({"state": m.state_dict(), "leagues": D["leagues"], "ids": ids, "n_now": n_now,
-                        "trained_until": str(today)}, DIR / f"v2-mind-{s}.pt")
+                        "trained_until": str(today - np.timedelta64(EXAM_DAYS, "D"))}, DIR / f"v2-mind-{s}.pt")
         _M.pop("club", None)
     log.append(entry)
     LOG.write_text(json.dumps(log, indent=1))
