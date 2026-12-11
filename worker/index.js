@@ -1,4 +1,5 @@
 // Vigil (Cloudflare Worker): serves the app and three small endpoints.
+//   /api/tickets    the two tickets of the day (CLIMB, ANCHOR), each leg settled live
 //   /api/today      every call of the day, settled live by the Machine's own rules (for notifications)
 //   /api/live       the state of the Machine's matches while they are played (ESPN)
 //   /api/headlines  raw headlines about a club, for the team-news reader (Bing News RSS)
@@ -156,6 +157,24 @@ async function today(env, ctx) {
            number_result: num.date === doc.date ? num.result || null : null, calls };
 }
 
+// ---------------------------------------------------------------- the two tickets, settled live
+// app/tickets.json (machine/tickets.py) with each leg of the day's tickets coloured from ESPN while played.
+async function tickets(env, ctx) {
+  const doc = await (await env.ASSETS.fetch(new Request("https://assets/tickets.json"))).json().catch(() => ({}));
+  const day = (doc.days || []).find(d => d.date === doc.today);
+  const legs = day ? ["climb", "anchor"].flatMap(k => (day[k] && day[k].legs) || []) : [];
+  const slugs = [...new Set(legs.map(l => l.live?.slug).filter(Boolean))];
+  const ev = slugs.length ? await live(slugs, ctx) : {};
+  for (const d of doc.days || []) for (const k of ["climb", "anchor"]) for (const l of (d[k] && d[k].legs) || []) {
+    const e = d === day && l.live && ev[l.live.event];
+    l.state = e?.state || (l.result ? "post" : "pre");
+    l.score = e?.score || null;
+    l.standing = l.result || (e && e.state !== "pre" && e.state !== "halt" ? standing(l.live, e) : null);
+    delete l.live;
+  }
+  return doc;
+}
+
 // ---------------------------------------------------------------- why: one call in plain words
 // Written by Workers AI (Cloudflare's free daily allowance), only from what the Machine itself published for
 // that match (latest.json): the call, its chance, the pattern, what the fixture says, who is missing.
@@ -276,6 +295,9 @@ export default {
         const items = parseRSS(await r.text()).map(it => ({ title: it.title, summary: it.summary, date: it.date, source: it.source }));
         return respond({ items }, 1800);
       } catch (e) { return respond({ error: String(e.message || e) }, 0); }
+    }
+    if (url.pathname === "/api/tickets") {
+      try { return respond(await tickets(env, ctx), 0); } catch (e) { return respond({ error: String(e.message || e) }, 0); }
     }
     if (url.pathname === "/api/today") {
       try { return respond(await today(env, ctx), 0); } catch (e) { return respond({ error: String(e.message || e) }, 0); }

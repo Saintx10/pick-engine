@@ -4,345 +4,144 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<meta name="description" content="BLACKBOX watches every match and speaks only when one is worth it.">
+<meta name="description" content="BLACKBOX: two tickets a day, CLIMB and ANCHOR.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>BLACKBOX</title>
 <style>
-:root{
-  --bg:#000; --ink:#e9e9e6; --dim:#8a8a86; --faint:#3a3a38; --line:#1c1c1b;
-  --y:#f3c623; --win:#f2f2ee; --loss:#e5484d; --void:#6b6b68;
-  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Roboto Mono","Liberation Mono",monospace;
-}
+:root{--bg:#000;--ink:#ececE8;--dim:#7d7d79;--faint:#2a2a28;--y:#f3c623;--win:#fff;--loss:#e5484d;--void:#5f5f5c;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Roboto Mono","Liberation Mono",monospace}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--bg);color:var(--ink);font:14px/1.5 var(--mono);-webkit-text-size-adjust:100%}
-body{padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 84px);max-width:640px;margin:0 auto}
+body{padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 40px);max-width:560px;margin:0 auto}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-[hidden]{display:none!important}
-
-/* the head: one line of type, the clock, what it is doing */
-header{display:flex;justify-content:space-between;align-items:baseline;letter-spacing:.14em;font-size:12px;color:var(--dim)}
-header b{color:var(--ink);font-weight:600;letter-spacing:.32em}
-.status{margin:10px 0 22px;font-size:12px;color:var(--dim);letter-spacing:.04em}
-.status i{font-style:normal;color:var(--y)}
-.cursor::after{content:"_";animation:blink 1.1s steps(1) infinite;color:var(--y)}
-@keyframes blink{50%{opacity:0}}
-
-/* the frame: four corners, no box. Yellow while it is still to play, white when it landed, red when it missed */
-.frame{--c:var(--y);position:relative;padding:14px 16px 13px;margin:0 0 14px;
-  background:
-    linear-gradient(var(--c),var(--c)) top left/14px 1.5px no-repeat,
-    linear-gradient(var(--c),var(--c)) top left/1.5px 14px no-repeat,
-    linear-gradient(var(--c),var(--c)) top right/14px 1.5px no-repeat,
-    linear-gradient(var(--c),var(--c)) top right/1.5px 14px no-repeat,
-    linear-gradient(var(--c),var(--c)) bottom left/14px 1.5px no-repeat,
-    linear-gradient(var(--c),var(--c)) bottom left/1.5px 14px no-repeat,
-    linear-gradient(var(--c),var(--c)) bottom right/14px 1.5px no-repeat,
-    linear-gradient(var(--c),var(--c)) bottom right/1.5px 14px no-repeat}
-.frame.win{--c:var(--win)} .frame.lose{--c:var(--loss)} .frame.push,.frame.off{--c:var(--void)}
-.frame.big{padding:18px 18px 16px}
-.frame.tap{cursor:pointer}
-.k{font-size:11px;letter-spacing:.12em;color:var(--dim);text-transform:uppercase;display:flex;justify-content:space-between;gap:10px}
-.k .st{color:var(--y)} .k .st.win{color:var(--win)} .k .st.lose{color:var(--loss)} .k .st.push,.k .st.off{color:var(--void)}
-.teams{margin-top:4px;color:var(--dim)}
-.call{font-size:19px;line-height:1.3;margin:8px 0 6px;color:var(--ink);font-weight:600}
-.big .call{font-size:23px}
-.meta{font-size:12.5px;color:var(--dim)}
-.meta b{color:var(--ink);font-weight:600}
-.longer{margin-top:10px;padding-top:9px;border-top:1px dashed var(--faint);font-size:12.5px;color:var(--dim);display:flex;justify-content:space-between;gap:10px}
-.longer span:first-child{color:#cfcfcb}
-.longer span:last-child{white-space:nowrap}
-.more{margin-top:12px;font-size:12.5px;color:#cfcfcb}
-.more p{margin:0 0 8px}
-.d{color:var(--dim)}
-.why{color:var(--ink)}
-.why.wait::after{content:" …";color:var(--y)}
-h2{font-size:11px;letter-spacing:.16em;color:var(--dim);font-weight:400;margin:26px 0 12px;text-transform:uppercase;display:flex;justify-content:space-between}
-.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
-.row span:first-child{color:#cfcfcb;min-width:0;overflow-wrap:anywhere}
-.row span:last-child{white-space:nowrap;color:var(--dim);text-align:right}
-.y{color:var(--y)!important} .w{color:var(--win)!important} .r{color:var(--loss)!important} .g{color:var(--void)!important}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px;margin:6px 0 4px}
-.grid div{font-size:11px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
-.grid div b{display:block;font-size:20px;color:var(--ink);letter-spacing:0;font-weight:600;margin-top:2px;text-transform:none}
-.note{font-size:12px;color:var(--dim);margin:10px 0}
-.empty{color:var(--dim);padding:30px 0;text-align:center}
-.btn{font-size:11px;letter-spacing:.12em;color:var(--y);text-transform:uppercase;padding:4px 0}
-.toggle{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
-.toggle input{accent-color:var(--y)}
-
-nav{position:fixed;left:0;right:0;bottom:0;background:rgba(0,0,0,.94);border-top:1px solid var(--line);
-  display:flex;justify-content:center;gap:34px;padding:12px 0 calc(env(safe-area-inset-bottom) + 12px);backdrop-filter:blur(6px)}
-nav button{font-size:11px;letter-spacing:.22em;color:var(--dim);padding:4px 2px}
-nav button[aria-current=page]{color:var(--ink);box-shadow:0 1.5px 0 var(--y)}
+header{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--dim);letter-spacing:.14em;margin-bottom:26px}
+header b{color:var(--ink);font-weight:600;letter-spacing:.34em}
+.t{--c:var(--y);position:relative;padding:18px 18px 14px;margin:0 0 22px;
+  background:linear-gradient(var(--c),var(--c)) top left/16px 1.5px no-repeat,linear-gradient(var(--c),var(--c)) top left/1.5px 16px no-repeat,
+  linear-gradient(var(--c),var(--c)) top right/16px 1.5px no-repeat,linear-gradient(var(--c),var(--c)) top right/1.5px 16px no-repeat,
+  linear-gradient(var(--c),var(--c)) bottom left/16px 1.5px no-repeat,linear-gradient(var(--c),var(--c)) bottom left/1.5px 16px no-repeat,
+  linear-gradient(var(--c),var(--c)) bottom right/16px 1.5px no-repeat,linear-gradient(var(--c),var(--c)) bottom right/1.5px 16px no-repeat}
+.t.win{--c:var(--win)} .t.lose{--c:var(--loss)} .t.void{--c:var(--void)}
+.top{display:flex;justify-content:space-between;align-items:baseline}
+.name{font-size:12px;letter-spacing:.3em;color:var(--y)}
+.t.win .name{color:var(--win)} .t.lose .name{color:var(--loss)}
+.st{font-size:11px;letter-spacing:.16em;color:var(--dim)}
+.odds{font-size:44px;font-weight:600;line-height:1.1;margin:6px 0 2px;letter-spacing:-.01em}
+.sub{font-size:12px;color:var(--dim);margin-bottom:12px}
+.leg{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--faint)}
+.leg .what{font-size:14.5px;color:var(--ink)}
+.leg .who{font-size:12px;color:var(--dim);margin-top:2px}
+.leg .r{text-align:right;white-space:nowrap;font-size:13px}
+.leg .r small{display:block;font-size:11.5px;color:var(--dim);margin-top:2px}
+.leg.win .what{color:var(--win)} .leg.lose .what{color:var(--loss)} .leg.void .what{color:var(--void)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--faint);margin-left:6px;vertical-align:1px}
+.leg.in .dot{background:var(--y);animation:pulse 1.6s infinite} .leg.win .dot{background:var(--win)} .leg.lose .dot{background:var(--loss)} .leg.void .dot{background:var(--void)}
+@keyframes pulse{50%{opacity:.3}}
+.foot{display:flex;justify-content:space-between;margin-top:10px;font-size:11px;letter-spacing:.12em;color:var(--dim)}
+.foot button{color:var(--y);letter-spacing:.12em}
+.empty{color:var(--dim);font-size:13px;padding:8px 0 4px}
+h2{font-size:11px;letter-spacing:.2em;color:var(--dim);font-weight:400;margin:34px 0 10px}
+.rec{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--faint);font-size:13px}
+.rec span:last-child{color:var(--dim);text-align:right}
+.days{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 2px}
+.days i{width:12px;height:12px;border:1px solid var(--faint)}
+.days i.win{background:var(--win);border-color:var(--win)} .days i.lose{background:var(--loss);border-color:var(--loss)} .days i.void{background:var(--void)}
+.past{padding:9px 0;border-top:1px solid var(--faint);font-size:12.5px;color:var(--dim)}
+.past b{color:var(--ink);font-weight:500} .past .w{color:var(--win)} .past .l{color:var(--loss)}
+.how{font-size:12px;color:var(--dim);margin-top:30px;line-height:1.6}
 </style>
 </head>
 <body>
 <header><b>BLACKBOX</b><span id="clock"></span></header>
-<p class="status" id="status"><span class="cursor">observing</span></p>
-<main>
-  <section data-tab="today" id="tab-today"></section>
-  <section data-tab="record" id="tab-record" hidden></section>
-  <section data-tab="mind" id="tab-mind" hidden></section>
-</main>
-<nav>
-  <button data-go="today">TODAY</button>
-  <button data-go="record">RECORD</button>
-  <button data-go="mind">MIND</button>
-</nav>
+<main id="main"><p class="empty">Reading today…</p></main>
 <script>
-"use strict";
 const $ = s => document.querySelector(s);
 const TZ = "Africa/Lagos";
-const NATIVE = window.VigilApp || null;           // the Android shell, when present
+const NATIVE = window.VigilApp || null;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = (iso, o) => new Date(iso).toLocaleString("en-GB", {timeZone: TZ, ...o});
 const hhmm = iso => iso ? fmt(iso, {hour: "2-digit", minute: "2-digit"}) : "";
-const pct = p => p == null ? "" : Math.round(p * 100) + "%";
+const day = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", {weekday: "short", day: "numeric", month: "short"});
 const odd = x => x == null ? "" : Number(x).toFixed(2);
-const n0 = x => Number(x || 0).toLocaleString("en-GB");
 const get = u => fetch(u, {cache: "no-store"}).then(r => r.ok ? r.json() : null).catch(() => null);
-const store = { get(k, d=null){ try { const v = localStorage.getItem(k); return v === null ? d : v; } catch { return d; } },
-                set(k, v){ try { localStorage.setItem(k, v); } catch {} } };
-const RES = {win: "LANDED", lose: "MISSED", push: "VOID"};
-const mark = r => r === "win" ? "w" : r === "lose" ? "r" : r === "push" ? "g" : "";
+const UNIT = m => /card/i.test(m) ? " cards" : /booking/i.test(m) ? " booking points" : /corner/i.test(m) ? " corners" : " goals";
 
-// a call in plain words: names in place of Home and Away, units on bare lines
-const UNIT = m => /card/i.test(m) ? " cards" : /booking/i.test(m) ? " booking pts" : /corner/i.test(m) ? " corners" : " goals";
-function said(c, f){
-  if (c.label) return c.label;
-  const m = (c.market || "").replace(/^Home Team\b/, f.home).replace(/^Away Team\b/, f.away).replace(/^Home\b/, f.home).replace(/^Away\b/, f.away);
-  let s = c.selection || "";
-  if (s === "Home") s = f.home; else if (s === "Away") s = f.away;
-  else if (/^(Over|Under) [\d.]+$/.test(s)) {
-    s += UNIT(c.market || "");
-    const m2 = m.replace(/\s*-?\s*(Over\/Under|O\/U)$/i, "").trim();
-    return m2 && !/^(Corners|Bookings|Total Booking Points|Cards)$/i.test(m2) ? `${m2} · ${s}` : s;
+// a leg in plain words: club names for Home and Away, units on bare lines
+function said(l){
+  const m = (l.market || "").replace(/^Home Team\b/, l.home).replace(/^Away Team\b/, l.away).replace(/^Home\b/, l.home).replace(/^Away\b/, l.away);
+  let s = l.selection || "";
+  if (s === "Home") s = l.home; else if (s === "Away") s = l.away;
+  if (/^Corners 1X2$/i.test(l.market || "")) return s === "Draw" ? "Level on corners" : `${s} win the corners`;
+  if (/^(Over|Under) [\d.]+$/.test(s)) {
+    s += UNIT(l.market || "");
+    const m2 = m.replace(/\s*-?\s*(Over\/Under|O\/U)$/i, "").replace(/^(Total )?(Corners|Bookings|Cards|Goals)$/i, "").trim();
+    return m2 ? `${m2}: ${s}` : s;
   }
-  return `${m} · ${s}`;
-}
-const ago = iso => { const m = Math.round((Date.now() - new Date(iso)) / 6e4);
-  return m < 60 ? `${Math.max(m, 1)}m ago` : m < 1440 ? `${Math.round(m / 60)}h ago` : `${Math.round(m / 1440)}d ago`; };
-
-let D = {doc: {}, one: {}, num: {}, rec: {}, judge: {}, school: null};
-let LIVE = {};       // fixture_id -> {state, score, standing}, from the worker
-const OPEN = new Set();
-const WHY = {};
-
-async function load(){
-  const [doc, one, num, rec, judge, school] = await Promise.all(
-    ["latest.json", "finch.json", "number.json", "record.json", "judge.json", "school.json"].map(get));
-  D = {doc: doc || {}, one: one || {}, num: num || {}, rec: rec || {}, judge: judge || {}, school: school || null};
+  return `${s} · ${m}`;
 }
 
-function tick(){ $("#clock").textContent = fmt(new Date(), {hour: "2-digit", minute: "2-digit"}) + " WAT"; }
+let T = null;
+async function load(){ T = (await get("api/tickets")) || (await get("tickets.json")) || T; render(); }
 
-function statusLine(){
-  const d = D.doc, j = D.judge;
-  const calls = (d.fixtures || []).length;
-  const live = Object.values(LIVE).filter(x => x.state === "in").length;
-  const parts = [`${d.studied || 0} watched`, `<i>${calls}</i> call${calls === 1 ? "" : "s"}`];
-  if (live) parts.push(`<i>${live}</i> live`);
-  if (j.rows) parts.push(`learned from ${n0(j.rows)} results`);
-  $("#status").innerHTML = parts.join(" · ") + (d.generated_at ? ` · ${ago(d.generated_at)}` : "");
+function state(t){
+  if (!t.legs?.length) return "";
+  const st = t.legs.map(l => l.standing || l.result);
+  if (st.includes("lose") || t.result === "lose") return "lose";
+  if (t.result === "win" || st.every(x => x === "win" || x === "void")) return st.some(x => x === "win") ? "win" : "void";
+  return t.legs.some(l => l.state === "in") ? "in" : "";
 }
+const WORD = {win: "LANDED", lose: "FELL", void: "VOID", in: "PLAYING", "": "TO PLAY"};
 
-/* ------------------------------------------------------------------ today */
-function state(fid, result){
-  if (result) return {cls: result, text: RES[result] || ""};
-  const L = LIVE[fid];
-  if (L?.state === "in") return {cls: L.standing === "lose" ? "lose" : "", text: `LIVE ${L.score || ""}`.trim()};
-  if (L?.state === "halt") return {cls: "off", text: "HALTED"};
-  return null;
-}
-
-function card(f, c, opts = {}){
-  const fid = f.fixture_id, key = fid + (opts.key || "");
-  const st = c.withdrawn ? {cls: "off", text: "WITHDRAWN"} : state(fid, c.result);
-  const chance = c.judged ?? c.chance ?? c.p_base;
-  const worth = c.worth_at ?? (chance ? 1 / chance : null);
-  const ln = opts.big ? null : f.stretch;
-  const lst = ln && state(fid, ln.result);
-  return `<article class="frame tap ${st?.cls || ""} ${opts.big ? "big" : ""}" data-open="${esc(key)}" data-fid="${esc(fid)}">
-    <div class="k"><span>${hhmm(f.kickoff)} · ${esc(f.competition || "")}</span>${st ? `<span class="st ${st.cls}">${esc(st.text)}</span>` : ""}</div>
-    ${opts.big ? `<div class="k" style="margin-top:6px"><span class="y">${esc(opts.big)}</span></div>` : ""}
-    <div class="teams">${esc(f.home)} v ${esc(f.away)}</div>
-    <div class="call">${esc(said(c, f))}</div>
-    <div class="meta"><b>${pct(chance)}</b> to win · worth it at <b>${odd(worth)}+</b>${c.withdrawn_reason ? ` · ${esc(c.withdrawn_reason)}` : ""}</div>
-    ${ln ? `<div class="longer"><span>longer · ${esc(said(ln, f))}</span><span class="${mark(lst?.cls)}">${pct(ln.chance)} · ${odd(ln.worth_at)}+${lst ? " · " + esc(lst.text) : ""}</span></div>` : ""}
-    ${OPEN.has(key) ? detail(f, c) : ""}
-  </article>`;
-}
-
-function detail(f, c){
-  const out = [];
-  const w = WHY[f.fixture_id];
-  if (w !== null) out.push(`<p class="why ${w === undefined ? "wait" : ""}">${w ? esc(w) : "reading the match"}</p>`);
-  if (f.story) out.push(`<p><span class="d">pattern</span> ${esc(f.story)}</p>`);
-  for (const t of (f.testimony || []).slice(0, 3)) out.push(`<p><span class="d">${esc(t.witness)}</span> ${esc(t.says)}</p>`);
-  const ab = f.absences || {};
-  for (const side of ["home", "away"]) {
-    const gone = (ab[side]?.out || []).filter(x => x.verdict && x.verdict !== "rotation").slice(0, 3);
-    if (gone.length) out.push(`<p><span class="d">missing</span> ${esc(f[side])}: ${gone.map(x => esc(x.name)).join(", ")}</p>`);
+function ticket(key, t, meta){
+  const s = state(t);
+  let h = `<section class="t ${s}"><div class="top"><span class="name">${esc(t.name)}</span><span class="st">${t.legs?.length ? WORD[s] : ""}</span></div>`;
+  if (!t.legs?.length) return h + `<p class="sub" style="margin-top:8px">${esc(meta.line)}</p><p class="empty">${esc(t.note || "No ticket today.")}</p></section>`;
+  h += `<div class="odds">${odd(t.odds)}</div><p class="sub">${t.legs.length} ${t.legs.length === 1 ? "leg" : "legs"}${t.chance ? ` · ${Math.round(t.chance * 100)}% chance it lands, by its own reckoning` : ""}</p>`;
+  for (const l of t.legs) {
+    const ls = l.standing || l.result || (l.state === "in" ? "in" : "");
+    h += `<div class="leg ${ls}"><div><div class="what">${esc(said(l))}</div><div class="who">${esc(l.home)} v ${esc(l.away)}</div></div>
+      <div class="r">${odd(l.odds)}<span class="dot"></span><small>${l.score ? esc(l.score) : hhmm(l.kickoff)}</small></div></div>`;
   }
-  const sc = (f.scores || [])[0];
-  if (sc) out.push(`<p><span class="d">likeliest score</span> ${esc(sc.score)} (${pct(sc.p)})</p>`);
-  if (f.n_sims) out.push(`<p class="d">${n0(f.n_sims)} simulated matches · held in ${c.held ?? "?"} of 12 readings · its own chance ${pct(c.chance ?? c.p_base)}, judged ${pct(c.judged ?? c.chance ?? c.p_base)}</p>`);
-  return `<div class="more">${out.join("")}</div>`;
+  return h + `<div class="foot"><span>${esc(meta.line).toUpperCase()}</span><button data-copy="${key}">COPY</button></div></section>`;
 }
 
-function renderToday(){
-  const d = D.doc, box = $("#tab-today");
-  const fx = [...(d.fixtures || [])].sort((a, b) => (a.kickoff || "").localeCompare(b.kickoff || ""));
-  const one = D.one?.one && D.one.date === d.date ? D.one.one : null;
-  const num = D.num?.date === d.date && (D.num.legs || []).length ? D.num : null;
+function render(){
+  const box = $("#main");
+  if (!T || !T.days) { box.innerHTML = `<p class="empty">Nothing to show yet. The first tickets come with tonight's run.</p>`; return; }
+  const today = T.days.find(d => d.date === T.today) || {};
   let h = "";
-  if (one) {
-    const f = (d.fixtures || []).find(x => x.fixture_id === one.fixture_id);
-    const same = f && f.pick.market === one.market && f.pick.selection === one.selection;
-    h += card({...one, ...(f || {})}, {...one, chance: one.p_base, judged: same ? f.pick.judged : null, worth_at: same ? f.pick.worth_at : null},
-              {big: "the one", key: ":one"});
-  }
-  if (!fx.length) h += `<p class="empty">Nothing worth calling ${d.date ? "for " + fmt(d.date + "T12:00:00Z", {weekday: "long", day: "numeric", month: "short"}) : "yet"}.<br>It watched ${d.studied || 0} matches and stayed quiet.</p>`;
-  else h += `<h2><span>calls</span><span>${fx.length}</span></h2>` + fx.map(f => card(f, f.pick)).join("");
-  if (num) {
-    const open = OPEN.has("acca");
-    h += `<h2><span>acca</span><span>×${odd(num.number)}</span></h2>
-      <div class="frame tap ${num.result || ""}" data-open="acca">
-        <div class="k"><span>${num.legs.length} legs${num.name ? " · " + esc(num.name) : ""}</span><span class="${mark(num.result)}">${num.result ? RES[num.result] : open ? "less" : "show"}</span></div>
-        <div class="meta" style="margin-top:6px">all ${num.legs.length} must land, at about ×${odd(num.number)}</div>
-        ${open ? `<div class="more">${num.legs.map(l => `<div class="row"><span>${esc(l.home)} v ${esc(l.away)}<br>${esc(said(l, l))}</span><span class="${mark(l.result)}">${odd(l.min_odds)}${l.result === "win" ? " ✓" : l.result === "lose" ? " ✗" : ""}</span></div>`).join("")}
-          <button class="btn" data-copy="acca" style="margin-top:10px">copy legs</button></div>` : ""}
-      </div>`;
-  }
-  const longers = (d.irrelevant || []).filter(q => q.stretch);
-  if (longers.length) {
-    h += `<h2><span>no call · a longer one</span><span>${longers.length}</span></h2>` + longers.map(q => {
-      const st = state(q.fixture_id, q.stretch.result);
-      return `<div class="row"><span>${hhmm(q.kickoff)} ${esc(q.home)} v ${esc(q.away)}<br>${esc(said(q.stretch, q))}</span><span class="${mark(st?.cls)}">${pct(q.stretch.chance)} · ${odd(q.stretch.worth_at)}+${st ? "<br>" + esc(st.text) : ""}</span></div>`;
-    }).join("");
-  }
-  box.innerHTML = h + `<p class="note">Worth it at: the lowest price that pays over time, from its judged chance. Take a call only where the price offered is that or more.</p>`;
-}
+  for (const k of ["climb", "anchor"]) h += ticket(k, today[k] || {name: T.tickets[k].name, legs: []}, T.tickets[k]);
 
-/* ------------------------------------------------------------------ record */
-function money(calls){
-  const s = calls.filter(c => (c.result === "win" || c.result === "lose") && c.odds);
-  if (!s.length) return null;
-  const won = s.filter(c => c.result === "win").length, lost = s.length - won;
-  const units = s.reduce((a, c) => a + (c.result === "win" ? c.odds - 1 : -1), 0);
-  const avg = s.reduce((a, c) => a + c.odds, 0) / s.length;
-  return {n: s.length, won, lost, units, avg, need: 1 / avg, rate: won / s.length};
-}
-function renderRecord(){
-  const days = D.rec.days || [], box = $("#tab-record");
-  if (!days.length) { box.innerHTML = `<p class="empty">No record yet.</p>`; return; }
-  const M = money(days.flatMap(d => d.calls)), L = money(days.flatMap(d => d.longer || []));
-  let h = "";
-  if (M) h += `<div class="grid">
-      <div>landed<b>${M.won} / ${M.n}</b></div><div>rate<b>${Math.round(M.rate * 100)}%</b></div>
-      <div>needed at ${odd(M.avg)}<b>${Math.round(M.need * 100)}%</b></div>
-      <div>1 unit on each<b class="${M.units >= 0 ? "" : "r"}">${M.units >= 0 ? "+" : ""}${M.units.toFixed(1)}</b></div></div>
-    <p class="note">At the price it called. A call makes money only if it lands more often than its price needs. ${M.rate >= M.need ? "So far it has." : "So far it hasn't, which is why each call now shows the higher price it is worth taking at."}</p>`;
-  if (L) h += `<h2><span>the longer ones</span><span>${L.won} / ${L.n}</span></h2>
-    <p class="note">Landed ${Math.round(L.rate * 100)}% at about ${odd(L.avg)}, which needs ${Math.round(L.need * 100)}%: ${L.units >= 0 ? "+" : ""}${L.units.toFixed(1)} units.</p>`;
-  for (const d of days) {
-    const rows = d.calls.map(c => [c, ""]).concat((d.longer || []).map(c => [c, "longer · "]));
-    if (!rows.length) continue;
-    h += `<h2><span>${fmt(d.date + "T12:00:00Z", {weekday: "short", day: "numeric", month: "short"})}</span><span>${d.won}–${d.lost}${d.open ? ` · ${d.open} open` : ""}${d.rules ? " · " + esc(d.rules) : ""}</span></h2>` +
-      rows.map(([c, pre]) => `<div class="row"><span>${esc(c.home)} v ${esc(c.away)}<br>${pre}${esc(said(c, c))}</span><span class="${mark(c.result)}">${odd(c.odds)}${c.result === "win" ? " ✓" : c.result === "lose" ? " ✗" : c.withdrawn ? " withdrawn" : c.result === "push" ? " void" : ""}${c.score ? "<br>" + esc(c.score) : ""}</span></div>`).join("");
+  const past = T.days.filter(d => d.date !== T.today);
+  h += `<h2>THE RECORD</h2>`;
+  for (const k of ["climb", "anchor"]) {
+    const r = T.record?.[k] || {played: 0, landed: 0};
+    const sq = T.days.slice().reverse().map(d => d[k]?.legs?.length ? `<i class="${d[k].result || ""}" title="${d.date}"></i>` : "").join("");
+    h += `<div class="rec"><span>${esc(T.tickets[k].name)}</span><span>${r.played ? `${r.landed} of ${r.played} landed · it expected ${r.expected}` : "no results yet"}</span></div><div class="days">${sq}</div>`;
   }
+  for (const d of past.slice(0, 14)) {
+    const bit = k => { const t = d[k]; if (!t?.legs?.length) return `${T.tickets[k].name} none`;
+      const c = t.result === "win" ? "w" : t.result === "lose" ? "l" : "";
+      return `${T.tickets[k].name} <span class="${c}">${odd(t.odds)} ${t.result === "win" ? "landed" : t.result === "lose" ? "fell" : t.result === "void" ? "void" : "open"}</span>`; };
+    h += `<div class="past"><b>${day(d.date)}</b> · ${bit("climb")} · ${bit("anchor")}</div>`;
+  }
+  h += `<p class="how">Each leg is the Machine's own chance from 60,000 simulations of the match, priced by itself. No bookmaker prices, no tipsters. No leg is under 1.25. It searches every match and every option for the combination most likely to land at the ticket's odds, and every night it learns from what really happened.</p>`;
   box.innerHTML = h;
 }
 
-/* ------------------------------------------------------------------ mind */
-const PREFS = Object.assign({picks: true, one: true, results: true, evidence: true, updates: true, kickoffs: true},
-  JSON.parse(store.get("vigil.prefs", "{}") || "{}"));
-const sendPrefs = () => { try { NATIVE?.prefs?.(JSON.stringify(PREFS)); } catch {} };
-const season = s => `${s.slice(0, 4)}/${String((+s.slice(2, 4) + 1) % 100).padStart(2, "0")}`;
-function renderMind(){
-  const j = D.judge || {}, s = D.school, box = $("#tab-mind");
-  let h = `<p class="note" style="margin-top:0">It reads every match, plays it out 60,000 ways, and calls only what holds in all twelve readings. Every night it grades itself and learns how far to trust its own chances. Bookmakers' prices decide nothing.</p>`;
-  h += `<h2><span>what it has learned</span><span>${j.nights ? j.nights + " nights" : ""}</span></h2>`;
-  h += (j.lessons || []).length ? j.lessons.map(l => `<div class="row"><span>${esc(l)}</span><span></span></div>`).join("") : `<p class="note">Still collecting results.</p>`;
-  if (j.check) h += `<p class="note">Its own test: taught without the last ${j.check.nights} nights, then checked on them (${n0(j.check.n)} results). It had said ${pct(j.check.said)}, judged ${pct(j.check.judged)}, and ${pct(j.check.won)} won. ${j.check.better ? "The judged chances were closer to the truth." : "This time the judged chances were no closer."}</p>`;
-  h += `<h2><span>school</span><span>old matches, blind</span></h2>`;
-  if (s && s.matches) {
-    h += `<p class="note">Each season taught only on the seasons before it, then shown ${n0(s.matches)} old matches without their results: ${n0(s.answers)} answers, every one checked against what happened.</p>`;
-    for (const r of s.record || []) {
-      const c = r.call_judged || {}, l = r.longer || {};
-      h += `<div class="row"><span>${season(r.season)} · ${n0(r.matches)} matches<br>calls ${pct(c.won)} landed (judged ${pct(c.said)}) · longer ${pct(l.won)} (judged ${pct(l.said)})</span><span>${c.n ? `${c.return_at_worth >= 0 ? "+" : ""}${Math.round(c.return_at_worth * 100)}%` : ""}</span></div>`;
-    }
-    h += `<p class="note">The % on the right: return if every call had been taken at exactly its worth-it price. Near zero means its chances were honest.</p>`;
-    h += (s.lessons || []).slice(1).map(l => `<div class="row"><span>${esc(l)}</span><span></span></div>`).join("");
-  } else h += `<p class="note">Its first school day is the 2nd of the month: it relearns the last four seasons blind and checks every answer.</p>`;
-  h += `<h2><span>limits</span><span></span></h2>
-    <p class="note">It is a model, not a mind. It learns from results; it doesn't understand football, and it can't see what its data doesn't hold, like a late injury or a dressing-room row. A good run can still be luck. The record is the only honest test.</p>`;
-  if (NATIVE) h += `<h2><span>notifications</span><span></span></h2>` + [["picks", "new calls"], ["one", "the one"], ["kickoffs", "kick-offs"], ["results", "results"]]
-    .map(([k, t]) => `<label class="toggle"><span>${t}</span><input type="checkbox" data-pref="${k}" ${PREFS[k] ? "checked" : ""}></label>`).join("");
-  box.innerHTML = h;
-}
-
-/* ------------------------------------------------------------------ the reason, written by a free model on the server */
-async function why(fid){
-  if (fid in WHY) return;
-  WHY[fid] = undefined;
-  const r = await get(`/api/why?id=${encodeURIComponent(fid)}`);
-  WHY[fid] = r?.why || null;
-  render();
-}
-
-/* ------------------------------------------------------------------ live */
-async function pollLive(){
-  const r = await get("/api/today");
-  for (const c of r?.calls || []) if (c.fixture_id) LIVE[c.fixture_id] = {state: c.state, score: c.score, standing: c.standing};
-  statusLine();
-  if (CUR === "today") render();
-  clearTimeout(pollLive.t);
-  pollLive.t = setTimeout(pollLive, Object.values(LIVE).some(x => x.state === "in") ? 45e3 : 300e3);
-}
-
-/* ------------------------------------------------------------------ navigation */
-let CUR = null;
-const TABS = {today: renderToday, record: renderRecord, mind: renderMind};
-function render(){ TABS[CUR]?.(); }
-function show(tab, push = true){
-  tab = {brief: "today", machine: "today", finch: "today", number: "today"}[tab] || tab;
-  if (!TABS[tab]) tab = "today";
-  if (push && CUR !== tab) history.pushState({tab}, "", "#" + tab);
-  CUR = tab;
-  store.set("blackbox.tab", tab);
-  document.querySelectorAll("[data-tab]").forEach(s => s.hidden = s.dataset.tab !== tab);
-  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "page" : "false"));
-  render();
-  window.scrollTo(0, 0);
-}
-window.addEventListener("popstate", e => show(e.state?.tab || location.hash.slice(1), false));
 document.addEventListener("click", e => {
-  const go = e.target.closest("[data-go]");
-  if (go) return show(go.dataset.go);
-  const cp = e.target.closest("[data-copy]");
-  if (cp) {
-    const n = D.num, text = `Acca x${odd(n.number)}\n` + n.legs.map(l => `${l.home} v ${l.away}: ${said(l, l)} (${odd(l.min_odds)})`).join("\n");
-    try { if (NATIVE?.copy) NATIVE.copy(text); else navigator.clipboard?.writeText(text); cp.textContent = "copied"; } catch {}
-    return;
-  }
-  const o = e.target.closest("[data-open]");
-  if (o) {
-    const k = o.dataset.open;
-    OPEN.has(k) ? OPEN.delete(k) : OPEN.add(k);
-    if (OPEN.has(k) && o.dataset.fid) why(o.dataset.fid);
-    render();
-  }
+  const b = e.target.closest("[data-copy]");
+  if (!b || !T) return;
+  const t = (T.days.find(d => d.date === T.today) || {})[b.dataset.copy];
+  if (!t?.legs?.length) return;
+  const text = `${t.name} ${odd(t.odds)}\n` + t.legs.map(l => `${l.home} v ${l.away}: ${said(l)} (${odd(l.odds)})`).join("\n");
+  try { if (NATIVE?.copy) NATIVE.copy(text); else navigator.clipboard?.writeText(text); b.textContent = "COPIED"; } catch {}
 });
-document.addEventListener("change", e => {
-  const p = e.target.dataset?.pref;
-  if (p) { PREFS[p] = e.target.checked; store.set("vigil.prefs", JSON.stringify(PREFS)); sendPrefs(); }
-});
-document.addEventListener("visibilitychange", () => { if (!document.hidden) load().then(() => { statusLine(); render(); pollLive(); }); });
-
+const tick = () => { $("#clock").textContent = fmt(new Date(), {weekday: "short", day: "numeric", month: "short"}).toUpperCase() + " · " + fmt(new Date(), {hour: "2-digit", minute: "2-digit"}); };
 tick(); setInterval(tick, 15e3);
-load().then(() => { statusLine(); show(location.hash.slice(1) || store.get("blackbox.tab") || "today", false); sendPrefs(); pollLive(); });
+load(); setInterval(() => { if (!document.hidden) load(); }, 60e3);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
 </body>

@@ -165,6 +165,10 @@ jobs:
       - name: Team-sheet check (confirmed XIs + fresh price, about an hour before kickoff)
         if: env.MODE == 'teamsheet'
         run: python -m machine.finch teamsheet
+      - name: The two tickets (CLIMB and ANCHOR; graded, and today's made once; machine/tickets.py)
+        if: env.SKIP != 'true'
+        continue-on-error: true
+        run: python -m machine.tickets
       - name: Save the Machine's memory
         if: env.SKIP != 'true'
         run: |
