@@ -8,7 +8,7 @@ test it could not have cheated on.
 
 From those answers the judge (machine/judge.py) learns where the Machine's chances run high or low by kind of
 market, and the school keeps its own record of the calls it would have made:
-- the call: in each match, the market most likely to win at a price of 1.30 or more (the Machine's own price,
+- the call: in each match, the market most likely to win at a price of 1.25 or more (the Machine's own price,
   its chance with a 5% margin), and
 - the longer one: the strongest market whose chance sits between 45% and 58% (worth it at 1.72 to 2.22),
 each judged only by a judge that learned from the seasons before it.
@@ -45,7 +45,7 @@ EPOCHS = 8
 SEED = 7
 BAND = (0.30, 0.97)       # answers it learns from: a chance of 30% to 97% (the rest are never close to a call)
 FIT_ROWS = 1_500_000      # the judge learns from a random sample this big (all of them if fewer)
-FLOOR = 1.30              # the call: the Machine's own price at least this
+FLOOR = 1.25              # the call: the Machine's own price at least this (the Doctrine's floor)
 MARGIN_FAIR = 0.95
 
 

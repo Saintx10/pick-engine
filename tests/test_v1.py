@@ -91,8 +91,8 @@ def test_a_pick_is_never_chosen_because_its_price_is_short_and_silent_matches_ge
             "p_base": 0.72, "above_normal": 0.15}
     two = {"id": "b", "market": "1X2", "selection": "Away", "min_odds": 1.95, "strength": 0.25, "room": 0.11,
            "p_base": 0.52, "above_normal": 0.25}
-    assert finch.DOCTRINE.min_odds == 1.30                   # Admin, 7 Dec: every call at 1.30 or more
-    assert [c["id"] for c in finch.prefer([low, safe, two])] == ["b", "s"]   # under 1.30 never; 1.95 knows more
+    assert finch.DOCTRINE.min_odds == 1.25                   # Michael, 11 Dec (D4): every call at 1.25 or more
+    assert [c["id"] for c in finch.prefer([low, safe, two])] == ["b", "s"]   # under 1.25 never; 1.95 knows more
     sims = [{"survivors": finch.prefer([low, safe, two])}, {"survivors": [low]}]
     finch.diversify(sims)
     assert sims[0]["pick"]["id"] == "b"                      # the 1.95 call that knows more beats the "safer" 1.32
