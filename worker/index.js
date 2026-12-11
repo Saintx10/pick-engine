@@ -271,7 +271,12 @@ async function dayNeedsRedo(env) {
   try {
     const doc = await (await env.ASSETS.fetch(new Request("https://assets/latest.json"))).json();
     const today = new Date(Date.now() + 3600e3).toISOString().slice(0, 10);   // Lagos
-    return doc.date === today && !doc.pick_bar && !(doc.fixtures || []).length;
+    // if the night run made today's board but published nothing by mistake -> redo it;
+    // else if the board is still yesterday's after 04:00 Lagos (the night run and its backup both failed) -> run it again,
+    // once an hour until 17:00 Lagos, so the day is never left without a board when nobody is watching
+    if (doc.date === today) return !doc.pick_bar && !(doc.fixtures || []).length;
+    const h = new Date().getUTCHours();
+    return h >= 3 && h <= 16;
   } catch { return false; }
 }
 
