@@ -68,7 +68,7 @@ h2 small{color:var(--dim);letter-spacing:.14em;font-size:10.5px}
 .chips button.on{color:#000;background:var(--y);border-color:var(--y)}
 .sum{display:flex;gap:3px;margin:0 0 12px}
 .sum i{flex:1;height:6px;background:var(--line);transition:background .4s}
-.sum i.win{background:var(--win)} .sum i.lose{background:var(--loss)} .sum i.void{background:var(--void)} .sum i.in{background:var(--y)}
+.sum i.in{background:var(--y)} .sum i.win{background:var(--win)} .sum i.lose{background:var(--loss)} .sum i.void{background:var(--void)}
 .card{padding:12px 13px;margin-bottom:9px}
 .card.rise{opacity:0;animation:rise .35s ease-out forwards}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -97,8 +97,9 @@ h2 small{color:var(--dim);letter-spacing:.14em;font-size:10.5px}
 .t-void .pick .w,.leg.t-void .what,.opt.t-void .w{color:var(--void)}
 .f.in.t-win{--c:var(--win)} .f.in.t-lose{--c:var(--loss)}
 .card.in.t-win .tag,.card.in.t-win .sc{color:var(--win)} .card.in.t-lose .tag,.card.in.t-lose .sc{color:var(--loss)}
-.live{display:inline-block;font-size:9.5px;letter-spacing:.2em;color:#000;background:var(--loss);padding:1px 5px;margin-right:7px;font-weight:700;animation:blink 1.4s steps(1) infinite}
+.live{display:inline-block;font-size:9.5px;letter-spacing:.2em;color:#000;background:#fff;padding:1px 5px;margin-right:7px;font-weight:700;animation:blink 1.4s steps(1) infinite}
 .bk{display:block;font-size:10px;letter-spacing:.12em;color:var(--dim);font-weight:400;margin-top:2px;text-transform:uppercase}
+.t-win .live{background:var(--win)} .t-lose .live{background:var(--loss)}
 .min{display:block;font-size:10px;letter-spacing:.14em;color:var(--dim);font-weight:400;margin-top:1px}
 .flash{animation:flash .9s ease-out}
 @keyframes flash{0%{box-shadow:0 0 0 0 var(--c)}30%{box-shadow:0 0 22px 2px var(--c)}100%{box-shadow:none}}
@@ -110,11 +111,6 @@ h2 small{color:var(--dim);letter-spacing:.14em;font-size:10.5px}
 .leg .r small{display:block;font-size:11px;color:var(--dim);font-weight:400;margin-top:2px}
 
 .empty{color:var(--dim);font-size:12.5px;padding:10px 2px}
-.rec{display:flex;justify-content:space-between;gap:10px;padding:9px 0 6px;border-top:1px solid var(--faint);font-size:12.5px}
-.rec span:last-child{color:var(--dim)}
-.days{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 8px}
-.days i{width:11px;height:11px;border:1px solid var(--line)}
-.days i.win{background:var(--win);border-color:var(--win)} .days i.lose{background:var(--loss);border-color:var(--loss)} .days i.void{background:var(--void)}
 .how{font-size:11.5px;color:var(--dim);margin-top:26px;line-height:1.7;letter-spacing:.02em}
 
 /* 11 Dec: opening a match, the next kickoff, and MY SLIP */
@@ -149,15 +145,6 @@ h2 small{color:var(--dim);letter-spacing:.14em;font-size:10.5px}
 .mark{cursor:pointer}
 body.sync .ticker{border-color:var(--y)}
 .sub2{font-size:10.5px;letter-spacing:.18em;color:var(--dim);margin:-6px 0 10px}
-.kinds{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:6px 0 12px}
-.kinds div{position:relative;padding:9px 10px 11px;border:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;font-size:10.5px;letter-spacing:.16em;color:var(--dim);overflow:hidden}
-.kinds b{font-size:16px;color:var(--ink);letter-spacing:0}.kinds b small{font-size:11px;color:var(--dim);font-weight:400}
-.kinds i{position:absolute;left:0;bottom:0;height:3px;width:calc(var(--w) * 100%);background:var(--win);transition:width .6s}
-.pday{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--faint);font-size:12.5px;cursor:pointer}
-.pday b{font-weight:500}.pday .w{color:var(--win)}.pday .l{color:var(--loss)}
-.pday .mini{display:flex;gap:2px;margin-left:10px}.pday .mini i{width:5px;height:12px;background:var(--line)}
-.pday .mini i.win{background:var(--win)}.pday .mini i.lose{background:var(--loss)}
-.rec .w{color:var(--win)} .rec .l{color:var(--loss)}
 </style>
 </head>
 <body>
@@ -183,33 +170,15 @@ const bkTag = l => bk(l) ? `<span class="bk">${esc(bk(l))}</span>` : "";
 const copyLine = l => `${l.home} v ${l.away}: ${said(l)}${bk(l) ? ` [${bk(l)}]` : ""} (${odd(l.odds)})`;
 // settled: win, lose or void; while a match is played it stays "in" and the word says which way it is going
 const st = l => l.result || (l.state === "in" || l.state === "halt" ? "in" : l.standing || "");
-const word = l => st(l) === "in" ? (l.standing === "win" ? "WINNING" : l.standing === "lose" ? "LOSING" : "LIVE") : WORD[st(l)];
+const word = l => st(l) === "in" ? (l.standing === "win" ? "WINNING" : l.standing === "lose" ? "LOSING" : l.standing === "void" ? "LEVEL" : "LIVE") : WORD[st(l)];
 const WORD = {win: "LANDED", lose: "FELL", void: "VOID", in: "LIVE", "": "TO PLAY"};
 // how the pick reads right now: settled, or which way it is going while it is played ("" before kickoff)
-const tone = l => "t-" + (l.result || l.standing || "");
+const how = l => l.result || (l.state === "in" && l.standing === "void" ? "" : l.standing || "");
+const tone = l => "t-" + how(l);
 const minute = l => st(l) === "in" && l.minute ? l.minute : "";
 const when = l => l.score ? esc(l.score) + (minute(l) ? " " + esc(minute(l)) : "") : hhmm(l.kickoff);
 
 let T = null, seen = {}, filter = "all", opened = null, first = true, cardOpen = new Set();
-let PAST = null;
-async function loadPast(){ PAST = await get("boards/index.json?t=" + Date.now()) || []; const el = $("#past"); if (el) el.innerHTML = pastList(); }
-function pastList(){
-  const ds = (PAST || []).filter(d => d.date !== T?.board?.date).slice(0, 21);
-  if (!ds.length) return `<p class="empty">No past boards yet.</p>`;
-  return ds.map(d => `<div class="pday" data-day="${esc(d.date)}"><b>${esc(day(d.date))}</b><span style="display:flex;align-items:center"><span><span class="w">${d.landed}</span> landed · <span class="l">${d.fell}</span> fell · ${d.picks} picks</span>
-    <span class="mini">${"<i class='win'></i>".repeat(Math.min(d.landed, 20))}${"<i class='lose'></i>".repeat(Math.min(d.fell, 20))}</span></span></div>`).join("");
-}
-async function openDay(d){
-  const b = await get("boards/" + d + ".json");
-  if (!b) return;
-  const tk = (T.days || []).find(x => x.date === d) || {};
-  const el = document.createElement("div"); el.className = "sheet"; el.id = "daysheet";
-  const t = k => tk[k]?.legs?.length ? `<div class="rec"><span>${esc(T.tickets[k].name)} ${odd(tk[k].odds)}</span><span class="${tk[k].result === "win" ? "w" : tk[k].result === "lose" ? "l" : ""}">${tk[k].result === "win" ? "landed" : tk[k].result === "lose" ? "fell" : "open"}</span></div>` : "";
-  el.innerHTML = `<div class="in f"><div class="top"><span class="mark" style="font-size:12px">${esc(day(d).toUpperCase())}</span><button data-close="1" style="color:var(--y);font-size:11px;letter-spacing:.2em">CLOSE</button></div>
-    ${t("climb")}${t("anchor")}<div class="mh" style="margin-top:12px">RELEVANT</div>${(b.fixtures || []).map((p, i) => card(p, i, true)).join("") || `<p class="empty">No picks that day.</p>`}
-    ${(b.irrelevant || []).length ? `<div class="mh">IRRELEVANT</div><div class="quiet">${b.irrelevant.map((p, i) => card(p, i, true)).join("")}</div>` : ""}</div>`;
-  document.body.appendChild(el);
-}
 const buzz = () => { try { navigator.vibrate?.(8); } catch {} };
 // MY SLIP: picks the person chooses from the board, kept on this phone for the day
 const slipKey = () => "slip-" + (T?.board?.date || T?.today || "");
@@ -226,7 +195,7 @@ function findLeg(k){
   }
   return null;
 }
-async function load(){ T = (await get("api/tickets")) || (await get("tickets.json")) || T; render(); nextKick(); if (!PAST) loadPast(); }
+async function load(){ T = (await get("api/tickets")) || (await get("tickets.json")) || T; render(); nextKick(); }
 
 // numbers settle from noise, like a readout locking on
 function decode(el){
@@ -239,18 +208,26 @@ function decode(el){
 
 function tstate(t){
   if (!t?.legs?.length) return "";
-  const s = t.legs.map(st);
-  if (s.includes("lose") || t.result === "lose") return "lose";
-  if (t.result === "win" || s.every(x => x === "win" || x === "void")) return s.some(x => x === "win") ? "win" : "void";
-  return s.includes("in") ? "in" : "";
+  return group(t.legs, t.result).cls;
+}
+// a ticket or slip as a whole: red once any leg is going badly or fell, green while every leg that has
+// started is going well (and once it lands), white before anything starts
+function group(legs, result){
+  const h = legs.map(how), live = legs.some(l => st(l) === "in");
+  if (result === "lose" || h.includes("lose")) return {cls: (live && result !== "lose" ? "in " : "") + "lose", word: live && result !== "lose" ? "LOSING" : "FELL"};
+  const done = legs.every(l => l.result);
+  if (result === "win" || (done && h.some(x => x === "win"))) return {cls: "win", word: "LANDED"};
+  if (done) return {cls: "void", word: "VOID"};
+  if (h.some(x => x === "win")) return {cls: (live ? "in " : "") + "win", word: "GOING WELL"};
+  return {cls: live ? "in" : "", word: live ? "LIVE" : "TO PLAY"};
 }
 
 function ticketTile(key, t){
   const s = tstate(t), has = t?.legs?.length;
-  const segs = has ? t.legs.map(l => `<i class="${st(l)}"></i>`).join("") : "<i></i>";
+  const segs = has ? t.legs.map(l => `<i class="${st(l) === "in" ? "in " : ""}${how(l)}"></i>`).join("") : "<i></i>";
   return `<button class="tk f scan ${s}" data-open="${key}"><div class="n">${esc(T.tickets[key].name)}</div>
     <div class="o" data-v="${has ? odd(t.odds) : "--"}">${has ? odd(t.odds) : "--"}</div>
-    <div class="s"><span>${has ? `${t.legs.length} ${t.legs.length === 1 ? "LEG" : "LEGS"}` : "NONE TODAY"}</span><span>${has ? WORD[s] : ""}</span></div>
+    <div class="s"><span>${has ? `${t.legs.length} ${t.legs.length === 1 ? "LEG" : "LEGS"}` : "NONE TODAY"}</span><span>${has ? group(t.legs, t.result).word : ""}</span></div>
     <div class="segs">${segs}</div></button>`;
 }
 
@@ -289,8 +266,8 @@ function slipBar(){
   const box = $("#slipbar");
   if (!legs.length) { box.innerHTML = ""; return; }
   const tot = legs.reduce((a, l) => a * (l.odds || 1), 1);
-  const ss = legs.map(st), s = ss.includes("lose") ? "lose" : ss.every(x => x === "win" || x === "void") && ss.includes("win") ? "win" : ss.includes("in") ? "in" : "";
-  box.innerHTML = `<button class="bar f ${s}" data-slip="open"><span><span class="n">MY SLIP · ${legs.length} ${legs.length === 1 ? "LEG" : "LEGS"}</span><br><small style="color:var(--dim);font-size:10.5px;letter-spacing:.14em">${WORD[s]}</small></span><span class="o" data-v="${odd(tot)}">${odd(tot)}</span></button>`;
+  const g = group(legs, null), s = g.cls;
+  box.innerHTML = `<button class="bar f ${s}" data-slip="open"><span><span class="n">MY SLIP · ${legs.length} ${legs.length === 1 ? "LEG" : "LEGS"}</span><br><small style="color:var(--dim);font-size:10.5px;letter-spacing:.14em">${g.word}</small></span><span class="o" data-v="${odd(tot)}">${odd(tot)}</span></button>`;
 }
 
 function slipSheet(){
@@ -322,7 +299,7 @@ function render(){
   const rel = B.relevant.filter(keep), quiet = B.irrelevant.filter(keep);
   h += `<h2>THE MACHINE<small>${B.date ? day(B.date).toUpperCase() : ""}</small></h2>`;
   h += `<div class="sub2">RELEVANT · ITS PICK FOR EVERY MATCH IT RATES</div>`;
-  h += `<div class="sum">${B.relevant.map(p => `<i class="${st(p)}"></i>`).join("")}</div>`;
+  h += `<div class="sum">${B.relevant.map(p => `<i class="${st(p) === "in" ? "in " : ""}${how(p)}"></i>`).join("")}</div>`;
   h += `<div class="chips">${[["all", "ALL"], ["live", "LIVE"], ["next", "TO PLAY"], ["done", "DONE"]].map(([k, n]) => `<button data-f="${k}" class="${filter === k ? "on" : ""}">${n}</button>`).join("")}</div>`;
   h += rel.length ? rel.map(card).join("") : `<p class="empty">${B.relevant.length ? "Nothing here right now." : "No picks on today's board."}</p>`;
   if (B.irrelevant.length) {
@@ -331,18 +308,6 @@ function render(){
     h += `</div>`;
   }
 
-  h += `<h2>THE RECORD<small>LANDED OF SETTLED</small></h2>`;
-  const R = B.record;
-  if (R && R.played) {
-    h += `<div class="rec"><span>THE MACHINE <small style="color:var(--dim)">since ${esc(day(R.since))}</small></span><span><b style="color:var(--ink)">${R.landed}</b> of ${R.played} landed</span></div>`;
-    h += `<div class="kinds">${Object.entries(R.kinds || {}).map(([k, v]) => `<div><span>${esc(k.toUpperCase())}</span><b>${v.landed}<small>/${v.played}</small></b><i style="--w:${v.played ? v.landed / v.played : 0}"></i></div>`).join("")}</div>`;
-  }
-  for (const k of ["climb", "anchor"]) {
-    const r = T.record?.[k] || {played: 0, landed: 0};
-    const sq = T.days.slice().reverse().map(d => d[k]?.legs?.length ? `<i class="${d[k].result || ""}" title="${d.date}"></i>` : "").join("");
-    h += `<div class="rec"><span>${esc(T.tickets[k].name)}</span><span>${r.played ? `${r.landed} of ${r.played} landed` : "no results yet"}</span></div><div class="days">${sq}</div>`;
-  }
-  h += `<h2>PAST BOARDS<small>TAP A DAY</small></h2><div id="past">${PAST ? pastList() : `<p class="empty">Reading…</p>`}</div>`;
   h += `<p class="how">THE MACHINE plays every match out thousands of times before kickoff, across more than 500 markets, and picks what holds up in every way the match could go. RELEVANT matches get its pick; IRRELEVANT ones only show where it leans. THE NUMBER (odds 6 to 10) and THE ONE (one pick at 1.50 or more) are built from the same work, mixing kinds of bet, never a leg under 1.25. The odds shown are the lowest price worth taking. Every night it grades itself and learns. No system wins every day. Tap a match for more ways to play it, and + to build your own slip.</p>`;
   box.innerHTML = h;
   slipBar();
@@ -364,7 +329,6 @@ document.addEventListener("click", e => {
       try { if (NATIVE?.copy) NATIVE.copy(text); else navigator.clipboard?.writeText(text); sl.textContent = "COPIED"; } catch {} }
     return; }
   if (e.target.classList?.contains("sheet") || e.target.closest("[data-close]")) { e.target.closest(".sheet")?.remove(); return; }
-  const pd = e.target.closest("[data-day]"); if (pd) { buzz(); openDay(pd.dataset.day); return; }
   if (e.target.closest(".mark")) { buzz(); document.body.classList.add("sync"); load().then(() => setTimeout(() => document.body.classList.remove("sync"), 400)); return; }
   const c = e.target.closest("[data-card]");
   if (c && !e.target.closest("button")) { buzz(); const id = Number(c.dataset.card); cardOpen.has(id) ? cardOpen.delete(id) : cardOpen.add(id); c.classList.toggle("on"); return; }
