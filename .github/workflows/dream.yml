@@ -1,7 +1,9 @@
 name: Weekly challenger (the next version is rebuilt from raw data, judged blind)
 
 on:
-  # 11 Dec 2026: no schedule, to stay inside GitHub's free minutes; start it by hand when wanted
+  # 11 Dec 2026: back on weekly now that the repo is public (its minutes are free)
+  schedule:
+    - cron: "41 2 * * 1"   # Mondays 03:41 Lagos, after the weekend's matches
   workflow_dispatch:
 
 permissions:

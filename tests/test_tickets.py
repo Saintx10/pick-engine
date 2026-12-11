@@ -63,3 +63,14 @@ def test_no_more_than_two_legs_of_one_kind():
                "kickoff": "2026-12-12T20:00:00+01:00"}] for i in range(6)}
     ls = T.search(by, 6, 10, 10)
     assert ls and sum(1 for o in ls if T.kind(o["market"]) == "corners") <= 2
+
+
+def test_the_one_is_one_pick_when_one_fits():
+    """11 Dec 2026 (Michael): THE ONE is a single pick at 1.50 or more when one fits."""
+    by = {i: [{"fixture_id": i, "id": f"a{i}", "market": "Over/Under", "odds": 1.25, "chance": 0.95,
+               "kickoff": "2026-12-12T20:00:00+01:00"}] for i in range(3)}
+    by[9] = [{"fixture_id": 9, "id": "single", "market": "Draw No Bet", "odds": 1.55, "chance": 0.6,
+              "kickoff": "2026-12-12T20:00:00+01:00"}]
+    t = T.TICKETS["anchor"]
+    ls = T.search(by, t["low"], t["high"], t["prefer_legs"])
+    assert [o["id"] for o in ls] == ["single"] and T.TICKETS["anchor"]["name"] == "THE ONE"

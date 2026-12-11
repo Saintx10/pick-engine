@@ -16,8 +16,8 @@ import org.json.JSONObject
 
 object Notify {
     val CHANNELS = mapOf(
-        "picks" to "Today's tickets",
-        "results" to "Tickets landed or fell",
+        "picks" to "Today's board",
+        "results" to "Picks, tickets and your slip landed or fell",
         "updates" to "Updates to BLACKBOX",
     )
 
