@@ -28,7 +28,7 @@ def _call(cid, p, above, odds=1.6):
 def test_no_ticket_leg_under_the_floor(monkeypatch):
     """11 Dec 2026 (Michael): no leg of either ticket is priced under 1.25."""
     from machine import tickets as T
-    monkeypatch.setattr(T.JG, "judged", lambda p, n, m: p)
+    monkeypatch.setattr(T.MR, "chance", lambda p: p)
     monkeypatch.setattr("machine.finch.live_rule", lambda r, c: None)
     fx = [{"fixture_id": i, "home": f"H{i}", "away": f"A{i}", "kickoff": "2030-01-01T20:00:00+01:00",
            "options": [{"id": "cheap", "market": "M", "selection": "S", "p_said": 0.85},

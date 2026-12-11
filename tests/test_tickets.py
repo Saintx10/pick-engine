@@ -18,7 +18,7 @@ def test_search_respects_window_and_one_leg_per_match():
 
 
 def test_search_takes_the_likeliest_combination():
-    # one match has a leg the judge trusts far more than its price says: it must be on the ticket
+    # one match has a leg far likelier than its price says: it must be on the ticket
     by = {k: _opts(k, [(1.5, 0.62)]) for k in range(5)}
     by[9] = _opts(9, [(1.55, 0.80)])
     ls = T.search(by, 1.5, 2.2, 3)
@@ -41,7 +41,7 @@ def test_settle():
 
 
 def test_legs_floor_and_started(monkeypatch):
-    monkeypatch.setattr(T.JG, "judged", lambda p, n, m: p)
+    monkeypatch.setattr(T.MR, "chance", lambda p: p)
     monkeypatch.setattr("machine.finch.live_rule", lambda r, c: None)
     now = datetime(2026, 12, 11, 12, tzinfo=timezone(timedelta(hours=1)))
     doc = {"fixtures": [

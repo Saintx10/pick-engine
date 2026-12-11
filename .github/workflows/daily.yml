@@ -85,9 +85,9 @@ jobs:
         if: env.SKIP != 'true' && env.MODE != 'recheck'
         run: python -m machine.v1.loop nightly
         continue-on-error: true
-      - name: The judge (the Machine learns from its own graded results; machine/judge.py)
+      - name: The mirror (how sure the Machine said it was against how often it landed, the same for every kind of bet; machine/mirror.py)
         if: env.SKIP != 'true' && env.MODE != 'recheck'
-        run: python -m machine.judge
+        run: python -m machine.mirror
         continue-on-error: true
       - name: Update the Vigil Elo
         if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')

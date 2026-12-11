@@ -6,9 +6,9 @@ ANCHOR: one ticket a day with total odds of 1.5 or more, as few legs as it takes
 How it thinks
 - Every match on the day's board offers its options (results, goals, corners, cards, halves, handicaps...),
   each with the Machine's chance from its match simulations. Nothing comes from a bookmaker.
-- A leg's chance is the cautious one: the lower of the main and the worst-case simulation, then corrected by
-  the judge (machine/judge.py), which learns every night from every graded option how far each kind of
-  option really lands against what was said.
+- A leg's chance is the cautious one: the lower of the main and the worst-case simulation, then put through
+  the mirror (machine/mirror.py), which learns every night how often the Machine's calls land against how sure
+  it said it was, the same for every kind of bet.
 - A leg's odds are the Machine's own price for it (0.95 / chance, the same price every call uses), and no leg
   is ever below 1.25.
 - One leg per match. Among all the ways to reach the ticket's total, it takes the one with the highest
@@ -16,9 +16,9 @@ How it thinks
   honest prices, fewer, surer legs usually beat many short ones, so the search finds the shape by itself.
 
 How it learns
-- The judge refits every night on everything graded so far (recent nights count most), and the school
-  (machine/school.py) teaches it on 240,000 past matches it is shown blind. The tickets use whatever it
-  knows on the night they are made, so a lesson learned tonight changes tomorrow's tickets.
+- The mirror refits every night on everything graded so far (recent nights count most) and is used only
+  when a blind test on the last week says it reads better than the Machine's own chances. The tickets use it
+  as it stands on the night they are made.
 
 A ticket is made once per day and never changed after (the record is only honest if nothing moves).
 Graded from the same results as every option: a lost leg loses the ticket; a void leg counts as odds 1.
@@ -31,7 +31,7 @@ import re
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from . import judge as JG
+from . import mirror as MR
 
 ROOT = Path(__file__).resolve().parents[1]
 PICKS = ROOT / "data" / "picks"
@@ -77,7 +77,7 @@ def legs(doc: dict, now: datetime | None = None) -> dict[int, list[dict]]:
             if odds < FLOOR or odds > 6.0:
                 continue
             cautious = min(p, o.get("p_worst") if o.get("p_worst") is not None else p)
-            chance = JG.judged(cautious, o.get("normal"), o.get("market") or "")
+            chance = MR.chance(cautious)
             if not chance or chance <= 0.05:
                 continue
             out.setdefault(r["fixture_id"], []).append({
