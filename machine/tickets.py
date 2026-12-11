@@ -44,10 +44,11 @@ STEP = 0.01             # the search works in steps of 1% of the total odds
 KEEP_DAYS = 45          # days shown in the app
 
 TICKETS = {
-    "climb": {"name": "CLIMB", "low": 6.0, "high": 10.0, "max_legs": 10,
+    # 11 Dec 2026 (Michael): the old names are back. The keys stay climb and anchor, so the record carries on.
+    "climb": {"name": "THE NUMBER", "low": 6.0, "high": 10.0, "max_legs": 10,
               "line": "Total odds between 6 and 10"},
-    "anchor": {"name": "ANCHOR", "low": 1.5, "high": 2.2, "max_legs": 3,
-               "line": "Total odds of 1.5 or more, as few legs as it takes"},
+    "anchor": {"name": "THE ONE", "low": 1.5, "high": 2.2, "max_legs": 3, "prefer_legs": 1,
+               "line": "One pick at 1.50 or more (two or three only when no single pick fits)"},
 }
 
 
@@ -153,7 +154,8 @@ def make(doc: dict, now: datetime | None = None) -> dict:
     day = {"date": doc.get("date"), "made_at": (now or _now()).isoformat(timespec="minutes"),
            "matches": len(by_match)}
     for key, t in TICKETS.items():
-        ls = (search(by_match, t["low"], t["high"], t["max_legs"])      # mixed kinds first
+        ls = ((t.get("prefer_legs") and search(by_match, t["low"], t["high"], t["prefer_legs"]))
+              or search(by_match, t["low"], t["high"], t["max_legs"])      # mixed kinds first
               or search(by_match, t["low"], t["high"], t["max_legs"], same_kind=t["max_legs"]))
         if not ls:
             day[key] = {"name": t["name"], "legs": [], "odds": None, "chance": None, "result": None,
@@ -208,11 +210,16 @@ def run(today: str | None = None, now: datetime | None = None) -> dict:
     STATE.parent.mkdir(parents=True, exist_ok=True)
     STATE.write_text(json.dumps(days, indent=1, sort_keys=True))
     recent = dict(sorted(days.items(), reverse=True)[:KEEP_DAYS])
-    def bare(v):                                    # the app shows odds and words, never a chance (11 Dec 2026)
-        return {k: ([{a: b for a, b in l.items() if a != "chance"} for l in x] if k == "legs" else x)
-                for k, x in v.items() if k != "chance"} if isinstance(v, dict) else v
+    def bare(v, key=None):                          # the app shows odds and words, never a chance (11 Dec 2026)
+        if not isinstance(v, dict):
+            return v
+        out = {k: ([{a: b for a, b in l.items() if a != "chance"} for l in x] if k == "legs" else x)
+               for k, x in v.items() if k != "chance"}
+        if key in TICKETS:
+            out["name"] = TICKETS[key]["name"]     # past days read under today's names
+        return out
     public = {"today": day, "tickets": {k: {"name": v["name"], "line": v["line"]} for k, v in TICKETS.items()},
-              "days": [{**{k2: bare(v2) for k2, v2 in v.items()}, "date": k} for k, v in recent.items()],
+              "days": [{**{k2: bare(v2, k2) for k2, v2 in v.items()}, "date": k} for k, v in recent.items()],
               "record": summary(days)}
     APP.write_text(json.dumps(public, separators=(",", ":")))
     return {"days": len(days), "today": day, "made": day in days}

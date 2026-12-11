@@ -150,7 +150,7 @@ async function tickets(env, ctx) {
     colour(p, true);
   }
   doc.board = { date: board.date, studied: board.studied, matches: board.matches,
-                relevant: board.fixtures || [], irrelevant: board.irrelevant || [] };
+                relevant: board.fixtures || [], irrelevant: board.irrelevant || [], record: board.record || null };
   return doc;
 }
 

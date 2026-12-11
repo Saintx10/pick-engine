@@ -6,7 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.webkit.JavascriptInterface
 
-/** What the web app may ask of the phone: read a story, set a reminder, save settings. */
+/** What the web app may ask of the phone: read a story, set a reminder, save settings, keep MY SLIP. */
 class Bridge(private val ctx: Context) {
     @JavascriptInterface
     fun read(url: String, title: String, source: String) {
@@ -25,6 +25,13 @@ class Bridge(private val ctx: Context) {
             val at = kickoffMs.toLong() - 30 * 60_000L
             if (at > System.currentTimeMillis()) am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi)
         } else am.cancel(pi)
+    }
+
+    /** MY SLIP, so the phone can say when each of its legs lands or falls: ["fixture|option", ...] for a date */
+    @JavascriptInterface
+    fun slip(date: String, json: String) {
+        ctx.getSharedPreferences("vigil", Context.MODE_PRIVATE).edit()
+            .putString("slip_date", date).putString("slip", json).apply()
     }
 
     @JavascriptInterface

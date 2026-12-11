@@ -1043,8 +1043,8 @@ def _more(r: dict, c: dict) -> list[dict]:
     return out
 
 
-def public(doc: dict):
-    """app/latest.json: the day's board. RELEVANT matches carry the Machine's pick; the matches it
+def board(doc: dict) -> dict:
+    """app/latest.json: the day's board, THE MACHINE. RELEVANT matches carry the Machine's pick; the matches it
     watched and stayed quiet on (IRRELEVANT) carry its lean. Odds and words only, no chances
     (11 Dec 2026: Michael wants no percentages in the app). CLIMB and ANCHOR come on top (tickets.py)."""
     def item(r, c, graded=None):
@@ -1070,11 +1070,70 @@ def public(doc: dict):
             quiet.append(item(r, ln, graded))
     fx.sort(key=lambda x: x["kickoff"] or "")
     quiet.sort(key=lambda x: x["kickoff"] or "")
-    pub = {"date": doc["date"], "generated_at": doc["generated_at"], "studied": doc.get("studied"),
-           "pick_bar": doc.get("pick_bar"),
-           "matches": sum(1 for r in doc.get("fixtures") or [] if r.get("options")),
-           "fixtures": fx, "irrelevant": quiet}
+    return {"date": doc["date"], "generated_at": doc.get("generated_at"), "studied": doc.get("studied"),
+            "pick_bar": doc.get("pick_bar"),
+            "matches": sum(1 for r in doc.get("fixtures") or [] if r.get("options")),
+            "fixtures": fx, "irrelevant": quiet}
+
+
+BOARD_DAYS = 45      # past boards the app can open (app/boards/)
+
+
+def machine_record(upto: str, days: int = 30) -> dict:
+    """THE MACHINE's own record: its RELEVANT picks of the last `days` days, landed of played, overall
+    and by kind of bet. Counts only, no percentages (11 Dec 2026)."""
+    from .tickets import kind
+    start = (date.fromisoformat(upto) - timedelta(days=days)).isoformat()
+    total, kinds, since = [0, 0], {}, None
+    for p in sorted(PICKS.glob("20*.json")):
+        d = p.stem
+        if not start <= d <= upto:
+            continue
+        try:
+            doc = json.loads(p.read_text())
+        except Exception:
+            continue
+        for r in doc.get("fixtures") or []:
+            c = r.get("pick") if r.get("classification") == "RELEVANT" else None
+            if not c or c.get("withdrawn") or c.get("result") not in ("win", "lose"):
+                continue
+            since = since or d
+            k = kind(c.get("market") or "")
+            kinds.setdefault(k, [0, 0])
+            for t in (total, kinds[k]):
+                t[1] += 1
+                t[0] += c["result"] == "win"
+    return {"since": since, "landed": total[0], "played": total[1],
+            "kinds": {k: {"landed": v[0], "played": v[1]} for k, v in sorted(kinds.items(), key=lambda x: -x[1][1])}}
+
+
+def write_board(pub: dict) -> None:
+    """app/boards/<date>.json, and the list of days the app can open."""
+    out = ROOT / "app" / "boards"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / f"{pub['date']}.json").write_text(json.dumps(pub, separators=(",", ":"), default=float))
+    days = sorted((f.stem for f in out.glob("20*.json")), reverse=True)
+    for old in days[BOARD_DAYS:]:
+        (out / f"{old}.json").unlink(missing_ok=True)
+    idx = []
+    for d in days[:BOARD_DAYS]:
+        b = json.loads((out / f"{d}.json").read_text())
+        rs = [x.get("result") for x in b.get("fixtures") or []]
+        idx.append({"date": d, "picks": len(rs), "landed": rs.count("win"), "fell": rs.count("lose")})
+    (out / "index.json").write_text(json.dumps(idx, separators=(",", ":")))
+
+
+def public(doc: dict):
+    pub = board(doc)
+    try:
+        pub["record"] = machine_record(doc["date"])
+    except Exception as exc:
+        print("machine record", repr(exc)[:160])
     (ROOT / "app" / "latest.json").write_text(json.dumps(pub, indent=1, default=float))
+    try:
+        write_board(pub)
+    except Exception as exc:
+        print("board archive", repr(exc)[:160])
 
 
 def feeds(day: str | None = None):
@@ -1293,6 +1352,10 @@ def grade(days_back: int = 3):
                 (PICKS / "latest.json").write_text(path.read_text())
                 public(doc)
             else:      # yesterday's late matches live on today's board: refresh their results there
+                try:
+                    write_board(board(doc))          # and the past day's own board in the app (app/boards/)
+                except Exception as exc:
+                    print("board archive", exc)
                 try:
                     today_doc = json.loads((PICKS / "latest.json").read_text())
                     if today_doc.get("fixtures") is not None and today_doc.get("date", "") > day:
