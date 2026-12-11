@@ -1,1021 +1,56 @@
 {
- "date": "2026-12-10",
- "generated_at": "2026-12-10T17:50+01:00",
- "number": 8.16,
+ "date": "2026-12-11",
+ "generated_at": "2026-12-11T01:48+01:00",
+ "number": 9.88,
  "legs": [
   {
-   "fixture_id": 401915494,
-   "kickoff": "2026-12-10T18:45:00+01:00",
-   "competition": "UEFA Europa League",
-   "home": "AZ Alkmaar",
-   "away": "SK Sturm Graz",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/140.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3746.png",
-   "market": "Corners - Over/Under",
-   "selection": "Under 12.5",
+   "fixture_id": 401881726,
+   "kickoff": "2026-12-11T19:30:00+01:00",
+   "competition": "Austrian Bundesliga",
+   "home": "Austria Lustenau",
+   "away": "TSV Hartberg",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21540.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6907.png",
+   "market": "Handicap",
+   "selection": "Away (0)",
    "label": null,
-   "min_odds": 1.3,
-   "p_worst": 1.0,
-   "p_base": 0.7306,
+   "min_odds": 1.47,
+   "p_worst": 0.6473,
+   "p_base": 0.6473,
    "priced": false,
-   "priced_by": "the Machine",
-   "held": 12,
-   "held_in": [
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true
-   ],
-   "story": "AZ Alkmaar win, both sides score",
-   "testimony": [],
+   "priced_by": null,
+   "held": null,
+   "held_in": null,
+   "story": null,
+   "testimony": null,
    "hearing": null,
-   "scenarios": [
-    {
-     "read": "as it is",
-     "tempo": "cagey",
-     "goals": [
-      1.96,
-      0.72
-     ]
-    },
-    {
-     "read": "as it is",
-     "tempo": "as read",
-     "goals": [
-      2.24,
-      0.81
-     ]
-    },
-    {
-     "read": "as it is",
-     "tempo": "open",
-     "goals": [
-      2.49,
-      0.91
-     ]
-    },
-    {
-     "read": "without the past meetings",
-     "tempo": "cagey",
-     "goals": [
-      1.95,
-      0.72
-     ]
-    },
-    {
-     "read": "without the past meetings",
-     "tempo": "as read",
-     "goals": [
-      2.26,
-      0.8
-     ]
-    },
-    {
-     "read": "without the past meetings",
-     "tempo": "open",
-     "goals": [
-      2.48,
-      0.92
-     ]
-    },
-    {
-     "read": "without the file",
-     "tempo": "cagey",
-     "goals": [
-      1.99,
-      0.74
-     ]
-    },
-    {
-     "read": "without the file",
-     "tempo": "as read",
-     "goals": [
-      2.23,
-      0.85
-     ]
-    },
-    {
-     "read": "without the file",
-     "tempo": "open",
-     "goals": [
-      2.5,
-      0.93
-     ]
-    },
-    {
-     "read": "on the last five matches only",
-     "tempo": "cagey",
-     "goals": [
-      1.97,
-      0.69
-     ]
-    },
-    {
-     "read": "on the last five matches only",
-     "tempo": "as read",
-     "goals": [
-      2.19,
-      0.8
-     ]
-    },
-    {
-     "read": "on the last five matches only",
-     "tempo": "open",
-     "goals": [
-      2.47,
-      0.88
-     ]
-    }
-   ],
-   "n_sims": 60000,
-   "id": "corners-over-under-under-12-5",
+   "scenarios": null,
+   "n_sims": null,
+   "id": "handicap-away-0",
    "live": {
-    "slug": "uefa.europa",
-    "event": "401915494",
-    "win": "(tc < 12.5)",
-    "push": null,
+    "slug": "aut.1",
+    "event": "401881726",
+    "win": "((ag + 0.0) > hg)",
+    "push": "((ag + 0.0) == hg)",
     "player": null
    },
-   "questions": [
-    {
-     "q": "Without this fixture's past meetings?",
-     "p": 0.7306,
-     "fell": 0.0,
-     "held": true
-    },
-    {
-     "q": "Without the file (managers, table, rest, runs)?",
-     "p": 0.7079,
-     "fell": 0.0227,
-     "held": true
-    },
-    {
-     "q": "On the last five matches only?",
-     "p": 0.7274,
-     "fell": 0.0032,
-     "held": true
-    }
-   ],
-   "refund": null,
-   "result": "lose",
-   "final_score": "1-0"
-  },
-  {
-   "fixture_id": 401915497,
-   "kickoff": "2026-12-10T18:45:00+01:00",
-   "competition": "UEFA Europa League",
-   "home": "Stade Rennais",
-   "away": "Dinamo Zagreb",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/169.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/597.png",
-   "market": "1st H Res Or Match Res",
-   "selection": "Home",
-   "label": null,
-   "min_odds": 1.3,
-   "p_worst": 0.673,
-   "p_base": 0.729,
-   "priced": false,
-   "priced_by": "the Machine",
-   "held": 12,
-   "held_in": [
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true
-   ],
-   "story": "Stade Rennais win, one side kept out",
-   "testimony": [],
-   "hearing": null,
-   "scenarios": [
-    {
-     "read": "as it is",
-     "tempo": "cagey",
-     "goals": [
-      1.75,
-      0.71
-     ]
-    },
-    {
-     "read": "as it is",
-     "tempo": "as read",
-     "goals": [
-      2.1,
-      0.8
-     ]
-    },
-    {
-     "read": "as it is",
-     "tempo": "open",
-     "goals": [
-      2.29,
-      0.91
-     ]
-    },
-    {
-     "read": "without the past meetings",
-     "tempo": "cagey",
-     "goals": [
-      1.77,
-      0.7
-     ]
-    },
-    {
-     "read": "without the past meetings",
-     "tempo": "as read",
-     "goals": [
-      2.02,
-      0.79
-     ]
-    },
-    {
-     "read": "without the past meetings",
-     "tempo": "open",
-     "goals": [
-      2.26,
-      0.91
-     ]
-    },
-    {
-     "read": "without the file",
-     "tempo": "cagey",
-     "goals": [
-      1.76,
-      0.71
-     ]
-    },
-    {
-     "read": "without the file",
-     "tempo": "as read",
-     "goals": [
-      1.99,
-      0.78
-     ]
-    },
-    {
-     "read": "without the file",
-     "tempo": "open",
-     "goals": [
-      2.27,
-      0.9
-     ]
-    },
-    {
-     "read": "on the last five matches only",
-     "tempo": "cagey",
-     "goals": [
-      1.77,
-      0.67
-     ]
-    },
-    {
-     "read": "on the last five matches only",
-     "tempo": "as read",
-     "goals": [
-      1.99,
-      0.77
-     ]
-    },
-    {
-     "read": "on the last five matches only",
-     "tempo": "open",
-     "goals": [
-      2.23,
-      0.86
-     ]
-    }
-   ],
-   "n_sims": 60000,
-   "id": "1st-h-res-or-match-res-home",
-   "live": {
-    "slug": "uefa.europa",
-    "event": "401915497",
-    "win": "((hg1 > ag1) | (hg > ag))",
-    "push": null,
-    "player": null
-   },
-   "questions": [
-    {
-     "q": "Without this fixture's past meetings?",
-     "p": 0.729,
-     "fell": 0.0,
-     "held": true
-    },
-    {
-     "q": "Without the file (managers, table, rest, runs)?",
-     "p": 0.7383,
-     "fell": -0.0094,
-     "held": true
-    },
-    {
-     "q": "On the last five matches only?",
-     "p": 0.7255,
-     "fell": 0.0035,
-     "held": true
-    }
-   ],
-   "refund": null,
-   "result": "win",
-   "final_score": "2-1"
-  },
-  {
-   "fixture_id": 401915496,
-   "kickoff": "2026-12-10T18:45:00+01:00",
-   "competition": "UEFA Europa League",
-   "home": "Jagiellonia Bialystok",
-   "away": "Crystal Palace",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11505.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
-   "market": "Away Team Or GG/NG",
-   "selection": "Yes (NG)",
-   "label": "Crystal Palace or Not Both Teams to Score",
-   "min_odds": 1.3,
-   "p_worst": 0.7016,
-   "p_base": 0.7281,
-   "priced": false,
-   "priced_by": "the Machine",
-   "held": 12,
-   "held_in": [
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true
-   ],
-   "story": "Crystal Palace win, one side kept out",
-   "testimony": [],
-   "hearing": null,
-   "scenarios": [
-    {
-     "read": "as it is",
-     "tempo": "cagey",
-     "goals": [
-      0.75,
-      1.33
-     ]
-    },
-    {
-     "read": "as it is",
-     "tempo": "as read",
-     "goals": [
-      0.87,
-      1.5
-     ]
-    },
-    {
-     "read": "as it is",
-     "tempo": "open",
-     "goals": [
-      0.94,
-      1.7
-     ]
-    },
-    {
-     "read": "without the past meetings",
-     "tempo": "cagey",
-     "goals": [
-      0.79,
-      1.35
-     ]
-    },
-    {
-     "read": "without the past meetings",
-     "tempo": "as read",
-     "goals": [
-      0.88,
-      1.53
-     ]
-    },
-    {
-     "read": "without the past meetings",
-     "tempo": "open",
-     "goals": [
-      0.97,
-      1.7
-     ]
-    },
-    {
-     "read": "without the file",
-     "tempo": "cagey",
-     "goals": [
-      0.81,
-      1.36
-     ]
-    },
-    {
-     "read": "without the file",
-     "tempo": "as read",
-     "goals": [
-      0.9,
-      1.54
-     ]
-    },
-    {
-     "read": "without the file",
-     "tempo": "open",
-     "goals": [
-      1.01,
-      1.71
-     ]
-    },
-    {
-     "read": "on the last five matches only",
-     "tempo": "cagey",
-     "goals": [
-      0.78,
-      1.36
-     ]
-    },
-    {
-     "read": "on the last five matches only",
-     "tempo": "as read",
-     "goals": [
-      0.89,
-      1.56
-     ]
-    },
-    {
-     "read": "on the last five matches only",
-     "tempo": "open",
-     "goals": [
-      1.0,
-      1.77
-     ]
-    }
-   ],
-   "n_sims": 60000,
-   "id": "away-team-or-gg-ng-yes-ng",
-   "live": {
-    "slug": "uefa.europa",
-    "event": "401915496",
-    "win": "((hg < ag) | ((hg == 0) | (ag == 0)))",
-    "push": null,
-    "player": null
-   },
-   "questions": [
-    {
-     "q": "Without this fixture's past meetings?",
-     "p": 0.7281,
-     "fell": 0.0,
-     "held": true
-    },
-    {
-     "q": "Without the file (managers, table, rest, runs)?",
-     "p": 0.7156,
-     "fell": 0.0125,
-     "held": true
-    },
-    {
-     "q": "On the last five matches only?",
-     "p": 0.725,
-     "fell": 0.0031,
-     "held": true
-    }
-   ],
-   "refund": null,
-   "result": "lose",
-   "final_score": "2-2"
-  },
-  {
-   "fixture_id": 401915487,
-   "kickoff": "2026-12-10T18:45:00+01:00",
-   "competition": "UEFA Europa League",
-   "home": "NK Celje",
-   "away": "Olympiacos",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3362.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/435.png",
-   "market": "Corners - Over/Under",
-   "selection": "Under 11.5",
-   "label": null,
-   "min_odds": 1.3,
-   "p_worst": 1.0,
-   "p_base": 0.7281,
-   "priced": false,
-   "priced_by": "the Machine",
-   "held": 12,
-   "held_in": [
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true
-   ],
-   "story": "Olympiacos win, both sides score",
-   "testimony": [],
-   "hearing": null,
-   "scenarios": [
-    {
-     "read": "as it is",
-     "tempo": "cagey",
-     "goals": [
-      0.93,
-      1.55
-     ]
-    },
-    {
-     "read": "as it is",
-     "tempo": "as read",
-     "goals": [
-      1.04,
-      1.79
-     ]
-    },
-    {
-     "read": "as it is",
-     "tempo": "open",
-     "goals": [
-      1.17,
-      2.02
-     ]
-    },
-    {
-     "read": "without the past meetings",
-     "tempo": "cagey",
-     "goals": [
-      0.96,
-      1.57
-     ]
-    },
-    {
-     "read": "without the past meetings",
-     "tempo": "as read",
-     "goals": [
-      1.06,
-      1.76
-     ]
-    },
-    {
-     "read": "without the past meetings",
-     "tempo": "open",
-     "goals": [
-      1.21,
-      1.94
-     ]
-    },
-    {
-     "read": "without the file",
-     "tempo": "cagey",
-     "goals": [
-      0.87,
-      1.4
-     ]
-    },
-    {
-     "read": "without the file",
-     "tempo": "as read",
-     "goals": [
-      0.99,
-      1.6
-     ]
-    },
-    {
-     "read": "without the file",
-     "tempo": "open",
-     "goals": [
-      1.07,
-      1.81
-     ]
-    },
-    {
-     "read": "on the last five matches only",
-     "tempo": "cagey",
-     "goals": [
-      0.97,
-      1.4
-     ]
-    },
-    {
-     "read": "on the last five matches only",
-     "tempo": "as read",
-     "goals": [
-      1.08,
-      1.63
-     ]
-    },
-    {
-     "read": "on the last five matches only",
-     "tempo": "open",
-     "goals": [
-      1.24,
-      1.81
-     ]
-    }
-   ],
-   "n_sims": 60000,
-   "id": "corners-over-under-under-11-5",
-   "live": {
-    "slug": "uefa.europa",
-    "event": "401915487",
-    "win": "(tc < 11.5)",
-    "push": null,
-    "player": null
-   },
-   "questions": [
-    {
-     "q": "Without this fixture's past meetings?",
-     "p": 0.7281,
-     "fell": 0.0,
-     "held": true
-    },
-    {
-     "q": "Without the file (managers, table, rest, runs)?",
-     "p": 0.7355,
-     "fell": -0.0074,
-     "held": true
-    },
-    {
-     "q": "On the last five matches only?",
-     "p": 0.7241,
-     "fell": 0.004,
-     "held": true
-    }
-   ],
-   "refund": null,
-   "result": "win",
-   "final_score": "1-1"
-  },
-  {
-   "fixture_id": 401915490,
-   "kickoff": "2026-12-10T21:00:00+01:00",
-   "competition": "UEFA Europa League",
-   "home": "Real Sociedad",
-   "away": "Torreense",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21615.png",
-   "market": "Bookings - Over/Under",
-   "selection": "Under 5.5",
-   "label": null,
-   "min_odds": 1.3,
-   "p_worst": 0.9644,
-   "p_base": 0.7301,
-   "priced": false,
-   "priced_by": "the Machine",
-   "held": 12,
-   "held_in": [
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true
-   ],
-   "story": "Real Sociedad win, one side kept out",
-   "testimony": [
-    {
-     "witness": "lineups",
-     "says": "Sociedad are expected to rotate heavily"
-    }
-   ],
-   "hearing": [
-    {
-     "witness": "lineups",
-     "says": "Sociedad are expected to rotate heavily",
-     "verdict": "backs",
-     "seated": false,
-     "key": "lineups:rotation"
-    }
-   ],
-   "scenarios": [
-    {
-     "read": "as it is",
-     "tempo": "cagey",
-     "goals": [
-      2.33,
-      0.63
-     ]
-    },
-    {
-     "read": "as it is",
-     "tempo": "as read",
-     "goals": [
-      2.69,
-      0.72
-     ]
-    },
-    {
-     "read": "as it is",
-     "tempo": "open",
-     "goals": [
-      3.01,
-      0.81
-     ]
-    },
-    {
-     "read": "without the past meetings",
-     "tempo": "cagey",
-     "goals": [
-      2.29,
-      0.64
-     ]
-    },
-    {
-     "read": "without the past meetings",
-     "tempo": "as read",
-     "goals": [
-      2.67,
-      0.72
-     ]
-    },
-    {
-     "read": "without the past meetings",
-     "tempo": "open",
-     "goals": [
-      2.95,
-      0.82
-     ]
-    },
-    {
-     "read": "without the file",
-     "tempo": "cagey",
-     "goals": [
-      2.17,
-      0.69
-     ]
-    },
-    {
-     "read": "without the file",
-     "tempo": "as read",
-     "goals": [
-      2.52,
-      0.75
-     ]
-    },
-    {
-     "read": "without the file",
-     "tempo": "open",
-     "goals": [
-      2.79,
-      0.85
-     ]
-    },
-    {
-     "read": "on the last five matches only",
-     "tempo": "cagey",
-     "goals": [
-      2.27,
-      0.58
-     ]
-    },
-    {
-     "read": "on the last five matches only",
-     "tempo": "as read",
-     "goals": [
-      2.49,
-      0.72
-     ]
-    },
-    {
-     "read": "on the last five matches only",
-     "tempo": "open",
-     "goals": [
-      2.83,
-      0.77
-     ]
-    }
-   ],
-   "n_sims": 60000,
-   "id": "bookings-over-under-under-5-5",
-   "live": {
-    "slug": "uefa.europa",
-    "event": "401915490",
-    "win": "(bk < 5.5)",
-    "push": null,
-    "player": null
-   },
-   "questions": [
-    {
-     "q": "Without this fixture's past meetings?",
-     "p": 0.7301,
-     "fell": 0.0,
-     "held": true
-    },
-    {
-     "q": "Without the file (managers, table, rest, runs)?",
-     "p": 0.7255,
-     "fell": 0.0046,
-     "held": true
-    },
-    {
-     "q": "On the last five matches only?",
-     "p": 0.7463,
-     "fell": -0.0163,
-     "held": true
-    }
-   ],
+   "questions": null,
    "refund": null
   },
   {
-   "fixture_id": 401915488,
-   "kickoff": "2026-12-10T21:00:00+01:00",
-   "competition": "UEFA Europa League",
-   "home": "AFC Bournemouth",
-   "away": "Viktoria Plzen",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11706.png",
-   "market": "1st Half - Away O/U",
-   "selection": "Under 0.5",
+   "fixture_id": 401884704,
+   "kickoff": "2026-12-11T20:30:00+01:00",
+   "competition": "Bundesliga",
+   "home": "Hamburg SV",
+   "away": "Schalke 04",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/127.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133.png",
+   "market": "2nd Half - Multigoals",
+   "selection": "1-3",
    "label": null,
    "min_odds": 1.3,
-   "p_worst": 0.7082,
-   "p_base": 0.7288,
-   "priced": false,
-   "priced_by": "the Machine",
-   "held": 12,
-   "held_in": [
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true
-   ],
-   "story": "AFC Bournemouth win, one side kept out",
-   "testimony": [],
-   "hearing": null,
-   "scenarios": [
-    {
-     "read": "as it is",
-     "tempo": "cagey",
-     "goals": [
-      2.08,
-      0.59
-     ]
-    },
-    {
-     "read": "as it is",
-     "tempo": "as read",
-     "goals": [
-      2.39,
-      0.68
-     ]
-    },
-    {
-     "read": "as it is",
-     "tempo": "open",
-     "goals": [
-      2.65,
-      0.74
-     ]
-    },
-    {
-     "read": "without the past meetings",
-     "tempo": "cagey",
-     "goals": [
-      2.09,
-      0.59
-     ]
-    },
-    {
-     "read": "without the past meetings",
-     "tempo": "as read",
-     "goals": [
-      2.37,
-      0.66
-     ]
-    },
-    {
-     "read": "without the past meetings",
-     "tempo": "open",
-     "goals": [
-      2.63,
-      0.77
-     ]
-    },
-    {
-     "read": "without the file",
-     "tempo": "cagey",
-     "goals": [
-      2.02,
-      0.62
-     ]
-    },
-    {
-     "read": "without the file",
-     "tempo": "as read",
-     "goals": [
-      2.32,
-      0.71
-     ]
-    },
-    {
-     "read": "without the file",
-     "tempo": "open",
-     "goals": [
-      2.53,
-      0.78
-     ]
-    },
-    {
-     "read": "on the last five matches only",
-     "tempo": "cagey",
-     "goals": [
-      2.03,
-      0.61
-     ]
-    },
-    {
-     "read": "on the last five matches only",
-     "tempo": "as read",
-     "goals": [
-      2.25,
-      0.69
-     ]
-    },
-    {
-     "read": "on the last five matches only",
-     "tempo": "open",
-     "goals": [
-      2.56,
-      0.78
-     ]
-    }
-   ],
-   "n_sims": 60000,
-   "id": "1st-half-away-o-u-under-0-5",
-   "live": {
-    "slug": "uefa.europa",
-    "event": "401915488",
-    "win": "(ag1 < 0.5)",
-    "push": null,
-    "player": null
-   },
-   "questions": [
-    {
-     "q": "Without this fixture's past meetings?",
-     "p": 0.7288,
-     "fell": 0.0,
-     "held": true
-    },
-    {
-     "q": "Without the file (managers, table, rest, runs)?",
-     "p": 0.7389,
-     "fell": -0.0101,
-     "held": true
-    },
-    {
-     "q": "On the last five matches only?",
-     "p": 0.7255,
-     "fell": 0.0034,
-     "held": true
-    }
-   ],
-   "refund": null
-  },
-  {
-   "fixture_id": 401915485,
-   "kickoff": "2026-12-10T21:00:00+01:00",
-   "competition": "UEFA Europa League",
-   "home": "Lyon",
-   "away": "Union St.-Gilloise",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/167.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5807.png",
-   "market": "Home Team Clean Sheet",
-   "selection": "No",
-   "label": null,
-   "min_odds": 1.3,
-   "p_worst": 0.665,
-   "p_base": 0.7287,
+   "p_worst": 0.6832,
+   "p_base": 0.73,
    "priced": false,
    "priced_by": "the Machine",
    "held": 12,
@@ -1034,14 +69,60 @@
     true
    ],
    "story": "Both sides score",
-   "testimony": [],
-   "hearing": null,
+   "testimony": [
+    {
+     "witness": "meetings",
+     "says": "The last 6 meetings: Hamburg lost none of 6"
+    },
+    {
+     "witness": "meetings",
+     "says": "The last 6 meetings: one side was kept out in one of 6"
+    },
+    {
+     "witness": "season",
+     "says": "This season, at home in this competition: Hamburg lost one of 5"
+    },
+    {
+     "witness": "season",
+     "says": "This season, away in this competition: Schalke 04 won one of 6"
+    }
+   ],
+   "hearing": [
+    {
+     "witness": "meetings",
+     "says": "The last 6 meetings: Hamburg lost none of 6",
+     "verdict": "silent",
+     "seated": false,
+     "key": "meetings:not_lose"
+    },
+    {
+     "witness": "meetings",
+     "says": "The last 6 meetings: one side was kept out in one of 6",
+     "verdict": "backs",
+     "seated": false,
+     "key": "meetings:both_yes"
+    },
+    {
+     "witness": "season",
+     "says": "This season, at home in this competition: Hamburg lost one of 5",
+     "verdict": "silent",
+     "seated": false,
+     "key": "season:not_lose"
+    },
+    {
+     "witness": "season",
+     "says": "This season, away in this competition: Schalke 04 won one of 6",
+     "verdict": "silent",
+     "seated": false,
+     "key": "season:not_win"
+    }
+   ],
    "scenarios": [
     {
      "read": "as it is",
      "tempo": "cagey",
      "goals": [
-      1.01,
+      1.26,
       1.13
      ]
     },
@@ -1049,7 +130,7 @@
      "read": "as it is",
      "tempo": "as read",
      "goals": [
-      1.17,
+      1.47,
       1.28
      ]
     },
@@ -1057,31 +138,31 @@
      "read": "as it is",
      "tempo": "open",
      "goals": [
-      1.31,
-      1.41
+      1.62,
+      1.44
      ]
     },
     {
      "read": "without the past meetings",
      "tempo": "cagey",
      "goals": [
-      1.04,
-      1.18
+      1.26,
+      1.17
      ]
     },
     {
      "read": "without the past meetings",
      "tempo": "as read",
      "goals": [
-      1.17,
-      1.29
+      1.39,
+      1.26
      ]
     },
     {
      "read": "without the past meetings",
      "tempo": "open",
      "goals": [
-      1.33,
+      1.59,
       1.43
      ]
     },
@@ -1089,96 +170,96 @@
      "read": "without the file",
      "tempo": "cagey",
      "goals": [
-      1.13,
-      1.08
+      1.32,
+      1.07
      ]
     },
     {
      "read": "without the file",
      "tempo": "as read",
      "goals": [
-      1.31,
-      1.24
+      1.49,
+      1.22
      ]
     },
     {
      "read": "without the file",
      "tempo": "open",
      "goals": [
-      1.47,
-      1.42
+      1.65,
+      1.37
      ]
     },
     {
      "read": "on the last five matches only",
      "tempo": "cagey",
      "goals": [
-      1.0,
-      1.08
+      1.27,
+      1.12
      ]
     },
     {
      "read": "on the last five matches only",
      "tempo": "as read",
      "goals": [
-      1.08,
-      1.24
+      1.44,
+      1.28
      ]
     },
     {
      "read": "on the last five matches only",
      "tempo": "open",
      "goals": [
-      1.27,
-      1.4
+      1.58,
+      1.45
      ]
     }
    ],
    "n_sims": 60000,
-   "id": "home-team-clean-sheet-no",
+   "id": "2nd-half-multigoals-1-3",
    "live": {
-    "slug": "uefa.europa",
-    "event": "401915485",
-    "win": "(~(ag == 0))",
+    "slug": "ger.1",
+    "event": "401884704",
+    "win": "((tg2 >= 1) & (tg2 <= 3))",
     "push": null,
     "player": null
    },
    "questions": [
     {
      "q": "Without this fixture's past meetings?",
-     "p": 0.7287,
-     "fell": 0.0,
+     "p": 0.7268,
+     "fell": 0.0033,
      "held": true
     },
     {
      "q": "Without the file (managers, table, rest, runs)?",
-     "p": 0.7207,
-     "fell": 0.008,
+     "p": 0.7282,
+     "fell": 0.0018,
      "held": true
     },
     {
      "q": "On the last five matches only?",
-     "p": 0.7108,
-     "fell": 0.0178,
+     "p": 0.7289,
+     "fell": 0.0011,
      "held": true
     }
    ],
    "refund": null
   },
   {
-   "fixture_id": 401915493,
-   "kickoff": "2026-12-10T21:00:00+01:00",
-   "competition": "UEFA Europa League",
-   "home": "AC Milan",
-   "away": "Sunderland",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
-   "market": "Home Team Total Corners",
-   "selection": "Under 7.5",
+   "fixture_id": 401878924,
+   "kickoff": "2026-12-11T20:45:00+01:00",
+   "competition": "Belgian Pro League",
+   "home": "Racing Genk",
+   "away": "OH Leuven",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/938.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5579.png",
+   "market": "Bookings - Over/Under",
+   "selection": "Under 5.5",
    "label": null,
    "min_odds": 1.3,
-   "p_worst": 0.9998,
-   "p_base": 0.7284,
+   "p_worst": 0.9674,
+   "p_base": 0.7302,
    "priced": false,
    "priced_by": "the Machine",
    "held": 12,
@@ -1196,7 +277,789 @@
     true,
     true
    ],
-   "story": "AC Milan win, one side kept out",
+   "story": "Both sides score",
+   "testimony": [
+    {
+     "witness": "season",
+     "says": "This season, away in this competition: Oud-Heverlee Leuven won one of 6"
+    }
+   ],
+   "hearing": [
+    {
+     "witness": "season",
+     "says": "This season, away in this competition: Oud-Heverlee Leuven won one of 6",
+     "verdict": "backs",
+     "seated": false,
+     "key": "season:not_win"
+    }
+   ],
+   "scenarios": [
+    {
+     "read": "as it is",
+     "tempo": "cagey",
+     "goals": [
+      1.1,
+      1.31
+     ]
+    },
+    {
+     "read": "as it is",
+     "tempo": "as read",
+     "goals": [
+      1.24,
+      1.49
+     ]
+    },
+    {
+     "read": "as it is",
+     "tempo": "open",
+     "goals": [
+      1.41,
+      1.7
+     ]
+    },
+    {
+     "read": "without the past meetings",
+     "tempo": "cagey",
+     "goals": [
+      1.1,
+      1.33
+     ]
+    },
+    {
+     "read": "without the past meetings",
+     "tempo": "as read",
+     "goals": [
+      1.24,
+      1.5
+     ]
+    },
+    {
+     "read": "without the past meetings",
+     "tempo": "open",
+     "goals": [
+      1.38,
+      1.72
+     ]
+    },
+    {
+     "read": "without the file",
+     "tempo": "cagey",
+     "goals": [
+      1.14,
+      1.24
+     ]
+    },
+    {
+     "read": "without the file",
+     "tempo": "as read",
+     "goals": [
+      1.28,
+      1.4
+     ]
+    },
+    {
+     "read": "without the file",
+     "tempo": "open",
+     "goals": [
+      1.45,
+      1.59
+     ]
+    },
+    {
+     "read": "on the last five matches only",
+     "tempo": "cagey",
+     "goals": [
+      1.02,
+      1.44
+     ]
+    },
+    {
+     "read": "on the last five matches only",
+     "tempo": "as read",
+     "goals": [
+      1.13,
+      1.64
+     ]
+    },
+    {
+     "read": "on the last five matches only",
+     "tempo": "open",
+     "goals": [
+      1.28,
+      1.89
+     ]
+    }
+   ],
+   "n_sims": 60000,
+   "id": "bookings-over-under-under-5-5",
+   "live": {
+    "slug": "bel.1",
+    "event": "401878924",
+    "win": "(bk < 5.5)",
+    "push": null,
+    "player": null
+   },
+   "questions": [
+    {
+     "q": "Without this fixture's past meetings?",
+     "p": 0.7302,
+     "fell": 0.0,
+     "held": true
+    },
+    {
+     "q": "Without the file (managers, table, rest, runs)?",
+     "p": 0.757,
+     "fell": -0.0268,
+     "held": true
+    },
+    {
+     "q": "On the last five matches only?",
+     "p": 0.7523,
+     "fell": -0.0222,
+     "held": true
+    }
+   ],
+   "refund": null
+  },
+  {
+   "fixture_id": 401874775,
+   "kickoff": "2026-12-11T20:45:00+01:00",
+   "competition": "Serie A",
+   "home": "Udinese",
+   "away": "Frosinone",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/118.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4057.png",
+   "market": "Corners - Over/Under",
+   "selection": "Under 12.5",
+   "label": null,
+   "min_odds": 1.3,
+   "p_worst": 1.0,
+   "p_base": 0.7285,
+   "priced": false,
+   "priced_by": "the Machine",
+   "held": 12,
+   "held_in": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "story": "Frosinone win, both sides score",
+   "testimony": [
+    {
+     "witness": "meetings",
+     "says": "The last 4 meetings: Udinese lost none of 4"
+    },
+    {
+     "witness": "meetings",
+     "says": "The last 4 meetings: one of 4 had four goals or more"
+    },
+    {
+     "witness": "season",
+     "says": "This season, at home in this competition: Udinese won one of 7"
+    },
+    {
+     "witness": "season",
+     "says": "This season, away in this competition: Frosinone won one of 6"
+    }
+   ],
+   "hearing": [
+    {
+     "witness": "meetings",
+     "says": "The last 4 meetings: Udinese lost none of 4",
+     "verdict": "backs",
+     "seated": false,
+     "key": "meetings:not_lose"
+    },
+    {
+     "witness": "meetings",
+     "says": "The last 4 meetings: one of 4 had four goals or more",
+     "verdict": "backs",
+     "seated": false,
+     "key": "meetings:not_many"
+    },
+    {
+     "witness": "season",
+     "says": "This season, at home in this competition: Udinese won one of 7",
+     "verdict": "backs",
+     "seated": false,
+     "key": "season:not_win"
+    },
+    {
+     "witness": "season",
+     "says": "This season, away in this competition: Frosinone won one of 6",
+     "verdict": "backs",
+     "seated": false,
+     "key": "season:not_win"
+    }
+   ],
+   "scenarios": [
+    {
+     "read": "as it is",
+     "tempo": "cagey",
+     "goals": [
+      0.97,
+      1.48
+     ]
+    },
+    {
+     "read": "as it is",
+     "tempo": "as read",
+     "goals": [
+      1.1,
+      1.69
+     ]
+    },
+    {
+     "read": "as it is",
+     "tempo": "open",
+     "goals": [
+      1.22,
+      1.93
+     ]
+    },
+    {
+     "read": "without the past meetings",
+     "tempo": "cagey",
+     "goals": [
+      0.95,
+      1.62
+     ]
+    },
+    {
+     "read": "without the past meetings",
+     "tempo": "as read",
+     "goals": [
+      1.07,
+      1.79
+     ]
+    },
+    {
+     "read": "without the past meetings",
+     "tempo": "open",
+     "goals": [
+      1.19,
+      2.02
+     ]
+    },
+    {
+     "read": "without the file",
+     "tempo": "cagey",
+     "goals": [
+      1.05,
+      1.38
+     ]
+    },
+    {
+     "read": "without the file",
+     "tempo": "as read",
+     "goals": [
+      1.19,
+      1.59
+     ]
+    },
+    {
+     "read": "without the file",
+     "tempo": "open",
+     "goals": [
+      1.31,
+      1.76
+     ]
+    },
+    {
+     "read": "on the last five matches only",
+     "tempo": "cagey",
+     "goals": [
+      0.94,
+      1.49
+     ]
+    },
+    {
+     "read": "on the last five matches only",
+     "tempo": "as read",
+     "goals": [
+      1.05,
+      1.73
+     ]
+    },
+    {
+     "read": "on the last five matches only",
+     "tempo": "open",
+     "goals": [
+      1.2,
+      1.95
+     ]
+    }
+   ],
+   "n_sims": 60000,
+   "id": "corners-over-under-under-12-5",
+   "live": {
+    "slug": "ita.1",
+    "event": "401874775",
+    "win": "(tc < 12.5)",
+    "push": null,
+    "player": null
+   },
+   "questions": [
+    {
+     "q": "Without this fixture's past meetings?",
+     "p": 0.7291,
+     "fell": -0.0007,
+     "held": true
+    },
+    {
+     "q": "Without the file (managers, table, rest, runs)?",
+     "p": 0.719,
+     "fell": 0.0094,
+     "held": true
+    },
+    {
+     "q": "On the last five matches only?",
+     "p": 0.7399,
+     "fell": -0.0115,
+     "held": true
+    }
+   ],
+   "refund": null
+  },
+  {
+   "fixture_id": 401876375,
+   "kickoff": "2026-12-11T20:45:00+01:00",
+   "competition": "Ligue 1",
+   "home": "AJ Auxerre",
+   "away": "Toulouse",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/172.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/179.png",
+   "market": "Handicap",
+   "selection": "Away (0)",
+   "label": null,
+   "min_odds": 1.35,
+   "p_worst": 0.7027,
+   "p_base": 0.7027,
+   "priced": false,
+   "priced_by": null,
+   "held": null,
+   "held_in": null,
+   "story": null,
+   "testimony": null,
+   "hearing": null,
+   "scenarios": null,
+   "n_sims": null,
+   "id": "handicap-away-0",
+   "live": {
+    "slug": "fra.1",
+    "event": "401876375",
+    "win": "((ag + 0.0) > hg)",
+    "push": "((ag + 0.0) == hg)",
+    "player": null
+   },
+   "questions": null,
+   "refund": null
+  },
+  {
+   "fixture_id": 401882773,
+   "kickoff": "2026-12-11T21:00:00+01:00",
+   "competition": "La Liga",
+   "home": "Elche",
+   "away": "Sevilla",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3751.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/243.png",
+   "market": "Multigoals",
+   "selection": "2-6",
+   "label": null,
+   "min_odds": 1.3,
+   "p_worst": 0.6742,
+   "p_base": 0.7299,
+   "priced": false,
+   "priced_by": "the Machine",
+   "held": 12,
+   "held_in": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "story": "Sevilla win, both sides score",
+   "testimony": [
+    {
+     "witness": "meetings",
+     "says": "The last 6 meetings: Elche won none of 6"
+    },
+    {
+     "witness": "season",
+     "says": "This season, at home in this competition: Elche won none of 7"
+    }
+   ],
+   "hearing": [
+    {
+     "witness": "meetings",
+     "says": "The last 6 meetings: Elche won none of 6",
+     "verdict": "silent",
+     "seated": false,
+     "key": "meetings:not_win"
+    },
+    {
+     "witness": "season",
+     "says": "This season, at home in this competition: Elche won none of 7",
+     "verdict": "silent",
+     "seated": false,
+     "key": "season:not_win"
+    }
+   ],
+   "scenarios": [
+    {
+     "read": "as it is",
+     "tempo": "cagey",
+     "goals": [
+      0.89,
+      1.46
+     ]
+    },
+    {
+     "read": "as it is",
+     "tempo": "as read",
+     "goals": [
+      1.02,
+      1.67
+     ]
+    },
+    {
+     "read": "as it is",
+     "tempo": "open",
+     "goals": [
+      1.15,
+      1.88
+     ]
+    },
+    {
+     "read": "without the past meetings",
+     "tempo": "cagey",
+     "goals": [
+      0.91,
+      1.5
+     ]
+    },
+    {
+     "read": "without the past meetings",
+     "tempo": "as read",
+     "goals": [
+      1.03,
+      1.66
+     ]
+    },
+    {
+     "read": "without the past meetings",
+     "tempo": "open",
+     "goals": [
+      1.15,
+      1.87
+     ]
+    },
+    {
+     "read": "without the file",
+     "tempo": "cagey",
+     "goals": [
+      1.0,
+      1.59
+     ]
+    },
+    {
+     "read": "without the file",
+     "tempo": "as read",
+     "goals": [
+      1.12,
+      1.77
+     ]
+    },
+    {
+     "read": "without the file",
+     "tempo": "open",
+     "goals": [
+      1.24,
+      1.97
+     ]
+    },
+    {
+     "read": "on the last five matches only",
+     "tempo": "cagey",
+     "goals": [
+      0.98,
+      1.5
+     ]
+    },
+    {
+     "read": "on the last five matches only",
+     "tempo": "as read",
+     "goals": [
+      1.07,
+      1.72
+     ]
+    },
+    {
+     "read": "on the last five matches only",
+     "tempo": "open",
+     "goals": [
+      1.23,
+      1.93
+     ]
+    }
+   ],
+   "n_sims": 60000,
+   "id": "multigoals-2-6",
+   "live": {
+    "slug": "esp.1",
+    "event": "401882773",
+    "win": "((tg >= 2) & (tg <= 6))",
+    "push": null,
+    "player": null
+   },
+   "questions": [
+    {
+     "q": "Without this fixture's past meetings?",
+     "p": 0.7374,
+     "fell": -0.0075,
+     "held": true
+    },
+    {
+     "q": "Without the file (managers, table, rest, runs)?",
+     "p": 0.7536,
+     "fell": -0.0237,
+     "held": true
+    },
+    {
+     "q": "On the last five matches only?",
+     "p": 0.7366,
+     "fell": -0.0067,
+     "held": true
+    }
+   ],
+   "refund": null
+  },
+  {
+   "fixture_id": 401880099,
+   "kickoff": "2026-12-11T21:00:00+01:00",
+   "competition": "Championship",
+   "home": "Bolton Wanderers",
+   "away": "Wrexham",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/358.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/352.png",
+   "market": "Over/Under",
+   "selection": "Over 1.5",
+   "label": null,
+   "min_odds": 1.33,
+   "p_worst": 0.6304,
+   "p_base": 0.7157,
+   "priced": false,
+   "priced_by": "the Machine",
+   "held": 12,
+   "held_in": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "story": "Both sides score",
+   "testimony": [
+    {
+     "witness": "season",
+     "says": "This season, away in this competition: Wrexham won one of 8"
+    }
+   ],
+   "hearing": [
+    {
+     "witness": "season",
+     "says": "This season, away in this competition: Wrexham won one of 8",
+     "verdict": "silent",
+     "seated": false,
+     "key": "season:not_win"
+    }
+   ],
+   "scenarios": [
+    {
+     "read": "as it is",
+     "tempo": "cagey",
+     "goals": [
+      1.11,
+      1.02
+     ]
+    },
+    {
+     "read": "as it is",
+     "tempo": "as read",
+     "goals": [
+      1.28,
+      1.16
+     ]
+    },
+    {
+     "read": "as it is",
+     "tempo": "open",
+     "goals": [
+      1.43,
+      1.31
+     ]
+    },
+    {
+     "read": "without the past meetings",
+     "tempo": "cagey",
+     "goals": [
+      1.14,
+      1.02
+     ]
+    },
+    {
+     "read": "without the past meetings",
+     "tempo": "as read",
+     "goals": [
+      1.3,
+      1.14
+     ]
+    },
+    {
+     "read": "without the past meetings",
+     "tempo": "open",
+     "goals": [
+      1.46,
+      1.33
+     ]
+    },
+    {
+     "read": "without the file",
+     "tempo": "cagey",
+     "goals": [
+      1.11,
+      1.1
+     ]
+    },
+    {
+     "read": "without the file",
+     "tempo": "as read",
+     "goals": [
+      1.26,
+      1.25
+     ]
+    },
+    {
+     "read": "without the file",
+     "tempo": "open",
+     "goals": [
+      1.46,
+      1.36
+     ]
+    },
+    {
+     "read": "on the last five matches only",
+     "tempo": "cagey",
+     "goals": [
+      1.14,
+      1.0
+     ]
+    },
+    {
+     "read": "on the last five matches only",
+     "tempo": "as read",
+     "goals": [
+      1.23,
+      1.14
+     ]
+    },
+    {
+     "read": "on the last five matches only",
+     "tempo": "open",
+     "goals": [
+      1.4,
+      1.26
+     ]
+    }
+   ],
+   "n_sims": 60000,
+   "id": "over-under-over-1-5",
+   "live": {
+    "slug": "eng.2",
+    "event": "401880099",
+    "win": "(tg > 1.5)",
+    "push": null,
+    "player": null
+   },
+   "questions": [
+    {
+     "q": "Without this fixture's past meetings?",
+     "p": 0.7233,
+     "fell": -0.0075,
+     "held": true
+    },
+    {
+     "q": "Without the file (managers, table, rest, runs)?",
+     "p": 0.7214,
+     "fell": -0.0057,
+     "held": true
+    },
+    {
+     "q": "On the last five matches only?",
+     "p": 0.7035,
+     "fell": 0.0123,
+     "held": true
+    }
+   ],
+   "refund": null
+  },
+  {
+   "fixture_id": 401885375,
+   "kickoff": "2026-12-11T21:15:00+01:00",
+   "competition": "Primeira Liga",
+   "home": "Acad\u00e9mico de Viseu",
+   "away": "Arouca",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21607.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/15784.png",
+   "market": "Home Team Total Corners",
+   "selection": "Under 6.5",
+   "label": null,
+   "min_odds": 1.31,
+   "p_worst": 0.9994,
+   "p_base": 0.7265,
+   "priced": false,
+   "priced_by": "the Machine",
+   "held": 12,
+   "held_in": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "story": "One side kept out",
    "testimony": [],
    "hearing": null,
    "scenarios": [
@@ -1204,131 +1067,130 @@
      "read": "as it is",
      "tempo": "cagey",
      "goals": [
-      1.4,
-      0.77
+      0.97,
+      1.09
      ]
     },
     {
      "read": "as it is",
      "tempo": "as read",
      "goals": [
-      1.6,
-      0.88
+      1.09,
+      1.23
      ]
     },
     {
      "read": "as it is",
      "tempo": "open",
      "goals": [
-      1.8,
-      0.99
+      1.23,
+      1.39
      ]
     },
     {
      "read": "without the past meetings",
      "tempo": "cagey",
      "goals": [
-      1.43,
-      0.76
+      0.98,
+      1.11
      ]
     },
     {
      "read": "without the past meetings",
      "tempo": "as read",
      "goals": [
-      1.63,
-      0.88
+      1.09,
+      1.21
      ]
     },
     {
      "read": "without the past meetings",
      "tempo": "open",
      "goals": [
-      1.85,
-      0.99
+      1.27,
+      1.37
      ]
     },
     {
      "read": "without the file",
      "tempo": "cagey",
      "goals": [
-      1.6,
-      0.75
+      0.97,
+      1.03
      ]
     },
     {
      "read": "without the file",
      "tempo": "as read",
      "goals": [
-      1.8,
-      0.85
+      1.11,
+      1.18
      ]
     },
     {
      "read": "without the file",
      "tempo": "open",
      "goals": [
-      1.99,
-      0.95
+      1.23,
+      1.3
      ]
     },
     {
      "read": "on the last five matches only",
      "tempo": "cagey",
      "goals": [
-      1.53,
-      0.78
+      1.04,
+      1.1
      ]
     },
     {
      "read": "on the last five matches only",
      "tempo": "as read",
      "goals": [
-      1.7,
-      0.9
+      1.11,
+      1.29
      ]
     },
     {
      "read": "on the last five matches only",
      "tempo": "open",
      "goals": [
-      1.93,
-      0.99
+      1.27,
+      1.47
      ]
     }
    ],
    "n_sims": 60000,
-   "id": "home-team-total-corners-under-7-5",
+   "id": "home-team-total-corners-under-6-5",
    "live": {
-    "slug": "uefa.europa",
-    "event": "401915493",
-    "win": "(hc < 7.5)",
+    "slug": "por.1",
+    "event": "401885375",
+    "win": "(hc < 6.5)",
     "push": null,
     "player": null
    },
    "questions": [
     {
      "q": "Without this fixture's past meetings?",
-     "p": 0.7284,
+     "p": 0.7265,
      "fell": 0.0,
      "held": true
     },
     {
      "q": "Without the file (managers, table, rest, runs)?",
-     "p": 0.6881,
-     "fell": 0.0403,
+     "p": 0.7343,
+     "fell": -0.0078,
      "held": true
     },
     {
      "q": "On the last five matches only?",
-     "p": 0.6953,
-     "fell": 0.0331,
+     "p": 0.7276,
+     "fell": -0.0012,
      "held": true
     }
    ],
    "refund": null
   }
  ],
- "name": "NORTHERN LIGHTS",
- "result": "lose"
+ "name": "NORTHERN LIGHTS"
 }

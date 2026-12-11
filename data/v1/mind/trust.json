@@ -3,65 +3,65 @@
  "sources": {
   "agent": {
    "name": "the research agent (web search)",
-   "checked": 321,
-   "right": 292,
+   "checked": 487,
+   "right": 446,
    "recent": {
     "checked": 60,
-    "right": 58
+    "right": 57
    },
    "voice": true,
    "kinds": {
     "out": {
-     "checked": 321,
-     "right": 292
+     "checked": 487,
+     "right": 446
     }
    },
    "misses": [
     {
-     "day": "2026-12-08",
-     "said": "Edson Alvarez (West Ham United) is out: other",
-     "match": "West Ham United v Middlesbrough",
+     "day": "2026-12-10",
+     "said": "Modrić (AC Milan) is out: injury",
+     "match": "AC Milan v Sunderland",
      "kind": "out"
     },
     {
-     "day": "2026-12-08",
-     "said": "Aidan Morris (Middlesbrough) is out: injury",
-     "match": "West Ham United v Middlesbrough",
+     "day": "2026-12-10",
+     "said": "Terracciano (AC Milan) is out: injury",
+     "match": "AC Milan v Sunderland",
      "kind": "out"
     },
     {
-     "day": "2026-12-08",
-     "said": "Tristan Crama (Millwall) is out: injury",
-     "match": "Millwall v Sheffield United",
+     "day": "2026-12-10",
+     "said": "Chase (RB Salzburg) is out: other",
+     "match": "RB Salzburg v Sparta Prague",
      "kind": "out"
     },
     {
-     "day": "2026-12-08",
-     "said": "Servais (Millwall) is out: injury",
-     "match": "Millwall v Sheffield United",
+     "day": "2026-12-10",
+     "said": "Wouter Burger (TSG Hoffenheim) is out: injury",
+     "match": "Anderlecht v TSG Hoffenheim",
      "kind": "out"
     },
     {
-     "day": "2026-12-08",
-     "said": "Liam Kitching (Sheffield United) is out: injury",
-     "match": "Millwall v Sheffield United",
+     "day": "2026-12-10",
+     "said": "Hranáč (TSG Hoffenheim) is out: injury",
+     "match": "Anderlecht v TSG Hoffenheim",
      "kind": "out"
     }
    ]
   },
   "injuries": {
    "name": "the Premier League injury feed",
-   "checked": 9,
-   "right": 8,
+   "checked": 19,
+   "right": 17,
    "recent": {
-    "checked": 9,
-    "right": 8
+    "checked": 19,
+    "right": 17
    },
    "voice": true,
    "kinds": {
     "out": {
-     "checked": 9,
-     "right": 8
+     "checked": 19,
+     "right": 17
     }
    },
    "misses": [
@@ -69,6 +69,12 @@
      "day": "2026-12-09",
      "said": "Barcola (Liverpool) is out: Suspended until 19 Dec",
      "match": "Liverpool v FC Porto",
+     "kind": "out"
+    },
+    {
+     "day": "2026-12-10",
+     "said": "Meunier (Sunderland) is out: Suspended until 20 Dec",
+     "match": "AC Milan v Sunderland",
      "kind": "out"
     }
    ]

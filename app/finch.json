@@ -1,215 +1,40 @@
 {
- "date": "2026-12-10",
+ "date": "2026-12-11",
  "one": {
-  "fixture_id": 401915494,
-  "kickoff": "2026-12-10T18:45:00+01:00",
-  "competition": "UEFA Europa League",
-  "home": "AZ Alkmaar",
-  "away": "SK Sturm Graz",
-  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/140.png",
-  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3746.png",
-  "market": "1X2",
-  "selection": "Home",
+  "fixture_id": 401876375,
+  "kickoff": "2026-12-11T20:45:00+01:00",
+  "competition": "Ligue 1",
+  "home": "AJ Auxerre",
+  "away": "Toulouse",
+  "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/172.png",
+  "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/179.png",
+  "market": "Away To Win Either Half",
+  "selection": "Yes",
   "label": null,
-  "min_odds": 1.43,
-  "p_worst": 0.6578,
-  "p_base": 0.703,
-  "priced": true,
-  "priced_by": "bookmakers",
-  "held": 12,
-  "held_in": [
-   true,
-   true,
-   true,
-   true,
-   true,
-   true,
-   true,
-   true,
-   true,
-   true,
-   true,
-   true
-  ],
-  "story": "AZ Alkmaar win, both sides score",
-  "testimony": [],
+  "min_odds": 1.41,
+  "p_worst": 0.6759,
+  "p_base": 0.6759,
+  "priced": false,
+  "priced_by": null,
+  "held": null,
+  "held_in": null,
+  "story": null,
+  "testimony": null,
   "hearing": null,
-  "scenarios": [
-   {
-    "read": "as it is",
-    "tempo": "cagey",
-    "goals": [
-     1.96,
-     0.72
-    ]
-   },
-   {
-    "read": "as it is",
-    "tempo": "as read",
-    "goals": [
-     2.24,
-     0.81
-    ]
-   },
-   {
-    "read": "as it is",
-    "tempo": "open",
-    "goals": [
-     2.49,
-     0.91
-    ]
-   },
-   {
-    "read": "without the past meetings",
-    "tempo": "cagey",
-    "goals": [
-     1.95,
-     0.72
-    ]
-   },
-   {
-    "read": "without the past meetings",
-    "tempo": "as read",
-    "goals": [
-     2.26,
-     0.8
-    ]
-   },
-   {
-    "read": "without the past meetings",
-    "tempo": "open",
-    "goals": [
-     2.48,
-     0.92
-    ]
-   },
-   {
-    "read": "without the file",
-    "tempo": "cagey",
-    "goals": [
-     1.99,
-     0.74
-    ]
-   },
-   {
-    "read": "without the file",
-    "tempo": "as read",
-    "goals": [
-     2.23,
-     0.85
-    ]
-   },
-   {
-    "read": "without the file",
-    "tempo": "open",
-    "goals": [
-     2.5,
-     0.93
-    ]
-   },
-   {
-    "read": "on the last five matches only",
-    "tempo": "cagey",
-    "goals": [
-     1.97,
-     0.69
-    ]
-   },
-   {
-    "read": "on the last five matches only",
-    "tempo": "as read",
-    "goals": [
-     2.19,
-     0.8
-    ]
-   },
-   {
-    "read": "on the last five matches only",
-    "tempo": "open",
-    "goals": [
-     2.47,
-     0.88
-    ]
-   }
-  ],
-  "n_sims": 60000,
-  "id": "1x2-home",
+  "scenarios": null,
+  "n_sims": null,
+  "id": "away-to-win-either-half-yes",
   "live": {
-   "slug": "uefa.europa",
-   "event": "401915494",
-   "win": "(hg > ag)",
+   "slug": "fra.1",
+   "event": "401876375",
+   "win": "((hg1 < ag1) | (hg2 < ag2))",
    "push": null,
    "player": null
   },
-  "questions": [
-   {
-    "q": "Without this fixture's past meetings?",
-    "p": 0.703,
-    "fell": 0.0,
-    "held": true
-   },
-   {
-    "q": "Without the file (managers, table, rest, runs)?",
-    "p": 0.721,
-    "fell": -0.018,
-    "held": true
-   },
-   {
-    "q": "On the last five matches only?",
-    "p": 0.6987,
-    "fell": 0.0043,
-    "held": true
-   }
-  ],
+  "questions": null,
   "refund": null,
-  "normal": 0.4724,
-  "file": {
-   "meetings": [],
-   "runs": {
-    "home": [
-     {
-      "run": "conceding",
-      "now": 8,
-      "record": 16
-     },
-     {
-      "run": "scoring",
-      "now": 6,
-      "record": 40
-     },
-     {
-      "run": "with both teams scoring",
-      "now": 6,
-      "record": 10
-     }
-    ],
-    "away": [
-     {
-      "run": "scoring",
-      "now": 3,
-      "record": 15
-     }
-    ]
-   },
-   "table": {
-    "home": {
-     "pos": 11,
-     "of": 36,
-     "ppg": 1.8
-    },
-    "away": {
-     "pos": 31,
-     "of": 36,
-     "ppg": 0.8
-    }
-   },
-   "managers": {
-    "home": "Lee-Roy Echteld",
-    "away": "Christoph Witamwas"
-   }
-  },
-  "result": "win",
-  "final_score": "1-0"
+  "normal": 0.4703,
+  "file": null
  },
  "record": {
   "calls": 8,

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T09:17+00:00",
+ "updated": "2026-12-10T23:05+00:00",
  "clubs": {
   "Arsenal": [
    {
@@ -291,7 +291,7 @@
    {
     "player": "Mitchell",
     "reason": "doubtful",
-    "news": "Unspecified injury - 75% chance of playing",
+    "news": "Knee injury - 75% chance of playing",
     "chance": 75,
     "minutes": 1098,
     "starts": 13
@@ -321,12 +321,12 @@
     "starts": 0
    },
    {
-    "player": "Tomiyasu",
+    "player": "Chilwell",
     "reason": "doubtful",
-    "news": "Calf injury - 50% chance of playing",
-    "chance": 50,
-    "minutes": 189,
-    "starts": 2
+    "news": "Illness - 75% chance of playing",
+    "chance": 75,
+    "minutes": 145,
+    "starts": 1
    }
   ],
   "Everton": [
@@ -432,9 +432,9 @@
    },
    {
     "player": "Gelhardt",
-    "reason": "injury",
-    "news": "Thigh injury - Expected back 14 Dec",
-    "chance": 0,
+    "reason": "doubtful",
+    "news": "Thigh injury - 50% chance of playing",
+    "chance": 50,
     "minutes": 128,
     "starts": 1
    },
@@ -456,9 +456,9 @@
    },
    {
     "player": "Stroud",
-    "reason": "doubtful",
-    "news": "Calf injury - 25% chance of playing",
-    "chance": 25,
+    "reason": "injury",
+    "news": "Calf injury - Unknown return date",
+    "chance": 0,
     "minutes": 700,
     "starts": 10
    }
@@ -652,9 +652,9 @@
    },
    {
     "player": "Livramento",
-    "reason": "doubtful",
-    "news": "Hamstring injury - 75% chance of playing",
-    "chance": 75,
+    "reason": "injury",
+    "news": "Hamstring injury - Unknown return date",
+    "chance": 0,
     "minutes": 183,
     "starts": 2
    },
@@ -717,14 +717,6 @@
     "chance": 0,
     "minutes": 0,
     "starts": 0
-   },
-   {
-    "player": "Tel",
-    "reason": "injury",
-    "news": "Ankle injury - Unknown return date",
-    "chance": 0,
-    "minutes": 477,
-    "starts": 6
    },
    {
     "player": "Odobert",
@@ -799,6 +791,14 @@
     "chance": 0,
     "minutes": 813,
     "starts": 10
+   },
+   {
+    "player": "Sadiki",
+    "reason": "doubtful",
+    "news": "Unspecified injury - 75% chance of playing",
+    "chance": 75,
+    "minutes": 1195,
+    "starts": 14
    },
    {
     "player": "Mundle",

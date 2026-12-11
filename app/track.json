@@ -1,28 +1,28 @@
 {
- "generated_at": "2026-12-10T20:57+00:00",
+ "generated_at": "2026-12-11T00:48+00:00",
  "since": "2026-12-05",
  "all": {
-  "picks": 155,
-  "graded": 120,
-  "won": 80,
+  "picks": 149,
+  "graded": 119,
+  "won": 81,
   "said": 0.711,
-  "landed": 0.667,
+  "landed": 0.681,
   "low": 0.628,
   "high": 0.794,
   "avg_odds": 1.34,
-  "return": -0.105,
+  "return": -0.086,
   "state": "ok"
  },
  "recent": {
   "picks": 60,
   "graded": 60,
-  "won": 39,
+  "won": 41,
   "said": 0.693,
-  "landed": 0.65,
+  "landed": 0.683,
   "low": 0.574,
   "high": 0.812,
   "avg_odds": 1.38,
-  "return": -0.1,
+  "return": -0.056,
   "state": "ok",
   "of": 60
  },
@@ -76,29 +76,29 @@
    "state": "ok"
   },
   "R21": {
-   "picks": 44,
-   "graded": 22,
-   "won": 14,
+   "picks": 38,
+   "graded": 21,
+   "won": 15,
    "said": 0.726,
-   "landed": 0.636,
-   "low": 0.535,
-   "high": 0.916,
+   "landed": 0.714,
+   "low": 0.532,
+   "high": 0.921,
    "avg_odds": 1.31,
-   "return": -0.167,
+   "return": -0.066,
    "state": "ok"
   }
  },
  "questioning": {
   "held": {
-   "picks": 51,
-   "graded": 26,
-   "won": 16,
+   "picks": 41,
+   "graded": 25,
+   "won": 17,
    "said": 0.717,
-   "landed": 0.615,
-   "low": 0.54,
-   "high": 0.893,
+   "landed": 0.68,
+   "low": 0.537,
+   "high": 0.897,
    "avg_odds": 1.33,
-   "return": -0.188,
+   "return": -0.103,
    "state": "ok"
   },
   "broke": {
@@ -116,34 +116,21 @@
  },
  "kinds": [
   {
-   "kind": "Corners",
-   "picks": 12,
-   "graded": 10,
-   "won": 4,
-   "said": 0.726,
-   "landed": 0.4,
-   "low": 0.445,
-   "high": 1,
-   "avg_odds": 1.31,
-   "return": -0.48,
-   "state": "below"
-  },
-  {
    "kind": "2nd Half",
-   "picks": 14,
-   "graded": 10,
-   "won": 10,
+   "picks": 15,
+   "graded": 11,
+   "won": 11,
    "said": 0.729,
    "landed": 1.0,
-   "low": 0.448,
-   "high": 1,
+   "low": 0.461,
+   "high": 0.997,
    "avg_odds": 1.3,
-   "return": 0.301,
-   "state": "ok"
+   "return": 0.302,
+   "state": "above"
   },
   {
    "kind": "Handicap",
-   "picks": 14,
+   "picks": 18,
    "graded": 10,
    "won": 7,
    "said": 0.664,
@@ -152,6 +139,32 @@
    "high": 0.962,
    "avg_odds": 1.45,
    "return": 0.044,
+   "state": "ok"
+  },
+  {
+   "kind": "Corners",
+   "picks": 10,
+   "graded": 8,
+   "won": 4,
+   "said": 0.727,
+   "landed": 0.5,
+   "low": 0.412,
+   "high": 1,
+   "avg_odds": 1.31,
+   "return": -0.349,
+   "state": "ok"
+  },
+  {
+   "kind": "1st Half",
+   "picks": 9,
+   "graded": 8,
+   "won": 4,
+   "said": 0.72,
+   "landed": 0.5,
+   "low": 0.403,
+   "high": 1,
+   "avg_odds": 1.32,
+   "return": -0.339,
    "state": "ok"
   }
  ]
