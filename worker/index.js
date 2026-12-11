@@ -1,10 +1,8 @@
 // Vigil (Cloudflare Worker): serves the app and three small endpoints.
 //   /api/tickets    the two tickets of the day (CLIMB, ANCHOR), each leg settled live
-//   /api/today      every call of the day, settled live by the Machine's own rules (for notifications)
 //   /api/live       the state of the Machine's matches while they are played (ESPN)
 //   /api/headlines  raw headlines about a club, for the team-news reader (Bing News RSS)
 //   /api/alarm      whether the alarm that wakes the Machine can reach GitHub
-//   /api/why        one call in plain words, written by Workers AI from the Machine's own facts
 // Hourly and nightly alarms dispatch the Machine's runs on GitHub Actions.
 
 // ------------------------------------------------------------------ helpers
@@ -110,10 +108,8 @@ async function live(slugs, ctx) {
   return out;
 }
 
-// ---------------------------------------------------------------- today, settled
-// Every call of the day (the Machine's picks, The One, The Number's legs) with
-// where it stands now, settled by the same rule the Machine grades it by.
-// The phone reads this to notify: picks out, kick-off soon, landed or missed.
+// ---------------------------------------------------------------- settling a leg live
+// Each ticket leg settled by the same rule the Machine grades it by.
 const pyToJs = s => s.replace(/~/g, "!").replace(/&/g, "&&").replace(/\|/g, "||");
 const sameName = (a, b) => { const n = x => x.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
   a = n(a); b = n(b); return a === b || (a.split(" ").at(-1) === b.split(" ").at(-1) && a[0] === b[0]); };
@@ -128,35 +124,6 @@ function standing(l, ev) {
   const run = expr => Function(...Object.keys(F), `return (${pyToJs(expr)});`)(...Object.values(F));
   try { if (l.push && run(l.push)) return "void"; return run(l.win) ? "win" : "lose"; } catch { return null; }
 }
-const orLine = p => (/\bor\b/i.test(p.market || "") && !/double chance|res or match res/i.test(p.market) && p.label) || null;
-async function today(env, ctx) {
-  const asset = async f => { try { return await (await env.ASSETS.fetch(new Request(`https://assets/${f}`))).json(); } catch { return {}; } };
-  const [doc, num, fin] = await Promise.all([asset("latest.json"), asset("number.json"), asset("finch.json")]);
-  const calls = [];
-  const add = (product, f, p, live, key) => calls.push({ key, product, fixture_id: f.fixture_id, match: `${f.home} v ${f.away}`,
-    home: f.home, away: f.away, kickoff: f.kickoff, label: orLine(p),
-    // names as they always were; only an OR call reads as one line ("Chelsea or Over 2.5 Goals")
-    selection: orLine(p) || p.selection, market: orLine(p) ? (p.min_odds ? `at ${Number(p.min_odds).toFixed(2)}` : "the call") : p.market,
-    odds: p.min_odds ?? null,
-    result: p.result || null, withdrawn: !!p.withdrawn, live });
-  for (const f of doc.fixtures || []) if (f.pick) add("machine", f, f.pick, f.live, `m:${f.fixture_id}`);
-  if (fin.one && fin.date === doc.date) add("one", fin.one, fin.one, fin.one.live, `o:${fin.one.fixture_id}`);
-  for (const f of doc.carried || [])     // yesterday's late kickoffs: still watched until they settle
-    add(f.product === "Admin's One" ? "one" : f.product === "The Number" ? "number_carried" : "machine", f, f.pick, f.live, `c:${f.from}:${f.product}:${f.fixture_id}`);
-  if (num.date === doc.date) (num.legs || []).forEach((l, k) => add("number", l, l, l.live, `n:${k}:${l.fixture_id}`));
-  const slugs = [...new Set(calls.map(c => c.live?.slug).filter(Boolean))];
-  const ev = slugs.length ? await live(slugs, ctx) : {};
-  for (const c of calls) {
-    const e = c.live && ev[c.live.event];
-    c.state = e?.state || (c.result ? "post" : "pre");
-    c.score = e?.score || null;
-    c.standing = c.result || (e && e.state !== "pre" && e.state !== "halt" ? standing(c.live, e) : null);
-    delete c.live;
-  }
-  return { date: doc.date, generated_at: doc.generated_at, studied: doc.studied, number: num.date === doc.date ? num.number : null,
-           number_result: num.date === doc.date ? num.result || null : null, calls };
-}
-
 // ---------------------------------------------------------------- the two tickets, settled live
 // app/tickets.json (machine/tickets.py) with each leg of the day's tickets coloured from ESPN while played.
 async function tickets(env, ctx) {
@@ -175,42 +142,6 @@ async function tickets(env, ctx) {
   return doc;
 }
 
-// ---------------------------------------------------------------- why: one call in plain words
-// Written by Workers AI (Cloudflare's free daily allowance), only from what the Machine itself published for
-// that match (latest.json): the call, its chance, the pattern, what the fixture says, who is missing.
-// Nothing from the person reading goes into the prompt but the match id. Cached for six hours per call.
-const WHY_MODEL = "@cf/meta/llama-3.1-8b-instruct";
-async function why(env, ctx, id) {
-  const doc = await (await env.ASSETS.fetch(new Request("https://assets/latest.json"))).json().catch(() => ({}));
-  const f = [...(doc.fixtures || []), ...(doc.irrelevant || [])].find(x => String(x.fixture_id) === id);
-  if (!f) return { why: null };
-  const c = f.pick || f.stretch || f.lean;
-  if (!c) return { why: null };
-  const key = new Request(`https://vigil-cache.internal/why/${doc.date}/${id}/${encodeURIComponent(c.market + "|" + c.selection)}`);
-  const cache = typeof caches !== "undefined" ? caches.default : null;
-  const hit = cache && await cache.match(key);
-  if (hit) return hit.json();
-  const facts = [
-    `Match: ${f.home} (home) v ${f.away}, ${f.competition || ""}.`,
-    `The call: ${c.market}: ${c.selection} (${Math.round(100 * (c.judged ?? c.chance ?? 0))}% to win).`,
-    f.story ? `What 60,000 simulations of the match keep showing: ${f.story}.` : "",
-    ...(f.testimony || []).slice(0, 3).map(t => `Fact: ${t.says}.`),
-    ...["home", "away"].flatMap(s => (f.absences?.[s]?.out || []).filter(x => x.verdict && x.verdict !== "rotation").slice(0, 2)
-      .map(x => `${f[s]} are without ${x.name} (${x.why || x.reason || "out"}).`)),
-    f.scores?.[0] ? `Likeliest score: ${f.scores[0].score}.` : "",
-  ].filter(Boolean).join("\n");
-  let text = null;
-  try {
-    const r = await env.AI.run(WHY_MODEL, { max_tokens: 90, temperature: 0.3, messages: [
-      { role: "system", content: "You explain one football betting call to a friend in two short plain sentences, under 45 words. Use only the facts given. No numbers except those given, no hype, no advice to bet, no hedging phrases." },
-      { role: "user", content: facts } ] });
-    text = String(r?.response || "").trim().replace(/^"|"$/g, "") || null;
-  } catch (e) { text = null; }
-  const out = { why: text };
-  if (cache && text) ctx.waitUntil(cache.put(key, new Response(JSON.stringify(out), { headers: { "Cache-Control": "public, max-age=21600" } })));
-  return out;
-}
-
 // ---------------------------------------------------------------- alarm clock
 // GitHub runs its own schedules hours late, but runs started on request
 // begin at once. Cloudflare's timers are on time, so they make the request.
@@ -219,9 +150,8 @@ const REPO = "Saintx10/pick-engine";
 // UTC times: 00:15 and 00:45 UTC = 01:15 and 01:45 Lagos, just after the
 // API's daily quota resets; Monday 02:41 UTC = weekly dream (written MON: Cloudflare counts weekdays from
 // Sunday = 1, so "1" ran it on Sundays until 8 Dec)
-// UTC. 00:05 midnight run (+00:35 retry), Monday shadow review, and an hourly
-// look at the day's picks: when one kicks off within the next 25-95 minutes,
-// the team-sheet check runs (confirmed XI + a fresh price).
+// UTC. 23:00 night run (+23:35 retry), Monday shadow review, and an hourly alarm that starts the
+// daily extras below and redoes a day published empty by mistake.
 const ALARMS = { "0 23 * * *": ["daily.yml", { mode: "auto" }], "35 23 * * *": ["daily.yml", { mode: "auto" }],
   "41 2 * * MON": ["dream.yml", null], "50 * * * *": ["daily.yml", { mode: "teamsheet" }] };
 
@@ -230,19 +160,6 @@ async function dayNeedsRedo(env) {
     const doc = await (await env.ASSETS.fetch(new Request("https://assets/latest.json"))).json();
     const today = new Date(Date.now() + 3600e3).toISOString().slice(0, 10);   // Lagos
     return doc.date === today && !doc.pick_bar && !(doc.fixtures || []).length;
-  } catch { return false; }
-}
-
-async function soonPicks(env) {
-  try {
-    const r = await env.ASSETS.fetch(new Request("https://assets/latest.json"));
-    const doc = await r.json();
-    const asset = async f => (await (await env.ASSETS.fetch(new Request(`https://assets/${f}`))).json().catch(() => ({})));
-    const n = await asset("number.json"), fi = await asset("finch.json");
-    const num = { legs: [...(n.legs || []), ...(fi.one ? [fi.one] : [])] };
-    const now = Date.now();
-    return [...(doc.fixtures || []), ...(num.legs || [])].some(f => {
-      const m = (new Date(f.kickoff) - now) / 6e4; return m >= 25 && m <= 95; });
   } catch { return false; }
 }
 
@@ -271,7 +188,8 @@ async function ring(env, cron) {
   const redo = cron === "50 * * * *" && !night && await dayNeedsRedo(env);
   if (redo) cron = "0 23 * * *";
   else if (cron === "50 * * * *" && night) return { ok: true, skipped: "the night run is at work", extra };
-  else if (cron === "50 * * * *" && !(await soonPicks(env))) return { ok: true, skipped: "no kickoff soon", extra };
+  // 11 Dec 2026: the hourly team-sheet check went with the old picks (the tickets are made once a day)
+  else if (cron === "50 * * * *") return { ok: true, skipped: "no hourly check", extra };
   const [workflow, inputs] = ALARMS[cron] || [];
   if (!workflow || !env.GH_TOKEN) return { ok: false, reason: env.GH_TOKEN ? "no alarm for " + cron : "GH_TOKEN not set" };
   return { ok: await dispatch(env, workflow, inputs), extra };
@@ -298,14 +216,6 @@ export default {
     }
     if (url.pathname === "/api/tickets") {
       try { return respond(await tickets(env, ctx), 0); } catch (e) { return respond({ error: String(e.message || e) }, 0); }
-    }
-    if (url.pathname === "/api/today") {
-      try { return respond(await today(env, ctx), 0); } catch (e) { return respond({ error: String(e.message || e) }, 0); }
-    }
-    if (url.pathname === "/api/why") {    // one call in plain words (free model, cached)
-      const id = url.searchParams.get("id") || "";
-      if (!/^\d{1,12}$/.test(id)) return respond({ error: "id required" }, 0);
-      try { return respond(await why(env, ctx, id), 600); } catch (e) { return respond({ why: null }, 0); }
     }
     if (url.pathname === "/api/live") {   // the state of the Machine's matches while they are played
       const slugs = [...new Set((url.searchParams.get("slugs") || "").split(",").filter(s => /^[a-z0-9._]+$/.test(s)))];

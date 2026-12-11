@@ -25,17 +25,18 @@ def _call(cid, p, above, odds=1.6):
             "min_odds": odds, "odds_seen": odds, "priced": True, "knows": True, "reliability": 0.9}
 
 
-def test_no_leg_under_the_floor_or_less_likely_than_not():
-    from machine import finch
-    strong = [_match(i, [_call(f"s{i}", 0.6, 0.30 - 0.01 * i, odds=1.35)]) for i in range(6)]
-    weak = _match(9, [_call("w", 0.45, 0.02, odds=1.4)])          # less likely than not: never a leg
-    cheap = _match(8, [_call("c", 0.9, 0.05, odds=1.05)])        # under the 1.30 floor: never a leg
-    for f in strong:
-        f["options"][0]["p_base"] = 0.7
-    weak["options"][0]["p_base"], cheap["options"][0]["p_base"] = 0.45, 0.9
-    doc = {"date": "2030-01-01", "generated_at": "x", "fixtures": strong + [weak, cheap]}
-    n = finch.number(doc)
-    assert all(l["fixture_id"] < 6 for l in n["legs"]) and n["legs"]
+def test_no_ticket_leg_under_the_floor(monkeypatch):
+    """11 Dec 2026 (Michael): no leg of either ticket is priced under 1.25."""
+    from machine import tickets as T
+    monkeypatch.setattr(T.JG, "judged", lambda p, n, m: p)
+    monkeypatch.setattr("machine.finch.live_rule", lambda r, c: None)
+    fx = [{"fixture_id": i, "home": f"H{i}", "away": f"A{i}", "kickoff": "2030-01-01T20:00:00+01:00",
+           "options": [{"id": "cheap", "market": "M", "selection": "S", "p_said": 0.85},
+                       {"id": "ok", "market": "M", "selection": "S", "p_said": 0.6}]} for i in range(8)]
+    day = T.make({"date": "2030-01-01", "fixtures": fx}, now=T._now().replace(year=2029))
+    for k in ("climb", "anchor"):
+        assert day[k]["legs"] and all(l["odds"] >= T.FLOOR and l["id"] == "ok" for l in day[k]["legs"])
+    assert 6 <= day["climb"]["odds"] <= 10 and day["anchor"]["odds"] >= 1.5
 
 
 def test_a_match_pick_never_depends_on_the_others():
