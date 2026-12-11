@@ -33,31 +33,6 @@ def test_one_future_names_one_scorer_per_goal_or_none():
     assert "Winger" not in fut["scorers"]["home"]      # the model is not serious about him
 
 
-def test_the_asset_and_northern_lights():
-    """R21: THE ASSET is the surest selection priced 1.40 to 1.70; NORTHERN LIGHTS is 6 to 8 legs, one per
-    match, surest first, never above 10.00."""
-    from machine import finch
-    fx = []
-    for i in range(9):
-        c = {"id": f"m{i}", "market": "Over/Under", "selection": "Over 1.5", "p_base": 0.80 - 0.01 * i, "p_worst": 0.6,
-             "odds_seen": 1.35, "priced": True, "min_odds": 1.35, "knows": True}
-        fx.append({"fixture_id": i, "kickoff": "2030-01-01T20:00:00+01:00", "competition": "X", "home": f"H{i}",
-                   "away": f"A{i}", "pick": None, "options": [c]})
-    a = {"id": "a", "market": "1X2", "selection": "Home", "p_base": 0.66, "min_odds": 1.45, "knows": True}
-    b = {**a, "id": "b", "p_base": 0.70, "min_odds": 1.55}
-    far = {**a, "id": "far", "p_base": 0.75, "min_odds": 2.10}            # outside the band
-    fx[3]["options"] += [a, far]
-    fx[5]["options"].append(b)
-    doc = {"date": "2030-01-01", "generated_at": "x", "fixtures": fx}
-    one = finch.the_one(doc)["one"]
-    assert (one["fixture_id"], one["id"]) == (5, "b")
-    n = finch.number(doc)
-    assert 6 <= len(n["legs"]) <= 8 and n["number"] <= 10.0
-    assert [l["fixture_id"] for l in n["legs"]] == list(range(7))        # 1.35^7 = 8.17; an 8th leg would pass 10
-    fewer = {**doc, "fixtures": fx[:5]}
-    assert finch.number(fewer)["number"] is None                         # under 6 legs: no acca
-
-
 def test_independence_reads_the_futures_where_the_pick_loses():
     import numpy as np
     from machine import finch
@@ -103,7 +78,7 @@ def test_a_pick_is_never_chosen_because_its_price_is_short_and_silent_matches_ge
     assert finch.lean({"survivors": [], "rows": {"y": {**ok, "id": "y@Some Player"}}}) is None   # never a goalscorer
 
 
-def test_late_kickoffs_carry_over_and_are_never_decided_twice(tmp_path, monkeypatch):
+def test_late_kickoffs_are_never_decided_twice(tmp_path, monkeypatch):
     import json
     from machine import finch
     monkeypatch.setattr(finch, "PICKS", tmp_path)
@@ -116,6 +91,4 @@ def test_late_kickoffs_carry_over_and_are_never_decided_twice(tmp_path, monkeypa
         rec(2, "2026-12-03T01:30:00+01:00"),            # after midnight: carried
         rec(3, "2026-12-02T22:30:00+01:00"),            # late evening, may still be playing: carried
         rec(4, "2026-12-03T02:00:00+01:00", "IRRELEVANT")]}))
-    c = finch.carried("2026-12-03")
-    assert sorted(x["fixture_id"] for x in c) == [2, 3] and all(x["product"] == "Machine" for x in c)
     assert finch.yesterdays_matches("2026-12-03") == {1, 2, 3, 4}

@@ -10,8 +10,8 @@ otherwise, so a few bad nights move it only a little.
 What it gives:
 - judged(p, normal, market): the chance the Machine's chance becomes once its own record is taken into account.
 - worth_at(chance): the lowest price worth taking, 1 / chance (the price at which the call breaks even).
-- stretch(rec): for one match, the strongest option that is worth it at roughly 1.72 to 2.22, the
-  "longer one" beside the main call; chosen once when the day is published and never changed after.
+- The two tickets (machine/tickets.py) take every leg's chance through judged(), so a lesson learned
+  tonight changes tomorrow's tickets.
 - learn(): refits from the graded record, writes data/v1/judge.json and app/judge.json (what it has learned,
   in words, for the app). Run nightly after grading: python -m machine.judge
 
@@ -253,24 +253,6 @@ def judged(p: float | None, normal: float | None, market: str) -> float | None:
 
 def worth_at(chance: float | None) -> float | None:
     return round(1 / chance, 2) if chance and chance > 0 else None
-
-
-def stretch(rec: dict) -> dict | None:
-    """The longer one for a match: among its options (every one held in all its scenarios), the strongest
-    whose judged chance sits in the STRETCH band; never the match's own call."""
-    pick_id = (rec.get("pick") or {}).get("id")
-    best = None
-    for o in rec.get("options") or []:
-        if o.get("id") == pick_id or o.get("withdrawn") or (o.get("held") is not None and o.get("held") < 12):
-            continue
-        p = o.get("p_base") if o.get("p_base") is not None else o.get("p_said")
-        q = judged(p, o.get("normal"), o.get("market") or "")
-        if q is None or not STRETCH[0] <= q <= STRETCH[1]:
-            continue
-        if best is None or q > best["chance"]:
-            best = {"id": o["id"], "market": o["market"], "selection": o["selection"], "chance": q,
-                    "said": round(float(p), 4), "worth_at": worth_at(q)}
-    return best
 
 
 def main():

@@ -13,8 +13,6 @@ def test_a_sacking_after_the_call_rereads_it(tmp_path, monkeypatch):
         {"fixture_id": 1, "classification": "RELEVANT", "kickoff": ko, "pick": {"id": "a"}},
         {"fixture_id": 2, "classification": "RELEVANT", "kickoff": ko, "pick": {"id": "b"}}]}
     (tmp_path / "data" / "picks" / f"{day}.json").write_text(json.dumps(doc))
-    (tmp_path / "app" / "finch.json").write_text(json.dumps({"date": day, "one": {"fixture_id": 2, "id": "c"}}))
-    (tmp_path / "app" / "number.json").write_text(json.dumps({"date": day, "legs": [{"fixture_id": 1, "id": "d"}]}))
     monkeypatch.setattr(MW, "ROOT", tmp_path)
     clubs = {"Home FC": {"fixture_id": 1}, "Away FC": {"fixture_id": 1}, "Other": {"fixture_id": 2}, "Fourth": {"fixture_id": 2}}
     monkeypatch.setattr(MW, "changes_since", lambda d: [
@@ -29,6 +27,4 @@ def test_a_sacking_after_the_call_rereads_it(tmp_path, monkeypatch):
     out = json.loads((tmp_path / "data" / "picks" / f"{day}.json").read_text())
     assert out["fixtures"][0]["pick"]["withdrawn"] is True and "New Man" in out["fixtures"][0]["pick"]["withdrawn_reason"]
     assert "manager_check" not in out["fixtures"][1]["pick"]
-    leg = json.loads((tmp_path / "app" / "number.json").read_text())["legs"][0]
-    assert leg["manager_check"]["holds"] is True and not leg.get("withdrawn")
-    assert {d["product"] for d in done} == {"the Machine", "The Number"}
+    assert {d["product"] for d in done} == {"the Machine"}

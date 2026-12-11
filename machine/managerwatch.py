@@ -127,18 +127,6 @@ def apply(day: str, clubs: dict) -> list[dict]:
         if r["fixture_id"] in hits and r.get("classification") == "RELEVANT":
             judge(r["fixture_id"], r.get("pick"), "the Machine")
     picks_path.write_text(json.dumps(doc, indent=1))
-    one_p = ROOT / "app" / "finch.json"
-    one = _load(one_p, {})
-    if one.get("date") == day and one.get("one") and one["one"]["fixture_id"] in hits:
-        judge(one["one"]["fixture_id"], one["one"], "Admin's One")
-        one_p.write_text(json.dumps(one, indent=1))
-    num_p = ROOT / "app" / "number.json"
-    num = _load(num_p, {})
-    if num.get("date") == day:
-        for leg in num.get("legs") or []:
-            if leg["fixture_id"] in hits:
-                judge(leg["fixture_id"], leg, "The Number")
-        num_p.write_text(json.dumps(num, indent=1))
     if done:
         try:
             from . import finch as FI

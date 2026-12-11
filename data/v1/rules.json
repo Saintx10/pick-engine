@@ -131,10 +131,16 @@
    "from": "2026-12-12",
    "fingerprint": "480779545020c426",
    "note": "Michael, 11 Dec 2026: every call at odds of 1.25 or more (Doctrine D4; was 1.30). Each call also shows the judge's chance and the price it is worth taking at (machine/judge.py); the calls are otherwise chosen as R21."
+  },
+  {
+   "version": "R23",
+   "from": "2026-12-12",
+   "fingerprint": "15e034f5841d99ff",
+   "note": "The old products removed (every match's call, The One, The Number, the longer ones, the Mind); two tickets a day instead: CLIMB (total odds 6 to 10) and ANCHOR (1.5 or more), legs 1.25+, made once a day by exact search (machine/tickets.py). Michael, 11 December 2026."
   }
  ],
- "version": "R22",
- "fingerprint": "480779545020c426",
+ "version": "R23",
+ "fingerprint": "15e034f5841d99ff",
  "rules": {
   "doctrine": "DOCTRINE D4\n# Written by Admin on 5 December 2026; Admin, 7 December: Admin's One at 1.50 or more, no upper limit; The Number by the same rule as every pick.\n# Admin, 7 December 2026: every call (Relevant, Irrelevant, The Number) at odds of 1.30 or more; a pick is never chosen because its price is short (\"less risky\"): among the calls it trusts, the one furthest above an ordinary match.\n# Michael, 11 December 2026: every call at odds of 1.25 or more (was 1.30).\nSPEAK WHEN ABOVE NORMAL >= 0.14\nSPEAK ONLY AT ODDS >= 1.25\nLIMIT CARDS TO 3 PER DAY\nLIMIT CORNERS TO 3 PER DAY\nLIMIT OTHERS TO 3 PER DAY\nLISTEN early_prices\nLISTEN team_sheets\nLISTEN table_and_form\nLISTEN shots_and_rates\nLISTEN cup_history\nNUMBER SURE 0.50 LEGS 6 KINDS 2\nONE ODDS 1.50 OR MORE HOLD 0.90\nMUTABLE LIMIT LISTEN SPEAK\n",
   "machine": {
@@ -142,7 +148,6 @@
    "choose_by": "strength (how far above an ordinary match)",
    "decides_by": "brain v2 (machine/blackbox/live2.py): of the calls at its own price of 1.30 or more that are more likely to land than not, the one furthest above an ordinary match, if it clears the Doctrine's bar; never chosen because its price is short; no bookmaker numbers in the choice; the Jury is a second opinion",
    "scale": "the chance the bet wins (R18: x (1 - refund))",
-   "one_chooses": "the call most likely to win, 1.50+ (R19)",
    "pick_chooses": "R21: the brain's four readings x three tempos, simulated (machine/sim); a call must be backed by the pattern, hold in all 12 scenarios and pay the Doctrine's odds floor (1.25+ from R22; bookmakers' price as a gate, else the Machine's); of those the brain's surest",
    "sim": {
     "pattern": 0.5,
@@ -213,12 +218,10 @@
     "collapse": 0.2,
     "rule": "a call whose chance falls by collapse or more under any one question is never published"
    },
-   "one_and_number_from": "brain v2's own calls (machine/blackbox/live2.pool), the same rule as its picks",
    "never_offered": "booking points; goalscorer markets; the No side of an OR call; any OR-with-goals call off the 2.5 line (machine/labels.allowed)",
    "reads_goals_and_results": "the new brain (machine/blackbox), weights rebuilt every night by its own challenger",
    "jury": "c3414e0c5458aef4",
    "sure": 0.5,
-   "the_one_chooses_by": "furthest above an ordinary match",
    "family_lift": 0.08,
    "family_keep": 0.75,
    "strong": 0.2,
@@ -254,22 +257,23 @@
     "final"
    ]
   },
-  "number": {
-   "name": "NORTHERN LIGHTS",
-   "legs": [
-    6,
-    8
-   ],
-   "cap": 10.0,
-   "legs_by": "each match's surest qualifying call, surest first, while the total stays at or under the cap"
-  },
-  "the_one": {
-   "name": "THE ASSET",
-   "odds": [
-    1.4,
-    1.7
-   ],
-   "chooses": "the surest qualifying call in the band"
+  "tickets": {
+   "made": "once a day, never changed; one leg per match; graded from the options' results",
+   "leg_odds": "the Machine's own price, 0.95 / chance; no leg under 1.25",
+   "leg_chance": "the lower of the main and worst-case simulation, through the judge",
+   "chooses": "exact search: the legs with the highest chance that all land, total odds in the window",
+   "windows": {
+    "climb": [
+     6.0,
+     10.0,
+     10
+    ],
+    "anchor": [
+     1.5,
+     2.2,
+     3
+    ]
+   }
   },
   "independence": {
    "min_losing_futures": 500,

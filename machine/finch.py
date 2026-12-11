@@ -200,9 +200,6 @@ def teamsheet(lo: int = 25, hi: int = 95):
         return
     doc = json.loads(path.read_text())
     legs = set()
-    for f in ("number.json", "finch.json"):
-        s = json.loads((ROOT / "app" / f).read_text()) if (ROOT / "app" / f).exists() else {}
-        legs |= {l["fixture_id"] for l in s.get("legs", [])} if s.get("date") == day else set()
     soon = [r for r in doc["fixtures"] if (r.get("pick") or r["fixture_id"] in legs) and not r.get("teamsheet")
             and lo <= (datetime.fromisoformat(r["kickoff"]) - now).total_seconds() / 60 <= hi]
     if not soon:
@@ -900,15 +897,8 @@ def publish(day: str, recs: list[dict], version: str, eligible_n: int, dossiers:
     # Once the day is published it is final: a later run (or a re-run) can add
     # matches it hadn't studied, never remove or change one already published.
     stamp = datetime.now(TZ).isoformat(timespec="minutes")
-    from . import judge as JG
-    for r in recs:                      # when each call first went out (a re-run adds later ones)
+    for r in recs:                      # when each match first went out (a re-run adds later ones)
         r.setdefault("published_at", stamp)
-        if "stretch" not in r:          # the longer one (machine/judge.py), chosen once and kept with the day
-            try:
-                r["stretch"] = JG.stretch(r)
-            except Exception as exc:
-                print("stretch", repr(exc)[:120])
-                r["stretch"] = None
     from .v1 import markets as MK
     bar = DOCTRINE.speak if (MK.load() or {}).get("families") else None
     if not bar:
@@ -940,214 +930,12 @@ def publish(day: str, recs: list[dict], version: str, eligible_n: int, dossiers:
            "rules": _rules_version()}
     if path.exists() and os.environ.get("VIGIL_REBUILD_DAY") != "1" and not broken:
         prev = json.loads(path.read_text())
-        for k in ("the_one", "the_one_silent", "generated_at"):
-            if k in prev:
-                doc[k] = prev[k]               # The One and the publication time are final too
+        if "generated_at" in prev:
+            doc["generated_at"] = prev["generated_at"]   # the publication time is final too
     path.write_text(json.dumps(doc, indent=1, default=float))
-    if "the_one" not in doc and not doc.get("the_one_silent"):
-        one = the_one(doc)
-        doc["the_one"] = one.get("one")
-        doc["the_one_silent"] = one.get("one") is None
-        path.write_text(json.dumps(doc, indent=1, default=float))
     (PICKS / "latest.json").write_text(path.read_text())
     public(doc)
     print(f"{day}: {len(recs)} studied, {sum(r['classification'] == 'RELEVANT' for r in recs)} relevant -> {path}")
-
-
-NUMBER_LO, NUMBER_HI, NUMBER_LEGS = 9.5, 11.0, 8
-SLIP_KIND_CAP = DOCTRINE.number_kinds   # at most this many cards legs (and corners legs) in a slip
-
-
-def slip(doc: dict, lo: float, hi: float, max_legs: int, leg_ok=lambda c: True) -> dict:
-    """One slip whose total odds land in [lo, hi], at most one leg per match
-    (so the legs don't lean on each other), with the highest chance that every
-    leg holds in its worst case. Exact search over (log-odds, legs)."""
-    now = datetime.now(TZ)
-    matches = []
-    for r in doc["fixtures"]:
-        if datetime.fromisoformat(r["kickoff"]) <= now:
-            continue
-        opts = []
-        for c in r.get("options") or []:
-            odds = c["odds_seen"] if c.get("priced") and c.get("odds_seen") else c.get("min_odds")
-            if not odds or odds < MIN_ODDS or not c.get("p_worst") or not leg_ok(c):
-                continue
-            opts.append((math.log(odds), math.log(max(c["p_worst"], 1e-6)), odds, c))
-        if opts:
-            matches.append((r, opts))
-    STEP = 0.01
-    best = {(0, 0, 0, 0): (0.0, 0.0, [])}  # (log-odds bucket, legs, cards legs, corners legs) -> (log chance, exact log odds, legs)
-    for r, opts in matches:
-        nxt = dict(best)
-        for (b, n, nc, nk), (lp, s0, legs) in best.items():
-            if n >= max_legs:
-                continue
-            for lo_, lpw, odds, c in opts:
-                s = s0 + lo_
-                if s > math.log(hi):
-                    continue
-                kind = _family(c["market"])
-                c2, k2 = nc + (kind == "Cards"), nk + (kind == "Corners")
-                if c2 > SLIP_KIND_CAP or k2 > SLIP_KIND_CAP:   # no slip leans on one kind of market
-                    continue
-                key = (int(s / STEP), n + 1, c2, k2)
-                cand = (lp + lpw, s, legs + [(r, c, odds)])
-                if key not in nxt or cand[0] > nxt[key][0]:
-                    nxt[key] = cand
-        best = nxt
-    ok = [(v[0], k, v[2]) for k, v in best.items() if math.log(lo) <= v[1] <= math.log(hi) and v[2]]
-    if not ok:
-        return {"date": doc["date"], "number": None, "legs": [], "note": "silent"}
-    lp, _, legs = max(ok, key=lambda x: x[0])
-    total, out = 1.0, []
-    for r, c, odds in sorted(legs, key=lambda x: x[0]["kickoff"]):
-        total *= odds
-        out.append({"fixture_id": r["fixture_id"], "kickoff": r["kickoff"], "competition": r["competition"],
-                    "home": r["home"], "away": r["away"], "home_logo": r.get("home_logo"), "away_logo": r.get("away_logo"),
-                    "market": c["market"], "selection": c["selection"], "min_odds": round(odds, 2), "id": c["id"],
-                    "label": LB.label(c["market"], c["selection"], r["home"], r["away"]), "live": live_rule(r, c),
-                    "questions": c.get("questions")})
-    return {"date": doc["date"], "generated_at": doc["generated_at"], "number": round(total, 2), "legs": out}
-
-
-NUMBER_SURE, NUMBER_MAX = DOCTRINE.number_sure, DOCTRINE.number_legs
-
-
-def _leg(r: dict, c: dict) -> dict:
-    odds = c["odds_seen"] if c.get("priced") and c.get("odds_seen") else c.get("min_odds")
-    return {"fixture_id": r["fixture_id"], "kickoff": r["kickoff"], "competition": r["competition"],
-            "home": r["home"], "away": r["away"], "home_logo": r.get("home_logo"), "away_logo": r.get("away_logo"),
-            "market": c["market"], "selection": c["selection"], "label": LB.label(c["market"], c["selection"], r["home"], r["away"]),
-            "min_odds": round(odds, 2), "p_worst": c.get("p_worst"), "p_base": c.get("p_base"), "priced": bool(c.get("priced")),
-            "priced_by": c.get("priced_by"), "held": c.get("held"), "held_in": c.get("held_in"), "story": r.get("story"),
-            "testimony": r.get("testimony"), "hearing": c.get("hearing"),
-            "scenarios": r.get("scenarios"), "n_sims": r.get("n_sims"), "id": c["id"],
-            "live": live_rule(r, c), "questions": c.get("questions"), "refund": c.get("refund")}
-
-
-def _odds(c: dict) -> float:
-    return (c["odds_seen"] if c.get("priced") and c.get("odds_seen") else c.get("min_odds")) or 0
-
-
-def number(doc: dict) -> dict:
-    """NORTHERN LIGHTS (R21, Admin 10 Dec 2026): an acca of 6 to 8 legs worth at most 10.00. On each match still to
-    start, its surest selection (backed by its pattern, held in all 12 scenarios, 1.30+); the surest legs go in
-    first while the price stays at or under 10.00, up to 8. Fewer than 6 legs and there is no acca that day.
-    Blind test, 82 unseen days: legs won 76%, the whole acca landed 1 day in 6 at about 8.2."""
-    now = datetime.now(TZ)
-    best = []
-    for r in doc["fixtures"]:
-        if datetime.fromisoformat(r["kickoff"]) <= now:
-            continue
-        cands = [c for c in (r.get("options") or []) if c.get("knows") and not c.get("withdrawn")
-                 and _odds(c) >= DOCTRINE.min_odds and (c.get("p_base") or 0) >= 0.5]
-        if cands:
-            c = max(cands, key=lambda c: c.get("p_base") or 0)
-            best.append((c.get("p_base") or 0, r, c))
-    best.sort(key=lambda x: -x[0])
-    legs, total = [], 1.0
-    for _, r, c in best:
-        if len(legs) == LIGHTS_MAX:
-            break
-        if total * _odds(c) > LIGHTS_CAP:
-            continue
-        legs.append((r, c))
-        total *= _odds(c)
-    if len(legs) < LIGHTS_MIN:
-        return {"date": doc["date"], "number": None, "legs": [], "note": "silent"}
-    out = [_leg(r, c) for r, c in sorted(legs, key=lambda x: x[0]["kickoff"])]
-    return {"date": doc["date"], "generated_at": doc["generated_at"], "number": round(total, 2), "legs": out,
-            "name": "NORTHERN LIGHTS"}
-
-
-LIGHTS_MIN, LIGHTS_MAX, LIGHTS_CAP = 6, 8, 10.0
-ASSET_LO, ASSET_HI = 1.40, 1.70
-
-
-FINCH_LEDGER = ROOT / "data" / "v1" / "finch_ledger.json"
-
-
-FINCH_LO, FINCH_HI = DOCTRINE.one_lo, DOCTRINE.one_hi   # Admin's One: 1.50 or more, no upper limit (7 Dec)
-FINCH_HOLD = DOCTRINE.one_hold  # on a match the Machine picked: keeps 90% of its chance even where the Machine's pick loses
-
-
-def the_one(doc: dict) -> dict:
-    """THE ASSET (R21, Admin 10 Dec 2026): about 1.50 for the day, one selection. Of every match still to start,
-    the selections the new Machine would publish (backed by the pattern, held in all 12 scenarios) priced 1.40
-    to 1.70; the one the brain is surest of. None in that band: no Asset that day.
-    Blind test, 101 unseen days: won 69% at about 1.41."""
-    now = datetime.now(TZ)
-    cands = [(c.get("p_base") or 0, r, c) for r in doc["fixtures"] if datetime.fromisoformat(r["kickoff"]) > now
-             for c in (r.get("options") or []) if c.get("knows") and not c.get("withdrawn")
-             and ASSET_LO <= _odds(c) <= ASSET_HI and (c.get("p_base") or 0) >= 0.5]
-    if not cands:
-        return {"date": doc["date"], "one": None, "note": "silent"}
-    _, r, c = max(cands, key=lambda x: x[0])
-    return {"date": doc["date"], "generated_at": doc["generated_at"], "name": "THE ASSET",
-            "one": {**_leg(r, c), "normal": c.get("normal"), "file": r.get("file")}}
-
-
-def ledger(day: str, o: dict | None) -> None:
-    """Finch's public record: every One, landed or not."""
-    if not o or o.get("result") not in ("win", "lose"):
-        return
-    led = json.loads(FINCH_LEDGER.read_text()) if FINCH_LEDGER.exists() else {}
-    led[day] = {"match": f"{o['home']} v {o['away']}", "call": f"{o['market']}: {o['selection']}",
-                "result": o["result"], "odds": o["min_odds"]}
-    FINCH_LEDGER.parent.mkdir(parents=True, exist_ok=True)
-    FINCH_LEDGER.write_text(json.dumps(led, indent=1))
-
-
-def _settle_one(path: Path, doc: dict) -> None:
-    old = json.loads(path.read_text()) if path.exists() else {}
-    if doc.get("the_one") is not None or doc.get("the_one_silent"):
-        s = {"date": doc["date"], "one": doc.get("the_one"), **({"note": "silent"} if doc.get("the_one_silent") else {})}
-    elif old.get("date") == doc["date"] and "one" in old:
-        s = old                              # once published, The One is final
-    else:
-        s = the_one(doc)
-    o = s.get("one")
-    if o:
-        r = next((f for f in doc["fixtures"] if f["fixture_id"] == o["fixture_id"]), None)
-        c = next((c for c in [r.get("pick")] + list(r.get("options") or []) if c and c.get("id") == o.get("id")), None) if r else None
-        if c and c.get("result"):
-            o["result"] = c["result"]
-        if r and r.get("final_score"):
-            o["final_score"] = r["final_score"]
-        ledger(doc["date"], o)
-    led = json.loads(FINCH_LEDGER.read_text()) if FINCH_LEDGER.exists() else {}
-    days = sorted(led)
-    streak = 0
-    for d in reversed(days):
-        if led[d]["result"] != "win":
-            break
-        streak += 1
-    s["record"] = {"calls": len(days), "landed": sum(led[d]["result"] == "win" for d in days), "streak": streak,
-                   "last": [{"date": d, **led[d]} for d in reversed(days[-10:])]}
-    path.write_text(json.dumps(s, indent=1, default=float))
-
-
-def _settle_slip(path: Path, doc: dict, make) -> None:
-    old = json.loads(path.read_text()) if path.exists() else {}
-    if old.get("date") != doc["date"] or not old.get("legs") or os.environ.get("VIGIL_REBUILD_DAY") == "1":
-        s = make(doc)              # once the day's slip is published it is final (a silent day may still fill)
-    else:
-        s = old
-    for leg in s.get("legs", []):  # results as they come in
-        r = next((f for f in doc["fixtures"] if f["fixture_id"] == leg["fixture_id"]), None)
-        o = next((c for c in (r or {}).get("options") or [] if c["id"] == leg["id"]), None) if r else None
-        if o and o.get("result") and not leg.get("withdrawn"):     # a withdrawn leg is out of the slip
-            leg["result"] = o["result"]
-        if r and r.get("final_score"):
-            leg["final_score"] = r["final_score"]
-    res = [l.get("result") for l in s.get("legs", []) if not l.get("withdrawn")]
-    if res and all(x in ("win", "push") for x in res):
-        s["result"] = "win"
-    elif "lose" in res:
-        s["result"] = "lose"
-    path.write_text(json.dumps(s, indent=1, default=float))
-    from .record import keep_number
-    keep_number(s)                  # 10 Dec: each day's Number is kept, so the record can settle it
 
 
 def _pub_prediction(pr: dict) -> dict:
@@ -1170,46 +958,6 @@ def live_rule(r: dict, c: dict) -> dict | None:
     if not slug or not rule or r["fixture_id"] < 400000000:   # only ESPN-numbered fixtures can be followed live
         return None
     return {"slug": slug, "event": str(r["fixture_id"]), "win": rule["win"], "push": rule.get("push"), "player": who or None}
-
-
-CARRY_FROM_HOURS = 3   # yesterday's calls kicking off within 3 hours before midnight, or after it
-
-
-def carried(day: str) -> list[dict]:
-    """The day before's calls on matches still to play (or in play) when this day's board is made:
-    a 01:30 kickoff picked yesterday stays visible, graded and live-coloured until it is settled."""
-    prev = (date.fromisoformat(day) - timedelta(days=1)).isoformat()
-    p = PICKS / f"{prev}.json"
-    if not p.exists():
-        return []
-    doc = json.loads(p.read_text())
-    start = datetime.fromisoformat(f"{day}T00:00:00").replace(tzinfo=TZ) - timedelta(hours=CARRY_FROM_HOURS)
-    late = lambda r: datetime.fromisoformat(r["kickoff"]) >= start
-    by_id = {r["fixture_id"]: r for r in doc.get("fixtures", [])}
-    out = []
-    for r in doc.get("fixtures", []):
-        if r.get("classification") == "RELEVANT" and r.get("pick") and late(r):
-            out.append(("Machine", r, r["pick"]))
-    o = doc.get("the_one")
-    if o and o.get("fixture_id") in by_id and late(by_id[o["fixture_id"]]):
-        r = by_id[o["fixture_id"]]
-        c = next((c for c in [r.get("pick")] + list(r.get("options") or []) if c and c.get("id") == o.get("id")), o)
-        out.append(("Admin's One", r, c))
-    sp = ROOT / "data" / "v1" / "slips" / f"number-{prev}.json"
-    if sp.exists():
-        for leg in json.loads(sp.read_text()).get("legs") or []:
-            r = by_id.get(leg["fixture_id"])
-            if r and late(r):
-                c = next((c for c in list(r.get("options") or []) if c.get("id") == leg["id"]), leg)
-                out.append(("The Number", r, c))
-    return [{k: r.get(k) for k in ("fixture_id", "kickoff", "competition", "home", "away", "final_score")} |
-            {"from": prev, "product": prod,
-             "pick": {"market": c["market"], "selection": c["selection"], "min_odds": c.get("min_odds"),
-                      "label": LB.label(c["market"], c["selection"], r["home"], r["away"]),
-                      "result": c.get("result"), "withdrawn": c.get("withdrawn", False),
-                      "chance": c.get("p_base"), "normal": c.get("normal")},
-             "live": live_rule(r, c), "prediction": _pub_prediction(r["prediction"]) if r.get("prediction") else None}
-            for prod, r, c in out]
 
 
 def yesterdays_matches(day: str) -> set:
@@ -1267,118 +1015,14 @@ def _watch() -> dict:
             "cups": list(WATCH_CUPS.values()), "international": list(WATCH_INTERNATIONAL.values())}
 
 
-def mind_view(doc: dict) -> None:
-    """app/mind.json, for the MIND screen: who the Machine listens to and how far it trusts each, its feeds,
-    its witnesses, its rules and its rebuilds. Replaces the old BRAIN screen (brain.json)."""
-    from . import hearing as HR
-    from . import mind
-    rules = []
-    try:
-        hist = json.loads((ROOT / "data" / "v1" / "rules.json").read_text())["history"]
-        rules = [{"version": h["version"], "from": h["from"], "what": h.get("note", "").split(". ")[0][:220]} for h in hist[-6:]][::-1]
-    except Exception as exc:
-        print("rules view", repr(exc))
-    seats = {}
-    for k, v in HR.seats().items():
-        w = k.split(":")[0]
-        x = seats.setdefault(w, {"witness": w, "leans": 0, "seated": 0, "tested": v.get("tested")})
-        x["leans"] += 1
-        x["seated"] += bool(v.get("seat"))
-    feeds = [{k: f.get(k) for k in ("feed", "name", "light", "latest")} | {"detail": None if f["feed"] == "track" else f.get("detail")}
-             for f in _feed_board()]
-    v2 = [v for v in _versions() if v.get("brain") == "v2"]
-    out = {"date": doc["date"], "generated_at": datetime.now(TZ).isoformat(timespec="minutes"),
-           "sources": mind.view(), "feeds": feeds, "witnesses": list(seats.values()), "rules": rules,
-           "rebuilds": v2[-5:][::-1], "reader": _reader_status(), "watch": _watch(), "studied": doc.get("studied")}
-    (ROOT / "app" / "mind.json").write_text(json.dumps(out, default=float, ensure_ascii=False))
-
-
 def public(doc: dict):
-    """Black box: market pick (min odds), goalscorers, correct score. Nothing else."""
-    core = {}
-    try:
-        lock = json.loads((ROOT / "data" / "state" / "core.lock").read_text())
-        core = {"version": doc.get("model_version"), "sealed_at": lock.get("sealed_at")}
-    except Exception:
-        pass
-    from . import judge as JG
-
-    def longer(r):                     # the longer one, with its result once graded
-        st = r.get("stretch")
-        if not st:
-            return None
-        graded = next((o for o in r.get("options") or [] if o.get("id") == st["id"]), {})
-        return {**{k: st.get(k) for k in ("market", "selection", "chance", "worth_at")},
-                "label": LB.label(st["market"], st["selection"], r["home"], r["away"]),
-                "result": None if graded.get("withdrawn") else graded.get("result")}
-
-    fx = []
-    for r in doc["fixtures"]:
-        if r["classification"] != "RELEVANT":
-            continue
-        p, pr = r["pick"], r["prediction"]
-        jc = JG.judged(p.get("p_base"), p.get("normal"), p.get("market") or "")
-        fx.append({k: r.get(k) for k in ("fixture_id", "kickoff", "competition", "round", "home", "away",
-                                         "home_logo", "away_logo", "final_score", "scores", "xg", "xi")} |
-                  {"corner": "main", "absences": r.get("absences"),
-                   "pick": {"market": p["market"], "selection": p["selection"], "min_odds": p["min_odds"],
-                            "label": LB.label(p["market"], p["selection"], r["home"], r["away"]),
-                            "result": p.get("result"), "withdrawn": p.get("withdrawn", False),
-                            "proven_value": p.get("proven_value", False),
-                            "chance": p.get("p_base"), "normal": p.get("normal"), "above_normal": p.get("above_normal"),
-                            "jury": p.get("jury"), "verdict": p.get("verdict"), "questions": p.get("questions"),
-                            "withdrawn_reason": p.get("withdrawn_reason"), "manager_check": p.get("manager_check"),
-                            "refund": p.get("refund"), "held": p.get("held"), "held_in": p.get("held_in"),
-                            "priced_by": p.get("priced_by"), "hearing": p.get("hearing"),
-                            "judged": jc, "worth_at": JG.worth_at(jc)},
-                   "stretch": longer(r),
-                   "story": r.get("story"), "testimony": r.get("testimony"), "scenarios": r.get("scenarios"), "n_sims": r.get("n_sims"),
-                   "file": r.get("file"), "context": (r.get("reader") or {}).get("context"),
-                   "live": live_rule(r, p),
-                   "prediction": _pub_prediction(pr)})
-    quiet = []     # the matches it observed and stayed silent on: its lean, clearly not a call
-    for r in doc["fixtures"]:
-        if r["classification"] == "RELEVANT" or not r.get("lean"):
-            continue
-        ln = r["lean"]
-        graded = next((o for o in r.get("options") or [] if o.get("id") == ln["id"]), {})
-        quiet.append({k: r.get(k) for k in ("fixture_id", "kickoff", "competition", "home", "away", "final_score", "absences",
-                                            "scores", "xg", "story", "n_sims")} |
-                     {"lean": {"market": ln["market"], "selection": ln["selection"], "min_odds": ln.get("min_odds"),
-                               "label": LB.label(ln["market"], ln["selection"], r["home"], r["away"]),
-                               "chance": ln.get("p_base"), "normal": ln.get("normal"), "kind": ln.get("lean_kind"),
-                               "jury": ln.get("jury"),
-                               "judged": JG.judged(ln.get("p_base"), ln.get("normal"), ln.get("market") or ""),
-                               "result": graded.get("result")},
-                      "stretch": longer(r),
-                      "live": live_rule(r, ln), "prediction": _pub_prediction(r["prediction"]) if r.get("prediction") else None})
-    pub = {"date": doc["date"], "generated_at": doc["generated_at"], "core": core, "studied": doc["studied"], "pick_bar": doc.get("pick_bar"),
-           "eligible": doc.get("eligible"), "fixtures": fx, "irrelevant": quiet, "carried": carried(doc["date"])}
+    """app/latest.json: only what the deploy check needs (the board's date and when it was made).
+    The old products (every match's call, The One, The Number, the longer ones, the Mind) were removed on
+    11 Dec 2026 (Michael); the app shows the two tickets (machine/tickets.py) and nothing else."""
+    pub = {"date": doc["date"], "generated_at": doc["generated_at"], "studied": doc.get("studied"),
+           "pick_bar": doc.get("pick_bar"),
+           "matches": sum(1 for r in doc.get("fixtures") or [] if r.get("options"))}
     (ROOT / "app" / "latest.json").write_text(json.dumps(pub, indent=1, default=float))
-    try:                                  # the live track record and its own light (machine/trackrecord.py)
-        from . import trackrecord as TR
-        from .feeds.__main__ import record
-        ok, line = TR.light()
-        record("track", ok, line, datetime.now(TZ).date().isoformat())
-    except Exception as exc:
-        print("track record", repr(exc))
-    mind_view(doc)
-    _settle_slip(ROOT / "app" / "number.json", doc, number)
-    try:   # an outside clock on the day's calls (OpenTimestamps)
-        from .evidence.stamp import record
-        if doc.get("fixtures"):
-            record(doc["date"])
-    except Exception as exc:
-        print("stamp", exc)
-    try:   # the slip of every day is kept, for the evidence
-        arc = ROOT / "data" / "v1" / "slips"
-        arc.mkdir(parents=True, exist_ok=True)
-        s = json.loads((ROOT / "app" / "number.json").read_text())
-        if s.get("date"):
-            (arc / f"number-{s['date']}.json").write_text(json.dumps(s, indent=1))
-    except Exception as exc:
-        print("slip archive", exc)
-    _settle_one(ROOT / "app" / "finch.json", doc)
 
 
 def feeds(day: str | None = None):
@@ -1592,14 +1236,6 @@ def grade(days_back: int = 3):
                                                   "odds_taken": p.get("odds_seen") or p["min_odds"], "closing_line_value": clv,
                                                   "graded_at_utc": db.now()})
         if changed:
-            o = doc.get("the_one")
-            if o:
-                r1 = next((f for f in doc["fixtures"] if f["fixture_id"] == o["fixture_id"]), None)
-                c1 = next((c for c in [(r1 or {}).get("pick")] + list((r1 or {}).get("options") or [])
-                           if c and c.get("id") == o.get("id")), None)    # its own call, never the Machine's
-                if c1 and c1.get("result"):
-                    o["result"] = c1["result"]
-                ledger(day, o)
             path.write_text(json.dumps(doc, indent=1, default=float))
             if json.loads((PICKS / "latest.json").read_text()).get("date") == day:
                 (PICKS / "latest.json").write_text(path.read_text())
@@ -1615,37 +1251,8 @@ def grade(days_back: int = 3):
         from . import mind
         for k in range(1, days_back + 1):
             mind.check((datetime.now(TZ).date() - timedelta(days=k)).isoformat())
-        (ROOT / "app" / "mind.json").write_text(json.dumps(mind.view(), ensure_ascii=False))
     except Exception as exc:
         print("mind", repr(exc)[:200])
-    summarise()
-
-
-def summarise():
-    """Record tab: results only, straight from the append-only ledger."""
-    with db.session() as c:
-        rows = c.execute("SELECT market_won, odds_taken, graded_at_utc FROM audit_ledger").fetchall()
-    live = [r for r in rows if r[0] in ("win", "lose")]
-    wins = sum(r[0] == "win" for r in live)
-    units = sum((r[1] - 1) if r[0] == "win" else -1 for r in live)
-    rec = {"graded": len(live), "wins": wins, "units": round(units, 2)}
-    (ROOT / "app" / "summary.json").write_text(json.dumps({"record": rec, "all_picks": rec,
-                                                           "updated": datetime.now(TZ).isoformat(timespec="minutes")}))
-    days = []
-    for p in sorted(PICKS.glob("20*.json"), reverse=True)[:45]:
-        doc = json.loads(p.read_text())
-        if doc.get("architecture") not in ("finch", "v1"):
-            continue
-        fx = [f for f in doc["fixtures"] if f.get("pick")]
-        st = [f for f in fx if f["pick"].get("result") in ("win", "lose")]
-        days.append({"date": doc["date"], "picks": len(fx), "settled": len(st),
-                     "wins": sum(f["pick"]["result"] == "win" for f in st), "studied": doc.get("studied")})
-    (ROOT / "app" / "history.json").write_text(json.dumps({"days": days}, indent=1))
-    try:
-        from .record import build as record_build
-        record_build()              # 10 Dec: app/record.json, every day's calls and how they ended
-    except Exception as exc:
-        print("record", repr(exc))
 
 
 if __name__ == "__main__":
