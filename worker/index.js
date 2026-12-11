@@ -141,6 +141,7 @@ async function tickets(env, ctx) {
     const res = RES[l.result] || null;
     l.state = e?.state || (res ? "post" : "pre");
     l.score = e?.score || l.final_score || null;
+    l.minute = e && e.state === "in" ? (e.detail || e.clock || null) : null;   // "63'", "HT"
     l.standing = res || (e && e.state !== "pre" && e.state !== "halt" ? standing(l.live, e) : null);
     delete l.live;
   };
