@@ -47,6 +47,56 @@ function parseRSS(xml) {
   return items;
 }
 
+// ---------------------------------------------------------------- team numbers (corners, fouls, shots, offsides)
+// The names the Machine grades by (machine/grade.py). Full match only: ESPN gives no half splits.
+const STATS = { wonCorners: ["hc", "ac", "tc"], foulsCommitted: ["hf", "af", "tf"], totalShots: ["hs", "as_", "ts"],
+                shotsOnTarget: ["hst", "ast", "tst"], offsides: ["ho", "ao", "to"] };
+// 11 Dec 2026: some leagues are not counted by ESPN at all and show 0 for everything (Austria Lustenau v
+// Hartberg read 0 corners, 0 fouls, 0 shots at half time). If a match is 20 minutes old and every number
+// is still 0, the numbers are missing, not zero, and no pick is judged on them.
+function teamStats(F, home, away, minute) {
+  const num = (list, name) => { const s = (list || []).find(x => x.name === name); const v = s ? Number(s.displayValue) : NaN; return Number.isFinite(v) ? v : null; };
+  const got = {};
+  for (const [name, [h, a, t]] of Object.entries(STATS)) {
+    const hv = num(home, name), av = num(away, name);
+    if (hv !== null && av !== null) Object.assign(got, { [h]: hv, [a]: av, [t]: hv + av });
+  }
+  const counted = ["tc", "tf", "ts"].some(k => got[k] > 0) || minute < 20;
+  if (counted) for (const [k, v] of Object.entries(got)) if (F[k] === undefined) F[k] = v;
+  return counted && Object.keys(got).length > 0;
+}
+
+// ---------------------------------------------------------------- reading a rule
+// The Machine writes each pick's rule as a small Python sum, e.g. "((hg == ag) | (hg < ag))" or "(~(tg1 == 0))".
+// Cloudflare forbids turning text into code (no eval, no new Function), which left every live pick white
+// until 11 Dec 2026, so the rule is read here by hand, with Python's order: comparisons, then |, then &,
+// then + and -, then * / %, then ~ and minus. A name the match has no number for means "can't say yet".
+function rule(expr, F) {
+  const toks = String(expr).match(/\d+\.?\d*|[A-Za-z_]\w*|==|!=|<=|>=|[()<>|&~+\-*/%]/g) || [];
+  if (toks.join("") !== String(expr).replace(/\s+/g, "")) throw new Error("unreadable rule");
+  let i = 0;
+  const peek = () => toks[i], take = t => { if (toks[i] !== t) throw new Error("expected " + t); i++; };
+  const atom = () => {
+    const t = toks[i++];
+    if (t === "(") { const v = cmp(); take(")"); return v; }
+    if (t === "~") return !atom();
+    if (t === "-") return -atom();
+    if (/^\d/.test(t)) return Number(t);
+    if (t === "True" || t === "False") return t === "True";
+    if (/^[A-Za-z_]/.test(t)) { if (F[t] === undefined || F[t] === null) throw new Error("no number for " + t); return F[t]; }
+    throw new Error("unexpected " + t);
+  };
+  const mul = () => { let v = atom(); while (["*", "/", "%"].includes(peek())) { const o = toks[i++], r = atom(); v = o === "*" ? v * r : o === "/" ? v / r : ((v % r) + r) % r; } return v; };
+  const add = () => { let v = mul(); while (["+", "-"].includes(peek())) { const o = toks[i++], r = mul(); v = o === "+" ? v + r : v - r; } return v; };
+  const and = () => { let v = add(); while (peek() === "&") { i++; const r = add(); v = !!v && !!r; } return v; };
+  const or = () => { let v = and(); while (peek() === "|") { i++; const r = and(); v = !!v || !!r; } return v; };
+  const ops = { "==": (a, b) => a == b, "!=": (a, b) => a != b, "<": (a, b) => a < b, "<=": (a, b) => a <= b, ">": (a, b) => a > b, ">=": (a, b) => a >= b };
+  function cmp() { let v = or(); while (ops[peek()]) { const o = toks[i++], r = or(); v = ops[o](v, r); } return v; }
+  const v = cmp();
+  if (i !== toks.length) throw new Error("left over");
+  return !!v;
+}
+
 // newest first: without sortbydate Bing returns "relevant" stories from months ago
 const bing = q => `https://www.bing.com/news/search?q=${encodeURIComponent(q)}&format=rss&count=30&qft=sortbydate%3d%221%22`;
 const liveMinute = s => { const m = /(\d+)'(?:\+(\d+)')?/.exec(s || ""); if (!m) return [0, 0]; const b = +m[1]; return [b, b <= 45 ? 1 : 2]; };
@@ -81,10 +131,8 @@ function liveFacts(e) {
     cd: hy + ay + hr + ar, cd1: hy1 + ay1 + hr1 + ar1, fb: cards[0]?.[2] || 0, fb1: cards.find(x => x[1] === 1)?.[2] || 0,
     pens: scorers.filter(s => s[4]).length });
   F.bk = F.hbk + F.abk; F.bk1 = F.hbk1 + F.abk1; F.bp = F.hbp + F.abp; F.bp1 = 10 * (hy1 + ay1) + 25 * (hr1 + ar1); F.cd2 = F.cd - F.cd1;
-  const stat = (x, name) => { const s = (x.statistics || []).find(s => s.name === name); return s ? Number(s.displayValue) : null; };
-  const hc = stat(side.home, "wonCorners"), ac = stat(side.away, "wonCorners");
-  if (hc !== null && ac !== null) Object.assign(F, { hc, ac, tc: hc + ac });
   const st = c.status?.type || e.status?.type || {};
+  teamStats(F, side.home.statistics, side.away.statistics, st.state === "post" ? 90 : liveMinute(st.shortDetail || st.detail)[0]);
   // 9 Dec 2026: ESPN calls a suspended, postponed or abandoned match "post" but not completed (Rayo v
   // Athletic showed FULL TIME 0-0 before kickoff). Such a match is "halt": no score is judged.
   const halt = st.state === "post" && st.completed === false;
@@ -93,39 +141,69 @@ function liveFacts(e) {
            score: `${F.hg}-${F.ag}`, F, scorers: scorers.filter(s => !s[5]).map(s => [s[0], s[1], s[2], s[3]]) };
 }
 
-async function live(slugs, ctx, want) {
-  const today = new Date(Date.now() + 3600e3), y = new Date(today - 864e5);
-  const d = x => x.toISOString().slice(0, 10).replace(/-/g, "");
-  const out = {}, slugOf = {};
-  for (const slug of slugs.slice(0, 20)) {
-    for (const day of [d(y), d(today)]) {
-      try {
-        const j = await cachedFetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${slug}/scoreboard?dates=${day}`, 60, ctx, "json");
-        for (const e of j.events || []) { const f = liveFacts(e); if (f) { out[e.id] = f; slugOf[e.id] = slug; } }
-      } catch (e) { /* that board is unavailable for a minute */ }
-    }
-  }
-  // 11 Dec 2026: the scoreboard leaves out corners for some leagues while a match is played (Çorum v
-  // Amed showed none), so the board's own matches read them from the match summary instead
-  for (const id of want || []) {
-    const f = out[id];
-    if (!f || f.state === "pre" || f.F.tc !== undefined) continue;
+// The ESPN day a match is filed under: its kickoff in US Eastern time (UTC-5).
+const espnDay = iso => new Date(new Date(iso).getTime() - 5 * 3600e3).toISOString().slice(0, 10).replace(/-/g, "");
+// A match summary, cut down to its team numbers, so a big page is read once a minute and not kept whole.
+async function summaryStats(slug, id, ctx) {
+  const key = new Request(`https://vigil-cache.internal/stats/${slug}/${id}`);
+  const cache = typeof caches !== "undefined" ? caches.default : null;
+  const hit = cache && await cache.match(key);
+  if (hit) return hit.json();
+  let teams = null;
+  // if ESPN's main address fails, its second address serves the same summary
+  for (const host of ["site.api.espn.com", "site.web.api.espn.com"]) {
     try {
-      const sm = await cachedFetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${slugOf[id]}/summary?event=${id}`, 60, ctx, "json");
-      const c = {};
-      for (const t of sm.boxscore?.teams || []) {
-        const v = (t.statistics || []).find(x => x.name === "wonCorners");
-        if (v && t.homeAway) c[t.homeAway] = Number(v.displayValue);
-      }
-      if (Number.isFinite(c.home) && Number.isFinite(c.away)) Object.assign(f.F, { hc: c.home, ac: c.away, tc: c.home + c.away });
-    } catch (e) { /* the summary is unavailable for a minute */ }
+      const r = await fetch(`https://${host}/apis/site/v2/sports/soccer/${slug}/summary?event=${id}`, { headers: { "User-Agent": "Mozilla/5.0 (Vigil app)" } });
+      if (!r.ok) continue;
+      const sm = await r.json();
+      teams = {};
+      for (const t of sm.boxscore?.teams || []) if (t.homeAway) teams[t.homeAway] = (t.statistics || []).map(x => ({ name: x.name, displayValue: x.displayValue }));
+      break;
+    } catch (e) { /* try the next address */ }
+  }
+  if (cache && teams) {
+    const put = cache.put(key, new Response(JSON.stringify(teams), { headers: { "Cache-Control": "public, max-age=60" } }));
+    if (ctx?.waitUntil) ctx.waitUntil(put); else await put;
+  }
+  return teams;
+}
+
+// slugs: leagues to read. want: [{ event, slug, kickoff, names }] the board's own matches and the numbers their rules use.
+async function live(slugs, ctx, want) {
+  const now = Date.now(), d = x => new Date(x).toISOString().slice(0, 10).replace(/-/g, "");
+  const days = {};   // slug -> the ESPN days to read
+  for (const w of want || []) if (w.slug && w.kickoff) (days[w.slug] ||= new Set()).add(espnDay(w.kickoff));
+  for (const slug of slugs) if (!days[slug]) days[slug] = new Set([d(now - 5 * 3600e3)]);   // no kickoff known: today
+  const out = {}, slugOf = {};
+  const read = async (slug, day) => {
+    try {
+      const j = await cachedFetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${slug}/scoreboard?dates=${day}`, 60, ctx, "json");
+      for (const e of j.events || []) { const f = liveFacts(e); if (f) { out[e.id] = f; slugOf[e.id] = slug; } }
+    } catch (e) { /* that board is unavailable for a minute */ }
+  };
+  await Promise.all(Object.entries(days).slice(0, 20).flatMap(([slug, ds]) => [...ds].map(day => read(slug, day))));
+  // a match not on its expected day (moved, or filed under the day before or after): look either side once
+  const lost = (want || []).filter(w => w.event && w.slug && w.kickoff && !out[w.event]);
+  await Promise.all(lost.slice(0, 4).flatMap(w => {
+    const t = new Date(w.kickoff).getTime() - 5 * 3600e3;
+    return [d(t - 864e5), d(t + 864e5)].map(day => read(w.slug, day));
+  }));
+  // a number a pick needs that the scoreboard left out (offsides always; corners for some leagues): the match summary
+  let asked = 0;
+  for (const w of want || []) {
+    const f = out[w.event];
+    if (!f || f.state === "pre" || f.state === "halt" || !(w.names || []).some(n => f.F[n] === undefined && STAT_NAME.has(n))) continue;
+    if (asked++ >= 8) break;   // stay well inside Cloudflare's limit on outside requests
+    const teams = await summaryStats(slugOf[w.event], w.event, ctx);
+    if (teams?.home && teams?.away) teamStats(f.F, teams.home, teams.away, f.state === "post" ? 90 : liveMinute(f.detail)[0]);
   }
   return out;
 }
+const STAT_NAME = new Set(Object.values(STATS).flat());
+const ruleNames = l => [l?.win, l?.push].filter(Boolean).join(" ").match(/[A-Za-z_]\w*/g) || [];
 
 // ---------------------------------------------------------------- settling a leg live
 // Each ticket leg settled by the same rule the Machine grades it by.
-const pyToJs = s => s.replace(/~/g, "!").replace(/&/g, "&&").replace(/\|/g, "||");
 const sameName = (a, b) => { const n = x => x.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
   a = n(a); b = n(b); return a === b || (a.split(" ").at(-1) === b.split(" ").at(-1) && a[0] === b[0]); };
 function standing(l, ev) {
@@ -136,8 +214,7 @@ function standing(l, ev) {
       pg10: mine.filter(s => s[0] <= 10).length, pfirst: !!all[0] && sameName(all[0][3], l.player),
       plast: !!all.at(-1) && sameName(all.at(-1)[3], l.player) });
   }
-  const run = expr => Function(...Object.keys(F), `return (${pyToJs(expr)});`)(...Object.values(F));
-  try { if (l.push && run(l.push)) return "void"; return run(l.win) ? "win" : "lose"; } catch { return null; }
+  try { if (l.push && rule(l.push, F)) return "void"; return rule(l.win, F) ? "win" : "lose"; } catch { return null; }
 }
 // ---------------------------------------------------------------- the day, settled live
 // app/tickets.json (machine/tickets.py) and the day's board, app/latest.json (machine/finch.py public()):
@@ -149,8 +226,15 @@ async function tickets(env, ctx) {
   const day = (doc.days || []).find(d => d.date === doc.today);
   const legs = day ? ["climb", "anchor"].flatMap(k => (day[k] && day[k].legs) || []) : [];
   const picks = [...(board.fixtures || []), ...(board.irrelevant || [])];
-  const slugs = [...new Set([...legs, ...picks].map(l => l.live?.slug).filter(Boolean))];
-  const want = [...new Set([...legs, ...picks].map(l => l.live?.event).filter(Boolean))];
+  const all = [...legs, ...picks, ...picks.flatMap(p => (p.more || []).map(m => ({ ...m, kickoff: p.kickoff, live: { ...p.live, ...m.live } })))];
+  const slugs = [...new Set(all.map(l => l.live?.slug).filter(Boolean))];
+  const byEvent = {};
+  for (const l of all) {
+    if (!l.live?.event) continue;
+    const w = byEvent[l.live.event] ||= { event: l.live.event, slug: l.live.slug, kickoff: l.kickoff, names: new Set() };
+    for (const n of ruleNames(l.live)) w.names.add(n);
+  }
+  const want = Object.values(byEvent).map(w => ({ ...w, names: [...w.names] }));
   const ev = slugs.length ? await live(slugs, ctx, want) : {};
   const colour = (l, today) => {
     const e = today && l.live && ev[l.live.event];
@@ -158,8 +242,11 @@ async function tickets(env, ctx) {
     l.state = e?.state || (res ? "post" : "pre");
     l.score = e?.score || l.final_score || null;
     l.minute = e && e.state === "in" ? (e.detail || e.clock || null) : null;   // "63'", "HT"
-    l.standing = res || (e && e.state !== "pre" && e.state !== "halt" ? standing(l.live, e) : null);
-    l.waiting = !res && !!e && e.state === "in" && l.standing === null;   // its numbers (e.g. corners) are not in yet
+    // a second-half pick waits for the second half: before it, 0-0 in that half says nothing about it
+    const names = ruleNames(l.live), secondHalf = names.length > 0 && names.every(n => /^[a-z_]+2$/.test(n));
+    l.later = !res && !!e && e.state === "in" && secondHalf && liveMinute(e.detail)[1] !== 2;
+    l.standing = res || (e && e.state !== "pre" && e.state !== "halt" && !l.later ? standing(l.live, e) : null);
+    l.waiting = !res && !!e && e.state === "in" && !l.later && l.standing === null;   // its numbers (e.g. corners) are not in yet
     delete l.live;
   };
   for (const d of doc.days || []) for (const k of ["climb", "anchor"]) for (const l of (d[k] && d[k].legs) || []) colour(l, d === day);
@@ -233,7 +320,27 @@ export default {
       } catch (e) { return respond({ error: String(e.message || e) }, 0); }
     }
     if (url.pathname === "/api/tickets") {
-      try { return respond(await tickets(env, ctx), 0); } catch (e) { return respond({ error: String(e.message || e) }, 0); }
+      // if-then-else, so the app always has something true to show:
+      // a copy made in the last 10 seconds -> that copy; else build it now -> keep it as the last good copy;
+      // building failed -> the last good copy (marked stale); none at all -> the error.
+      const cache = typeof caches !== "undefined" ? caches.default : null;
+      const fresh = new Request("https://vigil-cache.internal/tickets/fresh"), good = new Request("https://vigil-cache.internal/tickets/good");
+      const hit = cache && await cache.match(fresh);
+      if (hit) return respond(await hit.json(), 0);
+      try {
+        const doc = await tickets(env, ctx);
+        if (cache) {
+          const body = JSON.stringify(doc);
+          ctx.waitUntil(Promise.all([
+            cache.put(fresh, new Response(body, { headers: { "Cache-Control": "public, max-age=10" } })),
+            cache.put(good, new Response(body, { headers: { "Cache-Control": "public, max-age=86400" } }))]));
+        }
+        return respond(doc, 0);
+      } catch (e) {
+        const last = cache && await cache.match(good);
+        if (last) return respond({ ...(await last.json()), stale: true }, 0);
+        return respond({ error: String(e.message || e) }, 0);
+      }
     }
     if (url.pathname === "/api/live") {   // the state of the Machine's matches while they are played
       const slugs = [...new Set((url.searchParams.get("slugs") || "").split(",").filter(s => /^[a-z0-9._]+$/.test(s)))];
