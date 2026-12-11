@@ -2,9 +2,10 @@
 from datetime import datetime, timedelta
 
 import pandas as pd
+import pytest
 
 from machine import daily, players as PL
-from machine.history import load
+from machine.history import CACHE, load
 from machine.models import fit_league
 
 
@@ -47,6 +48,8 @@ class MockApi:
         return []
 
 
+@pytest.mark.skipif(not any(CACHE.glob("*.csv")) if CACHE.exists() else True,
+                    reason="needs the downloaded match history (data/history); tests never go online")
 def test_gather_live_paths(tmp_path, monkeypatch):
     monkeypatch.setattr(PL, "STORE", tmp_path / "players")
     monkeypatch.setattr(daily, "RESULTS", tmp_path / "results")
