@@ -16,18 +16,15 @@ import org.json.JSONObject
 
 object Notify {
     val CHANNELS = mapOf(
-        "picks" to "Today's numbers are in",
-        "one" to "Admin's One",
-        "results" to "Results",
-        "evidence" to "Evidence verdicts",
+        "picks" to "Today's tickets",
+        "results" to "Tickets landed or fell",
         "updates" to "Updates to BLACKBOX",
-        "kickoffs" to "Your kick-off reminders",
     )
 
     fun channels(ctx: Context) {
         if (Build.VERSION.SDK_INT < 26) return
         val nm = ctx.getSystemService(NotificationManager::class.java)
-        listOf("calls", "goals").forEach { nm.deleteNotificationChannel(it) }   // from the old app
+        listOf("calls", "goals", "one", "evidence", "kickoffs").forEach { nm.deleteNotificationChannel(it) }   // from the old apps
         CHANNELS.forEach { (id, name) ->
             val imp = if (id == "one" || id == "kickoffs" || id == "results") NotificationManager.IMPORTANCE_HIGH else NotificationManager.IMPORTANCE_DEFAULT
             nm.createNotificationChannel(NotificationChannel(id, name, imp))

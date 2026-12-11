@@ -1,0 +1,118 @@
+{
+ "2026-12-11": {
+  "anchor": {
+   "chance": 0.6571,
+   "legs": [
+    {
+     "away": "Wrexham",
+     "chance": 0.6571,
+     "competition": "Championship",
+     "fixture_id": 401880099,
+     "home": "Bolton Wanderers",
+     "id": "away-team-total-corners-under-5-5",
+     "kickoff": "2026-12-11T21:00:00+01:00",
+     "live": {
+      "event": "401880099",
+      "player": null,
+      "push": null,
+      "slug": "eng.2",
+      "win": "(ac < 5.5)"
+     },
+     "market": "Away Team Total Corners",
+     "odds": 1.5,
+     "selection": "Under 5.5"
+    }
+   ],
+   "name": "ANCHOR",
+   "odds": 1.5,
+   "result": null
+  },
+  "climb": {
+   "chance": 0.148,
+   "legs": [
+    {
+     "away": "Schalke 04",
+     "chance": 0.642,
+     "competition": "Bundesliga",
+     "fixture_id": 401884704,
+     "home": "Hamburg SV",
+     "id": "corners-over-under-under-10-5",
+     "kickoff": "2026-12-11T20:30:00+01:00",
+     "live": {
+      "event": "401884704",
+      "player": null,
+      "push": null,
+      "slug": "ger.1",
+      "win": "(tc < 10.5)"
+     },
+     "market": "Corners - Over/Under",
+     "odds": 1.52,
+     "selection": "Under 10.5"
+    },
+    {
+     "away": "Toulouse",
+     "chance": 0.5344,
+     "competition": "Ligue 1",
+     "fixture_id": 401876375,
+     "home": "AJ Auxerre",
+     "id": "corners-1x2-away",
+     "kickoff": "2026-12-11T20:45:00+01:00",
+     "live": {
+      "event": "401876375",
+      "player": null,
+      "push": null,
+      "slug": "fra.1",
+      "win": "(hc < ac)"
+     },
+     "market": "Corners 1X2",
+     "odds": 1.79,
+     "selection": "Away"
+    },
+    {
+     "away": "Wrexham",
+     "chance": 0.6571,
+     "competition": "Championship",
+     "fixture_id": 401880099,
+     "home": "Bolton Wanderers",
+     "id": "away-team-total-corners-under-5-5",
+     "kickoff": "2026-12-11T21:00:00+01:00",
+     "live": {
+      "event": "401880099",
+      "player": null,
+      "push": null,
+      "slug": "eng.2",
+      "win": "(ac < 5.5)"
+     },
+     "market": "Away Team Total Corners",
+     "odds": 1.5,
+     "selection": "Under 5.5"
+    },
+    {
+     "away": "Arouca",
+     "chance": 0.6564,
+     "competition": "Primeira Liga",
+     "fixture_id": 401885375,
+     "home": "Acad\u00e9mico de Viseu",
+     "id": "away-team-total-corners-under-5-5",
+     "kickoff": "2026-12-11T21:15:00+01:00",
+     "live": {
+      "event": "401885375",
+      "player": null,
+      "push": null,
+      "slug": "por.1",
+      "win": "(ac < 5.5)"
+     },
+     "market": "Away Team Total Corners",
+     "odds": 1.5,
+     "selection": "Under 5.5"
+    }
+   ],
+   "name": "CLIMB",
+   "odds": 6.12,
+   "result": null
+  },
+  "date": "2026-12-11",
+  "made_at": "2026-12-11T01:56+01:00",
+  "matches": 8
+ }
+}
