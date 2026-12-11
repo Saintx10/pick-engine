@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -82,45 +83,68 @@ def legs(doc: dict, now: datetime | None = None) -> dict[int, list[dict]]:
                 "fixture_id": r["fixture_id"], "id": o["id"], "home": r["home"], "away": r["away"],
                 "competition": r.get("competition"), "kickoff": r["kickoff"],
                 "market": o["market"], "selection": o["selection"], "odds": odds,
+                "label": _label(o, r), "kind": kind(o["market"]),
                 "chance": round(float(chance), 4), "live": live_rule(r, o)})
     return out
 
 
-def search(by_match: dict[int, list[dict]], low: float, high: float, max_legs: int) -> list[dict] | None:
-    """The legs (one per match) whose total odds sit in [low, high] with the highest chance that all land.
-    An exact knapsack over the total odds in 1% steps: best[k][s] = the best log-chance with k legs and
-    total log-odds bin s."""
+SAME_KIND = 2      # 11 Dec 2026: at most two legs of one kind (corners, cards, goals, result) on a ticket
+KINDS = ("corners", "cards", "goals", "result")
+
+
+def _label(o: dict, r: dict) -> str | None:
+    """The leg in plain words ("Wrexham Under 5.5 Corners")."""
+    try:
+        from .labels import _line
+        return _line(o["market"], o["selection"], r["home"], r["away"])
+    except Exception:
+        return None
+
+
+def kind(market: str) -> str:
+    m = (market or "").lower()
+    if "corner" in m:
+        return "corners"
+    if "booking" in m or "card" in m or "sending off" in m:
+        return "cards"
+    if re.search(r"1x2|handicap|draw no bet|double chance|win|res\b|\bor\b", m) and "goal" not in m:
+        return "result"
+    return "goals"
+
+
+def search(by_match: dict[int, list[dict]], low: float, high: float, max_legs: int,
+           same_kind: int = SAME_KIND) -> list[dict] | None:
+    """The legs (one per match) whose total odds sit in [low, high] with the highest chance that all land,
+    with no more than `same_kind` legs of one kind. An exact search over the total odds in 1% steps:
+    state = (legs, total log-odds bin, legs of each kind) -> the best log-chance and its legs."""
     top = int(math.log(high) / STEP) + 1
     lo = math.ceil(math.log(low) / STEP - 1e-9)
-    NEG = -1e18
-    best = [[NEG] * (top + 1) for _ in range(max_legs + 1)]
-    back: list[list[list | None]] = [[None] * (top + 1) for _ in range(max_legs + 1)]
-    best[0][0], back[0][0] = 0.0, []
+    states: dict[tuple, tuple[float, list]] = {(0, 0, (0,) * len(KINDS)): (0.0, [])}
     for opts in by_match.values():
-        for k in range(max_legs - 1, -1, -1):            # descending: each match is used at most once
-            row, nxt = best[k], best[k + 1]
-            for s in range(top + 1):
-                if row[s] == NEG:
+        add: dict[tuple, tuple[float, list]] = {}
+        for (k, s, ks), (v, ls) in states.items():
+            if k >= max_legs:
+                continue
+            for o in opts:
+                t = s + int(round(math.log(o["odds"]) / STEP))
+                if t > top:
                     continue
-                for o in opts:
-                    t = s + int(round(math.log(o["odds"]) / STEP))
-                    if t > top:
-                        continue
-                    v = row[s] + math.log(o["chance"])
-                    if v > nxt[t]:
-                        nxt[t] = v
-                        back[k + 1][t] = back[k][s] + [o]
+                i = KINDS.index(kind(o.get("market")))
+                if ks[i] >= same_kind:
+                    continue
+                key = (k + 1, t, ks[:i] + (ks[i] + 1,) + ks[i + 1:])
+                nv = v + math.log(o["chance"])
+                cur = add.get(key) or states.get(key)
+                if cur is None or nv > cur[0]:
+                    add[key] = (nv, ls + [o])
+        states.update(add)          # each match used at most once: new states only extend old ones
     found = None
-    for k in range(1, max_legs + 1):
-        for s in range(lo, top + 1):
-            ls = back[k][s]
-            if ls is None:
-                continue
-            tot = math.prod(o["odds"] for o in ls)
-            if not low <= tot <= high:
-                continue
-            if found is None or best[k][s] > found[0]:
-                found = (best[k][s], ls)
+    for (k, s, _), (v, ls) in states.items():
+        if k == 0 or s < lo:
+            continue
+        tot = math.prod(o["odds"] for o in ls)
+        if low <= tot <= high and (found is None or v > found[0]):
+            found = (v, ls)
     return found[1] if found else None
 
 
@@ -129,7 +153,8 @@ def make(doc: dict, now: datetime | None = None) -> dict:
     day = {"date": doc.get("date"), "made_at": (now or _now()).isoformat(timespec="minutes"),
            "matches": len(by_match)}
     for key, t in TICKETS.items():
-        ls = search(by_match, t["low"], t["high"], t["max_legs"])
+        ls = (search(by_match, t["low"], t["high"], t["max_legs"])      # mixed kinds first
+              or search(by_match, t["low"], t["high"], t["max_legs"], same_kind=t["max_legs"]))
         if not ls:
             day[key] = {"name": t["name"], "legs": [], "odds": None, "chance": None, "result": None,
                         "note": "Not enough matches on the board for this ticket today."}
@@ -162,8 +187,7 @@ def summary(days: dict) -> dict:
     for key in TICKETS:
         done = [d[key] for d in days.values() if d.get(key, {}).get("result") in ("win", "lose")]
         won = [t for t in done if t["result"] == "win"]
-        said = sum(t["chance"] for t in done if t.get("chance"))
-        out[key] = {"played": len(done), "landed": len(won), "expected": round(said, 1),
+        out[key] = {"played": len(done), "landed": len(won),
                     "returned": round(sum(t.get("settled_odds") or t["odds"] for t in won), 2)}
     return out
 
@@ -184,8 +208,12 @@ def run(today: str | None = None, now: datetime | None = None) -> dict:
     STATE.parent.mkdir(parents=True, exist_ok=True)
     STATE.write_text(json.dumps(days, indent=1, sort_keys=True))
     recent = dict(sorted(days.items(), reverse=True)[:KEEP_DAYS])
+    def bare(v):                                    # the app shows odds and words, never a chance (11 Dec 2026)
+        return {k: ([{a: b for a, b in l.items() if a != "chance"} for l in x] if k == "legs" else x)
+                for k, x in v.items() if k != "chance"} if isinstance(v, dict) else v
     public = {"today": day, "tickets": {k: {"name": v["name"], "line": v["line"]} for k, v in TICKETS.items()},
-              "days": [{**v, "date": k} for k, v in recent.items()], "record": summary(days)}
+              "days": [{**{k2: bare(v2) for k2, v2 in v.items()}, "date": k} for k, v in recent.items()],
+              "record": summary(days)}
     APP.write_text(json.dumps(public, separators=(",", ":")))
     return {"days": len(days), "today": day, "made": day in days}
 

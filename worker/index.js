@@ -124,21 +124,30 @@ function standing(l, ev) {
   const run = expr => Function(...Object.keys(F), `return (${pyToJs(expr)});`)(...Object.values(F));
   try { if (l.push && run(l.push)) return "void"; return run(l.win) ? "win" : "lose"; } catch { return null; }
 }
-// ---------------------------------------------------------------- the two tickets, settled live
-// app/tickets.json (machine/tickets.py) with each leg of the day's tickets coloured from ESPN while played.
+// ---------------------------------------------------------------- the day, settled live
+// app/tickets.json (machine/tickets.py) and the day's board, app/latest.json (machine/finch.py public()):
+// every leg and every pick coloured from ESPN while it is played, by the rule the Machine grades it by.
+const RES = { win: "win", lose: "lose", push: "void", void: "void" };
 async function tickets(env, ctx) {
-  const doc = await (await env.ASSETS.fetch(new Request("https://assets/tickets.json"))).json().catch(() => ({}));
+  const asset = n => env.ASSETS.fetch(new Request("https://assets/" + n)).then(r => r.json()).catch(() => ({}));
+  const [doc, board] = await Promise.all([asset("tickets.json"), asset("latest.json")]);
   const day = (doc.days || []).find(d => d.date === doc.today);
   const legs = day ? ["climb", "anchor"].flatMap(k => (day[k] && day[k].legs) || []) : [];
-  const slugs = [...new Set(legs.map(l => l.live?.slug).filter(Boolean))];
+  const picks = [...(board.fixtures || []), ...(board.irrelevant || [])];
+  const slugs = [...new Set([...legs, ...picks].map(l => l.live?.slug).filter(Boolean))];
   const ev = slugs.length ? await live(slugs, ctx) : {};
-  for (const d of doc.days || []) for (const k of ["climb", "anchor"]) for (const l of (d[k] && d[k].legs) || []) {
-    const e = d === day && l.live && ev[l.live.event];
-    l.state = e?.state || (l.result ? "post" : "pre");
-    l.score = e?.score || null;
-    l.standing = l.result || (e && e.state !== "pre" && e.state !== "halt" ? standing(l.live, e) : null);
+  const colour = (l, today) => {
+    const e = today && l.live && ev[l.live.event];
+    const res = RES[l.result] || null;
+    l.state = e?.state || (res ? "post" : "pre");
+    l.score = e?.score || l.final_score || null;
+    l.standing = res || (e && e.state !== "pre" && e.state !== "halt" ? standing(l.live, e) : null);
     delete l.live;
-  }
+  };
+  for (const d of doc.days || []) for (const k of ["climb", "anchor"]) for (const l of (d[k] && d[k].legs) || []) colour(l, d === day);
+  for (const p of picks) colour(p, true);
+  doc.board = { date: board.date, studied: board.studied, matches: board.matches,
+                relevant: board.fixtures || [], irrelevant: board.irrelevant || [] };
   return doc;
 }
 
@@ -147,13 +156,8 @@ async function tickets(env, ctx) {
 // begin at once. Cloudflare's timers are on time, so they make the request.
 // Needs the secret GH_TOKEN (a GitHub token allowed to run this repo's Actions).
 const REPO = "Saintx10/pick-engine";
-// UTC times: 00:15 and 00:45 UTC = 01:15 and 01:45 Lagos, just after the
-// API's daily quota resets; Monday 02:41 UTC = weekly dream (written MON: Cloudflare counts weekdays from
-// Sunday = 1, so "1" ran it on Sundays until 8 Dec)
-// UTC. 23:00 night run (+23:35 retry), Monday shadow review, and an hourly alarm that starts the
-// daily extras below and redoes a day published empty by mistake.
-const ALARMS = { "0 23 * * *": ["daily.yml", { mode: "auto" }], "35 23 * * *": ["daily.yml", { mode: "auto" }],
-  "41 2 * * MON": ["dream.yml", null], "50 * * * *": ["daily.yml", { mode: "teamsheet" }] };
+// 11 Dec 2026: GitHub's free minutes ran out, so one night run (01:15 Lagos, no waiting inside it) and nothing else
+const ALARMS = { "15 0 * * *": ["daily.yml", { mode: "auto" }], "50 * * * *": ["daily.yml", { mode: "teamsheet" }] };
 
 async function dayNeedsRedo(env) {
   try {
@@ -163,14 +167,7 @@ async function dayNeedsRedo(env) {
   } catch { return false; }
 }
 
-// GitHub's own timer has started these 8-10 hours late (Dec 2026), so the hourly alarm starts them on time:
-// Wikipedia at 22:50 Lagos (before the night run), the self-upgrade check at 04:50 Lagos (after it).
-// Both are safe to start twice: the upgrade skips until 3 days have passed, Wikipedia just reads again.
-// 10 Dec 2026: GitHub's own timer skipped every manager watch on 9 Dec, so the worker starts it (every 2 hours,
-// 08:50 to 22:50 Lagos) as it starts the rest
-const DAILY_EXTRAS = { 21: ["wiki.yml", "managerwatch.yml"], 3: ["upgrade.yml"], 7: ["managerwatch.yml"], 9: ["managerwatch.yml"],
-                       11: ["managerwatch.yml"], 13: ["managerwatch.yml"], 15: ["managerwatch.yml"], 17: ["managerwatch.yml"],
-                       19: ["managerwatch.yml"] };
+const DAILY_EXTRAS = {};   // 11 Dec 2026: wiki, manager watch and upgrade no longer started from here (free minutes)
 
 async function dispatch(env, workflow, inputs) {
   const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${workflow}/dispatches`, {
@@ -184,9 +181,9 @@ async function ring(env, cron) {
   const extra = cron === "50 * * * *" && env.GH_TOKEN ? DAILY_EXTRAS[new Date().getUTCHours()] : null;
   if (extra) for (const w of extra) await dispatch(env, w, null);
   // A day made without the blind-tested bar published nothing by mistake: the Machine redoes it itself.
-  const night = [23, 0, 1].includes(new Date().getUTCHours());   // the night run is at work (00:00-02:00 Lagos)
+  const night = [0, 1].includes(new Date().getUTCHours());   // the night run is at work (01:15-02:30 Lagos)
   const redo = cron === "50 * * * *" && !night && await dayNeedsRedo(env);
-  if (redo) cron = "0 23 * * *";
+  if (redo) cron = "15 0 * * *";
   else if (cron === "50 * * * *" && night) return { ok: true, skipped: "the night run is at work", extra };
   // 11 Dec 2026: the hourly team-sheet check went with the old picks (the tickets are made once a day)
   else if (cron === "50 * * * *") return { ok: true, skipped: "no hourly check", extra };

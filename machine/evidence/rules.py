@@ -52,6 +52,7 @@ def _tickets() -> dict:
             "leg_odds": f"the Machine's own price, {TK.MARGIN} / chance; no leg under {TK.FLOOR}",
             "leg_chance": "the lower of the main and worst-case simulation, through the judge",
             "chooses": "exact search: the legs with the highest chance that all land, total odds in the window",
+            "mix": f"R24: at most {TK.SAME_KIND} legs of one kind ({', '.join(TK.KINDS)}) unless no mixed ticket fits",
             "windows": {k: [v["low"], v["high"], v["max_legs"]] for k, v in TK.TICKETS.items()}}
 
 

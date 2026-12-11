@@ -1015,13 +1015,40 @@ def _watch() -> dict:
             "cups": list(WATCH_CUPS.values()), "international": list(WATCH_INTERNATIONAL.values())}
 
 
+def _said(c: dict, r: dict) -> str | None:
+    try:
+        return LB._line(c["market"], c["selection"], r["home"], r["away"])
+    except Exception:
+        return None
+
+
 def public(doc: dict):
-    """app/latest.json: only what the deploy check needs (the board's date and when it was made).
-    The old products (every match's call, The One, The Number, the longer ones, the Mind) were removed on
-    11 Dec 2026 (Michael); the app shows the two tickets (machine/tickets.py) and nothing else."""
+    """app/latest.json: the day's board. RELEVANT matches carry the Machine's pick; the matches it
+    watched and stayed quiet on (IRRELEVANT) carry its lean. Odds and words only, no chances
+    (11 Dec 2026: Michael wants no percentages in the app). CLIMB and ANCHOR come on top (tickets.py)."""
+    def item(r, c, graded=None):
+        g = graded or c
+        return {k: r.get(k) for k in ("fixture_id", "kickoff", "competition", "home", "away", "home_logo",
+                                       "away_logo", "final_score")} | {
+            "market": c["market"], "selection": c["selection"], "odds": c.get("min_odds"),
+            "label": _said(c, r),
+            "result": None if g.get("withdrawn") else g.get("result"), "withdrawn": bool(c.get("withdrawn")),
+            "story": r.get("story"), "live": live_rule(r, c)}
+
+    fx, quiet = [], []
+    for r in doc.get("fixtures") or []:
+        if r.get("classification") == "RELEVANT" and r.get("pick"):
+            fx.append(item(r, r["pick"]))
+        elif r.get("lean"):
+            ln = r["lean"]
+            graded = next((o for o in r.get("options") or [] if o.get("id") == ln.get("id")), {})
+            quiet.append(item(r, ln, graded))
+    fx.sort(key=lambda x: x["kickoff"] or "")
+    quiet.sort(key=lambda x: x["kickoff"] or "")
     pub = {"date": doc["date"], "generated_at": doc["generated_at"], "studied": doc.get("studied"),
            "pick_bar": doc.get("pick_bar"),
-           "matches": sum(1 for r in doc.get("fixtures") or [] if r.get("options"))}
+           "matches": sum(1 for r in doc.get("fixtures") or [] if r.get("options")),
+           "fixtures": fx, "irrelevant": quiet}
     (ROOT / "app" / "latest.json").write_text(json.dumps(pub, indent=1, default=float))
 
 

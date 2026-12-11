@@ -2,7 +2,7 @@ name: Self-upgrade (every night, both brains rebuild themselves from scratch, ju
 
 on:
   schedule:
-    - cron: "17 3 * * *"     # 04:17 Lagos every morning; after the night run has settled the day, it rebuilds both brains
+    - cron: "17 3 * * 1"     # Mondays 04:17 Lagos (11 Dec: weekly, to stay inside GitHub's free minutes)
   workflow_dispatch:
     inputs:
       force:
