@@ -31,6 +31,16 @@ def allowed(market: str, selection: str) -> bool:
 
 def _unit(market: str) -> str:
     m = market.lower()
+    if "shots on target" in m:
+        return "Shots on Target"
+    if "shot" in m:
+        return "Shots"
+    if "foul" in m:
+        return "Fouls"
+    if "offside" in m:
+        return "Offsides"
+    if "booking points" in m:
+        return "Booking Points"
     if "corner" in m:
         return "Corners"
     if "booking" in m:
@@ -42,7 +52,7 @@ def _unit(market: str) -> str:
 
 def _period(market: str) -> tuple[str, str]:
     """(prefix like '1st Half: ', the market without its half)"""
-    for tag, word in (("BG - 1st Half - ", "1st Half"), ("BG - 2nd Half - ", "2nd Half"), ("1st Half - ", "1st Half"), ("2nd Half - ", "2nd Half"), ("HT ", "1st Half"),
+    for tag, word in (("BG - 1st Half - ", "1st Half"), ("BG - 2nd Half - ", "2nd Half"), ("1st Half - ", "1st Half"), ("2nd Half - ", "2nd Half"), ("HT ", "1st Half"), ("1st H ", "1st Half"), ("First Half ", "1st Half"), ("Second Half ", "2nd Half"),
                       ("2nd Half ", "2nd Half"), ("1st Half ", "1st Half")):
         if market.startswith(tag):
             return f"{word}: ", market[len(tag):]
@@ -93,7 +103,173 @@ def label(market: str, selection: str, home: str = "Home", away: str = "Away") -
     return _line(market, selection, home, away)
 
 
+def _margin(d: int, H: str, A: str, side: str) -> str | None:
+    """A European handicap in plain words: home's margin (hg - ag) must beat, equal or fall short of d."""
+    if side == "draw":
+        if d == 0:
+            return "Draw"
+        return f"{H} to win by exactly {d}" if d > 0 else f"{A} to win by exactly {-d}"
+    if side == "home":
+        if d >= 0:
+            return f"{H} to win by {d + 1} or more"
+        return f"{H} to win or draw" if d == -1 else f"{H} not to lose by {-d} or more"
+    if d <= 0:
+        return f"{A} to win by {1 - d} or more"
+    return f"{A} to win or draw" if d == 1 else f"{A} not to lose by {d} or more"
+
+
+def _plain(market: str, sel: str, H: str, A: str) -> str | None:
+    """Markets whose name alone says little, put the way a person would say the bet."""
+    pre, m = _period(market)
+    ml, sl = m.lower(), sel.lower()
+    unit = _unit(market)
+    who = lambda w: H if w.startswith("home") else A if w.startswith("away") else None
+    # "X or Y" markets: No means neither comes in
+    mm = re.match(r"(home team|away team|draw) or (over|under) x\.5", ml)
+    if mm and sl.startswith("no"):
+        line = re.search(r"\(([\d.]+)\)", sel).group(1)
+        res = "No draw" if mm.group(1) == "draw" else f"{who(mm.group(1))} not to win"
+        return f"{pre}{res} and {'Under' if mm.group(2) == 'over' else 'Over'} {line} Goals"
+    mm = re.match(r"(home team|away team|draw) or gg/ng", ml)
+    if mm and sl.startswith("no"):
+        res = "No draw" if mm.group(1) == "draw" else f"{who(mm.group(1))} not to win"
+        return f"{pre}{res} and {'Not Both Teams to Score' if 'GG' in sel else 'Both Teams to Score'}"
+    mm = re.match(r"(home|away|draw) or any clean sheet", ml)
+    if mm and sl.startswith("no"):
+        res = "No draw" if mm.group(1) == "draw" else f"{who(mm.group(1))} not to win"
+        return f"{pre}{res} and Both Teams to Score"
+    if ml == "no draw both teams to score y/n" and sl == "no":
+        return "A draw, or Not Both Teams to Score"
+    # European handicap 1:0, 0:1 ...
+    mm = re.match(r"handicap( x:y)?$", ml)
+    if mm:
+        h = re.match(r"(Home|Away|Draw)\s*\((\d+):(\d+)\)", sel)
+        if h:
+            txt = _margin(int(h.group(3)) - int(h.group(2)), H, A, h.group(1).lower())
+            return f"{pre}{txt} (handicap {h.group(2)}:{h.group(3)})" if txt else None
+        h = re.match(r"(Home|Away)\s*\(([+-]?[\d.]+)\)", sel)
+        if h and float(h.group(2)) != 0:
+            v = h.group(2) if h.group(2)[0] in "+-" else "+" + h.group(2)
+            return f"{pre}Handicap: {_side(h.group(1), H, A)} {v} Goals"
+    # "1UP": paid as a win once the side goes a goal up
+    if ml in ("1x2 - 1up", "1x2 - 2up", "double chance - 1up"):
+        n = "2" if "2up" in ml else "1"
+        up = f"{n} goal{'s' if n == '2' else ''} up"
+        bits = [x.strip().lower() for x in re.split(r" or ", sel)]
+        sides = [b for b in bits if b != "draw"]
+        if not sides:
+            return "Draw"
+        if len(sides) == 2:
+            return f"{H} or {A} to win or go {up} (no draw)"
+        t = _side(sides[0], H, A)
+        return f"{t} to win, draw or go {up}" if "draw" in bits else f"{t} to win or go {up}"
+    # the team that has more of something
+    mm = re.match(r"(booking points|booking|bookings|corner|corners|shots on target|shots|fouls|offsides) 1x2$", ml)
+    if mm:
+        if sl == "draw":
+            return f"{pre}Same number of {unit}"
+        return f"{pre}{_side(sel, H, A)} more {unit}"
+    # what comes first or last
+    mm = re.match(r"(next goal|xth goal|last goal|xth booking|xth corner)$", ml)
+    if mm:
+        thing = {"next goal": "score first", "xth goal": "score first", "last goal": "score last",
+                 "xth booking": "get the first Booking", "xth corner": "get the first Corner"}[mm.group(1)]
+        if sl in ("none", "no goal"):
+            return f"{pre}No {'Bookings' if 'booking' in ml else 'Corners' if 'corner' in ml else 'Goals'}"
+        return f"{pre}{_side(sel, H, A)} to {thing}"
+    mm = re.match(r"xth goal scored \((\d+) min\)", ml)
+    if mm:
+        if sl in ("none", "no goal"):
+            return "No goals"
+        a, b = sel.split("-")
+        return f"First goal between minute {a} and {b}"
+    # over/under on shots, fouls, offsides, booking points, and totals named "Total ..."
+    mm = re.match(r"(home|away)?( team)?\s*(total )?(shots on target|shots|fouls|offsides|booking points|bookings|corners)( total)?( over/under| o/u)?$", ml)
+    if mm and re.match(r"(over|under)\s", sl):
+        side = f"{who(mm.group(1))} " if mm.group(1) else ""
+        return f"{pre}{side}{_ou(sel, unit)}"
+    mm = re.match(r"team (1st|2nd) half (shots on target|shots)", ml)
+    if mm:
+        t = re.match(r"(Home|Away)\s+(.+)", sel)
+        if t:
+            return f"{mm.group(1)} Half: {_side(t.group(1), H, A)} {_range(t.group(2), unit)}"
+    # exact counts and ranges, with the half kept
+    mm = re.match(r"(home|away)?( team)?\s*(exact corners|corner range|exact bookings)$", ml)
+    if mm:
+        side = f"{who(mm.group(1))}: " if mm.group(1) else ""
+        return f"{pre}{side}{_range(sel, 'Corners' if 'corner' in ml else 'Bookings')}"
+    mm = re.match(r"match cards( 1st half| 2nd half)?$", ml)
+    if mm:
+        half = mm.group(1).strip().replace("half", "Half") + ": " if mm.group(1) else pre
+        return f"{half}{_range(sel, 'Cards')}"
+    if "multigoals" in ml and sl.startswith("no goal") and not ml.startswith(("home", "away")):
+        return f"{pre}No goals"
+    if ml.startswith("goal bounds") and re.fullmatch(r"\d+-\d+\+", sel):
+        w = {"goal bounds - home": f"{H}: ", "goal bounds - away": f"{A}: ", "goal bounds - 1st half": "1st Half: "}.get(ml, pre)
+        return f"{w}{sel.split('-')[0]} or more Goals"
+    if ml.startswith("excluded goals") and sel.endswith("+"):
+        w = {"excluded goals - home": f"{H}: ", "excluded goals - away": f"{A}: ", "excluded goals - 1st half": "1st Half: "}.get(ml, pre)
+        n = int(sel[:-1]) - 1
+        return f"{w}{n} Goal{'' if n == 1 else 's'} or fewer"
+    if "correct score" in ml and sl == "other":
+        return f"{pre}Correct score: any score not listed"
+    mm = re.match(r"(home |away )?(team )?(total )?odd/even( corners| goals)?$", ml.replace("total odd", "odd"))
+    if "odd/even" in ml and sl in ("odd", "even"):
+        side = f"{who(ml)}: " if ml.startswith(("home", "away")) else ""
+        return f"{pre}{side}{sel.lower() if side else sel.title()} number of {unit}"
+    # who leads, runs of goals, comebacks
+    mm = re.match(r"(any team|home team|away team) to lead by (\d+) goals?", ml)
+    if mm:
+        t = "Either side" if mm.group(1) == "any team" else who(mm.group(1))
+        n = mm.group(2)
+        g = "Goal" if n == "1" else "Goals"
+        if sl == "yes":
+            return f"{t} to lead by {n} {g} at some point"
+        return f"{'Neither side' if t == 'Either side' else t} {'to ' if t == 'Either side' else 'never to '}lead by {n} {g}".replace("Neither side to lead", "Neither side ever to lead")
+    mm = re.match(r"(any team|home team|away team) to score (\d+) or more goals in a row", ml)
+    if mm:
+        t = "Either side" if mm.group(1) == "any team" else who(mm.group(1))
+        if sl == "yes":
+            return f"{t} to score {mm.group(2)} or more Goals in a row"
+        return f"{'Neither side' if t == 'Either side' else t + ' not'} to score {mm.group(2)} or more Goals in a row"
+    mm = re.match(r"(home|away) team to win from behind", ml)
+    if mm:
+        return f"{who(mm.group(1))} to win from behind" if sl == "yes" else f"{who(mm.group(1))} not to win from behind"
+    if ml == "player not to score":
+        p = re.match(r"(Home|Away) Player \((.+)\)", sel)
+        if p:
+            return f"{p.group(2)} ({_side(p.group(1), H, A)}) not to score"
+    # early goals: Over k.5 means k goals by a set minute (machine/catalog/tiers.py)
+    if ml == "over/under - early goals":
+        e = re.match(r"(Over|Under) (\d)\.5", sel)
+        mins = {1: 10, 2: 30, 3: 50}.get(int(e.group(2))) if e else None
+        if mins:
+            k = int(e.group(2))
+            g = "Goal" if k == 1 else "Goals"
+            return f"{k} or more {g} by minute {mins}" if e.group(1) == "Over" else f"Fewer than {k} {g} by minute {mins}"
+    mm = re.match(r"both halves (over|under) x?\.?5?", ml)
+    if mm and sl.startswith("no"):
+        line = re.search(r"([\d.]+)", sel)
+        x = float(line.group(1)) if line else 0.5
+        if mm.group(1) == "over":
+            n = int(x)
+            return "At least one half with no goals" if n == 0 else f"At least one half with {n} Goal{'' if n == 1 else 's'} or fewer"
+        n = int(x) + 1
+        return f"At least one half with {n} or more Goals"
+    mm = re.match(r"winning margin", ml)
+    if mm:
+        w = re.match(r"(Home|Away) by (\d+)(\+?)", sel)
+        if w:
+            n = w.group(2)
+            more = " or more Goals" if w.group(3) else (" Goal exactly" if n == "1" else " Goals exactly")
+            return f"{_side(w.group(1), H, A)} to win by {n}{more}"
+    return None
+
+
 def _line(market: str, selection: str, home: str = "Home", away: str = "Away") -> str:
+    plain = _plain(market, selection.strip(), home, away)
+    if plain:
+        return plain
     H, A, sel = home, away, selection.strip()
     pre, m = _period(market)
     ml = m.lower()
@@ -240,11 +416,18 @@ def _line(market: str, selection: str, home: str = "Home", away: str = "Away") -
             h = mm.group(2)
             if ":" in h:
                 return f"{pre}Handicap {h}: {_side(mm.group(1), H, A)}"
+            try:
+                zero = float(h) == 0
+            except ValueError:
+                zero = False
+            if zero and mm.group(1) != "Draw":   # a level handicap is Draw No Bet: say so
+                return f"{pre}{_side(mm.group(1), H, A)} to win (Draw No Bet)"
             return f"{pre}{_side(mm.group(1), H, A)} {h} Goals"
     if "corner handicap" in ml or "bookings handicap" in ml:
         mm = re.match(r"(Home|Away)\s*\(?([+-][\d.]+)\)?", sel)
         if mm:
-            return f"{_side(mm.group(1), H, A)} {mm.group(2)} {unit}"
+            what = "Corner" if "corner" in ml else "Booking"
+            return f"{pre}{what} handicap: {_side(mm.group(1), H, A)} {mm.group(2)}"
 
     # --- corners, bookings, cards
     if ml in ("corners 1x2", "bookings 1x2"):
