@@ -44,6 +44,7 @@ def test_a_match_pick_never_depends_on_the_others():
     from tests.simfake import sims
     by_id = {"1x2-home": {"market": "1X2", "selection": "Home"}, "over-under-over-1-5": {"market": "Over/Under", "selection": "Over 1.5"}}
     alone = SL.decide({"chances": {"1x2-home": 0.55, "over-under-over-1-5": 0.6}}, by_id, "H", "A",
+                      quotes={"1x2-home": {"median": 2.0}, "over-under-over-1-5": {"median": 1.8}},
                       sims=sims({"1x2-home": 0.9, "over-under-over-1-5": 0.9}))["pick"]
     assert alone["id"] == "over-under-over-1-5"     # this match's own reading and simulations only; no day-wide input
     assert "doc" not in inspect.signature(SL.decide).parameters

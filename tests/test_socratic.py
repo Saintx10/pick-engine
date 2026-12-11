@@ -26,7 +26,8 @@ def test_collapse_vetoes_the_call():
     from machine.sim import live as SL
     from tests.simfake import sims
     bb = {"chances": {A: 0.62, B: 0.60}, "asked": {"no_file": {A: 0.40, B: 0.58}}}
-    m = SL.decide(bb, BY_ID, "H", "A", sims=sims({A: 0.9, B: 0.9}))
+    q = {A: {"median": 1.90}, B: {"median": 1.90}}               # both really priced, both with an edge
+    m = SL.decide(bb, BY_ID, "H", "A", quotes=q, sims=sims({A: 0.9, B: 0.9}))
     assert [c["id"] for c in m["calls"]] == [B]
 
 
@@ -36,6 +37,7 @@ def test_r18_a_refund_market_is_judged_on_its_chance_to_win():
     from tests.simfake import sims
     by_id = {"draw-no-bet-away": {"market": "Draw No Bet", "selection": "Away"}, A: BY_ID[A]}
     bb = {"chances": {"draw-no-bet-away": 0.62, A: 0.56}, "refund": {"draw-no-bet-away": 0.30}, "asked": {}}
-    m = SL.decide(bb, by_id, "H", "A", sims=sims({"draw-no-bet-away": 0.9, A: 0.9}))
+    q = {"draw-no-bet-away": {"median": 2.60}, A: {"median": 2.00}}   # 0.43 x 2.60 = 1.13, yet under half: never
+    m = SL.decide(bb, by_id, "H", "A", quotes=q, sims=sims({"draw-no-bet-away": 0.9, A: 0.9}))
     assert [c["id"] for c in m["calls"]] == [A]
     assert abs(L2.win_chance(bb, "draw-no-bet-away") - 0.434) < 1e-3

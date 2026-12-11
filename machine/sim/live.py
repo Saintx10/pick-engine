@@ -4,9 +4,15 @@ The brain reads the match four ways; each reading is played out at three tempos 
 matches each); every simulated match is a story; the pattern is what the stories keep saying (who wins, how
 many goals, whether both sides score, each only where the simulations agree); every market selection is
 settled on every simulated match. A selection can be published only when the pattern backs it (it lands in
-nearly every simulated match that follows the pattern), it holds in all 12 scenarios, and it pays 1.30 or more
-(the bookmakers' price where they price it, as a gate only; else the Machine's own). Of those, the brain's
-surest. Blind test, 10 Dec 2026, 3 unseen seasons: see data/v1/rules.json R21.
+nearly every simulated match that follows the pattern), it holds in all 12 scenarios, and it pays 1.30 or more.
+Of those, the brain's surest. Blind test, 10 Dec 2026, 3 unseen seasons: see data/v1/rules.json R21.
+
+R22 (11 Dec 2026): real prices only. The 1.30 used to be the Machine's own price (0.95 / its chance) wherever the
+bookmakers had no quote, which was most calls (corners, cards, combos). A price the Machine sets for itself is not
+a price anyone pays, and the record showed it: 194 settled calls stated ~69%, landed 64%, return -10.5%, while
+1.30 needs ~77% to break even. Now a call needs (1) a bookmakers' price for that exact selection (the median of
+the books quoted), at 1.30 or more, and (2) the Machine's own chance at that price to expect a return of at least
+MIN_EDGE. No quote, or no edge at the price on offer: no call.
 """
 from __future__ import annotations
 
@@ -15,6 +21,8 @@ import numpy as np
 from .. import labels as LB
 from . import (BACKED, FLOOR, HOLDS, MARGIN_FAIR, N_STORIES, READS, TEMPOS, market_ids, simulate)
 
+BOOKMAKERS_ONLY = True        # R22: a call needs a real bookmakers' price for its own selection
+MIN_EDGE = 0.03               # R22: and the Machine's chance x that price must be at least 1.03 (an expected +3%)
 PATTERN = 0.50                 # a part of the story is in the pattern when it happens in at least this share of the simulations
 N_LIVE = 5000
 _R = np.arange(N_STORIES) // 6
@@ -69,15 +77,21 @@ def decide(bb: dict, by_id: dict, home: str, away: str, quotes: dict | None = No
             continue
         q = (quotes or {}).get(mid) or {}
         book = q.get("median") or q.get("best")
+        if BOOKMAKERS_ONLY and not book:          # R22: no real price, no call
+            continue
         price = float(book) if book else MARGIN_FAIR / max(p, 1e-6)
         pw = L2.win_chance(bb, mid, p)
         if price < floor or pw < 0.5 or worst[j] <= HOLDS or (parts and inside[j] < BACKED) or L2.collapses(bb, mid):
+            continue
+        edge = pw * price - 1
+        if BOOKMAKERS_ONLY and edge < MIN_EDGE:   # R22: no expected return at the price on offer, no call
             continue
         calls.append({"id": mid, "market": e["market"], "selection": e["selection"], "price": round(price, 2),
                       "priced_by": "bookmakers" if book else "the Machine", "held": int((shares[:, j] > HOLDS).sum()),
                       "held_in": [bool(x) for x in shares[:, j] > HOLDS],
                       "_p": round(pw, 4), "_worst": round(float(worst[j]), 4), "_inside": round(float(inside[j]), 4),
-                      "refund": round(L2.refund(bb, mid), 4)})
+                      "refund": round(L2.refund(bb, mid), 4), "edge": round(float(edge), 4),
+                      "books": q.get("books")})
     calls.sort(key=lambda c: (-c["_p"], -c["_worst"]))
     # the Hearing (machine/hearing): every call cross-examined by what the fixture says; a seated witness that
     # contradicts it stops it, an unseated one is only heard

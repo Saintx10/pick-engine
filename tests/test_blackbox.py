@@ -51,9 +51,10 @@ def test_view_simulates_real_draws():
     assert 5700 < s["home"] < 6300 and s["away"] == 0 and s["common"][0][0] == "1-0"
 
 
-def test_r21_backed_by_the_pattern_held_everywhere_then_the_surest():
+def test_r21_backed_by_the_pattern_held_everywhere_then_the_surest(monkeypatch):
     from machine.sim import live as SL
     from tests.simfake import sims
+    monkeypatch.setattr(SL, "BOOKMAKERS_ONLY", False)      # R21's own logic, before R22 asked for real prices
     ids = ["over-under-over-1-5", "over-under-under-3-5", "1x2-home", "gg-ng-yes"]
     by_id = {"over-under-over-1-5": {"market": "Over/Under", "selection": "Over 1.5"},
              "over-under-under-3-5": {"market": "Over/Under", "selection": "Under 3.5"},
@@ -70,6 +71,41 @@ def test_r21_backed_by_the_pattern_held_everywhere_then_the_surest():
     m = SL.decide(bb, by_id, "H", "A", quotes={"over-under-over-1-5": {"median": 1.22}}, sims=sims(shares, story=2))
     assert m["pick"]["id"] == "1x2-home" and m["pick"]["priced_by"] == "the Machine"
     assert SL.decide({"chances": {"1x2-home": 0.45}}, by_id, "H", "A", sims=sims(shares, story=2))["pick"] is None
+
+
+def _r22_case():
+    from tests.simfake import sims
+    by_id = {"over-under-over-1-5": {"market": "Over/Under", "selection": "Over 1.5"},
+             "1x2-home": {"market": "1X2", "selection": "Home"}, "1x2-away": {"market": "1X2", "selection": "Away"}}
+    bb = {"chances": {"over-under-over-1-5": 0.70, "1x2-home": 0.60, "1x2-away": 0.10}}
+    shares = {"over-under-over-1-5": 0.95, "1x2-home": 0.90, "1x2-away": 0.05}
+    return bb, by_id, lambda: sims(shares, story=2)
+
+
+def test_r22_no_bookmakers_price_no_call():
+    from machine.sim import live as SL
+    bb, by_id, S = _r22_case()
+    m = SL.decide(bb, by_id, "H", "A", sims=S())
+    assert m["pick"] is None and m["calls"] == []          # the Machine's own price is never enough
+    # a real price for one selection: only that one can be called, and it says who priced it
+    m = SL.decide(bb, by_id, "H", "A", quotes={"1x2-home": {"median": 1.85, "books": 14}}, sims=S())
+    assert [c["id"] for c in m["calls"]] == ["1x2-home"]
+    c = m["pick"]
+    assert c["priced_by"] == "bookmakers" and c["price"] == 1.85 and c["books"] == 14
+    assert c["edge"] == round(0.60 * 1.85 - 1, 4)
+
+
+def test_r22_a_real_price_needs_an_edge_and_the_floor():
+    from machine.sim import live as SL
+    bb, by_id, S = _r22_case()
+    # 0.60 x 1.70 = 1.02: a real price, but under the minimum edge
+    assert SL.decide(bb, by_id, "H", "A", quotes={"1x2-home": {"median": 1.70}}, sims=S())["pick"] is None
+    # 0.70 x 1.25: an edge, but under the 1.30 floor
+    assert SL.decide(bb, by_id, "H", "A", quotes={"over-under-over-1-5": {"median": 1.25}}, sims=S())["pick"] is None
+    # both priced with an edge: the surest wins
+    m = SL.decide(bb, by_id, "H", "A", quotes={"1x2-home": {"median": 1.80}, "over-under-over-1-5": {"median": 1.50}},
+                  sims=S())
+    assert [c["id"] for c in m["calls"]] == ["over-under-over-1-5", "1x2-home"]
 
 
 def test_club_names_the_feed_spells_differently(monkeypatch):

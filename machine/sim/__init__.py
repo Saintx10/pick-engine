@@ -9,8 +9,8 @@
                   pattern is the story the simulations keep telling
     4  CROSS-CHECK every market selection is settled on every simulated match, in every scenario
     5  PICK       a selection the pattern backs (it lands in nearly every match of that story) that also
-                  holds in every scenario, at 1.30+ (the bookmaker's price where there is one, else the
-                  Machine's own); of those, the one that most belongs to the story. None: the match is silent
+                  holds in every scenario, at a real bookmakers' price of 1.30+ with an expected edge (R22; never the
+                  Machine's own price); of those, the one that most belongs to the story. None: the match is silent
 
 No percentages reach the app: a pick explains itself by its story and the scenarios it survived.
 """

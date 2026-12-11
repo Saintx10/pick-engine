@@ -776,7 +776,7 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
                         "priced_by": c["priced_by"], "knows": True, "held": c["held"], "held_in": c["held_in"],
                         "reliability": 1.0, "strength": c["_p"], "rank": c["_p"], "room": None, "branch": "sim",
                         "questions": L2.questioned(d["_brain2"], c["id"]), "refund": c.get("refund") or None,
-                        "hearing": c.get("hearing")}
+                        "hearing": c.get("hearing"), "edge": c.get("edge"), "books": c.get("books")}
             sim["survivors"] = [as_call(c) for c in M["calls"]]
             sim["machine_survivors"] = []
             sim["v2_pool"] = True
@@ -855,7 +855,7 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
                                                          "room", "odds_seen", "priced", "min_odds", "memory", "knows",
                                                          "reliability", "normal", "above_normal",
                                                          "p_if_pick_loses", "is_pick", "questions", "held", "held_in",
-                                                         "priced_by", "refund", "hearing")}
+                                                         "priced_by", "refund", "hearing", "edge", "books")}
                                   for c in (((sim.get("survivors") or []) + (sim.get("machine_survivors") or []))
                                             if sim.get("v2_pool") else
                                             ((sim.get("survivors") or [])[:8]
@@ -1015,7 +1015,7 @@ def _leg(r: dict, c: dict) -> dict:
             "priced_by": c.get("priced_by"), "held": c.get("held"), "held_in": c.get("held_in"), "story": r.get("story"),
             "testimony": r.get("testimony"), "hearing": c.get("hearing"),
             "scenarios": r.get("scenarios"), "n_sims": r.get("n_sims"), "id": c["id"],
-            "live": live_rule(r, c), "questions": c.get("questions"), "refund": c.get("refund")}
+            "live": live_rule(r, c), "questions": c.get("questions"), "refund": c.get("refund"), "edge": c.get("edge")}
 
 
 def _odds(c: dict) -> float:
