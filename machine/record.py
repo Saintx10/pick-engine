@@ -63,8 +63,17 @@ def day(doc: dict) -> dict:
             res = l.get("result") or (o or {}).get("result")
             legs.append({**_call(r or l, {**l, "result": res}), "result": None if l.get("withdrawn") else res})
         num = {"number": n.get("number"), "legs": legs, "result": n.get("result") or _settle(legs)}
+    longer = []                        # the longer ones (machine/judge.py), graded with the options
+    for r in doc.get("fixtures") or []:
+        st = r.get("stretch")
+        if not st:
+            continue
+        o = next((c for c in r.get("options") or [] if c.get("id") == st.get("id")), {})
+        longer.append({**_call(r, {**st, "result": o.get("result"), "withdrawn": o.get("withdrawn")}),
+                       "chance": st.get("chance"), "odds": st.get("worth_at")})
+    longer.sort(key=lambda c: c["kickoff"] or "")
     done = [c for c in calls if c["result"] in ("win", "lose", "push")]
-    return {"date": doc["date"], "rules": doc.get("rules"), "calls": calls, "one": one, "number": num,
+    return {"date": doc["date"], "rules": doc.get("rules"), "calls": calls, "longer": longer, "one": one, "number": num,
             "won": sum(c["result"] == "win" for c in done), "lost": sum(c["result"] == "lose" for c in done),
             "refunded": sum(c["result"] == "push" for c in done), "open": sum(c["result"] is None and not c["withdrawn"] for c in calls)}
 

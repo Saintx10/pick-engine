@@ -125,19 +125,25 @@
    "from": "2026-12-10",
    "fingerprint": "e996d52c22d0ce82",
    "note": "Admin, 10 Dec: the pick engine rebuilt. The brain reads each match four ways (as it is, without the past meetings, without the file, on the last five only); each reading is played out minute by minute at three tempos (machine/sim/engine.c: goals, corners, cards, red cards, game state), 12 scenarios, 60,000 simulated matches; every market selection is settled on every one. The pattern is what the simulations keep saying (result, goals band, both sides scoring, each where at least half agree). A call is published only when the pattern backs it (it lands in 80%+ of the simulated matches that follow the pattern), it holds in all 12 scenarios (wins in more than half of each) and pays 1.30+ (the bookmakers' price as a gate where they price it, else the Machine's own); of those, the brain's surest. No percentages shown: the story and the scenarios instead. Admin's One becomes THE ASSET (the surest qualifying call priced 1.40-1.70); The Number becomes NORTHERN LIGHTS (6-8 legs, one per match, surest first, at most 10.00). The brain rebuilds every night. Blind test, 3 unseen seasons from Jul 2024, brain v2 retaught before each, whole days sampled: 4,600 matches, won 73.6% at 1.31 vs 73.2% for R20 on the same matches; THE ASSET 96 of 139 days at 1.41; NORTHERN LIGHTS legs 77% won, the acca 15 of 110 days at about 8.1 (6 legs instead: 30 of 110 at 4.9). The simulator alone choosing by its own sums: 57% at 1.68, so the brain stays the judge of chance and the simulations judge the story and the scenarios."
+  },
+  {
+   "version": "R22",
+   "from": "2026-12-12",
+   "fingerprint": "480779545020c426",
+   "note": "Michael, 11 Dec 2026: every call at odds of 1.25 or more (Doctrine D4; was 1.30). Each call also shows the judge's chance and the price it is worth taking at (machine/judge.py); the calls are otherwise chosen as R21."
   }
  ],
- "version": "R21",
- "fingerprint": "e996d52c22d0ce82",
+ "version": "R22",
+ "fingerprint": "480779545020c426",
  "rules": {
-  "doctrine": "DOCTRINE D3\n# Written by Admin on 5 December 2026; Admin, 7 December: Admin's One at 1.50 or more, no upper limit; The Number by the same rule as every pick.\n# Admin, 7 December 2026: every call (Relevant, Irrelevant, The Number) at odds of 1.30 or more; a pick is never chosen because its price is short (\"less risky\"): among the calls it trusts, the one furthest above an ordinary match.\nSPEAK WHEN ABOVE NORMAL >= 0.14\nSPEAK ONLY AT ODDS >= 1.30\nLIMIT CARDS TO 3 PER DAY\nLIMIT CORNERS TO 3 PER DAY\nLIMIT OTHERS TO 3 PER DAY\nLISTEN early_prices\nLISTEN team_sheets\nLISTEN table_and_form\nLISTEN shots_and_rates\nLISTEN cup_history\nNUMBER SURE 0.50 LEGS 6 KINDS 2\nONE ODDS 1.50 OR MORE HOLD 0.90\nMUTABLE LIMIT LISTEN SPEAK\n",
+  "doctrine": "DOCTRINE D4\n# Written by Admin on 5 December 2026; Admin, 7 December: Admin's One at 1.50 or more, no upper limit; The Number by the same rule as every pick.\n# Admin, 7 December 2026: every call (Relevant, Irrelevant, The Number) at odds of 1.30 or more; a pick is never chosen because its price is short (\"less risky\"): among the calls it trusts, the one furthest above an ordinary match.\n# Michael, 11 December 2026: every call at odds of 1.25 or more (was 1.30).\nSPEAK WHEN ABOVE NORMAL >= 0.14\nSPEAK ONLY AT ODDS >= 1.25\nLIMIT CARDS TO 3 PER DAY\nLIMIT CORNERS TO 3 PER DAY\nLIMIT OTHERS TO 3 PER DAY\nLISTEN early_prices\nLISTEN team_sheets\nLISTEN table_and_form\nLISTEN shots_and_rates\nLISTEN cup_history\nNUMBER SURE 0.50 LEGS 6 KINDS 2\nONE ODDS 1.50 OR MORE HOLD 0.90\nMUTABLE LIMIT LISTEN SPEAK\n",
   "machine": {
    "pick_bar_from": "the Doctrine's SPEAK statement",
    "choose_by": "strength (how far above an ordinary match)",
    "decides_by": "brain v2 (machine/blackbox/live2.py): of the calls at its own price of 1.30 or more that are more likely to land than not, the one furthest above an ordinary match, if it clears the Doctrine's bar; never chosen because its price is short; no bookmaker numbers in the choice; the Jury is a second opinion",
    "scale": "the chance the bet wins (R18: x (1 - refund))",
    "one_chooses": "the call most likely to win, 1.50+ (R19)",
-   "pick_chooses": "R21: the brain's four readings x three tempos, simulated (machine/sim); a call must be backed by the pattern, hold in all 12 scenarios and pay 1.30+ (bookmakers' price as a gate, else the Machine's); of those the brain's surest",
+   "pick_chooses": "R21: the brain's four readings x three tempos, simulated (machine/sim); a call must be backed by the pattern, hold in all 12 scenarios and pay the Doctrine's odds floor (1.25+ from R22; bookmakers' price as a gate, else the Machine's); of those the brain's surest",
    "sim": {
     "pattern": 0.5,
     "backed": 0.8,

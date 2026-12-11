@@ -25,7 +25,7 @@ def current() -> dict:
         "machine": {"pick_bar_from": "the Doctrine's SPEAK statement", "choose_by": _choose_by(), "decides_by": "brain v2 (machine/blackbox/live2.py): of the calls at its own price of 1.30 or more that are more likely to land than not, the one furthest above an ordinary match, if it clears the Doctrine's bar; never chosen because its price is short; no bookmaker numbers in the choice; the Jury is a second opinion",
                     "scale": "the chance the bet wins (R18: x (1 - refund))",
                     "one_chooses": "the call most likely to win, 1.50+ (R19)",
-                    "pick_chooses": "R21: the brain's four readings x three tempos, simulated (machine/sim); a call must be backed by the pattern, hold in all 12 scenarios and pay 1.30+ (bookmakers' price as a gate, else the Machine's); of those the brain's surest",
+                    "pick_chooses": "R21: the brain's four readings x three tempos, simulated (machine/sim); a call must be backed by the pattern, hold in all 12 scenarios and pay the Doctrine's odds floor (1.25+ from R22; bookmakers' price as a gate, else the Machine's); of those the brain's surest",
                     "sim": {"pattern": _sim("PATTERN"), "backed": _simroot("BACKED"), "holds": _simroot("HOLDS"),
                             "tempos": _simroot("TEMPOS"), "n": _sim("N_LIVE"), "engine": _engine()},
                     "watch": sorted(__import__("machine.config", fromlist=["WATCH"]).WATCH),

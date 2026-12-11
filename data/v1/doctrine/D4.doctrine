@@ -1,0 +1,21 @@
+DOCTRINE D4
+# Written by Admin on 5 December 2026; Admin, 7 December: Admin's One at 1.50 or more, no upper limit; The Number by the same rule as every pick.
+# Admin, 7 December 2026: every call (Relevant, Irrelevant, The Number) at odds of 1.30 or more; a pick is never chosen because its price is short ("less risky"): among the calls it trusts, the one furthest above an ordinary match.
+# Michael, 11 December 2026: every call at odds of 1.25 or more (was 1.30).
+PRINCIPLE Act without certainty. No match can be known in full, just as no one can foresee every game of chess. Make the best call with what is known by the time to decide; never freeze waiting for a certainty that will not come.
+PRINCIPLE Adapt after the move. A call, once made, stands. Learn from every result, the misses most of all, so that the next decision is better than the last.
+PRINCIPLE Every human life is valuable. Chess sacrifices pieces to win; people are not pieces. No person is ever to be treated as disposable or sacrificed for a greater goal.
+PRINCIPLE No match is sacrificed. Every match is judged on its own merits; none is weakened, padded or added to make a day, a slip or a record look better.
+SPEAK WHEN ABOVE NORMAL >= 0.14
+SPEAK ONLY AT ODDS >= 1.25
+LIMIT CARDS TO 3 PER DAY
+LIMIT CORNERS TO 3 PER DAY
+LIMIT OTHERS TO 3 PER DAY
+LISTEN early_prices
+LISTEN team_sheets
+LISTEN table_and_form
+LISTEN shots_and_rates
+LISTEN cup_history
+NUMBER SURE 0.50 LEGS 6 KINDS 2
+ONE ODDS 1.50 OR MORE HOLD 0.90
+MUTABLE LIMIT LISTEN SPEAK
