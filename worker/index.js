@@ -3,6 +3,7 @@
 //   /api/live       the state of the Machine's matches while they are played (ESPN)
 //   /api/headlines  raw headlines about a club, for the team-news reader (Bing News RSS)
 //   /api/alarm      whether the alarm that wakes the Machine can reach GitHub
+//   /api/why        one call in plain words, written by Workers AI from the Machine's own facts
 // Hourly and nightly alarms dispatch the Machine's runs on GitHub Actions.
 
 // ------------------------------------------------------------------ helpers
@@ -155,6 +156,42 @@ async function today(env, ctx) {
            number_result: num.date === doc.date ? num.result || null : null, calls };
 }
 
+// ---------------------------------------------------------------- why: one call in plain words
+// Written by Workers AI (Cloudflare's free daily allowance), only from what the Machine itself published for
+// that match (latest.json): the call, its chance, the pattern, what the fixture says, who is missing.
+// Nothing from the person reading goes into the prompt but the match id. Cached for six hours per call.
+const WHY_MODEL = "@cf/meta/llama-3.1-8b-instruct";
+async function why(env, ctx, id) {
+  const doc = await (await env.ASSETS.fetch(new Request("https://assets/latest.json"))).json().catch(() => ({}));
+  const f = [...(doc.fixtures || []), ...(doc.irrelevant || [])].find(x => String(x.fixture_id) === id);
+  if (!f) return { why: null };
+  const c = f.pick || f.stretch || f.lean;
+  if (!c) return { why: null };
+  const key = new Request(`https://vigil-cache.internal/why/${doc.date}/${id}/${encodeURIComponent(c.market + "|" + c.selection)}`);
+  const cache = typeof caches !== "undefined" ? caches.default : null;
+  const hit = cache && await cache.match(key);
+  if (hit) return hit.json();
+  const facts = [
+    `Match: ${f.home} (home) v ${f.away}, ${f.competition || ""}.`,
+    `The call: ${c.market}: ${c.selection} (${Math.round(100 * (c.judged ?? c.chance ?? 0))}% to win).`,
+    f.story ? `What 60,000 simulations of the match keep showing: ${f.story}.` : "",
+    ...(f.testimony || []).slice(0, 3).map(t => `Fact: ${t.says}.`),
+    ...["home", "away"].flatMap(s => (f.absences?.[s]?.out || []).filter(x => x.verdict && x.verdict !== "rotation").slice(0, 2)
+      .map(x => `${f[s]} are without ${x.name} (${x.why || x.reason || "out"}).`)),
+    f.scores?.[0] ? `Likeliest score: ${f.scores[0].score}.` : "",
+  ].filter(Boolean).join("\n");
+  let text = null;
+  try {
+    const r = await env.AI.run(WHY_MODEL, { max_tokens: 90, temperature: 0.3, messages: [
+      { role: "system", content: "You explain one football betting call to a friend in two short plain sentences, under 45 words. Use only the facts given. No numbers except those given, no hype, no advice to bet, no hedging phrases." },
+      { role: "user", content: facts } ] });
+    text = String(r?.response || "").trim().replace(/^"|"$/g, "") || null;
+  } catch (e) { text = null; }
+  const out = { why: text };
+  if (cache && text) ctx.waitUntil(cache.put(key, new Response(JSON.stringify(out), { headers: { "Cache-Control": "public, max-age=21600" } })));
+  return out;
+}
+
 // ---------------------------------------------------------------- alarm clock
 // GitHub runs its own schedules hours late, but runs started on request
 // begin at once. Cloudflare's timers are on time, so they make the request.
@@ -242,6 +279,11 @@ export default {
     }
     if (url.pathname === "/api/today") {
       try { return respond(await today(env, ctx), 0); } catch (e) { return respond({ error: String(e.message || e) }, 0); }
+    }
+    if (url.pathname === "/api/why") {    // one call in plain words (free model, cached)
+      const id = url.searchParams.get("id") || "";
+      if (!/^\d{1,12}$/.test(id)) return respond({ error: "id required" }, 0);
+      try { return respond(await why(env, ctx, id), 600); } catch (e) { return respond({ why: null }, 0); }
     }
     if (url.pathname === "/api/live") {   // the state of the Machine's matches while they are played
       const slugs = [...new Set((url.searchParams.get("slugs") || "").split(",").filter(s => /^[a-z0-9._]+$/.test(s)))];
