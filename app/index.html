@@ -342,6 +342,8 @@ function renderToday() {
       <div class="w ${sg ? "c-" + sg.cls : ""}">${sg ? sg.word : "BUILD ONE"}</div></button></div>`;
   if (live.length) h += `<div class="sec"><span class="lbl">LIVE NOW</span><span class="lbl">${live.length}</span></div>` + live.map(row).join("");
   else if (!rel.length) h += `<p class="empty">No picks on today's board. The next board comes with tonight's run.</p>`;
+  h += `<button class="btn" data-app style="width:100%;margin-top:18px">SHARE BLACKBOX WITH A FRIEND</button>
+    <p class="note" style="text-align:center;margin-top:10px">Free, no sign-up. No system can promise wins, so play only what you can afford to lose.</p>`;
   $("#today").innerHTML = h;
   countdown();
 }
@@ -384,7 +386,7 @@ function renderTickets() {
       <div class="segs">${t.legs.map(l => `<i class="${how(l) || (st(l) === "in" ? "in" : "")}"></i>`).join("")}</div>
       ${t.legs.map(l => `<div class="leg"><div><div class="what ${how(l) ? "c-" + how(l) : ""}">${esc(said(l))}</div>${bkTag(l)}<div class="who">${esc(l.home)} v ${esc(l.away)}</div></div>
         <div class="r"><b class="num">${odd(l.odds)}</b><small class="num">${when(l)}</small></div></div>`).join("")}
-      <div class="acts"><button class="btn" data-copy="${k}">COPY</button></div></div>`;
+      <div class="acts"><button class="btn" data-copy="${k}">COPY</button><button class="btn go" data-share="${k}">SHARE</button></div></div>`;
   }).join("") + `<p class="note">${which === "climb" ? "THE NUMBER keeps total odds between 6 and 10" : "THE ONE is one pick at 1.50 or more"}. It mixes kinds of bet and never takes a leg under 1.25. No system wins every day.</p>`;
 }
 
@@ -400,7 +402,7 @@ function renderSlip() {
     <div class="ticket">${legs.map(([k, l]) => `<div class="leg"><div><div class="what ${how(l) ? "c-" + how(l) : ""}">${esc(said(l))}</div>${bkTag(l)}
       <div class="who">${esc(l.home)} v ${esc(l.away)} · ${when(l)}</div></div><div class="r" style="display:flex;align-items:center;gap:10px"><b class="num">${odd(l.odds)}</b>
       <button class="add in" data-add="${esc(k)}" aria-label="Remove">×</button></div></div>`).join("")}</div>
-    <div class="acts"><button class="btn" data-slip="clear">CLEAR</button><button class="btn go" data-slip="copy">COPY</button></div>
+    <div class="acts"><button class="btn" data-slip="clear">CLEAR</button><button class="btn" data-slip="copy">COPY</button><button class="btn go" data-slip="share">SHARE</button></div>
     <div style="margin-top:22px">${buildBox()}</div>`;
 }
 
@@ -410,8 +412,8 @@ function renderSlip() {
 // ways THE MACHINE rates to play a match (RELEVANT matches first), and never the main picks or a leg of THE NUMBER or
 // THE ONE, so the slip is its own thing. Only when those can't reach the target does it also use the main picks,
 // and it says so. One pick per match, never a leg under 1.25, as few legs as it can, the total at the target or
-// just above it. Every case gets a plain answer (see slipFor's "say"). 12 Dec (Michael): ANOTHER gives a really
-// different slip each tap, on other matches with other picks, and only goes back to slip 1 once it runs out.
+// just above it. Every case gets a plain answer (see slipFor's "say"). 12 Dec (Michael): BUILD and ANOTHER draw a
+// fresh random slip each time, steered by those rules, so each tap and each phone gets its own.
 const FLOOR = 1.25, MAX_TARGET = 200, MAX_LEGS = 10;
 function slipFor(target, picks, now = Date.now()) {
   const tk = new Set(["climb", "anchor"].flatMap(k => (today()[k]?.legs || []).map(l => legKey(l.fixture_id, l.id))));
@@ -442,68 +444,83 @@ function slipFrom(target, picks, now, wide, tk) {
   }).filter(ch => ch.length).sort((a, b) => a[0].rank - b[0].rank);
   if (!games.length) return {say: "None of the matches left has a pick at 1.25 or more.", options: [], short: true, most: 1};
   const goal = Math.max(target, FLOOR);
-  // the biggest total today's matches can reach
-  const most = games.reduce((a, ch) => a * Math.max(...ch.map(c => c.odds)), 1);
-  const aim = Math.min(goal, most);
+  // the biggest total it can make: the best price on each of the 10 strongest matches (one pick per match)
+  const most = games.map(ch => Math.max(...ch.map(c => c.odds))).sort((x, y) => y - x).slice(0, MAX_LEGS).reduce((x, y) => x * y, 1);
+  // past the most it can make, it aims a little under it, so ANOTHER still has real choices to draw from
+  const aim = most < goal * 0.999 ? most * 0.8 : goal;
   const sig = legs => legs.map(c => c.key).sort().join(",");
-  // One search = the best slip for the aim. "extra" is what a leg costs on top: nothing for the first slip;
-  // for each ANOTHER, a leg on a match an earlier slip used costs a lot, the same pick again costs more, so
-  // each new slip moves to other matches and other picks, and only shares when the matches run out.
-  function search(order, extra, cap, seen) {
+  // Every slip is drawn fresh (Michael, 12 Dec): random, but the logic still steers it. Each draw shuffles the
+  // matches and gives every pick a small random weight, so no two taps (and no two phones) draw alike. The
+  // costs still say what a good slip is: as few picks as it can, "more from this match" picks before main
+  // picks, RELEVANT matches before IRRELEVANT, the total at the target or just above. Picks and matches the last
+  // slips used cost a little more, so ANOTHER moves on, and a slip already shown is never drawn twice.
+  const rnd = rng(), seen = new Set(), recent = [];
+  function draw(prune = true, cap = 60000) {
+    const noise = new Map(), jit = c => { if (!noise.has(c.key)) noise.set(c.key, rnd() * 1.6); return noise.get(c.key); };
+    const fix = new Map(), keys = new Set();
+    recent.slice(-3).forEach(o => o.legs.forEach(c => { fix.set(c.p.fixture_id, (fix.get(c.p.fixture_id) || 0) + 1); keys.add(c.key); }));
+    const extra = c => jit(c) + (fix.get(c.p.fixture_id) || 0) * 1.5 + (keys.has(c.key) ? 2 : 0);
+    const order = games.map(ch => [...ch].sort((x, y) => x.rank + jit(x) - y.rank - jit(y)));
+    for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+    // the most the matches from i on can still add with r picks left, so the walk never wastes its steps on a
+    // slip that can no longer reach the target
+    const mx = order.map(ch => Math.max(...ch.map(c => c.odds)));
+    const reach = order.map((_, i) => { const m = mx.slice(i).sort((x, y) => y - x), pr = [1]; for (let r = 0; r < MAX_LEGS; r++) pr.push(pr[r] * (m[r] || 1)); return pr; });
     let best = null, steps = 0;
-    const score = (legs, tot) => legs.length * 1.2 + legs.reduce((a, c) => a + c.rank * 0.45 + extra(c), 0) + Math.abs(Math.log(tot / aim)) * 9 + (tot < aim * 0.999 ? 50 : 0);
+    const score = (legs, tot) => legs.length * 1.2 + legs.reduce((x, c) => x + c.rank * 0.45 + extra(c), 0) + Math.abs(Math.log(tot / aim)) * 9 + (tot < aim * 0.999 ? 50 : 0);
     const keep = (legs, tot) => { const sc = score(legs, tot); if (best && sc >= best.sc) return; if (seen.has(sig(legs))) return; best = {legs: [...legs], tot, sc}; };
     (function walk(i, legs, tot) {
       if (++steps > cap) return;
       if (legs.length && tot >= aim * 0.999) { keep(legs, tot); return; }   // reached it: adding more only overshoots
       if (i >= order.length || legs.length >= MAX_LEGS) { if (legs.length) keep(legs, tot); return; }
+      if (prune && tot * reach[i][MAX_LEGS - legs.length] < aim * 0.999) return;
       for (const c of order[i]) if (tot * c.odds <= aim * 1.35) { legs.push(c); walk(i + 1, legs, tot * c.odds); legs.pop(); }
       walk(i + 1, legs, tot);   // or leave this match out
     })(0, [], 1);
     return best;
   }
-  const seen = new Set();
-  const best = search(games, () => 0, 400000, seen);
-  if (!best) return {say: `The smallest pick left today is already above ${odd(target * 1.35)}. The closest is one pick:`, options: [[games.flat().sort((a, b) => a.odds - b.odds)[0]]].map(l => ({legs: l, tot: l[0].odds})), most};
-  seen.add(sig(best.legs));
-  const options = [best], usedFix = new Map(), usedKey = new Set();
-  const note = o => { for (const c of o.legs) { usedFix.set(c.p.fixture_id, (usedFix.get(c.p.fixture_id) || 0) + 1); usedKey.add(c.key); } };
-  note(best);
-  const reached = best.tot >= aim * 0.999, near = Math.max(Math.abs(Math.log(best.tot / aim)), Math.log(1.12));
-  // the next slip: matches no slip has used yet come first, then the least used; picks not used yet first
+  // a new slip: a few draws, keep the closest to the target; when every slip has been shown, start over
   function another() {
-    if (options.length >= 12) return null;
-    // when the target is out of reach, sharing costs less, so the other slips stay near the biggest total
-    const [wf, wk] = reached ? [4, 3] : [0.8, 1.2];
-    const cost = c => (usedFix.get(c.p.fixture_id) || 0) * wf + (usedKey.has(c.key) ? wk : 0);
-    const order = games.map(ch => [...ch].sort((a, b) => cost(a) - cost(b) || a.rank - b.rank))
-      .sort((a, b) => (usedFix.get(a[0].p.fixture_id) || 0) - (usedFix.get(b[0].p.fixture_id) || 0) || a[0].rank - b[0].rank);
-    const o = search(order, cost, 150000, seen);
-    if (!o) return null;
-    if (reached ? (o.tot < aim * 0.999 || Math.abs(Math.log(o.tot / aim)) > near + 1e-9) : o.tot < best.tot * 0.75) return null;   // as close as the first, or not far under the biggest
-    seen.add(sig(o.legs)); note(o); options.push(o);
-    return o;
+    let pick = null;
+    for (let k = 0; k < 4; k++) {
+      const o = draw() || draw(false); if (!o) break;
+      if (!pick || Math.abs(Math.log(o.tot / aim)) < Math.abs(Math.log(pick.tot / aim))) pick = o;
+      if (pick.tot >= aim * 0.999 && pick.tot <= aim * 1.12) break;
+    }
+    if (!pick && seen.size) { seen.clear(); return another(); }
+    if (!pick) return null;
+    seen.add(sig(pick.legs)); recent.push(pick);
+    return pick;
   }
-  another();   // a second slip up front, so ANOTHER only shows when there is one
+  const first = another();
+  if (!first) return {say: `The smallest pick left today is already above ${odd(target * 1.35)}. The closest is one pick:`, options: [[games.flat().sort((x, y) => x.odds - y.odds)[0]]].map(l => ({legs: l, tot: l[0].odds})), most};
   let say;
-  if (target < FLOOR) say = `The Machine never takes a leg under 1.25, so the closest is ${odd(best.tot)}.`;
-  else if (most < target * 0.999) say = `The matches left today reach ${odd(most)} at most, so this is the biggest slip it can make.`;
-  else if (best.tot < target * 0.999) say = `With ${MAX_LEGS} picks at most, the matches left reach ${odd(best.tot)}, so this is the biggest slip it can make.`;
-  else if (best.tot > target * 1.12) say = `It can't hit ${odd(target)} exactly with the matches left. The closest is ${odd(best.tot)}.`;
-  else say = `${wide ? "" : "Built from the other ways THE MACHINE rates to play a match."}`;
-  return {say, options, another, most: best.tot, short: best.tot < target * 0.999};
+  if (target < FLOOR) say = `The Machine never takes a leg under 1.25, so the closest is ${odd(first.tot)}.`;
+  else if (most < target * 0.999) say = `With ${MAX_LEGS} picks at most, the matches left reach ${odd(most)}, so it builds slips as close to that as it can.`;
+  else if (first.tot > target * 1.12) say = `It can't hit ${odd(target)} exactly with the matches left. The closest is ${odd(first.tot)}.`;
+  else say = wide ? "" : "Built from the other ways THE MACHINE rates to play a match.";
+  return {say, options: [first], another: games.length > 1 || games[0].length > 1 ? another : null, most, short: most < target * 0.999};
+}
+// randomness for the slips: this phone's own number, mixed with the moment and a fresh random draw, so every
+// tap on every phone starts somewhere new
+function rng() {
+  let dev = Number(store.get("bb-dev"));
+  if (!dev) { dev = Math.floor(Math.random() * 2 ** 31) + 1; store.set("bb-dev", dev); }
+  let a = (dev ^ Date.now() ^ Math.floor(Math.random() * 2 ** 31)) >>> 0;
+  try { a = (a ^ crypto.getRandomValues(new Uint32Array(1))[0]) >>> 0; } catch {}
+  return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
 let built = null, builtI = 0, wanted = store.get("bb-target") || "";
 function buildBox() {
   const o = built?.options?.[builtI];
   return `<div class="build"><div class="lbl">BUILD A SLIP</div><div class="say" style="margin-top:8px">How many odds do you want? It builds one from the other ways THE MACHINE rates to play the matches that haven't started.</div>
     <div class="in"><input id="tgt" inputmode="decimal" placeholder="e.g. 5.00" value="${esc(wanted)}"><button class="btn go" data-build="go">BUILD</button></div>
-    <div class="chips">${[2, 3, 5, 10, 20].map(v => `<button data-build="${v}">${v}.00</button>`).join("")}</div>
+    <div class="chips">${[2, 3, 5, 10, 20].map(v => `<button data-build="${v}" class="${built && parseFloat(wanted) === v ? "on" : ""}">${v}.00</button>`).join("")}</div>
     ${built ? `<div class="say">${esc(built.say)}</div>` : ""}
     ${o ? `<div class="prop">${o.legs.map(c => `<div class="leg"><div><div class="what">${esc(said(c.leg))}</div>${bkTag(c.leg)}<div class="who">${esc(c.leg.home)} v ${esc(c.leg.away)} · ${hhmm(c.leg.kickoff)}</div></div>
       <div class="r"><b class="num">${odd(c.odds)}</b></div></div>`).join("")}
       <div class="total" style="margin:12px 0 0"><span class="lbl">${built.options.length > 1 ? `SLIP ${builtI + 1} · ` : ""}${o.legs.length} ${o.legs.length === 1 ? "PICK" : "PICKS"}</span><span class="o num" style="font-size:26px">${odd(o.tot)}</span></div>
-      <div class="acts">${built.options.length > 1 ? `<button class="btn" data-build="next">ANOTHER</button>` : ""}<button class="btn go" data-build="use">${slip().length ? "REPLACE MY SLIP" : "USE THIS SLIP"}</button></div></div>` : ""}</div>`;
+      <div class="acts">${built.another ? `<button class="btn" data-build="next">ANOTHER</button>` : ""}<button class="btn go" data-build="use">${slip().length ? "REPLACE MY SLIP" : "USE THIS SLIP"}</button></div></div>` : ""}</div>`;
 }
 function runBuild(v) {
   wanted = String(v).replace(",", ".").trim(); store.set("bb-target", wanted);
@@ -538,13 +555,13 @@ function openMatch(fid) {
   const el = document.createElement("div");
   el.className = "sheet"; el.id = "sheet";
   el.innerHTML = `<div class="body">${matchView(fid)}</div>`;
-  document.body.appendChild(el);
+  document.body.appendChild(el); document.body.style.overflow = "hidden";
   requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("on")));
   history.pushState({sheet: fid}, "");
 }
 function closeMatch(quick) {
   const el = $("#sheet"); if (!el) return;
-  openId = null;
+  openId = null; document.body.style.overflow = "";
   if (quick) { el.remove(); return; }
   el.classList.remove("on"); setTimeout(() => el.remove(), 300);
 }
@@ -587,7 +604,7 @@ document.addEventListener("click", e => {
   const bd = t.closest("[data-build]");
   if (bd) { buzz(); const a = bd.dataset.build;
     if (a === "go") runBuild($("#tgt")?.value || "");
-    else if (a === "next") { if (builtI + 1 >= built.options.length && !built.another?.()) builtI = 0; else builtI++; renderSlip(); }
+    else if (a === "next") { const o = built?.another?.(); if (o) { built.options.push(o); builtI = built.options.length - 1; } renderSlip(); }
     else if (a === "use") { const o = built?.options?.[builtI]; if (o) { saveSlip(o.legs.map(c => c.key)); built = null; render(); window.scrollTo?.(0, 0); } }
     else runBuild(a);
     return; }
@@ -595,14 +612,32 @@ document.addEventListener("click", e => {
   if (sl) { buzz();
     if (sl.dataset.slip === "clear") { saveSlip([]); render(); }
     else { const legs = slip().map(findLeg).filter(Boolean), tot = legs.reduce((x, l) => x * (l.odds || 1), 1);
-      copy(`MY SLIP ${odd(tot)}\n` + legs.map(copyLine).join("\n"), sl); }
+      const text = `MY SLIP ${odd(tot)}\n` + legs.map(copyLine).join("\n");
+      sl.dataset.slip === "share" ? share(text, sl) : copy(text, sl); }
     return; }
-  const c = t.closest("[data-copy]");
-  if (c && T) { const tk = today()[c.dataset.copy]; if (tk?.legs?.length) copy(`${tk.name} ${odd(tk.odds)}\n` + tk.legs.map(copyLine).join("\n"), c); }
+  const c = t.closest("[data-copy],[data-share]");
+  if (c && T) { const k = c.dataset.copy || c.dataset.share, tk = today()[k];
+    if (tk?.legs?.length) { const text = `${T.tickets[k].name} ${odd(tk.odds)}\n` + tk.legs.map(copyLine).join("\n"); c.dataset.share ? share(text, c) : copy(text, c); } return; }
+  if (t.closest("[data-app]")) { buzz(); share("BLACKBOX: THE MACHINE's picks for today's matches. Free.", t.closest("[data-app]")); return; }
+  if (t.closest("[data-install]")) { buzz(); installEv?.prompt(); installEv?.userChoice?.finally(() => { installEv = null; $("#inst")?.remove(); }); return; }
   if (t.closest(".brand")) { buzz(); load(); }
 });
+// copy: says COPIED only once the text is really on the clipboard (older phones get the textarea way)
 function copy(text, btn) {
-  try { if (NATIVE?.copy) NATIVE.copy(text); else navigator.clipboard?.writeText(text); btn.textContent = "COPIED"; setTimeout(() => btn.textContent = "COPY", 1600); } catch {}
+  const was = btn.textContent, done = ok => { btn.textContent = ok ? "COPIED" : "TRY AGAIN"; setTimeout(() => btn.textContent = was, 1600); };
+  const old = () => { try { const a = document.createElement("textarea"); a.value = text; a.setAttribute("readonly", ""); a.style.cssText = "position:fixed;opacity:0";
+    document.body.appendChild(a); a.select(); const ok = document.execCommand("copy"); a.remove(); return ok; } catch { return false; } };
+  try {
+    if (NATIVE?.copy) { NATIVE.copy(text); done(true); }
+    else if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(() => done(true), () => done(old()));
+    else done(old());
+  } catch { done(old()); }
+}
+// share: the phone's own share sheet (WhatsApp, Telegram, messages...), or copy where there is none
+const SITE = () => location.origin + location.pathname;
+function share(text, btn) {
+  if (navigator.share) { navigator.share({title: "BLACKBOX", text, url: SITE()}).catch(() => {}); return; }
+  copy(text + "\n" + SITE(), btn);
 }
 
 // the Android app opens a screen from an alert: show("today"), or #today in the address
@@ -621,6 +656,10 @@ load(); setInterval(() => { const live = allPicks().some(p => st(p) === "in");
   if (!document.hidden && Date.now() - lastLoad >= (live ? 20e3 : 60e3)) { lastLoad = Date.now(); load(); } }, 5e3);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) { lastLoad = Date.now(); load(); showLine(); } });
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+// on phones that offer it, an INSTALL button puts BLACKBOX on the home screen like an app
+let installEv = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEv = e;
+  if (!$("#inst")) $("#clock").insertAdjacentHTML("beforebegin", `<button id="inst" class="btn" data-install style="padding:7px 10px;font-size:10px;margin:0 10px 0 auto">INSTALL</button>`); });
 </script>
 </body>
 </html>
