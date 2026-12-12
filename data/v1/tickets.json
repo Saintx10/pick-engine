@@ -22,13 +22,14 @@
      },
      "market": "Away Team Total Corners",
      "odds": 1.5,
-     "result": null,
+     "result": "win",
      "selection": "Under 5.5"
     }
    ],
    "name": "ANCHOR",
    "odds": 1.5,
-   "result": null
+   "result": "win",
+   "settled_odds": 1.5
   },
   "climb": {
    "chance": 0.1373,
@@ -52,7 +53,7 @@
      },
      "market": "Draw No Bet",
      "odds": 1.54,
-     "result": null,
+     "result": "win",
      "selection": "Away"
     },
     {
@@ -74,7 +75,7 @@
      },
      "market": "Corners - Over/Under",
      "odds": 1.52,
-     "result": null,
+     "result": "win",
      "selection": "Under 10.5"
     },
     {
@@ -96,7 +97,7 @@
      },
      "market": "Draw No Bet",
      "odds": 1.37,
-     "result": null,
+     "result": "void",
      "selection": "Away"
     },
     {
@@ -118,7 +119,7 @@
      },
      "market": "Sending Off",
      "odds": 1.33,
-     "result": null,
+     "result": "win",
      "selection": "No"
     },
     {
@@ -140,16 +141,143 @@
      },
      "market": "Corners - Over/Under",
      "odds": 1.42,
-     "result": null,
+     "result": "win",
      "selection": "Under 11.5"
     }
    ],
    "name": "CLIMB",
    "odds": 6.06,
-   "result": null
+   "result": "win",
+   "settled_odds": 4.42
   },
   "date": "2026-12-11",
   "made_at": "2026-12-11T11:33+01:00",
   "matches": 8
+ },
+ "2026-12-12": {
+  "anchor": {
+   "chance": 0.5856,
+   "legs": [
+    {
+     "away": "Fortuna Sittard",
+     "chance": 0.5856,
+     "competition": "Eredivisie",
+     "fixture_id": 401875516,
+     "home": "FC Utrecht",
+     "id": "handicap-home-minus-0-5",
+     "kickoff": "2026-12-12T16:30:00+01:00",
+     "kind": "result",
+     "label": "Handicap: FC Utrecht -0.5 Goals",
+     "live": {
+      "event": "401875516",
+      "player": null,
+      "push": null,
+      "slug": "ned.1",
+      "win": "((hg + -0.5) > ag)"
+     },
+     "market": "Handicap",
+     "odds": 1.51,
+     "selection": "Home (-0.5)"
+    }
+   ],
+   "name": "THE ONE",
+   "odds": 1.51,
+   "result": null
+  },
+  "climb": {
+   "chance": 0.1036,
+   "legs": [
+    {
+     "away": "1. FC Union Berlin",
+     "chance": 0.4955,
+     "competition": "Bundesliga",
+     "fixture_id": 401884708,
+     "home": "VfB Stuttgart",
+     "id": "handicap-home-0-1",
+     "kickoff": "2026-12-12T15:30:00+01:00",
+     "kind": "result",
+     "label": "VfB Stuttgart to win by 2 or more (handicap 0:1)",
+     "live": {
+      "event": "401884708",
+      "player": null,
+      "push": null,
+      "slug": "ger.1",
+      "win": "((hg + 0) > (ag + 1))"
+     },
+     "market": "Handicap",
+     "odds": 1.79,
+     "selection": "Home (0:1)"
+    },
+    {
+     "away": "Southampton",
+     "chance": 0.5737,
+     "competition": "Championship",
+     "fixture_id": 401880098,
+     "home": "Cardiff City",
+     "id": "away-team-total-bookings-under-2-5",
+     "kickoff": "2026-12-12T16:00:00+01:00",
+     "kind": "cards",
+     "label": "Southampton Under 2.5 Bookings",
+     "live": {
+      "event": "401880098",
+      "player": null,
+      "push": null,
+      "slug": "eng.2",
+      "win": "(abk < 2.5)"
+     },
+     "market": "Away Team Total Bookings",
+     "odds": 1.55,
+     "selection": "Under 2.5"
+    },
+    {
+     "away": "Fortuna Sittard",
+     "chance": 0.5723,
+     "competition": "Eredivisie",
+     "fixture_id": 401875516,
+     "home": "FC Utrecht",
+     "id": "1x2-home",
+     "kickoff": "2026-12-12T16:30:00+01:00",
+     "kind": "result",
+     "label": "FC Utrecht to win",
+     "live": {
+      "event": "401875516",
+      "player": null,
+      "push": null,
+      "slug": "ned.1",
+      "win": "(hg > ag)"
+     },
+     "market": "1X2",
+     "odds": 1.55,
+     "selection": "Home"
+    },
+    {
+     "away": "Bologna",
+     "chance": 0.6371,
+     "competition": "Serie A",
+     "fixture_id": 401874821,
+     "home": "Como",
+     "id": "home-team-total-bookings-under-2-5",
+     "kickoff": "2026-12-12T20:45:00+01:00",
+     "kind": "cards",
+     "label": "Como Under 2.5 Bookings",
+     "live": {
+      "event": "401874821",
+      "player": null,
+      "push": null,
+      "slug": "ita.1",
+      "win": "(hbk < 2.5)"
+     },
+     "market": "Home Team Total Bookings",
+     "odds": 1.4,
+     "selection": "Under 2.5"
+    }
+   ],
+   "name": "THE NUMBER",
+   "odds": 6.02,
+   "result": null
+  },
+  "date": "2026-12-12",
+  "made_at": "2026-12-12T01:31+01:00",
+  "matches": 39
  }
 }

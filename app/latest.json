@@ -1,98 +1,832 @@
 {
- "date": "2026-12-11",
- "generated_at": "2026-12-11T01:48+01:00",
- "studied": 9,
+ "date": "2026-12-12",
+ "generated_at": "2026-12-12T01:31+01:00",
+ "studied": 40,
  "pick_bar": 0.14,
- "matches": 9,
+ "matches": 40,
  "fixtures": [
   {
-   "fixture_id": 401881726,
-   "kickoff": "2026-12-11T19:30:00+01:00",
-   "competition": "Austrian Bundesliga",
-   "home": "Austria Lustenau",
-   "away": "TSV Hartberg",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21540.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6907.png",
+   "fixture_id": 401888221,
+   "kickoff": "2026-12-12T11:30:00+01:00",
+   "competition": "Super Lig",
+   "home": "Erzurum BB",
+   "away": "Kasimpasa",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19267.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6870.png",
    "final_score": null,
-   "id": "handicap-away-0",
-   "market": "Handicap",
-   "selection": "Away (0)",
-   "odds": 1.47,
-   "label": "TSV Hartberg to win (Draw No Bet)",
+   "id": "2nd-half-total-over-0-5",
+   "market": "2nd Half - Total",
+   "selection": "Over 0.5",
+   "odds": 1.26,
+   "label": "2nd Half: Over 0.5 Goals",
    "result": null,
    "withdrawn": false,
-   "story": null,
+   "story": "Both sides score",
    "live": {
-    "slug": "aut.1",
-    "event": "401881726",
-    "win": "((ag + 0.0) > hg)",
-    "push": "((ag + 0.0) == hg)",
+    "slug": "tur.1",
+    "event": "401888221",
+    "win": "(tg2 > 0.5)",
+    "push": null,
+    "player": null
+   },
+   "predicted": "1-1",
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "bookings-handicap-home-plus-1-5",
+     "label": "Booking handicap: Erzurum BB +1.5",
+     "market": "Bookings Handicap",
+     "selection": "Home +1.5",
+     "odds": 1.29,
+     "result": null,
+     "live": {
+      "slug": "tur.1",
+      "event": "401888221",
+      "win": "((hbk + 1.5) > abk)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "home-team-total-corners-under-6-5",
+     "label": "Erzurum BB Under 6.5 Corners",
+     "market": "Home Team Total Corners",
+     "selection": "Under 6.5",
+     "odds": 1.29,
+     "result": null,
+     "live": {
+      "slug": "tur.1",
+      "event": "401888221",
+      "win": "(hc < 6.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "away-team-clean-sheet-no",
+     "label": "Erzurum BB to score",
+     "market": "Away Team Clean Sheet",
+     "selection": "No",
+     "odds": 1.3,
+     "result": null,
+     "live": {
+      "slug": "tur.1",
+      "event": "401888221",
+      "win": "(~(hg == 0))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "corners-over-under-under-11-5",
+     "label": "Under 11.5 Corners",
+     "market": "Corners - Over/Under",
+     "selection": "Under 11.5",
+     "odds": 1.3,
+     "result": null,
+     "live": {
+      "slug": "tur.1",
+      "event": "401888221",
+      "win": "(tc < 11.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "excluded-goals-home-0",
+     "label": "Erzurum BB: Not exactly 0 Goals",
+     "market": "Excluded Goals - Home",
+     "selection": "0",
+     "odds": 1.3,
+     "result": null,
+     "live": {
+      "slug": "tur.1",
+      "event": "401888221",
+      "win": "(~(hg == 0))",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401880094,
+   "kickoff": "2026-12-12T13:30:00+01:00",
+   "competition": "Championship",
+   "home": "Preston North End",
+   "away": "Middlesbrough",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/394.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/369.png",
+   "final_score": null,
+   "id": "away-team-total-bookings-under-2-5",
+   "market": "Away Team Total Bookings",
+   "selection": "Under 2.5",
+   "odds": 1.26,
+   "label": "Middlesbrough Under 2.5 Bookings",
+   "result": null,
+   "withdrawn": false,
+   "story": "Middlesbrough win, both sides score",
+   "live": {
+    "slug": "eng.2",
+    "event": "401880094",
+    "win": "(abk < 2.5)",
+    "push": null,
     "player": null
    },
    "predicted": "0-1",
    "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "multigoals-2-6",
+     "label": "2 to 6 Goals",
+     "market": "Multigoals",
+     "selection": "2-6",
+     "odds": 1.26,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880094",
+      "win": "((tg >= 2) & (tg <= 6))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "away-to-win-either-half-yes",
+     "label": "Middlesbrough to win either half",
+     "market": "Away To Win Either Half",
+     "selection": "Yes",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880094",
+      "win": "((hg1 < ag1) | (hg2 < ag2))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "1st-half-over-under-over-0-5",
+     "label": "1st Half: Over 0.5 Goals",
+     "market": "1st Half - Over/Under",
+     "selection": "Over 0.5",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880094",
+      "win": "(tg1 > 0.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "corners-over-under-under-12-5",
+     "label": "Under 12.5 Corners",
+     "market": "Corners - Over/Under",
+     "selection": "Under 12.5",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880094",
+      "win": "(tc < 12.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "goal-bounds-1st-half-1-3",
+     "label": "1st Half: 1 or more Goals",
+     "market": "Goal Bounds - 1st Half",
+     "selection": "1-3+",
+     "odds": 1.29,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880094",
+      "win": "(tg1 >= 1)",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401880093,
+   "kickoff": "2026-12-12T13:30:00+01:00",
+   "competition": "Championship",
+   "home": "Queens Park Rangers",
+   "away": "Watford",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/334.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/395.png",
+   "final_score": null,
+   "id": "home-or-any-clean-sheet-yes",
+   "market": "Home Or Any Clean Sheet",
+   "selection": "Yes",
+   "odds": 1.27,
+   "label": "Queens Park Rangers or a Clean Sheet (either side)",
+   "result": null,
+   "withdrawn": false,
+   "story": "Queens Park Rangers win, one side kept out",
+   "live": {
+    "slug": "eng.2",
+    "event": "401880093",
+    "win": "((hg > ag) | (hg == 0) | (ag == 0))",
+    "push": null,
+    "player": null
+   },
+   "predicted": "2-0",
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "home-team-or-gg-ng-yes-ng",
+     "label": "Queens Park Rangers or Not Both Teams to Score",
+     "market": "Home Team Or GG/NG",
+     "selection": "Yes (NG)",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880093",
+      "win": "((hg > ag) | ((hg == 0) | (ag == 0)))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "double-chance-total-home-draw-under-4-5",
+     "label": "Queens Park Rangers or Draw, and Under 4.5 Goals",
+     "market": "Double Chance & Total",
+     "selection": "Home/Draw & Under 4.5",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880093",
+      "win": "(((hg > ag) | (hg == ag)) & (tg < 4.5))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "double-chance-home-or-away",
+     "label": "Queens Park Rangers or Watford (no draw)",
+     "market": "Double Chance",
+     "selection": "Home or Away",
+     "odds": 1.29,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880093",
+      "win": "((hg > ag) | (hg < ag))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "home-team-multigoals-1-3",
+     "label": "Queens Park Rangers: 1 to 3 Goals",
+     "market": "Home Team Multigoals",
+     "selection": "1-3",
+     "odds": 1.29,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880093",
+      "win": "((hg >= 1) & (hg <= 3))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "home-team-total-corners-under-7-5",
+     "label": "Queens Park Rangers Under 7.5 Corners",
+     "market": "Home Team Total Corners",
+     "selection": "Under 7.5",
+     "odds": 1.33,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880093",
+      "win": "(hc < 7.5)",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401880091,
+   "kickoff": "2026-12-12T13:30:00+01:00",
+   "competition": "Championship",
+   "home": "Stoke City",
+   "away": "West Bromwich Albion",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/336.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/383.png",
+   "final_score": null,
+   "id": "home-team-total-corners-under-6-5",
+   "market": "Home Team Total Corners",
+   "selection": "Under 6.5",
+   "odds": 1.27,
+   "label": "Stoke City Under 6.5 Corners",
+   "result": null,
+   "withdrawn": false,
+   "story": "Both sides score",
+   "live": {
+    "slug": "eng.2",
+    "event": "401880091",
+    "win": "(hc < 6.5)",
+    "push": null,
+    "player": null
+   },
+   "predicted": "1-1",
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "corner-handicap-away-2-5",
+     "label": "Corner handicap: West Bromwich Albion +2.5",
+     "market": "Corner Handicap",
+     "selection": "Away (+2.5)",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880091",
+      "win": "((ac + 2.5) > hc)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "2nd-half-total-over-0-5",
+     "label": "2nd Half: Over 0.5 Goals",
+     "market": "2nd Half - Total",
+     "selection": "Over 0.5",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880091",
+      "win": "(tg2 > 0.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "excluded-goals-away-0",
+     "label": "West Bromwich Albion: Not exactly 0 Goals",
+     "market": "Excluded Goals - Away",
+     "selection": "0",
+     "odds": 1.29,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880091",
+      "win": "(~(ag == 0))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "away-team-or-gg-ng-yes-gg",
+     "label": "West Bromwich Albion or Both Teams to Score",
+     "market": "Away Team Or GG/NG",
+     "selection": "Yes (GG)",
+     "odds": 1.29,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880091",
+      "win": "((hg < ag) | ((hg > 0) & (ag > 0)))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "home-team-clean-sheet-no",
+     "label": "West Bromwich Albion to score",
+     "market": "Home Team Clean Sheet",
+     "selection": "No",
+     "odds": 1.3,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880091",
+      "win": "(~(ag == 0))",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401888226,
+   "kickoff": "2026-12-12T14:00:00+01:00",
+   "competition": "Super Lig",
+   "home": "Alanyaspor",
+   "away": "Samsunspor",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9078.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11429.png",
+   "final_score": null,
+   "id": "away-team-or-under-x-5-yes-2-5",
+   "market": "Away Team Or Under X.5",
+   "selection": "Yes (2.5)",
+   "odds": 1.25,
+   "label": "Samsunspor or Under 2.5 Goals",
+   "result": null,
+   "withdrawn": false,
+   "story": "One side kept out",
+   "live": {
+    "slug": "tur.1",
+    "event": "401888226",
+    "win": "((hg < ag) | (tg < 2.5))",
+    "push": null,
+    "player": null
+   },
+   "predicted": "1-1",
+   "out": {
     "home": [
-     "Seydou Diarra"
+     "Paulo Victor"
     ],
     "away": []
    },
    "more": [
     {
-     "id": "bookings-handicap-home-plus-0-5",
-     "label": "Booking handicap: Austria Lustenau +0.5",
+     "id": "bookings-handicap-home-plus-1-5",
+     "label": "Booking handicap: Alanyaspor +1.5",
      "market": "Bookings Handicap",
-     "selection": "Home +0.5",
-     "odds": 1.44,
+     "selection": "Home +1.5",
+     "odds": 1.27,
      "result": null,
      "live": {
-      "slug": "aut.1",
-      "event": "401881726",
-      "win": "((hbk + 0.5) > abk)",
+      "slug": "tur.1",
+      "event": "401888226",
+      "win": "((hbk + 1.5) > abk)",
       "push": null,
       "player": null
      }
     },
     {
-     "id": "2nd-half-double-chance-home-or-away",
-     "label": "2nd Half: Austria Lustenau or TSV Hartberg (no draw)",
-     "market": "2nd Half - Double Chance",
-     "selection": "Home or Away",
-     "odds": 1.45,
+     "id": "corners-over-under-under-11-5",
+     "label": "Under 11.5 Corners",
+     "market": "Corners - Over/Under",
+     "selection": "Under 11.5",
+     "odds": 1.28,
      "result": null,
      "live": {
-      "slug": "aut.1",
-      "event": "401881726",
-      "win": "((hg2 > ag2) | (hg2 < ag2))",
+      "slug": "tur.1",
+      "event": "401888226",
+      "win": "(tc < 11.5)",
       "push": null,
       "player": null
      }
     },
     {
-     "id": "away-team-or-over-x-5-yes-2-5",
-     "label": "TSV Hartberg or Over 2.5 Goals",
-     "market": "Away Team Or Over X.5",
-     "selection": "Yes (2.5)",
-     "odds": 1.45,
+     "id": "home-team-total-corners-under-6-5",
+     "label": "Alanyaspor Under 6.5 Corners",
+     "market": "Home Team Total Corners",
+     "selection": "Under 6.5",
+     "odds": 1.29,
      "result": null,
      "live": {
-      "slug": "aut.1",
-      "event": "401881726",
-      "win": "((hg < ag) | (tg > 2.5))",
+      "slug": "tur.1",
+      "event": "401888226",
+      "win": "(hc < 6.5)",
       "push": null,
       "player": null
      }
     },
     {
-     "id": "no-draw-both-teams-to-score-y-n-no",
-     "label": "A draw, or Not Both Teams to Score",
-     "market": "No Draw Both Teams To Score Y/N",
+     "id": "goal-bounds-1st-half-0-1",
+     "label": "1st Half: 0 to 1 Goals",
+     "market": "Goal Bounds - 1st Half",
+     "selection": "0-1",
+     "odds": 1.3,
+     "result": null,
+     "live": {
+      "slug": "tur.1",
+      "event": "401888226",
+      "win": "((tg1 >= 0) & (tg1 <= 1))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "1st-half-over-under-under-1-5",
+     "label": "1st Half: Under 1.5 Goals",
+     "market": "1st Half - Over/Under",
+     "selection": "Under 1.5",
+     "odds": 1.3,
+     "result": null,
+     "live": {
+      "slug": "tur.1",
+      "event": "401888226",
+      "win": "(tg1 < 1.5)",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401882771,
+   "kickoff": "2026-12-12T14:00:00+01:00",
+   "competition": "La Liga",
+   "home": "Levante",
+   "away": "Alav\u00e9s",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/96.png",
+   "final_score": null,
+   "id": "2nd-half-away-to-win-to-nil-y-n-no",
+   "market": "2nd Half Away to Win to Nil Y/N",
+   "selection": "No",
+   "odds": 1.25,
+   "label": "2nd Half: Alav\u00e9s not to win to nil",
+   "result": null,
+   "withdrawn": false,
+   "story": "Both sides score",
+   "live": {
+    "slug": "esp.1",
+    "event": "401882771",
+    "win": "(~((ag2 > hg2) & (hg2 == 0)))",
+    "push": null,
+    "player": null
+   },
+   "predicted": "1-1",
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "corner-handicap-away-3-5",
+     "label": "Corner handicap: Alav\u00e9s +3.5",
+     "market": "Corner Handicap",
+     "selection": "Away (+3.5)",
+     "odds": 1.25,
+     "result": null,
+     "live": {
+      "slug": "esp.1",
+      "event": "401882771",
+      "win": "((ac + 3.5) > hc)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "away-team-clean-sheet-no",
+     "label": "Levante to score",
+     "market": "Away Team Clean Sheet",
      "selection": "No",
-     "odds": 1.45,
+     "odds": 1.25,
      "result": null,
      "live": {
-      "slug": "aut.1",
-      "event": "401881726",
-      "win": "(~((hg > 0) & (ag > 0) & (hg != ag)))",
+      "slug": "esp.1",
+      "event": "401882771",
+      "win": "(~(hg == 0))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "home-o-u-over-0-5",
+     "label": "Levante Over 0.5 Goals",
+     "market": "Home O/U",
+     "selection": "Over 0.5",
+     "odds": 1.26,
+     "result": null,
+     "live": {
+      "slug": "esp.1",
+      "event": "401882771",
+      "win": "(hg > 0.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "goal-bounds-home-1-3",
+     "label": "Levante: 1 or more Goals",
+     "market": "Goal Bounds - Home",
+     "selection": "1-3+",
+     "odds": 1.26,
+     "result": null,
+     "live": {
+      "slug": "esp.1",
+      "event": "401882771",
+      "win": "(hg >= 1)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "sending-off-no",
+     "label": "No red card for either side",
+     "market": "Sending Off",
+     "selection": "No",
+     "odds": 1.27,
+     "result": null,
+     "live": {
+      "slug": "esp.1",
+      "event": "401882771",
+      "win": "(~(rd > 0))",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401884709,
+   "kickoff": "2026-12-12T15:30:00+01:00",
+   "competition": "Bundesliga",
+   "home": "Borussia Dortmund",
+   "away": "FC Augsburg",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/124.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3841.png",
+   "final_score": null,
+   "id": "double-chance-total-home-draw-over-1-5",
+   "market": "Double Chance & Total",
+   "selection": "Home/Draw & Over 1.5",
+   "odds": 1.26,
+   "label": "Borussia Dortmund or Draw, and Over 1.5 Goals",
+   "result": null,
+   "withdrawn": false,
+   "story": "Borussia Dortmund win, both sides score",
+   "live": {
+    "slug": "ger.1",
+    "event": "401884709",
+    "win": "(((hg > ag) | (hg == ag)) & (tg > 1.5))",
+    "push": null,
+    "player": null
+   },
+   "predicted": "2-1",
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "2nd-half-home-team-total-over-0-5",
+     "label": "2nd Half: Borussia Dortmund Over 0.5 Goals",
+     "market": "2nd Half - Home Team Total",
+     "selection": "Over 0.5",
+     "odds": 1.26,
+     "result": null,
+     "live": {
+      "slug": "ger.1",
+      "event": "401884709",
+      "win": "(hg2 > 0.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "2nd-half-away-clean-sheet-no",
+     "label": "2nd Half: Borussia Dortmund to score",
+     "market": "2nd Half - Away Clean Sheet",
+     "selection": "No",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "ger.1",
+      "event": "401884709",
+      "win": "(~(hg2 == 0))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "home-or-any-clean-sheet-yes",
+     "label": "Borussia Dortmund or a Clean Sheet (either side)",
+     "market": "Home Or Any Clean Sheet",
+     "selection": "Yes",
+     "odds": 1.29,
+     "result": null,
+     "live": {
+      "slug": "ger.1",
+      "event": "401884709",
+      "win": "((hg > ag) | (hg == 0) | (ag == 0))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "home-team-or-gg-ng-yes-ng",
+     "label": "Borussia Dortmund or Not Both Teams to Score",
+     "market": "Home Team Or GG/NG",
+     "selection": "Yes (NG)",
+     "odds": 1.3,
+     "result": null,
+     "live": {
+      "slug": "ger.1",
+      "event": "401884709",
+      "win": "((hg > ag) | ((hg == 0) | (ag == 0)))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "1st-h-res-or-match-res-home",
+     "label": "Borussia Dortmund leading at half-time or winning at full-time",
+     "market": "1st H Res Or Match Res",
+     "selection": "Home",
+     "odds": 1.31,
+     "result": null,
+     "live": {
+      "slug": "ger.1",
+      "event": "401884709",
+      "win": "((hg1 > ag1) | (hg > ag))",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401884708,
+   "kickoff": "2026-12-12T15:30:00+01:00",
+   "competition": "Bundesliga",
+   "home": "VfB Stuttgart",
+   "away": "1. FC Union Berlin",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/598.png",
+   "final_score": null,
+   "id": "handicap-home-minus-1-0",
+   "market": "Handicap",
+   "selection": "Home (-1.0)",
+   "odds": 1.34,
+   "label": "Handicap: VfB Stuttgart -1.0 Goals",
+   "result": null,
+   "withdrawn": false,
+   "story": null,
+   "live": {
+    "slug": "ger.1",
+    "event": "401884708",
+    "win": "((hg + -1.0) > ag)",
+    "push": "((hg + -1.0) == ag)",
+    "player": null
+   },
+   "predicted": "2-0",
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "handicap-home-minus-0-5",
+     "label": "Handicap: VfB Stuttgart -0.5 Goals",
+     "market": "Handicap",
+     "selection": "Home (-0.5)",
+     "odds": 1.26,
+     "result": null,
+     "live": {
+      "slug": "ger.1",
+      "event": "401884708",
+      "win": "((hg + -0.5) > ag)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "dc-1st-half-both-teams-score-home-draw-no",
+     "label": "VfB Stuttgart or Draw, and Not Both Teams to Score in the 1st Half",
+     "market": "DC & 1st Half Both Teams Score",
+     "selection": "Home/Draw & No",
+     "odds": 1.3,
+     "result": null,
+     "live": {
+      "slug": "ger.1",
+      "event": "401884708",
+      "win": "(((hg > ag) | (hg == ag)) & (~((hg1 > 0) & (ag1 > 0))))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "multigoals-1-3",
+     "label": "1 to 3 Goals",
+     "market": "Multigoals",
+     "selection": "1-3",
+     "odds": 1.42,
+     "result": null,
+     "live": {
+      "slug": "ger.1",
+      "event": "401884708",
+      "win": "((tg >= 1) & (tg <= 3))",
       "push": null,
       "player": null
      }
@@ -102,12 +836,27 @@
      "label": "Draw or Not Both Teams to Score",
      "market": "Draw Or GG/NG",
      "selection": "Yes (NG)",
-     "odds": 1.47,
+     "odds": 1.43,
      "result": null,
      "live": {
-      "slug": "aut.1",
-      "event": "401881726",
+      "slug": "ger.1",
+      "event": "401884708",
       "win": "((hg == ag) | ((hg == 0) | (ag == 0)))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "corner-handicap-away-3-5",
+     "label": "Corner handicap: 1. FC Union Berlin +3.5",
+     "market": "Corner Handicap",
+     "selection": "Away (+3.5)",
+     "odds": 1.45,
+     "result": null,
+     "live": {
+      "slug": "ger.1",
+      "event": "401884708",
+      "win": "((ac + 3.5) > hc)",
       "push": null,
       "player": null
      }
@@ -115,26 +864,671 @@
    ]
   },
   {
-   "fixture_id": 401884704,
-   "kickoff": "2026-12-11T20:30:00+01:00",
+   "fixture_id": 401884701,
+   "kickoff": "2026-12-12T15:30:00+01:00",
    "competition": "Bundesliga",
-   "home": "Hamburg SV",
-   "away": "Schalke 04",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/127.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133.png",
+   "home": "SC Paderborn 07",
+   "away": "SV Elversberg",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3307.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10388.png",
    "final_score": null,
-   "id": "2nd-half-multigoals-1-3",
-   "market": "2nd Half - Multigoals",
-   "selection": "1-3",
-   "odds": 1.3,
-   "label": "2nd Half: 1 to 3 Goals",
+   "id": "away-team-clean-sheet-no",
+   "market": "Away Team Clean Sheet",
+   "selection": "No",
+   "odds": 1.25,
+   "label": "SC Paderborn 07 to score",
    "result": null,
    "withdrawn": false,
    "story": "Both sides score",
    "live": {
     "slug": "ger.1",
-    "event": "401884704",
-    "win": "((tg2 >= 1) & (tg2 <= 3))",
+    "event": "401884701",
+    "win": "(~(hg == 0))",
+    "push": null,
+    "player": null
+   },
+   "predicted": "1-1",
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "excluded-goals-home-0",
+     "label": "SC Paderborn 07: Not exactly 0 Goals",
+     "market": "Excluded Goals - Home",
+     "selection": "0",
+     "odds": 1.25,
+     "result": null,
+     "live": {
+      "slug": "ger.1",
+      "event": "401884701",
+      "win": "(~(hg == 0))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "goal-bounds-home-1-3",
+     "label": "SC Paderborn 07: 1 or more Goals",
+     "market": "Goal Bounds - Home",
+     "selection": "1-3+",
+     "odds": 1.26,
+     "result": null,
+     "live": {
+      "slug": "ger.1",
+      "event": "401884701",
+      "win": "(hg >= 1)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "1st-half-over-under-over-0-5",
+     "label": "1st Half: Over 0.5 Goals",
+     "market": "1st Half - Over/Under",
+     "selection": "Over 0.5",
+     "odds": 1.26,
+     "result": null,
+     "live": {
+      "slug": "ger.1",
+      "event": "401884701",
+      "win": "(tg1 > 0.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "goal-bounds-1st-half-1-3",
+     "label": "1st Half: 1 or more Goals",
+     "market": "Goal Bounds - 1st Half",
+     "selection": "1-3+",
+     "odds": 1.27,
+     "result": null,
+     "live": {
+      "slug": "ger.1",
+      "event": "401884701",
+      "win": "(tg1 >= 1)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "2nd-half-home-to-win-to-nil-y-n-no",
+     "label": "2nd Half: SC Paderborn 07 not to win to nil",
+     "market": "2nd Half Home to Win to Nil Y/N",
+     "selection": "No",
+     "odds": 1.27,
+     "result": null,
+     "live": {
+      "slug": "ger.1",
+      "event": "401884701",
+      "win": "(~((hg2 > ag2) & (ag2 == 0)))",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401880089,
+   "kickoff": "2026-12-12T16:00:00+01:00",
+   "competition": "Championship",
+   "home": "Wolverhampton Wanderers",
+   "away": "Millwall",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/380.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/391.png",
+   "final_score": null,
+   "id": "2nd-half-gg-ng-no",
+   "market": "2nd Half - GG/NG",
+   "selection": "No",
+   "odds": 1.25,
+   "label": "2nd Half: Not Both Teams to Score",
+   "result": null,
+   "withdrawn": false,
+   "story": "Wolverhampton Wanderers win, one side kept out",
+   "live": {
+    "slug": "eng.2",
+    "event": "401880089",
+    "win": "(~((hg2 > 0) & (ag2 > 0)))",
+    "push": null,
+    "player": null
+   },
+   "predicted": "1-0",
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "double-chance-total-home-draw-under-4-5",
+     "label": "Wolverhampton Wanderers or Draw, and Under 4.5 Goals",
+     "market": "Double Chance & Total",
+     "selection": "Home/Draw & Under 4.5",
+     "odds": 1.25,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880089",
+      "win": "(((hg > ag) | (hg == ag)) & (tg < 4.5))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "away-to-win-either-half-no",
+     "label": "Millwall not to win either half",
+     "market": "Away To Win Either Half",
+     "selection": "No",
+     "odds": 1.27,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880089",
+      "win": "(~((hg1 < ag1) | (hg2 < ag2)))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "home-team-multigoals-1-3",
+     "label": "Wolverhampton Wanderers: 1 to 3 Goals",
+     "market": "Home Team Multigoals",
+     "selection": "1-3",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880089",
+      "win": "((hg >= 1) & (hg <= 3))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "corners-over-under-under-12-5",
+     "label": "Under 12.5 Corners",
+     "market": "Corners - Over/Under",
+     "selection": "Under 12.5",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880089",
+      "win": "(tc < 12.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "home-team-total-corners-under-8-5",
+     "label": "Wolverhampton Wanderers Under 8.5 Corners",
+     "market": "Home Team Total Corners",
+     "selection": "Under 8.5",
+     "odds": 1.3,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880089",
+      "win": "(hc < 8.5)",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401880090,
+   "kickoff": "2026-12-12T16:00:00+01:00",
+   "competition": "Championship",
+   "home": "West Ham United",
+   "away": "Bristol City",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/371.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/333.png",
+   "final_score": null,
+   "id": "away-to-win-either-half-no",
+   "market": "Away To Win Either Half",
+   "selection": "No",
+   "odds": 1.27,
+   "label": "Bristol City not to win either half",
+   "result": null,
+   "withdrawn": false,
+   "story": "West Ham United win, one side kept out",
+   "live": {
+    "slug": "eng.2",
+    "event": "401880090",
+    "win": "(~((hg1 < ag1) | (hg2 < ag2)))",
+    "push": null,
+    "player": null
+   },
+   "predicted": "1-0",
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "1st-h-res-or-match-res-home",
+     "label": "West Ham United leading at half-time or winning at full-time",
+     "market": "1st H Res Or Match Res",
+     "selection": "Home",
+     "odds": 1.27,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880090",
+      "win": "((hg1 > ag1) | (hg > ag))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "double-chance-total-home-draw-under-4-5",
+     "label": "West Ham United or Draw, and Under 4.5 Goals",
+     "market": "Double Chance & Total",
+     "selection": "Home/Draw & Under 4.5",
+     "odds": 1.3,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880090",
+      "win": "(((hg > ag) | (hg == ag)) & (tg < 4.5))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "dc-1st-half-both-teams-score-home-draw-no",
+     "label": "West Ham United or Draw, and Not Both Teams to Score in the 1st Half",
+     "market": "DC & 1st Half Both Teams Score",
+     "selection": "Home/Draw & No",
+     "odds": 1.3,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880090",
+      "win": "(((hg > ag) | (hg == ag)) & (~((hg1 > 0) & (ag1 > 0))))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "corners-over-under-under-12-5",
+     "label": "Under 12.5 Corners",
+     "market": "Corners - Over/Under",
+     "selection": "Under 12.5",
+     "odds": 1.31,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880090",
+      "win": "(tc < 12.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "1st-half-home-clean-sheet-yes",
+     "label": "1st Half: West Ham United to keep a Clean Sheet",
+     "market": "1st Half - Home Clean Sheet",
+     "selection": "Yes",
+     "odds": 1.32,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880090",
+      "win": "(ag1 == 0)",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401878313,
+   "kickoff": "2026-12-12T16:00:00+01:00",
+   "competition": "Scottish Premiership",
+   "home": "Dundee United",
+   "away": "St Mirren",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/264.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/250.png",
+   "final_score": null,
+   "id": "2nd-half-double-chance-home-or-draw",
+   "market": "2nd Half - Double Chance",
+   "selection": "Home or Draw",
+   "odds": 1.25,
+   "label": "2nd Half: Dundee United or Draw",
+   "result": null,
+   "withdrawn": false,
+   "story": "Dundee United win, both sides score",
+   "live": {
+    "slug": "sco.1",
+    "event": "401878313",
+    "win": "((hg2 > ag2) | (hg2 == ag2))",
+    "push": null,
+    "player": null
+   },
+   "predicted": "2-1",
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "excluded-goals-2",
+     "label": "Not exactly 2 Goals",
+     "market": "Excluded Goals",
+     "selection": "2",
+     "odds": 1.26,
+     "result": null,
+     "live": {
+      "slug": "sco.1",
+      "event": "401878313",
+      "win": "(~(tg == 2))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "double-chance-home-or-away",
+     "label": "Dundee United or St Mirren (no draw)",
+     "market": "Double Chance",
+     "selection": "Home or Away",
+     "odds": 1.27,
+     "result": null,
+     "live": {
+      "slug": "sco.1",
+      "event": "401878313",
+      "win": "((hg > ag) | (hg < ag))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "corner-handicap-away-4-5",
+     "label": "Corner handicap: St Mirren +4.5",
+     "market": "Corner Handicap",
+     "selection": "Away (+4.5)",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "sco.1",
+      "event": "401878313",
+      "win": "((ac + 4.5) > hc)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "home-team-or-over-x-5-yes-2-5",
+     "label": "Dundee United or Over 2.5 Goals",
+     "market": "Home Team Or Over X.5",
+     "selection": "Yes (2.5)",
+     "odds": 1.29,
+     "result": null,
+     "live": {
+      "slug": "sco.1",
+      "event": "401878313",
+      "win": "((hg > ag) | (tg > 2.5))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "bookings-over-under-under-5-5",
+     "label": "Under 5.5 Bookings",
+     "market": "Bookings - Over/Under",
+     "selection": "Under 5.5",
+     "odds": 1.29,
+     "result": null,
+     "live": {
+      "slug": "sco.1",
+      "event": "401878313",
+      "win": "(bk < 5.5)",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401880092,
+   "kickoff": "2026-12-12T16:00:00+01:00",
+   "competition": "Championship",
+   "home": "Sheffield United",
+   "away": "Burnley",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/398.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/379.png",
+   "final_score": null,
+   "id": "corners-over-under-under-12-5",
+   "market": "Corners - Over/Under",
+   "selection": "Under 12.5",
+   "odds": 1.26,
+   "label": "Under 12.5 Corners",
+   "result": null,
+   "withdrawn": false,
+   "story": "Both sides score",
+   "live": {
+    "slug": "eng.2",
+    "event": "401880092",
+    "win": "(tc < 12.5)",
+    "push": null,
+    "player": null
+   },
+   "predicted": "1-1",
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "home-team-total-corners-under-7-5",
+     "label": "Sheffield United Under 7.5 Corners",
+     "market": "Home Team Total Corners",
+     "selection": "Under 7.5",
+     "odds": 1.27,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880092",
+      "win": "(hc < 7.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "home-team-multigoals-1-3",
+     "label": "Sheffield United: 1 to 3 Goals",
+     "market": "Home Team Multigoals",
+     "selection": "1-3",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880092",
+      "win": "((hg >= 1) & (hg <= 3))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "home-team-win-to-nil-no",
+     "label": "Sheffield United not to win to nil",
+     "market": "Home Team Win To Nil",
+     "selection": "No",
+     "odds": 1.29,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880092",
+      "win": "(~((hg > ag) & (ag == 0)))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "goal-bounds-2-5",
+     "label": "2 or more Goals",
+     "market": "Goal Bounds",
+     "selection": "2-5+",
+     "odds": 1.3,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880092",
+      "win": "(tg >= 2)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "over-under-over-1-5",
+     "label": "Over 1.5 Goals",
+     "market": "Over/Under",
+     "selection": "Over 1.5",
+     "odds": 1.3,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880092",
+      "win": "(tg > 1.5)",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401878743,
+   "kickoff": "2026-12-12T16:00:00+01:00",
+   "competition": "Premier League",
+   "home": "Liverpool",
+   "away": "Leeds United",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
+   "final_score": null,
+   "id": "multigoals-2-6",
+   "market": "Multigoals",
+   "selection": "2-6",
+   "odds": 1.25,
+   "label": "2 to 6 Goals",
+   "result": null,
+   "withdrawn": false,
+   "story": "Both sides score",
+   "live": {
+    "slug": "eng.1",
+    "event": "401878743",
+    "win": "((tg >= 2) & (tg <= 6))",
+    "push": null,
+    "player": null
+   },
+   "predicted": "1-1",
+   "out": {
+    "home": [
+     "Alexis Mac Allister",
+     "Bradley Barcola"
+    ],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "corner-handicap-away-4-5",
+     "label": "Corner handicap: Leeds United +4.5",
+     "market": "Corner Handicap",
+     "selection": "Away (+4.5)",
+     "odds": 1.25,
+     "result": null,
+     "live": {
+      "slug": "eng.1",
+      "event": "401878743",
+      "win": "((ac + 4.5) > hc)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "2nd-half-multigoals-1-3",
+     "label": "2nd Half: 1 to 3 Goals",
+     "market": "2nd Half - Multigoals",
+     "selection": "1-3",
+     "odds": 1.29,
+     "result": null,
+     "live": {
+      "slug": "eng.1",
+      "event": "401878743",
+      "win": "((tg2 >= 1) & (tg2 <= 3))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "home-team-multigoals-1-3",
+     "label": "Liverpool: 1 to 3 Goals",
+     "market": "Home Team Multigoals",
+     "selection": "1-3",
+     "odds": 1.29,
+     "result": null,
+     "live": {
+      "slug": "eng.1",
+      "event": "401878743",
+      "win": "((hg >= 1) & (hg <= 3))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "bookings-over-under-under-5-5",
+     "label": "Under 5.5 Bookings",
+     "market": "Bookings - Over/Under",
+     "selection": "Under 5.5",
+     "odds": 1.3,
+     "result": null,
+     "live": {
+      "slug": "eng.1",
+      "event": "401878743",
+      "win": "(bk < 5.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "home-team-win-to-nil-no",
+     "label": "Liverpool not to win to nil",
+     "market": "Home Team Win To Nil",
+     "selection": "No",
+     "odds": 1.3,
+     "result": null,
+     "live": {
+      "slug": "eng.1",
+      "event": "401878743",
+      "win": "(~((hg > ag) & (ag == 0)))",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401878310,
+   "kickoff": "2026-12-12T16:00:00+01:00",
+   "competition": "Scottish Premiership",
+   "home": "Kilmarnock",
+   "away": "Dundee",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/260.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/261.png",
+   "final_score": null,
+   "id": "goal-bounds-2-5",
+   "market": "Goal Bounds",
+   "selection": "2-5+",
+   "odds": 1.26,
+   "label": "2 or more Goals",
+   "result": null,
+   "withdrawn": false,
+   "story": "Kilmarnock win, both sides score",
+   "live": {
+    "slug": "sco.1",
+    "event": "401878310",
+    "win": "(tg >= 2)",
     "push": null,
     "player": null
    },
@@ -142,35 +1536,2503 @@
    "out": {
     "home": [],
     "away": [
-     "Satoshi Tanaka"
+     "Drey Wright"
     ]
    },
    "more": [
     {
-     "id": "goal-bounds-away-1-3",
-     "label": "Schalke 04: 1 or more Goals",
-     "market": "Goal Bounds - Away",
-     "selection": "1-3+",
+     "id": "corner-handicap-away-4-5",
+     "label": "Corner handicap: Dundee +4.5",
+     "market": "Corner Handicap",
+     "selection": "Away (+4.5)",
+     "odds": 1.27,
+     "result": null,
+     "live": {
+      "slug": "sco.1",
+      "event": "401878310",
+      "win": "((ac + 4.5) > hc)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "multigoals-2-6",
+     "label": "2 to 6 Goals",
+     "market": "Multigoals",
+     "selection": "2-6",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "sco.1",
+      "event": "401878310",
+      "win": "((tg >= 2) & (tg <= 6))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "bookings-over-under-under-5-5",
+     "label": "Under 5.5 Bookings",
+     "market": "Bookings - Over/Under",
+     "selection": "Under 5.5",
+     "odds": 1.29,
+     "result": null,
+     "live": {
+      "slug": "sco.1",
+      "event": "401878310",
+      "win": "(bk < 5.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "excluded-goals-2",
+     "label": "Not exactly 2 Goals",
+     "market": "Excluded Goals",
+     "selection": "2",
+     "odds": 1.29,
+     "result": null,
+     "live": {
+      "slug": "sco.1",
+      "event": "401878310",
+      "win": "(~(tg == 2))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "double-chance-home-or-away",
+     "label": "Kilmarnock or Dundee (no draw)",
+     "market": "Double Chance",
+     "selection": "Home or Away",
+     "odds": 1.31,
+     "result": null,
+     "live": {
+      "slug": "sco.1",
+      "event": "401878310",
+      "win": "((hg > ag) | (hg < ag))",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401878744,
+   "kickoff": "2026-12-12T16:00:00+01:00",
+   "competition": "Premier League",
+   "home": "Ipswich Town",
+   "away": "Newcastle United",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
+   "final_score": null,
+   "id": "home-team-total-corners-under-6-5",
+   "market": "Home Team Total Corners",
+   "selection": "Under 6.5",
+   "odds": 1.25,
+   "label": "Ipswich Town Under 6.5 Corners",
+   "result": null,
+   "withdrawn": false,
+   "story": "Both sides score",
+   "live": {
+    "slug": "eng.1",
+    "event": "401878744",
+    "win": "(hc < 6.5)",
+    "push": null,
+    "player": null
+   },
+   "predicted": "1-1",
+   "out": {
+    "home": [],
+    "away": [
+     "Amar Dedic"
+    ]
+   },
+   "more": [
+    {
+     "id": "away-team-win-to-nil-no",
+     "label": "Newcastle United not to win to nil",
+     "market": "Away Team Win To Nil",
+     "selection": "No",
+     "odds": 1.26,
+     "result": null,
+     "live": {
+      "slug": "eng.1",
+      "event": "401878744",
+      "win": "(~((ag > hg) & (hg == 0)))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "goal-bounds-2-5",
+     "label": "2 or more Goals",
+     "market": "Goal Bounds",
+     "selection": "2-5+",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "eng.1",
+      "event": "401878744",
+      "win": "(tg >= 2)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "over-under-over-1-5",
+     "label": "Over 1.5 Goals",
+     "market": "Over/Under",
+     "selection": "Over 1.5",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "eng.1",
+      "event": "401878744",
+      "win": "(tg > 1.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "multigoals-2-6",
+     "label": "2 to 6 Goals",
+     "market": "Multigoals",
+     "selection": "2-6",
      "odds": 1.3,
      "result": null,
      "live": {
-      "slug": "ger.1",
-      "event": "401884704",
-      "win": "(ag >= 1)",
+      "slug": "eng.1",
+      "event": "401878744",
+      "win": "((tg >= 2) & (tg <= 6))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "away-team-multigoals-1-3",
+     "label": "Newcastle United: 1 to 3 Goals",
+     "market": "Away Team Multigoals",
+     "selection": "1-3",
+     "odds": 1.32,
+     "result": null,
+     "live": {
+      "slug": "eng.1",
+      "event": "401878744",
+      "win": "((ag >= 1) & (ag <= 3))",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401880097,
+   "kickoff": "2026-12-12T16:00:00+01:00",
+   "competition": "Championship",
+   "home": "Charlton Athletic",
+   "away": "Swansea City",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/372.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/318.png",
+   "final_score": null,
+   "id": "corners-over-under-under-12-5",
+   "market": "Corners - Over/Under",
+   "selection": "Under 12.5",
+   "odds": 1.27,
+   "label": "Under 12.5 Corners",
+   "result": null,
+   "withdrawn": false,
+   "story": "Both sides score",
+   "live": {
+    "slug": "eng.2",
+    "event": "401880097",
+    "win": "(tc < 12.5)",
+    "push": null,
+    "player": null
+   },
+   "predicted": "1-1",
+   "out": {
+    "home": [],
+    "away": [
+     "Jay Fulton"
+    ]
+   },
+   "more": [
+    {
+     "id": "away-team-win-to-nil-no",
+     "label": "Swansea City not to win to nil",
+     "market": "Away Team Win To Nil",
+     "selection": "No",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880097",
+      "win": "(~((ag > hg) & (hg == 0)))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "over-under-over-1-5",
+     "label": "Over 1.5 Goals",
+     "market": "Over/Under",
+     "selection": "Over 1.5",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880097",
+      "win": "(tg > 1.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "goal-bounds-2-5",
+     "label": "2 or more Goals",
+     "market": "Goal Bounds",
+     "selection": "2-5+",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880097",
+      "win": "(tg >= 2)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "away-team-multigoals-1-3",
+     "label": "Swansea City: 1 to 3 Goals",
+     "market": "Away Team Multigoals",
+     "selection": "1-3",
+     "odds": 1.29,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880097",
+      "win": "((ag >= 1) & (ag <= 3))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "home-team-total-bookings-under-2-5",
+     "label": "Charlton Athletic Under 2.5 Bookings",
+     "market": "Home Team Total Bookings",
+     "selection": "Under 2.5",
+     "odds": 1.29,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880097",
+      "win": "(hbk < 2.5)",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401879206,
+   "kickoff": "2026-12-12T16:00:00+01:00",
+   "competition": "Premier League",
+   "home": "Fulham",
+   "away": "Brentford",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
+   "final_score": null,
+   "id": "2nd-half-total-over-0-5",
+   "market": "2nd Half - Total",
+   "selection": "Over 0.5",
+   "odds": 1.26,
+   "label": "2nd Half: Over 0.5 Goals",
+   "result": null,
+   "withdrawn": false,
+   "story": "Both sides score",
+   "live": {
+    "slug": "eng.1",
+    "event": "401879206",
+    "win": "(tg2 > 0.5)",
+    "push": null,
+    "player": null
+   },
+   "predicted": "1-1",
+   "out": {
+    "home": [
+     "Calvin Bassey",
+     "Josh King"
+    ],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "corners-over-under-under-12-5",
+     "label": "Under 12.5 Corners",
+     "market": "Corners - Over/Under",
+     "selection": "Under 12.5",
+     "odds": 1.29,
+     "result": null,
+     "live": {
+      "slug": "eng.1",
+      "event": "401879206",
+      "win": "(tc < 12.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "home-team-clean-sheet-no",
+     "label": "Brentford to score",
+     "market": "Home Team Clean Sheet",
+     "selection": "No",
+     "odds": 1.29,
+     "result": null,
+     "live": {
+      "slug": "eng.1",
+      "event": "401879206",
+      "win": "(~(ag == 0))",
       "push": null,
       "player": null
      }
     },
     {
      "id": "away-team-or-gg-ng-yes-gg",
-     "label": "Schalke 04 or Both Teams to Score",
+     "label": "Brentford or Both Teams to Score",
      "market": "Away Team Or GG/NG",
      "selection": "Yes (GG)",
+     "odds": 1.29,
+     "result": null,
+     "live": {
+      "slug": "eng.1",
+      "event": "401879206",
+      "win": "((hg < ag) | ((hg > 0) & (ag > 0)))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "excluded-goals-away-0",
+     "label": "Brentford: Not exactly 0 Goals",
+     "market": "Excluded Goals - Away",
+     "selection": "0",
+     "odds": 1.29,
+     "result": null,
+     "live": {
+      "slug": "eng.1",
+      "event": "401879206",
+      "win": "(~(ag == 0))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "goal-bounds-away-1-3",
+     "label": "Brentford: 1 or more Goals",
+     "market": "Goal Bounds - Away",
+     "selection": "1-3+",
+     "odds": 1.3,
+     "result": null,
+     "live": {
+      "slug": "eng.1",
+      "event": "401879206",
+      "win": "(ag >= 1)",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401880100,
+   "kickoff": "2026-12-12T16:00:00+01:00",
+   "competition": "Championship",
+   "home": "Blackburn Rovers",
+   "away": "Derby County",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/365.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/374.png",
+   "final_score": null,
+   "id": "corners-over-under-under-12-5",
+   "market": "Corners - Over/Under",
+   "selection": "Under 12.5",
+   "odds": 1.26,
+   "label": "Under 12.5 Corners",
+   "result": null,
+   "withdrawn": false,
+   "story": "One side kept out",
+   "live": {
+    "slug": "eng.2",
+    "event": "401880100",
+    "win": "(tc < 12.5)",
+    "push": null,
+    "player": null
+   },
+   "predicted": "1-1",
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "2nd-half-gg-ng-no",
+     "label": "2nd Half: Not Both Teams to Score",
+     "market": "2nd Half - GG/NG",
+     "selection": "No",
+     "odds": 1.26,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880100",
+      "win": "(~((hg2 > 0) & (ag2 > 0)))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "2nd-half-handicap-x-y-home-1-0",
+     "label": "2nd Half: Blackburn Rovers to win or draw (handicap 1:0)",
+     "market": "2nd Half - Handicap X:Y",
+     "selection": "Home (1:0)",
+     "odds": 1.26,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880100",
+      "win": "((hg2 + 1) > (ag2 + 0))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "home-team-total-corners-under-7-5",
+     "label": "Blackburn Rovers Under 7.5 Corners",
+     "market": "Home Team Total Corners",
+     "selection": "Under 7.5",
+     "odds": 1.26,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880100",
+      "win": "(hc < 7.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "home-to-score-in-both-halves-no",
+     "label": "Blackburn Rovers not to score in both halves",
+     "market": "Home To Score In Both Halves",
+     "selection": "No",
+     "odds": 1.27,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880100",
+      "win": "(~((hg1 > 0) & (hg2 > 0)))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "excluded-goals-home-2",
+     "label": "Blackburn Rovers: Not exactly 2 Goals",
+     "market": "Excluded Goals - Home",
+     "selection": "2",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880100",
+      "win": "(~(hg == 2))",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401880098,
+   "kickoff": "2026-12-12T16:00:00+01:00",
+   "competition": "Championship",
+   "home": "Cardiff City",
+   "away": "Southampton",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/347.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/376.png",
+   "final_score": null,
+   "id": "draw-or-over-x-5-yes-2-5",
+   "market": "Draw Or Over X.5",
+   "selection": "Yes (2.5)",
+   "odds": 1.26,
+   "label": "Draw or Over 2.5 Goals",
+   "result": null,
+   "withdrawn": false,
+   "story": "Both sides score",
+   "live": {
+    "slug": "eng.2",
+    "event": "401880098",
+    "win": "((hg == ag) | (tg > 2.5))",
+    "push": null,
+    "player": null
+   },
+   "predicted": "1-2",
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "away-team-multigoals-1-3",
+     "label": "Southampton: 1 to 3 Goals",
+     "market": "Away Team Multigoals",
+     "selection": "1-3",
+     "odds": 1.27,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880098",
+      "win": "((ag >= 1) & (ag <= 3))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "home-team-or-gg-ng-yes-gg",
+     "label": "Cardiff City or Both Teams to Score",
+     "market": "Home Team Or GG/NG",
+     "selection": "Yes (GG)",
+     "odds": 1.29,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880098",
+      "win": "((hg > ag) | ((hg > 0) & (ag > 0)))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "away-team-clean-sheet-no",
+     "label": "Cardiff City to score",
+     "market": "Away Team Clean Sheet",
+     "selection": "No",
+     "odds": 1.3,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880098",
+      "win": "(~(hg == 0))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "excluded-goals-home-0",
+     "label": "Cardiff City: Not exactly 0 Goals",
+     "market": "Excluded Goals - Home",
+     "selection": "0",
+     "odds": 1.3,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880098",
+      "win": "(~(hg == 0))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "home-team-total-corners-under-6-5",
+     "label": "Cardiff City Under 6.5 Corners",
+     "market": "Home Team Total Corners",
+     "selection": "Under 6.5",
+     "odds": 1.3,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880098",
+      "win": "(hc < 6.5)",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401878312,
+   "kickoff": "2026-12-12T16:00:00+01:00",
+   "competition": "Scottish Premiership",
+   "home": "Falkirk",
+   "away": "Aberdeen",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/254.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/263.png",
+   "final_score": null,
+   "id": "goal-bounds-2-5",
+   "market": "Goal Bounds",
+   "selection": "2-5+",
+   "odds": 1.26,
+   "label": "2 or more Goals",
+   "result": null,
+   "withdrawn": false,
+   "story": "Both sides score",
+   "live": {
+    "slug": "sco.1",
+    "event": "401878312",
+    "win": "(tg >= 2)",
+    "push": null,
+    "player": null
+   },
+   "predicted": "1-1",
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "away-team-clean-sheet-no",
+     "label": "Falkirk to score",
+     "market": "Away Team Clean Sheet",
+     "selection": "No",
+     "odds": 1.26,
+     "result": null,
+     "live": {
+      "slug": "sco.1",
+      "event": "401878312",
+      "win": "(~(hg == 0))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "home-team-or-gg-ng-yes-gg",
+     "label": "Falkirk or Both Teams to Score",
+     "market": "Home Team Or GG/NG",
+     "selection": "Yes (GG)",
+     "odds": 1.26,
+     "result": null,
+     "live": {
+      "slug": "sco.1",
+      "event": "401878312",
+      "win": "((hg > ag) | ((hg > 0) & (ag > 0)))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "away-team-or-gg-ng-yes-gg",
+     "label": "Aberdeen or Both Teams to Score",
+     "market": "Away Team Or GG/NG",
+     "selection": "Yes (GG)",
+     "odds": 1.27,
+     "result": null,
+     "live": {
+      "slug": "sco.1",
+      "event": "401878312",
+      "win": "((hg < ag) | ((hg > 0) & (ag > 0)))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "bookings-handicap-home-plus-1-5",
+     "label": "Booking handicap: Falkirk +1.5",
+     "market": "Bookings Handicap",
+     "selection": "Home +1.5",
+     "odds": 1.27,
+     "result": null,
+     "live": {
+      "slug": "sco.1",
+      "event": "401878312",
+      "win": "((hbk + 1.5) > abk)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "home-team-clean-sheet-no",
+     "label": "Aberdeen to score",
+     "market": "Home Team Clean Sheet",
+     "selection": "No",
+     "odds": 1.27,
+     "result": null,
+     "live": {
+      "slug": "sco.1",
+      "event": "401878312",
+      "win": "(~(ag == 0))",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401880095,
+   "kickoff": "2026-12-12T16:00:00+01:00",
+   "competition": "Championship",
+   "home": "Portsmouth",
+   "away": "Birmingham City",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/385.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/392.png",
+   "final_score": null,
+   "id": "2nd-half-gg-ng-no",
+   "market": "2nd Half - GG/NG",
+   "selection": "No",
+   "odds": 1.25,
+   "label": "2nd Half: Not Both Teams to Score",
+   "result": null,
+   "withdrawn": false,
+   "story": "One side kept out",
+   "live": {
+    "slug": "eng.2",
+    "event": "401880095",
+    "win": "(~((hg2 > 0) & (ag2 > 0)))",
+    "push": null,
+    "player": null
+   },
+   "predicted": "1-1",
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "home-team-total-corners-under-6-5",
+     "label": "Portsmouth Under 6.5 Corners",
+     "market": "Home Team Total Corners",
+     "selection": "Under 6.5",
+     "odds": 1.25,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880095",
+      "win": "(hc < 6.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "home-team-or-under-x-5-yes-2-5",
+     "label": "Portsmouth or Under 2.5 Goals",
+     "market": "Home Team Or Under X.5",
+     "selection": "Yes (2.5)",
+     "odds": 1.27,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880095",
+      "win": "((hg > ag) | (tg < 2.5))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "corner-handicap-away-2-5",
+     "label": "Corner handicap: Birmingham City +2.5",
+     "market": "Corner Handicap",
+     "selection": "Away (+2.5)",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880095",
+      "win": "((ac + 2.5) > hc)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "1st-half-over-under-under-1-5",
+     "label": "1st Half: Under 1.5 Goals",
+     "market": "1st Half - Over/Under",
+     "selection": "Under 1.5",
+     "odds": 1.3,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880095",
+      "win": "(tg1 < 1.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "goal-bounds-1st-half-0-1",
+     "label": "1st Half: 0 to 1 Goals",
+     "market": "Goal Bounds - 1st Half",
+     "selection": "0-1",
      "odds": 1.31,
      "result": null,
      "live": {
+      "slug": "eng.2",
+      "event": "401880095",
+      "win": "((tg1 >= 0) & (tg1 <= 1))",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401882767,
+   "kickoff": "2026-12-12T16:15:00+01:00",
+   "competition": "La Liga",
+   "home": "Villarreal",
+   "away": "Rayo Vallecano",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/101.png",
+   "final_score": null,
+   "id": "sending-off-no",
+   "market": "Sending Off",
+   "selection": "No",
+   "odds": 1.26,
+   "label": "No red card for either side",
+   "result": null,
+   "withdrawn": false,
+   "story": "Villarreal win, both sides score",
+   "live": {
+    "slug": "esp.1",
+    "event": "401882767",
+    "win": "(~(rd > 0))",
+    "push": null,
+    "player": null
+   },
+   "predicted": "1-0",
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "corner-handicap-away-4-5",
+     "label": "Corner handicap: Rayo Vallecano +4.5",
+     "market": "Corner Handicap",
+     "selection": "Away (+4.5)",
+     "odds": 1.27,
+     "result": null,
+     "live": {
+      "slug": "esp.1",
+      "event": "401882767",
+      "win": "((ac + 4.5) > hc)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "corners-over-under-under-12-5",
+     "label": "Under 12.5 Corners",
+     "market": "Corners - Over/Under",
+     "selection": "Under 12.5",
+     "odds": 1.27,
+     "result": null,
+     "live": {
+      "slug": "esp.1",
+      "event": "401882767",
+      "win": "(tc < 12.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "draw-or-over-x-5-yes-2-5",
+     "label": "Draw or Over 2.5 Goals",
+     "market": "Draw Or Over X.5",
+     "selection": "Yes (2.5)",
+     "odds": 1.27,
+     "result": null,
+     "live": {
+      "slug": "esp.1",
+      "event": "401882767",
+      "win": "((hg == ag) | (tg > 2.5))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "goal-bounds-1st-half-1-3",
+     "label": "1st Half: 1 or more Goals",
+     "market": "Goal Bounds - 1st Half",
+     "selection": "1-3+",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "esp.1",
+      "event": "401882767",
+      "win": "(tg1 >= 1)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "1st-half-over-under-over-0-5",
+     "label": "1st Half: Over 0.5 Goals",
+     "market": "1st Half - Over/Under",
+     "selection": "Over 0.5",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "esp.1",
+      "event": "401882767",
+      "win": "(tg1 > 0.5)",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401875516,
+   "kickoff": "2026-12-12T16:30:00+01:00",
+   "competition": "Eredivisie",
+   "home": "FC Utrecht",
+   "away": "Fortuna Sittard",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/153.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/143.png",
+   "final_score": null,
+   "id": "handicap-home-minus-0-5",
+   "market": "Handicap",
+   "selection": "Home (-0.5)",
+   "odds": 1.51,
+   "label": "Handicap: FC Utrecht -0.5 Goals",
+   "result": null,
+   "withdrawn": false,
+   "story": null,
+   "live": {
+    "slug": "ned.1",
+    "event": "401875516",
+    "win": "((hg + -0.5) > ag)",
+    "push": null,
+    "player": null
+   },
+   "predicted": "2-0",
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "draw-no-bet-home",
+     "label": "FC Utrecht to win (Draw No Bet)",
+     "market": "Draw No Bet",
+     "selection": "Home",
+     "odds": 1.25,
+     "result": null,
+     "live": {
+      "slug": "ned.1",
+      "event": "401875516",
+      "win": "(hg > ag)",
+      "push": "(hg == ag)",
+      "player": null
+     }
+    },
+    {
+     "id": "home-to-win-either-half-yes",
+     "label": "FC Utrecht to win either half",
+     "market": "Home To Win Either Half",
+     "selection": "Yes",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "ned.1",
+      "event": "401875516",
+      "win": "((hg1 > ag1) | (hg2 > ag2))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "corners-1x2-home",
+     "label": "FC Utrecht more Corners",
+     "market": "Corners 1X2",
+     "selection": "Home",
+     "odds": 1.35,
+     "result": null,
+     "live": {
+      "slug": "ned.1",
+      "event": "401875516",
+      "win": "(hc > ac)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "dc-1st-half-both-teams-score-home-draw-no",
+     "label": "FC Utrecht or Draw, and Not Both Teams to Score in the 1st Half",
+     "market": "DC & 1st Half Both Teams Score",
+     "selection": "Home/Draw & No",
+     "odds": 1.41,
+     "result": null,
+     "live": {
+      "slug": "ned.1",
+      "event": "401875516",
+      "win": "(((hg > ag) | (hg == ag)) & (~((hg1 > 0) & (ag1 > 0))))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "goal-bounds-1st-half-0-1",
+     "label": "1st Half: 0 to 1 Goals",
+     "market": "Goal Bounds - 1st Half",
+     "selection": "0-1",
+     "odds": 1.45,
+     "result": null,
+     "live": {
+      "slug": "ned.1",
+      "event": "401875516",
+      "win": "((tg1 >= 0) & (tg1 <= 1))",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401885373,
+   "kickoff": "2026-12-12T16:30:00+01:00",
+   "competition": "Primeira Liga",
+   "home": "Estoril",
+   "away": "Santa Clara",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12216.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12215.png",
+   "final_score": null,
+   "id": "home-team-or-under-x-5-yes-2-5",
+   "market": "Home Team Or Under X.5",
+   "selection": "Yes (2.5)",
+   "odds": 1.26,
+   "label": "Estoril or Under 2.5 Goals",
+   "result": null,
+   "withdrawn": false,
+   "story": "One side kept out",
+   "live": {
+    "slug": "por.1",
+    "event": "401885373",
+    "win": "((hg > ag) | (tg < 2.5))",
+    "push": null,
+    "player": null
+   },
+   "predicted": "1-1",
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "bookings-handicap-home-plus-1-5",
+     "label": "Booking handicap: Estoril +1.5",
+     "market": "Bookings Handicap",
+     "selection": "Home +1.5",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "por.1",
+      "event": "401885373",
+      "win": "((hbk + 1.5) > abk)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "1st-half-over-under-under-1-5",
+     "label": "1st Half: Under 1.5 Goals",
+     "market": "1st Half - Over/Under",
+     "selection": "Under 1.5",
+     "odds": 1.3,
+     "result": null,
+     "live": {
+      "slug": "por.1",
+      "event": "401885373",
+      "win": "(tg1 < 1.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "sending-off-no",
+     "label": "No red card for either side",
+     "market": "Sending Off",
+     "selection": "No",
+     "odds": 1.3,
+     "result": null,
+     "live": {
+      "slug": "por.1",
+      "event": "401885373",
+      "win": "(~(rd > 0))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "goal-bounds-1st-half-0-1",
+     "label": "1st Half: 0 to 1 Goals",
+     "market": "Goal Bounds - 1st Half",
+     "selection": "0-1",
+     "odds": 1.3,
+     "result": null,
+     "live": {
+      "slug": "por.1",
+      "event": "401885373",
+      "win": "((tg1 >= 0) & (tg1 <= 1))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "draw-or-any-clean-sheet-yes",
+     "label": "Draw or a Clean Sheet (either side)",
+     "market": "Draw Or Any Clean Sheet",
+     "selection": "Yes",
+     "odds": 1.31,
+     "result": null,
+     "live": {
+      "slug": "por.1",
+      "event": "401885373",
+      "win": "((hg == ag) | (hg == 0) | (ag == 0))",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401888227,
+   "kickoff": "2026-12-12T17:00:00+01:00",
+   "competition": "Super Lig",
+   "home": "Eyupspor",
+   "away": "Galatasaray",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20729.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/432.png",
+   "final_score": null,
+   "id": "goal-bounds-1-4",
+   "market": "Goal Bounds",
+   "selection": "1-4",
+   "odds": 1.27,
+   "label": "1 to 4 Goals",
+   "result": null,
+   "withdrawn": false,
+   "story": "Galatasaray win, one side kept out",
+   "live": {
+    "slug": "tur.1",
+    "event": "401888227",
+    "win": "((tg >= 1) & (tg <= 4))",
+    "push": null,
+    "player": null
+   },
+   "predicted": "0-3",
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "2nd-half-total-under-2-5",
+     "label": "2nd Half: Under 2.5 Goals",
+     "market": "2nd Half - Total",
+     "selection": "Under 2.5",
+     "odds": 1.27,
+     "result": null,
+     "live": {
+      "slug": "tur.1",
+      "event": "401888227",
+      "win": "(tg2 < 2.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "2nd-half-dc-gg-ng-draw-away-no",
+     "label": "2nd Half: Draw or Galatasaray, and Not Both Teams to Score",
+     "market": "2nd Half - DC & GG/NG",
+     "selection": "Draw/Away & No",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "tur.1",
+      "event": "401888227",
+      "win": "(((hg2 == ag2) | (hg2 < ag2)) & (~((hg2 > 0) & (ag2 > 0))))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "2nd-half-double-chance-home-or-away",
+     "label": "2nd Half: Eyupspor or Galatasaray (no draw)",
+     "market": "2nd Half - Double Chance",
+     "selection": "Home or Away",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "tur.1",
+      "event": "401888227",
+      "win": "((hg2 > ag2) | (hg2 < ag2))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "2nd-half-home-team-total-under-0-5",
+     "label": "2nd Half: Eyupspor Under 0.5 Goals",
+     "market": "2nd Half - Home Team Total",
+     "selection": "Under 0.5",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "tur.1",
+      "event": "401888227",
+      "win": "(hg2 < 0.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "multigoals-1-4",
+     "label": "1 to 4 Goals",
+     "market": "Multigoals",
+     "selection": "1-4",
+     "odds": 1.29,
+     "result": null,
+     "live": {
+      "slug": "tur.1",
+      "event": "401888227",
+      "win": "((tg >= 1) & (tg <= 4))",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401876370,
+   "kickoff": "2026-12-12T17:15:00+01:00",
+   "competition": "Ligue 1",
+   "home": "Paris Saint-Germain",
+   "away": "Paris FC",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6851.png",
+   "final_score": null,
+   "id": "1x2-home",
+   "market": "1X2",
+   "selection": "Home",
+   "odds": 1.43,
+   "label": "Paris Saint-Germain to win",
+   "result": null,
+   "withdrawn": false,
+   "story": "Paris Saint-Germain win, both sides score",
+   "live": {
+    "slug": "fra.1",
+    "event": "401876370",
+    "win": "(hg > ag)",
+    "push": null,
+    "player": null
+   },
+   "predicted": "2-1",
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "away-to-win-either-half-no",
+     "label": "Paris FC not to win either half",
+     "market": "Away To Win Either Half",
+     "selection": "No",
+     "odds": 1.25,
+     "result": null,
+     "live": {
+      "slug": "fra.1",
+      "event": "401876370",
+      "win": "(~((hg1 < ag1) | (hg2 < ag2)))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "away-team-or-over-x-5-yes-2-5",
+     "label": "Paris FC or Over 2.5 Goals",
+     "market": "Away Team Or Over X.5",
+     "selection": "Yes (2.5)",
+     "odds": 1.26,
+     "result": null,
+     "live": {
+      "slug": "fra.1",
+      "event": "401876370",
+      "win": "((hg < ag) | (tg > 2.5))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "corners-over-under-under-12-5",
+     "label": "Under 12.5 Corners",
+     "market": "Corners - Over/Under",
+     "selection": "Under 12.5",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "fra.1",
+      "event": "401876370",
+      "win": "(tc < 12.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "away-team-total-corners-under-4-5",
+     "label": "Paris FC Under 4.5 Corners",
+     "market": "Away Team Total Corners",
+     "selection": "Under 4.5",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "fra.1",
+      "event": "401876370",
+      "win": "(ac < 4.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "1st-half-away-clean-sheet-no",
+     "label": "1st Half: Paris Saint-Germain to score",
+     "market": "1st Half - Away Clean Sheet",
+     "selection": "No",
+     "odds": 1.31,
+     "result": null,
+     "live": {
+      "slug": "fra.1",
+      "event": "401876370",
+      "win": "(~(hg1 == 0))",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401878742,
+   "kickoff": "2026-12-12T18:30:00+01:00",
+   "competition": "Premier League",
+   "home": "Manchester City",
+   "away": "Chelsea",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
+   "final_score": null,
+   "id": "goal-bounds-1st-half-1-3",
+   "market": "Goal Bounds - 1st Half",
+   "selection": "1-3+",
+   "odds": 1.25,
+   "label": "1st Half: 1 or more Goals",
+   "result": null,
+   "withdrawn": false,
+   "story": "Manchester City win, both sides score",
+   "live": {
+    "slug": "eng.1",
+    "event": "401878742",
+    "win": "(tg1 >= 1)",
+    "push": null,
+    "player": null
+   },
+   "predicted": "2-1",
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "home-to-win-either-half-yes",
+     "label": "Manchester City to win either half",
+     "market": "Home To Win Either Half",
+     "selection": "Yes",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "eng.1",
+      "event": "401878742",
+      "win": "((hg1 > ag1) | (hg2 > ag2))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "away-team-total-bookings-under-3-5",
+     "label": "Chelsea Under 3.5 Bookings",
+     "market": "Away Team Total Bookings",
+     "selection": "Under 3.5",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "eng.1",
+      "event": "401878742",
+      "win": "(abk < 3.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "excluded-goals-home-1",
+     "label": "Manchester City: Not exactly 1 Goal",
+     "market": "Excluded Goals - Home",
+     "selection": "1",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "eng.1",
+      "event": "401878742",
+      "win": "(~(hg == 1))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "both-halves-under-x-5-no-1-5",
+     "label": "At least one half with 2 or more Goals",
+     "market": "Both Halves Under X.5",
+     "selection": "No (1.5)",
+     "odds": 1.29,
+     "result": null,
+     "live": {
+      "slug": "eng.1",
+      "event": "401878742",
+      "win": "(~((tg1 < 1.5) & (tg2 < 1.5)))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "away-team-total-corners-under-5-5",
+     "label": "Chelsea Under 5.5 Corners",
+     "market": "Away Team Total Corners",
+     "selection": "Under 5.5",
+     "odds": 1.29,
+     "result": null,
+     "live": {
+      "slug": "eng.1",
+      "event": "401878742",
+      "win": "(ac < 5.5)",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401882770,
+   "kickoff": "2026-12-12T18:30:00+01:00",
+   "competition": "La Liga",
+   "home": "M\u00e1laga",
+   "away": "Barcelona",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/99.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
+   "final_score": null,
+   "id": "dc-2nd-half-both-teams-score-draw-away-no",
+   "market": "DC & 2nd Half Both Teams Score",
+   "selection": "Draw/Away & No",
+   "odds": 1.26,
+   "label": "Draw or Barcelona, and Not Both Teams to Score in the 2nd Half",
+   "result": null,
+   "withdrawn": false,
+   "story": "Barcelona win, one side kept out",
+   "live": {
+    "slug": "esp.1",
+    "event": "401882770",
+    "win": "(((hg == ag) | (hg < ag)) & (~((hg2 > 0) & (ag2 > 0))))",
+    "push": null,
+    "player": null
+   },
+   "predicted": "0-2",
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "dc-1st-half-both-teams-score-home-away-no",
+     "label": "M\u00e1laga or Barcelona (no draw), and Not Both Teams to Score in the 1st Half",
+     "market": "DC & 1st Half Both Teams Score",
+     "selection": "Home/Away & No",
+     "odds": 1.27,
+     "result": null,
+     "live": {
+      "slug": "esp.1",
+      "event": "401882770",
+      "win": "(((hg > ag) | (hg < ag)) & (~((hg1 > 0) & (ag1 > 0))))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "2nd-half-double-chance-home-or-away",
+     "label": "2nd Half: M\u00e1laga or Barcelona (no draw)",
+     "market": "2nd Half - Double Chance",
+     "selection": "Home or Away",
+     "odds": 1.27,
+     "result": null,
+     "live": {
+      "slug": "esp.1",
+      "event": "401882770",
+      "win": "((hg2 > ag2) | (hg2 < ag2))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "goal-bounds-0-4",
+     "label": "0 to 4 Goals",
+     "market": "Goal Bounds",
+     "selection": "0-4",
+     "odds": 1.27,
+     "result": null,
+     "live": {
+      "slug": "esp.1",
+      "event": "401882770",
+      "win": "((tg >= 0) & (tg <= 4))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "2nd-half-gg-ng-no",
+     "label": "2nd Half: Not Both Teams to Score",
+     "market": "2nd Half - GG/NG",
+     "selection": "No",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "esp.1",
+      "event": "401882770",
+      "win": "(~((hg2 > 0) & (ag2 > 0)))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "excluded-goals-5",
+     "label": "4 Goals or fewer",
+     "market": "Excluded Goals",
+     "selection": "5+",
+     "odds": 1.3,
+     "result": null,
+     "live": {
+      "slug": "esp.1",
+      "event": "401882770",
+      "win": "(~(tg >= 5))",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401884705,
+   "kickoff": "2026-12-12T18:30:00+01:00",
+   "competition": "Bundesliga",
+   "home": "Borussia M\u00f6nchengladbach",
+   "away": "Eintracht Frankfurt",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/268.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/125.png",
+   "final_score": null,
+   "id": "corner-handicap-away-2-5",
+   "market": "Corner Handicap",
+   "selection": "Away (+2.5)",
+   "odds": 1.25,
+   "label": "Corner handicap: Eintracht Frankfurt +2.5",
+   "result": null,
+   "withdrawn": false,
+   "story": "Both sides score",
+   "live": {
+    "slug": "ger.1",
+    "event": "401884705",
+    "win": "((ac + 2.5) > hc)",
+    "push": null,
+    "player": null
+   },
+   "predicted": "1-1",
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "home-team-or-over-x-5-yes-2-5",
+     "label": "Borussia M\u00f6nchengladbach or Over 2.5 Goals",
+     "market": "Home Team Or Over X.5",
+     "selection": "Yes (2.5)",
+     "odds": 1.26,
+     "result": null,
+     "live": {
       "slug": "ger.1",
-      "event": "401884704",
+      "event": "401884705",
+      "win": "((hg > ag) | (tg > 2.5))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "draw-or-gg-ng-yes-gg",
+     "label": "Draw or Both Teams to Score",
+     "market": "Draw Or GG/NG",
+     "selection": "Yes (GG)",
+     "odds": 1.33,
+     "result": null,
+     "live": {
+      "slug": "ger.1",
+      "event": "401884705",
+      "win": "((hg == ag) | ((hg > 0) & (ag > 0)))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "away-team-multigoals-1-3",
+     "label": "Eintracht Frankfurt: 1 to 3 Goals",
+     "market": "Away Team Multigoals",
+     "selection": "1-3",
+     "odds": 1.33,
+     "result": null,
+     "live": {
+      "slug": "ger.1",
+      "event": "401884705",
+      "win": "((ag >= 1) & (ag <= 3))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "home-team-multigoals-1-3",
+     "label": "Borussia M\u00f6nchengladbach: 1 to 3 Goals",
+     "market": "Home Team Multigoals",
+     "selection": "1-3",
+     "odds": 1.35,
+     "result": null,
+     "live": {
+      "slug": "ger.1",
+      "event": "401884705",
+      "win": "((hg >= 1) & (hg <= 3))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "home-team-total-bookings-under-2-5",
+     "label": "Borussia M\u00f6nchengladbach Under 2.5 Bookings",
+     "market": "Home Team Total Bookings",
+     "selection": "Under 2.5",
+     "odds": 1.35,
+     "result": null,
+     "live": {
+      "slug": "ger.1",
+      "event": "401884705",
+      "win": "(hbk < 2.5)",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401875513,
+   "kickoff": "2026-12-12T18:45:00+01:00",
+   "competition": "Eredivisie",
+   "home": "Heerenveen",
+   "away": "Go Ahead Eagles",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/146.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3706.png",
+   "final_score": null,
+   "id": "excluded-goals-2",
+   "market": "Excluded Goals",
+   "selection": "2",
+   "odds": 1.26,
+   "label": "Not exactly 2 Goals",
+   "result": null,
+   "withdrawn": false,
+   "story": "Heerenveen win, both sides score",
+   "live": {
+    "slug": "ned.1",
+    "event": "401875513",
+    "win": "(~(tg == 2))",
+    "push": null,
+    "player": null
+   },
+   "predicted": "2-1",
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "excluded-goals-1st-half-0",
+     "label": "1st Half: Not exactly 0 Goals",
+     "market": "Excluded Goals - 1st Half",
+     "selection": "0",
+     "odds": 1.26,
+     "result": null,
+     "live": {
+      "slug": "ned.1",
+      "event": "401875513",
+      "win": "(~(tg1 == 0))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "home-team-or-over-x-5-yes-2-5",
+     "label": "Heerenveen or Over 2.5 Goals",
+     "market": "Home Team Or Over X.5",
+     "selection": "Yes (2.5)",
+     "odds": 1.26,
+     "result": null,
+     "live": {
+      "slug": "ned.1",
+      "event": "401875513",
+      "win": "((hg > ag) | (tg > 2.5))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "corner-handicap-away-4-5",
+     "label": "Corner handicap: Go Ahead Eagles +4.5",
+     "market": "Corner Handicap",
+     "selection": "Away (+4.5)",
+     "odds": 1.26,
+     "result": null,
+     "live": {
+      "slug": "ned.1",
+      "event": "401875513",
+      "win": "((ac + 4.5) > hc)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "1st-half-over-under-over-0-5",
+     "label": "1st Half: Over 0.5 Goals",
+     "market": "1st Half - Over/Under",
+     "selection": "Over 0.5",
+     "odds": 1.26,
+     "result": null,
+     "live": {
+      "slug": "ned.1",
+      "event": "401875513",
+      "win": "(tg1 > 0.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "goal-bounds-1st-half-1-3",
+     "label": "1st Half: 1 or more Goals",
+     "market": "Goal Bounds - 1st Half",
+     "selection": "1-3+",
+     "odds": 1.27,
+     "result": null,
+     "live": {
+      "slug": "ned.1",
+      "event": "401875513",
+      "win": "(tg1 >= 1)",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401885371,
+   "kickoff": "2026-12-12T19:00:00+01:00",
+   "competition": "Primeira Liga",
+   "home": "Maritimo",
+   "away": "Rio Ave",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/552.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3822.png",
+   "final_score": null,
+   "id": "goal-bounds-away-0-1",
+   "market": "Goal Bounds - Away",
+   "selection": "0-1",
+   "odds": 1.27,
+   "label": "Rio Ave: 0 to 1 Goals",
+   "result": null,
+   "withdrawn": false,
+   "story": "One side kept out",
+   "live": {
+    "slug": "por.1",
+    "event": "401885371",
+    "win": "((ag >= 0) & (ag <= 1))",
+    "push": null,
+    "player": null
+   },
+   "predicted": "1-0",
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "home-team-total-corners-under-7-5",
+     "label": "Maritimo Under 7.5 Corners",
+     "market": "Home Team Total Corners",
+     "selection": "Under 7.5",
+     "odds": 1.27,
+     "result": null,
+     "live": {
+      "slug": "por.1",
+      "event": "401885371",
+      "win": "(hc < 7.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "away-o-u-under-1-5",
+     "label": "Rio Ave Under 1.5 Goals",
+     "market": "Away O/U",
+     "selection": "Under 1.5",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "por.1",
+      "event": "401885371",
+      "win": "(ag < 1.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "home-to-score-in-both-halves-no",
+     "label": "Maritimo not to score in both halves",
+     "market": "Home To Score In Both Halves",
+     "selection": "No",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "por.1",
+      "event": "401885371",
+      "win": "(~((hg1 > 0) & (hg2 > 0)))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "excluded-goals-home-2",
+     "label": "Maritimo: Not exactly 2 Goals",
+     "market": "Excluded Goals - Home",
+     "selection": "2",
+     "odds": 1.3,
+     "result": null,
+     "live": {
+      "slug": "por.1",
+      "event": "401885371",
+      "win": "(~(hg == 2))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "sending-off-no",
+     "label": "No red card for either side",
+     "market": "Sending Off",
+     "selection": "No",
+     "odds": 1.31,
+     "result": null,
+     "live": {
+      "slug": "por.1",
+      "event": "401885371",
+      "win": "(~(rd > 0))",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401874821,
+   "kickoff": "2026-12-12T20:45:00+01:00",
+   "competition": "Serie A",
+   "home": "Como",
+   "away": "Bologna",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/107.png",
+   "final_score": null,
+   "id": "home-to-win-either-half-yes",
+   "market": "Home To Win Either Half",
+   "selection": "Yes",
+   "odds": 1.25,
+   "label": "Como to win either half",
+   "result": null,
+   "withdrawn": false,
+   "story": "Como win, one side kept out",
+   "live": {
+    "slug": "ita.1",
+    "event": "401874821",
+    "win": "((hg1 > ag1) | (hg2 > ag2))",
+    "push": null,
+    "player": null
+   },
+   "predicted": "1-0",
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "excluded-goals-3",
+     "label": "Not exactly 3 Goals",
+     "market": "Excluded Goals",
+     "selection": "3",
+     "odds": 1.25,
+     "result": null,
+     "live": {
+      "slug": "ita.1",
+      "event": "401874821",
+      "win": "(~(tg == 3))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "home-team-multigoals-1-3",
+     "label": "Como: 1 to 3 Goals",
+     "market": "Home Team Multigoals",
+     "selection": "1-3",
+     "odds": 1.25,
+     "result": null,
+     "live": {
+      "slug": "ita.1",
+      "event": "401874821",
+      "win": "((hg >= 1) & (hg <= 3))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "double-chance-total-home-draw-under-4-5",
+     "label": "Como or Draw, and Under 4.5 Goals",
+     "market": "Double Chance & Total",
+     "selection": "Home/Draw & Under 4.5",
+     "odds": 1.26,
+     "result": null,
+     "live": {
+      "slug": "ita.1",
+      "event": "401874821",
+      "win": "(((hg > ag) | (hg == ag)) & (tg < 4.5))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "2nd-half-gg-ng-no",
+     "label": "2nd Half: Not Both Teams to Score",
+     "market": "2nd Half - GG/NG",
+     "selection": "No",
+     "odds": 1.27,
+     "result": null,
+     "live": {
+      "slug": "ita.1",
+      "event": "401874821",
+      "win": "(~((hg2 > 0) & (ag2 > 0)))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "home-team-total-corners-under-8-5",
+     "label": "Como Under 8.5 Corners",
+     "market": "Home Team Total Corners",
+     "selection": "Under 8.5",
+     "odds": 1.29,
+     "result": null,
+     "live": {
+      "slug": "ita.1",
+      "event": "401874821",
+      "win": "(hc < 8.5)",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401876374,
+   "kickoff": "2026-12-12T20:45:00+01:00",
+   "competition": "Ligue 1",
+   "home": "Brest",
+   "away": "Troyes",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6997.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/170.png",
+   "final_score": null,
+   "id": "2nd-half-total-over-0-5",
+   "market": "2nd Half - Total",
+   "selection": "Over 0.5",
+   "odds": 1.25,
+   "label": "2nd Half: Over 0.5 Goals",
+   "result": null,
+   "withdrawn": false,
+   "story": "Both sides score",
+   "live": {
+    "slug": "fra.1",
+    "event": "401876374",
+    "win": "(tg2 > 0.5)",
+    "push": null,
+    "player": null
+   },
+   "predicted": "1-1",
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "bookings-over-under-under-5-5",
+     "label": "Under 5.5 Bookings",
+     "market": "Bookings - Over/Under",
+     "selection": "Under 5.5",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "fra.1",
+      "event": "401876374",
+      "win": "(bk < 5.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "home-team-total-bookings-under-2-5",
+     "label": "Brest Under 2.5 Bookings",
+     "market": "Home Team Total Bookings",
+     "selection": "Under 2.5",
+     "odds": 1.31,
+     "result": null,
+     "live": {
+      "slug": "fra.1",
+      "event": "401876374",
+      "win": "(hbk < 2.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "home-team-win-to-nil-no",
+     "label": "Brest not to win to nil",
+     "market": "Home Team Win To Nil",
+     "selection": "No",
+     "odds": 1.31,
+     "result": null,
+     "live": {
+      "slug": "fra.1",
+      "event": "401876374",
+      "win": "(~((hg > ag) & (ag == 0)))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "over-under-over-1-5",
+     "label": "Over 1.5 Goals",
+     "market": "Over/Under",
+     "selection": "Over 1.5",
+     "odds": 1.32,
+     "result": null,
+     "live": {
+      "slug": "fra.1",
+      "event": "401876374",
+      "win": "(tg > 1.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "away-team-total-corners-under-5-5",
+     "label": "Troyes Under 5.5 Corners",
+     "market": "Away Team Total Corners",
+     "selection": "Under 5.5",
+     "odds": 1.32,
+     "result": null,
+     "live": {
+      "slug": "fra.1",
+      "event": "401876374",
+      "win": "(ac < 5.5)",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401876376,
+   "kickoff": "2026-12-12T20:45:00+01:00",
+   "competition": "Ligue 1",
+   "home": "Angers",
+   "away": "Strasbourg",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7868.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/180.png",
+   "final_score": null,
+   "id": "excluded-goals-2",
+   "market": "Excluded Goals",
+   "selection": "2",
+   "odds": 1.25,
+   "label": "Not exactly 2 Goals",
+   "result": null,
+   "withdrawn": false,
+   "story": "Strasbourg win, both sides score",
+   "live": {
+    "slug": "fra.1",
+    "event": "401876376",
+    "win": "(~(tg == 2))",
+    "push": null,
+    "player": null
+   },
+   "predicted": "0-1",
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "corner-handicap-away-1-5",
+     "label": "Corner handicap: Strasbourg +1.5",
+     "market": "Corner Handicap",
+     "selection": "Away (+1.5)",
+     "odds": 1.26,
+     "result": null,
+     "live": {
+      "slug": "fra.1",
+      "event": "401876376",
+      "win": "((ac + 1.5) > hc)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "double-chance-home-or-away",
+     "label": "Angers or Strasbourg (no draw)",
+     "market": "Double Chance",
+     "selection": "Home or Away",
+     "odds": 1.29,
+     "result": null,
+     "live": {
+      "slug": "fra.1",
+      "event": "401876376",
+      "win": "((hg > ag) | (hg < ag))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "over-under-over-1-5",
+     "label": "Over 1.5 Goals",
+     "market": "Over/Under",
+     "selection": "Over 1.5",
+     "odds": 1.3,
+     "result": null,
+     "live": {
+      "slug": "fra.1",
+      "event": "401876376",
+      "win": "(tg > 1.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "goal-bounds-2-5",
+     "label": "2 or more Goals",
+     "market": "Goal Bounds",
+     "selection": "2-5+",
+     "odds": 1.32,
+     "result": null,
+     "live": {
+      "slug": "fra.1",
+      "event": "401876376",
+      "win": "(tg >= 2)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "away-team-win-to-nil-no",
+     "label": "Strasbourg not to win to nil",
+     "market": "Away Team Win To Nil",
+     "selection": "No",
+     "odds": 1.33,
+     "result": null,
+     "live": {
+      "slug": "fra.1",
+      "event": "401876376",
+      "win": "(~((ag > hg) & (hg == 0)))",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401876371,
+   "kickoff": "2026-12-12T20:45:00+01:00",
+   "competition": "Ligue 1",
+   "home": "Nice",
+   "away": "Lens",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2502.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/175.png",
+   "final_score": null,
+   "id": "home-team-clean-sheet-no",
+   "market": "Home Team Clean Sheet",
+   "selection": "No",
+   "odds": 1.26,
+   "label": "Lens to score",
+   "result": null,
+   "withdrawn": false,
+   "story": "Both sides score",
+   "live": {
+    "slug": "fra.1",
+    "event": "401876371",
+    "win": "(~(ag == 0))",
+    "push": null,
+    "player": null
+   },
+   "predicted": "1-1",
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "away-o-u-over-0-5",
+     "label": "Lens Over 0.5 Goals",
+     "market": "Away O/U",
+     "selection": "Over 0.5",
+     "odds": 1.26,
+     "result": null,
+     "live": {
+      "slug": "fra.1",
+      "event": "401876371",
+      "win": "(ag > 0.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "away-team-or-gg-ng-yes-gg",
+     "label": "Lens or Both Teams to Score",
+     "market": "Away Team Or GG/NG",
+     "selection": "Yes (GG)",
+     "odds": 1.26,
+     "result": null,
+     "live": {
+      "slug": "fra.1",
+      "event": "401876371",
+      "win": "((hg < ag) | ((hg > 0) & (ag > 0)))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "2nd-half-away-to-win-to-nil-y-n-no",
+     "label": "2nd Half: Lens not to win to nil",
+     "market": "2nd Half Away to Win to Nil Y/N",
+     "selection": "No",
+     "odds": 1.27,
+     "result": null,
+     "live": {
+      "slug": "fra.1",
+      "event": "401876371",
+      "win": "(~((ag2 > hg2) & (hg2 == 0)))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "bookings-handicap-home-plus-1-5",
+     "label": "Booking handicap: Nice +1.5",
+     "market": "Bookings Handicap",
+     "selection": "Home +1.5",
+     "odds": 1.27,
+     "result": null,
+     "live": {
+      "slug": "fra.1",
+      "event": "401876371",
+      "win": "((hbk + 1.5) > abk)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "draw-or-over-x-5-yes-2-5",
+     "label": "Draw or Over 2.5 Goals",
+     "market": "Draw Or Over X.5",
+     "selection": "Yes (2.5)",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "fra.1",
+      "event": "401876371",
+      "win": "((hg == ag) | (tg > 2.5))",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401875515,
+   "kickoff": "2026-12-12T21:00:00+01:00",
+   "competition": "Eredivisie",
+   "home": "PEC Zwolle",
+   "away": "Excelsior",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2565.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2566.png",
+   "final_score": null,
+   "id": "away-team-total-bookings-under-2-5",
+   "market": "Away Team Total Bookings",
+   "selection": "Under 2.5",
+   "odds": 1.25,
+   "label": "Excelsior Under 2.5 Bookings",
+   "result": null,
+   "withdrawn": false,
+   "story": "Both sides score",
+   "live": {
+    "slug": "ned.1",
+    "event": "401875515",
+    "win": "(abk < 2.5)",
+    "push": null,
+    "player": null
+   },
+   "predicted": "1-1",
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "goal-bounds-away-1-3",
+     "label": "Excelsior: 1 or more Goals",
+     "market": "Goal Bounds - Away",
+     "selection": "1-3+",
+     "odds": 1.26,
+     "result": null,
+     "live": {
+      "slug": "ned.1",
+      "event": "401875515",
+      "win": "(ag >= 1)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "away-o-u-over-0-5",
+     "label": "Excelsior Over 0.5 Goals",
+     "market": "Away O/U",
+     "selection": "Over 0.5",
+     "odds": 1.27,
+     "result": null,
+     "live": {
+      "slug": "ned.1",
+      "event": "401875515",
+      "win": "(ag > 0.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "away-team-or-gg-ng-yes-gg",
+     "label": "Excelsior or Both Teams to Score",
+     "market": "Away Team Or GG/NG",
+     "selection": "Yes (GG)",
+     "odds": 1.27,
+     "result": null,
+     "live": {
+      "slug": "ned.1",
+      "event": "401875515",
+      "win": "((hg < ag) | ((hg > 0) & (ag > 0)))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "excluded-goals-away-0",
+     "label": "Excelsior: Not exactly 0 Goals",
+     "market": "Excluded Goals - Away",
+     "selection": "0",
+     "odds": 1.27,
+     "result": null,
+     "live": {
+      "slug": "ned.1",
+      "event": "401875515",
+      "win": "(~(ag == 0))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "corners-over-under-under-12-5",
+     "label": "Under 12.5 Corners",
+     "market": "Corners - Over/Under",
+     "selection": "Under 12.5",
+     "odds": 1.27,
+     "result": null,
+     "live": {
+      "slug": "ned.1",
+      "event": "401875515",
+      "win": "(tc < 12.5)",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401938766,
+   "kickoff": "2026-12-13T00:30:00+01:00",
+   "competition": "MLS",
+   "home": "New England Revolution",
+   "away": "Charlotte FC",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/189.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21300.png",
+   "final_score": null,
+   "id": "goal-bounds-away-1-3",
+   "market": "Goal Bounds - Away",
+   "selection": "1-3+",
+   "odds": 1.25,
+   "label": "Charlotte FC: 1 or more Goals",
+   "result": null,
+   "withdrawn": false,
+   "story": "Both sides score",
+   "live": {
+    "slug": "usa.1",
+    "event": "401938766",
+    "win": "(ag >= 1)",
+    "push": null,
+    "player": null
+   },
+   "predicted": "1-1",
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "away-o-u-over-0-5",
+     "label": "Charlotte FC Over 0.5 Goals",
+     "market": "Away O/U",
+     "selection": "Over 0.5",
+     "odds": 1.25,
+     "result": null,
+     "live": {
+      "slug": "usa.1",
+      "event": "401938766",
+      "win": "(ag > 0.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "away-team-or-gg-ng-yes-gg",
+     "label": "Charlotte FC or Both Teams to Score",
+     "market": "Away Team Or GG/NG",
+     "selection": "Yes (GG)",
+     "odds": 1.26,
+     "result": null,
+     "live": {
+      "slug": "usa.1",
+      "event": "401938766",
       "win": "((hg < ag) | ((hg > 0) & (ag > 0)))",
       "push": null,
       "player": null
@@ -181,42 +4043,42 @@
      "label": "Draw or Over 2.5 Goals",
      "market": "Draw Or Over X.5",
      "selection": "Yes (2.5)",
-     "odds": 1.31,
+     "odds": 1.26,
      "result": null,
      "live": {
-      "slug": "ger.1",
-      "event": "401884704",
+      "slug": "usa.1",
+      "event": "401938766",
       "win": "((hg == ag) | (tg > 2.5))",
       "push": null,
       "player": null
      }
     },
     {
-     "id": "home-team-clean-sheet-no",
-     "label": "Schalke 04 to score",
-     "market": "Home Team Clean Sheet",
-     "selection": "No",
-     "odds": 1.31,
+     "id": "excluded-goals-away-0",
+     "label": "Charlotte FC: Not exactly 0 Goals",
+     "market": "Excluded Goals - Away",
+     "selection": "0",
+     "odds": 1.26,
      "result": null,
      "live": {
-      "slug": "ger.1",
-      "event": "401884704",
+      "slug": "usa.1",
+      "event": "401938766",
       "win": "(~(ag == 0))",
       "push": null,
       "player": null
      }
     },
     {
-     "id": "bookings-over-under-under-5-5",
-     "label": "Under 5.5 Bookings",
-     "market": "Bookings - Over/Under",
-     "selection": "Under 5.5",
-     "odds": 1.31,
+     "id": "home-team-clean-sheet-no",
+     "label": "Charlotte FC to score",
+     "market": "Home Team Clean Sheet",
+     "selection": "No",
+     "odds": 1.26,
      "result": null,
      "live": {
-      "slug": "ger.1",
-      "event": "401884704",
-      "win": "(bk < 5.5)",
+      "slug": "usa.1",
+      "event": "401938766",
+      "win": "(~(ag == 0))",
       "push": null,
       "player": null
      }
@@ -224,95 +4086,155 @@
    ]
   },
   {
-   "fixture_id": 401876375,
-   "kickoff": "2026-12-11T20:45:00+01:00",
-   "competition": "Ligue 1",
-   "home": "AJ Auxerre",
-   "away": "Toulouse",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/172.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/179.png",
+   "fixture_id": 401938810,
+   "kickoff": "2026-12-13T03:00:00+01:00",
+   "competition": "MLS",
+   "home": "Vancouver Whitecaps",
+   "away": "St. Louis CITY SC",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9727.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21812.png",
    "final_score": null,
-   "id": "handicap-away-0",
-   "market": "Handicap",
-   "selection": "Away (0)",
-   "odds": 1.35,
-   "label": "Toulouse to win (Draw No Bet)",
+   "id": "excluded-goals-1st-half-0",
+   "market": "Excluded Goals - 1st Half",
+   "selection": "0",
+   "odds": 1.26,
+   "label": "1st Half: Not exactly 0 Goals",
    "result": null,
    "withdrawn": false,
-   "story": null,
+   "story": "Vancouver Whitecaps win, both sides score",
    "live": {
-    "slug": "fra.1",
-    "event": "401876375",
-    "win": "((ag + 0.0) > hg)",
-    "push": "((ag + 0.0) == hg)",
+    "slug": "usa.1",
+    "event": "401938810",
+    "win": "(~(tg1 == 0))",
+    "push": null,
     "player": null
    },
-   "predicted": "0-1",
+   "predicted": "2-0",
    "out": {
-    "home": [
-     "K\u00e9vin Danois",
-     "Romain Faivre",
-     "Lamine Sy"
-    ],
+    "home": [],
     "away": []
    },
    "more": [
     {
-     "id": "draw-no-bet-away",
-     "label": "Toulouse to win (Draw No Bet)",
-     "market": "Draw No Bet",
-     "selection": "Away",
-     "odds": 1.37,
+     "id": "1st-half-over-under-over-0-5",
+     "label": "1st Half: Over 0.5 Goals",
+     "market": "1st Half - Over/Under",
+     "selection": "Over 0.5",
+     "odds": 1.26,
      "result": null,
      "live": {
-      "slug": "fra.1",
-      "event": "401876375",
-      "win": "(hg < ag)",
-      "push": "(hg == ag)",
-      "player": null
-     }
-    },
-    {
-     "id": "1st-half-handicap-away-0",
-     "label": "1st Half: Toulouse to win (Draw No Bet)",
-     "market": "1st Half - Handicap",
-     "selection": "Away (0)",
-     "odds": 1.39,
-     "result": null,
-     "live": {
-      "slug": "fra.1",
-      "event": "401876375",
-      "win": "((ag1 + 0.0) > hg1)",
-      "push": "((ag1 + 0.0) == hg1)",
-      "player": null
-     }
-    },
-    {
-     "id": "away-to-win-either-half-yes",
-     "label": "Toulouse to win either half",
-     "market": "Away To Win Either Half",
-     "selection": "Yes",
-     "odds": 1.41,
-     "result": null,
-     "live": {
-      "slug": "fra.1",
-      "event": "401876375",
-      "win": "((hg1 < ag1) | (hg2 < ag2))",
+      "slug": "usa.1",
+      "event": "401938810",
+      "win": "(tg1 > 0.5)",
       "push": null,
       "player": null
      }
     },
     {
-     "id": "draw-or-gg-ng-yes-ng",
-     "label": "Draw or Not Both Teams to Score",
-     "market": "Draw Or GG/NG",
-     "selection": "Yes (NG)",
-     "odds": 1.44,
+     "id": "goal-bounds-1st-half-1-3",
+     "label": "1st Half: 1 or more Goals",
+     "market": "Goal Bounds - 1st Half",
+     "selection": "1-3+",
+     "odds": 1.26,
      "result": null,
      "live": {
-      "slug": "fra.1",
-      "event": "401876375",
-      "win": "((hg == ag) | ((hg == 0) | (ag == 0)))",
+      "slug": "usa.1",
+      "event": "401938810",
+      "win": "(tg1 >= 1)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "away-team-total-corners-under-5-5",
+     "label": "St. Louis CITY SC Under 5.5 Corners",
+     "market": "Away Team Total Corners",
+     "selection": "Under 5.5",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "usa.1",
+      "event": "401938810",
+      "win": "(ac < 5.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "double-chance-total-home-draw-over-1-5",
+     "label": "Vancouver Whitecaps or Draw, and Over 1.5 Goals",
+     "market": "Double Chance & Total",
+     "selection": "Home/Draw & Over 1.5",
+     "odds": 1.28,
+     "result": null,
+     "live": {
+      "slug": "usa.1",
+      "event": "401938810",
+      "win": "(((hg > ag) | (hg == ag)) & (tg > 1.5))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "1st-h-res-or-match-res-home",
+     "label": "Vancouver Whitecaps leading at half-time or winning at full-time",
+     "market": "1st H Res Or Match Res",
+     "selection": "Home",
+     "odds": 1.29,
+     "result": null,
+     "live": {
+      "slug": "usa.1",
+      "event": "401938810",
+      "win": "((hg1 > ag1) | (hg > ag))",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  }
+ ],
+ "irrelevant": [
+  {
+   "fixture_id": 401878923,
+   "kickoff": "2026-12-12T16:00:00+01:00",
+   "competition": "Belgian Pro League",
+   "home": "KV Kortrijk",
+   "away": "Lommel SK",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5786.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22269.png",
+   "final_score": null,
+   "id": "exact-bookings-0-3",
+   "market": "Exact Bookings",
+   "selection": "0-3",
+   "odds": 2.04,
+   "label": "0 to 3 Bookings",
+   "result": null,
+   "withdrawn": false,
+   "story": null,
+   "live": {
+    "slug": "bel.1",
+    "event": "401878923",
+    "win": "((bk >= 0) & (bk <= 3))",
+    "push": null,
+    "player": null
+   },
+   "predicted": "1-1",
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "goal-bounds-away-0-1",
+     "label": "Lommel SK: 0 to 1 Goals",
+     "market": "Goal Bounds - Away",
+     "selection": "0-1",
+     "odds": 1.45,
+     "result": null,
+     "live": {
+      "slug": "bel.1",
+      "event": "401878923",
+      "win": "((ag >= 0) & (ag <= 1))",
       "push": null,
       "player": null
      }
@@ -325,659 +4247,54 @@
      "odds": 1.45,
      "result": null,
      "live": {
-      "slug": "fra.1",
-      "event": "401876375",
+      "slug": "bel.1",
+      "event": "401878923",
       "win": "(tg2 > 1.0)",
       "push": "(tg2 == 1)",
       "player": null
      }
-    }
-   ]
-  },
-  {
-   "fixture_id": 401874775,
-   "kickoff": "2026-12-11T20:45:00+01:00",
-   "competition": "Serie A",
-   "home": "Udinese",
-   "away": "Frosinone",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/118.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4057.png",
-   "final_score": null,
-   "id": "corners-over-under-under-12-5",
-   "market": "Corners - Over/Under",
-   "selection": "Under 12.5",
-   "odds": 1.3,
-   "label": "Under 12.5 Corners",
-   "result": null,
-   "withdrawn": false,
-   "story": "Frosinone win, both sides score",
-   "live": {
-    "slug": "ita.1",
-    "event": "401874775",
-    "win": "(tc < 12.5)",
-    "push": null,
-    "player": null
-   },
-   "predicted": "1-2",
-   "out": {
-    "home": [],
-    "away": [
-     "Giorgi Kvernadze"
-    ]
-   },
-   "more": [
-    {
-     "id": "away-team-or-over-x-5-yes-2-5",
-     "label": "Frosinone or Over 2.5 Goals",
-     "market": "Away Team Or Over X.5",
-     "selection": "Yes (2.5)",
-     "odds": 1.3,
-     "result": null,
-     "live": {
-      "slug": "ita.1",
-      "event": "401874775",
-      "win": "((hg < ag) | (tg > 2.5))",
-      "push": null,
-      "player": null
-     }
     },
     {
-     "id": "draw-or-over-x-5-yes-2-5",
-     "label": "Draw or Over 2.5 Goals",
-     "market": "Draw Or Over X.5",
-     "selection": "Yes (2.5)",
-     "odds": 1.34,
-     "result": null,
-     "live": {
-      "slug": "ita.1",
-      "event": "401874775",
-      "win": "((hg == ag) | (tg > 2.5))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "1st-half-over-under-over-0-5",
-     "label": "1st Half: Over 0.5 Goals",
-     "market": "1st Half - Over/Under",
-     "selection": "Over 0.5",
-     "odds": 1.36,
-     "result": null,
-     "live": {
-      "slug": "ita.1",
-      "event": "401874775",
-      "win": "(tg1 > 0.5)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "multigoals-2-5",
-     "label": "2 to 5 Goals",
-     "market": "Multigoals",
-     "selection": "2-5",
-     "odds": 1.36,
-     "result": null,
-     "live": {
-      "slug": "ita.1",
-      "event": "401874775",
-      "win": "((tg >= 2) & (tg <= 5))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "excluded-goals-1st-half-0",
-     "label": "1st Half: Not exactly 0 Goals",
-     "market": "Excluded Goals - 1st Half",
-     "selection": "0",
-     "odds": 1.37,
-     "result": null,
-     "live": {
-      "slug": "ita.1",
-      "event": "401874775",
-      "win": "(~(tg1 == 0))",
-      "push": null,
-      "player": null
-     }
-    }
-   ]
-  },
-  {
-   "fixture_id": 401878924,
-   "kickoff": "2026-12-11T20:45:00+01:00",
-   "competition": "Belgian Pro League",
-   "home": "Racing Genk",
-   "away": "OH Leuven",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/938.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5579.png",
-   "final_score": null,
-   "id": "bookings-over-under-under-5-5",
-   "market": "Bookings - Over/Under",
-   "selection": "Under 5.5",
-   "odds": 1.3,
-   "label": "Under 5.5 Bookings",
-   "result": null,
-   "withdrawn": false,
-   "story": "Both sides score",
-   "live": {
-    "slug": "bel.1",
-    "event": "401878924",
-    "win": "(bk < 5.5)",
-    "push": null,
-    "player": null
-   },
-   "predicted": "1-1",
-   "out": {
-    "home": [],
-    "away": []
-   },
-   "more": [
-    {
-     "id": "draw-or-over-x-5-yes-2-5",
-     "label": "Draw or Over 2.5 Goals",
-     "market": "Draw Or Over X.5",
-     "selection": "Yes (2.5)",
-     "odds": 1.33,
-     "result": null,
-     "live": {
-      "slug": "bel.1",
-      "event": "401878924",
-      "win": "((hg == ag) | (tg > 2.5))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "away-team-multigoals-1-3",
-     "label": "OH Leuven: 1 to 3 Goals",
-     "market": "Away Team Multigoals",
-     "selection": "1-3",
-     "odds": 1.34,
-     "result": null,
-     "live": {
-      "slug": "bel.1",
-      "event": "401878924",
-      "win": "((ag >= 1) & (ag <= 3))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "away-team-clean-sheet-no",
-     "label": "Racing Genk to score",
-     "market": "Away Team Clean Sheet",
+     "id": "2nd-half-home-to-win-to-nil-y-n-no",
+     "label": "2nd Half: KV Kortrijk not to win to nil",
+     "market": "2nd Half Home to Win to Nil Y/N",
      "selection": "No",
-     "odds": 1.34,
-     "result": null,
-     "live": {
-      "slug": "bel.1",
-      "event": "401878924",
-      "win": "(~(hg == 0))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "excluded-goals-home-0",
-     "label": "Racing Genk: Not exactly 0 Goals",
-     "market": "Excluded Goals - Home",
-     "selection": "0",
-     "odds": 1.34,
-     "result": null,
-     "live": {
-      "slug": "bel.1",
-      "event": "401878924",
-      "win": "(~(hg == 0))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "goal-bounds-home-1-3",
-     "label": "Racing Genk: 1 or more Goals",
-     "market": "Goal Bounds - Home",
-     "selection": "1-3+",
-     "odds": 1.34,
-     "result": null,
-     "live": {
-      "slug": "bel.1",
-      "event": "401878924",
-      "win": "(hg >= 1)",
-      "push": null,
-      "player": null
-     }
-    }
-   ]
-  },
-  {
-   "fixture_id": 401882773,
-   "kickoff": "2026-12-11T21:00:00+01:00",
-   "competition": "La Liga",
-   "home": "Elche",
-   "away": "Sevilla",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3751.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/243.png",
-   "final_score": null,
-   "id": "multigoals-2-6",
-   "market": "Multigoals",
-   "selection": "2-6",
-   "odds": 1.3,
-   "label": "2 to 6 Goals",
-   "result": null,
-   "withdrawn": false,
-   "story": "Sevilla win, both sides score",
-   "live": {
-    "slug": "esp.1",
-    "event": "401882773",
-    "win": "((tg >= 2) & (tg <= 6))",
-    "push": null,
-    "player": null
-   },
-   "predicted": "1-1",
-   "out": {
-    "home": [],
-    "away": []
-   },
-   "more": [
-    {
-     "id": "sending-off-no",
-     "label": "No red card for either side",
-     "market": "Sending Off",
-     "selection": "No",
-     "odds": 1.33,
-     "result": null,
-     "live": {
-      "slug": "esp.1",
-      "event": "401882773",
-      "win": "(~(rd > 0))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "draw-or-over-x-5-yes-2-5",
-     "label": "Draw or Over 2.5 Goals",
-     "market": "Draw Or Over X.5",
-     "selection": "Yes (2.5)",
-     "odds": 1.33,
-     "result": null,
-     "live": {
-      "slug": "esp.1",
-      "event": "401882773",
-      "win": "((hg == ag) | (tg > 2.5))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "away-team-or-over-x-5-yes-2-5",
-     "label": "Sevilla or Over 2.5 Goals",
-     "market": "Away Team Or Over X.5",
-     "selection": "Yes (2.5)",
-     "odds": 1.33,
-     "result": null,
-     "live": {
-      "slug": "esp.1",
-      "event": "401882773",
-      "win": "((hg < ag) | (tg > 2.5))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "away-or-any-clean-sheet-yes",
-     "label": "Sevilla or a Clean Sheet (either side)",
-     "market": "Away Or Any Clean Sheet",
-     "selection": "Yes",
-     "odds": 1.34,
-     "result": null,
-     "live": {
-      "slug": "esp.1",
-      "event": "401882773",
-      "win": "((hg < ag) | (hg == 0) | (ag == 0))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "1st-half-over-under-over-0-5",
-     "label": "1st Half: Over 0.5 Goals",
-     "market": "1st Half - Over/Under",
-     "selection": "Over 0.5",
-     "odds": 1.35,
-     "result": null,
-     "live": {
-      "slug": "esp.1",
-      "event": "401882773",
-      "win": "(tg1 > 0.5)",
-      "push": null,
-      "player": null
-     }
-    }
-   ]
-  },
-  {
-   "fixture_id": 401880099,
-   "kickoff": "2026-12-11T21:00:00+01:00",
-   "competition": "Championship",
-   "home": "Bolton Wanderers",
-   "away": "Wrexham",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/358.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/352.png",
-   "final_score": null,
-   "id": "over-under-over-1-5",
-   "market": "Over/Under",
-   "selection": "Over 1.5",
-   "odds": 1.33,
-   "label": "Over 1.5 Goals",
-   "result": null,
-   "withdrawn": false,
-   "story": "Both sides score",
-   "live": {
-    "slug": "eng.2",
-    "event": "401880099",
-    "win": "(tg > 1.5)",
-    "push": null,
-    "player": null
-   },
-   "predicted": "1-1",
-   "out": {
-    "home": [],
-    "away": []
-   },
-   "more": [
-    {
-     "id": "corner-handicap-away-2-5",
-     "label": "Corner handicap: Wrexham +2.5",
-     "market": "Corner Handicap",
-     "selection": "Away (+2.5)",
-     "odds": 1.33,
-     "result": null,
-     "live": {
-      "slug": "eng.2",
-      "event": "401880099",
-      "win": "((ac + 2.5) > hc)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "away-team-or-gg-ng-yes-gg",
-     "label": "Wrexham or Both Teams to Score",
-     "market": "Away Team Or GG/NG",
-     "selection": "Yes (GG)",
-     "odds": 1.33,
-     "result": null,
-     "live": {
-      "slug": "eng.2",
-      "event": "401880099",
-      "win": "((hg < ag) | ((hg > 0) & (ag > 0)))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "goal-bounds-2-5",
-     "label": "2 or more Goals",
-     "market": "Goal Bounds",
-     "selection": "2-5+",
-     "odds": 1.33,
-     "result": null,
-     "live": {
-      "slug": "eng.2",
-      "event": "401880099",
-      "win": "(tg >= 2)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "2nd-half-multigoals-1-3",
-     "label": "2nd Half: 1 to 3 Goals",
-     "market": "2nd Half - Multigoals",
-     "selection": "1-3",
-     "odds": 1.33,
-     "result": null,
-     "live": {
-      "slug": "eng.2",
-      "event": "401880099",
-      "win": "((tg2 >= 1) & (tg2 <= 3))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "away-o-u-over-0-5",
-     "label": "Wrexham Over 0.5 Goals",
-     "market": "Away O/U",
-     "selection": "Over 0.5",
-     "odds": 1.34,
-     "result": null,
-     "live": {
-      "slug": "eng.2",
-      "event": "401880099",
-      "win": "(ag > 0.5)",
-      "push": null,
-      "player": null
-     }
-    }
-   ]
-  },
-  {
-   "fixture_id": 401885375,
-   "kickoff": "2026-12-11T21:15:00+01:00",
-   "competition": "Primeira Liga",
-   "home": "Acad\u00e9mico de Viseu",
-   "away": "Arouca",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21607.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/15784.png",
-   "final_score": null,
-   "id": "home-team-total-corners-under-6-5",
-   "market": "Home Team Total Corners",
-   "selection": "Under 6.5",
-   "odds": 1.31,
-   "label": "Acad\u00e9mico de Viseu Under 6.5 Corners",
-   "result": null,
-   "withdrawn": false,
-   "story": "One side kept out",
-   "live": {
-    "slug": "por.1",
-    "event": "401885375",
-    "win": "(hc < 6.5)",
-    "push": null,
-    "player": null
-   },
-   "predicted": "1-1",
-   "out": {
-    "home": [],
-    "away": []
-   },
-   "more": [
-    {
-     "id": "sending-off-no",
-     "label": "No red card for either side",
-     "market": "Sending Off",
-     "selection": "No",
-     "odds": 1.31,
-     "result": null,
-     "live": {
-      "slug": "por.1",
-      "event": "401885375",
-      "win": "(~(rd > 0))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "goal-bounds-1st-half-0-1",
-     "label": "1st Half: 0 to 1 Goals",
-     "market": "Goal Bounds - 1st Half",
-     "selection": "0-1",
-     "odds": 1.32,
-     "result": null,
-     "live": {
-      "slug": "por.1",
-      "event": "401885375",
-      "win": "((tg1 >= 0) & (tg1 <= 1))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "corner-handicap-away-2-5",
-     "label": "Corner handicap: Arouca +2.5",
-     "market": "Corner Handicap",
-     "selection": "Away (+2.5)",
-     "odds": 1.32,
-     "result": null,
-     "live": {
-      "slug": "por.1",
-      "event": "401885375",
-      "win": "((ac + 2.5) > hc)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "1st-half-over-under-under-1-5",
-     "label": "1st Half: Under 1.5 Goals",
-     "market": "1st Half - Over/Under",
-     "selection": "Under 1.5",
-     "odds": 1.32,
-     "result": null,
-     "live": {
-      "slug": "por.1",
-      "event": "401885375",
-      "win": "(tg1 < 1.5)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "draw-or-any-clean-sheet-yes",
-     "label": "Draw or a Clean Sheet (either side)",
-     "market": "Draw Or Any Clean Sheet",
-     "selection": "Yes",
-     "odds": 1.33,
-     "result": null,
-     "live": {
-      "slug": "por.1",
-      "event": "401885375",
-      "win": "((hg == ag) | (hg == 0) | (ag == 0))",
-      "push": null,
-      "player": null
-     }
-    }
-   ]
-  }
- ],
- "irrelevant": [
-  {
-   "fixture_id": 401888364,
-   "kickoff": "2026-12-11T18:00:00+01:00",
-   "competition": "Super Lig",
-   "home": "\u00c7orum FK",
-   "away": "Amed SFK",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132334.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132335.png",
-   "final_score": null,
-   "id": "corners-1x2-away",
-   "market": "Corners 1X2",
-   "selection": "Away",
-   "odds": 1.93,
-   "label": "Amed SFK more Corners",
-   "result": null,
-   "withdrawn": false,
-   "story": null,
-   "live": {
-    "slug": "tur.1",
-    "event": "401888364",
-    "win": "(hc < ac)",
-    "push": null,
-    "player": null
-   },
-   "predicted": "1-1",
-   "out": {
-    "home": [],
-    "away": [
-     "Dia Saba",
-     "Ermal Krasniqi",
-     "Furkan Soyalp"
-    ]
-   },
-   "more": [
-    {
-     "id": "away-o-u-under-1-5",
-     "label": "Amed SFK Under 1.5 Goals",
-     "market": "Away O/U",
-     "selection": "Under 1.5",
      "odds": 1.45,
      "result": null,
      "live": {
-      "slug": "tur.1",
-      "event": "401888364",
-      "win": "(ag < 1.5)",
+      "slug": "bel.1",
+      "event": "401878923",
+      "win": "(~((hg2 > ag2) & (ag2 == 0)))",
       "push": null,
       "player": null
      }
     },
     {
-     "id": "home-or-any-clean-sheet-yes",
-     "label": "\u00c7orum FK or a Clean Sheet (either side)",
-     "market": "Home Or Any Clean Sheet",
-     "selection": "Yes",
+     "id": "1st-half-handicap-away-0-5",
+     "label": "1st Half: Handicap: Lommel SK +0.5 Goals",
+     "market": "1st Half - Handicap",
+     "selection": "Away (+0.5)",
      "odds": 1.45,
      "result": null,
      "live": {
-      "slug": "tur.1",
-      "event": "401888364",
-      "win": "((hg > ag) | (hg == 0) | (ag == 0))",
+      "slug": "bel.1",
+      "event": "401878923",
+      "win": "((ag1 + 0.5) > hg1)",
       "push": null,
       "player": null
      }
     },
     {
-     "id": "excluded-goals-home-1",
-     "label": "\u00c7orum FK: Not exactly 1 Goal",
-     "market": "Excluded Goals - Home",
-     "selection": "1",
+     "id": "home-team-or-gg-ng-yes-ng",
+     "label": "KV Kortrijk or Not Both Teams to Score",
+     "market": "Home Team Or GG/NG",
+     "selection": "Yes (NG)",
      "odds": 1.46,
      "result": null,
      "live": {
-      "slug": "tur.1",
-      "event": "401888364",
-      "win": "(~(hg == 1))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "2nd-half-handicap-x-y-away-0-1",
-     "label": "2nd Half: Amed SFK to win or draw (handicap 0:1)",
-     "market": "2nd Half - Handicap X:Y",
-     "selection": "Away (0:1)",
-     "odds": 1.46,
-     "result": null,
-     "live": {
-      "slug": "tur.1",
-      "event": "401888364",
-      "win": "((hg2 + 0) < (ag2 + 1))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "2nd-half-handicap-x-y-home-1-0",
-     "label": "2nd Half: \u00c7orum FK to win or draw (handicap 1:0)",
-     "market": "2nd Half - Handicap X:Y",
-     "selection": "Home (1:0)",
-     "odds": 1.46,
-     "result": null,
-     "live": {
-      "slug": "tur.1",
-      "event": "401888364",
-      "win": "((hg2 + 1) > (ag2 + 0))",
+      "slug": "bel.1",
+      "event": "401878923",
+      "win": "((hg > ag) | ((hg == 0) | (ag == 0)))",
       "push": null,
       "player": null
      }
@@ -987,24 +4304,24 @@
  ],
  "record": {
   "since": "2026-11-26",
-  "landed": 133,
-  "played": 204,
+  "landed": 138,
+  "played": 212,
   "kinds": {
    "result": {
-    "landed": 51,
-    "played": 85
+    "landed": 52,
+    "played": 86
    },
    "goals": {
-    "landed": 48,
-    "played": 66
+    "landed": 50,
+    "played": 70
    },
    "cards": {
-    "landed": 15,
-    "played": 28
+    "landed": 16,
+    "played": 29
    },
    "corners": {
-    "landed": 19,
-    "played": 25
+    "landed": 20,
+    "played": 27
    }
   }
  }

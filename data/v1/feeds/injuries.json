@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-10T23:05+00:00",
+ "updated": "2026-12-12T00:20+00:00",
  "clubs": {
   "Arsenal": [
    {
     "player": "Saka",
     "reason": "injury",
-    "news": "Thigh injury - Expected back 20 Dec",
+    "news": "Thigh injury - Expected back 27 Dec",
     "chance": 0,
     "minutes": 596,
     "starts": 7
    },
    {
     "player": "Zubimendi",
-    "reason": "injury",
-    "news": "Hamstring injury - Expected back 13 Dec",
-    "chance": 0,
+    "reason": "doubtful",
+    "news": "Hamstring injury - 75% chance of playing",
+    "chance": 75,
     "minutes": 100,
     "starts": 0
    },
@@ -35,14 +35,6 @@
     "chance": 0,
     "minutes": 0,
     "starts": 0
-   },
-   {
-    "player": "Ruggeri",
-    "reason": "injury",
-    "news": "Hamstring injury - Expected back 13 Dec",
-    "chance": 0,
-    "minutes": 158,
-    "starts": 2
    }
   ],
   "Bournemouth": [
@@ -75,7 +67,7 @@
    {
     "player": "Collins",
     "reason": "injury",
-    "news": "Knee injury - Expected back 12 Dec",
+    "news": "Knee injury - Expected back 19 Dec",
     "chance": 0,
     "minutes": 241,
     "starts": 3
@@ -91,31 +83,39 @@
    {
     "player": "Hickey",
     "reason": "injury",
-    "news": "Hamstring injury - Expected back 12 Dec",
+    "news": "Hamstring injury - Expected back 19 Dec",
     "chance": 0,
     "minutes": 350,
     "starts": 3
    },
    {
+    "player": "Schuster",
+    "reason": "injury",
+    "news": "Knock - Unknown return date",
+    "chance": 0,
+    "minutes": 298,
+    "starts": 3
+   },
+   {
     "player": "Milambo",
     "reason": "injury",
-    "news": "Lack of match fitness - Expected back 12 Dec",
+    "news": "Lack of match fitness - Expected back 19 Dec",
     "chance": 0,
     "minutes": 0,
     "starts": 0
    },
    {
     "player": "Furo",
-    "reason": "injury",
-    "news": "Unspecified injury - Unknown return date",
-    "chance": 0,
+    "reason": "doubtful",
+    "news": "Foot injury - 25% chance of playing",
+    "chance": 25,
     "minutes": 0,
     "starts": 0
    },
    {
     "player": "Wilson",
     "reason": "injury",
-    "news": "Ankle injury - Expected back 12 Dec",
+    "news": "Ankle injury - Expected back 19 Dec",
     "chance": 0,
     "minutes": 199,
     "starts": 2
@@ -125,7 +125,7 @@
    {
     "player": "Dunk",
     "reason": "injury",
-    "news": "Unspecified injury - Unknown return date",
+    "news": "Hip injury - Unknown return date",
     "chance": 0,
     "minutes": 839,
     "starts": 9
@@ -140,9 +140,9 @@
    },
    {
     "player": "O'Riley",
-    "reason": "injury",
-    "news": "Ankle injury - Unknown return date",
-    "chance": 0,
+    "reason": "doubtful",
+    "news": "Ankle injury - 75% chance of playing",
+    "chance": 75,
     "minutes": 10,
     "starts": 0
    },
@@ -157,8 +157,8 @@
    {
     "player": "Tzimas",
     "reason": "doubtful",
-    "news": "Lack of match fitness - 25% chance of playing",
-    "chance": 25,
+    "news": "Lack of match fitness - 50% chance of playing",
+    "chance": 50,
     "minutes": 0,
     "starts": 0
    },
@@ -173,7 +173,7 @@
    {
     "player": "Yalcouyé",
     "reason": "injury",
-    "news": "Unspecified injury - Unknown return date",
+    "news": "Knee injury - Unknown return date",
     "chance": 0,
     "minutes": 322,
     "starts": 3
@@ -213,14 +213,6 @@
     "starts": 6
    },
    {
-    "player": "Lacroix",
-    "reason": "injury",
-    "news": "Hamstring injury - Unknown return date",
-    "chance": 0,
-    "minutes": 634,
-    "starts": 7
-   },
-   {
     "player": "Anselmino",
     "reason": "injury",
     "news": "Thigh injury - Unknown return date",
@@ -248,9 +240,9 @@
    },
    {
     "player": "Amenda",
-    "reason": "injury",
-    "news": "Calf injury - Unknown return date",
-    "chance": 0,
+    "reason": "doubtful",
+    "news": "Calf injury - 75% chance of playing",
+    "chance": 75,
     "minutes": 360,
     "starts": 4
    },
@@ -349,14 +341,6 @@
     "starts": 0
    },
    {
-    "player": "Andersen",
-    "reason": "injury",
-    "news": "Unspecified injury - Unknown return date",
-    "chance": 0,
-    "minutes": 190,
-    "starts": 2
-   },
-   {
     "player": "Bassey",
     "reason": "suspension",
     "news": "Suspended until 19 Dec",
@@ -367,7 +351,7 @@
    {
     "player": "Smith Rowe",
     "reason": "injury",
-    "news": "Hip injury - Expected back 12 Dec",
+    "news": "Hip injury - Unknown return date",
     "chance": 0,
     "minutes": 41,
     "starts": 0
@@ -382,25 +366,25 @@
    },
    {
     "player": "King",
-    "reason": "doubtful",
-    "news": "Ankle injury - 75% chance of playing",
-    "chance": 75,
+    "reason": "injury",
+    "news": "Ankle injury - Expected back 16 Jan",
+    "chance": 0,
     "minutes": 1063,
     "starts": 13
    },
    {
     "player": "Sessegnon",
-    "reason": "doubtful",
-    "news": "Thigh injury - 75% chance of playing",
-    "chance": 75,
+    "reason": "injury",
+    "news": "Thigh injury - Unknown return date",
+    "chance": 0,
     "minutes": 402,
     "starts": 5
    },
    {
     "player": "Larsson",
-    "reason": "doubtful",
-    "news": "Unspecified injury - 75% chance of playing",
-    "chance": 75,
+    "reason": "injury",
+    "news": "Muscular injury - Expected back 26 Dec",
+    "chance": 0,
     "minutes": 203,
     "starts": 2
    }
@@ -466,9 +450,9 @@
   "Ipswich": [
    {
     "player": "Furlong",
-    "reason": "doubtful",
-    "news": "Knee injury - 50% chance of playing",
-    "chance": 50,
+    "reason": "injury",
+    "news": "Knee injury - Unknown return date",
+    "chance": 0,
     "minutes": 107,
     "starts": 1
    },
@@ -483,19 +467,43 @@
   ],
   "Leeds": [
    {
-    "player": "Okafor",
+    "player": "Stach",
     "reason": "doubtful",
-    "news": "Knock - 75% chance of playing",
+    "news": "Hip injury - 75% chance of playing",
     "chance": 75,
+    "minutes": 771,
+    "starts": 7
+   },
+   {
+    "player": "Okafor",
+    "reason": "injury",
+    "news": "Thigh injury - Expected back 1 Jan",
+    "chance": 0,
     "minutes": 735,
     "starts": 10
    },
    {
-    "player": "James",
+    "player": "Aaronson",
     "reason": "injury",
-    "news": "Hamstring injury - Unknown return date",
+    "news": "Foot injury - Unknown return date",
     "chance": 0,
+    "minutes": 379,
+    "starts": 3
+   },
+   {
+    "player": "James",
+    "reason": "doubtful",
+    "news": "Hamstring injury - 50% chance of playing",
+    "chance": 50,
     "minutes": 161,
+    "starts": 1
+   },
+   {
+    "player": "Nmecha",
+    "reason": "doubtful",
+    "news": "Illness - 75% chance of playing",
+    "chance": 75,
+    "minutes": 244,
     "starts": 1
    },
    {
@@ -519,15 +527,15 @@
    {
     "player": "Virgil",
     "reason": "doubtful",
-    "news": "Knee injury - 75% chance of playing",
-    "chance": 75,
+    "news": "Knee injury - 50% chance of playing",
+    "chance": 50,
     "minutes": 1260,
     "starts": 14
    },
    {
     "player": "Bradley",
     "reason": "injury",
-    "news": "Knee injury - Expected back 12 Dec",
+    "news": "Knee injury - Unknown return date",
     "chance": 0,
     "minutes": 0,
     "starts": 0
@@ -535,7 +543,7 @@
    {
     "player": "Leoni",
     "reason": "injury",
-    "news": "Knee injury - Expected back 12 Dec",
+    "news": "Knee injury - Unknown return date",
     "chance": 0,
     "minutes": 0,
     "starts": 0
@@ -595,8 +603,8 @@
    {
     "player": "Martinez",
     "reason": "doubtful",
-    "news": "Unspecified injury - 75% chance of playing",
-    "chance": 75,
+    "news": "Unspecified injury - 25% chance of playing",
+    "chance": 25,
     "minutes": 791,
     "starts": 10
    },
@@ -699,6 +707,14 @@
     "chance": 0,
     "minutes": 74,
     "starts": 1
+   },
+   {
+    "player": "Igor Jesus",
+    "reason": "doubtful",
+    "news": "Illness - 75% chance of playing",
+    "chance": 75,
+    "minutes": 526,
+    "starts": 5
    }
   ],
   "Tottenham": [
@@ -761,6 +777,14 @@
     "starts": 2
    },
    {
+    "player": "Reinildo",
+    "reason": "doubtful",
+    "news": "Unspecified injury - 75% chance of playing",
+    "chance": 75,
+    "minutes": 1152,
+    "starts": 13
+   },
+   {
     "player": "Meunier",
     "reason": "suspension",
     "news": "Suspended until 20 Dec",
@@ -771,7 +795,7 @@
    {
     "player": "E.Le Fée",
     "reason": "injury",
-    "news": "Knee injury - Expected back 13 Dec",
+    "news": "Knee injury - Unknown return date",
     "chance": 0,
     "minutes": 1021,
     "starts": 12
@@ -779,8 +803,8 @@
    {
     "player": "Diarra",
     "reason": "doubtful",
-    "news": "Muscular injury - 50% chance of playing",
-    "chance": 50,
+    "news": "Muscular injury - 75% chance of playing",
+    "chance": 75,
     "minutes": 70,
     "starts": 0
    },
@@ -795,7 +819,7 @@
    {
     "player": "Sadiki",
     "reason": "doubtful",
-    "news": "Unspecified injury - 75% chance of playing",
+    "news": "Calf injury - 75% chance of playing",
     "chance": 75,
     "minutes": 1195,
     "starts": 14
@@ -811,8 +835,8 @@
    {
     "player": "Brobbey",
     "reason": "doubtful",
-    "news": "Muscular injury - 50% chance of playing",
-    "chance": 50,
+    "news": "Muscular injury - 75% chance of playing",
+    "chance": 75,
     "minutes": 619,
     "starts": 8
    }

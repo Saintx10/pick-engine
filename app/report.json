@@ -1,7 +1,7 @@
 {
- "date": "2026-12-11",
+ "date": "2026-12-12",
  "version": "V7, built 2026-12-07",
- "journal": "I am V7. I learned the game from 134,057 matches I was not allowed to see in advance. On who wins, I read matches almost as well as the morning odds (1.0023 against 0.9999, lower is sharper). My single most likely score was the real score 12% of the time. The player I rate most likely to score for a team scored 25% of the time; when I give him 40% or more, 44%. I only name a scorer when I am serious about him. My Goal Range calls run hot (52% said, 47% landed); I mark myself down there. My Double Chance & GG/NG calls run hot (55% said, 51% landed); I mark myself down there. This week 81 of 120 of my calls landed. I was confidently wrong 12 times this week; each is written down and part of my memory. When the signal is weak I say nothing.",
+ "journal": "I am V7. I learned the game from 134,057 matches I was not allowed to see in advance. On who wins, I read matches almost as well as the morning odds (1.0023 against 0.9999, lower is sharper). My single most likely score was the real score 12% of the time. The player I rate most likely to score for a team scored 25% of the time; when I give him 40% or more, 44%. I only name a scorer when I am serious about him. My Goal Range calls run hot (52% said, 47% landed); I mark myself down there. My Double Chance & GG/NG calls run hot (55% said, 51% landed); I mark myself down there. This week 86 of 127 of my calls landed. I was confidently wrong 12 times this week; each is written down and part of my memory. When the signal is weak I say nothing.",
  "calibration": [
   {
    "family": "2nd Half",
@@ -21,7 +21,7 @@
   {
    "family": "Excluded Goals",
    "said": 0.7426,
-   "won": 0.7438
+   "won": 0.7437
   },
   {
    "family": "Total Booking Points",
@@ -31,7 +31,7 @@
   {
    "family": "Handicap",
    "said": 0.7109,
-   "won": 0.7098
+   "won": 0.71
   },
   {
    "family": "Multigoals",
@@ -40,125 +40,125 @@
   },
   {
    "family": "Double Chance & Total",
-   "said": 0.5999,
-   "won": 0.592
+   "said": 0.5998,
+   "won": 0.5921
   },
   {
    "family": "Over/Under",
    "said": 0.705,
-   "won": 0.7028
+   "won": 0.7026
   },
   {
    "family": "Bookings Handicap",
    "said": 0.703,
-   "won": 0.728
+   "won": 0.7279
   },
   {
    "family": "Draw Or Under X.5",
    "said": 0.6821,
-   "won": 0.6787
+   "won": 0.6786
   },
   {
    "family": "Corners",
    "said": 0.6502,
-   "won": 0.6563
+   "won": 0.6564
   }
  ],
  "blind_spots": [
   {
-   "day": "2026-12-04",
-   "match": "FC Tokyo v Kawasaki Frontale",
-   "final": "1-0",
-   "what": "77% on Over/Under Over 2",
-   "was_pick": false
-  },
-  {
-   "day": "2026-12-04",
-   "match": "Toulouse v Paris Saint-Germain",
-   "final": "0-2",
-   "what": "73% on Home Team Total Corners Under 4.5",
-   "was_pick": false
-  },
-  {
-   "day": "2026-12-04",
-   "match": "Galatasaray v Caykur Rizespor",
-   "final": "3-2",
-   "what": "78% on Away To Win Either Half No",
-   "was_pick": false
-  },
-  {
-   "day": "2026-12-04",
-   "match": "Bologna v AS Roma",
-   "final": "1-0",
-   "what": "78% on Draw No Bet Away",
-   "was_pick": false
-  },
-  {
-   "day": "2026-12-04",
-   "match": "SC Rheindorf Altach v RB Salzburg",
-   "final": "1-6",
-   "what": "72% on Away Team Total Corners Over 3.5",
-   "was_pick": false
-  },
-  {
-   "day": "2026-12-04",
-   "match": "Bayern Munich v SC Paderborn 07",
-   "final": "1-0",
-   "what": "86% on Away Team Or Under X.5 No (1.5)",
-   "was_pick": false
-  },
-  {
-   "day": "2026-12-04",
-   "match": "Molde v Viking FK",
-   "final": "3-5",
-   "what": "76% on Corner Handicap Away (+1.5)",
-   "was_pick": false
-  },
-  {
-   "day": "2026-12-04",
-   "match": "Alav\u00e9s v Espanyol",
-   "final": "2-2",
-   "what": "76% on Away O/U Under 1.5",
-   "was_pick": false
-  },
-  {
-   "day": "2026-12-04",
-   "match": "Sheffield United v West Ham United",
+   "day": "2026-12-05",
+   "match": "Cerezo Osaka v Mito Hollyhock",
    "final": "1-1",
-   "what": "80% on HT Home to Win to Nil Yes/No No",
+   "what": "72% on Home Or Any Clean Sheet Yes",
    "was_pick": false
   },
   {
-   "day": "2026-12-04",
-   "match": "Sporting CP v Maritimo",
+   "day": "2026-12-05",
+   "match": "Amed SFK v Alanyaspor",
+   "final": "1-1",
+   "what": "78% on Home Or Any Clean Sheet Yes",
+   "was_pick": false
+  },
+  {
+   "day": "2026-12-05",
+   "match": "Middlesbrough v Derby County",
+   "final": "1-1",
+   "what": "77% on Handicap Home (-1.0)",
+   "was_pick": false
+  },
+  {
+   "day": "2026-12-05",
+   "match": "Chelsea v Liverpool",
+   "final": "3-0",
+   "what": "78% on Away Team Total Corners Over 3.5",
+   "was_pick": false
+  },
+  {
+   "day": "2026-12-05",
+   "match": "Watford v Millwall",
+   "final": "1-2",
+   "what": "81% on Match Cards 4+",
+   "was_pick": false
+  },
+  {
+   "day": "2026-12-05",
+   "match": "Monza v Como",
+   "final": "2-0",
+   "what": "86% on Draw No Bet Away",
+   "was_pick": false
+  },
+  {
+   "day": "2026-12-05",
+   "match": "AFC Bournemouth v Hull City",
+   "final": "0-2",
+   "what": "87% on Home To Win Either Half Yes",
+   "was_pick": false
+  },
+  {
+   "day": "2026-12-05",
+   "match": "Aston Villa v Crystal Palace",
+   "final": "3-3",
+   "what": "73% on 1st Half - Draw No Bet Home",
+   "was_pick": false
+  },
+  {
+   "day": "2026-12-05",
+   "match": "Bayer Leverkusen v Borussia M\u00f6nchengladbach",
+   "final": "3-1",
+   "what": "84% on 1st Half - Draw No Bet Home",
+   "was_pick": false
+  },
+  {
+   "day": "2026-12-05",
+   "match": "Wolverhampton Wanderers v Southampton",
+   "final": "4-1",
+   "what": "73% on Match Cards 4+",
+   "was_pick": false
+  },
+  {
+   "day": "2026-12-05",
+   "match": "Cardiff City v Lincoln City",
    "final": "3-2",
-   "what": "72% on Total Booking Points Under 55.5",
+   "what": "74% on Home Team Total Corners Over 4.5",
    "was_pick": false
   },
   {
-   "day": "2026-12-04",
-   "match": "JEF United Ichihara-Chiba v Kashima Antlers",
-   "final": "3-2",
-   "what": "78% on Draw No Bet Away",
-   "was_pick": false
-  },
-  {
-   "day": "2026-12-04",
-   "match": "Urawa Red Diamonds v Nagoya Grampus",
-   "final": "0-0",
-   "what": "79% on Away Team Clean Sheet No",
+   "day": "2026-12-05",
+   "match": "Norwich City v Wrexham",
+   "final": "1-1",
+   "what": "75% on Home Team Or Over X.5 Yes (2.5)",
    "was_pick": false
   }
  ],
  "record": {
   "week": {
-   "graded": 120,
-   "wins": 81,
+   "graded": 127,
+   "wins": 86,
    "withdrawn": 1
   },
   "all_time": {
-   "graded": 196,
-   "wins": 129,
+   "graded": 204,
+   "wins": 134,
    "withdrawn": 6
   }
  }
