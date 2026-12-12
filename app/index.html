@@ -184,6 +184,24 @@ img{display:block}
 .build .chips{margin:12px 0 0}
 .build .say{font-size:13.5px;color:#c9c8c2;margin-top:14px;line-height:1.5}
 .build .prop{margin-top:10px}
+/* locked slips, history, live */
+.back{display:inline-flex;align-items:center;gap:6px;font:600 11px/1 var(--mono);letter-spacing:.14em;color:var(--dim);padding:6px 0;margin-bottom:14px}
+details.day{margin-bottom:10px}
+details.day>summary,details.hs>summary{list-style:none;cursor:pointer}
+details.day>summary::-webkit-details-marker,details.hs>summary::-webkit-details-marker{display:none}
+.hs{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px}
+.hs .line{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hs .line b{font-size:20px}
+.sum3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.sum3 .fact b{font-size:22px}
+.ht{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.ht .who{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.ht .teams{font-size:14px;font-weight:600}
+.ht .read{font-size:13.5px;color:#c9c8c2;line-height:1.55;margin:10px 0 4px}
+.ht .call{font-size:18px;font-weight:650;margin-top:10px}
+.take{font:600 9.5px/1.2 var(--mono);letter-spacing:.08em;color:var(--dim);display:block;margin-top:3px}
+.alert{border-color:rgba(243,198,35,.55)!important}
+.closed{opacity:.6}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -203,13 +221,16 @@ img{display:block}
     <div id="rows"></div>
   </section>
 
+  <section class="screen" id="s-live"><div id="live"></div></section>
   <section class="screen" id="s-tickets"><div id="tickets"></div></section>
   <section class="screen" id="s-slip"><div id="slip"></div></section>
+  <section class="screen" id="s-history"><div id="history"></div></section>
 </div>
 
 <div class="tabs"><nav id="tabs">
   <button data-tab="today" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l5 3"/></svg>TODAY</button>
   <button data-tab="picks"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>PICKS</button>
+  <button data-tab="live"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>LIVE</button>
   <button data-tab="tickets"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M4 10h16"/></svg>TICKETS</button>
   <button data-tab="slip"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3-5 3z"/></svg>MY SLIP</button>
 </nav></div>
@@ -294,7 +315,7 @@ let T = null, seen = {}, side = "rel", filter = "all", tab = "today", openId = n
 const board = () => T?.board || {relevant: [], irrelevant: []};
 const allPicks = () => [...board().relevant, ...board().irrelevant];
 const today = () => (T?.days || []).find(d => d.date === T.today) || {};
-async function load() { T = (await get("api/tickets")) || (await get("tickets.json")) || T; render(); }
+async function load() { T = (await get("api/tickets")) || (await get("tickets.json")) || T; render(); if (T) alertNew(); }
 
 // MY SLIP: picks chosen from the board, kept on this phone for the day (and told to the Android app for alerts)
 const slipKey = () => "slip-" + (T?.board?.date || T?.today || "");
@@ -303,6 +324,10 @@ const saveSlip = s => { store.set(slipKey(), JSON.stringify(s)); try { NATIVE?.s
 const legKey = (fid, id) => fid + "|" + id;
 function findLeg(k) {
   const [fid, id] = k.split("|");
+  if (id?.startsWith("ht-")) {
+    const c = (board().halftime || []).find(x => String(x.fixture_id) === fid), o = c?.options.find(x => "ht-" + x.id === id);
+    return o ? {...o, id, label: o.label + " (at half time)", home: c.home, away: c.away, kickoff: c.kickoff, fixture_id: c.fixture_id} : null;
+  }
   for (const p of allPicks()) {
     if (String(p.fixture_id) !== fid) continue;
     if (p.id === id) return p;
@@ -313,6 +338,72 @@ function findLeg(k) {
 }
 const addBtn = (fid, id) => { const on = slip().includes(legKey(fid, id));
   return `<button class="add ${on ? "in" : ""}" data-add="${esc(legKey(fid, id))}" aria-label="${on ? "Remove from" : "Add to"} my slip">${on ? "✓" : "+"}</button>`; };
+
+// ------------------------------------------------------------ locked slips (Michael, 12 Dec)
+// A slip, once locked, can't be changed: it is kept on this phone with every pick written down, followed live
+// through the day, and moves to MY HISTORY when the day's board changes. Several a day.
+const LOCKS = "bb-locked";
+const locks = () => { try { return JSON.parse(store.get(LOCKS) || "[]"); } catch { return []; } };
+const saveLocks = a => { const cut = Date.now() - 60 * 864e5; store.set(LOCKS, JSON.stringify(a.filter(x => x.at > cut).slice(-400))); };
+const boardDate = () => T?.board?.date || T?.today || "";
+const todayLocks = () => locks().filter(x => x.date === boardDate());
+const snap = (k, l) => ({key: k, fixture_id: l.fixture_id, id: l.id, label: said(l), market: l.market || "", selection: l.selection || "",
+  home: l.home, away: l.away, kickoff: l.kickoff, odds: l.odds, result: l.result || null, score: l.score || l.final_score || null});
+function lockSlip(entries) {
+  if (!entries.length) return;
+  const a = locks();
+  a.push({id: Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36), date: boardDate(), at: Date.now(), legs: entries.map(([k, l]) => snap(k, l))});
+  saveLocks(a); tellNative();
+}
+const tellNative = () => { try { NATIVE?.slip?.(boardDate(), JSON.stringify([...new Set([...slip(), ...todayLocks().flatMap(x => x.legs.map(l => l.key))])])); } catch {} };
+// a locked pick as it stands now: what was written down, with the live state over it
+const nowLeg = s => { const l = findLeg(s.key); return l ? {...s, state: l.state, standing: l.standing, minute: l.minute, later: l.later, waiting: l.waiting,
+  score: l.score || s.score, result: l.result || s.result} : s; };
+// a result, once seen, is written into the locked slip so MY HISTORY keeps it
+function keepResults() {
+  const a = locks(); let changed = false;
+  for (const x of a) if (x.date === boardDate()) for (const s of x.legs) {
+    if (s.result) continue;
+    const l = findLeg(s.key); if (!l) continue;
+    const r = l.result || (l.state === "post" && ["win", "lose", "void"].includes(l.standing) ? l.standing : null);
+    if (r) { s.result = r; s.score = l.score || l.final_score || s.score; changed = true; }
+  }
+  if (changed) saveLocks(a);
+}
+// a past day's results come from that day's board (app/boards/<date>.json), once per open
+const asked = new Set();
+async function settlePast() {
+  const a = locks(), days = [...new Set(a.filter(x => x.date !== boardDate() && x.legs.some(s => !s.result)).map(x => x.date))];
+  let changed = false;
+  for (const d of days) {
+    if (asked.has(d)) continue; asked.add(d);
+    const b = await get(`boards/${d}.json`); if (!b) continue;
+    const res = {};
+    for (const p of [...(b.fixtures || []), ...(b.irrelevant || [])]) {
+      if (p.result) res[legKey(p.fixture_id, p.id)] = [p.result, p.final_score];
+      for (const m of p.more || []) if (m.result) res[legKey(p.fixture_id, m.id)] = [m.result, p.final_score];
+    }
+    for (const x of a) if (x.date === d) for (const s of x.legs) if (!s.result && res[s.key]) { s.result = res[s.key][0] === "push" ? "void" : res[s.key][0]; s.score = res[s.key][1] || s.score; changed = true; }
+  }
+  if (changed) { saveLocks(a); if (tab === "history") renderHistory(); }
+}
+const slipText = legs => `MY SLIP ${odd(legs.reduce((a, l) => a * (l.odds || 1), 1))}\n` + legs.map(copyLine).join("\n");
+function lockedCard(x, i) {
+  const legs = x.legs.map(nowLeg), tot = legs.reduce((a, l) => a * (l.odds || 1), 1), g = group(legs, null);
+  return `<div class="ticket ${g.cls && g.cls !== "in" ? "b-" + g.cls : ""}"><div class="hd"><div><div class="lbl">SLIP ${i + 1} · LOCKED ${hhmm(x.at)}</div><div class="o num">${odd(tot)}</div></div>
+    <span class="pill ${g.cls === "in" ? "live" : g.cls ? "p-" + g.cls : ""}">${g.word}</span></div>
+    <div class="segs">${legs.map(l => `<i class="${how(l) || (st(l) === "in" ? "in" : "")}"></i>`).join("")}</div>
+    ${legs.map(l => `<div class="leg"><div><div class="what ${how(l) ? "c-" + how(l) : ""}">${esc(said(l))}</div>${bkTag(l)}<div class="who">${esc(l.home)} v ${esc(l.away)}</div></div>
+      <div class="r"><b class="num">${odd(l.odds)}</b><small class="num">${when(l)}</small></div></div>`).join("")}
+    <div class="acts"><button class="btn" data-lcopy="${x.id}">COPY</button><button class="btn go" data-lshare="${x.id}">SHARE</button></div></div>`;
+}
+// two taps to lock: the first asks, the second locks (a locked slip can't be undone)
+function armed(btn) {
+  if (btn.dataset.arm === "1") return true;
+  btn.dataset.arm = "1"; const was = btn.textContent; btn.textContent = "TAP AGAIN TO LOCK";
+  setTimeout(() => { if (btn.isConnected) { btn.dataset.arm = ""; btn.textContent = was; } }, 3000);
+  return false;
+}
 
 function ring(ps) {
   const n = ps.length || 1, R = 54, C = 2 * Math.PI * R, gap = ps.length > 1 ? 4 : 0, len = C / n - gap;
@@ -332,12 +423,16 @@ function renderToday() {
   const up = allPicks().filter(p => p.kickoff && new Date(p.kickoff) > Date.now()).sort((a, b) => new Date(a.kickoff) - new Date(b.kickoff))[0];
   if (up) h += `<button class="panel next" style="width:100%;text-align:left" data-match="${up.fixture_id}"><div style="min-width:0"><div class="lbl">NEXT KICKOFF</div>
     <div class="m">${esc(up.home)} v ${esc(up.away)}</div></div><div class="t num" id="count"></div></button>`;
+  const hto = htOpen();
+  if (hto.length) h += `<button class="panel next alert" style="width:100%;text-align:left" data-tab="live"><div style="min-width:0"><div class="lbl" style="color:var(--y)">HALF TIME · ${hto.length} ${hto.length === 1 ? "CALL" : "CALLS"}</div>
+    <div class="m">${esc(hto[0].home)} v ${esc(hto[0].away)}: ${esc(hto[0].options[0].label)}</div></div><div class="t num" style="color:var(--y)">${odd(hto[0].options[0].odds)}</div></button>`;
   // three tiles: each opens only its own screen (Michael, 12 Dec)
-  const mine = slip().map(findLeg).filter(Boolean), sg = mine.length ? group(mine, null) : null;
+  const L = todayLocks(), lastL = L.at(-1)?.legs.map(nowLeg);
+  const mine = lastL || slip().map(findLeg).filter(Boolean), sg = mine.length ? group(mine, null) : null;
   h += `<div class="trio">${["climb", "anchor"].map(k => { const t = d[k], has = t?.legs?.length, g = has ? group(t.legs, t.result) : null;
     return `<button class="tile ${g ? "b-" + g.cls : ""}" data-ticket="${k}"><div class="lbl">${esc(T.tickets[k].name)}</div>
       <div class="o num">${has ? odd(t.odds) : "--"}</div><div class="w ${g ? "c-" + g.cls : ""}">${g ? g.word : "NONE TODAY"}</div></button>`; }).join("")}
-    <button class="tile ${sg ? "b-" + sg.cls : ""}" data-tab="slip"><div class="lbl">MY SLIP</div>
+    <button class="tile ${sg ? "b-" + sg.cls : ""}" data-tab="slip"><div class="lbl">MY SLIP${L.length > 1 ? " · " + L.length : ""}</div>
       <div class="o num">${mine.length ? odd(mine.reduce((a, l) => a * (l.odds || 1), 1)) : "--"}</div>
       <div class="w ${sg ? "c-" + sg.cls : ""}">${sg ? sg.word : "BUILD ONE"}</div></button></div>`;
   if (live.length) h += `<div class="sec"><span class="lbl">LIVE NOW</span><span class="lbl">${live.length}</span></div>` + live.map(row).join("");
@@ -391,21 +486,47 @@ function renderTickets() {
 }
 
 function renderSlip() {
-  const ks = slip(), legs = ks.map(k => [k, findLeg(k)]).filter(x => x[1]);
+  keepResults();
+  const ks = slip(), legs = ks.map(k => [k, findLeg(k)]).filter(x => x[1]), L = todayLocks();
   const n = legs.length, b = $("#tabs [data-tab=slip]");
   b.querySelector(".badge")?.remove();
-  if (n) b.insertAdjacentHTML("beforeend", `<span class="badge">${n}</span>`);
-  if (!n) { $("#slip").innerHTML = buildBox() + `<p class="empty">Your slip is empty.<br>Build one above, or tap + on any pick in a match.</p>`; return; }
-  const tot = legs.reduce((a, [, l]) => a * (l.odds || 1), 1), g = group(legs.map(x => x[1]), null);
-  $("#slip").innerHTML = `<div class="total"><div><div class="lbl">MY SLIP · ${n} ${n === 1 ? "PICK" : "PICKS"}</div><div class="o num" style="margin-top:10px">${odd(tot)}</div></div>
-      <span class="pill ${g.cls === "in" ? "live" : g.cls ? "p-" + g.cls : ""}">${g.word}</span></div>
+  if (n || L.length) b.insertAdjacentHTML("beforeend", `<span class="badge">${n || L.length}</span>`);
+  const past = locks().length - L.length;
+  let h = "";
+  if (L.length) h += `<div class="sec" style="margin-top:0"><span class="lbl">LOCKED TODAY</span><span class="lbl">${L.length}</span></div>` + L.map(lockedCard).join("");
+  if (n) {
+    const tot = legs.reduce((a, [, l]) => a * (l.odds || 1), 1), g = group(legs.map(x => x[1]), null);
+    h += `<div class="sec" ${L.length ? "" : 'style="margin-top:0"'}><span class="lbl">NEW SLIP · ${n} ${n === 1 ? "PICK" : "PICKS"}</span><span class="pill ${g.cls === "in" ? "live" : g.cls ? "p-" + g.cls : ""}">${g.word}</span></div>
+    <div class="total" style="margin-top:0"><div class="o num">${odd(tot)}</div></div>
     <div class="ticket">${legs.map(([k, l]) => `<div class="leg"><div><div class="what ${how(l) ? "c-" + how(l) : ""}">${esc(said(l))}</div>${bkTag(l)}
       <div class="who">${esc(l.home)} v ${esc(l.away)} · ${when(l)}</div></div><div class="r" style="display:flex;align-items:center;gap:10px"><b class="num">${odd(l.odds)}</b>
       <button class="add in" data-add="${esc(k)}" aria-label="Remove">×</button></div></div>`).join("")}</div>
-    <div class="acts"><button class="btn" data-slip="clear">CLEAR</button><button class="btn" data-slip="copy">COPY</button><button class="btn go" data-slip="share">SHARE</button></div>
-    <div style="margin-top:22px">${buildBox()}</div>`;
+    <div class="acts"><button class="btn" data-slip="clear">CLEAR</button><button class="btn" data-slip="share">SHARE</button><button class="btn go" data-slip="lock">LOCK IT</button></div>
+    <p class="note" style="margin-top:10px">Once it's locked it can't be changed. You can lock as many slips as you like today.</p>`;
+  }
+  h += `<div style="margin-top:22px">${buildBox()}</div>`;
+  if (!n && !L.length) h += `<p class="empty">No slip yet today.<br>Build one above, or tap + on any pick in a match.</p>`;
+  h += `<button class="btn" data-hist style="width:100%;margin-top:8px">MY HISTORY${past ? ` · ${past} ${past === 1 ? "SLIP" : "SLIPS"}` : ""}</button>`;
+  $("#slip").innerHTML = h;
 }
 
+// ------------------------------------------------------------ MY HISTORY: every locked slip of the last 60 days
+function renderHistory() {
+  const past = locks().filter(x => x.date !== boardDate()).sort((a, b) => b.at - a.at);
+  const res = x => group(x.legs, null);
+  const done = past.filter(x => x.legs.every(l => l.result)), won = done.filter(x => res(x).cls === "win").length, lost = done.filter(x => res(x).cls === "lose").length;
+  let h = `<button class="back" data-tab="slip">‹ MY SLIP</button><div class="hello" style="font-size:24px;margin-bottom:16px">My history</div>`;
+  if (!past.length) { $("#history").innerHTML = h + `<p class="empty">Slips you lock show up here the day after.</p>`; return; }
+  h += `<div class="sum3"><div class="fact"><span class="lbl">SLIPS</span><b class="num">${past.length}</b></div><div class="fact"><span class="lbl">LANDED</span><b class="num c-win">${won}</b></div><div class="fact"><span class="lbl">FELL</span><b class="num c-lose">${lost}</b></div></div>`;
+  const days = [...new Set(past.map(x => x.date))];
+  h += days.map((d, di) => `<details class="day" ${di < 2 ? "open" : ""}><summary class="sec" style="margin:14px 0 8px"><span class="lbl">${esc(fmt(d + "T12:00:00Z", {weekday: "short", day: "numeric", month: "short"}).toUpperCase())}</span><span class="lbl">${past.filter(x => x.date === d).length}</span></summary>` +
+    past.filter(x => x.date === d).map(x => { const g = res(x), tot = x.legs.reduce((a, l) => a * (l.odds || 1), 1), open = x.legs.some(l => !l.result);
+      return `<details class="hs ${g.cls && g.cls !== "in" ? "b-" + g.cls : ""}"><summary class="line"><span><span class="lbl">${x.legs.length} ${x.legs.length === 1 ? "PICK" : "PICKS"} · ${hhmm(x.at)}</span></span>
+        <span style="display:flex;gap:10px;align-items:center"><b class="num">${odd(tot)}</b><span class="pill ${!open && g.cls ? "p-" + g.cls : ""}">${open ? "NO RESULT YET" : g.word}</span></span></summary>
+        ${x.legs.map(l => `<div class="leg"><div><div class="what ${l.result ? "c-" + (l.result === "push" ? "void" : l.result) : ""}">${esc(said(l))}</div><div class="who">${esc(l.home)} v ${esc(l.away)}${l.score ? " · " + esc(l.score) : ""}</div></div>
+          <div class="r"><b class="num">${odd(l.odds)}</b><small>${l.result ? WORD[l.result === "push" ? "void" : l.result] : ""}</small></div></div>`).join("")}</details>`; }).join("") + `</details>`).join("");
+  $("#history").innerHTML = h + `<p class="note">Kept on this phone only, for 60 days.</p>`;
+}
 
 // ------------------------------------------------------------ MY SLIP from a target: "give me odds of about 5"
 // Only matches that haven't started. 12 Dec (Michael): its eyes are on the "more from this match" picks, the other
@@ -520,11 +641,89 @@ function buildBox() {
     ${o ? `<div class="prop">${o.legs.map(c => `<div class="leg"><div><div class="what">${esc(said(c.leg))}</div>${bkTag(c.leg)}<div class="who">${esc(c.leg.home)} v ${esc(c.leg.away)} · ${hhmm(c.leg.kickoff)}</div></div>
       <div class="r"><b class="num">${odd(c.odds)}</b></div></div>`).join("")}
       <div class="total" style="margin:12px 0 0"><span class="lbl">${built.options.length > 1 ? `SLIP ${builtI + 1} · ` : ""}${o.legs.length} ${o.legs.length === 1 ? "PICK" : "PICKS"}</span><span class="o num" style="font-size:26px">${odd(o.tot)}</span></div>
-      <div class="acts">${built.another ? `<button class="btn" data-build="next">ANOTHER</button>` : ""}<button class="btn go" data-build="use">${slip().length ? "REPLACE MY SLIP" : "USE THIS SLIP"}</button></div></div>` : ""}</div>`;
+      <div class="acts">${built.another ? `<button class="btn" data-build="next">ANOTHER</button>` : ""}<button class="btn" data-build="use">EDIT</button><button class="btn go" data-build="lock">LOCK IT</button></div></div>` : ""}</div>`;
 }
 function runBuild(v) {
   wanted = String(v).replace(",", ".").trim(); store.set("bb-target", wanted);
   built = slipFor(parseFloat(wanted), allPicks()); builtI = 0; renderSlip();
+}
+
+// ------------------------------------------------------------ LIVE: THE MACHINE at half time (worker: halftimeCalls)
+// When a first half ends, THE MACHINE reads it again and makes a call for the rest of the match. Each call
+// carries the lowest price worth taking, since it can't see a bookmaker's live price.
+const HT = () => board().halftime || [];
+const htOpen = () => HT().filter(c => c.open);
+let lbuilt = null, lwant = store.get("bb-ltarget") || "";
+function liveSlip(target) {
+  const games = htOpen().map(c => c.options.map((o, i) => ({c, o, key: legKey(c.fixture_id, "ht-" + o.id), odds: o.odds, rank: i})));
+  if (!Number.isFinite(target) || target <= 1) return {say: "Type the total odds you want, like 1.5 or 3.", options: []};
+  if (!games.length) return {say: "No match is at half time right now. Calls come in as first halves end.", options: []};
+  const rnd = rng(), seen = new Set();
+  const most = games.map(g => Math.max(...g.map(c => c.odds))).sort((x, y) => y - x).slice(0, MAX_LEGS).reduce((x, y) => x * y, 1);
+  const aim = Math.min(target, most);
+  function draw() {
+    const noise = new Map(), jit = c => { if (!noise.has(c.key)) noise.set(c.key, rnd() * 1.2); return noise.get(c.key); };
+    const order = games.map(g => [...g].sort((x, y) => x.rank + jit(x) - y.rank - jit(y)));
+    for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+    let best = null, steps = 0;
+    const sc = (legs, tot) => legs.length + legs.reduce((x, c) => x + c.rank * 0.35 + jit(c), 0) + Math.abs(Math.log(tot / aim)) * 9 + (tot < aim * 0.999 ? 50 : 0);
+    (function walk(i, legs, tot) {
+      if (++steps > 40000) return;
+      const fin = () => { const k = legs.map(c => c.key).sort().join(","), v = sc(legs, tot); if (!seen.has(k) && (!best || v < best.sc)) best = {legs: [...legs], tot, sc: v, k}; };
+      if (legs.length && tot >= aim * 0.999) return fin();
+      if (i >= order.length || legs.length >= MAX_LEGS) return legs.length ? fin() : undefined;
+      for (const c of order[i]) if (tot * c.odds <= aim * 1.35) { legs.push(c); walk(i + 1, legs, tot * c.odds); legs.pop(); }
+      walk(i + 1, legs, tot);
+    })(0, [], 1);
+    if (!best && seen.size) { seen.clear(); return draw(); }
+    if (best) seen.add(best.k);
+    return best;
+  }
+  const first = draw();
+  return {say: most < target * 0.999 ? `The matches at half time reach ${odd(most)} at most right now.` : "", options: first ? [first] : [], another: games.flat().length > 1 ? draw : null};
+}
+function renderLive() {
+  const all = HT(), open = htOpen(), b = $("#tabs [data-tab=live]");
+  b.querySelector(".badge")?.remove();
+  if (open.length) b.insertAdjacentHTML("beforeend", `<span class="badge">${open.length}</span>`);
+  const can = "Notification" in window, on = can && Notification.permission === "granted";
+  let h = `<div class="hello" style="font-size:24px;margin-bottom:6px">At half time</div>
+    <p class="quote" style="min-height:0;margin-bottom:14px">When a first half ends, THE MACHINE reads it again (the shots, the score, any red card) and makes a call for the rest of the match.</p>`;
+  if (can && !on && Notification.permission !== "denied") h += `<button class="btn" data-notify style="width:100%;margin-bottom:14px">TELL ME AT HALF TIME</button>`;
+  const o = lbuilt?.options?.at(-1);
+  h += `<div class="build"><div class="lbl">LIVE SLIP</div><div class="say" style="margin-top:8px">How many odds do you want from the matches at half time?</div>
+    <div class="in"><input id="ltgt" inputmode="decimal" placeholder="e.g. 3.00" value="${esc(lwant)}"><button class="btn go" data-lbuild="go">BUILD</button></div>
+    <div class="chips">${[1.5, 2, 3, 5].map(v => `<button data-lbuild="${v}" class="${lbuilt && parseFloat(lwant) === v ? "on" : ""}">${odd(v)}</button>`).join("")}</div>
+    ${lbuilt?.say ? `<div class="say">${esc(lbuilt.say)}</div>` : ""}
+    ${o ? `<div class="prop">${o.legs.map(c => `<div class="leg"><div><div class="what">${esc(c.o.label)}</div><div class="who">${esc(c.c.home)} v ${esc(c.c.away)} · HT ${esc(c.c.ht)}</div></div>
+      <div class="r"><b class="num">${odd(c.odds)}</b><small>or more</small></div></div>`).join("")}
+      <div class="total" style="margin:12px 0 0"><span class="lbl">${o.legs.length} ${o.legs.length === 1 ? "PICK" : "PICKS"}</span><span class="o num" style="font-size:26px">${odd(o.tot)}</span></div>
+      <div class="acts">${lbuilt.another ? `<button class="btn" data-lbuild="next">ANOTHER</button>` : ""}<button class="btn go" data-lbuild="lock">LOCK IT</button></div></div>` : ""}</div>`;
+  if (!all.length) h += `<p class="empty">No match on today's board has reached half time yet.</p>`;
+  h += all.map(c => { const top = c.options[0], l = findLeg(legKey(c.fixture_id, "ht-" + top.id)) || top, hw = how(l);
+    return `<div class="ht ${c.open ? "alert" : "closed"} ${hw ? "b-" + hw : ""}"><div class="who"><span class="teams">${esc(c.home)} v ${esc(c.away)}</span><span class="pill ${st(l) === "in" ? "live" : hw ? "p-" + hw : ""}">${c.open ? "HT " + esc(c.ht) : esc(l.score || "") + (l.minute ? " · " + esc(l.minute) : st(l) === "in" ? "" : " FT")}</span></div>
+      <div class="read">${esc(c.read)}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><div class="call ${hw ? "c-" + hw : ""}">${esc(top.label)}</div><span class="bk">${esc(top.market)} · ${esc(top.selection)}</span></div>
+        <span style="display:flex;align-items:center;gap:10px"><span style="text-align:right"><b class="num" style="color:var(--y);font-size:20px">${odd(top.odds)}</b><span class="take">OR MORE</span></span>${addBtn(c.fixture_id, "ht-" + top.id)}</span></div>
+      ${c.options.slice(1).map(m => { const ml = findLeg(legKey(c.fixture_id, "ht-" + m.id)) || m, mh = how(ml);
+        return `<div class="opt"><span class="w ${mh ? "c-" + mh : ""}">${esc(m.label)}</span><span style="display:flex;align-items:center"><span class="x num">${odd(m.odds)}</span>${addBtn(c.fixture_id, "ht-" + m.id)}</span></div>`; }).join("")}</div>`; }).join("");
+  h += `<p class="note">The price beside each call is the lowest worth taking: check your bookmaker's live price is at least that. Calls stay open until about 10 minutes into the second half. No system wins every day.</p>`;
+  $("#live").innerHTML = h;
+}
+// a new call while the app is open: a buzz, and a phone notification when allowed
+function alertNew() {
+  const key = "bb-ht-" + boardDate(), had = new Set(JSON.parse(store.get(key) || "null") || []), first = store.get(key) === null;
+  const fresh = htOpen().filter(c => !had.has(String(c.fixture_id)));
+  if (!fresh.length) return;
+  fresh.forEach(c => had.add(String(c.fixture_id))); store.set(key, JSON.stringify([...had]));
+  if (first && !alertNew.seen) { alertNew.seen = true; return; }   // the calls already there when the app opened are not news
+  try { navigator.vibrate?.([30, 60, 30]); } catch {}
+  if (!("Notification" in window) || Notification.permission !== "granted") return;
+  for (const c of fresh.slice(0, 3)) {
+    const body = `${c.options[0].label} at ${odd(c.options[0].odds)} or more. ${c.read}`, title = `Half time: ${c.home} ${c.ht} ${c.away}`;
+    navigator.serviceWorker?.ready.then(r => r.showNotification(title, {body, tag: "ht-" + c.fixture_id, icon: "icon.svg", data: {url: "#live"}}))
+      .catch(() => { try { new Notification(title, {body}); } catch {} });
+  }
 }
 
 // ------------------------------------------------------------ a match, opened
@@ -570,7 +769,9 @@ window.addEventListener("popstate", () => closeMatch());
 // ------------------------------------------------------------ drawing
 function render() {
   if (!T || !T.days) { $("#today").innerHTML = `<p class="empty">Nothing to show yet. The board comes with tonight's run.</p>`; return; }
-  renderToday(); renderPicks(); renderTickets();
+  keepResults(); renderToday(); renderPicks(); renderTickets();
+  if (!["ltgt"].includes(document.activeElement?.id)) renderLive();
+  if (tab === "history") renderHistory();
   if (document.activeElement?.id !== "tgt") renderSlip();   // never redraw the box while someone is typing in it
   if (openId && $("#sheet")) { const b = $("#sheet .body"), y = b.scrollTop; b.innerHTML = matchView(openId); b.scrollTop = y; }
 }
@@ -578,7 +779,8 @@ function go(t) {
   if (t === tab) { window.scrollTo({top: 0, behavior: "smooth"}); return; }
   tab = t;
   $$(".screen").forEach(s => s.classList.toggle("on", s.id === "s-" + t));
-  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
+  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === (t === "history" ? "slip" : t)));
+  if (t === "history") { renderHistory(); settlePast(); }
   window.scrollTo(0, 0);
 }
 function countdown() {
@@ -601,16 +803,28 @@ document.addEventListener("click", e => {
   if (t.closest("[data-name]")) { askName(); return; }
   const sd = t.closest("[data-side]"); if (sd) { buzz(); side = sd.dataset.side; renderPicks(); return; }
   const f = t.closest("[data-f]"); if (f) { buzz(); filter = f.dataset.f; renderPicks(); return; }
+  if (t.closest("[data-hist]")) { buzz(); go("history"); return; }
+  const lb = t.closest("[data-lbuild]");
+  if (lb) { buzz(); const a = lb.dataset.lbuild;
+    if (a === "next") { const o = lbuilt?.another?.(); if (o) lbuilt.options.push(o); renderLive(); }
+    else if (a === "lock") { const o = lbuilt?.options?.at(-1); if (o && armed(lb)) { lockSlip(o.legs.map(c => [c.key, findLeg(c.key)]).filter(x => x[1])); lbuilt = null; render(); go("slip"); } }
+    else { lwant = String(a === "go" ? $("#ltgt")?.value || "" : a).replace(",", ".").trim(); store.set("bb-ltarget", lwant); lbuilt = liveSlip(parseFloat(lwant)); renderLive(); }
+    return; }
+  if (t.closest("[data-notify]")) { buzz(); try { Notification.requestPermission().then(() => renderLive()); } catch {} return; }
+  const lc = t.closest("[data-lcopy],[data-lshare]");
+  if (lc) { buzz(); const x = locks().find(y => y.id === (lc.dataset.lcopy || lc.dataset.lshare)); if (x) { const text = slipText(x.legs); lc.dataset.lshare ? share(text, lc) : copy(text, lc); } return; }
   const bd = t.closest("[data-build]");
   if (bd) { buzz(); const a = bd.dataset.build;
     if (a === "go") runBuild($("#tgt")?.value || "");
     else if (a === "next") { const o = built?.another?.(); if (o) { built.options.push(o); builtI = built.options.length - 1; } renderSlip(); }
     else if (a === "use") { const o = built?.options?.[builtI]; if (o) { saveSlip(o.legs.map(c => c.key)); built = null; render(); window.scrollTo?.(0, 0); } }
+    else if (a === "lock") { const o = built?.options?.[builtI]; if (o && armed(bd)) { lockSlip(o.legs.map(c => [c.key, findLeg(c.key)]).filter(x => x[1])); built = null; render(); window.scrollTo?.(0, 0); } }
     else runBuild(a);
     return; }
   const sl = t.closest("[data-slip]");
   if (sl) { buzz();
     if (sl.dataset.slip === "clear") { saveSlip([]); render(); }
+    else if (sl.dataset.slip === "lock") { if (armed(sl)) { lockSlip(slip().map(k => [k, findLeg(k)]).filter(x => x[1])); saveSlip([]); render(); window.scrollTo?.(0, 0); } }
     else { const legs = slip().map(findLeg).filter(Boolean), tot = legs.reduce((x, l) => x * (l.odds || 1), 1);
       const text = `MY SLIP ${odd(tot)}\n` + legs.map(copyLine).join("\n");
       sl.dataset.slip === "share" ? share(text, sl) : copy(text, sl); }
@@ -641,8 +855,9 @@ function share(text, btn) {
 }
 
 // the Android app opens a screen from an alert: show("today"), or #today in the address
-document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "tgt") runBuild(e.target.value); });
-window.show = t => go({picks: "picks", tickets: "tickets", slip: "slip"}[t] || "today");
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "tgt") runBuild(e.target.value);
+  if (e.key === "Enter" && e.target.id === "ltgt") { lwant = e.target.value.replace(",", ".").trim(); store.set("bb-ltarget", lwant); lbuilt = liveSlip(parseFloat(lwant)); renderLive(); } });
+window.show = t => go({picks: "picks", live: "live", tickets: "tickets", slip: "slip", history: "history"}[t] || "today");
 if (location.hash.length > 1) show(location.hash.slice(1));
 const clock = () => { $("#clock").textContent = fmt(Date.now(), {weekday: "short", day: "numeric", month: "short"}).toUpperCase() + " · " + hhmm(Date.now()); countdown(); };
 hello(); showLine(); clock();
@@ -656,6 +871,7 @@ load(); setInterval(() => { const live = allPicks().some(p => st(p) === "in");
   if (!document.hidden && Date.now() - lastLoad >= (live ? 20e3 : 60e3)) { lastLoad = Date.now(); load(); } }, 5e3);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) { lastLoad = Date.now(); load(); showLine(); } });
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+navigator.serviceWorker?.addEventListener?.("message", e => { if (e.data?.show) show(e.data.show); });
 // on phones that offer it, an INSTALL button puts BLACKBOX on the home screen like an app
 let installEv = null;
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEv = e;
