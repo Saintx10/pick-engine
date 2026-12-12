@@ -1056,6 +1056,7 @@ def board(doc: dict) -> dict:
             "result": None if g.get("withdrawn") else g.get("result"), "withdrawn": bool(c.get("withdrawn")),
             "story": r.get("story"), "live": live_rule(r, c),
             "predicted": (_pub_prediction(r["prediction"]) or {}).get("score") if r.get("prediction") else None,
+            "lam": r.get("lam"),   # its expected goals for each side, for the half-time reader (worker)
             "out": {side: [x["name"] for x in ((r.get("absences") or {}).get(side) or {}).get("out") or []
                            if x.get("verdict") == "key"][:4] for side in ("home", "away")},
             "more": _more(r, c)}
