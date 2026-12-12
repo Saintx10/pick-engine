@@ -63,6 +63,9 @@ img{display:block}
 .next .t{font-size:22px;font-weight:700}
 .next .m{font-size:14px;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.trio .tile{padding:12px}
+.trio .tile .o{font-size:25px}
 .tile{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:14px;text-align:left;transition:transform .15s,border-color .3s}
 .tile:active{transform:scale(.97)}
 .tile .o{font-size:30px;font-weight:700;margin:8px 0 4px}
@@ -287,7 +290,7 @@ function askName() {
 }
 
 // ------------------------------------------------------------ the day
-let T = null, seen = {}, side = "rel", filter = "all", tab = "today", openId = null;
+let T = null, seen = {}, side = "rel", filter = "all", tab = "today", openId = null, which = store.get("bb-ticket") || "climb";
 const board = () => T?.board || {relevant: [], irrelevant: []};
 const allPicks = () => [...board().relevant, ...board().irrelevant];
 const today = () => (T?.days || []).find(d => d.date === T.today) || {};
@@ -329,9 +332,14 @@ function renderToday() {
   const up = allPicks().filter(p => p.kickoff && new Date(p.kickoff) > Date.now()).sort((a, b) => new Date(a.kickoff) - new Date(b.kickoff))[0];
   if (up) h += `<button class="panel next" style="width:100%;text-align:left" data-match="${up.fixture_id}"><div style="min-width:0"><div class="lbl">NEXT KICKOFF</div>
     <div class="m">${esc(up.home)} v ${esc(up.away)}</div></div><div class="t num" id="count"></div></button>`;
-  h += `<div class="duo">${["climb", "anchor"].map(k => { const t = d[k], has = t?.legs?.length, g = has ? group(t.legs, t.result) : null;
-    return `<button class="tile ${g ? "b-" + g.cls : ""}" data-tab="tickets"><div class="lbl">${esc(T.tickets[k].name)}</div>
-      <div class="o num">${has ? odd(t.odds) : "--"}</div><div class="w ${g ? "c-" + g.cls : ""}">${g ? g.word : "NONE TODAY"}</div></button>`; }).join("")}</div>`;
+  // three tiles: each opens only its own screen (Michael, 12 Dec)
+  const mine = slip().map(findLeg).filter(Boolean), sg = mine.length ? group(mine, null) : null;
+  h += `<div class="trio">${["climb", "anchor"].map(k => { const t = d[k], has = t?.legs?.length, g = has ? group(t.legs, t.result) : null;
+    return `<button class="tile ${g ? "b-" + g.cls : ""}" data-ticket="${k}"><div class="lbl">${esc(T.tickets[k].name)}</div>
+      <div class="o num">${has ? odd(t.odds) : "--"}</div><div class="w ${g ? "c-" + g.cls : ""}">${g ? g.word : "NONE TODAY"}</div></button>`; }).join("")}
+    <button class="tile ${sg ? "b-" + sg.cls : ""}" data-tab="slip"><div class="lbl">MY SLIP</div>
+      <div class="o num">${mine.length ? odd(mine.reduce((a, l) => a * (l.odds || 1), 1)) : "--"}</div>
+      <div class="w ${sg ? "c-" + sg.cls : ""}">${sg ? sg.word : "BUILD ONE"}</div></button></div>`;
   if (live.length) h += `<div class="sec"><span class="lbl">LIVE NOW</span><span class="lbl">${live.length}</span></div>` + live.map(row).join("");
   else if (!rel.length) h += `<p class="empty">No picks on today's board. The next board comes with tonight's run.</p>`;
   $("#today").innerHTML = h;
@@ -365,7 +373,9 @@ function renderPicks() {
 
 function renderTickets() {
   const d = today();
-  $("#tickets").innerHTML = ["climb", "anchor"].map(k => {
+  // one ticket at a time (Michael, 12 Dec): THE NUMBER or THE ONE, never both on one screen
+  const sw = `<div class="seg">${["climb", "anchor"].map(k => `<button data-ticket="${k}" class="${which === k ? "on" : ""}">${esc(T.tickets[k].name)}</button>`).join("")}</div>`;
+  $("#tickets").innerHTML = sw + [which].map(k => {
     const t = d[k], meta = T.tickets[k];
     if (!t?.legs?.length) return `<div class="ticket"><div class="lbl">${esc(meta.name)}</div><p class="rule">${esc(t?.note || "Not enough matches for this ticket today.")}</p></div>`;
     const g = group(t.legs, t.result);
@@ -375,7 +385,7 @@ function renderTickets() {
       ${t.legs.map(l => `<div class="leg"><div><div class="what ${how(l) ? "c-" + how(l) : ""}">${esc(said(l))}</div>${bkTag(l)}<div class="who">${esc(l.home)} v ${esc(l.away)}</div></div>
         <div class="r"><b class="num">${odd(l.odds)}</b><small class="num">${when(l)}</small></div></div>`).join("")}
       <div class="acts"><button class="btn" data-copy="${k}">COPY</button></div></div>`;
-  }).join("") + `<p class="note">THE NUMBER keeps total odds between 6 and 10. THE ONE is one pick at 1.50 or more. Both mix kinds of bet and never take a leg under 1.25. No system wins every day.</p>`;
+  }).join("") + `<p class="note">${which === "climb" ? "THE NUMBER keeps total odds between 6 and 10" : "THE ONE is one pick at 1.50 or more"}. It mixes kinds of bet and never takes a leg under 1.25. No system wins every day.</p>`;
 }
 
 function renderSlip() {
@@ -396,27 +406,40 @@ function renderSlip() {
 
 
 // ------------------------------------------------------------ MY SLIP from a target: "give me odds of about 5"
-// Only matches that haven't started. THE MACHINE's own picks first, then where it leans, then its other ways to
-// play a match; one pick per match, never a leg under 1.25; as few legs as it can; the total at the target or
+// Only matches that haven't started. 12 Dec (Michael): its eyes are on the "more from this match" picks, the other
+// ways THE MACHINE rates to play a match (RELEVANT matches first), and never the main picks or a leg of THE NUMBER or
+// THE ONE, so the slip is its own thing. Only when those can't reach the target does it also use the main picks,
+// and it says so. One pick per match, never a leg under 1.25, as few legs as it can, the total at the target or
 // just above it. Every case gets a plain answer (see slipFor's "say").
 const FLOOR = 1.25, MAX_TARGET = 200, MAX_LEGS = 10;
 function slipFor(target, picks, now = Date.now()) {
+  const tk = new Set(["climb", "anchor"].flatMap(k => (today()[k]?.legs || []).map(l => legKey(l.fixture_id, l.id))));
+  const first = slipFrom(target, picks, now, false, tk);
+  if (!first.short) return first;
+  const wide = slipFrom(target, picks, now, true, tk);
+  if (!wide.options.length || wide.most <= first.most * 1.001) return first;
+  wide.say += " The other ways to play the matches left couldn't reach it alone, so it also uses THE MACHINE's main picks.";
+  return wide;
+}
+function slipFrom(target, picks, now, wide, tk) {
   if (!Number.isFinite(target) || target <= 1) return {say: "Type the total odds you want, like 2 or 5.", options: []};
   if (target > MAX_TARGET) return {say: `That's more than ${MAX_TARGET}. A slip that long rarely holds together, so try ${MAX_TARGET} or less.`, options: []};
   const open = picks.filter(p => st(p) === "" && p.kickoff && new Date(p.kickoff) - now > 5 * 60e3);
   if (!open.length) return {say: "Every match on today's board has started or finished. The next board comes with tonight's run.", options: []};
   const rel = new Set(board().relevant.map(p => p.fixture_id));
-  // each match: its choices, best first. 0 = THE MACHINE's pick on a RELEVANT match, 1 = another way it rates
-  // on a RELEVANT match, 2 = another way on an IRRELEVANT match, 3 = the lean on an IRRELEVANT match last:
-  // in the graded record the leans landed least often (about 4 in 10, against 6 or 7 in 10 for the rest)
+  // each match: its choices, best first. 0 = another way it rates on a RELEVANT match, 1 = another way on an
+  // IRRELEVANT match; only when widened: 2 = THE MACHINE's pick on a RELEVANT match, 3 = the lean on an
+  // IRRELEVANT match (the leans landed least often in the graded record). Legs of THE NUMBER and THE ONE stay
+  // out of the first try too.
   const games = open.map(p => {
     const R = rel.has(p.fixture_id), ch = [];
-    if (p.id && p.odds >= FLOOR) ch.push({p, leg: p, key: legKey(p.fixture_id, p.id), odds: p.odds, rank: R ? 0 : 3});
-    for (const m of (p.more || []).slice(0, 6)) if (m.id && m.odds >= FLOOR && m.id !== p.id)
-      ch.push({p, leg: {...m, home: p.home, away: p.away, kickoff: p.kickoff, fixture_id: p.fixture_id}, key: legKey(p.fixture_id, m.id), odds: m.odds, rank: R ? 1 : 2});
+    for (const m of (p.more || []).slice(0, 6)) { const key = legKey(p.fixture_id, m.id);
+      if (m.id && m.odds >= FLOOR && m.id !== p.id && (wide || !tk.has(key)))
+        ch.push({p, leg: {...m, home: p.home, away: p.away, kickoff: p.kickoff, fixture_id: p.fixture_id}, key, odds: m.odds, rank: R ? 0 : 1}); }
+    if (wide && p.id && p.odds >= FLOOR) ch.push({p, leg: p, key: legKey(p.fixture_id, p.id), odds: p.odds, rank: R ? 2 : 3});
     return ch.sort((a, b) => a.rank - b.rank);
   }).filter(ch => ch.length).sort((a, b) => a[0].rank - b[0].rank);
-  if (!games.length) return {say: "None of the matches left has a pick at 1.25 or more.", options: []};
+  if (!games.length) return {say: "None of the matches left has a pick at 1.25 or more.", options: [], short: true, most: 1};
   const goal = Math.max(target, FLOOR);
   // the biggest total today's matches can reach
   const most = games.reduce((a, ch) => a * Math.max(...ch.map(c => c.odds)), 1);
@@ -431,7 +454,7 @@ function slipFor(target, picks, now = Date.now()) {
     for (const c of games[i]) if (tot * c.odds <= aim * 1.35) { legs.push(c); walk(i + 1, legs, tot * c.odds); legs.pop(); }
     walk(i + 1, legs, tot);   // or leave this match out
   })(0, [], 1);
-  if (!found.length) return {say: `The smallest pick left today is already above ${odd(target * 1.35)}. The closest is one pick:`, options: [[games.flat().sort((a, b) => a.odds - b.odds)[0]]].map(l => ({legs: l, tot: l[0].odds}))};
+  if (!found.length) return {say: `The smallest pick left today is already above ${odd(target * 1.35)}. The closest is one pick:`, options: [[games.flat().sort((a, b) => a.odds - b.odds)[0]]].map(l => ({legs: l, tot: l[0].odds})), most};
   found.sort((a, b) => a.sc - b.sc);
   const seen = new Set(), options = [];
   for (const f of found) { const k = f.legs.map(c => c.key).sort().join(","); if (seen.has(k)) continue; seen.add(k); options.push(f); if (options.length === 3) break; }
@@ -439,14 +462,15 @@ function slipFor(target, picks, now = Date.now()) {
   let say;
   if (target < FLOOR) say = `The Machine never takes a leg under 1.25, so the closest is ${odd(best.tot)}.`;
   else if (most < target * 0.999) say = `The matches left today reach ${odd(most)} at most, so this is the biggest slip it can make.`;
+  else if (best.tot < target * 0.999) say = `With ${MAX_LEGS} picks at most, the matches left reach ${odd(best.tot)}, so this is the biggest slip it can make.`;
   else if (best.tot > target * 1.12) say = `It can't hit ${odd(target)} exactly with the matches left. The closest is ${odd(best.tot)}.`;
-  else say = `${best.legs.length} ${best.legs.length === 1 ? "pick" : "picks"} for ${odd(best.tot)}.${best.legs.every(c => c.rank === 0) ? " All of them are THE MACHINE's own picks." : best.legs.some(c => c.rank > 0) ? " Some are other ways it rates to play a match." : ""}`;
-  return {say, options};
+  else say = `${best.legs.length} ${best.legs.length === 1 ? "pick" : "picks"} for ${odd(best.tot)}.${wide ? "" : " All of them are other ways THE MACHINE rates to play a match."}`;
+  return {say, options, most: best.tot, short: best.tot < target * 0.999};
 }
 let built = null, builtI = 0, wanted = store.get("bb-target") || "";
 function buildBox() {
   const o = built?.options?.[builtI];
-  return `<div class="build"><div class="lbl">BUILD A SLIP</div><div class="say" style="margin-top:8px">How many odds do you want? It builds today's slip from the matches that haven't started.</div>
+  return `<div class="build"><div class="lbl">BUILD A SLIP</div><div class="say" style="margin-top:8px">How many odds do you want? It builds one from the other ways THE MACHINE rates to play the matches that haven't started.</div>
     <div class="in"><input id="tgt" inputmode="decimal" placeholder="e.g. 5.00" value="${esc(wanted)}"><button class="btn go" data-build="go">BUILD</button></div>
     <div class="chips">${[2, 3, 5, 10, 20].map(v => `<button data-build="${v}">${v}.00</button>`).join("")}</div>
     ${built ? `<div class="say">${esc(built.say)}</div>` : ""}
@@ -528,6 +552,8 @@ document.addEventListener("click", e => {
   if (ad) { buzz(); const s = slip(), k = ad.dataset.add, i = s.indexOf(k); i >= 0 ? s.splice(i, 1) : s.push(k); saveSlip(s); render(); return; }
   if (t.closest("[data-close]") || t.id === "sheet") { history.state?.sheet ? history.back() : closeMatch(); return; }
   const m = t.closest("[data-match]"); if (m) { buzz(); openMatch(m.dataset.match); return; }
+  const tk = t.closest("[data-ticket]");
+  if (tk) { buzz(); which = tk.dataset.ticket; store.set("bb-ticket", which); renderTickets(); if (tab !== "tickets") go("tickets"); return; }
   const tb = t.closest("[data-tab]"); if (tb) { buzz(); go(tb.dataset.tab); return; }
   if (t.closest("[data-name]")) { askName(); return; }
   const sd = t.closest("[data-side]"); if (sd) { buzz(); side = sd.dataset.side; renderPicks(); return; }
