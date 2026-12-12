@@ -138,7 +138,7 @@ function liveFacts(e) {
   const halt = st.state === "post" && st.completed === false;
   return { state: halt ? "halt" : st.state, detail: halt ? (st.description || st.detail || "Suspended") : (st.shortDetail || st.detail),
            clock: c.status?.displayClock,
-           score: `${F.hg}-${F.ag}`, F, scorers: scorers.filter(s => !s[5]).map(s => [s[0], s[1], s[2], s[3]]) };
+           score: `${F.hg}-${F.ag}`, F, scorers: scorers.filter(s => !s[5]).map(s => [s[0], s[1], s[2], s[3]]), goals, cards };
 }
 
 // The ESPN day a match is filed under: its kickoff in US Eastern time (UTC-5).
@@ -252,8 +252,8 @@ async function tickets(env, ctx) {
   for (const d of doc.days || []) for (const k of ["climb", "anchor"]) for (const l of (d[k] && d[k].legs) || []) colour(l, d === day);
   // half-time calls are read before the picks lose their rules to colouring
   let ht = [];
-  try { ht = await halftimeCalls(picks, ev, ctx); } catch (e) { ht = []; }
-  for (const c of ht) for (const o of c.options) { o.kickoff = c.kickoff; colour(o, true); }
+  try { ht = await liveCalls(picks, ev, ctx); } catch (e) { ht = []; }
+  for (const c of ht) for (const o of [...c.options, ...c.earlier.flatMap(x => x.options)]) { o.kickoff = c.kickoff; colour(o, true); }
   for (const p of picks) {
     for (const m of p.more || []) { if (m.live) m.live.event = m.live.event || p.live?.event; colour(m, true); }
     colour(p, true);
@@ -263,99 +263,142 @@ async function tickets(env, ctx) {
   return doc;
 }
 
-// ---------------------------------------------------------------- THE MACHINE at half time
-// 12 Dec 2026 (Michael): a second look at every match on the board when its first half ends. THE MACHINE
-// starts from what it believed before kickoff (its expected goals for each side, published as "lam"; the
-// predicted score where an older board has none) and lets the first half change its mind:
-//   1. how much each side really made: shots on target count most, other shots a little (a rough
-//      expected-goals reading), weighed against what the brain expected for 45 minutes, half and half,
-//      so one wild half moves it but never takes over;
+// ---------------------------------------------------------------- THE MACHINE, live
+// 12 Dec 2026 (Michael): no set minutes. THE MACHINE watches each match on the board while it is played and
+// makes a call at whatever moment what it SEES makes one worth giving. Every time the app asks for the live
+// picture, THE MACHINE reads each match again. It starts from what the brain believed before kickoff (its
+// expected goals for each side, "lam"; the predicted score on an older board) and lets the match so far
+// change its mind:
+//   1. how much each side really made: shots on target count most, other shots a little, weighed against
+//      what the brain expected by that minute, half and half, so a wild spell moves it but never takes over;
 //   2. the score: a side behind pushes (more goals for it, a few more against), a side two up eases off;
 //   3. red cards: ten men make fewer and let in more.
-// Then it plays the second half out in full (every score from 0-0 to 9-9 with its chance) and prices every
-// market still open. The call is the surest market whose price is still worth having (1.25 or more); the
-// rest come as other ways to play it. Each comes with the lowest price worth taking: THE MACHINE's own
-// price with a small margin, because it has no bookmaker's live price to read. Each is settled live by
-// the same kind of rule as every other pick.
-const HT_FLOOR = 1.25, HT_SURE = 0.5;
+// Then it plays the rest of the match out (every score, with its chance) and prices every market still open.
+// What makes a moment worth a call (worthIt): a goal, a red card, half time, one side pushing (three more shots
+// on target than the other since the last call), or, for a first call, shots far from what it expected. Calls
+// are at least LIVE_GAP minutes apart, none after 88'. The call is the surest market whose price is still worth
+// having (1.25 or more); late in a match most markets are all but settled, and then THE MACHINE stays quiet.
+// Each call carries the lowest price worth taking (its own price with a small margin; it has no bookmaker's
+// live price), stays open LIVE_OPEN minutes or until the next goal, and is settled live like every other pick.
+// Calls are kept for six hours, so everyone sees the same call and it never changes after its moment.
+const LIVE_FLOOR = 1.25, LIVE_SURE = 0.5, LIVE_GAP = 6, LIVE_OPEN = 8;
 const pois = (l, n = 10) => { const out = [Math.exp(-l)]; for (let k = 1; k < n; k++) out.push(out[k - 1] * l / k); return out; };
-async function htStats(ev, F, ctx) {
-  // the shot numbers at half time are kept for six hours, so a call made at the break stays the same after it
-  const cache = typeof caches !== "undefined" ? caches.default : null, key = new Request("https://vigil-cache.internal/halftime/" + ev);
-  const now = ["hs", "as_", "hst", "ast"].every(k => Number.isFinite(F[k])) ? { hs: F.hs, as_: F.as_, hst: F.hst, ast: F.ast } : null;
-  if (cache) {
-    const hit = await cache.match(key); if (hit) return hit.json();
-    if (now) { const put = cache.put(key, new Response(JSON.stringify(now), { headers: { "Cache-Control": "public, max-age=21600" } }));
-      if (ctx?.waitUntil) ctx.waitUntil(put); else await put; }
-  }
-  return now;
+async function liveKept(ev, calls, ctx) {
+  const cache = typeof caches !== "undefined" ? caches.default : null; if (!cache) return calls || [];
+  const key = new Request(`https://vigil-cache.internal/live/${ev}`);
+  if (!calls) { const hit = await cache.match(key); return hit ? (await hit.json()).calls || [] : []; }
+  const put = cache.put(key, new Response(JSON.stringify({ calls }), { headers: { "Cache-Control": "public, max-age=21600" } }));
+  if (ctx?.waitUntil) ctx.waitUntil(put); else await put;
+  return calls;
 }
-function htRead(p, F, shots) {
+function worthIt(p, last, r, m, atHT) {
+  if (m > 88) return null;
+  const sc = r.H + r.A;
+  if (last && m - last.m < LIVE_GAP && !(atHT && last.at !== "HT")) return null;
+  const ago = last || { H: 0, A: 0, rd: 0, hst: 0, ast: 0, at: "" };
+  // something that happened long before THE MACHINE first saw the match is no news: the read covers it
+  const fresh = t => last || m - t <= 5;
+  if (r.rd > ago.rd && fresh(r.redAt)) return "A red card changes it.";
+  if (sc > ago.H + ago.A && fresh(r.goalAt)) return `${r.lastGoal === 1 ? p.home : p.away} just scored.`;
+  if (atHT && ago.at !== "HT") return "Half time.";
+  if (r.shots && last && last.hst !== null) {
+    const dh = r.shots.hst - last.hst, da = r.shots.ast - last.ast;
+    if (dh >= da + 3) return `${p.home} are pushing: ${dh} more shots on target since the last call.`;
+    if (da >= dh + 3) return `${p.away} are pushing: ${da} more shots on target since the last call.`;
+  }
+  if (!last && m >= 25 && r.ln.some(x => Math.abs(x - 1) >= 0.25)) return "The shots don't match what it expected before kickoff.";
+  if (!last && m >= 25 && (sc || r.rd)) return "";   // first seen late, with the match already changed: the read says how
+  return null;
+}
+// the share of a match's goals expected by minute m: 45 in the first half, 55 in the second
+const byMinute = m => m <= 45 ? 0.45 * m / 45 : 0.45 + 0.55 * Math.min(m - 45, 45) / 45;
+function readAt(p, e, m, shots) {
   let [lh, la] = Array.isArray(p.lam) && p.lam.length === 2 ? p.lam.map(Number) : [1.45, 1.15];
   if (!Array.isArray(p.lam) && /^\d+-\d+$/.test(p.predicted || "")) { const [a, b] = p.predicted.split("-").map(Number); lh = (lh + a + 0.35) / 2; la = (la + b + 0.3) / 2; }
   lh = Math.max(lh, 0.2); la = Math.max(la, 0.2);
-  const h1 = F.hg1 || 0, a1 = F.ag1 || 0;
-  // 1. what each side made in the first half, against what was expected of it
+  const upto = x => x[1] === 1 ? m >= 45 || x[0] <= m : x[0] <= m && m > 45;
+  const g = (e.goals || []).filter(upto), H = g.filter(x => x[2] === 1).length, A = g.length - H;
+  const reds = (e.cards || []).filter(x => x[3] && upto(x)), hr = reds.some(x => x[2] === 1), ar = reds.some(x => x[2] === 2);
+  const so = byMinute(m), rest = (1 - so) * 1.05;   // 1.05: added time
+  // 1. what each side made so far, against what was expected of it by now
   const made = shots ? [0.32 * shots.hst + 0.06 * Math.max(shots.hs - shots.hst, 0), 0.32 * shots.ast + 0.06 * Math.max(shots.as_ - shots.ast, 0)]
-                     : [0.7 * h1 + 0.3 * 0.45 * lh, 0.7 * a1 + 0.3 * 0.45 * la];
-  const lean = (x, l) => Math.min(1.6, Math.max(0.6, (x + 0.45 * l) / (0.9 * l)));
-  let rh = 0.55 * lh * lean(made[0], lh), ra = 0.55 * la * lean(made[1], la);
+                     : [0.7 * H + 0.3 * so * lh, 0.7 * A + 0.3 * so * la];
+  const lean = (x, l) => Math.min(1.6, Math.max(0.6, (x + so * l) / (2 * so * l)));
+  let rh = rest * lh * lean(made[0], lh), ra = rest * la * lean(made[1], la);
   // 2. the score
-  const d = h1 - a1;
+  const d = H - A;
   if (d < 0) { rh *= 1.12; ra *= 1.05; } else if (d > 0) { ra *= 1.12; rh *= 1.05; }
   if (d >= 2) rh *= 0.9; if (d <= -2) ra *= 0.9;
   // 3. red cards
-  if (F.hr1) { rh *= 0.7; ra *= 1.25; } if (F.ar1) { ra *= 0.7; rh *= 1.25; }
-  // the second half, every score
-  const ph = pois(rh), pa = pois(ra), chance = f => { let s = 0; for (let i = 0; i < 10; i++) for (let j = 0; j < 10; j++) if (f(h1 + i, a1 + j, i, j)) s += ph[i] * pa[j]; return s; };
-  const t1 = h1 + a1, opts = [];
+  if (hr) { rh *= 0.7; ra *= 1.25; } if (ar) { ra *= 0.7; rh *= 1.25; }
+  // the rest of the match, every score
+  const h2 = (e.goals || []).filter(x => x[1] === 2 && upto(x)), H2 = h2.filter(x => x[2] === 1).length, A2 = h2.length - H2;
+  const ph = pois(rh), pa = pois(ra), chance = f => { let s = 0; for (let i = 0; i < 10; i++) for (let j = 0; j < 10; j++) if (f(H + i, A + j, H2 + i, A2 + j)) s += ph[i] * pa[j]; return s; };
+  const t = H + A, opts = [];
   const add = (id, label, market, selection, win, f) => opts.push({ id, label, market, selection, win, p: chance(f) });
-  for (let k = t1; k <= t1 + 2; k++) add(`ft-over-${k}-5`, `Over ${k}.5 Goals`, "Total Goals", `Over ${k}.5`, `(tg > ${k}.5)`, (h, a) => h + a > k + 0.5);
-  for (let k = t1 + 1; k <= t1 + 3; k++) add(`ft-under-${k}-5`, `Under ${k}.5 Goals`, "Total Goals", `Under ${k}.5`, `(tg < ${k}.5)`, (h, a) => h + a < k + 0.5);
-  add("2h-over-0-5", "2nd Half: Over 0.5 Goals", "2nd Half - Total", "Over 0.5", "(tg2 > 0.5)", (h, a, i, j) => i + j > 0);
-  add("2h-over-1-5", "2nd Half: Over 1.5 Goals", "2nd Half - Total", "Over 1.5", "(tg2 > 1.5)", (h, a, i, j) => i + j > 1);
-  add("2h-under-1-5", "2nd Half: Under 1.5 Goals", "2nd Half - Total", "Under 1.5", "(tg2 < 1.5)", (h, a, i, j) => i + j < 2);
+  for (let k = t; k <= t + 2; k++) add(`ft-over-${k}-5`, `Over ${k}.5 Goals`, "Total Goals", `Over ${k}.5`, `(tg > ${k}.5)`, (h, a) => h + a > k + 0.5);
+  for (let k = t + 1; k <= t + 3; k++) add(`ft-under-${k}-5`, `Under ${k}.5 Goals`, "Total Goals", `Under ${k}.5`, `(tg < ${k}.5)`, (h, a) => h + a < k + 0.5);
+  if (m === 45) {
+    add("2h-over-0-5", "2nd Half: Over 0.5 Goals", "2nd Half - Total", "Over 0.5", "(tg2 > 0.5)", (h, a, i, j) => i + j > 0);
+    add("2h-over-1-5", "2nd Half: Over 1.5 Goals", "2nd Half - Total", "Over 1.5", "(tg2 > 1.5)", (h, a, i, j) => i + j > 1);
+    add("2h-under-1-5", "2nd Half: Under 1.5 Goals", "2nd Half - Total", "Under 1.5", "(tg2 < 1.5)", (h, a, i, j) => i + j < 2);
+  }
   add("dc-1x", `${p.home} or draw`, "Double Chance", "Home or Draw", "(hg >= ag)", (h, a) => h >= a);
   add("dc-x2", `${p.away} or draw`, "Double Chance", "Away or Draw", "(ag >= hg)", (h, a) => a >= h);
   add("dc-12", `${p.home} or ${p.away} to win`, "Double Chance", "Home or Away", "(hg != ag)", (h, a) => h !== a);
   add("win-1", `${p.home} to win`, "Match Result", "Home", "(hg > ag)", (h, a) => h > a);
   add("win-2", `${p.away} to win`, "Match Result", "Away", "(ag > hg)", (h, a) => a > h);
+  add("draw", "Draw", "Match Result", "Draw", "(hg == ag)", (h, a) => h === a);
   add("btts-yes", "Both teams to score", "Both Teams To Score", "Yes", "((hg > 0) & (ag > 0))", (h, a) => h > 0 && a > 0);
   add("btts-no", "Not both teams to score", "Both Teams To Score", "No", "(~((hg > 0) & (ag > 0)))", (h, a) => !(h > 0 && a > 0));
-  add("2h-home-scores", `${p.home} to score in the 2nd half`, "2nd Half - Home Total", "Over 0.5", "(hg2 > 0.5)", (h, a, i) => i > 0);
-  add("2h-away-scores", `${p.away} to score in the 2nd half`, "2nd Half - Away Total", "Over 0.5", "(ag2 > 0.5)", (h, a, i, j) => j > 0);
-  const live = opts.filter(o => o.p >= HT_SURE && o.p <= 0.95).map(o => ({ ...o, odds: Math.ceil(100 / (o.p * 0.97)) / 100 }))
-    .filter(o => o.odds >= HT_FLOOR).sort((x, y) => y.p - x.p);
+  add("home-again", `${p.home} to score ${H ? "again" : ""}`.trim(), "Home Total", `Over ${H}.5`, `(hg > ${H}.5)`, h => h > H);
+  add("away-again", `${p.away} to score ${A ? "again" : ""}`.trim(), "Away Total", `Over ${A}.5`, `(ag > ${A}.5)`, (h, a) => a > A);
+  const live = opts.filter(o => o.p >= LIVE_SURE && o.p <= 0.95).map(o => ({ ...o, odds: Math.ceil(100 / (o.p * 0.97)) / 100 }))
+    .filter(o => o.odds >= LIVE_FLOOR).sort((x, y) => y.p - x.p);
   // the read, in words
   const why = [];
   if (shots) {
     const [s1, s2] = [shots.hst, shots.ast];
-    if (s1 >= s2 + 3) why.push(`${p.home} had ${s1} shots on target to ${s2}`); else if (s2 >= s1 + 3) why.push(`${p.away} had ${s2} shots on target to ${s1}`);
-    else if (s1 + s2 <= 2) why.push(`only ${s1 + s2} ${s1 + s2 === 1 ? "shot" : "shots"} on target in the first half`); else why.push(`${s1} shots on target to ${s2}, an even half`);
+    if (s1 >= s2 + 3) why.push(`${p.home} have ${s1} shots on target to ${s2}`); else if (s2 >= s1 + 3) why.push(`${p.away} have ${s2} shots on target to ${s1}`);
+    else if (s1 + s2 <= 2) why.push(`only ${s1 + s2} ${s1 + s2 === 1 ? "shot" : "shots"} on target so far`); else why.push(`${s1} shots on target to ${s2}, even so far`);
   }
-  if (F.hr1) why.push(`${p.home} are down to ten`); if (F.ar1) why.push(`${p.away} are down to ten`);
+  if (hr) why.push(`${p.home} are down to ten`); if (ar) why.push(`${p.away} are down to ten`);
   if (d < 0) why.push(`${p.home} have to come out`); else if (d > 0) why.push(`${p.away} have to come out`);
-  const k = (rh + ra) / (0.55 * (lh + la));
-  why.push(k > 1.1 ? "it now expects more goals after the break than it did before kickoff" : k < 0.9 ? "it now expects fewer goals after the break than it did before kickoff" : "it expects the second half to go about as it thought before kickoff");
-  const say = why.join(", ").replace(/^./, c => c.toUpperCase()) + ".";
-  return { exp: [Math.round(rh * 100) / 100, Math.round(ra * 100) / 100], say, exact: !!shots, options: live.slice(0, 6) };
+  const k = (rh + ra) / (rest * (lh + la));
+  why.push(k > 1.1 ? "it now expects more goals from here than it did before kickoff" : k < 0.9 ? "it now expects fewer goals from here than it did before kickoff" : "it expects the rest to go about as it thought before kickoff");
+  const at = x => x ? (x[1] === 1 ? Math.min(x[0], 45) : x[0]) : 0, lg = g.at(-1)?.[2] || 0, goalAt = at(g.at(-1)), redAt = at(reds.at(-1)), ln = [lean(made[0], lh), lean(made[1], la)];
+  return { score: `${H}-${A}`, say: why.join(", ").replace(/^./, c => c.toUpperCase()) + ".", exact: !!shots, options: live.slice(0, 6),
+    H, A, rd: reds.length, ln, lastGoal: lg, goalAt, redAt, shots };
 }
-async function halftimeCalls(picks, ev, ctx) {
+async function liveCalls(picks, ev, ctx) {
   const out = [];
   for (const p of picks) {
     const e = p.live?.event && ev[p.live.event];
     if (!e || !(e.state === "in" || e.state === "post")) continue;
-    const half = liveMinute(e.detail)[1], atHT = /^HT$|half/i.test(e.detail || "");
-    if (e.state === "in" && !atHT && half !== 2) continue;   // the first half isn't over
-    const shots = await htStats(p.live.event, atHT ? e.F : {}, ctx);
-    const r = htRead(p, e.F, shots);
-    if (!r.options.length) continue;
-    out.push({ fixture_id: p.fixture_id, event: p.live.event, slug: p.live.slug, home: p.home, away: p.away, competition: p.competition,
-      kickoff: p.kickoff, home_logo: p.home_logo, away_logo: p.away_logo, ht: `${e.F.hg1 || 0}-${e.F.ag1 || 0}`, read: r.say, exact: r.exact, exp: r.exp,
-      open: atHT || (e.state === "in" && half === 2 && liveMinute(e.detail)[0] <= 55),
-      options: r.options.map(o => ({ id: o.id, label: o.label, market: o.market, selection: o.selection, odds: o.odds, live: { event: p.live.event, slug: p.live.slug, win: o.win, push: null } })) });
+    const [mi, half] = liveMinute(e.detail), atHT = /^HT$|half/i.test(e.detail || "");
+    const m = atHT ? 45 : half === 2 ? mi : half === 1 ? Math.min(mi, 44) : 0;
+    let calls = await liveKept(p.live.event, null, ctx);
+    if (e.state === "in" && m >= 1) {
+      const F = e.F || {}, shots = ["hs", "as_", "hst", "ast"].every(k => Number.isFinite(F[k])) ? { hs: F.hs, as_: F.as_, hst: F.hst, ast: F.ast } : null;
+      const r = readAt(p, e, m, shots), why = worthIt(p, calls.at(-1), r, m, atHT);
+      if (why !== null && r.options.length) {
+        const at = atHT ? "HT" : m + "'";
+        calls = await liveKept(p.live.event, [...calls, { m, at, H: r.H, A: r.A, rd: r.rd, hst: shots?.hst ?? null, ast: shots?.ast ?? null,
+          score: r.score, read: `${why} ${r.say}`.trim(), exact: r.exact,
+          options: r.options.map(o => ({ id: `${atHT ? "HT" : m}-${o.id}`, label: o.label, market: o.market, selection: o.selection, odds: o.odds, win: o.win })) }].slice(-8), ctx);
+      }
+    }
+    if (!calls.length) continue;
+    const c = calls.at(-1), F = e.F || {};
+    const open = e.state === "in" && m - c.m <= LIVE_OPEN && (F.hg ?? c.H) + (F.ag ?? c.A) === c.H + c.A;
+    const opt = o => ({ id: o.id, label: o.label, market: o.market, selection: o.selection, odds: o.odds,
+      live: { event: p.live.event, slug: p.live.slug, win: o.win, push: null } });
+    out.push({ fixture_id: p.fixture_id, event: p.live.event, home: p.home, away: p.away, competition: p.competition, kickoff: p.kickoff,
+      look: c.m, at: c.at, ht: c.score, read: c.read, exact: c.exact, open, options: c.options.map(opt),
+      // earlier calls on the same match, so a slip that took one still follows it
+      earlier: calls.slice(0, -1).map(x => ({ look: x.m, at: x.at, options: x.options.map(opt) })) });
   }
-  return out.sort((a, b) => b.open - a.open || new Date(a.kickoff) - new Date(b.kickoff));
+  return out.sort((a, b) => b.open - a.open || b.look - a.look || new Date(a.kickoff) - new Date(b.kickoff));
 }
 
 // ---------------------------------------------------------------- alarm clock
