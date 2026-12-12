@@ -410,7 +410,8 @@ function renderSlip() {
 // ways THE MACHINE rates to play a match (RELEVANT matches first), and never the main picks or a leg of THE NUMBER or
 // THE ONE, so the slip is its own thing. Only when those can't reach the target does it also use the main picks,
 // and it says so. One pick per match, never a leg under 1.25, as few legs as it can, the total at the target or
-// just above it. Every case gets a plain answer (see slipFor's "say").
+// just above it. Every case gets a plain answer (see slipFor's "say"). 12 Dec (Michael): ANOTHER gives a really
+// different slip each tap, on other matches with other picks, and only goes back to slip 1 once it runs out.
 const FLOOR = 1.25, MAX_TARGET = 200, MAX_LEGS = 10;
 function slipFor(target, picks, now = Date.now()) {
   const tk = new Set(["climb", "anchor"].flatMap(k => (today()[k]?.legs || []).map(l => legKey(l.fixture_id, l.id))));
@@ -418,7 +419,7 @@ function slipFor(target, picks, now = Date.now()) {
   if (!first.short) return first;
   const wide = slipFrom(target, picks, now, true, tk);
   if (!wide.options.length || wide.most <= first.most * 1.001) return first;
-  wide.say += " The other ways to play the matches left couldn't reach it alone, so it also uses THE MACHINE's main picks.";
+  wide.say = (wide.say + " The other ways to play the matches left couldn't reach it alone, so it also uses THE MACHINE's main picks.").trim();
   return wide;
 }
 function slipFrom(target, picks, now, wide, tk) {
@@ -444,28 +445,53 @@ function slipFrom(target, picks, now, wide, tk) {
   // the biggest total today's matches can reach
   const most = games.reduce((a, ch) => a * Math.max(...ch.map(c => c.odds)), 1);
   const aim = Math.min(goal, most);
-  const found = [];
-  let steps = 0;
-  const score = (legs, tot) => legs.length * 1.2 + legs.reduce((a, c) => a + c.rank * 0.45, 0) + Math.abs(Math.log(tot / aim)) * 9 + (tot < aim * 0.999 ? 50 : 0);
-  (function walk(i, legs, tot) {
-    if (++steps > 400000) return;
-    if (legs.length && tot >= aim * 0.999) { found.push({legs: [...legs], tot, sc: score(legs, tot)}); return; }   // reached it: adding more only overshoots
-    if (i >= games.length || legs.length >= MAX_LEGS) { if (legs.length) found.push({legs: [...legs], tot, sc: score(legs, tot)}); return; }
-    for (const c of games[i]) if (tot * c.odds <= aim * 1.35) { legs.push(c); walk(i + 1, legs, tot * c.odds); legs.pop(); }
-    walk(i + 1, legs, tot);   // or leave this match out
-  })(0, [], 1);
-  if (!found.length) return {say: `The smallest pick left today is already above ${odd(target * 1.35)}. The closest is one pick:`, options: [[games.flat().sort((a, b) => a.odds - b.odds)[0]]].map(l => ({legs: l, tot: l[0].odds})), most};
-  found.sort((a, b) => a.sc - b.sc);
-  const seen = new Set(), options = [];
-  for (const f of found) { const k = f.legs.map(c => c.key).sort().join(","); if (seen.has(k)) continue; seen.add(k); options.push(f); if (options.length === 3) break; }
-  const best = options[0];
+  const sig = legs => legs.map(c => c.key).sort().join(",");
+  // One search = the best slip for the aim. "extra" is what a leg costs on top: nothing for the first slip;
+  // for each ANOTHER, a leg on a match an earlier slip used costs a lot, the same pick again costs more, so
+  // each new slip moves to other matches and other picks, and only shares when the matches run out.
+  function search(order, extra, cap, seen) {
+    let best = null, steps = 0;
+    const score = (legs, tot) => legs.length * 1.2 + legs.reduce((a, c) => a + c.rank * 0.45 + extra(c), 0) + Math.abs(Math.log(tot / aim)) * 9 + (tot < aim * 0.999 ? 50 : 0);
+    const keep = (legs, tot) => { const sc = score(legs, tot); if (best && sc >= best.sc) return; if (seen.has(sig(legs))) return; best = {legs: [...legs], tot, sc}; };
+    (function walk(i, legs, tot) {
+      if (++steps > cap) return;
+      if (legs.length && tot >= aim * 0.999) { keep(legs, tot); return; }   // reached it: adding more only overshoots
+      if (i >= order.length || legs.length >= MAX_LEGS) { if (legs.length) keep(legs, tot); return; }
+      for (const c of order[i]) if (tot * c.odds <= aim * 1.35) { legs.push(c); walk(i + 1, legs, tot * c.odds); legs.pop(); }
+      walk(i + 1, legs, tot);   // or leave this match out
+    })(0, [], 1);
+    return best;
+  }
+  const seen = new Set();
+  const best = search(games, () => 0, 400000, seen);
+  if (!best) return {say: `The smallest pick left today is already above ${odd(target * 1.35)}. The closest is one pick:`, options: [[games.flat().sort((a, b) => a.odds - b.odds)[0]]].map(l => ({legs: l, tot: l[0].odds})), most};
+  seen.add(sig(best.legs));
+  const options = [best], usedFix = new Map(), usedKey = new Set();
+  const note = o => { for (const c of o.legs) { usedFix.set(c.p.fixture_id, (usedFix.get(c.p.fixture_id) || 0) + 1); usedKey.add(c.key); } };
+  note(best);
+  const reached = best.tot >= aim * 0.999, near = Math.max(Math.abs(Math.log(best.tot / aim)), Math.log(1.12));
+  // the next slip: matches no slip has used yet come first, then the least used; picks not used yet first
+  function another() {
+    if (options.length >= 12) return null;
+    // when the target is out of reach, sharing costs less, so the other slips stay near the biggest total
+    const [wf, wk] = reached ? [4, 3] : [0.8, 1.2];
+    const cost = c => (usedFix.get(c.p.fixture_id) || 0) * wf + (usedKey.has(c.key) ? wk : 0);
+    const order = games.map(ch => [...ch].sort((a, b) => cost(a) - cost(b) || a.rank - b.rank))
+      .sort((a, b) => (usedFix.get(a[0].p.fixture_id) || 0) - (usedFix.get(b[0].p.fixture_id) || 0) || a[0].rank - b[0].rank);
+    const o = search(order, cost, 150000, seen);
+    if (!o) return null;
+    if (reached ? (o.tot < aim * 0.999 || Math.abs(Math.log(o.tot / aim)) > near + 1e-9) : o.tot < best.tot * 0.75) return null;   // as close as the first, or not far under the biggest
+    seen.add(sig(o.legs)); note(o); options.push(o);
+    return o;
+  }
+  another();   // a second slip up front, so ANOTHER only shows when there is one
   let say;
   if (target < FLOOR) say = `The Machine never takes a leg under 1.25, so the closest is ${odd(best.tot)}.`;
   else if (most < target * 0.999) say = `The matches left today reach ${odd(most)} at most, so this is the biggest slip it can make.`;
   else if (best.tot < target * 0.999) say = `With ${MAX_LEGS} picks at most, the matches left reach ${odd(best.tot)}, so this is the biggest slip it can make.`;
   else if (best.tot > target * 1.12) say = `It can't hit ${odd(target)} exactly with the matches left. The closest is ${odd(best.tot)}.`;
-  else say = `${best.legs.length} ${best.legs.length === 1 ? "pick" : "picks"} for ${odd(best.tot)}.${wide ? "" : " All of them are other ways THE MACHINE rates to play a match."}`;
-  return {say, options, most: best.tot, short: best.tot < target * 0.999};
+  else say = `${wide ? "" : "Built from the other ways THE MACHINE rates to play a match."}`;
+  return {say, options, another, most: best.tot, short: best.tot < target * 0.999};
 }
 let built = null, builtI = 0, wanted = store.get("bb-target") || "";
 function buildBox() {
@@ -476,7 +502,7 @@ function buildBox() {
     ${built ? `<div class="say">${esc(built.say)}</div>` : ""}
     ${o ? `<div class="prop">${o.legs.map(c => `<div class="leg"><div><div class="what">${esc(said(c.leg))}</div>${bkTag(c.leg)}<div class="who">${esc(c.leg.home)} v ${esc(c.leg.away)} · ${hhmm(c.leg.kickoff)}</div></div>
       <div class="r"><b class="num">${odd(c.odds)}</b></div></div>`).join("")}
-      <div class="total" style="margin:12px 0 0"><span class="lbl">TOTAL</span><span class="o num" style="font-size:26px">${odd(o.tot)}</span></div>
+      <div class="total" style="margin:12px 0 0"><span class="lbl">${built.options.length > 1 ? `SLIP ${builtI + 1} · ` : ""}${o.legs.length} ${o.legs.length === 1 ? "PICK" : "PICKS"}</span><span class="o num" style="font-size:26px">${odd(o.tot)}</span></div>
       <div class="acts">${built.options.length > 1 ? `<button class="btn" data-build="next">ANOTHER</button>` : ""}<button class="btn go" data-build="use">${slip().length ? "REPLACE MY SLIP" : "USE THIS SLIP"}</button></div></div>` : ""}</div>`;
 }
 function runBuild(v) {
@@ -561,7 +587,7 @@ document.addEventListener("click", e => {
   const bd = t.closest("[data-build]");
   if (bd) { buzz(); const a = bd.dataset.build;
     if (a === "go") runBuild($("#tgt")?.value || "");
-    else if (a === "next") { builtI = (builtI + 1) % built.options.length; renderSlip(); }
+    else if (a === "next") { if (builtI + 1 >= built.options.length && !built.another?.()) builtI = 0; else builtI++; renderSlip(); }
     else if (a === "use") { const o = built?.options?.[builtI]; if (o) { saveSlip(o.legs.map(c => c.key)); built = null; render(); window.scrollTo?.(0, 0); } }
     else runBuild(a);
     return; }
