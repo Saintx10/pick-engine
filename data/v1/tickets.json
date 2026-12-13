@@ -177,12 +177,14 @@
      },
      "market": "Handicap",
      "odds": 1.51,
+     "result": "win",
      "selection": "Home (-0.5)"
     }
    ],
    "name": "THE ONE",
    "odds": 1.51,
-   "result": null
+   "result": "win",
+   "settled_odds": 1.51
   },
   "climb": {
    "chance": 0.1036,
@@ -206,6 +208,7 @@
      },
      "market": "Handicap",
      "odds": 1.79,
+     "result": "lose",
      "selection": "Home (0:1)"
     },
     {
@@ -227,6 +230,7 @@
      },
      "market": "Away Team Total Bookings",
      "odds": 1.55,
+     "result": "lose",
      "selection": "Under 2.5"
     },
     {
@@ -248,6 +252,7 @@
      },
      "market": "1X2",
      "odds": 1.55,
+     "result": "win",
      "selection": "Home"
     },
     {
@@ -269,15 +274,121 @@
      },
      "market": "Home Team Total Bookings",
      "odds": 1.4,
+     "result": "win",
      "selection": "Under 2.5"
     }
    ],
    "name": "THE NUMBER",
    "odds": 6.02,
-   "result": null
+   "result": "lose"
   },
   "date": "2026-12-12",
   "made_at": "2026-12-12T01:31+01:00",
   "matches": 39
+ },
+ "2026-12-13": {
+  "anchor": {
+   "chance": 0.5953,
+   "legs": [
+    {
+     "away": "Hamarkameratene",
+     "chance": 0.5953,
+     "competition": "Eliteserien",
+     "fixture_id": 401843510,
+     "home": "Viking FK",
+     "id": "away-team-total-corners-under-3-5",
+     "kickoff": "2026-12-13T17:00:00+01:00",
+     "kind": "corners",
+     "label": "Hamarkameratene Under 3.5 Corners",
+     "live": {
+      "event": "401843510",
+      "player": null,
+      "push": null,
+      "slug": "nor.1",
+      "win": "(ac < 3.5)"
+     },
+     "market": "Away Team Total Corners",
+     "odds": 1.5,
+     "selection": "Under 3.5"
+    }
+   ],
+   "name": "THE ONE",
+   "odds": 1.5,
+   "result": null
+  },
+  "climb": {
+   "chance": 0.1158,
+   "legs": [
+    {
+     "away": "KVC Westerlo",
+     "chance": 0.4754,
+     "competition": "Belgian Pro League",
+     "fixture_id": 401878918,
+     "home": "Club Brugge",
+     "id": "halftime-fulltime-total-home-home-over-2-5",
+     "kickoff": "2026-12-13T16:00:00+01:00",
+     "kind": "goals",
+     "label": "Half-time Club Brugge, full-time Club Brugge and Over 2.5 Goals",
+     "live": {
+      "event": "401878918",
+      "player": null,
+      "push": null,
+      "slug": "bel.1",
+      "win": "(((hg1 > ag1) & (hg > ag)) & (tg > 2.5))"
+     },
+     "market": "Halftime/Fulltime & Total",
+     "odds": 1.88,
+     "selection": "Home/Home & Over 2.5"
+    },
+    {
+     "away": "Athletic Club",
+     "chance": 0.5033,
+     "competition": "La Liga",
+     "fixture_id": 401882774,
+     "home": "Deportivo",
+     "id": "1st-h-res-or-match-res-away",
+     "kickoff": "2026-12-13T16:15:00+01:00",
+     "kind": "result",
+     "label": "Athletic Club leading at half-time or winning at full-time",
+     "live": {
+      "event": "401882774",
+      "player": null,
+      "push": null,
+      "slug": "esp.1",
+      "win": "((hg1 < ag1) | (hg < ag))"
+     },
+     "market": "1st H Res Or Match Res",
+     "odds": 1.77,
+     "selection": "Away"
+    },
+    {
+     "away": "Union St.-Gilloise",
+     "chance": 0.4839,
+     "competition": "Belgian Pro League",
+     "fixture_id": 401878916,
+     "home": "KV Mechelen",
+     "id": "1x2-over-under-away-under-4-5",
+     "kickoff": "2026-12-13T18:30:00+01:00",
+     "kind": "result",
+     "label": "Union St.-Gilloise to win and Under 4.5 Goals",
+     "live": {
+      "event": "401878916",
+      "player": null,
+      "push": null,
+      "slug": "bel.1",
+      "win": "((hg < ag) & (tg < 4.5))"
+     },
+     "market": "1X2 & Over/Under",
+     "odds": 1.82,
+     "selection": "Away & Under 4.5"
+    }
+   ],
+   "name": "THE NUMBER",
+   "odds": 6.06,
+   "result": null
+  },
+  "date": "2026-12-13",
+  "made_at": "2026-12-13T01:32+01:00",
+  "matches": 40
  }
 }
