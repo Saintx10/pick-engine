@@ -240,6 +240,7 @@ details.day>summary::-webkit-details-marker,details.hs>summary::-webkit-details-
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const TZ = "Africa/Lagos";
 const NATIVE = window.VigilApp || null;
+const SHARE_WORD = navigator.share ? "SHARE" : "COPY";   // one button: the phone's share sheet, or copy where there is none
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const fmt = (iso, o) => new Date(iso).toLocaleString("en-GB", {timeZone: TZ, ...o});
 const hhmm = iso => iso ? fmt(iso, {hour: "2-digit", minute: "2-digit"}) : "";
@@ -396,7 +397,7 @@ function lockedCard(x, i) {
     <div class="segs">${legs.map(l => `<i class="${how(l) || (st(l) === "in" ? "in" : "")}"></i>`).join("")}</div>
     ${legs.map(l => `<div class="leg"><div><div class="what ${how(l) ? "c-" + how(l) : ""}">${esc(said(l))}</div>${bkTag(l)}<div class="who">${esc(l.home)} v ${esc(l.away)}</div></div>
       <div class="r"><b class="num">${odd(l.odds)}</b><small class="num">${when(l)}</small></div></div>`).join("")}
-    <div class="acts"><button class="btn" data-lcopy="${x.id}">COPY</button><button class="btn go" data-lshare="${x.id}">SHARE</button></div></div>`;
+    <div class="acts"><button class="btn go" data-lshare="${x.id}">${SHARE_WORD}</button></div></div>`;
 }
 // two taps to lock: the first asks, the second locks (a locked slip can't be undone)
 function armed(btn) {
@@ -482,7 +483,7 @@ function renderTickets() {
       <div class="segs">${t.legs.map(l => `<i class="${how(l) || (st(l) === "in" ? "in" : "")}"></i>`).join("")}</div>
       ${t.legs.map(l => `<div class="leg"><div><div class="what ${how(l) ? "c-" + how(l) : ""}">${esc(said(l))}</div>${bkTag(l)}<div class="who">${esc(l.home)} v ${esc(l.away)}</div></div>
         <div class="r"><b class="num">${odd(l.odds)}</b><small class="num">${when(l)}</small></div></div>`).join("")}
-      <div class="acts"><button class="btn" data-copy="${k}">COPY</button><button class="btn go" data-share="${k}">SHARE</button></div></div>`;
+      <div class="acts"><button class="btn go" data-share="${k}">${SHARE_WORD}</button></div></div>`;
   }).join("") + `<p class="note">${which === "climb" ? "THE NUMBER keeps total odds between 6 and 10" : "THE ONE is one pick at 1.50 or more"}. It mixes kinds of bet and never takes a leg under 1.25. No system wins every day.</p>`;
 }
 
@@ -502,7 +503,7 @@ function renderSlip() {
     <div class="ticket">${legs.map(([k, l]) => `<div class="leg"><div><div class="what ${how(l) ? "c-" + how(l) : ""}">${esc(said(l))}</div>${bkTag(l)}
       <div class="who">${esc(l.home)} v ${esc(l.away)} · ${when(l)}</div></div><div class="r" style="display:flex;align-items:center;gap:10px"><b class="num">${odd(l.odds)}</b>
       <button class="add in" data-add="${esc(k)}" aria-label="Remove">×</button></div></div>`).join("")}</div>
-    <div class="acts"><button class="btn" data-slip="clear">CLEAR</button><button class="btn" data-slip="share">SHARE</button><button class="btn go" data-slip="lock">LOCK IT</button></div>
+    <div class="acts"><button class="btn" data-slip="clear">CLEAR</button><button class="btn" data-slip="share">${SHARE_WORD}</button><button class="btn go" data-slip="lock">LOCK IT</button></div>
     <p class="note" style="margin-top:10px">Once it's locked it can't be changed. You can lock as many slips as you like today.</p>`;
   }
   h += `<div style="margin-top:22px">${buildBox()}</div>`;
@@ -516,7 +517,7 @@ function renderHistory() {
   const past = locks().filter(x => x.date !== boardDate()).sort((a, b) => b.at - a.at);
   const res = x => group(x.legs, null);
   const done = past.filter(x => x.legs.every(l => l.result)), won = done.filter(x => res(x).cls === "win").length, lost = done.filter(x => res(x).cls === "lose").length;
-  let h = `<button class="back" data-tab="slip">‹ MY SLIP</button><div class="hello" style="font-size:24px;margin-bottom:16px">My history</div>`;
+  let h = `<button class="back" data-back>‹ MY SLIP</button><div class="hello" style="font-size:24px;margin-bottom:16px">My history</div>`;
   if (!past.length) { $("#history").innerHTML = h + `<p class="empty">Slips you lock show up here the day after.</p>`; return; }
   h += `<div class="sum3"><div class="fact"><span class="lbl">SLIPS</span><b class="num">${past.length}</b></div><div class="fact"><span class="lbl">LANDED</span><b class="num c-win">${won}</b></div><div class="fact"><span class="lbl">FELL</span><b class="num c-lose">${lost}</b></div></div>`;
   const days = [...new Set(past.map(x => x.date))];
@@ -765,7 +766,10 @@ function closeMatch(quick) {
   if (quick) { el.remove(); return; }
   el.classList.remove("on"); setTimeout(() => el.remove(), 300);
 }
-window.addEventListener("popstate", () => closeMatch());
+window.addEventListener("popstate", e => {
+  const was = !!$("#sheet"); closeMatch();
+  const t = e.state?.tab || "today"; if (!was || t !== tab) go(t, true);
+});
 
 // ------------------------------------------------------------ drawing
 function render() {
@@ -776,8 +780,9 @@ function render() {
   if (document.activeElement?.id !== "tgt") renderSlip();   // never redraw the box while someone is typing in it
   if (openId && $("#sheet")) { const b = $("#sheet .body"), y = b.scrollTop; b.innerHTML = matchView(openId); b.scrollTop = y; }
 }
-function go(t) {
-  if (t === tab) { window.scrollTo({top: 0, behavior: "smooth"}); return; }
+function go(t, back) {
+  if (t === tab) { if (!back) window.scrollTo({top: 0, behavior: "smooth"}); return; }
+  if (!back) history.pushState({tab: t}, "");
   tab = t;
   $$(".screen").forEach(s => s.classList.toggle("on", s.id === "s-" + t));
   $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === (t === "history" ? "slip" : t)));
@@ -805,6 +810,7 @@ document.addEventListener("click", e => {
   const sd = t.closest("[data-side]"); if (sd) { buzz(); side = sd.dataset.side; renderPicks(); return; }
   const f = t.closest("[data-f]"); if (f) { buzz(); filter = f.dataset.f; renderPicks(); return; }
   if (t.closest("[data-hist]")) { buzz(); go("history"); return; }
+  if (t.closest("[data-back]")) { buzz(); history.state?.tab === "history" ? history.back() : go("slip"); return; }
   const lb = t.closest("[data-lbuild]");
   if (lb) { buzz(); const a = lb.dataset.lbuild;
     if (a === "next") { const o = lbuilt?.another?.(); if (o) lbuilt.options.push(o); renderLive(); }
@@ -859,6 +865,7 @@ function share(text, btn) {
 document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "tgt") runBuild(e.target.value);
   if (e.key === "Enter" && e.target.id === "ltgt") { lwant = e.target.value.replace(",", ".").trim(); store.set("bb-ltarget", lwant); lbuilt = liveSlip(parseFloat(lwant)); renderLive(); } });
 window.show = t => go({picks: "picks", live: "live", tickets: "tickets", slip: "slip", history: "history"}[t] || "today");
+history.replaceState({tab: "today"}, "");
 if (location.hash.length > 1) show(location.hash.slice(1));
 const clock = () => { $("#clock").textContent = fmt(Date.now(), {weekday: "short", day: "numeric", month: "short"}).toUpperCase() + " · " + hhmm(Date.now()); countdown(); };
 hello(); showLine(); clock();
