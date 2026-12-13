@@ -709,7 +709,7 @@ function renderLive() {
         <span style="display:flex;align-items:center;gap:10px"><span style="text-align:right"><b class="num" style="color:var(--y);font-size:20px">${odd(top.odds)}</b><span class="take">OR MORE</span></span>${addBtn(c.fixture_id, "ht-" + top.id)}</span></div>
       ${c.options.slice(1).map(m => { const ml = findLeg(legKey(c.fixture_id, "ht-" + m.id)) || m, mh = how(ml);
         return `<div class="opt"><span class="w ${mh ? "c-" + mh : ""}">${esc(m.label)}</span><span style="display:flex;align-items:center"><span class="x num">${odd(m.odds)}</span>${addBtn(c.fixture_id, "ht-" + m.id)}</span></div>`; }).join("")}</div>`; }).join("");
-  h += `<p class="note">The price beside each call is the lowest worth taking: check your bookmaker's live price is at least that. Each call stays open for a few minutes, or until the next goal. THE MACHINE watches while the app is open. No system wins every day.</p>`;
+  h += `<p class="note">Every live call is 1.50 or more. The price beside each call is the lowest worth taking: check your bookmaker's live price is at least that. Each call stays open for a few minutes, or until the next goal. THE MACHINE watches while the app is open. No system wins every day.</p>`;
   $("#live").innerHTML = h;
 }
 // a new call while the app is open: a buzz, and a phone notification when allowed

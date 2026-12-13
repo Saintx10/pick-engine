@@ -277,11 +277,12 @@ async function tickets(env, ctx) {
 // What makes a moment worth a call (worthIt): a goal, a red card, half time, one side pushing (three more shots
 // on target than the other since the last call), or, for a first call, shots far from what it expected. Calls
 // are at least LIVE_GAP minutes apart, none after 88'. The call is the surest market whose price is still worth
-// having (1.25 or more); late in a match most markets are all but settled, and then THE MACHINE stays quiet.
+// having (1.5 or more); late in a match most markets are all but settled, and then THE MACHINE stays quiet.
 // Each call carries the lowest price worth taking (its own price with a small margin; it has no bookmaker's
 // live price), stays open LIVE_OPEN minutes or until the next goal, and is settled live like every other pick.
 // Calls are kept for six hours, so everyone sees the same call and it never changes after its moment.
-const LIVE_FLOOR = 1.25, LIVE_SURE = 0.5, LIVE_GAP = 6, LIVE_OPEN = 8;
+const LIVE_FLOOR = 1.5,   // Michael, 13 Dec: nothing under 1.5 in LIVE
+      LIVE_SURE = 0.5, LIVE_GAP = 6, LIVE_OPEN = 8;
 const pois = (l, n = 10) => { const out = [Math.exp(-l)]; for (let k = 1; k < n; k++) out.push(out[k - 1] * l / k); return out; };
 async function liveKept(ev, calls, ctx) {
   const cache = typeof caches !== "undefined" ? caches.default : null; if (!cache) return calls || [];
@@ -388,6 +389,8 @@ async function liveCalls(picks, ev, ctx) {
           options: r.options.map(o => ({ id: `${atHT ? "HT" : m}-${o.id}`, label: o.label, market: o.market, selection: o.selection, odds: o.odds, win: o.win })) }].slice(-8), ctx);
       }
     }
+    // calls kept from before a change of floor keep only what still clears it
+    calls = calls.map(x => ({ ...x, options: x.options.filter(o => o.odds >= LIVE_FLOOR) })).filter(x => x.options.length);
     if (!calls.length) continue;
     const c = calls.at(-1), F = e.F || {};
     const open = e.state === "in" && m - c.m <= LIVE_OPEN && (F.hg ?? c.H) + (F.ag ?? c.A) === c.H + c.A;
