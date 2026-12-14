@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T00:21+00:00",
+ "updated": "2026-12-14T00:21+00:00",
  "clubs": {
   "Arsenal": [
    {
@@ -29,12 +29,36 @@
   ],
   "Aston Villa": [
    {
+    "player": "Lindelöf",
+    "reason": "doubtful",
+    "news": "Hamstring injury - 75% chance of playing",
+    "chance": 75,
+    "minutes": 1226,
+    "starts": 14
+   },
+   {
     "player": "Onana",
     "reason": "injury",
     "news": "Knee injury - Unknown return date",
     "chance": 0,
     "minutes": 0,
     "starts": 0
+   },
+   {
+    "player": "Garnacho",
+    "reason": "unavailable",
+    "news": "Ineligible to face parent club - Expected back 21 Dec",
+    "chance": 0,
+    "minutes": 34,
+    "starts": 0
+   },
+   {
+    "player": "Goretzka",
+    "reason": "doubtful",
+    "news": "Unspecified injury - 75% chance of playing",
+    "chance": 75,
+    "minutes": 304,
+    "starts": 4
    }
   ],
   "Bournemouth": [
@@ -147,14 +171,6 @@
     "starts": 0
    },
    {
-    "player": "O'Riley",
-    "reason": "doubtful",
-    "news": "Ankle injury - 75% chance of playing",
-    "chance": 75,
-    "minutes": 10,
-    "starts": 0
-   },
-   {
     "player": "Yohanna",
     "reason": "injury",
     "news": "Unspecified injury - Unknown return date",
@@ -185,14 +201,6 @@
     "chance": 0,
     "minutes": 322,
     "starts": 3
-   },
-   {
-    "player": "Andrés",
-    "reason": "suspension",
-    "news": "Suspended until 20 Dec",
-    "chance": 0,
-    "minutes": 810,
-    "starts": 10
    }
   ],
   "Chelsea": [
@@ -211,6 +219,14 @@
     "chance": 0,
     "minutes": 412,
     "starts": 6
+   },
+   {
+    "player": "Caicedo",
+    "reason": "doubtful",
+    "news": "Back injury - 75% chance of playing",
+    "chance": 75,
+    "minutes": 806,
+    "starts": 10
    },
    {
     "player": "João Pedro",
@@ -255,14 +271,6 @@
     "starts": 0
    },
    {
-    "player": "Amenda",
-    "reason": "doubtful",
-    "news": "Calf injury - 75% chance of playing",
-    "chance": 75,
-    "minutes": 360,
-    "starts": 4
-   },
-   {
     "player": "Eccles",
     "reason": "injury",
     "news": "Ankle injury - Unknown return date",
@@ -285,14 +293,6 @@
     "chance": 0,
     "minutes": 487,
     "starts": 6
-   },
-   {
-    "player": "Yirenkyi",
-    "reason": "doubtful",
-    "news": "Unspecified injury - 75% chance of playing",
-    "chance": 75,
-    "minutes": 647,
-    "starts": 8
    }
   ],
   "Crystal Palace": [
@@ -313,6 +313,14 @@
     "starts": 1
    },
    {
+    "player": "Mingueza",
+    "reason": "doubtful",
+    "news": "Unspecified injury - 75% chance of playing",
+    "chance": 75,
+    "minutes": 392,
+    "starts": 5
+   },
+   {
     "player": "Sarr",
     "reason": "injury",
     "news": "Groin injury - Expected back 13 Dec",
@@ -327,14 +335,6 @@
     "chance": 0,
     "minutes": 0,
     "starts": 0
-   },
-   {
-    "player": "Chilwell",
-    "reason": "doubtful",
-    "news": "Illness - 75% chance of playing",
-    "chance": 75,
-    "minutes": 145,
-    "starts": 1
    }
   ],
   "Everton": [
@@ -569,6 +569,14 @@
     "starts": 3
    },
    {
+    "player": "De Ligt",
+    "reason": "doubtful",
+    "news": "Unspecified injury - 75% chance of playing",
+    "chance": 75,
+    "minutes": 256,
+    "starts": 2
+   },
+   {
     "player": "Martinez",
     "reason": "doubtful",
     "news": "Unspecified injury - 25% chance of playing",
@@ -585,20 +593,12 @@
     "starts": 9
    },
    {
-    "player": "Rashford",
+    "player": "Cunha",
     "reason": "doubtful",
-    "news": "Hip injury - 75% chance of playing",
+    "news": "Unspecified injury - 75% chance of playing",
     "chance": 75,
-    "minutes": 352,
-    "starts": 4
-   },
-   {
-    "player": "Mainoo",
-    "reason": "doubtful",
-    "news": "Illness - 75% chance of playing",
-    "chance": 75,
-    "minutes": 832,
-    "starts": 9
+    "minutes": 872,
+    "starts": 10
    },
    {
     "player": "Ugarte",
@@ -652,6 +652,14 @@
    }
   ],
   "Nott'm Forest": [
+   {
+    "player": "Murillo",
+    "reason": "suspension",
+    "news": "Suspended until 27 Dec",
+    "chance": 0,
+    "minutes": 1349,
+    "starts": 15
+   },
    {
     "player": "Savona",
     "reason": "injury",
@@ -745,36 +753,12 @@
     "starts": 2
    },
    {
-    "player": "Reinildo",
-    "reason": "doubtful",
-    "news": "Unspecified injury - 75% chance of playing",
-    "chance": 75,
-    "minutes": 1152,
-    "starts": 13
-   },
-   {
-    "player": "Meunier",
-    "reason": "suspension",
-    "news": "Suspended until 20 Dec",
-    "chance": 0,
-    "minutes": 635,
-    "starts": 9
-   },
-   {
     "player": "E.Le Fée",
     "reason": "injury",
     "news": "Knee injury - Unknown return date",
     "chance": 0,
     "minutes": 1021,
     "starts": 12
-   },
-   {
-    "player": "Diarra",
-    "reason": "doubtful",
-    "news": "Muscular injury - 75% chance of playing",
-    "chance": 75,
-    "minutes": 70,
-    "starts": 0
    },
    {
     "player": "Xhaka",
@@ -801,12 +785,20 @@
     "starts": 0
    },
    {
-    "player": "Brobbey",
+    "player": "Talbi",
     "reason": "doubtful",
-    "news": "Muscular injury - 75% chance of playing",
+    "news": "Hamstring injury - 75% chance of playing",
     "chance": 75,
-    "minutes": 619,
-    "starts": 8
+    "minutes": 501,
+    "starts": 6
+   },
+   {
+    "player": "Isidor",
+    "reason": "doubtful",
+    "news": "Hamstring injury - 75% chance of playing",
+    "chance": 75,
+    "minutes": 629,
+    "starts": 6
    }
   ]
  }

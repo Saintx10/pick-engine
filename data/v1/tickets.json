@@ -309,12 +309,13 @@
      },
      "market": "Away Team Total Corners",
      "odds": 1.5,
+     "result": "lose",
      "selection": "Under 3.5"
     }
    ],
    "name": "THE ONE",
    "odds": 1.5,
-   "result": null
+   "result": "lose"
   },
   "climb": {
    "chance": 0.1158,
@@ -338,6 +339,7 @@
      },
      "market": "Halftime/Fulltime & Total",
      "odds": 1.88,
+     "result": "win",
      "selection": "Home/Home & Over 2.5"
     },
     {
@@ -359,6 +361,7 @@
      },
      "market": "1st H Res Or Match Res",
      "odds": 1.77,
+     "result": "lose",
      "selection": "Away"
     },
     {
@@ -380,15 +383,163 @@
      },
      "market": "1X2 & Over/Under",
      "odds": 1.82,
+     "result": "win",
      "selection": "Away & Under 4.5"
+    }
+   ],
+   "name": "THE NUMBER",
+   "odds": 6.06,
+   "result": "lose"
+  },
+  "date": "2026-12-13",
+  "made_at": "2026-12-13T01:32+01:00",
+  "matches": 40
+ },
+ "2026-12-14": {
+  "anchor": {
+   "chance": 0.5943,
+   "legs": [
+    {
+     "away": "Monza",
+     "chance": 0.5943,
+     "competition": "Serie A",
+     "fixture_id": 401874783,
+     "home": "Juventus",
+     "id": "corners-over-under-under-11-5",
+     "kickoff": "2026-12-14T20:45:00+01:00",
+     "kind": "corners",
+     "label": "Under 11.5 Corners",
+     "live": {
+      "event": "401874783",
+      "player": null,
+      "push": null,
+      "slug": "ita.1",
+      "win": "(tc < 11.5)"
+     },
+     "market": "Corners - Over/Under",
+     "odds": 1.52,
+     "selection": "Under 11.5"
+    }
+   ],
+   "name": "THE ONE",
+   "odds": 1.52,
+   "result": null
+  },
+  "climb": {
+   "chance": 0.1,
+   "legs": [
+    {
+     "away": "Cruz Azul",
+     "chance": 0.5738,
+     "competition": "Liga MX",
+     "fixture_id": 401938872,
+     "home": "Guadalajara",
+     "id": "corner-handicap-away-1-5",
+     "kickoff": "2026-12-14T03:07:00+01:00",
+     "kind": "corners",
+     "label": "Corner handicap: Cruz Azul +1.5",
+     "live": {
+      "event": "401938872",
+      "player": null,
+      "push": null,
+      "slug": "mex.1",
+      "win": "((ac + 1.5) > hc)"
+     },
+     "market": "Corner Handicap",
+     "odds": 1.57,
+     "selection": "Away (+1.5)"
+    },
+    {
+     "away": "OFI Crete",
+     "chance": 0.7193,
+     "competition": "Greek Super League",
+     "fixture_id": 401896711,
+     "home": "Kifisia",
+     "id": "2nd-half-handicap-x-y-home-1-0",
+     "kickoff": "2026-12-14T18:00:00+01:00",
+     "kind": "result",
+     "label": "2nd Half: Kifisia to win or draw (handicap 1:0)",
+     "live": {
+      "event": "401896711",
+      "player": null,
+      "push": null,
+      "slug": "gre.1",
+      "win": "((hg2 + 1) > (ag2 + 0))"
+     },
+     "market": "2nd Half - Handicap X:Y",
+     "odds": 1.26,
+     "selection": "Home (1:0)"
+    },
+    {
+     "away": "Genoa",
+     "chance": 0.648,
+     "competition": "Serie A",
+     "fixture_id": 401875032,
+     "home": "Atalanta",
+     "id": "bookings-handicap-home-plus-1-5",
+     "kickoff": "2026-12-14T18:30:00+01:00",
+     "kind": "cards",
+     "label": "Booking handicap: Atalanta +1.5",
+     "live": {
+      "event": "401875032",
+      "player": null,
+      "push": null,
+      "slug": "ita.1",
+      "win": "((hbk + 1.5) > abk)"
+     },
+     "market": "Bookings Handicap",
+     "odds": 1.4,
+     "selection": "Home +1.5"
+    },
+    {
+     "away": "Monza",
+     "chance": 0.5943,
+     "competition": "Serie A",
+     "fixture_id": 401874783,
+     "home": "Juventus",
+     "id": "corners-over-under-under-11-5",
+     "kickoff": "2026-12-14T20:45:00+01:00",
+     "kind": "corners",
+     "label": "Under 11.5 Corners",
+     "live": {
+      "event": "401874783",
+      "player": null,
+      "push": null,
+      "slug": "ita.1",
+      "win": "(tc < 11.5)"
+     },
+     "market": "Corners - Over/Under",
+     "odds": 1.52,
+     "selection": "Under 11.5"
+    },
+    {
+     "away": "Tottenham Hotspur",
+     "chance": 0.6293,
+     "competition": "Premier League",
+     "fixture_id": 401879205,
+     "home": "Hull City",
+     "id": "home-team-total-bookings-under-2-5",
+     "kickoff": "2026-12-14T21:00:00+01:00",
+     "kind": "cards",
+     "label": "Hull City Under 2.5 Bookings",
+     "live": {
+      "event": "401879205",
+      "player": null,
+      "push": null,
+      "slug": "eng.1",
+      "win": "(hbk < 2.5)"
+     },
+     "market": "Home Team Total Bookings",
+     "odds": 1.44,
+     "selection": "Under 2.5"
     }
    ],
    "name": "THE NUMBER",
    "odds": 6.06,
    "result": null
   },
-  "date": "2026-12-13",
-  "made_at": "2026-12-13T01:32+01:00",
-  "matches": 40
+  "date": "2026-12-14",
+  "made_at": "2026-12-14T01:29+01:00",
+  "matches": 8
  }
 }
