@@ -418,12 +418,14 @@
      },
      "market": "Corners - Over/Under",
      "odds": 1.52,
+     "result": "win",
      "selection": "Under 11.5"
     }
    ],
    "name": "THE ONE",
    "odds": 1.52,
-   "result": null
+   "result": "win",
+   "settled_odds": 1.52
   },
   "climb": {
    "chance": 0.1,
@@ -447,6 +449,7 @@
      },
      "market": "Corner Handicap",
      "odds": 1.57,
+     "result": "lose",
      "selection": "Away (+1.5)"
     },
     {
@@ -468,6 +471,7 @@
      },
      "market": "2nd Half - Handicap X:Y",
      "odds": 1.26,
+     "result": "lose",
      "selection": "Home (1:0)"
     },
     {
@@ -489,6 +493,7 @@
      },
      "market": "Bookings Handicap",
      "odds": 1.4,
+     "result": "win",
      "selection": "Home +1.5"
     },
     {
@@ -510,6 +515,7 @@
      },
      "market": "Corners - Over/Under",
      "odds": 1.52,
+     "result": "win",
      "selection": "Under 11.5"
     },
     {
@@ -531,15 +537,37 @@
      },
      "market": "Home Team Total Bookings",
      "odds": 1.44,
+     "result": "lose",
      "selection": "Under 2.5"
     }
    ],
    "name": "THE NUMBER",
    "odds": 6.06,
-   "result": null
+   "result": "lose"
   },
   "date": "2026-12-14",
   "made_at": "2026-12-14T01:29+01:00",
   "matches": 8
+ },
+ "2026-12-15": {
+  "anchor": {
+   "chance": null,
+   "legs": [],
+   "name": "THE ONE",
+   "note": "Not enough matches on the board for this ticket today.",
+   "odds": null,
+   "result": null
+  },
+  "climb": {
+   "chance": null,
+   "legs": [],
+   "name": "THE NUMBER",
+   "note": "Not enough matches on the board for this ticket today.",
+   "odds": null,
+   "result": null
+  },
+  "date": "2026-12-15",
+  "made_at": "2026-12-15T01:28+01:00",
+  "matches": 0
  }
 }

@@ -1,7 +1,7 @@
 {
- "date": "2026-12-14",
+ "date": "2026-12-15",
  "version": "V7, built 2026-12-07",
- "journal": "I am V7. I learned the game from 134,057 matches I was not allowed to see in advance. On who wins, I read matches almost as well as the morning odds (1.0023 against 0.9999, lower is sharper). My single most likely score was the real score 12% of the time. The player I rate most likely to score for a team scored 25% of the time; when I give him 40% or more, 44%. I only name a scorer when I am serious about him. My Goal Range calls run hot (52% said, 47% landed); I mark myself down there. My Double Chance & GG/NG calls run hot (55% said, 50% landed); I mark myself down there. This week 89 of 126 of my calls landed. I was confidently wrong 12 times this week; each is written down and part of my memory. When the signal is weak I say nothing.",
+ "journal": "I am V7. I learned the game from 134,057 matches I was not allowed to see in advance. On who wins, I read matches almost as well as the morning odds (1.0023 against 0.9999, lower is sharper). My single most likely score was the real score 12% of the time. The player I rate most likely to score for a team scored 25% of the time; when I give him 40% or more, 44%. I only name a scorer when I am serious about him. My Goal Range calls run hot (52% said, 47% landed); I mark myself down there. My Double Chance & GG/NG calls run hot (55% said, 50% landed); I mark myself down there. This week 89 of 128 of my calls landed. I was confidently wrong 12 times this week; each is written down and part of my memory. When the signal is weak I say nothing.",
  "calibration": [
   {
    "family": "2nd Half",
@@ -31,7 +31,7 @@
   {
    "family": "Handicap",
    "said": 0.711,
-   "won": 0.71
+   "won": 0.7101
   },
   {
    "family": "Multigoals",
@@ -46,7 +46,7 @@
   {
    "family": "Over/Under",
    "said": 0.7049,
-   "won": 0.7026
+   "won": 0.7027
   },
   {
    "family": "Bookings Handicap",
@@ -56,57 +56,15 @@
   {
    "family": "Draw Or Under X.5",
    "said": 0.6821,
-   "won": 0.6786
+   "won": 0.6787
   },
   {
    "family": "Corners",
    "said": 0.6503,
-   "won": 0.6566
+   "won": 0.6565
   }
  ],
  "blind_spots": [
-  {
-   "day": "2026-12-07",
-   "match": "Guadalajara v Monterrey",
-   "final": "1-1",
-   "what": "73% on Home Team Or GG/NG Yes (NG)",
-   "was_pick": false
-  },
-  {
-   "day": "2026-12-07",
-   "match": "Hibernian v Rangers",
-   "final": "1-2",
-   "what": "78% on Home Team Total Corners Under 5.5",
-   "was_pick": false
-  },
-  {
-   "day": "2026-12-07",
-   "match": "Sevilla v M\u00e1laga",
-   "final": "6-1",
-   "what": "72% on DC & 1st Half Both Teams Score Home/Draw & No",
-   "was_pick": false
-  },
-  {
-   "day": "2026-12-07",
-   "match": "Alverca v Moreirense",
-   "final": "4-2",
-   "what": "75% on Bookings - Over/Under Under 5.5",
-   "was_pick": false
-  },
-  {
-   "day": "2026-12-07",
-   "match": "Panetolikos v Atromitos",
-   "final": "2-1",
-   "what": "78% on Goal Bounds - Home 0-1",
-   "was_pick": false
-  },
-  {
-   "day": "2026-12-07",
-   "match": "Venezia v Sassuolo",
-   "final": "2-1",
-   "what": "78% on Bookings - Over/Under Under 5.5",
-   "was_pick": false
-  },
   {
    "day": "2026-12-08",
    "match": "Birmingham City v Watford",
@@ -148,17 +106,59 @@
    "final": "4-2",
    "what": "90% on Goal Bounds - Away 0-1",
    "was_pick": false
+  },
+  {
+   "day": "2026-12-08",
+   "match": "Aston Villa v Paris Saint-Germain",
+   "final": "1-1",
+   "what": "74% on Corner Handicap Away (+1.5)",
+   "was_pick": false
+  },
+  {
+   "day": "2026-12-08",
+   "match": "Manchester United v RB Leipzig",
+   "final": "1-1",
+   "what": "74% on Home No Bet Away",
+   "was_pick": false
+  },
+  {
+   "day": "2026-12-08",
+   "match": "Blackburn Rovers v Norwich City",
+   "final": "2-2",
+   "what": "73% on Corner Handicap Away (+1.5)",
+   "was_pick": false
+  },
+  {
+   "day": "2026-12-08",
+   "match": "Queens Park Rangers v Wolverhampton Wanderers",
+   "final": "0-1",
+   "what": "73% on Home Team Total Corners Under 6.5",
+   "was_pick": false
+  },
+  {
+   "day": "2026-12-08",
+   "match": "West Ham United v Middlesbrough",
+   "final": "0-2",
+   "what": "79% on Bookings Handicap Home +1.5",
+   "was_pick": false
+  },
+  {
+   "day": "2026-12-08",
+   "match": "AEK Athens v Galatasaray",
+   "final": "3-3",
+   "what": "83% on 2nd Half - Total Under 2.5",
+   "was_pick": false
   }
  ],
  "record": {
   "week": {
-   "graded": 126,
+   "graded": 128,
    "wins": 89,
    "withdrawn": 1
   },
   "all_time": {
-   "graded": 281,
-   "wins": 192,
+   "graded": 289,
+   "wins": 196,
    "withdrawn": 6
   }
  }
