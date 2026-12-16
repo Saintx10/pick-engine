@@ -1,5 +1,5 @@
 {
- "built": "2026-12-15T01:26+01:00",
+ "built": "2026-12-16T01:24+01:00",
  "rules": "R26",
  "products": {
   "Machine": {
@@ -44,16 +44,16 @@
     }
    },
    "vs_closing_line": {
-    "n": 27,
-    "machine": 0.5744,
-    "p_close": 0.571,
+    "n": 31,
+    "machine": 0.573,
+    "p_close": 0.5748,
     "machine_minus_p_close": {
-     "n": 27,
-     "mean": 0.0035,
-     "lo": -0.0386,
-     "hi": 0.0435
+     "n": 31,
+     "mean": -0.0019,
+     "lo": -0.0378,
+     "hi": 0.0334
     },
-    "machine_said_more_than_p_close": 0.0101
+    "machine_said_more_than_p_close": 0.0097
    }
   },
   "The One": {
@@ -96,7 +96,7 @@
     "n": 194,
     "mean": -0.0411,
     "lo": -0.0963,
-    "hi": 0.0145
+    "hi": 0.0131
    },
    "log_loss": 0.6285,
    "brier": 0.2194,
@@ -135,8 +135,8 @@
    "return_per_unit": {
     "n": 194,
     "mean": -0.0982,
-    "lo": -0.1817,
-    "hi": -0.0233
+    "lo": -0.1791,
+    "hi": -0.0196
    }
   },
   "The One": {
@@ -146,8 +146,8 @@
    "landed_minus_said": {
     "n": 8,
     "mean": -0.2376,
-    "lo": -0.4764,
-    "hi": 0.0335
+    "lo": -0.4837,
+    "hi": 0.0313
    },
    "log_loss": 0.7008,
    "brier": 0.2579,
@@ -187,7 +187,7 @@
     "n": 8,
     "mean": -0.4325,
     "lo": -0.86,
-    "hi": 0.0337
+    "hi": 0.0575
    }
   },
   "The Number": {
@@ -197,14 +197,14 @@
    "landed_minus_said": {
     "n": 10,
     "mean": 0.0595,
-    "lo": -0.1264,
-    "hi": 0.2737
+    "lo": -0.1385,
+    "hi": 0.2738
    },
    "legs_move_together": {
     "n": 111,
     "mean": 0.0068,
-    "lo": -0.0273,
-    "hi": 0.0419
+    "lo": -0.0275,
+    "hi": 0.0412
    }
   }
  },
@@ -240,7 +240,7 @@
   "calls_above_normal": {
    "n": 85,
    "mean": 0.0438,
-   "lo": -0.0378,
+   "lo": -0.0353,
    "hi": 0.1186
   },
   "leans_above_normal": {
@@ -253,22 +253,31 @@
  "knew_first": {
   "status": "not enough evidence yet",
   "needed": 150,
-  "n": 26,
+  "n": 30,
   "clv": {
-   "n": 26,
-   "mean": 0.0091,
-   "lo": -0.0062,
-   "hi": 0.0232
+   "n": 30,
+   "mean": 0.0027,
+   "lo": -0.011,
+   "hi": 0.0174
   },
-  "moved_toward": 0.6154,
+  "moved_toward": 0.5667,
   "waiting": {
    "n": 0
   },
   "where": {
-   "calls": 27,
-   "groups_tested": 0,
+   "calls": 31,
+   "groups_tested": 1,
    "found": [],
-   "all": [],
+   "all": [
+    {
+     "axis": "kind",
+     "group": "goals and result",
+     "n": 31,
+     "machine_minus_closing": -0.0019,
+     "p": 0.4672,
+     "survives": false
+    }
+   ],
    "min_calls_per_group": 30,
    "false_discovery_rate": 0.1
   }
