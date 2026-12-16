@@ -595,6 +595,32 @@ function fxForm(team) {
   if (!gp) return null;
   return 1500 + (gp / (gp + 5)) * ((3 * w + d) / gp - 1.35) * 220;
 }
+// ---------------------------------------------------------------- one match's page: form, lineups, numbers
+// The same ESPN match summary THE MACHINE already reads for team sheets (machine/players.py), trimmed to what a
+// match page shows. Lineups appear about an hour before kickoff; the numbers once the match starts.
+const STAT_ROWS = [["possessionPct", "Possession", "%"], ["totalShots", "Shots"], ["shotsOnTarget", "On target"], ["wonCorners", "Corners"],
+  ["foulsCommitted", "Fouls"], ["yellowCards", "Yellow cards"], ["redCards", "Red cards"]];
+async function matchInfo(ctx, slug, id) {
+  if (!/^[a-z0-9.]+$/.test(slug) || !/^\d+$/.test(id)) return { error: "bad match" };
+  let d;
+  try { d = await cachedFetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${slug}/summary?event=${id}`, 60, ctx); }
+  catch (e) { return { error: "no summary" }; }
+  const side = (arr, ha) => (arr || []).find(x => x.homeAway === ha) || {};
+  const comp = d.header?.competitions?.[0]?.competitors || [];
+  const form = { home: side(comp, "home").team?.form || "", away: side(comp, "away").team?.form || "" };
+  const lineup = ha => {
+    const r = side(d.rosters, ha), xi = (r.roster || []).filter(x => x.starter);
+    if (xi.length < 11) return null;
+    const bench = (r.roster || []).filter(x => !x.starter);
+    return { formation: r.formation || "", xi: xi.map(x => ({ n: x.jersey || "", name: x.athlete?.displayName || "", pos: x.position?.abbreviation || "", off: !!x.subbedOut })),
+      on: bench.filter(x => x.subbedIn).map(x => x.athlete?.displayName || "") };
+  };
+  const stat = (ha, k) => (side(d.boxscore?.teams, ha).statistics || []).find(x => x.name === k)?.displayValue;
+  const stats = STAT_ROWS.map(([k, label, unit]) => ({ label, unit: unit || "", home: stat("home", k), away: stat("away", k) }))
+    .filter(x => x.home != null && x.away != null && !(x.home === "0" && x.away === "0"));
+  const started = (d.header?.competitions?.[0]?.status?.type?.state || "pre") !== "pre";
+  return { form, lineups: { home: lineup("home"), away: lineup("away") }, stats: started ? stats : [] };
+}
 async function fixtures(env, ctx, part) {
   const day = lagosDay(), cache = caches.default, key = new Request(`https://blackbox.internal/fixtures/${part}/${day}`);
   const hit = await cache.match(key); if (hit) return hit.json();
@@ -714,6 +740,7 @@ export default {
       } catch (e) { return respond({ error: "bad request" }, 0); }
     }
     if (url.pathname === "/get-app") return getApp(ctx);
+    if (url.pathname === "/api/match") return respond(await matchInfo(ctx, url.searchParams.get("slug") || "", url.searchParams.get("id") || ""), 60);
     if (url.pathname === "/api/fixtures") return respond(await fixtures(env, ctx, Math.min(1, Math.max(0, Number(url.searchParams.get("part")) || 0))), 30);
     if (url.pathname.startsWith("/api/")) return respond({ error: "unknown endpoint" }, 0);
     return env.ASSETS.fetch(request);

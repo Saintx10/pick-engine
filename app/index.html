@@ -36,6 +36,8 @@ img{display:block}
 .screen{display:none}
 .screen.on{display:block;animation:enter .32s cubic-bezier(.2,.7,.2,1)}
 @keyframes enter{from{opacity:0;transform:translateY(10px)}}
+@keyframes fromR{from{opacity:0;transform:translateX(28px)}}@keyframes fromL{from{opacity:0;transform:translateX(-28px)}}
+body[data-dir=r] .screen.on{animation-name:fromR}body[data-dir=l] .screen.on{animation-name:fromL}
 
 /* tab bar */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;
@@ -146,6 +148,23 @@ img{display:block}
   border-radius:24px 24px 0 0;padding:10px 18px calc(env(safe-area-inset-bottom) + 24px);transform:translateY(100%);
   transition:transform .34s cubic-bezier(.2,.8,.2,1);max-width:560px;margin:0 auto}
 .sheet.on .body{transform:none}
+/* a long match page scrolls with the page itself (16 Dec: scrolling back up inside a sheet fought the phone's
+   own pull-to-refresh in the Android app). Short sheets stay as a sheet over the screen. */
+body.paged .screen,body.paged .top,body.paged .tabs{display:none}
+.sheet.page{position:absolute;inset:0 0 auto 0;min-height:100vh;background:var(--bg)}
+.sheet.page .body{position:relative;max-height:none;overflow:visible;border:0;border-radius:0;padding-top:0}
+.sheet.page .mv-top{position:sticky;top:0;z-index:3;background:var(--bg);margin:0 -18px 14px;padding:calc(env(safe-area-inset-top) + 10px) 18px 10px;border-bottom:1px solid var(--line)}
+.sheet.page .grab{display:none}
+.mx .frm{display:flex;gap:4px}.mx .frm i{width:20px;height:20px;border-radius:5px;display:grid;place-items:center;font:700 10px/1 var(--mono);font-style:normal;background:#2c2c29;color:var(--dim)}
+.mx .frm i.W{background:rgba(74,222,128,.18);color:#7fe0a0}.mx .frm i.L{background:rgba(248,113,113,.16);color:#f29a9a}
+.mx .fr{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.mx .st{padding:9px 0;border-bottom:1px solid var(--line)}.mx .st .n{display:flex;justify-content:space-between;font-size:13px}.mx .st .n span{color:var(--dim);font:600 10px/1.6 var(--mono);letter-spacing:.08em}
+.mx .st .v{display:flex;height:5px;border-radius:3px;overflow:hidden;margin-top:6px;background:#2c2c29;gap:2px}.mx .st .v b{background:var(--y)}.mx .st .v s{background:#55554f;text-decoration:none}
+.mx .xi{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}.mx .xi ol{list-style:none;padding:0;margin:0}.mx .xi li{font-size:12.5px;padding:4px 0;color:#c9c8c2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mx .xi li b{display:inline-block;width:22px;color:var(--dim);font:600 10px/1 var(--mono)}.mx .xi li.off{color:var(--dim)}.mx .xi .fm{font:600 10px/1 var(--mono);color:var(--y);letter-spacing:.08em;margin-bottom:6px;display:block}
+.cr{width:15px;height:15px;object-fit:contain;vertical-align:-3px;margin-right:5px}
+.sk{height:62px;border-radius:14px;margin:8px 0;background:linear-gradient(90deg,#161614 20%,#22221f 50%,#161614 80%);background-size:300% 100%;animation:shim 1.3s linear infinite}
+@keyframes shim{to{background-position:-150% 0}}
 .grab{width:38px;height:4px;border-radius:2px;background:#33332f;margin:2px auto 14px}
 .mv-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
 .close{width:34px;height:34px;border-radius:50%;background:var(--s2);font-size:18px;line-height:34px;text-align:center;color:var(--dim)}
@@ -364,6 +383,8 @@ function askName() {
 
 // ------------------------------------------------------------ the day
 let friend = null;   // a slip someone sent with a link (#s=...)
+const ORDER = ["today", "picks", "live", "tickets", "slip"];
+let tx = null;
 let T = null, seen = {}, side = "rel", filter = "all", tab = "today", openId = null, which = store.get("bb-ticket") || "climb";
 const board = () => T?.board || {relevant: [], irrelevant: []};
 const allPicks = () => [...board().relevant, ...board().irrelevant];
@@ -504,10 +525,11 @@ function row(p) {
   const sub = s === "in" ? esc(minute(p) || "LIVE") : s === "" ? fmt(p.kickoff, {weekday: "short"}).toUpperCase() : "FT";
   return `<button class="row ${h ? "b-" + h : ""}${fl}" data-match="${p.fixture_id}">
     <div class="when"><b class="num ${h ? "c-" + h : ""}">${top}</b><small>${sub}</small></div>
-    <div class="mid"><div class="teams">${esc(p.home)} v ${esc(p.away)}</div><div class="pk ${h ? "c-" + h : ""}">${esc(said(p))}</div></div>
+    <div class="mid"><div class="teams">${crestS(p.home_logo)}${esc(p.home)} v ${crestS(p.away_logo)}${esc(p.away)}</div><div class="pk ${h ? "c-" + h : ""}">${esc(said(p))}</div></div>
     <div class="end"><span class="x num">${odd(p.odds)}</span>${pill(p)}</div></button>`;
 }
 
+const crestS = u => u ? `<img class="cr" src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">` : "";
 function renderPicks() {
   const B = board();
   $("#seg").innerHTML = [["rel", `RELEVANT · ${B.relevant.length}`], ["all", `ALL${FX ? " · " + fxAll().length : ""}`]]
@@ -843,6 +865,7 @@ function matchView(fid) {
     ${calls.length ? `<div class="sec" style="margin-top:14px"><span class="lbl">LIVE CALLS IN THIS MATCH</span><span class="lbl">${calls.length}</span></div>` + calls.map(c =>
       `<div class="opt"><span><span class="w">${esc(c.options[0].label)}</span><span class="bk">${esc(c.at)} · ${esc(c.ht)}${c.open ? " · OPEN NOW" : ""}</span></span><span style="display:flex;align-items:center"><span class="x num">${odd(c.options[0].odds)}</span>${addBtn(p.fixture_id, "ht-" + c.options[0].id)}</span></div>`).join("") : ""}
     ${Array.isArray(p.lam) && p.lam.length === 2 ? readBlock(p.lam, p.home, p.away, s !== "" ? (p.score || p.final_score || "") : "") : ""}
+    ${p.live?.slug ? mxBlock(p.live.slug, p.live.event || p.fixture_id, p.home, p.away) : ""}
     ${(p.more || []).length ? `<div class="sec" style="margin-top:8px"><span class="lbl">MORE FROM THIS MATCH</span></div>` +
       p.more.map(m => `<div class="opt"><span><span class="w ${how(m) ? "c-" + how(m) : ""}">${esc(said(m))}</span>${bkTag(m)}</span>
         <span style="display:flex;align-items:center"><span class="x num">${odd(m.odds)}</span>${addBtn(p.fixture_id, m.id)}</span></div>`).join("") : ""}`;
@@ -854,12 +877,24 @@ function openSheet(html, kind) {
   el.className = "sheet"; el.id = "sheet"; el.dataset.kind = kind;
   el.innerHTML = `<div class="body">${html}</div>`;
   document.body.appendChild(el); document.body.style.overflow = "hidden";
+  pageY = window.scrollY; fitSheet(el);
   requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("on")));
   history.pushState({sheet: kind}, "");
+  fillMx();
+}
+// a sheet taller than the screen becomes a page that scrolls with the document, so scrolling back up never
+// fights the Android app's pull-to-refresh (it refreshes only when the page itself is at the top)
+let pageY = 0;
+function fitSheet(el) {
+  el = el || $("#sheet"); if (!el || el.classList.contains("page")) return;
+  if (el.querySelector(".body").scrollHeight > window.innerHeight * 0.9) {
+    el.classList.add("page"); document.body.classList.add("paged"); document.body.style.overflow = ""; window.scrollTo(0, 0);
+  }
 }
 function closeMatch(quick) {
   const el = $("#sheet"); if (!el) return;
   openId = null; fxOpen = null; document.body.style.overflow = "";
+  if (el.classList.contains("page")) { document.body.classList.remove("paged"); el.remove(); window.scrollTo(0, pageY); return; }
   if (quick) { el.remove(); return; }
   el.classList.remove("on"); setTimeout(() => el.remove(), 300);
 }
@@ -990,7 +1025,7 @@ function friendView() {
 // ------------------------------------------------------------ TODAY'S FIXTURES (16 Dec, Michael): every match today
 // in every league Blackbox covers, each with its own read (worker: /api/fixtures)
 let FX = null, fxAt = 0, fxOpen = null;
-const fxAll = () => (FX?.leagues || []).flatMap(l => l.fixtures.map(f => ({...f, league: l.name})));
+const fxAll = () => (FX?.leagues || []).flatMap(l => l.fixtures.map(f => ({...f, league: l.name, slug: l.slug})));
 const fxLive = () => fxAll().some(f => f.state === "in");
 async function loadFx() {
   if (FX && Date.now() - fxAt < (fxLive() ? 60e3 : 300e3)) return;
@@ -999,20 +1034,53 @@ async function loadFx() {
   if (!parts.length) return;
   FX = {date: parts[0].date, leagues: parts.flatMap(x => x.leagues)};
   renderPicks();
-  if (fxOpen && $("#sheet")?.dataset.kind === "fx") { const b = $("#sheet .body"), y = b.scrollTop; b.innerHTML = fxView(fxOpen); b.scrollTop = y; }
+  if (fxOpen && $("#sheet")?.dataset.kind === "fx" && !tx) { const b = $("#sheet .body"), y = b.scrollTop, w = window.scrollY; b.innerHTML = fxView(fxOpen); b.scrollTop = y; window.scrollTo(0, w); fitSheet(); fillMx(); }
 }
 const fxScore = f => f.state !== "pre" && f.home.score != null && f.away.score != null ? `${f.home.score}-${f.away.score}` : "";
 const fxBoard = f => allPicks().find(p => String(p.fixture_id) === f.id);
+// ------------------------------------------------------------ form, numbers and lineups on a match page (worker:
+// /api/match). Fetched when the page opens, kept a minute (half a minute while the match is played).
+const MX = {};
+function mxBlock(slug, id, home, away) {
+  const k = slug + "|" + id;
+  return `<div class="mx" data-mx="${esc(k)}" data-h="${esc(home)}" data-a="${esc(away)}">${MX[k]?.d ? mxHtml(MX[k].d, home, away) : `<div class="sk" style="height:90px"></div>`}</div>`;
+}
+function mxHtml(d, home, away) {
+  if (!d || d.error) return "";
+  let h = "";
+  const fm = x => x ? `<span class="frm">${[...x.slice(-5)].map(c => `<i class="${c}">${c}</i>`).join("")}</span>` : `<span class="lbl">--</span>`;
+  if (d.form?.home || d.form?.away) h += `<div class="sec" style="margin-top:14px"><span class="lbl">FORM · LAST FIVE</span></div>
+    <div class="fr"><span>${esc(home)}</span>${fm(d.form.home)}</div><div class="fr"><span>${esc(away)}</span>${fm(d.form.away)}</div>`;
+  if (d.stats?.length) h += `<div class="sec" style="margin-top:14px"><span class="lbl">THE NUMBERS</span></div>` + d.stats.map(x => {
+    const a = parseFloat(x.home) || 0, b = parseFloat(x.away) || 0, t = a + b || 1;
+    return `<div class="st"><div class="n"><b class="num">${esc(x.home)}${x.unit}</b><span>${esc(x.label.toUpperCase())}</span><b class="num">${esc(x.away)}${x.unit}</b></div>
+      <div class="v"><b style="width:${(a / t) * 100}%"></b><s style="width:${(b / t) * 100}%"></s></div></div>`; }).join("");
+  const L = d.lineups || {}, col = (l, n) => `<div><span class="fm">${esc(n.toUpperCase())}${l.formation ? " · " + esc(l.formation) : ""}</span><ol>${l.xi.map(x =>
+    `<li class="${x.off ? "off" : ""}"><b>${esc(x.n)}</b>${esc(x.name)}</li>`).join("")}</ol>${l.on?.length ? `<span class="bk">ON: ${esc(l.on.join(", "))}</span>` : ""}</div>`;
+  if (L.home && L.away) h += `<div class="sec" style="margin-top:14px"><span class="lbl">LINEUPS</span></div><div class="xi">${col(L.home, home)}${col(L.away, away)}</div>`;
+  else h += `<p class="note">Lineups show here once the teams are named, usually an hour before kickoff.</p>`;
+  return h;
+}
+async function fillMx() {
+  for (const el of $$(".mx[data-mx]")) {
+    const k = el.dataset.mx, c = MX[k], live = /\bpill live\b/.test($("#sheet")?.innerHTML || "");
+    if (c && (c.busy || Date.now() - c.at < (live ? 30e3 : 60e3))) { if (c.d) el.innerHTML = mxHtml(c.d, el.dataset.h, el.dataset.a); continue; }
+    MX[k] = {...c, busy: true};
+    const [slug, id] = k.split("|"), d = await get(`api/match?slug=${encodeURIComponent(slug)}&id=${encodeURIComponent(id)}`);
+    MX[k] = {d: d || c?.d || {error: "none"}, at: Date.now()};
+    for (const now of $$(".mx[data-mx]")) if (now.dataset.mx === k) { now.innerHTML = mxHtml(MX[k].d, now.dataset.h, now.dataset.a); fitSheet(); }
+  }
+}
 function fxRow(f) {
   const r = reads(f.lam[0], f.lam[1], f.home.name, f.away.name), sc = fxScore(f), res = sc ? against(r.lean, sc) : "";
   const sub = f.state === "in" ? esc(f.clock || "LIVE") : f.state === "post" ? "FT" : "";
   return `<button class="row fx ${f.state === "post" && res ? "b-" + res : ""}" data-fx="${esc(f.id)}">
     <div class="when"><b class="num ${res && f.state === "post" ? "c-" + res : ""}">${sc || hhmm(f.kickoff)}</b><small>${sub}</small></div>
-    <div class="mid"><div class="teams">${esc(f.home.name)} v ${esc(f.away.name)}</div><div class="pk ${res ? "c-" + res : ""}">${esc(r.lean.label)}<span class="cs"> · ${r.score}</span></div></div>
+    <div class="mid"><div class="teams">${crestS(f.home.logo)}${esc(f.home.name)} v ${crestS(f.away.logo)}${esc(f.away.name)}</div><div class="pk ${res ? "c-" + res : ""}">${esc(r.lean.label)}<span class="cs"> · ${r.score}</span></div></div>
     <div class="end"><span class="x num">${price(r.lean.p)}</span>${fxBoard(f) ? `<span class="pill">ON BOARD</span>` : f.state === "in" ? `<span class="pill live">LIVE</span>` : ""}</div></button>`;
 }
 function fxList() {
-  if (!FX) return `<p class="empty">Getting today's fixtures…</p>`;
+  if (!FX) return `<div class="sk"></div>`.repeat(6);
   const keep = f => filter === "all" || (filter === "live" && f.state === "in") || (filter === "next" && f.state === "pre") || (filter === "done" && f.state === "post");
   const ls = FX.leagues.map(l => ({...l, list: l.fixtures.filter(keep)})).filter(l => l.list.length);
   if (!ls.length) return `<p class="empty">No matches here right now.</p>`;
@@ -1030,6 +1098,7 @@ function fxView(id) {
     <div class="the ${sc && f.state === "post" ? "b-" + (`${r.score}` === sc.replace(/\s/g, "") ? "win" : "lose") : ""}"><div class="lbl">ITS SCORE</div><div class="pk num" style="font-size:30px">${r.score}</div>
       <span class="bk">or ${esc(r.also.join(", "))}</span></div>
     ${readBlock(f.lam, f.home.name, f.away.name, sc)}
+    ${f.slug ? mxBlock(f.slug, f.id, f.home.name, f.away.name) : ""}
     ${basis ? `<p class="note">${basis}</p>` : ""}
     <p class="note">This is a read, not one of THE MACHINE's picks: only matches on today's board get a pick.</p>`;
 }
@@ -1073,7 +1142,20 @@ const MIND = [
   {name: "Femi", role: "Bisi's partner: rebuilding the brains and reading the match", look: {bg: "#1a1414", skin: "#5c3317", hair: "#151515", style: "fade", shirt: "#7f1d1d", beard: true},
     does: ["Every morning rebuilds each brain from scratch, tests it on the last two weeks without peeking, and keeps it only if it reads them better.",
       "Every Monday builds a full challenger from raw data and judges it on seasons it never saw.", "Reads a live match the way a commentator's sheet does: shots, cards and goals, minute by minute. It doesn't watch video."],
-    now: () => { const n = new Date(Date.now() + 3600e3), h = n.getUTCHours() * 60 + n.getUTCMinutes(); return `Next rebuild ${h < 257 ? "today" : "tomorrow"} at 04:17.`; }}];
+    now: () => { const n = new Date(Date.now() + 3600e3), h = n.getUTCHours() * 60 + n.getUTCMinutes(), u = UPG?.brains?.[0];
+      const next = `Next rebuild ${h < 257 ? "today" : "tomorrow"} at 04:17.`;
+      const lagos = new Date(Date.now() + 3600e3).toISOString().slice(0, 10);
+      return u && u.date === lagos ? `${u.took_over ? "This morning a new match brain took over." : "This morning's new match brain didn't beat the one in charge, so it stays."} ${next}` : next; }}];
+// the morning upgrade log (app/upgrade.json, written after the duels): what happened to each brain
+let UPG = null;
+get("upgrade.json").then(d => { UPG = d; if (tab === "mind") renderMind(); });
+const dayName = d => d ? fmt(d + "T12:00:00", {weekday: "short", day: "numeric", month: "short"}) : "";
+function upgradeLog() {
+  if (!UPG?.brains?.length) return "";
+  return `<div class="sec" style="margin-top:22px"><span class="lbl">THE LAST UPGRADES</span></div>` + UPG.brains.map(b =>
+    `<div class="fr" style="display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px"><span><b>${esc(b.name)}</b><span class="bk">${b.wins} new ${b.wins === 1 ? "brain" : "brains"} took over in ${b.tries} mornings${b.last_win ? ", the last on " + esc(dayName(b.last_win)) : ""}</span></span>
+      <span class="lbl" style="white-space:nowrap;color:${b.took_over ? "var(--y)" : "var(--dim)"}">${b.took_over ? "NEW" : "KEPT"} · ${esc(dayName(b.date).toUpperCase())}</span></div>`).join("");
+}
 let STATS = null;
 async function loadStats() { if (STATS || loadStats.busy) return; loadStats.busy = true; STATS = await get("api/stats"); loadStats.busy = false; if (tab === "mind") renderMind(); }
 function mindCard() {
@@ -1091,7 +1173,7 @@ function renderMind() {
     `<div class="sec" style="margin-top:22px"><span class="lbl">HOW IT GETS BETTER</span></div>
     <div class="cycle"><div><b>Every night</b><span>Bisi grades yesterday's picks against what really happened, and THE MACHINE updates every team's rating and how it prices each kind of bet.</span></div>
     <div><b>Every morning</b><span>Femi rebuilds each brain from scratch and tests it on the last two weeks without peeking. The new one takes over only if it reads them better.</span></div>
-    <div><b>Every Monday</b><span>Femi builds a full challenger from raw data and judges it on whole seasons it never saw. THE MACHINE changes how it thinks only when the challenger proves better.</span></div></div>`;
+    <div><b>Every Monday</b><span>Femi builds a full challenger from raw data and judges it on whole seasons it never saw. THE MACHINE changes how it thinks only when the challenger proves better.</span></div></div>` + upgradeLog();
 }
 
 // ------------------------------------------------------------ drawing
@@ -1101,11 +1183,13 @@ function render() {
   if (!["ltgt"].includes(document.activeElement?.id)) renderLive();
   if (tab === "history") renderHistory();
   if (document.activeElement?.id !== "tgt") renderSlip();   // never redraw the box while someone is typing in it
-  if (openId && $("#sheet")) { const b = $("#sheet .body"), y = b.scrollTop; b.innerHTML = matchView(openId); b.scrollTop = y; }
+  if (openId && $("#sheet") && !tx) { const b = $("#sheet .body"), y = b.scrollTop, w = window.scrollY; b.innerHTML = matchView(openId); b.scrollTop = y; window.scrollTo(0, w); fitSheet(); fillMx(); }
 }
 function go(t, back) {
   if (t === tab) { if (!back) window.scrollTo({top: 0, behavior: "smooth"}); return; }
   if (!back) history.pushState({tab: t}, "");
+  const a = ORDER.indexOf(tab), b = ORDER.indexOf(t);
+  document.body.dataset.dir = a >= 0 && b >= 0 ? (b > a ? "r" : "l") : "";
   tab = t;
   $$(".screen").forEach(s => s.classList.toggle("on", s.id === "s-" + t));
   $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === (t === "history" ? "slip" : t)));
@@ -1218,8 +1302,6 @@ document.addEventListener("pointerdown", e => {
   i.className = "rip"; i.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
   b.appendChild(i); setTimeout(() => i.remove(), 550);
 }, {passive: true});
-const ORDER = ["today", "picks", "live", "tickets", "slip"];
-let tx = null;
 document.addEventListener("touchstart", e => {
   const t = e.touches[0], el = e.target;
   tx = {x: t.clientX, y: t.clientY, top: window.scrollY <= 0, sheet: el.closest("#sheet"), grab: el.closest(".grab,.mv-top"),
@@ -1228,7 +1310,7 @@ document.addEventListener("touchstart", e => {
 document.addEventListener("touchmove", e => {
   if (!tx) return;
   const t = e.touches[0], dx = t.clientX - tx.x, dy = t.clientY - tx.y;
-  if (tx.sheet && tx.grab && dy > 0) { const b = $("#sheet .body"); if (b) { b.style.transition = "none"; b.style.transform = `translateY(${dy}px)`; } tx.drag = dy; return; }
+  if (tx.sheet && tx.grab && dy > 0 && !(tx.sheet.classList.contains("page") && window.scrollY > 0)) { const b = $("#sheet .body"); if (b) { b.style.transition = "none"; b.style.transform = `translateY(${dy}px)`; } tx.drag = dy; return; }
   if (!tx.sheet && tx.top && dy > 0 && Math.abs(dx) < 40 && ["today", "picks", "live"].includes(tab)) {
     let p = $("#ptr"); if (!p) { p = document.createElement("div"); p.id = "ptr"; p.innerHTML = "<i></i>"; document.body.appendChild(p); }
     const k = Math.min(dy, 120); p.style.transform = `translate(-50%,${k * 0.6}px) rotate(${k * 3}deg)`; p.style.opacity = Math.min(1, k / 90); tx.pull = dy;
