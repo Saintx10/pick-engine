@@ -222,6 +222,17 @@ a.btn{text-decoration:none}
 .inst .acts{margin-top:12px}
 .steps{padding-left:22px;line-height:1.6;font-size:14.5px;color:#c9c8c2}.steps li{margin:10px 0}.steps b{color:var(--ink)}
 .about{padding-bottom:10px}
+.bars{display:grid;gap:8px;margin:4px 0 12px}
+.bar{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr auto;gap:10px;align-items:center}
+.bar .t{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#c9c8c2}
+.bar.top .t{color:var(--ink);font-weight:600}
+.bar i{display:block;height:8px;border-radius:6px;background:#2c2c29;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.bar.top i{background:var(--y)}
+.bar b{font-size:13px;color:var(--dim);min-width:38px;text-align:right}
+.xg{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin:0 0 10px;text-align:center}
+.xg b{display:block;font-size:22px}.xg span{display:block;font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lg>summary{list-style:none;cursor:pointer;margin:16px 0 8px}.lg>summary::-webkit-details-marker{display:none}
+.row .cs{color:var(--dim);font-weight:500}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -339,6 +350,7 @@ const board = () => T?.board || {relevant: [], irrelevant: []};
 const allPicks = () => [...board().relevant, ...board().irrelevant];
 const today = () => (T?.days || []).find(d => d.date === T.today) || {};
 async function load() { T = (await get("api/tickets")) || (await get("tickets.json")) || T; render(); if (T) alertNew(); sayHello();
+  loadFx();
   if (friend && T && !friend.shown) { friend.shown = true; openSheet(friendView(), "friend"); } }
 
 // MY SLIP: picks chosen from the board, kept on this phone for the day (and told to the Android app for alerts)
@@ -479,11 +491,12 @@ function row(p) {
 
 function renderPicks() {
   const B = board();
-  $("#seg").innerHTML = [["rel", `RELEVANT · ${B.relevant.length}`], ["irr", `IRRELEVANT · ${B.irrelevant.length}`]]
+  $("#seg").innerHTML = [["rel", `RELEVANT · ${B.relevant.length}`], ["irr", `IRRELEVANT · ${B.irrelevant.length}`], ["all", `ALL${FX ? " · " + fxAll().length : ""}`]]
     .map(([k, n]) => `<button data-side="${k}" class="${side === k ? "on" : ""}">${n}</button>`).join("");
   $("#chips").innerHTML = [["all", "ALL"], ["live", "LIVE"], ["next", "TO PLAY"], ["done", "DONE"]]
     .map(([k, n]) => `<button data-f="${k}" class="${filter === k ? "on" : ""}">${n}</button>`).join("");
   const keep = p => filter === "all" || (filter === "live" && st(p) === "in") || (filter === "next" && st(p) === "") || (filter === "done" && ["win", "lose", "void"].includes(st(p)));
+  if (side === "all") { $("#rows").className = ""; $("#rows").innerHTML = fxList() + howLink("picks"); return; }
   const list = (side === "rel" ? B.relevant : B.irrelevant).filter(keep);
   $("#rows").className = side === "irr" ? "quiet" : "";
   $("#rows").innerHTML = (list.length ? list.map(row).join("") : `<p class="empty">Nothing here right now.</p>`) + howLink("picks");
@@ -794,6 +807,7 @@ function matchView(fid) {
   const crest = (u, n) => u ? `<img src="${esc(u)}" alt="" onerror="this.outerHTML='<span class=ph>${esc((n || "?")[0])}</span>'">` : `<span class="ph">${esc((n || "?")[0])}</span>`;
   const out = [...(p.out?.home || []).map(n => `${n} (${p.home})`), ...(p.out?.away || []).map(n => `${n} (${p.away})`)];
   const sc = s !== "" ? p.score || p.final_score : "";
+  const calls = HT().filter(c => String(c.fixture_id) === String(p.fixture_id)).slice().reverse();
   return `<div class="grab"></div><div class="mv-top"><span class="lbl">${esc(p.competition || "")}</span><button class="close" data-close aria-label="Close">×</button></div>
     <div class="face"><div class="side">${crest(p.home_logo, p.home)}<span>${esc(p.home)}</span></div>
       <div class="score"><b class="num ${h ? "c-" + h : ""}">${sc ? esc(sc) : hhmm(p.kickoff)}</b><small>${s === "in" ? `<span class="pill live">${esc(minute(p) || "LIVE")}</span>` : s === "" ? `<span class="lbl">${fmt(p.kickoff, {weekday: "short", day: "numeric", month: "short"}).toUpperCase()}</span>` : `<span class="lbl">FULL TIME</span>`}</small></div>
@@ -805,6 +819,9 @@ function matchView(fid) {
       <div class="fact"><span class="lbl">ITS SCORE</span><b class="num">${esc(scoreOf(p).score || "--")}</b>${scoreOf(p).also?.length ? `<small class="also">or ${esc(scoreOf(p).also.join(", "))}</small>` : ""}</div>
       ${out.length ? `<div class="fact wide"><span class="lbl">MISSING</span><b style="font-weight:500;font-size:13.5px">${esc(out.join(", "))}</b></div>` : ""}</div>
     ${p.story ? `<p class="story">${esc(p.story)}</p>` : ""}
+    ${calls.length ? `<div class="sec" style="margin-top:14px"><span class="lbl">LIVE CALLS IN THIS MATCH</span><span class="lbl">${calls.length}</span></div>` + calls.map(c =>
+      `<div class="opt"><span><span class="w">${esc(c.options[0].label)}</span><span class="bk">${esc(c.at)} · ${esc(c.ht)}${c.open ? " · OPEN NOW" : ""}</span></span><span style="display:flex;align-items:center"><span class="x num">${odd(c.options[0].odds)}</span>${addBtn(p.fixture_id, "ht-" + c.options[0].id)}</span></div>`).join("") : ""}
+    ${Array.isArray(p.lam) && p.lam.length === 2 ? readBlock(p.lam, p.home, p.away, s !== "" ? (p.score || p.final_score || "") : "") : ""}
     ${(p.more || []).length ? `<div class="sec" style="margin-top:8px"><span class="lbl">MORE FROM THIS MATCH</span></div>` +
       p.more.map(m => `<div class="opt"><span><span class="w ${how(m) ? "c-" + how(m) : ""}">${esc(said(m))}</span>${bkTag(m)}</span>
         <span style="display:flex;align-items:center"><span class="x num">${odd(m.odds)}</span>${addBtn(p.fixture_id, m.id)}</span></div>`).join("") : ""}`;
@@ -821,7 +838,7 @@ function openSheet(html, kind) {
 }
 function closeMatch(quick) {
   const el = $("#sheet"); if (!el) return;
-  openId = null; document.body.style.overflow = "";
+  openId = null; fxOpen = null; document.body.style.overflow = "";
   if (quick) { el.remove(); return; }
   el.classList.remove("on"); setTimeout(() => el.remove(), 300);
 }
@@ -837,10 +854,14 @@ window.addEventListener("popstate", e => {
 // ordinary match (1.45 home goals, 1.15 away). So a lopsided match gets 0-3 or 3-0, an open one 3-2, a tight one
 // 1-0 or 0-0, each fixture its own. The two likeliest other scores show under it.
 const pois = (k, l) => { let p = Math.exp(-l); for (let i = 1; i <= k; i++) p *= l / i; return p; };
-function scoreFor(lh, la) {
+function grid(lh, la) {
   const P = []; let Z = 0;
   for (let h = 0; h < 7; h++) for (let a = 0; a < 7; a++) { let v = pois(h, lh) * pois(a, la); if (h === a && h < 2) v *= 1.08; P.push([h, a, v]); Z += v; }
   P.forEach(x => x[2] /= Z);
+  return P;
+}
+function scoreFor(lh, la) {
+  const P = grid(lh, la);
   const res = ([h, a]) => h > a ? 0 : h === a ? 1 : 2, out = [0, 0, 0];
   P.forEach(x => out[res(x)] += x[2]);
   const side = out.indexOf(Math.max(...out)), cand = P.filter(x => res(x) === side), top = Math.max(...cand.map(x => x[2]));
@@ -848,6 +869,34 @@ function scoreFor(lh, la) {
   const pick = cand.filter(x => x[2] >= 0.55 * top).sort((x, y) => lift(y) - lift(x))[0];
   return {score: pick[0] + "-" + pick[1], also: P.filter(x => x !== pick).sort((x, y) => y[2] - x[2]).slice(0, 2).map(x => x[0] + "-" + x[1]), out};
 }
+// Everything else a match's numbers say, for TODAY'S FIXTURES and the match page: the result it leans to (a
+// double chance when no single result is likely enough, under 45 out of 100), goals over or under 2.5, and
+// whether both teams score. Each with THE MACHINE's own price: the lowest worth taking.
+function reads(lh, la, home, away) {
+  const P = grid(lh, la), sum = f => P.reduce((x, [h, a, v]) => x + (f(h, a) ? v : 0), 0);
+  const o = [["1", home + " to win", (h, a) => h > a], ["X", "Draw", (h, a) => h === a], ["2", away + " to win", (h, a) => a > h]].map(([k, label, ok]) => ({k, label, ok, p: sum(ok)}));
+  const by = [...o].sort((x, y) => y.p - x.p);
+  let lean = by[0];
+  if (lean.p < 0.45) { const two = [by[0], by[1]].sort((x, y) => "1X2".indexOf(x.k) - "1X2".indexOf(y.k)), ks = two.map(x => x.k).join("");
+    lean = {k: ks, label: ks === "12" ? `${home} or ${away}, no draw` : ks === "1X" ? `${home} or draw` : `${away} or draw`, ok: (h, a) => two.some(x => x.ok(h, a)), p: two[0].p + two[1].p}; }
+  const over = sum((h, a) => h + a >= 3), both = sum((h, a) => h > 0 && a > 0);
+  const goals = over >= 0.5 ? {label: "Over 2.5 goals", p: over, ok: (h, a) => h + a >= 3} : {label: "Under 2.5 goals", p: 1 - over, ok: (h, a) => h + a < 3};
+  const btts = both >= 0.5 ? {label: "Both teams score", p: both, ok: (h, a) => h > 0 && a > 0} : {label: "Not both teams score", p: 1 - both, ok: (h, a) => !(h > 0 && a > 0)};
+  return {...scoreFor(lh, la), o, lean, goals, btts, lam: [lh, la]};
+}
+const price = p => p > 0 ? odd(Math.max(1.01, 1 / p)) : "--";
+// how a read stands against a score ("2-1"): "win" or "lose", or "" with no score yet
+const against = (x, sc) => { const m = /^(\d+)\s*-\s*(\d+)$/.exec(String(sc || "").trim()); return m ? (x.ok(+m[1], +m[2]) ? "win" : "lose") : ""; };
+// the read as a block on a match page: a bar for each result with its price, the goals each side should score,
+// and the three lines. Once the match is over (or while it's played) each line shows how it's going.
+function readBlock(lam, home, away, sc) {
+  const r = reads(lam[0], lam[1], home, away), max = Math.max(...r.o.map(x => x.p)), c = x => sc ? "c-" + against(x, sc) : "";
+  return `<div class="sec" style="margin-top:16px"><span class="lbl">THE MACHINE'S READ</span><span class="lbl">ITS PRICE</span></div>
+    <div class="bars">${r.o.map(x => `<div class="bar ${x.p === max ? "top" : ""}"><span class="t ${c(x)}">${esc(x.label)}</span><i style="width:${Math.max(4, Math.round(x.p / max * 100))}%"></i><b class="num">${price(x.p)}</b></div>`).join("")}</div>
+    <div class="xg"><div><b class="num">${lam[0].toFixed(1)}</b><span>${esc(home)}</span></div><div class="lbl">GOALS EXPECTED</div><div><b class="num">${lam[1].toFixed(1)}</b><span>${esc(away)}</span></div></div>
+    ${[r.lean, r.goals, r.btts].map(x => `<div class="opt"><span class="w ${c(x)}">${esc(x.label)}</span><span class="x num">${price(x.p)}</span></div>`).join("")}`;
+}
+
 // Boards made from 17 Dec on carry the night run's own score made the same way (score_rule 2), which also agrees
 // with the pick; older boards get it worked out here from lam.
 function scoreOf(p) {
@@ -878,6 +927,7 @@ const iosSteps = () => sheetTop("ON IPHONE") + `<div class="hello" style="font-s
 // ------------------------------------------------------------ how each screen works: one small link at the bottom
 const HOW = {
   picks: ["PICKS", `<h3>WHAT'S HERE</h3><p>Every match on today's board. <b>RELEVANT</b> matches are the ones THE MACHINE has a firm view on, and each gets its pick. <b>IRRELEVANT</b> matches it watched too, but it only shows where it leans.</p>
+    <h3>ALL</h3><p>Every match today in every league Blackbox covers, each with its own score, the result it leans to, goals and both teams to score. These are reads, not picks. Matches on today's board say <b>ON BOARD</b> and open with their pick.</p>
     <h3>THE PRICE</h3><p>The odds beside a pick are the lowest worth taking. If your bookmaker offers that or more, it's worth it.</p>
     <h3>A MATCH</h3><p>Tap any match for its score, the reason behind the pick, and more ways to play it. Tap <b>+</b> to put a pick on your slip.</p>`],
   tickets: ["TICKETS", `<h3>THE NUMBER</h3><p>A ready-made ticket with total odds between 6 and 10.</p>
@@ -916,6 +966,53 @@ function friendView() {
   return h + `<div class="acts"><button class="btn" data-friend="add">ADD TO MY SLIP</button><button class="btn go" data-friend="lock">LOCK IT</button></div>`;
 }
 
+// ------------------------------------------------------------ TODAY'S FIXTURES (16 Dec, Michael): every match today
+// in every league Blackbox covers, each with its own read (worker: /api/fixtures)
+let FX = null, fxAt = 0, fxOpen = null;
+const fxAll = () => (FX?.leagues || []).flatMap(l => l.fixtures.map(f => ({...f, league: l.name})));
+const fxLive = () => fxAll().some(f => f.state === "in");
+async function loadFx() {
+  if (FX && Date.now() - fxAt < (fxLive() ? 60e3 : 300e3)) return;
+  fxAt = Date.now();
+  const parts = (await Promise.all([0, 1].map(i => get("api/fixtures?part=" + i)))).filter(x => x?.leagues);
+  if (!parts.length) return;
+  FX = {date: parts[0].date, leagues: parts.flatMap(x => x.leagues)};
+  renderPicks();
+  if (fxOpen && $("#sheet")?.dataset.kind === "fx") { const b = $("#sheet .body"), y = b.scrollTop; b.innerHTML = fxView(fxOpen); b.scrollTop = y; }
+}
+const fxScore = f => f.state !== "pre" && f.home.score != null && f.away.score != null ? `${f.home.score}-${f.away.score}` : "";
+const fxBoard = f => allPicks().find(p => String(p.fixture_id) === f.id);
+function fxRow(f) {
+  const r = reads(f.lam[0], f.lam[1], f.home.name, f.away.name), sc = fxScore(f), res = sc ? against(r.lean, sc) : "";
+  const sub = f.state === "in" ? esc(f.clock || "LIVE") : f.state === "post" ? "FT" : "";
+  return `<button class="row fx ${f.state === "post" && res ? "b-" + res : ""}" data-fx="${esc(f.id)}">
+    <div class="when"><b class="num ${res && f.state === "post" ? "c-" + res : ""}">${sc || hhmm(f.kickoff)}</b><small>${sub}</small></div>
+    <div class="mid"><div class="teams">${esc(f.home.name)} v ${esc(f.away.name)}</div><div class="pk ${res ? "c-" + res : ""}">${esc(r.lean.label)}<span class="cs"> · ${r.score}</span></div></div>
+    <div class="end"><span class="x num">${price(r.lean.p)}</span>${fxBoard(f) ? `<span class="pill">ON BOARD</span>` : f.state === "in" ? `<span class="pill live">LIVE</span>` : ""}</div></button>`;
+}
+function fxList() {
+  if (!FX) return `<p class="empty">Getting today's fixtures…</p>`;
+  const keep = f => filter === "all" || (filter === "live" && f.state === "in") || (filter === "next" && f.state === "pre") || (filter === "done" && f.state === "post");
+  const ls = FX.leagues.map(l => ({...l, list: l.fixtures.filter(keep)})).filter(l => l.list.length);
+  if (!ls.length) return `<p class="empty">No matches here right now.</p>`;
+  return ls.map((l, i) => `<details class="lg" ${i < 6 ? "open" : ""}><summary class="sec"><span class="lbl">${esc(l.name)}</span><span class="lbl">${l.list.length}</span></summary>${l.list.map(fxRow).join("")}</details>`).join("");
+}
+function fxView(id) {
+  const f = fxAll().find(x => x.id === String(id)); if (!f) return sheetTop("MATCH") + `<p class="empty">This match isn't on today's list any more.</p>`;
+  const r = reads(f.lam[0], f.lam[1], f.home.name, f.away.name), sc = fxScore(f);
+  const crest = (u, n) => u ? `<img src="${esc(u)}" alt="" onerror="this.outerHTML='<span class=ph>${esc((n || "?")[0])}</span>'">` : `<span class="ph">${esc((n || "?")[0])}</span>`;
+  const basis = f.basis === "form" ? "THE MACHINE has no rating for one of these teams yet, so this read comes from this season's results." :
+    f.basis === "thin" ? "THE MACHINE knows little about these teams yet, so treat this read lightly." : "";
+  return sheetTop(esc(f.league)) + `<div class="face"><div class="side">${crest(f.home.logo, f.home.name)}<span>${esc(f.home.name)}</span></div>
+      <div class="score"><b class="num">${sc || hhmm(f.kickoff)}</b><small>${f.state === "in" ? `<span class="pill live">${esc(f.clock || "LIVE")}</span>` : f.state === "post" ? `<span class="lbl">FULL TIME</span>` : `<span class="lbl">${fmt(f.kickoff, {weekday: "short", day: "numeric", month: "short"}).toUpperCase()}</span>`}</small></div>
+      <div class="side">${crest(f.away.logo, f.away.name)}<span>${esc(f.away.name)}</span></div></div>
+    <div class="the ${sc && f.state === "post" ? "b-" + (`${r.score}` === sc.replace(/\s/g, "") ? "win" : "lose") : ""}"><div class="lbl">ITS SCORE</div><div class="pk num" style="font-size:30px">${r.score}</div>
+      <span class="bk">or ${esc(r.also.join(", "))}</span></div>
+    ${readBlock(f.lam, f.home.name, f.away.name, sc)}
+    ${basis ? `<p class="note">${basis}</p>` : ""}
+    <p class="note">This is a read, not one of THE MACHINE's picks: only matches on today's board get a pick.</p>`;
+}
+
 // ------------------------------------------------------------ drawing
 function render() {
   if (!T || !T.days) { $("#today").innerHTML = `<p class="empty">Nothing to show yet. The board comes with tonight's run.</p>`; return; }
@@ -949,6 +1046,9 @@ document.addEventListener("click", e => {
   if (ad) { buzz(); const s = slip(), k = ad.dataset.add, i = s.indexOf(k); i >= 0 ? s.splice(i, 1) : s.push(k); saveSlip(s); render(); return; }
   if (t.closest("[data-close]") || t.id === "sheet") { history.state?.sheet ? history.back() : closeMatch(); return; }
   const m = t.closest("[data-match]"); if (m) { buzz(); openMatch(m.dataset.match); return; }
+  const fx = t.closest("[data-fx]");
+  if (fx) { buzz(); const f = fxAll().find(x => x.id === fx.dataset.fx);
+    if (f && fxBoard(f)) openMatch(fxBoard(f).fixture_id); else { openSheet(fxView(fx.dataset.fx), "fx"); fxOpen = fx.dataset.fx; } return; }
   const tk = t.closest("[data-ticket]");
   if (tk) { buzz(); which = tk.dataset.ticket; store.set("bb-ticket", which); renderTickets(); if (tab !== "tickets") go("tickets"); return; }
   const tb = t.closest("[data-tab]"); if (tb) { buzz(); go(tb.dataset.tab); return; }

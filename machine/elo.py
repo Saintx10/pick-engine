@@ -29,7 +29,7 @@ import pandas as pd
 from scipy.optimize import minimize
 
 from .history import CACHE as HCACHE, fetch, fetch_extra, season_codes
-from .teams import match, norm
+from .teams import ALIASES, match, norm
 
 ROOT = Path(__file__).resolve().parents[1]
 STATE = ROOT / "data" / "state" / "elo.json"
@@ -328,7 +328,24 @@ def build_and_save():
              "nations": {t: {"r": round(nations.rating(t), 1), "games": nations.games.get(t, 0)} for t in nations.games}}
     STATE.parent.mkdir(parents=True, exist_ok=True)
     STATE.write_text(json.dumps(state))
+    export_app(state)
     return state
+
+
+def export_app(state: dict | None = None) -> None:
+    """app/ratings.json for the app's TODAY'S FIXTURES (16 Dec, Michael): every club and nation by its plain
+    name, with its rating and games played, the goals model, and the ESPN spellings that differ. The worker
+    matches ESPN names to these the way lookup() does (alias, exact, then a unique word match)."""
+    st = state or load_state()
+    if not st:
+        return
+    pack = lambda pool: {norm(n): [round(v["r"]), v["games"]] for n, v in pool.items()}
+    out = {"updated": st["updated"], "home_adv": st["home_adv"], "goals": st["goals"],
+           "clubs": pack(st["clubs"]), "nations": pack(st["nations"]),
+           "alias": {**{norm(k): norm(v) for k, v in ALIASES.items()}, **{norm(k): norm(v) for k, v in ESPN_ALIAS.items()}},
+           "nation_alias": {norm(k): norm(v) for k, v in NATION_ALIAS.items()},
+           "stop": sorted(STOP), "deny": sorted(DENY)}
+    (ROOT / "app" / "ratings.json").write_text(json.dumps(out, separators=(",", ":")))
 
 
 # ------------------------------------------------- European league phase
