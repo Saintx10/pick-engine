@@ -2,7 +2,6 @@
 //   /api/tickets    the two tickets of the day (CLIMB, ANCHOR), each leg settled live
 //   /api/live       the state of the Machine's matches while they are played (ESPN)
 //   /api/headlines  raw headlines about a club, for the team-news reader (Bing News RSS)
-//   /api/alarm      whether the alarm that wakes the Machine can reach GitHub
 // Hourly and nightly alarms dispatch the Machine's runs on GitHub Actions.
 
 // ------------------------------------------------------------------ helpers
@@ -713,15 +712,6 @@ export default {
         else await env.DB.prepare("INSERT OR REPLACE INTO subs (endpoint, phone, at) VALUES (?, ?, ?)").bind(ep, String(b.id || "").slice(0, 24), Date.now()).run();
         return respond({ ok: true }, 0);
       } catch (e) { return respond({ error: "bad request" }, 0); }
-    }
-    if (url.pathname === "/api/alarm") {
-      let github = null;
-      if (env.GH_TOKEN && url.searchParams.has("check")) {  // read-only: can the token see the workflow?
-        const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/daily.yml`, {
-          headers: { Authorization: `Bearer ${env.GH_TOKEN}`, Accept: "application/vnd.github+json", "User-Agent": "vigil-alarm" } });
-        github = r.status;
-      }
-      return respond({ token_set: !!env.GH_TOKEN, github, alarms: Object.keys(ALARMS) }, 0);
     }
     if (url.pathname === "/get-app") return getApp(ctx);
     if (url.pathname === "/api/fixtures") return respond(await fixtures(env, ctx, Math.min(1, Math.max(0, Number(url.searchParams.get("part")) || 0))), 30);

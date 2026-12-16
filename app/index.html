@@ -105,8 +105,6 @@ img{display:block}
 .row .pk{font-size:15px;font-weight:600;margin-top:2px;line-height:1.3}
 .row .end{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .row .x{font-size:15px;font-weight:700;color:var(--y)}
-.quiet .row{background:transparent}
-.quiet .row .pk{font-weight:500}
 .flash{animation:flash 1s ease-out}
 @keyframes flash{30%{box-shadow:0 0 0 3px rgba(243,198,35,.35)}}
 .note{color:var(--dim);font-size:12.5px;line-height:1.6;margin:20px 2px 0}
@@ -512,14 +510,14 @@ function row(p) {
 
 function renderPicks() {
   const B = board();
-  $("#seg").innerHTML = [["rel", `RELEVANT · ${B.relevant.length}`], ["irr", `IRRELEVANT · ${B.irrelevant.length}`], ["all", `ALL${FX ? " · " + fxAll().length : ""}`]]
+  $("#seg").innerHTML = [["rel", `RELEVANT · ${B.relevant.length}`], ["all", `ALL${FX ? " · " + fxAll().length : ""}`]]
     .map(([k, n]) => `<button data-side="${k}" class="${side === k ? "on" : ""}">${n}</button>`).join("");
   $("#chips").innerHTML = [["all", "ALL"], ["live", "LIVE"], ["next", "TO PLAY"], ["done", "DONE"]]
     .map(([k, n]) => `<button data-f="${k}" class="${filter === k ? "on" : ""}">${n}</button>`).join("");
   const keep = p => filter === "all" || (filter === "live" && st(p) === "in") || (filter === "next" && st(p) === "") || (filter === "done" && ["win", "lose", "void"].includes(st(p)));
   if (side === "all") { $("#rows").className = ""; $("#rows").innerHTML = fxList() + howLink("picks"); return; }
-  const list = (side === "rel" ? B.relevant : B.irrelevant).filter(keep);
-  $("#rows").className = side === "irr" ? "quiet" : "";
+  const list = B.relevant.filter(keep);
+  $("#rows").className = "";
   $("#rows").innerHTML = (list.length ? list.map(row).join("") : `<p class="empty">Nothing here right now.</p>`) + howLink("picks");
 }
 
@@ -949,7 +947,7 @@ const iosSteps = () => sheetTop("ON IPHONE") + `<div class="hello" style="font-s
 
 // ------------------------------------------------------------ how each screen works: one small link at the bottom
 const HOW = {
-  picks: ["PICKS", `<h3>WHAT'S HERE</h3><p>Every match on today's board. <b>RELEVANT</b> matches are the ones THE MACHINE has a firm view on, and each gets its pick. <b>IRRELEVANT</b> matches it watched too, but it only shows where it leans.</p>
+  picks: ["PICKS", `<h3>WHAT'S HERE</h3><p><b>RELEVANT</b> matches are the ones THE MACHINE has a firm view on, and each gets its pick.</p>
     <h3>ALL</h3><p>Every match today in every league Blackbox covers, each with its own score, the result it leans to, goals and both teams to score. These are reads, not picks. Matches on today's board say <b>ON BOARD</b> and open with their pick.</p>
     <h3>THE PRICE</h3><p>The odds beside a pick are the lowest worth taking. If your bookmaker offers that or more, it's worth it.</p>
     <h3>A MATCH</h3><p>Tap any match for its score, the reason behind the pick, and more ways to play it. Tap <b>+</b> to put a pick on your slip.</p>`],
@@ -1138,7 +1136,7 @@ document.addEventListener("click", e => {
   if (tk) { buzz(); which = tk.dataset.ticket; store.set("bb-ticket", which); renderTickets(); if (tab !== "tickets") go("tickets"); return; }
   const tb = t.closest("[data-tab]"); if (tb) { buzz(); go(tb.dataset.tab); return; }
   if (t.closest("[data-name]")) { askName(); return; }
-  const sd = t.closest("[data-side]"); if (sd) { buzz(); side = sd.dataset.side; renderPicks(); return; }
+  const sd = t.closest("[data-side]"); if (sd) { buzz(); side = sd.dataset.side === "all" ? "all" : "rel"; renderPicks(); return; }
   const f = t.closest("[data-f]"); if (f) { buzz(); filter = f.dataset.f; renderPicks(); return; }
   if (t.closest("[data-hist]")) { buzz(); go("history"); return; }
   if (t.closest("[data-back-any]")) { buzz(); ["about", "mind"].includes(history.state?.tab) ? history.back() : go("today"); return; }

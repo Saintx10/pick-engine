@@ -72,11 +72,6 @@ jobs:
           git -c user.name="vigil-machine" -c user.email="vigil@users.noreply.github.com" add . 
           git -c user.name="vigil-machine" -c user.email="vigil@users.noreply.github.com" commit -q -m "score model $(date -u +%F)"
           git push -q -f "https://x-access-token:${GH_PUSH}@github.com/${GITHUB_REPOSITORY}.git" models
-      - name: The Machine on itself (journal, Monday report)
-        run: python -m machine.v1.loop report
-      - name: The evidence (blind seasons vs the closing line; scorecard)
-        run: python -m machine.evidence.scorecard --benchmark
-        continue-on-error: true
       - name: The Machine revises its Doctrine (blind trials; adopts at most one change every 28 days)
         run: python -m machine.doctrine.evolve
         continue-on-error: true

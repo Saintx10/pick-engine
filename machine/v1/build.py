@@ -10,7 +10,6 @@ import sys
 
 import pandas as pd
 
-from . import loop
 from . import markets as MK
 from . import memory_v1 as MEM
 from . import score as SC
@@ -31,7 +30,6 @@ def after(ctx: dict | None = None) -> dict:
     MK._ART = None
     SC._ART = None
     MEM.build()
-    loop.report(journal=True)
     return sco
 
 
