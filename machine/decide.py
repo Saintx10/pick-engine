@@ -45,12 +45,28 @@ def apply_adj(base: MatchExpectation, adj: dict, scale: float = 1.0) -> MatchExp
 
 
 def predicted_scores(F: dict, top: int = 3) -> list[dict]:
-    hg, ag = F["hg"], F["ag"]
+    """The match's own score first, then the likeliest others.
+
+    16 Dec (Michael): the plain most-played score made 1-1 and 1-0 everywhere. Now: keep the result the
+    simulations play most often, and among that result's scores close to its top (at least 55 out of every
+    100 of the likeliest), take the one this match makes most unusual against an ordinary match (Poisson
+    1.45 home, 1.15 away goals). The app works it out the same way from lam (scoreFor in app/index.html)."""
+    from scipy.stats import poisson
+    hg, ag = np.asarray(F["hg"]), np.asarray(F["ag"])
     key = hg * 100 + ag
     vals, counts = np.unique(key, return_counts=True)
-    order = np.argsort(-counts)[:top]
     n = len(key)
-    return [{"score": f"{int(vals[i] // 100)}-{int(vals[i] % 100)}", "p": round(counts[i] / n, 3)} for i in order]
+    p = counts / n
+    h, a = vals // 100, vals % 100
+    res = np.sign(h - a)
+    side = max((-1, 0, 1), key=lambda r: p[res == r].sum())
+    inside = res == side
+    best = p[inside].max()
+    lift = p * p / (poisson.pmf(h, 1.45) * poisson.pmf(a, 1.15) + 1e-12)
+    ok = inside & (p >= 0.55 * best)
+    first = int(np.argmax(np.where(ok, lift, -1)))
+    rest = [i for i in np.argsort(-counts) if i != first][:top - 1]
+    return [{"score": f"{int(h[i])}-{int(a[i])}", "p": round(float(p[i]), 3)} for i in [first, *rest]]
 
 
 def goalscorers(dossier: dict, lam_h: float, lam_a: float, top: int = 3) -> dict:

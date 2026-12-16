@@ -10,8 +10,14 @@ future: a score, and for every goal a minute and a scorer. So:
    never tells two different stories about one match. Each candidate then
    faces the adversary: its probability is recomputed in every hostile
    branch (key scorer out, favourite stronger/weaker, finishing hot/cold,
-   own brain half-trusted...). The score published is the one whose WORST
-   case is highest.
+   own brain half-trusted...).
+   16 Dec (Michael: "unique for each fixture"): the highest worst case on
+   its own put 1-1 and 1-0 on nearly every match. Now the candidates are
+   the scores of the result the futures play most often whose worst case
+   is at least 55 out of every 100 of the best, and the one published is
+   the one this match makes most unusual against an ordinary match
+   (worst case times how much likelier it is here than under 1.45 home
+   and 1.15 away goals). The app does the same from lam (scoreFor).
 
 2. Goalscorers. Only the futures that ended with exactly that score are
    kept. In them, who scored each goal is read directly, and the most
@@ -56,6 +62,19 @@ def _pick_mask(F: dict, pick: dict | None, rule: dict | None) -> np.ndarray | No
         return None
 
 
+def _own_score(cands: list, key, vals, counts, n: int) -> tuple:
+    """Of the candidate scores, the one this match makes its own (see 1. above)."""
+    from scipy.stats import poisson
+    sign = lambda v: int(np.sign(v // 100 - v % 100))
+    share = {r: sum(c for v, c in zip(vals, counts) if sign(v) == r) for r in (-1, 0, 1)}
+    side = max(share, key=share.get)
+    pool = [c for c in cands if sign(c[2]) == side] or cands
+    top = max(c[0] for c in pool)
+    pool = [c for c in pool if c[0] >= 0.55 * top]
+    lift = lambda c: c[0] * c[1] / (poisson.pmf(c[2] // 100, 1.45) * poisson.pmf(c[2] % 100, 1.15) + 1e-12)
+    return max(pool, key=lift)
+
+
 def one_future(F: dict, branch_lams: list, rho: float, pick: dict | None = None, rule: dict | None = None,
                known: dict | None = None, doubt_scores: list | None = None, chance: dict | None = None,
                name_p: float = 0.0, tail: dict | None = None) -> dict:
@@ -75,7 +94,7 @@ def one_future(F: dict, branch_lams: list, rho: float, pick: dict | None = None,
         mats = [np.asarray(s, float).reshape(5, 5) for s in doubt_scores]
     else:
         mats = [None]                  # no learned scorelines: no Dixon-Coles stand-in (removed 7 Dec 2026)
-    best = None
+    best, cands = None, []
     for v, c in zip(vals, counts):
         if c / n < MIN_SHARE:
             continue
@@ -90,9 +109,9 @@ def one_future(F: dict, branch_lams: list, rho: float, pick: dict | None = None,
                     scale *= float((tail or {}).get(g, (tail or {}).get(str(g), 0.5)))
             h, a = min(h, 4), min(a, 4)
         worst = min(scale * float(M[h, a]) if M is not None and h < M.shape[0] and a < M.shape[1] else c / n for M in mats)
-        cand = (worst, c / n, v)
-        if best is None or cand > best:
-            best = cand
+        cands.append((worst, c / n, v))
+    if cands:
+        best = _own_score(cands, key, vals, counts, n)
     if best is None:                      # nothing agrees with the pick at 2%+: the most common future
         i = int(np.argmax(counts))
         best = (None, counts[i] / n, vals[i])

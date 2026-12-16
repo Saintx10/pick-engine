@@ -1130,6 +1130,7 @@ def public(doc: dict):
         pub["record"] = machine_record(doc["date"])
     except Exception as exc:
         print("machine record", repr(exc)[:160])
+    pub["score_rule"] = 2    # 16 Dec: each match's own score (future._own_score); the app trusts "predicted" from now
     (ROOT / "app" / "latest.json").write_text(json.dumps(pub, indent=1, default=float))
     try:
         write_board(pub)

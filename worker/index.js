@@ -259,7 +259,7 @@ async function tickets(env, ctx) {
     colour(p, true);
   }
   doc.board = { date: board.date, studied: board.studied, matches: board.matches,
-                relevant: board.fixtures || [], irrelevant: board.irrelevant || [], record: board.record || null, halftime: ht };
+                relevant: board.fixtures || [], irrelevant: board.irrelevant || [], record: board.record || null, halftime: ht, score_rule: board.score_rule || 1 };
   return doc;
 }
 
@@ -560,6 +560,26 @@ async function ring(env, cron) {
 }
 
 // ---------------------------------------------------------------------- route
+// The Android app (16 Dec, Michael): /get-app sends the phone to the newest APK that android.yml published as a
+// GitHub release. GitHub is asked at most once an hour; if it can't be reached, the releases page opens instead.
+const RELEASES = "https://github.com/Saintx10/pick-engine/releases/latest";
+async function getApp(ctx) {
+  const key = new Request("https://blackbox.internal/get-app"), cache = caches.default;
+  let url = (await cache.match(key))?.headers.get("x-apk");
+  if (!url) {
+    try {
+      const r = await fetch("https://api.github.com/repos/Saintx10/pick-engine/releases/latest",
+        { headers: { "User-Agent": "blackbox-worker", Accept: "application/vnd.github+json" } });
+      const asset = r.ok ? (await r.json()).assets?.find(x => /\.apk$/i.test(x.name)) : null;
+      url = asset?.browser_download_url || "";
+      if (url.startsWith("https://github.com/Saintx10/pick-engine/releases/download/"))
+        ctx.waitUntil(cache.put(key, new Response("", { headers: { "x-apk": url, "Cache-Control": "max-age=3600" } })));
+      else url = "";
+    } catch { url = ""; }
+  }
+  return Response.redirect(url || RELEASES, 302);
+}
+
 export default {
   async scheduled(event, env, ctx) {
     ctx.waitUntil(event.cron === "* * * * *" ? watch(env, ctx) : ring(env, event.cron));
@@ -631,6 +651,7 @@ export default {
       }
       return respond({ token_set: !!env.GH_TOKEN, github, alarms: Object.keys(ALARMS) }, 0);
     }
+    if (url.pathname === "/get-app") return getApp(ctx);
     if (url.pathname.startsWith("/api/")) return respond({ error: "unknown endpoint" }, 0);
     return env.ASSETS.fetch(request);
   },
