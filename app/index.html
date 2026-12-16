@@ -233,6 +233,26 @@ a.btn{text-decoration:none}
 .xg b{display:block;font-size:22px}.xg span{display:block;font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lg>summary{list-style:none;cursor:pointer;margin:16px 0 8px}.lg>summary::-webkit-details-marker{display:none}
 .row .cs{color:var(--dim);font-weight:500}
+.mindcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-top:18px}
+.mindcard .faces{display:flex;flex:none}.mindcard .faces svg{width:28px;height:28px;margin-left:-8px;border:2px solid var(--s1);border-radius:50%}
+.mindcard .faces svg:first-child{margin-left:0}
+.mindcard .mt{min-width:0}.mindcard .ml{display:block;font-size:13px;color:#c9c8c2;margin-top:6px;transition:opacity .3s}.mindcard .ml.fade{opacity:0}
+.mind{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.mind .who{display:flex;gap:14px;align-items:center}.mind .who svg{width:56px;height:56px;flex:none}
+.mind .who b{display:block;font-size:18px}.mind .who span{display:block;font-size:12.5px;color:var(--dim);margin-top:3px;line-height:1.35}
+.mind .now{display:flex;align-items:center;gap:8px;font:600 11px/1.4 var(--mono);letter-spacing:.04em;color:var(--y);margin:14px 0 6px}
+.mind .now i{width:7px;height:7px;border-radius:50%;background:var(--y);flex:none;animation:beat 1.6s infinite}
+.mind ul{margin:8px 0 0;padding-left:18px;color:#c9c8c2;font-size:13.5px;line-height:1.55}.mind li{margin:5px 0}
+.cycle{display:grid;gap:10px}.cycle div{border-left:2px solid var(--y);padding:2px 0 2px 12px}
+.cycle b{display:block;font-size:14px}.cycle span{display:block;color:var(--dim);font-size:13px;line-height:1.5;margin-top:3px}
+.btn,.row,.tile,.mindcard,.how,.panel{position:relative;overflow:hidden}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.12);transform:scale(0);animation:rip .55s ease-out forwards;pointer-events:none}
+.btn.go .rip{background:rgba(0,0,0,.14)}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+#ptr{position:fixed;top:14px;left:50%;z-index:25;width:34px;height:34px;border-radius:50%;background:var(--s2);border:1px solid var(--line);display:grid;place-items:center;transform:translate(-50%,0)}
+#ptr i{width:14px;height:14px;border-radius:50%;border:2px solid var(--y);border-top-color:transparent}
+#ptr.spin i{animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -257,6 +277,7 @@ a.btn{text-decoration:none}
   <section class="screen" id="s-slip"><div id="slip"></div></section>
   <section class="screen" id="s-history"><div id="history"></div></section>
   <section class="screen about" id="s-about"><div id="about"></div></section>
+  <section class="screen" id="s-mind"><div id="mind"></div></section>
 </div>
 
 <div class="tabs"><nav id="tabs">
@@ -474,7 +495,7 @@ function renderToday() {
       <div class="w ${sg ? "c-" + sg.cls : ""}">${sg ? sg.word : "BUILD ONE"}</div></button></div>`;
   if (live.length) h += `<div class="sec"><span class="lbl">LIVE NOW</span><span class="lbl">${live.length}</span></div>` + live.map(row).join("");
   else if (!rel.length) h += `<p class="empty">No picks on today's board. The next board comes with tonight's run.</p>`;
-  $("#today").innerHTML = installCard() + h;
+  $("#today").innerHTML = installCard() + h + mindCard();
   countdown();
 }
 
@@ -782,6 +803,8 @@ function renderAbout() {
   <h3>MY SLIP</h3><p>Type the odds you want and THE MACHINE builds a slip for you. <b>ANOTHER</b> gives a different one each time. <b>LOCK IT</b> keeps a slip as it is, and every slip you lock is followed live and saved in <b>MY HISTORY</b> on this phone.</p>
   <h3>THE PRICES</h3><p>The odds beside each pick are the lowest worth taking. If your bookmaker offers that or more, the pick is worth it.</p>
   <h3>ON YOUR PHONE</h3><p>Add Blackbox to your Home Screen to open it like an app. Your slips and history stay on this phone only.</p>
+  <h3>THE MIND</h3><p>Meet the five people who run THE MACHINE, and see how it gets better every day.</p><button class="btn" data-tab="mind" style="margin:4px 0 8px">MEET THE MIND</button>
+  <h3>ALL MATCHES</h3><p>PICKS has a third side, <b>ALL</b>: every match today in every league Blackbox covers, each with its own read.</p>
   <h3>PLAY SMART</h3><p>Football always has surprises. Play for fun, with what you're happy to spend.</p>`;
 }
 // a new call while the app is open: a buzz, and a phone notification when allowed
@@ -1013,6 +1036,66 @@ function fxView(id) {
     <p class="note">This is a read, not one of THE MACHINE's picks: only matches on today's board get a pick.</p>`;
 }
 
+// ------------------------------------------------------------ THE MIND (16 Dec, Michael): five people for the five
+// kinds of work THE MACHINE does. Each is a name and a face for real work in the code, not a separate AI; the
+// line under each name is read from today's data.
+function face(o) {
+  const hair = {
+    short: `<path d="M20 26c0-9 6-14 12-14s12 5 12 14c-3-4-7-6-12-6s-9 2-12 6z" fill="${o.hair}"/>`,
+    puff: `<circle cx="32" cy="16" r="10" fill="${o.hair}"/><path d="M20 27c0-8 5-13 12-13s12 5 12 13c-3-3-7-5-12-5s-9 2-12 5z" fill="${o.hair}"/>`,
+    wrap: `<path d="M18 27c0-10 6-16 14-16s14 6 14 16c-4-2-9-4-14-4s-10 2-14 4z" fill="${o.hair}"/><circle cx="44" cy="15" r="5" fill="${o.hair}"/>`,
+    fade: `<path d="M21 24c1-8 6-11 11-11s10 3 11 11c-3-2-7-3-11-3s-8 1-11 3z" fill="${o.hair}"/>`,
+    grey: `<path d="M20 25c0-8 6-12 12-12s12 4 12 12c-2-3-6-4-12-4s-10 1-12 4z" fill="${o.hair}"/>`}[o.style];
+  return `<svg viewBox="0 0 64 64" class="face-svg" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="${o.bg}"/>
+    <path d="M10 64c2-12 11-18 22-18s20 6 22 18z" fill="${o.shirt}"/><rect x="28" y="38" width="8" height="9" rx="3" fill="${o.skin}"/>
+    <ellipse cx="32" cy="29" rx="11" ry="12.5" fill="${o.skin}"/>${hair}
+    ${o.glasses ? `<g fill="none" stroke="#111" stroke-width="1.4"><circle cx="27.5" cy="29" r="3.4"/><circle cx="36.5" cy="29" r="3.4"/><path d="M31 29h2"/></g>` : ""}
+    <circle cx="27.5" cy="29" r="1.2" fill="#111"/><circle cx="36.5" cy="29" r="1.2" fill="#111"/>
+    <path d="M28.5 35c2 1.8 5 1.8 7 0" stroke="#111" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+    ${o.beard ? `<path d="M22 32c1 7 5 10 10 10s9-3 10-10c-2 3-5 4-10 4s-8-1-10-4z" fill="${o.hair}"/>` : ""}
+    ${o.bow ? `<path d="M27 49l5 2-5 2zM37 49l-5 2 5 2z" fill="${o.bow}"/>` : ""}</svg>`;
+}
+const MIND = [
+  {name: "Ade", role: "The butler: security, keys and housekeeping", look: {bg: "#1d1c18", skin: "#8d5524", hair: "#bdbab2", style: "grey", shirt: "#26262a", bow: "#f3c623"},
+    does: ["Keeps THE MACHINE's private keys out of the app and out of sight.", "Signs every alert with Blackbox's own key, so a phone knows it's real.",
+      "Clears out old live calls and alert sign-ups that no longer work. Keeps your name and slips on your phone only."],
+    now: () => STATS?.alerts_on != null ? `Looking after ${STATS.alerts_on} ${STATS.alerts_on === 1 ? "phone" : "phones"} with alerts on.` : "Every alert signed, nothing kept that isn't needed."},
+  {name: "Kemi", role: "People and the live game: greetings, the words, the calls", look: {bg: "#1f1a12", skin: "#a0662f", hair: "#1b1410", style: "puff", shirt: "#c2410c"},
+    does: ["Greets you by name and picks a fresh line each time you open Blackbox.", "Watches each board match while it's played and decides when it's worth a live call.",
+      "Writes every call in plain words, and wakes your phone when one comes."],
+    now: () => { const n = HT().length, o = htOpen().length; return n ? `${n} live ${n === 1 ? "call" : "calls"} today${o ? `, ${o} open now` : ""}.` : "Waiting for a match worth a call."; }},
+  {name: "Tunde", role: "Simulations and game theory", look: {bg: "#12181f", skin: "#6b3e1f", hair: "#0f0f0f", style: "fade", shirt: "#1e40af", glasses: true},
+    does: ["Plays every match out thousands of times before kickoff.", "Plays each pick against the ways it could go wrong: a key player out, the favourite weaker, finishing hot or cold. Only picks that hold up stay.",
+      "Builds THE NUMBER, THE ONE and every slip you ask for."],
+    now: () => { const n = board().studied || allPicks().length; return n ? `Played today's ${n} ${n === 1 ? "match" : "matches"} out before kickoff.` : "The next board comes with tonight's run."; }},
+  {name: "Bisi", role: "Maintenance: the night run and the daily upkeep", look: {bg: "#14191a", skin: "#7a4a24", hair: "#5b2a86", style: "wrap", shirt: "#0f766e"},
+    does: ["Runs the night: gathers the fixtures, grades yesterday's picks against the real results, and makes the new board.",
+      "Watches the clock while matches are on and wakes the live watch every minute.", "Keeps today's fixtures across every league up to date."],
+    now: () => FX ? `Following ${fxAll().length} matches in ${FX.leagues.length} leagues today.` : "Getting today's fixtures."},
+  {name: "Femi", role: "Bisi's partner: rebuilding the brains and reading the match", look: {bg: "#1a1414", skin: "#5c3317", hair: "#151515", style: "fade", shirt: "#7f1d1d", beard: true},
+    does: ["Every morning rebuilds each brain from scratch, tests it on the last two weeks without peeking, and keeps it only if it reads them better.",
+      "Every Monday builds a full challenger from raw data and judges it on seasons it never saw.", "Reads a live match the way a commentator's sheet does: shots, cards and goals, minute by minute. It doesn't watch video."],
+    now: () => { const n = new Date(Date.now() + 3600e3), h = n.getUTCHours() * 60 + n.getUTCMinutes(); return `Next rebuild ${h < 257 ? "today" : "tomorrow"} at 04:17.`; }}];
+let STATS = null;
+async function loadStats() { if (STATS || loadStats.busy) return; loadStats.busy = true; STATS = await get("api/stats"); loadStats.busy = false; if (tab === "mind") renderMind(); }
+function mindCard() {
+  const m = MIND[mindN % MIND.length];
+  return `<button class="mindcard" data-tab="mind"><span class="faces">${MIND.map(x => face(x.look)).join("")}</span>
+    <span class="mt"><span class="lbl">THE MIND · AT WORK</span><span class="ml"><b>${m.name}:</b> ${esc(m.now())}</span></span></button>`;
+}
+let mindN = Math.floor(Math.random() * 5);
+function renderMind() {
+  loadStats();
+  $("#mind").innerHTML = `<button class="back" data-back-any>‹ BACK</button><div class="hello" style="font-size:26px;margin-bottom:6px">The mind</div>
+    <p class="quote" style="min-height:0;margin-bottom:16px">Five people run THE MACHINE. Each one is a name for real work it does every day.</p>` +
+    MIND.map(m => `<div class="mind"><div class="who">${face(m.look)}<div><b>${m.name}</b><span>${esc(m.role)}</span></div></div>
+      <div class="now"><i></i>${esc(m.now())}</div><ul>${m.does.map(d => `<li>${esc(d)}</li>`).join("")}</ul></div>`).join("") +
+    `<div class="sec" style="margin-top:22px"><span class="lbl">HOW IT GETS BETTER</span></div>
+    <div class="cycle"><div><b>Every night</b><span>Bisi grades yesterday's picks against what really happened, and THE MACHINE updates every team's rating and how it prices each kind of bet.</span></div>
+    <div><b>Every morning</b><span>Femi rebuilds each brain from scratch and tests it on the last two weeks without peeking. The new one takes over only if it reads them better.</span></div>
+    <div><b>Every Monday</b><span>Femi builds a full challenger from raw data and judges it on whole seasons it never saw. THE MACHINE changes how it thinks only when the challenger proves better.</span></div></div>`;
+}
+
 // ------------------------------------------------------------ drawing
 function render() {
   if (!T || !T.days) { $("#today").innerHTML = `<p class="empty">Nothing to show yet. The board comes with tonight's run.</p>`; return; }
@@ -1028,8 +1111,10 @@ function go(t, back) {
   tab = t;
   $$(".screen").forEach(s => s.classList.toggle("on", s.id === "s-" + t));
   $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === (t === "history" ? "slip" : t)));
+  document.body.dataset.screen = t;
   if (t === "history") { renderHistory(); settlePast(); }
   if (t === "about") renderAbout();
+  if (t === "mind") renderMind();
   window.scrollTo(0, 0);
 }
 function countdown() {
@@ -1056,7 +1141,7 @@ document.addEventListener("click", e => {
   const sd = t.closest("[data-side]"); if (sd) { buzz(); side = sd.dataset.side; renderPicks(); return; }
   const f = t.closest("[data-f]"); if (f) { buzz(); filter = f.dataset.f; renderPicks(); return; }
   if (t.closest("[data-hist]")) { buzz(); go("history"); return; }
-  if (t.closest("[data-back-any]")) { buzz(); history.state?.tab === "about" ? history.back() : go("today"); return; }
+  if (t.closest("[data-back-any]")) { buzz(); ["about", "mind"].includes(history.state?.tab) ? history.back() : go("today"); return; }
   if (t.closest("[data-back]")) { buzz(); history.state?.tab === "history" ? history.back() : go("slip"); return; }
   const lb = t.closest("[data-lbuild]");
   if (lb) { buzz(); const a = lb.dataset.lbuild;
@@ -1125,10 +1210,47 @@ function share(text, btn, url = SITE()) {
   copy(text + "\n" + url, btn);
 }
 
+
+// ------------------------------------------------------------ touch (16 Dec, Michael: every button alive)
+// a ripple where the finger lands; pull down at the top to refresh; swipe sideways to move between the five
+// screens; drag a sheet down to close it. Nothing here changes what a button does.
+document.addEventListener("pointerdown", e => {
+  const b = e.target.closest(".btn,.row,.tile,.mindcard,.how,.panel"); if (!b || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2, i = document.createElement("span");
+  i.className = "rip"; i.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+  b.appendChild(i); setTimeout(() => i.remove(), 550);
+}, {passive: true});
+const ORDER = ["today", "picks", "live", "tickets", "slip"];
+let tx = null;
+document.addEventListener("touchstart", e => {
+  const t = e.touches[0], el = e.target;
+  tx = {x: t.clientX, y: t.clientY, top: window.scrollY <= 0, sheet: el.closest("#sheet"), grab: el.closest(".grab,.mv-top"),
+    free: !el.closest(".chips,.seg,input,textarea,.tabs,#hi,.build,.bars")};
+}, {passive: true});
+document.addEventListener("touchmove", e => {
+  if (!tx) return;
+  const t = e.touches[0], dx = t.clientX - tx.x, dy = t.clientY - tx.y;
+  if (tx.sheet && tx.grab && dy > 0) { const b = $("#sheet .body"); if (b) { b.style.transition = "none"; b.style.transform = `translateY(${dy}px)`; } tx.drag = dy; return; }
+  if (!tx.sheet && tx.top && dy > 0 && Math.abs(dx) < 40 && ["today", "picks", "live"].includes(tab)) {
+    let p = $("#ptr"); if (!p) { p = document.createElement("div"); p.id = "ptr"; p.innerHTML = "<i></i>"; document.body.appendChild(p); }
+    const k = Math.min(dy, 120); p.style.transform = `translate(-50%,${k * 0.6}px) rotate(${k * 3}deg)`; p.style.opacity = Math.min(1, k / 90); tx.pull = dy;
+  }
+}, {passive: true});
+document.addEventListener("touchend", e => {
+  if (!tx) return;
+  const t = e.changedTouches[0], dx = t.clientX - tx.x, dy = t.clientY - tx.y, was = tx; tx = null;
+  if (was.drag != null) { const b = $("#sheet .body"); if (b) { b.style.transition = ""; b.style.transform = ""; }
+    if (was.drag > 110) history.state?.sheet ? history.back() : closeMatch(); return; }
+  const p = $("#ptr");
+  if (p) { if (was.pull > 90) { p.classList.add("spin"); buzz(); fxAt = 0; Promise.all([load(), loadFx()]).finally(() => { p.remove(); toast("Up to date"); }); } else p.remove(); return; }
+  if (!was.sheet && was.free && Math.abs(dx) > 80 && Math.abs(dy) < 50 && ORDER.includes(tab)) {
+    const i = ORDER.indexOf(tab) + (dx < 0 ? 1 : -1); if (i >= 0 && i < ORDER.length) { buzz(); go(ORDER[i]); }
+  }
+}, {passive: true});
 // the Android app opens a screen from an alert: show("today"), or #today in the address
 document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "tgt") runBuild(e.target.value);
   if (e.key === "Enter" && e.target.id === "ltgt") { lwant = e.target.value.replace(",", ".").trim(); store.set("bb-ltarget", lwant); lbuilt = liveSlip(parseFloat(lwant)); renderLive(); } });
-window.show = t => go({picks: "picks", live: "live", tickets: "tickets", slip: "slip", history: "history", about: "about"}[t] || "today");
+window.show = t => go({picks: "picks", live: "live", tickets: "tickets", slip: "slip", history: "history", about: "about", mind: "mind"}[t] || "today");
 history.replaceState({tab: "today"}, "");
 if (location.hash.startsWith("#s=")) { friend = readSlipLink(location.hash); history.replaceState({tab: "today"}, "", SITE()); }
 else if (location.hash.length > 1) show(location.hash.slice(1));
@@ -1136,7 +1258,7 @@ const clock = () => { $("#clock").textContent = fmt(Date.now(), {weekday: "short
 hello(); showLine(); clock();
 if (!NAME()) askName();
 setInterval(clock, 1e3);
-setInterval(() => { if (!document.hidden && tab === "today") showLine(); }, 20e3);
+setInterval(() => { if (!document.hidden && tab === "today") { showLine(); mindN++; const c = $(".mindcard .ml"); if (c) { const m = MIND[mindN % MIND.length]; c.classList.add("fade"); setTimeout(() => { c.innerHTML = `<b>${m.name}:</b> ${esc(m.now())}`; c.classList.remove("fade"); }, 300); } } }, 20e3);
 setInterval(hello, 60e3);
 // every 20 seconds while a match is being played, otherwise every minute
 let lastLoad = Date.now();

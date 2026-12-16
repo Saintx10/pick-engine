@@ -1,0 +1,54 @@
+name: Two-season test (the brain on the last two seasons, blind)
+
+# 16 Dec (Michael): test the brain on the past two seasons, in the background. Run by hand only. It walks the
+# last two seasons forward one block at a time, so the brain never sees a match before it is judged on it, then
+# compares it with a plain goals model and the bookmakers' closing prices (machine.evidence.scorecard --full).
+# It changes nothing in the machine and commits nothing: the results are kept as a download on the run.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seasons
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/history
+            data/brain/raw
+          key: history-${{ github.run_id }}
+          restore-keys: history-
+      - run: pip install -r requirements.txt
+      - name: The brain's engine (PyTorch, CPU build)
+        run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Fetch the sealed score model (models branch)
+        run: |
+          git fetch -q origin models --depth 1
+          git show FETCH_HEAD:score_model.pkl.gz > data/v1/score_model.pkl.gz
+          git show FETCH_HEAD:market_models.pkl.gz > data/v1/market_models.pkl.gz
+      - name: Two blind seasons, the benchmark and what each part adds
+        run: python -m machine.evidence.scorecard --full 2>&1 | tee seasons.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: two-season-test
+          path: |
+            seasons.txt
+            data/v1/benchmark.json
+            data/v1/ablation.json
+          if-no-files-found: ignore
