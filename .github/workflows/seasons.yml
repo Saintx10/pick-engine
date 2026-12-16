@@ -41,8 +41,12 @@ jobs:
           git fetch -q origin models --depth 1
           git show FETCH_HEAD:score_model.pkl.gz > data/v1/score_model.pkl.gz
           git show FETCH_HEAD:market_models.pkl.gz > data/v1/market_models.pkl.gz
+      - name: The match table (history refreshed, as the Monday challenger does)
+        run: python -m machine.brain.data
       - name: Two blind seasons, the benchmark and what each part adds
-        run: python -m machine.evidence.scorecard --full 2>&1 | tee seasons.txt
+        run: |
+          set -o pipefail
+          python -m machine.evidence.scorecard --full 2>&1 | tee seasons.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
