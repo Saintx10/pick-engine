@@ -29,6 +29,10 @@ img{display:block}
 .brand{font:700 13px/1 var(--mono);letter-spacing:.42em}
 .brand i{display:inline-block;width:7px;height:7px;background:var(--y);margin-left:4px;border-radius:2px;vertical-align:1px}
 .top .lbl{letter-spacing:.12em}
+.info{width:26px;height:26px;border-radius:50%;border:1px solid var(--line,#2a2a28);color:var(--dim);font:600 12px/1 var(--mono)}
+.about h3{font:600 11px/1 var(--mono);letter-spacing:.16em;color:var(--y);margin:22px 0 8px}
+.about p{margin:0 0 8px;line-height:1.55;color:var(--dim)}
+.about b{color:var(--fg,#eee);font-weight:600}
 .screen{display:none}
 .screen.on{display:block;animation:enter .32s cubic-bezier(.2,.7,.2,1)}
 @keyframes enter{from{opacity:0;transform:translateY(10px)}}
@@ -207,7 +211,7 @@ details.day>summary::-webkit-details-marker,details.hs>summary::-webkit-details-
 </head>
 <body>
 <div class="app">
-  <div class="top"><span class="brand">BLACKBOX<i></i></span><span class="lbl num" id="clock"></span></div>
+  <div class="top"><span class="brand">BLACKBOX<i></i></span><span style="display:flex;align-items:center;gap:12px"><span class="lbl num" id="clock"></span><button class="info" data-about aria-label="About Blackbox">?</button></span></div>
 
   <section class="screen on" id="s-today">
     <div class="hello" id="hello"></div>
@@ -225,6 +229,7 @@ details.day>summary::-webkit-details-marker,details.hs>summary::-webkit-details-
   <section class="screen" id="s-tickets"><div id="tickets"></div></section>
   <section class="screen" id="s-slip"><div id="slip"></div></section>
   <section class="screen" id="s-history"><div id="history"></div></section>
+  <section class="screen about" id="s-about"><div id="about"></div></section>
 </div>
 
 <div class="tabs"><nav id="tabs">
@@ -316,7 +321,7 @@ let T = null, seen = {}, side = "rel", filter = "all", tab = "today", openId = n
 const board = () => T?.board || {relevant: [], irrelevant: []};
 const allPicks = () => [...board().relevant, ...board().irrelevant];
 const today = () => (T?.days || []).find(d => d.date === T.today) || {};
-async function load() { T = (await get("api/tickets")) || (await get("tickets.json")) || T; render(); if (T) alertNew(); }
+async function load() { T = (await get("api/tickets")) || (await get("tickets.json")) || T; render(); if (T) alertNew(); sayHello(); }
 
 // MY SLIP: picks chosen from the board, kept on this phone for the day (and told to the Android app for alerts)
 const slipKey = () => "slip-" + (T?.board?.date || T?.today || "");
@@ -440,7 +445,7 @@ function renderToday() {
   if (live.length) h += `<div class="sec"><span class="lbl">LIVE NOW</span><span class="lbl">${live.length}</span></div>` + live.map(row).join("");
   else if (!rel.length) h += `<p class="empty">No picks on today's board. The next board comes with tonight's run.</p>`;
   h += `<button class="btn" data-app style="width:100%;margin-top:18px">SHARE BLACKBOX WITH A FRIEND</button>
-    <p class="note" style="text-align:center;margin-top:10px">Free, no sign-up. No system can promise wins, so play only what you can afford to lose.</p>`;
+    <p class="note" style="text-align:center;margin-top:10px">Free, no sign-up.</p>`;
   $("#today").innerHTML = h;
   countdown();
 }
@@ -467,7 +472,7 @@ function renderPicks() {
   $("#rows").className = side === "irr" ? "quiet" : "";
   $("#rows").innerHTML = (list.length ? list.map(row).join("") : `<p class="empty">Nothing here right now.</p>`) +
     `<p class="note">${side === "rel" ? "RELEVANT matches get THE MACHINE's pick. " : "IRRELEVANT matches are watched, not picked: this is only where it leans. "}
-    It plays every match out thousands of times before kickoff and picks what holds up in every way the match could go. The odds shown are the lowest price worth taking. No system wins every day. Tap a match to open it.</p>`;
+    It plays every match out thousands of times before kickoff and picks what holds up in every way the match could go. The odds shown are the lowest price worth taking. Tap a match to open it.</p>`;
 }
 
 function renderTickets() {
@@ -484,7 +489,7 @@ function renderTickets() {
       ${t.legs.map(l => `<div class="leg"><div><div class="what ${how(l) ? "c-" + how(l) : ""}">${esc(said(l))}</div>${bkTag(l)}<div class="who">${esc(l.home)} v ${esc(l.away)}</div></div>
         <div class="r"><b class="num">${odd(l.odds)}</b><small class="num">${when(l)}</small></div></div>`).join("")}
       <div class="acts"><button class="btn go" data-share="${k}">${SHARE_WORD}</button></div></div>`;
-  }).join("") + `<p class="note">${which === "climb" ? "THE NUMBER keeps total odds between 6 and 10" : "THE ONE is one pick at 1.50 or more"}. It mixes kinds of bet and never takes a leg under 1.25. No system wins every day.</p>`;
+  }).join("") + `<p class="note">${which === "climb" ? "THE NUMBER keeps total odds between 6 and 10" : "THE ONE is one pick at 1.50 or more"}. It mixes kinds of bet and never takes a leg under 1.25.</p>`;
 }
 
 function renderSlip() {
@@ -626,9 +631,13 @@ function slipFrom(target, picks, now, wide, tk) {
 }
 // randomness for the slips: this phone's own number, mixed with the moment and a fresh random draw, so every
 // tap on every phone starts somewhere new
-function rng() {
+function devId() {
   let dev = Number(store.get("bb-dev"));
   if (!dev) { dev = Math.floor(Math.random() * 2 ** 31) + 1; store.set("bb-dev", dev); }
+  return dev;
+}
+function rng() {
+  const dev = devId();
   let a = (dev ^ Date.now() ^ Math.floor(Math.random() * 2 ** 31)) >>> 0;
   try { a = (a ^ crypto.getRandomValues(new Uint32Array(1))[0]) >>> 0; } catch {}
   return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -688,10 +697,12 @@ function renderLive() {
   const all = HT(), open = htOpen(), b = $("#tabs [data-tab=live]");
   b.querySelector(".badge")?.remove();
   if (open.length) b.insertAdjacentHTML("beforeend", `<span class="badge">${open.length}</span>`);
-  const can = "Notification" in window, on = can && Notification.permission === "granted";
+  const can = "Notification" in window && "serviceWorker" in navigator, push = can && "PushManager" in window, on = push && Notification.permission === "granted" && store.get("bb-push") === "1";
   let h = `<div class="hello" style="font-size:24px;margin-bottom:6px">Live calls</div>
     <p class="quote" style="min-height:0;margin-bottom:14px">THE MACHINE watches each match on today's board while it's played: the score, the shots, any red card, against what it expected before kickoff. When what it sees is worth a call (a goal, a red card, half time, one side pushing), the call shows here. A quiet match may get none.</p>`;
-  if (can && !on && Notification.permission !== "denied") h += `<button class="btn" data-notify style="width:100%;margin-bottom:14px">TELL ME WHEN A CALL COMES</button>`;
+  if (on) h += `<p class="note" style="margin:0 0 14px">Alerts are on. THE MACHINE tells you the moment it makes a call, even with the app closed.</p>`;
+  else if (push && Notification.permission !== "denied") h += `<button class="btn go" data-notify style="width:100%;margin-bottom:14px">TELL ME WHEN A CALL COMES</button>`;
+  else if (/iphone|ipad/i.test(navigator.userAgent) && !navigator.standalone) h += `<p class="note" style="margin:0 0 14px">On iPhone, add Blackbox to your Home Screen (Share, then Add to Home Screen) to get alerts when a call comes.</p>`;
   const o = lbuilt?.options?.at(-1);
   h += `<div class="build"><div class="lbl">LIVE SLIP</div><div class="say" style="margin-top:8px">How many odds do you want from the open live calls?</div>
     <div class="in"><input id="ltgt" inputmode="decimal" placeholder="e.g. 3.00" value="${esc(lwant)}"><button class="btn go" data-lbuild="go">BUILD</button></div>
@@ -709,8 +720,41 @@ function renderLive() {
         <span style="display:flex;align-items:center;gap:10px"><span style="text-align:right"><b class="num" style="color:var(--y);font-size:20px">${odd(top.odds)}</b><span class="take">OR MORE</span></span>${addBtn(c.fixture_id, "ht-" + top.id)}</span></div>
       ${c.options.slice(1).map(m => { const ml = findLeg(legKey(c.fixture_id, "ht-" + m.id)) || m, mh = how(ml);
         return `<div class="opt"><span class="w ${mh ? "c-" + mh : ""}">${esc(m.label)}</span><span style="display:flex;align-items:center"><span class="x num">${odd(m.odds)}</span>${addBtn(c.fixture_id, "ht-" + m.id)}</span></div>`; }).join("")}</div>`; }).join("");
-  h += `<p class="note">Every live call is 1.50 or more. The price beside each call is the lowest worth taking: check your bookmaker's live price is at least that. Each call stays open for a few minutes, or until the next goal. THE MACHINE watches while the app is open. No system wins every day.</p>`;
+  h += `<p class="note">Every live call is 1.50 or more. The price beside each call is the lowest worth taking: check your bookmaker's live price is at least that. Each call stays open for a few minutes, or until the next goal.</p>`;
   $("#live").innerHTML = h;
+}
+// alerts with the app closed: the phone signs up once, and THE MACHINE wakes it with each new call
+async function pushOn() {
+  try {
+    if (await Notification.requestPermission() !== "granted") return renderLive();
+    const reg = await navigator.serviceWorker.ready, {key} = await (await fetch("api/push")).json();
+    const raw = Uint8Array.from(atob(key.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+    const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: raw});
+    const r = await fetch("api/push", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({endpoint: sub.endpoint, id: String(devId())})});
+    if ((await r.json()).ok) store.set("bb-push", "1");
+  } catch {}
+  renderLive();
+}
+// once a day this phone says hello (a random number, no name): that is how Blackbox counts its users
+function sayHello() {
+  const day = new Date(Date.now() + 3600e3).toISOString().slice(0, 10);
+  if (store.get("bb-hi") === day) return; store.set("bb-hi", day);
+  const ua = navigator.userAgent, kind = NATIVE ? "app" : /android/i.test(ua) ? "android" : /iphone|ipad/i.test(ua) ? "iphone" : "computer";
+  const home = !!(navigator.standalone || window.matchMedia?.("(display-mode: standalone)").matches);
+  fetch("api/hello", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({id: String(devId()), kind, home})}).catch(() => {});
+}
+// About: where everything is
+function renderAbout() {
+  $("#about").innerHTML = `<button class="back" data-back-any>‹ BACK</button><div class="hello" style="font-size:24px;margin-bottom:6px">About Blackbox</div>
+  <p>Blackbox is THE MACHINE's read of today's football. Every night it studies every match on the board, plays each one out thousands of times, and keeps only the picks that hold up however the match goes. It's free, with no sign-up.</p>
+  <h3>TODAY</h3><p>Your day at a glance: THE NUMBER, THE ONE, your slip, the next kickoff, and any live call. Tap a tile to open it.</p>
+  <h3>PICKS</h3><p>Every match on the board with THE MACHINE's pick. Tap a match to see why, and more picks from it. Tap <b>+</b> to add a pick to your slip.</p>
+  <h3>LIVE</h3><p>THE MACHINE watches every match while it's played. When it sees something worth a call (a goal, a red card, half time, one side pushing), the call shows here at 1.50 or more. Tap <b>TELL ME WHEN A CALL COMES</b> to get alerts, even with the app closed.</p>
+  <h3>TICKETS</h3><p><b>THE NUMBER</b> is a ticket at total odds of 6 to 10. <b>THE ONE</b> is the single pick THE MACHINE trusts most, at 1.50 or more.</p>
+  <h3>MY SLIP</h3><p>Type the odds you want and THE MACHINE builds a slip for you. <b>ANOTHER</b> gives a different one each time. <b>LOCK IT</b> keeps a slip as it is, and every slip you lock is followed live and saved in <b>MY HISTORY</b> on this phone.</p>
+  <h3>THE PRICES</h3><p>The odds beside each pick are the lowest worth taking. If your bookmaker offers that or more, the pick is worth it.</p>
+  <h3>ON YOUR PHONE</h3><p>Add Blackbox to your Home Screen to open it like an app. Your slips and history stay on this phone only.</p>
+  <h3>PLAY SMART</h3><p>Football always has surprises. Play for fun, with what you're happy to spend.</p>`;
 }
 // a new call while the app is open: a buzz, and a phone notification when allowed
 function alertNew() {
@@ -720,7 +764,7 @@ function alertNew() {
   fresh.forEach(c => had.add(id(c))); store.set(key, JSON.stringify([...had]));
   if (first && !alertNew.seen) { alertNew.seen = true; return; }   // the calls already there when the app opened are not news
   try { navigator.vibrate?.([30, 60, 30]); } catch {}
-  if (!("Notification" in window) || Notification.permission !== "granted") return;
+  if (!("Notification" in window) || Notification.permission !== "granted" || store.get("bb-push") === "1") return;   // with alerts on, the alert itself shows it
   for (const c of fresh.slice(0, 3)) {
     const body = `${c.options[0].label} at ${odd(c.options[0].odds)} or more. ${c.read}`, title = `${c.at === "HT" ? "Half time" : c.at}: ${c.home} ${c.ht} ${c.away}`;
     navigator.serviceWorker?.ready.then(r => r.showNotification(title, {body, tag: "ht-" + c.fixture_id + "-" + c.at, icon: "icon.svg", data: {url: "#live"}}))
@@ -787,6 +831,7 @@ function go(t, back) {
   $$(".screen").forEach(s => s.classList.toggle("on", s.id === "s-" + t));
   $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === (t === "history" ? "slip" : t)));
   if (t === "history") { renderHistory(); settlePast(); }
+  if (t === "about") renderAbout();
   window.scrollTo(0, 0);
 }
 function countdown() {
@@ -810,6 +855,7 @@ document.addEventListener("click", e => {
   const sd = t.closest("[data-side]"); if (sd) { buzz(); side = sd.dataset.side; renderPicks(); return; }
   const f = t.closest("[data-f]"); if (f) { buzz(); filter = f.dataset.f; renderPicks(); return; }
   if (t.closest("[data-hist]")) { buzz(); go("history"); return; }
+  if (t.closest("[data-back-any]")) { buzz(); history.state?.tab === "about" ? history.back() : go("today"); return; }
   if (t.closest("[data-back]")) { buzz(); history.state?.tab === "history" ? history.back() : go("slip"); return; }
   const lb = t.closest("[data-lbuild]");
   if (lb) { buzz(); const a = lb.dataset.lbuild;
@@ -817,7 +863,8 @@ document.addEventListener("click", e => {
     else if (a === "lock") { const o = lbuilt?.options?.at(-1); if (o && armed(lb)) { lockSlip(o.legs.map(c => [c.key, findLeg(c.key)]).filter(x => x[1])); lbuilt = null; render(); go("slip"); } }
     else { lwant = String(a === "go" ? $("#ltgt")?.value || "" : a).replace(",", ".").trim(); store.set("bb-ltarget", lwant); lbuilt = liveSlip(parseFloat(lwant)); renderLive(); }
     return; }
-  if (t.closest("[data-notify]")) { buzz(); try { Notification.requestPermission().then(() => renderLive()); } catch {} return; }
+  if (t.closest("[data-notify]")) { buzz(); pushOn(); return; }
+  if (t.closest("[data-about]")) { buzz(); go("about"); return; }
   const lc = t.closest("[data-lcopy],[data-lshare]");
   if (lc) { buzz(); const x = locks().find(y => y.id === (lc.dataset.lcopy || lc.dataset.lshare)); if (x) { const text = slipText(x.legs); lc.dataset.lshare ? share(text, lc) : copy(text, lc); } return; }
   const bd = t.closest("[data-build]");
@@ -864,7 +911,7 @@ function share(text, btn) {
 // the Android app opens a screen from an alert: show("today"), or #today in the address
 document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "tgt") runBuild(e.target.value);
   if (e.key === "Enter" && e.target.id === "ltgt") { lwant = e.target.value.replace(",", ".").trim(); store.set("bb-ltarget", lwant); lbuilt = liveSlip(parseFloat(lwant)); renderLive(); } });
-window.show = t => go({picks: "picks", live: "live", tickets: "tickets", slip: "slip", history: "history"}[t] || "today");
+window.show = t => go({picks: "picks", live: "live", tickets: "tickets", slip: "slip", history: "history", about: "about"}[t] || "today");
 history.replaceState({tab: "today"}, "");
 if (location.hash.length > 1) show(location.hash.slice(1));
 const clock = () => { $("#clock").textContent = fmt(Date.now(), {weekday: "short", day: "numeric", month: "short"}).toUpperCase() + " · " + hhmm(Date.now()); countdown(); };

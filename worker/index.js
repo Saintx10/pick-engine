@@ -252,7 +252,7 @@ async function tickets(env, ctx) {
   for (const d of doc.days || []) for (const k of ["climb", "anchor"]) for (const l of (d[k] && d[k].legs) || []) colour(l, d === day);
   // half-time calls are read before the picks lose their rules to colouring
   let ht = [];
-  try { ht = await liveCalls(picks, ev, ctx); } catch (e) { ht = []; }
+  try { ht = await liveCalls(picks, ev, ctx, env); } catch (e) { ht = []; }
   for (const c of ht) for (const o of [...c.options, ...c.earlier.flatMap(x => x.options)]) { o.kickoff = c.kickoff; colour(o, true); }
   for (const p of picks) {
     for (const m of p.more || []) { if (m.live) m.live.event = m.live.event || p.live?.event; colour(m, true); }
@@ -284,7 +284,14 @@ async function tickets(env, ctx) {
 const LIVE_FLOOR = 1.5,   // Michael, 13 Dec: nothing under 1.5 in LIVE
       LIVE_SURE = 0.5, LIVE_GAP = 6, LIVE_OPEN = 8;
 const pois = (l, n = 10) => { const out = [Math.exp(-l)]; for (let k = 1; k < n; k++) out.push(out[k - 1] * l / k); return out; };
-async function liveKept(ev, calls, ctx) {
+async function liveKept(ev, calls, ctx, env, p) {
+  // the database first (one record for every phone, and for the minute watch); the edge cache if it can't answer
+  if (await ready(env)) try {
+    if (!calls) { const r = await env.DB.prepare("SELECT v FROM calls WHERE ev = ?").bind(String(ev)).first(); return r ? JSON.parse(r.v) : []; }
+    await env.DB.prepare("INSERT INTO calls (ev, v, at, home, away) VALUES (?, ?, ?, ?, ?) ON CONFLICT(ev) DO UPDATE SET v = excluded.v, at = excluded.at")
+      .bind(String(ev), JSON.stringify(calls), Date.now(), p?.home || "", p?.away || "").run();
+    return calls;
+  } catch (e) { DB_OK = false; }
   const cache = typeof caches !== "undefined" ? caches.default : null; if (!cache) return calls || [];
   const key = new Request(`https://vigil-cache.internal/live/${ev}`);
   if (!calls) { const hit = await cache.match(key); return hit ? (await hit.json()).calls || [] : []; }
@@ -371,14 +378,14 @@ function readAt(p, e, m, shots) {
   return { score: `${H}-${A}`, say: why.join(", ").replace(/^./, c => c.toUpperCase()) + ".", exact: !!shots, options: live.slice(0, 6),
     H, A, rd: reds.length, ln, lastGoal: lg, goalAt, redAt, shots };
 }
-async function liveCalls(picks, ev, ctx) {
+async function liveCalls(picks, ev, ctx, env) {
   const out = [];
   for (const p of picks) {
     const e = p.live?.event && ev[p.live.event];
     if (!e || !(e.state === "in" || e.state === "post")) continue;
     const [mi, half] = liveMinute(e.detail), atHT = /^HT$|half/i.test(e.detail || "");
     const m = atHT ? 45 : half === 2 ? mi : half === 1 ? Math.min(mi, 44) : 0;
-    let calls = await liveKept(p.live.event, null, ctx);
+    let calls = await liveKept(p.live.event, null, ctx, env);
     if (e.state === "in" && m >= 1) {
       const F = e.F || {}, shots = ["hs", "as_", "hst", "ast"].every(k => Number.isFinite(F[k])) ? { hs: F.hs, as_: F.as_, hst: F.hst, ast: F.ast } : null;
       const r = readAt(p, e, m, shots), why = worthIt(p, calls.at(-1), r, m, atHT);
@@ -386,7 +393,8 @@ async function liveCalls(picks, ev, ctx) {
         const at = atHT ? "HT" : m + "'";
         calls = await liveKept(p.live.event, [...calls, { m, at, H: r.H, A: r.A, rd: r.rd, hst: shots?.hst ?? null, ast: shots?.ast ?? null,
           score: r.score, read: `${why} ${r.say}`.trim(), exact: r.exact,
-          options: r.options.map(o => ({ id: `${atHT ? "HT" : m}-${o.id}`, label: o.label, market: o.market, selection: o.selection, odds: o.odds, win: o.win })) }].slice(-8), ctx);
+          t: Date.now(), options: r.options.map(o => ({ id: `${atHT ? "HT" : m}-${o.id}`, label: o.label, market: o.market, selection: o.selection, odds: o.odds, win: o.win })) }].slice(-8), ctx, env, p);
+        if (r.options.some(o => o.odds >= LIVE_FLOOR)) await announce(env);
       }
     }
     // calls kept from before a change of floor keep only what still clears it
@@ -403,6 +411,107 @@ async function liveCalls(picks, ev, ctx) {
   }
   return out.sort((a, b) => b.open - a.open || b.look - a.look || new Date(a.kickoff) - new Date(b.kickoff));
 }
+
+// ---------------------------------------------------------------- the database (Cloudflare D1, "blackbox")
+// What lives here, and nothing else: the live calls (one record every phone shares), the phones that asked for
+// alerts, and a count of phones using the app (a random number each phone makes; no names, no accounts).
+// THE MACHINE's own memory stays where it is (data/vigil.db with the code). If the database can't answer
+// (not there, or past its free daily allowance), everything else carries on as before: DB_OK goes false.
+let DB_OK = null;
+async function ready(env) {
+  if (!env?.DB || DB_OK === false) return false;
+  if (DB_OK) return true;
+  try {
+    await env.DB.batch([
+      "CREATE TABLE IF NOT EXISTS calls (ev TEXT PRIMARY KEY, v TEXT, at INTEGER, home TEXT, away TEXT)",
+      "CREATE TABLE IF NOT EXISTS subs (endpoint TEXT PRIMARY KEY, phone TEXT, at INTEGER)",
+      "CREATE TABLE IF NOT EXISTS outbox (endpoint TEXT PRIMARY KEY, at INTEGER)",
+      "CREATE TABLE IF NOT EXISTS phones (id TEXT PRIMARY KEY, first TEXT, last TEXT, days INTEGER, kind TEXT, home INTEGER)",
+      "CREATE TABLE IF NOT EXISTS seen (day TEXT, id TEXT, PRIMARY KEY (day, id))",
+      "CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT)"].map(q => env.DB.prepare(q)));
+    return DB_OK = true;
+  } catch (e) { return DB_OK = false; }
+}
+const lagosDay = (ms = Date.now()) => new Date(ms + 3600e3).toISOString().slice(0, 10);
+const b64u = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+
+// a phone says hello once a day: that is the whole of the user count
+async function hello(env, body) {
+  const id = String(body?.id || "").slice(0, 24), kind = ["android", "iphone", "computer", "app"].includes(body?.kind) ? body.kind : "other";
+  if (!/^[a-z0-9]{4,24}$/i.test(id) || !await ready(env)) return;
+  const day = lagosDay();
+  const fresh = (await env.DB.prepare("INSERT OR IGNORE INTO seen (day, id) VALUES (?, ?)").bind(day, id).run()).meta?.changes;
+  if (!fresh) return;
+  await env.DB.prepare(`INSERT INTO phones (id, first, last, days, kind, home) VALUES (?1, ?2, ?2, 1, ?3, ?4)
+    ON CONFLICT(id) DO UPDATE SET last = ?2, days = days + 1, kind = ?3, home = max(home, ?4)`).bind(id, day, kind, body?.home ? 1 : 0).run();
+}
+async function stats(env) {
+  if (!await ready(env)) return { error: "the database isn't answering right now" };
+  const q = async (sql, ...a) => (await env.DB.prepare(sql).bind(...a).first())?.n || 0;
+  const day = lagosDay(), d7 = lagosDay(Date.now() - 6 * 864e5), d30 = lagosDay(Date.now() - 29 * 864e5);
+  const daily = (await env.DB.prepare("SELECT day, count(*) AS n FROM seen WHERE day >= ? GROUP BY day ORDER BY day").bind(lagosDay(Date.now() - 13 * 864e5)).all()).results;
+  const kinds = (await env.DB.prepare("SELECT kind, count(*) AS n FROM phones GROUP BY kind ORDER BY n DESC").all()).results;
+  return { today: await q("SELECT count(*) AS n FROM seen WHERE day = ?", day), week: await q("SELECT count(DISTINCT id) AS n FROM seen WHERE day >= ?", d7),
+    month: await q("SELECT count(DISTINCT id) AS n FROM seen WHERE day >= ?", d30), all: await q("SELECT count(*) AS n FROM phones"),
+    new_today: await q("SELECT count(*) AS n FROM phones WHERE first = ?", day), back_again: await q("SELECT count(*) AS n FROM phones WHERE days > 1"),
+    home_screen: await q("SELECT count(*) AS n FROM phones WHERE home = 1"), alerts_on: await q("SELECT count(*) AS n FROM subs"),
+    live_calls_today: await q("SELECT count(*) AS n FROM calls WHERE at >= ?", Date.parse(day + "T00:00:00+01:00")), daily, kinds };
+}
+
+// alerts with the app closed (Web Push, with no message inside: the phone wakes, asks for the newest call and shows it)
+async function vapid(env) {
+  const get = async () => (await env.DB.prepare("SELECT v FROM kv WHERE k = 'vapid'").first())?.v;
+  let v = await get();
+  if (!v) {
+    const k = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+    v = JSON.stringify({ priv: await crypto.subtle.exportKey("jwk", k.privateKey), pub: b64u(await crypto.subtle.exportKey("raw", k.publicKey)) });
+    await env.DB.prepare("INSERT OR IGNORE INTO kv (k, v) VALUES ('vapid', ?)").bind(v).run();
+    v = await get();
+  }
+  return JSON.parse(v);
+}
+// a new call: every phone with alerts on goes in the outbox (once, however many calls come together)
+async function announce(env) {
+  try { if (await ready(env)) await env.DB.prepare("INSERT OR IGNORE INTO outbox (endpoint, at) SELECT endpoint, ? FROM subs").bind(Date.now()).run(); } catch {}
+}
+// the minute watch sends from the outbox: a free worker may make 50 requests a run, so 30 alerts a minute
+async function sendOutbox(env) {
+  const rows = (await env.DB.prepare("SELECT endpoint FROM outbox ORDER BY at LIMIT 30").all()).results || [];
+  if (!rows.length) return 0;
+  const v = await vapid(env), key = await crypto.subtle.importKey("jwk", v.priv, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
+  const enc = o => b64u(new TextEncoder().encode(JSON.stringify(o))), jwt = {};
+  for (const { endpoint } of rows) {
+    await env.DB.prepare("DELETE FROM outbox WHERE endpoint = ?").bind(endpoint).run();
+    try {
+      const aud = new URL(endpoint).origin;
+      if (!jwt[aud]) { const h = enc({ typ: "JWT", alg: "ES256" }) + "." + enc({ aud, exp: Math.floor(Date.now() / 1e3) + 43200, sub: SITE_URL });
+        jwt[aud] = h + "." + b64u(await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, key, new TextEncoder().encode(h))); }
+      const r = await fetch(endpoint, { method: "POST", headers: { TTL: "900", Urgency: "high", Authorization: `vapid t=${jwt[aud]}, k=${v.pub}` } });
+      if (r.status === 404 || r.status === 410) await env.DB.prepare("DELETE FROM subs WHERE endpoint = ?").bind(endpoint).run();
+    } catch {}
+  }
+  return rows.length;
+}
+// the newest open calls, for a phone woken by an alert
+async function openCalls(env) {
+  if (!await ready(env)) return [];
+  const rows = (await env.DB.prepare("SELECT v, home, away FROM calls WHERE at >= ? ORDER BY at DESC LIMIT 5").bind(Date.now() - LIVE_OPEN * 6e4).all()).results || [];
+  return rows.map(r => { const c = JSON.parse(r.v).at(-1), o = c?.options.find(x => x.odds >= LIVE_FLOOR);
+    return o && Date.now() - (c.t || 0) <= LIVE_OPEN * 6e4 ? { home: r.home, away: r.away, at: c.at, score: c.score, label: o.label, odds: o.odds, read: c.read } : null; }).filter(Boolean);
+}
+// every minute: while a match on the board is being played, THE MACHINE watches it, then the outbox goes out
+async function watch(env, ctx) {
+  if (!await ready(env)) return { ok: false, reason: "no database" };
+  let playing = false;
+  try {
+    const doc = await (await env.ASSETS.fetch(new Request("https://assets/latest.json"))).json();
+    const ko = [...(doc?.fixtures || []), ...(doc?.irrelevant || [])].map(p => Date.parse(p.kickoff)).filter(Number.isFinite);
+    playing = ko.some(k => Date.now() >= k && Date.now() - k <= 135 * 6e4);
+  } catch {}
+  if (playing) try { await tickets(env, ctx); } catch {}
+  return { ok: true, playing, sent: await sendOutbox(env) };
+}
+const SITE_URL = "https://the-machine.showemimomichael99.workers.dev";
 
 // ---------------------------------------------------------------- alarm clock
 // GitHub runs its own schedules hours late, but runs started on request
@@ -453,7 +562,7 @@ async function ring(env, cron) {
 // ---------------------------------------------------------------------- route
 export default {
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(ring(env, event.cron));
+    ctx.waitUntil(event.cron === "* * * * *" ? watch(env, ctx) : ring(env, event.cron));
   },
 
   async fetch(request, env, ctx) {
@@ -495,6 +604,23 @@ export default {
     if (url.pathname === "/api/live") {   // the state of the Machine's matches while they are played
       const slugs = [...new Set((url.searchParams.get("slugs") || "").split(",").filter(s => /^[a-z0-9._]+$/.test(s)))];
       return respond({ at: new Date().toISOString(), events: await live(slugs, ctx) }, 0);
+    }
+    if (url.pathname === "/api/hello" && request.method === "POST") {
+      try { await hello(env, await request.json()); } catch {}
+      return respond({ ok: true }, 0);
+    }
+    if (url.pathname === "/api/stats") return respond(await stats(env), 0);
+    if (url.pathname === "/api/calls") return respond({ calls: await openCalls(env) }, 0);
+    if (url.pathname === "/api/push") {
+      if (!await ready(env)) return respond({ error: "alerts are resting" }, 0);
+      if (request.method === "GET") return respond({ key: (await vapid(env)).pub }, 0);
+      try {
+        const b = await request.json(), ep = String(b?.endpoint || "");
+        if (!/^https:\/\/[^\s]{10,600}$/.test(ep)) return respond({ error: "endpoint" }, 0);
+        if (b.off) await env.DB.prepare("DELETE FROM subs WHERE endpoint = ?").bind(ep).run();
+        else await env.DB.prepare("INSERT OR REPLACE INTO subs (endpoint, phone, at) VALUES (?, ?, ?)").bind(ep, String(b.id || "").slice(0, 24), Date.now()).run();
+        return respond({ ok: true }, 0);
+      } catch (e) { return respond({ error: "bad request" }, 0); }
     }
     if (url.pathname === "/api/alarm") {
       let github = null;
