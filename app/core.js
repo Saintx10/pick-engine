@@ -19,8 +19,9 @@ const said = l => l.label || `${l.selection} · ${l.market}`;
 const bk = l => l.market && l.selection ? `${l.market} · ${l.selection}` : "";
 const bkTag = l => bk(l) ? `<span class="bk">${esc(bk(l))}</span>` : "";
 const copyLine = l => `${l.home} v ${l.away}: ${said(l)}${bk(l) ? ` [${bk(l)}]` : ""} (${odd(l.odds)})`;
-// settled: win, lose or void; while a match is played it is "in"
-const st = l => l.result || (l.state === "in" || l.state === "halt" ? "in" : l.standing || "");
+// settled: win, lose or void; while a match is played it is "in". A pick no goal still to come can change
+// (decided, set by the worker: Monaco "0 to 4 goals" at 5-0) is settled already: LANDED or FELL, not LOSING.
+const st = l => l.result || (l.decided && l.standing) || (l.state === "in" || l.state === "halt" ? "in" : l.standing || "");
 // how the pick reads right now: settled, or which way it is going while played ("" before kickoff, or level)
 const how = l => l.result || (l.state === "in" && l.standing === "void" ? "" : l.standing || "");
 const WORD = {win: "LANDED", lose: "FELL", void: "VOID", "": "TO PLAY"};
@@ -29,12 +30,13 @@ const word = l => st(l) === "in"
   : WORD[st(l)];
 const pill = l => { const s = st(l), h = how(l);
   return s === "in" && !h ? `<span class="pill live">${word(l)}</span>` : s === "" ? "" : `<span class="pill ${h ? "p-" + h : ""}">${word(l)}</span>`; };
-const minute = l => st(l) === "in" && l.minute ? l.minute : "";
+const minute = l => (st(l) === "in" || l.state === "in") && l.minute ? l.minute : "";   // a pick settled early still shows the clock
 const when = l => st(l) !== "" && l.score ? esc(l.score) + (minute(l) ? " · " + esc(minute(l)) : "") : hhmm(l.kickoff);
 // a ticket or slip as a whole: red once any leg is going badly or fell, green while the started legs go well
 function group(legs, result) {
   const h = legs.map(how), live = legs.some(l => st(l) === "in");
-  if (result === "lose" || h.includes("lose")) return {cls: "lose", word: live && result !== "lose" ? "LOSING" : "FELL"};
+  if (result === "lose" || legs.some(l => st(l) === "lose")) return {cls: "lose", word: "FELL"};
+  if (h.includes("lose")) return {cls: "lose", word: live ? "LOSING" : "FELL"};
   const done = legs.every(l => l.result);
   if (result === "win" || (done && h.includes("win"))) return {cls: "win", word: "LANDED"};
   if (done) return {cls: "void", word: "VOID"};

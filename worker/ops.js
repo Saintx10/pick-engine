@@ -257,6 +257,47 @@ export async function liveRecord(env, days = 30) {
   return { days, landed: r?.won || 0, fell: r?.lost || 0 };
 }
 
+// ------------------------------------------------------------------ THE MIND, for everyone (17 Dec 2026, Michael)
+// What the app's YOU screen shows: the five agents' state, the brains that challenge the live one, and how many
+// people use Blackbox. Counts only: no phone ids, no addresses, nothing that points to a person.
+export async function mind(env) {
+  const out = { at: Date.now(), agents: [], brains: [], people: null };
+  const up = await asset(env, "upgrade.json");
+  out.brains = (up?.brains || []).map(b => ({ name: String(b.name || ""), version: b.version || null, tries: b.tries || 0,
+    wins: b.wins || 0, last_win: b.last_win || null, took_over: !!b.took_over, date: b.date || null }));
+  if (!await opsReady(env)) return out;
+  const live = (await kvGet(env, "agents_live")) || {};
+  const rows = (await env.DB.prepare("SELECT agent, max(at) AS at, v FROM reports WHERE at >= ? GROUP BY agent").bind(Date.now() - 3 * 864e5).all().catch(() => ({}))).results || [];
+  const night = Object.fromEntries(rows.map(r => { try { return [r.agent, { at: r.at, ...JSON.parse(r.v) }]; } catch { return [r.agent, null]; } }));
+  for (const [k, m] of Object.entries(AGENTS)) {
+    const n = night[k], l = live[k] || {};
+    const state = n?.status || (!l.at && !l.checks ? "watch" : l.error ? "watch" : l.ok === false || l.threat === "high" ? "fault" : l.threat === "watch" ? "watch" : "ok");
+    let now = "";
+    if (k === "mechanic" && l.checks) { const bad = l.checks.filter(c => !c.ok).length; now = bad ? `${bad} of ${l.checks.length} checks need a look` : `all ${l.checks.length} checks passing`; }
+    if (k === "sentinel" && l.threat) now = `threat level ${l.threat}`;
+    if (k === "archivist" && l.pruned) { const t = Object.values(l.pruned).reduce((x, y) => x + y, 0); now = t ? `tidied ${t} old records this hour` : "nothing old to tidy this hour"; }
+    if (k === "envoy" && l.mood) now = `${l.dau || 0} using it today, mood ${l.mood}`;
+    if (k === "strategist" && l.picks != null) now = `${l.picks} picks tonight${l.avg_odds ? `, average odds ${l.avg_odds}` : ""}`;
+    if (!n && !l.at && !l.checks) now = now || "no report yet";
+    out.agents.push({ key: k, name: m.name, role: m.role, state, now, said: k === "sentinel" ? "" : String(n?.summary || "").slice(0, 280),
+      night_at: n?.at || null, at: l.at || null });
+  }
+  const one = async (q, ...a) => { try { return (await env.DB.prepare(q).bind(...a).first())?.n || 0; } catch { return 0; } };
+  const today = lagosDay(), d7 = lagosDay(Date.now() - 6 * 864e5), d30 = lagosDay(Date.now() - 29 * 864e5);
+  out.people = {
+    today: await one("SELECT count(*) AS n FROM seen WHERE day = ?", today),
+    week: await one("SELECT count(DISTINCT id) AS n FROM seen WHERE day >= ?", d7),
+    month: await one("SELECT count(DISTINCT id) AS n FROM seen WHERE day >= ?", d30),
+    all: await one("SELECT count(*) AS n FROM phones"),
+    installed: await one("SELECT count(*) AS n FROM phones WHERE home = 1"),
+    alerts_on: await one("SELECT count(*) AS n FROM subs"),
+    slips_today: await one("SELECT count(*) AS n FROM slips WHERE day = ? AND locked = 1", today),
+    slips_week: await one("SELECT count(*) AS n FROM slips WHERE day >= ? AND locked = 1", d7),
+    live_record: await liveRecord(env, 30).catch(() => null),
+  };
+  return out;
+}
+
 // ------------------------------------------------------------------ admin API
 async function overview(env) {
   const one = async (s, ...a) => (await env.DB.prepare(s).bind(...a).first())?.n || 0;
