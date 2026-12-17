@@ -46,6 +46,10 @@ Night reports are filed with the worker (`AGENT_KEY`) and kept out of the reposi
   the security audit, the machine's internal files. Internal JSON in `app/` returns 404 to the public.
 - Slip: ask THE MACHINE for a slip (target odds, how brave, what to leave out); it answers in words
   (STRONG/SOLID/FAIR per pick, STEADY to MOONSHOT per slip). No percentages are ever shown.
+- Plan: a start, a goal and what each step pays. THE MACHINE lays out the ladder (roll every win on, or bank half),
+  says in words how long a shot the whole plan is and the biggest goal it calls a fair shot, builds and locks each
+  step's slip, and settles it from the results: a landed step moves the money on, a fallen one ends the plan.
+  It all stays on the phone (`app/plan.js`).
 - Live: THE MACHINE's calls with minutes left to take them, the 30-day live record, the board in play,
   and a feed that reacts to goals and results on the picks you hold.
 - The database (D1, anonymous): locked slips get a 7-character share code (`/api/slip`), each pick

@@ -208,6 +208,14 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
 .ev{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:baseline;padding:10px 12px;border-radius:12px;background:var(--s1);border:1px solid var(--line);font-size:13px;animation:pop .25s ease-out}
 .ev b{font:700 10px/1 var(--mono);letter-spacing:.12em;color:var(--acc)}.ev small{color:var(--mute);font-family:var(--mono)}
 @media (prefers-reduced-motion:reduce){.bubble,.ev{animation:none}}
+/* a plan: the ladder of steps */
+.ladder{margin-top:12px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.lr{display:grid;grid-template-columns:44px 1fr 56px 1fr;gap:8px;align-items:center;padding:10px 12px;border-top:1px solid var(--line);font-size:13.5px}
+.ladder.half .lr{grid-template-columns:40px 1fr 48px 1fr 1fr}
+.lr:first-child{border-top:0}.lr span:not(:first-child){text-align:right}
+.lr.lh{background:var(--s1);font:600 10px/1 var(--mono);letter-spacing:.14em;color:var(--mute)}
+.lr.r-win{background:#34d39912}.lr.r-win b{color:var(--win)}.lr.r-lose{background:#f8717112}.lr.r-lose b{color:var(--lose)}.lr.r-void b{color:var(--void)}
+.lr.now{box-shadow:inset 3px 0 0 var(--acc)}
 </style>
 </head>
 <body data-screen="today">
@@ -235,6 +243,7 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
 </nav></div>
 <script src="lines.js"></script>
 <script src="core.js"></script>
+<script src="plan.js"></script>
 <script src="ui.js"></script>
 </body>
 </html>
