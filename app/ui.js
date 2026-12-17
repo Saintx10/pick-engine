@@ -271,35 +271,50 @@ function event(head, line, cls, loud) {
   FEED.unshift({head, line, cls, at: Date.now()}); FEED.length = Math.min(FEED.length, 20);
   if (loud) { toast(`${head}: ${line}`); try { navigator.vibrate?.(cls === "lose" ? [60] : [20, 40, 20]); } catch {} }
 }
+// Live is a glance: one line of where things stand, one call per match (its other options fold away),
+// your matches first, five calls before SHOW ALL. Opened folds survive the 30-second refresh.
+const LIVE = {all: false, more: new Set(), board: false};
+function callCard(c) {
+  const top = c.options[0], l = findLeg(legKey(c.fixture_id, "ht-" + top.id)) || top, hw = how(l), extra = c.options.slice(1), open = LIVE.more.has(String(c.fixture_id));
+  const tag = c.open ? `OPEN · ${c.left || 1} MIN` : esc(l.score || c.ht || "") + (l.minute ? " · " + esc(l.minute) : st(l) === "in" ? "" : " FT");
+  return `<div class="card call ${c.open ? "alert" : ""} ${hw ? "b-" + hw : ""}">
+    <div class="callhd"><span class="tm">${esc(c.home)} v ${esc(c.away)}</span><span class="pill ${c.open || st(l) === "in" ? "live" : hw ? "p-" + hw : ""}">${tag}</span></div>
+    <p class="why">${esc(c.read)}</p>
+    <div class="callpk"><div class="w ${hw ? "c-" + hw : ""}">${esc(top.label)}</div>
+      <span style="display:flex;align-items:center"><b class="x num c-in" style="font-size:20px">${odd(top.odds)}</b>${addBtn(c.fixture_id, "ht-" + top.id)}</span></div>
+    ${extra.length ? (open ? extra.map(m => { const ml = findLeg(legKey(c.fixture_id, "ht-" + m.id)) || m, mh = how(ml);
+        return `<div class="opt"><span class="w ${mh ? "c-" + mh : ""}">${esc(m.label)}</span><span style="display:flex;align-items:center"><span class="x num">${odd(m.odds)}</span>${addBtn(c.fixture_id, "ht-" + m.id)}</span></div>`; }).join("") +
+        `<button class="more" data-lmore="${esc(c.fixture_id)}">FEWER</button>`
+      : `<button class="more" data-lmore="${esc(c.fixture_id)}">${n(extra.length, "MORE OPTION")}</button>`) : ""}</div>`;
+}
 function renderLive() {
   const all = HT(), open = htOpen(), playing = allPicks().filter(p => st(p) === "in");
   const can = "Notification" in window && "serviceWorker" in navigator && "PushManager" in window, on = can && Notification.permission === "granted" && store.get("bb-push") === "1";
-  const LR = T?.live_record;
-  let h = `<h2 class="title">Live</h2>`;
-  h += `<div class="grid2"><div class="card"><div class="k">PLAYING NOW</div><div class="big2 num">${playing.length}</div><div class="dim sm">${playing.length ? `${n(playing.filter(holds).length, "match", "matches")} on your slips` : "No board match is on right now"}</div></div>
-    <div class="card"><div class="k">LIVE CALLS · 30 DAYS</div><div class="big2 num">${LR && LR.landed + LR.fell ? `${LR.landed}<span class="dim">/${LR.landed + LR.fell}</span>` : "–"}</div><div class="dim sm">${LR && LR.landed + LR.fell ? "landed, every call counted" : "The record starts with the first settled call"}</div></div></div>`;
-  if (on) h += `<p class="note">Alerts are on: you hear the moment THE MACHINE makes a call, even with the app closed.</p>`;
-  else if (can && Notification.permission !== "denied") h += `<button class="btn go wide" data-notify style="margin-top:12px">TELL ME WHEN A CALL COMES</button>`;
-  else if (isIOS() && !standalone()) h += `<p class="note">On iPhone, add Blackbox to your Home Screen to get call alerts.</p>`;
-  if (open.length || all.length) h += `<div class="sec"><span class="k">THE MACHINE'S CALLS</span><span class="k">${open.length ? open.length + " OPEN" : all.length + " TODAY"}</span></div>`;
-  h += all.map(c => { const top = c.options[0], l = findLeg(legKey(c.fixture_id, "ht-" + top.id)) || top, hw = how(l);
-    return `<div class="card call ${c.open ? "alert" : ""} ${hw ? "b-" + hw : ""}">
-      <div class="callhd"><span style="font-weight:650">${esc(c.home)} v ${esc(c.away)}</span>
-        <span class="pill ${c.open || st(l) === "in" ? "live" : hw ? "p-" + hw : ""}">${c.open ? `OPEN · ${c.left || 1} MIN LEFT` : esc(l.score || c.ht || "") + (l.minute ? " · " + esc(l.minute) : st(l) === "in" ? "" : " FT")}</span></div>
-      <div class="bubble"><span class="who">THE MACHINE · ${esc(c.at)} · ${esc(c.ht)}</span>${esc(c.read)}</div>
-      <div class="callpk"><div><div class="w ${hw ? "c-" + hw : ""}">${esc(top.label)}</div><span class="bk">${esc(top.market)} · ${esc(top.selection)}</span></div>
-        <span style="display:flex;align-items:center"><span style="text-align:right"><b class="x num c-in" style="font-size:20px">${odd(top.odds)}</b><span class="k" style="display:block;margin-top:4px">OR MORE</span></span>${addBtn(c.fixture_id, "ht-" + top.id)}</span></div>
-      ${c.options.slice(1).map(m => { const ml = findLeg(legKey(c.fixture_id, "ht-" + m.id)) || m, mh = how(ml);
-        return `<div class="opt"><span class="w ${mh ? "c-" + mh : ""}">${esc(m.label)}</span><span style="display:flex;align-items:center"><span class="x num">${odd(m.odds)}</span>${addBtn(c.fixture_id, "ht-" + m.id)}</span></div>`; }).join("")}</div>`; }).join("");
-  if (!all.length) h += `<div class="bubble solo"><span class="who">THE MACHINE</span>${playing.length ? "Watching. I call when something in a match is worth it: a goal, a red card, half time, one side pushing. A quiet match may get none." : "Nothing on yet. I start watching the moment the first board match kicks off."}</div>`;
-  if (open.length) h += liveBuilder();
-  if (playing.length) h += `<div class="sec"><span class="k">THE BOARD, LIVE</span><span class="k">${playing.length}</span></div>` + playing.map(row).join("");
-  if (FEED.length) h += `<div class="sec"><span class="k">JUST NOW</span></div><div class="feed">${FEED.map(f => `<div class="ev"><b class="${f.cls ? "c-" + f.cls : ""}">${esc(f.head)}</b><span>${esc(f.line)}</span><small>${hhmm(f.at)}</small></div>`).join("")}</div>`;
+  const LR = T?.live_record, rec = LR && LR.landed + LR.fell ? `${LR.landed} of ${LR.landed + LR.fell} calls landed this month` : "";
+  const took = c => holds({fixture_id: c.fixture_id, id: "ht-" + c.options[0].id}), mineFirst = [...all.filter(took), ...all.filter(c => !took(c))];
+  const say = playing.length
+    ? `${n(playing.length, "match", "matches")} playing${open.length ? `, ${n(open.length, "call")} open now` : all.length ? `, ${n(all.length, "call")} today` : ""}.`
+    : all.length ? `No board match is playing. ${n(all.length, "call")} today.` : "Nothing on yet.";
+  let h = `<h2 class="title">Live</h2><div class="bubble solo"><span class="who">THE MACHINE</span>${say} ${all.length
+    ? "Each card is one match: why I called, and my call. Green means it is landing as things stand, red means not yet. Tap + to add it to your slip."
+    : playing.length ? "I'm watching and call when something is worth it: a goal, a red card, half time, one side pushing." : "I start watching when the first board match kicks off."}${rec ? `<span class="rec">${rec}</span>` : ""}</div>`;
+  if (!on && can && Notification.permission !== "denied") h += `<button class="btn wide" data-notify style="margin-top:12px">TELL ME WHEN A CALL COMES</button>`;
+  else if (!on && isIOS() && !standalone()) h += `<p class="note">On iPhone, add Blackbox to your Home Screen to get call alerts.</p>`;
+  if (all.length) {
+    const shown = LIVE.all ? mineFirst : mineFirst.slice(0, 5);
+    h += `<div class="sec"><span class="k">THE CALLS</span><span class="k">${open.length ? open.length + " OPEN" : all.length + " TODAY"}</span></div>` + shown.map(callCard).join("");
+    if (all.length > 5) h += `<button class="btn wide" data-lall style="margin-top:12px">${LIVE.all ? "SHOW FEWER" : `SHOW ALL ${all.length} CALLS`}</button>`;
+  }
+  if (open.length > 1) h += liveBuilder();
+  const mine = playing.filter(holds), rest = playing.filter(p => !holds(p));
+  if (mine.length) h += `<div class="sec"><span class="k">YOUR MATCHES</span><span class="k">${mine.length}</span></div>` + mine.map(row).join("");
+  if (rest.length) h += `<button class="more wide" data-lboard>${LIVE.board ? "HIDE" : "SHOW"} ${mine.length ? "OTHER " : ""}BOARD MATCHES PLAYING (${rest.length})</button>` + (LIVE.board ? rest.map(row).join("") : "");
+  if (FEED.length) h += `<div class="sec"><span class="k">JUST NOW</span></div><div class="feed">${FEED.slice(0, 5).map(f => `<div class="ev"><b class="${f.cls ? "c-" + f.cls : ""}">${esc(f.head)}</b><span>${esc(f.line)}</span><small>${hhmm(f.at)}</small></div>`).join("")}</div>`;
   $("#s-live").innerHTML = h;
 }
 function liveBuilder() {
   const o = lbuilt?.options?.at(-1), ol = o ? outlook(o.legs.map(c => c.o)) : null;
-  return `<div class="card" style="margin-top:12px"><div class="k">A LIVE SLIP FROM THE OPEN CALLS</div>
+  return `<div class="card" style="margin-top:12px"><div class="k">MAKE ONE SLIP FROM THE OPEN CALLS</div>
     <div class="chips" style="margin-top:12px">${[1.5, 2, 3, 5].map(v => `<button data-lbuild="${v}" class="${lbuilt && parseFloat(lwant) === v ? "on" : ""}">${odd(v)}</button>`).join("")}</div>
     ${lbuilt?.say ? `<div class="bubble"><span class="who">THE MACHINE</span>${esc(lbuilt.say)}</div>` : ""}
     ${o ? o.legs.map(c => `<div class="leg"><div><div class="what">${esc(c.o.label)}</div><div class="who">${esc(c.c.home)} v ${esc(c.c.away)} · ${esc(c.c.at)}</div></div>
@@ -596,6 +611,9 @@ document.addEventListener("click", e => {
   if ((el = on("[data-side]"))) { buzz(); side = el.dataset.side; renderPicks(); return; }
   if ((el = on("[data-f]"))) { buzz(); filter = el.dataset.f; renderPicks(); return; }
   if (on("[data-notify]")) { buzz(); pushOn(); return; }
+  if ((el = on("[data-lmore]"))) { buzz(); const k = el.dataset.lmore; LIVE.more.has(k) ? LIVE.more.delete(k) : LIVE.more.add(k); renderLive(); return; }
+  if (on("[data-lall]")) { buzz(); LIVE.all = !LIVE.all; renderLive(); return; }
+  if (on("[data-lboard]")) { buzz(); LIVE.board = !LIVE.board; renderLive(); return; }
   if (on("[data-copylink]")) { share("BLACKBOX: tonight's football, read by THE MACHINE."); return; }
   if ((el = on("[data-lbuild]"))) { buzz(); const a = el.dataset.lbuild;
     if (a === "next") { const o = lbuilt?.another?.(); if (o) lbuilt.options.push(o); renderLive(); }
