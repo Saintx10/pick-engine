@@ -557,9 +557,10 @@ async function ring(env, cron) {
 // record on ESPN instead, and the app says so.
 const FX_PARTS = [
   ["eng.1", "esp.1", "ita.1", "ger.1", "fra.1", "uefa.champions", "uefa.europa", "uefa.europa.conf", "ned.1", "por.1",
-   "eng.2", "sco.1", "bel.1", "tur.1", "gre.1", "ger.2", "ita.2", "esp.2", "fra.2", "eng.fa", "eng.league_cup"],
-  ["usa.1", "eng.3", "eng.4", "eng.5", "sco.2", "aut.1", "den.1", "nor.1", "rou.1", "swe.1", "sui.1", "arg.1", "bra.1",
+   "eng.2", "sco.1", "bel.1", "tur.1", "gre.1", "ger.2", "ita.2", "esp.2", "fra.2", "eng.fa", "eng.league_cup", "arg.1", "bra.1"],
+  ["usa.1", "eng.3", "eng.4", "eng.5", "sco.2", "aut.1", "den.1", "nor.1", "rou.1", "swe.1", "sui.1",
    "jpn.1", "mex.1", "irl.1", "fin.1", "chn.1", "esp.copa_del_rey", "ita.coppa_italia", "ger.dfb_pokal", "sco.tennents", "ned.cup"]];
+const FX_LATE = new Set(["usa.1", "arg.1", "bra.1", "mex.1"]);
 const FX_SWAP = { "ø": "o", "Ø": "O", "æ": "ae", "Æ": "AE", "å": "a", "Å": "A", "ß": "ss", "ı": "i", "ł": "l", "Ł": "L", "đ": "d", "Đ": "D" };
 const fxNorm = n => String(n || "").replace(/[øØæÆåÅßıłŁđĐ]/g, c => FX_SWAP[c]).normalize("NFKD").replace(/[^\x00-\x7f]/g, "")
   .toLowerCase().replace(/[^a-z0-9.' ]+/g, " ").replace(/\s+/g, " ").trim();
@@ -617,13 +618,18 @@ async function fixtures(env, ctx, part) {
   const hit = await cache.match(key); if (hit) return hit.json();
   const R = await env.ASSETS.fetch(new Request("https://assets/ratings.json")).then(r => r.json()).catch(() => null);
   const rate = R ? fxRatings(R) : () => null, gm = R?.goals?.clubs || { a_h: 0.32, a_a: 0.27, b: 0.67 }, adv = R?.home_adv?.clubs ?? 55;
+  // ESPN refuses a date range (400 since Dec 2026), so one day per request: the Lagos day, and for the Americas
+  // also the day before (their late kickoffs land after midnight in Lagos but on ESPN's previous day)
   const ymd = ms => new Date(ms).toISOString().slice(0, 10).replace(/-/g, "");
-  const noon = Date.parse(day + "T11:00:00Z"), range = `${ymd(noon - 864e5)}-${ymd(noon)}`;
+  const noon = Date.parse(day + "T11:00:00Z");
+  let failed = 0;
   const leagues = await Promise.all((FX_PARTS[part] || []).map(async slug => {
     try {
-      const sb = await cachedFetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${slug}/scoreboard?dates=${range}`, 90, ctx);
-      const name = sb.leagues?.[0]?.name || slug, list = [];
-      for (const e of sb.events || []) {
+      const days = FX_LATE.has(slug) ? [noon - 864e5, noon] : [noon];
+      const sbs = await Promise.all(days.map(t => cachedFetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${slug}/scoreboard?dates=${ymd(t)}`, 90, ctx)));
+      const name = sbs[0].leagues?.[0]?.name || slug, list = [], seen = new Set();
+      for (const e of sbs.flatMap(sb => sb.events || [])) {
+        if (seen.has(e.id)) continue; seen.add(e.id);
         const t = Date.parse(e.date); if (!Number.isFinite(t) || lagosDay(t) !== day) continue;
         const c = e.competitions?.[0] || {}, side = Object.fromEntries((c.competitors || []).map(x => [x.homeAway, x]));
         if (!side.home || !side.away) continue;
@@ -640,9 +646,10 @@ async function fixtures(env, ctx, part) {
       }
       list.sort((a, b) => Date.parse(a.kickoff) - Date.parse(b.kickoff));
       return list.length ? { slug, name, fixtures: list } : null;
-    } catch { return null; }
+    } catch { failed++; return null; }
   }));
   const out = { date: day, part, leagues: leagues.filter(Boolean) };
+  if (failed === (FX_PARTS[part] || []).length) return { ...out, error: "fixtures unavailable" };  // never cache a total failure
   const live = out.leagues.some(l => l.fixtures.some(f => f.state === "in"));
   ctx.waitUntil(cache.put(key, new Response(JSON.stringify(out), { headers: { "Cache-Control": `max-age=${live ? 60 : 300}` } })));
   return out;
