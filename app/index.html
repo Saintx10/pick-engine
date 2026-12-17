@@ -182,11 +182,32 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
 .note{color:var(--mute);font-size:12.5px;margin-top:12px}
 .sk{height:62px;border-radius:12px;margin:8px 0;background:linear-gradient(90deg,var(--s1),var(--s2),var(--s1));background-size:200% 100%;animation:sk 1.2s infinite}
 @keyframes sk{to{background-position:-200% 0}}
-.toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);opacity:0;z-index:70;background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:12px;font-weight:650;font-size:13.5px;transition:.25s var(--ease)}
+.toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);opacity:0;z-index:70;background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:12px;font-weight:650;font-size:13.5px;transition:.25s var(--ease);pointer-events:none;max-width:calc(100% - 40px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 #ptr{position:fixed;top:14px;left:50%;z-index:50;width:30px;height:30px;border-radius:50%;border:3px solid var(--s3);border-top-color:var(--acc);opacity:0;transform:translate(-50%,0)}
 #ptr.spin{animation:spin .8s linear infinite;opacity:1}@keyframes spin{to{transform:translate(-50%,54px) rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.sm{font-size:12.5px}
+/* THE MACHINE talks: answer bubbles, confidence words, the live feed */
+.bubble{position:relative;margin-top:12px;padding:12px 14px;border-radius:4px 16px 16px 16px;background:var(--s2);border:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--ink);animation:pop .25s ease-out}
+.bubble .who{display:block;margin-bottom:6px;font:600 10px/1 var(--mono);letter-spacing:.16em;color:var(--acc)}
+.bubble.solo{margin-top:16px}
+.bubble.ol-steady{border-color:#34d39955}.bubble.ol-fair{border-color:#d7ff3a40}.bubble.ol-long,.bubble.ol-longer{border-color:#fbbf2455}.bubble.ol-moon{border-color:#f8717155}
+.ol-steady{color:var(--win)}.ol-fair{color:var(--acc)}.ol-long,.ol-longer{color:#fbbf24}.ol-moon{color:var(--lose)}
+@keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.band{display:inline-block;padding:3px 6px;border-radius:6px;font:700 9px/1 var(--mono);letter-spacing:.12em;border:1px solid currentColor}
+.band.b-strong{color:var(--win)}.band.b-solid{color:var(--acc)}.band.b-fair{color:var(--dim)}
+.asker .q{margin:16px 0 8px;font-weight:650;font-size:15px}.asker .q:first-of-type{margin-top:10px}
+.asker .inrow{display:flex;gap:8px;margin-bottom:10px}.asker .inrow .field{flex:1}
+.asker .seg{margin-bottom:0}
+.chips button.off{background:#f871711a;color:var(--lose);border-color:#f8717155}
+.big2{font:750 34px/1 var(--sans);letter-spacing:-.04em;margin:8px 0 6px}
+.callhd,.callpk,.opt{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.callpk{margin-top:14px}.opt{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.feed{display:flex;flex-direction:column;gap:6px}
+.ev{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:baseline;padding:10px 12px;border-radius:12px;background:var(--s1);border:1px solid var(--line);font-size:13px;animation:pop .25s ease-out}
+.ev b{font:700 10px/1 var(--mono);letter-spacing:.12em;color:var(--acc)}.ev small{color:var(--mute);font-family:var(--mono)}
+@media (prefers-reduced-motion:reduce){.bubble,.ev{animation:none}}
 </style>
 </head>
 <body data-screen="today">

@@ -44,6 +44,12 @@ Night reports are filed with the worker (`AGENT_KEY`) and kept out of the reposi
 - `app/index.html`, `app/core.js` (logic), `app/ui.js` (interface): Today, Picks, Live, Slip, You.
 - `/admin` (served from `worker/admin.html`, never a public file): users and analytics, the five agents,
   the security audit, the machine's internal files. Internal JSON in `app/` returns 404 to the public.
+- Slip: ask THE MACHINE for a slip (target odds, how brave, what to leave out); it answers in words
+  (STRONG/SOLID/FAIR per pick, STEADY to MOONSHOT per slip). No percentages are ever shown.
+- Live: THE MACHINE's calls with minutes left to take them, the 30-day live record, the board in play,
+  and a feed that reacts to goals and results on the picks you hold.
+- The database (D1, anonymous): locked slips get a 7-character share code (`/api/slip`), each pick
+  counts how many slips hold it today (the pulse), and every live call is settled into a record.
 
 ### Secrets to set
 | Where | Name | What for |

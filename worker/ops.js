@@ -27,6 +27,11 @@ const SCHEMA = [
   "CREATE INDEX IF NOT EXISTS audit_at ON audit (at)",
   "CREATE TABLE IF NOT EXISTS reports (agent TEXT, day TEXT, at INTEGER, v TEXT, PRIMARY KEY (agent, day))",
   "CREATE TABLE IF NOT EXISTS strikes (who TEXT PRIMARY KEY, n INTEGER, until INTEGER)",
+  // slips people lock (anonymous): short share codes, and how many phones hold each pick today
+  "CREATE TABLE IF NOT EXISTS slips (code TEXT PRIMARY KEY, day TEXT, keys TEXT, id TEXT, at INTEGER, total REAL, locked INTEGER DEFAULT 0)",
+  "CREATE TABLE IF NOT EXISTS slip_legs (day TEXT, k TEXT, id TEXT, PRIMARY KEY (day, k, id))",
+  // every live call's first option, settled: the live record users see
+  "CREATE TABLE IF NOT EXISTS callres (ev TEXT, at TEXT, day TEXT, label TEXT, odds REAL, result TEXT, PRIMARY KEY (ev, at))",
 ];
 let OPS_OK = null;
 export async function opsReady(env) {
@@ -157,6 +162,9 @@ async function archivist(env) {
     seen: await q("DELETE FROM seen WHERE day < ?", lagosDay(day(400))),
     reports: await q("DELETE FROM reports WHERE at < ?", day(60)),
     strikes: await q("DELETE FROM strikes WHERE until < ? AND until > 0", Date.now()),
+    slips: await q("DELETE FROM slips WHERE at < ?", day(90)),
+    slip_legs: await q("DELETE FROM slip_legs WHERE day < ?", lagosDay(day(30))),
+    callres: await q("DELETE FROM callres WHERE day < ?", lagosDay(day(180))),
   }, at: Date.now() };
 }
 
@@ -204,6 +212,51 @@ export async function hourly(env) {
 }
 export const tone = env => kvGet(env, "tone");
 
+// ------------------------------------------------------------------ community (the database working for users)
+const KEY_RX = /^[0-9]{1,12}\|[\w.@+-]{1,80}$/;
+const CODE_ABC = "abcdefghjkmnpqrstuvwxyz23456789";
+// a locked slip: kept under a short code (for a short share link) and counted per pick for today's pulse
+export async function keepSlip(env, b) {
+  const id = String(b?.id || ""), day = String(b?.day || ""), keys = [...new Set((b?.keys || []).map(String))].filter(k => KEY_RX.test(k)).slice(0, 20);
+  if (!/^[a-z0-9]{4,24}$/i.test(id) || !/^\d{4}-\d{2}-\d{2}$/.test(day) || !keys.length || !await opsReady(env)) return { error: "slip" };
+  const rnd = crypto.getRandomValues(new Uint8Array(7)), code = [...rnd].map(x => CODE_ABC[x % CODE_ABC.length]).join("");
+  const total = Math.min(1e6, Math.max(1, Number(b?.total) || 1));
+  await env.DB.batch([
+    env.DB.prepare("INSERT INTO slips (code, day, keys, id, at, total, locked) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(code, day, JSON.stringify(keys), id, Date.now(), total, b?.locked ? 1 : 0),
+    ...(b?.locked ? keys.map(k => env.DB.prepare("INSERT OR IGNORE INTO slip_legs (day, k, id) VALUES (?, ?, ?)").bind(day, k, id)) : [])]);
+  return { code };
+}
+export async function readSlip(env, code) {
+  if (!/^[a-z0-9]{7}$/.test(code) || !await opsReady(env)) return { error: "code" };
+  const r = await env.DB.prepare("SELECT day, keys FROM slips WHERE code = ?").bind(code).first();
+  return r ? { day: r.day, keys: JSON.parse(r.keys) } : { error: "gone" };
+}
+// today's pulse: how many phones hold each pick on a locked slip, and how many slips were locked
+export async function pulse(env, day) {
+  if (!await opsReady(env)) return null;
+  const legs = (await env.DB.prepare("SELECT k, count(*) AS n FROM slip_legs WHERE day = ? GROUP BY k").bind(day).all()).results || [];
+  const slips = (await env.DB.prepare("SELECT count(*) AS n FROM slips WHERE day = ? AND locked = 1").bind(day).first())?.n || 0;
+  return { slips, legs: Object.fromEntries(legs.map(r => [r.k, r.n])) };
+}
+// live calls settle once their match is over: the first option of each call, written once
+export async function settleCalls(env, calls) {
+  if (!calls?.length || !await opsReady(env)) return;
+  const st = [];
+  for (const c of calls) for (const x of [{ at: c.at, options: c.options }, ...(c.earlier || [])]) {
+    const o = x.options?.[0], res = o && (o.result || (o.state === "post" ? o.standing : null));
+    if (!o || !["win", "lose", "void"].includes(res)) continue;
+    st.push(env.DB.prepare("INSERT OR IGNORE INTO callres (ev, at, day, label, odds, result) VALUES (?, ?, ?, ?, ?, ?)")
+      .bind(String(c.event), String(x.at), lagosDay(Date.parse(c.kickoff) || Date.now()), String(o.label).slice(0, 120), Number(o.odds) || null, res));
+  }
+  if (st.length) await env.DB.batch(st);
+}
+export async function liveRecord(env, days = 30) {
+  if (!await opsReady(env)) return null;
+  const r = await env.DB.prepare("SELECT sum(result = 'win') AS won, sum(result = 'lose') AS lost, count(*) AS n FROM callres WHERE day >= ?")
+    .bind(lagosDay(Date.now() - days * 864e5)).first();
+  return { days, landed: r?.won || 0, fell: r?.lost || 0 };
+}
+
 // ------------------------------------------------------------------ admin API
 async function overview(env) {
   const one = async (s, ...a) => (await env.DB.prepare(s).bind(...a).first())?.n || 0;
@@ -227,6 +280,12 @@ async function overview(env) {
       tabs: await all("SELECT k, count(*) AS n FROM events WHERE day >= ? AND ev = 'tab' GROUP BY k ORDER BY n DESC", d7),
       hours: await all("SELECT ((at / 3600000) + 1) % 24 AS h, count(*) AS n FROM events WHERE day >= ? GROUP BY h ORDER BY h", d7),
       live_calls_today: await one("SELECT count(*) AS n FROM calls WHERE at >= ?", Date.parse(today + "T00:00:00+01:00")),
+    },
+    community: {
+      slips_today: await one("SELECT count(*) AS n FROM slips WHERE day = ? AND locked = 1", today),
+      slips_week: await one("SELECT count(*) AS n FROM slips WHERE day >= ? AND locked = 1", d7),
+      popular: await all("SELECT k, count(*) AS n FROM slip_legs WHERE day = ? GROUP BY k ORDER BY n DESC LIMIT 8", today),
+      live_record: await liveRecord(env, 30),
     },
   };
 }

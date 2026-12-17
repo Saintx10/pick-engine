@@ -28,7 +28,7 @@ PHONE = re.compile(r"(?<![\d.])\+?234[\s-]?\d{3}[\s-]?\d{3}[\s-]?\d{4}(?!\d)|(?<
 ALLOWED_EMAILS = {"the-machine@users.noreply.github.com"}
 PUBLIC_FIELDS = {"fixture_id", "kickoff", "competition", "home", "away", "home_logo", "away_logo", "final_score", "id",
                  "market", "selection", "odds", "label", "result", "withdrawn", "story", "live", "predicted", "lam",
-                 "out", "more"}
+                 "out", "more", "p"}
 TEXT = {".json", ".jsonl", ".js", ".html", ".csv", ".txt", ".md", ".py", ".yml", ".webmanifest", ".svg"}
 
 

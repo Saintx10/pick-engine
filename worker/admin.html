@@ -91,11 +91,13 @@ const VIEWS = {
     const u = o.users, m = Math.max(1, ...u.daily.map(d => d.n));
     const live = a.live || {}, mech = live.mechanic || {};
     $("#main").innerHTML = `<div class="grid g4">${stat("TODAY", u.today, `${u.new_today} new`)}${stat("7 DAYS", u.week)}${stat("30 DAYS", u.month)}${stat("ALL TIME", u.all)}
-      ${stat("RETURNING", u.returning, "came back on another day")}${stat("INSTALLED", u.installed, "home screen / app")}${stat("ALERTS ON", u.alerts_on)}${stat("LIVE CALLS", o.activity.live_calls_today, "today")}</div>
+      ${stat("RETURNING", u.returning, "came back on another day")}${stat("INSTALLED", u.installed, "home screen / app")}${stat("ALERTS ON", u.alerts_on)}${stat("LIVE CALLS", o.activity.live_calls_today, "today")}
+      ${stat("SLIPS LOCKED", o.community?.slips_today, `${o.community?.slips_week ?? 0} this week`)}${stat("LIVE RECORD", o.community?.live_record ? `${o.community.live_record.landed}/${o.community.live_record.landed + o.community.live_record.fell}` : "–", "calls landed, 30 days")}</div>
       <div class="grid g2" style="margin-top:12px"><div class="card"><span class="k">DAILY USERS · 30 DAYS</span><div class="chart">${u.daily.map(d => `<div data-t="${d.day.slice(5)} · ${d.n}" style="height:${d.n / m * 100}%"></div>`).join("")}</div></div>
       <div class="card"><span class="k">SYSTEM</span><div style="margin-top:10px">${(mech.checks || []).map(c => `<div class="find"><span class="dot ${c.ok ? "ok" : "fault"}"></span><b>${esc(c.name)}</b> <span class="muted">${esc(c.note || "")}</span></div>`).join("") || `<p class="muted">The mechanic hasn't run yet (hourly).</p>`}</div></div>
       <div class="card"><span class="k">WHAT PEOPLE DO · 7 DAYS</span><div style="margin-top:10px">${hbars(o.activity.events, "ev")}</div></div>
       <div class="card"><span class="k">SCREENS OPENED · 7 DAYS</span><div style="margin-top:10px">${hbars(o.activity.tabs)}</div></div>
+      <div class="card"><span class="k">MOST HELD PICKS TODAY</span><div style="margin-top:10px">${hbars((o.community?.popular || []).map(r => ({k: r.k.split("|")[1], n: r.n})))}</div></div>
       <div class="card"><span class="k">DEVICES</span><div style="margin-top:10px">${hbars(u.kinds, "kind")}</div></div>
       <div class="card"><span class="k">HOUR OF DAY (LAGOS) · 7 DAYS</span><div class="chart">${(() => { const h = Array(24).fill(0); o.activity.hours.forEach(r => h[r.h] = r.n); const mx = Math.max(1, ...h);
         return h.map((n, i) => `<div data-t="${i}:00 · ${n}" style="height:${n / mx * 100}%"></div>`).join(""); })()}</div></div></div>`;
