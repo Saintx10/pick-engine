@@ -13,6 +13,7 @@ window.addEventListener("error", e => track("error", String(e.message || "").sli
 
 // ------------------------------------------------------------ state
 let screen = "today", filter = "all", side = "board", openId = null, fxOpen = null, friend = null;
+let slipMode = store.get("bb-slipmode") === "plan" ? "plan" : "one";
 let VOICE = null, FX = null, fxAt = 0, built = null, builtI = 0, wanted = store.get("bb-target") || "";
 const seen = {}, MX = {};
 const NAME = () => store.get("bb-name") || "";
@@ -108,6 +109,7 @@ function renderToday() {
   const L = todayLocks(), mine = L.at(-1)?.legs.map(nowLeg) || slip().map(findLeg).filter(Boolean), sg = mine.length ? group(mine, null) : null;
   h += `<button class="card next press ${sg ? "b-" + sg.cls : ""}" style="margin-top:10px" data-go="slip"><div><div class="k">MY SLIP${L.length ? " · " + L.length + " LOCKED" : ""}</div>
     <div class="m">${mine.length ? n(mine.length, "pick") + " · " + (sg?.word || "").toLowerCase() : "Tell it the odds you want; it builds the slip"}</div>${T.pulse?.slips ? `<div class="dim sm" style="margin-top:4px">${n(T.pulse.slips, "slip")} locked across Blackbox today</div>` : ""}</div><div class="t num">${mine.length ? odd(tot(mine)) : "+"}</div></button>`;
+  h += planCard();
   const live = allPicks().filter(p => st(p) === "in");
   if (live.length) h += `<div class="sec"><span class="k">PLAYING NOW</span><span class="k">${live.length}</span></div>` + live.map(row).join("");
   else if (!rel.length) h += `<p class="empty">No picks on tonight's board. Saying nothing is also a read. The next board comes with tonight's run.</p>`;
@@ -376,7 +378,11 @@ function runBuild(v) {
 function renderSlip() {
   keepResults();
   const legs = slip().map(k => [k, findLeg(k)]).filter(x => x[1]), L = todayLocks(), past = locks().length - L.length;
-  let h = `<h2 class="title">My slip</h2>`;
+  let h = `<h2 class="title">My slip</h2><div class="seg">${[["one", "ONE SLIP"], ["plan", "A PLAN"]].map(([k, t]) => `<button data-mode="${k}" class="${slipMode === k ? "on" : ""}">${t}${k === "plan" && plan()?.state === "on" ? " ●" : ""}</button>`).join("")}</div>`;
+  if (slipMode === "plan") {
+    $("#s-slip").innerHTML = h + planHtml() + `<button class="btn wide" data-go="history" style="margin-top:16px">MY HISTORY${past ? ` · ${n(past, "SLIP")}` : ""}</button>`;
+    return slipBadge(legs, L);
+  }
   if (legs.length) {
     const ls = legs.map(x => x[1]), g = group(ls, null), ol = outlook(ls);
     h += `<div class="ticket"><div class="hd"><div><div class="k">IN PROGRESS · ${n(legs.length, "PICK")}</div><div class="o num">${odd(tot(ls))}</div></div>${pillG(g)}</div>
@@ -391,6 +397,9 @@ function renderSlip() {
   if (T?.pulse?.slips) h += `<p class="note">${n(T.pulse.slips, "slip")} locked across Blackbox today.</p>`;
   h += `<button class="btn wide" data-go="history" style="margin-top:16px">MY HISTORY${past ? ` · ${n(past, "SLIP")}` : ""}</button>`;
   $("#s-slip").innerHTML = h;
+  slipBadge(legs, L);
+}
+function slipBadge(legs, L) {
   const b = $("#tabs [data-go=slip]"); b.querySelector(".badge")?.remove();
   if (legs.length || L.length) b.insertAdjacentHTML("beforeend", `<span class="badge">${legs.length || L.length}</span>`);
 }
@@ -506,11 +515,11 @@ function render() {
   dot.classList.toggle("on", live || open > 0); dot.querySelector("span").textContent = open ? `${open} CALL${open > 1 ? "S" : ""}` : "LIVE";
   const lb = $("#tabs [data-go=live]"); lb.querySelector(".badge")?.remove();
   if (open) lb.insertAdjacentHTML("beforeend", `<span class="badge">${open}</span>`);
-  keepResults();
+  keepResults(); planTick();
   if (screen === "today") renderToday();
   if (screen === "picks") renderPicks();
   if (screen === "live") renderLive();
-  if (document.activeElement?.id !== "tgt") renderSlip();
+  if (!$("#s-slip").contains(document.activeElement) || document.activeElement.tagName !== "INPUT") renderSlip();
   if (screen === "history") renderHistory();
   if (screen === "me") renderMe();
   if (screen === "match") { const y = window.scrollY; renderMatch(); window.scrollTo(0, y); }
@@ -591,6 +600,10 @@ document.addEventListener("click", e => {
     else { const legs = slip().map(findLeg).filter(Boolean); shareKeys(`MY SLIP ${odd(tot(legs))}\n` + legs.map(copyLine).join("\n"), slip(), boardDate()); }
     return; }
   if ((el = on("[data-lshare]"))) { const x = locks().find(y => y.id === el.dataset.lshare); if (x) shareKeys(slipText(x.legs), x.legs.map(l => l.key), x.date, x.code); return; }
+  if ((el = on("[data-mode]"))) { buzz(); slipMode = el.dataset.mode; store.set("bb-slipmode", slipMode); track("slip_mode", slipMode); renderSlip(); return; }
+  if ((el = on("[data-plan]"))) { buzz(); planAct(el.dataset.plan, el); return; }
+  if ((el = on("[data-pset]"))) { buzz(); planSet(el.dataset.pset); return; }
+  if ((el = on("[data-plango]"))) { buzz(); slipMode = "plan"; store.set("bb-slipmode", "plan"); go("slip"); return; }
   if ((el = on("[data-feel]"))) { buzz(); PREF.feel = el.dataset.feel; savePref(); if (built) runBuild(wanted); else renderSlip(); return; }
   if ((el = on("[data-avoid]"))) { buzz(); const k = el.dataset.avoid; PREF.avoid.has(k) ? PREF.avoid.delete(k) : PREF.avoid.add(k); savePref(); if (built) runBuild(wanted); else renderSlip(); return; }
   if ((el = on("[data-inst]"))) { buzz(); const a = el.dataset.inst; track("install", a);
@@ -603,6 +616,7 @@ document.addEventListener("click", e => {
     else if (a === "lock" && armed(el)) { lockNow(ks.map(k => [k, findLeg(k)]), "friend"); friend = null; closeSheet(); go("slip"); }
     return; }
 });
+document.addEventListener("input", e => planType(e.target));
 document.addEventListener("keydown", e => {
   if (e.key === "Enter" && e.target.id === "tgt") runBuild(e.target.value);
 });
