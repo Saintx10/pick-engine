@@ -6,6 +6,7 @@ last 72 hours. The press conference can also hint at rotation."""
 from __future__ import annotations
 
 import re
+import os
 import urllib.parse
 from datetime import datetime, timezone
 
@@ -36,7 +37,8 @@ def read(team: str, xi: list[str]) -> dict:
     for kind in ("injury", "presser"):
         try:
             body, _ = get(URL + urllib.parse.quote(team) + ("&kind=presser" if kind == "presser" else ""),
-                          timeout=40, retries=1)
+                          timeout=40, retries=1,
+                          headers={"Authorization": "Bearer " + os.environ["AGENT_KEY"]} if os.environ.get("AGENT_KEY") else None)
             items += [{**it, "kind": kind} for it in body.get("items", [])]
         except Exception as exc:
             print("teamnews", team, kind, exc)

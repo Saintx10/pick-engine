@@ -61,8 +61,17 @@ def _get(url: str, cache_name: str | None = None):
         data = json.loads(r.read())
     if cache_name:
         CACHE.mkdir(parents=True, exist_ok=True)
-        (CACHE / cache_name).write_text(json.dumps(data))
+        (CACHE / cache_name).write_text(json.dumps(compact(data), separators=(",", ":")))
     return data
+
+
+# a cached match summary keeps only what the Machine reads (header, rosters, key events) and the light
+# match facts: commentary, news, standings, odds and the rest were most of each file and never read
+KEEP = ("header", "rosters", "keyEvents", "gameInfo", "format", "boxscore", "videos")
+
+
+def compact(summary: dict) -> dict:
+    return {k: v for k, v in summary.items() if k in KEEP} if isinstance(summary, dict) and "header" in summary else summary
 
 
 _TEAMS: dict = {}

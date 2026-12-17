@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#09090b">
+<title>Blackbox · Control</title>
+<style>
+:root{--bg:#09090b;--s1:#111114;--s2:#17171b;--s3:#1f1f25;--line:#26262d;--ink:#f4f4f5;--dim:#a1a1aa;--mute:#63636d;
+  --acc:#d7ff3a;--ok:#34d399;--watch:#fbbf24;--fault:#f87171;--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans);min-height:100vh}
+button,input{font:inherit;color:inherit;background:none;border:0}button{cursor:pointer}
+.k{font:600 10.5px/1.2 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 18px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.mark{display:flex;align-items:center;gap:9px;font:800 13px/1 var(--mono);letter-spacing:.3em}.mark i{width:14px;height:14px;border-radius:4px;background:var(--acc)}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{padding:9px 13px;border-radius:10px;border:1px solid var(--line);font:700 11px/1 var(--mono);letter-spacing:.1em;color:var(--dim)}
+nav button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;gap:12px}.g4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+.stat b{display:block;font:750 30px/1 var(--sans);letter-spacing:-.03em;margin-top:10px}.stat small{color:var(--mute);font-size:12px}
+h2{font:700 20px/1.2 var(--sans);letter-spacing:-.02em;margin:24px 0 12px}
+h3{font:700 15px/1.2 var(--sans);margin-bottom:4px}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;font:600 10px/1 var(--mono);letter-spacing:.12em;color:var(--mute);padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}tr.click{cursor:pointer}tr.click:hover{background:var(--s2)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.ok{background:var(--ok)}.watch{background:var(--watch)}.fault{background:var(--fault)}
+.t-ok{color:var(--ok)}.t-watch{color:var(--watch)}.t-fault{color:var(--fault)}
+.agent{display:flex;flex-direction:column;gap:10px}
+.agent .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.av{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:800 15px/1 var(--mono);color:#0b0d02;flex:none}
+.find{font-size:12.5px;color:var(--dim);padding:6px 0;border-top:1px solid var(--line)}
+.find b{color:var(--ink);font-weight:600}
+pre{white-space:pre-wrap;word-break:break-word;font:12px/1.5 var(--mono);color:var(--dim);background:var(--s2);padding:12px;border-radius:10px;max-height:420px;overflow:auto}
+.chart{display:flex;align-items:flex-end;gap:3px;height:120px;margin-top:12px}
+.chart div{flex:1;background:var(--acc);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.chart div:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font:600 11px var(--mono);background:var(--ink);color:var(--bg);padding:3px 6px;border-radius:6px}
+.hbar{display:grid;grid-template-columns:110px 1fr 46px;gap:10px;align-items:center;padding:4px 0;font-size:12.5px}
+.hbar i{display:block;height:7px;border-radius:4px;background:var(--acc)}.hbar b{font:600 12px var(--mono);text-align:right}
+.btn{height:40px;padding:0 16px;border-radius:10px;background:var(--acc);color:#0b0d02;font:700 12px/1 var(--mono);letter-spacing:.1em}
+.btn.ghost{background:var(--s2);color:var(--ink);border:1px solid var(--line)}
+.login{max-width:360px;margin:18vh auto;display:flex;flex-direction:column;gap:12px}
+.login input{height:48px;padding:0 14px;border-radius:12px;background:var(--s2);border:1px solid var(--line);font-size:16px}
+.err{color:var(--fault);font-size:13px;min-height:18px}
+.muted{color:var(--mute)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+select{background:var(--s2);color:var(--ink);border:1px solid var(--line);border-radius:10px;height:40px;padding:0 10px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const api = async (p, o = {}) => { const r = await fetch("/api/admin/" + p, {credentials: "same-origin", ...o, headers: {"Content-Type": "application/json", ...(o.headers || {})}});
+  if (r.status === 401) { login(); throw new Error("auth"); } return r.json(); };
+const ago = ms => { if (!ms) return "never"; const s = (Date.now() - ms) / 1e3; return s < 90 ? Math.round(s) + "s ago" : s < 5400 ? Math.round(s / 60) + "m ago" : s < 129600 ? Math.round(s / 3600) + "h ago" : Math.round(s / 86400) + "d ago"; };
+const when = ms => new Date(ms).toLocaleString("en-GB", {timeZone: "Africa/Lagos", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"});
+const COLORS = {sentinel: "#f87171", envoy: "#f472b6", strategist: "#60a5fa", mechanic: "#fbbf24", archivist: "#34d399"};
+let view = "overview";
+
+function login() {
+  $("#app").innerHTML = `<form class="login" id="lf"><span class="mark"><i></i>CONTROL</span><h2 style="margin:8px 0 0">Admin only</h2>
+    <input type="password" id="key" autocomplete="current-password" placeholder="Passphrase" autofocus><button class="btn" type="submit">ENTER</button><div class="err" id="err"></div></form>`;
+  $("#lf").onsubmit = async e => { e.preventDefault();
+    const r = await fetch("/api/admin/login", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({key: $("#key").value})});
+    if (r.ok) { shell(); show("overview"); } else $("#err").textContent = r.status === 429 ? "Locked for a while after too many tries." : "Not that.";
+  };
+}
+function shell() {
+  $("#app").innerHTML = `<header><span class="mark"><i></i>BLACKBOX CONTROL</span><nav>${["overview", "users", "agents", "security", "machine"].map(v =>
+    `<button data-v="${v}">${v.toUpperCase()}</button>`).join("")}<button id="out">LOG OUT</button></nav></header><main id="main"></main>`;
+  document.querySelectorAll("[data-v]").forEach(b => b.onclick = () => show(b.dataset.v));
+  $("#out").onclick = async () => { await api("logout", {method: "POST"}).catch(() => {}); login(); };
+}
+async function show(v) {
+  view = v; document.querySelectorAll("[data-v]").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  $("#main").innerHTML = `<p class="muted">Loading…</p>`;
+  try { await VIEWS[v](); } catch (e) { if (e.message !== "auth") $("#main").innerHTML = `<p class="t-fault">${esc(e.message)}</p>`; }
+}
+const stat = (k, v, s = "") => `<div class="card stat"><span class="k">${k}</span><b class="num">${v ?? "–"}</b><small>${s}</small></div>`;
+const hbars = (rows, key = "k") => { const m = Math.max(1, ...rows.map(r => r.n)); return rows.map(r => `<div class="hbar"><span>${esc(r[key] ?? "–")}</span><i style="width:${r.n / m * 100}%"></i><b>${r.n}</b></div>`).join("") || `<p class="muted">Nothing yet.</p>`; };
+
+const VIEWS = {
+  async overview() {
+    const [o, a] = await Promise.all([api("overview"), api("agents")]);
+    const u = o.users, m = Math.max(1, ...u.daily.map(d => d.n));
+    const live = a.live || {}, mech = live.mechanic || {};
+    $("#main").innerHTML = `<div class="grid g4">${stat("TODAY", u.today, `${u.new_today} new`)}${stat("7 DAYS", u.week)}${stat("30 DAYS", u.month)}${stat("ALL TIME", u.all)}
+      ${stat("RETURNING", u.returning, "came back on another day")}${stat("INSTALLED", u.installed, "home screen / app")}${stat("ALERTS ON", u.alerts_on)}${stat("LIVE CALLS", o.activity.live_calls_today, "today")}</div>
+      <div class="grid g2" style="margin-top:12px"><div class="card"><span class="k">DAILY USERS · 30 DAYS</span><div class="chart">${u.daily.map(d => `<div data-t="${d.day.slice(5)} · ${d.n}" style="height:${d.n / m * 100}%"></div>`).join("")}</div></div>
+      <div class="card"><span class="k">SYSTEM</span><div style="margin-top:10px">${(mech.checks || []).map(c => `<div class="find"><span class="dot ${c.ok ? "ok" : "fault"}"></span><b>${esc(c.name)}</b> <span class="muted">${esc(c.note || "")}</span></div>`).join("") || `<p class="muted">The mechanic hasn't run yet (hourly).</p>`}</div></div>
+      <div class="card"><span class="k">WHAT PEOPLE DO · 7 DAYS</span><div style="margin-top:10px">${hbars(o.activity.events, "ev")}</div></div>
+      <div class="card"><span class="k">SCREENS OPENED · 7 DAYS</span><div style="margin-top:10px">${hbars(o.activity.tabs)}</div></div>
+      <div class="card"><span class="k">DEVICES</span><div style="margin-top:10px">${hbars(u.kinds, "kind")}</div></div>
+      <div class="card"><span class="k">HOUR OF DAY (LAGOS) · 7 DAYS</span><div class="chart">${(() => { const h = Array(24).fill(0); o.activity.hours.forEach(r => h[r.h] = r.n); const mx = Math.max(1, ...h);
+        return h.map((n, i) => `<div data-t="${i}:00 · ${n}" style="height:${n / mx * 100}%"></div>`).join(""); })()}</div></div></div>`;
+  },
+  async users(page = 0) {
+    const d = await api("users?page=" + page);
+    $("#main").innerHTML = `<h2>Users</h2><p class="muted" style="margin-bottom:10px">Each user is a random number made on their phone. No names, no addresses, no IPs are kept.</p>
+      <div class="card" style="overflow:auto"><table><tr><th>ID</th><th>FIRST SEEN</th><th>LAST SEEN</th><th>DAYS</th><th>DEVICE</th><th>INSTALLED</th><th>ACTIONS</th><th>ALERTS</th></tr>
+      ${d.users.map(x => `<tr class="click" data-id="${esc(x.id)}"><td class="num">${esc(x.id)}</td><td>${esc(x.first)}</td><td>${esc(x.last)}</td><td class="num">${x.days}</td><td>${esc(x.kind)}</td><td>${x.home ? "yes" : ""}</td><td class="num">${x.actions}</td><td>${x.alerts ? "on" : ""}</td></tr>`).join("")}</table></div>
+      <div class="row" style="margin-top:12px">${page ? `<button class="btn ghost" id="prev">PREVIOUS</button>` : ""}${d.users.length === 100 ? `<button class="btn ghost" id="next">NEXT</button>` : ""}</div><div id="trail"></div>`;
+    $("#prev") && ($("#prev").onclick = () => VIEWS.users(page - 1)); $("#next") && ($("#next").onclick = () => VIEWS.users(page + 1));
+    document.querySelectorAll("tr[data-id]").forEach(tr => tr.onclick = async () => {
+      const t = await api("user?id=" + encodeURIComponent(tr.dataset.id));
+      $("#trail").innerHTML = `<h2>${esc(t.id)}</h2><div class="card"><table><tr><th>WHEN</th><th>ACTION</th><th>DETAIL</th></tr>${t.events.map(e => `<tr><td>${when(e.at)}</td><td>${esc(e.ev)}</td><td>${esc(e.k)}</td></tr>`).join("") || `<tr><td colspan=3 class="muted">No actions recorded.</td></tr>`}</table></div>`;
+      $("#trail").scrollIntoView({behavior: "smooth"});
+    });
+  },
+  async agents() {
+    const a = await api("agents");
+    const live = a.live || {}, night = a.night || {};
+    const status = r => r?.status || (r?.ok === false ? "fault" : r?.ok ? "ok" : r?.threat === "high" ? "fault" : r?.threat === "watch" ? "watch" : r ? "ok" : "watch");
+    $("#main").innerHTML = `<div class="row" style="justify-content:space-between"><h2>The five</h2><button class="btn ghost" id="run">RUN HOURLY CHECKS NOW</button></div>
+      <div class="grid g2">${Object.entries(a.meta).map(([k, m]) => { const n = (night[k] || [])[0], l = live[k];
+        const st = n ? n.status : status(l);
+        return `<div class="card agent"><div class="hd"><div class="row"><span class="av" style="background:${COLORS[k]}">${m.name[0]}</span><div><h3>${m.name}</h3><span class="muted">${m.role}</span></div></div>
+          <span class="t-${st}"><span class="dot ${st}"></span>${(st || "").toUpperCase()}</span></div>
+          <div class="muted">${esc(n?.summary || "No night report yet.")}${n ? ` · <span class="k">${ago(n.at)}</span>` : ""}</div>
+          ${(n?.findings || []).slice(0, 8).map(f => `<div class="find"><span class="dot ${f.level}"></span><b>${esc(f.what)}</b></div>`).join("")}
+          ${detail(k, n, l)}
+          <details><summary class="k" style="cursor:pointer">RAW REPORTS</summary><pre>${esc(JSON.stringify({night: n, live: l}, null, 1))}</pre></details></div>`; }).join("")}</div>`;
+    $("#run").onclick = async () => { $("#run").textContent = "RUNNING…"; await api("run", {method: "POST"}); show("agents"); };
+  },
+  async security() {
+    const [d, a] = await Promise.all([api("audit"), api("agents")]);
+    const s = a.live?.sentinel || {};
+    $("#main").innerHTML = `<h2>Security</h2><div class="grid g4">${stat("THREAT", (s.threat || "–").toUpperCase())}${Object.entries(s.last24h || {}).map(([k, v]) => stat(k.replace(/_/g, " ").toUpperCase(), v, "last 24h")).join("")}
+      ${Object.entries(s.secrets || {}).map(([k, v]) => stat(k, v ? "SET" : "MISSING", v ? "" : "set it in Cloudflare")).join("")}</div>
+      <h2>Audit trail</h2><p class="muted" style="margin-bottom:10px">Visitors are known only by a salted hash of their address that changes every day.</p>
+      <div class="card" style="overflow:auto"><table><tr><th>WHEN</th><th>WHO</th><th>WHAT</th><th>PATH</th><th>DETAIL</th></tr>${d.rows.map(r => `<tr><td>${when(r.at)}</td><td class="num">${esc(r.who)}</td><td>${esc(r.kind)}</td><td>${esc(r.path)}</td><td>${esc(r.detail)}</td></tr>`).join("") || `<tr><td colspan=5 class="muted">Quiet.</td></tr>`}</table></div>`;
+  },
+  async machine() {
+    $("#main").innerHTML = `<h2>The machine's files</h2><div class="row"><select id="f">${["scorecard.json", "track.json", "upgrade.json", "latest.json", "tickets.json", "doctrine.json", "ratings.json", "wiki.json", "update.json"].map(n => `<option>${n}</option>`).join("")}</select>
+      <button class="btn ghost" id="open">OPEN</button></div><div id="file" style="margin-top:12px"></div>`;
+    const open = async () => { const d = await api("file?n=" + encodeURIComponent($("#f").value)); $("#file").innerHTML = `<pre style="max-height:70vh">${esc(JSON.stringify(d, null, 1))}</pre>`; };
+    $("#open").onclick = open; open();
+  },
+};
+function detail(k, n, l) {
+  if (k === "strategist" && n?.calibration) { const c = n.calibration, p = n.portfolio || {};
+    return `<div class="find">Calibration in use: <b>${esc(c.adopted)}</b>${c.scores ? ` · blind log-loss ${Object.entries(c.scores).map(([x, v]) => `${x} ${v}`).join(", ")}` : ""}</div>
+      <div class="find">Tonight: <b>${p.picks ?? 0}</b> picks, ~<b>${p.expected_landing ?? 0}</b> expected to land; top family <b>${esc(p.top_family || "–")}</b> (${Math.round((p.concentration || 0) * 100)}%)</div>`; }
+  if (k === "envoy") return `${n?.voice ? `<div class="find">Voice: <b>${esc(n.voice.headline)}</b> — ${esc(n.voice.line)}</div>` : ""}
+      ${l ? `<div class="find">Users today <b>${l.dau}</b> · yesterday <b>${l.yesterday}</b> · came back <b>${l.returned_from_yesterday}</b>${l.retention != null ? ` (${Math.round(l.retention * 100)}%)` : ""} · mood <b>${esc(l.mood)}</b></div>` : ""}`;
+  if (k === "mechanic" && l?.checks) return `<div class="find">Live checks: ${l.checks.filter(c => !c.ok).map(c => `<b class="t-fault">${esc(c.name)}</b>`).join(", ") || `<b class="t-ok">all passing</b>`} <span class="k">${ago(l.at)}</span></div>`;
+  if (k === "archivist") return `${n?.tapes?.matches ? `<div class="find">Match tapes: <b>${n.tapes.matches}</b> matches · ${n.tapes.goals_per_match} goals a match · late goals ${Math.round(n.tapes.late_goal_share * 100)}% · comebacks ${Math.round(n.tapes.comebacks * 100)}%</div>` : ""}
+      ${l?.pruned ? `<div class="find">Pruned this hour: ${Object.entries(l.pruned).filter(([, v]) => v).map(([x, v]) => `${x} ${v}`).join(", ") || "nothing due"}</div>` : ""}`;
+  if (k === "sentinel" && l) return `<div class="find">Threat level <b>${esc(l.threat)}</b> · ${Object.entries(l.last24h || {}).map(([x, v]) => `${x} ${v}`).join(", ") || "no incidents in 24h"}</div>`;
+  return "";
+}
+(async () => { try { await api("overview"); shell(); show("overview"); } catch {} })();
+</script>
+</body>
+</html>

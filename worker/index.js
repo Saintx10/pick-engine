@@ -1,8 +1,12 @@
-// Vigil (Cloudflare Worker): serves the app and three small endpoints.
-//   /api/tickets    the two tickets of the day (CLIMB, ANCHOR), each leg settled live
-//   /api/live       the state of the Machine's matches while they are played (ESPN)
-//   /api/headlines  raw headlines about a club, for the team-news reader (Bing News RSS)
-// Hourly and nightly alarms dispatch the Machine's runs on GitHub Actions.
+// Blackbox (Cloudflare Worker): serves the app and its endpoints.
+//   /api/tickets    the day's board and tickets, each leg settled live
+//   /api/live       the state of the board's matches while they are played (ESPN)
+//   /api/headlines  raw headlines about a club, for the night run's team-news reading (needs AGENT_KEY when set)
+//   /api/e          anonymous usage events (ops.js)
+//   /api/admin/*    the admin console's API, behind an admin session (ops.js)
+// Hourly and nightly alarms dispatch the Machine's runs on GitHub Actions; the agents' hourly duties run here.
+import * as OPS from "./ops.js";
+import ADMIN_HTML from "./admin.html";
 
 // ------------------------------------------------------------------ helpers
 async function cachedFetch(url, ttl, ctx, as = "json") {
@@ -25,8 +29,10 @@ async function cachedFetch(url, ttl, ctx, as = "json") {
 
 const decode = s => (s || "").replace(/<!\[CDATA\[|\]\]>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
   .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n)).trim();
-const respond = (data, maxAge = 60) => new Response(JSON.stringify(data), {
-  headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": `public, max-age=${maxAge}`, "Access-Control-Allow-Origin": "*" } });
+const respond = (data, maxAge = 60) => OPS.harden(new Response(JSON.stringify(data), {
+  headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": maxAge ? `public, max-age=${maxAge}` : "no-store" } }));
+// what a user may see of a failure: never the inside of it
+const oops = () => respond({ error: "not available right now" }, 0);
 
 function parseRSS(xml) {
   const items = [];
@@ -444,19 +450,6 @@ async function hello(env, body) {
   await env.DB.prepare(`INSERT INTO phones (id, first, last, days, kind, home) VALUES (?1, ?2, ?2, 1, ?3, ?4)
     ON CONFLICT(id) DO UPDATE SET last = ?2, days = days + 1, kind = ?3, home = max(home, ?4)`).bind(id, day, kind, body?.home ? 1 : 0).run();
 }
-async function stats(env) {
-  if (!await ready(env)) return { error: "the database isn't answering right now" };
-  const q = async (sql, ...a) => (await env.DB.prepare(sql).bind(...a).first())?.n || 0;
-  const day = lagosDay(), d7 = lagosDay(Date.now() - 6 * 864e5), d30 = lagosDay(Date.now() - 29 * 864e5);
-  const daily = (await env.DB.prepare("SELECT day, count(*) AS n FROM seen WHERE day >= ? GROUP BY day ORDER BY day").bind(lagosDay(Date.now() - 13 * 864e5)).all()).results;
-  const kinds = (await env.DB.prepare("SELECT kind, count(*) AS n FROM phones GROUP BY kind ORDER BY n DESC").all()).results;
-  return { today: await q("SELECT count(*) AS n FROM seen WHERE day = ?", day), week: await q("SELECT count(DISTINCT id) AS n FROM seen WHERE day >= ?", d7),
-    month: await q("SELECT count(DISTINCT id) AS n FROM seen WHERE day >= ?", d30), all: await q("SELECT count(*) AS n FROM phones"),
-    new_today: await q("SELECT count(*) AS n FROM phones WHERE first = ?", day), back_again: await q("SELECT count(*) AS n FROM phones WHERE days > 1"),
-    home_screen: await q("SELECT count(*) AS n FROM phones WHERE home = 1"), alerts_on: await q("SELECT count(*) AS n FROM subs"),
-    live_calls_today: await q("SELECT count(*) AS n FROM calls WHERE at >= ?", Date.parse(day + "T00:00:00+01:00")), daily, kinds };
-}
-
 // alerts with the app closed (Web Push, with no message inside: the phone wakes, asks for the newest call and shows it)
 async function vapid(env) {
   const get = async () => (await env.DB.prepare("SELECT v FROM kv WHERE k = 'vapid'").first())?.v;
@@ -679,12 +672,30 @@ async function getApp(ctx) {
 
 export default {
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(event.cron === "* * * * *" ? watch(env, ctx) : ring(env, event.cron));
+    ctx.waitUntil(event.cron === "* * * * *" ? watch(env, ctx)
+      : Promise.all([ring(env, event.cron), event.cron === "50 * * * *" ? OPS.hourly(env) : null]));
   },
 
   async fetch(request, env, ctx) {
-    const url = new URL(request.url);
-    if (url.pathname === "/api/headlines") {  // raw headlines about a club (for team news reading)
+    const url = new URL(request.url), p = url.pathname;
+    const w = await OPS.who(request, env);
+    // the admin console and its API
+    if (p === "/admin" || p === "/admin/") return OPS.harden(new Response(ADMIN_HTML, { headers: {
+      "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } }),
+      { "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'" });
+    if (p.startsWith("/api/admin/")) {
+      if (OPS.limited("a" + w, 60)) { ctx.waitUntil(OPS.audit(env, w, "rate_limited", p)); return OPS.json({ error: "slow down" }, 429); }
+      return OPS.admin(request, env, ctx, url, w);
+    }
+    // the night run's internal files are not for the public
+    if (OPS.INTERNAL.has(p) || p === "/stats.html") { ctx.waitUntil(OPS.audit(env, w, "blocked", p)); return OPS.json({ error: "not found" }, 404); }
+    if (p.startsWith("/api/") && OPS.limited(w, 240)) { ctx.waitUntil(OPS.audit(env, w, "rate_limited", p)); return OPS.json({ error: "slow down" }, 429); }
+    if (p === "/api/e" && request.method === "POST") {
+      try { const b = await request.json(); ctx.waitUntil(OPS.track(env, b)); } catch {}
+      return respond({ ok: true }, 0);
+    }
+    if (p === "/api/headlines") {  // raw headlines about a club (for the night run's team news reading)
+      if (env.AGENT_KEY && (request.headers.get("Authorization") || "") !== "Bearer " + env.AGENT_KEY) return OPS.json({ error: "no" }, 401);
       const q = url.searchParams.get("q") || "";
       if (!q || q.length > 80) return respond({ error: "q required" }, 0);
       try {
@@ -693,7 +704,7 @@ export default {
         const r = await fetch(bing(what), { headers: { "User-Agent": "Mozilla/5.0 (Vigil)" }, cf: { cacheTtl: 1800 } });
         const items = parseRSS(await r.text()).map(it => ({ title: it.title, summary: it.summary, date: it.date, source: it.source }));
         return respond({ items }, 1800);
-      } catch (e) { return respond({ error: String(e.message || e) }, 0); }
+      } catch { return oops(); }
     }
     if (url.pathname === "/api/tickets") {
       // if-then-else, so the app always has something true to show:
@@ -715,7 +726,7 @@ export default {
       } catch (e) {
         const last = cache && await cache.match(good);
         if (last) return respond({ ...(await last.json()), stale: true }, 0);
-        return respond({ error: String(e.message || e) }, 0);
+        return oops();
       }
     }
     if (url.pathname === "/api/live") {   // the state of the Machine's matches while they are played
@@ -726,7 +737,6 @@ export default {
       try { await hello(env, await request.json()); } catch {}
       return respond({ ok: true }, 0);
     }
-    if (url.pathname === "/api/stats") return respond(await stats(env), 0);
     if (url.pathname === "/api/calls") return respond({ calls: await openCalls(env) }, 0);
     if (url.pathname === "/api/push") {
       if (!await ready(env)) return respond({ error: "alerts are resting" }, 0);
@@ -742,7 +752,8 @@ export default {
     if (url.pathname === "/get-app") return getApp(ctx);
     if (url.pathname === "/api/match") return respond(await matchInfo(ctx, url.searchParams.get("slug") || "", url.searchParams.get("id") || ""), 60);
     if (url.pathname === "/api/fixtures") return respond(await fixtures(env, ctx, Math.min(1, Math.max(0, Number(url.searchParams.get("part")) || 0))), 30);
+    if (p === "/api/tone") return respond((await OPS.tone(env)) || { mood: "steady" }, 300);
     if (url.pathname.startsWith("/api/")) return respond({ error: "unknown endpoint" }, 0);
-    return env.ASSETS.fetch(request);
+    return OPS.harden(await env.ASSETS.fetch(request));
   },
 };

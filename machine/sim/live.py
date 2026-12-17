@@ -13,6 +13,7 @@ from __future__ import annotations
 import numpy as np
 
 from .. import labels as LB
+from ..agents import strategist as SG
 from . import (BACKED, FLOOR, HOLDS, MARGIN_FAIR, N_STORIES, READS, TEMPOS, market_ids, simulate)
 
 PATTERN = 0.50                 # a part of the story is in the pattern when it happens in at least this share of the simulations
@@ -69,14 +70,18 @@ def decide(bb: dict, by_id: dict, home: str, away: str, quotes: dict | None = No
             continue
         q = (quotes or {}).get(mid) or {}
         book = q.get("median") or q.get("best")
+        # the brain's chance through the strategist's blind-tested correction (machine/agents/strategist.py):
+        # the brain says ~71% where ~67% lands, so its own price is set from the corrected chance
+        raw = L2.win_chance(bb, mid, p)
+        pw = SG.chance(raw, e["market"])
+        p = p * pw / raw if raw > 0 else p
         price = float(book) if book else MARGIN_FAIR / max(p, 1e-6)
-        pw = L2.win_chance(bb, mid, p)
         if price < floor or pw < 0.5 or worst[j] <= HOLDS or (parts and inside[j] < BACKED) or L2.collapses(bb, mid):
             continue
         calls.append({"id": mid, "market": e["market"], "selection": e["selection"], "price": round(price, 2),
                       "priced_by": "bookmakers" if book else "the Machine", "held": int((shares[:, j] > HOLDS).sum()),
                       "held_in": [bool(x) for x in shares[:, j] > HOLDS],
-                      "_p": round(pw, 4), "_worst": round(float(worst[j]), 4), "_inside": round(float(inside[j]), 4),
+                      "_p": round(pw, 4), "_p_raw": round(raw, 4), "_worst": round(float(worst[j]), 4), "_inside": round(float(inside[j]), 4),
                       "refund": round(L2.refund(bb, mid), 4)})
     calls.sort(key=lambda c: (-c["_p"], -c["_worst"]))
     # the Hearing (machine/hearing): every call cross-examined by what the fixture says; a seated witness that

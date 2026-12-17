@@ -23,3 +23,7 @@ data/v1/market_models_blind.pkl.gz
 !data/v1/cup_rows_live.csv.gz
 !data/v1/league_rows_live.csv.gz
 machine/sim/libsim.so
+
+# the agents keep their reports private (the repository is public)
+data/agents/
+.dev.vars

@@ -3,1351 +3,217 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0a0a0a">
-<meta name="description" content="BLACKBOX: THE MACHINE's board, THE NUMBER and THE ONE.">
+<meta name="theme-color" content="#09090b">
+<meta name="description" content="BLACKBOX: tonight's football, read by THE MACHINE.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>BLACKBOX</title>
 <style>
-/* 11 Dec 2026 redesign: a quiet instrument. Black, one warm accent, the colour of each pick carries the news. */
-:root{--bg:#0a0a0a;--s1:#121212;--s2:#181817;--line:#242422;--ink:#efeeea;--dim:#8b8a85;--mute:#55554f;
-  --y:#f3c623;--win:#3ddc84;--loss:#ff5a5f;--void:#74736d;--r:18px;
-  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Roboto Mono",monospace}
+/* Blackbox, rebuilt 17 Dec 2026. One instrument: near-black, one signal colour, results carry the colour. */
+:root{
+  --bg:#09090b;--s1:#111114;--s2:#17171b;--s3:#1f1f25;--line:#26262d;--ink:#f4f4f5;--dim:#a1a1aa;--mute:#63636d;
+  --acc:#d7ff3a;--acc-ink:#0b0d02;--win:#34d399;--lose:#f87171;--void:#8b8b94;--live:#d7ff3a;
+  --r:18px;--r2:12px;--pad:18px;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Roboto Mono",monospace;
+  --ease:cubic-bezier(.2,.75,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--bg);color:var(--ink);font:15px/1.45 var(--sans);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 body{min-height:100vh;overscroll-behavior-y:none}
-button,input{font:inherit;color:inherit;background:none;border:0}
-button{cursor:pointer}
+button,input{font:inherit;color:inherit;background:none;border:0;outline:0}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:8px}
 img{display:block}
-.num{font-variant-numeric:tabular-nums}
-.lbl{font:600 10.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.k{font:600 10.5px/1.2 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.dim{color:var(--dim)}.mute{color:var(--mute)}
+.c-win{color:var(--win)!important}.c-lose{color:var(--lose)!important}.c-void{color:var(--void)!important}.c-in{color:var(--live)!important}
 
 /* frame */
-.app{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(env(safe-area-inset-bottom) + 96px)}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
-.brand{font:700 13px/1 var(--mono);letter-spacing:.42em}
-.brand i{display:inline-block;width:7px;height:7px;background:var(--y);margin-left:4px;border-radius:2px;vertical-align:1px}
-.top .lbl{letter-spacing:.12em}
-.info{width:26px;height:26px;border-radius:50%;border:1px solid var(--line,#2a2a28);color:var(--dim);font:600 12px/1 var(--mono)}
-.about h3{font:600 11px/1 var(--mono);letter-spacing:.16em;color:var(--y);margin:22px 0 8px}
-.about p{margin:0 0 8px;line-height:1.55;color:var(--dim)}
-.about b{color:var(--fg,#eee);font-weight:600}
-.screen{display:none}
-.screen.on{display:block;animation:enter .32s cubic-bezier(.2,.7,.2,1)}
-@keyframes enter{from{opacity:0;transform:translateY(10px)}}
-@keyframes fromR{from{opacity:0;transform:translateX(28px)}}@keyframes fromL{from{opacity:0;transform:translateX(-28px)}}
-body[data-dir=r] .screen.on{animation-name:fromR}body[data-dir=l] .screen.on{animation-name:fromL}
+.app{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) var(--pad) calc(env(safe-area-inset-bottom) + 104px)}
+.top{display:flex;justify-content:space-between;align-items:center;height:40px;margin-bottom:14px}
+.mark{display:flex;align-items:center;gap:9px;font:800 13px/1 var(--mono);letter-spacing:.34em}
+.mark i{width:14px;height:14px;border-radius:4px;background:var(--acc);box-shadow:0 0 18px #d7ff3a55}
+.top .right{display:flex;align-items:center;gap:10px}
+.live-dot{display:none;align-items:center;gap:6px;font:700 11px/1 var(--mono);letter-spacing:.12em;color:var(--acc);padding:7px 10px;border-radius:99px;background:#d7ff3a14}
+.live-dot.on{display:flex}.live-dot i,.pulse{width:7px;height:7px;border-radius:50%;background:var(--acc);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #d7ff3a88}70%{box-shadow:0 0 0 8px #d7ff3a00}100%{box-shadow:0 0 0 0 #d7ff3a00}}
+.screen{display:none}.screen.on{display:block;animation:in .34s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+h1.hello{font:700 30px/1.08 var(--sans);letter-spacing:-.03em;margin:2px 0 6px}
+h1.hello span{color:var(--dim);font-weight:600}
+h2.title{font:700 24px/1.1 var(--sans);letter-spacing:-.02em;margin:4px 0 14px}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:26px 0 10px}
+
+/* surfaces */
+.card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card+.card{margin-top:10px}
+.press{transition:transform .12s var(--ease),background .2s}.press:active{transform:scale(.985)}
+.voice{margin:10px 0 4px;padding:14px 16px;border-radius:var(--r);background:linear-gradient(135deg,#17171b,#111114);border:1px solid var(--line)}
+.voice b{display:block;font-weight:650;font-size:14.5px;margin-bottom:3px}.voice p{color:var(--dim);font-size:13.5px}
+
+/* board meter */
+.meter{margin-top:14px}
+.meter .row1{display:flex;align-items:baseline;justify-content:space-between}
+.meter .big{font:750 54px/1 var(--sans);letter-spacing:-.05em}
+.bar{display:flex;gap:3px;height:8px;margin:14px 0 10px}
+.bar i{flex:1;border-radius:3px;background:var(--s3)}
+.bar i.win{background:var(--win)}.bar i.lose{background:var(--lose)}.bar i.void{background:var(--void)}.bar i.in{background:var(--live);animation:glow 1.6s infinite alternate}
+@keyframes glow{to{opacity:.55}}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--dim)}
+.legend b{color:var(--ink);font-weight:650;margin-right:3px}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{text-align:left;background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:14px;min-height:112px;display:flex;flex-direction:column;justify-content:space-between}
+.tile .o{font:750 30px/1 var(--sans);letter-spacing:-.03em;margin:10px 0 6px}
+.tile .w{font:700 11px/1 var(--mono);letter-spacing:.12em;color:var(--dim)}
+.b-win{border-color:#34d39955!important}.b-lose{border-color:#f8717155!important}.b-in{border-color:#d7ff3a55!important}
+.next{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left}
+.next .m{font-weight:650;font-size:15px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.next .t{font:700 22px/1 var(--mono)}
+.alert{background:#d7ff3a0d;border-color:#d7ff3a40}
+
+/* rows */
+.row{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;padding:13px 2px;border-bottom:1px solid var(--line)}
+.row .when b{display:block;font:700 15px/1 var(--mono)}.row .when small{display:block;margin-top:5px;font:600 10px/1 var(--mono);letter-spacing:.1em;color:var(--mute)}
+.row .teams{font-size:13px;color:var(--dim);display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .pk{font-weight:650;font-size:15px;margin-top:3px;line-height:1.3}
+.row .end{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.x{font:750 17px/1 var(--mono)}
+.cr{width:16px;height:16px;object-fit:contain;flex:none}
+.pill{font:700 10px/1 var(--mono);letter-spacing:.1em;padding:5px 8px;border-radius:99px;background:var(--s3);color:var(--dim);white-space:nowrap}
+.pill.live{background:#d7ff3a1a;color:var(--acc)}.p-win{background:#34d3991a;color:var(--win)}.p-lose{background:#f871711a;color:var(--lose)}.p-void{color:var(--void)}
+.add{width:32px;height:32px;border-radius:10px;border:1px solid var(--line);font:600 18px/1 var(--sans);color:var(--dim);flex:none;margin-left:10px}
+.add.in{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.flash{animation:flash 1.2s}@keyframes flash{from{background:#d7ff3a22}}
+
+/* controls */
+.seg{display:flex;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:12px}
+.seg button{flex:1;padding:10px;border-radius:10px;font:700 11px/1 var(--mono);letter-spacing:.12em;color:var(--dim)}
+.seg button.on{background:var(--s3);color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:4px}.chips::-webkit-scrollbar{display:none}
+.chips button{padding:9px 13px;border-radius:99px;border:1px solid var(--line);font:700 10.5px/1 var(--mono);letter-spacing:.1em;color:var(--dim);white-space:nowrap}
+.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:var(--s2);font:700 12px/1 var(--mono);letter-spacing:.1em;text-decoration:none;color:var(--ink);position:relative;overflow:hidden}
+.btn.go{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn.wide{width:100%}.btn:disabled{opacity:.4}
+.acts{display:flex;gap:8px;margin-top:14px}.acts .btn{flex:1}
+input.field{width:100%;height:50px;padding:0 16px;border-radius:14px;background:var(--s2);border:1px solid var(--line);font:700 18px/1 var(--mono)}
+input.field:focus{border-color:var(--acc)}
+.inrow{display:flex;gap:8px;margin:12px 0 10px}.inrow input{flex:1}
+.rip{position:absolute;border-radius:50%;background:#ffffff26;transform:scale(0);animation:rip .55s var(--ease);pointer-events:none}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+
+/* tickets & slips */
+.ticket{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:10px}
+.ticket .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ticket .o{font:750 36px/1 var(--sans);letter-spacing:-.03em;margin-top:8px}
+.ticket .rule{color:var(--dim);font-size:13px;margin-top:6px}
+.segs{display:flex;gap:3px;margin:14px 0 4px}.segs i{flex:1;height:4px;border-radius:2px;background:var(--s3)}
+.segs i.win{background:var(--win)}.segs i.lose{background:var(--lose)}.segs i.void{background:var(--void)}.segs i.in{background:var(--live)}
+.leg{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.leg:last-of-type{border-bottom:0}
+.leg .what{font-weight:650;font-size:14.5px;line-height:1.3}.leg .who{color:var(--mute);font-size:12.5px;margin-top:3px}
+.leg .r{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px}.leg .r b{font:750 16px/1 var(--mono)}.leg .r small{font:600 11px/1 var(--mono);color:var(--mute)}
+.bk{display:block;font:600 10.5px/1.4 var(--mono);color:var(--mute);margin-top:3px;letter-spacing:.02em}
+.say{color:var(--dim);font-size:13.5px;margin-top:10px}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 10px}.total .o{font:750 40px/1 var(--sans);letter-spacing:-.04em}
+
+/* match page */
+.back{display:inline-flex;align-items:center;gap:6px;font:700 11px/1 var(--mono);letter-spacing:.14em;color:var(--dim);padding:10px 0;margin-bottom:6px}
+.face{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:8px 0 18px;text-align:center}
+.face .side{display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:650;font-size:14px;line-height:1.2}
+.face img,.face .ph{width:52px;height:52px;object-fit:contain}
+.ph{display:grid;place-items:center;border-radius:50%;background:var(--s3);font-weight:700;color:var(--dim)}
+.face .score b{display:block;font:750 34px/1 var(--mono)}.face .score small{display:block;margin-top:8px}
+.the{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.the .pk{font:700 20px/1.25 var(--sans);letter-spacing:-.01em;margin-top:8px}
+.the .row2{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.the .x{font-size:26px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.fact{background:var(--s1);border:1px solid var(--line);border-radius:var(--r2);padding:12px}
+.fact b{display:block;margin-top:8px;font:700 18px/1.1 var(--mono)}.fact.wide{grid-column:1/-1}.fact small{color:var(--mute);font-size:12px}
+.story{color:var(--dim);margin-top:14px;font-size:14px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.opt .w{font-weight:600;font-size:14px}
+.bars .barr{display:grid;grid-template-columns:1fr 90px 52px;align-items:center;gap:10px;padding:7px 0;font-size:13.5px}
+.bars i{display:block;height:6px;border-radius:3px;background:var(--s3)}.bars .top i{background:var(--acc)}
+.bars b{font:700 13px/1 var(--mono);text-align:right}
+.xg{display:flex;justify-content:space-between;align-items:center;margin:12px 0 4px;padding:12px;border-radius:var(--r2);background:var(--s1)}
+.xg div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--dim)}.xg b{font:750 20px/1 var(--mono);color:var(--ink)}
+.frm{display:flex;gap:4px}.frm i{width:20px;height:20px;display:grid;place-items:center;border-radius:6px;font:700 10px/1 var(--mono);font-style:normal;background:var(--s3)}
+.frm i.W{background:#34d39933;color:var(--win)}.frm i.L{background:#f8717133;color:var(--lose)}
+.fr{display:flex;justify-content:space-between;align-items:center;padding:9px 0;font-size:14px}
+.st{padding:8px 0}.st .n{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--dim)}.st .n b{font:700 14px/1 var(--mono);color:var(--ink)}
+.st .v{display:flex;gap:4px;height:5px;margin-top:7px}.st .v b{background:var(--acc);border-radius:3px}.st .v s{background:var(--s3);border-radius:3px}
+.xi{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:13px}.xi ol{list-style:none;margin-top:8px}.xi li{padding:4px 0;color:var(--dim)}.xi li b{display:inline-block;width:24px;color:var(--mute);font:600 11px var(--mono)}.xi li.off{opacity:.45}
+.fm{font:700 10px/1 var(--mono);letter-spacing:.12em;color:var(--mute)}
+details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-marker{display:none}
+
+/* sheets (short content only; long pages are screens, so pull-to-refresh never fights a scroll) */
+.sheet{position:fixed;inset:0;z-index:40;background:#000000a6;opacity:0;transition:opacity .25s;display:flex;align-items:flex-end;justify-content:center}
+.sheet.on{opacity:1}
+.sheet .body{width:100%;max-width:560px;max-height:88vh;overflow:auto;overscroll-behavior:contain;background:var(--s1);border:1px solid var(--line);border-bottom:0;border-radius:24px 24px 0 0;padding:10px var(--pad) calc(env(safe-area-inset-bottom) + 22px);transform:translateY(40px);transition:transform .32s var(--ease)}
+.sheet.on .body{transform:none}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:4px auto 12px}
+.shead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.close{width:34px;height:34px;border-radius:50%;background:var(--s3);font-size:20px;line-height:1;color:var(--dim)}
+.about h3{font:700 10.5px/1 var(--mono);letter-spacing:.16em;color:var(--acc);margin:20px 0 8px}
+.about p,.about li{color:var(--dim);line-height:1.55;font-size:14px}.about b{color:var(--ink)}.about ol{padding-left:18px}
+
+/* me */
+.menu .item{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;padding:16px 2px;border-bottom:1px solid var(--line);font-weight:600}
+.menu .item span:last-child{color:var(--mute);font:600 12px/1 var(--mono)}
+.care{margin-top:22px;padding:14px 16px;border-radius:var(--r);border:1px dashed var(--line);color:var(--dim);font-size:13px}
+
+/* name prompt */
+.hi{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:28px;gap:14px;max-width:560px;margin:auto}
+.hi h1{font:750 34px/1.08 var(--sans);letter-spacing:-.03em}.hi p{color:var(--dim)}
 
 /* tab bar */
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;
-  padding:8px 12px calc(env(safe-area-inset-bottom) + 8px);background:linear-gradient(transparent,rgba(10,10,10,.92) 28%)}
-.tabs nav{display:flex;gap:4px;background:rgba(24,24,23,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border:1px solid var(--line);border-radius:22px;padding:5px;width:100%;max-width:420px}
-.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 6px;border-radius:17px;color:var(--mute);
-  font:600 10px/1 var(--mono);letter-spacing:.12em;transition:color .2s,background .2s;position:relative}
-.tabs svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
-.tabs button.on{color:var(--ink);background:#222220}
-.tabs .badge{position:absolute;top:4px;right:calc(50% - 20px);min-width:16px;height:16px;border-radius:8px;background:var(--y);color:#000;
-  font:700 10px/16px var(--sans);letter-spacing:0;padding:0 4px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;padding:8px 10px calc(env(safe-area-inset-bottom) + 8px);background:linear-gradient(transparent,#09090bf2 30%)}
+.tabs nav{display:flex;width:100%;max-width:520px;background:#141418ee;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:22px;padding:6px}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 0 7px;border-radius:16px;font:700 9.5px/1 var(--mono);letter-spacing:.12em;color:var(--mute);position:relative}
+.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs button.on{color:var(--ink);background:var(--s3)}
+.badge{position:absolute;top:3px;right:calc(50% - 22px);min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--acc);color:var(--acc-ink);font:800 10px/17px var(--mono)}
 
-/* today */
-.hello{margin:4px 0 6px;font-size:27px;line-height:1.15;font-weight:650;letter-spacing:-.01em}
-.hello button{text-align:left}
-.hello span{color:var(--dim);font-weight:500}
-.quote{min-height:44px;color:#bdbcb6;font-size:14.5px;line-height:1.5;transition:opacity .5s}
-.quote.fade{opacity:0}
-.ring{display:flex;align-items:center;gap:20px;margin:26px 0 22px}
-.ring svg{width:132px;height:132px;flex:none;transform:rotate(-90deg)}
-.ring .mid{display:flex;flex-direction:column;gap:9px}
-.ring .big{font-size:34px;font-weight:700;line-height:1}
-.ring .key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--dim)}
-.ring .key b{color:var(--ink);font-weight:600}
-.k{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:0}
-.panel{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:12px}
-.next{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.next .t{font-size:22px;font-weight:700}
-.next .m{font-size:14px;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
-.trio .tile{padding:12px}
-.trio .tile .o{font-size:25px}
-.tile{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:14px;text-align:left;transition:transform .15s,border-color .3s}
-.tile:active{transform:scale(.97)}
-.tile .o{font-size:30px;font-weight:700;margin:8px 0 4px}
-.tile .w{font:600 10.5px/1 var(--mono);letter-spacing:.14em;color:var(--dim)}
-.sec{display:flex;justify-content:space-between;align-items:baseline;margin:24px 0 10px}
-
-/* state colours: white before kickoff, yellow while live with no direction, green going well, red going badly, gray void */
-.c-win{color:var(--win)!important} .c-lose{color:var(--loss)!important} .c-void{color:var(--void)!important}
-.b-win{border-color:rgba(61,220,132,.45)!important} .b-lose{border-color:rgba(255,90,95,.45)!important} .b-void{border-color:#3a3a37!important}
-.pill{display:inline-flex;align-items:center;gap:5px;font:700 9.5px/1 var(--mono);letter-spacing:.14em;padding:5px 7px;border-radius:7px;
-  background:#1e1e1c;color:var(--dim);white-space:nowrap}
-.pill.live{background:var(--y);color:#000}
-.pill.live:before{content:"";width:5px;height:5px;border-radius:50%;background:#000;animation:beat 1.2s ease-in-out infinite}
-@keyframes beat{50%{opacity:.25}}
-.pill.p-win{background:rgba(61,220,132,.14);color:var(--win)} .pill.p-lose{background:rgba(255,90,95,.14);color:var(--loss)}
-.pill.p-void{background:#1e1e1c;color:var(--void)}
-
-/* match rows */
-.seg{display:flex;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:12px}
-.seg button{flex:1;padding:9px 0;border-radius:10px;font:600 11px/1 var(--mono);letter-spacing:.14em;color:var(--dim);transition:all .2s}
-.seg button.on{background:#232321;color:var(--ink)}
-.chips{display:flex;gap:7px;margin-bottom:14px;overflow-x:auto;scrollbar-width:none}
-.chips button{font:600 10.5px/1 var(--mono);letter-spacing:.12em;color:var(--dim);border:1px solid var(--line);padding:8px 12px;border-radius:20px;white-space:nowrap}
-.chips button.on{color:#000;background:var(--ink);border-color:var(--ink)}
-.row{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;background:var(--s1);border:1px solid var(--line);
-  border-radius:16px;padding:13px 14px;margin-bottom:9px;width:100%;text-align:left;transition:transform .15s,border-color .4s}
-.row:active{transform:scale(.985)}
-.row .when{text-align:center}
-.row .when b{display:block;font-size:15px;font-weight:700}
-.row .when small{display:block;font:600 9.5px/1.4 var(--mono);letter-spacing:.06em;color:var(--dim);margin-top:2px}
-.row .mid{min-width:0}
-.row .teams{font-size:13px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row .pk{font-size:15px;font-weight:600;margin-top:2px;line-height:1.3}
-.row .end{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
-.row .x{font-size:15px;font-weight:700;color:var(--y)}
-.flash{animation:flash 1s ease-out}
-@keyframes flash{30%{box-shadow:0 0 0 3px rgba(243,198,35,.35)}}
-.note{color:var(--dim);font-size:12.5px;line-height:1.6;margin:20px 2px 0}
-.empty{color:var(--dim);font-size:14px;padding:22px 4px;text-align:center}
-
-/* tickets */
-.ticket{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
-.ticket .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.ticket .o{font-size:34px;font-weight:700;line-height:1.1;margin-top:6px}
-.ticket .rule{font-size:12.5px;color:var(--dim);margin-top:4px}
-.segs{display:flex;gap:4px;margin:14px 0 4px}
-.segs i{flex:1;height:4px;border-radius:2px;background:var(--line);transition:background .4s}
-.segs i.in{background:var(--y)} .segs i.win{background:var(--win)} .segs i.lose{background:var(--loss)} .segs i.void{background:var(--void)}
-.leg{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
-.leg:first-of-type{border-top:0}
-.leg .what{font-size:14.5px;font-weight:600}
-.leg .who{font-size:12.5px;color:var(--dim);margin-top:2px}
-.leg .r{text-align:right;white-space:nowrap}
-.leg .r b{font-size:14px;color:var(--y)}
-.leg .r small{display:block;font-size:12px;color:var(--dim);margin-top:3px}
-.bk{display:block;font:500 10px/1.4 var(--mono);letter-spacing:.06em;color:var(--mute);margin-top:3px;text-transform:uppercase}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;
-  font:600 11px/1 var(--mono);letter-spacing:.14em;color:var(--ink);transition:background .2s}
-.btn:active{background:#1f1f1d}
-.btn.go{background:var(--ink);color:#000;border-color:var(--ink)}
-.acts{display:flex;gap:10px;margin-top:12px}
-.acts .btn{flex:1}
-
-/* slip */
-.total{display:flex;justify-content:space-between;align-items:flex-end;margin:4px 0 14px}
-.total .o{font-size:40px;font-weight:700;line-height:1}
-.add{width:34px;height:34px;border-radius:11px;border:1px solid var(--line);color:var(--ink);font-size:18px;line-height:1;flex:none;transition:all .2s}
-.add.in{background:var(--y);border-color:var(--y);color:#000}
-
-/* match view */
-.sheet{position:fixed;inset:0;z-index:8;background:rgba(0,0,0,.6);opacity:0;transition:opacity .25s}
-.sheet.on{opacity:1}
-.sheet .body{position:absolute;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:var(--bg);border-top:1px solid var(--line);
-  border-radius:24px 24px 0 0;padding:10px 18px calc(env(safe-area-inset-bottom) + 24px);transform:translateY(100%);
-  transition:transform .34s cubic-bezier(.2,.8,.2,1);max-width:560px;margin:0 auto}
-.sheet.on .body{transform:none}
-/* a long match page scrolls with the page itself (16 Dec: scrolling back up inside a sheet fought the phone's
-   own pull-to-refresh in the Android app). Short sheets stay as a sheet over the screen. */
-body.paged .screen,body.paged .top,body.paged .tabs{display:none}
-.sheet.page{position:absolute;inset:0 0 auto 0;min-height:100vh;background:var(--bg)}
-.sheet.page .body{position:relative;max-height:none;overflow:visible;border:0;border-radius:0;padding-top:0}
-.sheet.page .mv-top{position:sticky;top:0;z-index:3;background:var(--bg);margin:0 -18px 14px;padding:calc(env(safe-area-inset-top) + 10px) 18px 10px;border-bottom:1px solid var(--line)}
-.sheet.page .grab{display:none}
-.mx .frm{display:flex;gap:4px}.mx .frm i{width:20px;height:20px;border-radius:5px;display:grid;place-items:center;font:700 10px/1 var(--mono);font-style:normal;background:#2c2c29;color:var(--dim)}
-.mx .frm i.W{background:rgba(74,222,128,.18);color:#7fe0a0}.mx .frm i.L{background:rgba(248,113,113,.16);color:#f29a9a}
-.mx .fr{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
-.mx .st{padding:9px 0;border-bottom:1px solid var(--line)}.mx .st .n{display:flex;justify-content:space-between;font-size:13px}.mx .st .n span{color:var(--dim);font:600 10px/1.6 var(--mono);letter-spacing:.08em}
-.mx .st .v{display:flex;height:5px;border-radius:3px;overflow:hidden;margin-top:6px;background:#2c2c29;gap:2px}.mx .st .v b{background:var(--y)}.mx .st .v s{background:#55554f;text-decoration:none}
-.mx .xi{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}.mx .xi ol{list-style:none;padding:0;margin:0}.mx .xi li{font-size:12.5px;padding:4px 0;color:#c9c8c2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mx .xi li b{display:inline-block;width:22px;color:var(--dim);font:600 10px/1 var(--mono)}.mx .xi li.off{color:var(--dim)}.mx .xi .fm{font:600 10px/1 var(--mono);color:var(--y);letter-spacing:.08em;margin-bottom:6px;display:block}
-.cr{width:15px;height:15px;object-fit:contain;vertical-align:-3px;margin-right:5px}
-.sk{height:62px;border-radius:14px;margin:8px 0;background:linear-gradient(90deg,#161614 20%,#22221f 50%,#161614 80%);background-size:300% 100%;animation:shim 1.3s linear infinite}
-@keyframes shim{to{background-position:-150% 0}}
-.grab{width:38px;height:4px;border-radius:2px;background:#33332f;margin:2px auto 14px}
-.mv-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.close{width:34px;height:34px;border-radius:50%;background:var(--s2);font-size:18px;line-height:34px;text-align:center;color:var(--dim)}
-.face{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-bottom:20px}
-.side{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:14px;font-weight:600;min-width:0}
-.side img,.side .ph{width:48px;height:48px;object-fit:contain}
-.side .ph{border-radius:50%;background:var(--s2);display:flex;align-items:center;justify-content:center;font:700 16px var(--mono);color:var(--dim)}
-.score{text-align:center}
-.score b{display:block;font-size:34px;font-weight:700;line-height:1}
-.score small{display:block;margin-top:8px}
-.the{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
-.the .pk{font-size:19px;font-weight:650;margin:8px 0 2px;line-height:1.3}
-.the .row2{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
-.the .x{font-size:22px;font-weight:700;color:var(--y)}
-.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.fact{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:12px}
-.fact b{display:block;font-size:14.5px;font-weight:600;margin-top:6px}
-.fact.wide{grid-column:1/-1}
-.story{font-size:14px;color:#c9c8c2;line-height:1.6;margin:4px 2px 16px}
-.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
-.opt .w{font-size:14.5px;font-weight:550}
-.opt .x{font-weight:700;color:var(--y);margin-right:10px}
-
-/* first open */
-.hi{position:fixed;inset:0;z-index:9;background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:32px 28px;animation:enter .4s}
-.hi .brand{margin-bottom:40px}
-.hi h1{font-size:30px;line-height:1.2;font-weight:650;margin-bottom:10px}
-.hi p{color:var(--dim);margin-bottom:28px}
-.hi input{width:100%;font-size:22px;padding:14px 0;border-bottom:1.5px solid #3a3a37;outline:none;transition:border-color .2s}
-.hi input:focus{border-color:var(--y)}
-.hi .btn{margin-top:28px;padding:15px;width:100%;font-size:12px}
-.hi .btn:disabled{opacity:.35}
-/* build a slip by target odds */
-.build{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:16px}
-.build .in{display:flex;gap:10px;align-items:center;margin-top:12px}
-.build input{flex:1;min-width:0;font-size:24px;font-weight:700;padding:8px 0;border-bottom:1.5px solid #3a3a37;outline:none;font-variant-numeric:tabular-nums}
-.build input:focus{border-color:var(--y)}
-.build .chips{margin:12px 0 0}
-.build .say{font-size:13.5px;color:#c9c8c2;margin-top:14px;line-height:1.5}
-.build .prop{margin-top:10px}
-/* locked slips, history, live */
-.back{display:inline-flex;align-items:center;gap:6px;font:600 11px/1 var(--mono);letter-spacing:.14em;color:var(--dim);padding:6px 0;margin-bottom:14px}
-details.day{margin-bottom:10px}
-details.day>summary,details.hs>summary{list-style:none;cursor:pointer}
-details.day>summary::-webkit-details-marker,details.hs>summary::-webkit-details-marker{display:none}
-.hs{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px}
-.hs .line{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.hs .line b{font-size:20px}
-.sum3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
-.sum3 .fact b{font-size:22px}
-.ht{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
-.ht .who{display:flex;justify-content:space-between;gap:10px;align-items:center}
-.ht .teams{font-size:14px;font-weight:600}
-.ht .read{font-size:13.5px;color:#c9c8c2;line-height:1.55;margin:10px 0 4px}
-.ht .call{font-size:18px;font-weight:650;margin-top:10px}
-.take{font:600 9.5px/1.2 var(--mono);letter-spacing:.08em;color:var(--dim);display:block;margin-top:3px}
-.alert{border-color:rgba(243,198,35,.55)!important}
-.closed{opacity:.6}
-.info{display:inline-flex;align-items:center;justify-content:center}
-.info svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-button,.btn{transition:transform .14s cubic-bezier(.2,.7,.2,1),background .2s,border-color .2s,color .2s,opacity .2s}
-button:active,.btn:active{transform:scale(.965)}
-a.btn{text-decoration:none}
-.also{display:block;color:var(--dim);font:500 11px/1.3 var(--mono);margin-top:5px}
-.how{display:block;margin:26px auto 6px;color:var(--dim);font:600 10.5px/1 var(--mono);letter-spacing:.12em;padding:11px 16px;border:1px dashed #33332f;border-radius:999px}
-.how:active{color:var(--ink);border-color:var(--ink)}
-.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,16px);background:var(--ink);color:#000;padding:11px 18px;border-radius:999px;
-  font:700 11.5px/1 var(--mono);letter-spacing:.08em;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:30}
+.empty{color:var(--dim);text-align:center;padding:36px 12px;font-size:14px}
+.note{color:var(--mute);font-size:12.5px;margin-top:12px}
+.sk{height:62px;border-radius:12px;margin:8px 0;background:linear-gradient(90deg,var(--s1),var(--s2),var(--s1));background-size:200% 100%;animation:sk 1.2s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);opacity:0;z-index:70;background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:12px;font-weight:650;font-size:13.5px;transition:.25s var(--ease)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-.inst{background:var(--s1);border:1px solid rgba(243,198,35,.45);border-radius:var(--r);padding:15px 16px;margin:0 0 18px}
-.inst b{display:block;font-size:15.5px}.inst span{display:block;color:var(--dim);font-size:13px;margin-top:5px;line-height:1.45}
-.inst .acts{margin-top:12px}
-.steps{padding-left:22px;line-height:1.6;font-size:14.5px;color:#c9c8c2}.steps li{margin:10px 0}.steps b{color:var(--ink)}
-.about{padding-bottom:10px}
-.bars{display:grid;gap:8px;margin:4px 0 12px}
-.bar{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr auto;gap:10px;align-items:center}
-.bar .t{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#c9c8c2}
-.bar.top .t{color:var(--ink);font-weight:600}
-.bar i{display:block;height:8px;border-radius:6px;background:#2c2c29;transition:width .5s cubic-bezier(.2,.7,.2,1)}
-.bar.top i{background:var(--y)}
-.bar b{font-size:13px;color:var(--dim);min-width:38px;text-align:right}
-.xg{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin:0 0 10px;text-align:center}
-.xg b{display:block;font-size:22px}.xg span{display:block;font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lg>summary{list-style:none;cursor:pointer;margin:16px 0 8px}.lg>summary::-webkit-details-marker{display:none}
-.row .cs{color:var(--dim);font-weight:500}
-.mindcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-top:18px}
-.mindcard .faces{display:flex;flex:none}.mindcard .faces svg{width:28px;height:28px;margin-left:-8px;border:2px solid var(--s1);border-radius:50%}
-.mindcard .faces svg:first-child{margin-left:0}
-.mindcard .mt{min-width:0}.mindcard .ml{display:block;font-size:13px;color:#c9c8c2;margin-top:6px;transition:opacity .3s}.mindcard .ml.fade{opacity:0}
-.mind{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
-.mind .who{display:flex;gap:14px;align-items:center}.mind .who svg{width:56px;height:56px;flex:none}
-.mind .who b{display:block;font-size:18px}.mind .who span{display:block;font-size:12.5px;color:var(--dim);margin-top:3px;line-height:1.35}
-.mind .now{display:flex;align-items:center;gap:8px;font:600 11px/1.4 var(--mono);letter-spacing:.04em;color:var(--y);margin:14px 0 6px}
-.mind .now i{width:7px;height:7px;border-radius:50%;background:var(--y);flex:none;animation:beat 1.6s infinite}
-.mind ul{margin:8px 0 0;padding-left:18px;color:#c9c8c2;font-size:13.5px;line-height:1.55}.mind li{margin:5px 0}
-.cycle{display:grid;gap:10px}.cycle div{border-left:2px solid var(--y);padding:2px 0 2px 12px}
-.cycle b{display:block;font-size:14px}.cycle span{display:block;color:var(--dim);font-size:13px;line-height:1.5;margin-top:3px}
-.btn,.row,.tile,.mindcard,.how,.panel{position:relative;overflow:hidden}
-.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.12);transform:scale(0);animation:rip .55s ease-out forwards;pointer-events:none}
-.btn.go .rip{background:rgba(0,0,0,.14)}
-@keyframes rip{to{transform:scale(1);opacity:0}}
-#ptr{position:fixed;top:14px;left:50%;z-index:25;width:34px;height:34px;border-radius:50%;background:var(--s2);border:1px solid var(--line);display:grid;place-items:center;transform:translate(-50%,0)}
-#ptr i{width:14px;height:14px;border-radius:50%;border:2px solid var(--y);border-top-color:transparent}
-#ptr.spin i{animation:spin .7s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
+#ptr{position:fixed;top:14px;left:50%;z-index:50;width:30px;height:30px;border-radius:50%;border:3px solid var(--s3);border-top-color:var(--acc);opacity:0;transform:translate(-50%,0)}
+#ptr.spin{animation:spin .8s linear infinite;opacity:1}@keyframes spin{to{transform:translate(-50%,54px) rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body data-screen="today">
 <div class="app">
-  <div class="top"><span class="brand">BLACKBOX<i></i></span><span style="display:flex;align-items:center;gap:12px"><span class="lbl num" id="clock"></span><button class="info" data-app aria-label="Copy the Blackbox link"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button><button class="info" data-about aria-label="About Blackbox">?</button></span></div>
-
-  <section class="screen on" id="s-today">
-    <div class="hello" id="hello"></div>
-    <p class="quote" id="quote"></p>
-    <div id="today"></div>
-  </section>
-
-  <section class="screen" id="s-picks">
-    <div class="seg" id="seg"></div>
-    <div class="chips" id="chips"></div>
-    <div id="rows"></div>
-  </section>
-
-  <section class="screen" id="s-live"><div id="live"></div></section>
-  <section class="screen" id="s-tickets"><div id="tickets"></div></section>
-  <section class="screen" id="s-slip"><div id="slip"></div></section>
-  <section class="screen" id="s-history"><div id="history"></div></section>
-  <section class="screen about" id="s-about"><div id="about"></div></section>
-  <section class="screen" id="s-mind"><div id="mind"></div></section>
+  <header class="top">
+    <button class="mark" data-go="today" aria-label="BLACKBOX, today"><i></i>BLACKBOX</button>
+    <div class="right"><button class="live-dot" data-go="live" id="livedot"><i></i><span></span></button><span class="k" id="clock"></span></div>
+  </header>
+  <main>
+    <section class="screen on" id="s-today"></section>
+    <section class="screen" id="s-picks"></section>
+    <section class="screen" id="s-live"></section>
+    <section class="screen" id="s-slip"></section>
+    <section class="screen" id="s-me"></section>
+    <section class="screen" id="s-match"></section>
+    <section class="screen" id="s-history"></section>
+  </main>
 </div>
-
-<div class="tabs"><nav id="tabs">
-  <button data-tab="today" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l5 3"/></svg>TODAY</button>
-  <button data-tab="picks"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>PICKS</button>
-  <button data-tab="live"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>LIVE</button>
-  <button data-tab="tickets"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M4 10h16"/></svg>TICKETS</button>
-  <button data-tab="slip"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3-5 3z"/></svg>MY SLIP</button>
+<div class="tabs" id="tabs"><nav>
+  <button data-go="today" class="on"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M8 12h8M12 8v8"/></svg>TODAY</button>
+  <button data-go="picks"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>PICKS</button>
+  <button data-go="live"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>LIVE</button>
+  <button data-go="slip"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3-5 3z"/></svg>SLIP</button>
+  <button data-go="me"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/></svg>YOU</button>
 </nav></div>
-
 <script src="lines.js"></script>
-<script>
-const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const TZ = "Africa/Lagos";
-const NATIVE = window.VigilApp || null;
-const SHARE_WORD = navigator.share ? "SHARE" : "COPY";   // one button: the phone's share sheet, or copy where there is none
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
-const fmt = (iso, o) => new Date(iso).toLocaleString("en-GB", {timeZone: TZ, ...o});
-const hhmm = iso => iso ? fmt(iso, {hour: "2-digit", minute: "2-digit"}) : "";
-const odd = x => x == null ? "" : Number(x).toFixed(2);
-const get = u => fetch(u, {cache: "no-store"}).then(r => r.ok ? r.json() : null).catch(() => null);
-const store = {get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }};
-const buzz = () => { try { navigator.vibrate?.(8); } catch {} };
-
-// ------------------------------------------------------------ what a pick says
-const said = l => l.label || `${l.selection} · ${l.market}`;
-// the market and the selection as the bookmaker lists them, so the bet can be found
-const bk = l => l.market && l.selection ? `${l.market} · ${l.selection}` : "";
-const bkTag = l => bk(l) ? `<span class="bk">${esc(bk(l))}</span>` : "";
-const copyLine = l => `${l.home} v ${l.away}: ${said(l)}${bk(l) ? ` [${bk(l)}]` : ""} (${odd(l.odds)})`;
-// settled: win, lose or void; while a match is played it is "in"
-const st = l => l.result || (l.state === "in" || l.state === "halt" ? "in" : l.standing || "");
-// how the pick reads right now: settled, or which way it is going while played ("" before kickoff, or level)
-const how = l => l.result || (l.state === "in" && l.standing === "void" ? "" : l.standing || "");
-const WORD = {win: "LANDED", lose: "FELL", void: "VOID", "": "TO PLAY"};
-const word = l => st(l) === "in"
-  ? (l.standing === "win" ? "WINNING" : l.standing === "lose" ? "LOSING" : l.standing === "void" ? "LEVEL" : l.later ? "2ND HALF NEXT" : l.waiting ? "NO STATS YET" : "LIVE")
-  : WORD[st(l)];
-const pill = l => { const s = st(l), h = how(l);
-  return s === "in" && !h ? `<span class="pill live">${word(l)}</span>` : s === "" ? "" : `<span class="pill ${h ? "p-" + h : ""}">${word(l)}</span>`; };
-const minute = l => st(l) === "in" && l.minute ? l.minute : "";
-const when = l => st(l) !== "" && l.score ? esc(l.score) + (minute(l) ? " · " + esc(minute(l)) : "") : hhmm(l.kickoff);
-// a ticket or slip as a whole: red once any leg is going badly or fell, green while the started legs go well
-function group(legs, result) {
-  const h = legs.map(how), live = legs.some(l => st(l) === "in");
-  if (result === "lose" || h.includes("lose")) return {cls: "lose", word: live && result !== "lose" ? "LOSING" : "FELL"};
-  const done = legs.every(l => l.result);
-  if (result === "win" || (done && h.includes("win"))) return {cls: "win", word: "LANDED"};
-  if (done) return {cls: "void", word: "VOID"};
-  if (h.includes("win")) return {cls: "win", word: "GOING WELL"};
-  return {cls: live ? "in" : "", word: live ? "LIVE" : "TO PLAY"};
-}
-
-// ------------------------------------------------------------ the person
-const NAME = () => store.get("bb-name") || "";
-function greet() {
-  const h = Number(fmt(Date.now(), {hour: "2-digit", hour12: false})) % 24;
-  return h >= 5 && h < 12 ? "Good morning" : h >= 12 && h < 17 ? "Good afternoon" : h >= 17 && h < 22 ? "Good evening" : "Still up";
-}
-// 10,000 lines (lines.js): a new one each time the app opens and every 20 seconds, never the same twice in a row
-let lineN = Number(store.get("bb-line") || Math.floor(Math.random() * 10000));
-function nextLine() {
-  lineN = (lineN + 1) % 10000; store.set("bb-line", lineN);
-  const k = (lineN * 7919) % 10000;   // walk all 10,000 in a mixed order
-  return `${LINES_A[Math.floor(k / 100)]}. ${LINES_B[k % 100]}.`;
-}
-function showLine() {
-  const q = $("#quote"); if (typeof LINES_A === "undefined") return;
-  q.classList.add("fade"); setTimeout(() => { q.textContent = nextLine(); q.classList.remove("fade"); }, q.textContent ? 450 : 0);
-}
-function hello() { $("#hello").innerHTML = `<button data-name>${greet()},<br><span>${esc(NAME() || "friend")}</span></button>`; }
-function askName() {
-  const el = document.createElement("div");
-  el.className = "hi"; el.id = "hi";
-  el.innerHTML = `<span class="brand">BLACKBOX<i></i></span><h1>${NAME() ? "What should I call you now?" : "Welcome.<br>What should I call you?"}</h1>
-    <p>Your name stays on this phone only.</p>
-    <input id="nm" maxlength="24" autocomplete="given-name" placeholder="Your name" value="${esc(NAME())}">
-    <button class="btn go" id="nmok" ${NAME() ? "" : "disabled"}>CONTINUE</button>`;
-  document.body.appendChild(el);
-  const i = $("#nm"), ok = $("#nmok");
-  i.addEventListener("input", () => ok.disabled = !i.value.trim());
-  const save = () => { const v = i.value.trim().replace(/\s+/g, " "); if (!v) return; store.set("bb-name", v); el.remove(); hello(); showLine(); };
-  ok.addEventListener("click", save); i.addEventListener("keydown", e => e.key === "Enter" && save());
-  setTimeout(() => i.focus(), 300);
-}
-
-// ------------------------------------------------------------ the day
-let friend = null;   // a slip someone sent with a link (#s=...)
-const ORDER = ["today", "picks", "live", "tickets", "slip"];
-let tx = null;
-let T = null, seen = {}, side = "rel", filter = "all", tab = "today", openId = null, which = store.get("bb-ticket") || "climb";
-const board = () => T?.board || {relevant: [], irrelevant: []};
-const allPicks = () => [...board().relevant, ...board().irrelevant];
-const today = () => (T?.days || []).find(d => d.date === T.today) || {};
-async function load() { T = (await get("api/tickets")) || (await get("tickets.json")) || T; render(); if (T) alertNew(); sayHello();
-  loadFx();
-  if (friend && T && !friend.shown) { friend.shown = true; openSheet(friendView(), "friend"); } }
-
-// MY SLIP: picks chosen from the board, kept on this phone for the day (and told to the Android app for alerts)
-const slipKey = () => "slip-" + (T?.board?.date || T?.today || "");
-const slip = () => { try { return JSON.parse(store.get(slipKey()) || "[]"); } catch { return []; } };
-const saveSlip = s => { store.set(slipKey(), JSON.stringify(s)); try { NATIVE?.slip?.(T?.board?.date || "", JSON.stringify(s)); } catch {} };
-const legKey = (fid, id) => fid + "|" + id;
-function findLeg(k) {
-  const [fid, id] = k.split("|");
-  if (id?.startsWith("ht-")) {
-    const c = (board().halftime || []).find(x => String(x.fixture_id) === fid), look = parseInt(id.slice(3));
-    const o = c && [...c.options, ...(c.earlier || []).flatMap(x => x.options)].find(x => "ht-" + x.id === id);
-    return o ? {...o, id, label: o.label + (look ? ` (at ${look}')` : " (at half time)"), home: c.home, away: c.away, kickoff: c.kickoff, fixture_id: c.fixture_id} : null;
-  }
-  for (const p of allPicks()) {
-    if (String(p.fixture_id) !== fid) continue;
-    if (p.id === id) return p;
-    const m = (p.more || []).find(x => x.id === id);
-    if (m) return {...m, home: p.home, away: p.away, kickoff: p.kickoff, fixture_id: p.fixture_id};
-  }
-  return null;
-}
-const addBtn = (fid, id) => { const on = slip().includes(legKey(fid, id));
-  return `<button class="add ${on ? "in" : ""}" data-add="${esc(legKey(fid, id))}" aria-label="${on ? "Remove from" : "Add to"} my slip">${on ? "✓" : "+"}</button>`; };
-
-// ------------------------------------------------------------ locked slips (Michael, 12 Dec)
-// A slip, once locked, can't be changed: it is kept on this phone with every pick written down, followed live
-// through the day, and moves to MY HISTORY when the day's board changes. Several a day.
-const LOCKS = "bb-locked";
-const locks = () => { try { return JSON.parse(store.get(LOCKS) || "[]"); } catch { return []; } };
-const saveLocks = a => { const cut = Date.now() - 60 * 864e5; store.set(LOCKS, JSON.stringify(a.filter(x => x.at > cut).slice(-400))); };
-const boardDate = () => T?.board?.date || T?.today || "";
-const todayLocks = () => locks().filter(x => x.date === boardDate());
-const snap = (k, l) => ({key: k, fixture_id: l.fixture_id, id: l.id, label: said(l), market: l.market || "", selection: l.selection || "",
-  home: l.home, away: l.away, kickoff: l.kickoff, odds: l.odds, result: l.result || null, score: l.score || l.final_score || null});
-function lockSlip(entries) {
-  if (!entries.length) return;
-  const a = locks();
-  a.push({id: Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36), date: boardDate(), at: Date.now(), legs: entries.map(([k, l]) => snap(k, l))});
-  saveLocks(a); tellNative();
-}
-const tellNative = () => { try { NATIVE?.slip?.(boardDate(), JSON.stringify([...new Set([...slip(), ...todayLocks().flatMap(x => x.legs.map(l => l.key))])])); } catch {} };
-// a locked pick as it stands now: what was written down, with the live state over it
-const nowLeg = s => { const l = findLeg(s.key); return l ? {...s, state: l.state, standing: l.standing, minute: l.minute, later: l.later, waiting: l.waiting,
-  score: l.score || s.score, result: l.result || s.result} : s; };
-// a result, once seen, is written into the locked slip so MY HISTORY keeps it
-function keepResults() {
-  const a = locks(); let changed = false;
-  for (const x of a) if (x.date === boardDate()) for (const s of x.legs) {
-    if (s.result) continue;
-    const l = findLeg(s.key); if (!l) continue;
-    const r = l.result || (l.state === "post" && ["win", "lose", "void"].includes(l.standing) ? l.standing : null);
-    if (r) { s.result = r; s.score = l.score || l.final_score || s.score; changed = true; }
-  }
-  if (changed) saveLocks(a);
-}
-// a past day's results come from that day's board (app/boards/<date>.json), once per open
-const asked = new Set();
-async function settlePast() {
-  const a = locks(), days = [...new Set(a.filter(x => x.date !== boardDate() && x.legs.some(s => !s.result)).map(x => x.date))];
-  let changed = false;
-  for (const d of days) {
-    if (asked.has(d)) continue; asked.add(d);
-    const b = await get(`boards/${d}.json`); if (!b) continue;
-    const res = {};
-    for (const p of [...(b.fixtures || []), ...(b.irrelevant || [])]) {
-      if (p.result) res[legKey(p.fixture_id, p.id)] = [p.result, p.final_score];
-      for (const m of p.more || []) if (m.result) res[legKey(p.fixture_id, m.id)] = [m.result, p.final_score];
-    }
-    for (const x of a) if (x.date === d) for (const s of x.legs) if (!s.result && res[s.key]) { s.result = res[s.key][0] === "push" ? "void" : res[s.key][0]; s.score = res[s.key][1] || s.score; changed = true; }
-  }
-  if (changed) { saveLocks(a); if (tab === "history") renderHistory(); }
-}
-const slipText = legs => `MY SLIP ${odd(legs.reduce((a, l) => a * (l.odds || 1), 1))}\n` + legs.map(copyLine).join("\n");
-function lockedCard(x, i) {
-  const legs = x.legs.map(nowLeg), tot = legs.reduce((a, l) => a * (l.odds || 1), 1), g = group(legs, null);
-  return `<div class="ticket ${g.cls && g.cls !== "in" ? "b-" + g.cls : ""}"><div class="hd"><div><div class="lbl">SLIP ${i + 1} · LOCKED ${hhmm(x.at)}</div><div class="o num">${odd(tot)}</div></div>
-    <span class="pill ${g.cls === "in" ? "live" : g.cls ? "p-" + g.cls : ""}">${g.word}</span></div>
-    <div class="segs">${legs.map(l => `<i class="${how(l) || (st(l) === "in" ? "in" : "")}"></i>`).join("")}</div>
-    ${legs.map(l => `<div class="leg"><div><div class="what ${how(l) ? "c-" + how(l) : ""}">${esc(said(l))}</div>${bkTag(l)}<div class="who">${esc(l.home)} v ${esc(l.away)}</div></div>
-      <div class="r"><b class="num">${odd(l.odds)}</b><small class="num">${when(l)}</small></div></div>`).join("")}
-    <div class="acts"><button class="btn go" data-lshare="${x.id}">${SHARE_WORD}</button></div></div>`;
-}
-// two taps to lock: the first asks, the second locks (a locked slip can't be undone)
-function armed(btn) {
-  if (btn.dataset.arm === "1") return true;
-  btn.dataset.arm = "1"; const was = btn.textContent; btn.textContent = "TAP AGAIN TO LOCK";
-  setTimeout(() => { if (btn.isConnected) { btn.dataset.arm = ""; btn.textContent = was; } }, 3000);
-  return false;
-}
-
-function ring(ps) {
-  const n = ps.length || 1, R = 54, C = 2 * Math.PI * R, gap = ps.length > 1 ? 4 : 0, len = C / n - gap;
-  const col = p => ({win: "var(--win)", lose: "var(--loss)", void: "var(--void)"}[how(p)] || (st(p) === "in" ? "var(--y)" : "#2c2c29"));
-  const arcs = ps.map((p, i) => `<circle cx="66" cy="66" r="${R}" fill="none" stroke="${col(p)}" stroke-width="9" stroke-linecap="round"
-    stroke-dasharray="${Math.max(len, 1)} ${C}" stroke-dashoffset="${-i * (C / n)}"/>`).join("");
-  return `<svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="${R}" fill="none" stroke="#161615" stroke-width="9"/>${arcs}</svg>`;
-}
-
-function renderToday() {
-  const B = board(), rel = B.relevant, live = allPicks().filter(p => st(p) === "in");
-  const count = k => rel.filter(p => k === "in" ? st(p) === "in" && !how(p) : k === "" ? st(p) === "" : how(p) === k).length;
-  const d = today();
-  let h = `<div class="ring">${ring(rel)}<div class="mid"><div><div class="big num">${rel.length}</div><div class="lbl" style="margin-top:6px">PICKS TODAY</div></div>
-    <div class="key"><span><i class="k" style="background:var(--win)"></i><b>${count("win")}</b> well</span><span><i class="k" style="background:var(--loss)"></i><b>${count("lose")}</b> badly</span>
-    <span><i class="k" style="background:var(--y)"></i><b>${count("in")}</b> live</span><span><i class="k" style="background:#3a3a37"></i><b>${count("")}</b> to play</span></div></div></div>`;
-  const up = allPicks().filter(p => p.kickoff && new Date(p.kickoff) > Date.now()).sort((a, b) => new Date(a.kickoff) - new Date(b.kickoff))[0];
-  if (up) h += `<button class="panel next" style="width:100%;text-align:left" data-match="${up.fixture_id}"><div style="min-width:0"><div class="lbl">NEXT KICKOFF</div>
-    <div class="m">${esc(up.home)} v ${esc(up.away)}</div></div><div class="t num" id="count"></div></button>`;
-  const hto = htOpen();
-  if (hto.length) h += `<button class="panel next alert" style="width:100%;text-align:left" data-tab="live"><div style="min-width:0"><div class="lbl" style="color:var(--y)">LIVE · ${hto.length} ${hto.length === 1 ? "CALL" : "CALLS"}</div>
-    <div class="m">${esc(hto[0].at)} ${esc(hto[0].home)} v ${esc(hto[0].away)}: ${esc(hto[0].options[0].label)}</div></div><div class="t num" style="color:var(--y)">${odd(hto[0].options[0].odds)}</div></button>`;
-  // three tiles: each opens only its own screen (Michael, 12 Dec)
-  const L = todayLocks(), lastL = L.at(-1)?.legs.map(nowLeg);
-  const mine = lastL || slip().map(findLeg).filter(Boolean), sg = mine.length ? group(mine, null) : null;
-  h += `<div class="trio">${["climb", "anchor"].map(k => { const t = d[k], has = t?.legs?.length, g = has ? group(t.legs, t.result) : null;
-    return `<button class="tile ${g ? "b-" + g.cls : ""}" data-ticket="${k}"><div class="lbl">${esc(T.tickets[k].name)}</div>
-      <div class="o num">${has ? odd(t.odds) : "--"}</div><div class="w ${g ? "c-" + g.cls : ""}">${g ? g.word : "NONE TODAY"}</div></button>`; }).join("")}
-    <button class="tile ${sg ? "b-" + sg.cls : ""}" data-tab="slip"><div class="lbl">MY SLIP${L.length > 1 ? " · " + L.length : ""}</div>
-      <div class="o num">${mine.length ? odd(mine.reduce((a, l) => a * (l.odds || 1), 1)) : "--"}</div>
-      <div class="w ${sg ? "c-" + sg.cls : ""}">${sg ? sg.word : "BUILD ONE"}</div></button></div>`;
-  if (live.length) h += `<div class="sec"><span class="lbl">LIVE NOW</span><span class="lbl">${live.length}</span></div>` + live.map(row).join("");
-  else if (!rel.length) h += `<p class="empty">No picks on today's board. The next board comes with tonight's run.</p>`;
-  $("#today").innerHTML = installCard() + h + mindCard();
-  countdown();
-}
-
-function row(p) {
-  const s = st(p), h = how(p), id = "p" + p.fixture_id;
-  const fl = seen[id] !== undefined && seen[id] !== s + h ? " flash" : ""; seen[id] = s + h;
-  const top = s !== "" && (p.score || p.final_score) ? esc(p.score || p.final_score) : hhmm(p.kickoff);
-  const sub = s === "in" ? esc(minute(p) || "LIVE") : s === "" ? fmt(p.kickoff, {weekday: "short"}).toUpperCase() : "FT";
-  return `<button class="row ${h ? "b-" + h : ""}${fl}" data-match="${p.fixture_id}">
-    <div class="when"><b class="num ${h ? "c-" + h : ""}">${top}</b><small>${sub}</small></div>
-    <div class="mid"><div class="teams">${crestS(p.home_logo)}${esc(p.home)} v ${crestS(p.away_logo)}${esc(p.away)}</div><div class="pk ${h ? "c-" + h : ""}">${esc(said(p))}</div></div>
-    <div class="end"><span class="x num">${odd(p.odds)}</span>${pill(p)}</div></button>`;
-}
-
-const crestS = u => u ? `<img class="cr" src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">` : "";
-function renderPicks() {
-  const B = board();
-  $("#seg").innerHTML = [["rel", `RELEVANT · ${B.relevant.length}`], ["all", `ALL${FX ? " · " + fxAll().length : ""}`]]
-    .map(([k, n]) => `<button data-side="${k}" class="${side === k ? "on" : ""}">${n}</button>`).join("");
-  $("#chips").innerHTML = [["all", "ALL"], ["live", "LIVE"], ["next", "TO PLAY"], ["done", "DONE"]]
-    .map(([k, n]) => `<button data-f="${k}" class="${filter === k ? "on" : ""}">${n}</button>`).join("");
-  const keep = p => filter === "all" || (filter === "live" && st(p) === "in") || (filter === "next" && st(p) === "") || (filter === "done" && ["win", "lose", "void"].includes(st(p)));
-  if (side === "all") { $("#rows").className = ""; $("#rows").innerHTML = fxList() + howLink("picks"); return; }
-  const list = B.relevant.filter(keep);
-  $("#rows").className = "";
-  $("#rows").innerHTML = (list.length ? list.map(row).join("") : `<p class="empty">Nothing here right now.</p>`) + howLink("picks");
-}
-
-function renderTickets() {
-  const d = today();
-  // one ticket at a time (Michael, 12 Dec): THE NUMBER or THE ONE, never both on one screen
-  const sw = `<div class="seg">${["climb", "anchor"].map(k => `<button data-ticket="${k}" class="${which === k ? "on" : ""}">${esc(T.tickets[k].name)}</button>`).join("")}</div>`;
-  $("#tickets").innerHTML = sw + [which].map(k => {
-    const t = d[k], meta = T.tickets[k];
-    if (!t?.legs?.length) return `<div class="ticket"><div class="lbl">${esc(meta.name)}</div><p class="rule">${esc(t?.note || "Not enough matches for this ticket today.")}</p></div>`;
-    const g = group(t.legs, t.result);
-    return `<div class="ticket ${g.cls && g.cls !== "in" ? "b-" + g.cls : ""}"><div class="hd"><div><div class="lbl">${esc(meta.name)}</div><div class="o num">${odd(t.odds)}</div>
-      <div class="rule">${esc(meta.line)}</div></div><span class="pill ${g.cls === "in" ? "live" : g.cls ? "p-" + g.cls : ""}">${g.word}</span></div>
-      <div class="segs">${t.legs.map(l => `<i class="${how(l) || (st(l) === "in" ? "in" : "")}"></i>`).join("")}</div>
-      ${t.legs.map(l => `<div class="leg"><div><div class="what ${how(l) ? "c-" + how(l) : ""}">${esc(said(l))}</div>${bkTag(l)}<div class="who">${esc(l.home)} v ${esc(l.away)}</div></div>
-        <div class="r"><b class="num">${odd(l.odds)}</b><small class="num">${when(l)}</small></div></div>`).join("")}
-      <div class="acts"><button class="btn go" data-share="${k}">${SHARE_WORD}</button></div></div>`;
-  }).join("") + howLink("tickets");
-}
-
-function renderSlip() {
-  keepResults();
-  const ks = slip(), legs = ks.map(k => [k, findLeg(k)]).filter(x => x[1]), L = todayLocks();
-  const n = legs.length, b = $("#tabs [data-tab=slip]");
-  b.querySelector(".badge")?.remove();
-  if (n || L.length) b.insertAdjacentHTML("beforeend", `<span class="badge">${n || L.length}</span>`);
-  const past = locks().length - L.length;
-  let h = "";
-  if (L.length) h += `<div class="sec" style="margin-top:0"><span class="lbl">LOCKED TODAY</span><span class="lbl">${L.length}</span></div>` + L.map(lockedCard).join("");
-  if (n) {
-    const tot = legs.reduce((a, [, l]) => a * (l.odds || 1), 1), g = group(legs.map(x => x[1]), null);
-    h += `<div class="sec" ${L.length ? "" : 'style="margin-top:0"'}><span class="lbl">NEW SLIP · ${n} ${n === 1 ? "PICK" : "PICKS"}</span><span class="pill ${g.cls === "in" ? "live" : g.cls ? "p-" + g.cls : ""}">${g.word}</span></div>
-    <div class="total" style="margin-top:0"><div class="o num">${odd(tot)}</div></div>
-    <div class="ticket">${legs.map(([k, l]) => `<div class="leg"><div><div class="what ${how(l) ? "c-" + how(l) : ""}">${esc(said(l))}</div>${bkTag(l)}
-      <div class="who">${esc(l.home)} v ${esc(l.away)} · ${when(l)}</div></div><div class="r" style="display:flex;align-items:center;gap:10px"><b class="num">${odd(l.odds)}</b>
-      <button class="add in" data-add="${esc(k)}" aria-label="Remove">×</button></div></div>`).join("")}</div>
-    <div class="acts"><button class="btn" data-slip="clear">CLEAR</button><button class="btn" data-slip="share">${SHARE_WORD}</button><button class="btn go" data-slip="lock">LOCK IT</button></div>`;
-  }
-  h += `<div style="margin-top:22px">${buildBox()}</div>`;
-  if (!n && !L.length) h += `<p class="empty">No slip yet today.<br>Build one above, or tap + on any pick in a match.</p>`;
-  h += `<button class="btn" data-hist style="width:100%;margin-top:8px">MY HISTORY${past ? ` · ${past} ${past === 1 ? "SLIP" : "SLIPS"}` : ""}</button>` + howLink("slip");
-  $("#slip").innerHTML = h;
-}
-
-// ------------------------------------------------------------ MY HISTORY: every locked slip of the last 60 days
-function renderHistory() {
-  const past = locks().filter(x => x.date !== boardDate()).sort((a, b) => b.at - a.at);
-  const res = x => group(x.legs, null);
-  const done = past.filter(x => x.legs.every(l => l.result)), won = done.filter(x => res(x).cls === "win").length, lost = done.filter(x => res(x).cls === "lose").length;
-  let h = `<button class="back" data-back>‹ MY SLIP</button><div class="hello" style="font-size:24px;margin-bottom:16px">My history</div>`;
-  if (!past.length) { $("#history").innerHTML = h + `<p class="empty">Slips you lock show up here the day after.</p>`; return; }
-  h += `<div class="sum3"><div class="fact"><span class="lbl">SLIPS</span><b class="num">${past.length}</b></div><div class="fact"><span class="lbl">LANDED</span><b class="num c-win">${won}</b></div><div class="fact"><span class="lbl">FELL</span><b class="num c-lose">${lost}</b></div></div>`;
-  const days = [...new Set(past.map(x => x.date))];
-  h += days.map((d, di) => `<details class="day" ${di < 2 ? "open" : ""}><summary class="sec" style="margin:14px 0 8px"><span class="lbl">${esc(fmt(d + "T12:00:00Z", {weekday: "short", day: "numeric", month: "short"}).toUpperCase())}</span><span class="lbl">${past.filter(x => x.date === d).length}</span></summary>` +
-    past.filter(x => x.date === d).map(x => { const g = res(x), tot = x.legs.reduce((a, l) => a * (l.odds || 1), 1), open = x.legs.some(l => !l.result);
-      return `<details class="hs ${g.cls && g.cls !== "in" ? "b-" + g.cls : ""}"><summary class="line"><span><span class="lbl">${x.legs.length} ${x.legs.length === 1 ? "PICK" : "PICKS"} · ${hhmm(x.at)}</span></span>
-        <span style="display:flex;gap:10px;align-items:center"><b class="num">${odd(tot)}</b><span class="pill ${!open && g.cls ? "p-" + g.cls : ""}">${open ? "NO RESULT YET" : g.word}</span></span></summary>
-        ${x.legs.map(l => `<div class="leg"><div><div class="what ${l.result ? "c-" + (l.result === "push" ? "void" : l.result) : ""}">${esc(said(l))}</div><div class="who">${esc(l.home)} v ${esc(l.away)}${l.score ? " · " + esc(l.score) : ""}</div></div>
-          <div class="r"><b class="num">${odd(l.odds)}</b><small>${l.result ? WORD[l.result === "push" ? "void" : l.result] : ""}</small></div></div>`).join("")}</details>`; }).join("") + `</details>`).join("");
-  $("#history").innerHTML = h + `<p class="note">Kept on this phone only, for 60 days.</p>`;
-}
-
-// ------------------------------------------------------------ MY SLIP from a target: "give me odds of about 5"
-// Only matches that haven't started. 12 Dec (Michael): its eyes are on the "more from this match" picks, the other
-// ways THE MACHINE rates to play a match (RELEVANT matches first), and never the main picks or a leg of THE NUMBER or
-// THE ONE, so the slip is its own thing. Only when those can't reach the target does it also use the main picks,
-// and it says so. One pick per match, never a leg under 1.25, as few legs as it can, the total at the target or
-// just above it. Every case gets a plain answer (see slipFor's "say"). 12 Dec (Michael): BUILD and ANOTHER draw a
-// fresh random slip each time, steered by those rules, so each tap and each phone gets its own.
-const FLOOR = 1.25, MAX_TARGET = 100000, MAX_LEGS = 10, NEAR = 0.7;
-function slipFor(target, picks, now = Date.now()) {
-  const tk = new Set(["climb", "anchor"].flatMap(k => (today()[k]?.legs || []).map(l => legKey(l.fixture_id, l.id))));
-  const first = slipFrom(target, picks, now, false, tk);
-  if (!first.short) return first;
-  const wide = slipFrom(target, picks, now, true, tk);
-  if (!wide.options.length && !wide.far || wide.most <= first.most * 1.001) return first;
-  if (!wide.far) wide.say = (wide.say + " It also uses THE MACHINE's main picks to get there.").trim();
-  return wide;
-}
-function slipFrom(target, picks, now, wide, tk) {
-  if (!Number.isFinite(target) || target <= 1) return {say: "Type the total odds you want, like 2 or 5.", options: []};
-  if (target > MAX_TARGET) return {say: `${odd(target)} can't be done. Try a smaller number.`, options: []};
-  const open = picks.filter(p => st(p) === "" && p.kickoff && new Date(p.kickoff) - now > 5 * 60e3);
-  if (!open.length) return {say: "Every match on today's board has started or finished. The next board comes with tonight's run.", options: []};
-  const rel = new Set(board().relevant.map(p => p.fixture_id));
-  // each match: its choices, best first. 0 = another way it rates on a RELEVANT match, 1 = another way on an
-  // IRRELEVANT match; only when widened: 2 = THE MACHINE's pick on a RELEVANT match, 3 = the lean on an
-  // IRRELEVANT match (the leans landed least often in the graded record). Legs of THE NUMBER and THE ONE stay
-  // out of the first try too.
-  const games = open.map(p => {
-    const R = rel.has(p.fixture_id), ch = [];
-    for (const m of (p.more || []).slice(0, 6)) { const key = legKey(p.fixture_id, m.id);
-      if (m.id && m.odds >= FLOOR && m.id !== p.id && (wide || !tk.has(key)))
-        ch.push({p, leg: {...m, home: p.home, away: p.away, kickoff: p.kickoff, fixture_id: p.fixture_id}, key, odds: m.odds, rank: R ? 0 : 1}); }
-    if (wide && p.id && p.odds >= FLOOR) ch.push({p, leg: p, key: legKey(p.fixture_id, p.id), odds: p.odds, rank: R ? 2 : 3});
-    return ch.sort((a, b) => a.rank - b.rank);
-  }).filter(ch => ch.length).sort((a, b) => a[0].rank - b[0].rank);
-  if (!games.length) return {say: "None of the matches left has a pick at 1.25 or more.", options: [], short: true, most: 1};
-  const goal = Math.max(target, FLOOR);
-  // the biggest total it can make: the best price on each of the 10 strongest matches (one pick per match)
-  const most = games.map(ch => Math.max(...ch.map(c => c.odds))).sort((x, y) => y - x).slice(0, MAX_LEGS).reduce((x, y) => x * y, 1);
-  // 16 Dec (Michael): far out of reach (the most is under 70 out of every 100 asked) gets a plain no, with the
-  // most it can make offered on its own button. Near it gets the closest slip, with a note.
-  if (most < goal * NEAR) return {say: `${odd(target)} can't be done today. With the matches left, the most a slip can reach is about ${odd(most)}.`, options: [], far: true, short: true, most};
-  // just short of it, it aims close to the most, so ANOTHER still has a few choices to draw from
-  const aim = most < goal * 0.999 ? most * 0.92 : goal;
-  const sig = legs => legs.map(c => c.key).sort().join(",");
-  // Every slip is drawn fresh (Michael, 12 Dec): random, but the logic still steers it. Each draw shuffles the
-  // matches and gives every pick a small random weight, so no two taps (and no two phones) draw alike. The
-  // costs still say what a good slip is: as few picks as it can, "more from this match" picks before main
-  // picks, RELEVANT matches before IRRELEVANT, the total at the target or just above. Picks and matches the last
-  // slips used cost a little more, so ANOTHER moves on, and a slip already shown is never drawn twice.
-  const rnd = rng(), seen = new Set(), recent = [];
-  function draw(prune = true, cap = 60000) {
-    const noise = new Map(), jit = c => { if (!noise.has(c.key)) noise.set(c.key, rnd() * 1.6); return noise.get(c.key); };
-    const fix = new Map(), keys = new Set();
-    recent.slice(-3).forEach(o => o.legs.forEach(c => { fix.set(c.p.fixture_id, (fix.get(c.p.fixture_id) || 0) + 1); keys.add(c.key); }));
-    const extra = c => jit(c) + (fix.get(c.p.fixture_id) || 0) * 1.5 + (keys.has(c.key) ? 2 : 0);
-    const order = games.map(ch => [...ch].sort((x, y) => x.rank + jit(x) - y.rank - jit(y)));
-    for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
-    // the most the matches from i on can still add with r picks left, so the walk never wastes its steps on a
-    // slip that can no longer reach the target
-    const mx = order.map(ch => Math.max(...ch.map(c => c.odds)));
-    const reach = order.map((_, i) => { const m = mx.slice(i).sort((x, y) => y - x), pr = [1]; for (let r = 0; r < MAX_LEGS; r++) pr.push(pr[r] * (m[r] || 1)); return pr; });
-    let best = null, steps = 0;
-    const score = (legs, tot) => legs.length * 1.2 + legs.reduce((x, c) => x + c.rank * 0.45 + extra(c), 0) + Math.abs(Math.log(tot / aim)) * 9 + (tot < aim * 0.999 ? 50 : 0);
-    const keep = (legs, tot) => { const sc = score(legs, tot); if (best && sc >= best.sc) return; if (seen.has(sig(legs))) return; best = {legs: [...legs], tot, sc}; };
-    (function walk(i, legs, tot) {
-      if (++steps > cap) return;
-      if (legs.length && tot >= aim * 0.999) { keep(legs, tot); return; }   // reached it: adding more only overshoots
-      if (i >= order.length || legs.length >= MAX_LEGS) { if (legs.length) keep(legs, tot); return; }
-      if (prune && tot * reach[i][MAX_LEGS - legs.length] < aim * 0.999) return;
-      for (const c of order[i]) if (tot * c.odds <= aim * 1.35) { legs.push(c); walk(i + 1, legs, tot * c.odds); legs.pop(); }
-      walk(i + 1, legs, tot);   // or leave this match out
-    })(0, [], 1);
-    return best;
-  }
-  // a new slip: a few draws, keep the closest to the target; when every slip has been shown, start over
-  function another() {
-    let pick = null;
-    for (let k = 0; k < 4; k++) {
-      const o = draw() || draw(false); if (!o) break;
-      if (!pick || Math.abs(Math.log(o.tot / aim)) < Math.abs(Math.log(pick.tot / aim))) pick = o;
-      if (pick.tot >= aim * 0.999 && pick.tot <= aim * 1.12) break;
-    }
-    if (!pick && seen.size) { seen.clear(); return another(); }
-    if (!pick) return null;
-    seen.add(sig(pick.legs)); recent.push(pick);
-    return pick;
-  }
-  const first = another();
-  if (!first) return {say: `The smallest pick left today is already above ${odd(target * 1.35)}. The closest is one pick:`, options: [[games.flat().sort((x, y) => x.odds - y.odds)[0]]].map(l => ({legs: l, tot: l[0].odds})), most};
-  let say;
-  if (target < FLOOR) say = `The Machine never takes a leg under 1.25, so the closest is ${odd(first.tot)}.`;
-  else if (most < target * 0.999) say = `${odd(target)} is just out of reach today. This is the closest it can build: ${odd(first.tot)}.`;
-  else if (first.tot > target * 1.12) say = `It can't hit ${odd(target)} exactly with the matches left. The closest is ${odd(first.tot)}.`;
-  else say = wide ? "" : "Built from the other ways THE MACHINE rates to play a match.";
-  return {say, options: [first], another: games.length > 1 || games[0].length > 1 ? another : null, most, short: most < target * 0.999};
-}
-// randomness for the slips: this phone's own number, mixed with the moment and a fresh random draw, so every
-// tap on every phone starts somewhere new
-function devId() {
-  let dev = Number(store.get("bb-dev"));
-  if (!dev) { dev = Math.floor(Math.random() * 2 ** 31) + 1; store.set("bb-dev", dev); }
-  return dev;
-}
-function rng() {
-  const dev = devId();
-  let a = (dev ^ Date.now() ^ Math.floor(Math.random() * 2 ** 31)) >>> 0;
-  try { a = (a ^ crypto.getRandomValues(new Uint32Array(1))[0]) >>> 0; } catch {}
-  return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-}
-let built = null, builtI = 0, wanted = store.get("bb-target") || "";
-function buildBox() {
-  const o = built?.options?.[builtI];
-  return `<div class="build"><div class="lbl">BUILD A SLIP</div><div class="say" style="margin-top:8px">How many odds do you want? It builds one from the other ways THE MACHINE rates to play the matches that haven't started.</div>
-    <div class="in"><input id="tgt" inputmode="decimal" placeholder="e.g. 5.00" value="${esc(wanted)}"><button class="btn go" data-build="go">BUILD</button></div>
-    <div class="chips">${[2, 3, 5, 10, 20].map(v => `<button data-build="${v}" class="${built && parseFloat(wanted) === v ? "on" : ""}">${v}.00</button>`).join("")}</div>
-    ${built ? `<div class="say">${esc(built.say)}</div>` : ""}
-    ${built?.far && built.most > FLOOR ? `<button class="btn" data-build="${Math.floor(built.most * 100) / 100}" style="margin-top:12px">BUILD THE MOST · ${odd(Math.floor(built.most * 100) / 100)}</button>` : ""}
-    ${o ? `<div class="prop">${o.legs.map(c => `<div class="leg"><div><div class="what">${esc(said(c.leg))}</div>${bkTag(c.leg)}<div class="who">${esc(c.leg.home)} v ${esc(c.leg.away)} · ${hhmm(c.leg.kickoff)}</div></div>
-      <div class="r"><b class="num">${odd(c.odds)}</b></div></div>`).join("")}
-      <div class="total" style="margin:12px 0 0"><span class="lbl">${built.options.length > 1 ? `SLIP ${builtI + 1} · ` : ""}${o.legs.length} ${o.legs.length === 1 ? "PICK" : "PICKS"}</span><span class="o num" style="font-size:26px">${odd(o.tot)}</span></div>
-      <div class="acts">${built.another ? `<button class="btn" data-build="next">ANOTHER</button>` : ""}<button class="btn" data-build="use">EDIT</button><button class="btn go" data-build="lock">LOCK IT</button></div></div>` : ""}</div>`;
-}
-function runBuild(v) {
-  wanted = String(v).replace(",", ".").trim(); store.set("bb-target", wanted);
-  built = slipFor(parseFloat(wanted), allPicks()); builtI = 0; renderSlip();
-}
-
-// ------------------------------------------------------------ LIVE: THE MACHINE watching (worker: liveCalls)
-// THE MACHINE watches each match while it's played and makes a call whenever what it sees is worth one. Each call
-// carries the lowest price worth taking, since it can't see a bookmaker's live price.
-const HT = () => board().halftime || [];
-const htOpen = () => HT().filter(c => c.open);
-let lbuilt = null, lwant = store.get("bb-ltarget") || "";
-function liveSlip(target) {
-  const games = htOpen().map(c => c.options.map((o, i) => ({c, o, key: legKey(c.fixture_id, "ht-" + o.id), odds: o.odds, rank: i})));
-  if (!Number.isFinite(target) || target <= 1) return {say: "Type the total odds you want, like 1.5 or 3.", options: []};
-  if (!games.length) return {say: "No live call is open right now. One comes when THE MACHINE sees something in a match worth a call.", options: []};
-  const rnd = rng(), seen = new Set();
-  const most = games.map(g => Math.max(...g.map(c => c.odds))).sort((x, y) => y - x).slice(0, MAX_LEGS).reduce((x, y) => x * y, 1);
-  const aim = Math.min(target, most);
-  function draw() {
-    const noise = new Map(), jit = c => { if (!noise.has(c.key)) noise.set(c.key, rnd() * 1.2); return noise.get(c.key); };
-    const order = games.map(g => [...g].sort((x, y) => x.rank + jit(x) - y.rank - jit(y)));
-    for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
-    let best = null, steps = 0;
-    const sc = (legs, tot) => legs.length + legs.reduce((x, c) => x + c.rank * 0.35 + jit(c), 0) + Math.abs(Math.log(tot / aim)) * 9 + (tot < aim * 0.999 ? 50 : 0);
-    (function walk(i, legs, tot) {
-      if (++steps > 40000) return;
-      const fin = () => { const k = legs.map(c => c.key).sort().join(","), v = sc(legs, tot); if (!seen.has(k) && (!best || v < best.sc)) best = {legs: [...legs], tot, sc: v, k}; };
-      if (legs.length && tot >= aim * 0.999) return fin();
-      if (i >= order.length || legs.length >= MAX_LEGS) return legs.length ? fin() : undefined;
-      for (const c of order[i]) if (tot * c.odds <= aim * 1.35) { legs.push(c); walk(i + 1, legs, tot * c.odds); legs.pop(); }
-      walk(i + 1, legs, tot);
-    })(0, [], 1);
-    if (!best && seen.size) { seen.clear(); return draw(); }
-    if (best) seen.add(best.k);
-    return best;
-  }
-  const first = draw();
-  return {say: most < target * 0.999 ? `The open live calls reach ${odd(most)} at most right now.` : "", options: first ? [first] : [], another: games.flat().length > 1 ? draw : null};
-}
-function renderLive() {
-  const all = HT(), open = htOpen(), b = $("#tabs [data-tab=live]");
-  b.querySelector(".badge")?.remove();
-  if (open.length) b.insertAdjacentHTML("beforeend", `<span class="badge">${open.length}</span>`);
-  const can = "Notification" in window && "serviceWorker" in navigator, push = can && "PushManager" in window, on = push && Notification.permission === "granted" && store.get("bb-push") === "1";
-  let h = `<div class="hello" style="font-size:24px;margin-bottom:14px">Live calls</div>`;
-  if (on) h += `<p class="note" style="margin:0 0 14px">Alerts are on. THE MACHINE tells you the moment it makes a call, even with the app closed.</p>`;
-  else if (push && Notification.permission !== "denied") h += `<button class="btn go" data-notify style="width:100%;margin-bottom:14px">TELL ME WHEN A CALL COMES</button>`;
-  else if (/iphone|ipad/i.test(navigator.userAgent) && !navigator.standalone) h += `<p class="note" style="margin:0 0 14px">On iPhone, add Blackbox to your Home Screen (Share, then Add to Home Screen) to get alerts when a call comes.</p>`;
-  const o = lbuilt?.options?.at(-1);
-  h += `<div class="build"><div class="lbl">LIVE SLIP</div><div class="say" style="margin-top:8px">How many odds do you want from the open live calls?</div>
-    <div class="in"><input id="ltgt" inputmode="decimal" placeholder="e.g. 3.00" value="${esc(lwant)}"><button class="btn go" data-lbuild="go">BUILD</button></div>
-    <div class="chips">${[1.5, 2, 3, 5].map(v => `<button data-lbuild="${v}" class="${lbuilt && parseFloat(lwant) === v ? "on" : ""}">${odd(v)}</button>`).join("")}</div>
-    ${lbuilt?.say ? `<div class="say">${esc(lbuilt.say)}</div>` : ""}
-    ${o ? `<div class="prop">${o.legs.map(c => `<div class="leg"><div><div class="what">${esc(c.o.label)}</div><div class="who">${esc(c.c.home)} v ${esc(c.c.away)} · ${esc(c.c.at)} ${esc(c.c.ht)}</div></div>
-      <div class="r"><b class="num">${odd(c.odds)}</b><small>or more</small></div></div>`).join("")}
-      <div class="total" style="margin:12px 0 0"><span class="lbl">${o.legs.length} ${o.legs.length === 1 ? "PICK" : "PICKS"}</span><span class="o num" style="font-size:26px">${odd(o.tot)}</span></div>
-      <div class="acts">${lbuilt.another ? `<button class="btn" data-lbuild="next">ANOTHER</button>` : ""}<button class="btn go" data-lbuild="lock">LOCK IT</button></div></div>` : ""}</div>`;
-  if (!all.length) h += `<p class="empty">No live call yet today. THE MACHINE makes one when what it sees in a match is worth it.</p>`;
-  h += all.map(c => { const top = c.options[0], l = findLeg(legKey(c.fixture_id, "ht-" + top.id)) || top, hw = how(l);
-    return `<div class="ht ${c.open ? "alert" : "closed"} ${hw ? "b-" + hw : ""}"><div class="who"><span class="teams">${esc(c.home)} v ${esc(c.away)}</span><span class="pill ${st(l) === "in" ? "live" : hw ? "p-" + hw : ""}">${c.open ? esc(c.at) + " " + esc(c.ht) : esc(l.score || "") + (l.minute ? " · " + esc(l.minute) : st(l) === "in" ? "" : " FT")}</span></div>
-      <div class="read">${esc(c.read)}</div>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><div class="call ${hw ? "c-" + hw : ""}">${esc(top.label)}</div><span class="bk">${esc(top.market)} · ${esc(top.selection)}</span></div>
-        <span style="display:flex;align-items:center;gap:10px"><span style="text-align:right"><b class="num" style="color:var(--y);font-size:20px">${odd(top.odds)}</b><span class="take">OR MORE</span></span>${addBtn(c.fixture_id, "ht-" + top.id)}</span></div>
-      ${c.options.slice(1).map(m => { const ml = findLeg(legKey(c.fixture_id, "ht-" + m.id)) || m, mh = how(ml);
-        return `<div class="opt"><span class="w ${mh ? "c-" + mh : ""}">${esc(m.label)}</span><span style="display:flex;align-items:center"><span class="x num">${odd(m.odds)}</span>${addBtn(c.fixture_id, "ht-" + m.id)}</span></div>`; }).join("")}</div>`; }).join("");
-  $("#live").innerHTML = h + howLink("live");
-}
-// alerts with the app closed: the phone signs up once, and THE MACHINE wakes it with each new call
-async function pushOn() {
-  try {
-    if (await Notification.requestPermission() !== "granted") return renderLive();
-    const reg = await navigator.serviceWorker.ready, {key} = await (await fetch("api/push")).json();
-    const raw = Uint8Array.from(atob(key.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
-    const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: raw});
-    const r = await fetch("api/push", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({endpoint: sub.endpoint, id: String(devId())})});
-    if ((await r.json()).ok) store.set("bb-push", "1");
-  } catch {}
-  renderLive();
-}
-// once a day this phone says hello (a random number, no name): that is how Blackbox counts its users
-function sayHello() {
-  const day = new Date(Date.now() + 3600e3).toISOString().slice(0, 10);
-  if (store.get("bb-hi") === day) return; store.set("bb-hi", day);
-  const ua = navigator.userAgent, kind = NATIVE ? "app" : /android/i.test(ua) ? "android" : /iphone|ipad/i.test(ua) ? "iphone" : "computer";
-  const home = !!(navigator.standalone || window.matchMedia?.("(display-mode: standalone)").matches);
-  fetch("api/hello", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({id: String(devId()), kind, home})}).catch(() => {});
-}
-// About: where everything is
-function renderAbout() {
-  $("#about").innerHTML = `<button class="back" data-back-any>‹ BACK</button><div class="hello" style="font-size:24px;margin-bottom:6px">About Blackbox</div>
-  <p>Blackbox is THE MACHINE's read of today's football. Every night it studies every match on the board, plays each one out thousands of times, and keeps only the picks that hold up however the match goes. It's free, with no sign-up.</p>
-  <h3>TODAY</h3><p>Your day at a glance: THE NUMBER, THE ONE, your slip, the next kickoff, and any live call. Tap a tile to open it.</p>
-  <h3>PICKS</h3><p>Every match on the board with THE MACHINE's pick. Tap a match to see why, and more picks from it. Tap <b>+</b> to add a pick to your slip.</p>
-  <h3>LIVE</h3><p>THE MACHINE watches every match while it's played. When it sees something worth a call (a goal, a red card, half time, one side pushing), the call shows here at 1.50 or more. Tap <b>TELL ME WHEN A CALL COMES</b> to get alerts, even with the app closed.</p>
-  <h3>TICKETS</h3><p><b>THE NUMBER</b> is a ticket at total odds of 6 to 10. <b>THE ONE</b> is the single pick THE MACHINE trusts most, at 1.50 or more.</p>
-  <h3>MY SLIP</h3><p>Type the odds you want and THE MACHINE builds a slip for you. <b>ANOTHER</b> gives a different one each time. <b>LOCK IT</b> keeps a slip as it is, and every slip you lock is followed live and saved in <b>MY HISTORY</b> on this phone.</p>
-  <h3>THE PRICES</h3><p>The odds beside each pick are the lowest worth taking. If your bookmaker offers that or more, the pick is worth it.</p>
-  <h3>ON YOUR PHONE</h3><p>Add Blackbox to your Home Screen to open it like an app. Your slips and history stay on this phone only.</p>
-  <h3>THE MIND</h3><p>Meet the five people who run THE MACHINE, and see how it gets better every day.</p><button class="btn" data-tab="mind" style="margin:4px 0 8px">MEET THE MIND</button>
-  <h3>ALL MATCHES</h3><p>PICKS has a third side, <b>ALL</b>: every match today in every league Blackbox covers, each with its own read.</p>
-  <h3>PLAY SMART</h3><p>Football always has surprises. Play for fun, with what you're happy to spend.</p>`;
-}
-// a new call while the app is open: a buzz, and a phone notification when allowed
-function alertNew() {
-  const key = "bb-ht-" + boardDate(), had = new Set(JSON.parse(store.get(key) || "null") || []), first = store.get(key) === null;
-  const id = c => c.fixture_id + "@" + c.at, fresh = htOpen().filter(c => !had.has(id(c)));
-  if (!fresh.length) return;
-  fresh.forEach(c => had.add(id(c))); store.set(key, JSON.stringify([...had]));
-  if (first && !alertNew.seen) { alertNew.seen = true; return; }   // the calls already there when the app opened are not news
-  try { navigator.vibrate?.([30, 60, 30]); } catch {}
-  if (!("Notification" in window) || Notification.permission !== "granted" || store.get("bb-push") === "1") return;   // with alerts on, the alert itself shows it
-  for (const c of fresh.slice(0, 3)) {
-    const body = `${c.options[0].label} at ${odd(c.options[0].odds)} or more. ${c.read}`, title = `${c.at === "HT" ? "Half time" : c.at}: ${c.home} ${c.ht} ${c.away}`;
-    navigator.serviceWorker?.ready.then(r => r.showNotification(title, {body, tag: "ht-" + c.fixture_id + "-" + c.at, icon: "icon.svg", data: {url: "#live"}}))
-      .catch(() => { try { new Notification(title, {body}); } catch {} });
-  }
-}
-
-// ------------------------------------------------------------ a match, opened
-function matchView(fid) {
-  const p = allPicks().find(x => String(x.fixture_id) === String(fid)); if (!p) return "";
-  const s = st(p), h = how(p);
-  const crest = (u, n) => u ? `<img src="${esc(u)}" alt="" onerror="this.outerHTML='<span class=ph>${esc((n || "?")[0])}</span>'">` : `<span class="ph">${esc((n || "?")[0])}</span>`;
-  const out = [...(p.out?.home || []).map(n => `${n} (${p.home})`), ...(p.out?.away || []).map(n => `${n} (${p.away})`)];
-  const sc = s !== "" ? p.score || p.final_score : "";
-  const calls = HT().filter(c => String(c.fixture_id) === String(p.fixture_id)).slice().reverse();
-  return `<div class="grab"></div><div class="mv-top"><span class="lbl">${esc(p.competition || "")}</span><button class="close" data-close aria-label="Close">×</button></div>
-    <div class="face"><div class="side">${crest(p.home_logo, p.home)}<span>${esc(p.home)}</span></div>
-      <div class="score"><b class="num ${h ? "c-" + h : ""}">${sc ? esc(sc) : hhmm(p.kickoff)}</b><small>${s === "in" ? `<span class="pill live">${esc(minute(p) || "LIVE")}</span>` : s === "" ? `<span class="lbl">${fmt(p.kickoff, {weekday: "short", day: "numeric", month: "short"}).toUpperCase()}</span>` : `<span class="lbl">FULL TIME</span>`}</small></div>
-      <div class="side">${crest(p.away_logo, p.away)}<span>${esc(p.away)}</span></div></div>
-    <div class="the ${h ? "b-" + h : ""}"><div class="lbl">${board().irrelevant.includes(p) ? "WHERE IT LEANS" : "THE PICK"}</div>
-      <div class="pk ${h ? "c-" + h : ""}">${esc(said(p))}</div>${bkTag(p)}
-      <div class="row2"><span class="x num">${odd(p.odds)}</span><span style="display:flex;align-items:center;gap:10px">${pill(p)}${p.id ? addBtn(p.fixture_id, p.id) : ""}</span></div></div>
-    <div class="facts"><div class="fact"><span class="lbl">KICKOFF</span><b class="num">${p.kickoff ? fmt(p.kickoff, {weekday: "short", hour: "2-digit", minute: "2-digit"}) : "--"}</b></div>
-      <div class="fact"><span class="lbl">ITS SCORE</span><b class="num">${esc(scoreOf(p).score || "--")}</b>${scoreOf(p).also?.length ? `<small class="also">or ${esc(scoreOf(p).also.join(", "))}</small>` : ""}</div>
-      ${out.length ? `<div class="fact wide"><span class="lbl">MISSING</span><b style="font-weight:500;font-size:13.5px">${esc(out.join(", "))}</b></div>` : ""}</div>
-    ${p.story ? `<p class="story">${esc(p.story)}</p>` : ""}
-    ${calls.length ? `<div class="sec" style="margin-top:14px"><span class="lbl">LIVE CALLS IN THIS MATCH</span><span class="lbl">${calls.length}</span></div>` + calls.map(c =>
-      `<div class="opt"><span><span class="w">${esc(c.options[0].label)}</span><span class="bk">${esc(c.at)} · ${esc(c.ht)}${c.open ? " · OPEN NOW" : ""}</span></span><span style="display:flex;align-items:center"><span class="x num">${odd(c.options[0].odds)}</span>${addBtn(p.fixture_id, "ht-" + c.options[0].id)}</span></div>`).join("") : ""}
-    ${Array.isArray(p.lam) && p.lam.length === 2 ? readBlock(p.lam, p.home, p.away, s !== "" ? (p.score || p.final_score || "") : "") : ""}
-    ${p.live?.slug ? mxBlock(p.live.slug, p.live.event || p.fixture_id, p.home, p.away) : ""}
-    ${(p.more || []).length ? `<div class="sec" style="margin-top:8px"><span class="lbl">MORE FROM THIS MATCH</span></div>` +
-      p.more.map(m => `<div class="opt"><span><span class="w ${how(m) ? "c-" + how(m) : ""}">${esc(said(m))}</span>${bkTag(m)}</span>
-        <span style="display:flex;align-items:center"><span class="x num">${odd(m.odds)}</span>${addBtn(p.fixture_id, m.id)}</span></div>`).join("") : ""}`;
-}
-function openMatch(fid) { openSheet(matchView(fid), "match"); openId = fid; }
-function openSheet(html, kind) {
-  closeMatch(true);
-  const el = document.createElement("div");
-  el.className = "sheet"; el.id = "sheet"; el.dataset.kind = kind;
-  el.innerHTML = `<div class="body">${html}</div>`;
-  document.body.appendChild(el); document.body.style.overflow = "hidden";
-  pageY = window.scrollY; fitSheet(el);
-  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("on")));
-  history.pushState({sheet: kind}, "");
-  fillMx();
-}
-// a sheet taller than the screen becomes a page that scrolls with the document, so scrolling back up never
-// fights the Android app's pull-to-refresh (it refreshes only when the page itself is at the top)
-let pageY = 0;
-function fitSheet(el) {
-  el = el || $("#sheet"); if (!el || el.classList.contains("page")) return;
-  if (el.querySelector(".body").scrollHeight > window.innerHeight * 0.9) {
-    el.classList.add("page"); document.body.classList.add("paged"); document.body.style.overflow = ""; window.scrollTo(0, 0);
-  }
-}
-function closeMatch(quick) {
-  const el = $("#sheet"); if (!el) return;
-  openId = null; fxOpen = null; document.body.style.overflow = "";
-  if (el.classList.contains("page")) { document.body.classList.remove("paged"); el.remove(); window.scrollTo(0, pageY); return; }
-  if (quick) { el.remove(); return; }
-  el.classList.remove("on"); setTimeout(() => el.remove(), 300);
-}
-window.addEventListener("popstate", e => {
-  const was = !!$("#sheet"); closeMatch();
-  const t = e.state?.tab || "today"; if (!was || t !== tab) go(t, true);
-});
-
-// ------------------------------------------------------------ a match's own score (16 Dec, Michael: no more of the
-// same common score everywhere). From the goals THE MACHINE expects each side to score, it lays out every score
-// from 0-0 to 6-6, keeps the result it rates most likely, and among the scores of that result close to the top
-// (at least 55 out of every 100 of the likeliest), takes the one this match makes most unusual against an
-// ordinary match (1.45 home goals, 1.15 away). So a lopsided match gets 0-3 or 3-0, an open one 3-2, a tight one
-// 1-0 or 0-0, each fixture its own. The two likeliest other scores show under it.
-const pois = (k, l) => { let p = Math.exp(-l); for (let i = 1; i <= k; i++) p *= l / i; return p; };
-function grid(lh, la) {
-  const P = []; let Z = 0;
-  for (let h = 0; h < 7; h++) for (let a = 0; a < 7; a++) { let v = pois(h, lh) * pois(a, la); if (h === a && h < 2) v *= 1.08; P.push([h, a, v]); Z += v; }
-  P.forEach(x => x[2] /= Z);
-  return P;
-}
-function scoreFor(lh, la) {
-  const P = grid(lh, la);
-  const res = ([h, a]) => h > a ? 0 : h === a ? 1 : 2, out = [0, 0, 0];
-  P.forEach(x => out[res(x)] += x[2]);
-  const side = out.indexOf(Math.max(...out)), cand = P.filter(x => res(x) === side), top = Math.max(...cand.map(x => x[2]));
-  const lift = x => x[2] * x[2] / (pois(x[0], 1.45) * pois(x[1], 1.15));
-  const pick = cand.filter(x => x[2] >= 0.55 * top).sort((x, y) => lift(y) - lift(x))[0];
-  return {score: pick[0] + "-" + pick[1], also: P.filter(x => x !== pick).sort((x, y) => y[2] - x[2]).slice(0, 2).map(x => x[0] + "-" + x[1]), out};
-}
-// Everything else a match's numbers say, for TODAY'S FIXTURES and the match page: the result it leans to (a
-// double chance when no single result is likely enough, under 45 out of 100), goals over or under 2.5, and
-// whether both teams score. Each with THE MACHINE's own price: the lowest worth taking.
-function reads(lh, la, home, away) {
-  const P = grid(lh, la), sum = f => P.reduce((x, [h, a, v]) => x + (f(h, a) ? v : 0), 0);
-  const o = [["1", home + " to win", (h, a) => h > a], ["X", "Draw", (h, a) => h === a], ["2", away + " to win", (h, a) => a > h]].map(([k, label, ok]) => ({k, label, ok, p: sum(ok)}));
-  const by = [...o].sort((x, y) => y.p - x.p);
-  let lean = by[0];
-  if (lean.p < 0.45) { const two = [by[0], by[1]].sort((x, y) => "1X2".indexOf(x.k) - "1X2".indexOf(y.k)), ks = two.map(x => x.k).join("");
-    lean = {k: ks, label: ks === "12" ? `${home} or ${away}, no draw` : ks === "1X" ? `${home} or draw` : `${away} or draw`, ok: (h, a) => two.some(x => x.ok(h, a)), p: two[0].p + two[1].p}; }
-  const over = sum((h, a) => h + a >= 3), both = sum((h, a) => h > 0 && a > 0);
-  const goals = over >= 0.5 ? {label: "Over 2.5 goals", p: over, ok: (h, a) => h + a >= 3} : {label: "Under 2.5 goals", p: 1 - over, ok: (h, a) => h + a < 3};
-  const btts = both >= 0.5 ? {label: "Both teams score", p: both, ok: (h, a) => h > 0 && a > 0} : {label: "Not both teams score", p: 1 - both, ok: (h, a) => !(h > 0 && a > 0)};
-  return {...scoreFor(lh, la), o, lean, goals, btts, lam: [lh, la]};
-}
-const price = p => p > 0 ? odd(Math.max(1.01, 1 / p)) : "--";
-// how a read stands against a score ("2-1"): "win" or "lose", or "" with no score yet
-const against = (x, sc) => { const m = /^(\d+)\s*-\s*(\d+)$/.exec(String(sc || "").trim()); return m ? (x.ok(+m[1], +m[2]) ? "win" : "lose") : ""; };
-// the read as a block on a match page: a bar for each result with its price, the goals each side should score,
-// and the three lines. Once the match is over (or while it's played) each line shows how it's going.
-function readBlock(lam, home, away, sc) {
-  const r = reads(lam[0], lam[1], home, away), max = Math.max(...r.o.map(x => x.p)), c = x => sc ? "c-" + against(x, sc) : "";
-  return `<div class="sec" style="margin-top:16px"><span class="lbl">THE MACHINE'S READ</span><span class="lbl">ITS PRICE</span></div>
-    <div class="bars">${r.o.map(x => `<div class="bar ${x.p === max ? "top" : ""}"><span class="t ${c(x)}">${esc(x.label)}</span><i style="width:${Math.max(4, Math.round(x.p / max * 100))}%"></i><b class="num">${price(x.p)}</b></div>`).join("")}</div>
-    <div class="xg"><div><b class="num">${lam[0].toFixed(1)}</b><span>${esc(home)}</span></div><div class="lbl">GOALS EXPECTED</div><div><b class="num">${lam[1].toFixed(1)}</b><span>${esc(away)}</span></div></div>
-    ${[r.lean, r.goals, r.btts].map(x => `<div class="opt"><span class="w ${c(x)}">${esc(x.label)}</span><span class="x num">${price(x.p)}</span></div>`).join("")}`;
-}
-
-// Boards made from 17 Dec on carry the night run's own score made the same way (score_rule 2), which also agrees
-// with the pick; older boards get it worked out here from lam.
-function scoreOf(p) {
-  const lam = Array.isArray(p?.lam) && p.lam.length === 2 && p.lam.every(Number.isFinite), s = lam ? scoreFor(p.lam[0], p.lam[1]) : {score: "", also: []};
-  if (board().score_rule >= 2 && p?.predicted) return {score: p.predicted, also: lam ? [s.score, ...s.also].filter(x => x !== p.predicted).slice(0, 2) : []};
-  return s.score ? s : {score: p?.predicted || "", also: []};
-}
-
-// ------------------------------------------------------------ getting Blackbox onto a phone (16 Dec, Michael)
-// Android gets the app itself (get-app: the latest APK). iPhone has no App Store version yet, so it gets the
-// Home Screen steps. Shown on the website only, never inside the app or once it's on the Home Screen.
-const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-const isAndroid = () => /android/i.test(navigator.userAgent);
-const standalone = () => !!(navigator.standalone || window.matchMedia?.("(display-mode: standalone)").matches);
-function installCard() {
-  if (NATIVE || standalone() || Date.now() - Number(store.get("bb-inst-no") || 0) < 7 * 864e5) return "";
-  if (isAndroid()) return `<div class="inst"><b>Get the Blackbox app</b><span>Live call alerts, and it opens in a tap. Your phone may ask you to allow the install.</span>
-    <div class="acts"><button class="btn" data-inst="no">NOT NOW</button><a class="btn go" href="get-app" data-inst="apk">DOWNLOAD</a></div></div>`;
-  if (isIOS()) return `<div class="inst"><b>Put Blackbox on your Home Screen</b><span>It opens like an app, and can tell you when a live call comes.</span>
-    <div class="acts"><button class="btn" data-inst="no">NOT NOW</button><button class="btn go" data-inst="ios">SHOW ME HOW</button></div></div>`;
-  return "";
-}
-const sheetTop = t => `<div class="grab"></div><div class="mv-top"><span class="lbl">${t}</span><button class="close" data-close aria-label="Close">×</button></div>`;
-const iosSteps = () => sheetTop("ON IPHONE") + `<div class="hello" style="font-size:22px;margin:6px 0 4px">Blackbox on your Home Screen</div>
-  <ol class="steps"><li>Open this page in <b>Safari</b>.</li><li>Tap <b>Share</b>, the square with an arrow, at the bottom of the screen.</li>
-  <li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Open Blackbox from your Home Screen, go to <b>LIVE</b> and tap <b>TELL ME WHEN A CALL COMES</b>.</li></ol>`;
-
-// ------------------------------------------------------------ how each screen works: one small link at the bottom
-const HOW = {
-  picks: ["PICKS", `<h3>WHAT'S HERE</h3><p><b>RELEVANT</b> matches are the ones THE MACHINE has a firm view on, and each gets its pick.</p>
-    <h3>ALL</h3><p>Every match today in every league Blackbox covers, each with its own score, the result it leans to, goals and both teams to score. These are reads, not picks. Matches on today's board say <b>ON BOARD</b> and open with their pick.</p>
-    <h3>THE PRICE</h3><p>The odds beside a pick are the lowest worth taking. If your bookmaker offers that or more, it's worth it.</p>
-    <h3>A MATCH</h3><p>Tap any match for its score, the reason behind the pick, and more ways to play it. Tap <b>+</b> to put a pick on your slip.</p>`],
-  tickets: ["TICKETS", `<h3>THE NUMBER</h3><p>A ready-made ticket with total odds between 6 and 10.</p>
-    <h3>THE ONE</h3><p>The one pick THE MACHINE trusts most today, at 1.50 or more.</p>
-    <h3>BOTH</h3><p>They mix different kinds of bet and never take a pick under 1.25. <b>${SHARE_WORD}</b> sends the ticket with a link that opens it in Blackbox.</p>`],
-  live: ["LIVE", `<h3>WHAT IT WATCHES</h3><p>Every match on today's board while it's played: the score, the shots and any red card, against what THE MACHINE expected before kickoff.</p>
-    <h3>WHEN IT CALLS</h3><p>A goal, a red card, half time, or one side pushing hard can each bring a call. A quiet match may get none.</p>
-    <h3>THE PRICE</h3><p>Every call is 1.50 or more. The price shown is the lowest worth taking, so check your bookmaker's live price first. A call stays open for a few minutes, or until the next goal.</p>
-    <h3>LIVE SLIP</h3><p>Type the odds you want and it builds a slip from the calls open right now.</p>`],
-  slip: ["MY SLIP", `<h3>BUILD ONE</h3><p>Type the odds you want and THE MACHINE builds a slip from the matches that haven't started. <b>ANOTHER</b> gives you a different one each time.</p>
-    <h3>TOO HIGH?</h3><p>If the number is far beyond what today's matches can reach, it tells you so and offers the most it can make. If it's close, you get the closest slip.</p>
-    <h3>LOCK IT</h3><p>A locked slip stays exactly as it is and is followed live. Lock as many as you like. Every locked slip goes to <b>MY HISTORY</b>, kept on this phone for 60 days.</p>
-    <h3>SEND IT</h3><p><b>${SHARE_WORD}</b> sends your slip with a link. Your friend taps it and the same slip opens in their Blackbox.</p>`]};
-const howLink = k => `<button class="how" data-how="${k}">HOW ${HOW[k][0]} WORKS</button>`;
-const howView = k => sheetTop("HOW " + HOW[k][0] + " WORKS") + `<div class="about">${HOW[k][1]}</div>`;
-
-// ------------------------------------------------------------ a slip sent with a link (16 Dec, Michael)
-// The link holds the day and the picks, nothing about the person: #s=2026-12-16~fixture|pick~fixture|pick
-const slipLink = (keys, date = boardDate()) => SITE() + "#s=" + [date, ...keys].map(encodeURIComponent).join("~");
-function readSlipLink(h) {
-  const parts = h.slice(3).split("~").map(x => { try { return decodeURIComponent(x); } catch { return ""; } });
-  return {date: parts[0], keys: [...new Set(parts.slice(1).filter(k => k.includes("|")))].slice(0, 20)};
-}
-function friendView() {
-  const legs = friend.keys.map(findLeg).filter(Boolean), gone = friend.keys.length - legs.length;
-  let h = sheetTop("A SLIP SENT TO YOU");
-  if (!legs.length) return h + `<p class="empty">${friend.date && friend.date !== boardDate()
-    ? `This slip was for ${esc(fmt(friend.date + "T12:00:00Z", {weekday: "long", day: "numeric", month: "long"}))}, and its matches aren't on today's board.`
-    : "This slip's picks aren't on today's board any more."}</p>`;
-  const tot = legs.reduce((a, l) => a * (l.odds || 1), 1), g = group(legs, null);
-  h += `<div class="sec" style="margin-top:4px"><span class="lbl">${legs.length} ${legs.length === 1 ? "PICK" : "PICKS"}</span><span class="pill ${g.cls === "in" ? "live" : g.cls ? "p-" + g.cls : ""}">${g.word}</span></div>
-    <div class="total" style="margin-top:0"><div class="o num">${odd(tot)}</div></div>
-    <div class="ticket">${legs.map(l => `<div class="leg"><div><div class="what ${how(l) ? "c-" + how(l) : ""}">${esc(said(l))}</div>${bkTag(l)}
-      <div class="who">${esc(l.home)} v ${esc(l.away)} · ${when(l)}</div></div><div class="r"><b class="num">${odd(l.odds)}</b></div></div>`).join("")}</div>`;
-  if (gone) h += `<p class="note">${gone} of its picks ${gone === 1 ? "isn't" : "aren't"} on today's board any more.</p>`;
-  return h + `<div class="acts"><button class="btn" data-friend="add">ADD TO MY SLIP</button><button class="btn go" data-friend="lock">LOCK IT</button></div>`;
-}
-
-// ------------------------------------------------------------ TODAY'S FIXTURES (16 Dec, Michael): every match today
-// in every league Blackbox covers, each with its own read (worker: /api/fixtures)
-let FX = null, fxAt = 0, fxOpen = null;
-const fxAll = () => (FX?.leagues || []).flatMap(l => l.fixtures.map(f => ({...f, league: l.name, slug: l.slug})));
-const fxLive = () => fxAll().some(f => f.state === "in");
-async function loadFx() {
-  if (FX && Date.now() - fxAt < (fxLive() ? 60e3 : 300e3)) return;
-  fxAt = Date.now();
-  const parts = (await Promise.all([0, 1].map(i => get("api/fixtures?part=" + i)))).filter(x => x?.leagues);
-  if (!parts.length) return;
-  FX = {date: parts[0].date, leagues: parts.flatMap(x => x.leagues)};
-  renderPicks();
-  if (fxOpen && $("#sheet")?.dataset.kind === "fx" && !tx) { const b = $("#sheet .body"), y = b.scrollTop, w = window.scrollY; b.innerHTML = fxView(fxOpen); b.scrollTop = y; window.scrollTo(0, w); fitSheet(); fillMx(); }
-}
-const fxScore = f => f.state !== "pre" && f.home.score != null && f.away.score != null ? `${f.home.score}-${f.away.score}` : "";
-const fxBoard = f => allPicks().find(p => String(p.fixture_id) === f.id);
-// ------------------------------------------------------------ form, numbers and lineups on a match page (worker:
-// /api/match). Fetched when the page opens, kept a minute (half a minute while the match is played).
-const MX = {};
-function mxBlock(slug, id, home, away) {
-  const k = slug + "|" + id;
-  return `<div class="mx" data-mx="${esc(k)}" data-h="${esc(home)}" data-a="${esc(away)}">${MX[k]?.d ? mxHtml(MX[k].d, home, away) : `<div class="sk" style="height:90px"></div>`}</div>`;
-}
-function mxHtml(d, home, away) {
-  if (!d || d.error) return "";
-  let h = "";
-  const fm = x => x ? `<span class="frm">${[...x.slice(-5)].map(c => `<i class="${c}">${c}</i>`).join("")}</span>` : `<span class="lbl">--</span>`;
-  if (d.form?.home || d.form?.away) h += `<div class="sec" style="margin-top:14px"><span class="lbl">FORM · LAST FIVE</span></div>
-    <div class="fr"><span>${esc(home)}</span>${fm(d.form.home)}</div><div class="fr"><span>${esc(away)}</span>${fm(d.form.away)}</div>`;
-  if (d.stats?.length) h += `<div class="sec" style="margin-top:14px"><span class="lbl">THE NUMBERS</span></div>` + d.stats.map(x => {
-    const a = parseFloat(x.home) || 0, b = parseFloat(x.away) || 0, t = a + b || 1;
-    return `<div class="st"><div class="n"><b class="num">${esc(x.home)}${x.unit}</b><span>${esc(x.label.toUpperCase())}</span><b class="num">${esc(x.away)}${x.unit}</b></div>
-      <div class="v"><b style="width:${(a / t) * 100}%"></b><s style="width:${(b / t) * 100}%"></s></div></div>`; }).join("");
-  const L = d.lineups || {}, col = (l, n) => `<div><span class="fm">${esc(n.toUpperCase())}${l.formation ? " · " + esc(l.formation) : ""}</span><ol>${l.xi.map(x =>
-    `<li class="${x.off ? "off" : ""}"><b>${esc(x.n)}</b>${esc(x.name)}</li>`).join("")}</ol>${l.on?.length ? `<span class="bk">ON: ${esc(l.on.join(", "))}</span>` : ""}</div>`;
-  if (L.home && L.away) h += `<div class="sec" style="margin-top:14px"><span class="lbl">LINEUPS</span></div><div class="xi">${col(L.home, home)}${col(L.away, away)}</div>`;
-  else h += `<p class="note">Lineups show here once the teams are named, usually an hour before kickoff.</p>`;
-  return h;
-}
-async function fillMx() {
-  for (const el of $$(".mx[data-mx]")) {
-    const k = el.dataset.mx, c = MX[k], live = /\bpill live\b/.test($("#sheet")?.innerHTML || "");
-    if (c && (c.busy || Date.now() - c.at < (live ? 30e3 : 60e3))) { if (c.d) el.innerHTML = mxHtml(c.d, el.dataset.h, el.dataset.a); continue; }
-    MX[k] = {...c, busy: true};
-    const [slug, id] = k.split("|"), d = await get(`api/match?slug=${encodeURIComponent(slug)}&id=${encodeURIComponent(id)}`);
-    MX[k] = {d: d || c?.d || {error: "none"}, at: Date.now()};
-    for (const now of $$(".mx[data-mx]")) if (now.dataset.mx === k) { now.innerHTML = mxHtml(MX[k].d, now.dataset.h, now.dataset.a); fitSheet(); }
-  }
-}
-function fxRow(f) {
-  const r = reads(f.lam[0], f.lam[1], f.home.name, f.away.name), sc = fxScore(f), res = sc ? against(r.lean, sc) : "";
-  const sub = f.state === "in" ? esc(f.clock || "LIVE") : f.state === "post" ? "FT" : "";
-  return `<button class="row fx ${f.state === "post" && res ? "b-" + res : ""}" data-fx="${esc(f.id)}">
-    <div class="when"><b class="num ${res && f.state === "post" ? "c-" + res : ""}">${sc || hhmm(f.kickoff)}</b><small>${sub}</small></div>
-    <div class="mid"><div class="teams">${crestS(f.home.logo)}${esc(f.home.name)} v ${crestS(f.away.logo)}${esc(f.away.name)}</div><div class="pk ${res ? "c-" + res : ""}">${esc(r.lean.label)}<span class="cs"> · ${r.score}</span></div></div>
-    <div class="end"><span class="x num">${price(r.lean.p)}</span>${fxBoard(f) ? `<span class="pill">ON BOARD</span>` : f.state === "in" ? `<span class="pill live">LIVE</span>` : ""}</div></button>`;
-}
-function fxList() {
-  if (!FX) return `<div class="sk"></div>`.repeat(6);
-  const keep = f => filter === "all" || (filter === "live" && f.state === "in") || (filter === "next" && f.state === "pre") || (filter === "done" && f.state === "post");
-  const ls = FX.leagues.map(l => ({...l, list: l.fixtures.filter(keep)})).filter(l => l.list.length);
-  if (!ls.length) return `<p class="empty">No matches here right now.</p>`;
-  return ls.map((l, i) => `<details class="lg" ${i < 6 ? "open" : ""}><summary class="sec"><span class="lbl">${esc(l.name)}</span><span class="lbl">${l.list.length}</span></summary>${l.list.map(fxRow).join("")}</details>`).join("");
-}
-function fxView(id) {
-  const f = fxAll().find(x => x.id === String(id)); if (!f) return sheetTop("MATCH") + `<p class="empty">This match isn't on today's list any more.</p>`;
-  const r = reads(f.lam[0], f.lam[1], f.home.name, f.away.name), sc = fxScore(f);
-  const crest = (u, n) => u ? `<img src="${esc(u)}" alt="" onerror="this.outerHTML='<span class=ph>${esc((n || "?")[0])}</span>'">` : `<span class="ph">${esc((n || "?")[0])}</span>`;
-  const basis = f.basis === "form" ? "THE MACHINE has no rating for one of these teams yet, so this read comes from this season's results." :
-    f.basis === "thin" ? "THE MACHINE knows little about these teams yet, so treat this read lightly." : "";
-  return sheetTop(esc(f.league)) + `<div class="face"><div class="side">${crest(f.home.logo, f.home.name)}<span>${esc(f.home.name)}</span></div>
-      <div class="score"><b class="num">${sc || hhmm(f.kickoff)}</b><small>${f.state === "in" ? `<span class="pill live">${esc(f.clock || "LIVE")}</span>` : f.state === "post" ? `<span class="lbl">FULL TIME</span>` : `<span class="lbl">${fmt(f.kickoff, {weekday: "short", day: "numeric", month: "short"}).toUpperCase()}</span>`}</small></div>
-      <div class="side">${crest(f.away.logo, f.away.name)}<span>${esc(f.away.name)}</span></div></div>
-    <div class="the ${sc && f.state === "post" ? "b-" + (`${r.score}` === sc.replace(/\s/g, "") ? "win" : "lose") : ""}"><div class="lbl">ITS SCORE</div><div class="pk num" style="font-size:30px">${r.score}</div>
-      <span class="bk">or ${esc(r.also.join(", "))}</span></div>
-    ${readBlock(f.lam, f.home.name, f.away.name, sc)}
-    ${f.slug ? mxBlock(f.slug, f.id, f.home.name, f.away.name) : ""}
-    ${basis ? `<p class="note">${basis}</p>` : ""}
-    <p class="note">This is a read, not one of THE MACHINE's picks: only matches on today's board get a pick.</p>`;
-}
-
-// ------------------------------------------------------------ THE MIND (16 Dec, Michael): five people for the five
-// kinds of work THE MACHINE does. Each is a name and a face for real work in the code, not a separate AI; the
-// line under each name is read from today's data.
-function face(o) {
-  const hair = {
-    short: `<path d="M20 26c0-9 6-14 12-14s12 5 12 14c-3-4-7-6-12-6s-9 2-12 6z" fill="${o.hair}"/>`,
-    puff: `<circle cx="32" cy="16" r="10" fill="${o.hair}"/><path d="M20 27c0-8 5-13 12-13s12 5 12 13c-3-3-7-5-12-5s-9 2-12 5z" fill="${o.hair}"/>`,
-    wrap: `<path d="M18 27c0-10 6-16 14-16s14 6 14 16c-4-2-9-4-14-4s-10 2-14 4z" fill="${o.hair}"/><circle cx="44" cy="15" r="5" fill="${o.hair}"/>`,
-    fade: `<path d="M21 24c1-8 6-11 11-11s10 3 11 11c-3-2-7-3-11-3s-8 1-11 3z" fill="${o.hair}"/>`,
-    grey: `<path d="M20 25c0-8 6-12 12-12s12 4 12 12c-2-3-6-4-12-4s-10 1-12 4z" fill="${o.hair}"/>`}[o.style];
-  return `<svg viewBox="0 0 64 64" class="face-svg" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="${o.bg}"/>
-    <path d="M10 64c2-12 11-18 22-18s20 6 22 18z" fill="${o.shirt}"/><rect x="28" y="38" width="8" height="9" rx="3" fill="${o.skin}"/>
-    <ellipse cx="32" cy="29" rx="11" ry="12.5" fill="${o.skin}"/>${hair}
-    ${o.glasses ? `<g fill="none" stroke="#111" stroke-width="1.4"><circle cx="27.5" cy="29" r="3.4"/><circle cx="36.5" cy="29" r="3.4"/><path d="M31 29h2"/></g>` : ""}
-    <circle cx="27.5" cy="29" r="1.2" fill="#111"/><circle cx="36.5" cy="29" r="1.2" fill="#111"/>
-    <path d="M28.5 35c2 1.8 5 1.8 7 0" stroke="#111" stroke-width="1.3" fill="none" stroke-linecap="round"/>
-    ${o.beard ? `<path d="M22 32c1 7 5 10 10 10s9-3 10-10c-2 3-5 4-10 4s-8-1-10-4z" fill="${o.hair}"/>` : ""}
-    ${o.bow ? `<path d="M27 49l5 2-5 2zM37 49l-5 2 5 2z" fill="${o.bow}"/>` : ""}</svg>`;
-}
-const MIND = [
-  {name: "Ade", role: "The butler: security, keys and housekeeping", look: {bg: "#1d1c18", skin: "#8d5524", hair: "#bdbab2", style: "grey", shirt: "#26262a", bow: "#f3c623"},
-    does: ["Keeps THE MACHINE's private keys out of the app and out of sight.", "Signs every alert with Blackbox's own key, so a phone knows it's real.",
-      "Clears out old live calls and alert sign-ups that no longer work. Keeps your name and slips on your phone only."],
-    now: () => STATS?.alerts_on != null ? `Looking after ${STATS.alerts_on} ${STATS.alerts_on === 1 ? "phone" : "phones"} with alerts on.` : "Every alert signed, nothing kept that isn't needed."},
-  {name: "Kemi", role: "People and the live game: greetings, the words, the calls", look: {bg: "#1f1a12", skin: "#a0662f", hair: "#1b1410", style: "puff", shirt: "#c2410c"},
-    does: ["Greets you by name and picks a fresh line each time you open Blackbox.", "Watches each board match while it's played and decides when it's worth a live call.",
-      "Writes every call in plain words, and wakes your phone when one comes."],
-    now: () => { const n = HT().length, o = htOpen().length; return n ? `${n} live ${n === 1 ? "call" : "calls"} today${o ? `, ${o} open now` : ""}.` : "Waiting for a match worth a call."; }},
-  {name: "Tunde", role: "Simulations and game theory", look: {bg: "#12181f", skin: "#6b3e1f", hair: "#0f0f0f", style: "fade", shirt: "#1e40af", glasses: true},
-    does: ["Plays every match out thousands of times before kickoff.", "Plays each pick against the ways it could go wrong: a key player out, the favourite weaker, finishing hot or cold. Only picks that hold up stay.",
-      "Builds THE NUMBER, THE ONE and every slip you ask for."],
-    now: () => { const n = board().studied || allPicks().length; return n ? `Played today's ${n} ${n === 1 ? "match" : "matches"} out before kickoff.` : "The next board comes with tonight's run."; }},
-  {name: "Bisi", role: "Maintenance: the night run and the daily upkeep", look: {bg: "#14191a", skin: "#7a4a24", hair: "#5b2a86", style: "wrap", shirt: "#0f766e"},
-    does: ["Runs the night: gathers the fixtures, grades yesterday's picks against the real results, and makes the new board.",
-      "Watches the clock while matches are on and wakes the live watch every minute.", "Keeps today's fixtures across every league up to date."],
-    now: () => FX ? `Following ${fxAll().length} matches in ${FX.leagues.length} leagues today.` : "Getting today's fixtures."},
-  {name: "Femi", role: "Bisi's partner: rebuilding the brains and reading the match", look: {bg: "#1a1414", skin: "#5c3317", hair: "#151515", style: "fade", shirt: "#7f1d1d", beard: true},
-    does: ["Every morning rebuilds each brain from scratch, tests it on the last two weeks without peeking, and keeps it only if it reads them better.",
-      "Every Monday builds a full challenger from raw data and judges it on seasons it never saw.", "Reads a live match the way a commentator's sheet does: shots, cards and goals, minute by minute. It doesn't watch video."],
-    now: () => { const n = new Date(Date.now() + 3600e3), h = n.getUTCHours() * 60 + n.getUTCMinutes(), u = UPG?.brains?.[0];
-      const next = `Next rebuild ${h < 257 ? "today" : "tomorrow"} at 04:17.`;
-      const lagos = new Date(Date.now() + 3600e3).toISOString().slice(0, 10);
-      return u && u.date === lagos ? `${u.took_over ? "This morning a new match brain took over." : "This morning's new match brain didn't beat the one in charge, so it stays."} ${next}` : next; }}];
-// the morning upgrade log (app/upgrade.json, written after the duels): what happened to each brain
-let UPG = null;
-get("upgrade.json").then(d => { UPG = d; if (tab === "mind") renderMind(); });
-const dayName = d => d ? fmt(d + "T12:00:00", {weekday: "short", day: "numeric", month: "short"}) : "";
-function upgradeLog() {
-  if (!UPG?.brains?.length) return "";
-  return `<div class="sec" style="margin-top:22px"><span class="lbl">THE LAST UPGRADES</span></div>` + UPG.brains.map(b =>
-    `<div class="fr" style="display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px"><span><b>${esc(b.name)}</b><span class="bk">${b.wins} new ${b.wins === 1 ? "brain" : "brains"} took over in ${b.tries} mornings${b.last_win ? ", the last on " + esc(dayName(b.last_win)) : ""}</span></span>
-      <span class="lbl" style="white-space:nowrap;color:${b.took_over ? "var(--y)" : "var(--dim)"}">${b.took_over ? "NEW" : "KEPT"} · ${esc(dayName(b.date).toUpperCase())}</span></div>`).join("");
-}
-let STATS = null;
-async function loadStats() { if (STATS || loadStats.busy) return; loadStats.busy = true; STATS = await get("api/stats"); loadStats.busy = false; if (tab === "mind") renderMind(); }
-function mindCard() {
-  const m = MIND[mindN % MIND.length];
-  return `<button class="mindcard" data-tab="mind"><span class="faces">${MIND.map(x => face(x.look)).join("")}</span>
-    <span class="mt"><span class="lbl">THE MIND · AT WORK</span><span class="ml"><b>${m.name}:</b> ${esc(m.now())}</span></span></button>`;
-}
-let mindN = Math.floor(Math.random() * 5);
-function renderMind() {
-  loadStats();
-  $("#mind").innerHTML = `<button class="back" data-back-any>‹ BACK</button><div class="hello" style="font-size:26px;margin-bottom:6px">The mind</div>
-    <p class="quote" style="min-height:0;margin-bottom:16px">Five people run THE MACHINE. Each one is a name for real work it does every day.</p>` +
-    MIND.map(m => `<div class="mind"><div class="who">${face(m.look)}<div><b>${m.name}</b><span>${esc(m.role)}</span></div></div>
-      <div class="now"><i></i>${esc(m.now())}</div><ul>${m.does.map(d => `<li>${esc(d)}</li>`).join("")}</ul></div>`).join("") +
-    `<div class="sec" style="margin-top:22px"><span class="lbl">HOW IT GETS BETTER</span></div>
-    <div class="cycle"><div><b>Every night</b><span>Bisi grades yesterday's picks against what really happened, and THE MACHINE updates every team's rating and how it prices each kind of bet.</span></div>
-    <div><b>Every morning</b><span>Femi rebuilds each brain from scratch and tests it on the last two weeks without peeking. The new one takes over only if it reads them better.</span></div>
-    <div><b>Every Monday</b><span>Femi builds a full challenger from raw data and judges it on whole seasons it never saw. THE MACHINE changes how it thinks only when the challenger proves better.</span></div></div>` + upgradeLog();
-}
-
-// ------------------------------------------------------------ drawing
-function render() {
-  if (!T || !T.days) { $("#today").innerHTML = `<p class="empty">Nothing to show yet. The board comes with tonight's run.</p>`; return; }
-  keepResults(); renderToday(); renderPicks(); renderTickets();
-  if (!["ltgt"].includes(document.activeElement?.id)) renderLive();
-  if (tab === "history") renderHistory();
-  if (document.activeElement?.id !== "tgt") renderSlip();   // never redraw the box while someone is typing in it
-  if (openId && $("#sheet") && !tx) { const b = $("#sheet .body"), y = b.scrollTop, w = window.scrollY; b.innerHTML = matchView(openId); b.scrollTop = y; window.scrollTo(0, w); fitSheet(); fillMx(); }
-}
-function go(t, back) {
-  if (t === tab) { if (!back) window.scrollTo({top: 0, behavior: "smooth"}); return; }
-  if (!back) history.pushState({tab: t}, "");
-  const a = ORDER.indexOf(tab), b = ORDER.indexOf(t);
-  document.body.dataset.dir = a >= 0 && b >= 0 ? (b > a ? "r" : "l") : "";
-  tab = t;
-  $$(".screen").forEach(s => s.classList.toggle("on", s.id === "s-" + t));
-  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === (t === "history" ? "slip" : t)));
-  document.body.dataset.screen = t;
-  if (t === "history") { renderHistory(); settlePast(); }
-  if (t === "about") renderAbout();
-  if (t === "mind") renderMind();
-  window.scrollTo(0, 0);
-}
-function countdown() {
-  const c = $("#count"); if (!c) return;
-  const up = allPicks().filter(p => p.kickoff && new Date(p.kickoff) > Date.now()).sort((a, b) => new Date(a.kickoff) - new Date(b.kickoff))[0];
-  if (!up) { c.textContent = ""; return; }
-  const d = new Date(up.kickoff) - Date.now(), h = Math.floor(d / 36e5), m = Math.floor(d / 6e4) % 60, s = Math.floor(d / 1e3) % 60;
-  c.textContent = (h ? h + ":" : "") + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
-}
-
-document.addEventListener("click", e => {
-  const t = e.target;
-  const ad = t.closest("[data-add]");
-  if (ad) { buzz(); const s = slip(), k = ad.dataset.add, i = s.indexOf(k); i >= 0 ? s.splice(i, 1) : s.push(k); saveSlip(s); render(); return; }
-  if (t.closest("[data-close]") || t.id === "sheet") { history.state?.sheet ? history.back() : closeMatch(); return; }
-  const m = t.closest("[data-match]"); if (m) { buzz(); openMatch(m.dataset.match); return; }
-  const fx = t.closest("[data-fx]");
-  if (fx) { buzz(); const f = fxAll().find(x => x.id === fx.dataset.fx);
-    if (f && fxBoard(f)) openMatch(fxBoard(f).fixture_id); else { openSheet(fxView(fx.dataset.fx), "fx"); fxOpen = fx.dataset.fx; } return; }
-  const tk = t.closest("[data-ticket]");
-  if (tk) { buzz(); which = tk.dataset.ticket; store.set("bb-ticket", which); renderTickets(); if (tab !== "tickets") go("tickets"); return; }
-  const tb = t.closest("[data-tab]"); if (tb) { buzz(); go(tb.dataset.tab); return; }
-  if (t.closest("[data-name]")) { askName(); return; }
-  const sd = t.closest("[data-side]"); if (sd) { buzz(); side = sd.dataset.side === "all" ? "all" : "rel"; renderPicks(); return; }
-  const f = t.closest("[data-f]"); if (f) { buzz(); filter = f.dataset.f; renderPicks(); return; }
-  if (t.closest("[data-hist]")) { buzz(); go("history"); return; }
-  if (t.closest("[data-back-any]")) { buzz(); ["about", "mind"].includes(history.state?.tab) ? history.back() : go("today"); return; }
-  if (t.closest("[data-back]")) { buzz(); history.state?.tab === "history" ? history.back() : go("slip"); return; }
-  const lb = t.closest("[data-lbuild]");
-  if (lb) { buzz(); const a = lb.dataset.lbuild;
-    if (a === "next") { const o = lbuilt?.another?.(); if (o) lbuilt.options.push(o); renderLive(); }
-    else if (a === "lock") { const o = lbuilt?.options?.at(-1); if (o && armed(lb)) { lockSlip(o.legs.map(c => [c.key, findLeg(c.key)]).filter(x => x[1])); lbuilt = null; render(); go("slip"); } }
-    else { lwant = String(a === "go" ? $("#ltgt")?.value || "" : a).replace(",", ".").trim(); store.set("bb-ltarget", lwant); lbuilt = liveSlip(parseFloat(lwant)); renderLive(); }
-    return; }
-  if (t.closest("[data-notify]")) { buzz(); pushOn(); return; }
-  if (t.closest("[data-about]")) { buzz(); go("about"); return; }
-  const lc = t.closest("[data-lcopy],[data-lshare]");
-  if (lc) { buzz(); const x = locks().find(y => y.id === (lc.dataset.lcopy || lc.dataset.lshare)); if (x) { const text = slipText(x.legs); lc.dataset.lshare ? share(text, lc, slipLink(x.legs.map(l => l.key), x.date)) : copy(text, lc); } return; }
-  const bd = t.closest("[data-build]");
-  if (bd) { buzz(); const a = bd.dataset.build;
-    if (a === "go") runBuild($("#tgt")?.value || "");
-    else if (a === "next") { const o = built?.another?.(); if (o) { built.options.push(o); builtI = built.options.length - 1; } renderSlip(); }
-    else if (a === "use") { const o = built?.options?.[builtI]; if (o) { saveSlip(o.legs.map(c => c.key)); built = null; render(); window.scrollTo?.(0, 0); } }
-    else if (a === "lock") { const o = built?.options?.[builtI]; if (o && armed(bd)) { lockSlip(o.legs.map(c => [c.key, findLeg(c.key)]).filter(x => x[1])); built = null; render(); window.scrollTo?.(0, 0); } }
-    else runBuild(a);
-    return; }
-  const sl = t.closest("[data-slip]");
-  if (sl) { buzz();
-    if (sl.dataset.slip === "clear") { saveSlip([]); render(); }
-    else if (sl.dataset.slip === "lock") { if (armed(sl)) { lockSlip(slip().map(k => [k, findLeg(k)]).filter(x => x[1])); saveSlip([]); render(); window.scrollTo?.(0, 0); } }
-    else { const legs = slip().map(findLeg).filter(Boolean), tot = legs.reduce((x, l) => x * (l.odds || 1), 1);
-      const text = `MY SLIP ${odd(tot)}\n` + legs.map(copyLine).join("\n");
-      sl.dataset.slip === "share" ? share(text, sl, slipLink(slip())) : copy(text, sl); }
-    return; }
-  const c = t.closest("[data-copy],[data-share]");
-  if (c && T) { const k = c.dataset.copy || c.dataset.share, tk = today()[k];
-    if (tk?.legs?.length) { const text = `${T.tickets[k].name} ${odd(tk.odds)}\n` + tk.legs.map(copyLine).join("\n"); c.dataset.share ? share(text, c, slipLink(tk.legs.map(l => legKey(l.fixture_id, l.id)))) : copy(text, c); } return; }
-  if (t.closest("[data-app]")) { buzz(); copyLink(); return; }
-  const hw = t.closest("[data-how]"); if (hw) { buzz(); openSheet(howView(hw.dataset.how), "how"); return; }
-  const ins = t.closest("[data-inst]");
-  if (ins) { buzz(); const a = ins.dataset.inst;
-    if (a === "no") { store.set("bb-inst-no", Date.now()); renderToday(); }
-    else if (a === "ios") openSheet(iosSteps(), "how");
-    return; }
-  const fr = t.closest("[data-friend]");
-  if (fr) { buzz(); const a = fr.dataset.friend, ks = (friend?.keys || []).filter(k => findLeg(k));
-    if (a === "add") { saveSlip([...new Set([...slip(), ...ks])]); friend = null; history.state?.sheet ? history.back() : closeMatch(); render(); go("slip"); }
-    else if (a === "lock" && armed(fr)) { lockSlip(ks.map(k => [k, findLeg(k)])); friend = null; history.state?.sheet ? history.back() : closeMatch(); render(); go("slip"); }
-    return; }
-  if (t.closest(".brand")) { buzz(); load(); }
-});
-// copy: says COPIED only once the text is really on the clipboard (older phones get the textarea way)
-function clip(text) {
-  const old = () => { try { const a = document.createElement("textarea"); a.value = text; a.setAttribute("readonly", ""); a.style.cssText = "position:fixed;opacity:0";
-    document.body.appendChild(a); a.select(); const ok = document.execCommand("copy"); a.remove(); return ok; } catch { return false; } };
-  try {
-    if (NATIVE?.copy) { NATIVE.copy(text); return Promise.resolve(true); }
-    if (navigator.clipboard?.writeText) return navigator.clipboard.writeText(text).then(() => true, () => old());
-  } catch {}
-  return Promise.resolve(old());
-}
-function copy(text, btn) { const was = btn.textContent; clip(text).then(ok => { btn.textContent = ok ? "COPIED" : "TRY AGAIN"; setTimeout(() => btn.textContent = was, 1600); }); }
-function toast(msg) {
-  let el = $("#toast"); if (!el) { el = document.createElement("div"); el.id = "toast"; el.className = "toast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
-  el.textContent = msg; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 1800);
-}
-// the small link button at the top: copies the address of Blackbox, nothing else (16 Dec, Michael)
-const copyLink = () => clip(SITE()).then(ok => toast(ok ? "Link copied" : "Couldn't copy. Try again."));
-// share: the phone's own share sheet (WhatsApp, Telegram, messages...), or copy where there is none
-const SITE = () => location.origin + location.pathname;
-function share(text, btn, url = SITE()) {
-  if (navigator.share) { navigator.share({title: "BLACKBOX", text, url}).catch(() => {}); return; }
-  copy(text + "\n" + url, btn);
-}
-
-
-// ------------------------------------------------------------ touch (16 Dec, Michael: every button alive)
-// a ripple where the finger lands; pull down at the top to refresh; swipe sideways to move between the five
-// screens; drag a sheet down to close it. Nothing here changes what a button does.
-document.addEventListener("pointerdown", e => {
-  const b = e.target.closest(".btn,.row,.tile,.mindcard,.how,.panel"); if (!b || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2, i = document.createElement("span");
-  i.className = "rip"; i.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
-  b.appendChild(i); setTimeout(() => i.remove(), 550);
-}, {passive: true});
-document.addEventListener("touchstart", e => {
-  const t = e.touches[0], el = e.target;
-  tx = {x: t.clientX, y: t.clientY, top: window.scrollY <= 0, sheet: el.closest("#sheet"), grab: el.closest(".grab,.mv-top"),
-    free: !el.closest(".chips,.seg,input,textarea,.tabs,#hi,.build,.bars")};
-}, {passive: true});
-document.addEventListener("touchmove", e => {
-  if (!tx) return;
-  const t = e.touches[0], dx = t.clientX - tx.x, dy = t.clientY - tx.y;
-  if (tx.sheet && tx.grab && dy > 0 && !(tx.sheet.classList.contains("page") && window.scrollY > 0)) { const b = $("#sheet .body"); if (b) { b.style.transition = "none"; b.style.transform = `translateY(${dy}px)`; } tx.drag = dy; return; }
-  if (!tx.sheet && tx.top && dy > 0 && Math.abs(dx) < 40 && ["today", "picks", "live"].includes(tab)) {
-    let p = $("#ptr"); if (!p) { p = document.createElement("div"); p.id = "ptr"; p.innerHTML = "<i></i>"; document.body.appendChild(p); }
-    const k = Math.min(dy, 120); p.style.transform = `translate(-50%,${k * 0.6}px) rotate(${k * 3}deg)`; p.style.opacity = Math.min(1, k / 90); tx.pull = dy;
-  }
-}, {passive: true});
-document.addEventListener("touchend", e => {
-  if (!tx) return;
-  const t = e.changedTouches[0], dx = t.clientX - tx.x, dy = t.clientY - tx.y, was = tx; tx = null;
-  if (was.drag != null) { const b = $("#sheet .body"); if (b) { b.style.transition = ""; b.style.transform = ""; }
-    if (was.drag > 110) history.state?.sheet ? history.back() : closeMatch(); return; }
-  const p = $("#ptr");
-  if (p) { if (was.pull > 90) { p.classList.add("spin"); buzz(); fxAt = 0; Promise.all([load(), loadFx()]).finally(() => { p.remove(); toast("Up to date"); }); } else p.remove(); return; }
-  if (!was.sheet && was.free && Math.abs(dx) > 80 && Math.abs(dy) < 50 && ORDER.includes(tab)) {
-    const i = ORDER.indexOf(tab) + (dx < 0 ? 1 : -1); if (i >= 0 && i < ORDER.length) { buzz(); go(ORDER[i]); }
-  }
-}, {passive: true});
-// the Android app opens a screen from an alert: show("today"), or #today in the address
-document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "tgt") runBuild(e.target.value);
-  if (e.key === "Enter" && e.target.id === "ltgt") { lwant = e.target.value.replace(",", ".").trim(); store.set("bb-ltarget", lwant); lbuilt = liveSlip(parseFloat(lwant)); renderLive(); } });
-window.show = t => go({picks: "picks", live: "live", tickets: "tickets", slip: "slip", history: "history", about: "about", mind: "mind"}[t] || "today");
-history.replaceState({tab: "today"}, "");
-if (location.hash.startsWith("#s=")) { friend = readSlipLink(location.hash); history.replaceState({tab: "today"}, "", SITE()); }
-else if (location.hash.length > 1) show(location.hash.slice(1));
-const clock = () => { $("#clock").textContent = fmt(Date.now(), {weekday: "short", day: "numeric", month: "short"}).toUpperCase() + " · " + hhmm(Date.now()); countdown(); };
-hello(); showLine(); clock();
-if (!NAME()) askName();
-setInterval(clock, 1e3);
-setInterval(() => { if (!document.hidden && tab === "today") { showLine(); mindN++; const c = $(".mindcard .ml"); if (c) { const m = MIND[mindN % MIND.length]; c.classList.add("fade"); setTimeout(() => { c.innerHTML = `<b>${m.name}:</b> ${esc(m.now())}`; c.classList.remove("fade"); }, 300); } } }, 20e3);
-setInterval(hello, 60e3);
-// every 20 seconds while a match is being played, otherwise every minute
-let lastLoad = Date.now();
-load(); setInterval(() => { const live = allPicks().some(p => st(p) === "in");
-  if (!document.hidden && Date.now() - lastLoad >= (live ? 20e3 : 60e3)) { lastLoad = Date.now(); load(); } }, 5e3);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) { lastLoad = Date.now(); load(); showLine(); } });
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
-navigator.serviceWorker?.addEventListener?.("message", e => { if (e.data?.show) show(e.data.show); });
-
-</script>
+<script src="core.js"></script>
+<script src="ui.js"></script>
 </body>
 </html>

@@ -28,8 +28,9 @@ jobs:
     env:
       ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
       FOOTBALL_DATA_ORG_KEY: ${{ secrets.FOOTBALL_DATA_ORG_KEY }}
-      # the Reader (machine/reader.py): reads team news only while this secret exists, inside its budget
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      # files the five agents' reports with the worker (admin console); also unlocks /api/headlines
+      AGENT_KEY: ${{ secrets.AGENT_KEY }}
+      GITHUB_TOKEN: ${{ github.token }}
       MODE: ${{ github.event.inputs.mode || 'auto' }}
       VIGIL_REBUILD_DAY: ${{ github.event.inputs.rebuild == 'yes' && '1' || '0' }}
     steps:
@@ -114,28 +115,10 @@ jobs:
         if: env.SKIP != 'true' && env.MODE != 'recheck'
         run: python -m machine.evidence.scorecard --upgrade
         continue-on-error: true
-      - name: Tonight's fixtures for the research agent (it reads the news while the Machine waits)
+      - name: The strategist relearns the calibration the picks use (blind-tested; machine/agents/strategist.py)
         if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
+        run: python -m machine.agents strategist
         continue-on-error: true
-        run: |
-          python -m machine.reader fixtures
-          git config user.name "the-machine"
-          git config user.email "the-machine@users.noreply.github.com"
-          # commit the fixtures from a side worktree on the latest main: the run's own tree is never
-          # stashed or rebased mid-run (6 Dec: a conflicted stash pop left markers in core.lock)
-          git fetch -q origin main
-          rm -rf /tmp/fx && git worktree add -q --detach /tmp/fx origin/main
-          mkdir -p /tmp/fx/data/v1/reader && cp data/v1/reader/fixtures-*.json /tmp/fx/data/v1/reader/
-          cd /tmp/fx && git add data/v1/reader/fixtures-*.json
-          git diff --cached --quiet || { git commit -q -m "Machine: tonight's fixtures for the agent"; git push -q origin HEAD:main || true; }
-          cd - >/dev/null && git worktree remove --force /tmp/fx
-      - name: Collect the research agent's notes
-        if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
-        continue-on-error: true
-        run: |
-          git fetch -q origin main
-          git checkout origin/main -- data/v1/reader/ 2>/dev/null || true
-          ls data/v1/reader/ 2>/dev/null | tail -5
       - name: Midnight run (reset, verify, scan, simulate, publish)
         if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
         # a second try after a minute: one flaky source must never leave the night without a board
@@ -160,12 +143,18 @@ jobs:
         if: env.SKIP != 'true'
         continue-on-error: true
         run: python -m machine.tickets
+      - name: The five agents (maintenance, data, strategy, voice, security), filed for the admin
+        if: env.SKIP != 'true'
+        continue-on-error: true
+        run: python -m machine.agents night
       - name: Save the Machine's memory
         if: env.SKIP != 'true'
         run: |
           git config user.name "the-machine"
           git config user.email "the-machine@users.noreply.github.com"
           git add data app
+          # the sentinel reads everything about to be published and redacts any secret before it leaves
+          python -m machine.agents gate || echo "the sentinel redacted something: see the admin console"
           git diff --cached --quiet || git commit -m "Machine: $MODE $(TZ=Africa/Lagos date +%F)"
           # another job may push at the same moment: try three times before giving up
           for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; echo "push failed (try $i)"; sleep 20; done; exit 1
