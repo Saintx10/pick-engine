@@ -32,7 +32,6 @@ from __future__ import annotations
 import json
 import math
 import re
-from datetime import datetime
 from pathlib import Path
 
 import numpy as np
@@ -41,8 +40,6 @@ from .. import labels as LB
 import pandas as pd
 
 from ..brain import ratings as RT
-from ..brain.memory import calibrate
-from ..funnel import price
 from ..simulate import DEFAULT_STATS, MatchExpectation, simulate
 from . import features as FE
 from . import score as SC

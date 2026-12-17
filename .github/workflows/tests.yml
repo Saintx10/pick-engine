@@ -1,0 +1,44 @@
+name: Tests (every pull request; nothing reaches the night run untested)
+
+# Public repository: these minutes are free. Read-only: it writes nothing and touches no secret.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt pyflakes
+      - name: No undefined names or broken code (pyflakes, errors only)
+        run: |
+          python -m pyflakes machine tests | grep -E "undefined name|syntax|invalid|unexpected" && exit 1 || true
+      - name: The test suite (test_gather_live_paths reads football-data.co.uk live, so it runs in the night run only)
+        run: python -m pytest -q --deselect tests/test_gather_mock.py::test_gather_live_paths
+
+  app-and-worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Every app script parses
+        run: for f in app/*.js; do node --check "$f" || exit 1; done
+      - name: The Worker bundles (the same build Cloudflare runs; dry run, no deploy, no secret)
+        run: npx --yes wrangler@4.175.0 deploy --dry-run --outdir /tmp/worker-build

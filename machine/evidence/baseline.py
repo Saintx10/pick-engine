@@ -25,7 +25,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from scipy.optimize import minimize, minimize_scalar
+from scipy.optimize import minimize
 from scipy.stats import poisson
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -171,7 +171,6 @@ def history(blind: pd.DataFrame, hist: pd.DataFrame, seasons: int = 2) -> dict:
     mod_o = S[:, hh + aa > 2].sum(1)
     cl, clo = np.full((len(b), 3), np.nan), np.full(len(b), np.nan)
     b["month"] = b["date"].dt.to_period("M")
-    g = _grid()
     for (lg, mo), grp in b.groupby(["league", "month"]):
         for k, r in zip(grp.index, grp.itertuples()):
             pos = b.index.get_loc(k)

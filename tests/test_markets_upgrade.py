@@ -1,4 +1,3 @@
-import numpy as np
 
 from machine import statlines, timeline
 from machine.decide import eligible

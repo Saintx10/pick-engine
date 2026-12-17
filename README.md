@@ -65,6 +65,8 @@ Night reports are filed with the worker (`AGENT_KEY`) and kept out of the reposi
 | GitHub Actions | `ODDS_API_KEY`, `FOOTBALL_DATA_ORG_KEY` | data feeds |
 
 The repository is public (free Actions minutes), so anything committed is public. Keep private things in D1 or secrets.
+Every pull request runs `.github/workflows/tests.yml`: the Python tests, a lint for broken code, every app script
+and the Worker bundle. Merge only when it is green.
 
 ## Run
 ```

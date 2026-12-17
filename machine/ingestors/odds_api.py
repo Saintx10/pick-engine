@@ -4,7 +4,7 @@ slate and for market movement (a second snapshot near kickoff)."""
 from __future__ import annotations
 
 import os
-from datetime import date, datetime, timezone
+from datetime import date
 import calendar
 
 from .. import db

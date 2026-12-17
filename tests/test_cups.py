@@ -1,5 +1,4 @@
 """Cups and European competitions: learned at 90 minutes, read per league, silent until proven."""
-import numpy as np
 import pandas as pd
 
 from machine.brain import ratings as RT

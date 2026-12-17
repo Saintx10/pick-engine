@@ -681,10 +681,7 @@ def board(day: str | None = None) -> dict:
 
 
 if __name__ == "__main__":
-    if sys.argv[1:3] == ["update", "today"]:     # the daytime watch: today's clubs only (machine/managerwatch.py)
-        from .. import managerwatch
-        print(json.dumps(managerwatch.run(), ensure_ascii=False))
-    elif sys.argv[1:2] == ["update"]:
+    if sys.argv[1:2] == ["update"]:
         from .__main__ import record
         try:
             r = update()

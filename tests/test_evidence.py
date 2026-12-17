@@ -2,7 +2,6 @@
 import json
 
 import numpy as np
-import pandas as pd
 
 from machine.evidence import baseline as BL
 from machine.evidence import rules as RU

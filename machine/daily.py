@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta
@@ -22,8 +21,8 @@ from .freefeed import FreeFeed
 
 class BudgetExceeded(Exception):
     """A feed ran out of requests for today."""
-from .config import (COMPETITIONS, GATES, MAX_FIXTURES, MLS, MLS_MAX, MLS_MIN, OVERNIGHT_UNTIL,
-                     RESERVED_REQUESTS, TIMEZONE, WEIGHTS)
+from .config import (COMPETITIONS, GATES, MAX_FIXTURES, MLS, MLS_MAX, OVERNIGHT_UNTIL, RESERVED_REQUESTS,
+                     TIMEZONE, WEIGHTS)
 from . import elo
 from . import players as PL
 from .simulate import MatchExpectation
@@ -301,7 +300,7 @@ def gather(api: FreeFeed, day: str, now: datetime, models: dict, history: pd.Dat
         if api.remaining <= RESERVED_REQUESTS:
             print("Budget reserve reached: stopping research early")
             break
-        lid, season = f["league"]["id"], f["league"]["season"]
+        lid = f["league"]["id"]
         name, _, fd_code = ALL_COMPS[lid]
         home, away = f["teams"]["home"], f["teams"]["away"]
         ko = datetime.fromisoformat(f["fixture"]["date"])
@@ -316,7 +315,7 @@ def gather(api: FreeFeed, day: str, now: datetime, models: dict, history: pd.Dat
         def attempt(label, fn):
             try:
                 fn()
-            except BudgetExceeded as exc:
+            except BudgetExceeded:
                 gaps.append(f"{label}: request budget reached"); raise
             except Exception as exc:
                 gaps.append(f"{label}: {exc}"); print(d["home"]["name"], "v", d["away"]["name"], label, exc)

@@ -33,7 +33,7 @@ def _read(p: Path):
 def verdict(product: str, n: int, lmh: dict | None, proto: dict) -> dict:
     """Apply the pre-registered rule. lmh = landed-minus-said interval."""
     P = proto["products"][product]
-    first, final, t = P["checkpoints"][0], P["verdict_at"], THRESH[product]
+    final, t = P["verdict_at"], THRESH[product]
     reached = max([c for c in P["checkpoints"] if c <= n], default=None)
     out = {"graded": n, "needed": final, "checkpoint": reached}
     if reached is None or not lmh or lmh.get("hi") is None:

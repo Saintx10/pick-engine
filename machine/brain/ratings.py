@@ -135,7 +135,7 @@ class Ratings:
     def update(self, r) -> None:
         h, a, lg, season, day = r.home, r.away, r.league, r.season, r.date
         for t in (h, a):
-            prev, prev_s = self.league_of.get(t), self.season_of.get(t)
+            prev_s = self.season_of.get(t)
             if prev_s != season:  # a new season: last year's form counts for less
                 for s in STATS:
                     self.att[s][t] *= 0.8

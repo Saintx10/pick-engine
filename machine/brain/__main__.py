@@ -1,5 +1,4 @@
 """python -m machine.brain refresh: the latest results into the team picture."""
-import sys
 
 from . import data
 from . import ratings as RT

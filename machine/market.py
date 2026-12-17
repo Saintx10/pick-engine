@@ -7,9 +7,7 @@ import re
 from collections import defaultdict
 
 import numpy as np
-from scipy.optimize import minimize
 
-from .simulate import MatchExpectation
 
 # API-Football bet name -> function(value) -> catalog selection id (or None)
 def _ou(prefix):

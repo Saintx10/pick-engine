@@ -14,7 +14,7 @@ import numpy as np
 
 from .. import labels as LB
 from ..agents import strategist as SG
-from . import (BACKED, FLOOR, HOLDS, MARGIN_FAIR, N_STORIES, READS, TEMPOS, market_ids, simulate)
+from . import (BACKED, FLOOR, HOLDS, MARGIN_FAIR, N_STORIES, READS, market_ids, simulate)
 
 PATTERN = 0.50                 # a part of the story is in the pattern when it happens in at least this share of the simulations
 N_LIVE = 5000

@@ -171,7 +171,7 @@ def grade_day(day: str, api: FreeFeed) -> int:
     for dd in dates:
         for f in api.get("fixtures", reserve=GRADE_RESERVE, date=dd, timezone=TIMEZONE):
             day_fx[f["fixture"]["id"]] = f
-    results, need = {}, {}
+    results = {}
     for f in doc["fixtures"]:
         fx = day_fx.get(f["fixture_id"])
         if not fx or fx["fixture"]["status"]["short"] not in ("FT", "AET", "PEN") or fx["goals"]["home"] is None:
