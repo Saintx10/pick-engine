@@ -1,103 +1,64 @@
-# pick-engine: The Machine
+# pick-engine: Blackbox and THE MACHINE
 
-An autonomous football intelligence that researches the day's top fixtures
-and delivers one evidence-backed pick per fixture (or **NO BET**), plus a
-**Pick of the Day**, ready by 9:00 (Lagos time) every morning.
+An autonomous football reader. Every night it studies the night's fixtures, plays each one out thousands of
+times, and publishes one pick per match it trusts (or nothing), two tickets, and live calls while matches are
+played. Users see the **Blackbox** app; everything else is a black box, visible only to the admin.
 
-## Admin's standing rules (read these first; never undo them)
-1. **No Dixon-Coles, anywhere.** Removed on 7 Dec 2026 from the scorecard, the league models, the
-   market fit and every fallback. The simulator needs the brain's learned scorelines and refuses to
-   run without them.
-2. **A published pick is final.** Nothing withdraws or changes it (`FROZEN = True` in
-   `machine/finch.py`); later checks are recorded only.
-3. **The Reader is paused** (`ON = False` in `machine/reader.py`); the Anthropic key stays set.
+## Admin's standing rules (never undo them)
+1. **No Dixon-Coles, anywhere.** The simulator needs the brain's learned scorelines and refuses to run without them.
+2. **A published pick is final** (`FROZEN = True` in `machine/finch.py`); later checks are recorded only.
+3. **The Reader is paused** (`ON = False` in `machine/reader.py`).
 4. **Wikipedia is read every day** (`machine/feeds/wiki.py`): facts, never a calculation.
 
-## How it decides today (since 5 Dec 2026)
-Brain v2 (`machine/blackbox/live2.py`), two neural networks averaged, reads each match from both
-clubs' last 20 matches (goals, half-times, shots, corners, cards, and what the bookmakers' closing
-prices said before each one) plus the fixture's context (last meetings, runs, table, managers, rest,
-the morning price) and gives a chance for every market. The pick is the market it is surest of among
-those whose own fair price (0.95 / chance) is 1.30 or more, i.e. a chance of 73% or less, and only
-if that chance is at least 65%; otherwise no pick. Bookmakers' prices are among what it reads, but
-the choosing rule uses only its own chances. Matches brain v2 cannot read fall back to the V1 engine's learned models.
-
-## How it thought before (the old engine, kept for its history; not run)
-1. **Observe**: fixtures, stats, injuries, lineups, referee, schedule, odds, weather.
-2. **Understand**: six parameters, each scored 0–100 with a coverage figure:
-   S = Σ Wᵢ·Rᵢ (Context 10, Performance 25, Squad 20, Tactical 15, External 10,
-   Statistical & Market 20). S measures research strength, not win probability.
-3. **Predict**: simulate each fixture 20,000 times, which settles every catalog
-   selection at once (`machine/simulate.py`).
-4. **Connect**: parameters adjust the simulation together, not in isolation.
-5. **Challenge**: a devil's-advocate pass tries to break the leading pick.
-6. **Decide**: three gates (research strength, edge, survives challenge), else NO BET.
-7. **Remember**: grade, journal, champion/challenger weight learning, ghost picks,
-   market licences.
-
-## What's built so far
-| Part | File | Status |
+## How it runs by itself
+| When (Lagos) | What | Where |
 |---|---|---|
-| Market catalog (2,070 SportyBet selections, rules + licences) | `machine/catalog/` | ✅ |
-| Match simulator that settles every market | `machine/simulate.py` | ✅ |
-| Historical memory (top 5 leagues, 2019/20 onward) | `machine/history.py` | ✅ |
-| Base team models (goals, corners, shots, SOT, fouls, cards) | `machine/models.py` | ✅ |
-| Walk-forward backtest vs closing odds | `machine/backtest.py` | ✅ |
-| Live data from free feeds (ESPN, football-data.org) | `machine/freefeed.py`, `machine/daily.py` | ✅ |
-| Six parameters, market anchoring, devil's advocate, gates | `machine/parameters.py`, `machine/market.py`, `machine/decide.py` | ✅ |
-| Lineup thesis check (hourly) | `machine/thesis.py` | ✅ |
-| Grading, ledger, learning, champion vs challenger | `machine/grade.py`, `machine/learn.py` | ✅ |
-| Phone app (installable web app) | `app/` | ✅ |
-| Scheduler (06:17 morning run, hourly thesis checks) | `.github/workflows/` | ✅ |
+| 01:15 nightly | grade, learn, refresh feeds, strategist relearns calibration, decide, publish, tickets, the five agents, commit | `.github/workflows/daily.yml`, started on time by the worker's alarm |
+| 04:17 daily | rebuild each brain, blind duel, the better one stays | `upgrade.yml` |
+| Mondays | full challenger on seasons it never saw | `dream.yml` |
+| hourly | the agents' worker-side duties; re-runs the night if no board exists by 04:00 | `worker/ops.js` |
+| every minute while matches are on | live calls, alert outbox | `worker/index.js` |
 
-## Added 21 Nov 2026 (v1)
-- Top 7 leagues (+ Eredivisie, Primeira Liga), European competitions, internationals
-- MLS corner (3-6 matches), research window runs to 06:00 next day
-- Predicted lineups for every league from the Machine's own player memory
-  (`machine/players.py`), importance-weighted absences, likely goalscorers
-- Predicted score (top 3) and expected goals for every fixture
-- Accumulator (up to 6 legs, one per match), 1.30 minimum odds floor,
-  plain-language reasons on each pick
-- Learning: closing-line value (`machine/clv.py`), weekly dream that re-tests
-  every signal on history and updates coefficients (`calibrate --dream`),
-  focus multipliers per league and market from the track record
-- Free xG for all 7 leagues this season (football-data HxG/AxG)
-- Hourly lineup check switched off (manual only)
+No outside agent or person is in the loop. The research agent hand-off was removed (17 Dec 2026).
 
-## Vigil app and Clubs tab (21 Nov 2026)
-- App renamed **Vigil**: name prompt, tabs (Today, Acca, Clubs, MLS, Record, You),
-  Android APK built by `.github/workflows/android.yml` (WebView shell over the live site)
-- **Clubs tab** served by the Cloudflare hub program `worker/index.js` (`wrangler.jsonc`):
-  Liverpool, Barcelona and Messi hubs with people-tagged news (BBC, Guardian, Sky,
-  ESPN, Bing News per person), live match centre (ESPN), table, YouTube videos,
-  Wikipedia summary, squad, Messi per-match stats. No API-Football budget used
-  except a weekly coach refresh (`machine/hubs.py`, 4 requests).
+## The brain
+Brain v2 (`machine/blackbox/live2.py`, two networks averaged) reads each match from both clubs' last 20 matches
+and the fixture's context, and gives a chance for every market. `machine/sim/live.py` plays each match out in 12
+scenarios (60,000 simulations) and keeps calls that hold in all of them. Since 17 Dec 2026 every chance passes
+through the **strategist's calibration** before the choice: the brain said ~71% where ~67% landed, so each night the
+strategist blind-tests corrections on the last 7 nights (learned without them) and adopts one only if it lowers the
+blind log-loss. The minimum price shown to users is set from the corrected chance, so it is honest.
 
-## Daily rhythm (Lagos time)
-- **06:17**: grade the last 3 days, learn, research up to 12 fixtures, publish.
-- **Mondays 03:41**: the weekly dream re-tests every signal on four seasons.
-- Request budget per day: about 15 for grading, up to about 75 for research
-  (12 main + up to 6 MLS fixtures), a small reserve.
+## The five agents (admin only: `machine/agents/`, `worker/ops.js`)
+| Agent | Work |
+|---|---|
+| **Sentinel** · security & privacy | pre-commit gate redacts any secret before the public repo sees it; flags personal data and internal fields in public files; worker side: rate limits, login lockout, audit trail (visitors known only by a daily-rotated salted hash) |
+| **Envoy** · social intelligence | the day's voice in the app (`app/voice.json`: warm after a good day, humble after a bad one, never pushes stakes); plain-language checks; worker side: daily users, retention, which screens people use |
+| **Strategist** · strategy & game theory | blind-tested calibration used by the pick selection; the board as a portfolio (concentration, expected landings, quarter-Kelly where a bookmaker price exists); blind spots by market family |
+| **Mechanic** · maintenance | freshness of board, tickets, feeds and calibration; models on disk; every pipeline module imports; failed workflow runs; worker side: hourly health checks |
+| **Archivist** · data organisation | inventory and growth of every data area; compacts new ESPN match summaries to what is read; prunes stale files; match tapes from event feeds (goal timing, late goals, comebacks). It reads event feeds, not video frames. |
 
-## Market licences
-- **licensed** (955): goal markets with clear rules. Can be recommended.
-- **probation** (511): corners, cards, shots, fouls, offsides, and any rule we
-  assumed. Practice predictions only, until proven.
-- **locked** (604): player props, throw-ins, goal kicks, tackles, posts,
-  in-play markets, and markets whose line or rule isn't stated.
+Night reports are filed with the worker (`AGENT_KEY`) and kept out of the repository (`data/agents/`, gitignored).
 
-## First lesson (2025/26 walk-forward, 1,752 matches)
-The base stats model alone is less accurate than the bookmakers' closing
-odds (1X2 log-loss 0.996 vs 0.978), and naively betting wherever it
-disagreed with the odds lost 26%. So the Machine anchors on the market's
-price and only moves away from it with evidence the market may not have
-priced (lineups, injuries, context). It is graded on beating the closing line.
+## Blackbox (users) and Control (admin)
+- `app/index.html`, `app/core.js` (logic), `app/ui.js` (interface): Today, Picks, Live, Slip, You.
+- `/admin` (served from `worker/admin.html`, never a public file): users and analytics, the five agents,
+  the security audit, the machine's internal files. Internal JSON in `app/` returns 404 to the public.
+
+### Secrets to set
+| Where | Name | What for |
+|---|---|---|
+| Cloudflare (worker) | `ADMIN_KEY` | the admin passphrase for `/admin` |
+| Cloudflare + GitHub Actions | `AGENT_KEY` | the night run files agent reports; unlocks `/api/headlines` |
+| Cloudflare | `GH_TOKEN` | the alarm that starts the night run |
+| GitHub Actions | `ODDS_API_KEY`, `FOOTBALL_DATA_ORG_KEY` | data feeds |
+
+The repository is public (free Actions minutes), so anything committed is public. Keep private things in D1 or secrets.
 
 ## Run
 ```
 pip install -r requirements.txt
-python -m machine.catalog.build_catalog
-python -m machine.history
-python -m machine.backtest 2526
 python -m pytest -q tests
+python -m machine.agents night      # the five agents, locally
+npx wrangler dev                    # app + worker + admin (put ADMIN_KEY / AGENT_KEY in .dev.vars)
 ```

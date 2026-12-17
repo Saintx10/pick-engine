@@ -1,0 +1,588 @@
+// Blackbox interface (rebuilt 17 Dec 2026). Draws the screens from core.js; nothing here decides a pick.
+'use strict';
+
+// ------------------------------------------------------------ usage (anonymous: this phone's random number)
+const track = (ev, k = "") => {
+  try {
+    const body = JSON.stringify({id: String(devId()), ev, k: String(k).slice(0, 40)});
+    if (!navigator.sendBeacon?.("api/e", new Blob([body], {type: "application/json"})))
+      fetch("api/e", {method: "POST", headers: {"Content-Type": "application/json"}, body, keepalive: true}).catch(() => {});
+  } catch {}
+};
+window.addEventListener("error", e => track("error", String(e.message || "").slice(0, 40)));
+
+// ------------------------------------------------------------ state
+let screen = "today", filter = "all", side = "board", openId = null, fxOpen = null, friend = null;
+let VOICE = null, FX = null, fxAt = 0, built = null, builtI = 0, wanted = store.get("bb-target") || "";
+const seen = {}, MX = {};
+const NAME = () => store.get("bb-name") || "";
+HOOKS.history = () => { if (screen === "history") renderHistory(); };
+
+const n = (k, one, many = one + "s") => `${k} ${k === 1 ? one : many}`;
+const crest = (u, nm, cls = "") => u ? `<img class="${cls}" src="${esc(u)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;ph ${cls}&quot;>${esc((nm || "?")[0])}</span>'">` : `<span class="ph ${cls}">${esc((nm || "?")[0])}</span>`;
+const crestS = u => u ? `<img class="cr" src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">` : "";
+const tot = legs => legs.reduce((a, l) => a * (l.odds || 1), 1);
+const pillG = g => `<span class="pill ${g.cls === "in" ? "live" : g.cls ? "p-" + g.cls : ""}">${g.word}</span>`;
+const addBtn = (fid, id) => { const on = slip().includes(legKey(fid, id));
+  return `<button class="add ${on ? "in" : ""}" data-add="${esc(legKey(fid, id))}" aria-label="${on ? "Remove from" : "Add to"} my slip">${on ? "✓" : "+"}</button>`; };
+
+// ------------------------------------------------------------ loading
+async function load() {
+  T = (await get("api/tickets")) || T;
+  render();
+  if (T) { alertNew(); sayHello(); }
+  loadFx();
+  if (friend && T && !friend.shown) { friend.shown = true; openSheet(friendView()); }
+}
+async function loadVoice() { VOICE = await get("voice.json"); if (screen === "today") renderToday(); }
+async function loadFx() {
+  const live = (FX?.leagues || []).some(l => l.fixtures.some(f => f.state === "in"));
+  if (FX && Date.now() - fxAt < (live ? 60e3 : 300e3)) return;
+  fxAt = Date.now();
+  const parts = (await Promise.all([0, 1].map(i => get("api/fixtures?part=" + i)))).filter(x => x?.leagues);
+  if (!parts.length) return;
+  FX = {date: parts[0].date, leagues: parts.flatMap(x => x.leagues)};
+  if (screen === "picks") renderPicks();
+  if (screen === "match" && fxOpen) renderMatch();
+}
+const fxAll = () => (FX?.leagues || []).flatMap(l => l.fixtures.map(f => ({...f, league: l.name, slug: l.slug})));
+const fxScore = f => f.state !== "pre" && f.home.score != null && f.away.score != null ? `${f.home.score}-${f.away.score}` : "";
+const fxBoard = f => allPicks().find(p => String(p.fixture_id) === f.id);
+
+// ------------------------------------------------------------ the person
+function greet() {
+  const h = Number(fmt(Date.now(), {hour: "2-digit", hour12: false})) % 24;
+  return h >= 5 && h < 12 ? "Good morning" : h >= 12 && h < 17 ? "Good afternoon" : h >= 17 && h < 22 ? "Good evening" : "Still up";
+}
+let lineN = Number(store.get("bb-line") || Math.floor(Math.random() * 10000));
+function nextLine() {
+  if (typeof LINES_A === "undefined") return "";
+  lineN = (lineN + 1) % 10000; store.set("bb-line", lineN);
+  const k = (lineN * 7919) % 10000;
+  return `${LINES_A[Math.floor(k / 100)]}. ${LINES_B[k % 100]}.`;
+}
+function askName() {
+  const el = document.createElement("div");
+  el.className = "hi"; el.id = "hi";
+  el.innerHTML = `<span class="mark"><i></i>BLACKBOX</span><h1>${NAME() ? "What should we call you now?" : "Welcome.<br>What should we call you?"}</h1>
+    <p>Your name stays on this phone. Nothing about you leaves it.</p>
+    <input class="field" id="nm" maxlength="24" autocomplete="given-name" placeholder="Your name" value="${esc(NAME())}">
+    <button class="btn go wide" id="nmok" ${NAME() ? "" : "disabled"}>CONTINUE</button>`;
+  document.body.appendChild(el);
+  const i = $("#nm"), ok = $("#nmok");
+  i.addEventListener("input", () => ok.disabled = !i.value.trim());
+  const save = () => { const v = i.value.trim().replace(/\s+/g, " "); if (!v) return; store.set("bb-name", v); el.remove(); render(); };
+  ok.addEventListener("click", save); i.addEventListener("keydown", e => e.key === "Enter" && save());
+  setTimeout(() => i.focus(), 250);
+}
+function sayHello() {
+  const day = new Date(Date.now() + 3600e3).toISOString().slice(0, 10);
+  if (store.get("bb-hi") === day) return; store.set("bb-hi", day);
+  const ua = navigator.userAgent, kind = NATIVE ? "app" : /android/i.test(ua) ? "android" : /iphone|ipad/i.test(ua) ? "iphone" : "computer";
+  fetch("api/hello", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({id: String(devId()), kind, home: standalone()})}).catch(() => {});
+}
+
+// ------------------------------------------------------------ TODAY
+function renderToday() {
+  const B = board(), rel = B.relevant, d = today();
+  const cnt = k => rel.filter(p => k === "in" ? st(p) === "in" && !how(p) : k === "" ? st(p) === "" : how(p) === k).length;
+  let h = `<h1 class="hello"><button data-name>${greet()},</button><br><span>${esc(NAME() || "friend")}</span></h1>`;
+  if (VOICE?.date && (VOICE.date === B.date || VOICE.date === T?.today)) h += `<div class="voice"><b>${esc(VOICE.headline)}</b><p>${esc(VOICE.line)}</p></div>`;
+  else h += `<p class="dim" style="font-size:14px" id="quote">${esc(nextLine())}</p>`;
+  if (!T) return void ($("#s-today").innerHTML = h + `<div class="sk"></div>`.repeat(4));
+  h += `<div class="card meter"><div class="row1"><div><div class="k">TONIGHT'S BOARD</div><div class="big num" style="margin-top:8px">${rel.length}</div></div>
+    <div style="text-align:right"><div class="k">${esc(fmt((B.date || T.today) + "T12:00:00Z", {weekday: "short", day: "numeric", month: "short"}).toUpperCase())}</div>
+    ${B.studied ? `<div class="dim" style="font-size:12.5px;margin-top:8px">${n(B.studied, "match", "matches")} studied</div>` : ""}</div></div>
+    <div class="bar">${rel.length ? rel.map(p => `<i class="${how(p) || (st(p) === "in" ? "in" : "")}"></i>`).join("") : "<i></i>"}</div>
+    <div class="legend"><span><b class="c-win">${cnt("win")}</b>landed</span><span><b class="c-lose">${cnt("lose")}</b>fell</span><span><b class="c-in">${cnt("in")}</b>live</span><span><b>${cnt("")}</b>to play</span></div></div>`;
+  const hto = htOpen();
+  if (hto.length) h += `<button class="card next alert press" style="margin-top:10px" data-go="live"><div style="min-width:0"><div class="k c-in">LIVE CALL · ${esc(hto[0].at)}</div>
+    <div class="m">${esc(hto[0].home)} v ${esc(hto[0].away)}: ${esc(hto[0].options[0].label)}</div></div><div class="t num c-in">${odd(hto[0].options[0].odds)}</div></button>`;
+  const up = allPicks().filter(p => p.kickoff && new Date(p.kickoff) > Date.now()).sort((a, b) => new Date(a.kickoff) - new Date(b.kickoff))[0];
+  if (up) h += `<button class="card next press" style="margin-top:10px" data-match="${up.fixture_id}"><div style="min-width:0"><div class="k">NEXT KICKOFF · ${hhmm(up.kickoff)}</div>
+    <div class="m">${esc(up.home)} v ${esc(up.away)}</div></div><div class="t num" id="count"></div></button>`;
+  h += `<div class="sec"><span class="k">TICKETS</span></div><div class="grid2">` + ["anchor", "climb"].map(k => {
+    const t = d[k], has = t?.legs?.length, g = has ? group(t.legs, t.result) : null;
+    return `<button class="tile press ${g ? "b-" + g.cls : ""}" data-ticket="${k}"><div class="k">${esc(T.tickets?.[k]?.name || k)}</div>
+      <div><div class="o num">${has ? odd(t.odds) : "--"}</div><div class="w ${g ? "c-" + g.cls : ""}">${g ? g.word : "NONE TODAY"}${has ? " · " + n(t.legs.length, "PICK") : ""}</div></div></button>`; }).join("") + `</div>`;
+  const L = todayLocks(), mine = L.at(-1)?.legs.map(nowLeg) || slip().map(findLeg).filter(Boolean), sg = mine.length ? group(mine, null) : null;
+  h += `<button class="card next press ${sg ? "b-" + sg.cls : ""}" style="margin-top:10px" data-go="slip"><div><div class="k">MY SLIP${L.length ? " · " + L.length + " LOCKED" : ""}</div>
+    <div class="m">${mine.length ? n(mine.length, "pick") + " · " + (sg?.word || "").toLowerCase() : "Tell it the odds you want; it builds the slip"}</div></div><div class="t num">${mine.length ? odd(tot(mine)) : "+"}</div></button>`;
+  const live = allPicks().filter(p => st(p) === "in");
+  if (live.length) h += `<div class="sec"><span class="k">PLAYING NOW</span><span class="k">${live.length}</span></div>` + live.map(row).join("");
+  else if (!rel.length) h += `<p class="empty">No picks on tonight's board. Saying nothing is also a read. The next board comes with tonight's run.</p>`;
+  $("#s-today").innerHTML = installCard() + h;
+  countdown();
+}
+function countdown() {
+  const c = $("#count"); if (!c) return;
+  const up = allPicks().filter(p => p.kickoff && new Date(p.kickoff) > Date.now()).sort((a, b) => new Date(a.kickoff) - new Date(b.kickoff))[0];
+  if (!up) { c.textContent = ""; return; }
+  const ms = new Date(up.kickoff) - Date.now(), hh = Math.floor(ms / 36e5), mm = Math.floor(ms / 6e4) % 60, ss = Math.floor(ms / 1e3) % 60;
+  c.textContent = (hh ? hh + ":" : "") + String(mm).padStart(2, "0") + ":" + String(ss).padStart(2, "0");
+}
+
+// ------------------------------------------------------------ PICKS
+function row(p) {
+  const s = st(p), h = how(p), id = "p" + p.fixture_id;
+  const fl = seen[id] !== undefined && seen[id] !== s + h ? " flash" : ""; seen[id] = s + h;
+  const top = s !== "" && (p.score || p.final_score) ? esc(p.score || p.final_score) : hhmm(p.kickoff);
+  const sub = s === "in" ? esc(minute(p) || "LIVE") : s === "" ? fmt(p.kickoff, {weekday: "short"}).toUpperCase() : "FT";
+  return `<button class="row press${fl}" data-match="${p.fixture_id}">
+    <div class="when"><b class="num ${h ? "c-" + h : ""}">${top}</b><small>${sub}</small></div>
+    <div style="min-width:0"><div class="teams">${crestS(p.home_logo)}${esc(p.home)} v ${crestS(p.away_logo)}${esc(p.away)}</div><div class="pk ${h ? "c-" + h : ""}">${esc(said(p))}</div></div>
+    <div class="end"><span class="x num">${odd(p.odds)}</span>${pill(p)}</div></button>`;
+}
+function fxRow(f) {
+  const r = reads(f.lam[0], f.lam[1], f.home.name, f.away.name), sc = fxScore(f), res = sc && f.state === "post" ? against(r.lean, sc) : "";
+  const sub = f.state === "in" ? esc(f.clock || "LIVE") : f.state === "post" ? "FT" : "";
+  return `<button class="row press" data-fx="${esc(f.id)}">
+    <div class="when"><b class="num ${res ? "c-" + res : ""}">${sc || hhmm(f.kickoff)}</b><small>${sub}</small></div>
+    <div style="min-width:0"><div class="teams">${crestS(f.home.logo)}${esc(f.home.name)} v ${crestS(f.away.logo)}${esc(f.away.name)}</div><div class="pk ${res ? "c-" + res : ""}">${esc(r.lean.label)}<span class="mute"> · ${r.score}</span></div></div>
+    <div class="end"><span class="x num">${price(r.lean.p)}</span>${fxBoard(f) ? `<span class="pill">ON BOARD</span>` : f.state === "in" ? `<span class="pill live">LIVE</span>` : ""}</div></button>`;
+}
+function renderPicks() {
+  const B = board();
+  const keep = s => filter === "all" || (filter === "live" && s === "in") || (filter === "next" && s === "") || (filter === "done" && ["win", "lose", "void", "post"].includes(s));
+  let h = `<h2 class="title">Picks</h2><div class="seg">${[["board", `THE BOARD · ${B.relevant.length}`], ["all", `EVERY MATCH${FX ? " · " + fxAll().length : ""}`]]
+    .map(([k, t]) => `<button data-side="${k}" class="${side === k ? "on" : ""}">${t}</button>`).join("")}</div>
+    <div class="chips">${[["all", "ALL"], ["live", "LIVE"], ["next", "TO PLAY"], ["done", "DONE"]].map(([k, t]) => `<button data-f="${k}" class="${filter === k ? "on" : ""}">${t}</button>`).join("")}</div>`;
+  if (side === "all") {
+    if (!FX) h += `<div class="sk"></div>`.repeat(6);
+    else {
+      const ls = FX.leagues.map(l => ({...l, list: l.fixtures.filter(f => keep(f.state === "pre" ? "" : f.state))})).filter(l => l.list.length);
+      h += ls.length ? ls.map((l, i) => `<details ${i < 5 ? "open" : ""}><summary class="sec"><span class="k">${esc(l.name)}</span><span class="k">${l.list.length}</span></summary>${l.list.map(fxRow).join("")}</details>`).join("")
+        : `<p class="empty">No matches here right now.</p>`;
+      h += `<p class="note">Every match carries THE MACHINE's own read and the lowest price worth taking. Only matches on the board get a pick.</p>`;
+    }
+  } else {
+    const list = B.relevant.filter(p => keep(st(p)));
+    h += list.length ? list.map(row).join("") : `<p class="empty">Nothing here right now.</p>`;
+    h += `<p class="note">The odds beside a pick are the lowest worth taking. If your bookmaker offers that or more, it's worth it.</p>`;
+  }
+  $("#s-picks").innerHTML = h;
+}
+
+// ------------------------------------------------------------ a match (a full screen: scrolls with the page)
+function matchHtml(p) {
+  const s = st(p), h = how(p), sc = s !== "" ? p.score || p.final_score : "";
+  const out = [...(p.out?.home || []).map(x => `${x} (${p.home})`), ...(p.out?.away || []).map(x => `${x} (${p.away})`)];
+  const calls = HT().filter(c => String(c.fixture_id) === String(p.fixture_id)).slice().reverse();
+  const so = scoreOf(p), lean = board().irrelevant.includes(p);
+  return `<button class="back" data-back>‹ BACK</button><div class="k" style="text-align:center">${esc(p.competition || "")}</div>
+    <div class="face"><div class="side">${crest(p.home_logo, p.home)}<span>${esc(p.home)}</span></div>
+      <div class="score"><b class="num ${h ? "c-" + h : ""}">${sc ? esc(sc) : hhmm(p.kickoff)}</b><small>${s === "in" ? `<span class="pill live">${esc(minute(p) || "LIVE")}</span>` : s === "" ? `<span class="k">${fmt(p.kickoff, {weekday: "short", day: "numeric", month: "short"}).toUpperCase()}</span>` : `<span class="k">FULL TIME</span>`}</small></div>
+      <div class="side">${crest(p.away_logo, p.away)}<span>${esc(p.away)}</span></div></div>
+    <div class="the ${h ? "b-" + h : ""}"><div class="k">${lean ? "WHERE IT LEANS" : "THE PICK"}</div>
+      <div class="pk ${h ? "c-" + h : ""}">${esc(said(p))}</div>${bkTag(p)}
+      <div class="row2"><div><span class="x num">${odd(p.odds)}</span><span class="k" style="margin-left:8px">OR MORE</span></div><span style="display:flex;align-items:center;gap:6px">${pill(p)}${p.id ? addBtn(p.fixture_id, p.id) : ""}</span></div></div>
+    <div class="facts"><div class="fact"><span class="k">KICKOFF</span><b class="num">${p.kickoff ? fmt(p.kickoff, {weekday: "short", hour: "2-digit", minute: "2-digit"}) : "--"}</b></div>
+      <div class="fact"><span class="k">ITS SCORE</span><b class="num">${esc(so.score || "--")}</b>${so.also?.length ? `<small>or ${esc(so.also.join(", "))}</small>` : ""}</div>
+      ${out.length ? `<div class="fact wide"><span class="k">MISSING</span><b style="font:500 13.5px/1.4 var(--sans)">${esc(out.join(", "))}</b></div>` : ""}</div>
+    ${p.story ? `<p class="story">${esc(p.story)}</p>` : ""}
+    ${calls.length ? `<div class="sec"><span class="k">LIVE CALLS IN THIS MATCH</span><span class="k">${calls.length}</span></div>` + calls.map(c =>
+      `<div class="opt"><span><span class="w">${esc(c.options[0].label)}</span><span class="bk">${esc(c.at)} · ${esc(c.ht)}${c.open ? " · OPEN NOW" : ""}</span></span><span style="display:flex;align-items:center"><span class="x num">${odd(c.options[0].odds)}</span>${addBtn(p.fixture_id, "ht-" + c.options[0].id)}</span></div>`).join("") : ""}
+    ${(p.more || []).length ? `<div class="sec"><span class="k">MORE FROM THIS MATCH</span></div>` + p.more.map(m => `<div class="opt"><span><span class="w ${how(m) ? "c-" + how(m) : ""}">${esc(said(m))}</span>${bkTag(m)}</span>
+        <span style="display:flex;align-items:center"><span class="x num">${odd(m.odds)}</span>${addBtn(p.fixture_id, m.id)}</span></div>`).join("") : ""}
+    ${Array.isArray(p.lam) && p.lam.length === 2 ? readBlock(p.lam, p.home, p.away, sc || "") : ""}
+    ${p.live?.slug ? mxBlock(p.live.slug, p.live.event || p.fixture_id, p.home, p.away) : ""}`;
+}
+function fxHtml(f) {
+  const r = reads(f.lam[0], f.lam[1], f.home.name, f.away.name), sc = fxScore(f);
+  const basis = f.basis === "form" ? "THE MACHINE has no rating for one of these teams yet, so this read comes from this season's results." :
+    f.basis === "thin" ? "THE MACHINE knows little about these teams yet, so treat this read lightly." : "";
+  return `<button class="back" data-back>‹ BACK</button><div class="k" style="text-align:center">${esc(f.league)}</div>
+    <div class="face"><div class="side">${crest(f.home.logo, f.home.name)}<span>${esc(f.home.name)}</span></div>
+      <div class="score"><b class="num">${sc || hhmm(f.kickoff)}</b><small>${f.state === "in" ? `<span class="pill live">${esc(f.clock || "LIVE")}</span>` : f.state === "post" ? `<span class="k">FULL TIME</span>` : `<span class="k">${fmt(f.kickoff, {weekday: "short", day: "numeric", month: "short"}).toUpperCase()}</span>`}</small></div>
+      <div class="side">${crest(f.away.logo, f.away.name)}<span>${esc(f.away.name)}</span></div></div>
+    <div class="the"><div class="k">ITS SCORE</div><div class="pk num" style="font-size:30px">${r.score}</div><span class="bk">or ${esc(r.also.join(", "))}</span></div>
+    ${readBlock(f.lam, f.home.name, f.away.name, sc)}
+    ${f.slug ? mxBlock(f.slug, f.id, f.home.name, f.away.name) : ""}
+    ${basis ? `<p class="note">${basis}</p>` : ""}
+    <p class="note">A read, not a pick: only matches on tonight's board get a pick.</p>`;
+}
+function readBlock(lam, home, away, sc) {
+  const r = reads(lam[0], lam[1], home, away), max = Math.max(...r.o.map(x => x.p)), c = x => sc ? "c-" + against(x, sc) : "";
+  return `<div class="sec"><span class="k">THE MACHINE'S READ</span><span class="k">ITS PRICE</span></div>
+    <div class="bars">${r.o.map(x => `<div class="barr ${x.p === max ? "top" : ""}"><span class="${c(x)}">${esc(x.label)}</span><i style="width:${Math.max(4, Math.round(x.p / max * 100))}%"></i><b>${price(x.p)}</b></div>`).join("")}</div>
+    <div class="xg"><div><b>${lam[0].toFixed(1)}</b><span>${esc(home)}</span></div><div class="k">GOALS EXPECTED</div><div><b>${lam[1].toFixed(1)}</b><span>${esc(away)}</span></div></div>
+    ${[r.lean, r.goals, r.btts].map(x => `<div class="opt"><span class="w ${c(x)}">${esc(x.label)}</span><span class="x num">${price(x.p)}</span></div>`).join("")}`;
+}
+function mxBlock(slug, id, home, away) {
+  const k = slug + "|" + id;
+  return `<div data-mx="${esc(k)}" data-h="${esc(home)}" data-a="${esc(away)}">${MX[k]?.d ? mxHtml(MX[k].d, home, away) : `<div class="sk" style="height:90px"></div>`}</div>`;
+}
+function mxHtml(d, home, away) {
+  if (!d || d.error) return "";
+  let h = "";
+  const fm = x => x ? `<span class="frm">${[...x.slice(-5)].map(c => `<i class="${c}">${c}</i>`).join("")}</span>` : `<span class="k">--</span>`;
+  if (d.form?.home || d.form?.away) h += `<div class="sec"><span class="k">FORM · LAST FIVE</span></div><div class="fr"><span>${esc(home)}</span>${fm(d.form.home)}</div><div class="fr"><span>${esc(away)}</span>${fm(d.form.away)}</div>`;
+  if (d.stats?.length) h += `<div class="sec"><span class="k">THE NUMBERS</span></div>` + d.stats.map(x => {
+    const a = parseFloat(x.home) || 0, b = parseFloat(x.away) || 0, t = a + b || 1;
+    return `<div class="st"><div class="n"><b>${esc(x.home)}${x.unit}</b><span>${esc(x.label)}</span><b>${esc(x.away)}${x.unit}</b></div><div class="v"><b style="width:${a / t * 100}%"></b><s style="width:${b / t * 100}%"></s></div></div>`; }).join("");
+  const L = d.lineups || {}, col = (l, nm) => `<div><span class="fm">${esc(nm.toUpperCase())}${l.formation ? " · " + esc(l.formation) : ""}</span><ol>${l.xi.map(x =>
+    `<li class="${x.off ? "off" : ""}"><b>${esc(x.n)}</b>${esc(x.name)}</li>`).join("")}</ol>${l.on?.length ? `<span class="bk">ON: ${esc(l.on.join(", "))}</span>` : ""}</div>`;
+  if (L.home && L.away) h += `<div class="sec"><span class="k">LINEUPS</span></div><div class="xi">${col(L.home, home)}${col(L.away, away)}</div>`;
+  else h += `<p class="note">Lineups show here once the teams are named, usually an hour before kickoff.</p>`;
+  return h;
+}
+async function fillMx() {
+  for (const el of $$("[data-mx]")) {
+    const k = el.dataset.mx, c = MX[k], live = !!$("#s-match .pill.live");
+    if (c && (c.busy || Date.now() - c.at < (live ? 30e3 : 60e3))) { if (c.d) el.innerHTML = mxHtml(c.d, el.dataset.h, el.dataset.a); continue; }
+    MX[k] = {...c, busy: true};
+    const [slug, id] = k.split("|"), d = await get(`api/match?slug=${encodeURIComponent(slug)}&id=${encodeURIComponent(id)}`);
+    MX[k] = {d: d || c?.d || {error: "none"}, at: Date.now()};
+    for (const now of $$("[data-mx]")) if (now.dataset.mx === k) now.innerHTML = mxHtml(MX[k].d, now.dataset.h, now.dataset.a);
+  }
+}
+function renderMatch() {
+  let h = "";
+  if (openId) { const p = allPicks().find(x => String(x.fixture_id) === String(openId)); h = p ? matchHtml(p) : ""; }
+  else if (fxOpen) { const f = fxAll().find(x => x.id === String(fxOpen)); h = f ? fxHtml(f) : ""; }
+  $("#s-match").innerHTML = h || `<button class="back" data-back>‹ BACK</button><p class="empty">This match isn't on today's list any more.</p>`;
+  fillMx();
+}
+
+// ------------------------------------------------------------ LIVE
+function renderLive() {
+  const all = HT(), open = htOpen();
+  const can = "Notification" in window && "serviceWorker" in navigator && "PushManager" in window, on = can && Notification.permission === "granted" && store.get("bb-push") === "1";
+  let h = `<h2 class="title">Live</h2>`;
+  if (on) h += `<p class="note" style="margin:0 0 14px">Alerts are on: you hear the moment THE MACHINE makes a call, even with the app closed.</p>`;
+  else if (can && Notification.permission !== "denied") h += `<button class="btn go wide" data-notify style="margin-bottom:14px">TELL ME WHEN A CALL COMES</button>`;
+  else if (isIOS() && !standalone()) h += `<p class="note" style="margin:0 0 14px">On iPhone, add Blackbox to your Home Screen to get call alerts.</p>`;
+  const o = lbuilt?.options?.at(-1);
+  h += `<div class="card"><div class="k">LIVE SLIP</div><div class="say">How many odds do you want from the calls open right now?</div>
+    <div class="inrow"><input class="field" id="ltgt" inputmode="decimal" placeholder="3.00" value="${esc(lwant)}"><button class="btn go" data-lbuild="go">BUILD</button></div>
+    <div class="chips">${[1.5, 2, 3, 5].map(v => `<button data-lbuild="${v}" class="${lbuilt && parseFloat(lwant) === v ? "on" : ""}">${odd(v)}</button>`).join("")}</div>
+    ${lbuilt?.say ? `<div class="say">${esc(lbuilt.say)}</div>` : ""}
+    ${o ? o.legs.map(c => `<div class="leg"><div><div class="what">${esc(c.o.label)}</div><div class="who">${esc(c.c.home)} v ${esc(c.c.away)} · ${esc(c.c.at)} ${esc(c.c.ht)}</div></div>
+      <div class="r"><b>${odd(c.odds)}</b><small>OR MORE</small></div></div>`).join("") + `<div class="total"><span class="k">${n(o.legs.length, "PICK")}</span><span class="o num" style="font-size:28px">${odd(o.tot)}</span></div>
+      <div class="acts">${lbuilt.another ? `<button class="btn" data-lbuild="next">ANOTHER</button>` : ""}<button class="btn go" data-lbuild="lock">LOCK IT</button></div>` : ""}</div>`;
+  if (!all.length) h += `<p class="empty">No live call yet today. THE MACHINE calls only when what it sees in a match is worth it: a goal, a red card, half time, one side pushing.</p>`;
+  else h += `<div class="sec"><span class="k">CALLS TODAY</span><span class="k">${open.length ? open.length + " OPEN" : all.length}</span></div>`;
+  h += all.map(c => { const top = c.options[0], l = findLeg(legKey(c.fixture_id, "ht-" + top.id)) || top, hw = how(l);
+    return `<div class="card ${c.open ? "alert" : ""} ${hw ? "b-" + hw : ""}" style="margin-top:10px">
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><span style="font-weight:650">${esc(c.home)} v ${esc(c.away)}</span>
+        <span class="pill ${st(l) === "in" || c.open ? "live" : hw ? "p-" + hw : ""}">${c.open ? esc(c.at) + " " + esc(c.ht) : esc(l.score || "") + (l.minute ? " · " + esc(l.minute) : st(l) === "in" ? "" : " FT")}</span></div>
+      <p class="dim" style="font-size:13.5px;margin:8px 0 10px">${esc(c.read)}</p>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><div style="font-weight:700;font-size:16px" class="${hw ? "c-" + hw : ""}">${esc(top.label)}</div><span class="bk">${esc(top.market)} · ${esc(top.selection)}</span></div>
+        <span style="display:flex;align-items:center"><span style="text-align:right"><b class="x num c-in" style="font-size:20px">${odd(top.odds)}</b><span class="k" style="display:block;margin-top:4px">OR MORE</span></span>${addBtn(c.fixture_id, "ht-" + top.id)}</span></div>
+      ${c.options.slice(1).map(m => { const ml = findLeg(legKey(c.fixture_id, "ht-" + m.id)) || m, mh = how(ml);
+        return `<div class="opt"><span class="w ${mh ? "c-" + mh : ""}">${esc(m.label)}</span><span style="display:flex;align-items:center"><span class="x num">${odd(m.odds)}</span>${addBtn(c.fixture_id, "ht-" + m.id)}</span></div>`; }).join("")}</div>`; }).join("");
+  $("#s-live").innerHTML = h;
+}
+async function pushOn() {
+  try {
+    if (await Notification.requestPermission() !== "granted") return renderLive();
+    const reg = await navigator.serviceWorker.ready, {key} = await (await fetch("api/push")).json();
+    const raw = Uint8Array.from(atob(key.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+    const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: raw});
+    const r = await fetch("api/push", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({endpoint: sub.endpoint, id: String(devId())})});
+    if ((await r.json()).ok) { store.set("bb-push", "1"); track("push_on"); toast("Alerts are on"); }
+  } catch {}
+  renderLive();
+}
+function alertNew() {
+  const key = "bb-ht-" + boardDate(), had = new Set(JSON.parse(store.get(key) || "null") || []), first = store.get(key) === null;
+  const id = c => c.fixture_id + "@" + c.at, fresh = htOpen().filter(c => !had.has(id(c)));
+  if (!fresh.length) return;
+  fresh.forEach(c => had.add(id(c))); store.set(key, JSON.stringify([...had]));
+  if (first && !alertNew.seen) { alertNew.seen = true; return; }
+  try { navigator.vibrate?.([30, 60, 30]); } catch {}
+  if (!("Notification" in window) || Notification.permission !== "granted" || store.get("bb-push") === "1") return;
+  for (const c of fresh.slice(0, 3)) {
+    const body = `${c.options[0].label} at ${odd(c.options[0].odds)} or more. ${c.read}`, title = `${c.at === "HT" ? "Half time" : c.at}: ${c.home} ${c.ht} ${c.away}`;
+    navigator.serviceWorker?.ready.then(r => r.showNotification(title, {body, tag: "ht-" + c.fixture_id + "-" + c.at, icon: "icons/icon-192.png", data: {url: "#live"}})).catch(() => {});
+  }
+}
+
+// ------------------------------------------------------------ SLIP
+function lockedCard(x, i) {
+  const legs = x.legs.map(nowLeg), g = group(legs, null);
+  return `<div class="ticket ${g.cls && g.cls !== "in" ? "b-" + g.cls : ""}"><div class="hd"><div><div class="k">SLIP ${i + 1} · LOCKED ${hhmm(x.at)}</div><div class="o num">${odd(tot(legs))}</div></div>${pillG(g)}</div>
+    <div class="segs">${legs.map(l => `<i class="${how(l) || (st(l) === "in" ? "in" : "")}"></i>`).join("")}</div>
+    ${legs.map(l => `<div class="leg"><div><div class="what ${how(l) ? "c-" + how(l) : ""}">${esc(said(l))}</div>${bkTag(l)}<div class="who">${esc(l.home)} v ${esc(l.away)}</div></div>
+      <div class="r"><b>${odd(l.odds)}</b><small>${when(l)}</small></div></div>`).join("")}
+    <div class="acts"><button class="btn" data-lshare="${x.id}">${SHARE_WORD}</button></div></div>`;
+}
+function armed(btn) {
+  if (btn.dataset.arm === "1") return true;
+  btn.dataset.arm = "1"; const was = btn.textContent; btn.textContent = "TAP AGAIN TO LOCK";
+  setTimeout(() => { if (btn.isConnected) { btn.dataset.arm = ""; btn.textContent = was; } }, 3000);
+  return false;
+}
+function buildBox() {
+  const o = built?.options?.[builtI];
+  return `<div class="card"><div class="k">BUILD A SLIP</div><div class="say">Tell it the total odds you want. It builds one from the matches that haven't started.</div>
+    <div class="inrow"><input class="field" id="tgt" inputmode="decimal" placeholder="5.00" value="${esc(wanted)}"><button class="btn go" data-build="go">BUILD</button></div>
+    <div class="chips">${[2, 3, 5, 10, 20].map(v => `<button data-build="${v}" class="${built && parseFloat(wanted) === v ? "on" : ""}">${v}.00</button>`).join("")}</div>
+    ${built?.say ? `<div class="say">${esc(built.say)}</div>` : ""}
+    ${built?.far && built.most > FLOOR ? `<button class="btn wide" data-build="${Math.floor(built.most * 100) / 100}" style="margin-top:12px">BUILD THE MOST · ${odd(Math.floor(built.most * 100) / 100)}</button>` : ""}
+    ${o ? o.legs.map(c => `<div class="leg"><div><div class="what">${esc(said(c.leg))}</div>${bkTag(c.leg)}<div class="who">${esc(c.leg.home)} v ${esc(c.leg.away)} · ${hhmm(c.leg.kickoff)}</div></div><div class="r"><b>${odd(c.odds)}</b></div></div>`).join("")
+      + `<div class="total"><span class="k">${built.options.length > 1 ? `SLIP ${builtI + 1} · ` : ""}${n(o.legs.length, "PICK")}</span><span class="o num" style="font-size:28px">${odd(o.tot)}</span></div>
+      <div class="acts">${built.another ? `<button class="btn" data-build="next">ANOTHER</button>` : ""}<button class="btn" data-build="use">EDIT</button><button class="btn go" data-build="lock">LOCK IT</button></div>` : ""}</div>`;
+}
+function runBuild(v) {
+  wanted = String(v).replace(",", ".").trim(); store.set("bb-target", wanted);
+  built = slipFor(parseFloat(wanted), allPicks()); builtI = 0; track("slip_build", wanted); renderSlip();
+}
+function renderSlip() {
+  keepResults();
+  const legs = slip().map(k => [k, findLeg(k)]).filter(x => x[1]), L = todayLocks(), past = locks().length - L.length;
+  let h = `<h2 class="title">My slip</h2>`;
+  if (legs.length) {
+    const g = group(legs.map(x => x[1]), null);
+    h += `<div class="ticket"><div class="hd"><div><div class="k">NEW SLIP · ${n(legs.length, "PICK")}</div><div class="o num">${odd(tot(legs.map(x => x[1])))}</div></div>${pillG(g)}</div>
+      ${legs.map(([k, l]) => `<div class="leg"><div><div class="what ${how(l) ? "c-" + how(l) : ""}">${esc(said(l))}</div>${bkTag(l)}<div class="who">${esc(l.home)} v ${esc(l.away)} · ${when(l)}</div></div>
+        <div class="r" style="flex-direction:row;align-items:center"><b>${odd(l.odds)}</b><button class="add in" data-add="${esc(k)}" aria-label="Remove">×</button></div></div>`).join("")}
+      <div class="acts"><button class="btn" data-slip="clear">CLEAR</button><button class="btn" data-slip="share">${SHARE_WORD}</button><button class="btn go" data-slip="lock">LOCK IT</button></div></div>`;
+  }
+  h += buildBox();
+  if (L.length) h += `<div class="sec"><span class="k">LOCKED TODAY</span><span class="k">${L.length}</span></div>` + L.map(lockedCard).join("");
+  if (!legs.length && !L.length) h += `<p class="note">Or tap + on any pick to start a slip by hand.</p>`;
+  h += `<button class="btn wide" data-go="history" style="margin-top:16px">MY HISTORY${past ? ` · ${n(past, "SLIP")}` : ""}</button>`;
+  $("#s-slip").innerHTML = h;
+  const b = $("#tabs [data-go=slip]"); b.querySelector(".badge")?.remove();
+  if (legs.length || L.length) b.insertAdjacentHTML("beforeend", `<span class="badge">${legs.length || L.length}</span>`);
+}
+function renderHistory() {
+  const past = locks().filter(x => x.date !== boardDate()).sort((a, b) => b.at - a.at);
+  const done = past.filter(x => x.legs.every(l => l.result)), won = done.filter(x => group(x.legs, null).cls === "win").length, lost = done.filter(x => group(x.legs, null).cls === "lose").length;
+  let h = `<button class="back" data-back>‹ BACK</button><h2 class="title">My history</h2>`;
+  if (!past.length) { $("#s-history").innerHTML = h + `<p class="empty">Slips you lock show up here the day after.</p>`; return; }
+  h += `<div class="facts" style="grid-template-columns:1fr 1fr 1fr"><div class="fact"><span class="k">SLIPS</span><b>${past.length}</b></div><div class="fact"><span class="k">LANDED</span><b class="c-win">${won}</b></div><div class="fact"><span class="k">FELL</span><b class="c-lose">${lost}</b></div></div>`;
+  for (const d of [...new Set(past.map(x => x.date))]) {
+    h += `<div class="sec"><span class="k">${esc(fmt(d + "T12:00:00Z", {weekday: "short", day: "numeric", month: "short"}).toUpperCase())}</span></div>` +
+      past.filter(x => x.date === d).map(x => { const g = group(x.legs, null), open = x.legs.some(l => !l.result);
+        return `<details class="ticket ${!open && g.cls ? "b-" + g.cls : ""}"><summary style="display:flex;justify-content:space-between;align-items:center"><span class="k">${n(x.legs.length, "PICK")} · ${hhmm(x.at)}</span>
+          <span style="display:flex;gap:10px;align-items:center"><b class="num">${odd(tot(x.legs))}</b><span class="pill ${!open && g.cls ? "p-" + g.cls : ""}">${open ? "NO RESULT YET" : g.word}</span></span></summary>
+          ${x.legs.map(l => `<div class="leg"><div><div class="what ${l.result ? "c-" + (l.result === "push" ? "void" : l.result) : ""}">${esc(said(l))}</div><div class="who">${esc(l.home)} v ${esc(l.away)}${l.score ? " · " + esc(l.score) : ""}</div></div>
+            <div class="r"><b>${odd(l.odds)}</b><small>${l.result ? WORD[l.result === "push" ? "void" : l.result] : ""}</small></div></div>`).join("")}</details>`; }).join("");
+  }
+  $("#s-history").innerHTML = h + `<p class="note">Kept on this phone only, for 60 days.</p>`;
+}
+
+// ------------------------------------------------------------ YOU
+const HOW = [
+  ["THE BOARD", "Every night THE MACHINE studies the night's matches, plays each one out thousands of times and keeps only the picks that hold up however the match goes. Some nights it says nothing: that is a read too."],
+  ["THE PRICE", "The odds beside every pick are the lowest worth taking. If your bookmaker offers that or more, the pick is worth it; if not, leave it."],
+  ["TICKETS", "<b>THE ONE</b> is the single pick it trusts most, at 1.50 or more. <b>THE NUMBER</b> is a ready-made ticket between 6 and 10."],
+  ["LIVE", "While matches are played it watches the score, shots and cards against what it expected. A goal, a red card, half time or one side pushing can bring a call, always at 1.50 or more."],
+  ["MY SLIP", "Type the total odds you want and it builds a slip from matches not yet started. <b>ANOTHER</b> draws a new one. <b>LOCK IT</b> keeps a slip exactly as it is and follows it live."],
+  ["SENDING A SLIP", "Share sends your slip as a link. Your friend taps it and the same slip opens in their Blackbox. The link holds the picks, nothing about you."],
+  ["PRIVACY", "No account, no sign-up. Your name, slips and history stay on this phone. Blackbox counts visits with a random number, never who you are."]];
+function renderMe() {
+  const pushOnNow = store.get("bb-push") === "1" && "Notification" in window && Notification.permission === "granted";
+  $("#s-me").innerHTML = `<h2 class="title">${esc(NAME() || "You")}</h2>
+    <div class="menu card" style="padding:0 16px">
+      <button class="item" data-name><span>Your name</span><span>${esc(NAME() || "SET")}</span></button>
+      <button class="item" ${pushOnNow ? "" : "data-notify"}><span>Live call alerts</span><span>${pushOnNow ? "ON" : "TURN ON"}</span></button>
+      <button class="item" data-go="history"><span>My history</span><span>${n(locks().filter(x => x.date !== boardDate()).length, "SLIP")}</span></button>
+      ${!NATIVE && !standalone() && (isAndroid() || isIOS()) ? `<button class="item" data-inst="${isAndroid() ? "apk" : "ios"}"><span>${isAndroid() ? "Get the app" : "Add to Home Screen"}</span><span>›</span></button>` : ""}
+      <button class="item" data-copylink><span>Share Blackbox</span><span>›</span></button></div>
+    <div class="sec"><span class="k">HOW IT WORKS</span></div>
+    <div class="about">${HOW.map(([t, p]) => `<h3>${t}</h3><p>${p}</p>`).join("")}</div>
+    <div class="care">${esc(VOICE?.care || "Bet only what you can lose. Picks are reads, never promises.")} Football always has surprises.</div>`;
+}
+
+// ------------------------------------------------------------ sheets: tickets, friends' slips, install steps
+function openSheet(html) {
+  closeSheet(true);
+  const el = document.createElement("div"); el.className = "sheet"; el.id = "sheet";
+  el.innerHTML = `<div class="body" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div>`;
+  document.body.appendChild(el); document.body.style.overflow = "hidden";
+  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("on")));
+  history.pushState({screen, sheet: 1}, "");
+}
+function closeSheet(quick) {
+  const el = $("#sheet"); if (!el) return;
+  document.body.style.overflow = "";
+  if (quick) return el.remove();
+  el.classList.remove("on"); setTimeout(() => el.remove(), 260);
+}
+const shead = t => `<div class="shead"><span class="k">${t}</span><button class="close" data-close aria-label="Close">×</button></div>`;
+function ticketView(k) {
+  const t = today()[k], meta = T?.tickets?.[k] || {name: k};
+  if (!t?.legs?.length) return shead(esc(meta.name)) + `<p class="empty">${esc(t?.note || "Not enough matches for this ticket today.")}</p>`;
+  const g = group(t.legs, t.result);
+  return shead(esc(meta.name)) + `<div class="hd" style="display:flex;justify-content:space-between;align-items:flex-start"><div><div class="o num" style="font:750 40px/1 var(--sans)">${odd(t.odds)}</div><div class="say" style="margin-top:8px">${esc(meta.line || "")}</div></div>${pillG(g)}</div>
+    <div class="segs">${t.legs.map(l => `<i class="${how(l) || (st(l) === "in" ? "in" : "")}"></i>`).join("")}</div>
+    ${t.legs.map(l => `<div class="leg"><div><div class="what ${how(l) ? "c-" + how(l) : ""}">${esc(said(l))}</div>${bkTag(l)}<div class="who">${esc(l.home)} v ${esc(l.away)}</div></div>
+      <div class="r"><b>${odd(l.odds)}</b><small>${when(l)}</small></div></div>`).join("")}
+    <div class="acts">${navigator.share ? `<button class="btn" data-tcopy="${k}">COPY</button>` : ""}<button class="btn go" data-tshare="${k}">${SHARE_WORD}</button></div>`;
+}
+function friendView() {
+  const legs = friend.keys.map(findLeg).filter(Boolean), gone = friend.keys.length - legs.length;
+  let h = shead("A SLIP SENT TO YOU");
+  if (!legs.length) return h + `<p class="empty">${friend.date && friend.date !== boardDate() ? `This slip was for ${esc(fmt(friend.date + "T12:00:00Z", {weekday: "long", day: "numeric", month: "long"}))}, and its matches aren't on today's board.` : "This slip's picks aren't on today's board any more."}</p>`;
+  const g = group(legs, null);
+  h += `<div class="total"><div class="o num">${odd(tot(legs))}</div>${pillG(g)}</div>` + legs.map(l => `<div class="leg"><div><div class="what ${how(l) ? "c-" + how(l) : ""}">${esc(said(l))}</div>${bkTag(l)}
+      <div class="who">${esc(l.home)} v ${esc(l.away)} · ${when(l)}</div></div><div class="r"><b>${odd(l.odds)}</b></div></div>`).join("");
+  if (gone) h += `<p class="note">${n(gone, "pick")} from it ${gone === 1 ? "isn't" : "aren't"} on today's board any more.</p>`;
+  return h + `<div class="acts"><button class="btn" data-friend="add">ADD TO MY SLIP</button><button class="btn go" data-friend="lock">LOCK IT</button></div>`;
+}
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const isAndroid = () => /android/i.test(navigator.userAgent);
+const standalone = () => !!(navigator.standalone || window.matchMedia?.("(display-mode: standalone)").matches);
+function installCard() {
+  if (NATIVE || standalone() || Date.now() - Number(store.get("bb-inst-no") || 0) < 7 * 864e5 || !(isAndroid() || isIOS())) return "";
+  return `<div class="card" style="margin-bottom:14px"><b>${isAndroid() ? "Get the Blackbox app" : "Put Blackbox on your Home Screen"}</b>
+    <p class="dim" style="font-size:13.5px;margin-top:4px">Opens in a tap, and tells you when a live call comes.</p>
+    <div class="acts"><button class="btn" data-inst="no">NOT NOW</button>${isAndroid() ? `<a class="btn go" href="get-app" data-inst="apk">DOWNLOAD</a>` : `<button class="btn go" data-inst="ios">SHOW ME HOW</button>`}</div></div>`;
+}
+const iosSteps = () => shead("ON IPHONE") + `<div class="about"><ol><li>Open this page in <b>Safari</b>.</li><li>Tap <b>Share</b>, the square with an arrow.</li>
+  <li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Open Blackbox from your Home Screen and turn on <b>Live call alerts</b>.</li></ol></div>`;
+
+// ------------------------------------------------------------ drawing and moving
+function render() {
+  const live = allPicks().some(p => st(p) === "in"), open = htOpen().length, dot = $("#livedot");
+  dot.classList.toggle("on", live || open > 0); dot.querySelector("span").textContent = open ? `${open} CALL${open > 1 ? "S" : ""}` : "LIVE";
+  const lb = $("#tabs [data-go=live]"); lb.querySelector(".badge")?.remove();
+  if (open) lb.insertAdjacentHTML("beforeend", `<span class="badge">${open}</span>`);
+  keepResults();
+  if (screen === "today") renderToday();
+  if (screen === "picks") renderPicks();
+  if (screen === "live" && !["ltgt"].includes(document.activeElement?.id)) renderLive();
+  if (document.activeElement?.id !== "tgt") renderSlip();
+  if (screen === "history") renderHistory();
+  if (screen === "me") renderMe();
+  if (screen === "match") { const y = window.scrollY; renderMatch(); window.scrollTo(0, y); }
+}
+function go(t, back) {
+  if (t === screen && t !== "match") { window.scrollTo({top: 0, behavior: "smooth"}); return; }
+  if (!back) history.pushState({screen: t, openId, fxOpen}, "");
+  screen = t; track("tab", t);
+  $$(".screen").forEach(s => s.classList.toggle("on", s.id === "s-" + t));
+  $$("#tabs [data-go]").forEach(b => b.classList.toggle("on", b.dataset.go === t || (t === "history" && b.dataset.go === "slip")));
+  document.body.dataset.screen = t;
+  if (t === "history") settlePast();
+  render();
+  window.scrollTo(0, 0);
+}
+function openMatch(fid) { openId = fid; fxOpen = null; track("match", String(fid)); go("match"); }
+function openFx(id) { openId = null; fxOpen = id; track("fixture", String(id)); go("match"); }
+window.addEventListener("popstate", e => {
+  if ($("#sheet")) { closeSheet(); if (e.state?.sheet) return; }
+  const s = e.state || {screen: "today"};
+  openId = s.openId ?? openId; fxOpen = s.fxOpen ?? fxOpen;
+  go(s.screen || "today", true);
+});
+
+function clip(text) {
+  const old = () => { try { const a = document.createElement("textarea"); a.value = text; a.setAttribute("readonly", ""); a.style.cssText = "position:fixed;opacity:0";
+    document.body.appendChild(a); a.select(); const ok = document.execCommand("copy"); a.remove(); return ok; } catch { return false; } };
+  try {
+    if (NATIVE?.copy) { NATIVE.copy(text); return Promise.resolve(true); }
+    if (navigator.clipboard?.writeText) return navigator.clipboard.writeText(text).then(() => true, () => old());
+  } catch {}
+  return Promise.resolve(old());
+}
+const copy = text => clip(text).then(ok => toast(ok ? "Copied" : "Couldn't copy. Try again."));
+function toast(msg) {
+  let el = $("#toast"); if (!el) { el = document.createElement("div"); el.id = "toast"; el.className = "toast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
+  el.textContent = msg; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 1800);
+}
+function share(text, url = SITE()) {
+  track("share");
+  if (navigator.share) { navigator.share({title: "BLACKBOX", text, url}).catch(() => {}); return; }
+  copy(text + "\n" + url);
+}
+const ticketText = k => { const t = today()[k]; return `${T.tickets[k].name} ${odd(t.odds)}\n` + t.legs.map(copyLine).join("\n"); };
+
+document.addEventListener("click", e => {
+  const t = e.target, on = s => t.closest(s);
+  let el;
+  if ((el = on("[data-add]"))) { buzz(); const s = slip(), k = el.dataset.add, i = s.indexOf(k); i >= 0 ? s.splice(i, 1) : (s.push(k), track("slip_add")); saveSlip(s); render(); return; }
+  if (on("[data-close]") || t.id === "sheet") { history.state?.sheet ? history.back() : closeSheet(); return; }
+  if ((el = on("[data-match]"))) { buzz(); openMatch(el.dataset.match); return; }
+  if ((el = on("[data-fx]"))) { buzz(); const f = fxAll().find(x => x.id === el.dataset.fx); f && fxBoard(f) ? openMatch(fxBoard(f).fixture_id) : openFx(el.dataset.fx); return; }
+  if ((el = on("[data-ticket]"))) { buzz(); track("tab", "ticket_" + el.dataset.ticket); openSheet(ticketView(el.dataset.ticket)); return; }
+  if ((el = on("[data-tcopy]"))) { copy(ticketText(el.dataset.tcopy)); return; }
+  if ((el = on("[data-tshare]"))) { const k = el.dataset.tshare; share(ticketText(k), slipLink(today()[k].legs.map(l => legKey(l.fixture_id, l.id)))); return; }
+  if (on("[data-back]")) { buzz(); history.length > 1 ? history.back() : go("today"); return; }
+  if ((el = on("[data-go]"))) { buzz(); go(el.dataset.go); return; }
+  if (on("[data-name]")) { askName(); return; }
+  if ((el = on("[data-side]"))) { buzz(); side = el.dataset.side; renderPicks(); return; }
+  if ((el = on("[data-f]"))) { buzz(); filter = el.dataset.f; renderPicks(); return; }
+  if (on("[data-notify]")) { buzz(); pushOn(); return; }
+  if (on("[data-copylink]")) { share("BLACKBOX: tonight's football, read by THE MACHINE."); return; }
+  if ((el = on("[data-lbuild]"))) { buzz(); const a = el.dataset.lbuild;
+    if (a === "next") { const o = lbuilt?.another?.(); if (o) lbuilt.options.push(o); renderLive(); }
+    else if (a === "lock") { const o = lbuilt?.options?.at(-1); if (o && armed(el)) { lockSlip(o.legs.map(c => [c.key, findLeg(c.key)]).filter(x => x[1])); track("slip_lock", "live"); lbuilt = null; go("slip"); } }
+    else { lwant = String(a === "go" ? $("#ltgt")?.value || "" : a).replace(",", ".").trim(); store.set("bb-ltarget", lwant); lbuilt = liveSlip(parseFloat(lwant)); renderLive(); }
+    return; }
+  if ((el = on("[data-build]"))) { buzz(); const a = el.dataset.build;
+    if (a === "go") runBuild($("#tgt")?.value || "");
+    else if (a === "next") { const o = built?.another?.(); if (o) { built.options.push(o); builtI = built.options.length - 1; } renderSlip(); }
+    else if (a === "use") { const o = built?.options?.[builtI]; if (o) { saveSlip(o.legs.map(c => c.key)); built = null; render(); window.scrollTo(0, 0); } }
+    else if (a === "lock") { const o = built?.options?.[builtI]; if (o && armed(el)) { lockSlip(o.legs.map(c => [c.key, findLeg(c.key)]).filter(x => x[1])); track("slip_lock", "built"); built = null; render(); window.scrollTo(0, 0); } }
+    else runBuild(a);
+    return; }
+  if ((el = on("[data-slip]"))) { buzz(); const a = el.dataset.slip;
+    if (a === "clear") { saveSlip([]); render(); }
+    else if (a === "lock") { if (armed(el)) { lockSlip(slip().map(k => [k, findLeg(k)]).filter(x => x[1])); track("slip_lock", "hand"); saveSlip([]); render(); window.scrollTo(0, 0); } }
+    else { const legs = slip().map(findLeg).filter(Boolean); share(`MY SLIP ${odd(tot(legs))}\n` + legs.map(copyLine).join("\n"), slipLink(slip())); }
+    return; }
+  if ((el = on("[data-lshare]"))) { const x = locks().find(y => y.id === el.dataset.lshare); if (x) share(slipText(x.legs), slipLink(x.legs.map(l => l.key), x.date)); return; }
+  if ((el = on("[data-inst]"))) { buzz(); const a = el.dataset.inst; track("install", a);
+    if (a === "no") { store.set("bb-inst-no", Date.now()); renderToday(); }
+    else if (a === "ios") openSheet(iosSteps());
+    else if (a === "apk" && el.tagName !== "A") location.href = "get-app";
+    return; }
+  if ((el = on("[data-friend]"))) { buzz(); const a = el.dataset.friend, ks = (friend?.keys || []).filter(k => findLeg(k));
+    if (a === "add") { saveSlip([...new Set([...slip(), ...ks])]); friend = null; closeSheet(); go("slip"); }
+    else if (a === "lock" && armed(el)) { lockSlip(ks.map(k => [k, findLeg(k)])); friend = null; closeSheet(); go("slip"); }
+    return; }
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.id === "tgt") runBuild(e.target.value);
+  if (e.key === "Enter" && e.target.id === "ltgt") { lwant = e.target.value.replace(",", ".").trim(); store.set("bb-ltarget", lwant); lbuilt = liveSlip(parseFloat(lwant)); renderLive(); }
+});
+
+// touch: a ripple where the finger lands; pull down at the top to refresh; swipe sideways between the tabs
+document.addEventListener("pointerdown", e => {
+  const b = e.target.closest(".btn,.row,.tile,.card.press"); if (!b || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2, i = document.createElement("span");
+  i.className = "rip"; i.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+  if (getComputedStyle(b).position === "static") b.style.position = "relative";
+  b.style.overflow = "hidden"; b.appendChild(i); setTimeout(() => i.remove(), 550);
+}, {passive: true});
+let tx = null;
+document.addEventListener("touchstart", e => { const p = e.touches[0];
+  tx = {x: p.clientX, y: p.clientY, top: window.scrollY <= 0, free: !e.target.closest(".chips,.seg,input,#sheet,#hi,.tabs")}; }, {passive: true});
+document.addEventListener("touchmove", e => {
+  if (!tx || NATIVE) return;   // the Android app has its own pull-to-refresh
+  const p = e.touches[0], dy = p.clientY - tx.y;
+  if (tx.top && tx.free && dy > 0 && Math.abs(p.clientX - tx.x) < 40) {
+    let r = $("#ptr"); if (!r) { r = document.createElement("div"); r.id = "ptr"; document.body.appendChild(r); }
+    const k = Math.min(dy, 120); r.style.opacity = Math.min(1, k / 90); r.style.transform = `translate(-50%,${k * .45}px) rotate(${k * 3}deg)`; tx.pull = dy;
+  }
+}, {passive: true});
+document.addEventListener("touchend", e => {
+  if (!tx) return;
+  const p = e.changedTouches[0], dx = p.clientX - tx.x, dy = p.clientY - tx.y, was = tx; tx = null;
+  const r = $("#ptr");
+  if (r) { if (was.pull > 90) { r.classList.add("spin"); buzz(); fxAt = 0; Promise.all([load(), loadFx()]).finally(() => { r.remove(); toast("Up to date"); }); } else r.remove(); return; }
+  if (was.free && Math.abs(dx) > 80 && Math.abs(dy) < 50 && ORDER.includes(screen)) {
+    const i = ORDER.indexOf(screen) + (dx < 0 ? 1 : -1); if (i >= 0 && i < ORDER.length) { buzz(); go(ORDER[i]); }
+  }
+}, {passive: true});
+
+// ------------------------------------------------------------ start
+window.show = t => go({picks: "picks", live: "live", tickets: "today", slip: "slip", history: "history", about: "me", me: "me"}[t] || "today");
+history.replaceState({screen: "today"}, "");
+if (location.hash.startsWith("#s=")) { friend = readSlipLink(location.hash); history.replaceState({screen: "today"}, "", SITE()); }
+else if (location.hash.length > 1) show(location.hash.slice(1));
+const clock = () => { $("#clock").textContent = fmt(Date.now(), {hour: "2-digit", minute: "2-digit"}); countdown(); };
+clock(); setInterval(clock, 1e3);
+render(); if (!NAME()) askName();
+track("open", NATIVE ? "app" : standalone() ? "home" : "web");
+let lastLoad = Date.now();
+load(); loadVoice();
+setInterval(() => { const live = allPicks().some(p => st(p) === "in");
+  if (!document.hidden && Date.now() - lastLoad >= (live ? 20e3 : 60e3)) { lastLoad = Date.now(); load(); } }, 5e3);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { lastLoad = Date.now(); load(); } });
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+navigator.serviceWorker?.addEventListener?.("message", e => { if (e.data?.show) show(e.data.show); });
