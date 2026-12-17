@@ -604,7 +604,7 @@ def independence(sim: dict) -> None:
         are judged on how real matches behave, not on the simulation).
     Finch and The Number may only use a call that still holds there."""
     masks, pick = sim.pop("_masks", {}), sim.get("pick")
-    for c in (sim.get("survivors") or []) + (sim.get("machine_survivors") or []):
+    for c in sim.get("survivors") or []:
         c["is_pick"] = bool(pick) and c["id"] == pick["id"]
         c["p_if_pick_loses"] = None
         if not pick or c["is_pick"]:
@@ -730,7 +730,6 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
         # R8: the Machine decides again: of the trusted calls at the odds floor or more, the one furthest
         # above an ordinary match (Admin, 7 Dec: never the shortest price); the Jury rides along only.
         sim["survivors"] = prefer(sim.get("survivors") or [])
-        sim["machine_survivors"] = []
         if sim["survivors"]:
             sim["pick"] = sim["survivors"][0]
         else:                         # nothing it trusts is more likely than not: silent
@@ -775,7 +774,6 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
                         "questions": L2.questioned(d["_brain2"], c["id"]), "refund": c.get("refund") or None,
                         "hearing": c.get("hearing")}
             sim["survivors"] = [as_call(c) for c in M["calls"]]
-            sim["machine_survivors"] = []
             sim["v2_pool"] = True
             sim["pick"] = sim["survivors"][0] if M["pick"] else None
             sim["classification"] = "RELEVANT" if M["pick"] else "IRRELEVANT"
@@ -802,7 +800,7 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
         # where each call wins, future by future (to keep Finch and The Number free of the Machine's pick)
         from .future import _pick_mask
         sim["_masks"] = {}
-        for c in (sim.get("survivors") or []) + sim["machine_survivors"]:
+        for c in sim.get("survivors") or []:
             m = _pick_mask(sim["F"], c, CATALOG.get(c["id"].partition("@")[0], {}).get("rule"))
             if m is not None:
                 sim["_masks"][c["id"]] = np.packbits(m)
@@ -853,7 +851,7 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
                                                          "reliability", "normal", "above_normal",
                                                          "p_if_pick_loses", "is_pick", "questions", "held", "held_in",
                                                          "priced_by", "refund", "hearing")}
-                                  for c in (((sim.get("survivors") or []) + (sim.get("machine_survivors") or []))
+                                  for c in ((sim.get("survivors") or [])
                                             if sim.get("v2_pool") else
                                             ((sim.get("survivors") or [])[:8]
                                              + [l for l in (sim.get("legs") or []) if (l.get("min_odds") or 0) >= 1.45][:8]
@@ -1037,7 +1035,7 @@ def _more(r: dict, c: dict) -> list[dict]:
         if odds < 1.25:
             continue
         out.append({"id": o["id"], "label": _said(o, r), "market": o["market"], "selection": o["selection"],
-                    "odds": odds, "result": o.get("result"), "live": live_rule(r, o)})
+                    "odds": odds, "p": round(p, 3), "result": o.get("result"), "live": live_rule(r, o)})
         if len(out) == MORE:
             break
     return out
@@ -1045,14 +1043,16 @@ def _more(r: dict, c: dict) -> list[dict]:
 
 def board(doc: dict) -> dict:
     """app/latest.json: the day's board, THE MACHINE. RELEVANT matches carry the Machine's pick; the matches it
-    watched and stayed quiet on (IRRELEVANT) carry its lean. Odds and words only, no chances
-    (11 Dec 2026: Michael wants no percentages in the app). CLIMB and ANCHOR come on top (tickets.py)."""
+    watched and stayed quiet on (IRRELEVANT) carry its lean. The app shows odds and words only, never a
+    percentage (11 Dec 2026); "p" is there so the app can say how sure in words. CLIMB and ANCHOR: tickets.py."""
     def item(r, c, graded=None):
         g = graded or c
         return {k: r.get(k) for k in ("fixture_id", "kickoff", "competition", "home", "away", "home_logo",
                                        "away_logo", "final_score")} | {
             "id": c.get("id"), "market": c["market"], "selection": c["selection"], "odds": c.get("min_odds"),
             "label": _said(c, r),
+            # the calibrated chance, for the app's own words ("strong", "a long shot"); never shown as a number
+            "p": round(c["p_said"], 3) if c.get("p_said") else None,
             "result": None if g.get("withdrawn") else g.get("result"), "withdrawn": bool(c.get("withdrawn")),
             "story": r.get("story"), "live": live_rule(r, c),
             "predicted": (_pub_prediction(r["prediction"]) or {}).get("score") if r.get("prediction") else None,

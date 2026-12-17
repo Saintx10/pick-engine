@@ -265,6 +265,11 @@ async function tickets(env, ctx) {
   }
   doc.board = { date: board.date, studied: board.studied, matches: board.matches,
                 relevant: board.fixtures || [], irrelevant: board.irrelevant || [], record: board.record || null, halftime: ht, score_rule: board.score_rule || 1 };
+  // the database working for users: today's pulse, the live record, and settled calls written down
+  try {
+    await OPS.settleCalls(env, ht);
+    [doc.pulse, doc.live_record] = await Promise.all([OPS.pulse(env, board.date), OPS.liveRecord(env)]);
+  } catch {}
   return doc;
 }
 
@@ -410,7 +415,7 @@ async function liveCalls(picks, ev, ctx, env) {
     const opt = o => ({ id: o.id, label: o.label, market: o.market, selection: o.selection, odds: o.odds,
       live: { event: p.live.event, slug: p.live.slug, win: o.win, push: null } });
     out.push({ fixture_id: p.fixture_id, event: p.live.event, home: p.home, away: p.away, competition: p.competition, kickoff: p.kickoff,
-      look: c.m, at: c.at, ht: c.score, read: c.read, exact: c.exact, open, options: c.options.map(opt),
+      look: c.m, at: c.at, ht: c.score, read: c.read, exact: c.exact, open, left: open ? Math.max(1, LIVE_OPEN - (m - c.m)) : 0, options: c.options.map(opt),
       // earlier calls on the same match, so a slip that took one still follows it
       earlier: calls.slice(0, -1).map(x => ({ look: x.m, at: x.at, options: x.options.map(opt) })) });
   }
@@ -511,7 +516,7 @@ const SITE_URL = "https://the-machine.showemimomichael99.workers.dev";
 // Needs the secret GH_TOKEN (a GitHub token allowed to run this repo's Actions).
 const REPO = "Saintx10/pick-engine";
 // 11 Dec 2026: GitHub's free minutes ran out, so one night run (01:15 Lagos, no waiting inside it) and nothing else
-const ALARMS = { "15 0 * * *": ["daily.yml", { mode: "auto" }], "50 * * * *": ["daily.yml", { mode: "teamsheet" }] };
+const NIGHT = ["daily.yml", { mode: "auto" }];
 
 async function dayNeedsRedo(env) {
   try {
@@ -526,7 +531,6 @@ async function dayNeedsRedo(env) {
   } catch { return false; }
 }
 
-const DAILY_EXTRAS = {};   // 11 Dec 2026: wiki, manager watch and upgrade no longer started from here (free minutes)
 
 async function dispatch(env, workflow, inputs) {
   const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${workflow}/dispatches`, {
@@ -536,19 +540,13 @@ async function dispatch(env, workflow, inputs) {
   return r.status === 204;
 }
 
+// 00:15 UTC the night run; every hour at :50 the mechanic's check: a day without a board (or one that published
+// nothing by mistake) is run again, once an hour from 04:00 to 17:00 Lagos, so the day is never left empty
 async function ring(env, cron) {
-  const extra = cron === "50 * * * *" && env.GH_TOKEN ? DAILY_EXTRAS[new Date().getUTCHours()] : null;
-  if (extra) for (const w of extra) await dispatch(env, w, null);
-  // A day made without the blind-tested bar published nothing by mistake: the Machine redoes it itself.
+  if (!env.GH_TOKEN) return { ok: false, reason: "GH_TOKEN not set" };
   const night = [0, 1].includes(new Date().getUTCHours());   // the night run is at work (01:15-02:30 Lagos)
-  const redo = cron === "50 * * * *" && !night && await dayNeedsRedo(env);
-  if (redo) cron = "15 0 * * *";
-  else if (cron === "50 * * * *" && night) return { ok: true, skipped: "the night run is at work", extra };
-  // 11 Dec 2026: the hourly team-sheet check went with the old picks (the tickets are made once a day)
-  else if (cron === "50 * * * *") return { ok: true, skipped: "no hourly check", extra };
-  const [workflow, inputs] = ALARMS[cron] || [];
-  if (!workflow || !env.GH_TOKEN) return { ok: false, reason: env.GH_TOKEN ? "no alarm for " + cron : "GH_TOKEN not set" };
-  return { ok: await dispatch(env, workflow, inputs), extra };
+  if (cron === "50 * * * *" && (night || !await dayNeedsRedo(env))) return { ok: true, skipped: true };
+  return { ok: await dispatch(env, ...NIGHT) };
 }
 
 // ---------------------------------------------------------------------- route
@@ -685,6 +683,7 @@ export default {
       { "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'" });
     if (p.startsWith("/api/admin/")) {
       if (OPS.limited("a" + w, 60)) { ctx.waitUntil(OPS.audit(env, w, "rate_limited", p)); return OPS.json({ error: "slow down" }, 429); }
+      await ready(env);          // the user-side tables (phones, seen, calls) exist before the console reads them
       return OPS.admin(request, env, ctx, url, w);
     }
     // the night run's internal files are not for the public
@@ -752,6 +751,10 @@ export default {
     if (url.pathname === "/get-app") return getApp(ctx);
     if (url.pathname === "/api/match") return respond(await matchInfo(ctx, url.searchParams.get("slug") || "", url.searchParams.get("id") || ""), 60);
     if (url.pathname === "/api/fixtures") return respond(await fixtures(env, ctx, Math.min(1, Math.max(0, Number(url.searchParams.get("part")) || 0))), 30);
+    if (p === "/api/slip") {
+      if (request.method === "POST") { if (OPS.limited("s" + w, 12)) return OPS.json({ error: "slow down" }, 429); try { return respond(await OPS.keepSlip(env, await request.json()), 0); } catch { return respond({ error: "slip" }, 0); } }
+      return respond(await OPS.readSlip(env, url.searchParams.get("c") || ""), 300);
+    }
     if (p === "/api/tone") return respond((await OPS.tone(env)) || { mood: "steady" }, 300);
     if (url.pathname.startsWith("/api/")) return respond({ error: "unknown endpoint" }, 0);
     return OPS.harden(await env.ASSETS.fetch(request));

@@ -123,10 +123,14 @@ jobs:
         if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
         # a second try after a minute: one flaky source must never leave the night without a board
         run: python -m machine.finch run || { echo "The run failed once; trying again"; sleep 60; python -m machine.finch run; }
-      - name: Tonight's clubs as Wikipedia knows them (app/wiki.json; facts only, never a pick)
+      - name: Wikipedia, read every day (every club's manager, squad, ground; then app/wiki.json; facts only, never a pick)
         if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full' || env.MODE == 'feeds')
-        run: python -m machine.feeds.wiki board
+        # Admin rule: Wikipedia is read every day. One request a second; the board is already out by now.
+        run: python -m machine.feeds.wiki update || python -m machine.feeds.wiki board
+        timeout-minutes: 45
         continue-on-error: true
+        env:
+          WIKIMEDIA_TOKEN: ${{ secrets.WIKIMEDIA_TOKEN }}
       - name: Republish today from archived odds (no API calls)
         if: env.MODE == 'republish'
         run: python -m machine.finch republish

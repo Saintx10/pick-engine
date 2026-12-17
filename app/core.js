@@ -126,6 +126,29 @@ const slipText = legs => `MY SLIP ${odd(legs.reduce((a, l) => a * (l.odds || 1),
 // just above it. Every case gets a plain answer (see slipFor's "say"). 12 Dec (Michael): BUILD and ANOTHER draw a
 // fresh random slip each time, steered by those rules, so each tap and each phone gets its own.
 const FLOOR = 1.25, MAX_TARGET = 100000, MAX_LEGS = 10, NEAR = 0.7;
+// ------------------------------------------------------------ how sure, in words (17 Dec 2026: never a percentage)
+// "p" is the night run's calibrated chance; older boards and live calls fall back to the price
+const chance = l => Number.isFinite(l?.p) && l.p > 0 ? l.p : l?.odds > 1 ? 0.95 / l.odds : null;
+const band = l => { const p = chance(l); return p == null ? null : p >= 0.78 ? {k: "strong", word: "STRONG"} : p >= 0.70 ? {k: "solid", word: "SOLID"} : {k: "fair", word: "FAIR"}; };
+const KINDS = [["cards", "Cards", /Booking|Card|Sending Off/], ["corners", "Corners", /Corner/], ["halves", "Halves", /^1st Half|^2nd Half|Half/],
+  ["handicap", "Handicaps", /Handicap/], ["goals", "Goals", /Goal|Over|Under|GG|Score/]];
+const kindOf = l => (KINDS.find(([, , rx]) => rx.test(l?.market || "")) || ["result"])[0];
+// a slip as a whole: its chance is every leg landing (the legs are different matches)
+function outlook(legs) {
+  const ps = legs.map(chance);
+  if (!legs.length || ps.some(p => p == null)) return null;
+  const P = ps.reduce((a, b) => a * b, 1);
+  return P >= 0.6 ? {k: "steady", word: "STEADY", say: "More likely to land than not. Still football."}
+    : P >= 0.35 ? {k: "fair", word: "FAIR SHOT", say: "A real chance either way. Most nights it is close."}
+    : P >= 0.15 ? {k: "long", word: "LONG SHOT", say: "It falls more often than it lands. Stake small."}
+    : P >= 0.05 ? {k: "longer", word: "VERY LONG SHOT", say: "Most nights a slip like this falls. Only what you'd happily lose."}
+    : {k: "moon", word: "MOONSHOT", say: "For fun only. Almost every night, something on it goes wrong."};
+}
+// what the person asked for: how brave, and kinds of bet to leave out
+const PREF = {feel: store.get("bb-feel") || "balanced", avoid: new Set(JSON.parse(store.get("bb-avoid") || "[]"))};
+const savePref = () => { store.set("bb-feel", PREF.feel); store.set("bb-avoid", JSON.stringify([...PREF.avoid])); };
+const FEEL_COST = {safer: 7, balanced: 2.5, bold: 0};
+
 function slipFor(target, picks, now = Date.now()) {
   const tk = new Set(["climb", "anchor"].flatMap(k => (today()[k]?.legs || []).map(l => legKey(l.fixture_id, l.id))));
   const first = slipFrom(target, picks, now, false, tk);
@@ -148,12 +171,12 @@ function slipFrom(target, picks, now, wide, tk) {
   const games = open.map(p => {
     const R = rel.has(p.fixture_id), ch = [];
     for (const m of (p.more || []).slice(0, 6)) { const key = legKey(p.fixture_id, m.id);
-      if (m.id && m.odds >= FLOOR && m.id !== p.id && (wide || !tk.has(key)))
+      if (m.id && m.odds >= FLOOR && m.id !== p.id && (wide || !tk.has(key)) && !PREF.avoid.has(kindOf(m)))
         ch.push({p, leg: {...m, home: p.home, away: p.away, kickoff: p.kickoff, fixture_id: p.fixture_id}, key, odds: m.odds, rank: R ? 0 : 1}); }
-    if (wide && p.id && p.odds >= FLOOR) ch.push({p, leg: p, key: legKey(p.fixture_id, p.id), odds: p.odds, rank: R ? 2 : 3});
+    if (wide && p.id && p.odds >= FLOOR && !PREF.avoid.has(kindOf(p))) ch.push({p, leg: p, key: legKey(p.fixture_id, p.id), odds: p.odds, rank: R ? 2 : 3});
     return ch.sort((a, b) => a.rank - b.rank);
   }).filter(ch => ch.length).sort((a, b) => a[0].rank - b[0].rank);
-  if (!games.length) return {say: "None of the matches left has a pick at 1.25 or more.", options: [], short: true, most: 1};
+  if (!games.length) return {say: PREF.avoid.size ? "Nothing is left once those kinds of bet are left out. Let one back in and ask again." : "None of the matches left has a pick at 1.25 or more.", options: [], short: true, most: 1};
   const goal = Math.max(target, FLOOR);
   // the biggest total it can make: the best price on each of the 10 strongest matches (one pick per match)
   const most = games.map(ch => Math.max(...ch.map(c => c.odds))).sort((x, y) => y - x).slice(0, MAX_LEGS).reduce((x, y) => x * y, 1);
@@ -173,7 +196,7 @@ function slipFrom(target, picks, now, wide, tk) {
     const noise = new Map(), jit = c => { if (!noise.has(c.key)) noise.set(c.key, rnd() * 1.6); return noise.get(c.key); };
     const fix = new Map(), keys = new Set();
     recent.slice(-3).forEach(o => o.legs.forEach(c => { fix.set(c.p.fixture_id, (fix.get(c.p.fixture_id) || 0) + 1); keys.add(c.key); }));
-    const extra = c => jit(c) + (fix.get(c.p.fixture_id) || 0) * 1.5 + (keys.has(c.key) ? 2 : 0);
+    const extra = c => jit(c) + (fix.get(c.p.fixture_id) || 0) * 1.5 + (keys.has(c.key) ? 2 : 0) + (1 - (chance(c.leg) ?? 0.7)) * FEEL_COST[PREF.feel];
     const order = games.map(ch => [...ch].sort((x, y) => x.rank + jit(x) - y.rank - jit(y)));
     for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
     // the most the matches from i on can still add with r picks left, so the walk never wastes its steps on a
