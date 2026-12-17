@@ -62,6 +62,25 @@ def _pick_mask(F: dict, pick: dict | None, rule: dict | None) -> np.ndarray | No
         return None
 
 
+def reads(F: dict) -> dict:
+    """What the futures mostly say about a match: each result, over 2.5 goals, both teams scoring (shares of
+    all futures). Published with each board match so the app's lines come from the same futures as its score."""
+    hg, ag = np.asarray(F["hg"]), np.asarray(F["ag"])
+    return {"o": [round(float((hg > ag).mean()), 3), round(float((hg == ag).mean()), 3), round(float((hg < ag).mean()), 3)],
+            "over": round(float((hg + ag >= 3).mean()), 3), "btts": round(float(((hg > 0) & (ag > 0)).mean()), 3)}
+
+
+def majority_rule(F: dict):
+    """-> agree(v, btts=True): does score v (home*100+away) side with the futures' majority on goals and BTTS?"""
+    r = reads(F)
+    over, both, side = r["over"] >= 0.5, r["btts"] >= 0.5, [1, 0, -1][int(np.argmax(r["o"]))]
+
+    def agree(v, btts=True, goals=True):
+        h, a = int(v // 100), int(v % 100)
+        return int(np.sign(h - a)) == side and (not goals or (h + a >= 3) == over) and (not btts or ((h > 0 and a > 0) == both))
+    return agree
+
+
 def _own_score(cands: list, key, vals, counts, n: int) -> tuple:
     """Of the candidate scores, the one this match makes its own (see 1. above)."""
     from scipy.stats import poisson
@@ -111,6 +130,18 @@ def one_future(F: dict, branch_lams: list, rho: float, pick: dict | None = None,
         worst = min(scale * float(M[h, a]) if M is not None and h < M.shape[0] and a < M.shape[1] else c / n for M in mats)
         cands.append((worst, c / n, v))
     if cands:
+        # the score must also agree with what this match's own futures mostly say about goals (over or under
+        # 2.5) and both teams scoring, the lines the app shows beside it (17 Dec 2026); a score-settled pick
+        # already narrowed the candidates above and keeps priority, so a line only narrows further if it can
+        # when all three can't hold at once (a home win, under 2.5 and both scoring), the line nearer a coin flip gives way
+        agree, r = majority_rule(F), reads(F)
+        weak_btts = abs(r["btts"] - 0.5) <= abs(r["over"] - 0.5)
+        for keep in (agree, (lambda v: agree(v, btts=False)) if weak_btts else (lambda v: agree(v, goals=False)),
+                     lambda v: agree(v, btts=False, goals=False)):
+            fit = [c for c in cands if keep(c[2])]
+            if fit:
+                cands = fit
+                break
         best = _own_score(cands, key, vals, counts, n)
     if best is None:                      # nothing agrees with the pick at 2%+: the most common future
         i = int(np.argmax(counts))

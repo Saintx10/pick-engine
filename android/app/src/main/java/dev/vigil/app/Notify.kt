@@ -45,7 +45,7 @@ object Notify {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         val n = NotificationCompat.Builder(ctx, kind)
             .setSmallIcon(R.drawable.ic_stat)
-            .setColor(0xFFF5C518.toInt())
+            .setColor(0xFFD7FF3A.toInt())
             .setContentTitle(title).setContentText(text)
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
             .setAutoCancel(true).setContentIntent(open).build()
