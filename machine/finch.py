@@ -20,33 +20,26 @@ import json
 import os
 import math
 import re
-import time
 from datetime import date, datetime, timedelta, timezone
 
 import numpy as np
 import pandas as pd
 
-from . import db, elo
-from . import players as PL
+from . import db
 from .funnel import N
-from .v1.engine import MIN_ODDS
-from .anomaly import scan
 from .freefeed import FreeFeed
 
 
 def feed(day=None):
     """Fixtures, line-ups and results: the free feeds (ESPN and football-data.org). No paid API."""
     return FreeFeed(day=day)
-from .config import COMPETITIONS, MLS, TIMEZONE
-from .daily import (ALL_COMPS, NATIONAL_COMPS, NEUTRAL_COMPS, PICKS, ROOT, TZ, apply_elo, gather, save_dossiers,
-                    load_dossiers, window_end)
-from .decide import eligible, goalscorers, predicted_scores
+from .config import TIMEZONE
+from .daily import (ALL_COMPS, PICKS, ROOT, TZ, gather, save_dossiers, load_dossiers, window_end)
+from .decide import goalscorers
 from .history import load
 from .ingestors import football_data_org, fpl, odds_api, teamnews
-from .market import market_probs
 from .models import fit_league
 from .registry import live as live_model
-from .statlines import anchor_stats
 from .future import one_future
 from .v1 import engine as V1E
 from . import jury as JU
@@ -66,7 +59,6 @@ def prefer(survivors: list[dict]) -> list[dict]:
 from .v1 import memory_v1 as V1M
 from .v1 import score as V1S
 from .brain import ratings as RT
-from .simulate import DEFAULT_STATS, MatchExpectation
 from .teams import match
 
 CATALOG = {e["id"]: e for e in json.loads((ROOT / "machine" / "catalog" / "markets.json").read_text()) if "rule" in e}
@@ -737,9 +729,6 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
         if d.get("_brain2"):          # Admin, 7 Dec: the call furthest above an ordinary match at 1.30+, by its own price
             from .blackbox import live2 as L2
             rows = sim.get("rows") or {}
-            normal_now = {k: v.get("normal") for k, v in rows.items()}
-            if d["_brain2"].get("national"):     # an ordinary international, from the national brain's own history
-                normal_now = d["_brain2"].get("normal") or {}
             # R21 (Admin, 10 Dec 2026): the new Machine. The brain's four readings are played out at three tempos
             # (12 scenarios, 60,000 simulated matches); the pattern is what they keep saying; every selection is
             # settled on every simulated match; a pick must be backed by the pattern, hold in all 12 scenarios and

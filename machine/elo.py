@@ -230,7 +230,6 @@ def _close(a: str, b: str) -> float:
 
 def build_clubs():
     dom = domestic_matches()
-    names = sorted(set(dom["home"]) | set(dom["away"]))
     rows = [dict(date=r.date, home=r.home, away=r.away, hg=int(r.hg), ag=int(r.ag), league=r.league,
                  neutral=False, kind="dom") for r in dom.itertuples()]
     euro = [m for slug in UEFA for y in range(FIRST_YEAR, date.today().year + 1) for m in espn_year(slug, y)]

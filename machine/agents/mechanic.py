@@ -56,11 +56,14 @@ def board() -> list[dict]:
 
 def feeds() -> list[dict]:
     out = []
-    for name, s in (_json("data/v1/feeds/status.json") or {}).items():
+    # only the feeds still delivered (machine/feeds/__main__.py LIMITS), each against its own limits
+    from ..feeds.__main__ import LIMITS
+    status = _json("data/v1/feeds/status.json") or {}
+    for name, (warn, _dark) in LIMITS.items():
         if name in RETIRED:
             continue
-        age = _age_h(s.get("delivered"))
-        if age is None or age > 36:
+        age = _age_h((status.get(name) or {}).get("delivered"))
+        if age is None or age > warn * 24 + 12:
             out.append(finding("watch", f"feed '{name}' stale", hours=None if age is None else round(age, 1)))
     mr = _json("data/v1/mirror.json") or {}
     age = _age_h(mr.get("learned_at"))

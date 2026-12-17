@@ -1,5 +1,4 @@
 """The Doctrine: the Machine's mind in its own language, and Finch's restraints on it."""
-import numpy as np
 import pandas as pd
 import pytest
 

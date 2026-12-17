@@ -10,7 +10,6 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 import numpy as np
-from scipy.stats import poisson
 
 MAX_GOALS = 10
 PENALTY_SHARE = 0.10

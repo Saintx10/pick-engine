@@ -1,4 +1,3 @@
-import json
 
 from machine import players as PL
 

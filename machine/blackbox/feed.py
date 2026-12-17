@@ -72,7 +72,6 @@ def build(df: pd.DataFrame, leagues: dict | None = None) -> dict:
     step = np.vstack(rows).astype("float32")                        # [2M, len(STEP)-2]
     team = np.concatenate([d["home"].to_numpy(), d["away"].to_numpy()])
     when = np.concatenate([date, date])
-    match = np.concatenate([np.arange(M), np.arange(M)])
 
     # each club's previous LAST matches, strictly before the day
     order = np.lexsort((when, team))

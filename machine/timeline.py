@@ -12,18 +12,14 @@ test isolates the timing logic, not team strength.
 from __future__ import annotations
 
 import json
-import math
 import re
 import urllib.request
-from collections import defaultdict
-from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 from .history import CACHE as HCACHE, load
-from .simulate import MatchExpectation, simulate
 from .teams import match
 
 ROOT = Path(__file__).resolve().parents[1]

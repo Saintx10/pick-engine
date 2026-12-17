@@ -2,7 +2,6 @@
 from football-data.co.uk (free CSVs), for the top five leagues."""
 from __future__ import annotations
 
-import io
 import urllib.request
 from pathlib import Path
 

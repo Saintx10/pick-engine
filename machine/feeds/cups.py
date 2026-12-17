@@ -44,7 +44,7 @@ def _event(code: str, ev: dict) -> dict | None:
     side = {c["homeAway"]: c for c in comp["competitors"]}
     if set(side) != {"home", "away"}:
         return None
-    hid, aid = side["home"]["team"]["id"], side["away"]["team"]["id"]
+    hid = side["home"]["team"]["id"]
     g = {"hg": 0, "ag": 0, "hg1": 0, "ag1": 0, "hy": 0, "ay": 0, "hr": 0, "ar": 0}
     extra_time = False
     for d in comp.get("details") or []:
