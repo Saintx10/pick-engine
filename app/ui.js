@@ -37,11 +37,11 @@ async function load() {
 async function loadVoice() { VOICE = await get("voice.json"); if (screen === "today") renderToday(); }
 async function loadFx() {
   const live = (FX?.leagues || []).some(l => l.fixtures.some(f => f.state === "in"));
-  if (FX && Date.now() - fxAt < (live ? 60e3 : 300e3)) return;
+  if (FX && Date.now() - fxAt < (live || FX.down ? 60e3 : 300e3)) return;
   fxAt = Date.now();
   const parts = (await Promise.all([0, 1].map(i => get("api/fixtures?part=" + i)))).filter(x => x?.leagues);
   if (!parts.length) return;
-  FX = {date: parts[0].date, leagues: parts.flatMap(x => x.leagues)};
+  FX = {date: parts[0].date, leagues: parts.flatMap(x => x.leagues), down: parts.every(x => x.error)};
   if (screen === "picks") renderPicks();
   if (screen === "match" && fxOpen) renderMatch();
 }
@@ -152,7 +152,7 @@ function renderPicks() {
     else {
       const ls = FX.leagues.map(l => ({...l, list: l.fixtures.filter(f => keep(f.state === "pre" ? "" : f.state))})).filter(l => l.list.length);
       h += ls.length ? ls.map((l, i) => `<details ${i < 5 ? "open" : ""}><summary class="sec"><span class="k">${esc(l.name)}</span><span class="k">${l.list.length}</span></summary>${l.list.map(fxRow).join("")}</details>`).join("")
-        : `<p class="empty">No matches here right now.</p>`;
+        : `<p class="empty">${FX.down ? "The match list couldn't load just now. It tries again by itself within a minute; pull down to try now." : filter === "all" ? "No matches in the leagues THE MACHINE follows today." : "No matches here right now."}</p>`;
       h += `<p class="note">Every match carries THE MACHINE's own read and the lowest price worth taking. Only matches on the board get a pick.</p>`;
     }
   } else {
