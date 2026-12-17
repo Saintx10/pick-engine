@@ -590,5 +590,131 @@
   "date": "2026-12-16",
   "made_at": "2026-12-16T01:26+01:00",
   "matches": 1
+ },
+ "2026-12-17": {
+  "anchor": {
+   "chance": 0.5898,
+   "legs": [
+    {
+     "away": "Brighton & Hove Albion",
+     "chance": 0.5898,
+     "competition": "UEFA Conference League",
+     "fixture_id": 401915616,
+     "home": "Panathinaikos",
+     "id": "away-team-total-corners-under-5-5",
+     "kickoff": "2026-12-17T21:00:00+01:00",
+     "kind": "corners",
+     "label": "Brighton & Hove Albion Under 5.5 Corners",
+     "live": {
+      "event": "401915616",
+      "player": null,
+      "push": null,
+      "slug": "uefa.europa.conf",
+      "win": "(ac < 5.5)"
+     },
+     "market": "Away Team Total Corners",
+     "odds": 1.53,
+     "selection": "Under 5.5"
+    }
+   ],
+   "name": "THE ONE",
+   "odds": 1.53,
+   "result": null
+  },
+  "climb": {
+   "chance": 0.1085,
+   "legs": [
+    {
+     "away": "FC Thun",
+     "chance": 0.6161,
+     "competition": "UEFA Conference League",
+     "fixture_id": 401915615,
+     "home": "CSKA Sofia",
+     "id": "home-team-total-bookings-under-2-5",
+     "kickoff": "2026-12-17T21:00:00+01:00",
+     "kind": "cards",
+     "label": "CSKA Sofia Under 2.5 Bookings",
+     "live": {
+      "event": "401915615",
+      "player": null,
+      "push": null,
+      "slug": "uefa.europa.conf",
+      "win": "(hbk < 2.5)"
+     },
+     "market": "Home Team Total Bookings",
+     "odds": 1.46,
+     "selection": "Under 2.5"
+    },
+    {
+     "away": "Brighton & Hove Albion",
+     "chance": 0.5898,
+     "competition": "UEFA Conference League",
+     "fixture_id": 401915616,
+     "home": "Panathinaikos",
+     "id": "away-team-total-corners-under-5-5",
+     "kickoff": "2026-12-17T21:00:00+01:00",
+     "kind": "corners",
+     "label": "Brighton & Hove Albion Under 5.5 Corners",
+     "live": {
+      "event": "401915616",
+      "player": null,
+      "push": null,
+      "slug": "uefa.europa.conf",
+      "win": "(ac < 5.5)"
+     },
+     "market": "Away Team Total Corners",
+     "odds": 1.53,
+     "selection": "Under 5.5"
+    },
+    {
+     "away": "Trabzonspor",
+     "chance": 0.5703,
+     "competition": "UEFA Conference League",
+     "fixture_id": 401915622,
+     "home": "Red Star Belgrade",
+     "id": "corner-handicap-away-1-5",
+     "kickoff": "2026-12-17T21:00:00+01:00",
+     "kind": "corners",
+     "label": "Corner handicap: Trabzonspor +1.5",
+     "live": {
+      "event": "401915622",
+      "player": null,
+      "push": null,
+      "slug": "uefa.europa.conf",
+      "win": "((ac + 1.5) > hc)"
+     },
+     "market": "Corner Handicap",
+     "odds": 1.58,
+     "selection": "Away (+1.5)"
+    },
+    {
+     "away": "Kairat Almaty",
+     "chance": 0.5236,
+     "competition": "UEFA Conference League",
+     "fixture_id": 401915624,
+     "home": "FC Twente",
+     "id": "away-team-total-bookings-under-2-5",
+     "kickoff": "2026-12-17T21:00:00+01:00",
+     "kind": "cards",
+     "label": "Kairat Almaty Under 2.5 Bookings",
+     "live": {
+      "event": "401915624",
+      "player": null,
+      "push": null,
+      "slug": "uefa.europa.conf",
+      "win": "(abk < 2.5)"
+     },
+     "market": "Away Team Total Bookings",
+     "odds": 1.71,
+     "selection": "Under 2.5"
+    }
+   ],
+   "name": "THE NUMBER",
+   "odds": 6.04,
+   "result": null
+  },
+  "date": "2026-12-17",
+  "made_at": "2026-12-17T01:29+01:00",
+  "matches": 17
  }
 }
