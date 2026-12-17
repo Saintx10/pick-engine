@@ -9,6 +9,10 @@ import * as OPS from "./ops.js";
 import ADMIN_HTML from "./admin.html";
 
 // ------------------------------------------------------------------ helpers
+// The worker's own version, raised with every change to it, and the app's (app/sw.js). /api/version shows both,
+// so a deploy can be checked on the live site without the Cloudflare dashboard.
+const BUILD = "2026-12-17.2", APP_CACHE = "blackbox-v46";
+
 async function cachedFetch(url, ttl, ctx, as = "json") {
   const key = new Request("https://vigil-cache.internal/" + encodeURIComponent(url));
   const cache = typeof caches !== "undefined" ? caches.default : null;
@@ -117,17 +121,7 @@ function liveFacts(e) {
     else if (x.yellowCard || x.redCard) cards.push([mi, half, t, !!x.redCard]);
   }
   goals.sort((a, b) => a[1] - b[1] || a[0] - b[0]); cards.sort((a, b) => a[1] - b[1] || a[0] - b[0]);
-  const F = {}, n = f => goals.filter(f).length;
-  F.hg = n(g => g[2] === 1); F.ag = goals.length - F.hg; F.tg = goals.length;
-  F.hg1 = n(g => g[2] === 1 && g[1] === 1); F.ag1 = n(g => g[2] === 2 && g[1] === 1); F.tg1 = F.hg1 + F.ag1;
-  F.hg2 = F.hg - F.hg1; F.ag2 = F.ag - F.ag1; F.tg2 = F.tg - F.tg1;
-  let d = 0, hi = 0, lo = 0, run = 0, rh = 0, ra = 0, prev = 0;
-  for (const [, , t] of goals) { d += t === 1 ? 1 : -1; hi = Math.max(hi, d); lo = Math.min(lo, d);
-    run = t === prev ? run + 1 : 1; prev = t; if (t === 1) rh = Math.max(rh, run); else ra = Math.max(ra, run); }
-  Object.assign(F, { mlh: Math.max(hi, 0), mla: Math.max(-lo, 0), trh: lo < 0, tra: hi > 0, runh: rh, runa: ra,
-    fg: goals[0]?.[2] || 0, fgm: goals[0]?.[0] || 0, lg: goals.at(-1)?.[2] || 0,
-    g10: n(g => g[0] <= 10), g30: n(g => g[0] <= 30), g50: n(g => g[0] <= 50),
-    fg1: goals.find(g => g[1] === 1)?.[2] || 0, fg2: goals.find(g => g[1] === 2)?.[2] || 0 });
+  const F = goalFacts(goals);
   const cnt = (t, red, half) => cards.filter(x => x[2] === t && x[3] === red && (!half || x[1] === half)).length;
   const hy = cnt(1, false), ay = cnt(2, false), hy1 = cnt(1, false, 1), ay1 = cnt(2, false, 1);
   const hr = Math.min(cnt(1, true), 1), ar = Math.min(cnt(2, true), 1), hr1 = Math.min(cnt(1, true, 1), 1), ar1 = Math.min(cnt(2, true, 1), 1);
@@ -180,11 +174,17 @@ async function live(slugs, ctx, want) {
   for (const w of want || []) if (w.slug && w.kickoff) (days[w.slug] ||= new Set()).add(espnDay(w.kickoff));
   for (const slug of slugs) if (!days[slug]) days[slug] = new Set([d(now - 5 * 3600e3)]);   // no kickoff known: today
   const out = {}, slugOf = {};
+  let failed = 0;
   const read = async (slug, day) => {
-    try {
-      const j = await cachedFetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${slug}/scoreboard?dates=${day}`, 60, ctx, "json");
+    const url = `https://site.api.espn.com/apis/site/v2/sports/soccer/${slug}/scoreboard?dates=${day}`;
+    // 17 Dec 2026: a read that failed used to pass in silence, and every pick showed "to play" mid-match.
+    // Now it is tried a second time, and a read that still fails is counted, so the day is never built on it.
+    for (let tries = 0; tries < 2; tries++) try {
+      const j = await cachedFetch(url, 60, ctx, "json");
       for (const e of j.events || []) { const f = liveFacts(e); if (f) { out[e.id] = f; slugOf[e.id] = slug; } }
-    } catch (e) { /* that board is unavailable for a minute */ }
+      return;
+    } catch (e) { /* tried again once */ }
+    failed++;
   };
   await Promise.all(Object.entries(days).slice(0, 20).flatMap(([slug, ds]) => [...ds].map(day => read(slug, day))));
   // a match not on its expected day (moved, or filed under the day before or after): look either side once
@@ -202,6 +202,7 @@ async function live(slugs, ctx, want) {
     const teams = await summaryStats(slugOf[w.event], w.event, ctx);
     if (teams?.home && teams?.away) teamStats(f.F, teams.home, teams.away, f.state === "post" ? 90 : liveMinute(f.detail)[0]);
   }
+  Object.defineProperty(out, "failed", { value: failed });   // not sent to the app
   return out;
 }
 const STAT_NAME = new Set(Object.values(STATS).flat());
@@ -211,6 +212,47 @@ const ruleNames = l => [l?.win, l?.push].filter(Boolean).join(" ").match(/[A-Za-
 // Each ticket leg settled by the same rule the Machine grades it by.
 const sameName = (a, b) => { const n = x => x.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
   a = n(a); b = n(b); return a === b || (a.split(" ").at(-1) === b.split(" ").at(-1) && a[0] === b[0]); };
+// The goal numbers a rule can read, worked out from a list of goals [minute, half, side] (as liveFacts does).
+function goalFacts(goals) {
+  const F = {}, n = f => goals.filter(f).length;
+  F.hg = n(g => g[2] === 1); F.ag = goals.length - F.hg; F.tg = goals.length;
+  F.hg1 = n(g => g[2] === 1 && g[1] === 1); F.ag1 = n(g => g[2] === 2 && g[1] === 1); F.tg1 = F.hg1 + F.ag1;
+  F.hg2 = F.hg - F.hg1; F.ag2 = F.ag - F.ag1; F.tg2 = F.tg - F.tg1;
+  let d = 0, hi = 0, lo = 0, run = 0, rh = 0, ra = 0, prev = 0;
+  for (const [, , t] of goals) { d += t === 1 ? 1 : -1; hi = Math.max(hi, d); lo = Math.min(lo, d);
+    run = t === prev ? run + 1 : 1; prev = t; if (t === 1) rh = Math.max(rh, run); else ra = Math.max(ra, run); }
+  Object.assign(F, { mlh: Math.max(hi, 0), mla: Math.max(-lo, 0), trh: lo < 0, tra: hi > 0, runh: rh, runa: ra,
+    fg: goals[0]?.[2] || 0, fgm: goals[0]?.[0] || 0, lg: goals.at(-1)?.[2] || 0,
+    g10: n(g => g[0] <= 10), g30: n(g => g[0] <= 30), g50: n(g => g[0] <= 50),
+    fg1: goals.find(g => g[1] === 1)?.[2] || 0, fg2: goals.find(g => g[1] === 2)?.[2] || 0 });
+  return F;
+}
+const GOAL_NAMES = new Set(Object.keys(goalFacts([])));
+// 17 Dec 2026 (Michael): Monaco "0 to 4 goals" at 5-0 still read LOSING, and a first-half clean sheet at 2-2 at
+// half time read LOSING. A pick that only reads goals is settled early once no goals still to come can change it:
+// it is played out against every likely rest of the match (up to six more goals, either side, early or late, in
+// either order, in the halves still to play) and if every one ends the same way, that is its result.
+function decided(l, ev) {
+  if (!l?.win || l.player || ev.state !== "in") return false;
+  const names = ruleNames(l);
+  if (!names.length || !names.every(n => GOAL_NAMES.has(n))) return false;
+  const [mi, half] = liveMinute(ev.detail), atHT = /^HT$|half/i.test(ev.detail || "");
+  const now = atHT ? 45 : mi, halves = atHT || half === 2 ? [2] : [1, 2];
+  const goals = (ev.goals || []).map(g => g.slice(0, 3));
+  const judge = gs => { const F = { ...ev.F, ...goalFacts(gs) }; return l.push && rule(l.push, F) ? "void" : rule(l.win, F) ? "win" : "lose"; };
+  let first = null;
+  try {
+    for (let h = 0; h <= 6; h++) for (let a = 0; a + h <= 6; a++) for (const order of [1, 2]) for (const hf of halves) for (const late of [false, true]) {
+      const at = hf === 1 ? (late ? 44 : Math.min(now + 1, 44)) : (late ? 89 : Math.max(now + 1, 46));
+      const extra = [...Array(h).fill([at, hf, 1]), ...Array(a).fill([at, hf, 2])];
+      if (order === 2) extra.reverse();
+      const r = judge([...goals, ...extra]);
+      if (first === null) first = r; else if (r !== first) return false;
+      if (!h && !a) break;
+    }
+  } catch { return false; }
+  return first === "win" || first === "lose" ? first : false;
+}
 function standing(l, ev) {
   const F = { ...ev.F };
   if (l.player) {
@@ -241,6 +283,9 @@ async function tickets(env, ctx) {
   }
   const want = Object.values(byEvent).map(w => ({ ...w, names: [...w.names] }));
   const ev = slugs.length ? await live(slugs, ctx, want) : {};
+  // a match that should be on the pitch now but could not be read: this copy is not the truth, so it is not kept
+  const now = Date.now(), due = want.filter(w => { const k = Date.parse(w.kickoff); return k < now - 2 * 60e3 && k > now - 2.5 * 3600e3; });
+  const partial = (ev.failed || 0) > 0 && due.some(w => !ev[w.event]);
   const colour = (l, today) => {
     const e = today && l.live && ev[l.live.event];
     const res = RES[l.result] || null;
@@ -252,6 +297,10 @@ async function tickets(env, ctx) {
     l.later = !res && !!e && e.state === "in" && secondHalf && liveMinute(e.detail)[1] !== 2;
     l.standing = res || (e && e.state !== "pre" && e.state !== "halt" && !l.later ? standing(l.live, e) : null);
     l.waiting = !res && !!e && e.state === "in" && !l.later && l.standing === null;   // its numbers (e.g. corners) are not in yet
+    // settled before the final whistle: no goal still to come can change it (the app shows LANDED or FELL)
+    l.decided = !res && !!e && !l.later && (l.standing === "win" || l.standing === "lose") && decided(l.live, e) === l.standing;
+    // 17 Dec 2026: the board's match pages need the match's ESPN league and id for form, numbers and lineups
+    if (l.live?.slug) { l.slug = l.live.slug; l.event = l.live.event; }
     delete l.live;
   };
   for (const d of doc.days || []) for (const k of ["climb", "anchor"]) for (const l of (d[k] && d[k].legs) || []) colour(l, d === day);
@@ -265,6 +314,7 @@ async function tickets(env, ctx) {
   }
   doc.board = { date: board.date, studied: board.studied, matches: board.matches,
                 relevant: board.fixtures || [], irrelevant: board.irrelevant || [], record: board.record || null, halftime: ht, score_rule: board.score_rule || 1 };
+  if (partial) Object.defineProperty(doc, "partial", { value: true });
   // the database working for users: today's pulse, the live record, and settled calls written down
   try {
     await OPS.settleCalls(env, ht);
@@ -341,7 +391,9 @@ function readAt(p, e, m, shots) {
   // 1. what each side made so far, against what was expected of it by now
   const made = shots ? [0.32 * shots.hst + 0.06 * Math.max(shots.hs - shots.hst, 0), 0.32 * shots.ast + 0.06 * Math.max(shots.as_ - shots.ast, 0)]
                      : [0.7 * H + 0.3 * so * lh, 0.7 * A + 0.3 * so * la];
-  const lean = (x, l) => Math.min(1.6, Math.max(0.6, (x + so * l) / (2 * so * l)));
+  // 17 Dec 2026: 1.6 let one wild spell nearly double the goals it expected (Braga 3-2 at 55' got Over 6.5 at
+  // 1.57, two more goals in about half an hour); the match so far now moves the read by a third at most
+  const lean = (x, l) => Math.min(1.35, Math.max(0.65, (x + so * l) / (2 * so * l)));
   let rh = rest * lh * lean(made[0], lh), ra = rest * la * lean(made[1], la);
   // 2. the score
   const d = H - A;
@@ -349,6 +401,8 @@ function readAt(p, e, m, shots) {
   if (d >= 2) rh *= 0.9; if (d <= -2) ra *= 0.9;
   // 3. red cards
   if (hr) { rh *= 0.7; ra *= 1.25; } if (ar) { ra *= 0.7; rh *= 1.25; }
+  // and all of it together never expects more than 1.3 times the goals it expected for the time left
+  const cap = 1.3 * rest * (lh + la) / (rh + ra); if (cap < 1) { rh *= cap; ra *= cap; }
   // the rest of the match, every score
   const h2 = (e.goals || []).filter(x => x[1] === 2 && upto(x)), H2 = h2.filter(x => x[2] === 1).length, A2 = h2.length - H2;
   const ph = pois(rh), pa = pois(ra), chance = f => { let s = 0; for (let i = 0; i < 10; i++) for (let j = 0; j < 10; j++) if (f(H + i, A + j, H2 + i, A2 + j)) s += ph[i] * pa[j]; return s; };
@@ -382,8 +436,17 @@ function readAt(p, e, m, shots) {
   }
   if (hr) why.push(`${p.home} are down to ten`); if (ar) why.push(`${p.away} are down to ten`);
   if (d < 0) why.push(`${p.home} have to come out`); else if (d > 0) why.push(`${p.away} have to come out`);
-  const k = (rh + ra) / (rest * (lh + la));
-  why.push(k > 1.1 ? "it now expects more goals from here than it did before kickoff" : k < 0.9 ? "it now expects fewer goals from here than it did before kickoff" : "it expects the rest to go about as it thought before kickoff");
+  // 17 Dec 2026: the last words are about the call itself, so they never argue with it (Borac 0-3 read
+  // "it now expects more goals" and then called Under 4.5)
+  const k = (rh + ra) / (rest * (lh + la)), top = live[0], goals = x => `${x} more ${x === 1 ? "goal" : "goals"}`;
+  const over = /^(ft|2h)-over-(\d+)-5$/.exec(top?.id || ""), under = /^ft-under-(\d+)-5$/.exec(top?.id || "");
+  const more = k > 1.1 ? "it now expects more goals from here than it did before kickoff" : "", fewer = k < 0.9 ? "it now expects fewer goals from here than it did before kickoff" : "";
+  if (under) { const room = +under[1] - t;
+    why.push(`${more ? more + ", but " : fewer ? fewer + ", and " : ""}${room ? `up to ${goals(room)} still lands the call` : "no more goals lands the call"}`); }
+  else if (over) { const need = over[1] === "2h" ? +over[2] + 1 - (H2 + A2) : +over[2] + 1 - t;
+    why.push(`${fewer ? fewer + ", but " : more ? more + ", and " : ""}${goals(need)} lands the call`); }
+  else if (/again$/.test(top?.id || "")) why.push(`${more ? more + ", and " : ""}one more goal from that side lands the call`);
+  else why.push(more || fewer || "it expects the rest to go about as it thought before kickoff");
   const at = x => x ? (x[1] === 1 ? Math.min(x[0], 45) : x[0]) : 0, lg = g.at(-1)?.[2] || 0, goalAt = at(g.at(-1)), redAt = at(reds.at(-1)), ln = [lean(made[0], lh), lean(made[1], la)];
   return { score: `${H}-${A}`, say: why.join(", ").replace(/^./, c => c.toUpperCase()) + ".", exact: !!shots, options: live.slice(0, 6),
     H, A, rd: reds.length, ln, lastGoal: lg, goalAt, redAt, shots };
@@ -626,7 +689,8 @@ async function fixtures(env, ctx, part) {
   const leagues = await Promise.all((FX_PARTS[part] || []).map(async slug => {
     try {
       const days = FX_LATE.has(slug) ? [noon - 864e5, noon] : [noon];
-      const sbs = await Promise.all(days.map(t => cachedFetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${slug}/scoreboard?dates=${ymd(t)}`, 90, ctx)));
+      const one = t => cachedFetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${slug}/scoreboard?dates=${ymd(t)}`, 90, ctx);
+      const sbs = await Promise.all(days.map(t => one(t).catch(() => one(t))));   // a failed read is tried once more
       const name = sbs[0].leagues?.[0]?.name || slug, list = [], seen = new Set();
       for (const e of sbs.flatMap(sb => sb.events || [])) {
         if (seen.has(e.id)) continue; seen.add(e.id);
@@ -651,7 +715,10 @@ async function fixtures(env, ctx, part) {
   const out = { date: day, part, leagues: leagues.filter(Boolean) };
   if (failed === (FX_PARTS[part] || []).length) return { ...out, error: "fixtures unavailable" };  // never cache a total failure
   const live = out.leagues.some(l => l.fixtures.some(f => f.state === "in"));
-  ctx.waitUntil(cache.put(key, new Response(JSON.stringify(out), { headers: { "Cache-Control": `max-age=${live ? 60 : 300}` } })));
+  // 17 Dec 2026: EVERY MATCH showed 4 games, then 25: a list with leagues missing was kept for five minutes.
+  // Now a list with any league missing says so (the app keeps what it had) and is kept for 15 seconds only.
+  if (failed) out.partial = failed;
+  ctx.waitUntil(cache.put(key, new Response(JSON.stringify(out), { headers: { "Cache-Control": `max-age=${failed ? 15 : live ? 60 : 300}` } })));
   return out;
 }
 
@@ -722,6 +789,11 @@ export default {
       if (hit) return respond(await hit.json(), 0);
       try {
         const doc = await tickets(env, ctx);
+        if (doc.partial) {   // the scores could not all be read this time: the last good copy is truer
+          const last = cache && await cache.match(good);
+          if (last) return respond({ ...(await last.json()), stale: true }, 0);
+          return respond(doc, 0);
+        }
         if (cache) {
           const body = JSON.stringify(doc);
           ctx.waitUntil(Promise.all([
@@ -763,6 +835,13 @@ export default {
       return respond(await OPS.readSlip(env, url.searchParams.get("c") || ""), 300);
     }
     if (p === "/api/tone") return respond((await OPS.tone(env)) || { mood: "steady" }, 300);
+    if (p === "/api/mind") {   // THE MIND and the user numbers for the YOU screen (counts only)
+      await ready(env);
+      try { return respond(await OPS.mind(env), 120); } catch { return respond({ agents: [], brains: [], people: null }, 30); }
+    }
+    // which version of Blackbox is live (17 Dec 2026): Cloudflare's own id and time for this deploy, and the app's
+    if (p === "/api/version") return respond({ build: BUILD, app: APP_CACHE, deploy: env.CF_VERSION_METADATA ?
+      { id: env.CF_VERSION_METADATA.id, tag: env.CF_VERSION_METADATA.tag || null, at: env.CF_VERSION_METADATA.timestamp || null } : null }, 0);
     if (url.pathname.startsWith("/api/")) return respond({ error: "unknown endpoint" }, 0);
     return OPS.harden(await env.ASSETS.fetch(request));
   },

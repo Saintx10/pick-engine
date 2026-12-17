@@ -42,7 +42,11 @@ async function loadFx() {
   fxAt = Date.now();
   const parts = (await Promise.all([0, 1].map(i => get("api/fixtures?part=" + i)))).filter(x => x?.leagues);
   if (!parts.length) return;
-  FX = {date: parts[0].date, leagues: parts.flatMap(x => x.leagues), down: parts.every(x => x.error)};
+  // 17 Dec 2026: a league that could not be read this time keeps the games it showed before (EVERY MATCH went 4, then 25)
+  const got = parts.flatMap(x => x.leagues), have = new Set(got.map(l => l.slug));
+  const kept = parts.some(x => x.partial) && FX?.date === parts[0].date ? FX.leagues.filter(l => !have.has(l.slug)) : [];
+  if (parts.some(x => x.partial)) fxAt = Date.now() - 250e3;   // ask again in about a minute
+  FX = {date: parts[0].date, leagues: [...got, ...kept], down: parts.every(x => x.error)};
   if (screen === "picks") renderPicks();
   if (screen === "match" && fxOpen) renderMatch();
 }
@@ -86,7 +90,8 @@ function sayHello() {
 // ------------------------------------------------------------ TODAY
 function renderToday() {
   const B = board(), rel = B.relevant, d = today();
-  const cnt = k => rel.filter(p => k === "in" ? st(p) === "in" && !how(p) : k === "" ? st(p) === "" : how(p) === k).length;
+  // 17 Dec 2026: "landed" and "fell" count settled picks only; a pick still being played counts as live
+  const cnt = k => rel.filter(p => st(p) === k).length;
   let h = `<h1 class="hello"><button data-name>${greet()},</button><br><span>${esc(NAME() || "friend")}</span></h1>`;
   if (VOICE?.date && (VOICE.date === B.date || VOICE.date === T?.today)) h += `<div class="voice"><b>${esc(VOICE.headline)}</b><p>${esc(VOICE.line)}</p></div>`;
   else h += `<p class="dim" style="font-size:14px" id="quote">${esc(nextLine())}</p>`;
@@ -94,7 +99,7 @@ function renderToday() {
   h += `<div class="card meter"><div class="row1"><div><div class="k">TONIGHT'S BOARD</div><div class="big num" style="margin-top:8px">${rel.length}</div></div>
     <div style="text-align:right"><div class="k">${esc(fmt((B.date || T.today) + "T12:00:00Z", {weekday: "short", day: "numeric", month: "short"}).toUpperCase())}</div>
     ${B.studied ? `<div class="dim" style="font-size:12.5px;margin-top:8px">${n(B.studied, "match", "matches")} studied</div>` : ""}</div></div>
-    <div class="bar">${rel.length ? rel.map(p => `<i class="${how(p) || (st(p) === "in" ? "in" : "")}"></i>`).join("") : "<i></i>"}</div>
+    <div class="bar">${rel.length ? rel.map(p => `<i class="${st(p) === "in" ? "in" + (how(p) ? " soft " + how(p) : "") : how(p)}"></i>`).join("") : "<i></i>"}</div>
     <div class="legend"><span><b class="c-win">${cnt("win")}</b>landed</span><span><b class="c-lose">${cnt("lose")}</b>fell</span><span><b class="c-in">${cnt("in")}</b>live</span><span><b>${cnt("")}</b>to play</span></div></div>`;
   const hto = htOpen();
   if (hto.length) h += `<button class="card next alert press" style="margin-top:10px" data-go="live"><div style="min-width:0"><div class="k c-in">LIVE CALL · ${esc(hto[0].at)}</div>
@@ -173,7 +178,7 @@ function matchHtml(p) {
   const so = scoreOf(p), lean = board().irrelevant.includes(p);
   return `<button class="back" data-back>‹ BACK</button><div class="k" style="text-align:center">${esc(p.competition || "")}</div>
     <div class="face"><div class="side">${crest(p.home_logo, p.home)}<span>${esc(p.home)}</span></div>
-      <div class="score"><b class="num ${h ? "c-" + h : ""}">${sc ? esc(sc) : hhmm(p.kickoff)}</b><small>${s === "in" ? `<span class="pill live">${esc(minute(p) || "LIVE")}</span>` : s === "" ? `<span class="k">${fmt(p.kickoff, {weekday: "short", day: "numeric", month: "short"}).toUpperCase()}</span>` : `<span class="k">FULL TIME</span>`}</small></div>
+      <div class="score"><b class="num ${h ? "c-" + h : ""}">${sc ? esc(sc) : hhmm(p.kickoff)}</b><small>${s === "in" || p.state === "in" ? `<span class="pill live">${esc(minute(p) || "LIVE")}</span>` : s === "" ? `<span class="k">${fmt(p.kickoff, {weekday: "short", day: "numeric", month: "short"}).toUpperCase()}</span>` : `<span class="k">FULL TIME</span>`}</small></div>
       <div class="side">${crest(p.away_logo, p.away)}<span>${esc(p.away)}</span></div></div>
     <div class="the ${h ? "b-" + h : ""}"><div class="k">${lean ? "WHERE IT LEANS" : "THE PICK"}</div>
       <div class="pk ${h ? "c-" + h : ""}">${esc(said(p))}</div>${bkTag(p)}
@@ -187,7 +192,7 @@ function matchHtml(p) {
     ${(p.more || []).length ? `<div class="sec"><span class="k">MORE FROM THIS MATCH</span></div>` + p.more.map(m => `<div class="opt"><span><span class="w ${how(m) ? "c-" + how(m) : ""}">${esc(said(m))}</span>${bkTag(m)}</span>
         <span style="display:flex;align-items:center"><span class="x num">${odd(m.odds)}</span>${addBtn(p.fixture_id, m.id)}</span></div>`).join("") : ""}
     ${Array.isArray(p.lam) && p.lam.length === 2 ? readBlock(p.lam, p.home, p.away, sc || "", p.reads, scoreOf(p).score) : ""}
-    ${p.live?.slug ? mxBlock(p.live.slug, p.live.event || p.fixture_id, p.home, p.away) : ""}`;
+    ${(p.slug || p.live?.slug) ? mxBlock(p.slug || p.live.slug, p.event || p.live?.event || p.fixture_id, p.home, p.away) : ""}`;
 }
 function fxHtml(f) {
   const r = reads(f.lam[0], f.lam[1], f.home.name, f.away.name), sc = fxScore(f);
@@ -475,7 +480,33 @@ function applyTheme() {
 }
 function setTheme(t) { store.set("bb-theme", t); applyTheme(); track("theme", t); if (screen === "me") renderMe(); }
 sysLight?.addEventListener?.("change", () => theme() === "system" && applyTheme());
+// THE MIND and the people using Blackbox (17 Dec 2026, Michael: back in the app). Counts only, from /api/mind.
+let MIND = null, mindAt = 0;
+async function loadMind() {
+  if (Date.now() - mindAt < 120e3) return; mindAt = Date.now();
+  const m = await get("api/mind"); if (m?.agents) { MIND = m; if (screen === "me") renderMe(); }
+}
+const DOT = {ok: "c-win", watch: "c-in", fault: "c-lose"};
+function mindHtml() {
+  if (!MIND) return `<div class="sec"><span class="k">THE MIND</span></div><div class="sk"></div>`;
+  const P = MIND.people, R = P?.live_record;
+  let h = "";
+  if (P) h += `<div class="sec"><span class="k">PEOPLE USING BLACKBOX</span></div>
+    <div class="card"><div class="stats">${[["today", P.today], ["this week", P.week], ["this month", P.month], ["phones ever", P.all],
+      ["with the app", P.installed], ["alerts on", P.alerts_on], ["slips locked today", P.slips_today], ["slips this week", P.slips_week]]
+      .map(([t, v]) => `<div><b class="num">${Number(v) || 0}</b><span>${t}</span></div>`).join("")}</div>
+      ${R && R.landed + R.fell ? `<p class="dim" style="font-size:13px;margin:12px 0 0">LIVE calls this month: ${R.landed} landed, ${R.fell} fell.</p>` : ""}</div>`;
+  h += `<div class="sec"><span class="k">THE MIND</span></div><div class="card" style="padding:4px 16px">${MIND.agents.map(a =>
+    `<div class="agent"><div class="row1"><b>${esc(a.name)}</b><span class="k ${DOT[a.state] || ""}">${esc((a.state || "").toUpperCase())}</span></div>
+     <div class="dim" style="font-size:12.5px">${esc(a.role)}${a.now ? " · " + esc(a.now) : ""}</div>
+     ${a.said ? `<p style="font-size:13.5px;margin:6px 0 0">${esc(a.said)}</p>` : ""}</div>`).join("")}</div>`;
+  if (MIND.brains?.length) h += `<div class="sec"><span class="k">HOW THE BRAINS UPGRADE</span></div><div class="card" style="padding:4px 16px">${MIND.brains.map(b =>
+    `<div class="agent"><div class="row1"><b>${esc(b.name)}</b><span class="k">${b.version ? esc(b.version) : ""}</span></div>
+     <div class="dim" style="font-size:12.5px">${b.took_over ? "A new version took over this morning. " : ""}A new version took over in ${b.wins} of ${b.tries} morning tests${b.last_win ? `, last on ${esc(fmt(b.last_win + "T12:00:00Z", {day: "numeric", month: "short"}))}` : ""}.</div></div>`).join("")}</div>`;
+  return h;
+}
 function renderMe() {
+  loadMind();
   const pushOnNow = store.get("bb-push") === "1" && "Notification" in window && Notification.permission === "granted";
   $("#s-me").innerHTML = `<h2 class="title">${esc(NAME() || "You")}</h2>
     <div class="menu card" style="padding:0 16px">
@@ -486,6 +517,7 @@ function renderMe() {
       <button class="item" data-copylink><span>Share Blackbox</span><span>›</span></button></div>
     <div class="sec"><span class="k">LOOK</span></div>
     <div class="seg">${[["system", "SYSTEM"], ["light", "LIGHT"], ["dark", "DARK"]].map(([k, t]) => `<button data-theme-set="${k}" class="${theme() === k ? "on" : ""}">${t}</button>`).join("")}</div>
+    ${mindHtml()}
     <div class="sec"><span class="k">HOW IT WORKS</span></div>
     <div class="about">${HOW.map(([t, p]) => `<h3>${t}</h3><p>${p}</p>`).join("")}</div>
     <div class="care">${esc(VOICE?.care || "Bet only what you can lose. Picks are reads, never promises.")} Football always has surprises.</div>`;

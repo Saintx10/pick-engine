@@ -14,6 +14,8 @@
   "d1_databases": [{ "binding": "DB", "database_name": "blackbox", "database_id": "7cdd0927-6fbe-41fe-8b66-6eef9e8153a2" }],
   // Workers AI (free daily allowance) writes the Following newspaper
   "ai": { "binding": "AI" },
+  // this deploy's id and time (free, no setup): /api/version shows them, so the live version can be checked
+  "version_metadata": { "binding": "CF_VERSION_METADATA" },
   "assets": {
     "directory": "./app",
     "binding": "ASSETS",
