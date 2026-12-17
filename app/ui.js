@@ -19,7 +19,7 @@ const seen = {}, MX = {};
 const NAME = () => store.get("bb-name") || "";
 HOOKS.history = () => { if (screen === "history") renderHistory(); };
 
-const n = (k, one, many = one + "s") => `${k} ${k === 1 ? one : many}`;
+const n = (k, one, many = one + (/[a-z]/.test(one) ? "s" : "S")) => `${k} ${k === 1 ? one : many}`;
 const crest = (u, nm, cls = "") => u ? `<img class="${cls}" src="${esc(u)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;ph ${cls}&quot;>${esc((nm || "?")[0])}</span>'">` : `<span class="ph ${cls}">${esc((nm || "?")[0])}</span>`;
 const crestS = u => u ? `<img class="cr" src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">` : "";
 const tot = legs => legs.reduce((a, l) => a * (l.odds || 1), 1);
@@ -186,7 +186,7 @@ function matchHtml(p) {
       `<div class="opt"><span><span class="w">${esc(c.options[0].label)}</span><span class="bk">${esc(c.at)} · ${esc(c.ht)}${c.open ? " · OPEN NOW" : ""}</span></span><span style="display:flex;align-items:center"><span class="x num">${odd(c.options[0].odds)}</span>${addBtn(p.fixture_id, "ht-" + c.options[0].id)}</span></div>`).join("") : ""}
     ${(p.more || []).length ? `<div class="sec"><span class="k">MORE FROM THIS MATCH</span></div>` + p.more.map(m => `<div class="opt"><span><span class="w ${how(m) ? "c-" + how(m) : ""}">${esc(said(m))}</span>${bkTag(m)}</span>
         <span style="display:flex;align-items:center"><span class="x num">${odd(m.odds)}</span>${addBtn(p.fixture_id, m.id)}</span></div>`).join("") : ""}
-    ${Array.isArray(p.lam) && p.lam.length === 2 ? readBlock(p.lam, p.home, p.away, sc || "") : ""}
+    ${Array.isArray(p.lam) && p.lam.length === 2 ? readBlock(p.lam, p.home, p.away, sc || "", p.reads, scoreOf(p).score) : ""}
     ${p.live?.slug ? mxBlock(p.live.slug, p.live.event || p.fixture_id, p.home, p.away) : ""}`;
 }
 function fxHtml(f) {
@@ -198,17 +198,20 @@ function fxHtml(f) {
       <div class="score"><b class="num">${sc || hhmm(f.kickoff)}</b><small>${f.state === "in" ? `<span class="pill live">${esc(f.clock || "LIVE")}</span>` : f.state === "post" ? `<span class="k">FULL TIME</span>` : `<span class="k">${fmt(f.kickoff, {weekday: "short", day: "numeric", month: "short"}).toUpperCase()}</span>`}</small></div>
       <div class="side">${crest(f.away.logo, f.away.name)}<span>${esc(f.away.name)}</span></div></div>
     <div class="the"><div class="k">ITS SCORE</div><div class="pk num" style="font-size:30px">${r.score}</div><span class="bk">or ${esc(r.also.join(", "))}</span></div>
-    ${readBlock(f.lam, f.home.name, f.away.name, sc)}
+    ${readBlock(f.lam, f.home.name, f.away.name, sc, null, r.score)}
     ${f.slug ? mxBlock(f.slug, f.id, f.home.name, f.away.name) : ""}
     ${basis ? `<p class="note">${basis}</p>` : ""}
     <p class="note">A read, not a pick: only matches on tonight's board get a pick.</p>`;
 }
-function readBlock(lam, home, away, sc) {
-  const r = reads(lam[0], lam[1], home, away), max = Math.max(...r.o.map(x => x.p)), c = x => sc ? "c-" + against(x, sc) : "";
+// sc: the real score so far (each line shows how it is going); shown: THE MACHINE's score on this page. A line
+// that score contradicts is left out, so the page never says two things at once (boards before 17 Dec, frozen).
+function readBlock(lam, home, away, sc, pub, shown) {
+  const r = reads(lam[0], lam[1], home, away, pub), max = Math.max(...r.o.map(x => x.p)), c = x => sc ? "c-" + against(x, sc) : "";
+  const fits = x => !shown || against(x, shown) !== "lose";
   return `<div class="sec"><span class="k">THE MACHINE'S READ</span><span class="k">ITS PRICE</span></div>
     <div class="bars">${r.o.map(x => `<div class="barr ${x.p === max ? "top" : ""}"><span class="${c(x)}">${esc(x.label)}</span><i style="width:${Math.max(4, Math.round(x.p / max * 100))}%"></i><b>${price(x.p)}</b></div>`).join("")}</div>
     <div class="xg"><div><b>${lam[0].toFixed(1)}</b><span>${esc(home)}</span></div><div class="k">GOALS EXPECTED</div><div><b>${lam[1].toFixed(1)}</b><span>${esc(away)}</span></div></div>
-    ${[r.lean, r.goals, r.btts].map(x => `<div class="opt"><span class="w ${c(x)}">${esc(x.label)}</span><span class="x num">${price(x.p)}</span></div>`).join("")}`;
+    ${[r.lean, r.goals, r.btts].filter(fits).map(x => `<div class="opt"><span class="w ${c(x)}">${esc(x.label)}</span><span class="x num">${price(x.p)}</span></div>`).join("")}`;
 }
 function mxBlock(slug, id, home, away) {
   const k = slug + "|" + id;
@@ -447,6 +450,16 @@ const HOW = [
   ["MY SLIP", "Type the total odds you want and it builds a slip from matches not yet started. <b>ANOTHER</b> draws a new one. <b>LOCK IT</b> keeps a slip exactly as it is and follows it live."],
   ["SENDING A SLIP", "Share sends your slip as a link. Your friend taps it and the same slip opens in their Blackbox. The link holds the picks, nothing about you."],
   ["PRIVACY", "No account, no sign-up. Your name, slips and history stay on this phone. Blackbox counts visits with a random number, never who you are."]];
+// ------------------------------------------------------------ light or dark (17 Dec 2026): system by default
+const theme = () => ["light", "dark"].includes(store.get("bb-theme")) ? store.get("bb-theme") : "system";
+const sysLight = window.matchMedia ? matchMedia("(prefers-color-scheme: light)") : null;
+function applyTheme() {
+  const t = theme(), light = t === "light" || (t === "system" && !!sysLight?.matches);
+  document.documentElement.dataset.theme = light ? "light" : "dark";
+  $('meta[name="theme-color"]').content = light ? "#f4f4f0" : "#09090b";
+}
+function setTheme(t) { store.set("bb-theme", t); applyTheme(); track("theme", t); if (screen === "me") renderMe(); }
+sysLight?.addEventListener?.("change", () => theme() === "system" && applyTheme());
 function renderMe() {
   const pushOnNow = store.get("bb-push") === "1" && "Notification" in window && Notification.permission === "granted";
   $("#s-me").innerHTML = `<h2 class="title">${esc(NAME() || "You")}</h2>
@@ -456,6 +469,8 @@ function renderMe() {
       <button class="item" data-go="history"><span>My history</span><span>${n(locks().filter(x => x.date !== boardDate()).length, "SLIP")}</span></button>
       ${!NATIVE && !standalone() && (isAndroid() || isIOS()) ? `<button class="item" data-inst="${isAndroid() ? "apk" : "ios"}"><span>${isAndroid() ? "Get the app" : "Add to Home Screen"}</span><span>›</span></button>` : ""}
       <button class="item" data-copylink><span>Share Blackbox</span><span>›</span></button></div>
+    <div class="sec"><span class="k">LOOK</span></div>
+    <div class="seg">${[["system", "SYSTEM"], ["light", "LIGHT"], ["dark", "DARK"]].map(([k, t]) => `<button data-theme-set="${k}" class="${theme() === k ? "on" : ""}">${t}</button>`).join("")}</div>
     <div class="sec"><span class="k">HOW IT WORKS</span></div>
     <div class="about">${HOW.map(([t, p]) => `<h3>${t}</h3><p>${p}</p>`).join("")}</div>
     <div class="care">${esc(VOICE?.care || "Bet only what you can lose. Picks are reads, never promises.")} Football always has surprises.</div>`;
@@ -600,6 +615,8 @@ document.addEventListener("click", e => {
     else { const legs = slip().map(findLeg).filter(Boolean); shareKeys(`MY SLIP ${odd(tot(legs))}\n` + legs.map(copyLine).join("\n"), slip(), boardDate()); }
     return; }
   if ((el = on("[data-lshare]"))) { const x = locks().find(y => y.id === el.dataset.lshare); if (x) shareKeys(slipText(x.legs), x.legs.map(l => l.key), x.date, x.code); return; }
+  if ((el = on("[data-theme-set]"))) { buzz(); setTheme(el.dataset.themeSet); return; }
+  if ((el = on("[data-theme-flip]"))) { buzz(); setTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light"); return; }
   if ((el = on("[data-mode]"))) { buzz(); slipMode = el.dataset.mode; store.set("bb-slipmode", slipMode); track("slip_mode", slipMode); renderSlip(); return; }
   if ((el = on("[data-plan]"))) { buzz(); planAct(el.dataset.plan, el); return; }
   if ((el = on("[data-pset]"))) { buzz(); planSet(el.dataset.pset); return; }

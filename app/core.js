@@ -298,29 +298,44 @@ function grid(lh, la) {
   P.forEach(x => x[2] /= Z);
   return P;
 }
-function scoreFor(lh, la) {
+// The score and the lines beside it are one read (17 Dec 2026): the score is chosen inside what the lines say,
+// the leaning result, over or under 2.5 goals, both teams scoring. Where all three can't hold at once (a home
+// win, under 2.5 and both scoring), the line nearer a coin flip gives way. The brain does the same (future.py).
+function scoreFor(lh, la, L) {
   const P = grid(lh, la);
   const res = ([h, a]) => h > a ? 0 : h === a ? 1 : 2, out = [0, 0, 0];
   P.forEach(x => out[res(x)] += x[2]);
-  const side = out.indexOf(Math.max(...out)), cand = P.filter(x => res(x) === side), top = Math.max(...cand.map(x => x[2]));
+  L = L || lines(out, P.reduce((t, [h, a, v]) => t + (h + a >= 3 ? v : 0), 0), P.reduce((t, [h, a, v]) => t + (h > 0 && a > 0 ? v : 0), 0), "", "");
+  const side = L.o.indexOf([...L.o].sort((x, y) => y.p - x.p)[0]), onSide = x => res(x) === side;
+  const weakB = Math.abs(L.btts.p - 0.5) <= Math.abs(L.goals.p - 0.5);
+  const tries = [x => onSide(x) && L.goals.ok(x[0], x[1]) && L.btts.ok(x[0], x[1]),
+    x => onSide(x) && (weakB ? L.goals : L.btts).ok(x[0], x[1]), onSide, () => true];
+  const cand = tries.map(f => P.filter(f)).find(c => c.length), top = Math.max(...cand.map(x => x[2]));
   const lift = x => x[2] * x[2] / (pois(x[0], 1.45) * pois(x[1], 1.15));
   const pick = cand.filter(x => x[2] >= 0.55 * top).sort((x, y) => lift(y) - lift(x))[0];
   return {score: pick[0] + "-" + pick[1], also: P.filter(x => x !== pick).sort((x, y) => y[2] - x[2]).slice(0, 2).map(x => x[0] + "-" + x[1]), out};
 }
-// Everything else a match's numbers say, for TODAY'S FIXTURES and the match page: the result it leans to (a
-// double chance when no single result is likely enough, under 45 out of 100), goals over or under 2.5, and
-// whether both teams score. Each with THE MACHINE's own price: the lowest worth taking.
-function reads(lh, la, home, away) {
-  const P = grid(lh, la), sum = f => P.reduce((x, [h, a, v]) => x + (f(h, a) ? v : 0), 0);
-  const o = [["1", home + " to win", (h, a) => h > a], ["X", "Draw", (h, a) => h === a], ["2", away + " to win", (h, a) => a > h]].map(([k, label, ok]) => ({k, label, ok, p: sum(ok)}));
+// the three lines from the shares of each result, of over 2.5 goals and of both teams scoring
+function lines(o3, over, both, home, away) {
+  const o = [["1", home + " to win", (h, a) => h > a], ["X", "Draw", (h, a) => h === a], ["2", away + " to win", (h, a) => a > h]].map(([k, label, ok], i) => ({k, label, ok, p: o3[i]}));
   const by = [...o].sort((x, y) => y.p - x.p);
   let lean = by[0];
   if (lean.p < 0.45) { const two = [by[0], by[1]].sort((x, y) => "1X2".indexOf(x.k) - "1X2".indexOf(y.k)), ks = two.map(x => x.k).join("");
     lean = {k: ks, label: ks === "12" ? `${home} or ${away}, no draw` : ks === "1X" ? `${home} or draw` : `${away} or draw`, ok: (h, a) => two.some(x => x.ok(h, a)), p: two[0].p + two[1].p}; }
-  const over = sum((h, a) => h + a >= 3), both = sum((h, a) => h > 0 && a > 0);
   const goals = over >= 0.5 ? {label: "Over 2.5 goals", p: over, ok: (h, a) => h + a >= 3} : {label: "Under 2.5 goals", p: 1 - over, ok: (h, a) => h + a < 3};
   const btts = both >= 0.5 ? {label: "Both teams score", p: both, ok: (h, a) => h > 0 && a > 0} : {label: "Not both teams score", p: 1 - both, ok: (h, a) => !(h > 0 && a > 0)};
-  return {...scoreFor(lh, la), o, lean, goals, btts, lam: [lh, la]};
+  return {o, lean, goals, btts};
+}
+// Everything a match's numbers say, for EVERY MATCH and the match page: the result it leans to (a double chance
+// when no single result is likely enough, under 45 out of 100), goals over or under 2.5, whether both teams
+// score, and its score. Each line with THE MACHINE's own price: the lowest worth taking. A board match brings the
+// brain's own shares (pub, from the same futures as its score); others are read from their expected goals.
+function reads(lh, la, home, away, pub) {
+  const P = grid(lh, la), sum = f => P.reduce((x, [h, a, v]) => x + (f(h, a) ? v : 0), 0);
+  const ok3 = Array.isArray(pub?.o) && pub.o.length === 3 && Number.isFinite(pub.over) && Number.isFinite(pub.btts);
+  const L = ok3 ? lines(pub.o, pub.over, pub.btts, home, away)
+    : lines([sum((h, a) => h > a), sum((h, a) => h === a), sum((h, a) => a > h)], sum((h, a) => h + a >= 3), sum((h, a) => h > 0 && a > 0), home, away);
+  return {...scoreFor(lh, la, L), ...L, lam: [lh, la]};
 }
 const price = p => p > 0 ? odd(Math.max(1.01, 1 / p)) : "--";
 // how a read stands against a score ("2-1"): "win" or "lose", or "" with no score yet
@@ -329,7 +344,7 @@ const against = (x, sc) => { const m = /^(\d+)\s*-\s*(\d+)$/.exec(String(sc || "
 // and the three lines. Once the match is over (or while it's played) each line shows how it's going.
 // with the pick; older boards get it worked out here from lam.
 function scoreOf(p) {
-  const lam = Array.isArray(p?.lam) && p.lam.length === 2 && p.lam.every(Number.isFinite), s = lam ? scoreFor(p.lam[0], p.lam[1]) : {score: "", also: []};
+  const lam = Array.isArray(p?.lam) && p.lam.length === 2 && p.lam.every(Number.isFinite), s = lam ? reads(p.lam[0], p.lam[1], p.home, p.away, p.reads) : {score: "", also: []};
   if (board().score_rule >= 2 && p?.predicted) return {score: p.predicted, also: lam ? [s.score, ...s.also].filter(x => x !== p.predicted).slice(0, 2) : []};
   return s.score ? s : {score: p?.predicted || "", also: []};
 }

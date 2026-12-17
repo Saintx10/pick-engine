@@ -804,6 +804,8 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
             m = _pick_mask(sim["F"], c, CATALOG.get(c["id"].partition("@")[0], {}).get("rule"))
             if m is not None:
                 sim["_masks"][c["id"]] = np.packbits(m)
+        from .future import reads as _reads
+        sim["reads"] = _reads(sim["F"])   # what the futures mostly say, for the app's lines (same futures as the score)
         del sim["F"]  # 100,000 futures per match: keep only what is needed
         quotes = d.get("quotes") or {}
         nv = {k: q["novig"] for k, q in quotes.items() if q.get("novig")}
@@ -844,6 +846,7 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
                     rec["testimony"] = sim.get("testimony")
             if sim:
                 rec["contender"] = sim.get("contender")
+                rec["reads"] = sim.get("reads")
                 rec["lam"] = [round(v, 3) for v in sim["lam"]]
                 # every market that survived the adversary (for The Number)
                 rec["options"] = [{k: c.get(k) for k in ("id", "market", "selection", "p_said", "p_base", "p_worst", "bar",
@@ -1056,6 +1059,7 @@ def board(doc: dict) -> dict:
             "result": None if g.get("withdrawn") else g.get("result"), "withdrawn": bool(c.get("withdrawn")),
             "story": r.get("story"), "live": live_rule(r, c),
             "predicted": (_pub_prediction(r["prediction"]) or {}).get("score") if r.get("prediction") else None,
+            "reads": r.get("reads"),   # the futures' own result / over 2.5 / both-score shares, so the app's lines match the score
             "lam": r.get("lam"),   # its expected goals for each side, for the half-time reader (worker)
             "out": {side: [x["name"] for x in ((r.get("absences") or {}).get(side) or {}).get("out") or []
                            if x.get("verdict") == "key"][:4] for side in ("home", "away")},

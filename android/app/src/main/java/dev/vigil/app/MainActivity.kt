@@ -53,7 +53,7 @@ class MainActivity : AppCompatActivity() {
         }
         refresh = SwipeRefreshLayout(this).apply {
             setColorSchemeColors(Color.parseColor("#08090B"))
-            setProgressBackgroundColorSchemeColor(Color.parseColor("#F5C518"))
+            setProgressBackgroundColorSchemeColor(Color.parseColor("#D7FF3A"))
             addView(web, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
             setOnRefreshListener {
                 if (web.url?.startsWith("file:") == true) web.loadUrl(home.toString()) else web.reload()
