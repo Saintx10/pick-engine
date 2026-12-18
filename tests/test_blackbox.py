@@ -72,18 +72,22 @@ def test_r21_backed_by_the_pattern_held_everywhere_then_the_surest():
     assert SL.decide({"chances": {"1x2-home": 0.45}}, by_id, "H", "A", sims=sims(shares, story=2))["pick"] is None
 
 
-def test_the_pick_is_the_surest_thing_the_match_itself_raises():
+def test_the_pick_is_the_clearest_thing_the_match_says_never_a_near_certainty():
     from machine.sim import live as SL
     from tests.simfake import sims
     by_id = {"over-under-over-1-5": {"market": "Over/Under", "selection": "Over 1.5"},
+             "over-under-under-4-5": {"market": "Over/Under", "selection": "Under 4.5"},
              "1x2-home": {"market": "1X2", "selection": "Home"}}
-    bb = {"chances": {"over-under-over-1-5": 0.74, "1x2-home": 0.62}}
-    shares = {"over-under-over-1-5": 0.95, "1x2-home": 0.90}
-    # over 1.5 is surer, but an ordinary match gives it 0.76: this match says nothing there. Home is 0.45 normally.
-    m = SL.decide(bb, by_id, "H", "A", sims=sims(shares, story=2), normals={"over-under-over-1-5": 0.76, "1x2-home": 0.45})
+    bb = {"chances": {"over-under-over-1-5": 0.74, "over-under-under-4-5": 0.97, "1x2-home": 0.62}}
+    shares = {"over-under-over-1-5": 0.95, "over-under-under-4-5": 0.99, "1x2-home": 0.90}
+    # under 4.5 is surest and a touch above an ordinary match (0.95): it says almost nothing, the 1.03 trap.
+    # over 1.5 sits below an ordinary match. Home is 0.45 normally: that is what this match says.
+    nm = {"over-under-over-1-5": 0.76, "over-under-under-4-5": 0.95, "1x2-home": 0.45}
+    m = SL.decide(bb, by_id, "H", "A", sims=sims(shares, story=2), normals=nm)
     assert m["pick"]["id"] == "1x2-home" and m["pick"]["voice"] > 0 and m["calls"][0]["id"] == "1x2-home"
+    assert SL.clarity(0.97, 0.95) < SL.clarity(0.70, 0.55) / 4
     # nothing raised above normal: the match is silent
-    m = SL.decide(bb, by_id, "H", "A", sims=sims(shares, story=2), normals={"over-under-over-1-5": 0.80, "1x2-home": 0.70})
+    m = SL.decide(bb, by_id, "H", "A", sims=sims(shares, story=2), normals={"over-under-over-1-5": 0.80, "over-under-under-4-5": 0.99, "1x2-home": 0.70})
     assert m["pick"] is None
 
 

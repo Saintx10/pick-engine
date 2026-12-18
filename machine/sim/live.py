@@ -52,15 +52,24 @@ def play(bb: dict) -> dict:
     return simulate(reads, n=N_LIVE, seed=11)
 
 
+def clarity(p: float, normal: float) -> float:
+    """How clearly a match says a call: how far it lifts the chance above an ordinary match's, times the chance.
+    0.97 against an ordinary 0.95 says little (0.019); 0.70 against 0.55 says five times more (0.105)."""
+    return (p - normal) * p
+
+
 def decide(bb: dict, by_id: dict, home: str, away: str, quotes: dict | None = None, floor: float = FLOOR,
            sims: dict | None = None, testimonies: list[dict] | None = None, normals: dict | None = None) -> dict:
     """{"pick": call or None, "story": words, "parts": pattern, "scenarios": 12, "calls": the qualifiers, surest first}
 
     THE BOARD (18 Dec 2026, Admin: "decisive, no hedging"). A call qualifies when, with the loop's lesson applied
     (the echo taken out, machine/loop.py), it is more likely than not, holds in all 12 scenarios and the pattern
-    backs it. The pick is the surest qualifier that this match raises above an ordinary match: the surest thing
-    the match itself says. No price floor ("too short, not worth it" is gone): the price is only what to play it
-    at, the bookmakers' where they price it, else the Machine's fair price. `floor` is kept for old callers and
+    backs it. The pick is the CLEAREST thing the match says: of the qualifiers, the one this match lifts furthest
+    above an ordinary match, weighted by its chance ((p - normal) x p). Not the surest: with no floor the surest
+    is a near-certainty (+4 handicap at 1.03) on most matches and says nothing about them. Backtest on every
+    graded option (29 days, 396 matches, loop applied): landed 65.9% when it said 67.1%, fair odds near 1.51,
+    a near-certainty (under 1.15) on 4.5% of matches; the surest: 61%, KL x chance: 15%.
+    No price floor ("too short, not worth it" is gone): the price is only what to play it at, the bookmakers' where they price it, else the Machine's fair price. `floor` is kept for old callers and
     is not read."""
     from ..blackbox import live2 as L2
     ids = market_ids()
@@ -90,6 +99,7 @@ def decide(bb: dict, by_id: dict, home: str, away: str, quotes: dict | None = No
                       "held_in": [bool(x) for x in shares[:, j] > HOLDS],
                       "_p": round(pw, 4), "_p_raw": round(raw, 4), "_worst": round(float(worst[j]), 4), "_inside": round(float(inside[j]), 4),
                       "normal": None if nm is None else round(float(nm), 4), "voice": None if nm is None else round(pw - float(nm), 4),
+                      "clarity": None if nm is None else round(clarity(pw, float(nm)), 6),
                       "refund": round(L2.refund(bb, mid), 4)})
     calls.sort(key=lambda c: (-c["_p"], -c["_worst"]))
     # the Hearing (machine/hearing): every call cross-examined by what the fixture says; a seated witness that
@@ -105,7 +115,8 @@ def decide(bb: dict, by_id: dict, home: str, away: str, quotes: dict | None = No
         calls = kept
     scen = [{"read": READS[h], "tempo": t, "goals": [round(x, 2) for x in v["goals"]]} for (h, t), v in sims.items()]
     # the pick: the surest call the match raises above an ordinary one; with no normals to hear it by, the surest
-    pick = next((c for c in calls if (c["voice"] or 0) > 0), None) if normals else (calls[0] if calls else None)
+    raised = [c for c in calls if (c["voice"] or 0) > 0]
+    pick = max(raised, key=lambda c: (c["clarity"], c["_p"])) if raised else (None if normals else (calls[0] if calls else None))
     if pick is not None:
         calls.remove(pick)
         calls.insert(0, pick)

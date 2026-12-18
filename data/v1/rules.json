@@ -161,18 +161,24 @@
    "from": "2026-12-18",
    "fingerprint": "38c4a17aa7113f5b",
    "note": "Admin 18 Dec 2026: no odds floor anywhere (picks, tickets, slip, live); the pick is the surest call the match raises above an ordinary match; THE LOOP replaces the per-family correction and the mirror; correct score from the same brain as the pick."
+  },
+  {
+   "version": "R28",
+   "from": "2026-12-18",
+   "fingerprint": "749f6594236d5a58",
+   "note": "Admin 18 Dec 2026, same day: the pick is the clearest thing the match says, (chance - ordinary chance) x chance; R27 (surest raised) picked +4 handicaps at 1.03 on every match once the floor was gone."
   }
  ],
- "version": "R27",
- "fingerprint": "38c4a17aa7113f5b",
+ "version": "R28",
+ "fingerprint": "749f6594236d5a58",
  "rules": {
   "doctrine": "DOCTRINE D4\n# Written by Admin on 5 December 2026; Admin, 7 December: Admin's One at 1.50 or more, no upper limit; The Number by the same rule as every pick.\n# Admin, 7 December 2026: every call (Relevant, Irrelevant, The Number) at odds of 1.30 or more; a pick is never chosen because its price is short (\"less risky\"): among the calls it trusts, the one furthest above an ordinary match.\n# Michael, 11 December 2026: every call at odds of 1.25 or more (was 1.30).\n# Admin, 18 December 2026: no odds floor. \"This is the pick. Play it.\" A pick is never dropped because its price is short; the price is only what to play it at.\nSPEAK WHEN ABOVE NORMAL >= 0.14\nSPEAK ONLY AT ODDS >= 1.00\nLIMIT CARDS TO 3 PER DAY\nLIMIT CORNERS TO 3 PER DAY\nLIMIT OTHERS TO 3 PER DAY\nLISTEN early_prices\nLISTEN team_sheets\nLISTEN table_and_form\nLISTEN shots_and_rates\nLISTEN cup_history\nNUMBER SURE 0.50 LEGS 6 KINDS 2\nONE ODDS 1.50 OR MORE HOLD 0.90\nMUTABLE LIMIT LISTEN SPEAK\n",
   "machine": {
    "pick_bar_from": "the Doctrine's SPEAK statement",
    "choose_by": "strength (how far above an ordinary match)",
-   "decides_by": "R27 (18 Dec 2026): brain v2 (machine/blackbox/live2.py) reads the match; of the calls more likely to land than not, after THE LOOP's correction (machine/loop.py, one for every kind of bet), the surest one the match raises above an ordinary match; no odds floor, no favourite, no bet type preferred; no bookmaker numbers in the choice; the Jury is a second opinion",
+   "decides_by": "R27 (18 Dec 2026): brain v2 (machine/blackbox/live2.py) reads the match; of the calls more likely to land than not, after THE LOOP's correction (machine/loop.py, one for every kind of bet), R28: the clearest thing the match says (its lift above an ordinary match x its chance), never a near-certainty that says nothing; no odds floor, no favourite, no bet type preferred; no bookmaker numbers in the choice; the Jury is a second opinion",
    "scale": "the chance the bet wins (R18: x (1 - refund))",
-   "pick_chooses": "R27: the brain's four readings x three tempos, simulated (machine/sim); a call must be backed by the pattern and hold in all 12 scenarios; the price is the bookmaker's if known, else the fair 1/chance; of those the surest with a voice above an ordinary match",
+   "pick_chooses": "R27: the brain's four readings x three tempos, simulated (machine/sim); a call must be backed by the pattern and hold in all 12 scenarios; the price is the bookmaker's if known, else the fair 1/chance; of those raised above an ordinary match, the clearest ((chance - ordinary chance) x chance)",
    "learns_by": "THE LOOP: every night at 00:00 Lagos it forgets and relives every recorded day blind; it learns only echo and lean, never market, team or price",
    "sim": {
     "pattern": 0.5,

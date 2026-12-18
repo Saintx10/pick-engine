@@ -29,8 +29,8 @@ Brain v2 (`machine/blackbox/live2.py`, two networks averaged) reads each match f
 and the fixture's context, and gives a chance for every market. `machine/sim/live.py` plays each match out in 12
 scenarios (60,000 simulations) and keeps calls that hold in all of them.
 
-**The pick (R27, 18 Dec 2026):** of the calls that hold and are more likely to land than not, the surest one the
-match raises above an ordinary match. No odds floor, no favourite, no preferred bet type. The price is the bookmaker's
+**The pick (R28, 18 Dec 2026):** of the calls that hold, are more likely to land than not and that the match raises
+above an ordinary match, the **clearest**: how far the match lifts it above an ordinary match, times its chance. Never simply the surest: with no floor that is always a near-certainty at 1.03 that says nothing. No odds floor, no favourite, no preferred bet type. The price is the bookmaker's
 when known, else the fair 1/chance. "This is the pick. Play it." The correct score comes from the same brain's grid as
 the pick and always agrees with it; it is the score this match makes its own (chance squared over an ordinary match's),
 not simply the likeliest, which would be 1-1 almost every night.
