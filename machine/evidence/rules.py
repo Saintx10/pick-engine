@@ -22,9 +22,9 @@ def current() -> dict:
     from ..doctrine.lang import current as doctrine
     return {
         "doctrine": doctrine().text(principles=False),     # principles change no rule
-        "machine": {"pick_bar_from": "the Doctrine's SPEAK statement", "choose_by": _choose_by(), "decides_by": "R27 (18 Dec 2026): brain v2 (machine/blackbox/live2.py) reads the match; of the calls more likely to land than not, after THE LOOP's correction (machine/loop.py, one for every kind of bet), the surest one the match raises above an ordinary match; no odds floor, no favourite, no bet type preferred; no bookmaker numbers in the choice; the Jury is a second opinion",
+        "machine": {"pick_bar_from": "the Doctrine's SPEAK statement", "choose_by": _choose_by(), "decides_by": "R27 (18 Dec 2026): brain v2 (machine/blackbox/live2.py) reads the match; of the calls more likely to land than not, after THE LOOP's correction (machine/loop.py, one for every kind of bet), R28: the clearest thing the match says (its lift above an ordinary match x its chance), never a near-certainty that says nothing; no odds floor, no favourite, no bet type preferred; no bookmaker numbers in the choice; the Jury is a second opinion",
                     "scale": "the chance the bet wins (R18: x (1 - refund))",
-                    "pick_chooses": "R27: the brain's four readings x three tempos, simulated (machine/sim); a call must be backed by the pattern and hold in all 12 scenarios; the price is the bookmaker's if known, else the fair 1/chance; of those the surest with a voice above an ordinary match",
+                    "pick_chooses": "R27: the brain's four readings x three tempos, simulated (machine/sim); a call must be backed by the pattern and hold in all 12 scenarios; the price is the bookmaker's if known, else the fair 1/chance; of those raised above an ordinary match, the clearest ((chance - ordinary chance) x chance)",
                     "learns_by": "THE LOOP: every night at 00:00 Lagos it forgets and relives every recorded day blind; it learns only echo and lean, never market, team or price",
                     "sim": {"pattern": _sim("PATTERN"), "backed": _simroot("BACKED"), "holds": _simroot("HOLDS"),
                             "tempos": _simroot("TEMPOS"), "n": _sim("N_LIVE"), "engine": _engine()},
