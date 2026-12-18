@@ -13,7 +13,6 @@ window.addEventListener("error", e => track("error", String(e.message || "").sli
 
 // ------------------------------------------------------------ state
 let screen = "today", filter = "all", side = "board", openId = null, fxOpen = null, friend = null;
-let slipMode = store.get("bb-slipmode") === "plan" ? "plan" : "one";
 let VOICE = null, FX = null, fxAt = 0, built = null, builtI = 0, wanted = store.get("bb-target") || "";
 const seen = {}, MX = {};
 const NAME = () => store.get("bb-name") || "";
@@ -87,38 +86,35 @@ function sayHello() {
   fetch("api/hello", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({id: String(devId()), kind, home: standalone()})}).catch(() => {});
 }
 
-// ------------------------------------------------------------ TODAY
+// ------------------------------------------------------------ BOX: the brain at work, then the night in numbers
 function renderToday() {
   const B = board(), rel = B.relevant, d = today();
   // 17 Dec 2026: "landed" and "fell" count settled picks only; a pick still being played counts as live
   const cnt = k => rel.filter(p => st(p) === k).length;
-  let h = `<h1 class="hello"><button data-name>${greet()},</button><br><span>${esc(NAME() || "friend")}</span></h1>`;
+  Brain.update(rel);
+  let h = `<h1 class="hello"><button data-name>${greet()},</button> <span>${esc(NAME() || "friend")}</span></h1><div id="brainslot"></div>`;
+  if (!T) { $("#s-today").innerHTML = h + `<div class="sk"></div>`.repeat(3); $("#brainslot").replaceWith(Brain.el); Brain.wake(); return; }
+  const live = cnt("in");
+  h += `<div class="trio"><div><span class="k">PICKS</span><b class="num">${rel.length}</b></div>
+    <div><span class="k">LANDED</span><b class="num ${cnt("win") ? "c-win" : ""}">${cnt("win")}<span class="mute" style="font-size:15px">${cnt("lose") ? " / " + cnt("lose") : ""}</span></b></div>
+    <div><span class="k">${live ? "LIVE" : "NEXT"}</span><b class="num ${live ? "c-in" : ""}" ${live ? "" : `id="count"`} style="${live ? "" : "font-size:20px;margin-top:16px"}">${live || ""}</b></div></div>
+    <div class="bar">${rel.length ? rel.map(p => `<i class="${st(p) === "in" ? "in" + (how(p) ? " soft " + how(p) : "") : how(p)}"></i>`).join("") : "<i></i>"}</div>`;
   if (VOICE?.date && (VOICE.date === B.date || VOICE.date === T?.today)) h += `<div class="voice"><b>${esc(VOICE.headline)}</b><p>${esc(VOICE.line)}</p></div>`;
-  else h += `<p class="dim" style="font-size:14px" id="quote">${esc(nextLine())}</p>`;
-  if (!T) return void ($("#s-today").innerHTML = h + `<div class="sk"></div>`.repeat(4));
-  h += `<div class="card meter"><div class="row1"><div><div class="k">TONIGHT'S BOARD</div><div class="big num" style="margin-top:8px">${rel.length}</div></div>
-    <div style="text-align:right"><div class="k">${esc(fmt((B.date || T.today) + "T12:00:00Z", {weekday: "short", day: "numeric", month: "short"}).toUpperCase())}</div>
-    ${B.studied ? `<div class="dim" style="font-size:12.5px;margin-top:8px">${n(B.studied, "match", "matches")} studied</div>` : ""}</div></div>
-    <div class="bar">${rel.length ? rel.map(p => `<i class="${st(p) === "in" ? "in" + (how(p) ? " soft " + how(p) : "") : how(p)}"></i>`).join("") : "<i></i>"}</div>
-    <div class="legend"><span><b class="c-win">${cnt("win")}</b>landed</span><span><b class="c-lose">${cnt("lose")}</b>fell</span><span><b class="c-in">${cnt("in")}</b>live</span><span><b>${cnt("")}</b>to play</span></div></div>`;
+  else h += `<div class="voice"><p id="quote">${esc(nextLine())}</p></div>`;
   const hto = htOpen();
-  if (hto.length) h += `<button class="card next alert press" style="margin-top:10px" data-go="live"><div style="min-width:0"><div class="k c-in">LIVE CALL · ${esc(hto[0].at)}</div>
+  if (hto.length) h += `<button class="card next alert press" style="margin-top:14px" data-go="live"><div style="min-width:0"><div class="k c-in">LIVE CALL · ${esc(hto[0].at)}</div>
     <div class="m">${esc(hto[0].home)} v ${esc(hto[0].away)}: ${esc(hto[0].options[0].label)}</div></div><div class="t num c-in">${odd(hto[0].options[0].odds)}</div></button>`;
-  const up = allPicks().filter(p => p.kickoff && new Date(p.kickoff) > Date.now()).sort((a, b) => new Date(a.kickoff) - new Date(b.kickoff))[0];
-  if (up) h += `<button class="card next press" style="margin-top:10px" data-match="${up.fixture_id}"><div style="min-width:0"><div class="k">NEXT KICKOFF · ${hhmm(up.kickoff)}</div>
-    <div class="m">${esc(up.home)} v ${esc(up.away)}</div></div><div class="t num" id="count"></div></button>`;
+  h += planCard();
   h += `<div class="sec"><span class="k">TICKETS</span></div><div class="grid2">` + ["anchor", "climb"].map(k => {
     const t = d[k], has = t?.legs?.length, g = has ? group(t.legs, t.result) : null;
     return `<button class="tile press ${g ? "b-" + g.cls : ""}" data-ticket="${k}"><div class="k">${esc(T.tickets?.[k]?.name || k)}</div>
       <div><div class="o num">${has ? odd(t.odds) : "--"}</div><div class="w ${g ? "c-" + g.cls : ""}">${g ? g.word : "NONE TODAY"}${has ? " · " + n(t.legs.length, "PICK") : ""}</div></div></button>`; }).join("") + `</div>`;
-  const L = todayLocks(), mine = L.at(-1)?.legs.map(nowLeg) || slip().map(findLeg).filter(Boolean), sg = mine.length ? group(mine, null) : null;
-  h += `<button class="card next press ${sg ? "b-" + sg.cls : ""}" style="margin-top:10px" data-go="slip"><div><div class="k">MY SLIP${L.length ? " · " + L.length + " LOCKED" : ""}</div>
-    <div class="m">${mine.length ? n(mine.length, "pick") + " · " + (sg?.word || "").toLowerCase() : "Tell it the odds you want; it builds the slip"}</div>${T.pulse?.slips ? `<div class="dim sm" style="margin-top:4px">${n(T.pulse.slips, "slip")} locked across Blackbox today</div>` : ""}</div><div class="t num">${mine.length ? odd(tot(mine)) : "+"}</div></button>`;
-  h += planCard();
-  const live = allPicks().filter(p => st(p) === "in");
-  if (live.length) h += `<div class="sec"><span class="k">PLAYING NOW</span><span class="k">${live.length}</span></div>` + live.map(row).join("");
-  else if (!rel.length) h += `<p class="empty">No picks on tonight's board. Saying nothing is also a read. The next board comes with tonight's run.</p>`;
+  const order = [...rel].sort((a, b) => (st(a) === "in" ? -1 : 0) - (st(b) === "in" ? -1 : 0) || new Date(a.kickoff) - new Date(b.kickoff));
+  if (rel.length) h += `<div class="sec"><span class="k">TONIGHT</span><span class="k">${rel.length}</span></div>` + order.slice(0, 6).map(row).join("")
+    + (rel.length > 6 ? `<button class="more wide" data-go="picks">ALL ${rel.length} PICKS</button>` : "");
+  else h += `<p class="empty">No picks on tonight's board. Saying nothing is also a read. The next board comes with tonight's run.</p>`;
   $("#s-today").innerHTML = installCard() + h;
+  $("#brainslot").replaceWith(Brain.el); Brain.wake();
   countdown();
 }
 function countdown() {
@@ -127,6 +123,7 @@ function countdown() {
   if (!up) { c.textContent = ""; return; }
   const ms = new Date(up.kickoff) - Date.now(), hh = Math.floor(ms / 36e5), mm = Math.floor(ms / 6e4) % 60, ss = Math.floor(ms / 1e3) % 60;
   c.textContent = (hh ? hh + ":" : "") + String(mm).padStart(2, "0") + ":" + String(ss).padStart(2, "0");
+  c.title = `${up.home} v ${up.away}`;
 }
 
 // ------------------------------------------------------------ PICKS
@@ -401,11 +398,7 @@ function runBuild(v) {
 function renderSlip() {
   keepResults();
   const legs = slip().map(k => [k, findLeg(k)]).filter(x => x[1]), L = todayLocks(), past = locks().length - L.length;
-  let h = `<h2 class="title">My slip</h2><div class="seg">${[["one", "ONE SLIP"], ["plan", "A PLAN"]].map(([k, t]) => `<button data-mode="${k}" class="${slipMode === k ? "on" : ""}">${t}${k === "plan" && plan()?.state === "on" ? " ●" : ""}</button>`).join("")}</div>`;
-  if (slipMode === "plan") {
-    $("#s-slip").innerHTML = h + planHtml() + `<button class="btn wide" data-go="history" style="margin-top:16px">MY HISTORY${past ? ` · ${n(past, "SLIP")}` : ""}</button>`;
-    return slipBadge(legs, L);
-  }
+  let h = `<button class="back" data-back>‹ BACK</button><h2 class="title">My slip</h2>`;
   if (legs.length) {
     const ls = legs.map(x => x[1]), g = group(ls, null), ol = outlook(ls);
     h += `<div class="ticket"><div class="hd"><div><div class="k">IN PROGRESS · ${n(legs.length, "PICK")}</div><div class="o num">${odd(tot(ls))}</div></div>${pillG(g)}</div>
@@ -422,9 +415,10 @@ function renderSlip() {
   $("#s-slip").innerHTML = h;
   slipBadge(legs, L);
 }
+// the slip rides above the tabs once it holds a pick (or a slip is locked today)
 function slipBadge(legs, L) {
-  const b = $("#tabs [data-go=slip]"); b.querySelector(".badge")?.remove();
-  if (legs.length || L.length) b.insertAdjacentHTML("beforeend", `<span class="badge">${legs.length || L.length}</span>`);
+  const c = $("#slipchip"), k = legs.length || L.length;
+  c.classList.toggle("on", !!k); $("#slipn").textContent = legs.length ? odd(tot(legs.map(x => x[1]))) : k ? n(L.length, "LOCKED") : "";
 }
 // a locked slip goes to the database too (anonymous): a short code to share, and the day's pulse
 async function remember(keys, locked) {
@@ -476,7 +470,7 @@ const sysLight = window.matchMedia ? matchMedia("(prefers-color-scheme: light)")
 function applyTheme() {
   const t = theme(), light = t === "light" || (t === "system" && !!sysLight?.matches);
   document.documentElement.dataset.theme = light ? "light" : "dark";
-  $('meta[name="theme-color"]').content = light ? "#f4f4f0" : "#09090b";
+  $('meta[name="theme-color"]').content = light ? "#f3f3f0" : "#000000";
 }
 function setTheme(t) { store.set("bb-theme", t); applyTheme(); track("theme", t); if (screen === "me") renderMe(); }
 sysLight?.addEventListener?.("change", () => theme() === "system" && applyTheme());
@@ -492,35 +486,69 @@ function mindHtml() {
   const P = MIND.people, R = P?.live_record;
   let h = "";
   if (P) h += `<div class="sec"><span class="k">PEOPLE USING BLACKBOX</span></div>
-    <div class="card"><div class="stats">${[["today", P.today], ["this week", P.week], ["this month", P.month], ["phones ever", P.all],
+    <div><div class="stats">${[["today", P.today], ["this week", P.week], ["this month", P.month], ["phones ever", P.all],
       ["with the app", P.installed], ["alerts on", P.alerts_on], ["slips locked today", P.slips_today], ["slips this week", P.slips_week]]
       .map(([t, v]) => `<div><b class="num">${Number(v) || 0}</b><span>${t}</span></div>`).join("")}</div>
       ${R && R.landed + R.fell ? `<p class="dim" style="font-size:13px;margin:12px 0 0">LIVE calls this month: ${R.landed} landed, ${R.fell} fell.</p>` : ""}</div>`;
-  h += `<div class="sec"><span class="k">THE MIND</span></div><div class="card" style="padding:4px 16px">${MIND.agents.map(a =>
+  h += `<div class="sec"><span class="k">THE MIND · FIVE AGENTS</span></div><div>${MIND.agents.map(a =>
     `<div class="agent"><div class="row1"><b>${esc(a.name)}</b><span class="k ${DOT[a.state] || ""}">${esc((a.state || "").toUpperCase())}</span></div>
      <div class="dim" style="font-size:12.5px">${esc(a.role)}${a.now ? " · " + esc(a.now) : ""}</div>
      ${a.said ? `<p style="font-size:13.5px;margin:6px 0 0">${esc(a.said)}</p>` : ""}</div>`).join("")}</div>`;
-  if (MIND.brains?.length) h += `<div class="sec"><span class="k">HOW THE BRAINS UPGRADE</span></div><div class="card" style="padding:4px 16px">${MIND.brains.map(b =>
-    `<div class="agent"><div class="row1"><b>${esc(b.name)}</b><span class="k">${b.version ? esc(b.version) : ""}</span></div>
-     <div class="dim" style="font-size:12.5px">${b.took_over ? "A new version took over this morning. " : ""}A new version took over in ${b.wins} of ${b.tries} morning tests${b.last_win ? `, last on ${esc(fmt(b.last_win + "T12:00:00Z", {day: "numeric", month: "short"}))}` : ""}.</div></div>`).join("")}</div>`;
+  return h;
+}
+// ------------------------------------------------------------ CORE: every phone is an admin (18 Dec 2026)
+// The Machine, open: how it teaches itself (app/brain.json, written each night by machine/showcase.py), what it
+// did tonight, the five agents and the people using it (/api/mind, counts only), and this phone's own controls.
+let BJ = null, bjAt = 0;
+async function loadBrainJson() {
+  if (Date.now() - bjAt < 300e3) return; bjAt = Date.now();
+  const d = await get("brain.json"); if (d) { BJ = d; if (screen === "me") renderMe(); }
+}
+const VERSE = [
+  ["I", "It says.", "Every night it names what it believes, and how strongly."],
+  ["II", "The world answers.", "Ninety minutes later the pitch replies. Nothing is argued with."],
+  ["III", "It weighs the gap.", "Every promise is laid beside its answer. Where it said more than came, it learns to say less."],
+  ["IV", "It bends, carefully.", "A correction is tried on nights it never saw. If it doesn't read them better, it is thrown away."],
+  ["V", "It duels at dawn.", "Each morning every brain is rebuilt from nothing and meets the old one, blind. The better reader keeps the chair."],
+  ["VI", "It forgets slowly.", "A night three weeks gone weighs half of last night. The newest answers speak loudest."]];
+function loopHtml() {
+  const B = BJ, R = B?.run;
+  let h = `<div class="sec"><span class="k">THE LOOP · HOW IT TEACHES ITSELF</span></div>
+    <div class="verse">${VERSE.map(([i, b, t]) => `<p><i>${i}</i><span><b>${b}</b> ${t}</span></p>`).join("")}</div>`;
+  h += `<div class="sec"><span class="k">THE BEND</span><span class="k">DRAG IT</span></div>
+    <div id="loopslot" class="loop"></div>
+    <div class="slide"><span>SAID</span><input type="range" id="loopm" min="0" max="100" value="100" aria-label="From what it said to the bent reading"><span>BENT</span></div>
+    <p class="note">Across: what it said. Up: what landed. The dotted line is the truth. Red, it said too much; green, too little. Slide to see the bend it uses now.</p>`;
+  if (B?.nights?.length) h += `<div class="sec"><span class="k">THE LAST ${B.nights.length} NIGHTS</span><span class="k">ONE SQUARE, ONE PICK</span></div>
+    <div class="cells">${B.nights.map(x => { const k = Math.min(12, x.picks), w = Math.round(x.landed / x.picks * k);
+      return `<div title="${esc(fmt(x.day + "T12:00:00Z", {day: "numeric", month: "short"}))}: ${x.landed} of ${x.picks}">${Array.from({length: k}, (_, i) => `<i class="${i < w ? "w" : "l"}"></i>`).join("")}</div>`; }).join("")}</div>`;
+  const brains = B?.brains?.length ? B.brains : MIND?.brains || [];
+  if (brains.length) h += `<div class="sec"><span class="k">THE DAWN DUELS</span><span class="k">LIT · THE NEW ONE WON</span></div>` + brains.map(b =>
+    `<div class="agent"><div class="row1"><b>${esc(b.name)}</b><span class="k">${b.version ? esc(b.version) : ""}</span></div><div class="duel">${Array.from({length: b.tries || 0}, (_, i) => `<i class="${i >= (b.tries || 0) - (b.wins || 0) ? "on" : ""}"></i>`).join("")}</div></div>`).join("");
+  if (R) h += `<div class="sec"><span class="k">TONIGHT'S RUN</span><span class="k">${R.at ? esc(hhmm(R.at)) : ""}</span></div>
+    <div class="trio"><div><span class="k">READ</span><b class="num">${R.read || 0}</b></div><div><span class="k">FUTURES</span><b class="num" style="font-size:20px;margin-top:16px">${((R.read || 0) * (R.futures_each || 60000)).toLocaleString("en")}</b></div><div><span class="k">PICKED</span><b class="num">${R.picks || 0}</b></div></div>`;
   return h;
 }
 function renderMe() {
-  loadMind();
+  loadMind(); loadBrainJson();
   const pushOnNow = store.get("bb-push") === "1" && "Notification" in window && Notification.permission === "granted";
-  $("#s-me").innerHTML = `<h2 class="title">${esc(NAME() || "You")}</h2>
-    <div class="menu card" style="padding:0 16px">
+  $("#s-me").innerHTML = `<h2 class="title">Core</h2><p class="sub">Every phone is an admin. This is the Machine, open.</p>
+    ${loopHtml()}
+    ${mindHtml()}
+    <div class="sec"><span class="k">YOUR BOX</span></div>
+    <div class="menu">
       <button class="item" data-name><span>Your name</span><span>${esc(NAME() || "SET")}</span></button>
       <button class="item" ${pushOnNow ? "" : "data-notify"}><span>Live call alerts</span><span>${pushOnNow ? "ON" : "TURN ON"}</span></button>
+      <button class="item" data-go="slip"><span>My slip</span><span>›</span></button>
       <button class="item" data-go="history"><span>My history</span><span>${n(locks().filter(x => x.date !== boardDate()).length, "SLIP")}</span></button>
       ${!NATIVE && !standalone() && (isAndroid() || isIOS()) ? `<button class="item" data-inst="${isAndroid() ? "apk" : "ios"}"><span>${isAndroid() ? "Get the app" : "Add to Home Screen"}</span><span>›</span></button>` : ""}
       <button class="item" data-copylink><span>Share Blackbox</span><span>›</span></button></div>
     <div class="sec"><span class="k">LOOK</span></div>
     <div class="seg">${[["system", "SYSTEM"], ["light", "LIGHT"], ["dark", "DARK"]].map(([k, t]) => `<button data-theme-set="${k}" class="${theme() === k ? "on" : ""}">${t}</button>`).join("")}</div>
-    ${mindHtml()}
     <div class="sec"><span class="k">HOW IT WORKS</span></div>
     <div class="about">${HOW.map(([t, p]) => `<h3>${t}</h3><p>${p}</p>`).join("")}</div>
     <div class="care">${esc(VOICE?.care || "Bet only what you can lose. Picks are reads, never promises.")} Football always has surprises.</div>`;
+  Loop.mount($("#loopslot"), BJ?.curve, $("#loopm"));
 }
 
 // ------------------------------------------------------------ sheets: tickets, friends' slips, install steps
@@ -581,21 +609,37 @@ function render() {
   if (screen === "today") renderToday();
   if (screen === "picks") renderPicks();
   if (screen === "live") renderLive();
+  if (screen === "plan" && !($("#s-plan").contains(document.activeElement) && document.activeElement.tagName === "INPUT")) renderPlan();
   if (!$("#s-slip").contains(document.activeElement) || document.activeElement.tagName !== "INPUT") renderSlip();
   if (screen === "history") renderHistory();
   if (screen === "me") renderMe();
   if (screen === "match") { const y = window.scrollY; renderMatch(); window.scrollTo(0, y); }
 }
+// moving between screens: a view transition (direction-aware) where the phone has one, a quiet rise where it
+// doesn't; the contents arrive in order once, not on every refresh
+const TABS = ["today", "picks", "live", "plan", "me"];
+const tabOf = t => t === "history" || t === "slip" ? "plan" : t === "match" ? "picks" : t;
+function lit(t) {
+  const i = TABS.indexOf(tabOf(t)), l = $("#tabs .lit"); if (!l) return;
+  l.style.opacity = i < 0 ? 0 : 1; if (i >= 0) l.style.transform = `translateX(${i * 100}%)`;
+}
 function go(t, back) {
   if (t === screen && t !== "match") { window.scrollTo({top: 0, behavior: "smooth"}); return; }
   if (!back) history.pushState({screen: t, openId, fxOpen}, "");
-  screen = t; track("tab", t);
-  $$(".screen").forEach(s => s.classList.toggle("on", s.id === "s-" + t));
-  $$("#tabs [data-go]").forEach(b => b.classList.toggle("on", b.dataset.go === t || (t === "history" && b.dataset.go === "slip")));
-  document.body.dataset.screen = t;
-  if (t === "history") settlePast();
-  render();
-  window.scrollTo(0, 0);
+  const fwd = !back && TABS.indexOf(tabOf(t)) >= TABS.indexOf(tabOf(screen));
+  document.documentElement.dataset.dir = fwd ? "fwd" : "back";
+  const swap = () => {
+    screen = t; track("tab", t);
+    $$(".screen").forEach(x => { x.classList.toggle("on", x.id === "s-" + t); x.classList.toggle("enter", false); });
+    $$("#tabs [data-go]").forEach(x => x.classList.toggle("on", x.dataset.go === tabOf(t)));
+    lit(t); document.body.dataset.screen = t;
+    if (t === "history") settlePast();
+    render();
+    window.scrollTo(0, 0);
+    const el = $("#s-" + t); el.classList.add("enter"); setTimeout(() => el.classList.toggle("enter", false), 800);
+  };
+  if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches && !document.hidden) document.startViewTransition(swap);
+  else swap();
 }
 function openMatch(fid) { openId = fid; fxOpen = null; track("match", String(fid)); go("match"); }
 function openFx(id) { openId = null; fxOpen = id; track("fixture", String(id)); go("match"); }
@@ -667,10 +711,10 @@ document.addEventListener("click", e => {
   if ((el = on("[data-lshare]"))) { const x = locks().find(y => y.id === el.dataset.lshare); if (x) shareKeys(slipText(x.legs), x.legs.map(l => l.key), x.date, x.code); return; }
   if ((el = on("[data-theme-set]"))) { buzz(); setTheme(el.dataset.themeSet); return; }
   if ((el = on("[data-theme-flip]"))) { buzz(); setTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light"); return; }
-  if ((el = on("[data-mode]"))) { buzz(); slipMode = el.dataset.mode; store.set("bb-slipmode", slipMode); track("slip_mode", slipMode); renderSlip(); return; }
   if ((el = on("[data-plan]"))) { buzz(); planAct(el.dataset.plan, el); return; }
   if ((el = on("[data-pset]"))) { buzz(); planSet(el.dataset.pset); return; }
-  if ((el = on("[data-plango]"))) { buzz(); slipMode = "plan"; store.set("bb-slipmode", "plan"); go("slip"); return; }
+  if ((el = on("[data-plango]"))) { buzz(); go("plan"); return; }
+  if ((el = on("[data-pstep]"))) { buzz(); planStep(el.dataset.pstep); return; }
   if ((el = on("[data-feel]"))) { buzz(); PREF.feel = el.dataset.feel; savePref(); if (built) runBuild(wanted); else renderSlip(); return; }
   if ((el = on("[data-avoid]"))) { buzz(); const k = el.dataset.avoid; PREF.avoid.has(k) ? PREF.avoid.delete(k) : PREF.avoid.add(k); savePref(); if (built) runBuild(wanted); else renderSlip(); return; }
   if ((el = on("[data-inst]"))) { buzz(); const a = el.dataset.inst; track("install", a);
@@ -698,7 +742,7 @@ document.addEventListener("pointerdown", e => {
 }, {passive: true});
 let tx = null;
 document.addEventListener("touchstart", e => { const p = e.touches[0];
-  tx = {x: p.clientX, y: p.clientY, top: window.scrollY <= 0, free: !e.target.closest(".chips,.seg,input,#sheet,#hi,.tabs")}; }, {passive: true});
+  tx = {x: p.clientX, y: p.clientY, top: window.scrollY <= 0, free: !e.target.closest(".chips,.seg,input,#sheet,#hi,.tabs,.brain,.loop,.pace,.stepper")}; }, {passive: true});
 document.addEventListener("touchmove", e => {
   if (!tx || NATIVE) return;   // the Android app has its own pull-to-refresh
   const p = e.touches[0], dy = p.clientY - tx.y;
@@ -718,7 +762,7 @@ document.addEventListener("touchend", e => {
 }, {passive: true});
 
 // ------------------------------------------------------------ start
-window.show = t => go({picks: "picks", live: "live", tickets: "today", slip: "slip", history: "history", about: "me", me: "me"}[t] || "today");
+window.show = t => go({picks: "picks", live: "live", tickets: "today", plan: "plan", slip: "slip", history: "history", about: "me", me: "me", core: "me"}[t] || "today");
 history.replaceState({screen: "today"}, "");
 if (location.hash.startsWith("#s=")) { friend = readSlipLink(location.hash); history.replaceState({screen: "today"}, "", SITE()); }
 else if (/^#c=[A-Za-z0-9]{4,12}$/.test(location.hash)) {
@@ -728,7 +772,7 @@ else if (/^#c=[A-Za-z0-9]{4,12}$/.test(location.hash)) {
 else if (location.hash.length > 1) show(location.hash.slice(1));
 const clock = () => { $("#clock").textContent = fmt(Date.now(), {hour: "2-digit", minute: "2-digit"}); countdown(); };
 clock(); setInterval(clock, 1e3);
-render(); if (!NAME()) askName();
+render(); lit("today"); if (!NAME()) askName();
 track("open", NATIVE ? "app" : standalone() ? "home" : "web");
 let lastLoad = Date.now();
 load(); loadVoice();

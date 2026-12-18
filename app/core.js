@@ -46,7 +46,7 @@ function group(legs, result) {
 
 // ------------------------------------------------------------ the day (state is filled by ui.js)
 let T = null;
-const ORDER = ["today", "picks", "live", "slip", "me"];
+const ORDER = ["today", "picks", "live", "plan", "me"];
 const board = () => T?.board || {relevant: [], irrelevant: []};
 const allPicks = () => [...board().relevant, ...board().irrelevant];
 const today = () => (T?.days || []).find(d => d.date === T.today) || {};

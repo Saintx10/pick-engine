@@ -7,7 +7,8 @@ played. Users see the **Blackbox** app; everything else is a black box, visible 
 ## Admin's standing rules (never undo them)
 1. **No Dixon-Coles, anywhere.** The simulator needs the brain's learned scorelines and refuses to run without them.
 2. **A published pick is final** (`FROZEN = True` in `machine/finch.py`); later checks are recorded only.
-3. **The Reader is paused** (`ON = False` in `machine/reader.py`).
+3. **The Reader reads team news every night** (`ON = True` in `machine/reader.py`, back on 18 Dec 2026): injuries,
+   suspensions and manager changes reach the picks; it spends at most $0.60 a night and $22 in all, then stops by itself.
 4. **Wikipedia is read every day** (`machine/feeds/wiki.py`): facts, never a calculation.
 
 ## How it runs by itself
@@ -41,14 +42,18 @@ blind log-loss. The minimum price shown to users is set from the corrected chanc
 Night reports are filed with the worker (`AGENT_KEY`) and kept out of the repository (`data/agents/`, gitignored).
 
 ## Blackbox (users) and Control (admin)
-- `app/index.html`, `app/core.js` (logic), `app/ui.js` (interface): Today, Picks, Live, Slip, You.
+- `app/index.html`, `app/core.js` (logic), `app/ui.js` (interface): BOX, PICKS, LIVE, PLAN, CORE, with My slip one tap
+  away on the chip. BOX shows the brain itself (`app/brain.js`): every pick orbits the cube, the futures it ran stream
+  into them, and tapping a pick opens its scoreline field. CORE is the Machine opened to every phone, read-only: how it
+  teaches itself (the bend between what it said and what landed, to drag), the last nights, the dawn duels and the
+  agents. It reads `app/brain.json`, written each night by `machine/showcase.py` (counts and words only).
 - `/admin` (served from `worker/admin.html`, never a public file): users and analytics, the five agents,
   the security audit, the machine's internal files. Internal JSON in `app/` returns 404 to the public.
 - Slip: ask THE MACHINE for a slip (target odds, how brave, what to leave out); it answers in words
   (STRONG/SOLID/FAIR per pick, STEADY to MOONSHOT per slip). No percentages are ever shown.
-- Plan: a start, a goal and what each step pays. THE MACHINE lays out the ladder (roll every win on, or bank half),
-  says in words how long a shot the whole plan is and the biggest goal it calls a fair shot, builds and locks each
-  step's slip, and settles it from the results: a landed step moves the money on, a fallen one ends the plan.
+- Plan: a start, a goal and a pace (CALM 1.50, STEADY 2.00, BOLD 3.00). THE MACHINE stacks the tower (roll every win on,
+  or bank half), counts the days it should take from how many kickoff windows a day can carry a step, says in words how
+  long a shot it is, and picks every step itself from the earliest window (or an open live call that pays it), and settles it from the results: a landed step moves the money on, a fallen one ends the plan.
   It all stays on the phone (`app/plan.js`).
 - Live: one line of where things stand, then one card per match: why THE MACHINE called, its call and the
   minutes left to take it (other options fold away). Your matches come first, five calls show before SHOW ALL,

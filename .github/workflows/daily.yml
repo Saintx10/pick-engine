@@ -30,6 +30,8 @@ jobs:
       FOOTBALL_DATA_ORG_KEY: ${{ secrets.FOOTBALL_DATA_ORG_KEY }}
       # files the five agents' reports with the worker (admin console); also unlocks /api/headlines
       AGENT_KEY: ${{ secrets.AGENT_KEY }}
+      # the Reader (team news before the picks; machine/reader.py, inside NIGHT_CAP and TOTAL_CAP)
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       GITHUB_TOKEN: ${{ github.token }}
       MODE: ${{ github.event.inputs.mode || 'auto' }}
       VIGIL_REBUILD_DAY: ${{ github.event.inputs.rebuild == 'yes' && '1' || '0' }}
@@ -151,6 +153,10 @@ jobs:
         if: env.SKIP != 'true'
         continue-on-error: true
         run: python -m machine.agents night
+      - name: The brain, shown to every user (app/brain.json; counts and chances only; machine/showcase.py)
+        if: env.SKIP != 'true'
+        continue-on-error: true
+        run: python -m machine.showcase
       - name: Save the Machine's memory
         if: env.SKIP != 'true'
         run: |
