@@ -7,9 +7,9 @@
   "compatibility_date": "2026-11-01",
   // keep variables set in the Cloudflare dashboard (e.g. GH_TOKEN) across deploys
   "keep_vars": true,
-  // alarm clock (UTC): 00:05 midnight run (+00:35 retry), Monday shadow review, hourly team-sheet watch
-  // and every minute: THE MACHINE watches the matches being played and sends LIVE alerts
-  "triggers": { "crons": ["15 0 * * *", "50 * * * *", "* * * * *"] },
+  // alarm clock (UTC): 23:00 = 00:00 Lagos, the night run (the Machine relearns everything, every night);
+  // :50 every hour the mechanic's check; and every minute the five agents' duties and the LIVE watch
+  "triggers": { "crons": ["0 23 * * *", "50 * * * *", "* * * * *"] },
   // the blackbox database: live calls, alert subscriptions, the user count (worker/index.js, "the database")
   "d1_databases": [{ "binding": "DB", "database_name": "blackbox", "database_id": "7cdd0927-6fbe-41fe-8b66-6eef9e8153a2" }],
   // Workers AI (free daily allowance) writes the Following newspaper

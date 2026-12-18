@@ -3,26 +3,11 @@ import json
 from machine.agents import archivist, envoy, sentinel, strategist as SG
 
 
-def test_calibration_global_lowers_an_overconfident_chance():
-    SG._CACHE["s"] = {"adopted": "global", "a": -0.11, "b": 0.95}
-    assert SG.chance(0.75) < 0.75
+def test_strategist_applies_the_loop_the_same_for_every_kind_of_bet():
+    SG._CACHE["s"] = {"adopted": "loop", "lean": -0.1, "echo": 0.85}
+    assert SG.chance(0.75, "Total Corners", 0.6) == SG.chance(0.75, "1X2", 0.6) < 0.75
     SG._CACHE["s"] = {"adopted": "none"}
-    assert SG.chance(0.75) == 0.75
-
-
-def test_strategist_adopts_only_what_wins_the_blind_test():
-    rows = []
-    for d in range(20):
-        for i in range(60):            # says 0.75, lands 0.60: a correction must win the blind test
-            rows.append({"day": f"2026-11-{d + 1:02d}", "fam": "Corners", "p": 0.75, "won": int(i % 5 < 3)})
-    s = SG.learn(rows, write=False)
-    assert s["adopted"] in ("global", "family") and s["scores"][s["adopted"]] < s["scores"]["none"]
-
-
-def test_calibrated_price_is_honest(monkeypatch):
-    SG._CACHE["s"] = {"adopted": "family", "family_offset": {"Corners": -0.10}, "global_offset": 0.0}
-    assert abs(SG.chance(0.80, "Total Corners") - 0.70) < 1e-9
-    assert SG.chance(0.80, "1X2") == 0.80
+    assert SG.chance(0.75, "1X2", 0.6) == 0.75
 
 
 def test_sentinel_finds_and_redacts_a_leaked_secret(tmp_path, monkeypatch):

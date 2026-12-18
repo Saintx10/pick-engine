@@ -155,18 +155,25 @@
    "from": "2026-12-12",
    "fingerprint": "2724048a29335b49",
    "note": "Michael 11 Dec: the judge and the school are gone. The mirror takes their place: one correction for how sure the Machine is, the same for every kind of bet, used only when a blind test on the last week says it reads better. The brains duel every day on the last two weeks, and a new brain takes over only if it reads them better."
+  },
+  {
+   "version": "R27",
+   "from": "2026-12-18",
+   "fingerprint": "38c4a17aa7113f5b",
+   "note": "Admin 18 Dec 2026: no odds floor anywhere (picks, tickets, slip, live); the pick is the surest call the match raises above an ordinary match; THE LOOP replaces the per-family correction and the mirror; correct score from the same brain as the pick."
   }
  ],
- "version": "R26",
- "fingerprint": "2724048a29335b49",
+ "version": "R27",
+ "fingerprint": "38c4a17aa7113f5b",
  "rules": {
-  "doctrine": "DOCTRINE D4\n# Written by Admin on 5 December 2026; Admin, 7 December: Admin's One at 1.50 or more, no upper limit; The Number by the same rule as every pick.\n# Admin, 7 December 2026: every call (Relevant, Irrelevant, The Number) at odds of 1.30 or more; a pick is never chosen because its price is short (\"less risky\"): among the calls it trusts, the one furthest above an ordinary match.\n# Michael, 11 December 2026: every call at odds of 1.25 or more (was 1.30).\nSPEAK WHEN ABOVE NORMAL >= 0.14\nSPEAK ONLY AT ODDS >= 1.25\nLIMIT CARDS TO 3 PER DAY\nLIMIT CORNERS TO 3 PER DAY\nLIMIT OTHERS TO 3 PER DAY\nLISTEN early_prices\nLISTEN team_sheets\nLISTEN table_and_form\nLISTEN shots_and_rates\nLISTEN cup_history\nNUMBER SURE 0.50 LEGS 6 KINDS 2\nONE ODDS 1.50 OR MORE HOLD 0.90\nMUTABLE LIMIT LISTEN SPEAK\n",
+  "doctrine": "DOCTRINE D4\n# Written by Admin on 5 December 2026; Admin, 7 December: Admin's One at 1.50 or more, no upper limit; The Number by the same rule as every pick.\n# Admin, 7 December 2026: every call (Relevant, Irrelevant, The Number) at odds of 1.30 or more; a pick is never chosen because its price is short (\"less risky\"): among the calls it trusts, the one furthest above an ordinary match.\n# Michael, 11 December 2026: every call at odds of 1.25 or more (was 1.30).\n# Admin, 18 December 2026: no odds floor. \"This is the pick. Play it.\" A pick is never dropped because its price is short; the price is only what to play it at.\nSPEAK WHEN ABOVE NORMAL >= 0.14\nSPEAK ONLY AT ODDS >= 1.00\nLIMIT CARDS TO 3 PER DAY\nLIMIT CORNERS TO 3 PER DAY\nLIMIT OTHERS TO 3 PER DAY\nLISTEN early_prices\nLISTEN team_sheets\nLISTEN table_and_form\nLISTEN shots_and_rates\nLISTEN cup_history\nNUMBER SURE 0.50 LEGS 6 KINDS 2\nONE ODDS 1.50 OR MORE HOLD 0.90\nMUTABLE LIMIT LISTEN SPEAK\n",
   "machine": {
    "pick_bar_from": "the Doctrine's SPEAK statement",
    "choose_by": "strength (how far above an ordinary match)",
-   "decides_by": "brain v2 (machine/blackbox/live2.py): of the calls at its own price of 1.30 or more that are more likely to land than not, the one furthest above an ordinary match, if it clears the Doctrine's bar; never chosen because its price is short; no bookmaker numbers in the choice; the Jury is a second opinion",
+   "decides_by": "R27 (18 Dec 2026): brain v2 (machine/blackbox/live2.py) reads the match; of the calls more likely to land than not, after THE LOOP's correction (machine/loop.py, one for every kind of bet), the surest one the match raises above an ordinary match; no odds floor, no favourite, no bet type preferred; no bookmaker numbers in the choice; the Jury is a second opinion",
    "scale": "the chance the bet wins (R18: x (1 - refund))",
-   "pick_chooses": "R21: the brain's four readings x three tempos, simulated (machine/sim); a call must be backed by the pattern, hold in all 12 scenarios and pay the Doctrine's odds floor (1.25+ from R22; bookmakers' price as a gate, else the Machine's); of those the brain's surest",
+   "pick_chooses": "R27: the brain's four readings x three tempos, simulated (machine/sim); a call must be backed by the pattern and hold in all 12 scenarios; the price is the bookmaker's if known, else the fair 1/chance; of those the surest with a voice above an ordinary match",
+   "learns_by": "THE LOOP: every night at 00:00 Lagos it forgets and relives every recorded day blind; it learns only echo and lean, never market, team or price",
    "sim": {
     "pattern": 0.5,
     "backed": 0.8,
@@ -277,8 +284,8 @@
   },
   "tickets": {
    "made": "once a day, never changed; one leg per match; graded from the options' results",
-   "leg_odds": "the Machine's own price, 0.95 / chance; no leg under 1.25",
-   "leg_chance": "the lower of the main and worst-case simulation, through the mirror (R26: one correction for every kind of bet, used only when it reads the last week better)",
+   "leg_odds": "the Machine's own price, 0.95 / chance; no floor (R27)",
+   "leg_chance": "the lower of the main and worst-case simulation, through THE LOOP (R27: one correction for every kind of bet, adopted only when it reads the replayed days better blind)",
    "chooses": "exact search: the legs with the highest chance that all land, total odds in the window",
    "mix": "R24: at most 2 legs of one kind (corners, cards, goals, result) unless no mixed ticket fits",
    "windows": {

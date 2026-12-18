@@ -14,7 +14,7 @@ import numpy as np
 
 from .. import labels as LB
 from ..agents import strategist as SG
-from . import (BACKED, FLOOR, HOLDS, MARGIN_FAIR, N_STORIES, READS, market_ids, simulate)
+from . import (BACKED, FLOOR, HOLDS, N_STORIES, READS, market_ids, simulate)
 
 PATTERN = 0.50                 # a part of the story is in the pattern when it happens in at least this share of the simulations
 N_LIVE = 5000
@@ -53,8 +53,15 @@ def play(bb: dict) -> dict:
 
 
 def decide(bb: dict, by_id: dict, home: str, away: str, quotes: dict | None = None, floor: float = FLOOR,
-           sims: dict | None = None, testimonies: list[dict] | None = None) -> dict:
-    """{"pick": call or None, "story": words, "parts": pattern, "scenarios": 12, "calls": the qualifiers, surest first}"""
+           sims: dict | None = None, testimonies: list[dict] | None = None, normals: dict | None = None) -> dict:
+    """{"pick": call or None, "story": words, "parts": pattern, "scenarios": 12, "calls": the qualifiers, surest first}
+
+    THE BOARD (18 Dec 2026, Admin: "decisive, no hedging"). A call qualifies when, with the loop's lesson applied
+    (the echo taken out, machine/loop.py), it is more likely than not, holds in all 12 scenarios and the pattern
+    backs it. The pick is the surest qualifier that this match raises above an ordinary match: the surest thing
+    the match itself says. No price floor ("too short, not worth it" is gone): the price is only what to play it
+    at, the bookmakers' where they price it, else the Machine's fair price. `floor` is kept for old callers and
+    is not read."""
     from ..blackbox import live2 as L2
     ids = market_ids()
     sims = sims or play(bb)
@@ -73,15 +80,16 @@ def decide(bb: dict, by_id: dict, home: str, away: str, quotes: dict | None = No
         # the brain's chance through the strategist's blind-tested correction (machine/agents/strategist.py):
         # the brain says ~71% where ~67% lands, so its own price is set from the corrected chance
         raw = L2.win_chance(bb, mid, p)
-        pw = SG.chance(raw, e["market"])
-        p = p * pw / raw if raw > 0 else p
-        price = float(book) if book else MARGIN_FAIR / max(p, 1e-6)
-        if price < floor or pw < 0.5 or worst[j] <= HOLDS or (parts and inside[j] < BACKED) or L2.collapses(bb, mid):
+        nm = (normals or {}).get(mid)
+        pw = SG.chance(raw, e["market"], nm)
+        price = float(book) if book else 1.0 / max(pw, 1e-6)
+        if pw < 0.5 or price <= 1.0 or worst[j] <= HOLDS or (parts and inside[j] < BACKED) or L2.collapses(bb, mid):
             continue
         calls.append({"id": mid, "market": e["market"], "selection": e["selection"], "price": round(price, 2),
                       "priced_by": "bookmakers" if book else "the Machine", "held": int((shares[:, j] > HOLDS).sum()),
                       "held_in": [bool(x) for x in shares[:, j] > HOLDS],
                       "_p": round(pw, 4), "_p_raw": round(raw, 4), "_worst": round(float(worst[j]), 4), "_inside": round(float(inside[j]), 4),
+                      "normal": None if nm is None else round(float(nm), 4), "voice": None if nm is None else round(pw - float(nm), 4),
                       "refund": round(L2.refund(bb, mid), 4)})
     calls.sort(key=lambda c: (-c["_p"], -c["_worst"]))
     # the Hearing (machine/hearing): every call cross-examined by what the fixture says; a seated witness that
@@ -96,7 +104,12 @@ def decide(bb: dict, by_id: dict, home: str, away: str, quotes: dict | None = No
                 kept.append(c)
         calls = kept
     scen = [{"read": READS[h], "tempo": t, "goals": [round(x, 2) for x in v["goals"]]} for (h, t), v in sims.items()]
-    return {"pick": calls[0] if calls else None, "story": words(parts, home, away), "parts": parts,
+    # the pick: the surest call the match raises above an ordinary one; with no normals to hear it by, the surest
+    pick = next((c for c in calls if (c["voice"] or 0) > 0), None) if normals else (calls[0] if calls else None)
+    if pick is not None:
+        calls.remove(pick)
+        calls.insert(0, pick)
+    return {"pick": pick, "story": words(parts, home, away), "parts": parts,
             "testimony": [{"witness": t["witness"], "says": t["says"]} for t in (testimonies or [])],
             "scenarios": scen, "n_sims": int(sum(v["n"] for v in sims.values())),
             "calls": calls[:12] + [c for c in calls[12:] if c["price"] >= 1.40][:6]}     # room for THE ASSET's band

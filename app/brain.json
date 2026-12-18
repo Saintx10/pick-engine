@@ -1,75 +1,70 @@
 {
- "made": "2026-12-18T01:35+01:00",
+ "made": "2026-12-18T15:26+01:00",
  "run": {
-  "date": "2026-12-17",
-  "at": "2026-12-17T01:29+01:00",
-  "studied": 18,
-  "read": 18,
-  "picks": 17,
+  "date": "2026-12-18",
+  "at": "2026-12-18T01:27+01:00",
+  "studied": 9,
+  "read": 9,
+  "picks": 8,
   "futures_each": 60000,
   "scenarios": 12
  },
  "curve": [
   {
    "said": 0.554,
-   "fixed": 0.523,
-   "landed": 0.454,
-   "n": 273
+   "fixed": 0.505,
+   "landed": 0.459,
+   "n": 279
   },
   {
    "said": 0.641,
-   "fixed": 0.608,
+   "fixed": 0.612,
    "landed": 0.591,
-   "n": 1212
+   "n": 1236
   },
   {
-   "said": 0.662,
-   "fixed": 0.629,
+   "said": 0.663,
+   "fixed": 0.634,
    "landed": 0.665,
-   "n": 1906
+   "n": 1987
   },
   {
    "said": 0.725,
-   "fixed": 0.692,
-   "landed": 0.659,
-   "n": 1433
+   "fixed": 0.696,
+   "landed": 0.668,
+   "n": 1589
   },
   {
-   "said": 0.762,
-   "fixed": 0.731,
+   "said": 0.76,
+   "fixed": 0.728,
+   "landed": 0.766,
+   "n": 269
+  },
+  {
+   "said": 0.826,
+   "fixed": 0.779,
    "landed": 0.778,
-   "n": 252
-  },
-  {
-   "said": 0.825,
-   "fixed": 0.797,
-   "landed": 0.789,
-   "n": 57
+   "n": 54
   },
   {
    "said": 0.888,
-   "fixed": 0.866,
+   "fixed": 0.846,
    "landed": 0.917,
    "n": 24
   }
  ],
  "loop": {
-  "graded": 5255,
-  "nights": 19,
-  "adopted": "global",
-  "scores": {
-   "none": 0.6467,
-   "global": 0.6436,
-   "family": 0.64471
+  "graded": 5536,
+  "nights": 17,
+  "adopted": "loop",
+  "echo": 0.8666,
+  "blind": {
+   "said": 0.6451,
+   "loop": 0.643
   },
-  "learned_at": "2026-12-17T13:16+01:00"
+  "learned_at": "2026-12-18T15:11+01:00"
  },
  "nights": [
-  {
-   "day": "2026-12-02",
-   "picks": 22,
-   "landed": 13
-  },
   {
    "day": "2026-12-03",
    "picks": 10,
@@ -134,32 +129,37 @@
    "day": "2026-12-16",
    "picks": 1,
    "landed": 1
+  },
+  {
+   "day": "2026-12-17",
+   "picks": 17,
+   "landed": 10
   }
  ],
  "brains": [
   {
    "name": "Match brain",
-   "date": "2026-12-17",
+   "date": "2026-12-18",
    "took_over": false,
-   "tries": 10,
+   "tries": 11,
    "wins": 4,
    "last_win": "2026-12-15",
    "version": "V2.4"
   },
   {
    "name": "Simulation brain",
-   "date": "2026-12-17",
+   "date": "2026-12-18",
    "took_over": false,
-   "tries": 10,
+   "tries": 11,
    "wins": 1,
    "last_win": "2026-12-05",
    "version": "B1"
   },
   {
    "name": "National teams' brain",
-   "date": "2026-12-17",
+   "date": "2026-12-18",
    "took_over": false,
-   "tries": 8,
+   "tries": 9,
    "wins": 0,
    "last_win": null,
    "version": null

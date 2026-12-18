@@ -39,7 +39,7 @@ def curve(rows: list[dict]) -> list[dict]:
         if len(b) < 20:
             continue
         said = sum(r["p"] for r in b) / len(b)
-        fixed = sum(SG.chance(r["p"], None) for r in b) / len(b)
+        fixed = sum(SG.chance(r["p"], None, r.get("normal")) for r in b) / len(b)
         out.append({"said": round(said, 3), "fixed": round(fixed, 3), "landed": round(sum(r["won"] for r in b) / len(b), 3),
                     "n": len(b)})
     return out
@@ -68,12 +68,14 @@ def run_stats() -> dict:
 
 def build() -> dict:
     from .agents import strategist as SG
-    rows = SG.graded()
+    from . import loop as LP
+    days = LP.memory()
+    rows = [{"day": d, "p": p, "normal": n, "won": y} for d, v in days.items() for p, n, y in v]
     st = SG.state()
     up = _j(APP / "upgrade.json", {}) or {}
     doc = {"made": datetime.now(TZ).isoformat(timespec="minutes"), "run": run_stats(), "curve": curve(rows),
            "loop": {"graded": len(rows), "nights": len({r["day"] for r in rows}), "adopted": st.get("adopted", "none"),
-                    "scores": st.get("scores") or {}, "learned_at": st.get("learned_at")},
+                    "echo": st.get("echo"), "blind": st.get("blind") or {}, "learned_at": st.get("learned_at")},
            "nights": nights(), "brains": up.get("brains") or []}
     (APP / "brain.json").write_text(json.dumps(doc, indent=1))
     return doc

@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def public(doc: dict) -> dict:
     """Finch's minimal output. The app receives the number (the pick and the
-    lowest price worth taking) plus the Machine's predictions. No reasons, no
+    odds to play it) plus the Machine's predictions. No reasons, no
     scores, no evidence, no weights: the workings stay inside the Machine."""
     out = []
     for f in doc.get("fixtures", []):

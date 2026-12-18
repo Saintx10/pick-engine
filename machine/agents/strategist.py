@@ -1,31 +1,23 @@
 """Strategist: strategy, game theory, decision-making.
 
-1  CALIBRATION  The brain says 71% on average and 67% lands. Each night the strategist blind-tests two
-                corrections on the last 7 nights of graded options, learned without them:
-                  global  the mirror's two-number correction (machine/mirror.py)
-                  family  a per-market-family offset, shrunk toward the global one
-                and adopts whichever lowers the blind log-loss, or neither. The adopted correction is what the
-                pick selection uses (machine/sim/live.py: chance()), so displayed chances and the minimum
-                price to take are honest.
+1  LEARNING     THE LOOP (machine/loop.py): every night from scratch, the whole past lived again day by day,
+                each day predicted blind; it learns how much of the brain's distance from an ordinary match is
+                real (the echo) and takes the rest out. The same lesson for every kind of bet and every team.
 2  PORTFOLIO    today's board read as a portfolio: how concentrated it is in one kind of market, how many
                 picks share a match, the expected number landing, and a quarter-Kelly stake per pick where
                 a bookmaker price exists (the edge is the calibrated chance against that price).
-3  BLIND SPOTS  families that land clearly under what was said (the shrunk gap under -5 points), named for the
-                admin; never silenced automatically on small numbers.
+3  BLIND SPOTS  how loud the brain hears matches, named for the admin when it is far too loud.
 """
 from __future__ import annotations
 
 import json
-import math
 import re
-from collections import Counter, defaultdict
-from datetime import datetime
+from collections import Counter
 
-from . import ROOT, TZ, finding, status, today
+from . import ROOT, finding, status, today
 
 STATE = ROOT / "data" / "v1" / "mind" / "strategy.json"
 PICKS = ROOT / "data" / "picks"
-TEST_DAYS, SHRINK, MIN_ROWS = 7, 100, 400
 _CACHE: dict = {}
 
 
@@ -39,58 +31,15 @@ def family(market: str) -> str:
     return re.sub(r"\s*[-(].*$", "", market).strip()
 
 
-def graded() -> list[dict]:
-    rows = []
-    for f in sorted(PICKS.glob("20??-??-??.json")):
-        try:
-            doc = json.loads(f.read_text())
-        except Exception:
-            continue
-        for r in doc.get("fixtures") or []:
-            for o in r.get("options") or []:
-                p = o.get("p_base") if o.get("p_base") is not None else o.get("p_said")
-                if o.get("result") in ("win", "lose") and p is not None and 0.03 < p < 0.97 and o.get("market"):
-                    rows.append({"day": f.stem, "fam": family(o["market"]), "p": float(p), "won": int(o["result"] == "win")})
-    return rows
-
-
-def _ll(rows, adj) -> float:
-    s = 0.0
-    for r in rows:
-        q = min(0.98, max(0.02, adj(r)))
-        s -= r["won"] * math.log(q) + (1 - r["won"]) * math.log(1 - q)
-    return s / max(len(rows), 1)
-
-
-def offsets(rows: list[dict], k: int = SHRINK) -> tuple[float, dict]:
-    g = sum(r["won"] - r["p"] for r in rows) / max(len(rows), 1)
-    by = defaultdict(list)
-    for r in rows:
-        by[r["fam"]].append(r["won"] - r["p"])
-    return g, {f: (sum(v) + k * g) / (len(v) + k) for f, v in by.items()}
-
-
-def learn(rows: list[dict] | None = None, write: bool = True) -> dict:
-    from .. import mirror as MR
-    rows = graded() if rows is None else rows
-    days = sorted({r["day"] for r in rows})
-    out = {"learned_at": datetime.now(TZ).isoformat(timespec="minutes"), "rows": len(rows), "adopted": "none"}
-    if len(rows) < MIN_ROWS or len(days) <= TEST_DAYS:
-        out["why"] = "not enough graded options yet"
-    else:
-        cut = days[-TEST_DAYS]
-        train, test = [r for r in rows if r["day"] < cut], [r for r in rows if r["day"] >= cut]
-        a, b = MR.fit([{"day": r["day"], "p": r["p"], "won": r["won"]} for r in train], datetime.fromisoformat(cut).date())
-        g, fam = offsets(train)
-        scores = {"none": _ll(test, lambda r: r["p"]),
-                  "global": _ll(test, lambda r: MR.apply(a, b, r["p"])),
-                  "family": _ll(test, lambda r: r["p"] + fam.get(r["fam"], g))}
-        best = min(scores, key=scores.get)
-        out.update({"test_rows": len(test), "scores": {k: round(v, 5) for k, v in scores.items()}, "adopted": best})
-        a, b = MR.fit([{"day": r["day"], "p": r["p"], "won": r["won"]} for r in rows], datetime.fromisoformat(days[-1]).date())
-        g, fam = offsets(rows)
-        out.update({"a": round(a, 4), "b": round(b, 4), "global_offset": round(g, 4),
-                    "family_offset": {k: round(v, 4) for k, v in sorted(fam.items())}})
+def learn(days: dict | None = None, write: bool = True) -> dict:
+    """Every night the strategist hands learning to THE LOOP (machine/loop.py): the whole past lived again from
+    scratch, each day predicted blind, one lesson for every kind of bet. The old per-family offsets are gone
+    (18 Dec 2026): a correction for one kind of bet is a built-in leaning, and the Admin wants none."""
+    from .. import loop as LP
+    s = LP.live_again(days, write=write and days is None)
+    out = {"learned_at": s.get("learned_at"), "rows": s.get("rows", 0), "how": "the loop",
+           "adopted": "loop" if s.get("adopted") else "none", "lean": s.get("lean"), "echo": s.get("echo"),
+           "blind": s.get("blind"), "why": s.get("why")}
     if write:
         STATE.parent.mkdir(parents=True, exist_ok=True)
         STATE.write_text(json.dumps(out, indent=1))
@@ -107,18 +56,17 @@ def state() -> dict:
     return _CACHE["s"]
 
 
-def chance(p: float, market: str | None = None) -> float:
-    """The brain's chance through the adopted, blind-tested correction (unchanged when none is adopted)."""
+def chance(p: float, market: str | None = None, normal: float | None = None) -> float:
+    """The brain's chance with the loop's lesson applied: the echo taken out of how far it says this match is from
+    an ordinary one. The market is never read (no favouritism); without a normal, the lean alone applies."""
     s = state()
-    how = s.get("adopted")
-    if how == "global":
-        from .. import mirror as MR
-        q = MR.apply(float(s["a"]), float(s["b"]), float(p))
-    elif how == "family" and market:
-        q = p + s.get("family_offset", {}).get(family(market), s.get("global_offset", 0.0))
-    else:
+    if s.get("adopted") != "loop":
         return float(p)
-    return float(min(0.97, max(0.03, q)))
+    from .. import loop as LP
+    lean, echo = float(s.get("lean") or 0.0), float(s.get("echo") or 1.0)
+    if normal is None:
+        return float(min(0.97, max(0.03, LP._sig(float(LP._logit(p)) + lean))))
+    return LP.honest(p, normal, lean, echo)
 
 
 def portfolio(day: str) -> dict:
@@ -143,8 +91,9 @@ def portfolio(day: str) -> dict:
 
 
 def blind_spots(s: dict) -> list[dict]:
-    return [finding("watch", f"'{f}' lands {abs(v) * 100:.0f} points under what is said", family=f, offset=v)
-            for f, v in (s.get("family_offset") or {}).items() if v < -0.05]
+    e = s.get("echo")
+    return [finding("watch", f"the brain hears matches {round((1 / e - 1) * 100)}% louder than they are", echo=e)] \
+        if e and e < 0.8 else []
 
 
 def run(ctx: dict | None = None) -> dict:
@@ -156,4 +105,4 @@ def run(ctx: dict | None = None) -> dict:
     if pf.get("picks") and pf.get("machine_priced") == pf.get("picks"):
         found.append(finding("watch", "no pick on today's board has a bookmaker price: value can't be measured"))
     return {"status": status(found), "findings": found, "calibration": s, "portfolio": pf,
-            "summary": f"calibration: {s.get('adopted')}; {pf.get('picks', 0)} picks, ~{pf.get('expected_landing', 0)} expected to land"}
+            "summary": f"the loop: echo {s.get('echo')}, {s.get('adopted')}; {pf.get('picks', 0)} picks, ~{pf.get('expected_landing', 0)} expected to land"}

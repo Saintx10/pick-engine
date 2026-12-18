@@ -25,17 +25,18 @@ def _call(cid, p, above, odds=1.6):
             "min_odds": odds, "odds_seen": odds, "priced": True, "knows": True, "reliability": 0.9}
 
 
-def test_no_ticket_leg_under_the_floor(monkeypatch):
-    """11 Dec 2026 (Michael): no leg of either ticket is priced under 1.25."""
+def test_tickets_have_no_price_floor_and_never_lean_on_one(monkeypatch):
+    """18 Dec 2026 (Admin): no "too short" floor; a leg is taken for what the match says, at any real price."""
     from machine import tickets as T
-    monkeypatch.setattr(T.MR, "chance", lambda p: p)
+    monkeypatch.setattr(T.SG, "chance", lambda p, m=None, n=None: p)
     monkeypatch.setattr("machine.finch.live_rule", lambda r, c: None)
     fx = [{"fixture_id": i, "home": f"H{i}", "away": f"A{i}", "kickoff": "2030-01-01T20:00:00+01:00",
            "options": [{"id": "cheap", "market": "M", "selection": "S", "p_said": 0.85},
                        {"id": "ok", "market": "M", "selection": "S", "p_said": 0.6}]} for i in range(8)]
     day = T.make({"date": "2030-01-01", "fixtures": fx}, now=T._now().replace(year=2029))
     for k in ("climb", "anchor"):
-        assert day[k]["legs"] and all(l["odds"] >= T.FLOOR and l["id"] == "ok" for l in day[k]["legs"])
+        assert day[k]["legs"] and all(l["odds"] >= T.FLOOR for l in day[k]["legs"])
+    assert T.FLOOR <= 1.01
     assert 6 <= day["climb"]["odds"] <= 10 and day["anchor"]["odds"] >= 1.5
 
 

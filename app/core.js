@@ -124,10 +124,11 @@ const slipText = legs => `MY SLIP ${odd(legs.reduce((a, l) => a * (l.odds || 1),
 // Only matches that haven't started. 12 Dec (Michael): its eyes are on the "more from this match" picks, the other
 // ways THE MACHINE rates to play a match (RELEVANT matches first), and never the main picks or a leg of THE NUMBER or
 // THE ONE, so the slip is its own thing. Only when those can't reach the target does it also use the main picks,
-// and it says so. One pick per match, never a leg under 1.25, as few legs as it can, the total at the target or
+// and it says so. One pick per match, as few legs as it can, the total at the target or
 // just above it. Every case gets a plain answer (see slipFor's "say"). 12 Dec (Michael): BUILD and ANOTHER draw a
 // fresh random slip each time, steered by those rules, so each tap and each phone gets its own.
-const FLOOR = 1.25, MAX_TARGET = 100000, MAX_LEGS = 10, NEAR = 0.7;
+const FLOOR = 1.01,   // 18 Dec 2026: no "too short" floor, any real price can be a leg
+      MAX_TARGET = 100000, MAX_LEGS = 10, NEAR = 0.7;
 // ------------------------------------------------------------ how sure, in words (17 Dec 2026: never a percentage)
 // "p" is the night run's calibrated chance; older boards and live calls fall back to the price
 const chance = l => Number.isFinite(l?.p) && l.p > 0 ? l.p : l?.odds > 1 ? 0.95 / l.odds : null;
@@ -178,7 +179,7 @@ function slipFrom(target, picks, now, wide, tk) {
     if (wide && p.id && p.odds >= FLOOR && !PREF.avoid.has(kindOf(p))) ch.push({p, leg: p, key: legKey(p.fixture_id, p.id), odds: p.odds, rank: R ? 2 : 3});
     return ch.sort((a, b) => a.rank - b.rank);
   }).filter(ch => ch.length).sort((a, b) => a[0].rank - b[0].rank);
-  if (!games.length) return {say: PREF.avoid.size ? "Nothing is left once those kinds of bet are left out. Let one back in and ask again." : "None of the matches left has a pick at 1.25 or more.", options: [], short: true, most: 1};
+  if (!games.length) return {say: PREF.avoid.size ? "Nothing is left once those kinds of bet are left out. Let one back in and ask again." : "None of the matches left has a pick.", options: [], short: true, most: 1};
   const goal = Math.max(target, FLOOR);
   // the biggest total it can make: the best price on each of the 10 strongest matches (one pick per match)
   const most = games.map(ch => Math.max(...ch.map(c => c.odds))).sort((x, y) => y - x).slice(0, MAX_LEGS).reduce((x, y) => x * y, 1);
@@ -234,7 +235,7 @@ function slipFrom(target, picks, now, wide, tk) {
   const first = another();
   if (!first) return {say: `The smallest pick left today is already above ${odd(target * 1.35)}. The closest is one pick:`, options: [[games.flat().sort((x, y) => x.odds - y.odds)[0]]].map(l => ({legs: l, tot: l[0].odds})), most};
   let say;
-  if (target < FLOOR) say = `The Machine never takes a leg under 1.25, so the closest is ${odd(first.tot)}.`;
+  if (target < FLOOR) say = `The closest it can make is ${odd(first.tot)}.`;
   else if (most < target * 0.999) say = `${odd(target)} is just out of reach today. This is the closest it can build: ${odd(first.tot)}.`;
   else if (first.tot > target * 1.12) say = `It can't hit ${odd(target)} exactly with the matches left. The closest is ${odd(first.tot)}.`;
   else say = wide ? "" : "Built from the other ways THE MACHINE rates to play a match.";
@@ -255,7 +256,7 @@ function rng() {
 }
 // ------------------------------------------------------------ LIVE: THE MACHINE watching (worker: liveCalls)
 // THE MACHINE watches each match while it's played and makes a call whenever what it sees is worth one. Each call
-// carries the lowest price worth taking, since it can't see a bookmaker's live price.
+// carries THE MACHINE's own price: the odds to play.
 const HT = () => board().halftime || [];
 const htOpen = () => HT().filter(c => c.open);
 let lbuilt = null, lwant = store.get("bb-ltarget") || "";
@@ -330,7 +331,7 @@ function lines(o3, over, both, home, away) {
 }
 // Everything a match's numbers say, for EVERY MATCH and the match page: the result it leans to (a double chance
 // when no single result is likely enough, under 45 out of 100), goals over or under 2.5, whether both teams
-// score, and its score. Each line with THE MACHINE's own price: the lowest worth taking. A board match brings the
+// score, and its score. Each line with THE MACHINE's own price: the odds to play. A board match brings the
 // brain's own shares (pub, from the same futures as its score); others are read from their expected goals.
 function reads(lh, la, home, away, pub) {
   const P = grid(lh, la), sum = f => P.reduce((x, [h, a, v]) => x + (f(h, a) ? v : 0), 0);

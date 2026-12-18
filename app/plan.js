@@ -93,6 +93,21 @@ function planTick() {
   } else return;
   savePlan(p); track("plan_step", s.result);
 }
+// the plan builds itself: whenever no step is in play, THE MACHINE picks the next one from the board and locks it,
+// with no tap. It runs on every render and every few minutes, so steps appear as the day's windows open.
+function planBuild(now = Date.now()) {
+  const p = plan(); if (!p || p.state !== "on" || curStep(p)) return false;
+  const b = autoStep(p, now), o = b?.options?.[0]; if (!o) return false;
+  const first = Math.min(...o.legs.map(c => +new Date(c.leg.kickoff)));
+  if (!(first - now < 18 * 3600e3)) return false;      // the next window, not a day ahead
+  const entries = o.legs.map(c => [c.key, findLeg(c.key)]).filter(x => x[1]); if (!entries.length) return false;
+  lockSlip(entries); track("plan_step", "built");
+  p.steps.push({stake: p.stake, bank: p.bank, odds: o.tot, lock: locks().at(-1).id, auto: 1}); savePlan(p); pbuilt = null;
+  const x = locks().at(-1);
+  remember(x.legs.map(l => l.key), true).then(code => { if (!code) return; const a = locks(); const y = a.find(z => z.id === x.id); if (y) { y.code = code; saveLocks(a); } });
+  event(`STEP ${p.steps.length} IS READY`, `${money(p.stake)} at ${odd(o.tot)}. This is the step. Play it.`, "in", true);
+  return true;
+}
 
 // ------------------------------------------------------------ days: how many steps fit in a day
 // A step's picks must all finish before the next step starts, so the board's kickoffs are read as windows: a
@@ -172,12 +187,12 @@ function planPreview(c) {
 }
 function stepCard(p, s) {
   const legs = stepLegs(s), g = group(legs, null);
-  return `<div class="ticket ${g.cls && g.cls !== "in" ? "b-" + g.cls : ""}"><div class="hd"><div><div class="k">STEP ${p.steps.length} · IN PLAY</div><div class="o num">${money(s.stake * s.odds)}</div><div class="dim sm">${money(s.stake)} at ${odd(s.odds)}</div></div>${pillG(g)}</div>
+  return `<div class="ticket ${g.cls && g.cls !== "in" ? "b-" + g.cls : ""}"><div class="hd"><div><div class="k">STEP ${p.steps.length} · ${s.auto ? "BUILT FOR YOU · " : ""}IN PLAY</div><div class="o num">${money(s.stake * s.odds)}</div><div class="dim sm">${money(s.stake)} at ${odd(s.odds)}</div></div>${pillG(g)}</div>
     <div class="segs">${legs.map(l => `<i class="${how(l) || (st(l) === "in" ? "in" : "")}"></i>`).join("")}</div>
-    ${legs.map(l => `<div class="leg"><div><div class="what ${how(l) ? "c-" + how(l) : ""}">${esc(said(l))}</div>${bkTag(l)}<div class="who">${esc(l.home)} v ${esc(l.away)}</div></div>
+    ${legs.map(l => `<div class="leg"><div><div class="what ${how(l) ? "c-" + how(l) : ""}">${esc(said(l))}</div>${bkTag(l)}<div class="who">${vs(l.home, l.away, l.home_logo, l.away_logo)}</div></div>
       <div class="r"><b>${odd(l.odds)}</b><small>${when(l)}</small></div></div>`).join("")}
-    <div class="acts"><button class="btn" data-lshare="${esc(s.lock)}">${SHARE_WORD}</button><button class="btn" data-plan="unlink">NOT PLACED</button></div></div>
-    <p class="note">It moves by itself when the results are in.</p>`;
+    <div class="acts"><button class="btn" data-lshare="${esc(s.lock)}">${SHARE_WORD}</button></div></div>
+    <p class="note">Built and locked by itself. Play it. The next step builds itself when this one lands.</p>`;
 }
 function nextCard(p) {
   const stale = pbuilt?.options?.[0]?.legs?.some(c => !c.leg.kickoff || new Date(c.leg.kickoff) - Date.now() < 5 * 60e3);
@@ -185,13 +200,13 @@ function nextCard(p) {
   const o = pbuilt?.options?.[0], ol = o ? outlook(o.legs.map(c => c.leg)) : null, cl = pbuilt?.call;
   let h = "";
   if (cl) h += `<div class="card alert"><div class="k c-in">A LIVE CALL FITS STEP ${p.steps.length + 1} · ${cl.left || 1} MIN LEFT</div>
-    <div class="callpk"><div><div class="w" style="font-weight:600">${esc(cl.label)}</div><div class="dim sm">${esc(cl.home)} v ${esc(cl.away)} · ${esc(cl.at)}</div></div><b class="x num c-in" style="font-size:22px">${odd(cl.odds)}</b></div>
+    <div class="callpk"><div><div class="w" style="font-weight:600">${esc(cl.label)}</div><div class="dim sm">${vs(cl.home, cl.away, cl.home_logo, cl.away_logo)} · ${esc(cl.at)}</div></div><b class="x num c-in" style="font-size:22px">${odd(cl.odds)}</b></div>
     <button class="btn wide" data-plan="call" style="margin-top:12px">USE THE LIVE CALL</button></div>`;
   if (!o) return h + `<div class="bubble solo"><span class="who">THE MACHINE · STEP ${p.steps.length + 1}</span>${esc(pbuilt?.say || "")} I'll pick step ${p.steps.length + 1} from tomorrow's board after tonight's run.</div>`;
   return h + `<div class="ticket" style="margin-top:8px"><div class="hd"><div><div class="k">STEP ${p.steps.length + 1} · PICKED FOR YOU${pbuilt.from ? " · FROM " + hhmm(new Date(pbuilt.from).toISOString()) : ""}</div><div class="o num">${money(p.stake * o.tot)}</div><div class="dim sm">${money(p.stake)} at ${odd(o.tot)}</div></div>${ol ? `<span class="pill ol-${ol.k}">${ol.word}</span>` : ""}</div>
-    ${o.legs.map(c => `<div class="leg"><div><div class="what">${esc(said(c.leg))}</div>${bkTag(c.leg)}<div class="who">${esc(c.leg.home)} v ${esc(c.leg.away)} · ${hhmm(c.leg.kickoff)}</div></div>
-      <div class="r"><b>${odd(c.odds)}</b>${bandTag(c.leg)}</div></div>`).join("")}
-    <div class="acts">${pbuilt.another ? `<button class="btn" data-plan="another">ANOTHER</button>` : ""}<button class="btn go" data-plan="lock">PLACED IT · LOCK</button></div></div>`;
+    ${o.legs.map(c => `<div class="leg"><div><div class="what">${esc(said(c.leg))}</div>${bkTag(c.leg)}<div class="who">${vs(c.leg.home, c.leg.away, c.leg.home_logo, c.leg.away_logo)} · ${hhmm(c.leg.kickoff)}</div></div>
+      <div class="r"><b>${odd(c.odds)}</b></div></div>`).join("")}
+    </div><p class="note">It locks by itself when its window opens.</p>`;
 }
 function planActive(p) {
   const s = curStep(p), done = p.steps.filter(x => x.result === "win").length;
@@ -237,23 +252,16 @@ function planCard() {
 // ------------------------------------------------------------ what the buttons do
 function planAct(a, el) {
   const p = plan();
-  if (a === "start") { const c = draftCheck(); if (c.err) return toast(c.err); newPlan(c); pbuilt = null; track("plan_start", `${c.L.steps.length}x${c.odds} ${c.roll}`); toast("The tower is up. Step 1 is picked for you."); }
-  else if (a === "another") { if (pbuilt?.another) { const o = pbuilt.another(); if (o) pbuilt.options = [o]; } }
-  else if (a === "lock") {
-    const o = pbuilt?.options?.[0]; if (!p || !o || !armed(el)) return;
-    lockNow(o.legs.map(c => [c.key, findLeg(c.key)]).filter(x => x[1]), "plan");
-    p.steps.push({stake: p.stake, bank: p.bank, odds: o.tot, lock: locks().at(-1).id}); savePlan(p); pbuilt = null;
-  }
+  if (a === "start") { const c = draftCheck(); if (c.err) return toast(c.err); newPlan(c); pbuilt = null; track("plan_start", `${c.L.steps.length}x${c.odds} ${c.roll}`); planBuild(); toast("The tower is up. It builds every step by itself."); }
   else if (a === "call") {
     const c = pbuilt?.call, leg = c && findLeg(c.key); if (!p || !leg || !armed(el)) return;
     lockNow([[c.key, leg]], "plan_live");
     p.steps.push({stake: p.stake, bank: p.bank, odds: leg.odds, lock: locks().at(-1).id}); savePlan(p); pbuilt = null;
   }
-  else if (a === "unlink") { const s = curStep(p); if (!s || !armed(el)) return; p.steps.pop(); savePlan(p); pbuilt = null; toast("The step is free again. The locked slip stays in My slip."); }
   else if (a === "end") { if (!p || !armed(el)) return; p.state = "ended"; savePlan(p); track("plan_end", String(p.steps.length)); }
   else if (a === "again") { if (!p) return; newPlan({start: p.start, goal: p.goal, odds: p.odds, roll: p.roll}); pbuilt = null; }
   else if (a === "new") { savePlan(null); pbuilt = null; }
-  renderPlan(); if (a !== "another") window.scrollTo(0, 0);
+  renderPlan(); window.scrollTo(0, 0);
 }
 function planSet(v) {
   const [k, x] = v.split(":");

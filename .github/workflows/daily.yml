@@ -117,7 +117,7 @@ jobs:
         if: env.SKIP != 'true' && env.MODE != 'recheck'
         run: python -m machine.evidence.scorecard --upgrade
         continue-on-error: true
-      - name: The strategist relearns the calibration the picks use (blind-tested; machine/agents/strategist.py)
+      - name: THE LOOP, the Machine relearns from scratch (its whole past lived again, each day blind; machine/loop.py)
         if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
         run: python -m machine.agents strategist
         continue-on-error: true

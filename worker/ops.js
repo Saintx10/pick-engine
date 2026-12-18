@@ -120,7 +120,7 @@ async function login(request, env, w) {
 }
 
 // ------------------------------------------------------------------ analytics
-const EVENTS = new Set(["open", "tab", "match", "slip_add", "slip_lock", "slip_build", "share", "push_on", "install", "fixture", "error"]);
+const EVENTS = new Set(["open", "tab", "match", "slip_add", "slip_lock", "slip_build", "share", "push_on", "install", "fixture", "error", "ask", "plan_step"]);
 export async function track(env, body) {
   const id = String(body?.id || ""), ev = String(body?.ev || "");
   if (!/^[a-z0-9]{4,24}$/i.test(id) || !EVENTS.has(ev) || !await opsReady(env)) return;
@@ -145,10 +145,11 @@ async function mechanic(env) {
   check("alert_outbox", backlog < 500, `${backlog} waiting`);
   const reps = (await env.DB.prepare("SELECT agent, max(at) AS at FROM reports GROUP BY agent").all()).results || [];
   const lastNight = Object.fromEntries(reps.map(r => [r.agent, r.at]));
-  for (const a of Object.keys(AGENTS)) {
-    const age = lastNight[a] ? (Date.now() - lastNight[a]) / 3600e3 : null;
-    check(`report_${a}`, age !== null && age < 36, age === null ? "never filed" : `${age.toFixed(1)} h ago`);
-  }
+  // the night run files its agents' reports with AGENT_KEY; one check for all five (18 Dec 2026: a key that differs
+  // between GitHub and Cloudflare showed as five faults)
+  const newest = Math.max(0, ...Object.values(lastNight).map(Number).filter(Number.isFinite));
+  const age = newest ? (Date.now() - newest) / 3600e3 : null;
+  check("night_reports", age !== null && age < 36, age === null ? "never filed: AGENT_KEY in GitHub must match the worker's" : `${age.toFixed(1)} h ago`);
   out.ok = out.checks.every(c => c.ok);
   return out;
 }
