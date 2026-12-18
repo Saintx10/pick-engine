@@ -1,59 +1,20 @@
 {
- "built": "2026-12-18T01:24+01:00",
- "rules": "R26",
+ "built": "2026-12-18T15:41+01:00",
+ "rules": "R27",
  "products": {
   "Machine": {
    "verdict": {
-    "graded": 103,
+    "graded": 0,
     "needed": 400,
-    "checkpoint": 100,
-    "status": "no verdict yet",
-    "line": "Checkpoint 100 passed without a stop signal. 297 more to the verdict."
+    "checkpoint": null,
+    "status": "not enough evidence yet",
+    "line": "0 of 400 needed. Too early to say anything; the numbers below are not a verdict."
    },
    "scores": {
-    "graded": 103,
-    "said": 0.7516,
-    "landed": 0.7087,
-    "landed_minus_said": {
-     "n": 103,
-     "mean": -0.0428,
-     "lo": -0.1186,
-     "hi": 0.0268
-    },
-    "log_loss": 0.6021,
-    "brier": 0.2058,
-    "calibration": [
-     {
-      "said": "60-70%",
-      "n": 2,
-      "said_mean": 0.616,
-      "landed": 0.5
-     },
-     {
-      "said": "70-80%",
-      "n": 101,
-      "said_mean": 0.754,
-      "landed": 0.713
-     }
-    ],
-    "return_per_unit": {
-     "n": 103,
-     "mean": -0.1043,
-     "lo": -0.1992,
-     "hi": -0.009
-    }
+    "graded": 0
    },
    "vs_closing_line": {
-    "n": 31,
-    "machine": 0.573,
-    "p_close": 0.5748,
-    "machine_minus_p_close": {
-     "n": 31,
-     "mean": -0.0019,
-     "lo": -0.0381,
-     "hi": 0.0331
-    },
-    "machine_said_more_than_p_close": 0.0097
+    "n": 0
    }
   },
   "The One": {
@@ -89,17 +50,17 @@
  },
  "before_r1": {
   "Machine": {
-   "graded": 194,
-   "said": 0.6958,
-   "landed": 0.6546,
+   "graded": 297,
+   "said": 0.7151,
+   "landed": 0.6734,
    "landed_minus_said": {
-    "n": 194,
-    "mean": -0.0411,
-    "lo": -0.0978,
-    "hi": 0.0121
+    "n": 297,
+    "mean": -0.0417,
+    "lo": -0.0868,
+    "hi": 0.0014
    },
-   "log_loss": 0.6285,
-   "brier": 0.2194,
+   "log_loss": 0.6194,
+   "brier": 0.2147,
    "calibration": [
     {
      "said": "0-50%",
@@ -115,15 +76,15 @@
     },
     {
      "said": "60-70%",
-     "n": 26,
-     "said_mean": 0.657,
-     "landed": 0.385
+     "n": 28,
+     "said_mean": 0.654,
+     "landed": 0.393
     },
     {
      "said": "70-80%",
-     "n": 134,
-     "said_mean": 0.734,
-     "landed": 0.701
+     "n": 235,
+     "said_mean": 0.742,
+     "landed": 0.706
     },
     {
      "said": "80-90%",
@@ -133,10 +94,10 @@
     }
    ],
    "return_per_unit": {
-    "n": 194,
-    "mean": -0.0982,
-    "lo": -0.1795,
-    "hi": -0.0193
+    "n": 297,
+    "mean": -0.1003,
+    "lo": -0.1617,
+    "hi": -0.0395
    }
   },
   "The One": {
@@ -146,8 +107,8 @@
    "landed_minus_said": {
     "n": 8,
     "mean": -0.2376,
-    "lo": -0.4748,
-    "hi": 0.0375
+    "lo": -0.4849,
+    "hi": 0.0405
    },
    "log_loss": 0.7008,
    "brier": 0.2579,
@@ -187,7 +148,7 @@
     "n": 8,
     "mean": -0.4325,
     "lo": -0.86,
-    "hi": 0.065
+    "hi": 0.0263
    }
   },
   "The Number": {
@@ -197,93 +158,47 @@
    "landed_minus_said": {
     "n": 10,
     "mean": 0.0595,
-    "lo": -0.1267,
-    "hi": 0.2721
+    "lo": -0.1337,
+    "hi": 0.2679
    },
    "legs_move_together": {
     "n": 111,
     "mean": 0.0068,
-    "lo": -0.0267,
-    "hi": 0.0407
+    "lo": -0.027,
+    "hi": 0.0409
    }
   }
  },
  "control": {
   "what": "The Machine's leans on matches it stayed silent on. If its real calls know something, they should land clearly further above normal than these.",
   "leans": {
-   "graded": 2,
-   "said": 0.5384,
-   "landed": 0.5,
-   "landed_minus_said": {
-    "n": 2,
-    "mean": -0.0384,
-    "lo": -0.6123,
-    "hi": 0.5354
-   },
-   "log_loss": 0.8571,
-   "brier": 0.3308,
-   "calibration": [
-    {
-     "said": "0-50%",
-     "n": 1,
-     "said_mean": 0.465,
-     "landed": 1.0
-    },
-    {
-     "said": "60-70%",
-     "n": 1,
-     "said_mean": 0.612,
-     "landed": 0.0
-    }
-   ],
-   "return_per_unit": {
-    "n": 2,
-    "mean": 0.02,
-    "lo": -1.0,
-    "hi": 1.04
-   }
+   "graded": 0
   },
   "calls_above_normal": {
-   "n": 103,
-   "mean": 0.0168,
-   "lo": -0.056,
-   "hi": 0.0866
+   "n": 0,
+   "mean": null,
+   "lo": null,
+   "hi": null
   },
   "leans_above_normal": {
-   "n": 2,
-   "mean": 0.103,
-   "lo": -0.4047,
-   "hi": 0.6106
+   "n": 0,
+   "mean": null,
+   "lo": null,
+   "hi": null
   }
  },
  "knew_first": {
   "status": "not enough evidence yet",
   "needed": 150,
-  "n": 30,
-  "clv": {
-   "n": 30,
-   "mean": 0.0027,
-   "lo": -0.012,
-   "hi": 0.0174
-  },
-  "moved_toward": 0.5667,
+  "n": 0,
   "waiting": {
    "n": 0
   },
   "where": {
-   "calls": 31,
-   "groups_tested": 1,
+   "calls": 0,
+   "groups_tested": 0,
    "found": [],
-   "all": [
-    {
-     "axis": "kind",
-     "group": "goals and result",
-     "n": 31,
-     "machine_minus_closing": -0.0019,
-     "p": 0.4672,
-     "survives": false
-    }
-   ],
+   "all": [],
    "min_calls_per_group": 30,
    "false_discovery_rate": 0.1
   }

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T00:21+00:00",
+ "updated": "2026-12-18T14:37+00:00",
  "clubs": {
   "Arsenal": [
    {
@@ -329,6 +329,14 @@
     "chance": 0,
     "minutes": 10,
     "starts": 0
+   },
+   {
+    "player": "Hackney",
+    "reason": "doubtful",
+    "news": "Knock - 75% chance of playing",
+    "chance": 75,
+    "minutes": 489,
+    "starts": 5
    }
   ],
   "Fulham": [
@@ -576,9 +584,9 @@
   "Man City": [
    {
     "player": "Kovačić",
-    "reason": "doubtful",
-    "news": "Unspecified injury - 75% chance of playing",
-    "chance": 75,
+    "reason": "injury",
+    "news": "Unspecified injury - Unknown return date",
+    "chance": 0,
     "minutes": 173,
     "starts": 2
    }
@@ -603,8 +611,8 @@
    {
     "player": "Martinez",
     "reason": "doubtful",
-    "news": "Unspecified injury - 25% chance of playing",
-    "chance": 25,
+    "news": "Unspecified injury - 50% chance of playing",
+    "chance": 50,
     "minutes": 791,
     "starts": 10
    },
@@ -802,9 +810,9 @@
    },
    {
     "player": "E.Le Fée",
-    "reason": "injury",
-    "news": "Knee injury - Unknown return date",
-    "chance": 0,
+    "reason": "doubtful",
+    "news": "Knee injury - 50% chance of playing",
+    "chance": 50,
     "minutes": 1021,
     "starts": 12
    },

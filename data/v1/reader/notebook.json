@@ -207,9 +207,25 @@
   "read": "2026-12-06T09:52+00:00"
  },
  "Vancouver Whitecaps": {
-  "manager": "Jesper Sørensen",
-  "out": [],
-  "read": "2026-12-06T22:52+00:00"
+  "manager": "Jesper Sorensen",
+  "out": [
+   {
+    "player": "Kenji Cabrera",
+    "reason": "injury",
+    "until": null
+   },
+   {
+    "player": "Rayan Elloumi",
+    "reason": "injury",
+    "until": null
+   },
+   {
+    "player": "Belal Halbouni",
+    "reason": "other",
+    "until": null
+   }
+  ],
+  "read": "2026-12-18T14:43+00:00"
  },
  "San Jose Earthquakes": {
   "manager": "Bruce Arena",
@@ -987,37 +1003,22 @@
   "manager": "Gennaro Gattuso",
   "out": [
    {
-    "player": "Nicolò Rovella",
-    "reason": "suspension",
-    "until": null
-   },
-   {
-    "player": "Kenneth Taylor",
-    "reason": "suspension",
-    "until": null
-   },
-   {
-    "player": "Nuno Tavares",
-    "reason": "suspension",
-    "until": "2026-12-13"
-   },
-   {
-    "player": "Petar Ratkov",
-    "reason": "other",
-    "until": null
-   },
-   {
-    "player": "Adam Marusic",
+    "player": "Alessio Furlanetto",
     "reason": "injury",
     "until": null
    },
    {
-    "player": "Alessio Furlanetto",
+    "player": "Josip Šutalo",
+    "reason": "injury",
+    "until": null
+   },
+   {
+    "player": "Adam Marušić",
     "reason": "injury",
     "until": null
    }
   ],
-  "read": "2026-12-06T12:51+00:00"
+  "read": "2026-12-18T14:44+00:00"
  },
  "Atalanta": {
   "manager": "Maurizio Sarri",
@@ -1732,19 +1733,75 @@
  },
  "Kasimpasa": {
   "manager": "Alfred Schreuder",
-  "out": [],
-  "read": "2026-12-07T16:56+00:00"
+  "out": [
+   {
+    "player": "Kerem Demirbay",
+    "reason": "suspension",
+    "until": null
+   },
+   {
+    "player": "Kamil Ahmet Çörekçi",
+    "reason": "injury",
+    "until": null
+   },
+   {
+    "player": "Godfried Frimpong",
+    "reason": "injury",
+    "until": null
+   },
+   {
+    "player": "Kevin Mouanga",
+    "reason": "injury",
+    "until": null
+   },
+   {
+    "player": "Andreas Gianniotis",
+    "reason": "injury",
+    "until": null
+   }
+  ],
+  "read": "2026-12-18T14:43+00:00"
  },
  "Goztep": {
   "manager": "Stanimir Stoilov",
   "out": [
    {
-    "player": "Alex Matos",
-    "reason": "suspension",
+    "player": "Furkan Bayır",
+    "reason": "injury",
+    "until": null
+   },
+   {
+    "player": "Novatus Miroshi",
+    "reason": "injury",
+    "until": null
+   },
+   {
+    "player": "Tino Anjorin",
+    "reason": "injury",
+    "until": null
+   },
+   {
+    "player": "Efkan Bekiroğlu",
+    "reason": "injury",
+    "until": null
+   },
+   {
+    "player": "Gökdeniz Bayrakdar",
+    "reason": "injury",
+    "until": null
+   },
+   {
+    "player": "Mehmet Şamil Öztürk",
+    "reason": "injury",
+    "until": null
+   },
+   {
+    "player": "Luka Gugeshashvili",
+    "reason": "other",
     "until": null
    }
   ],
-  "read": "2026-12-07T16:56+00:00"
+  "read": "2026-12-18T14:44+00:00"
  },
  "Viborg": {
   "manager": "Nickolai Lund",
@@ -2164,24 +2221,14 @@
     "until": null
    },
    {
-    "player": "Jamal Musiala",
-    "reason": "injury",
-    "until": null
-   },
-   {
     "player": "Manuel Neuer",
     "reason": "injury",
     "until": null
    },
    {
-    "player": "Alphonso Davies",
+    "player": "Jamal Musiala",
     "reason": "injury",
-    "until": null
-   },
-   {
-    "player": "Serge Gnabry",
-    "reason": "injury",
-    "until": null
+    "until": "end of 2026 (per Newsnow headline)"
    },
    {
     "player": "Konrad Laimer",
@@ -2194,17 +2241,17 @@
     "until": null
    },
    {
-    "player": "Jonas Urbig",
-    "reason": "injury",
+    "player": "Joshua Kimmich",
+    "reason": "suspension",
     "until": null
    },
    {
-    "player": "Dayot Upamecano",
-    "reason": "injury",
+    "player": "Aleksandar Pavlović",
+    "reason": "other",
     "until": null
    }
   ],
-  "read": "2026-12-08T18:54+00:00"
+  "read": "2026-12-18T14:44+00:00"
  },
  "Slavia Prague": {
   "manager": "Jindřich Trpišovský",
@@ -2689,7 +2736,17 @@
   "manager": "Chris Wilder",
   "out": [
    {
-    "player": "Romelle Donovan",
+    "player": "Femi Seriki",
+    "reason": "injury",
+    "until": "about one year"
+   },
+   {
+    "player": "Matt Doherty",
+    "reason": "injury",
+    "until": "about 1-2 weeks"
+   },
+   {
+    "player": "Joe Rothwell",
     "reason": "injury",
     "until": null
    },
@@ -2699,37 +2756,32 @@
     "until": null
    },
    {
-    "player": "Ryan One",
-    "reason": "injury",
-    "until": null
-   },
-   {
-    "player": "Matt Doherty",
+    "player": "Ryan Oné",
     "reason": "injury",
     "until": null
    },
    {
     "player": "Jamie Shackleton",
     "reason": "injury",
-    "until": null
-   },
-   {
-    "player": "Joe Rothwell",
-    "reason": "injury",
-    "until": null
-   },
-   {
-    "player": "Femi Seriki",
-    "reason": "injury",
-    "until": null
+    "until": "about 1-2 weeks"
    },
    {
     "player": "Liam Kitching",
     "reason": "injury",
     "until": null
+   },
+   {
+    "player": "Romelle Donovan",
+    "reason": "injury",
+    "until": null
+   },
+   {
+    "player": "Patrick Bamford",
+    "reason": "other",
+    "until": null
    }
   ],
-  "read": "2026-12-08T18:59+00:00"
+  "read": "2026-12-18T14:44+00:00"
  },
  "AEK Athens": {
   "manager": "Marko Nikolić",
@@ -3262,22 +3314,22 @@
   "manager": "Emre Belözoğlu",
   "out": [
    {
-    "player": "Oosterwolde",
+    "player": "Marco Asensio",
     "reason": "injury",
     "until": null
    },
    {
-    "player": "Asensio",
+    "player": "Mert Hakan Yandaş",
     "reason": "injury",
     "until": null
    },
    {
-    "player": "Aké",
+    "player": "Jayden Oosterwolde",
     "reason": "injury",
     "until": null
    }
   ],
-  "read": "2026-12-09T18:59+00:00"
+  "read": "2026-12-18T14:43+00:00"
  },
  "Vallecano": {
   "manager": "Beñat San José",
@@ -3488,9 +3540,30 @@
   "read": "2026-12-09T18:57+00:00"
  },
  "Inter": {
-  "manager": "Felip Ortiz",
-  "out": [],
-  "read": "2026-12-10T16:46+00:00"
+  "manager": "Cristian Chivu",
+  "out": [
+   {
+    "player": "Hakan Çalhanoğlu",
+    "reason": "injury",
+    "until": null
+   },
+   {
+    "player": "Piotr Zieliński",
+    "reason": "injury",
+    "until": null
+   },
+   {
+    "player": "Carlos Augusto",
+    "reason": "injury",
+    "until": null
+   },
+   {
+    "player": "Andy Diouf",
+    "reason": "injury",
+    "until": null
+   }
+  ],
+  "read": "2026-12-18T14:45+00:00"
  },
  "LASK": {
   "manager": "Dietmar Kühbauer",
@@ -4875,17 +4948,17 @@
   "manager": "Massimiliano Alvini",
   "out": [
    {
-    "player": "Birligea",
+    "player": "Daniel Bîrligea",
     "reason": "injury",
     "until": null
    },
    {
-    "player": "Kvernadze",
-    "reason": "injury",
+    "player": "Ilario Monterisi",
+    "reason": "suspension",
     "until": null
    }
   ],
-  "read": "2026-12-11T00:46+00:00"
+  "read": "2026-12-18T14:44+00:00"
  },
  "Hamburg": {
   "manager": "Merlin Polzin",
@@ -4950,11 +5023,11 @@
   "read": "2026-12-11T00:46+00:00"
  },
  "Amed SFK": {
-  "manager": null,
+  "manager": "Besnik Hasi",
   "out": [
    {
-    "player": "Ermal Krasniqi",
-    "reason": "injury",
+    "player": "Samuel Ballet",
+    "reason": "suspension",
     "until": null
    },
    {
@@ -4963,27 +5036,17 @@
     "until": null
    },
    {
-    "player": "Dia Saba",
-    "reason": "suspension",
+    "player": "Ermal Krasniqi",
+    "reason": "injury",
     "until": null
    },
    {
-    "player": "Furkan Soyalp",
-    "reason": "suspension",
-    "until": null
-   },
-   {
-    "player": "Veysel Sapan",
-    "reason": "other",
-    "until": null
-   },
-   {
-    "player": "Berat Perçin",
-    "reason": "other",
+    "player": "Mehmet Yeşil",
+    "reason": "injury",
     "until": null
    }
   ],
-  "read": "2026-12-11T00:46+00:00"
+  "read": "2026-12-18T14:44+00:00"
  },
  "Arouca": {
   "manager": "Vítor Severino",
@@ -5026,13 +5089,8 @@
   "manager": "Dirk Kuyt",
   "out": [
    {
-    "player": "Jamie Lawrence",
+    "player": "Óscar Gil",
     "reason": "suspension",
-    "until": null
-   },
-   {
-    "player": "Abdoul Karim Traoré",
-    "reason": "injury",
     "until": null
    },
    {
@@ -5056,6 +5114,213 @@
     "until": null
    }
   ],
-  "read": "2026-12-11T00:46+00:00"
+  "read": "2026-12-18T14:45+00:00"
+ },
+ "New England Revolution": {
+  "manager": "Marko Mitrović",
+  "out": [
+   {
+    "player": "Leonardo Campana",
+    "reason": "injury",
+    "until": null
+   },
+   {
+    "player": "Griffin Yow",
+    "reason": "injury",
+    "until": null
+   }
+  ],
+  "read": "2026-12-18T14:43+00:00"
+ },
+ "Telstar": {
+  "manager": "Henk Brugge",
+  "out": [
+   {
+    "player": "Jelani Seedorf",
+    "reason": "injury",
+    "until": null
+   },
+   {
+    "player": "Tyrone Owusu",
+    "reason": "injury",
+    "until": null
+   },
+   {
+    "player": "Gabi Caschili",
+    "reason": "injury",
+    "until": null
+   },
+   {
+    "player": "Emirhan Demircan",
+    "reason": "injury",
+    "until": null
+   },
+   {
+    "player": "Nökkvi Thórisson",
+    "reason": "injury",
+    "until": null
+   }
+  ],
+  "read": "2026-12-18T14:44+00:00"
+ },
+ "Willem II": {
+  "manager": "Jurgen Streppel",
+  "out": [
+   {
+    "player": "Justin Hoogma",
+    "reason": "injury",
+    "until": null
+   },
+   {
+    "player": "Amine Lachkar",
+    "reason": "injury",
+    "until": null
+   },
+   {
+    "player": "Maxime Delanghe",
+    "reason": "injury",
+    "until": null
+   },
+   {
+    "player": "Uriel van Aalst",
+    "reason": "injury",
+    "until": null
+   },
+   {
+    "player": "Finn Stam",
+    "reason": "injury",
+    "until": null
+   }
+  ],
+  "read": "2026-12-18T14:44+00:00"
+ },
+ "Werder Bremen": {
+  "manager": null,
+  "out": [
+   {
+    "player": "Youri Regeer",
+    "reason": "injury",
+    "until": null
+   },
+   {
+    "player": "Olivier Deman",
+    "reason": "injury",
+    "until": null
+   },
+   {
+    "player": "Jens Stage",
+    "reason": "injury",
+    "until": null
+   },
+   {
+    "player": "Salim Musah",
+    "reason": "injury",
+    "until": null
+   },
+   {
+    "player": "Moussa Ndiaye",
+    "reason": "injury",
+    "until": null
+   },
+   {
+    "player": "Mitchell Weiser",
+    "reason": "injury",
+    "until": null
+   },
+   {
+    "player": "Skelly Alvero",
+    "reason": "injury",
+    "until": null
+   }
+  ],
+  "read": "2026-12-18T14:44+00:00"
+ },
+ "West Brom": {
+  "manager": "James Morrison",
+  "out": [
+   {
+    "player": "Isaac Price",
+    "reason": "injury",
+    "until": "late December 2026"
+   },
+   {
+    "player": "Toby Collyer",
+    "reason": "injury",
+    "until": "February"
+   },
+   {
+    "player": "Ousmane Diakité",
+    "reason": "injury",
+    "until": "late December 2026"
+   },
+   {
+    "player": "Brayann Pereira",
+    "reason": "injury",
+    "until": "about 1-2 weeks"
+   },
+   {
+    "player": "Nolan Galves",
+    "reason": "injury",
+    "until": "out for season"
+   },
+   {
+    "player": "Conor Townsend",
+    "reason": "injury",
+    "until": "up to one month"
+   }
+  ],
+  "read": "2026-12-18T14:44+00:00"
+ },
+ "Lecce": {
+  "manager": "Eusebio Di Francesco",
+  "out": [
+   {
+    "player": "Medon Berisha",
+    "reason": "injury",
+    "until": null
+   },
+   {
+    "player": "Omri Gandelman",
+    "reason": "injury",
+    "until": null
+   },
+   {
+    "player": "Ivan Ilić",
+    "reason": "injury",
+    "until": null
+   },
+   {
+    "player": "Santiago Pierotti",
+    "reason": "injury",
+    "until": null
+   }
+  ],
+  "read": "2026-12-18T14:45+00:00"
+ },
+ "Antwerp": {
+  "manager": "Jelle Coen (interim, in charge of training after Marvin Compper's sacking)",
+  "out": [
+   {
+    "player": "Thibo Somers",
+    "reason": "injury",
+    "until": null
+   },
+   {
+    "player": "Daam Foulon",
+    "reason": "injury",
+    "until": null
+   },
+   {
+    "player": "Born Engels",
+    "reason": "injury",
+    "until": null
+   },
+   {
+    "player": "Maxime Busi",
+    "reason": "other",
+    "until": null
+   }
+  ],
+  "read": "2026-12-18T14:45+00:00"
  }
 }
