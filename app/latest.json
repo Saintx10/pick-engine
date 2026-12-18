@@ -1,38 +1,48 @@
 {
- "date": "2026-12-17",
- "generated_at": "2026-12-17T01:29+01:00",
- "studied": 18,
+ "date": "2026-12-18",
+ "generated_at": "2026-12-18T01:27+01:00",
+ "studied": 9,
  "pick_bar": 0.14,
- "matches": 18,
+ "matches": 9,
  "fixtures": [
   {
-   "fixture_id": 401915621,
-   "kickoff": "2026-12-17T21:00:00+01:00",
-   "competition": "UEFA Conference League",
-   "home": "Jablonec",
-   "away": "Iberia 1999",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7922.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20025.png",
+   "fixture_id": 401888219,
+   "kickoff": "2026-12-18T18:00:00+01:00",
+   "competition": "Super Lig",
+   "home": "Kasimpasa",
+   "away": "Fenerbahce",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6870.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/436.png",
    "final_score": null,
-   "id": "home-team-total-corners-under-7-5",
-   "market": "Home Team Total Corners",
-   "selection": "Under 7.5",
-   "odds": 1.26,
-   "label": "Jablonec Under 7.5 Corners",
+   "id": "goal-bounds-1-4",
+   "market": "Goal Bounds",
+   "selection": "1-4",
+   "odds": 1.25,
+   "label": "1 to 4 Goals",
+   "p": 0.759,
    "result": null,
    "withdrawn": false,
-   "story": "Jablonec win, one side kept out",
+   "story": "Fenerbahce win, one side kept out",
    "live": {
-    "slug": "uefa.europa.conf",
-    "event": "401915621",
-    "win": "(hc < 7.5)",
+    "slug": "tur.1",
+    "event": "401888219",
+    "win": "((tg >= 1) & (tg <= 4))",
     "push": null,
     "player": null
    },
-   "predicted": "1-0",
+   "predicted": "1-2",
+   "reads": {
+    "o": [
+     0.125,
+     0.183,
+     0.693
+    ],
+    "over": 0.595,
+    "btts": 0.514
+   },
    "lam": [
-    1.683,
-    0.825
+    0.851,
+    2.145
    ],
    "out": {
     "home": [],
@@ -40,76 +50,81 @@
    },
    "more": [
     {
-     "id": "2nd-half-gg-ng-no",
-     "label": "2nd Half: Not Both Teams to Score",
-     "market": "2nd Half - GG/NG",
+     "id": "away-team-or-gg-ng-yes-ng",
+     "label": "Fenerbahce or Not Both Teams to Score",
+     "market": "Away Team Or GG/NG",
+     "selection": "Yes (NG)",
+     "odds": 1.25,
+     "p": 0.758,
+     "result": null,
+     "live": {
+      "slug": "tur.1",
+      "event": "401888219",
+      "win": "((hg < ag) | ((hg == 0) | (ag == 0)))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "excluded-goals-1st-half-2",
+     "label": "1st Half: Not exactly 2 Goals",
+     "market": "Excluded Goals - 1st Half",
+     "selection": "2",
+     "odds": 1.26,
+     "p": 0.756,
+     "result": null,
+     "live": {
+      "slug": "tur.1",
+      "event": "401888219",
+      "win": "(~(tg1 == 2))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "multigoals-1-4",
+     "label": "1 to 4 Goals",
+     "market": "Multigoals",
+     "selection": "1-4",
+     "odds": 1.26,
+     "p": 0.756,
+     "result": null,
+     "live": {
+      "slug": "tur.1",
+      "event": "401888219",
+      "win": "((tg >= 1) & (tg <= 4))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "away-or-any-clean-sheet-yes",
+     "label": "Fenerbahce or a Clean Sheet (either side)",
+     "market": "Away Or Any Clean Sheet",
+     "selection": "Yes",
+     "odds": 1.26,
+     "p": 0.754,
+     "result": null,
+     "live": {
+      "slug": "tur.1",
+      "event": "401888219",
+      "win": "((hg < ag) | (hg == 0) | (ag == 0))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "sending-off-no",
+     "label": "No red card for either side",
+     "market": "Sending Off",
      "selection": "No",
      "odds": 1.27,
+     "p": 0.749,
      "result": null,
      "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915621",
-      "win": "(~((hg2 > 0) & (ag2 > 0)))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "over-under-under-3-5",
-     "label": "Under 3.5 Goals",
-     "market": "Over/Under",
-     "selection": "Under 3.5",
-     "odds": 1.29,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915621",
-      "win": "(tg < 3.5)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "home-team-or-gg-ng-yes-ng",
-     "label": "Jablonec or Not Both Teams to Score",
-     "market": "Home Team Or GG/NG",
-     "selection": "Yes (NG)",
-     "odds": 1.3,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915621",
-      "win": "((hg > ag) | ((hg == 0) | (ag == 0)))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "both-halves-under-x-5-yes-2-5",
-     "label": "Under 2.5 Goals in each half",
-     "market": "Both Halves Under X.5",
-     "selection": "Yes (2.5)",
-     "odds": 1.3,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915621",
-      "win": "((tg1 < 2.5) & (tg2 < 2.5))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "goal-bounds-0-3",
-     "label": "0 to 3 Goals",
-     "market": "Goal Bounds",
-     "selection": "0-3",
-     "odds": 1.3,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915621",
-      "win": "((tg >= 0) & (tg <= 3))",
+      "slug": "tur.1",
+      "event": "401888219",
+      "win": "(~(rd > 0))",
       "push": null,
       "player": null
      }
@@ -117,33 +132,547 @@
    ]
   },
   {
-   "fixture_id": 401915730,
-   "kickoff": "2026-12-17T21:00:00+01:00",
-   "competition": "UEFA Conference League",
-   "home": "FC Midtjylland",
-   "away": "Hajduk Split",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/572.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/489.png",
+   "fixture_id": 401875016,
+   "kickoff": "2026-12-18T18:30:00+01:00",
+   "competition": "Serie A",
+   "home": "Frosinone",
+   "away": "Lazio",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4057.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
    "final_score": null,
-   "id": "excluded-goals-2",
-   "market": "Excluded Goals",
-   "selection": "2",
-   "odds": 1.26,
-   "label": "Not exactly 2 Goals",
+   "id": "multigoals-2-6",
+   "market": "Multigoals",
+   "selection": "2-6",
+   "odds": 1.25,
+   "label": "2 to 6 Goals",
+   "p": 0.757,
    "result": null,
    "withdrawn": false,
-   "story": "FC Midtjylland win, both sides score",
+   "story": "Both sides score",
    "live": {
-    "slug": "uefa.europa.conf",
-    "event": "401915730",
-    "win": "(~(tg == 2))",
+    "slug": "ita.1",
+    "event": "401875016",
+    "win": "((tg >= 2) & (tg <= 6))",
     "push": null,
     "player": null
    },
-   "predicted": "3-0",
+   "predicted": "1-2",
+   "reads": {
+    "o": [
+     0.335,
+     0.263,
+     0.402
+    ],
+    "over": 0.657,
+    "btts": 0.682
+   },
    "lam": [
-    2.174,
-    0.775
+    1.565,
+    1.703
+   ],
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "excluded-goals-2",
+     "label": "Not exactly 2 Goals",
+     "market": "Excluded Goals",
+     "selection": "2",
+     "odds": 1.25,
+     "p": 0.757,
+     "result": null,
+     "live": {
+      "slug": "ita.1",
+      "event": "401875016",
+      "win": "(~(tg == 2))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "bookings-handicap-away-plus-1-5",
+     "label": "Booking handicap: Lazio +1.5",
+     "market": "Bookings Handicap",
+     "selection": "Away +1.5",
+     "odds": 1.27,
+     "p": 0.748,
+     "result": null,
+     "live": {
+      "slug": "ita.1",
+      "event": "401875016",
+      "win": "((abk + 1.5) > hbk)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "handicap-home-2-to-0",
+     "label": "Frosinone not to lose by 2 or more (handicap 2:0)",
+     "market": "Handicap",
+     "selection": "Home (2:0)",
+     "odds": 1.27,
+     "p": 0.746,
+     "result": null,
+     "live": {
+      "slug": "ita.1",
+      "event": "401875016",
+      "win": "((hg + 2) > (ag + 0))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "bookings-handicap-home-plus-1-5",
+     "label": "Booking handicap: Frosinone +1.5",
+     "market": "Bookings Handicap",
+     "selection": "Home +1.5",
+     "odds": 1.29,
+     "p": 0.738,
+     "result": null,
+     "live": {
+      "slug": "ita.1",
+      "event": "401875016",
+      "win": "((hbk + 1.5) > abk)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "corner-handicap-away-2-5",
+     "label": "Corner handicap: Lazio +2.5",
+     "market": "Corner Handicap",
+     "selection": "Away (+2.5)",
+     "odds": 1.3,
+     "p": 0.73,
+     "result": null,
+     "live": {
+      "slug": "ita.1",
+      "event": "401875016",
+      "win": "((ac + 2.5) > hc)",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401875503,
+   "kickoff": "2026-12-18T20:00:00+01:00",
+   "competition": "Eredivisie",
+   "home": "Telstar",
+   "away": "Willem II",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3735.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/156.png",
+   "final_score": null,
+   "id": "away-team-total-corners-under-5-5",
+   "market": "Away Team Total Corners",
+   "selection": "Under 5.5",
+   "odds": 1.26,
+   "label": "Willem II Under 5.5 Corners",
+   "p": 0.757,
+   "result": null,
+   "withdrawn": false,
+   "story": "Telstar win, both sides score",
+   "live": {
+    "slug": "ned.1",
+    "event": "401875503",
+    "win": "(ac < 5.5)",
+    "push": null,
+    "player": null
+   },
+   "predicted": "2-1",
+   "reads": {
+    "o": [
+     0.532,
+     0.252,
+     0.217
+    ],
+    "over": 0.574,
+    "btts": 0.578
+   },
+   "lam": [
+    1.862,
+    1.134
+   ],
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "2nd-half-handicap-x-y-home-1-0",
+     "label": "2nd Half: Telstar to win or draw (handicap 1:0)",
+     "market": "2nd Half - Handicap X:Y",
+     "selection": "Home (1:0)",
+     "odds": 1.26,
+     "p": 0.753,
+     "result": null,
+     "live": {
+      "slug": "ned.1",
+      "event": "401875503",
+      "win": "((hg2 + 1) > (ag2 + 0))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "over-under-over-1-5",
+     "label": "Over 1.5 Goals",
+     "market": "Over/Under",
+     "selection": "Over 1.5",
+     "odds": 1.28,
+     "p": 0.743,
+     "result": null,
+     "live": {
+      "slug": "ned.1",
+      "event": "401875503",
+      "win": "(tg > 1.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "goal-bounds-2-5",
+     "label": "2 or more Goals",
+     "market": "Goal Bounds",
+     "selection": "2-5+",
+     "odds": 1.29,
+     "p": 0.738,
+     "result": null,
+     "live": {
+      "slug": "ned.1",
+      "event": "401875503",
+      "win": "(tg >= 2)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "corners-over-under-under-12-5",
+     "label": "Under 12.5 Corners",
+     "market": "Corners - Over/Under",
+     "selection": "Under 12.5",
+     "odds": 1.29,
+     "p": 0.738,
+     "result": null,
+     "live": {
+      "slug": "ned.1",
+      "event": "401875503",
+      "win": "(tc < 12.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "multigoals-2-6",
+     "label": "2 to 6 Goals",
+     "market": "Multigoals",
+     "selection": "2-6",
+     "odds": 1.32,
+     "p": 0.719,
+     "result": null,
+     "live": {
+      "slug": "ned.1",
+      "event": "401875503",
+      "win": "((tg >= 2) & (tg <= 6))",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401884700,
+   "kickoff": "2026-12-18T20:30:00+01:00",
+   "competition": "Bundesliga",
+   "home": "Bayern Munich",
+   "away": "Werder Bremen",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/137.png",
+   "final_score": null,
+   "id": "both-halves-over-0-5-yes",
+   "market": "Both Halves Over 0.5",
+   "selection": "Yes",
+   "odds": 1.25,
+   "label": "Over 0.5 Goals in each half",
+   "p": 0.759,
+   "result": null,
+   "withdrawn": false,
+   "story": "Bayern Munich win, four goals or more, both sides score",
+   "live": {
+    "slug": "ger.1",
+    "event": "401884700",
+    "win": "((tg1 > 0) & (tg2 > 0))",
+    "push": null,
+    "player": null
+   },
+   "predicted": "4-1",
+   "reads": {
+    "o": [
+     0.732,
+     0.163,
+     0.105
+    ],
+    "over": 0.746,
+    "btts": 0.617
+   },
+   "lam": [
+    2.699,
+    1.036
+   ],
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "bookings-over-under-under-4-5",
+     "label": "Under 4.5 Bookings",
+     "market": "Bookings - Over/Under",
+     "selection": "Under 4.5",
+     "odds": 1.27,
+     "p": 0.746,
+     "result": null,
+     "live": {
+      "slug": "ger.1",
+      "event": "401884700",
+      "win": "(bk < 4.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "excluded-goals-home-2",
+     "label": "Bayern Munich: Not exactly 2 Goals",
+     "market": "Excluded Goals - Home",
+     "selection": "2",
+     "odds": 1.28,
+     "p": 0.745,
+     "result": null,
+     "live": {
+      "slug": "ger.1",
+      "event": "401884700",
+      "win": "(~(hg == 2))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "1x2-home",
+     "label": "Bayern Munich to win",
+     "market": "1X2",
+     "selection": "Home",
+     "odds": 1.29,
+     "p": 0.737,
+     "result": null,
+     "live": {
+      "slug": "ger.1",
+      "event": "401884700",
+      "win": "(hg > ag)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "handicap-home-minus-0-5",
+     "label": "Handicap: Bayern Munich -0.5 Goals",
+     "market": "Handicap",
+     "selection": "Home (-0.5)",
+     "odds": 1.29,
+     "p": 0.735,
+     "result": null,
+     "live": {
+      "slug": "ger.1",
+      "event": "401884700",
+      "win": "((hg + -0.5) > ag)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "1st-half-home-o-u-over-0-5",
+     "label": "1st Half: Bayern Munich Over 0.5 Goals",
+     "market": "1st Half - Home O/U",
+     "selection": "Over 0.5",
+     "odds": 1.31,
+     "p": 0.724,
+     "result": null,
+     "live": {
+      "slug": "ger.1",
+      "event": "401884700",
+      "win": "(hg1 > 0.5)",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401874996,
+   "kickoff": "2026-12-18T20:45:00+01:00",
+   "competition": "Serie A",
+   "home": "Lecce",
+   "away": "Internazionale",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/113.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
+   "final_score": null,
+   "id": "double-chance-home-or-away",
+   "market": "Double Chance",
+   "selection": "Home or Away",
+   "odds": 1.26,
+   "label": "Lecce or Internazionale (no draw)",
+   "p": 0.755,
+   "result": null,
+   "withdrawn": false,
+   "story": "Internazionale win, both sides score",
+   "live": {
+    "slug": "ita.1",
+    "event": "401874996",
+    "win": "((hg > ag) | (hg < ag))",
+    "push": null,
+    "player": null
+   },
+   "predicted": "1-2",
+   "reads": {
+    "o": [
+     0.23,
+     0.224,
+     0.546
+    ],
+    "over": 0.576,
+    "btts": 0.563
+   },
+   "lam": [
+    1.122,
+    1.85
+   ],
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "handicap-away-0-1",
+     "label": "Internazionale to win or draw (handicap 0:1)",
+     "market": "Handicap",
+     "selection": "Away (0:1)",
+     "odds": 1.26,
+     "p": 0.754,
+     "result": null,
+     "live": {
+      "slug": "ita.1",
+      "event": "401874996",
+      "win": "((hg + 0) < (ag + 1))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "2nd-half-handicap-x-y-away-0-1",
+     "label": "2nd Half: Internazionale to win or draw (handicap 0:1)",
+     "market": "2nd Half - Handicap X:Y",
+     "selection": "Away (0:1)",
+     "odds": 1.26,
+     "p": 0.754,
+     "result": null,
+     "live": {
+      "slug": "ita.1",
+      "event": "401874996",
+      "win": "((hg2 + 0) < (ag2 + 1))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "double-chance-draw-or-away",
+     "label": "Draw or Internazionale",
+     "market": "Double Chance",
+     "selection": "Draw or Away",
+     "odds": 1.26,
+     "p": 0.754,
+     "result": null,
+     "live": {
+      "slug": "ita.1",
+      "event": "401874996",
+      "win": "((hg == ag) | (hg < ag))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "handicap-away-plus-0-5",
+     "label": "Handicap: Internazionale +0.5 Goals",
+     "market": "Handicap",
+     "selection": "Away (+0.5)",
+     "odds": 1.26,
+     "p": 0.751,
+     "result": null,
+     "live": {
+      "slug": "ita.1",
+      "event": "401874996",
+      "win": "((ag + 0.5) > hg)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "2nd-half-handicap-away-0-5",
+     "label": "2nd Half: Handicap: Internazionale +0.5 Goals",
+     "market": "2nd Half - Handicap",
+     "selection": "Away (+0.5)",
+     "odds": 1.26,
+     "p": 0.751,
+     "result": null,
+     "live": {
+      "slug": "ita.1",
+      "event": "401874996",
+      "win": "((ag2 + 0.5) > hg2)",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401878914,
+   "kickoff": "2026-12-18T20:45:00+01:00",
+   "competition": "Belgian Pro League",
+   "home": "Antwerp",
+   "away": "OH Leuven",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17544.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5579.png",
+   "final_score": null,
+   "id": "corner-handicap-away-4-5",
+   "market": "Corner Handicap",
+   "selection": "Away (+4.5)",
+   "odds": 1.26,
+   "label": "Corner handicap: OH Leuven +4.5",
+   "p": 0.753,
+   "result": null,
+   "withdrawn": false,
+   "story": "Both sides score",
+   "live": {
+    "slug": "bel.1",
+    "event": "401878914",
+    "win": "((ac + 4.5) > hc)",
+    "push": null,
+    "player": null
+   },
+   "predicted": "2-1",
+   "reads": {
+    "o": [
+     0.448,
+     0.229,
+     0.323
+    ],
+    "over": 0.594,
+    "btts": 0.6
+   },
+   "lam": [
+    1.658,
+    1.382
    ],
    "out": {
     "home": [],
@@ -155,42 +684,313 @@
      "label": "2 to 6 Goals",
      "market": "Multigoals",
      "selection": "2-6",
-     "odds": 1.26,
+     "odds": 1.27,
+     "p": 0.747,
      "result": null,
      "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915730",
+      "slug": "bel.1",
+      "event": "401878914",
       "win": "((tg >= 2) & (tg <= 6))",
       "push": null,
       "player": null
      }
     },
     {
-     "id": "home-to-win-either-half-yes",
-     "label": "FC Midtjylland to win either half",
-     "market": "Home To Win Either Half",
-     "selection": "Yes",
+     "id": "home-team-win-to-nil-no",
+     "label": "Antwerp not to win to nil",
+     "market": "Home Team Win To Nil",
+     "selection": "No",
      "odds": 1.27,
+     "p": 0.745,
      "result": null,
      "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915730",
-      "win": "((hg1 > ag1) | (hg2 > ag2))",
+      "slug": "bel.1",
+      "event": "401878914",
+      "win": "(~((hg > ag) & (ag == 0)))",
       "push": null,
       "player": null
      }
     },
     {
-     "id": "away-team-total-bookings-under-3-5",
-     "label": "Hajduk Split Under 3.5 Bookings",
-     "market": "Away Team Total Bookings",
-     "selection": "Under 3.5",
-     "odds": 1.3,
+     "id": "1st-half-over-under-over-0-5",
+     "label": "1st Half: Over 0.5 Goals",
+     "market": "1st Half - Over/Under",
+     "selection": "Over 0.5",
+     "odds": 1.31,
+     "p": 0.723,
      "result": null,
      "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915730",
+      "slug": "bel.1",
+      "event": "401878914",
+      "win": "(tg1 > 0.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "goal-bounds-1st-half-1-3",
+     "label": "1st Half: 1 or more Goals",
+     "market": "Goal Bounds - 1st Half",
+     "selection": "1-3+",
+     "odds": 1.32,
+     "p": 0.722,
+     "result": null,
+     "live": {
+      "slug": "bel.1",
+      "event": "401878914",
+      "win": "(tg1 >= 1)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "handicap-away-0-2",
+     "label": "OH Leuven not to lose by 2 or more (handicap 0:2)",
+     "market": "Handicap",
+     "selection": "Away (0:2)",
+     "odds": 1.32,
+     "p": 0.719,
+     "result": null,
+     "live": {
+      "slug": "bel.1",
+      "event": "401878914",
+      "win": "((hg + 0) < (ag + 2))",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401880078,
+   "kickoff": "2026-12-18T21:00:00+01:00",
+   "competition": "Championship",
+   "home": "West Bromwich Albion",
+   "away": "Sheffield United",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/383.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/398.png",
+   "final_score": null,
+   "id": "handicap-away-1-5",
+   "market": "Handicap",
+   "selection": "Away (+1.5)",
+   "odds": 1.27,
+   "label": "Handicap: Sheffield United +1.5 Goals",
+   "p": 0.749,
+   "result": null,
+   "withdrawn": false,
+   "story": "Both sides score",
+   "live": {
+    "slug": "eng.2",
+    "event": "401880078",
+    "win": "((ag + 1.5) > hg)",
+    "push": null,
+    "player": null
+   },
+   "predicted": "2-1",
+   "reads": {
+    "o": [
+     0.514,
+     0.262,
+     0.224
+    ],
+    "over": 0.507,
+    "btts": 0.54
+   },
+   "lam": [
+    1.629,
+    1.03
+   ],
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "corner-handicap-away-4-5",
+     "label": "Corner handicap: Sheffield United +4.5",
+     "market": "Corner Handicap",
+     "selection": "Away (+4.5)",
+     "odds": 1.27,
+     "p": 0.748,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880078",
+      "win": "((ac + 4.5) > hc)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "handicap-away-0-2",
+     "label": "Sheffield United not to lose by 2 or more (handicap 0:2)",
+     "market": "Handicap",
+     "selection": "Away (0:2)",
+     "odds": 1.27,
+     "p": 0.748,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880078",
+      "win": "((hg + 0) < (ag + 2))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "2nd-half-total-over-0-5",
+     "label": "2nd Half: Over 0.5 Goals",
+     "market": "2nd Half - Total",
+     "selection": "Over 0.5",
+     "odds": 1.28,
+     "p": 0.742,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880078",
+      "win": "(tg2 > 0.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "corners-over-under-under-12-5",
+     "label": "Under 12.5 Corners",
+     "market": "Corners - Over/Under",
+     "selection": "Under 12.5",
+     "odds": 1.32,
+     "p": 0.721,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880078",
+      "win": "(tc < 12.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "home-team-win-to-nil-no",
+     "label": "West Bromwich Albion not to win to nil",
+     "market": "Home Team Win To Nil",
+     "selection": "No",
+     "odds": 1.34,
+     "p": 0.708,
+     "result": null,
+     "live": {
+      "slug": "eng.2",
+      "event": "401880078",
+      "win": "(~((hg > ag) & (ag == 0)))",
+      "push": null,
+      "player": null
+     }
+    }
+   ]
+  },
+  {
+   "fixture_id": 401938809,
+   "kickoff": "2026-12-19T03:00:00+01:00",
+   "competition": "MLS",
+   "home": "Vancouver Whitecaps",
+   "away": "New England Revolution",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9727.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/189.png",
+   "final_score": null,
+   "id": "home-team-or-gg-ng-yes-ng",
+   "market": "Home Team Or GG/NG",
+   "selection": "Yes (NG)",
+   "odds": 1.25,
+   "label": "Vancouver Whitecaps or Not Both Teams to Score",
+   "p": 0.76,
+   "result": null,
+   "withdrawn": false,
+   "story": "Vancouver Whitecaps win, both sides score",
+   "live": {
+    "slug": "usa.1",
+    "event": "401938809",
+    "win": "((hg > ag) | ((hg == 0) | (ag == 0)))",
+    "push": null,
+    "player": null
+   },
+   "predicted": "2-1",
+   "reads": {
+    "o": [
+     0.749,
+     0.168,
+     0.082
+    ],
+    "over": 0.644,
+    "btts": 0.531
+   },
+   "lam": [
+    2.391,
+    0.825
+   ],
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "more": [
+    {
+     "id": "away-team-total-bookings-under-3-5",
+     "label": "New England Revolution Under 3.5 Bookings",
+     "market": "Away Team Total Bookings",
+     "selection": "Under 3.5",
+     "odds": 1.25,
+     "p": 0.759,
+     "result": null,
+     "live": {
+      "slug": "usa.1",
+      "event": "401938809",
       "win": "(abk < 3.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "bookings-over-under-under-5-5",
+     "label": "Under 5.5 Bookings",
+     "market": "Bookings - Over/Under",
+     "selection": "Under 5.5",
+     "odds": 1.25,
+     "p": 0.758,
+     "result": null,
+     "live": {
+      "slug": "usa.1",
+      "event": "401938809",
+      "win": "(bk < 5.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "multigoals-2-6",
+     "label": "2 to 6 Goals",
+     "market": "Multigoals",
+     "selection": "2-6",
+     "odds": 1.28,
+     "p": 0.741,
+     "result": null,
+     "live": {
+      "slug": "usa.1",
+      "event": "401938809",
+      "win": "((tg >= 2) & (tg <= 6))",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "1st-half-over-under-over-0-5",
+     "label": "1st Half: Over 0.5 Goals",
+     "market": "1st Half - Over/Under",
+     "selection": "Over 0.5",
+     "odds": 1.3,
+     "p": 0.73,
+     "result": null,
+     "live": {
+      "slug": "usa.1",
+      "event": "401938809",
+      "win": "(tg1 > 0.5)",
       "push": null,
       "player": null
      }
@@ -201,1693 +1001,12 @@
      "market": "Excluded Goals - 1st Half",
      "selection": "0",
      "odds": 1.3,
+     "p": 0.729,
      "result": null,
      "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915730",
+      "slug": "usa.1",
+      "event": "401938809",
       "win": "(~(tg1 == 0))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "excluded-goals-home-1",
-     "label": "FC Midtjylland: Not exactly 1 Goal",
-     "market": "Excluded Goals - Home",
-     "selection": "1",
-     "odds": 1.31,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915730",
-      "win": "(~(hg == 1))",
-      "push": null,
-      "player": null
-     }
-    }
-   ]
-  },
-  {
-   "fixture_id": 401915615,
-   "kickoff": "2026-12-17T21:00:00+01:00",
-   "competition": "UEFA Conference League",
-   "home": "CSKA Sofia",
-   "away": "FC Thun",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10834.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3024.png",
-   "final_score": null,
-   "id": "goal-bounds-2-5",
-   "market": "Goal Bounds",
-   "selection": "2-5+",
-   "odds": 1.25,
-   "label": "2 or more Goals",
-   "result": null,
-   "withdrawn": false,
-   "story": "CSKA Sofia win, both sides score",
-   "live": {
-    "slug": "uefa.europa.conf",
-    "event": "401915615",
-    "win": "(tg >= 2)",
-    "push": null,
-    "player": null
-   },
-   "predicted": "2-0",
-   "lam": [
-    1.955,
-    1.091
-   ],
-   "out": {
-    "home": [],
-    "away": []
-   },
-   "more": [
-    {
-     "id": "away-team-total-corners-under-5-5",
-     "label": "FC Thun Under 5.5 Corners",
-     "market": "Away Team Total Corners",
-     "selection": "Under 5.5",
-     "odds": 1.25,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915615",
-      "win": "(ac < 5.5)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "excluded-goals-2",
-     "label": "Not exactly 2 Goals",
-     "market": "Excluded Goals",
-     "selection": "2",
-     "odds": 1.26,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915615",
-      "win": "(~(tg == 2))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "corner-handicap-away-4-5",
-     "label": "Corner handicap: FC Thun +4.5",
-     "market": "Corner Handicap",
-     "selection": "Away (+4.5)",
-     "odds": 1.28,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915615",
-      "win": "((ac + 4.5) > hc)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "multigoals-2-6",
-     "label": "2 to 6 Goals",
-     "market": "Multigoals",
-     "selection": "2-6",
-     "odds": 1.28,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915615",
-      "win": "((tg >= 2) & (tg <= 6))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "double-chance-home-or-away",
-     "label": "CSKA Sofia or FC Thun (no draw)",
-     "market": "Double Chance",
-     "selection": "Home or Away",
-     "odds": 1.3,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915615",
-      "win": "((hg > ag) | (hg < ag))",
-      "push": null,
-      "player": null
-     }
-    }
-   ]
-  },
-  {
-   "fixture_id": 401915620,
-   "kickoff": "2026-12-17T21:00:00+01:00",
-   "competition": "UEFA Conference League",
-   "home": "Kauno Zalgiris",
-   "away": "SC Freiburg",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20028.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/126.png",
-   "final_score": null,
-   "id": "1st-half-home-o-u-under-0-5",
-   "market": "1st Half - Home O/U",
-   "selection": "Under 0.5",
-   "odds": 1.26,
-   "label": "1st Half: Kauno Zalgiris Under 0.5 Goals",
-   "result": null,
-   "withdrawn": false,
-   "story": "SC Freiburg win, one side kept out",
-   "live": {
-    "slug": "uefa.europa.conf",
-    "event": "401915620",
-    "win": "(hg1 < 0.5)",
-    "push": null,
-    "player": null
-   },
-   "predicted": "0-4",
-   "lam": [
-    0.595,
-    2.36
-   ],
-   "out": {
-    "home": [],
-    "away": []
-   },
-   "more": [
-    {
-     "id": "1st-half-away-clean-sheet-yes",
-     "label": "1st Half: SC Freiburg to keep a Clean Sheet",
-     "market": "1st Half - Away Clean Sheet",
-     "selection": "Yes",
-     "odds": 1.27,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915620",
-      "win": "(hg1 == 0)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "away-team-multigoals-1-3",
-     "label": "SC Freiburg: 1 to 3 Goals",
-     "market": "Away Team Multigoals",
-     "selection": "1-3",
-     "odds": 1.27,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915620",
-      "win": "((ag >= 1) & (ag <= 3))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "away-team-total-bookings-under-2-5",
-     "label": "SC Freiburg Under 2.5 Bookings",
-     "market": "Away Team Total Bookings",
-     "selection": "Under 2.5",
-     "odds": 1.28,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915620",
-      "win": "(abk < 2.5)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "1st-half-dc-gg-ng-draw-away-no",
-     "label": "1st Half: Draw or SC Freiburg, and Not Both Teams to Score",
-     "market": "1st Half - DC & GG/NG",
-     "selection": "Draw/Away & No",
-     "odds": 1.28,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915620",
-      "win": "(((hg1 == ag1) | (hg1 < ag1)) & (~((hg1 > 0) & (ag1 > 0))))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "bookings-handicap-away-plus-1-5",
-     "label": "Booking handicap: SC Freiburg +1.5",
-     "market": "Bookings Handicap",
-     "selection": "Away +1.5",
-     "odds": 1.3,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915620",
-      "win": "((abk + 1.5) > hbk)",
-      "push": null,
-      "player": null
-     }
-    }
-   ]
-  },
-  {
-   "fixture_id": 401915614,
-   "kickoff": "2026-12-17T21:00:00+01:00",
-   "competition": "UEFA Conference League",
-   "home": "Braga",
-   "away": "Egnatia",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21943.png",
-   "final_score": null,
-   "id": "1st-half-home-clean-sheet-yes",
-   "market": "1st Half - Home Clean Sheet",
-   "selection": "Yes",
-   "odds": 1.25,
-   "label": "1st Half: Braga to keep a Clean Sheet",
-   "result": null,
-   "withdrawn": false,
-   "story": "Braga win, one side kept out",
-   "live": {
-    "slug": "uefa.europa.conf",
-    "event": "401915614",
-    "win": "(ag1 == 0)",
-    "push": null,
-    "player": null
-   },
-   "predicted": "3-0",
-   "lam": [
-    2.801,
-    0.576
-   ],
-   "out": {
-    "home": [],
-    "away": []
-   },
-   "more": [
-    {
-     "id": "2nd-half-double-chance-home-or-away",
-     "label": "2nd Half: Braga or Egnatia (no draw)",
-     "market": "2nd Half - Double Chance",
-     "selection": "Home or Away",
-     "odds": 1.25,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915614",
-      "win": "((hg2 > ag2) | (hg2 < ag2))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "corners-over-under-under-12-5",
-     "label": "Under 12.5 Corners",
-     "market": "Corners - Over/Under",
-     "selection": "Under 12.5",
-     "odds": 1.25,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915614",
-      "win": "(tc < 12.5)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "both-halves-over-x-5-no-1-5",
-     "label": "At least one half with 1 Goal or fewer",
-     "market": "Both Halves Over X.5",
-     "selection": "No (1.5)",
-     "odds": 1.26,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915614",
-      "win": "(~((tg1 > 1.5) & (tg2 > 1.5)))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "dc-2nd-half-both-teams-score-home-draw-no",
-     "label": "Braga or Draw, and Not Both Teams to Score in the 2nd Half",
-     "market": "DC & 2nd Half Both Teams Score",
-     "selection": "Home/Draw & No",
-     "odds": 1.27,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915614",
-      "win": "(((hg > ag) | (hg == ag)) & (~((hg2 > 0) & (ag2 > 0))))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "2nd-half-total-under-2-5",
-     "label": "2nd Half: Under 2.5 Goals",
-     "market": "2nd Half - Total",
-     "selection": "Under 2.5",
-     "odds": 1.28,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915614",
-      "win": "(tg2 < 2.5)",
-      "push": null,
-      "player": null
-     }
-    }
-   ]
-  },
-  {
-   "fixture_id": 401915626,
-   "kickoff": "2026-12-17T21:00:00+01:00",
-   "competition": "UEFA Conference League",
-   "home": "Atalanta",
-   "away": "Mj\u00e4llby AIF",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/105.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20301.png",
-   "final_score": null,
-   "id": "2nd-half-gg-ng-no",
-   "market": "2nd Half - GG/NG",
-   "selection": "No",
-   "odds": 1.25,
-   "label": "2nd Half: Not Both Teams to Score",
-   "result": null,
-   "withdrawn": false,
-   "story": "Atalanta win, one side kept out",
-   "live": {
-    "slug": "uefa.europa.conf",
-    "event": "401915626",
-    "win": "(~((hg2 > 0) & (ag2 > 0)))",
-    "push": null,
-    "player": null
-   },
-   "predicted": "4-0",
-   "lam": [
-    3.007,
-    0.634
-   ],
-   "out": {
-    "home": [],
-    "away": []
-   },
-   "more": [
-    {
-     "id": "excluded-goals-5",
-     "label": "4 Goals or fewer",
-     "market": "Excluded Goals",
-     "selection": "5+",
-     "odds": 1.26,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915626",
-      "win": "(~(tg >= 5))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "dc-1st-half-both-teams-score-home-draw-no",
-     "label": "Atalanta or Draw, and Not Both Teams to Score in the 1st Half",
-     "market": "DC & 1st Half Both Teams Score",
-     "selection": "Home/Draw & No",
-     "odds": 1.27,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915626",
-      "win": "(((hg > ag) | (hg == ag)) & (~((hg1 > 0) & (ag1 > 0))))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "over-under-under-4-5",
-     "label": "Under 4.5 Goals",
-     "market": "Over/Under",
-     "selection": "Under 4.5",
-     "odds": 1.27,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915626",
-      "win": "(tg < 4.5)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "corners-over-under-under-12-5",
-     "label": "Under 12.5 Corners",
-     "market": "Corners - Over/Under",
-     "selection": "Under 12.5",
-     "odds": 1.27,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915626",
-      "win": "(tc < 12.5)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "goal-bounds-0-4",
-     "label": "0 to 4 Goals",
-     "market": "Goal Bounds",
-     "selection": "0-4",
-     "odds": 1.28,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915626",
-      "win": "((tg >= 0) & (tg <= 4))",
-      "push": null,
-      "player": null
-     }
-    }
-   ]
-  },
-  {
-   "fixture_id": 401915616,
-   "kickoff": "2026-12-17T21:00:00+01:00",
-   "competition": "UEFA Conference League",
-   "home": "Panathinaikos",
-   "away": "Brighton & Hove Albion",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/443.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
-   "final_score": null,
-   "id": "home-team-total-bookings-under-3-5",
-   "market": "Home Team Total Bookings",
-   "selection": "Under 3.5",
-   "odds": 1.26,
-   "label": "Panathinaikos Under 3.5 Bookings",
-   "result": null,
-   "withdrawn": false,
-   "story": "Both sides score",
-   "live": {
-    "slug": "uefa.europa.conf",
-    "event": "401915616",
-    "win": "(hbk < 3.5)",
-    "push": null,
-    "player": null
-   },
-   "predicted": "0-2",
-   "lam": [
-    1.345,
-    1.446
-   ],
-   "out": {
-    "home": [],
-    "away": []
-   },
-   "more": [
-    {
-     "id": "home-team-total-corners-under-6-5",
-     "label": "Panathinaikos Under 6.5 Corners",
-     "market": "Home Team Total Corners",
-     "selection": "Under 6.5",
-     "odds": 1.27,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915616",
-      "win": "(hc < 6.5)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "multigoals-2-6",
-     "label": "2 to 6 Goals",
-     "market": "Multigoals",
-     "selection": "2-6",
-     "odds": 1.27,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915616",
-      "win": "((tg >= 2) & (tg <= 6))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "away-team-total-bookings-under-3-5",
-     "label": "Brighton & Hove Albion Under 3.5 Bookings",
-     "market": "Away Team Total Bookings",
-     "selection": "Under 3.5",
-     "odds": 1.27,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915616",
-      "win": "(abk < 3.5)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "corner-handicap-away-2-5",
-     "label": "Corner handicap: Brighton & Hove Albion +2.5",
-     "market": "Corner Handicap",
-     "selection": "Away (+2.5)",
-     "odds": 1.28,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915616",
-      "win": "((ac + 2.5) > hc)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "2nd-half-multigoals-1-3",
-     "label": "2nd Half: 1 to 3 Goals",
-     "market": "2nd Half - Multigoals",
-     "selection": "1-3",
-     "odds": 1.3,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915616",
-      "win": "((tg2 >= 1) & (tg2 <= 3))",
-      "push": null,
-      "player": null
-     }
-    }
-   ]
-  },
-  {
-   "fixture_id": 401915729,
-   "kickoff": "2026-12-17T21:00:00+01:00",
-   "competition": "UEFA Conference League",
-   "home": "FC Nordsj\u00e6lland",
-   "away": "KuPS Kuopio",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3101.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8169.png",
-   "final_score": null,
-   "id": "2nd-half-gg-ng-no",
-   "market": "2nd Half - GG/NG",
-   "selection": "No",
-   "odds": 1.26,
-   "label": "2nd Half: Not Both Teams to Score",
-   "result": null,
-   "withdrawn": false,
-   "story": "FC Nordsj\u00e6lland win, one side kept out",
-   "live": {
-    "slug": "uefa.europa.conf",
-    "event": "401915729",
-    "win": "(~((hg2 > 0) & (ag2 > 0)))",
-    "push": null,
-    "player": null
-   },
-   "predicted": "2-1",
-   "lam": [
-    2.569,
-    0.678
-   ],
-   "out": {
-    "home": [],
-    "away": []
-   },
-   "more": [
-    {
-     "id": "bookings-over-under-under-5-5",
-     "label": "Under 5.5 Bookings",
-     "market": "Bookings - Over/Under",
-     "selection": "Under 5.5",
-     "odds": 1.27,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915729",
-      "win": "(bk < 5.5)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "corners-over-under-under-12-5",
-     "label": "Under 12.5 Corners",
-     "market": "Corners - Over/Under",
-     "selection": "Under 12.5",
-     "odds": 1.28,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915729",
-      "win": "(tc < 12.5)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "dc-1st-half-both-teams-score-home-draw-no",
-     "label": "FC Nordsj\u00e6lland or Draw, and Not Both Teams to Score in the 1st Half",
-     "market": "DC & 1st Half Both Teams Score",
-     "selection": "Home/Draw & No",
-     "odds": 1.29,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915729",
-      "win": "(((hg > ag) | (hg == ag)) & (~((hg1 > 0) & (ag1 > 0))))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "handicap-home-minus-0-5",
-     "label": "Handicap: FC Nordsj\u00e6lland -0.5 Goals",
-     "market": "Handicap",
-     "selection": "Home (-0.5)",
-     "odds": 1.29,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915729",
-      "win": "((hg + -0.5) > ag)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "away-team-total-corners-under-4-5",
-     "label": "KuPS Kuopio Under 4.5 Corners",
-     "market": "Away Team Total Corners",
-     "selection": "Under 4.5",
-     "odds": 1.3,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915729",
-      "win": "(ac < 4.5)",
-      "push": null,
-      "player": null
-     }
-    }
-   ]
-  },
-  {
-   "fixture_id": 401915623,
-   "kickoff": "2026-12-17T21:00:00+01:00",
-   "competition": "UEFA Conference League",
-   "home": "Borac Banja Luka",
-   "away": "Riga FC",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20710.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19246.png",
-   "final_score": null,
-   "id": "2nd-half-double-chance-home-or-draw",
-   "market": "2nd Half - Double Chance",
-   "selection": "Home or Draw",
-   "odds": 1.25,
-   "label": "2nd Half: Borac Banja Luka or Draw",
-   "result": null,
-   "withdrawn": false,
-   "story": "One side kept out",
-   "live": {
-    "slug": "uefa.europa.conf",
-    "event": "401915623",
-    "win": "((hg2 > ag2) | (hg2 == ag2))",
-    "push": null,
-    "player": null
-   },
-   "predicted": "1-0",
-   "lam": [
-    1.517,
-    0.971
-   ],
-   "out": {
-    "home": [],
-    "away": []
-   },
-   "more": [
-    {
-     "id": "2nd-half-handicap-x-y-home-1-0",
-     "label": "2nd Half: Borac Banja Luka to win or draw (handicap 1:0)",
-     "market": "2nd Half - Handicap X:Y",
-     "selection": "Home (1:0)",
-     "odds": 1.25,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915623",
-      "win": "((hg2 + 1) > (ag2 + 0))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "goal-bounds-0-3",
-     "label": "0 to 3 Goals",
-     "market": "Goal Bounds",
-     "selection": "0-3",
-     "odds": 1.25,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915623",
-      "win": "((tg >= 0) & (tg <= 3))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "2nd-half-gg-ng-no",
-     "label": "2nd Half: Not Both Teams to Score",
-     "market": "2nd Half - GG/NG",
-     "selection": "No",
-     "odds": 1.26,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915623",
-      "win": "(~((hg2 > 0) & (ag2 > 0)))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "corners-over-under-under-11-5",
-     "label": "Under 11.5 Corners",
-     "market": "Corners - Over/Under",
-     "selection": "Under 11.5",
-     "odds": 1.26,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915623",
-      "win": "(tc < 11.5)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "excluded-goals-home-2",
-     "label": "Borac Banja Luka: Not exactly 2 Goals",
-     "market": "Excluded Goals - Home",
-     "selection": "2",
-     "odds": 1.27,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915623",
-      "win": "(~(hg == 2))",
-      "push": null,
-      "player": null
-     }
-    }
-   ]
-  },
-  {
-   "fixture_id": 401915627,
-   "kickoff": "2026-12-17T21:00:00+01:00",
-   "competition": "UEFA Conference League",
-   "home": "AS Monaco",
-   "away": "Lincoln Red Imps",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/174.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17856.png",
-   "final_score": null,
-   "id": "goal-bounds-0-4",
-   "market": "Goal Bounds",
-   "selection": "0-4",
-   "odds": 1.26,
-   "label": "0 to 4 Goals",
-   "result": null,
-   "withdrawn": false,
-   "story": "AS Monaco win, one side kept out",
-   "live": {
-    "slug": "uefa.europa.conf",
-    "event": "401915627",
-    "win": "((tg >= 0) & (tg <= 4))",
-    "push": null,
-    "player": null
-   },
-   "predicted": "4-0",
-   "lam": [
-    3.08,
-    0.556
-   ],
-   "out": {
-    "home": [],
-    "away": []
-   },
-   "more": [
-    {
-     "id": "corners-over-under-under-12-5",
-     "label": "Under 12.5 Corners",
-     "market": "Corners - Over/Under",
-     "selection": "Under 12.5",
-     "odds": 1.26,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915627",
-      "win": "(tc < 12.5)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "dc-2nd-half-both-teams-score-home-draw-no",
-     "label": "AS Monaco or Draw, and Not Both Teams to Score in the 2nd Half",
-     "market": "DC & 2nd Half Both Teams Score",
-     "selection": "Home/Draw & No",
-     "odds": 1.26,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915627",
-      "win": "(((hg > ag) | (hg == ag)) & (~((hg2 > 0) & (ag2 > 0))))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "1x2-over-under-home-over-1-5",
-     "label": "AS Monaco to win and Over 1.5 Goals",
-     "market": "1X2 & Over/Under",
-     "selection": "Home & Over 1.5",
-     "odds": 1.26,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915627",
-      "win": "((hg > ag) & (tg > 1.5))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "multigoals-1-4",
-     "label": "1 to 4 Goals",
-     "market": "Multigoals",
-     "selection": "1-4",
-     "odds": 1.28,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915627",
-      "win": "((tg >= 1) & (tg <= 4))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "goal-bounds-1-4",
-     "label": "1 to 4 Goals",
-     "market": "Goal Bounds",
-     "selection": "1-4",
-     "odds": 1.28,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915627",
-      "win": "((tg >= 1) & (tg <= 4))",
-      "push": null,
-      "player": null
-     }
-    }
-   ]
-  },
-  {
-   "fixture_id": 401915625,
-   "kickoff": "2026-12-17T21:00:00+01:00",
-   "competition": "UEFA Conference League",
-   "home": "FC Lugano",
-   "away": "Sint-Truidense",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7672.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/936.png",
-   "final_score": null,
-   "id": "away-team-total-corners-under-5-5",
-   "market": "Away Team Total Corners",
-   "selection": "Under 5.5",
-   "odds": 1.25,
-   "label": "Sint-Truidense Under 5.5 Corners",
-   "result": null,
-   "withdrawn": false,
-   "story": "FC Lugano win, both sides score",
-   "live": {
-    "slug": "uefa.europa.conf",
-    "event": "401915625",
-    "win": "(ac < 5.5)",
-    "push": null,
-    "player": null
-   },
-   "predicted": "1-0",
-   "lam": [
-    1.663,
-    1.032
-   ],
-   "out": {
-    "home": [],
-    "away": []
-   },
-   "more": [
-    {
-     "id": "over-under-over-1-5",
-     "label": "Over 1.5 Goals",
-     "market": "Over/Under",
-     "selection": "Over 1.5",
-     "odds": 1.26,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915625",
-      "win": "(tg > 1.5)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "goal-bounds-2-5",
-     "label": "2 or more Goals",
-     "market": "Goal Bounds",
-     "selection": "2-5+",
-     "odds": 1.27,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915625",
-      "win": "(tg >= 2)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "corner-handicap-away-4-5",
-     "label": "Corner handicap: Sint-Truidense +4.5",
-     "market": "Corner Handicap",
-     "selection": "Away (+4.5)",
-     "odds": 1.27,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915625",
-      "win": "((ac + 4.5) > hc)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "away-team-total-bookings-under-3-5",
-     "label": "Sint-Truidense Under 3.5 Bookings",
-     "market": "Away Team Total Bookings",
-     "selection": "Under 3.5",
-     "odds": 1.28,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915625",
-      "win": "(abk < 3.5)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "excluded-goals-2",
-     "label": "Not exactly 2 Goals",
-     "market": "Excluded Goals",
-     "selection": "2",
-     "odds": 1.29,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915625",
-      "win": "(~(tg == 2))",
-      "push": null,
-      "player": null
-     }
-    }
-   ]
-  },
-  {
-   "fixture_id": 401915622,
-   "kickoff": "2026-12-17T21:00:00+01:00",
-   "competition": "UEFA Conference League",
-   "home": "Red Star Belgrade",
-   "away": "Trabzonspor",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2290.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/997.png",
-   "final_score": null,
-   "id": "home-team-total-bookings-under-3-5",
-   "market": "Home Team Total Bookings",
-   "selection": "Under 3.5",
-   "odds": 1.26,
-   "label": "Red Star Belgrade Under 3.5 Bookings",
-   "result": null,
-   "withdrawn": false,
-   "story": "Both sides score",
-   "live": {
-    "slug": "uefa.europa.conf",
-    "event": "401915622",
-    "win": "(hbk < 3.5)",
-    "push": null,
-    "player": null
-   },
-   "predicted": "1-0",
-   "lam": [
-    1.428,
-    1.28
-   ],
-   "out": {
-    "home": [],
-    "away": [
-     "Fabinho"
-    ]
-   },
-   "more": [
-    {
-     "id": "goal-bounds-2-5",
-     "label": "2 or more Goals",
-     "market": "Goal Bounds",
-     "selection": "2-5+",
-     "odds": 1.28,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915622",
-      "win": "(tg >= 2)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "over-under-over-1-5",
-     "label": "Over 1.5 Goals",
-     "market": "Over/Under",
-     "selection": "Over 1.5",
-     "odds": 1.28,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915622",
-      "win": "(tg > 1.5)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "goal-bounds-away-1-3",
-     "label": "Trabzonspor: 1 or more Goals",
-     "market": "Goal Bounds - Away",
-     "selection": "1-3+",
-     "odds": 1.29,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915622",
-      "win": "(ag >= 1)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "bookings-handicap-home-plus-1-5",
-     "label": "Booking handicap: Red Star Belgrade +1.5",
-     "market": "Bookings Handicap",
-     "selection": "Home +1.5",
-     "odds": 1.29,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915622",
-      "win": "((hbk + 1.5) > abk)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "2nd-half-away-to-win-to-nil-y-n-no",
-     "label": "2nd Half: Trabzonspor not to win to nil",
-     "market": "2nd Half Away to Win to Nil Y/N",
-     "selection": "No",
-     "odds": 1.29,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915622",
-      "win": "(~((ag2 > hg2) & (hg2 == 0)))",
-      "push": null,
-      "player": null
-     }
-    }
-   ]
-  },
-  {
-   "fixture_id": 401915613,
-   "kickoff": "2026-12-17T21:00:00+01:00",
-   "competition": "UEFA Conference League",
-   "home": "Universitatea Craiova",
-   "away": "F.C. K\u00f8benhavn",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8089.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/909.png",
-   "final_score": null,
-   "id": "home-team-total-corners-under-6-5",
-   "market": "Home Team Total Corners",
-   "selection": "Under 6.5",
-   "odds": 1.27,
-   "label": "Universitatea Craiova Under 6.5 Corners",
-   "result": null,
-   "withdrawn": false,
-   "story": "Both sides score",
-   "live": {
-    "slug": "uefa.europa.conf",
-    "event": "401915613",
-    "win": "(hc < 6.5)",
-    "push": null,
-    "player": null
-   },
-   "predicted": "0-1",
-   "lam": [
-    1.095,
-    1.274
-   ],
-   "out": {
-    "home": [],
-    "away": []
-   },
-   "more": [
-    {
-     "id": "2nd-half-total-over-0-5",
-     "label": "2nd Half: Over 0.5 Goals",
-     "market": "2nd Half - Total",
-     "selection": "Over 0.5",
-     "odds": 1.29,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915613",
-      "win": "(tg2 > 0.5)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "corners-over-under-under-11-5",
-     "label": "Under 11.5 Corners",
-     "market": "Corners - Over/Under",
-     "selection": "Under 11.5",
-     "odds": 1.3,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915613",
-      "win": "(tc < 11.5)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "goal-bounds-away-1-3",
-     "label": "F.C. K\u00f8benhavn: 1 or more Goals",
-     "market": "Goal Bounds - Away",
-     "selection": "1-3+",
-     "odds": 1.3,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915613",
-      "win": "(ag >= 1)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "away-team-or-gg-ng-yes-gg",
-     "label": "F.C. K\u00f8benhavn or Both Teams to Score",
-     "market": "Away Team Or GG/NG",
-     "selection": "Yes (GG)",
-     "odds": 1.3,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915613",
-      "win": "((hg < ag) | ((hg > 0) & (ag > 0)))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "home-team-clean-sheet-no",
-     "label": "F.C. K\u00f8benhavn to score",
-     "market": "Home Team Clean Sheet",
-     "selection": "No",
-     "odds": 1.31,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915613",
-      "win": "(~(ag == 0))",
-      "push": null,
-      "player": null
-     }
-    }
-   ]
-  },
-  {
-   "fixture_id": 401915731,
-   "kickoff": "2026-12-17T21:00:00+01:00",
-   "competition": "UEFA Conference League",
-   "home": "Ajax Amsterdam",
-   "away": "Getafe",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/139.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png",
-   "final_score": null,
-   "id": "corner-handicap-away-4-5",
-   "market": "Corner Handicap",
-   "selection": "Away (+4.5)",
-   "odds": 1.29,
-   "label": "Corner handicap: Getafe +4.5",
-   "result": null,
-   "withdrawn": false,
-   "story": "Ajax Amsterdam win, both sides score",
-   "live": {
-    "slug": "uefa.europa.conf",
-    "event": "401915731",
-    "win": "((ac + 4.5) > hc)",
-    "push": null,
-    "player": null
-   },
-   "predicted": "3-0",
-   "lam": [
-    2.508,
-    1.17
-   ],
-   "out": {
-    "home": [],
-    "away": []
-   },
-   "more": [
-    {
-     "id": "away-team-total-corners-under-5-5",
-     "label": "Getafe Under 5.5 Corners",
-     "market": "Away Team Total Corners",
-     "selection": "Under 5.5",
-     "odds": 1.29,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915731",
-      "win": "(ac < 5.5)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "corners-over-under-under-12-5",
-     "label": "Under 12.5 Corners",
-     "market": "Corners - Over/Under",
-     "selection": "Under 12.5",
-     "odds": 1.3,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915731",
-      "win": "(tc < 12.5)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "home-team-win-to-nil-no",
-     "label": "Ajax Amsterdam not to win to nil",
-     "market": "Home Team Win To Nil",
-     "selection": "No",
-     "odds": 1.3,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915731",
-      "win": "(~((hg > ag) & (ag == 0)))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "excluded-goals-home-1",
-     "label": "Ajax Amsterdam: Not exactly 1 Goal",
-     "market": "Excluded Goals - Home",
-     "selection": "1",
-     "odds": 1.3,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915731",
-      "win": "(~(hg == 1))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "both-halves-under-x-5-no-1-5",
-     "label": "At least one half with 2 or more Goals",
-     "market": "Both Halves Under X.5",
-     "selection": "No (1.5)",
-     "odds": 1.32,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915731",
-      "win": "(~((tg1 < 1.5) & (tg2 < 1.5)))",
-      "push": null,
-      "player": null
-     }
-    }
-   ]
-  },
-  {
-   "fixture_id": 401915624,
-   "kickoff": "2026-12-17T21:00:00+01:00",
-   "competition": "UEFA Conference League",
-   "home": "FC Twente",
-   "away": "Kairat Almaty",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/152.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2528.png",
-   "final_score": null,
-   "id": "goal-bounds-home-2-3",
-   "market": "Goal Bounds - Home",
-   "selection": "2-3+",
-   "odds": 1.28,
-   "label": "FC Twente: 2 or more Goals",
-   "result": null,
-   "withdrawn": false,
-   "story": "FC Twente win, both sides score",
-   "live": {
-    "slug": "uefa.europa.conf",
-    "event": "401915624",
-    "win": "(hg >= 2)",
-    "push": null,
-    "player": null
-   },
-   "predicted": "3-0",
-   "lam": [
-    2.932,
-    0.759
-   ],
-   "out": {
-    "home": [],
-    "away": []
-   },
-   "more": [
-    {
-     "id": "home-o-u-over-1-5",
-     "label": "FC Twente Over 1.5 Goals",
-     "market": "Home O/U",
-     "selection": "Over 1.5",
-     "odds": 1.28,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915624",
-      "win": "(hg > 1.5)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "away-team-total-corners-under-4-5",
-     "label": "Kairat Almaty Under 4.5 Corners",
-     "market": "Away Team Total Corners",
-     "selection": "Under 4.5",
-     "odds": 1.28,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915624",
-      "win": "(ac < 4.5)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "1st-half-home-o-u-over-0-5",
-     "label": "1st Half: FC Twente Over 0.5 Goals",
-     "market": "1st Half - Home O/U",
-     "selection": "Over 0.5",
-     "odds": 1.3,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915624",
-      "win": "(hg1 > 0.5)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "corners-over-under-under-12-5",
-     "label": "Under 12.5 Corners",
-     "market": "Corners - Over/Under",
-     "selection": "Under 12.5",
-     "odds": 1.31,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915624",
-      "win": "(tc < 12.5)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "1st-half-away-clean-sheet-no",
-     "label": "1st Half: FC Twente to score",
-     "market": "1st Half - Away Clean Sheet",
-     "selection": "No",
-     "odds": 1.32,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915624",
-      "win": "(~(hg1 == 0))",
-      "push": null,
-      "player": null
-     }
-    }
-   ]
-  },
-  {
-   "fixture_id": 401915619,
-   "kickoff": "2026-12-17T21:00:00+01:00",
-   "competition": "UEFA Conference League",
-   "home": "Inter D'Escaldes",
-   "away": "AGF",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20703.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7853.png",
-   "final_score": null,
-   "id": "away-team-total-bookings-under-3-5",
-   "market": "Away Team Total Bookings",
-   "selection": "Under 3.5",
-   "odds": 1.26,
-   "label": "AGF Under 3.5 Bookings",
-   "result": null,
-   "withdrawn": false,
-   "story": "Both sides score",
-   "live": {
-    "slug": "uefa.europa.conf",
-    "event": "401915619",
-    "win": "(abk < 3.5)",
-    "push": null,
-    "player": null
-   },
-   "predicted": "1-0",
-   "lam": [
-    1.375,
-    1.176
-   ],
-   "out": {
-    "home": [],
-    "away": []
-   },
-   "more": [
-    {
-     "id": "2nd-half-total-over-0-5",
-     "label": "2nd Half: Over 0.5 Goals",
-     "market": "2nd Half - Total",
-     "selection": "Over 0.5",
-     "odds": 1.28,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915619",
-      "win": "(tg2 > 0.5)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "2nd-half-away-to-win-to-nil-y-n-no",
-     "label": "2nd Half: AGF not to win to nil",
-     "market": "2nd Half Away to Win to Nil Y/N",
-     "selection": "No",
-     "odds": 1.28,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915619",
-      "win": "(~((ag2 > hg2) & (hg2 == 0)))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "bookings-handicap-home-plus-1-5",
-     "label": "Booking handicap: Inter D'Escaldes +1.5",
-     "market": "Bookings Handicap",
-     "selection": "Home +1.5",
-     "odds": 1.28,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915619",
-      "win": "((hbk + 1.5) > abk)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "corners-over-under-under-11-5",
-     "label": "Under 11.5 Corners",
-     "market": "Corners - Over/Under",
-     "selection": "Under 11.5",
-     "odds": 1.3,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915619",
-      "win": "(tc < 11.5)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "away-team-clean-sheet-no",
-     "label": "Inter D'Escaldes to score",
-     "market": "Away Team Clean Sheet",
-     "selection": "No",
-     "odds": 1.3,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915619",
-      "win": "(~(hg == 0))",
-      "push": null,
-      "player": null
-     }
-    }
-   ]
-  },
-  {
-   "fixture_id": 401915617,
-   "kickoff": "2026-12-17T21:00:00+01:00",
-   "competition": "UEFA Conference League",
-   "home": "Pafos",
-   "away": "Heart of Midlothian",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22281.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/262.png",
-   "final_score": null,
-   "id": "2nd-half-away-to-win-to-nil-y-n-no",
-   "market": "2nd Half Away to Win to Nil Y/N",
-   "selection": "No",
-   "odds": 1.26,
-   "label": "2nd Half: Heart of Midlothian not to win to nil",
-   "result": null,
-   "withdrawn": false,
-   "story": "Both sides score",
-   "live": {
-    "slug": "uefa.europa.conf",
-    "event": "401915617",
-    "win": "(~((ag2 > hg2) & (hg2 == 0)))",
-    "push": null,
-    "player": null
-   },
-   "predicted": "1-0",
-   "lam": [
-    1.434,
-    1.236
-   ],
-   "out": {
-    "home": [],
-    "away": []
-   },
-   "more": [
-    {
-     "id": "2nd-half-total-over-0-5",
-     "label": "2nd Half: Over 0.5 Goals",
-     "market": "2nd Half - Total",
-     "selection": "Over 0.5",
-     "odds": 1.28,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915617",
-      "win": "(tg2 > 0.5)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "away-team-clean-sheet-no",
-     "label": "Pafos to score",
-     "market": "Away Team Clean Sheet",
-     "selection": "No",
-     "odds": 1.29,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915617",
-      "win": "(~(hg == 0))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "goal-bounds-home-1-3",
-     "label": "Pafos: 1 or more Goals",
-     "market": "Goal Bounds - Home",
-     "selection": "1-3+",
-     "odds": 1.3,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915617",
-      "win": "(hg >= 1)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "corners-over-under-under-11-5",
-     "label": "Under 11.5 Corners",
-     "market": "Corners - Over/Under",
-     "selection": "Under 11.5",
-     "odds": 1.3,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915617",
-      "win": "(tc < 11.5)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "home-o-u-over-0-5",
-     "label": "Pafos Over 0.5 Goals",
-     "market": "Home O/U",
-     "selection": "Over 0.5",
-     "odds": 1.3,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915617",
-      "win": "(hg > 0.5)",
       "push": null,
       "player": null
      }
@@ -1897,33 +1016,43 @@
  ],
  "irrelevant": [
   {
-   "fixture_id": 401915618,
-   "kickoff": "2026-12-17T21:00:00+01:00",
-   "competition": "UEFA Conference League",
-   "home": "KAA Gent",
-   "away": "SK Brann",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3611.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/620.png",
+   "fixture_id": 401888363,
+   "kickoff": "2026-12-18T18:00:00+01:00",
+   "competition": "Super Lig",
+   "home": "Amed SFK",
+   "away": "Goztepe",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132335.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/789.png",
    "final_score": null,
-   "id": "draw-no-bet-away",
-   "market": "Draw No Bet",
-   "selection": "Away",
-   "odds": 1.55,
-   "label": "SK Brann to win (Draw No Bet)",
+   "id": "bookings-over-under-under-4-5",
+   "market": "Bookings - Over/Under",
+   "selection": "Under 4.5",
+   "odds": 1.57,
+   "label": "Under 4.5 Bookings",
+   "p": null,
    "result": null,
    "withdrawn": false,
    "story": null,
    "live": {
-    "slug": "uefa.europa.conf",
-    "event": "401915618",
-    "win": "(hg < ag)",
-    "push": "(hg == ag)",
+    "slug": "tur.1",
+    "event": "401888363",
+    "win": "(bk < 4.5)",
+    "push": null,
     "player": null
    },
-   "predicted": "0-1",
+   "predicted": "1-0",
+   "reads": {
+    "o": [
+     0.376,
+     0.3,
+     0.324
+    ],
+    "over": 0.451,
+    "btts": 0.505
+   },
    "lam": [
-    1.192,
-    1.37
+    1.355,
+    1.179
    ],
    "out": {
     "home": [],
@@ -1931,77 +1060,82 @@
    },
    "more": [
     {
-     "id": "away-o-u-over-0-5",
-     "label": "SK Brann Over 0.5 Goals",
-     "market": "Away O/U",
-     "selection": "Over 0.5",
+     "id": "excluded-goals-home-1",
+     "label": "Amed SFK: Not exactly 1 Goal",
+     "market": "Excluded Goals - Home",
+     "selection": "1",
      "odds": 1.45,
+     "p": 0.657,
      "result": null,
      "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915618",
-      "win": "(ag > 0.5)",
+      "slug": "tur.1",
+      "event": "401888363",
+      "win": "(~(hg == 1))",
       "push": null,
       "player": null
      }
     },
     {
-     "id": "away-or-any-clean-sheet-yes",
-     "label": "SK Brann or a Clean Sheet (either side)",
-     "market": "Away Or Any Clean Sheet",
-     "selection": "Yes",
-     "odds": 1.46,
-     "result": null,
-     "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915618",
-      "win": "((hg < ag) | (hg == 0) | (ag == 0))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "home-o-u-under-1-5",
-     "label": "KAA Gent Under 1.5 Goals",
-     "market": "Home O/U",
+     "id": "away-o-u-under-1-5",
+     "label": "Goztepe Under 1.5 Goals",
+     "market": "Away O/U",
      "selection": "Under 1.5",
-     "odds": 1.46,
+     "odds": 1.45,
+     "p": 0.655,
      "result": null,
      "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915618",
-      "win": "(hg < 1.5)",
+      "slug": "tur.1",
+      "event": "401888363",
+      "win": "(ag < 1.5)",
       "push": null,
       "player": null
      }
     },
     {
-     "id": "corners-over-under-over-8-5",
-     "label": "Over 8.5 Corners",
+     "id": "corners-over-under-under-10-5",
+     "label": "Under 10.5 Corners",
      "market": "Corners - Over/Under",
-     "selection": "Over 8.5",
-     "odds": 1.47,
+     "selection": "Under 10.5",
+     "odds": 1.46,
+     "p": 0.653,
      "result": null,
      "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915618",
-      "win": "(tc > 8.5)",
+      "slug": "tur.1",
+      "event": "401888363",
+      "win": "(tc < 10.5)",
       "push": null,
       "player": null
      }
     },
     {
-     "id": "double-chance-home-or-draw",
-     "label": "KAA Gent or Draw",
-     "market": "Double Chance",
-     "selection": "Home or Draw",
-     "odds": 1.48,
+     "id": "excluded-goals-away-1",
+     "label": "Goztepe: Not exactly 1 Goal",
+     "market": "Excluded Goals - Away",
+     "selection": "1",
+     "odds": 1.46,
+     "p": 0.652,
      "result": null,
      "live": {
-      "slug": "uefa.europa.conf",
-      "event": "401915618",
-      "win": "((hg > ag) | (hg == ag))",
+      "slug": "tur.1",
+      "event": "401888363",
+      "win": "(~(ag == 1))",
       "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "2nd-half-total-over-1",
+     "label": "2nd Half: Over 1 Goals",
+     "market": "2nd Half - Total",
+     "selection": "Over 1",
+     "odds": 1.46,
+     "p": 0.651,
+     "result": null,
+     "live": {
+      "slug": "tur.1",
+      "event": "401888363",
+      "win": "(tg2 > 1.0)",
+      "push": "(tg2 == 1)",
       "player": null
      }
     }
@@ -2010,24 +1144,24 @@
  ],
  "record": {
   "since": "2026-11-26",
-  "landed": 201,
-  "played": 298,
+  "landed": 211,
+  "played": 315,
   "kinds": {
    "result": {
     "landed": 71,
-    "played": 113
+    "played": 115
    },
    "goals": {
-    "landed": 72,
-    "played": 103
+    "landed": 76,
+    "played": 111
    },
    "corners": {
-    "landed": 35,
-    "played": 43
+    "landed": 38,
+    "played": 47
    },
    "cards": {
-    "landed": 23,
-    "played": 39
+    "landed": 26,
+    "played": 42
    }
   }
  },
