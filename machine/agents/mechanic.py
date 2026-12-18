@@ -17,7 +17,7 @@ from . import ROOT, finding, status, today
 
 MODULES = ("machine.finch", "machine.tickets", "machine.mirror", "machine.blackbox.live2", "machine.sim.live",
            "machine.feeds", "machine.elo", "machine.brain")
-RETIRED = {"reader"}      # paused by the admin: its silence is not a fault
+RETIRED: set = set()     # the Reader is back on (18 Dec 2026): its silence is a fault again
 MODELS = ("data/v1/blackbox/v2-mind-7.pt", "data/v1/blackbox/v2-mind-11.pt", "data/v1/blackbox/nat-mind-7.pt")
 
 
