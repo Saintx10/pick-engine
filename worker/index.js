@@ -4,14 +4,16 @@
 //   /api/headlines  raw headlines about a club, for the night run's team-news reading (needs AGENT_KEY when set)
 //   /api/e          anonymous usage events (ops.js)
 //   /api/admin/*    the admin console's API, behind an admin session (ops.js)
+//   /api/ask        talk to THE MIND's five agents (mind.js); /api/word the football dictionary (lexicon.js)
 // Hourly and nightly alarms dispatch the Machine's runs on GitHub Actions; the agents' hourly duties run here.
 import * as OPS from "./ops.js";
+import * as MIND from "./mind.js";
 import ADMIN_HTML from "./admin.html";
 
 // ------------------------------------------------------------------ helpers
 // The worker's own version, raised with every change to it, and the app's (app/sw.js). /api/version shows both,
 // so a deploy can be checked on the live site without the Cloudflare dashboard.
-const BUILD = "2026-12-17.2", APP_CACHE = "blackbox-v46";
+const BUILD = "2026-12-18.1", APP_CACHE = "blackbox-v48";
 
 async function cachedFetch(url, ttl, ctx, as = "json") {
   const key = new Request("https://vigil-cache.internal/" + encodeURIComponent(url));
@@ -59,7 +61,9 @@ function parseRSS(xml) {
 // ---------------------------------------------------------------- team numbers (corners, fouls, shots, offsides)
 // The names the Machine grades by (machine/grade.py). Full match only: ESPN gives no half splits.
 const STATS = { wonCorners: ["hc", "ac", "tc"], foulsCommitted: ["hf", "af", "tf"], totalShots: ["hs", "as_", "ts"],
-                shotsOnTarget: ["hst", "ast", "tst"], offsides: ["ho", "ao", "to"] };
+                shotsOnTarget: ["hst", "ast", "tst"], offsides: ["ho", "ao", "to"],
+                // THE TIDE also reads where the ball lives and the passes that make shots (never graded)
+                possessionPct: ["hp", "ap", "tp"], shotAssists: ["hk", "ak", "tk"] };
 // 11 Dec 2026: some leagues are not counted by ESPN at all and show 0 for everything (Austria Lustenau v
 // Hartberg read 0 corners, 0 fouls, 0 shots at half time). If a match is 20 minutes old and every number
 // is still 0, the numbers are missing, not zero, and no pick is judged on them.
@@ -306,14 +310,15 @@ async function tickets(env, ctx) {
   for (const d of doc.days || []) for (const k of ["climb", "anchor"]) for (const l of (d[k] && d[k].legs) || []) colour(l, d === day);
   // half-time calls are read before the picks lose their rules to colouring
   let ht = [];
-  try { ht = await liveCalls(picks, ev, ctx, env); } catch (e) { ht = []; }
+  const tides = [];
+  try { ht = await liveCalls(picks, ev, ctx, env, tides); } catch (e) { ht = []; }
   for (const c of ht) for (const o of [...c.options, ...c.earlier.flatMap(x => x.options)]) { o.kickoff = c.kickoff; colour(o, true); }
   for (const p of picks) {
     for (const m of p.more || []) { if (m.live) m.live.event = m.live.event || p.live?.event; colour(m, true); }
     colour(p, true);
   }
   doc.board = { date: board.date, studied: board.studied, matches: board.matches,
-                relevant: board.fixtures || [], irrelevant: board.irrelevant || [], record: board.record || null, halftime: ht, score_rule: board.score_rule || 1 };
+                relevant: board.fixtures || [], irrelevant: board.irrelevant || [], record: board.record || null, halftime: ht, tides, score_rule: board.score_rule || 1 };
   if (partial) Object.defineProperty(doc, "partial", { value: true });
   // the database working for users: today's pulse, the live record, and settled calls written down
   try {
@@ -323,26 +328,23 @@ async function tickets(env, ctx) {
   return doc;
 }
 
-// ---------------------------------------------------------------- THE MACHINE, live
-// 12 Dec 2026 (Michael): no set minutes. THE MACHINE watches each match on the board while it is played and
-// makes a call at whatever moment what it SEES makes one worth giving. Every time the app asks for the live
-// picture, THE MACHINE reads each match again. It starts from what the brain believed before kickoff (its
-// expected goals for each side, "lam"; the predicted score on an older board) and lets the match so far
-// change its mind:
-//   1. how much each side really made: shots on target count most, other shots a little, weighed against
-//      what the brain expected by that minute, half and half, so a wild spell moves it but never takes over;
-//   2. the score: a side behind pushes (more goals for it, a few more against), a side two up eases off;
-//   3. red cards: ten men make fewer and let in more.
-// Then it plays the rest of the match out (every score, with its chance) and prices every market still open.
-// What makes a moment worth a call (worthIt): a goal, a red card, half time, one side pushing (three more shots
-// on target than the other since the last call), or, for a first call, shots far from what it expected. Calls
-// are at least LIVE_GAP minutes apart, none after 88'. The call is the surest market whose price is still worth
-// having (1.5 or more); late in a match most markets are all but settled, and then THE MACHINE stays quiet.
-// Each call carries the lowest price worth taking (its own price with a small margin; it has no bookmaker's
-// live price), stays open LIVE_OPEN minutes or until the next goal, and is settled live like every other pick.
-// Calls are kept for six hours, so everyone sees the same call and it never changes after its moment.
-const LIVE_FLOOR = 1.5,   // Michael, 13 Dec: nothing under 1.5 in LIVE
-      LIVE_SURE = 0.5, LIVE_GAP = 6, LIVE_OPEN = 8;
+// ---------------------------------------------------------------- THE MACHINE, live: THE TIDE (18 Dec 2026, Admin)
+// "Read a live match so it can tell which direction the game is heading, using every factor that matters."
+// Every minute each match being played is written down (shots, on target, corners, key passes, possession,
+// goals, red cards). THE TIDE is read from the last stretch of that record, the newest minutes counting most
+// (half-life TIDE_HL minutes): each side's pressure (on target 3, other shots 1, corners 0.7, key passes 0.5),
+// where the ball lives (possession), and the heat (how much is happening against an ordinary game).
+//   tide  -1 .. 1   who the game is flowing toward (home +, away -)
+//   heat   0 .. 2+  how open it is (1 = an ordinary game's pace)
+// The rest of the match is then played out from what the brain believed before kickoff, moved by: what each side
+// made over the whole match (a third at most), the tide (recent pressure, a third at most), the heat, the score
+// (a side behind pushes, two up eases off) and red cards. Every market still open is priced.
+// A call is made when the game says something the clock and the score alone don't: for every option, its
+// chance with the evidence against its chance with the clock and score only ("flat"). The call is the surest
+// option the game itself raised (by TIDE_RAISE or more) that is more likely than not, at its fair odds. No
+// floor, no last minute, no quiet hours: when the game turns, the phone hears it.
+// Moments that bring a call: a goal, a red card, half time, the tide turning or surging, a first look.
+const TIDE_HL = 6, TIDE_RAISE = 0.04, TIDE_GAP = 5, LIVE_OPEN = 8;
 const pois = (l, n = 10) => { const out = [Math.exp(-l)]; for (let k = 1; k < n; k++) out.push(out[k - 1] * l / k); return out; };
 async function liveKept(ev, calls, ctx, env, p) {
   // the database first (one record for every phone, and for the minute watch); the edge cache if it can't answer
@@ -359,28 +361,40 @@ async function liveKept(ev, calls, ctx, env, p) {
   if (ctx?.waitUntil) ctx.waitUntil(put); else await put;
   return calls;
 }
-function worthIt(p, last, r, m, atHT) {
-  if (m > 88) return null;
-  const sc = r.H + r.A;
-  if (last && m - last.m < LIVE_GAP && !(atHT && last.at !== "HT")) return null;
-  const ago = last || { H: 0, A: 0, rd: 0, hst: 0, ast: 0, at: "" };
-  // something that happened long before THE MACHINE first saw the match is no news: the read covers it
-  const fresh = t => last || m - t <= 5;
-  if (r.rd > ago.rd && fresh(r.redAt)) return "A red card changes it.";
-  if (sc > ago.H + ago.A && fresh(r.goalAt)) return `${r.lastGoal === 1 ? p.home : p.away} just scored.`;
-  if (atHT && ago.at !== "HT") return "Half time.";
-  if (r.shots && last && last.hst !== null) {
-    const dh = r.shots.hst - last.hst, da = r.shots.ast - last.ast;
-    if (dh >= da + 3) return `${p.home} are pushing: ${dh} more shots on target since the last call.`;
-    if (da >= dh + 3) return `${p.away} are pushing: ${da} more shots on target since the last call.`;
+// the match's record, minute by minute (D1 "tide"): this minute written once, the last 20 minutes read back
+const SNAP = ["hs", "as_", "hst", "ast", "hc", "ac", "hk", "ak", "hp", "ap", "hg", "ag", "hr", "ar"];
+async function trace(env, ev, m, F) {
+  if (!await ready(env)) return [];
+  const v = Object.fromEntries(SNAP.map(k => [k, Number.isFinite(F[k]) ? F[k] : null]));
+  try {
+    await env.DB.prepare("INSERT OR IGNORE INTO tide (ev, m, v, at) VALUES (?, ?, ?, ?)").bind(String(ev), m, JSON.stringify(v), Date.now()).run();
+    const rows = (await env.DB.prepare("SELECT m, v FROM tide WHERE ev = ? AND m >= ? ORDER BY m").bind(String(ev), m - 20).all()).results || [];
+    return rows.map(r => ({ m: r.m, ...JSON.parse(r.v) }));
+  } catch { return [{ m, ...v }]; }
+}
+// pressure a side made between two snapshots (null numbers count as nothing new)
+const push = (a, b, s) => { const d = k => Math.max(0, (b[k] ?? 0) - (a[k] ?? 0));
+  return s === 1 ? 3 * d("hst") + Math.max(0, d("hs") - d("hst")) + 0.7 * d("hc") + 0.5 * d("hk")
+                 : 3 * d("ast") + Math.max(0, d("as_") - d("ast")) + 0.7 * d("ac") + 0.5 * d("ak"); };
+const BASE10 = 6.1;   // pressure an ordinary game makes in ten minutes, both sides together
+function tideOf(tr, m) {
+  if (!tr || tr.length < 2) return null;
+  let ph = 0, pa = 0, w = 0;
+  const raw = { hs: 0, as_: 0, hst: 0, ast: 0, hc: 0, ac: 0 };
+  for (let i = 1; i < tr.length; i++) {
+    const k = Math.pow(0.5, (m - tr[i].m) / TIDE_HL), span = Math.max(1, tr[i].m - tr[i - 1].m);
+    ph += k * push(tr[i - 1], tr[i], 1); pa += k * push(tr[i - 1], tr[i], 2); w += k * span;
+    if (m - tr[i].m < 10) for (const x of Object.keys(raw)) raw[x] += Math.max(0, (tr[i][x] ?? 0) - (tr[i - 1][x] ?? 0));
   }
-  if (!last && m >= 25 && r.ln.some(x => Math.abs(x - 1) >= 0.25)) return "The shots don't match what it expected before kickoff.";
-  if (!last && m >= 25 && (sc || r.rd)) return "";   // first seen late, with the match already changed: the read says how
-  return null;
+  if (w < 2) return null;
+  const last = tr.at(-1), poss = Number.isFinite(last.hp) && Number.isFinite(last.ap) && last.hp + last.ap > 0 ? (last.hp - last.ap) / (last.hp + last.ap) : 0;
+  const tide = Math.max(-1, Math.min(1, (ph - pa) / (ph + pa + 2) + 0.15 * poss));
+  const heat = (ph + pa) / (BASE10 * w / 10);
+  return { tide: +tide.toFixed(3), heat: +heat.toFixed(3), recent: raw, span: Math.round(w) };
 }
 // the share of a match's goals expected by minute m: 45 in the first half, 55 in the second
 const byMinute = m => m <= 45 ? 0.45 * m / 45 : 0.45 + 0.55 * Math.min(m - 45, 45) / 45;
-function readAt(p, e, m, shots) {
+function readAt(p, e, m, shots, td) {
   let [lh, la] = Array.isArray(p.lam) && p.lam.length === 2 ? p.lam.map(Number) : [1.45, 1.15];
   if (!Array.isArray(p.lam) && /^\d+-\d+$/.test(p.predicted || "")) { const [a, b] = p.predicted.split("-").map(Number); lh = (lh + a + 0.35) / 2; la = (la + b + 0.3) / 2; }
   lh = Math.max(lh, 0.2); la = Math.max(la, 0.2);
@@ -388,29 +402,39 @@ function readAt(p, e, m, shots) {
   const g = (e.goals || []).filter(upto), H = g.filter(x => x[2] === 1).length, A = g.length - H;
   const reds = (e.cards || []).filter(x => x[3] && upto(x)), hr = reds.some(x => x[2] === 1), ar = reds.some(x => x[2] === 2);
   const so = byMinute(m), rest = (1 - so) * 1.05;   // 1.05: added time
-  // 1. what each side made so far, against what was expected of it by now
+  const d = H - A;
+  // the clock and the score only ("flat"): what anyone could say without watching
+  const flat = (rh, ra) => {
+    if (d < 0) { rh *= 1.12; ra *= 1.05; } else if (d > 0) { ra *= 1.12; rh *= 1.05; }
+    if (d >= 2) rh *= 0.9; if (d <= -2) ra *= 0.9;
+    if (hr) { rh *= 0.7; ra *= 1.25; } if (ar) { ra *= 0.7; rh *= 1.25; }
+    return [rh, ra];
+  };
+  // 1. what each side made over the whole match, against what was expected of it by now (a third at most)
   const made = shots ? [0.32 * shots.hst + 0.06 * Math.max(shots.hs - shots.hst, 0), 0.32 * shots.ast + 0.06 * Math.max(shots.as_ - shots.ast, 0)]
                      : [0.7 * H + 0.3 * so * lh, 0.7 * A + 0.3 * so * la];
-  // 17 Dec 2026: 1.6 let one wild spell nearly double the goals it expected (Braga 3-2 at 55' got Over 6.5 at
-  // 1.57, two more goals in about half an hour); the match so far now moves the read by a third at most
   const lean = (x, l) => Math.min(1.35, Math.max(0.65, (x + so * l) / (2 * so * l)));
   let rh = rest * lh * lean(made[0], lh), ra = rest * la * lean(made[1], la);
-  // 2. the score
-  const d = H - A;
-  if (d < 0) { rh *= 1.12; ra *= 1.05; } else if (d > 0) { ra *= 1.12; rh *= 1.05; }
-  if (d >= 2) rh *= 0.9; if (d <= -2) ra *= 0.9;
-  // 3. red cards
-  if (hr) { rh *= 0.7; ra *= 1.25; } if (ar) { ra *= 0.7; rh *= 1.25; }
+  // 2. THE TIDE: where the game is flowing now, and how open it is (each a third at most)
+  if (td) {
+    const s = 0.33 * td.tide * Math.min(1, td.heat);
+    rh *= 1 + s; ra *= 1 - s;
+    const t = Math.max(0.85, Math.min(1.2, 0.85 + 0.15 * td.heat));
+    rh *= t; ra *= t;
+  }
+  [rh, ra] = flat(rh, ra);
   // and all of it together never expects more than 1.3 times the goals it expected for the time left
   const cap = 1.3 * rest * (lh + la) / (rh + ra); if (cap < 1) { rh *= cap; ra *= cap; }
+  const [fh, fa] = flat(rest * lh, rest * la);
   // the rest of the match, every score
   const h2 = (e.goals || []).filter(x => x[1] === 2 && upto(x)), H2 = h2.filter(x => x[2] === 1).length, A2 = h2.length - H2;
-  const ph = pois(rh), pa = pois(ra), chance = f => { let s = 0; for (let i = 0; i < 10; i++) for (let j = 0; j < 10; j++) if (f(H + i, A + j, H2 + i, A2 + j)) s += ph[i] * pa[j]; return s; };
+  const grid = (xh, xa) => { const ph = pois(xh), pa = pois(xa); return f => { let s = 0; for (let i = 0; i < 10; i++) for (let j = 0; j < 10; j++) if (f(H + i, A + j, H2 + i, A2 + j)) s += ph[i] * pa[j]; return s; }; };
+  const chance = grid(rh, ra), chance0 = grid(fh, fa);
   const t = H + A, opts = [];
-  const add = (id, label, market, selection, win, f) => opts.push({ id, label, market, selection, win, p: chance(f) });
+  const add = (id, label, market, selection, win, f) => { const q = chance(f); opts.push({ id, label, market, selection, win, p: q, raise: q - chance0(f) }); };
   for (let k = t; k <= t + 2; k++) add(`ft-over-${k}-5`, `Over ${k}.5 Goals`, "Total Goals", `Over ${k}.5`, `(tg > ${k}.5)`, (h, a) => h + a > k + 0.5);
   for (let k = t + 1; k <= t + 3; k++) add(`ft-under-${k}-5`, `Under ${k}.5 Goals`, "Total Goals", `Under ${k}.5`, `(tg < ${k}.5)`, (h, a) => h + a < k + 0.5);
-  if (m === 45) {
+  if (m <= 45) {
     add("2h-over-0-5", "2nd Half: Over 0.5 Goals", "2nd Half - Total", "Over 0.5", "(tg2 > 0.5)", (h, a, i, j) => i + j > 0);
     add("2h-over-1-5", "2nd Half: Over 1.5 Goals", "2nd Half - Total", "Over 1.5", "(tg2 > 1.5)", (h, a, i, j) => i + j > 1);
     add("2h-under-1-5", "2nd Half: Under 1.5 Goals", "2nd Half - Total", "Under 1.5", "(tg2 < 1.5)", (h, a, i, j) => i + j < 2);
@@ -425,33 +449,48 @@ function readAt(p, e, m, shots) {
   add("btts-no", "Not both teams to score", "Both Teams To Score", "No", "(~((hg > 0) & (ag > 0)))", (h, a) => !(h > 0 && a > 0));
   add("home-again", `${p.home} to score ${H ? "again" : ""}`.trim(), "Home Total", `Over ${H}.5`, `(hg > ${H}.5)`, h => h > H);
   add("away-again", `${p.away} to score ${A ? "again" : ""}`.trim(), "Away Total", `Over ${A}.5`, `(ag > ${A}.5)`, (h, a) => a > A);
-  const live = opts.filter(o => o.p >= LIVE_SURE && o.p <= 0.95).map(o => ({ ...o, odds: Math.ceil(100 / (o.p * 0.97)) / 100 }))
-    .filter(o => o.odds >= LIVE_FLOOR).sort((x, y) => y.p - x.p);
-  // the read, in words
-  const why = [];
-  if (shots) {
+  // the call: the surest option the game itself raised, more likely than not, at its fair odds
+  const live = opts.filter(o => o.p >= 0.5 && o.p <= 0.985 && o.raise >= TIDE_RAISE)
+    .map(o => ({ ...o, odds: Math.max(1.01, Math.round(100 / o.p) / 100) })).sort((x, y) => y.p - x.p);
+  // the read, in words: where the game is heading, then what lands the call
+  const why = [], top = live[0];
+  if (td && td.heat >= 0.5 && Math.abs(td.tide) >= 0.25) {
+    const s = td.tide > 0 ? 1 : 2, who = s === 1 ? p.home : p.away, r = td.recent, sh = s === 1 ? r.hs : r.as_, on = s === 1 ? r.hst : r.ast, co = s === 1 ? r.hc : r.ac;
+    why.push(`${who} are taking over: ${sh} ${sh === 1 ? "shot" : "shots"}${on ? `, ${on} on target` : ""}${co ? `, ${co} ${co === 1 ? "corner" : "corners"}` : ""} in the last ten minutes`);
+  } else if (td && td.heat >= 1.4) why.push("the game has opened up, chances at both ends");
+  else if (td && td.heat <= 0.45) why.push("the game has gone quiet");
+  else if (shots) {
     const [s1, s2] = [shots.hst, shots.ast];
     if (s1 >= s2 + 3) why.push(`${p.home} have ${s1} shots on target to ${s2}`); else if (s2 >= s1 + 3) why.push(`${p.away} have ${s2} shots on target to ${s1}`);
-    else if (s1 + s2 <= 2) why.push(`only ${s1 + s2} ${s1 + s2 === 1 ? "shot" : "shots"} on target so far`); else why.push(`${s1} shots on target to ${s2}, even so far`);
+    else why.push(`${s1} shots on target to ${s2}`);
   }
   if (hr) why.push(`${p.home} are down to ten`); if (ar) why.push(`${p.away} are down to ten`);
   if (d < 0) why.push(`${p.home} have to come out`); else if (d > 0) why.push(`${p.away} have to come out`);
-  // 17 Dec 2026: the last words are about the call itself, so they never argue with it (Borac 0-3 read
-  // "it now expects more goals" and then called Under 4.5)
-  const k = (rh + ra) / (rest * (lh + la)), top = live[0], goals = x => `${x} more ${x === 1 ? "goal" : "goals"}`;
+  const goals = x => `${x} more ${x === 1 ? "goal" : "goals"}`;
   const over = /^(ft|2h)-over-(\d+)-5$/.exec(top?.id || ""), under = /^ft-under-(\d+)-5$/.exec(top?.id || "");
-  const more = k > 1.1 ? "it now expects more goals from here than it did before kickoff" : "", fewer = k < 0.9 ? "it now expects fewer goals from here than it did before kickoff" : "";
-  if (under) { const room = +under[1] - t;
-    why.push(`${more ? more + ", but " : fewer ? fewer + ", and " : ""}${room ? `up to ${goals(room)} still lands the call` : "no more goals lands the call"}`); }
-  else if (over) { const need = over[1] === "2h" ? +over[2] + 1 - (H2 + A2) : +over[2] + 1 - t;
-    why.push(`${fewer ? fewer + ", but " : more ? more + ", and " : ""}${goals(need)} lands the call`); }
-  else if (/again$/.test(top?.id || "")) why.push(`${more ? more + ", and " : ""}one more goal from that side lands the call`);
-  else why.push(more || fewer || "it expects the rest to go about as it thought before kickoff");
-  const at = x => x ? (x[1] === 1 ? Math.min(x[0], 45) : x[0]) : 0, lg = g.at(-1)?.[2] || 0, goalAt = at(g.at(-1)), redAt = at(reds.at(-1)), ln = [lean(made[0], lh), lean(made[1], la)];
-  return { score: `${H}-${A}`, say: why.join(", ").replace(/^./, c => c.toUpperCase()) + ".", exact: !!shots, options: live.slice(0, 6),
-    H, A, rd: reds.length, ln, lastGoal: lg, goalAt, redAt, shots };
+  if (under) { const room = +under[1] - t; why.push(room ? `up to ${goals(room)} still lands it` : "no more goals lands it"); }
+  else if (over) why.push(`${goals(over[1] === "2h" ? +over[2] + 1 - (H2 + A2) : +over[2] + 1 - t)} lands it`);
+  const at = x => x ? (x[1] === 1 ? Math.min(x[0], 45) : x[0]) : 0, lg = g.at(-1)?.[2] || 0;
+  return { score: `${H}-${A}`, say: why.length ? why.join(", ").replace(/^./, c => c.toUpperCase()) + "." : "", exact: !!shots,
+    options: live.slice(0, 6), H, A, rd: reds.length, lastGoal: lg, goalAt: at(g.at(-1)), redAt: at(reds.at(-1)), shots,
+    tide: td ? td.tide : null, heat: td ? td.heat : null };
 }
-async function liveCalls(picks, ev, ctx, env) {
+// what makes this moment a call: something happened, or the tide turned
+function moment(p, last, r, m, atHT) {
+  const ago = last || { H: 0, A: 0, rd: 0, at: "", tide: null };
+  const fresh = t => last || m - t <= 5;          // what happened long before THE MACHINE first saw the match is no news
+  if (r.rd > ago.rd && fresh(r.redAt)) return "A red card changes it.";
+  if (r.H + r.A > ago.H + ago.A && fresh(r.goalAt)) return `${r.lastGoal === 1 ? p.home : p.away} just scored.`;
+  if (atHT && ago.at !== "HT") return "Half time.";
+  if (last && m - last.m < TIDE_GAP) return null;
+  if (r.tide !== null && r.heat >= 0.8 && Math.abs(r.tide) >= 0.4) {
+    if (!last || last.tide === null || last.tide === undefined || Math.sign(r.tide) !== Math.sign(last.tide)) return "The tide has turned.";
+    if (Math.abs(r.tide) - Math.abs(last.tide) >= 0.3) return "The pressure is building.";
+  }
+  if (!last && m >= 10) return "";                 // a first look: the read says how it stands
+  return null;
+}
+async function liveCalls(picks, ev, ctx, env, tides = []) {
   const out = [];
   for (const p of picks) {
     const e = p.live?.event && ev[p.live.event];
@@ -461,17 +500,17 @@ async function liveCalls(picks, ev, ctx, env) {
     let calls = await liveKept(p.live.event, null, ctx, env);
     if (e.state === "in" && m >= 1) {
       const F = e.F || {}, shots = ["hs", "as_", "hst", "ast"].every(k => Number.isFinite(F[k])) ? { hs: F.hs, as_: F.as_, hst: F.hst, ast: F.ast } : null;
-      const r = readAt(p, e, m, shots), why = worthIt(p, calls.at(-1), r, m, atHT);
+      const td = tideOf(await trace(env, p.live.event, m, { ...F, hg: F.hg, ag: F.ag }), m);
+      const r = readAt(p, e, m, shots, td), why = moment(p, calls.at(-1), r, m, atHT);
       if (why !== null && r.options.length) {
         const at = atHT ? "HT" : m + "'";
-        calls = await liveKept(p.live.event, [...calls, { m, at, H: r.H, A: r.A, rd: r.rd, hst: shots?.hst ?? null, ast: shots?.ast ?? null,
+        calls = await liveKept(p.live.event, [...calls, { m, at, H: r.H, A: r.A, rd: r.rd, tide: r.tide, heat: r.heat,
           score: r.score, read: `${why} ${r.say}`.trim(), exact: r.exact,
-          t: Date.now(), options: r.options.map(o => ({ id: `${atHT ? "HT" : m}-${o.id}`, label: o.label, market: o.market, selection: o.selection, odds: o.odds, win: o.win })) }].slice(-8), ctx, env, p);
-        if (r.options.some(o => o.odds >= LIVE_FLOOR)) await announce(env);
+          t: Date.now(), options: r.options.map(o => ({ id: `${atHT ? "HT" : m}-${o.id}`, label: o.label, market: o.market, selection: o.selection, odds: o.odds, win: o.win })) }].slice(-10), ctx, env, p);
+        await announce(env);
       }
+      if (td) tides.push({ fixture_id: p.fixture_id, tide: td.tide, heat: td.heat, m });
     }
-    // calls kept from before a change of floor keep only what still clears it
-    calls = calls.map(x => ({ ...x, options: x.options.filter(o => o.odds >= LIVE_FLOOR) })).filter(x => x.options.length);
     if (!calls.length) continue;
     const c = calls.at(-1), F = e.F || {};
     const open = e.state === "in" && m - c.m <= LIVE_OPEN && (F.hg ?? c.H) + (F.ag ?? c.A) === c.H + c.A;
@@ -501,7 +540,9 @@ async function ready(env) {
       "CREATE TABLE IF NOT EXISTS outbox (endpoint TEXT PRIMARY KEY, at INTEGER)",
       "CREATE TABLE IF NOT EXISTS phones (id TEXT PRIMARY KEY, first TEXT, last TEXT, days INTEGER, kind TEXT, home INTEGER)",
       "CREATE TABLE IF NOT EXISTS seen (day TEXT, id TEXT, PRIMARY KEY (day, id))",
-      "CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT)"].map(q => env.DB.prepare(q)));
+      "CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT)",
+      // THE TIDE: each match being played, minute by minute (kept a day)
+      "CREATE TABLE IF NOT EXISTS tide (ev TEXT, m INTEGER, v TEXT, at INTEGER, PRIMARY KEY (ev, m))"].map(q => env.DB.prepare(q)));
     return DB_OK = true;
   } catch (e) { return DB_OK = false; }
 }
@@ -556,7 +597,7 @@ async function sendOutbox(env) {
 async function openCalls(env) {
   if (!await ready(env)) return [];
   const rows = (await env.DB.prepare("SELECT v, home, away FROM calls WHERE at >= ? ORDER BY at DESC LIMIT 5").bind(Date.now() - LIVE_OPEN * 6e4).all()).results || [];
-  return rows.map(r => { const c = JSON.parse(r.v).at(-1), o = c?.options.find(x => x.odds >= LIVE_FLOOR);
+  return rows.map(r => { const c = JSON.parse(r.v).at(-1), o = c?.options[0];
     return o && Date.now() - (c.t || 0) <= LIVE_OPEN * 6e4 ? { home: r.home, away: r.away, at: c.at, score: c.score, label: o.label, odds: o.odds, read: c.read } : null; }).filter(Boolean);
 }
 // every minute: while a match on the board is being played, THE MACHINE watches it, then the outbox goes out
@@ -566,10 +607,14 @@ async function watch(env, ctx) {
   try {
     const doc = await (await env.ASSETS.fetch(new Request("https://assets/latest.json"))).json();
     const ko = [...(doc?.fixtures || []), ...(doc?.irrelevant || [])].map(p => Date.parse(p.kickoff)).filter(Number.isFinite);
-    playing = ko.some(k => Date.now() >= k && Date.now() - k <= 135 * 6e4);
+    playing = ko.some(k => Date.now() >= k && Date.now() - k <= 150 * 6e4);
   } catch {}
   if (playing) try { await tickets(env, ctx); } catch {}
-  return { ok: true, playing, sent: await sendOutbox(env) };
+  const sent = await sendOutbox(env);
+  // THE MIND, always on: one agent's round a minute, each on its own beat (mind.js)
+  let agent = null;
+  try { agent = await MIND.pulse(env, { dispatch: async () => !!env.GH_TOKEN && await dispatch(env, ...NIGHT), flush: () => sendOutbox(env) }); } catch {}
+  return { ok: true, playing, sent, agent };
 }
 const SITE_URL = "https://the-machine.showemimomichael99.workers.dev";
 
@@ -578,7 +623,7 @@ const SITE_URL = "https://the-machine.showemimomichael99.workers.dev";
 // begin at once. Cloudflare's timers are on time, so they make the request.
 // Needs the secret GH_TOKEN (a GitHub token allowed to run this repo's Actions).
 const REPO = "Saintx10/pick-engine";
-// 11 Dec 2026: GitHub's free minutes ran out, so one night run (01:15 Lagos, no waiting inside it) and nothing else
+// one night run (00:00 Lagos since 18 Dec 2026, no waiting inside it) and nothing else
 const NIGHT = ["daily.yml", { mode: "auto" }];
 
 async function dayNeedsRedo(env) {
@@ -603,11 +648,12 @@ async function dispatch(env, workflow, inputs) {
   return r.status === 204;
 }
 
-// 00:15 UTC the night run; every hour at :50 the mechanic's check: a day without a board (or one that published
-// nothing by mistake) is run again, once an hour from 04:00 to 17:00 Lagos, so the day is never left empty
+// 23:00 UTC = 00:00 Lagos the night run (18 Dec 2026, Admin: "every night at 12 AM it relearns everything");
+// every hour at :50 the mechanic's check: a day without a board (or one that published nothing by mistake) is run
+// again, once an hour from 04:00 to 17:00 Lagos, so the day is never left empty
 async function ring(env, cron) {
   if (!env.GH_TOKEN) return { ok: false, reason: "GH_TOKEN not set" };
-  const night = [0, 1].includes(new Date().getUTCHours());   // the night run is at work (01:15-02:30 Lagos)
+  const night = [23, 0, 1].includes(new Date().getUTCHours());   // the night run is at work (00:00-02:30 Lagos)
   if (cron === "50 * * * *" && (night || !await dayNeedsRedo(env))) return { ok: true, skipped: true };
   return { ok: await dispatch(env, ...NIGHT) };
 }
@@ -835,10 +881,18 @@ export default {
       return respond(await OPS.readSlip(env, url.searchParams.get("c") || ""), 300);
     }
     if (p === "/api/tone") return respond((await OPS.tone(env)) || { mood: "steady" }, 300);
-    if (p === "/api/mind") {   // THE MIND and the user numbers for the YOU screen (counts only)
+    if (p === "/api/mind") {   // THE MIND and the user numbers for the CORE screen (counts only)
       await ready(env);
-      try { return respond(await OPS.mind(env), 120); } catch { return respond({ agents: [], brains: [], people: null }, 30); }
+      try { const m = await OPS.mind(env); Object.assign(m, await MIND.minds(env)); return respond(m, 30); }
+      catch { return respond({ agents: [], brains: [], people: null }, 30); }
     }
+    if (p === "/api/ask" && request.method === "POST") {   // talk to the agents: a few questions a minute per address
+      if (OPS.limited("ask" + w, 8)) return OPS.json({ error: "slow down" }, 429);
+      let b; try { b = await request.json(); } catch { return OPS.json({ error: "body" }, 400); }
+      await ready(env);
+      return OPS.json(await MIND.ask(env, b));
+    }
+    if (p === "/api/word") return respond((await MIND.lookup(env, url.searchParams.get("t") || "")) || { error: "unknown" }, 3600);
     // which version of Blackbox is live (17 Dec 2026): Cloudflare's own id and time for this deploy, and the app's
     if (p === "/api/version") return respond({ build: BUILD, app: APP_CACHE, deploy: env.CF_VERSION_METADATA ?
       { id: env.CF_VERSION_METADATA.id, tag: env.CF_VERSION_METADATA.tag || null, at: env.CF_VERSION_METADATA.timestamp || null } : null }, 0);

@@ -70,6 +70,19 @@ def reads(F: dict) -> dict:
             "over": round(float((hg + ag >= 3).mean()), 3), "btts": round(float(((hg > 0) & (ag > 0)).mean()), 3)}
 
 
+def grid_reads(grid) -> dict | None:
+    """The same lines as reads(), from the brain's own score grid (the brain that made the pick)."""
+    if grid is None:
+        return None
+    g = np.asarray(grid, float)
+    if g.ndim != 2 or g.sum() <= 0:
+        return None
+    g = g / g.sum()
+    i, j = np.indices(g.shape)
+    return {"o": [round(float(g[i > j].sum()), 3), round(float(g[i == j].sum()), 3), round(float(g[i < j].sum()), 3)],
+            "over": round(float(g[i + j >= 3].sum()), 3), "btts": round(float(g[(i > 0) & (j > 0)].sum()), 3)}
+
+
 def majority_rule(F: dict):
     """-> agree(v, btts=True): does score v (home*100+away) side with the futures' majority on goals and BTTS?"""
     r = reads(F)
@@ -94,14 +107,56 @@ def _own_score(cands: list, key, vals, counts, n: int) -> tuple:
     return max(pool, key=lift)
 
 
+def grid_score(grid, pick: dict | None = None, rule: dict | None = None) -> int | None:
+    """The correct score from the brain that made the pick (18 Dec 2026 audit: the published score came from the
+    old models' futures while the pick came from the new brain, so Bayern 'read' 3-1 was published 4-1).
+    The same rule as before, on the new brain's own score grid: a score that agrees with the pick when the final
+    score settles it, on the side the grid favours, near the likeliest (55% of it or more), and of those the one
+    this match makes most its own against an ordinary match (1.45 v 1.15 goals). -> home * 100 + away."""
+    if grid is None:
+        return None
+    from scipy.stats import poisson
+    g = np.asarray(grid, float)
+    if g.ndim != 2 or g.sum() <= 0:
+        return None
+    g = g / g.sum()
+    n = g.shape[0]
+    cells = [(float(g[i, j]), i, j) for i in range(n) for j in range(n) if g[i, j] >= MIN_SHARE]
+    if pick and rule and "win" in rule and "@" not in pick.get("id", ""):
+        def lands(i, j):
+            scope = {"hg": i, "ag": j, "tg": i + j}
+            try:
+                w = bool(eval(rule["win"], {"__builtins__": {}}, scope))
+                return w and not ("push" in rule and bool(eval(rule["push"], {"__builtins__": {}}, scope)))
+            except Exception:
+                return None              # not settled by the final score alone (halves, corners, cards): score free
+        verdicts = [lands(i, j) for _, i, j in cells]
+        if verdicts and None not in verdicts:
+            cells = [c for c, v in zip(cells, verdicts) if v] or cells
+    if not cells:
+        return None
+    side_p = {r: sum(p for p, i, j in cells if np.sign(i - j) == r) for r in (-1, 0, 1)}
+    side = max(side_p, key=side_p.get)
+    pool = [c for c in cells if np.sign(c[1] - c[2]) == side] or cells
+    top = max(c[0] for c in pool)
+    pool = [c for c in pool if c[0] >= 0.55 * top]
+    best = max(pool, key=lambda c: c[0] * c[0] / (poisson.pmf(c[1], 1.45) * poisson.pmf(c[2], 1.15) + 1e-12))
+    return best[1] * 100 + best[2]
+
+
 def one_future(F: dict, branch_lams: list, rho: float, pick: dict | None = None, rule: dict | None = None,
                known: dict | None = None, doubt_scores: list | None = None, chance: dict | None = None,
-               name_p: float = 0.0, tail: dict | None = None) -> dict:
-    """-> {"score", "scorers": {"home": [...], "away": [...]}, "unnamed": {...}, "p_score", "p_score_worst"}."""
+               name_p: float = 0.0, tail: dict | None = None, want: int | None = None) -> dict:
+    """-> {"score", "scorers": {"home": [...], "away": [...]}, "unnamed": {...}, "p_score", "p_score_worst"}.
+    want: the score already chosen by the brain that made the pick (grid_score); the futures then only name
+    its scorers."""
     hg, ag = np.asarray(F["hg"]), np.asarray(F["ag"])
     n = len(hg)
     key = hg * 100 + ag
     vals, counts = np.unique(key, return_counts=True)
+    if want is not None and want in set(vals.tolist()):
+        return _with_score(F, key, vals, counts, n, (None, float(counts[vals.tolist().index(want)]) / n, want), known,
+                           chance, name_p)
     mask = _pick_mask(F, pick, rule)
     if mask is not None:
         # does the final score settle the pick (1X2, totals, handicaps...)? Only then must the
@@ -146,6 +201,10 @@ def one_future(F: dict, branch_lams: list, rho: float, pick: dict | None = None,
     if best is None:                      # nothing agrees with the pick at 2%+: the most common future
         i = int(np.argmax(counts))
         best = (None, counts[i] / n, vals[i])
+    return _with_score(F, key, vals, counts, n, best, known, chance, name_p)
+
+
+def _with_score(F, key, vals, counts, n, best, known, chance, name_p) -> dict:
     worst, share, v = best
     h, a = int(v // 100), int(v % 100)
     m = key == v

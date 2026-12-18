@@ -64,12 +64,39 @@ def test_r21_backed_by_the_pattern_held_everywhere_then_the_surest():
               "gg-ng-yes": 0.70}
     m = SL.decide(bb, by_id, "H", "A", sims=sims(shares, story=2))
     assert [c["id"] for c in m["calls"]] == ["over-under-over-1-5", "1x2-home"]
-    assert m["pick"]["id"] == "over-under-over-1-5" and m["pick"]["held"] == 12 and m["pick"]["price"] == round(0.95 / 0.70, 2)
+    assert m["pick"]["id"] == "over-under-over-1-5" and m["pick"]["held"] == 12 and m["pick"]["price"] == round(1 / 0.70, 2)
     assert m["story"] == "H win, two or three goals, one side kept out"
-    # the bookmakers' price is a gate only: under 1.30 and it can't be published
+    # 18 Dec 2026: no odds floor; a short bookmaker price is only the price to play it at
     m = SL.decide(bb, by_id, "H", "A", quotes={"over-under-over-1-5": {"median": 1.22}}, sims=sims(shares, story=2))
-    assert m["pick"]["id"] == "1x2-home" and m["pick"]["priced_by"] == "the Machine"
+    assert m["pick"]["id"] == "over-under-over-1-5" and m["pick"]["price"] == 1.22 and m["pick"]["priced_by"] == "bookmakers"
     assert SL.decide({"chances": {"1x2-home": 0.45}}, by_id, "H", "A", sims=sims(shares, story=2))["pick"] is None
+
+
+def test_the_pick_is_the_surest_thing_the_match_itself_raises():
+    from machine.sim import live as SL
+    from tests.simfake import sims
+    by_id = {"over-under-over-1-5": {"market": "Over/Under", "selection": "Over 1.5"},
+             "1x2-home": {"market": "1X2", "selection": "Home"}}
+    bb = {"chances": {"over-under-over-1-5": 0.74, "1x2-home": 0.62}}
+    shares = {"over-under-over-1-5": 0.95, "1x2-home": 0.90}
+    # over 1.5 is surer, but an ordinary match gives it 0.76: this match says nothing there. Home is 0.45 normally.
+    m = SL.decide(bb, by_id, "H", "A", sims=sims(shares, story=2), normals={"over-under-over-1-5": 0.76, "1x2-home": 0.45})
+    assert m["pick"]["id"] == "1x2-home" and m["pick"]["voice"] > 0 and m["calls"][0]["id"] == "1x2-home"
+    # nothing raised above normal: the match is silent
+    m = SL.decide(bb, by_id, "H", "A", sims=sims(shares, story=2), normals={"over-under-over-1-5": 0.80, "1x2-home": 0.70})
+    assert m["pick"] is None
+
+
+def test_the_loop_learns_the_echo_blind_and_never_sees_the_market():
+    import inspect
+    from machine import loop as LP
+    days = {}
+    for d in range(14):         # the brain says 0.75 where 0.55 is normal; it lands 0.62: it hears matches too loud
+        days[f"2026-11-{d + 1:02d}"] = [(0.75, 0.55, int(i % 50 < 31)) for i in range(50)]
+    s = LP.live_again(days, write=False)
+    assert s["adopted"] and s["echo"] < 0.8 and s["blind"]["loop"] < s["blind"]["said"]
+    assert abs(LP.honest(0.75, 0.55, s["lean"], s["echo"]) - 0.62) < 0.03
+    assert set(inspect.signature(LP.honest).parameters) == {"said", "normal", "lean", "echo"}
 
 
 def test_club_names_the_feed_spells_differently(monkeypatch):

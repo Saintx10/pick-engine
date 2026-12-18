@@ -42,3 +42,18 @@ def test_score_settled_pick_keeps_priority():
     pid = "over-under-over-2-5"
     h, a = map(int, FU.one_future(F, [], 0.0, {"id": pid}, CAT[pid]["rule"])["score"].split("-"))
     assert h + a >= 3                          # with an Over 2.5 pick, the score agrees with the pick
+
+
+def test_the_score_comes_from_the_pick_brain_and_agrees_with_the_pick():
+    import json
+    import numpy as np
+    from scipy.stats import poisson
+    from machine.future import grid_score, grid_reads
+    cat = {e["id"]: e for e in json.load(open("machine/catalog/markets.json")) if "rule" in e}
+    g = np.outer(poisson.pmf(range(8), 0.8), poisson.pmf(range(8), 2.0))
+    v = grid_score(g, {"id": "1x2-away"}, cat["1x2-away"]["rule"])
+    assert v // 100 < v % 100                            # an away pick never gets a home or drawn score
+    v = grid_score(g, {"id": "over-under-under-2-5"}, cat["over-under-under-2-5"]["rule"])
+    assert v // 100 + v % 100 <= 2
+    r = grid_reads(g)
+    assert abs(sum(r["o"]) - 1) < 0.01 and r["o"][2] > r["o"][0]

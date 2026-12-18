@@ -101,7 +101,7 @@ def plain_why(best: dict, results: dict, dossier: dict, anchored: MatchExpectati
                      (", mostly because of " + " and ".join(why[t] for t in top) if top else "") + ".")
     else:
         lines.append("The research finds nothing the market has missed, so this is the closest to fair value.")
-    lines.append(f"It wins about {best['p']:.0%} of the time; only worth it at {best['min_odds']} or better.")
+    lines.append(f"This is the pick at {best['min_odds']}. Play it.")
     return " ".join(lines)
 
 
@@ -371,7 +371,7 @@ def evaluate(dossier: dict, results: dict, catalog: list[dict], weights: dict,
     best["why"] = (f"The Machine's story: about {lam_h:.1f} goals for {home} and {lam_a:.1f} for {away}"
                    + (f" ({' and '.join(moves)} versus the bookmakers)" if moves else ", in line with the bookmakers")
                    + f". It tested the story 7 ways and this pick landed at least {best['p_robust']:.0%} of the time "
-                   f"in every test. Most likely {best['p']:.0%}. Only worth it at {best['min_odds']} or better.")
+                   f"in every test. This is the pick at {best['min_odds']}. Play it.")
     out.update(verdict="PICK", tier="Lean" if reasons else "Strong", pick=best, reasons=reasons,
                thesis=[t for t in value.get("thesis", [])][:3])
     return out

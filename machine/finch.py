@@ -52,7 +52,7 @@ SURE = 0.50            # Admin, 5 Dec: "as long as it's confident and sure": mor
 
 
 def prefer(survivors: list[dict]) -> list[dict]:
-    """The trusted calls on one match that are more likely to land than not, at the odds floor or more,
+    """The trusted calls on one match that are more likely to land than not (no odds floor, 18 Dec),
     furthest above an ordinary match first. Admin, 7 Dec: the price never orders them."""
     survivors = [c for c in survivors if (c.get("p_base") or 0) >= SURE and (c.get("min_odds") or 0) >= DOCTRINE.min_odds]
     return sorted(survivors, key=lambda c: -(c.get("above_normal") or 0))
@@ -743,7 +743,7 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
                 except Exception as exc:
                     print("hearing", repr(exc)[:160])
             M = SL.decide(d["_brain2"], CATALOG, d["home"]["name"], d["away"]["name"], quotes=d.get("quotes"),
-                          floor=DOCTRINE.min_odds, testimonies=testimonies)
+                          testimonies=testimonies, normals={k: v.get("normal") for k, v in rows.items()})
 
             try:                     # the price ledger: every bookmaker price beside the Machine's own chance (machine/mind/prices.py)
                 from .mind import prices as MP
@@ -756,7 +756,7 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
                 book = c["priced_by"] == "bookmakers"
                 return {**base, "id": c["id"], "market": c["market"], "selection": c["selection"],
                         "p_said": c["_p"], "p_raw": c["_p"], "p_base": c["_p"], "p_worst": c["_worst"],
-                        "normal": base.get("normal"), "above_normal": None,
+                        "normal": c.get("normal", base.get("normal")), "above_normal": c.get("voice"),
                         "min_odds": c["price"], "odds_seen": c["price"] if book else None, "priced": book,
                         "priced_by": c["priced_by"], "knows": True, "held": c["held"], "held_in": c["held_in"],
                         "reliability": 1.0, "strength": c["_p"], "rank": c["_p"], "room": None, "branch": "sim",
@@ -780,9 +780,14 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
                 c["jury"] = js
                 c["verdict"] = f"{sum(j['yes'] is True for j in js)}-{sum(j['yes'] is False for j in js)}"
         known = {s_: bool(((d.get("lineup") or {}).get(s_) or {}).get("known")) for s_ in ("home", "away")}
-        tell = lambda c: one_future(sim["F"], [], 0.0, c, CATALOG.get(c["id"].partition("@")[0], {}).get("rule") if c else None,
+        from .future import grid_score
+        grid2 = (d.get("_brain2") or {}).get("grid")
+        rule_of = lambda c: CATALOG.get(c["id"].partition("@")[0], {}).get("rule") if c else None
+        # the score comes from the brain that made the pick (its own grid); the old futures only name the scorers
+        tell = lambda c: one_future(sim["F"], [], 0.0, c, rule_of(c),
                                     known, doubt_scores=sim["doubt_scores"], chance=sim["chance"], name_p=V1E.NAME_P,
-                                    tail=(sart or {}).get("constants", {}).get("tail"))
+                                    tail=(sart or {}).get("constants", {}).get("tail"),
+                                    want=grid_score(grid2, c, rule_of(c)) if grid2 is not None else None)
         sim["futures"] = {c["id"]: tell(c) for c in (sim.get("survivors") or [])[:8]
                           + ([sim["hung"]] if sim.get("hung") else [])}
         sim["futures"][None] = tell(None)
@@ -862,6 +867,10 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
                 rec["_rows"] = {k: v for k, v in sim["rows"].items() if k in (force or {}).get(d["fixture_id"], ())}
                 rec["_forced_base"] = sim.get("forced_base") or {}
                 rec["prediction"] = sim["prediction"]
+                if d.get("_brain2") and d["_brain2"].get("grid") is not None:   # one brain for the whole card
+                    from .future import grid_reads
+                    rec["reads"] = grid_reads(d["_brain2"]["grid"]) or rec["reads"]
+                    rec["lam"] = rec.get("xg") or rec["lam"]
             if not record:
                 rec["pick"] = cls["pick"]
                 rec["_futures"] = (sim or {}).get("futures") or {}

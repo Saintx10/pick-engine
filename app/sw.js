@@ -1,5 +1,5 @@
 // Network first for today's data, cache as a fallback so the app opens offline.
-const C = "blackbox-v47";
+const C = "blackbox-v48";
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(["./", "index.html", "core.js", "plan.js", "brain.js", "ui.js", "icon.svg", "manifest.webmanifest", "icons/icon-192.png", "icons/apple-180.png", "lines.js"]))); });
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {
@@ -13,7 +13,7 @@ self.addEventListener("push", e => {
   e.waitUntil(fetch("api/calls", {cache: "no-store"}).then(r => r.json()).then(d => {
     const c = d.calls?.[0];
     if (!c) return show("BLACKBOX LIVE", "THE MACHINE has a new live call.", "live");
-    return show(`${c.at === "HT" ? "Half time" : c.at} · ${c.home} ${c.score} ${c.away}`, `${c.label} at ${c.odds.toFixed(2)} or more. ${c.read}`, `live-${c.home}-${c.at}`);
+    return show(`${c.at === "HT" ? "Half time" : c.at} · ${c.home} ${c.score} ${c.away}`, `${c.label} · ${c.odds.toFixed(2)}. Play it. ${c.read}`, `live-${c.home}-${c.at}`);
   }).catch(() => show("BLACKBOX LIVE", "THE MACHINE has a new live call.", "live")));
 });
 // a live call's notification opens the LIVE screen

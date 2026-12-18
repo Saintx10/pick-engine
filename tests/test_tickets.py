@@ -40,19 +40,20 @@ def test_settle():
     assert t2["result"] == "lose"
 
 
-def test_legs_floor_and_started(monkeypatch):
-    monkeypatch.setattr(T.MR, "chance", lambda p: p)
+def test_legs_no_floor_and_started(monkeypatch):
+    monkeypatch.setattr(T.SG, "chance", lambda p, m=None, n=None: p)
     monkeypatch.setattr("machine.finch.live_rule", lambda r, c: None)
     now = datetime(2026, 12, 11, 12, tzinfo=timezone(timedelta(hours=1)))
     doc = {"fixtures": [
         {"fixture_id": 1, "home": "A", "away": "B", "kickoff": "2026-12-11T20:00:00+01:00",
-         "options": [{"id": "x", "market": "M", "selection": "S", "p_said": 0.9},      # 1.06: under the floor
+         "options": [{"id": "x", "market": "M", "selection": "S", "p_said": 0.9},      # 1.06: a leg too, no floor
                      {"id": "y", "market": "M", "selection": "S", "p_said": 0.6, "p_worst": 0.5}]},
         {"fixture_id": 2, "home": "C", "away": "D", "kickoff": "2026-12-11T11:00:00+01:00",   # already started
          "options": [{"id": "z", "market": "M", "selection": "S", "p_said": 0.6}]}]}
     out = T.legs(doc, now)
-    assert list(out) == [1] and [o["id"] for o in out[1]] == ["y"]
-    assert out[1][0]["chance"] == 0.5 and out[1][0]["odds"] == round(0.95 / 0.6, 2)
+    assert list(out) == [1] and sorted(o["id"] for o in out[1]) == ["x", "y"]
+    y = next(o for o in out[1] if o["id"] == "y")
+    assert y["chance"] == 0.5 and y["odds"] == round(0.95 / 0.6, 2)
 
 
 def test_no_more_than_two_legs_of_one_kind():

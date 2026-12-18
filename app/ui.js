@@ -20,7 +20,23 @@ HOOKS.history = () => { if (screen === "history") renderHistory(); };
 
 const n = (k, one, many = one + (/[a-z]/.test(one) ? "s" : "S")) => `${k} ${k === 1 ? one : many}`;
 const crest = (u, nm, cls = "") => u ? `<img class="${cls}" src="${esc(u)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;ph ${cls}&quot;>${esc((nm || "?")[0])}</span>'">` : `<span class="ph ${cls}">${esc((nm || "?")[0])}</span>`;
-const crestS = u => u ? `<img class="cr" src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">` : "";
+// every club's crest, wherever a team shows (18 Dec 2026): from the board and every fixture of the day, by name;
+// a club ESPN has no crest for gets its initial in a small badge
+const LOGOS = {t: null, fx: null, m: new Map()};
+function logoOf(nm) {
+  if (!nm) return "";
+  if (LOGOS.t !== T || LOGOS.fx !== FX) {
+    const m = new Map(), put = (n, u) => { if (n && u && !m.has(n)) m.set(n, u); };
+    for (const p of allPicks()) { put(p.home, p.home_logo); put(p.away, p.away_logo); }
+    for (const l of FX?.leagues || []) for (const f of l.fixtures || []) { put(f.home?.name, f.home?.logo); put(f.away?.name, f.away?.logo); }
+    Object.assign(LOGOS, {t: T, fx: FX, m});
+  }
+  return LOGOS.m.get(nm) || "";
+}
+const crestS = (u, nm) => { u = u || logoOf(nm);
+  return u ? `<img class="cr" src="${esc(u)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;cr ph&quot;>${esc((nm || "").trim()[0] || "")}</span>'">`
+    : nm ? `<span class="cr ph">${esc(nm.trim()[0] || "")}</span>` : ""; };
+const vs = (h, a, hl, al) => `${crestS(hl, h)}${esc(h)} v ${crestS(al, a)}${esc(a)}`;
 const tot = legs => legs.reduce((a, l) => a * (l.odds || 1), 1);
 const pillG = g => `<span class="pill ${g.cls === "in" ? "live" : g.cls ? "p-" + g.cls : ""}">${g.word}</span>`;
 const addBtn = (fid, id) => { const on = slip().includes(legKey(fid, id));
@@ -134,15 +150,15 @@ function row(p) {
   const sub = s === "in" ? esc(minute(p) || "LIVE") : s === "" ? fmt(p.kickoff, {weekday: "short"}).toUpperCase() : "FT";
   return `<button class="row press${fl}" data-match="${p.fixture_id}">
     <div class="when"><b class="num ${h ? "c-" + h : ""}">${top}</b><small>${sub}</small></div>
-    <div style="min-width:0"><div class="teams">${crestS(p.home_logo)}${esc(p.home)} v ${crestS(p.away_logo)}${esc(p.away)}</div><div class="pk ${h ? "c-" + h : ""}">${esc(said(p))}${s === "" && pulseOf(legKey(p.fixture_id, p.id)) ? `<span class="mute"> · on ${n(pulseOf(legKey(p.fixture_id, p.id)), "slip")}</span>` : ""}</div></div>
-    <div class="end"><span class="x num">${odd(p.odds)}</span>${s === "" && !h ? bandTag(p) : pill(p)}</div></button>`;
+    <div style="min-width:0"><div class="teams">${vs(p.home, p.away, p.home_logo, p.away_logo)}</div><div class="pk ${h ? "c-" + h : ""}">${esc(said(p))}${s === "" && pulseOf(legKey(p.fixture_id, p.id)) ? `<span class="mute"> · on ${n(pulseOf(legKey(p.fixture_id, p.id)), "slip")}</span>` : ""}</div></div>
+    <div class="end"><span class="x num">${odd(p.odds)}</span>${s === "" && !h ? `<span class="play">PLAY</span>` : pill(p)}</div></button>`;
 }
 function fxRow(f) {
   const r = reads(f.lam[0], f.lam[1], f.home.name, f.away.name), sc = fxScore(f), res = sc && f.state === "post" ? against(r.lean, sc) : "";
   const sub = f.state === "in" ? esc(f.clock || "LIVE") : f.state === "post" ? "FT" : "";
   return `<button class="row press" data-fx="${esc(f.id)}">
     <div class="when"><b class="num ${res ? "c-" + res : ""}">${sc || hhmm(f.kickoff)}</b><small>${sub}</small></div>
-    <div style="min-width:0"><div class="teams">${crestS(f.home.logo)}${esc(f.home.name)} v ${crestS(f.away.logo)}${esc(f.away.name)}</div><div class="pk ${res ? "c-" + res : ""}">${esc(r.lean.label)}<span class="mute"> · ${r.score}</span></div></div>
+    <div style="min-width:0"><div class="teams">${vs(f.home.name, f.away.name, f.home.logo, f.away.logo)}</div><div class="pk ${res ? "c-" + res : ""}">${esc(r.lean.label)}<span class="mute"> · ${r.score}</span></div></div>
     <div class="end"><span class="x num">${price(r.lean.p)}</span>${fxBoard(f) ? `<span class="pill">ON BOARD</span>` : f.state === "in" ? `<span class="pill live">LIVE</span>` : ""}</div></button>`;
 }
 function renderPicks() {
@@ -157,12 +173,10 @@ function renderPicks() {
       const ls = FX.leagues.map(l => ({...l, list: l.fixtures.filter(f => keep(f.state === "pre" ? "" : f.state))})).filter(l => l.list.length);
       h += ls.length ? ls.map((l, i) => `<details ${i < 5 ? "open" : ""}><summary class="sec"><span class="k">${esc(l.name)}</span><span class="k">${l.list.length}</span></summary>${l.list.map(fxRow).join("")}</details>`).join("")
         : `<p class="empty">${FX.down ? "The match list couldn't load just now. It tries again by itself within a minute; pull down to try now." : filter === "all" ? "No matches in the leagues THE MACHINE follows today." : "No matches here right now."}</p>`;
-      h += `<p class="note">Every match carries THE MACHINE's own read and the lowest price worth taking. Only matches on the board get a pick.</p>`;
     }
   } else {
     const list = B.relevant.filter(p => keep(st(p)));
     h += list.length ? list.map(row).join("") : `<p class="empty">Nothing here right now.</p>`;
-    h += `<p class="note">The odds beside a pick are the lowest worth taking. If your bookmaker offers that or more, it's worth it.</p>`;
   }
   $("#s-picks").innerHTML = h;
 }
@@ -177,9 +191,9 @@ function matchHtml(p) {
     <div class="face"><div class="side">${crest(p.home_logo, p.home)}<span>${esc(p.home)}</span></div>
       <div class="score"><b class="num ${h ? "c-" + h : ""}">${sc ? esc(sc) : hhmm(p.kickoff)}</b><small>${s === "in" || p.state === "in" ? `<span class="pill live">${esc(minute(p) || "LIVE")}</span>` : s === "" ? `<span class="k">${fmt(p.kickoff, {weekday: "short", day: "numeric", month: "short"}).toUpperCase()}</span>` : `<span class="k">FULL TIME</span>`}</small></div>
       <div class="side">${crest(p.away_logo, p.away)}<span>${esc(p.away)}</span></div></div>
-    <div class="the ${h ? "b-" + h : ""}"><div class="k">${lean ? "WHERE IT LEANS" : "THE PICK"}</div>
+    ${lean ? "" : `<div class="the ${h ? "b-" + h : ""}"><div class="k">THE PICK</div>
       <div class="pk ${h ? "c-" + h : ""}">${esc(said(p))}</div>${bkTag(p)}
-      <div class="row2"><div><span class="x num">${odd(p.odds)}</span><span class="k" style="margin-left:8px">OR MORE</span></div><span style="display:flex;align-items:center;gap:6px">${pill(p)}${p.id ? addBtn(p.fixture_id, p.id) : ""}</span></div></div>
+      <div class="row2"><div><span class="x num">${odd(p.odds)}</span>${st(p) === "" ? `<span class="play big">PLAY IT</span>` : ""}</div><span style="display:flex;align-items:center;gap:6px">${pill(p)}${p.id ? addBtn(p.fixture_id, p.id) : ""}</span></div></div>`}
     <div class="facts"><div class="fact"><span class="k">KICKOFF</span><b class="num">${p.kickoff ? fmt(p.kickoff, {weekday: "short", hour: "2-digit", minute: "2-digit"}) : "--"}</b></div>
       <div class="fact"><span class="k">ITS SCORE</span><b class="num">${esc(so.score || "--")}</b>${so.also?.length ? `<small>or ${esc(so.also.join(", "))}</small>` : ""}</div>
       ${out.length ? `<div class="fact wide"><span class="k">MISSING</span><b style="font:500 13.5px/1.4 var(--sans)">${esc(out.join(", "))}</b></div>` : ""}</div>
@@ -276,12 +290,19 @@ function event(head, line, cls, loud) {
 // Live is a glance: one line of where things stand, one call per match (its other options fold away),
 // your matches first, five calls before SHOW ALL. Opened folds survive the 30-second refresh.
 const LIVE = {all: false, more: new Set(), board: false};
+// THE TIDE (18 Dec 2026): which way each game is flowing (toward a crest) and how hot it is; no numbers
+const tideOf = id => (board().tides || []).find(x => String(x.fixture_id) === String(id));
+function tideBar(t, hl, al) {
+  if (!t) return "";
+  const w = Math.round(Math.min(1, Math.abs(t.tide)) * 50), side = t.tide >= 0 ? "h" : "a", hot = t.heat >= 1.4 ? "hot" : t.heat <= 0.5 ? "calm" : "";
+  return `<div class="tide ${hot}">${crestS(hl, " ")}<div class="tt"><i class="${side}" style="width:${w}%"></i><b></b></div>${crestS(al)}</div>`;
+}
 function callCard(c) {
   const top = c.options[0], l = findLeg(legKey(c.fixture_id, "ht-" + top.id)) || top, hw = how(l), extra = c.options.slice(1), open = LIVE.more.has(String(c.fixture_id));
   const tag = c.open ? `OPEN · ${c.left || 1} MIN` : esc(l.score || c.ht || "") + (l.minute ? " · " + esc(l.minute) : st(l) === "in" ? "" : " FT");
   return `<div class="card call ${c.open ? "alert" : ""} ${hw ? "b-" + hw : ""}">
-    <div class="callhd"><span class="tm">${esc(c.home)} v ${esc(c.away)}</span><span class="pill ${c.open || st(l) === "in" ? "live" : hw ? "p-" + hw : ""}">${tag}</span></div>
-    <p class="why">${esc(c.read)}</p>
+    <div class="callhd"><span class="tm">${vs(c.home, c.away, c.home_logo, c.away_logo)}</span><span class="pill ${c.open || st(l) === "in" ? "live" : hw ? "p-" + hw : ""}">${tag}</span></div>
+    ${tideBar(tideOf(c.fixture_id), logoOf(c.home), logoOf(c.away))}<p class="why">${esc(c.read)}</p>
     <div class="callpk"><div class="w ${hw ? "c-" + hw : ""}">${esc(top.label)}</div>
       <span style="display:flex;align-items:center"><b class="x num c-in" style="font-size:20px">${odd(top.odds)}</b>${addBtn(c.fixture_id, "ht-" + top.id)}</span></div>
     ${extra.length ? (open ? extra.map(m => { const ml = findLeg(legKey(c.fixture_id, "ht-" + m.id)) || m, mh = how(ml);
@@ -298,8 +319,8 @@ function renderLive() {
     ? `${n(playing.length, "match", "matches")} playing${open.length ? `, ${n(open.length, "call")} open now` : all.length ? `, ${n(all.length, "call")} today` : ""}.`
     : all.length ? `No board match is playing. ${n(all.length, "call")} today.` : "Nothing on yet.";
   let h = `<h2 class="title">Live</h2><div class="bubble solo"><span class="who">THE MACHINE</span>${say} ${all.length
-    ? "Each card is one match: why I called, and my call. Green means it is landing as things stand, red means not yet. Tap + to add it to your slip."
-    : playing.length ? "I'm watching and call when something is worth it: a goal, a red card, half time, one side pushing." : "I start watching when the first board match kicks off."}${rec ? `<span class="rec">${rec}</span>` : ""}</div>`;
+    ? "Each card is one match: where it is heading, and my call. Play it. Green means it is landing as things stand."
+    : playing.length ? "I'm reading every game minute by minute. When one turns, I call it and your phone hears it." : "I start reading the moment the first board match kicks off."}${rec ? `<span class="rec">${rec}</span>` : ""}</div>`;
   if (!on && can && Notification.permission !== "denied") h += `<button class="btn wide" data-notify style="margin-top:12px">TELL ME WHEN A CALL COMES</button>`;
   else if (!on && isIOS() && !standalone()) h += `<p class="note">On iPhone, add Blackbox to your Home Screen to get call alerts.</p>`;
   if (all.length) {
@@ -308,6 +329,9 @@ function renderLive() {
     if (all.length > 5) h += `<button class="btn wide" data-lall style="margin-top:12px">${LIVE.all ? "SHOW FEWER" : `SHOW ALL ${all.length} CALLS`}</button>`;
   }
   if (open.length > 1) h += liveBuilder();
+  const flow = playing.filter(p => tideOf(p.fixture_id));
+  if (flow.length) h += `<div class="sec"><span class="k">THE TIDE</span><span class="k">${flow.length}</span></div>` + flow.map(p =>
+    `<button class="row press tiderow" data-match="${p.fixture_id}"><div class="when"><b class="num">${esc(p.score || "0-0")}</b><small>${esc(minute(p) || "LIVE")}</small></div><div style="min-width:0;flex:1">${tideBar(tideOf(p.fixture_id), p.home_logo, p.away_logo)}<div class="teams sm">${vs(p.home, p.away, p.home_logo, p.away_logo)}</div></div></button>`).join("");
   const mine = playing.filter(holds), rest = playing.filter(p => !holds(p));
   if (mine.length) h += `<div class="sec"><span class="k">YOUR MATCHES</span><span class="k">${mine.length}</span></div>` + mine.map(row).join("");
   if (rest.length) h += `<button class="more wide" data-lboard>${LIVE.board ? "HIDE" : "SHOW"} ${mine.length ? "OTHER " : ""}BOARD MATCHES PLAYING (${rest.length})</button>` + (LIVE.board ? rest.map(row).join("") : "");
@@ -319,8 +343,8 @@ function liveBuilder() {
   return `<div class="card" style="margin-top:12px"><div class="k">MAKE ONE SLIP FROM THE OPEN CALLS</div>
     <div class="chips" style="margin-top:12px">${[1.5, 2, 3, 5].map(v => `<button data-lbuild="${v}" class="${lbuilt && parseFloat(lwant) === v ? "on" : ""}">${odd(v)}</button>`).join("")}</div>
     ${lbuilt?.say ? `<div class="bubble"><span class="who">THE MACHINE</span>${esc(lbuilt.say)}</div>` : ""}
-    ${o ? o.legs.map(c => `<div class="leg"><div><div class="what">${esc(c.o.label)}</div><div class="who">${esc(c.c.home)} v ${esc(c.c.away)} · ${esc(c.c.at)}</div></div>
-      <div class="r"><b>${odd(c.odds)}</b><small>OR MORE</small></div></div>`).join("") + `<div class="total"><span class="k">${n(o.legs.length, "PICK")}${ol ? ` · <span class="ol-${ol.k}">${ol.word}</span>` : ""}</span><span class="o num" style="font-size:28px">${odd(o.tot)}</span></div>
+    ${o ? o.legs.map(c => `<div class="leg"><div><div class="what">${esc(c.o.label)}</div><div class="who">${vs(c.c.home, c.c.away, c.c.home_logo, c.c.away_logo)} · ${esc(c.c.at)}</div></div>
+      <div class="r"><b>${odd(c.odds)}</b></div></div>`).join("") + `<div class="total"><span class="k">${n(o.legs.length, "PICK")}${ol ? ` · <span class="ol-${ol.k}">${ol.word}</span>` : ""}</span><span class="o num" style="font-size:28px">${odd(o.tot)}</span></div>
       <div class="acts">${lbuilt.another ? `<button class="btn" data-lbuild="next">ANOTHER</button>` : ""}<button class="btn go" data-lbuild="lock">LOCK IT</button></div>` : ""}</div>`;
 }
 
@@ -344,7 +368,7 @@ function alertNew() {
   try { navigator.vibrate?.([30, 60, 30]); } catch {}
   if (!("Notification" in window) || Notification.permission !== "granted" || store.get("bb-push") === "1") return;
   for (const c of fresh.slice(0, 3)) {
-    const body = `${c.options[0].label} at ${odd(c.options[0].odds)} or more. ${c.read}`, title = `${c.at === "HT" ? "Half time" : c.at}: ${c.home} ${c.ht} ${c.away}`;
+    const body = `${c.options[0].label} · ${odd(c.options[0].odds)}. Play it. ${c.read}`, title = `${c.at === "HT" ? "Half time" : c.at}: ${c.home} ${c.ht} ${c.away}`;
     navigator.serviceWorker?.ready.then(r => r.showNotification(title, {body, tag: "ht-" + c.fixture_id + "-" + c.at, icon: "icons/icon-192.png", data: {url: "#live"}})).catch(() => {});
   }
 }
@@ -357,7 +381,7 @@ function lockedCard(x, i) {
   const legs = x.legs.map(nowLeg), g = group(legs, null);
   return `<div class="ticket ${g.cls && g.cls !== "in" ? "b-" + g.cls : ""}"><div class="hd"><div><div class="k">SLIP ${i + 1} · LOCKED ${hhmm(x.at)}</div><div class="o num">${odd(tot(legs))}</div></div>${pillG(g)}</div>
     <div class="segs">${legs.map(l => `<i class="${how(l) || (st(l) === "in" ? "in" : "")}"></i>`).join("")}</div>
-    ${legs.map(l => `<div class="leg"><div><div class="what ${how(l) ? "c-" + how(l) : ""}">${esc(said(l))}</div>${bkTag(l)}<div class="who">${esc(l.home)} v ${esc(l.away)}</div></div>
+    ${legs.map(l => `<div class="leg"><div><div class="what ${how(l) ? "c-" + how(l) : ""}">${esc(said(l))}</div>${bkTag(l)}<div class="who">${vs(l.home, l.away, l.home_logo, l.away_logo)}</div></div>
       <div class="r"><b>${odd(l.odds)}</b><small>${when(l)}</small></div></div>`).join("")}
     <div class="acts"><button class="btn" data-lshare="${x.id}">${SHARE_WORD} THIS SLIP</button></div></div>`;
 }
@@ -386,7 +410,7 @@ function buildBox() {
     <div class="chips">${KINDS.slice(0, 4).map(([k, t]) => `<button data-avoid="${k}" class="${PREF.avoid.has(k) ? "on off" : ""}">${PREF.avoid.has(k) ? "✕ " : ""}${t.toUpperCase()}</button>`).join("")}</div>
     ${reply()}
     ${built?.far && built.most > FLOOR ? `<button class="btn wide" data-build="${Math.floor(built.most * 100) / 100}" style="margin-top:12px">BUILD THE MOST IT CAN · ${odd(Math.floor(built.most * 100) / 100)}</button>` : ""}
-    ${o ? o.legs.map(c => `<div class="leg"><div><div class="what">${esc(said(c.leg))}</div>${bkTag(c.leg)}<div class="who">${esc(c.leg.home)} v ${esc(c.leg.away)} · ${hhmm(c.leg.kickoff)}${pulseOf(c.key) ? ` · on ${n(pulseOf(c.key), "slip")}` : ""}</div></div>
+    ${o ? o.legs.map(c => `<div class="leg"><div><div class="what">${esc(said(c.leg))}</div>${bkTag(c.leg)}<div class="who">${vs(c.leg.home, c.leg.away, c.leg.home_logo, c.leg.away_logo)} · ${hhmm(c.leg.kickoff)}${pulseOf(c.key) ? ` · on ${n(pulseOf(c.key), "slip")}` : ""}</div></div>
       <div class="r"><b>${odd(c.odds)}</b>${bandTag(c.leg)}</div></div>`).join("")
       + `<div class="total"><span class="k">${built.options.length > 1 ? `TRY ${builtI + 1} · ` : ""}${n(o.legs.length, "PICK")}</span><span class="o num" style="font-size:30px">${odd(o.tot)}</span></div>
       <div class="acts">${built.another ? `<button class="btn" data-build="next">ANOTHER</button>` : ""}<button class="btn" data-build="use">EDIT</button><button class="btn go" data-build="lock">LOCK IT</button></div>` : ""}</div>`;
@@ -403,7 +427,7 @@ function renderSlip() {
     const ls = legs.map(x => x[1]), g = group(ls, null), ol = outlook(ls);
     h += `<div class="ticket"><div class="hd"><div><div class="k">IN PROGRESS · ${n(legs.length, "PICK")}</div><div class="o num">${odd(tot(ls))}</div></div>${pillG(g)}</div>
       ${ol ? `<div class="bubble ol-${ol.k}"><span class="who">THE MACHINE · ${ol.word}</span>${esc(ol.say)}</div>` : ""}
-      ${legs.map(([k, l]) => `<div class="leg"><div><div class="what ${how(l) ? "c-" + how(l) : ""}">${esc(said(l))}</div>${bkTag(l)}<div class="who">${esc(l.home)} v ${esc(l.away)} · ${when(l)}</div></div>
+      ${legs.map(([k, l]) => `<div class="leg"><div><div class="what ${how(l) ? "c-" + how(l) : ""}">${esc(said(l))}</div>${bkTag(l)}<div class="who">${vs(l.home, l.away, l.home_logo, l.away_logo)} · ${when(l)}</div></div>
         <div class="r" style="flex-direction:row;align-items:center;gap:8px"><span style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><b>${odd(l.odds)}</b>${bandTag(l)}</span><button class="add in" data-add="${esc(k)}" aria-label="Remove ${esc(said(l))}">×</button></div></div>`).join("")}
       <div class="acts"><button class="btn" data-slip="clear">CLEAR</button><button class="btn" data-slip="share">${SHARE_WORD}</button><button class="btn go" data-slip="lock">LOCK IT</button></div></div>`;
   }
@@ -449,7 +473,7 @@ function renderHistory() {
       past.filter(x => x.date === d).map(x => { const g = group(x.legs, null), open = x.legs.some(l => !l.result);
         return `<details class="ticket ${!open && g.cls ? "b-" + g.cls : ""}"><summary style="display:flex;justify-content:space-between;align-items:center"><span class="k">${n(x.legs.length, "PICK")} · ${hhmm(x.at)}</span>
           <span style="display:flex;gap:10px;align-items:center"><b class="num">${odd(tot(x.legs))}</b><span class="pill ${!open && g.cls ? "p-" + g.cls : ""}">${open ? "NO RESULT YET" : g.word}</span></span></summary>
-          ${x.legs.map(l => `<div class="leg"><div><div class="what ${l.result ? "c-" + (l.result === "push" ? "void" : l.result) : ""}">${esc(said(l))}</div><div class="who">${esc(l.home)} v ${esc(l.away)}${l.score ? " · " + esc(l.score) : ""}</div></div>
+          ${x.legs.map(l => `<div class="leg"><div><div class="what ${l.result ? "c-" + (l.result === "push" ? "void" : l.result) : ""}">${esc(said(l))}</div><div class="who">${vs(l.home, l.away, l.home_logo, l.away_logo)}${l.score ? " · " + esc(l.score) : ""}</div></div>
             <div class="r"><b>${odd(l.odds)}</b><small>${l.result ? WORD[l.result === "push" ? "void" : l.result] : ""}</small></div></div>`).join("")}</details>`; }).join("");
   }
   $("#s-history").innerHTML = h + `<p class="note">Kept on this phone only, for 60 days.</p>`;
@@ -457,12 +481,12 @@ function renderHistory() {
 
 // ------------------------------------------------------------ YOU
 const HOW = [
-  ["THE BOARD", "Every night THE MACHINE studies the night's matches, plays each one out thousands of times and keeps only the picks that hold up however the match goes. Some nights it says nothing: that is a read too."],
-  ["THE PRICE", "The odds beside every pick are the lowest worth taking. If your bookmaker offers that or more, the pick is worth it; if not, leave it."],
-  ["TICKETS", "<b>THE ONE</b> is the single pick it trusts most, at 1.50 or more. <b>THE NUMBER</b> is a ready-made ticket between 6 and 10."],
-  ["LIVE", "While matches are played it watches the score, shots and cards against what it expected. A goal, a red card, half time or one side pushing can bring a call, always at 1.50 or more."],
-  ["MY SLIP", "Type the total odds you want and it builds a slip from matches not yet started. <b>ANOTHER</b> draws a new one. <b>LOCK IT</b> keeps a slip exactly as it is and follows it live."],
-  ["SENDING A SLIP", "Share sends your slip as a link. Your friend taps it and the same slip opens in their Blackbox. The link holds the picks, nothing about you."],
+  ["THE BOARD", "At 00:00 every night THE MACHINE relearns everything, studies the day's matches and plays each one out 60,000 times. A match gets a pick when it says something an ordinary match wouldn't: the surest such call that holds however the game goes."],
+  ["THE PICK", "One pick, one price. The odds beside it are what to play it at: the bookmakers' where they price it, else THE MACHINE's own. This is the pick. Play it."],
+  ["TICKETS", "<b>THE ONE</b> is the single pick it trusts most. <b>THE NUMBER</b> is a ready-made ticket between 6 and 10."],
+  ["LIVE", "While matches are played it reads where each one is heading: shots, pressure, corners, cards, the score and the clock. When it sees the game turning, it calls it and your phone gets an alert, any minute."],
+  ["PLAN", "Set where you start and where you want to reach. THE MACHINE builds every step by itself from the next kickoffs, one or several a day, and moves the tower on as steps land."],
+  ["THE MIND", "Five agents run Blackbox around the clock. Ask them anything in CORE: a football word, a team, tonight's picks, or what they have been doing."],
   ["PRIVACY", "No account, no sign-up. Your name, slips and history stay on this phone. Blackbox counts visits with a random number, never who you are."]];
 // ------------------------------------------------------------ light or dark (17 Dec 2026): system by default
 const theme = () => ["light", "dark"].includes(store.get("bb-theme")) ? store.get("bb-theme") : "system";
@@ -477,8 +501,8 @@ sysLight?.addEventListener?.("change", () => theme() === "system" && applyTheme(
 // THE MIND and the people using Blackbox (17 Dec 2026, Michael: back in the app). Counts only, from /api/mind.
 let MIND = null, mindAt = 0;
 async function loadMind() {
-  if (Date.now() - mindAt < 120e3) return; mindAt = Date.now();
-  const m = await get("api/mind"); if (m?.agents) { MIND = m; if (screen === "me") renderMe(); }
+  if (Date.now() - mindAt < 60e3) return; mindAt = Date.now();
+  const m = await get("api/mind"); if (m?.agents) { MIND = m; if (screen === "me" && document.activeElement?.id !== "askq") renderMe(); }
 }
 const DOT = {ok: "c-win", watch: "c-in", fault: "c-lose"};
 function mindHtml() {
@@ -490,11 +514,36 @@ function mindHtml() {
       ["with the app", P.installed], ["alerts on", P.alerts_on], ["slips locked today", P.slips_today], ["slips this week", P.slips_week]]
       .map(([t, v]) => `<div><b class="num">${Number(v) || 0}</b><span>${t}</span></div>`).join("")}</div>
       ${R && R.landed + R.fell ? `<p class="dim" style="font-size:13px;margin:12px 0 0">LIVE calls this month: ${R.landed} landed, ${R.fell} fell.</p>` : ""}</div>`;
-  h += `<div class="sec"><span class="k">THE MIND · FIVE AGENTS</span></div><div>${MIND.agents.map(a =>
-    `<div class="agent"><div class="row1"><b>${esc(a.name)}</b><span class="k ${DOT[a.state] || ""}">${esc((a.state || "").toUpperCase())}</span></div>
-     <div class="dim" style="font-size:12.5px">${esc(a.role)}${a.now ? " · " + esc(a.now) : ""}</div>
-     ${a.said ? `<p style="font-size:13.5px;margin:6px 0 0">${esc(a.said)}</p>` : ""}</div>`).join("")}</div>`;
+  const C = MIND.crew || {}, ago = t => { const m = Math.round((Date.now() - t) / 60e3); return m < 1 ? "now" : m < 60 ? m + "m" : Math.round(m / 60) + "h"; };
+  h += `<div class="sec"><span class="k">THE MIND · ALWAYS ON</span><span class="k">${MIND.lexicon ? `${(MIND.lexicon.words || 0) + (MIND.lexicon.team || 0) + (MIND.lexicon.league || 0)} WORDS KNOWN` : ""}</span></div>
+    <div class="crew">${MIND.agents.map(a => { const c = C[a.key] || {}, mem = c.memory || [];
+      return `<button class="agent press ${CHAT.to === a.key ? "on" : ""}" data-askto="${a.key}">
+        <div class="row1"><b>${esc(a.name)}</b><span class="dotk ${DOT[a.state] || ""}"></span></div>
+        <div class="dim" style="font-size:12px">${esc(a.role)}</div>
+        ${mem.slice(0, 2).map(m => `<p class="mem"><span class="k">${ago(m.at)}</span> ${esc(m.text)}</p>`).join("") || (a.now ? `<p class="mem">${esc(a.now)}</p>` : "")}
+      </button>`; }).join("")}</div>
+    <div class="chat card"><div class="k">${CHAT.to ? "TALKING TO " + esc((MIND.agents.find(x => x.key === CHAT.to) || {}).name || "").toUpperCase() : "ASK THE MIND"}</div>
+      <div id="chatlog">${chatLog()}</div>
+      <div class="chips">${["What does BTTS mean?", "Tonight's surest picks?", "What have you been doing?", "Do you track me?"].map(q => `<button data-askq="${esc(q)}">${esc(q.toUpperCase())}</button>`).join("")}</div>
+      <div class="askrow"><input id="askq" maxlength="300" placeholder="A word, a team, a match, anything" autocomplete="off"><button class="btn go" data-asksend>ASK</button></div></div>`;
   return h;
+}
+// talking to THE MIND (18 Dec 2026): questions go to /api/ask; this phone keeps the conversation, the worker doesn't
+const CHAT = {to: null, log: [], busy: false};
+function chatLog() {
+  if (!CHAT.log.length) return `<p class="dim" style="font-size:13px;margin:10px 0">${CHAT.to ? esc(((MIND?.crew || {})[CHAT.to] || {}).hello || "") : "Tap an agent to talk to them, or just ask. The right one answers."}</p>`;
+  return CHAT.log.slice(-8).map(m => m.me ? `<p class="msg me">${esc(m.text)}</p>`
+    : `<div class="msg"><span class="k">${esc(m.name || "")}</span>${esc(m.text).replace(/\n/g, "<br>")}</div>`).join("") + (CHAT.busy ? `<div class="msg typing"><i></i><i></i><i></i></div>` : "");
+}
+async function askMind(q) {
+  q = String(q || "").trim(); if (!q || CHAT.busy) return;
+  CHAT.log.push({me: true, text: q}); CHAT.busy = true; $("#chatlog") && ($("#chatlog").innerHTML = chatLog());
+  const r = await fetch("api/ask", {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({q, to: CHAT.to})})
+    .then(x => x.ok ? x.json() : x.status === 429 ? {reply: "Easy, one at a time. Ask again in a moment."} : null).catch(() => null);
+  CHAT.busy = false;
+  CHAT.log.push({name: r?.name || "THE MIND", text: r?.reply || "The line dropped. Ask again."});
+  if ($("#chatlog")) { $("#chatlog").innerHTML = chatLog(); $("#chatlog").lastElementChild?.scrollIntoView({block: "nearest", behavior: "smooth"}); }
+  track("ask", r?.agent || "");
 }
 // ------------------------------------------------------------ CORE: every phone is an admin (18 Dec 2026)
 // The Machine, open: how it teaches itself (app/brain.json, written each night by machine/showcase.py), what it
@@ -505,12 +554,12 @@ async function loadBrainJson() {
   const d = await get("brain.json"); if (d) { BJ = d; if (screen === "me") renderMe(); }
 }
 const VERSE = [
-  ["I", "It says.", "Every night it names what it believes, and how strongly."],
-  ["II", "The world answers.", "Ninety minutes later the pitch replies. Nothing is argued with."],
-  ["III", "It weighs the gap.", "Every promise is laid beside its answer. Where it said more than came, it learns to say less."],
-  ["IV", "It bends, carefully.", "A correction is tried on nights it never saw. If it doesn't read them better, it is thrown away."],
-  ["V", "It duels at dawn.", "Each morning every brain is rebuilt from nothing and meets the old one, blind. The better reader keeps the chair."],
-  ["VI", "It forgets slowly.", "A night three weeks gone weighs half of last night. The newest answers speak loudest."]];
+  ["I", "Midnight. It forgets.", "At 12:00 AM Lagos, every night, everything it learned is wiped. It starts again from nothing."],
+  ["II", "It lives the days again.", "It goes back to its first recorded day and plays each one forward, blind: only the days before are allowed in."],
+  ["III", "It hears its own echo.", "For every call it asks: how much of what I said was the match, and how much was me? That share is the echo."],
+  ["IV", "It finds its lean.", "Does it lean too sure, or too shy? One number, the same for every team, every league, every kind of bet."],
+  ["V", "It keeps only what wins blind.", "If the new echo and lean don't read the replayed days better than its raw word, they are thrown away."],
+  ["VI", "It forgets slowly.", "A day three weeks gone weighs half of yesterday. The newest answers speak loudest."]];
 function loopHtml() {
   const B = BJ, R = B?.run;
   let h = `<div class="sec"><span class="k">THE LOOP · HOW IT TEACHES ITSELF</span></div>
@@ -573,7 +622,7 @@ function ticketView(k) {
   const g = group(t.legs, t.result);
   return shead(esc(meta.name)) + `<div class="hd" style="display:flex;justify-content:space-between;align-items:flex-start"><div><div class="o num" style="font:750 40px/1 var(--sans)">${odd(t.odds)}</div><div class="say" style="margin-top:8px">${esc(meta.line || "")}</div></div>${pillG(g)}</div>
     <div class="segs">${t.legs.map(l => `<i class="${how(l) || (st(l) === "in" ? "in" : "")}"></i>`).join("")}</div>
-    ${t.legs.map(l => `<div class="leg"><div><div class="what ${how(l) ? "c-" + how(l) : ""}">${esc(said(l))}</div>${bkTag(l)}<div class="who">${esc(l.home)} v ${esc(l.away)}</div></div>
+    ${t.legs.map(l => `<div class="leg"><div><div class="what ${how(l) ? "c-" + how(l) : ""}">${esc(said(l))}</div>${bkTag(l)}<div class="who">${vs(l.home, l.away, l.home_logo, l.away_logo)}</div></div>
       <div class="r"><b>${odd(l.odds)}</b><small>${when(l)}</small></div></div>`).join("")}
     <div class="acts">${navigator.share ? `<button class="btn" data-tcopy="${k}">COPY</button>` : ""}<button class="btn go" data-tshare="${k}">${SHARE_WORD}</button></div>`;
 }
@@ -583,7 +632,7 @@ function friendView() {
   if (!legs.length) return h + `<p class="empty">${friend.date && friend.date !== boardDate() ? `This slip was for ${esc(fmt(friend.date + "T12:00:00Z", {weekday: "long", day: "numeric", month: "long"}))}, and its matches aren't on today's board.` : "This slip's picks aren't on today's board any more."}</p>`;
   const g = group(legs, null);
   h += `<div class="total"><div class="o num">${odd(tot(legs))}</div>${pillG(g)}</div>` + legs.map(l => `<div class="leg"><div><div class="what ${how(l) ? "c-" + how(l) : ""}">${esc(said(l))}</div>${bkTag(l)}
-      <div class="who">${esc(l.home)} v ${esc(l.away)} · ${when(l)}</div></div><div class="r"><b>${odd(l.odds)}</b></div></div>`).join("");
+      <div class="who">${vs(l.home, l.away, l.home_logo, l.away_logo)} · ${when(l)}</div></div><div class="r"><b>${odd(l.odds)}</b></div></div>`).join("");
   if (gone) h += `<p class="note">${n(gone, "pick")} from it ${gone === 1 ? "isn't" : "aren't"} on today's board any more.</p>`;
   return h + `<div class="acts"><button class="btn" data-friend="add">ADD TO MY SLIP</button><button class="btn go" data-friend="lock">LOCK IT</button></div>`;
 }
@@ -605,7 +654,7 @@ function render() {
   dot.classList.toggle("on", live || open > 0); dot.querySelector("span").textContent = open ? `${open} CALL${open > 1 ? "S" : ""}` : "LIVE";
   const lb = $("#tabs [data-go=live]"); lb.querySelector(".badge")?.remove();
   if (open) lb.insertAdjacentHTML("beforeend", `<span class="badge">${open}</span>`);
-  keepResults(); planTick();
+  keepResults(); planTick(); planBuild();
   if (screen === "today") renderToday();
   if (screen === "picks") renderPicks();
   if (screen === "live") renderLive();
@@ -689,6 +738,9 @@ document.addEventListener("click", e => {
   if (on("[data-notify]")) { buzz(); pushOn(); return; }
   if ((el = on("[data-lmore]"))) { buzz(); const k = el.dataset.lmore; LIVE.more.has(k) ? LIVE.more.delete(k) : LIVE.more.add(k); renderLive(); return; }
   if (on("[data-lall]")) { buzz(); LIVE.all = !LIVE.all; renderLive(); return; }
+  if ((el = on("[data-askto]"))) { buzz(); CHAT.to = CHAT.to === el.dataset.askto ? null : el.dataset.askto; renderMe(); $("#askq")?.focus({preventScroll: true}); return; }
+  if ((el = on("[data-askq]"))) { buzz(); askMind(el.dataset.askq); return; }
+  if (on("[data-asksend]")) { const i = $("#askq"); if (i) { askMind(i.value); i.value = ""; } return; }
   if (on("[data-lboard]")) { buzz(); LIVE.board = !LIVE.board; renderLive(); return; }
   if (on("[data-copylink]")) { share("BLACKBOX: tonight's football, read by THE MACHINE."); return; }
   if ((el = on("[data-lbuild]"))) { buzz(); const a = el.dataset.lbuild;
@@ -730,6 +782,7 @@ document.addEventListener("click", e => {
 document.addEventListener("input", e => planType(e.target));
 document.addEventListener("keydown", e => {
   if (e.key === "Enter" && e.target.id === "tgt") runBuild(e.target.value);
+  if (e.key === "Enter" && e.target.id === "askq") { askMind(e.target.value); e.target.value = ""; }
 });
 
 // touch: a ripple where the finger lands; pull down at the top to refresh; swipe sideways between the tabs

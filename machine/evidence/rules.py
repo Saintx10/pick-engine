@@ -22,9 +22,10 @@ def current() -> dict:
     from ..doctrine.lang import current as doctrine
     return {
         "doctrine": doctrine().text(principles=False),     # principles change no rule
-        "machine": {"pick_bar_from": "the Doctrine's SPEAK statement", "choose_by": _choose_by(), "decides_by": "brain v2 (machine/blackbox/live2.py): of the calls at its own price of 1.30 or more that are more likely to land than not, the one furthest above an ordinary match, if it clears the Doctrine's bar; never chosen because its price is short; no bookmaker numbers in the choice; the Jury is a second opinion",
+        "machine": {"pick_bar_from": "the Doctrine's SPEAK statement", "choose_by": _choose_by(), "decides_by": "R27 (18 Dec 2026): brain v2 (machine/blackbox/live2.py) reads the match; of the calls more likely to land than not, after THE LOOP's correction (machine/loop.py, one for every kind of bet), the surest one the match raises above an ordinary match; no odds floor, no favourite, no bet type preferred; no bookmaker numbers in the choice; the Jury is a second opinion",
                     "scale": "the chance the bet wins (R18: x (1 - refund))",
-                    "pick_chooses": "R21: the brain's four readings x three tempos, simulated (machine/sim); a call must be backed by the pattern, hold in all 12 scenarios and pay the Doctrine's odds floor (1.25+ from R22; bookmakers' price as a gate, else the Machine's); of those the brain's surest",
+                    "pick_chooses": "R27: the brain's four readings x three tempos, simulated (machine/sim); a call must be backed by the pattern and hold in all 12 scenarios; the price is the bookmaker's if known, else the fair 1/chance; of those the surest with a voice above an ordinary match",
+                    "learns_by": "THE LOOP: every night at 00:00 Lagos it forgets and relives every recorded day blind; it learns only echo and lean, never market, team or price",
                     "sim": {"pattern": _sim("PATTERN"), "backed": _simroot("BACKED"), "holds": _simroot("HOLDS"),
                             "tempos": _simroot("TEMPOS"), "n": _sim("N_LIVE"), "engine": _engine()},
                     "watch": sorted(__import__("machine.config", fromlist=["WATCH"]).WATCH),
@@ -49,8 +50,8 @@ def _tickets() -> dict:
     """R23 (11 Dec 2026, Michael): the old products went; two tickets a day (machine/tickets.py)."""
     from .. import tickets as TK
     return {"made": "once a day, never changed; one leg per match; graded from the options' results",
-            "leg_odds": f"the Machine's own price, {TK.MARGIN} / chance; no leg under {TK.FLOOR}",
-            "leg_chance": "the lower of the main and worst-case simulation, through the mirror (R26: one correction for every kind of bet, used only when it reads the last week better)",
+            "leg_odds": f"the Machine's own price, {TK.MARGIN} / chance; no floor (R27)",
+            "leg_chance": "the lower of the main and worst-case simulation, through THE LOOP (R27: one correction for every kind of bet, adopted only when it reads the replayed days better blind)",
             "chooses": "exact search: the legs with the highest chance that all land, total odds in the window",
             "mix": f"R24: at most {TK.SAME_KIND} legs of one kind ({', '.join(TK.KINDS)}) unless no mixed ticket fits",
             "windows": {k: [v["low"], v["high"], v["max_legs"]] for k, v in TK.TICKETS.items()},

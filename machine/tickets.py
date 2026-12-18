@@ -31,14 +31,14 @@ import re
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from . import mirror as MR
+from .agents import strategist as SG
 
 ROOT = Path(__file__).resolve().parents[1]
 PICKS = ROOT / "data" / "picks"
 STATE = ROOT / "data" / "v1" / "tickets.json"
 APP = ROOT / "app" / "tickets.json"
 
-FLOOR = 1.25            # no leg below these odds (Michael, 11 Dec)
+FLOOR = 1.01            # 18 Dec 2026: no "too short" floor; any real price can be a leg
 MARGIN = 0.95           # the Machine's own price: 0.95 / chance
 STEP = 0.01             # the search works in steps of 1% of the total odds
 KEEP_DAYS = 45          # days shown in the app
@@ -58,7 +58,7 @@ def _now():
 
 
 def legs(doc: dict, now: datetime | None = None) -> dict[int, list[dict]]:
-    """Every option worth a place on a ticket, by match: not started yet, odds of 1.25 or more."""
+    """Every option worth a place on a ticket, by match: not started yet, any real price."""
     now = now or _now()
     from .finch import live_rule
     out: dict[int, list[dict]] = {}
@@ -77,7 +77,7 @@ def legs(doc: dict, now: datetime | None = None) -> dict[int, list[dict]]:
             if odds < FLOOR or odds > 6.0:
                 continue
             cautious = min(p, o.get("p_worst") if o.get("p_worst") is not None else p)
-            chance = MR.chance(cautious)
+            chance = SG.chance(cautious, None, o.get("normal"))
             if not chance or chance <= 0.05:
                 continue
             out.setdefault(r["fixture_id"], []).append({

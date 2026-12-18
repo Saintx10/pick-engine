@@ -119,7 +119,17 @@ h2.title{font:650 28px/1.05 var(--sans);letter-spacing:-.035em;margin:8px 0 16px
 .row .end{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .x{font:600 16px/1 var(--mono)}
 .cr{width:15px;height:15px;object-fit:contain;flex:none}
+.cr.ph{display:inline-grid;place-items:center;border-radius:50%;background:var(--line2);color:var(--dim);font:800 8.5px/1 var(--mono);vertical-align:-2px;margin-right:4px}
+.tide{display:flex;align-items:center;gap:8px;margin:2px 0 8px}.tide .cr{width:18px;height:18px}
+.tt{position:relative;flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.tt b{position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--line2)}
+.tt i{position:absolute;top:0;bottom:0;background:var(--acc);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.tt i.h{right:50%}.tt i.a{left:50%}
+.tide.hot .tt i{animation:tidepulse .9s ease-in-out infinite alternate}.tide.calm .tt i{opacity:.45}
+@keyframes tidepulse{from{filter:brightness(1)}to{filter:brightness(1.6)}}
+.tiderow .teams.sm{font-size:12px;color:var(--dim)}
 .pill{font:700 9.5px/1 var(--mono);letter-spacing:.12em;padding:5px 7px;border-radius:3px;border:1px solid var(--line2);color:var(--dim);white-space:nowrap}
+.play{font:800 9.5px/1 var(--mono);letter-spacing:.14em;padding:5px 7px;border-radius:3px;background:var(--acc);color:#000;white-space:nowrap}.play.big{font-size:11px;padding:6px 9px;margin-left:10px;vertical-align:middle}
 .pill.live{border-color:color-mix(in srgb,var(--acc-t) 45%,transparent);color:var(--acc-t)}.p-win{border-color:color-mix(in srgb,var(--win) 45%,transparent);color:var(--win)}.p-lose{border-color:color-mix(in srgb,var(--lose) 45%,transparent);color:var(--lose)}.p-void{color:var(--void)}
 .add{width:30px;height:30px;border-radius:6px;border:1px solid var(--line2);font:500 17px/1 var(--mono);color:var(--dim);flex:none;margin-left:10px;transition:transform .3s var(--spring),background .2s}
 .add.in{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}.add:active{transform:scale(.85)}
@@ -208,6 +218,17 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
 .care{margin-top:22px;padding:14px 0;border-top:1px solid var(--line);color:var(--mute);font-size:12.5px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 8px}.stats div{display:flex;flex-direction:column;gap:4px}.stats b{font:600 20px/1 var(--mono)}.stats span{font-size:11px;color:var(--dim);line-height:1.25}
 .agent{padding:12px 0;border-bottom:1px solid var(--line)}.agent:last-child{border-bottom:0}.agent .row1{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:3px}
+.crew{display:grid;grid-template-columns:1fr 1fr;gap:8px}.crew .agent{display:block;text-align:left;width:100%;padding:12px;border:1px solid var(--line);border-radius:var(--r2);background:var(--glass);color:var(--fg);font:inherit}
+.crew .agent:last-child{grid-column:1/-1}.crew .agent.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.dotk{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block;animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.35}}
+.mem{font-size:12px;line-height:1.45;margin:7px 0 0;color:var(--dim)}.mem .k{font-size:9px;margin-right:4px}
+.chat{margin-top:12px}#chatlog{display:flex;flex-direction:column;gap:8px;margin:10px 0;max-height:340px;overflow:auto}
+.msg{font-size:13.5px;line-height:1.5;padding:9px 11px;border-radius:var(--r2);background:var(--line);align-self:flex-start;max-width:92%}
+.msg .k{display:block;font-size:9px;margin-bottom:3px;color:var(--acc)}.msg.me{align-self:flex-end;background:transparent;border:1px solid var(--line2)}
+.msg.typing{display:flex;gap:4px}.msg.typing i{width:5px;height:5px;border-radius:50%;background:var(--dim);animation:breathe 1s infinite}.msg.typing i:nth-child(2){animation-delay:.2s}.msg.typing i:nth-child(3){animation-delay:.4s}
+.askrow{display:flex;gap:8px;margin-top:10px}.askrow input{flex:1;min-width:0;background:transparent;border:1px solid var(--line2);border-radius:var(--r2);color:var(--fg);font:500 14px var(--sans);padding:11px 12px}
+.askrow input:focus{outline:none;border-color:var(--acc)}
 .verse{margin:6px 0 4px}
 .verse p{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.55}
 .verse p:last-child{border-bottom:0}.verse i{font:600 10px/2.2 var(--mono);letter-spacing:.14em;color:var(--acc-t);font-style:normal}
@@ -303,7 +324,7 @@ body[data-screen=slip] .slipchip,body[data-screen=match] .slipchip{opacity:0;poi
 <body data-screen="today">
 <div class="app">
   <header class="top">
-    <button class="mark" data-go="today" aria-label="BLACKBOX, today"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5 27 9.8 16 16.1 5 9.8Z" fill="var(--acc)"/><path d="M5 9.8 16 16.1V28.5L5 22.2Z" fill="var(--mark-l)"/><path d="M16 16.1 27 9.8V22.2L16 28.5Z" fill="var(--mark-r)"/><ellipse cx="16" cy="9.8" rx="2.3" ry="1.35" fill="var(--bg)"/></svg>BLACKBOX</button>
+    <button class="mark" data-go="today" aria-label="BLACKBOX, today"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="8.5" y="8.5" width="15" height="15" fill="none" stroke="var(--line2)" stroke-width="1.2"/><path d="M6 18.8C9.4 18.8 10.6 19.8 12.9 19.8 15.4 19.8 15.6 14 18.1 13.4 20.1 12.9 21.1 12.3 23.3 12.3" fill="none" stroke="var(--acc-t)" stroke-width="2" stroke-linecap="round"/><circle cx="24.9" cy="12.3" r="2" fill="var(--acc-t)"/></svg>BLACKBOX</button>
     <div class="right"><button class="live-dot" data-go="live" id="livedot"><i></i><span></span></button><span class="k" id="clock"></span><button class="themer" data-theme-flip aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/><g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button></div>
   </header>
   <main>
