@@ -173,14 +173,16 @@ jobs:
         run: |
           # Cloudflare rebuilds the app on every push, but it has skipped one before (4 Dec):
           # if the live app still shows an older board a few minutes later, push again to wake it.
-          MINE=$(python3 -c "import json;print(json.load(open('app/latest.json')).get('generated_at',''))")
+          # latest.json is internal (404 to the public): compare the picks the app serves through /api/tickets
+          SIG='import json,sys;d=json.load(sys.stdin);f=d.get("fixtures") or (d.get("board") or {}).get("relevant") or [];print(",".join(sorted(str(r.get("fixture_id"))+":"+str(r.get("id")) for r in f if r.get("id"))))'
+          MINE=$(python3 -c "$SIG" < app/latest.json)
           for i in 1 2 3 4 5 6; do
             sleep 60
-            LIVE=$(curl -s "https://the-machine.showemimomichael99.workers.dev/latest.json?t=$(date +%s)" | python3 -c "import json,sys;print(json.load(sys.stdin).get('generated_at',''))" || true)
-            [ "$LIVE" = "$MINE" ] && { echo "The app serves $MINE"; exit 0; }
+            LIVE=$(curl -s "https://the-machine.showemimomichael99.workers.dev/api/tickets?t=$(date +%s)" | python3 -c "$SIG" || true)
+            [ "$LIVE" = "$MINE" ] && { echo "The app serves tonight's board"; exit 0; }
           done
-          echo "The app serves '$LIVE', the board is '$MINE': redeploying"
+          echo "The app serves another board: redeploying"
           git config user.name "the-machine"
           git config user.email "the-machine@users.noreply.github.com"
-          git commit --allow-empty -m "Redeploy: the app was serving $LIVE, the board is $MINE"
+          git commit --allow-empty -m "Redeploy: the app was serving an older board"
           git pull --rebase -X theirs && git push
