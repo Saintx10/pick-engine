@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T14:37+00:00",
+ "updated": "2026-12-18T15:00+00:00",
  "clubs": {
   "Arsenal": [
    {
@@ -91,7 +91,7 @@
    {
     "player": "Collins",
     "reason": "injury",
-    "news": "Knee injury - Expected back 19 Dec",
+    "news": "Knee injury - Expected back 26 Dec",
     "chance": 0,
     "minutes": 241,
     "starts": 3
@@ -129,18 +129,10 @@
     "starts": 3
    },
    {
-    "player": "Yarmoliuk",
-    "reason": "doubtful",
-    "news": "Concussion - 75% chance of playing",
-    "chance": 75,
-    "minutes": 545,
-    "starts": 6
-   },
-   {
     "player": "Furo",
-    "reason": "doubtful",
-    "news": "Foot injury - 25% chance of playing",
-    "chance": 25,
+    "reason": "injury",
+    "news": "Foot injury - Expected back 26 Dec",
+    "chance": 0,
     "minutes": 0,
     "starts": 0
    },
@@ -291,8 +283,8 @@
    {
     "player": "Mitchell",
     "reason": "doubtful",
-    "news": "Knee injury - 75% chance of playing",
-    "chance": 75,
+    "news": "Knee injury - 25% chance of playing",
+    "chance": 25,
     "minutes": 1098,
     "starts": 13
    },
@@ -307,7 +299,7 @@
    {
     "player": "Sarr",
     "reason": "injury",
-    "news": "Groin injury - Expected back 13 Dec",
+    "news": "Groin injury - Unknown return date",
     "chance": 0,
     "minutes": 15,
     "starts": 0
@@ -319,6 +311,22 @@
     "chance": 0,
     "minutes": 0,
     "starts": 0
+   },
+   {
+    "player": "Ahanor",
+    "reason": "injury",
+    "news": "Hamstring injury - Expected back 6 Jan",
+    "chance": 0,
+    "minutes": 160,
+    "starts": 2
+   },
+   {
+    "player": "Timber",
+    "reason": "injury",
+    "news": "Ankle injury - Expected back 2 Jan",
+    "chance": 0,
+    "minutes": 598,
+    "starts": 7
    }
   ],
   "Everton": [
@@ -535,8 +543,8 @@
    {
     "player": "Virgil",
     "reason": "doubtful",
-    "news": "Knee injury - 50% chance of playing",
-    "chance": 50,
+    "news": "Knee injury - 25% chance of playing",
+    "chance": 25,
     "minutes": 1260,
     "starts": 14
    },
@@ -717,28 +725,20 @@
     "starts": 1
    },
    {
-    "player": "Igor Jesus",
-    "reason": "doubtful",
-    "news": "Illness - 75% chance of playing",
-    "chance": 75,
-    "minutes": 526,
-    "starts": 5
+    "player": "Wood",
+    "reason": "injury",
+    "news": "Hamstring injury - Expected back 5 Jan",
+    "chance": 0,
+    "minutes": 204,
+    "starts": 0
    }
   ],
   "Tottenham": [
    {
-    "player": "Van Hecke",
-    "reason": "doubtful",
-    "news": "Illness - 75% chance of playing",
-    "chance": 75,
-    "minutes": 1215,
-    "starts": 14
-   },
-   {
     "player": "Tosin",
-    "reason": "doubtful",
-    "news": "Calf injury - 75% chance of playing",
-    "chance": 75,
+    "reason": "injury",
+    "news": "Calf injury - Unknown return date",
+    "chance": 0,
     "minutes": 120,
     "starts": 2
    },
@@ -749,14 +749,6 @@
     "chance": 0,
     "minutes": 355,
     "starts": 4
-   },
-   {
-    "player": "Tonali",
-    "reason": "doubtful",
-    "news": "Unspecified injury - 75% chance of playing",
-    "chance": 75,
-    "minutes": 1147,
-    "starts": 13
    },
    {
     "player": "Xavi",
@@ -789,6 +781,14 @@
     "chance": 0,
     "minutes": 16,
     "starts": 0
+   },
+   {
+    "player": "Williams-Barnett",
+    "reason": "injury",
+    "news": "Fatigue - Expected back 26 Dec",
+    "chance": 0,
+    "minutes": 340,
+    "starts": 4
    }
   ],
   "Sunderland": [
