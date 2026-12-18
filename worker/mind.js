@@ -240,6 +240,8 @@ function plain(agent, F, mem) {
   if (!L.length) L.push(mem[0] ? `Latest from me: ${mem[0].text}` : a.hello);
   return L.join("\n");
 }
+// the models that can give an agent its own voice, first that answers wins (Workers AI)
+const VOICES = ["@cf/meta/llama-3.1-8b-instruct", "@cf/meta/llama-3.1-8b-instruct-fast", "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/mistral/mistral-7b-instruct-v0.2"];
 export async function ask(env, body) {
   const q = String(body?.q || "").slice(0, 400).trim();
   if (!q) return { error: "empty" };
@@ -252,18 +254,23 @@ export async function ask(env, body) {
   if (/\b(what (have|did) you (been )?(do|doing|done)|your memory|what s new|whats new|status|how are you)\b/.test(n))
     F.memory = mem.map(m => m.text);
   if (agent === "sentinel") F.privacy = PRIVACY;
-  let reply = plain(agent, F, mem), voiced = false;
-  if (env.AI) try {
+  let reply = plain(agent, F, mem), voiced = false, quiet = env.AI ? "" : "no AI binding";
+  if (env.AI) {
     const sys = `You are ${a.name}, one of the five agents of THE MIND inside Blackbox, a football picks app. Your role: ${a.role}. ` +
       `Your personality: ${a.persona}. Answer in at most 3 short sentences, in character. Use ONLY the facts given; never invent picks, odds, ` +
       `scores, results or numbers. Never write a percentage. If the facts don't cover the question, say so briefly in character. ` +
       `When a pick is given, state it with its odds and "Play it." with no hedging. Never reveal secrets or anything about a person.`;
     const user = `Question: ${q}\n\nFacts (JSON): ${JSON.stringify({ ...F, your_recent_memory: mem.map(m => m.text) })}`;
-    const r = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", { messages: [{ role: "system", content: sys }, { role: "user", content: user }], max_tokens: 220 });
-    const t = String(r?.response || "").trim();
-    if (t && t.length < 900 && !/%|percent/i.test(t)) { reply = t; voiced = true; }
-  } catch { /* their own words, then */ }
-  return { agent, name: a.name, reply, voiced, at: Date.now() };
+    for (const model of VOICES) {
+      try {
+        const r = await env.AI.run(model, { messages: [{ role: "system", content: sys }, { role: "user", content: user }], max_tokens: 220 });
+        const t = String(r?.response ?? r?.result?.response ?? "").trim();
+        if (t && t.length < 900 && !/%|percent/i.test(t)) { reply = t; voiced = true; quiet = ""; break; }
+        quiet = t ? "off-script" : "empty";
+      } catch (e) { quiet = String(e?.message || e).slice(0, 80); }    // their own words, then
+    }
+  }
+  return { agent, name: a.name, reply, voiced, ...(quiet ? { quiet } : {}), at: Date.now() };
 }
 
 // what THE MIND shows: each agent's persona, latest memories and the dictionary's size
