@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T15:00+00:00",
+ "updated": "2026-12-18T23:05+00:00",
  "clubs": {
   "Arsenal": [
    {
@@ -30,9 +30,9 @@
   "Aston Villa": [
    {
     "player": "Lindelöf",
-    "reason": "doubtful",
-    "news": "Hamstring injury - 75% chance of playing",
-    "chance": 75,
+    "reason": "injury",
+    "news": "Hamstring injury - Expected back 2 Jan",
+    "chance": 0,
     "minutes": 1226,
     "starts": 14
    },
@@ -54,9 +54,9 @@
    },
    {
     "player": "Goretzka",
-    "reason": "doubtful",
-    "news": "Unspecified injury - 75% chance of playing",
-    "chance": 75,
+    "reason": "injury",
+    "news": "Unspecified injury - Expected back 16 Jan",
+    "chance": 0,
     "minutes": 304,
     "starts": 4
    }
@@ -95,14 +95,6 @@
     "chance": 0,
     "minutes": 241,
     "starts": 3
-   },
-   {
-    "player": "Ajer",
-    "reason": "doubtful",
-    "news": "Illness - 75% chance of playing",
-    "chance": 75,
-    "minutes": 1260,
-    "starts": 14
    },
    {
     "player": "Henry",
@@ -185,6 +177,14 @@
     "chance": 0,
     "minutes": 0,
     "starts": 0
+   },
+   {
+    "player": "Struijk",
+    "reason": "doubtful",
+    "news": "Unspecified injury - 75% chance of playing",
+    "chance": 75,
+    "minutes": 470,
+    "starts": 5
    },
    {
     "player": "Yalcouyé",
@@ -302,6 +302,14 @@
     "news": "Groin injury - Unknown return date",
     "chance": 0,
     "minutes": 15,
+    "starts": 0
+   },
+   {
+    "player": "Doucouré",
+    "reason": "doubtful",
+    "news": "Unspecified injury - 75% chance of playing",
+    "chance": 75,
+    "minutes": 0,
     "starts": 0
    },
    {

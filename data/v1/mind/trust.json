@@ -49,6 +49,54 @@
     }
    ]
   },
+  "reader": {
+   "name": "the Reader (AI news reading)",
+   "checked": 80,
+   "right": 74,
+   "recent": {
+    "checked": 60,
+    "right": 55
+   },
+   "voice": true,
+   "kinds": {
+    "out": {
+     "checked": 80,
+     "right": 74
+    }
+   },
+   "misses": [
+    {
+     "day": "2026-12-18",
+     "said": "Liam Kitching (Sheffield United) is out: injury",
+     "match": "West Bromwich Albion v Sheffield United",
+     "kind": "out"
+    },
+    {
+     "day": "2026-12-18",
+     "said": "Romelle Donovan (Sheffield United) is out: injury",
+     "match": "West Bromwich Albion v Sheffield United",
+     "kind": "out"
+    },
+    {
+     "day": "2026-12-18",
+     "said": "Patrick Bamford (Sheffield United) is out: other",
+     "match": "West Bromwich Albion v Sheffield United",
+     "kind": "out"
+    },
+    {
+     "day": "2026-12-18",
+     "said": "Ermal Krasniqi (Amed SFK) is out: injury",
+     "match": "Amed SFK v Goztepe",
+     "kind": "out"
+    },
+    {
+     "day": "2026-12-18",
+     "said": "Mehmet Yeşil (Amed SFK) is out: injury",
+     "match": "Amed SFK v Goztepe",
+     "kind": "out"
+    }
+   ]
+  },
   "injuries": {
    "name": "the Premier League injury feed",
    "checked": 72,

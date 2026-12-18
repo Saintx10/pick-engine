@@ -1,22 +1,22 @@
 {
- "learned_at": "2026-12-18T14:56+00:00",
- "rows": 5569,
- "nights": 20,
- "active": true,
- "a": -0.1139,
- "b": 0.9666,
+ "learned_at": "2026-12-18T23:01+00:00",
+ "rows": 5634,
+ "nights": 21,
+ "active": false,
+ "a": -0.1234,
+ "b": 0.9871,
  "check": {
-  "from": "2026-12-11",
-  "n": 2010,
-  "won": 0.68,
-  "said": 0.699,
-  "mirrored": 0.66,
-  "loss_said": 0.6253,
-  "loss_mirrored": 0.6252,
-  "better": true
+  "from": "2026-12-12",
+  "n": 1931,
+  "won": 0.691,
+  "said": 0.702,
+  "mirrored": 0.659,
+  "loss_said": 0.6148,
+  "loss_mirrored": 0.6167,
+  "better": false
  },
  "words": [
-  "Over 5,569 graded options it said 67% on average and 64% won.",
-  "The mirror is in use: every chance is moved the same way, whatever the bet."
+  "Over 5,634 graded options it said 67% on average and 64% won.",
+  "The mirror is not in use: it would not have read the last week better than the Machine."
  ]
 }

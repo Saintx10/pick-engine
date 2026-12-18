@@ -874,5 +874,173 @@
   "date": "2026-12-18",
   "made_at": "2026-12-18T01:30+01:00",
   "matches": 8
+ },
+ "2026-12-19": {
+  "anchor": {
+   "chance": 0.5431,
+   "legs": [
+    {
+     "away": "Queens Park Rangers",
+     "chance": 0.5431,
+     "competition": "Championship",
+     "fixture_id": 401880077,
+     "home": "Wrexham",
+     "id": "draw-or-under-x-5-yes-2-5",
+     "kickoff": "2026-12-19T16:00:00+01:00",
+     "kind": "result",
+     "label": "Draw or Under 2.5 Goals",
+     "live": {
+      "event": "401880077",
+      "player": null,
+      "push": null,
+      "slug": "eng.2",
+      "win": "((hg == ag) | (tg < 2.5))"
+     },
+     "market": "Draw Or Under X.5",
+     "odds": 1.57,
+     "selection": "Yes (2.5)"
+    }
+   ],
+   "name": "THE ONE",
+   "odds": 1.57,
+   "result": null
+  },
+  "climb": {
+   "chance": 0.1162,
+   "legs": [
+    {
+     "away": "Coventry City",
+     "chance": 0.7084,
+     "competition": "Premier League",
+     "fixture_id": 401878740,
+     "home": "AFC Bournemouth",
+     "id": "home-team-total-corners-under-8-5",
+     "kickoff": "2026-12-19T16:00:00+01:00",
+     "kind": "corners",
+     "label": "AFC Bournemouth Under 8.5 Corners",
+     "live": {
+      "event": "401878740",
+      "player": null,
+      "push": null,
+      "slug": "eng.1",
+      "win": "(hc < 8.5)"
+     },
+     "market": "Home Team Total Corners",
+     "odds": 1.33,
+     "selection": "Under 8.5"
+    },
+    {
+     "away": "AZ Alkmaar",
+     "chance": 0.7124,
+     "competition": "Eredivisie",
+     "fixture_id": 401875511,
+     "home": "Excelsior",
+     "id": "1st-half-handicap-away-plus-1-0",
+     "kickoff": "2026-12-19T16:30:00+01:00",
+     "kind": "result",
+     "label": "1st Half: Handicap: AZ Alkmaar +1.0 Goals",
+     "live": {
+      "event": "401875511",
+      "player": null,
+      "push": "((ag1 + 1.0) == hg1)",
+      "slug": "ned.1",
+      "win": "((ag1 + 1.0) > hg1)"
+     },
+     "market": "1st Half - Handicap",
+     "odds": 1.33,
+     "selection": "Away (+1.0)"
+    },
+    {
+     "away": "Alanyaspor",
+     "chance": 0.691,
+     "competition": "Super Lig",
+     "fixture_id": 401888216,
+     "home": "Galatasaray",
+     "id": "away-team-total-bookings-under-3-5",
+     "kickoff": "2026-12-19T17:00:00+01:00",
+     "kind": "cards",
+     "label": "Alanyaspor Under 3.5 Bookings",
+     "live": {
+      "event": "401888216",
+      "player": null,
+      "push": null,
+      "slug": "tur.1",
+      "win": "(abk < 3.5)"
+     },
+     "market": "Away Team Total Bookings",
+     "odds": 1.35,
+     "selection": "Under 3.5"
+    },
+    {
+     "away": "Real Sociedad",
+     "chance": 0.6838,
+     "competition": "La Liga",
+     "fixture_id": 401882762,
+     "home": "Barcelona",
+     "id": "home-team-total-corners-under-8-5",
+     "kickoff": "2026-12-19T21:00:00+01:00",
+     "kind": "corners",
+     "label": "Barcelona Under 8.5 Corners",
+     "live": {
+      "event": "401882762",
+      "player": null,
+      "push": null,
+      "slug": "esp.1",
+      "win": "(hc < 8.5)"
+     },
+     "market": "Home Team Total Corners",
+     "odds": 1.4,
+     "selection": "Under 8.5"
+    },
+    {
+     "away": "Heerenveen",
+     "chance": 0.6898,
+     "competition": "Eredivisie",
+     "fixture_id": 401875510,
+     "home": "FC Utrecht",
+     "id": "2nd-half-away-to-win-to-nil-y-n-no",
+     "kickoff": "2026-12-19T21:00:00+01:00",
+     "kind": "result",
+     "label": "2nd Half: Heerenveen not to win to nil",
+     "live": {
+      "event": "401875510",
+      "player": null,
+      "push": null,
+      "slug": "ned.1",
+      "win": "(~((ag2 > hg2) & (hg2 == 0)))"
+     },
+     "market": "2nd Half Away to Win to Nil Y/N",
+     "odds": 1.35,
+     "selection": "No"
+    },
+    {
+     "away": "Casa Pia",
+     "chance": 0.7062,
+     "competition": "Primeira Liga",
+     "fixture_id": 401885364,
+     "home": "Arouca",
+     "id": "away-team-total-bookings-under-4-5",
+     "kickoff": "2026-12-19T21:30:00+01:00",
+     "kind": "cards",
+     "label": "Casa Pia Under 4.5 Bookings",
+     "live": {
+      "event": "401885364",
+      "player": null,
+      "push": null,
+      "slug": "por.1",
+      "win": "(abk < 4.5)"
+     },
+     "market": "Away Team Total Bookings",
+     "odds": 1.33,
+     "selection": "Under 4.5"
+    }
+   ],
+   "name": "THE NUMBER",
+   "odds": 6.0,
+   "result": null
+  },
+  "date": "2026-12-19",
+  "made_at": "2026-12-19T00:22+01:00",
+  "matches": 39
  }
 }
