@@ -25,18 +25,19 @@ def _call(cid, p, above, odds=1.6):
             "min_odds": odds, "odds_seen": odds, "priced": True, "knows": True, "reliability": 0.9}
 
 
-def test_tickets_have_no_price_floor_and_never_lean_on_one(monkeypatch):
-    """18 Dec 2026 (Admin): no "too short" floor; a leg is taken for what the match says, at any real price."""
+def test_ticket_legs_are_real_prices_at_130_or_more(monkeypatch):
+    """19 Dec 2026 (Admin): the odds must be real; a leg is a bookmaker's price for that exact market, 1.30 or more."""
     from machine import tickets as T
     monkeypatch.setattr(T.SG, "chance", lambda p, m=None, n=None: p)
     monkeypatch.setattr("machine.finch.live_rule", lambda r, c: None)
     fx = [{"fixture_id": i, "home": f"H{i}", "away": f"A{i}", "kickoff": "2030-01-01T20:00:00+01:00",
-           "options": [{"id": "cheap", "market": "M", "selection": "S", "p_said": 0.85},
-                       {"id": "ok", "market": "M", "selection": "S", "p_said": 0.6}]} for i in range(8)]
+           "options": [{"id": "cheap", "market": "M", "selection": "S", "p_said": 0.85, "priced": True, "odds_seen": 1.12},
+                       {"id": "own", "market": "M", "selection": "S", "p_said": 0.62},
+                       {"id": "ok", "market": "M", "selection": "S", "p_said": 0.6, "priced": True, "odds_seen": 1.62,
+                        "priced_by": "Bet365"}]} for i in range(8)]
     day = T.make({"date": "2030-01-01", "fixtures": fx}, now=T._now().replace(year=2029))
     for k in ("climb", "anchor"):
-        assert day[k]["legs"] and all(l["odds"] >= T.FLOOR for l in day[k]["legs"])
-    assert T.FLOOR <= 1.01
+        assert day[k]["legs"] and all(l["id"] == "ok" and l["odds"] == 1.62 and l["book"] == "Bet365" for l in day[k]["legs"])
     assert 6 <= day["climb"]["odds"] <= 10 and day["anchor"]["odds"] >= 1.5
 
 

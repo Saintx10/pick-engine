@@ -37,7 +37,7 @@ NIGHT_CAP = 0.60
 TOTAL_CAP = 22.00                     # of the $25 Admin put on the key: a margin is kept
 SEARCHES = 2
 API = "https://api.anthropic.com/v1/messages"
-ON = True                             # paused 7 Dec 2026; back on 18 Dec (Admin: "turn it back on so it won't make mistakes")
+ON = False                            # off 19 Dec 2026: it needs a paid key (Admin hard rule: free sources only)
 
 ASK = """You are the Reader for a football analysis system. Find the latest team news for this match and answer ONLY with JSON.
 

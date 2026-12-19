@@ -15,14 +15,12 @@ The latest, but not the newest minute: a page edit counts only once it has stood
 so a vandal's edit (usually reverted within minutes) never reaches the Machine.
 
 Wikimedia asks automated readers to say who they are and to go slowly; this reads one request
-a second, in batches of 50, and backs off when asked. A WIKIMEDIA_TOKEN secret (a free personal
-API token) raises the limits; without one it still works, more slowly if refused.
+a second, in batches of 50, and backs off when asked. No token: free and keyless.
 """
 from __future__ import annotations
 
 import glob
 import json
-import os
 import re
 import sys
 import time
@@ -63,7 +61,7 @@ NOT_FIRST_TEAM = re.compile(r"women|femen|ladies|frauen|féminin|femminile|under
 
 FD_NAME: dict = {}        # the Machine's club name -> the match history's spelling (filled by our_clubs)
 VACANT = re.compile(r"vacan|vacat|not filled|vakant|ledig|tba\b|tbd\b|to be (?:announced|determined)", re.I)
-_token = os.environ.get("WIKIMEDIA_TOKEN")
+_token = None   # keyless (Admin hard rule: no keys)
 _last = [0.0]
 _spent = {"requests": 0, "refused": 0}
 

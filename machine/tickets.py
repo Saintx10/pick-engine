@@ -38,8 +38,7 @@ PICKS = ROOT / "data" / "picks"
 STATE = ROOT / "data" / "v1" / "tickets.json"
 APP = ROOT / "app" / "tickets.json"
 
-FLOOR = 1.01            # 18 Dec 2026: no "too short" floor; any real price can be a leg
-MARGIN = 0.95           # the Machine's own price: 0.95 / chance
+FLOOR = 1.30            # 19 Dec 2026: every leg at a real price of 1.30 or more
 STEP = 0.01             # the search works in steps of 1% of the total odds
 KEEP_DAYS = 45          # days shown in the app
 
@@ -58,7 +57,8 @@ def _now():
 
 
 def legs(doc: dict, now: datetime | None = None) -> dict[int, list[dict]]:
-    """Every option worth a place on a ticket, by match: not started yet, any real price."""
+    """Every option that can go on a ticket, by match: not started yet, and priced by a real bookmaker for that exact
+    market (19 Dec 2026: the odds must be real; never the Machine's own price shown as a bookmaker's)."""
     now = now or _now()
     from .finch import live_rule
     out: dict[int, list[dict]] = {}
@@ -73,8 +73,8 @@ def legs(doc: dict, now: datetime | None = None) -> dict[int, list[dict]]:
             p = o.get("p_said")
             if p is None or o.get("withdrawn") or "@" in (o.get("id") or "") or o.get("knows") is False:
                 continue
-            odds = round(MARGIN / p, 2)
-            if odds < FLOOR or odds > 6.0:
+            odds = o.get("odds_seen") if o.get("priced") else None
+            if not odds or odds < FLOOR or odds > 6.0:
                 continue
             cautious = min(p, o.get("p_worst") if o.get("p_worst") is not None else p)
             chance = SG.chance(cautious, None, o.get("normal"))
@@ -83,7 +83,7 @@ def legs(doc: dict, now: datetime | None = None) -> dict[int, list[dict]]:
             out.setdefault(r["fixture_id"], []).append({
                 "fixture_id": r["fixture_id"], "id": o["id"], "home": r["home"], "away": r["away"],
                 "competition": r.get("competition"), "kickoff": r["kickoff"],
-                "market": o["market"], "selection": o["selection"], "odds": odds,
+                "market": o["market"], "selection": o["selection"], "odds": round(float(odds), 2), "book": o.get("priced_by"),
                 "label": _label(o, r), "kind": kind(o["market"]),
                 "chance": round(float(chance), 4), "live": live_rule(r, o)})
     return out

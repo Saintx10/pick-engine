@@ -58,7 +58,7 @@ def test_history_says_draw_no_bet_falls_with_the_win_and_corners_do_not():
     assert 0.9 < finch._history_pair("1x2-home", "home-team-total-corners-over-4-5") < 1.1
 
 
-def test_the_price_never_decides_a_pick_and_silent_matches_get_a_lean():
+def test_the_pick_is_played_at_130_or_more_and_silent_matches_get_a_lean():
     from machine import finch
     low = {"id": "a", "market": "Double Chance", "selection": "Home/Draw", "min_odds": 1.12, "strength": 0.5, "room": 0.1,
            "p_base": 0.9, "above_normal": 0.2}
@@ -66,12 +66,12 @@ def test_the_price_never_decides_a_pick_and_silent_matches_get_a_lean():
             "p_base": 0.72, "above_normal": 0.15}
     two = {"id": "b", "market": "1X2", "selection": "Away", "min_odds": 1.95, "strength": 0.25, "room": 0.11,
            "p_base": 0.52, "above_normal": 0.25}
-    assert finch.DOCTRINE.min_odds <= 1.01                   # Admin, 18 Dec: no floor; the price never decides
-    assert [c["id"] for c in finch.prefer([low, safe, two])] == ["b", "a", "s"]   # ordered by what the match says, never by price
+    assert finch.DOCTRINE.min_odds == 1.30                   # Admin, 19 Dec: the main pick at 1.30 or more
+    assert [c["id"] for c in finch.prefer([low, safe, two])] == ["b", "s"]   # under 1.30 never; ordered by what the match says
     sims = [{"survivors": finch.prefer([low, safe, two])}, {"survivors": [low]}]
     finch.diversify(sims)
     assert sims[0]["pick"]["id"] == "b"                      # the 1.95 call that knows more beats the "safer" 1.32
-    assert sims[1]["pick"]["id"] == "a"                      # a short price is still the pick when it is what the match says
+    assert sims[1]["pick"] is None                           # a 1.12 alone is no pick
     assert finch.prefer([{**two, "p_base": 0.32}]) == []     # never a long shot: more likely to land than not
     ok = {**two, "min_odds": 1.55}
     assert finch.lean({"survivors": [], "rows": {"x": {**ok, "id": "x", "above_normal": 0.05}}})["lean_kind"] == "below its bar"

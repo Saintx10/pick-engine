@@ -1,0 +1,49 @@
+name: THE FINCH (prices, forecasts, grading; apart from the Machine's picks)
+
+# 19 Dec 2026 (Admin): THE FINCH runs on its own. Four times a day it prices every match of today and tomorrow
+# (DraftKings and Bet365, free via ESPN), logs every forecast before kickoff, grades what finished, and
+# publishes app/finch/today.json and record.json. thefinch/__init__.py has the method.
+on:
+  schedule:
+    - cron: "7 7,11,15,19 * * *"     # about 08:07, 12:07, 16:07 and 20:07 Lagos
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: finch
+  cancel-in-progress: false
+
+jobs:
+  finch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      # the Machine's downloaded history (football-data.co.uk), read only, for the base rates
+      - uses: actions/cache/restore@v4
+        with:
+          path: data/history
+          key: history-${{ github.run_id }}
+          restore-keys: history-
+      - run: pip install -r requirements.txt
+      - name: The base rates and the favourite-longshot table (30 seasons of closing prices; Mondays, or when missing)
+        run: |
+          if [ ! -f data/finch/base.json ] || [ "$(date +%u)" = "1" ]; then python -m thefinch.run base || true; fi
+      - name: Price, forecast, log, grade, publish
+        run: python -m thefinch.run
+      - name: Save
+        run: |
+          git config user.name "the-finch"
+          git config user.email "the-machine@users.noreply.github.com"
+          git add data/finch app/finch
+          git diff --cached --quiet && exit 0
+          git commit -m "Finch: $(TZ=Africa/Lagos date '+%F %H:%M')"
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; echo "push failed (try $i)"; sleep 20; done; exit 1

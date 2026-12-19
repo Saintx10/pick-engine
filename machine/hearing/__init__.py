@@ -381,7 +381,28 @@ def style(c: Case) -> list[dict]:
     return out
 
 
-WITNESSES = {"meetings": meetings, "season": season_in_comp, "stakes": stakes, "managers": managers,
+HABIT_GAMES, HABIT_RATE = 40, 0.85
+
+
+def habit(c: Case) -> list[dict]:
+    """THE MEMORY (19 Dec 2026): each side's long habit where it plays tonight, in this competition: the home side's
+    last 40 home games, the away side's last 40 away games, every season the history holds. A habit is something it
+    did in at least 85 of every 100 of them. Heard and shown; it stops a call only once the blind test seats it."""
+    out = []
+    for team, at_home, where in ((c.home, True, "at home"), (c.away, False, "away")):
+        v = Case.side_view(c.games(team, league_only=True), team)
+        v = v[v["home"] == at_home].tail(HABIT_GAMES)
+        if len(v) < 20:
+            continue
+        for hit, words, lean in (((v.gf >= v.ga), "lost only {x}", "not_lose"), ((v.gf <= v.ga), "won only {x}", "not_win"),
+                                 (((v.gf + v.ga) <= 3), "had four goals or more only {x} times", "not_many")):
+            if hit.mean() >= HABIT_RATE:
+                out.append(testimony("habit", f"{team} {where} in this competition, the last {len(v)}: " + words.format(x=int((~hit).sum())),
+                                     _allows(lean, at_home), lean=lean, team=team, n=len(v)))
+    return out
+
+
+WITNESSES = {"habit": habit, "meetings": meetings, "season": season_in_comp, "stakes": stakes, "managers": managers,
              "knockout": knockout, "rest": rest, "lineups": lineups, "luck": luck, "style": style}
 
 

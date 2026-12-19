@@ -26,12 +26,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 170
     env:
-      ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-      FOOTBALL_DATA_ORG_KEY: ${{ secrets.FOOTBALL_DATA_ORG_KEY }}
       # files the five agents' reports with the worker (admin console); also unlocks /api/headlines
       AGENT_KEY: ${{ secrets.AGENT_KEY }}
-      # the Reader (team news before the picks; machine/reader.py, inside NIGHT_CAP and TOTAL_CAP)
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       GITHUB_TOKEN: ${{ github.token }}
       MODE: ${{ github.event.inputs.mode || 'auto' }}
       VIGIL_REBUILD_DAY: ${{ github.event.inputs.rebuild == 'yes' && '1' || '0' }}
@@ -131,8 +127,13 @@ jobs:
         run: python -m machine.feeds.wiki update || python -m machine.feeds.wiki board
         timeout-minutes: 45
         continue-on-error: true
-        env:
-          WIKIMEDIA_TOKEN: ${{ secrets.WIKIMEDIA_TOKEN }}
+      - name: THE MEMORY (30+ seasons per club and competition, every nation since 1872; app/memory, kept on each phone)
+        if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
+        # football-data.co.uk 1993/94 on, engsoccerdata cups, martj42 internationals: downloaded once into the
+        # cached data/history, only this season fetched again each night
+        run: python -m machine.memory
+        timeout-minutes: 30
+        continue-on-error: true
       - name: Republish today from archived odds (no API calls)
         if: env.MODE == 'republish'
         run: python -m machine.finch republish

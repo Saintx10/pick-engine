@@ -108,14 +108,12 @@ def _own_score(cands: list, key, vals, counts, n: int) -> tuple:
 
 
 def grid_score(grid, pick: dict | None = None, rule: dict | None = None) -> int | None:
-    """The correct score from the brain that made the pick (18 Dec 2026 audit: the published score came from the
-    old models' futures while the pick came from the new brain, so Bayern 'read' 3-1 was published 4-1).
-    The same rule as before, on the new brain's own score grid: a score that agrees with the pick when the final
-    score settles it, on the side the grid favours, near the likeliest (55% of it or more), and of those the one
-    this match makes most its own against an ordinary match (1.45 v 1.15 goals). -> home * 100 + away."""
+    """The correct score from the brain that made the pick: its likeliest score that agrees with the pick (when the
+    final score settles the pick). 19 Dec 2026 audit on 447 graded matches: the old rule (the score the match made
+    "its own" against an ordinary match) hit 8.7% exactly; the likeliest score that agrees with the pick hits 11.6%,
+    the likeliest of all 12.3%, "always 1-1" 11.2%. -> home * 100 + away."""
     if grid is None:
         return None
-    from scipy.stats import poisson
     g = np.asarray(grid, float)
     if g.ndim != 2 or g.sum() <= 0:
         return None
@@ -135,12 +133,7 @@ def grid_score(grid, pick: dict | None = None, rule: dict | None = None) -> int 
             cells = [c for c, v in zip(cells, verdicts) if v] or cells
     if not cells:
         return None
-    side_p = {r: sum(p for p, i, j in cells if np.sign(i - j) == r) for r in (-1, 0, 1)}
-    side = max(side_p, key=side_p.get)
-    pool = [c for c in cells if np.sign(c[1] - c[2]) == side] or cells
-    top = max(c[0] for c in pool)
-    pool = [c for c in pool if c[0] >= 0.55 * top]
-    best = max(pool, key=lambda c: c[0] * c[0] / (poisson.pmf(c[1], 1.45) * poisson.pmf(c[2], 1.15) + 1e-12))
+    best = max(cells)
     return best[1] * 100 + best[2]
 
 

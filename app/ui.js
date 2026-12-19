@@ -13,7 +13,7 @@ window.addEventListener("error", e => track("error", String(e.message || "").sli
 
 // ------------------------------------------------------------ state
 let screen = "today", filter = "all", side = "board", openId = null, fxOpen = null, friend = null;
-let VOICE = null, FX = null, fxAt = 0, built = null, builtI = 0, wanted = store.get("bb-target") || "";
+let VOICE = null, FX = null, fxAt = 0, built = null, wanted = store.get("bb-target") || "";
 const seen = {}, MX = {};
 const NAME = () => store.get("bb-name") || "";
 HOOKS.history = () => { if (screen === "history") renderHistory(); };
@@ -38,6 +38,8 @@ const crestS = (u, nm) => { u = u || logoOf(nm);
     : nm ? `<span class="cr ph">${esc(nm.trim()[0] || "")}</span>` : ""; };
 const vs = (h, a, hl, al) => `${crestS(hl, h)}${esc(h)} v ${crestS(al, a)}${esc(a)}`;
 const tot = legs => legs.reduce((a, l) => a * (l.odds || 1), 1);
+// where a price comes from (19 Dec 2026, Admin: odds must be real): the bookmaker's name, or plainly that none priced it
+const src = p => p?.book ? `<span class="src">${esc(String(p.book).toUpperCase())}</span>` : p?.odds ? `<span class="src no">NO BOOKMAKER PRICE · THE MACHINE'S OWN</span>` : "";
 const pillG = g => `<span class="pill ${g.cls === "in" ? "live" : g.cls ? "p-" + g.cls : ""}">${g.word}</span>`;
 const addBtn = (fid, id) => { const on = slip().includes(legKey(fid, id));
   return `<button class="add ${on ? "in" : ""}" data-add="${esc(legKey(fid, id))}" aria-label="${on ? "Remove from" : "Add to"} my slip">${on ? "✓" : "+"}</button>`; };
@@ -108,7 +110,7 @@ function renderToday() {
   // 17 Dec 2026: "landed" and "fell" count settled picks only; a pick still being played counts as live
   const cnt = k => rel.filter(p => st(p) === k).length;
   Brain.update(rel);
-  let h = `<h1 class="hello"><button data-name>${greet()},</button> <span>${esc(NAME() || "friend")}</span></h1><div id="brainslot"></div>`;
+  let h = `<h1 class="hello"><button data-name>${greet()} · ADMIN:</button> <span>${esc(NAME() || "UNKNOWN")}</span></h1><div id="brainslot"></div>`;
   if (!T) { $("#s-today").innerHTML = h + `<div class="sk"></div>`.repeat(3); $("#brainslot").replaceWith(Brain.el); Brain.wake(); return; }
   const live = cnt("in");
   h += `<div class="trio"><div><span class="k">PICKS</span><b class="num">${rel.length}</b></div>
@@ -151,22 +153,23 @@ function row(p) {
   return `<button class="row press${fl}" data-match="${p.fixture_id}">
     <div class="when"><b class="num ${h ? "c-" + h : ""}">${top}</b><small>${sub}</small></div>
     <div style="min-width:0"><div class="teams">${vs(p.home, p.away, p.home_logo, p.away_logo)}</div><div class="pk ${h ? "c-" + h : ""}">${esc(said(p))}${s === "" && pulseOf(legKey(p.fixture_id, p.id)) ? `<span class="mute"> · on ${n(pulseOf(legKey(p.fixture_id, p.id)), "slip")}</span>` : ""}</div></div>
-    <div class="end"><span class="x num">${odd(p.odds)}</span>${s === "" && !h ? `<span class="play">PLAY</span>` : pill(p)}</div></button>`;
+    <div class="end"><span class="x num">${odd(p.odds)}</span>${s === "" && !h ? (p.book ? `<span class="play">PLAY</span>` : `<span class="pill">NO BOOK</span>`) : pill(p)}</div></button>`;
 }
 function fxRow(f) {
-  const r = reads(f.lam[0], f.lam[1], f.home.name, f.away.name), sc = fxScore(f), res = sc && f.state === "post" ? against(r.lean, sc) : "";
+  const p = fxBoard(f), sc = fxScore(f), h = p ? how(p) : "";
   const sub = f.state === "in" ? esc(f.clock || "LIVE") : f.state === "post" ? "FT" : "";
-  return `<button class="row press" data-fx="${esc(f.id)}">
-    <div class="when"><b class="num ${res ? "c-" + res : ""}">${sc || hhmm(f.kickoff)}</b><small>${sub}</small></div>
-    <div style="min-width:0"><div class="teams">${vs(f.home.name, f.away.name, f.home.logo, f.away.logo)}</div><div class="pk ${res ? "c-" + res : ""}">${esc(r.lean.label)}<span class="mute"> · ${r.score}</span></div></div>
-    <div class="end"><span class="x num">${price(r.lean.p)}</span>${fxBoard(f) ? `<span class="pill">ON BOARD</span>` : f.state === "in" ? `<span class="pill live">LIVE</span>` : ""}</div></button>`;
+  return `<button class="row press ${p ? "" : "dimrow"}" data-fx="${esc(f.id)}">
+    <div class="when"><b class="num ${h ? "c-" + h : ""}">${sc || hhmm(f.kickoff)}</b><small>${sub}</small></div>
+    <div style="min-width:0"><div class="teams">${vs(f.home.name, f.away.name, f.home.logo, f.away.logo)}</div><div class="pk ${h ? "c-" + h : ""}">${p ? esc(said(p)) + (p.predicted ? `<span class="mute"> · ${esc(p.predicted)}</span>` : "") : `<span class="mute">NOT READ TONIGHT</span>`}</div></div>
+    <div class="end">${p ? `<span class="x num">${odd(p.odds)}</span>${p.book ? "" : `<span class="pill">NO BOOK</span>`}` : f.state === "in" ? `<span class="pill live">LIVE</span>` : ""}</div></button>`;
 }
 function renderPicks() {
   const B = board();
   const keep = s => filter === "all" || (filter === "live" && s === "in") || (filter === "next" && s === "") || (filter === "done" && ["win", "lose", "void", "post"].includes(s));
-  let h = `<h2 class="title">Picks</h2><div class="seg">${[["board", `THE BOARD · ${B.relevant.length}`], ["all", `EVERY MATCH${FX ? " · " + fxAll().length : ""}`]]
+  let h = `<h2 class="title">Picks</h2><div class="seg">${[["board", `THE BOARD · ${B.relevant.length}`], ["all", `EVERY MATCH${FX ? " · " + fxAll().length : ""}`], ["days", "DAYS"]]
     .map(([k, t]) => `<button data-side="${k}" class="${side === k ? "on" : ""}">${t}</button>`).join("")}</div>
     <div class="chips">${[["all", "ALL"], ["live", "LIVE"], ["next", "TO PLAY"], ["done", "DONE"]].map(([k, t]) => `<button data-f="${k}" class="${filter === k ? "on" : ""}">${t}</button>`).join("")}</div>`;
+  if (side === "days") { $("#s-picks").innerHTML = h.replace(/<div class="chips">[\s\S]*$/, "") + daysHtml(); return; }
   if (side === "all") {
     if (!FX) h += `<div class="sk"></div>`.repeat(6);
     else {
@@ -179,6 +182,25 @@ function renderPicks() {
     h += list.length ? list.map(row).join("") : `<p class="empty">Nothing here right now.</p>`;
   }
   $("#s-picks").innerHTML = h;
+}
+// DAYS (19 Dec 2026, Admin: bring it back): any day's board, from app/boards (the last 45 days are kept)
+const DAYS = {list: null, day: null, b: null};
+async function loadDay(d) {
+  DAYS.list = DAYS.list || await get("boards/index.json") || [];
+  DAYS.day = d || DAYS.day || DAYS.list[0]?.date || T?.today; DAYS.b = null;
+  if (side === "days") renderPicks();
+  DAYS.b = await get(`boards/${DAYS.day}.json`) || {fixtures: []};
+  if (side === "days" && screen === "picks") renderPicks();
+}
+function daysHtml() {
+  if (!DAYS.list) { loadDay(); return `<div class="sk"></div>`.repeat(4); }
+  const L = DAYS.list, d = DAYS.day, i = L.find(x => x.date === d) || {};
+  let h = `<div class="inrow"><input class="field" type="date" id="dpick" value="${esc(d || "")}" min="${esc(L.at(-1)?.date || "")}" max="${esc(L[0]?.date || "")}" aria-label="Pick a day"></div>
+    <div class="chips">${L.slice(0, 14).map(x => `<button data-day="${x.date}" class="${x.date === d ? "on" : ""}">${esc(fmt(x.date + "T12:00:00Z", {weekday: "short", day: "numeric"}).toUpperCase())}</button>`).join("")}</div>`;
+  if (!DAYS.b) return h + `<div class="sk"></div>`.repeat(4);
+  const ps = DAYS.b.fixtures || [];
+  h += `<div class="sec"><span class="k">${esc(fmt(d + "T12:00:00Z", {weekday: "long", day: "numeric", month: "long"}).toUpperCase())}</span><span class="k">${i.picks != null ? `${i.landed} LANDED · ${i.fell} FELL` : n(ps.length, "PICK")}</span></div>`;
+  return h + (ps.length ? ps.map(p => row({...p, score: p.final_score})).join("").replace(/data-match="[^"]*"/g, "") : `<p class="empty">No picks were published that day.</p>`);
 }
 
 // ------------------------------------------------------------ a match (a full screen: scrolls with the page)
@@ -193,41 +215,25 @@ function matchHtml(p) {
       <div class="side">${crest(p.away_logo, p.away)}<span>${esc(p.away)}</span></div></div>
     ${lean ? "" : `<div class="the ${h ? "b-" + h : ""}"><div class="k">THE PICK</div>
       <div class="pk ${h ? "c-" + h : ""}">${esc(said(p))}</div>${bkTag(p)}
-      <div class="row2"><div><span class="x num">${odd(p.odds)}</span>${st(p) === "" ? `<span class="play big">PLAY IT</span>` : ""}</div><span style="display:flex;align-items:center;gap:6px">${pill(p)}${p.id ? addBtn(p.fixture_id, p.id) : ""}</span></div></div>`}
+      <div class="row2"><div><span class="x num">${odd(p.odds)}</span>${src(p)}${st(p) === "" ? `<span class="play big">PLAY IT</span>` : ""}</div><span style="display:flex;align-items:center;gap:6px">${pill(p)}${p.id ? addBtn(p.fixture_id, p.id) : ""}</span></div></div>`}
     <div class="facts"><div class="fact"><span class="k">KICKOFF</span><b class="num">${p.kickoff ? fmt(p.kickoff, {weekday: "short", hour: "2-digit", minute: "2-digit"}) : "--"}</b></div>
-      <div class="fact"><span class="k">ITS SCORE</span><b class="num">${esc(so.score || "--")}</b>${so.also?.length ? `<small>or ${esc(so.also.join(", "))}</small>` : ""}</div>
+      <div class="fact"><span class="k">ITS SCORE</span><b class="num">${esc(so.score || "--")}</b></div>
       ${out.length ? `<div class="fact wide"><span class="k">MISSING</span><b style="font:500 13.5px/1.4 var(--sans)">${esc(out.join(", "))}</b></div>` : ""}</div>
     ${p.story ? `<p class="story">${esc(p.story)}</p>` : ""}
     ${calls.length ? `<div class="sec"><span class="k">LIVE CALLS IN THIS MATCH</span><span class="k">${calls.length}</span></div>` + calls.map(c =>
       `<div class="opt"><span><span class="w">${esc(c.options[0].label)}</span><span class="bk">${esc(c.at)} · ${esc(c.ht)}${c.open ? " · OPEN NOW" : ""}</span></span><span style="display:flex;align-items:center"><span class="x num">${odd(c.options[0].odds)}</span>${addBtn(p.fixture_id, "ht-" + c.options[0].id)}</span></div>`).join("") : ""}
-    ${(p.more || []).length ? `<div class="sec"><span class="k">MORE FROM THIS MATCH</span></div>` + p.more.map(m => `<div class="opt"><span><span class="w ${how(m) ? "c-" + how(m) : ""}">${esc(said(m))}</span>${bkTag(m)}</span>
-        <span style="display:flex;align-items:center"><span class="x num">${odd(m.odds)}</span>${addBtn(p.fixture_id, m.id)}</span></div>`).join("") : ""}
-    ${Array.isArray(p.lam) && p.lam.length === 2 ? readBlock(p.lam, p.home, p.away, sc || "", p.reads, scoreOf(p).score) : ""}
+    ${memBlock(p.home, p.away)}
     ${(p.slug || p.live?.slug) ? mxBlock(p.slug || p.live.slug, p.event || p.live?.event || p.fixture_id, p.home, p.away) : ""}`;
 }
 function fxHtml(f) {
-  const r = reads(f.lam[0], f.lam[1], f.home.name, f.away.name), sc = fxScore(f);
-  const basis = f.basis === "form" ? "THE MACHINE has no rating for one of these teams yet, so this read comes from this season's results." :
-    f.basis === "thin" ? "THE MACHINE knows little about these teams yet, so treat this read lightly." : "";
+  const sc = fxScore(f);
   return `<button class="back" data-back>‹ BACK</button><div class="k" style="text-align:center">${esc(f.league)}</div>
     <div class="face"><div class="side">${crest(f.home.logo, f.home.name)}<span>${esc(f.home.name)}</span></div>
       <div class="score"><b class="num">${sc || hhmm(f.kickoff)}</b><small>${f.state === "in" ? `<span class="pill live">${esc(f.clock || "LIVE")}</span>` : f.state === "post" ? `<span class="k">FULL TIME</span>` : `<span class="k">${fmt(f.kickoff, {weekday: "short", day: "numeric", month: "short"}).toUpperCase()}</span>`}</small></div>
       <div class="side">${crest(f.away.logo, f.away.name)}<span>${esc(f.away.name)}</span></div></div>
-    <div class="the"><div class="k">ITS SCORE</div><div class="pk num" style="font-size:30px">${r.score}</div><span class="bk">or ${esc(r.also.join(", "))}</span></div>
-    ${readBlock(f.lam, f.home.name, f.away.name, sc, null, r.score)}
-    ${f.slug ? mxBlock(f.slug, f.id, f.home.name, f.away.name) : ""}
-    ${basis ? `<p class="note">${basis}</p>` : ""}
-    <p class="note">A read, not a pick: only matches on tonight's board get a pick.</p>`;
-}
-// sc: the real score so far (each line shows how it is going); shown: THE MACHINE's score on this page. A line
-// that score contradicts is left out, so the page never says two things at once (boards before 17 Dec, frozen).
-function readBlock(lam, home, away, sc, pub, shown) {
-  const r = reads(lam[0], lam[1], home, away, pub), max = Math.max(...r.o.map(x => x.p)), c = x => sc ? "c-" + against(x, sc) : "";
-  const fits = x => !shown || against(x, shown) !== "lose";
-  return `<div class="sec"><span class="k">THE MACHINE'S READ</span><span class="k">ITS PRICE</span></div>
-    <div class="bars">${r.o.map(x => `<div class="barr ${x.p === max ? "top" : ""}"><span class="${c(x)}">${esc(x.label)}</span><i style="width:${Math.max(4, Math.round(x.p / max * 100))}%"></i><b>${price(x.p)}</b></div>`).join("")}</div>
-    <div class="xg"><div><b>${lam[0].toFixed(1)}</b><span>${esc(home)}</span></div><div class="k">GOALS EXPECTED</div><div><b>${lam[1].toFixed(1)}</b><span>${esc(away)}</span></div></div>
-    ${[r.lean, r.goals, r.btts].filter(fits).map(x => `<div class="opt"><span class="w ${c(x)}">${esc(x.label)}</span><span class="x num">${price(x.p)}</span></div>`).join("")}`;
+    <div class="the dim"><div class="k">NOT READ TONIGHT</div><p class="say">The Machine studies the matches it can price and read best each night. This one was not among them, so it has no pick and no price. Its memory of both clubs is below.</p></div>
+    ${memBlock(f.home.name, f.away.name)}
+    ${f.slug ? mxBlock(f.slug, f.id, f.home.name, f.away.name) : ""}`;
 }
 function mxBlock(slug, id, home, away) {
   const k = slug + "|" + id;
@@ -262,7 +268,7 @@ function renderMatch() {
   if (openId) { const p = allPicks().find(x => String(x.fixture_id) === String(openId)); h = p ? matchHtml(p) : ""; }
   else if (fxOpen) { const f = fxAll().find(x => x.id === String(fxOpen)); h = f ? fxHtml(f) : ""; }
   $("#s-match").innerHTML = h || `<button class="back" data-back>‹ BACK</button><p class="empty">This match isn't on today's list any more.</p>`;
-  fillMx();
+  fillMx(); fillMem();
 }
 
 // ------------------------------------------------------------ LIVE: a tracker that reacts while matches are played
@@ -289,7 +295,7 @@ function event(head, line, cls, loud) {
 }
 // Live is a glance: one line of where things stand, one call per match (its other options fold away),
 // your matches first, five calls before SHOW ALL. Opened folds survive the 30-second refresh.
-const LIVE = {all: false, more: new Set(), board: false};
+const LIVE = {all: false, board: false};
 // THE TIDE (18 Dec 2026): which way each game is flowing (toward a crest) and how hot it is; no numbers
 const tideOf = id => (board().tides || []).find(x => String(x.fixture_id) === String(id));
 function tideBar(t, hl, al) {
@@ -298,17 +304,14 @@ function tideBar(t, hl, al) {
   return `<div class="tide ${hot}">${crestS(hl, " ")}<div class="tt"><i class="${side}" style="width:${w}%"></i><b></b></div>${crestS(al)}</div>`;
 }
 function callCard(c) {
-  const top = c.options[0], l = findLeg(legKey(c.fixture_id, "ht-" + top.id)) || top, hw = how(l), extra = c.options.slice(1), open = LIVE.more.has(String(c.fixture_id));
+  const top = c.options[0], l = findLeg(legKey(c.fixture_id, "ht-" + top.id)) || top, hw = how(l);
   const tag = c.open ? `OPEN · ${c.left || 1} MIN` : esc(l.score || c.ht || "") + (l.minute ? " · " + esc(l.minute) : st(l) === "in" ? "" : " FT");
   return `<div class="card call ${c.open ? "alert" : ""} ${hw ? "b-" + hw : ""}">
     <div class="callhd"><span class="tm">${vs(c.home, c.away, c.home_logo, c.away_logo)}</span><span class="pill ${c.open || st(l) === "in" ? "live" : hw ? "p-" + hw : ""}">${tag}</span></div>
     ${tideBar(tideOf(c.fixture_id), logoOf(c.home), logoOf(c.away))}<p class="why">${esc(c.read)}</p>
     <div class="callpk"><div class="w ${hw ? "c-" + hw : ""}">${esc(top.label)}</div>
       <span style="display:flex;align-items:center"><b class="x num c-in" style="font-size:20px">${odd(top.odds)}</b>${addBtn(c.fixture_id, "ht-" + top.id)}</span></div>
-    ${extra.length ? (open ? extra.map(m => { const ml = findLeg(legKey(c.fixture_id, "ht-" + m.id)) || m, mh = how(ml);
-        return `<div class="opt"><span class="w ${mh ? "c-" + mh : ""}">${esc(m.label)}</span><span style="display:flex;align-items:center"><span class="x num">${odd(m.odds)}</span>${addBtn(c.fixture_id, "ht-" + m.id)}</span></div>`; }).join("") +
-        `<button class="more" data-lmore="${esc(c.fixture_id)}">FEWER</button>`
-      : `<button class="more" data-lmore="${esc(c.fixture_id)}">${n(extra.length, "MORE OPTION")}</button>`) : ""}</div>`;
+    </div>`;
 }
 function renderLive() {
   const all = HT(), open = htOpen(), playing = allPicks().filter(p => st(p) === "in");
@@ -345,7 +348,7 @@ function liveBuilder() {
     ${lbuilt?.say ? `<div class="bubble"><span class="who">THE MACHINE</span>${esc(lbuilt.say)}</div>` : ""}
     ${o ? o.legs.map(c => `<div class="leg"><div><div class="what">${esc(c.o.label)}</div><div class="who">${vs(c.c.home, c.c.away, c.c.home_logo, c.c.away_logo)} · ${esc(c.c.at)}</div></div>
       <div class="r"><b>${odd(c.odds)}</b></div></div>`).join("") + `<div class="total"><span class="k">${n(o.legs.length, "PICK")}${ol ? ` · <span class="ol-${ol.k}">${ol.word}</span>` : ""}</span><span class="o num" style="font-size:28px">${odd(o.tot)}</span></div>
-      <div class="acts">${lbuilt.another ? `<button class="btn" data-lbuild="next">ANOTHER</button>` : ""}<button class="btn go" data-lbuild="lock">LOCK IT</button></div>` : ""}</div>`;
+      <div class="acts"><button class="btn go" data-lbuild="lock">LOCK IT</button></div>` : ""}</div>`;
 }
 
 async function pushOn() {
@@ -374,7 +377,6 @@ function alertNew() {
 }
 
 // ------------------------------------------------------------ SLIP: ask THE MACHINE for one, in plain words
-const FEELS = [["safer", "SAFER", "Fewer, surer picks"], ["balanced", "BALANCED", "The usual mix"], ["bold", "BOLD", "Longer prices, more legs"]];
 const bandTag = l => { const b = band(l); return b ? `<span class="band b-${b.k}" title="How sure THE MACHINE is">${b.word}</span>` : ""; };
 const pulseOf = k => T?.pulse?.legs?.[k] || 0;
 function lockedCard(x, i) {
@@ -392,32 +394,27 @@ function armed(btn) {
   return false;
 }
 function reply() {
-  if (!built) return `<div class="bubble"><span class="who">THE MACHINE</span>${esc(NAME() ? NAME() + ", tell" : "Tell")} me what it should pay and how brave to be. I'll build it from the matches that haven't started.</div>`;
-  const o = built.options?.[builtI], ol = o ? outlook(o.legs.map(c => c.leg)) : null;
+  if (!built) return `<div class="bubble"><span class="who">THE MACHINE</span>${esc(NAME() ? NAME() + ", tell" : "Tell")} me what it should pay. I'll build one slip from tonight's picks at real bookmaker prices.</div>`;
+  const o = built.options?.[0], ol = o ? outlook(o.legs.map(c => c.leg)) : null;
   const hot = o ? o.legs.filter(c => pulseOf(c.key) > 0).length : 0;
   const bits = [built.say, ol ? `${ol.word.charAt(0) + ol.word.slice(1).toLowerCase()}: ${ol.say}` : "", hot ? `${n(hot, "pick")} on it ${hot === 1 ? "is" : "are"} on other people's slips today.` : ""].filter(Boolean);
   return `<div class="bubble ${ol ? "ol-" + ol.k : ""}"><span class="who">THE MACHINE</span>${bits.map(esc).join(" ")}</div>`;
 }
 function buildBox() {
-  const o = built?.options?.[builtI];
+  const o = built?.options?.[0];
   return `<div class="card asker"><div class="k">ASK FOR A SLIP</div>
     <div class="q">What should it pay?</div>
     <div class="inrow"><input class="field" id="tgt" inputmode="decimal" placeholder="e.g. 5.00" value="${esc(wanted)}" aria-label="Total odds"><button class="btn go" data-build="go">BUILD</button></div>
     <div class="chips">${[2, 3, 5, 10, 20].map(v => `<button data-build="${v}" class="${built && parseFloat(wanted) === v ? "on" : ""}">${v}.00</button>`).join("")}</div>
-    <div class="q">How brave?</div>
-    <div class="seg feel">${FEELS.map(([k, t, d]) => `<button data-feel="${k}" class="${PREF.feel === k ? "on" : ""}" title="${d}">${t}</button>`).join("")}</div>
-    <div class="q">Leave out</div>
-    <div class="chips">${KINDS.slice(0, 4).map(([k, t]) => `<button data-avoid="${k}" class="${PREF.avoid.has(k) ? "on off" : ""}">${PREF.avoid.has(k) ? "✕ " : ""}${t.toUpperCase()}</button>`).join("")}</div>
     ${reply()}
-    ${built?.far && built.most > FLOOR ? `<button class="btn wide" data-build="${Math.floor(built.most * 100) / 100}" style="margin-top:12px">BUILD THE MOST IT CAN · ${odd(Math.floor(built.most * 100) / 100)}</button>` : ""}
     ${o ? o.legs.map(c => `<div class="leg"><div><div class="what">${esc(said(c.leg))}</div>${bkTag(c.leg)}<div class="who">${vs(c.leg.home, c.leg.away, c.leg.home_logo, c.leg.away_logo)} · ${hhmm(c.leg.kickoff)}${pulseOf(c.key) ? ` · on ${n(pulseOf(c.key), "slip")}` : ""}</div></div>
       <div class="r"><b>${odd(c.odds)}</b>${bandTag(c.leg)}</div></div>`).join("")
-      + `<div class="total"><span class="k">${built.options.length > 1 ? `TRY ${builtI + 1} · ` : ""}${n(o.legs.length, "PICK")}</span><span class="o num" style="font-size:30px">${odd(o.tot)}</span></div>
-      <div class="acts">${built.another ? `<button class="btn" data-build="next">ANOTHER</button>` : ""}<button class="btn" data-build="use">EDIT</button><button class="btn go" data-build="lock">LOCK IT</button></div>` : ""}</div>`;
+      + `<div class="total"><span class="k">${n(o.legs.length, "PICK")}</span><span class="o num" style="font-size:30px">${odd(o.tot)}</span></div>
+      <div class="acts"><button class="btn" data-build="use">EDIT</button><button class="btn go" data-build="lock">LOCK IT</button></div>` : ""}</div>`;
 }
 function runBuild(v) {
   wanted = String(v).replace(",", ".").trim(); store.set("bb-target", wanted);
-  built = slipFor(parseFloat(wanted), allPicks()); builtI = 0; track("slip_build", `${wanted} ${PREF.feel}`); renderSlip();
+  built = slipFor(parseFloat(wanted), allPicks()); track("slip_build", wanted); renderSlip();
 }
 function renderSlip() {
   keepResults();
@@ -482,11 +479,12 @@ function renderHistory() {
 // ------------------------------------------------------------ YOU
 const HOW = [
   ["THE BOARD", "At 00:00 every night THE MACHINE relearns everything, studies the day's matches and plays each one out 60,000 times. A match gets a pick when it says something an ordinary match wouldn't: the surest such call that holds however the game goes."],
-  ["THE PICK", "One pick, one price. The odds beside it are what to play it at: the bookmakers' where they price it, else THE MACHINE's own. This is the pick. Play it."],
+  ["THE PICK", "One pick, one price. The odds are a real bookmaker's price for that exact bet (DraftKings or Bet365), 1.30 or more. When no bookmaker prices a match, it says so plainly."],
   ["TICKETS", "<b>THE ONE</b> is the single pick it trusts most. <b>THE NUMBER</b> is a ready-made ticket between 6 and 10."],
   ["LIVE", "While matches are played it reads where each one is heading: shots, pressure, corners, cards, the score and the clock. When it sees the game turning, it calls it and your phone gets an alert, any minute."],
-  ["PLAN", "Set where you start and where you want to reach. THE MACHINE builds every step by itself from the next kickoffs, one or several a day, and moves the tower on as steps land."],
-  ["THE MIND", "Five agents run Blackbox around the clock. Ask them anything in CORE: a football word, a team, tonight's picks, or what they have been doing."],
+  ["PLAN", "Type what you have and your target. THE MACHINE builds the route, says how many days it takes, and shows today's step."],
+  ["ASK", "Ask about any club or country in CORE. The answer comes from THE MEMORY on your phone: 30 seasons and more of every club, every competition, every international since 1872."],
+  ["THE FINCH", "Tell it the odds you want. It builds them only from prices it can show are wrong by more than they cost, sizes them carefully, and grades itself in the open."],
   ["PRIVACY", "No account, no sign-up. Your name, slips and history stay on this phone. Blackbox counts visits with a random number, never who you are."]];
 // ------------------------------------------------------------ light or dark (17 Dec 2026): system by default
 const theme = () => ["light", "dark"].includes(store.get("bb-theme")) ? store.get("bb-theme") : "system";
@@ -517,33 +515,35 @@ function mindHtml() {
   const C = MIND.crew || {}, ago = t => { const m = Math.round((Date.now() - t) / 60e3); return m < 1 ? "now" : m < 60 ? m + "m" : Math.round(m / 60) + "h"; };
   h += `<div class="sec"><span class="k">THE MIND · ALWAYS ON</span><span class="k">${MIND.lexicon ? `${(MIND.lexicon.words || 0) + (MIND.lexicon.team || 0) + (MIND.lexicon.league || 0)} WORDS KNOWN` : ""}</span></div>
     <div class="crew">${MIND.agents.map(a => { const c = C[a.key] || {}, mem = c.memory || [];
-      return `<button class="agent press ${CHAT.to === a.key ? "on" : ""}" data-askto="${a.key}">
+      return `<div class="agent">
         <div class="row1"><b>${esc(a.name)}</b><span class="dotk ${DOT[a.state] || ""}"></span></div>
         <div class="dim" style="font-size:12px">${esc(a.role)}</div>
         ${mem.slice(0, 2).map(m => `<p class="mem"><span class="k">${ago(m.at)}</span> ${esc(m.text)}</p>`).join("") || (a.now ? `<p class="mem">${esc(a.now)}</p>` : "")}
-      </button>`; }).join("")}</div>
-    <div class="chat card"><div class="k">${CHAT.to ? "TALKING TO " + esc((MIND.agents.find(x => x.key === CHAT.to) || {}).name || "").toUpperCase() : "ASK THE MIND"}</div>
-      <div id="chatlog">${chatLog()}</div>
-      <div class="chips">${["What does BTTS mean?", "Tonight's surest picks?", "What have you been doing?", "Do you track me?"].map(q => `<button data-askq="${esc(q)}">${esc(q.toUpperCase())}</button>`).join("")}</div>
-      <div class="askrow"><input id="askq" maxlength="300" placeholder="A word, a team, a match, anything" autocomplete="off"><button class="btn go" data-asksend>ASK</button></div></div>`;
+      </div>`; }).join("")}</div>`;
   return h;
 }
-// talking to THE MIND (18 Dec 2026): questions go to /api/ask; this phone keeps the conversation, the worker doesn't
-const CHAT = {to: null, log: [], busy: false};
+// ASK (19 Dec 2026): rebuilt on the phone. It answers from THE MEMORY (30+ seasons per club and competition,
+// every nation since 1872) with no AI and nothing sent anywhere. The old /api/ask chat is gone.
+function askHtml() {
+  return `<div class="sec"><span class="k">ASK</span><span class="k">FROM THE MEMORY</span></div><div class="chat card">
+    <div id="chatlog">${chatLog()}</div>
+    <div class="chips">${["How is Arsenal's season going?", "Real Madrid manager", "Liverpool v Everton", "Nigeria"].map(q => `<button data-askq="${esc(q)}">${esc(q.toUpperCase())}</button>`).join("")}</div>
+    <div class="askrow"><input id="askq" maxlength="200" placeholder="A club or a country, and what you want to know" autocomplete="off"><button class="btn go" data-asksend>ASK</button></div></div>`;
+}
+const CHAT = {log: [], busy: false};
 function chatLog() {
-  if (!CHAT.log.length) return `<p class="dim" style="font-size:13px;margin:10px 0">${CHAT.to ? esc(((MIND?.crew || {})[CHAT.to] || {}).hello || "") : "Tap an agent to talk to them, or just ask. The right one answers."}</p>`;
+  if (!CHAT.log.length) return `<p class="dim" style="font-size:13px;margin:10px 0">Ask about any club or country: its season, its manager, home and away, late goals, a head-to-head, its history.</p>`;
   return CHAT.log.slice(-8).map(m => m.me ? `<p class="msg me">${esc(m.text)}</p>`
     : `<div class="msg"><span class="k">${esc(m.name || "")}</span>${esc(m.text).replace(/\n/g, "<br>")}</div>`).join("") + (CHAT.busy ? `<div class="msg typing"><i></i><i></i><i></i></div>` : "");
 }
 async function askMind(q) {
   q = String(q || "").trim(); if (!q || CHAT.busy) return;
   CHAT.log.push({me: true, text: q}); CHAT.busy = true; $("#chatlog") && ($("#chatlog").innerHTML = chatLog());
-  const r = await fetch("api/ask", {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({q, to: CHAT.to})})
-    .then(x => x.ok ? x.json() : x.status === 429 ? {reply: "Easy, one at a time. Ask again in a moment."} : null).catch(() => null);
+  const r = await askMemory(q).catch(() => "Something in the record didn't read. Ask again, please.");
   CHAT.busy = false;
-  CHAT.log.push({name: r?.name || "THE MIND", text: r?.reply || "The line dropped. Ask again."});
+  CHAT.log.push({name: "THE MACHINE", text: r});
   if ($("#chatlog")) { $("#chatlog").innerHTML = chatLog(); $("#chatlog").lastElementChild?.scrollIntoView({block: "nearest", behavior: "smooth"}); }
-  track("ask", r?.agent || "");
+  track("ask");
 }
 // ------------------------------------------------------------ CORE: every phone is an admin (18 Dec 2026)
 // The Machine, open: how it teaches itself (app/brain.json, written each night by machine/showcase.py), what it
@@ -582,6 +582,7 @@ function renderMe() {
   loadMind(); loadBrainJson();
   const pushOnNow = store.get("bb-push") === "1" && "Notification" in window && Notification.permission === "granted";
   $("#s-me").innerHTML = `<h2 class="title">Core</h2><p class="sub">Every phone is an admin. This is the Machine, open.</p>
+    ${askHtml()}
     ${loopHtml()}
     ${mindHtml()}
     <div class="sec"><span class="k">YOUR BOX</span></div>
@@ -662,11 +663,12 @@ function render() {
   if (!$("#s-slip").contains(document.activeElement) || document.activeElement.tagName !== "INPUT") renderSlip();
   if (screen === "history") renderHistory();
   if (screen === "me") renderMe();
+  if (screen === "finch" && document.activeElement?.id !== "ftgt") renderFinch();
   if (screen === "match") { const y = window.scrollY; renderMatch(); window.scrollTo(0, y); }
 }
 // moving between screens: a view transition (direction-aware) where the phone has one, a quiet rise where it
 // doesn't; the contents arrive in order once, not on every refresh
-const TABS = ["today", "picks", "live", "plan", "me"];
+const TABS = ["today", "picks", "live", "plan", "finch", "me"];
 const tabOf = t => t === "history" || t === "slip" ? "plan" : t === "match" ? "picks" : t;
 function lit(t) {
   const i = TABS.indexOf(tabOf(t)), l = $("#tabs .lit"); if (!l) return;
@@ -736,23 +738,19 @@ document.addEventListener("click", e => {
   if ((el = on("[data-side]"))) { buzz(); side = el.dataset.side; renderPicks(); return; }
   if ((el = on("[data-f]"))) { buzz(); filter = el.dataset.f; renderPicks(); return; }
   if (on("[data-notify]")) { buzz(); pushOn(); return; }
-  if ((el = on("[data-lmore]"))) { buzz(); const k = el.dataset.lmore; LIVE.more.has(k) ? LIVE.more.delete(k) : LIVE.more.add(k); renderLive(); return; }
   if (on("[data-lall]")) { buzz(); LIVE.all = !LIVE.all; renderLive(); return; }
-  if ((el = on("[data-askto]"))) { buzz(); CHAT.to = CHAT.to === el.dataset.askto ? null : el.dataset.askto; renderMe(); $("#askq")?.focus({preventScroll: true}); return; }
   if ((el = on("[data-askq]"))) { buzz(); askMind(el.dataset.askq); return; }
   if (on("[data-asksend]")) { const i = $("#askq"); if (i) { askMind(i.value); i.value = ""; } return; }
   if (on("[data-lboard]")) { buzz(); LIVE.board = !LIVE.board; renderLive(); return; }
   if (on("[data-copylink]")) { share("BLACKBOX: tonight's football, read by THE MACHINE."); return; }
   if ((el = on("[data-lbuild]"))) { buzz(); const a = el.dataset.lbuild;
-    if (a === "next") { const o = lbuilt?.another?.(); if (o) lbuilt.options.push(o); renderLive(); }
-    else if (a === "lock") { const o = lbuilt?.options?.at(-1); if (o && armed(el)) { lockNow(o.legs.map(c => [c.key, findLeg(c.key)]).filter(x => x[1]), "live"); lbuilt = null; go("slip"); } }
+    if (a === "lock") { const o = lbuilt?.options?.at(-1); if (o && armed(el)) { lockNow(o.legs.map(c => [c.key, findLeg(c.key)]).filter(x => x[1]), "live"); lbuilt = null; go("slip"); } }
     else { lwant = String(a).trim(); store.set("bb-ltarget", lwant); lbuilt = liveSlip(parseFloat(lwant)); renderLive(); }
     return; }
   if ((el = on("[data-build]"))) { buzz(); const a = el.dataset.build;
     if (a === "go") runBuild($("#tgt")?.value || "");
-    else if (a === "next") { const o = built?.another?.(); if (o) { built.options.push(o); builtI = built.options.length - 1; } renderSlip(); }
-    else if (a === "use") { const o = built?.options?.[builtI]; if (o) { saveSlip(o.legs.map(c => c.key)); built = null; render(); window.scrollTo(0, 0); } }
-    else if (a === "lock") { const o = built?.options?.[builtI]; if (o && armed(el)) { lockNow(o.legs.map(c => [c.key, findLeg(c.key)]).filter(x => x[1]), "built"); built = null; render(); window.scrollTo(0, 0); } }
+    else if (a === "use") { const o = built?.options?.[0]; if (o) { saveSlip(o.legs.map(c => c.key)); built = null; render(); window.scrollTo(0, 0); } }
+    else if (a === "lock") { const o = built?.options?.[0]; if (o && armed(el)) { lockNow(o.legs.map(c => [c.key, findLeg(c.key)]).filter(x => x[1]), "built"); built = null; render(); window.scrollTo(0, 0); } }
     else runBuild(a);
     return; }
   if ((el = on("[data-slip]"))) { buzz(); const a = el.dataset.slip;
@@ -764,11 +762,8 @@ document.addEventListener("click", e => {
   if ((el = on("[data-theme-set]"))) { buzz(); setTheme(el.dataset.themeSet); return; }
   if ((el = on("[data-theme-flip]"))) { buzz(); setTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light"); return; }
   if ((el = on("[data-plan]"))) { buzz(); planAct(el.dataset.plan, el); return; }
-  if ((el = on("[data-pset]"))) { buzz(); planSet(el.dataset.pset); return; }
-  if ((el = on("[data-plango]"))) { buzz(); go("plan"); return; }
-  if ((el = on("[data-pstep]"))) { buzz(); planStep(el.dataset.pstep); return; }
-  if ((el = on("[data-feel]"))) { buzz(); PREF.feel = el.dataset.feel; savePref(); if (built) runBuild(wanted); else renderSlip(); return; }
-  if ((el = on("[data-avoid]"))) { buzz(); const k = el.dataset.avoid; PREF.avoid.has(k) ? PREF.avoid.delete(k) : PREF.avoid.add(k); savePref(); if (built) runBuild(wanted); else renderSlip(); return; }
+  if ((el = on("[data-finch]"))) { buzz(); finchAct(el.dataset.finch); return; }
+  if ((el = on("[data-day]"))) { buzz(); loadDay(el.dataset.day); return; }
   if ((el = on("[data-inst]"))) { buzz(); const a = el.dataset.inst; track("install", a);
     if (a === "no") { store.set("bb-inst-no", Date.now()); renderToday(); }
     else if (a === "ios") openSheet(iosSteps());
@@ -780,8 +775,10 @@ document.addEventListener("click", e => {
     return; }
 });
 document.addEventListener("input", e => planType(e.target));
+document.addEventListener("change", e => { if (e.target.id === "dpick" && e.target.value) loadDay(e.target.value); });
 document.addEventListener("keydown", e => {
   if (e.key === "Enter" && e.target.id === "tgt") runBuild(e.target.value);
+  if (e.key === "Enter" && e.target.id === "ftgt") finchAct("go");
   if (e.key === "Enter" && e.target.id === "askq") { askMind(e.target.value); e.target.value = ""; }
 });
 
@@ -815,7 +812,7 @@ document.addEventListener("touchend", e => {
 }, {passive: true});
 
 // ------------------------------------------------------------ start
-window.show = t => go({picks: "picks", live: "live", tickets: "today", plan: "plan", slip: "slip", history: "history", about: "me", me: "me", core: "me"}[t] || "today");
+window.show = t => go({picks: "picks", live: "live", tickets: "today", plan: "plan", finch: "finch", slip: "slip", history: "history", about: "me", me: "me", core: "me"}[t] || "today");
 history.replaceState({screen: "today"}, "");
 if (location.hash.startsWith("#s=")) { friend = readSlipLink(location.hash); history.replaceState({screen: "today"}, "", SITE()); }
 else if (/^#c=[A-Za-z0-9]{4,12}$/.test(location.hash)) {
@@ -829,6 +826,7 @@ render(); lit("today"); if (!NAME()) askName();
 track("open", NATIVE ? "app" : standalone() ? "home" : "web");
 let lastLoad = Date.now();
 load(); loadVoice();
+setTimeout(() => Mem.ready(), 4000);       // THE MEMORY: downloaded once to this phone, then only what changed
 setInterval(() => { const live = allPicks().some(p => st(p) === "in");
   if (!document.hidden && Date.now() - lastLoad >= (live ? 20e3 : 60e3)) { lastLoad = Date.now(); load(); } }, 5e3);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) { lastLoad = Date.now(); load(); } });

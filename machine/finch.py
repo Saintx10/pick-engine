@@ -37,7 +37,7 @@ from .config import TIMEZONE
 from .daily import (ALL_COMPS, PICKS, ROOT, TZ, gather, save_dossiers, load_dossiers, window_end)
 from .decide import goalscorers
 from .history import load
-from .ingestors import football_data_org, fpl, odds_api, teamnews
+from .ingestors import fpl, referees, teamnews
 from .models import fit_league
 from .registry import live as live_model
 from .future import one_future
@@ -88,7 +88,7 @@ def in_scope(f: dict) -> bool:
     return True
 
 
-MIN_STUDY, MAX_STUDY = 12, 40   # 40: room for the proven cups on a busy league day
+MIN_STUDY, MAX_STUDY = 12, 90   # 19 Dec: every watched match is read by the brain (the EVERY MATCH tab)
 ESPN_LEAGUE = {39: "eng.1", 140: "esp.1", 135: "ita.1", 78: "ger.1", 61: "fra.1", 88: "ned.1", 94: "por.1",
                253: "usa.1", 40: "eng.2", 41: "eng.3", 42: "eng.4", 43: "eng.5", 179: "sco.1", 180: "sco.2",
                79: "ger.2", 136: "ita.2", 141: "esp.2", 62: "fra.2", 144: "bel.1", 197: "gre.1", 203: "tur.1",
@@ -305,7 +305,7 @@ def _late_referees(day: str, dossiers: list[dict]) -> dict:
     if not todo:
         return out
     try:
-        fdo = football_data_org.matches(day, window_end(day).date().isoformat()) or []
+        fdo = referees.matches(day, window_end(day).date().isoformat()) or []
     except Exception as exc:
         print("late referees", repr(exc)[:120])
         return out
@@ -374,38 +374,15 @@ def key_share(d: dict, lam_h: float, lam_a: float) -> tuple[dict, dict]:
 
 # ------------------------------------------------------------- scanning
 def _rank(pool: list, history: pd.DataFrame, day: str) -> list:
-    """Free pre-screen: matches with a bookmaker market near 1.50 first (The
-    Odds API, if its key is set), then competition priority. No club bias."""
-    near = {}
-    leagues = sorted({f["league"]["id"] for f in pool}, key=lambda l: (ALL_COMPS[l][1], l))  # priority order: the credit allowance stops the tail
-    events = odds_api.snapshot(leagues, "prescreen") or []
-    # the free feed reads its prices from this same snapshot: no credit is spent twice
-    free = ROOT / "data" / "cache" / day / "free"
-    free.mkdir(parents=True, exist_ok=True)
-    for lid in leagues:
-        (free / f"oddsapi_{lid}.json").write_text(json.dumps([e for e in events if e["league_id"] == lid]))
-    for f in pool:
-        h, a = f["teams"]["home"]["name"], f["teams"]["away"]["name"]
-        for ev in events:
-            if ev["league_id"] != f["league"]["id"]:
-                continue
-            if match(h, [ev["home"]]) and match(a, [ev["away"]]):
-                c = odds_api.consensus(ev)
-                with db.session() as con:  # morning market snapshot (for market movement later)
-                    db.insert(con, "odds_snapshots", [{"match_id": str(f["fixture"]["id"]), "source": "odds_api",
-                                                       "bookmaker": "consensus", "market_type": k.split("@")[0],
-                                                       "selection": k, "no_vig_prob": v, "snapshot_utc": db.now()}
-                                                      for k, v in c.items()])
-                gaps = [abs(1 / max(p, 1e-6) / 1.05 - 1.50) for k, p in c.items() if "@" not in k]
-                near[f["fixture"]["id"]] = min(gaps) if gaps else 9
-                break
+    """Which matches are studied first: competitions the Machine has proven first, then competition priority, then
+    kickoff. 19 Dec 2026: the old pre-screen put matches with a price near 1.50 first (The Odds API, a keyed API):
+    a lean on price, gone. No club, price or market bias."""
     from .v1 import cups as CU
     from .v1 import markets as MK
     proven = set((MK.load() or {}).get("proven_comps") or [])
     still_learning = lambda f: CU.CODE_OF.get(f["league"]["id"]) not in (None, *proven)
     # a competition still learning is studied only when there is room left
-    return sorted(pool, key=lambda f: (still_learning(f), near.get(f["fixture"]["id"], 5),
-                                       ALL_COMPS[f["league"]["id"]][1], f["fixture"]["date"]))
+    return sorted(pool, key=lambda f: (still_learning(f), ALL_COMPS[f["league"]["id"]][1], f["fixture"]["date"]))
 
 
 def _store(c, d: dict, x: dict, sim: dict | None, cls: dict, no_vig: dict, version: str):
@@ -493,7 +470,7 @@ def run(day: str | None = None):
     chosen = ranked[:n]
     print(f"{len(elig)} eligible fixtures; studying {len(chosen)} (budget left {api.remaining})")
     dossiers = gather(api, day, now, models, history, fixtures=chosen, lineup_api=False)
-    fdo = football_data_org.matches(day, until.date().isoformat()) or []
+    fdo = referees.matches(day, until.date().isoformat()) or []
     for d, f in zip(dossiers, chosen):
         d["corner"] = "main"
         d["referee_name"] = f["fixture"].get("referee")
@@ -743,7 +720,7 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
                 except Exception as exc:
                     print("hearing", repr(exc)[:160])
             M = SL.decide(d["_brain2"], CATALOG, d["home"]["name"], d["away"]["name"], quotes=d.get("quotes"),
-                          testimonies=testimonies, normals={k: v.get("normal") for k, v in rows.items()})
+                          floor=DOCTRINE.min_odds, testimonies=testimonies, normals={k: v.get("normal") for k, v in rows.items()})
 
             try:                     # the price ledger: every bookmaker price beside the Machine's own chance (machine/mind/prices.py)
                 from .mind import prices as MP
@@ -753,7 +730,7 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
 
             def as_call(c):
                 base = rows.get(c["id"], {})
-                book = c["priced_by"] == "bookmakers"
+                book = bool(c.get("real"))
                 return {**base, "id": c["id"], "market": c["market"], "selection": c["selection"],
                         "p_said": c["_p"], "p_raw": c["_p"], "p_base": c["_p"], "p_worst": c["_worst"],
                         "normal": c.get("normal", base.get("normal")), "above_normal": c.get("voice"),
@@ -1021,25 +998,6 @@ def _said(c: dict, r: dict) -> str | None:
         return None
 
 
-MORE = 5    # other ways to play each match, shown when a card is opened (11 Dec 2026)
-
-
-def _more(r: dict, c: dict) -> list[dict]:
-    """The match's next surest options after its pick, priced by the Machine itself (0.95 / chance),
-    none under the 1.25 floor. Words and odds only."""
-    out = []
-    for o in sorted(r.get("options") or [], key=lambda o: -(o.get("p_said") or 0)):
-        p = o.get("p_said")
-        if not p or o.get("id") == c.get("id") or o.get("withdrawn") or "@" in (o.get("id") or ""):
-            continue
-        odds = round(0.95 / p, 2)
-        if odds < 1.25:
-            continue
-        out.append({"id": o["id"], "label": _said(o, r), "market": o["market"], "selection": o["selection"],
-                    "odds": odds, "p": round(p, 3), "result": o.get("result"), "live": live_rule(r, o)})
-        if len(out) == MORE:
-            break
-    return out
 
 
 def board(doc: dict) -> dict:
@@ -1051,6 +1009,9 @@ def board(doc: dict) -> dict:
         return {k: r.get(k) for k in ("fixture_id", "kickoff", "competition", "home", "away", "home_logo",
                                        "away_logo", "final_score")} | {
             "id": c.get("id"), "market": c["market"], "selection": c["selection"], "odds": c.get("min_odds"),
+            # 19 Dec 2026: whose price it is. "book" names the bookmaker (DraftKings, Bet365) when the odds are a real
+            # price for this exact market; null means the Machine's own fair price, and the app says so
+            "book": (c.get("priced_by") if c.get("priced") else None),
             "label": _said(c, r),
             # the calibrated chance, for the app's own words ("strong", "a long shot"); never shown as a number
             "p": round(c["p_said"], 3) if c.get("p_said") else None,
@@ -1060,8 +1021,7 @@ def board(doc: dict) -> dict:
             "reads": r.get("reads"),   # the futures' own result / over 2.5 / both-score shares, so the app's lines match the score
             "lam": r.get("lam"),   # its expected goals for each side, for the half-time reader (worker)
             "out": {side: [x["name"] for x in ((r.get("absences") or {}).get(side) or {}).get("out") or []
-                           if x.get("verdict") == "key"][:4] for side in ("home", "away")},
-            "more": _more(r, c)}
+                           if x.get("verdict") == "key"][:4] for side in ("home", "away")}}
 
     fx, quiet = [], []
     for r in doc.get("fixtures") or []:
@@ -1132,7 +1092,7 @@ def public(doc: dict):
         pub["record"] = machine_record(doc["date"])
     except Exception as exc:
         print("machine record", repr(exc)[:160])
-    pub["score_rule"] = 2    # 16 Dec: each match's own score (future._own_score); the app trusts "predicted" from now
+    pub["score_rule"] = 3    # 19 Dec: the brain's likeliest score that agrees with the pick (future.grid_score)
     (ROOT / "app" / "latest.json").write_text(json.dumps(pub, indent=1, default=float))
     try:
         write_board(pub)
@@ -1141,18 +1101,14 @@ def public(doc: dict):
 
 
 def feeds(day: str | None = None):
-    """Refresh every feed that needs no API-Football call (The Odds API,
-    football-data.org referees) for today's studied matches, then
+    """Refresh every free feed (ESPN's DraftKings and Bet365 prices, ESPN referees) for today's studied matches, then
     republish. Matches that have kicked off are left alone."""
     day = day or datetime.now(TZ).date().isoformat()
     now = datetime.now(TZ)
     ds = load_dossiers(day)
     todo = [d for d in ds if datetime.fromisoformat(d["kickoff"]) > now]
-    pseudo = [{"fixture": {"id": d["fixture_id"], "date": d["kickoff"]}, "league": {"id": d["competition"]["id"]},
-               "teams": {"home": {"name": d["home"]["name"]}, "away": {"name": d["away"]["name"]}}} for d in todo]
-    _rank(pseudo, None, day)  # stores the Odds API snapshot for every match it can find
     until = window_end(day)
-    fdo = football_data_org.matches(day, until.date().isoformat()) or []
+    fdo = referees.matches(day, until.date().isoformat()) or []
     for d in todo:
         apply_team_news(d)
         for m in fdo:

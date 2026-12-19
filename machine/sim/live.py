@@ -85,7 +85,7 @@ def decide(bb: dict, by_id: dict, home: str, away: str, quotes: dict | None = No
         if e is None or p is None or not LB.allowed(e["market"], e["selection"]):
             continue
         q = (quotes or {}).get(mid) or {}
-        book = q.get("median") or q.get("best")
+        book = q.get("best")           # the best real price for this exact market (19 Dec: the price you can get)
         # the brain's chance through the strategist's blind-tested correction (machine/agents/strategist.py):
         # the brain says ~71% where ~67% lands, so its own price is set from the corrected chance
         raw = L2.win_chance(bb, mid, p)
@@ -95,7 +95,7 @@ def decide(bb: dict, by_id: dict, home: str, away: str, quotes: dict | None = No
         if pw < 0.5 or price <= 1.0 or worst[j] <= HOLDS or (parts and inside[j] < BACKED) or L2.collapses(bb, mid):
             continue
         calls.append({"id": mid, "market": e["market"], "selection": e["selection"], "price": round(price, 2),
-                      "priced_by": "bookmakers" if book else "the Machine", "held": int((shares[:, j] > HOLDS).sum()),
+                      "priced_by": (q.get("book") or "bookmakers") if book else "the Machine", "real": bool(book), "held": int((shares[:, j] > HOLDS).sum()),
                       "held_in": [bool(x) for x in shares[:, j] > HOLDS],
                       "_p": round(pw, 4), "_p_raw": round(raw, 4), "_worst": round(float(worst[j]), 4), "_inside": round(float(inside[j]), 4),
                       "normal": None if nm is None else round(float(nm), 4), "voice": None if nm is None else round(pw - float(nm), 4),
@@ -115,8 +115,11 @@ def decide(bb: dict, by_id: dict, home: str, away: str, quotes: dict | None = No
         calls = kept
     scen = [{"read": READS[h], "tempo": t, "goals": [round(x, 2) for x in v["goals"]]} for (h, t), v in sims.items()]
     # the pick: the surest call the match raises above an ordinary one; with no normals to hear it by, the surest
-    raised = [c for c in calls if (c["voice"] or 0) > 0]
-    pick = max(raised, key=lambda c: (c["clarity"], c["_p"])) if raised else (None if normals else (calls[0] if calls else None))
+    # the pick (19 Dec 2026, Admin): at a real bookmaker price of `floor` (1.30) or more when one exists; else the
+    # clearest call at the Machine's own price of `floor` or more, marked as having no bookmaker price
+    raised = [c for c in calls if (c["voice"] or 0) > 0 or not normals]
+    best = lambda pool: max(pool, key=lambda c: (c["clarity"] or 0, c["_p"])) if pool else None
+    pick = best([c for c in raised if c["real"] and c["price"] >= floor]) or best([c for c in raised if not c["real"] and c["price"] >= floor])
     if pick is not None:
         calls.remove(pick)
         calls.insert(0, pick)
