@@ -51,17 +51,17 @@
   },
   "reader": {
    "name": "the Reader (AI news reading)",
-   "checked": 85,
-   "right": 79,
+   "checked": 117,
+   "right": 111,
    "recent": {
     "checked": 60,
-    "right": 55
+    "right": 60
    },
    "voice": true,
    "kinds": {
     "out": {
-     "checked": 85,
-     "right": 79
+     "checked": 117,
+     "right": 111
     }
    },
    "misses": [
@@ -99,8 +99,8 @@
   },
   "injuries": {
    "name": "the Premier League injury feed",
-   "checked": 72,
-   "right": 70,
+   "checked": 99,
+   "right": 96,
    "recent": {
     "checked": 60,
     "right": 59
@@ -108,8 +108,8 @@
    "voice": true,
    "kinds": {
     "out": {
-     "checked": 72,
-     "right": 70
+     "checked": 99,
+     "right": 96
     }
    },
    "misses": [
@@ -123,6 +123,12 @@
      "day": "2026-12-10",
      "said": "Meunier (Sunderland) is out: Suspended until 20 Dec",
      "match": "AC Milan v Sunderland",
+     "kind": "out"
+    },
+    {
+     "day": "2026-12-19",
+     "said": "Kelleher (Brentford) is out: Suspended until 30 Dec",
+     "match": "Brentford v Newcastle United",
      "kind": "out"
     }
    ]

@@ -898,13 +898,13 @@
      },
      "market": "Draw Or Under X.5",
      "odds": 1.57,
-     "result": null,
+     "result": "lose",
      "selection": "Yes (2.5)"
     }
    ],
    "name": "THE ONE",
    "odds": 1.57,
-   "result": null
+   "result": "lose"
   },
   "climb": {
    "chance": 0.1162,
@@ -928,7 +928,7 @@
      },
      "market": "Home Team Total Corners",
      "odds": 1.33,
-     "result": null,
+     "result": "lose",
      "selection": "Under 8.5"
     },
     {
@@ -950,7 +950,7 @@
      },
      "market": "1st Half - Handicap",
      "odds": 1.33,
-     "result": null,
+     "result": "win",
      "selection": "Away (+1.0)"
     },
     {
@@ -972,7 +972,7 @@
      },
      "market": "Away Team Total Bookings",
      "odds": 1.35,
-     "result": null,
+     "result": "win",
      "selection": "Under 3.5"
     },
     {
@@ -994,7 +994,7 @@
      },
      "market": "Home Team Total Corners",
      "odds": 1.4,
-     "result": null,
+     "result": "win",
      "selection": "Under 8.5"
     },
     {
@@ -1044,10 +1044,141 @@
    ],
    "name": "THE NUMBER",
    "odds": 6.0,
-   "result": null
+   "result": "lose"
   },
   "date": "2026-12-19",
   "made_at": "2026-12-19T00:22+01:00",
   "matches": 39
+ },
+ "2026-12-20": {
+  "anchor": {
+   "chance": 0.6741,
+   "legs": [
+    {
+     "away": "Heart of Midlothian",
+     "book": "DraftKings",
+     "chance": 0.6741,
+     "competition": "Scottish Premiership",
+     "fixture_id": 401878304,
+     "home": "Rangers",
+     "id": "1x2-home",
+     "kickoff": "2026-12-20T15:30:00+01:00",
+     "kind": "result",
+     "label": "Rangers to win",
+     "live": {
+      "event": "401878304",
+      "player": null,
+      "push": null,
+      "slug": "sco.1",
+      "win": "(hg > ag)"
+     },
+     "market": "1X2",
+     "odds": 1.61,
+     "selection": "Home"
+    }
+   ],
+   "name": "THE ONE",
+   "odds": 1.61,
+   "result": null
+  },
+  "climb": {
+   "chance": 0.0968,
+   "legs": [
+    {
+     "away": "M\u00e1laga",
+     "book": "DraftKings",
+     "chance": 0.5107,
+     "competition": "La Liga",
+     "fixture_id": 401882759,
+     "home": "Rayo Vallecano",
+     "id": "1x2-home",
+     "kickoff": "2026-12-20T14:00:00+01:00",
+     "kind": "result",
+     "label": "Rayo Vallecano to win",
+     "live": {
+      "event": "401882759",
+      "player": null,
+      "push": null,
+      "slug": "esp.1",
+      "win": "(hg > ag)"
+     },
+     "market": "1X2",
+     "odds": 1.56,
+     "selection": "Home"
+    },
+    {
+     "away": "Heart of Midlothian",
+     "book": "DraftKings",
+     "chance": 0.6741,
+     "competition": "Scottish Premiership",
+     "fixture_id": 401878304,
+     "home": "Rangers",
+     "id": "1x2-home",
+     "kickoff": "2026-12-20T15:30:00+01:00",
+     "kind": "result",
+     "label": "Rangers to win",
+     "live": {
+      "event": "401878304",
+      "player": null,
+      "push": null,
+      "slug": "sco.1",
+      "win": "(hg > ag)"
+     },
+     "market": "1X2",
+     "odds": 1.61,
+     "selection": "Home"
+    },
+    {
+     "away": "Moreirense",
+     "book": null,
+     "chance": 0.6013,
+     "competition": "Primeira Liga",
+     "fixture_id": 401885361,
+     "home": "C.D. Nacional",
+     "id": "over-under-under-2-5",
+     "kickoff": "2026-12-20T16:30:00+01:00",
+     "kind": "goals",
+     "label": "Under 2.5 Goals",
+     "live": {
+      "event": "401885361",
+      "player": null,
+      "push": null,
+      "slug": "por.1",
+      "win": "(tg < 2.5)"
+     },
+     "market": "Over/Under",
+     "odds": 1.54,
+     "selection": "Under 2.5"
+    },
+    {
+     "away": "Ajax Amsterdam",
+     "book": "DraftKings",
+     "chance": 0.4674,
+     "competition": "Eredivisie",
+     "fixture_id": 401875507,
+     "home": "Go Ahead Eagles",
+     "id": "1x2-away",
+     "kickoff": "2026-12-20T16:45:00+01:00",
+     "kind": "result",
+     "label": "Ajax Amsterdam to win",
+     "live": {
+      "event": "401875507",
+      "player": null,
+      "push": null,
+      "slug": "ned.1",
+      "win": "(hg < ag)"
+     },
+     "market": "1X2",
+     "odds": 1.57,
+     "selection": "Away"
+    }
+   ],
+   "name": "THE NUMBER",
+   "odds": 6.07,
+   "result": null
+  },
+  "date": "2026-12-20",
+  "made_at": "2026-12-20T00:19+01:00",
+  "matches": 10
  }
 }

@@ -1,1629 +1,1438 @@
 {
- "date": "2026-12-19",
- "generated_at": "2026-12-19T14:30+00:00",
+ "date": "2026-12-20",
+ "generated_at": "2026-12-19T23:16+00:00",
  "matches": [
   {
    "home": {
-    "club": "Swansea City",
-    "manager": "Freyr Alexandersson",
-    "manager_since": "2026-12-01",
+    "club": "Fiorentina",
+    "manager": "Paolo Vanoli",
+    "manager_since": "2026-09-07",
     "vacant": false,
-    "squad_size": 26,
-    "on_loan": 11,
-    "ground": "Liberty Stadium",
-    "capacity": 20750.0,
-    "city": "Swansea",
+    "squad_size": 23,
+    "on_loan": 28,
+    "ground": "Stadio Artemio Franchi",
+    "capacity": 43325.0,
+    "city": "Florence",
     "altitude_m": null,
-    "page": "Swansea City A.F.C.",
+    "page": "ACF Fiorentina",
     "changes": []
    },
    "away": {
-    "club": "Preston North End",
-    "manager": "Graham Alexander",
-    "manager_since": "2026-09-28",
+    "club": "Bologna",
+    "manager": "Raffaele Palladino",
+    "manager_since": "2026-09-16",
     "vacant": false,
     "squad_size": 28,
-    "on_loan": 2,
-    "ground": "Deepdale",
-    "capacity": 24500.0,
-    "city": "Preston",
+    "on_loan": 23,
+    "ground": "Stadio Renato Dall'Ara",
+    "capacity": 36462.0,
+    "city": "Bologna",
     "altitude_m": null,
-    "page": "Preston North End F.C.",
+    "page": "Bologna FC 1909",
+    "changes": []
+   },
+   "kickoff": "2026-12-20T12:30:00+01:00",
+   "facts": [
+    "Fiorentina: 17th so far (Serie A)",
+    "Fiorentina: 4 managers in two years",
+    "Bologna: 14th so far (Serie A)"
+   ]
+  },
+  {
+   "home": {
+    "club": "Rayo Vallecano",
+    "manager": "Beñat San José",
+    "manager_since": "2026-06-18",
+    "vacant": false,
+    "squad_size": 26,
+    "on_loan": 1,
+    "ground": "Campo de Fútbol de Vallecas",
+    "capacity": 14708.0,
+    "city": "Vallecas",
+    "altitude_m": null,
+    "page": "Rayo Vallecano",
+    "changes": []
+   },
+   "away": {
+    "club": "Málaga",
+    "manager": "Paco López",
+    "manager_since": null,
+    "vacant": false,
+    "squad_size": 28,
+    "on_loan": 1,
+    "ground": "La Rosaleda Stadium",
+    "capacity": 30778.0,
+    "city": "La Rosaleda",
+    "altitude_m": null,
+    "page": "Málaga CF",
     "changes": [
      {
-      "day": "2026-12-08",
-      "club": "Preston North End",
-      "what": "manager",
-      "from": "Paul Heckingbottom",
-      "to": "Graham Alexander"
+      "day": "2026-12-19",
+      "club": "Málaga",
+      "what": "joined the squad",
+      "player": "Ramón"
      },
      {
       "day": "2026-12-19",
-      "club": "Preston North End",
+      "club": "Málaga",
       "what": "joined the squad",
-      "player": "Cathal O'Sullivan"
-     }
-    ]
-   },
-   "kickoff": "2026-12-19T13:30:00+01:00",
-   "facts": [
-    "Swansea City: new manager, Freyr Alexandersson (since 2026-12-01)",
-    "Preston North End: manager Paul Heckingbottom to Graham Alexander",
-    "Preston North End: Cathal O'Sullivan joined the squad",
-    "Swansea City: 6th so far (Championship)",
-    "Swansea City: 3 managers in two years",
-    "Preston North End: 24th so far (Championship)"
-   ]
-  },
-  {
-   "home": {
-    "club": "Konyaspor",
-    "manager": "İlhan Palut",
-    "manager_since": "2026-02-06",
-    "vacant": false,
-    "squad_size": 28,
-    "on_loan": 13,
-    "ground": "Konya Büyükşehir Stadium",
-    "capacity": 42276.0,
-    "city": "Selçuklu",
-    "altitude_m": null,
-    "page": "Konyaspor",
-    "changes": []
-   },
-   "away": {
-    "club": "Eyupspor",
-    "manager": "Mustafa Dalcı",
-    "manager_since": null,
-    "vacant": false,
-    "squad_size": 28,
-    "on_loan": 3,
-    "ground": null,
-    "capacity": null,
-    "city": null,
-    "altitude_m": null,
-    "page": "Eyüpspor",
-    "changes": []
-   },
-   "kickoff": "2026-12-19T11:30:00+01:00",
-   "facts": []
-  },
-  {
-   "home": {
-    "club": "Millwall",
-    "manager": "Alex Neil",
-    "manager_since": "2024-12-30",
-    "vacant": false,
-    "squad_size": 31,
-    "on_loan": 6,
-    "ground": "The Den",
-    "capacity": 20146.0,
-    "city": "Bermondsey",
-    "altitude_m": null,
-    "page": "Millwall F.C.",
-    "changes": []
-   },
-   "away": {
-    "club": "Charlton Athletic",
-    "manager": "Nathan Jones",
-    "manager_since": "2024-02-04",
-    "vacant": false,
-    "squad_size": 31,
-    "on_loan": 13,
-    "ground": "The Valley",
-    "capacity": 27111.0,
-    "city": "Charlton",
-    "altitude_m": null,
-    "page": "Charlton Athletic F.C.",
-    "changes": []
-   },
-   "kickoff": "2026-12-19T13:30:00+01:00",
-   "facts": [
-    "Millwall: 18th so far (Championship)",
-    "Charlton Athletic: 17th so far (Championship)"
-   ]
-  },
-  {
-   "home": {
-    "club": "Sassuolo",
-    "manager": "Roberto D'Aversa",
-    "manager_since": null,
-    "vacant": false,
-    "squad_size": 33,
-    "on_loan": 17,
-    "ground": "Mapei Stadium - Città del Tricolore",
-    "capacity": 21525.0,
-    "city": "Reggio Emilia",
-    "altitude_m": null,
-    "page": "US Sassuolo Calcio",
-    "changes": []
-   },
-   "away": {
-    "club": "Parma",
-    "manager": "Alberto Gilardino",
-    "manager_since": "2026-09-29",
-    "vacant": false,
-    "squad_size": 28,
-    "on_loan": 13,
-    "ground": "Stadio Ennio Tardini",
-    "capacity": 22352.0,
-    "city": "Parma",
-    "altitude_m": null,
-    "page": "Parma Calcio 1913",
-    "changes": []
-   },
-   "kickoff": "2026-12-19T15:00:00+01:00",
-   "facts": [
-    "Parma: 3 managers in two years"
-   ]
-  },
-  {
-   "home": {
-    "club": "Brentford",
-    "manager": "Keith Andrews",
-    "manager_since": "2025-06-27",
-    "vacant": false,
-    "squad_size": 29,
-    "on_loan": 10,
-    "ground": "Griffin Park",
-    "capacity": 14863.0,
-    "city": "Brentford",
-    "altitude_m": null,
-    "page": "Brentford F.C.",
-    "changes": []
-   },
-   "away": {
-    "club": "Newcastle United",
-    "manager": "Matthias Jaissle",
-    "manager_since": "2026-08-05",
-    "vacant": false,
-    "squad_size": 26,
-    "on_loan": 6,
-    "ground": "St James’ Park",
-    "capacity": 52305.0,
-    "city": "Newcastle upon Tyne",
-    "altitude_m": null,
-    "page": "Newcastle United F.C.",
-    "changes": []
-   },
-   "kickoff": "2026-12-19T13:30:00+01:00",
-   "facts": [
-    "Brentford: 5th so far (Premier League)",
-    "Newcastle United: 10th so far (Premier League)"
-   ]
-  },
-  {
-   "home": {
-    "club": "Watford",
-    "manager": "Edward Iordănescu",
-    "manager_since": "2026-11-25",
-    "vacant": false,
-    "squad_size": 28,
-    "on_loan": 5,
-    "ground": "Vicarage Road",
-    "capacity": 22000.0,
-    "city": "Watford",
-    "altitude_m": null,
-    "page": "Watford F.C.",
-    "changes": []
-   },
-   "away": {
-    "club": "Bolton Wanderers",
-    "manager": "Steven Schumacher",
-    "manager_since": "2025-01-30",
-    "vacant": false,
-    "squad_size": 25,
-    "on_loan": 6,
-    "ground": "Toughsheet Community Stadium",
-    "capacity": 28723.0,
-    "city": null,
-    "altitude_m": null,
-    "page": "Bolton Wanderers F.C.",
-    "changes": []
-   },
-   "kickoff": "2026-12-19T13:30:00+01:00",
-   "facts": [
-    "Watford: new manager, Edward Iordănescu (since 2026-11-25)",
-    "Watford: 5 managers in two years",
-    "Bolton Wanderers: 11th so far (Championship)"
-   ]
-  },
-  {
-   "home": {
-    "club": "Bristol City",
-    "manager": "Louis Carey",
-    "manager_since": null,
-    "vacant": false,
-    "squad_size": 29,
-    "on_loan": 7,
-    "ground": "Ashton Gate Stadium",
-    "capacity": 27000.0,
-    "city": "City of Bristol",
-    "altitude_m": null,
-    "page": "Bristol City F.C.",
-    "changes": [
-     {
-      "day": "2026-12-10",
-      "at": "2026-12-10T21:53+00:00",
-      "club": "Bristol City",
-      "what": "manager",
-      "from": "Michael Skubala",
-      "to": "Louis Carey"
-     }
-    ]
-   },
-   "away": {
-    "club": "Cardiff City",
-    "manager": "Brian Barry-Murphy",
-    "manager_since": null,
-    "vacant": false,
-    "squad_size": 30,
-    "on_loan": 5,
-    "ground": "Cardiff City Stadium",
-    "capacity": 33260.0,
-    "city": "Cardiff",
-    "altitude_m": null,
-    "page": "Cardiff City F.C.",
-    "changes": [
-     {
-      "day": "2026-12-18",
-      "club": "Cardiff City",
-      "what": "joined the squad",
-      "player": "Charlie Holt"
+      "player": "Haitam"
      },
      {
-      "day": "2026-12-18",
-      "club": "Cardiff City",
-      "what": "joined the squad",
-      "player": "Jac Thomas"
+      "day": "2026-12-19",
+      "club": "Málaga",
+      "what": "left the squad",
+      "player": "Ramón Enríquez"
+     },
+     {
+      "day": "2026-12-19",
+      "club": "Málaga",
+      "what": "left the squad",
+      "player": "Haitam Abaida"
      }
     ]
    },
-   "kickoff": "2026-12-19T13:30:00+01:00",
+   "kickoff": "2026-12-20T14:00:00+01:00",
    "facts": [
-    "Bristol City: manager Michael Skubala to Louis Carey",
-    "Cardiff City: Charlie Holt joined the squad",
-    "Cardiff City: Jac Thomas joined the squad",
-    "Bristol City: 3 managers in two years",
-    "Cardiff City: 16th so far (Championship)"
+    "Málaga: Ramón joined the squad",
+    "Málaga: Haitam joined the squad",
+    "Málaga: Ramón Enríquez left the squad",
+    "Málaga: Haitam Abaida left the squad",
+    "Rayo Vallecano: 12th so far (La Liga)",
+    "Málaga: 20th so far (La Liga)"
    ]
   },
   {
    "home": {
-    "club": "Birmingham City",
-    "manager": "Chris Davies",
-    "manager_since": "2024-06-06",
+    "club": "Brighton & Hove Albion",
+    "manager": "Fabian Hürzeler",
+    "manager_since": "2024-07-01",
     "vacant": false,
-    "squad_size": 27,
-    "on_loan": 3,
-    "ground": "St Andrew's",
-    "capacity": 30016.0,
-    "city": "Birmingham",
-    "altitude_m": null,
-    "page": "Birmingham City F.C.",
-    "changes": []
-   },
-   "away": {
-    "club": "West Ham United",
-    "manager": "Scott Parker",
-    "manager_since": "2026-11-04",
-    "vacant": false,
-    "squad_size": 28,
-    "on_loan": 4,
-    "ground": "London Stadium",
-    "capacity": 62500.0,
-    "city": "Stratford",
-    "altitude_m": null,
-    "page": "West Ham United F.C.",
-    "changes": []
-   },
-   "kickoff": "2026-12-19T13:30:00+01:00",
-   "facts": [
-    "West Ham United: new manager, Scott Parker (since 2026-11-04)",
-    "West Ham United: 13th so far (Championship)",
-    "West Ham United: 3 managers in two years"
-   ]
-  },
-  {
-   "home": {
-    "club": "Bayer Leverkusen",
-    "manager": "Carles Martínez Novell",
-    "manager_since": "2026-06-04",
-    "vacant": false,
-    "squad_size": 27,
-    "on_loan": 12,
-    "ground": "BayArena",
-    "capacity": 30210.0,
-    "city": "Leverkusen",
-    "altitude_m": null,
-    "page": "Bayer 04 Leverkusen",
-    "changes": []
-   },
-   "away": {
-    "club": "Eintracht Frankfurt",
-    "manager": null,
-    "manager_since": null,
-    "vacant": null,
-    "squad_size": 0,
-    "on_loan": 0,
-    "ground": null,
-    "capacity": null,
-    "city": null,
-    "altitude_m": null,
-    "page": null,
-    "changes": []
-   },
-   "kickoff": "2026-12-19T15:30:00+01:00",
-   "facts": [
-    "Bayer Leverkusen: 5th so far (Bundesliga)",
-    "Bayer Leverkusen: 3 managers in two years"
-   ]
-  },
-  {
-   "home": {
-    "club": "FC Augsburg",
-    "manager": "Manuel Baum",
-    "manager_since": null,
-    "vacant": false,
-    "squad_size": 28,
-    "on_loan": 7,
-    "ground": "WWK Arena",
-    "capacity": 30660.0,
-    "city": "Augsburg",
-    "altitude_m": null,
-    "page": "FC Augsburg",
-    "changes": []
-   },
-   "away": {
-    "club": "SC Paderborn 07",
-    "manager": "Ralf Kettemann",
-    "manager_since": "2025-00-00",
-    "vacant": false,
-    "squad_size": 32,
+    "squad_size": 30,
     "on_loan": 6,
-    "ground": "Home Deluxe Arena",
-    "capacity": 15000.0,
-    "city": "Paderborn",
+    "ground": "Brighton Community Stadium",
+    "capacity": 31800.0,
+    "city": "Moulsecoomb and Bevendean",
     "altitude_m": null,
-    "page": "SC Paderborn 07",
+    "page": "Brighton & Hove Albion F.C.",
     "changes": []
    },
-   "kickoff": "2026-12-19T15:30:00+01:00",
+   "away": {
+    "club": "Ipswich Town",
+    "manager": "Gary O'Neil",
+    "manager_since": "2026-06-23",
+    "vacant": false,
+    "squad_size": 28,
+    "on_loan": 7,
+    "ground": "Portman Road",
+    "capacity": 30311.0,
+    "city": "Ipswich",
+    "altitude_m": null,
+    "page": "Ipswich Town F.C.",
+    "changes": []
+   },
+   "kickoff": "2026-12-20T15:00:00+01:00",
    "facts": [
-    "FC Augsburg: 8th so far (Bundesliga)",
-    "SC Paderborn 07: Pre-season so far (Bundesliga)"
+    "Brighton & Hove Albion: 3rd so far (Premier League)",
+    "Ipswich Town: 18th so far (Premier League)"
    ]
   },
   {
    "home": {
-    "club": "Mainz",
-    "manager": "Urs Fischer",
-    "manager_since": "2025-12-07",
+    "club": "Nottingham Forest",
+    "manager": "Oliver Glasner",
+    "manager_since": "2026-07-06",
     "vacant": false,
-    "squad_size": 26,
-    "on_loan": 7,
-    "ground": "Mewa Arena",
-    "capacity": 34034.0,
-    "city": "Mainz",
+    "squad_size": 43,
+    "on_loan": 14,
+    "ground": "City Ground",
+    "capacity": 30404.0,
+    "city": "Rushcliffe",
     "altitude_m": null,
-    "page": "1. FSV Mainz 05",
+    "page": "Nottingham Forest F.C.",
     "changes": []
    },
    "away": {
-    "club": "FC Cologne",
-    "manager": "René Wagner",
-    "manager_since": "2026-03-23",
+    "club": "Everton",
+    "manager": "David Moyes",
+    "manager_since": "2025-01-11",
+    "vacant": false,
+    "squad_size": 21,
+    "on_loan": 1,
+    "ground": "Hill Dickinson Stadium",
+    "capacity": 52769.0,
+    "city": "City of Liverpool",
+    "altitude_m": null,
+    "page": "Everton F.C.",
+    "changes": []
+   },
+   "kickoff": "2026-12-20T15:00:00+01:00",
+   "facts": [
+    "Nottingham Forest: 14th so far (Premier League)",
+    "Nottingham Forest: 4 managers in two years",
+    "Everton: 13th so far (Premier League)"
+   ]
+  },
+  {
+   "home": {
+    "club": "Sunderland",
+    "manager": "Régis Le Bris",
+    "manager_since": "2024-07-01",
+    "vacant": false,
+    "squad_size": 29,
+    "on_loan": 3,
+    "ground": "Stadium of Light",
+    "capacity": 48339.0,
+    "city": "Sunderland",
+    "altitude_m": null,
+    "page": "Sunderland A.F.C.",
+    "changes": []
+   },
+   "away": {
+    "club": "Crystal Palace",
+    "manager": "Thomas Frank",
+    "manager_since": "2026-11-16",
+    "vacant": false,
+    "squad_size": 28,
+    "on_loan": 6,
+    "ground": "Selhurst Park",
+    "capacity": 26255.0,
+    "city": "South Norwood",
+    "altitude_m": null,
+    "page": "Crystal Palace F.C.",
+    "changes": []
+   },
+   "kickoff": "2026-12-20T15:00:00+01:00",
+   "facts": [
+    "Crystal Palace: new manager, Thomas Frank (since 2026-11-16)",
+    "Sunderland: 17th so far (Premier League)",
+    "Crystal Palace: 20th so far (Premier League)"
+   ]
+  },
+  {
+   "home": {
+    "club": "Torino",
+    "manager": "Ignazio Abate",
+    "manager_since": "2026-06-12",
+    "vacant": false,
+    "squad_size": 29,
+    "on_loan": 17,
+    "ground": "Stadio Olimpico Grande Torino",
+    "capacity": 28177.0,
+    "city": "Turin",
+    "altitude_m": null,
+    "page": "Torino FC",
+    "changes": []
+   },
+   "away": {
+    "club": "Cagliari",
+    "manager": "Fabio Pisacane",
+    "manager_since": "2025-06-11",
+    "vacant": false,
+    "squad_size": 31,
+    "on_loan": 15,
+    "ground": "Unipol Domus",
+    "capacity": 16416.0,
+    "city": "Cagliari",
+    "altitude_m": null,
+    "page": "Cagliari Calcio",
+    "changes": []
+   },
+   "kickoff": "2026-12-20T15:00:00+01:00",
+   "facts": [
+    "Torino: 3 managers in two years"
+   ]
+  },
+  {
+   "home": {
+    "club": "Venezia",
+    "manager": "Davide Nicola",
+    "manager_since": "2026-10-14",
+    "vacant": false,
+    "squad_size": 35,
+    "on_loan": 17,
+    "ground": "Stadio Pierluigi Penzo",
+    "capacity": 10500.0,
+    "city": "Venice",
+    "altitude_m": null,
+    "page": "Venezia FC",
+    "changes": []
+   },
+   "away": {
+    "club": "Monza",
+    "manager": "Ivan Jurić",
+    "manager_since": "2026-06-29",
     "vacant": false,
     "squad_size": 31,
     "on_loan": 7,
-    "ground": "RheinEnergie Stadion",
-    "capacity": 46195.0,
-    "city": "Müngersdorf",
+    "ground": "Stadio Brianteo",
+    "capacity": 17102.0,
+    "city": "Monza",
     "altitude_m": null,
-    "page": "1. FC Köln",
+    "page": "AC Monza",
     "changes": []
    },
-   "kickoff": "2026-12-19T15:30:00+01:00",
+   "kickoff": "2026-12-20T15:00:00+01:00",
    "facts": [
-    "FC Cologne: TBD so far (Bundesliga)",
-    "FC Cologne: 3 managers in two years"
+    "Venezia: 20th so far (Serie A)",
+    "Monza: 14th so far (Serie A)",
+    "Monza: 4 managers in two years"
    ]
   },
   {
    "home": {
-    "club": "SV Elversberg",
-    "manager": "Vincent Wagner",
-    "manager_since": null,
-    "vacant": false,
-    "squad_size": 27,
-    "on_loan": 1,
-    "ground": "Waldstadion an der Kaiserlinde",
-    "capacity": 10000.0,
-    "city": "Spiesen-Elversberg",
-    "altitude_m": null,
-    "page": "SV Elversberg",
-    "changes": []
-   },
-   "away": {
-    "club": "Hamburg SV",
-    "manager": "Merlin Polzin",
-    "manager_since": "2024-11-25",
-    "vacant": false,
-    "squad_size": 29,
-    "on_loan": 5,
-    "ground": "Volksparkstadion",
-    "capacity": 57000.0,
-    "city": "Altona",
-    "altitude_m": null,
-    "page": "Hamburger SV",
-    "changes": [
-     {
-      "day": "2026-12-18",
-      "club": "Hamburg SV",
-      "what": "joined the squad",
-      "player": "Mario Vušković"
-     }
-    ]
-   },
-   "kickoff": "2026-12-19T15:30:00+01:00",
-   "facts": [
-    "Hamburg SV: Mario Vušković joined the squad",
-    "Hamburg SV: 13th so far (Bundesliga)"
-   ]
-  },
-  {
-   "home": {
-    "club": "AFC Bournemouth",
-    "manager": "Marco Rose",
-    "manager_since": "2026-06-03",
-    "vacant": false,
-    "squad_size": 28,
-    "on_loan": 3,
-    "ground": "Dean Court",
-    "capacity": 12000.0,
-    "city": "Bournemouth",
-    "altitude_m": null,
-    "page": "AFC Bournemouth",
-    "changes": []
-   },
-   "away": {
-    "club": "Coventry City",
-    "manager": "Frank Lampard",
-    "manager_since": "2024-11-28",
-    "vacant": false,
-    "squad_size": 30,
-    "on_loan": 9,
-    "ground": "Coventry Building Society Arena",
-    "capacity": 32609.0,
-    "city": "Coventry",
-    "altitude_m": null,
-    "page": "Coventry City F.C.",
-    "changes": []
-   },
-   "kickoff": "2026-12-19T16:00:00+01:00",
-   "facts": [
-    "AFC Bournemouth: 11th so far (Premier League)",
-    "Coventry City: 15th so far (Premier League)"
-   ]
-  },
-  {
-   "home": {
-    "club": "Leeds United",
-    "manager": "Daniel Farke",
-    "manager_since": "2023-07-04",
-    "vacant": false,
-    "squad_size": 24,
-    "on_loan": 6,
-    "ground": "Elland Road",
-    "capacity": 37792.0,
-    "city": "Leeds",
-    "altitude_m": null,
-    "page": "Leeds United F.C.",
-    "changes": []
-   },
-   "away": {
-    "club": "Fulham",
-    "manager": "Álvaro Arbeloa",
-    "manager_since": "2026-07-08",
-    "vacant": false,
-    "squad_size": 26,
-    "on_loan": 4,
-    "ground": "Craven Cottage",
-    "capacity": 25700.0,
-    "city": "Fulham",
-    "altitude_m": null,
-    "page": "Fulham F.C.",
-    "changes": []
-   },
-   "kickoff": "2026-12-19T16:00:00+01:00",
-   "facts": [
-    "Leeds United: 6th so far (Premier League)",
-    "Fulham: 16th so far (Premier League)"
-   ]
-  },
-  {
-   "home": {
-    "club": "Manchester City",
-    "manager": "Enzo Maresca",
-    "manager_since": "2026-06-29",
-    "vacant": false,
-    "squad_size": 34,
-    "on_loan": 0,
-    "ground": "Etihad Stadium",
-    "capacity": 61038.0,
-    "city": "Manchester",
-    "altitude_m": null,
-    "page": "Manchester City F.C.",
-    "changes": []
-   },
-   "away": {
-    "club": "Hull City",
-    "manager": "Sergej Jakirović",
-    "manager_since": "2025-06-00",
-    "vacant": false,
-    "squad_size": 33,
-    "on_loan": 12,
-    "ground": "MKM Stadium",
-    "capacity": 25400.0,
-    "city": "Kingston upon Hull",
-    "altitude_m": null,
-    "page": "Hull City A.F.C.",
-    "changes": []
-   },
-   "kickoff": "2026-12-19T16:00:00+01:00",
-   "facts": [
-    "Manchester City: 2nd so far (Premier League)",
-    "Hull City: 6th so far (Premier League)"
-   ]
-  },
-  {
-   "home": {
-    "club": "Valencia",
-    "manager": "Javier Aguirre",
-    "manager_since": "2026-09-23",
-    "vacant": false,
-    "squad_size": 26,
-    "on_loan": 5,
-    "ground": "Mestalla Stadium",
-    "capacity": 49430.0,
-    "city": "Valencia",
-    "altitude_m": null,
-    "page": "Valencia CF",
-    "changes": []
-   },
-   "away": {
-    "club": "Espanyol",
-    "manager": "Eder Sarabia",
-    "manager_since": "2026-10-28",
-    "vacant": false,
-    "squad_size": 25,
-    "on_loan": 4,
-    "ground": "RCDE Stadium",
-    "capacity": 40500.0,
-    "city": "Cornellà de Llobregat",
-    "altitude_m": null,
-    "page": "RCD Espanyol",
-    "changes": []
-   },
-   "kickoff": "2026-12-19T16:15:00+01:00",
-   "facts": [
-    "Espanyol: new manager, Eder Sarabia (since 2026-10-28)",
-    "Valencia: 3 managers in two years",
-    "Espanyol: 15th so far (La Liga)"
-   ]
-  },
-  {
-   "home": {
-    "club": "AC Milan",
-    "manager": "Ruben Amorim",
-    "manager_since": "2026-06-16",
-    "vacant": false,
-    "squad_size": 27,
-    "on_loan": 9,
-    "ground": "Giuseppe Meazza Stadium",
-    "capacity": 75817.0,
-    "city": "Milan",
-    "altitude_m": null,
-    "page": "AC Milan",
-    "changes": []
-   },
-   "away": {
-    "club": "Como",
-    "manager": "Cesc Fàbregas",
-    "manager_since": "2024-07-19",
-    "vacant": false,
-    "squad_size": 27,
-    "on_loan": 15,
-    "ground": "Stadio Giuseppe Sinigaglia",
-    "capacity": 13602.0,
-    "city": "Como",
-    "altitude_m": null,
-    "page": "Como 1907",
-    "changes": []
-   },
-   "kickoff": "2026-12-19T18:00:00+01:00",
-   "facts": [
-    "AC Milan: 3rd so far (Serie A)",
-    "AC Milan: 3 managers in two years",
-    "Como: 5th so far (Serie A)"
-   ]
-  },
-  {
-   "home": {
-    "club": "Liverpool",
-    "manager": "Andoni Iraola",
-    "manager_since": "2026-06-04",
-    "vacant": false,
-    "squad_size": 35,
-    "on_loan": 0,
-    "ground": "Anfield",
-    "capacity": 61276.0,
-    "city": "Anfield",
-    "altitude_m": null,
-    "page": "Liverpool F.C.",
-    "changes": []
-   },
-   "away": {
-    "club": "Tottenham Hotspur",
-    "manager": "Roberto De Zerbi",
-    "manager_since": "2026-03-31",
-    "vacant": false,
-    "squad_size": 38,
-    "on_loan": 0,
-    "ground": "Tottenham Hotspur Stadium",
-    "capacity": 62850.0,
-    "city": "Tottenham",
-    "altitude_m": null,
-    "page": "Tottenham Hotspur F.C.",
-    "changes": [
-     {
-      "day": "2026-12-10",
-      "club": "Tottenham Hotspur",
-      "what": "joined the squad",
-      "player": "Jun'ai Byfield"
-     }
-    ]
-   },
-   "kickoff": "2026-12-19T18:30:00+01:00",
-   "facts": [
-    "Tottenham Hotspur: Jun'ai Byfield joined the squad",
-    "Liverpool: 4th so far (Premier League)",
-    "Tottenham Hotspur: 12th so far (Premier League)",
-    "Tottenham Hotspur: 3 managers in two years"
-   ]
-  },
-  {
-   "home": {
-    "club": "Osasuna",
-    "manager": "Jagoba Arrasate",
-    "manager_since": "2026-10-12",
-    "vacant": false,
-    "squad_size": 24,
-    "on_loan": 3,
-    "ground": "El Sadar Stadium",
-    "capacity": 23576.0,
-    "city": "Pamplona",
-    "altitude_m": null,
-    "page": "CA Osasuna",
-    "changes": []
-   },
-   "away": {
-    "club": "Villarreal",
-    "manager": "Iñigo Pérez",
-    "manager_since": "2026-06-01",
-    "vacant": false,
-    "squad_size": 24,
-    "on_loan": 8,
-    "ground": "Estadio de la Cerámica",
-    "capacity": 23173.0,
-    "city": "Vila-real",
-    "altitude_m": null,
-    "page": "Villarreal CF",
-    "changes": []
-   },
-   "kickoff": "2026-12-19T18:30:00+01:00",
-   "facts": [
-    "Osasuna: 3 managers in two years",
-    "Villarreal: 8th so far (La Liga)"
-   ]
-  },
-  {
-   "home": {
-    "club": "RB Leipzig",
-    "manager": "Martín Demichelis",
-    "manager_since": "2026-06-22",
-    "vacant": false,
-    "squad_size": 29,
-    "on_loan": 8,
-    "ground": "Red Bull Arena",
-    "capacity": 42000.0,
-    "city": "Leipzig",
-    "altitude_m": null,
-    "page": "RB Leipzig",
-    "changes": []
-   },
-   "away": {
-    "club": "Borussia Dortmund",
-    "manager": null,
-    "manager_since": null,
-    "vacant": null,
-    "squad_size": 0,
-    "on_loan": 0,
-    "ground": null,
-    "capacity": null,
-    "city": null,
-    "altitude_m": null,
-    "page": null,
-    "changes": []
-   },
-   "kickoff": "2026-12-19T18:30:00+01:00",
-   "facts": [
-    "RB Leipzig: 5th so far (Bundesliga)",
-    "RB Leipzig: 3 managers in two years"
-   ]
-  },
-  {
-   "home": {
-    "club": "AS Roma",
-    "manager": "Gian Piero Gasperini",
-    "manager_since": "2025-06-06",
-    "vacant": false,
-    "squad_size": 25,
-    "on_loan": 16,
-    "ground": "Stadio Olimpico",
-    "capacity": 70634.0,
-    "city": "Rome",
-    "altitude_m": null,
-    "page": "AS Roma",
-    "changes": []
-   },
-   "away": {
-    "club": "Juventus",
-    "manager": "Luciano Spalletti",
-    "manager_since": "2025-10-30",
-    "vacant": false,
-    "squad_size": 29,
-    "on_loan": 9,
-    "ground": "Juventus Stadium",
-    "capacity": 41700.0,
-    "city": "Turin",
-    "altitude_m": null,
-    "page": "Juventus FC",
-    "changes": []
-   },
-   "kickoff": "2026-12-19T20:45:00+01:00",
-   "facts": [
-    "AS Roma: 4th so far (Serie A)",
-    "Juventus: 7th so far (Serie A)"
-   ]
-  },
-  {
-   "home": {
-    "club": "Barcelona",
-    "manager": "Hansi Flick",
+    "club": "SC Freiburg",
+    "manager": "Julian Schuster",
     "manager_since": "2024-07-01",
     "vacant": false,
     "squad_size": 27,
     "on_loan": 4,
-    "ground": "Camp Nou",
-    "capacity": 105000.0,
-    "city": "La Maternitat i Sant Ramon",
+    "ground": "Dreisamstadion",
+    "capacity": 24000.0,
+    "city": "Freiburg im Breisgau",
     "altitude_m": null,
-    "page": "FC Barcelona",
+    "page": "SC Freiburg",
     "changes": []
    },
    "away": {
-    "club": "Real Sociedad",
-    "manager": "Pellegrino Matarazzo",
-    "manager_since": "2025-12-20",
+    "club": "VfB Stuttgart",
+    "manager": "Sebastian Hoeneß",
+    "manager_since": "2023-04-03",
     "vacant": false,
-    "squad_size": 24,
-    "on_loan": 2,
-    "ground": "Anoeta Stadium",
-    "capacity": 42247.0,
-    "city": "San Sebastián",
-    "altitude_m": null,
-    "page": "Real Sociedad",
-    "changes": []
-   },
-   "kickoff": "2026-12-19T21:00:00+01:00",
-   "facts": [
-    "Barcelona: 1st so far (La Liga)",
-    "Real Sociedad: 6th so far (La Liga)"
-   ]
-  },
-  {
-   "home": {
-    "club": "Burnley",
-    "manager": "Fabio Celestini",
-    "manager_since": "2026-10-28",
-    "vacant": false,
-    "squad_size": 37,
-    "on_loan": 0,
-    "ground": "Turf Moor",
-    "capacity": 22546.0,
-    "city": "Burnley",
-    "altitude_m": null,
-    "page": "Burnley F.C.",
-    "changes": []
-   },
-   "away": {
-    "club": "Stoke City",
-    "manager": "Mark Robins",
-    "manager_since": "2025-01-01",
-    "vacant": false,
-    "squad_size": 27,
-    "on_loan": 6,
-    "ground": "Britannia Stadium",
-    "capacity": 27740.0,
-    "city": "City of Stoke-on-Trent",
-    "altitude_m": null,
-    "page": "Stoke City F.C.",
-    "changes": []
-   },
-   "kickoff": "2026-12-19T16:00:00+01:00",
-   "facts": [
-    "Burnley: new manager, Fabio Celestini (since 2026-10-28)",
-    "Burnley: 3 managers in two years",
-    "Stoke City: 4th so far (Championship)"
-   ]
-  },
-  {
-   "home": {
-    "club": "Derby County",
-    "manager": "John Eustace",
-    "manager_since": "2025-02-13",
-    "vacant": false,
-    "squad_size": 33,
-    "on_loan": 4,
-    "ground": "Pride Park Stadium",
-    "capacity": 33597.0,
-    "city": "Derby",
-    "altitude_m": null,
-    "page": "Derby County F.C.",
-    "changes": []
-   },
-   "away": {
-    "club": "Lincoln City",
-    "manager": "Alan Sheehan",
-    "manager_since": null,
-    "vacant": false,
-    "squad_size": 28,
-    "on_loan": 5,
-    "ground": "Sincil Bank",
-    "capacity": 10120.0,
-    "city": "Lincoln",
-    "altitude_m": null,
-    "page": "Lincoln City F.C.",
-    "changes": []
-   },
-   "kickoff": "2026-12-19T16:00:00+01:00",
-   "facts": [
-    "Lincoln City: 19th so far (Championship)"
-   ]
-  },
-  {
-   "home": {
-    "club": "Middlesbrough",
-    "manager": "Kim Hellberg",
-    "manager_since": "2025-11-26",
-    "vacant": false,
-    "squad_size": 27,
-    "on_loan": 4,
-    "ground": "Riverside Stadium",
-    "capacity": 34742.0,
-    "city": "Middlesbrough",
-    "altitude_m": null,
-    "page": "Middlesbrough F.C.",
-    "changes": []
-   },
-   "away": {
-    "club": "Portsmouth",
-    "manager": "John Mousinho",
-    "manager_since": "2023-01-20",
-    "vacant": false,
-    "squad_size": 31,
-    "on_loan": 11,
-    "ground": "Fratton Park",
-    "capacity": 21100.0,
-    "city": "Portsmouth",
-    "altitude_m": null,
-    "page": "Portsmouth F.C.",
-    "changes": []
-   },
-   "kickoff": "2026-12-19T16:00:00+01:00",
-   "facts": [
-    "Middlesbrough: 1st so far (Championship)",
-    "Portsmouth: 11th (29 pts) so far (EFL Championship)"
-   ]
-  },
-  {
-   "home": {
-    "club": "Norwich City",
-    "manager": "Philippe Clement",
-    "manager_since": "2025-11-18",
-    "vacant": false,
-    "squad_size": 32,
-    "on_loan": 5,
-    "ground": "Carrow Road",
-    "capacity": 27244.0,
-    "city": "Norwich",
-    "altitude_m": null,
-    "page": "Norwich City F.C.",
-    "changes": []
-   },
-   "away": {
-    "club": "Wolverhampton Wanderers",
-    "manager": "César Peixoto",
-    "manager_since": "2026-06-15",
-    "vacant": false,
-    "squad_size": 28,
-    "on_loan": 6,
-    "ground": "Molineux Stadium",
-    "capacity": 30852.0,
-    "city": "Wolverhampton",
-    "altitude_m": null,
-    "page": "Wolverhampton Wanderers F.C.",
-    "changes": []
-   },
-   "kickoff": "2026-12-19T16:00:00+01:00",
-   "facts": [
-    "Norwich City: 12th so far (Championship)",
-    "Norwich City: 3 managers in two years",
-    "Wolverhampton Wanderers: '2nd' so far (Championship)",
-    "Wolverhampton Wanderers: 3 managers in two years"
-   ]
-  },
-  {
-   "home": {
-    "club": "Southampton",
-    "manager": "Tonda Eckert",
-    "manager_since": "2025-11-03",
-    "vacant": false,
-    "squad_size": 25,
-    "on_loan": 13,
-    "ground": "St Mary's Stadium",
-    "capacity": 32589.0,
-    "city": "Southampton",
-    "altitude_m": null,
-    "page": "Southampton F.C.",
-    "changes": []
-   },
-   "away": {
-    "club": "Blackburn Rovers",
-    "manager": "Tony Mowbray",
-    "manager_since": null,
-    "vacant": false,
-    "squad_size": 28,
-    "on_loan": 6,
-    "ground": "Ewood Park",
-    "capacity": 31367.0,
-    "city": "Blackburn",
-    "altitude_m": null,
-    "page": "Blackburn Rovers F.C.",
-    "changes": []
-   },
-   "kickoff": "2026-12-19T16:00:00+01:00",
-   "facts": [
-    "Southampton: 7th so far (Championship)",
-    "Southampton: 4 managers in two years",
-    "Blackburn Rovers: 18th so far (Championship)",
-    "Blackburn Rovers: 3 managers in two years"
-   ]
-  },
-  {
-   "home": {
-    "club": "Wrexham",
-    "manager": "Phil Parkinson",
-    "manager_since": "2021-07-01",
-    "vacant": false,
-    "squad_size": 29,
+    "squad_size": 30,
     "on_loan": 7,
-    "ground": "Racecourse Ground",
-    "capacity": 13341.0,
-    "city": null,
+    "ground": "MHPArena",
+    "capacity": 60058.0,
+    "city": "Bad Cannstatt",
     "altitude_m": null,
-    "page": "Wrexham A.F.C.",
+    "page": "VfB Stuttgart",
     "changes": []
    },
-   "away": {
-    "club": "Queens Park Rangers",
-    "manager": "Julien Stéphan",
-    "manager_since": "2025-06-25",
-    "vacant": false,
-    "squad_size": 26,
-    "on_loan": 13,
-    "ground": "Kiyan Prince Foundation Stadium",
-    "capacity": 18439.0,
-    "city": "London",
-    "altitude_m": null,
-    "page": "Queens Park Rangers F.C.",
-    "changes": []
-   },
-   "kickoff": "2026-12-19T16:00:00+01:00",
-   "facts": []
-  },
-  {
-   "home": {
-    "club": "Dundee United",
-    "manager": "Jim Goodwin",
-    "manager_since": "2023-03-01",
-    "vacant": false,
-    "squad_size": 25,
-    "on_loan": 15,
-    "ground": "Tannadice Park",
-    "capacity": 14229.0,
-    "city": "Dundee City",
-    "altitude_m": null,
-    "page": "Dundee United F.C.",
-    "changes": []
-   },
-   "away": {
-    "club": "Kilmarnock",
-    "manager": "David Gray",
-    "manager_since": null,
-    "vacant": false,
-    "squad_size": 24,
-    "on_loan": 14,
-    "ground": "Rugby Park",
-    "capacity": 18128.0,
-    "city": "East Ayrshire",
-    "altitude_m": null,
-    "page": "Kilmarnock F.C.",
-    "changes": [
-     {
-      "day": "2026-12-08",
-      "club": "Kilmarnock",
-      "what": "manager",
-      "from": "Neil McCann",
-      "to": "David Gray"
-     }
-    ]
-   },
-   "kickoff": "2026-12-19T16:00:00+01:00",
+   "kickoff": "2026-12-20T15:30:00+01:00",
    "facts": [
-    "Kilmarnock: manager Neil McCann to David Gray"
+    "SC Freiburg: 3rd so far (Bundesliga)",
+    "VfB Stuttgart: 10th so far (Bundesliga)"
    ]
   },
   {
    "home": {
-    "club": "Hibernian",
-    "manager": "Marink Reedijk",
-    "manager_since": "2026-09-24",
-    "vacant": false,
-    "squad_size": 28,
-    "on_loan": 9,
-    "ground": "Easter Road",
-    "capacity": 20421.0,
-    "city": "City of Edinburgh",
-    "altitude_m": null,
-    "page": "Hibernian F.C.",
-    "changes": []
-   },
-   "away": {
-    "club": "St Johnstone",
-    "manager": "Simo Valakari",
-    "manager_since": "2024-10-01",
-    "vacant": false,
-    "squad_size": 25,
-    "on_loan": 4,
-    "ground": "McDiarmid Park",
-    "capacity": 10696.0,
-    "city": "Perth and Kinross",
-    "altitude_m": null,
-    "page": "St Johnstone F.C.",
-    "changes": []
-   },
-   "kickoff": "2026-12-19T16:00:00+01:00",
-   "facts": []
-  },
-  {
-   "home": {
-    "club": "Motherwell",
-    "manager": "Alfred Johansson",
-    "manager_since": null,
-    "vacant": false,
-    "squad_size": 26,
-    "on_loan": 5,
-    "ground": "Fir Park",
-    "capacity": 13677.0,
-    "city": "North Lanarkshire",
-    "altitude_m": null,
-    "page": "Motherwell F.C.",
-    "changes": []
-   },
-   "away": {
-    "club": "Dundee",
-    "manager": "David Longwell",
+    "club": "Celta Vigo",
+    "manager": "Claudio Giráldez",
     "manager_since": null,
     "vacant": false,
     "squad_size": 25,
     "on_loan": 6,
-    "ground": "Dens Park",
-    "capacity": 11506.0,
-    "city": "Dundee City",
+    "ground": "Abanca Balaídos Stadium",
+    "capacity": 31000.0,
+    "city": "Vigo",
     "altitude_m": null,
-    "page": "Dundee F.C.",
+    "page": "RC Celta de Vigo",
+    "changes": []
+   },
+   "away": {
+    "club": "Atlético Madrid",
+    "manager": "Diego Simeone",
+    "manager_since": "2011-12-23",
+    "vacant": false,
+    "squad_size": 24,
+    "on_loan": 5,
+    "ground": "Metropolitano Stadium",
+    "capacity": 70813.0,
+    "city": "Madrid",
+    "altitude_m": null,
+    "page": "Atlético Madrid",
+    "changes": []
+   },
+   "kickoff": "2026-12-20T16:15:00+01:00",
+   "facts": [
+    "Celta Vigo: 14th so far (La Liga)",
+    "Atlético Madrid: 3rd so far (La Liga)"
+   ]
+  },
+  {
+   "home": {
+    "club": "Arsenal",
+    "manager": "Mikel Arteta",
+    "manager_since": "2019-12-20",
+    "vacant": false,
+    "squad_size": 25,
+    "on_loan": 0,
+    "ground": "Emirates Stadium",
+    "capacity": 60338.0,
+    "city": "London Borough of Islington",
+    "altitude_m": null,
+    "page": "Arsenal F.C.",
+    "changes": []
+   },
+   "away": {
+    "club": "Manchester United",
+    "manager": "Mauricio Pochettino",
+    "manager_since": "2026-11-18",
+    "vacant": false,
+    "squad_size": 30,
+    "on_loan": 2,
+    "ground": "Old Trafford",
+    "capacity": 75731.0,
+    "city": "Trafford",
+    "altitude_m": null,
+    "page": "Manchester United F.C.",
+    "changes": []
+   },
+   "kickoff": "2026-12-20T17:30:00+01:00",
+   "facts": [
+    "Manchester United: new manager, Mauricio Pochettino (since 2026-11-18)",
+    "Arsenal: 1st so far (Premier League)",
+    "Manchester United: 19th so far (Premier League)",
+    "Manchester United: 3 managers in two years"
+   ]
+  },
+  {
+   "home": {
+    "club": "1. FC Union Berlin",
+    "manager": "Mauro Lustrinelli",
+    "manager_since": null,
+    "vacant": false,
+    "squad_size": 30,
+    "on_loan": 4,
+    "ground": "Stadion An der Alten Försterei",
+    "capacity": 21704.0,
+    "city": "Treptow-Köpenick",
+    "altitude_m": null,
+    "page": "1. FC Union Berlin",
+    "changes": []
+   },
+   "away": {
+    "club": "TSG Hoffenheim",
+    "manager": "Christian Ilzer",
+    "manager_since": "2024-11-15",
+    "vacant": false,
+    "squad_size": 27,
+    "on_loan": 11,
+    "ground": "SNP Arena",
+    "capacity": 30150.0,
+    "city": "Sinsheim",
+    "altitude_m": null,
+    "page": "TSG 1899 Hoffenheim",
+    "changes": []
+   },
+   "kickoff": "2026-12-20T17:30:00+01:00",
+   "facts": [
+    "1. FC Union Berlin: 5 managers in two years",
+    "TSG Hoffenheim: 17th so far (Bundesliga)"
+   ]
+  },
+  {
+   "home": {
+    "club": "Genoa",
+    "manager": "Daniele De Rossi",
+    "manager_since": "2025-11-06",
+    "vacant": false,
+    "squad_size": 28,
+    "on_loan": 15,
+    "ground": "Stadio Luigi Ferraris",
+    "capacity": 33205.0,
+    "city": "Genoa",
+    "altitude_m": null,
+    "page": "Genoa CFC",
+    "changes": []
+   },
+   "away": {
+    "club": "Udinese",
+    "manager": "Paolo Zanetti",
+    "manager_since": "2026-11-02",
+    "vacant": false,
+    "squad_size": 28,
+    "on_loan": 10,
+    "ground": "Stadio Friuli",
+    "capacity": 25312.0,
+    "city": "Udine",
+    "altitude_m": null,
+    "page": "Udinese Calcio",
+    "changes": []
+   },
+   "kickoff": "2026-12-20T18:00:00+01:00",
+   "facts": [
+    "Udinese: new manager, Paolo Zanetti (since 2026-11-02)",
+    "Genoa: 13th so far (Serie A)"
+   ]
+  },
+  {
+   "home": {
+    "club": "Alavés",
+    "manager": "Quique Sánchez Flores",
+    "manager_since": "2026-03-03",
+    "vacant": false,
+    "squad_size": 27,
+    "on_loan": 5,
+    "ground": "Mendizorrotza Stadium",
+    "capacity": 19840.0,
+    "city": "Vitoria-Gasteiz",
+    "altitude_m": null,
+    "page": "Deportivo Alavés",
+    "changes": []
+   },
+   "away": {
+    "club": "Elche",
+    "manager": "José Antonio Contreras",
+    "manager_since": null,
+    "vacant": false,
+    "squad_size": 28,
+    "on_loan": 6,
+    "ground": "Estadio Manuel Martínez Valero",
+    "capacity": 31388.0,
+    "city": "엘체",
+    "altitude_m": null,
+    "page": "Elche CF",
     "changes": [
      {
       "day": "2026-12-18",
       "at": "2026-12-18T00:30+00:00",
-      "club": "Dundee",
+      "club": "Elche",
       "what": "manager",
-      "from": "Steven Pressley",
-      "to": "David Longwell"
+      "from": "Martín Anselmi",
+      "to": "José Antonio Contreras"
      }
     ]
    },
-   "kickoff": "2026-12-19T16:00:00+01:00",
+   "kickoff": "2026-12-20T18:30:00+01:00",
    "facts": [
-    "Dundee: manager Steven Pressley to David Longwell",
-    "Motherwell: 11th so far (Premiership)",
-    "Dundee: 7th so far (Scottish Premiership)"
+    "Elche: manager Martín Anselmi to José Antonio Contreras",
+    "Elche: 19th so far (La Liga)"
    ]
   },
   {
    "home": {
-    "club": "St Mirren",
-    "manager": "Craig McLeish",
-    "manager_since": null,
+    "club": "Getafe",
+    "manager": "José Bordalás",
+    "manager_since": "2023-04-29",
     "vacant": false,
-    "squad_size": 30,
-    "on_loan": 18,
-    "ground": "St. Mirren Park",
-    "capacity": 8023.0,
-    "city": "Renfrewshire",
+    "squad_size": 24,
+    "on_loan": 4,
+    "ground": "Estadio Coliseum",
+    "capacity": 16500.0,
+    "city": "Getafe",
     "altitude_m": null,
-    "page": "St Mirren F.C.",
+    "page": "Getafe CF",
     "changes": []
    },
    "away": {
-    "club": "Falkirk",
-    "manager": "John McGlynn",
-    "manager_since": "2022-05-04",
-    "vacant": false,
-    "squad_size": 30,
-    "on_loan": 9,
-    "ground": "Falkirk Stadium",
-    "capacity": 8750.0,
-    "city": "Falkirk",
-    "altitude_m": null,
-    "page": "Falkirk F.C.",
-    "changes": []
-   },
-   "kickoff": "2026-12-19T16:00:00+01:00",
-   "facts": []
-  },
-  {
-   "home": {
-    "club": "Waasland-Beveren",
-    "manager": "Tim Bakens",
-    "manager_since": "2026-06-18",
-    "vacant": false,
-    "squad_size": 29,
-    "on_loan": 0,
-    "ground": "Freethiel Stadion",
-    "capacity": 13290.0,
-    "city": "Beveren",
-    "altitude_m": null,
-    "page": "SK Beveren",
-    "changes": []
-   },
-   "away": {
-    "club": "KV Mechelen",
-    "manager": "Fred Vanderbiest",
-    "manager_since": "2025-03-04",
-    "vacant": false,
-    "squad_size": 34,
-    "on_loan": 3,
-    "ground": "AFAS Stadion KV Mechelen",
-    "capacity": 13213.0,
-    "city": "Mechelen",
-    "altitude_m": null,
-    "page": "KV Mechelen",
-    "changes": []
-   },
-   "kickoff": "2026-12-19T16:00:00+01:00",
-   "facts": [
-    "Waasland-Beveren: Pre-season so far (Belgian Pro League)"
-   ]
-  },
-  {
-   "home": {
-    "club": "Excelsior",
-    "manager": "Ruben den Uil",
-    "manager_since": "2024-07-01",
+    "club": "Levante",
+    "manager": "Luís Castro",
+    "manager_since": "2025-12-20",
     "vacant": false,
     "squad_size": 25,
-    "on_loan": 4,
-    "ground": "Stadion Woudestein",
-    "capacity": 3531.0,
-    "city": "Rotterdam",
+    "on_loan": 3,
+    "ground": "Estadi Ciutat de València",
+    "capacity": 26354.0,
+    "city": "Valencia",
     "altitude_m": null,
-    "page": "Excelsior Rotterdam",
+    "page": "Levante UD",
     "changes": []
    },
-   "away": {
-    "club": "AZ Alkmaar",
-    "manager": "Lee-Roy Echteld",
-    "manager_since": "2026-01-18",
-    "vacant": false,
-    "squad_size": 28,
-    "on_loan": 9,
-    "ground": "AFAS Stadion",
-    "capacity": 17023.0,
-    "city": "Alkmaar",
-    "altitude_m": null,
-    "page": "AZ Alkmaar",
-    "changes": []
-   },
-   "kickoff": "2026-12-19T16:30:00+01:00",
-   "facts": []
+   "kickoff": "2026-12-20T18:30:00+01:00",
+   "facts": [
+    "Getafe: 11th so far (La Liga)",
+    "Levante: 17th so far (La Liga)"
+   ]
   },
   {
    "home": {
-    "club": "Galatasaray",
-    "manager": "Okan Buruk",
-    "manager_since": "2022-07-01",
+    "club": "Schalke 04",
+    "manager": "Miron Muslić",
+    "manager_since": "2025-05-31",
     "vacant": false,
-    "squad_size": 32,
-    "on_loan": 10,
-    "ground": "Rams Park",
-    "capacity": 53387.0,
-    "city": "Sarıyer",
+    "squad_size": 27,
+    "on_loan": 8,
+    "ground": "Arena AufSchalke",
+    "capacity": 62271.0,
+    "city": "Gelsenkirchen-Nord",
     "altitude_m": null,
-    "page": "Galatasaray S.K. (football)",
+    "page": "FC Schalke 04",
     "changes": []
    },
    "away": {
-    "club": "Alanyaspor",
-    "manager": "Uğur Uçar",
+    "club": "Borussia Mönchengladbach",
+    "manager": "Alexander Blessin",
+    "manager_since": "2026-09-23",
+    "vacant": false,
+    "squad_size": 32,
+    "on_loan": 5,
+    "ground": "ista-Borussia-Park",
+    "capacity": 59749.0,
+    "city": "Mönchengladbach",
+    "altitude_m": null,
+    "page": "Borussia Mönchengladbach",
+    "changes": []
+   },
+   "kickoff": "2026-12-20T19:30:00+01:00",
+   "facts": [
+    "Schalke 04: 16th so far (Bundesliga)",
+    "Borussia Mönchengladbach: 18th so far (Bundesliga)",
+    "Borussia Mönchengladbach: 3 managers in two years"
+   ]
+  },
+  {
+   "home": {
+    "club": "Atalanta",
+    "manager": "Maurizio Sarri",
+    "manager_since": "2026-06-15",
+    "vacant": false,
+    "squad_size": 25,
+    "on_loan": 7,
+    "ground": "Stadio Atleti Azzurri d'Italia",
+    "capacity": 24950.0,
+    "city": "Bergamo",
+    "altitude_m": null,
+    "page": "Atalanta BC",
+    "changes": []
+   },
+   "away": {
+    "club": "Napoli",
+    "manager": "Massimiliano Allegri",
+    "manager_since": "2026-07-03",
+    "vacant": false,
+    "squad_size": 27,
+    "on_loan": 17,
+    "ground": "Stadio Diego Armando Maradona",
+    "capacity": 54726.0,
+    "city": "Naples",
+    "altitude_m": null,
+    "page": "SSC Napoli",
+    "changes": []
+   },
+   "kickoff": "2026-12-20T20:45:00+01:00",
+   "facts": [
+    "Atalanta: 9th so far (Serie A)",
+    "Atalanta: 3 managers in two years",
+    "Napoli: 10th so far (Serie A)"
+   ]
+  },
+  {
+   "home": {
+    "club": "Deportivo",
+    "manager": "Antonio Hidalgo Morilla",
+    "manager_since": "2025-06-10",
+    "vacant": false,
+    "squad_size": 26,
+    "on_loan": 4,
+    "ground": "Estadio Municipal de Abanca Riazor",
+    "capacity": 32490.0,
+    "city": "A Coruña",
+    "altitude_m": null,
+    "page": "Deportivo de A Coruña",
+    "changes": []
+   },
+   "away": {
+    "club": "Real Madrid",
+    "manager": "José Mourinho",
+    "manager_since": "2026-00-00",
+    "vacant": false,
+    "squad_size": 26,
+    "on_loan": 1,
+    "ground": "Bernabéu",
+    "capacity": 83186.0,
+    "city": "Madrid",
+    "altitude_m": null,
+    "page": "Real Madrid CF",
+    "changes": []
+   },
+   "kickoff": "2026-12-20T21:00:00+01:00",
+   "facts": [
+    "Deportivo: 7th so far (La Liga)",
+    "Real Madrid: 2nd so far (La Liga)",
+    "Real Madrid: 3 managers in two years"
+   ]
+  },
+  {
+   "home": {
+    "club": "Genclerbirligi",
+    "manager": "Çağdaş Atan",
+    "manager_since": "2026-12-08",
+    "vacant": false,
+    "squad_size": 29,
+    "on_loan": 1,
+    "ground": "Eryaman Stadium",
+    "capacity": null,
+    "city": "Eryaman",
+    "altitude_m": null,
+    "page": "Gençlerbirliği S.K.",
+    "changes": [
+     {
+      "day": "2026-12-09",
+      "at": "2026-12-09T21:53+00:00",
+      "club": "Genclerbirligi",
+      "what": "manager",
+      "from": "Bernd Storck",
+      "to": "Çağdaş Atan"
+     }
+    ]
+   },
+   "away": {
+    "club": "Çorum FK",
+    "manager": "Burak Yılmaz",
+    "manager_since": null,
+    "vacant": false,
+    "squad_size": 29,
+    "on_loan": 7,
+    "ground": "Çorum City Stadium",
+    "capacity": 15000.0,
+    "city": "Çorum",
+    "altitude_m": null,
+    "page": "Çorum F.K.",
+    "changes": [
+     {
+      "day": "2026-12-18",
+      "at": "2026-12-18T00:30+00:00",
+      "club": "Çorum FK",
+      "what": "manager",
+      "from": "Uğur Uçar",
+      "to": "Burak Yılmaz"
+     }
+    ]
+   },
+   "kickoff": "2026-12-20T11:30:00+01:00",
+   "facts": [
+    "Genclerbirligi: new manager, Çağdaş Atan (since 2026-12-08)",
+    "Genclerbirligi: manager Bernd Storck to Çağdaş Atan",
+    "Çorum FK: manager Uğur Uçar to Burak Yılmaz",
+    "Genclerbirligi: 6 managers in two years",
+    "Çorum FK: 7th so far (Süper Lig)"
+   ]
+  },
+  {
+   "home": {
+    "club": "NEC Nijmegen",
+    "manager": "Dick Schreuder",
+    "manager_since": "2025-07-01",
+    "vacant": false,
+    "squad_size": 30,
+    "on_loan": 1,
+    "ground": "Stadion de Goffert",
+    "capacity": 12500.0,
+    "city": "Nijmegen",
+    "altitude_m": null,
+    "page": "NEC Nijmegen",
+    "changes": []
+   },
+   "away": {
+    "club": "ADO Den Haag",
+    "manager": "Maurice Steijn",
+    "manager_since": "2026-11-13",
+    "vacant": false,
+    "squad_size": 29,
+    "on_loan": 1,
+    "ground": "WerkTalent Stadion",
+    "capacity": 15000.0,
+    "city": "The Hague",
+    "altitude_m": null,
+    "page": "ADO Den Haag",
+    "changes": []
+   },
+   "kickoff": "2026-12-20T12:15:00+01:00",
+   "facts": [
+    "ADO Den Haag: new manager, Maurice Steijn (since 2026-11-13)",
+    "NEC Nijmegen: 10th so far (Eredivisie)"
+   ]
+  },
+  {
+   "home": {
+    "club": "Aberdeen",
+    "manager": "Mario Frick",
+    "manager_since": null,
+    "vacant": false,
+    "squad_size": 28,
+    "on_loan": 23,
+    "ground": "Pittodrie Stadium",
+    "capacity": 21421.0,
+    "city": "Aberdeen City",
+    "altitude_m": null,
+    "page": "Aberdeen F.C.",
+    "changes": [
+     {
+      "day": "2026-12-18",
+      "club": "Aberdeen",
+      "what": "joined the squad",
+      "player": "Andrew Fasanya"
+     }
+    ]
+   },
+   "away": {
+    "club": "Celtic",
+    "manager": "Martin O'Neill",
+    "manager_since": "2026-01-05",
+    "vacant": false,
+    "squad_size": 29,
+    "on_loan": 5,
+    "ground": "Celtic Park",
+    "capacity": 60355.0,
+    "city": "Glasgow City",
+    "altitude_m": null,
+    "page": "Celtic F.C.",
+    "changes": []
+   },
+   "kickoff": "2026-12-20T13:00:00+01:00",
+   "facts": [
+    "Aberdeen: Andrew Fasanya joined the squad",
+    "Celtic: 2nd so far (Premiership)",
+    "Celtic: 3 managers in two years"
+   ]
+  },
+  {
+   "home": {
+    "club": "Standard Liege",
+    "manager": "Vincent Euvrard",
+    "manager_since": "2025-08-27",
+    "vacant": false,
+    "squad_size": 27,
+    "on_loan": 3,
+    "ground": "Stade Maurice Dufrasne",
+    "capacity": 30023.0,
+    "city": "Liège",
+    "altitude_m": null,
+    "page": "Standard Liège",
+    "changes": []
+   },
+   "away": {
+    "club": "Anderlecht",
+    "manager": "Vítor Bruno",
+    "manager_since": "2026-06-24",
+    "vacant": false,
+    "squad_size": 33,
+    "on_loan": 3,
+    "ground": "Lotto Park",
+    "capacity": 21500.0,
+    "city": "Anderlecht",
+    "altitude_m": null,
+    "page": "RSC Anderlecht",
+    "changes": []
+   },
+   "kickoff": "2026-12-20T13:30:00+01:00",
+   "facts": [
+    "Anderlecht: 4 managers in two years"
+   ]
+  },
+  {
+   "home": {
+    "club": "Samsunspor",
+    "manager": "Nenad Bjelica",
     "manager_since": null,
     "vacant": false,
     "squad_size": 27,
-    "on_loan": 7,
-    "ground": "Alanya Oba Stadium",
-    "capacity": null,
-    "city": "Alanya",
+    "on_loan": 13,
+    "ground": "Samsun 19 Mayıs Stadium",
+    "capacity": 33919.0,
+    "city": "Tekkeköy district",
     "altitude_m": null,
-    "page": "Alanyaspor",
+    "page": "Samsunspor",
     "changes": []
    },
-   "kickoff": "2026-12-19T17:00:00+01:00",
+   "away": {
+    "club": "Gaziantep FK",
+    "manager": "Volkan Demirel",
+    "manager_since": null,
+    "vacant": false,
+    "squad_size": 29,
+    "on_loan": 0,
+    "ground": "Gaziantep Stadium",
+    "capacity": 33502.0,
+    "city": "Şehitkâmil district",
+    "altitude_m": null,
+    "page": "Gaziantep F.K.",
+    "changes": []
+   },
+   "kickoff": "2026-12-20T14:00:00+01:00",
    "facts": [
-    "Alanyaspor: 5th so far (Süper Lig)"
+    "Gaziantep FK: 4 managers in two years"
    ]
   },
   {
    "home": {
-    "club": "Cercle Brugge KSV",
-    "manager": "Pedro Caixinha",
+    "club": "Feyenoord Rotterdam",
+    "manager": null,
+    "manager_since": null,
+    "vacant": true,
+    "squad_size": 30,
+    "on_loan": 3,
+    "ground": "De Kuip",
+    "capacity": 51577.0,
+    "city": "Rotterdam",
+    "altitude_m": null,
+    "page": "Feyenoord",
+    "changes": [
+     {
+      "day": "2026-12-18",
+      "at": "2026-12-18T00:30+00:00",
+      "club": "Feyenoord Rotterdam",
+      "what": "manager",
+      "from": "Giovanni van Bronckhorst",
+      "to": "Sipke Hulshoff"
+     }
+    ]
+   },
+   "away": {
+    "club": "FC Twente",
+    "manager": "John van den Brom",
+    "manager_since": "2025-09-15",
+    "vacant": false,
+    "squad_size": 27,
+    "on_loan": 3,
+    "ground": "De Grolsch Veste",
+    "capacity": 30000.0,
+    "city": "Ynskedee",
+    "altitude_m": null,
+    "page": "FC Twente",
+    "changes": []
+   },
+   "kickoff": "2026-12-20T14:30:00+01:00",
+   "facts": [
+    "Feyenoord Rotterdam: manager Giovanni van Bronckhorst to Sipke Hulshoff",
+    "Feyenoord Rotterdam: 6th so far (Eredivisie)",
+    "Feyenoord Rotterdam: 3 managers in two years",
+    "Feyenoord Rotterdam: the manager's post is vacant",
+    "FC Twente: 3rd so far (Eredivisie)"
+   ]
+  },
+  {
+   "home": {
+    "club": "SC Cambuur",
+    "manager": "Johan Plat",
+    "manager_since": "2026-07-01",
+    "vacant": false,
+    "squad_size": 28,
+    "on_loan": 0,
+    "ground": "Cambuur Stadion",
+    "capacity": 10500.0,
+    "city": "Leeuwarden",
+    "altitude_m": null,
+    "page": "SC Cambuur",
+    "changes": []
+   },
+   "away": {
+    "club": "FC Groningen",
+    "manager": "Dick Lukkien",
+    "manager_since": "2023-07-01",
+    "vacant": false,
+    "squad_size": 27,
+    "on_loan": 0,
+    "ground": "Euroborg",
+    "capacity": 22550.0,
+    "city": "Groningen",
+    "altitude_m": null,
+    "page": "FC Groningen",
+    "changes": []
+   },
+   "kickoff": "2026-12-20T14:30:00+01:00",
+   "facts": []
+  },
+  {
+   "home": {
+    "club": "Rangers",
+    "manager": "Derek McInnes",
+    "manager_since": "2026-06-17",
+    "vacant": false,
+    "squad_size": 28,
+    "on_loan": 24,
+    "ground": "Ibrox Stadium",
+    "capacity": 51700.0,
+    "city": "Glasgow City",
+    "altitude_m": null,
+    "page": "Rangers F.C.",
+    "changes": []
+   },
+   "away": {
+    "club": "Heart of Midlothian",
+    "manager": "Wouter Vrancken",
+    "manager_since": "2026-06-25",
+    "vacant": false,
+    "squad_size": 33,
+    "on_loan": 16,
+    "ground": "Tynecastle Park",
+    "capacity": 17529.0,
+    "city": "City of Edinburgh",
+    "altitude_m": null,
+    "page": "Heart of Midlothian F.C.",
+    "changes": []
+   },
+   "kickoff": "2026-12-20T15:30:00+01:00",
+   "facts": [
+    "Rangers: 1st so far (Scottish Premiership)",
+    "Rangers: 4 managers in two years",
+    "Heart of Midlothian: 3 managers in two years"
+   ]
+  },
+  {
+   "home": {
+    "club": "Sint-Truidense",
+    "manager": "Jonas De Roeck",
+    "manager_since": null,
+    "vacant": false,
+    "squad_size": 26,
+    "on_loan": 4,
+    "ground": "Stayen",
+    "capacity": 14600.0,
+    "city": "Sint-Truiden",
+    "altitude_m": null,
+    "page": "Sint-Truidense VV",
+    "changes": []
+   },
+   "away": {
+    "club": "KV Kortrijk",
+    "manager": "Daniel Beichler",
+    "manager_since": null,
+    "vacant": false,
+    "squad_size": 27,
+    "on_loan": 2,
+    "ground": "Guldensporen Stadion",
+    "capacity": 9399.0,
+    "city": "Kortrijk",
+    "altitude_m": null,
+    "page": "KV Kortrijk",
+    "changes": []
+   },
+   "kickoff": "2026-12-20T16:00:00+01:00",
+   "facts": [
+    "Sint-Truidense: Pre-season so far (Belgian Pro League)",
+    "KV Kortrijk: Pre-season so far (Belgian Pro League)"
+   ]
+  },
+  {
+   "home": {
+    "club": "C.D. Nacional",
+    "manager": "Alexandre Santos",
+    "manager_since": "2026-09-08",
+    "vacant": false,
+    "squad_size": 32,
+    "on_loan": 0,
+    "ground": "Estádio da Madeira",
+    "capacity": 5200.0,
+    "city": "Madeira",
+    "altitude_m": null,
+    "page": "C.D. Nacional",
+    "changes": []
+   },
+   "away": {
+    "club": "Moreirense",
+    "manager": "Vasco Botelho da Costa",
+    "manager_since": "2025-07-01",
+    "vacant": false,
+    "squad_size": 29,
+    "on_loan": 1,
+    "ground": "Parque de Jogos Comendador Joaquim de Almeida Freitas",
+    "capacity": 6150.0,
+    "city": "Moreira de Cónegos",
+    "altitude_m": null,
+    "page": "Moreirense F.C.",
+    "changes": []
+   },
+   "kickoff": "2026-12-20T16:30:00+01:00",
+   "facts": []
+  },
+  {
+   "home": {
+    "club": "Go Ahead Eagles",
+    "manager": "Joseph Oosting",
+    "manager_since": "2026-07-01",
+    "vacant": false,
+    "squad_size": 29,
+    "on_loan": 0,
+    "ground": "De Adelaarshorst",
+    "capacity": 6700.0,
+    "city": "Deventer",
+    "altitude_m": null,
+    "page": "Go Ahead Eagles",
+    "changes": []
+   },
+   "away": {
+    "club": "Ajax Amsterdam",
+    "manager": "Míchel",
     "manager_since": null,
     "vacant": false,
     "squad_size": 28,
+    "on_loan": 5,
+    "ground": "Johan Cruyff Arena",
+    "capacity": 54990.0,
+    "city": "Amsterdam",
+    "altitude_m": null,
+    "page": "AFC Ajax",
+    "changes": []
+   },
+   "kickoff": "2026-12-20T16:45:00+01:00",
+   "facts": [
+    "Go Ahead Eagles: Pre-season so far (Eredivisie)",
+    "Ajax Amsterdam: 2nd so far (Eredivisie)",
+    "Ajax Amsterdam: 3 managers in two years"
+   ]
+  },
+  {
+   "home": {
+    "club": "Besiktas",
+    "manager": "Vincenzo Italiano",
+    "manager_since": "2026-06-06",
+    "vacant": false,
+    "squad_size": 31,
     "on_loan": 4,
+    "ground": "Beşiktaş Stadium",
+    "capacity": 41903.0,
+    "city": "Beşiktaş",
+    "altitude_m": null,
+    "page": "Beşiktaş J.K.",
+    "changes": []
+   },
+   "away": {
+    "club": "Caykur Rizespor",
+    "manager": "Recep Uçar",
+    "manager_since": "2025-12-03",
+    "vacant": false,
+    "squad_size": 29,
+    "on_loan": 7,
+    "ground": "Yeni Rize Şehir Stadı",
+    "capacity": 15558.0,
+    "city": "Rize",
+    "altitude_m": null,
+    "page": "Çaykur Rizespor",
+    "changes": []
+   },
+   "kickoff": "2026-12-20T17:00:00+01:00",
+   "facts": [
+    "Besiktas: 3rd so far (Süper Lig)",
+    "Besiktas: 3 managers in two years",
+    "Caykur Rizespor: 9th so far (Süper Lig)"
+   ]
+  },
+  {
+   "home": {
+    "club": "Union St.-Gilloise",
+    "manager": "David Hubert",
+    "manager_since": "2025-10-13",
+    "vacant": false,
+    "squad_size": 26,
+    "on_loan": 4,
+    "ground": "Joseph Marien Stadium",
+    "capacity": 5100.0,
+    "city": "Forest",
+    "altitude_m": null,
+    "page": "Royale Union Saint-Gilloise",
+    "changes": []
+   },
+   "away": {
+    "club": "Club Brugge",
+    "manager": "Ivan Leko",
+    "manager_since": "2025-12-08",
+    "vacant": false,
+    "squad_size": 28,
+    "on_loan": 1,
     "ground": "Jan Breydel Stadium",
     "capacity": 29062.0,
     "city": "Bruges",
     "altitude_m": null,
-    "page": "Cercle Brugge KSV",
+    "page": "Club Brugge KV",
     "changes": []
    },
-   "away": {
-    "club": "Zulte-Waregem",
-    "manager": "Michael Beale",
-    "manager_since": "2026-05-19",
-    "vacant": false,
-    "squad_size": 28,
-    "on_loan": 2,
-    "ground": "Regenboogstadion",
-    "capacity": 10200.0,
-    "city": "Waregem",
-    "altitude_m": null,
-    "page": "SV Zulte Waregem",
-    "changes": []
-   },
-   "kickoff": "2026-12-19T18:15:00+01:00",
+   "kickoff": "2026-12-20T18:30:00+01:00",
    "facts": [
-    "Zulte-Waregem: Pre-season so far (Belgian Pro League)"
+    "Union St.-Gilloise: 1st so far (Belgian Pro League)"
    ]
   },
   {
    "home": {
-    "club": "Fortuna Sittard",
-    "manager": "Danny Buijs",
-    "manager_since": "2023-07-01",
+    "club": "Estrela",
+    "manager": "Pepa",
+    "manager_since": "2026-06-12",
     "vacant": false,
-    "squad_size": 25,
-    "on_loan": 0,
-    "ground": "Fortuna Sittard Stadion",
-    "capacity": 12500.0,
-    "city": "Sittard-Geleen",
-    "altitude_m": null,
-    "page": "Fortuna Sittard",
-    "changes": []
-   },
-   "away": {
-    "club": "Sparta Rotterdam",
-    "manager": "Rogier Meijer",
-    "manager_since": "2026-07-01",
-    "vacant": false,
-    "squad_size": 24,
-    "on_loan": 3,
-    "ground": "Sparta Stadion Het Kasteel",
-    "capacity": 11026.0,
-    "city": "Rotterdam",
-    "altitude_m": null,
-    "page": "Sparta Rotterdam",
-    "changes": []
-   },
-   "kickoff": "2026-12-19T18:45:00+01:00",
-   "facts": []
-  },
-  {
-   "home": {
-    "club": "Alverca",
-    "manager": "Sérgio Ferreira",
-    "manager_since": null,
-    "vacant": false,
-    "squad_size": 33,
+    "squad_size": 30,
     "on_loan": 5,
-    "ground": "Complexo Desportivo FC Alverca, / Alverca do Ribatejo",
-    "capacity": null,
-    "city": null,
+    "ground": "Estádio José Gomes",
+    "capacity": 9288.0,
+    "city": "Amadora",
     "altitude_m": null,
-    "page": "F.C. Alverca",
+    "page": "C.F. Estrela da Amadora",
     "changes": []
    },
    "away": {
-    "club": "Gil Vicente",
-    "manager": "Luís Pinto",
-    "manager_since": "2026-06-20",
-    "vacant": false,
-    "squad_size": 30,
-    "on_loan": 3,
-    "ground": "Estádio Cidade de Barcelos",
-    "capacity": 12046.0,
-    "city": "Vila Boa",
-    "altitude_m": null,
-    "page": "Gil Vicente F.C.",
-    "changes": []
-   },
-   "kickoff": "2026-12-19T19:00:00+01:00",
-   "facts": []
-  },
-  {
-   "home": {
-    "club": "Lommel SK",
-    "manager": "Lee Johnson",
+    "club": "Maritimo",
+    "manager": "João Pereira",
     "manager_since": null,
-    "vacant": false,
-    "squad_size": 29,
-    "on_loan": 4,
-    "ground": "Soevereinstadion, Lommel",
-    "capacity": null,
-    "city": null,
-    "altitude_m": null,
-    "page": "Lommel SK",
-    "changes": []
-   },
-   "away": {
-    "club": "RAAL La Louvière",
-    "manager": "Sven Vandenbroeck",
-    "manager_since": null,
-    "vacant": false,
-    "squad_size": 28,
-    "on_loan": 0,
-    "ground": "Easi Arena",
-    "capacity": null,
-    "city": null,
-    "altitude_m": null,
-    "page": "RAAL La Louvière",
-    "changes": []
-   },
-   "kickoff": "2026-12-19T20:45:00+01:00",
-   "facts": []
-  },
-  {
-   "home": {
-    "club": "Royal Charleroi SC",
-    "manager": "Mario Kohnen",
-    "manager_since": null,
-    "vacant": false,
-    "squad_size": 25,
-    "on_loan": 4,
-    "ground": "Stade du Pays de Charleroi",
-    "capacity": 14891.0,
-    "city": "沙勒罗瓦",
-    "altitude_m": null,
-    "page": "Royal Charleroi SC",
-    "changes": []
-   },
-   "away": {
-    "club": "Racing Genk",
-    "manager": "Timmy Simons",
-    "manager_since": null,
-    "vacant": false,
-    "squad_size": 30,
-    "on_loan": 4,
-    "ground": "Cegeka Arena",
-    "capacity": 25000.0,
-    "city": "Genk",
-    "altitude_m": null,
-    "page": "KRC Genk",
-    "changes": []
-   },
-   "kickoff": "2026-12-19T20:45:00+01:00",
-   "facts": []
-  },
-  {
-   "home": {
-    "club": "FC Utrecht",
-    "manager": "Mark Otten",
-    "manager_since": "2026-11-23",
-    "vacant": false,
-    "squad_size": 30,
-    "on_loan": 4,
-    "ground": "Stadion Galgenwaard",
-    "capacity": 23750.0,
-    "city": "Utrecht",
-    "altitude_m": null,
-    "page": "FC Utrecht",
-    "changes": []
-   },
-   "away": {
-    "club": "Heerenveen",
-    "manager": "Robin Veldman",
-    "manager_since": "2025-03-21",
-    "vacant": false,
-    "squad_size": 26,
-    "on_loan": 1,
-    "ground": "Abe Lenstra Stadion",
-    "capacity": 26100.0,
-    "city": "Heerenveen",
-    "altitude_m": null,
-    "page": "SC Heerenveen",
-    "changes": []
-   },
-   "kickoff": "2026-12-19T21:00:00+01:00",
-   "facts": [
-    "FC Utrecht: new manager, Mark Otten (since 2026-11-23)",
-    "FC Utrecht: 13th so far (VriendenLoterij Eredivisie)",
-    "Heerenveen: Pre-season so far (Eredivisie)"
-   ]
-  },
-  {
-   "home": {
-    "club": "Arouca",
-    "manager": "Vítor Severino",
-    "manager_since": null,
-    "vacant": false,
-    "squad_size": 26,
-    "on_loan": 2,
-    "ground": "Estádio Municipal de Arouca",
-    "capacity": 5600.0,
-    "city": "Arouca",
-    "altitude_m": null,
-    "page": "F.C. Arouca",
-    "changes": []
-   },
-   "away": {
-    "club": "Casa Pia",
-    "manager": "Filipe Coelho",
-    "manager_since": null,
-    "vacant": false,
-    "squad_size": 29,
-    "on_loan": 3,
-    "ground": "Estádio Pina Manique, Lisbon",
-    "capacity": null,
-    "city": null,
-    "altitude_m": null,
-    "page": "Casa Pia A.C.",
-    "changes": []
-   },
-   "kickoff": "2026-12-19T21:30:00+01:00",
-   "facts": []
-  },
-  {
-   "home": {
-    "club": "Volos NFC",
-    "manager": "Juan Carlos Garrido",
-    "manager_since": "2026-10-26",
-    "vacant": false,
-    "squad_size": 28,
-    "on_loan": 0,
-    "ground": "Panthessaliko Stadium",
-    "capacity": 22700.0,
-    "city": "Volos Municipality",
-    "altitude_m": null,
-    "page": "Volos F.C.",
-    "changes": []
-   },
-   "away": {
-    "club": "Levadiakos",
-    "manager": "Elias Charalambous",
-    "manager_since": "2026-06-23",
-    "vacant": false,
-    "squad_size": 32,
-    "on_loan": 1,
-    "ground": "Levadia Municipal Stadium",
-    "capacity": 5915.0,
-    "city": "Livadia Municipality",
-    "altitude_m": null,
-    "page": "Levadiakos F.C.",
-    "changes": []
-   },
-   "kickoff": "2026-12-19T16:00:00+01:00",
-   "facts": [
-    "Volos NFC: new manager, Juan Carlos Garrido (since 2026-10-26)"
-   ]
-  },
-  {
-   "home": {
-    "club": "Asteras Tripoli",
-    "manager": "Gonçalo Feio",
-    "manager_since": "2026-11-02",
     "vacant": false,
     "squad_size": 31,
-    "on_loan": 0,
-    "ground": "Theodoros Kolokotronis Stadium",
-    "capacity": 7616.0,
-    "city": "Tripoli Municipality",
+    "on_loan": 2,
+    "ground": "Estádio do Marítimo",
+    "capacity": 10600.0,
+    "city": "Madeira",
     "altitude_m": null,
-    "page": "Asteras Tripolis F.C.",
-    "changes": []
+    "page": "C.S. Marítimo",
+    "changes": [
+     {
+      "day": "2026-12-10",
+      "at": "2026-12-10T09:59+00:00",
+      "club": "Maritimo",
+      "what": "manager",
+      "from": "Mitchell van der Gaag",
+      "to": "João Pereira"
+     }
+    ]
    },
-   "away": {
-    "club": "PAOK",
-    "manager": "Alessio Lisci",
-    "manager_since": "2026-06-23",
-    "vacant": false,
-    "squad_size": 30,
-    "on_loan": 3,
-    "ground": "Toumba Stadium",
-    "capacity": 28703.0,
-    "city": "Thessaloniki Municipality",
-    "altitude_m": null,
-    "page": "PAOK FC",
-    "changes": []
-   },
-   "kickoff": "2026-12-19T18:30:00+01:00",
+   "kickoff": "2026-12-20T19:00:00+01:00",
    "facts": [
-    "Asteras Tripoli: new manager, Gonçalo Feio (since 2026-11-02)",
-    "Asteras Tripoli: 3 managers in two years",
-    "PAOK: 4th so far (Super League 1)"
+    "Maritimo: manager Mitchell van der Gaag to João Pereira"
    ]
   },
   {
    "home": {
-    "club": "Kifisia",
-    "manager": "Sebastián Leto",
-    "manager_since": "2024-07-01",
+    "club": "KVC Westerlo",
+    "manager": "Issame Charaï",
+    "manager_since": "2025-07-01",
     "vacant": false,
-    "squad_size": 34,
+    "squad_size": 30,
+    "on_loan": 1,
+    "ground": "Het Kuipje",
+    "capacity": 7982.0,
+    "city": "Westerlo",
+    "altitude_m": null,
+    "page": "KVC Westerlo",
+    "changes": []
+   },
+   "away": {
+    "club": "KAA Gent",
+    "manager": "Rik De Mil",
+    "manager_since": "2025-12-10",
+    "vacant": false,
+    "squad_size": 33,
     "on_loan": 3,
+    "ground": "Jules Ottenstadion",
+    "capacity": 12919.0,
+    "city": "Ghent",
+    "altitude_m": null,
+    "page": "KAA Gent",
+    "changes": []
+   },
+   "kickoff": "2026-12-20T19:15:00+01:00",
+   "facts": [
+    "KVC Westerlo: 12th so far (Belgian Pro League)",
+    "KAA Gent: 4th so far (Belgian Pro League)"
+   ]
+  },
+  {
+   "home": {
+    "club": "PSV Eindhoven",
+    "manager": "Peter Bosz",
+    "manager_since": "2023-07-01",
+    "vacant": false,
+    "squad_size": 31,
+    "on_loan": 3,
+    "ground": "Philips Stadion",
+    "capacity": 36500.0,
+    "city": "Eindhoven",
+    "altitude_m": null,
+    "page": "PSV Eindhoven",
+    "changes": []
+   },
+   "away": {
+    "club": "PEC Zwolle",
+    "manager": "Alex Pastoor",
+    "manager_since": "2026-11-07",
+    "vacant": false,
+    "squad_size": 26,
+    "on_loan": 0,
+    "ground": "MAC³PARK stadion",
+    "capacity": 12500.0,
+    "city": "Zwolle",
+    "altitude_m": null,
+    "page": "PEC Zwolle",
+    "changes": []
+   },
+   "kickoff": "2026-12-20T20:00:00+01:00",
+   "facts": [
+    "PEC Zwolle: new manager, Alex Pastoor (since 2026-11-07)"
+   ]
+  },
+  {
+   "home": {
+    "club": "Santa Clara",
+    "manager": "Petit",
+    "manager_since": "2026-02-03",
+    "vacant": false,
+    "squad_size": 25,
+    "on_loan": 11,
+    "ground": "Estádio de São Miguel",
+    "capacity": 12500.0,
+    "city": "Ponta Delgada",
+    "altitude_m": null,
+    "page": "C.D. Santa Clara",
+    "changes": []
+   },
+   "away": {
+    "club": "Vitória de Guimaraes",
+    "manager": "Tiago Margarido",
+    "manager_since": null,
+    "vacant": false,
+    "squad_size": 30,
+    "on_loan": 1,
+    "ground": "Estádio D. Afonso Henriques",
+    "capacity": 30029.0,
+    "city": "Guimarães",
+    "altitude_m": null,
+    "page": "Vitória S.C.",
+    "changes": []
+   },
+   "kickoff": "2026-12-20T21:30:00+01:00",
+   "facts": [
+    "Vitória de Guimaraes: 5 managers in two years"
+   ]
+  },
+  {
+   "home": {
+    "club": "Olympiacos",
+    "manager": "Imanol Alguacil",
+    "manager_since": "2026-09-10",
+    "vacant": false,
+    "squad_size": 29,
+    "on_loan": 6,
+    "ground": "Karaiskakis Stadium",
+    "capacity": 33334.0,
+    "city": "Piraeus Municipality",
+    "altitude_m": null,
+    "page": "Olympiacos F.C.",
+    "changes": []
+   },
+   "away": {
+    "club": "Panetolikos",
+    "manager": "Giorgos Petrakis",
+    "manager_since": "2026-11-14",
+    "vacant": false,
+    "squad_size": 30,
+    "on_loan": 2,
+    "ground": "Panetolikos Stadium",
+    "capacity": 7500.0,
+    "city": "Agrinio municipality",
+    "altitude_m": null,
+    "page": "Panetolikos F.C.",
+    "changes": []
+   },
+   "kickoff": "2026-12-20T16:00:00+01:00",
+   "facts": [
+    "Panetolikos: new manager, Giorgos Petrakis (since 2026-11-14)",
+    "Olympiacos: 2nd so far (Super League Greece)"
+   ]
+  },
+  {
+   "home": {
+    "club": "Panathinaikos",
+    "manager": "Jacob Neestrup",
+    "manager_since": "2026-07-01",
+    "vacant": false,
+    "squad_size": 29,
+    "on_loan": 9,
     "ground": "Apostolos Nikolaidis Stadium",
     "capacity": 16003.0,
     "city": "Athens Municipality",
     "altitude_m": null,
-    "page": "A.E. Kifisia F.C.",
+    "page": "Panathinaikos F.C.",
     "changes": []
    },
    "away": {
-    "club": "Atromitos",
-    "manager": "Dušan Kerkez",
-    "manager_since": "2025-11-15",
+    "club": "Iraklis",
+    "manager": "Walter Mazzarri",
+    "manager_since": "2026-05-12",
     "vacant": false,
     "squad_size": 30,
-    "on_loan": 1,
-    "ground": "Peristeri Stadium",
-    "capacity": 10200.0,
-    "city": "Municipality of Peristeri",
+    "on_loan": 2,
+    "ground": "Kaftanzoglio National Stadium",
+    "capacity": 27560.0,
+    "city": "Thessaloniki Municipality",
     "altitude_m": null,
-    "page": "Atromitos F.C.",
+    "page": "Iraklis F.C. (Thessaloniki)",
     "changes": []
    },
-   "kickoff": "2026-12-19T19:00:00+01:00",
-   "facts": []
+   "kickoff": "2026-12-20T16:30:00+01:00",
+   "facts": [
+    "Panathinaikos: 1st so far (Super League)",
+    "Panathinaikos: 3 managers in two years",
+    "Iraklis: promoted last season",
+    "Iraklis: 6 managers in two years"
+   ]
+  },
+  {
+   "home": {
+    "club": "OFI Crete",
+    "manager": "Christos Kontis",
+    "manager_since": "2025-10-29",
+    "vacant": false,
+    "squad_size": 36,
+    "on_loan": 1,
+    "ground": "Pankritio Stadium",
+    "capacity": 26240.0,
+    "city": "Heraklion Municipality",
+    "altitude_m": null,
+    "page": "OFI Crete F.C.",
+    "changes": []
+   },
+   "away": {
+    "club": "Kalamata",
+    "manager": "Panagiotis Christofileas",
+    "manager_since": null,
+    "vacant": false,
+    "squad_size": 33,
+    "on_loan": 0,
+    "ground": "Kalamata Municipal Stadium",
+    "capacity": 4496.0,
+    "city": "Kalamata Municipality",
+    "altitude_m": null,
+    "page": "Kalamata F.C.",
+    "changes": []
+   },
+   "kickoff": "2026-12-20T17:30:00+01:00",
+   "facts": [
+    "Kalamata: promoted last season"
+   ]
+  },
+  {
+   "home": {
+    "club": "Aris",
+    "manager": "Michalis Grigoriou",
+    "manager_since": "2026-02-26",
+    "vacant": false,
+    "squad_size": 33,
+    "on_loan": 4,
+    "ground": "Kleanthis Vikelidis Stadium",
+    "capacity": 22800.0,
+    "city": "Thessaloniki Municipality",
+    "altitude_m": null,
+    "page": "Aris Thessaloniki F.C.",
+    "changes": []
+   },
+   "away": {
+    "club": "AEK Athens",
+    "manager": "Marko Nikolić",
+    "manager_since": "2025-07-01",
+    "vacant": false,
+    "squad_size": 30,
+    "on_loan": 7,
+    "ground": "Agia Sophia Stadium",
+    "capacity": 31100.0,
+    "city": "Nea Filadelfeia-Nea Chalkidona Municipality",
+    "altitude_m": null,
+    "page": "AEK Athens F.C.",
+    "changes": [
+     {
+      "day": "2026-12-18",
+      "club": "AEK Athens",
+      "what": "joined the squad",
+      "player": "Spyros Christakopoulos"
+     },
+     {
+      "day": "2026-12-18",
+      "club": "AEK Athens",
+      "what": "joined the squad",
+      "player": "Argyris Argyriou"
+     }
+    ]
+   },
+   "kickoff": "2026-12-20T18:30:00+01:00",
+   "facts": [
+    "AEK Athens: Spyros Christakopoulos joined the squad",
+    "AEK Athens: Argyris Argyriou joined the squad",
+    "AEK Athens: 2nd so far (Super League)"
+   ]
   }
  ],
  "changes": [
@@ -1796,6 +1605,96 @@
    "player": "Adrián Pérez"
   },
   {
+   "day": "2026-12-19",
+   "club": "FK Jablonec",
+   "what": "left the squad",
+   "player": "Sebastian Nebyla"
+  },
+  {
+   "day": "2026-12-19",
+   "club": "Jablonec",
+   "what": "left the squad",
+   "player": "Sebastian Nebyla"
+  },
+  {
+   "day": "2026-12-19",
+   "club": "Kawasaki Frontale",
+   "what": "left the squad",
+   "player": "Yu Kobayashi"
+  },
+  {
+   "day": "2026-12-19",
+   "club": "Luton",
+   "what": "joined the squad",
+   "player": "Nathan Bishop"
+  },
+  {
+   "day": "2026-12-19",
+   "club": "Malaga",
+   "what": "joined the squad",
+   "player": "Ramón"
+  },
+  {
+   "day": "2026-12-19",
+   "club": "Malaga",
+   "what": "joined the squad",
+   "player": "Haitam"
+  },
+  {
+   "day": "2026-12-19",
+   "club": "Malaga",
+   "what": "left the squad",
+   "player": "Ramón Enríquez"
+  },
+  {
+   "day": "2026-12-19",
+   "club": "Malaga",
+   "what": "left the squad",
+   "player": "Haitam Abaida"
+  },
+  {
+   "day": "2026-12-19",
+   "club": "Motherwell",
+   "what": "joined the squad",
+   "player": "Tobi Oluwayemi"
+  },
+  {
+   "day": "2026-12-19",
+   "club": "Málaga",
+   "what": "joined the squad",
+   "player": "Ramón"
+  },
+  {
+   "day": "2026-12-19",
+   "club": "Málaga",
+   "what": "joined the squad",
+   "player": "Haitam"
+  },
+  {
+   "day": "2026-12-19",
+   "club": "Málaga",
+   "what": "left the squad",
+   "player": "Ramón Enríquez"
+  },
+  {
+   "day": "2026-12-19",
+   "club": "Málaga",
+   "what": "left the squad",
+   "player": "Haitam Abaida"
+  },
+  {
+   "day": "2026-12-19",
+   "club": "Plzen",
+   "what": "joined the squad",
+   "player": "Sebastian Nebyla"
+  },
+  {
+   "day": "2026-12-19",
+   "club": "Viktoria Plzen",
+   "what": "joined the squad",
+   "player": "Sebastian Nebyla"
+  },
+  {
    "day": "2026-12-18",
    "club": "AEK Athens",
    "what": "joined the squad",
@@ -1902,98 +1801,6 @@
    "club": "Chapecoense",
    "what": "joined the squad",
    "player": "Guilherme Parede"
-  },
-  {
-   "day": "2026-12-18",
-   "club": "Chapecoense",
-   "what": "left the squad",
-   "player": "Vinicius Balieiro"
-  },
-  {
-   "day": "2026-12-18",
-   "club": "Chapecoense",
-   "what": "left the squad",
-   "player": "Bruno Tubarão"
-  },
-  {
-   "day": "2026-12-18",
-   "club": "Chapecoense",
-   "what": "left the squad",
-   "player": "Matheus Aurélio"
-  },
-  {
-   "day": "2026-12-18",
-   "club": "Chapecoense",
-   "what": "left the squad",
-   "player": "Kainã"
-  },
-  {
-   "day": "2026-12-18",
-   "club": "Chapecoense",
-   "what": "left the squad",
-   "player": "Dylan Borrero"
-  },
-  {
-   "day": "2026-12-18",
-   "club": "Chapecoense",
-   "what": "left the squad",
-   "player": "Bruno Pacheco"
-  },
-  {
-   "day": "2026-12-18",
-   "club": "Columbus Crew",
-   "what": "left the squad",
-   "player": "Steven Moreira"
-  },
-  {
-   "day": "2026-12-18",
-   "club": "Coritiba",
-   "what": "left the squad",
-   "player": "Rodrigo Moledo"
-  },
-  {
-   "day": "2026-12-18",
-   "club": "Coritiba",
-   "what": "left the squad",
-   "player": "Joaquín Lavega"
-  },
-  {
-   "day": "2026-12-18",
-   "club": "Coritiba",
-   "what": "left the squad",
-   "player": "Keiller"
-  },
-  {
-   "day": "2026-12-18",
-   "club": "Coritiba",
-   "what": "left the squad",
-   "player": "Fabricio Bustos"
-  },
-  {
-   "day": "2026-12-18",
-   "club": "Coritiba",
-   "what": "left the squad",
-   "player": "Keno"
-  },
-  {
-   "day": "2026-12-18",
-   "club": "Coritiba",
-   "what": "left the squad",
-   "player": "Richard"
-  },
-  {
-   "day": "2026-12-18",
-   "club": "Coritiba",
-   "what": "left the squad",
-   "player": "Renato Marques"
-  },
-  {
-   "day": "2026-12-18",
-   "at": "2026-12-18T00:30+00:00",
-   "club": "Dundee",
-   "what": "manager",
-   "from": "Steven Pressley",
-   "to": "David Longwell"
   }
  ],
  "clubs_known": 476
