@@ -287,7 +287,7 @@ def run(now: datetime | None = None) -> dict:
                           "hl": e["hl"], "al": e["al"], "market": m, "sel": s, "label": label(e, m, s), "odds": cell["odds"],
                           "book": cell["book"], "c": round(c, 4), "fair": round(cell["fair"], 4), "p": round(p, 4),
                           "edge": round(ed, 4), "bar": round(bar, 4), "pass": ok, "kelly": round(S.kelly(p, c), 4),
-                          "size": round(size, 4), "R": round(R, 4), "R_annual": round(min(S.annual(R, days), 1e9), 2), "days": round(days, 2)})
+                          "size": round(size, 4), "R": round(R, 4), "R_day": round(S.per_day(R, days), 5), "days": round(days, 2)})
     # one match is one theme: its stakes together stay under the cap
     passing = [c for c in cards if c["pass"]]
     capped = S.cap({i: c["size"] for i, c in enumerate(passing)}, {i: c["event"] for i, c in enumerate(passing)}, THEME_CAP)
@@ -300,7 +300,7 @@ def run(now: datetime | None = None) -> dict:
     doc = {"at": now.isoformat(timespec="minutes"), "version": VERSION, "level": rec["level"], "level_words": rec["level_words"],
            "model_error": rec["model_error"], "kelly": KELLY_STRONG if rec["level"] >= 3 else KELLY, "theme_cap": THEME_CAP,
            "max_drawdown": MAX_DRAWDOWN, "priced": len(cards), "matches": len({c["event"] for c in cards}),
-           "picks": sorted(passing, key=lambda c: -c["R_annual"]), "near": near}
+           "picks": sorted(passing, key=lambda c: -c["R_day"]), "near": near}
     (APP / "today.json").write_text(json.dumps(doc, separators=(",", ":")))
     (APP / "record.json").write_text(json.dumps({**rec, "bias": flb, "base_built": base.get("built"), "base_matches": base.get("matches")},
                                                 separators=(",", ":")))
