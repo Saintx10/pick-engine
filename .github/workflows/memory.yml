@@ -1,0 +1,43 @@
+name: THE MEMORY (build now; the night run builds it every night too)
+
+# 19 Dec 2026: 30+ seasons per club and competition (football-data.co.uk, engsoccerdata, ESPN) and every
+# international since 1872 (martj42), written to app/memory for the phones. Run by hand after a change.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: machine
+  cancel-in-progress: false
+
+jobs:
+  memory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/cache@v4
+        with:
+          path: data/history
+          key: history-${{ github.run_id }}
+          restore-keys: history-
+      - run: pip install -r requirements.txt
+      - run: python -m machine.memory
+      - run: python -m thefinch.run base
+        continue-on-error: true
+      - name: Save
+        run: |
+          git config user.name "the-machine"
+          git config user.email "the-machine@users.noreply.github.com"
+          git add app/memory data/finch/base.json || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Memory: $(TZ=Africa/Lagos date +%F)"
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; echo "push failed (try $i)"; sleep 20; done; exit 1

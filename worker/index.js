@@ -4,7 +4,7 @@
 //   /api/headlines  raw headlines about a club, for the night run's team-news reading (needs AGENT_KEY when set)
 //   /api/e          anonymous usage events (ops.js)
 //   /api/admin/*    the admin console's API, behind an admin session (ops.js)
-//   /api/ask        talk to THE MIND's five agents (mind.js); /api/word the football dictionary (lexicon.js)
+//   /api/word       the football dictionary (lexicon.js); ASK now answers on the phone, from THE MEMORY
 // Hourly and nightly alarms dispatch the Machine's runs on GitHub Actions; the agents' hourly duties run here.
 import * as OPS from "./ops.js";
 import * as MIND from "./mind.js";
@@ -13,7 +13,7 @@ import ADMIN_HTML from "./admin.html";
 // ------------------------------------------------------------------ helpers
 // The worker's own version, raised with every change to it, and the app's (app/sw.js). /api/version shows both,
 // so a deploy can be checked on the live site without the Cloudflare dashboard.
-const BUILD = "2026-12-18.1", APP_CACHE = "blackbox-v48";
+const BUILD = "2026-12-19.1", APP_CACHE = "blackbox-v49";
 
 async function cachedFetch(url, ttl, ctx, as = "json") {
   const key = new Request("https://vigil-cache.internal/" + encodeURIComponent(url));
@@ -885,12 +885,6 @@ export default {
       await ready(env);
       try { const m = await OPS.mind(env); Object.assign(m, await MIND.minds(env)); return respond(m, 30); }
       catch { return respond({ agents: [], brains: [], people: null }, 30); }
-    }
-    if (p === "/api/ask" && request.method === "POST") {   // talk to the agents: a few questions a minute per address
-      if (OPS.limited("ask" + w, 8)) return OPS.json({ error: "slow down" }, 429);
-      let b; try { b = await request.json(); } catch { return OPS.json({ error: "body" }, 400); }
-      await ready(env);
-      return OPS.json(await MIND.ask(env, b));
     }
     if (p === "/api/word") return respond((await MIND.lookup(env, url.searchParams.get("t") || "")) || { error: "unknown" }, 3600);
     // which version of Blackbox is live (17 Dec 2026): Cloudflare's own id and time for this deploy, and the app's

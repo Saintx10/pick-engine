@@ -81,12 +81,14 @@ Night reports are filed with the worker (`AGENT_KEY`) and kept out of the reposi
   counts how many slips hold it today (the pulse), and every live call is settled into a record.
 
 ### Secrets to set
+Hard rule (Admin, 19 Dec 2026): no paid APIs or keys. Every data source is free and keyless
+(ESPN, football-data.co.uk, Wikipedia, FPL, the open international results). The only secrets are our own:
+
 | Where | Name | What for |
 |---|---|---|
 | Cloudflare (worker) | `ADMIN_KEY` | the admin passphrase for `/admin` |
 | Cloudflare + GitHub Actions | `AGENT_KEY` | the night run files agent reports; unlocks `/api/headlines` |
 | Cloudflare | `GH_TOKEN` | the alarm that starts the night run |
-| GitHub Actions | `ODDS_API_KEY`, `FOOTBALL_DATA_ORG_KEY` | data feeds |
 
 The repository is public (free Actions minutes), so anything committed is public. Keep private things in D1 or secrets.
 Every pull request runs `.github/workflows/tests.yml`: the Python tests, a lint for broken code, every app script

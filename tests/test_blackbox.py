@@ -66,9 +66,13 @@ def test_r21_backed_by_the_pattern_held_everywhere_then_the_surest():
     assert [c["id"] for c in m["calls"]] == ["over-under-over-1-5", "1x2-home"]
     assert m["pick"]["id"] == "over-under-over-1-5" and m["pick"]["held"] == 12 and m["pick"]["price"] == round(1 / 0.70, 2)
     assert m["story"] == "H win, two or three goals, one side kept out"
-    # 18 Dec 2026: no odds floor; a short bookmaker price is only the price to play it at
-    m = SL.decide(bb, by_id, "H", "A", quotes={"over-under-over-1-5": {"median": 1.22}}, sims=sims(shares, story=2))
-    assert m["pick"]["id"] == "over-under-over-1-5" and m["pick"]["price"] == 1.22 and m["pick"]["priced_by"] == "bookmakers"
+    # 19 Dec 2026: the pick is played at a real bookmaker price of 1.30 or more whenever one qualifies
+    q = {"over-under-over-1-5": {"best": 1.22, "book": "Bet365"}, "1x2-home": {"best": 1.72, "book": "DraftKings"}}
+    m = SL.decide(bb, by_id, "H", "A", quotes=q, sims=sims(shares, story=2))
+    assert m["pick"]["id"] == "1x2-home" and m["pick"]["price"] == 1.72 and m["pick"]["priced_by"] == "DraftKings" and m["pick"]["real"]
+    # no real price at all: the Machine's own fair price, marked as not a bookmaker's
+    m = SL.decide(bb, by_id, "H", "A", quotes={"over-under-over-1-5": {"best": 1.22, "book": "Bet365"}}, sims=sims(shares, story=2))
+    assert m["pick"]["id"] == "1x2-home" and not m["pick"]["real"] and m["pick"]["priced_by"] == "the Machine"
     assert SL.decide({"chances": {"1x2-home": 0.45}}, by_id, "H", "A", sims=sims(shares, story=2))["pick"] is None
 
 

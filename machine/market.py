@@ -183,6 +183,39 @@ PLAYER_BETS = {"Anytime Goal Scorer": "anytime-goalscorer", "First Goal Scorer":
                "Last Goal Scorer": "last-goalscorer"}
 
 
+# DraftKings' handicap line (machine/espnodds.py): "Home -1.5" -> the catalog market that wins on exactly the same
+# scores. Half lines only: whole and quarter lines refund, and no catalog market settles that way.
+_SIGS: dict | None = None
+
+
+def _sig(win) -> tuple:
+    return tuple(bool(win(h, a)) for h in range(10) for a in range(10))
+
+
+def _asian(v: str):
+    global _SIGS
+    m = re.fullmatch(r"(Home|Away) ([+-]?\d+(?:\.\d+)?)", v.strip())
+    if not m or float(m.group(2)) % 1 != 0.5:
+        return None
+    if _SIGS is None:
+        import json
+        from pathlib import Path
+        _SIGS = {}
+        for e in json.loads((Path(__file__).parent / "catalog" / "markets.json").read_text()):
+            r = e.get("rule") or {}
+            if "win" not in r or "push" in r or not e.get("is_supported") or e.get("live_only"):
+                continue
+            try:
+                _SIGS.setdefault(_sig(lambda h, a, w=r["win"]: eval(w, {"__builtins__": {}}, {"hg": h, "ag": a, "tg": h + a})), e["id"])
+            except Exception:
+                continue
+    x, home = float(m.group(2)), m.group(1) == "Home"
+    return _SIGS.get(_sig(lambda h, a: (h + x > a) if home else (a + x > h)))
+
+
+BET_MAP["Asian Handicap"] = _asian
+
+
 def _group(value: str) -> str:
     """Values that form one complete set inside a bookmaker's bet."""
     m = re.search(r"([+-]?\d+(?:\.\d+)?)\s*$", value)
@@ -217,7 +250,7 @@ def parse_odds(odds_response: list) -> dict:
     """-> {catalog_id: {"best", "median", "books", "novig"}}. The no-vig chance is
     worked out inside each bookmaker's own complete set of outcomes, then the
     median is taken across bookmakers."""
-    quotes, novig = defaultdict(list), defaultdict(list)
+    quotes, novig, who = defaultdict(list), defaultdict(list), {}
     for item in odds_response:
         for bk in item.get("bookmakers", []):
             for bet in bk.get("bets", []):
@@ -251,9 +284,11 @@ def parse_odds(odds_response: list) -> dict:
                         if not cid:
                             continue
                         quotes[cid].append(odd)
+                        if odd > who.get(cid, (0, ""))[0]:
+                            who[cid] = (odd, bk.get("name") or "")
                         if fair is not None:
                             novig[cid].append(fair[i])
-    return {k: {"best": max(v), "median": round(float(np.median(v)), 3), "books": len(v),
+    return {k: {"best": max(v), "median": round(float(np.median(v)), 3), "books": len(v), "book": who.get(k, (0, ""))[1],
                 "novig": float(np.median(novig[k])) if novig.get(k) else None}
             for k, v in quotes.items()}
 

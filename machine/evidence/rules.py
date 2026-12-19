@@ -22,9 +22,9 @@ def current() -> dict:
     from ..doctrine.lang import current as doctrine
     return {
         "doctrine": doctrine().text(principles=False),     # principles change no rule
-        "machine": {"pick_bar_from": "the Doctrine's SPEAK statement", "choose_by": _choose_by(), "decides_by": "R27 (18 Dec 2026): brain v2 (machine/blackbox/live2.py) reads the match; of the calls more likely to land than not, after THE LOOP's correction (machine/loop.py, one for every kind of bet), R28: the clearest thing the match says (its lift above an ordinary match x its chance), never a near-certainty that says nothing; no odds floor, no favourite, no bet type preferred; no bookmaker numbers in the choice; the Jury is a second opinion",
+        "machine": {"pick_bar_from": "the Doctrine's SPEAK statement", "choose_by": _choose_by(), "decides_by": "R27 (18 Dec 2026): brain v2 (machine/blackbox/live2.py) reads the match; of the calls more likely to land than not, after THE LOOP's correction (machine/loop.py, one for every kind of bet), R28: the clearest thing the match says (its lift above an ordinary match x its chance); R29 (19 Dec 2026): only at a real bookmaker price (DraftKings or Bet365, free via ESPN) of 1.30 or more, the Machine's own price only when no book prices any call (and then said plainly); no favourite, no bet type preferred; the Jury is a second opinion",
                     "scale": "the chance the bet wins (R18: x (1 - refund))",
-                    "pick_chooses": "R27: the brain's four readings x three tempos, simulated (machine/sim); a call must be backed by the pattern and hold in all 12 scenarios; the price is the bookmaker's if known, else the fair 1/chance; of those raised above an ordinary match, the clearest ((chance - ordinary chance) x chance)",
+                    "pick_chooses": "R27: the brain's four readings x three tempos, simulated (machine/sim); a call must be backed by the pattern and hold in all 12 scenarios; the price is the bookmaker's (R29: real, 1.30 or more) and the Machine's own 1/chance only when no book prices the match, labelled as such; of those raised above an ordinary match, the clearest ((chance - ordinary chance) x chance); the correct score is the likeliest score that agrees with the pick",
                     "learns_by": "THE LOOP: every night at 00:00 Lagos it forgets and relives every recorded day blind; it learns only echo and lean, never market, team or price",
                     "sim": {"pattern": _sim("PATTERN"), "backed": _simroot("BACKED"), "holds": _simroot("HOLDS"),
                             "tempos": _simroot("TEMPOS"), "n": _sim("N_LIVE"), "engine": _engine()},
@@ -50,7 +50,7 @@ def _tickets() -> dict:
     """R23 (11 Dec 2026, Michael): the old products went; two tickets a day (machine/tickets.py)."""
     from .. import tickets as TK
     return {"made": "once a day, never changed; one leg per match; graded from the options' results",
-            "leg_odds": f"the Machine's own price, {TK.MARGIN} / chance; no floor (R27)",
+            "leg_odds": f"R29: a real bookmaker price for that exact market (DraftKings or Bet365 via ESPN), {TK.FLOOR} or more",
             "leg_chance": "the lower of the main and worst-case simulation, through THE LOOP (R27: one correction for every kind of bet, adopted only when it reads the replayed days better blind)",
             "chooses": "exact search: the legs with the highest chance that all land, total odds in the window",
             "mix": f"R24: at most {TK.SAME_KIND} legs of one kind ({', '.join(TK.KINDS)}) unless no mixed ticket fits",

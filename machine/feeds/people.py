@@ -14,17 +14,14 @@
 from __future__ import annotations
 
 import json
-import os
-import time
 import urllib.request
-from datetime import date, datetime, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DIR = ROOT / "data" / "v1" / "feeds"
 COACHES = DIR / "coaches.json"
 INJURIES = DIR / "injuries.json"
-FDO = "https://api.football-data.org/v4"
 COMPS = ["PL", "ELC", "PD", "SA", "BL1", "FL1", "DED", "PPL", "CL", "BSA"]
 FPL = "https://fantasy.premierleague.com/api/bootstrap-static/"
 ALIAS = {"FC Bayern München": "Bayern Munich", "Deportivo Alavés": "Alaves", "Club Atlético de Madrid": "Ath Madrid",
@@ -65,43 +62,8 @@ def _hist_name(name: str, league: str | None = None) -> str | None:
 
 
 def coaches() -> dict:
-    key = os.environ.get("FOOTBALL_DATA_ORG_KEY")
-    if not key:
-        return {"ok": False, "why": "no FOOTBALL_DATA_ORG_KEY"}
-    book = _load(COACHES, {})
-    today = date.today().isoformat()
-    seen, changed, tonight = 0, [], {}
-    for k, comp in enumerate(COMPS):
-        if k and k % 9 == 0:
-            time.sleep(62)                            # the free tier allows 10 calls a minute
-        try:
-            body = _get(f"{FDO}/competitions/{comp}/teams", {"X-Auth-Token": key})
-        except Exception as exc:
-            print("coaches", comp, repr(exc)[:120])
-            continue
-        for t in body.get("teams", []):
-            coach = (t.get("coach") or {}).get("name")
-            club = _hist_name(t["name"]) or _hist_name(t.get("shortName") or "")
-            if not (coach and club):
-                continue
-            if tonight.setdefault(club, t["id"]) != t["id"]:
-                tonight[club] = None              # two clubs claim one name: trust neither
-                continue
-            seen += 1
-            old = book.get(club) or {}
-            if old.get("coach") != coach:
-                if old.get("coach"):
-                    changed.append({"club": club, "from": old["coach"], "to": coach})
-                book[club] = {"coach": coach, "since_seen": today if old.get("coach") else old.get("since_seen", today),
-                              "previous": old.get("coach")}
-            book[club]["checked"] = today
-    for club, tid in tonight.items():            # undo a name two clubs claimed
-        if tid is None:
-            book.pop(club, None)
-            changed = [c for c in changed if c["club"] != club]
-    DIR.mkdir(parents=True, exist_ok=True)
-    COACHES.write_text(json.dumps(book, indent=1, ensure_ascii=False))
-    return {"ok": seen > 0, "clubs": seen, "changes": changed}
+    """Managers now come from Wikipedia (machine/feeds/wiki.py), keyless; football-data.org needed a key."""
+    return {"ok": False, "why": "managers come from Wikipedia (keyless)"}
 
 
 def managers_now() -> dict:
@@ -143,21 +105,8 @@ def absences(club: str | None) -> list[dict]:
 
 
 def referees(day: str, until: str) -> list[dict]:
-    key = os.environ.get("FOOTBALL_DATA_ORG_KEY")
-    if not key:
-        return []
-    try:
-        body = _get(f"{FDO}/matches?dateFrom={day}&dateTo={until}", {"X-Auth-Token": key})
-    except Exception as exc:
-        print("referees", repr(exc)[:120])
-        return []
-    out = []
-    for m in body.get("matches", []):
-        refs = [r["name"] for r in m.get("referees", []) if r.get("type") in (None, "REFEREE")]
-        if refs:
-            out.append({"home": m["homeTeam"]["name"], "away": m["awayTeam"]["name"], "kickoff": m["utcDate"], "referee": refs[0]})
-    return out
-
+    from ..ingestors import referees as R        # ESPN match summaries, free and keyless
+    return R.matches(day, until) or []
 
 def apply(dossiers: list[dict], day: str, until: str) -> dict:
     """Tonight's referees and absences into the match files. Returns how many matches got each."""

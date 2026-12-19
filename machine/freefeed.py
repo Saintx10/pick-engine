@@ -5,8 +5,8 @@ Speaks the same language as the old API-Football client (.get(endpoint,
 doesn't change:
 
     fixtures   ESPN's public scoreboards, one per league (free, no key)
-    odds       The Odds API (match result and over/under 2.5): one call per
-               league per day within the monthly credit allowance, cached
+    odds       ESPN's match summary: DraftKings and Bet365 prices (free, no key;
+               machine/espnodds.py), cached for the run
     injuries   none here: the headline and press-conference reader covers them
     lineups    the player memory (ESPN) predicts the XI; ESPN confirms it an
                hour before kickoff (finch.teamsheet)
@@ -124,28 +124,23 @@ class FreeFeed:
         return out
 
     # ------------------------------------------------------------ odds
-    def _events(self, lid: int) -> list:
-        p = self.cache / f"oddsapi_{lid}.json"
+    def odds(self, fixture: int) -> list:
+        """Real prices from ESPN's match summary (DraftKings, Bet365): free, no key (machine/espnodds.py)."""
+        from . import espnodds
+        f = None
+        for d in (self.day, (date.fromisoformat(self.day) + timedelta(days=1)).isoformat()):
+            f = next((x for x in self.fixtures(d) if x["fixture"]["id"] == int(fixture)), None)
+            if f:
+                break
+        e = (f or {}).get("_espn") or {}
+        if not e.get("id"):
+            return []
+        p = self.cache / f"espnodds_{e['id']}.json"
         if p.exists():
             return json.loads(p.read_text())
-        from .ingestors import odds_api
-        ev = odds_api.snapshot([lid], "free-feed")
-        p.write_text(json.dumps(ev))
-        return ev
-
-    def odds(self, fixture: int) -> list:
-        from .teams import match
-        f = next((x for x in self.fixtures(self.day) if x["fixture"]["id"] == int(fixture)), None)
-        if f is None:   # a fixture from the day after midnight
-            nxt = (date.fromisoformat(self.day) + timedelta(days=1)).isoformat()
-            f = next((x for x in self.fixtures(nxt) if x["fixture"]["id"] == int(fixture)), None)
-        if f is None:
-            return []
-        h, a = f["teams"]["home"]["name"], f["teams"]["away"]["name"]
-        for ev in self._events(f["league"]["id"]):
-            if match(h, [ev["home"]]) and match(a, [ev["away"]]):
-                return [{"bookmakers": [_book(b, ev) for b in ev.get("bookmakers", [])]}]
-        return []
+        out = espnodds.odds(e["slug"], e["id"])
+        p.write_text(json.dumps(out))
+        return out
 
     # ------------------------------------------------------------ the interface
     def get(self, endpoint: str, reserve: int = 0, **params) -> list:
@@ -168,18 +163,3 @@ def _int(v):
     except (TypeError, ValueError):
         return None
 
-
-def _book(b: dict, ev: dict) -> dict:
-    """An Odds API bookmaker in API-Football's shape."""
-    bets = []
-    for m in b.get("markets", []):
-        if m["key"] == "h2h":
-            vals = []
-            for o in m["outcomes"]:
-                v = "Home" if o["name"] == ev["home"] else "Away" if o["name"] == ev["away"] else "Draw"
-                vals.append({"value": v, "odd": str(o["price"])})
-            bets.append({"id": 1, "name": "Match Winner", "values": vals})
-        elif m["key"] == "totals":
-            bets.append({"id": 5, "name": "Goals Over/Under",
-                         "values": [{"value": f"{o['name']} {o.get('point')}", "odd": str(o["price"])} for o in m["outcomes"]]})
-    return {"name": b.get("title") or b.get("key"), "bets": bets}

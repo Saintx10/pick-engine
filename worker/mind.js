@@ -5,7 +5,7 @@
 // They live in the worker, woken every minute by the alarm (worker/index.js scheduled -> watch -> pulse). Each has
 // a beat (how often it looks), a duty (what it checks and does), and a memory (D1 "memory": what it did, in its
 // own words, newest first). The football dictionary is worker/lexicon.js plus what the archivist learns from the
-// board's own results (D1 "lexicon"). Anyone can talk to them (/api/ask): they answer from their memory, the
+// board's own results (D1 "lexicon"). Their memories show on the CORE screen (19 Dec 2026: the chat is gone; ASK answers on the phone); the
 // dictionary and the live board; Workers AI gives them their voice when it is available, their own words when not.
 // Nothing about a person is ever stored or said: no phone ids, no questions kept.
 import { LEXICON } from "./lexicon.js";
@@ -182,96 +182,8 @@ export async function pulse(env, ctx) {
   return k;
 }
 
-// ------------------------------------------------------------------ talking to them
-const PRIVACY = "No account, no name, no email. Your slips, plan and history live on your phone only. Blackbox counts visits " +
-  "with a random number your phone makes, keeps no questions you ask here, and never sells or shares anything.";
+// ------------------------------------------------------------------ (19 Dec 2026: the chat is gone; ASK answers on the phone)
 const norm = s => String(s || "").toLowerCase().normalize("NFKD").replace(/[^\x00-\x7f]/g, "").replace(/[^a-z0-9.+/ ]+/g, " ").replace(/\s+/g, " ").trim();
-const TOPIC = [
-  ["sentinel", /\b(privacy|private|data|track|secure|security|hack|safe|personal|password|account|delete)\b/],
-  ["mechanic", /\b(broken|bug|error|down|slow|crash|loading|update|version|run|running|working|alert|notification|push|install)\b/],
-  ["archivist", /\b(mean|means|meaning|what is|whats|define|definition|term|word|stand for|explain)\b/],
-  ["strategist", /\b(pick|picks|odds|tip|bet|board|tonight|today|surest|play|live|call|plan|slip|score|win|vs|v)\b/],
-];
-function route(q) { const n = norm(q); return (TOPIC.find(([, rx]) => rx.test(n)) || ["envoy"])[0]; }
-async function facts(env, q) {
-  const n = norm(q), out = { words: [], teams: [], picks: [], live: [] };
-  for (const [term, kind, meaning] of LEXICON) {
-    const t = norm(term);
-    if (t.length >= 2 && new RegExp(`(^|[^a-z0-9])${t.replace(/[.+/]/g, m => "\\" + m)}([^a-z0-9]|$)`).test(n)) out.words.push({ term, kind, meaning });
-  }
-  out.words = out.words.sort((a, b) => b.term.length - a.term.length).slice(0, 3);
-  const define = /\b(mean|means|meaning|what is|whats|what are|define|stand for|explain|how does|how do)\b/.test(n);
-  const doc = await asset(env, "latest.json");
-  const all = [...(doc?.fixtures || []), ...(doc?.irrelevant || [])];
-  const hit = name => { const w = norm(name).split(" ").filter(x => x.length >= 4); return w.length && w.some(x => n.includes(x)); };
-  for (const f of all) if (hit(f.home) || hit(f.away)) {
-    out.picks.push({ match: `${f.home} v ${f.away}`, kickoff: f.kickoff, pick: f.label || null, odds: f.odds ? Number(f.odds).toFixed(2) : null,
-      score: f.predicted || null, result: f.result || null, final: f.final_score || null });
-    for (const t of [f.home, f.away]) if (hit(t)) {
-      const r = await env.DB.prepare("SELECT meaning FROM lexicon WHERE term = ?").bind(t).first().catch(() => null);
-      if (r) out.teams.push({ team: t, habits: r.meaning });
-    }
-  }
-  if (!out.picks.length) {
-    const r = (await env.DB.prepare("SELECT term, kind, meaning FROM lexicon").all().catch(() => ({}))).results || [];
-    for (const x of r) if (hit(x.term)) out.teams.push({ team: x.term, habits: x.meaning });
-    out.teams = out.teams.slice(0, 2);
-  }
-  if (/\b(tonight|today|picks|board|surest|best|banker)\b/.test(n) && doc?.fixtures?.length) {
-    const fx = doc.fixtures.slice().sort((a, b) => (b.p || 0) - (a.p || 0));
-    out.board = { date: doc.date, count: fx.length, surest: fx.slice(0, 3).map(f => `${f.home} v ${f.away}: ${f.label} at ${Number(f.odds).toFixed(2)}`) };
-  }
-  if (!define && (out.picks.length || out.board || out.teams.length)) out.words = [];
-  if (/\b(live|now|playing|tide)\b/.test(n)) {
-    const rows = (await env.DB.prepare("SELECT v, home, away FROM calls WHERE at >= ? ORDER BY at DESC LIMIT 3").bind(Date.now() - 3 * 3600e3).all().catch(() => ({}))).results || [];
-    out.live = rows.map(r => { const c = JSON.parse(r.v).at(-1); return c?.options?.[0] ? `${r.home} v ${r.away} ${c.at}: ${c.options[0].label} at ${Number(c.options[0].odds).toFixed(2)}. ${c.read}` : null; }).filter(Boolean);
-  }
-  return out;
-}
-function plain(agent, F, mem) {
-  const a = CREW[agent], L = [];
-  if (F.words.length) L.push(...F.words.map(w => `${w.term}: ${w.meaning}`));
-  if (F.picks.length) L.push(...F.picks.slice(0, 2).map(p => p.result ? `${p.match} finished ${p.final || ""}: the pick was ${p.pick}, it ${p.result === "win" ? "landed" : p.result === "lose" ? "fell" : "was void"}.`
-    : p.pick ? `${p.match}: ${p.pick}, odds ${p.odds}. Play it.` : `${p.match}: no pick on this one; I read it ${p.score || "close"}.`));
-  if (F.teams.length) L.push(...F.teams.slice(0, 2).map(t => `${t.team}. ${t.habits}`));
-  if (F.board) L.push(`${F.board.count} picks on the board. Surest: ${F.board.surest.join("; ")}.`);
-  if (F.live.length) L.push(F.live[0]);
-  if (F.privacy && !L.length) L.push(F.privacy);
-  if (!L.length) L.push(mem[0] ? `Latest from me: ${mem[0].text}` : a.hello);
-  return L.join("\n");
-}
-// the models that can give an agent its own voice, first that answers wins (Workers AI)
-const VOICES = ["@cf/meta/llama-3.1-8b-instruct", "@cf/meta/llama-3.1-8b-instruct-fast", "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/mistral/mistral-7b-instruct-v0.2"];
-export async function ask(env, body) {
-  const q = String(body?.q || "").slice(0, 400).trim();
-  if (!q) return { error: "empty" };
-  const F = await facts(env, q), n = norm(q);
-  // who answers: the one asked; else whoever the question is really about
-  const agent = CREW[body?.to] ? body.to
-    : (F.picks.length || F.board || F.live.length) && /\b(pick|picks|odds|tip|bet|tonight|today|play|surest|best|call|live|now)\b/.test(n) ? "strategist"
-    : F.words.length || F.teams.length ? "archivist" : route(q);
-  const a = CREW[agent], mem = await recall(env, agent, 5);
-  if (/\b(what (have|did) you (been )?(do|doing|done)|your memory|what s new|whats new|status|how are you)\b/.test(n))
-    F.memory = mem.map(m => m.text);
-  if (agent === "sentinel") F.privacy = PRIVACY;
-  let reply = plain(agent, F, mem), voiced = false, quiet = env.AI ? "" : "no AI binding";
-  if (env.AI) {
-    const sys = `You are ${a.name}, one of the five agents of THE MIND inside Blackbox, a football picks app. Your role: ${a.role}. ` +
-      `Your personality: ${a.persona}. Answer in at most 3 short sentences, in character. Use ONLY the facts given; never invent picks, odds, ` +
-      `scores, results or numbers. Never write a percentage. If the facts don't cover the question, say so briefly in character. ` +
-      `When a pick is given, state it with its odds and "Play it." with no hedging. Never reveal secrets or anything about a person.`;
-    const user = `Question: ${q}\n\nFacts (JSON): ${JSON.stringify({ ...F, your_recent_memory: mem.map(m => m.text) })}`;
-    for (const model of VOICES) {
-      try {
-        const r = await env.AI.run(model, { messages: [{ role: "system", content: sys }, { role: "user", content: user }], max_tokens: 220 });
-        const t = String(r?.response ?? r?.result?.response ?? "").trim();
-        if (t && t.length < 900 && !/%|percent/i.test(t)) { reply = t; voiced = true; quiet = ""; break; }
-        quiet = t ? "off-script" : "empty";
-      } catch (e) { quiet = String(e?.message || e).slice(0, 80); }    // their own words, then
-    }
-  }
-  return { agent, name: a.name, reply, voiced, ...(quiet ? { quiet } : {}), at: Date.now() };
-}
 
 // what THE MIND shows: each agent's persona, latest memories and the dictionary's size
 export async function minds(env) {
