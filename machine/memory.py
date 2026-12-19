@@ -221,8 +221,9 @@ def eras(L: pd.DataFrame, wk: dict) -> dict:
     x = L.merge(who.drop_duplicates(["date", "team"]), on=["date", "team"], how="left").sort_values("date")
     x["mgr"] = x.groupby("team")["mgr"].ffill(limit=6)
     for team, w in wk.items():
-        if w.get("manager") and w.get("manager_since"):
-            x.loc[(x.team == team) & (x.date >= w["manager_since"]), "mgr"] = w["manager"]
+        since = pd.to_datetime(str(w.get("manager_since") or "").replace("-00", "-01"), errors="coerce")
+        if w.get("manager") and pd.notna(since):  # Wikipedia sometimes knows only the month
+            x.loc[(x.team == team) & (x.date >= since), "mgr"] = w["manager"]
     x = x.dropna(subset=["mgr"])
     out = {}
     for team, g in x.groupby("team"):

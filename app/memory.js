@@ -85,7 +85,7 @@ async function fillMem() {
 // ------------------------------------------------------------ ASK: answered from the memory, in the Machine's admin's voice
 // Measured, exact, courteous. Counts in words and "x of y", never a percentage (Admin rule).
 const ORD = k => k + (k % 100 >= 11 && k % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][k % 10] || "th");
-const MONTH = d => d ? new Date(d + "T12:00:00Z").toLocaleString("en-GB", {month: "long", year: "numeric", timeZone: "UTC"}) : "";
+const MONTH = d => d ? new Date(d.replace(/-00$/, "-01") + "T12:00:00Z").toLocaleString("en-GB", {month: "long", year: "numeric", timeZone: "UTC"}) : "";
 const resW = (gf, ga) => gf > ga ? "won" : gf < ga ? "lost" : "drew";
 function said5(form) { return form.slice(-5).reverse().map(([, , o, v, gf, ga]) => `${resW(gf, ga)} ${gf}-${ga} ${v === "A" ? "at" : v === "N" ? "against" : "against"} ${o}`).join(", "); }
 function curSeason(p) { const s = (p.seasons || []).filter(x => x[1] === p.lg); return s.length ? s[0] : null; }
