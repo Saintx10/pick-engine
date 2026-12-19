@@ -180,6 +180,11 @@ def annual(r: float, days: float) -> float:
         return float("inf")
 
 
+def per_day(r: float, days: float) -> float:
+    """Return per day, (1+R)^(1/d) - 1: ranks exactly as the annual figure does without overflowing for same-day bets."""
+    return (1.0 + r) ** (1.0 / max(days, 0.05)) - 1.0
+
+
 # 17  the four levels of evidence
 LEVELS = ["no record yet", "a win rate", "a profit", "an edge with t above 3", "closing line value, out of sample"]
 
