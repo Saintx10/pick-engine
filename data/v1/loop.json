@@ -1,14 +1,14 @@
 {
- "learned_at": "2026-12-19T00:22+01:00",
- "days": 18,
- "rows": 5601,
+ "learned_at": "2026-12-19T15:39+01:00",
+ "days": 19,
+ "rows": 5618,
  "adopted": true,
- "lean": -0.1105,
- "echo": 0.8727,
- "replayed": 4148,
+ "lean": -0.113,
+ "echo": 0.8776,
+ "replayed": 4165,
  "blind": {
-  "said": 0.64276,
-  "loop": 0.64087
+  "said": 0.64258,
+  "loop": 0.64068
  },
  "path": [
   {
@@ -75,6 +75,11 @@
    "day": "2026-12-18",
    "lean": -0.1145,
    "echo": 0.8667
+  },
+  {
+   "day": "2026-12-19",
+   "lean": -0.1154,
+   "echo": 0.878
   }
  ],
  "why": "the replay read its past better than the brain's own chances"

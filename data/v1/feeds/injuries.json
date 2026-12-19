@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T23:05+00:00",
+ "updated": "2026-12-19T14:21+00:00",
  "clubs": {
   "Arsenal": [
    {
@@ -89,6 +89,14 @@
   ],
   "Brentford": [
    {
+    "player": "Kelleher",
+    "reason": "suspension",
+    "news": "Suspended until 30 Dec",
+    "chance": 0,
+    "minutes": 1380,
+    "starts": 16
+   },
+   {
     "player": "Collins",
     "reason": "injury",
     "news": "Knee injury - Expected back 26 Dec",
@@ -107,7 +115,7 @@
    {
     "player": "Hickey",
     "reason": "injury",
-    "news": "Hamstring injury - Expected back 19 Dec",
+    "news": "Hamstring injury - Unknown return date",
     "chance": 0,
     "minutes": 350,
     "starts": 3
@@ -115,7 +123,7 @@
    {
     "player": "Schuster",
     "reason": "injury",
-    "news": "Knock - Unknown return date",
+    "news": "Ankle injury - Unknown return date",
     "chance": 0,
     "minutes": 298,
     "starts": 3
@@ -131,7 +139,7 @@
    {
     "player": "Wilson",
     "reason": "injury",
-    "news": "Ankle injury - Expected back 19 Dec",
+    "news": "Hamstring injury - Unknown return date",
     "chance": 0,
     "minutes": 199,
     "starts": 2
@@ -491,22 +499,6 @@
   ],
   "Leeds": [
    {
-    "player": "Gudmundsson",
-    "reason": "doubtful",
-    "news": "Knock - 75% chance of playing",
-    "chance": 75,
-    "minutes": 983,
-    "starts": 12
-   },
-   {
-    "player": "Justin",
-    "reason": "doubtful",
-    "news": "Knock - 75% chance of playing",
-    "chance": 75,
-    "minutes": 1271,
-    "starts": 15
-   },
-   {
     "player": "Okafor",
     "reason": "injury",
     "news": "Thigh injury - Expected back 1 Jan",
@@ -521,14 +513,6 @@
     "chance": 0,
     "minutes": 379,
     "starts": 3
-   },
-   {
-    "player": "Calvert-Lewin",
-    "reason": "doubtful",
-    "news": "Knock - 75% chance of playing",
-    "chance": 75,
-    "minutes": 1299,
-    "starts": 15
    },
    {
     "player": "Mateo Joseph",
@@ -675,28 +659,20 @@
     "starts": 0
    },
    {
+    "player": "Burn",
+    "reason": "doubtful",
+    "news": "Ankle injury - 75% chance of playing",
+    "chance": 75,
+    "minutes": 777,
+    "starts": 9
+   },
+   {
     "player": "Livramento",
     "reason": "injury",
     "news": "Hamstring injury - Unknown return date",
     "chance": 0,
     "minutes": 183,
     "starts": 2
-   },
-   {
-    "player": "Elanga",
-    "reason": "doubtful",
-    "news": "Illness - 75% chance of playing",
-    "chance": 75,
-    "minutes": 629,
-    "starts": 7
-   },
-   {
-    "player": "Willock",
-    "reason": "doubtful",
-    "news": "Illness - 75% chance of playing",
-    "chance": 75,
-    "minutes": 844,
-    "starts": 11
    }
   ],
   "Nott'm Forest": [
