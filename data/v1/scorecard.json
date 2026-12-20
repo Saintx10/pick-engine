@@ -1,45 +1,45 @@
 {
- "built": "2026-12-20T00:07+01:00",
+ "built": "2026-12-21T00:08+01:00",
  "rules": "R29",
  "products": {
   "Machine": {
    "verdict": {
-    "graded": 39,
+    "graded": 77,
     "needed": 400,
     "checkpoint": null,
     "status": "not enough evidence yet",
-    "line": "39 of 400 needed. Too early to say anything; the numbers below are not a verdict."
+    "line": "77 of 400 needed. Too early to say anything; the numbers below are not a verdict."
    },
    "scores": {
-    "graded": 39,
-    "said": 0.6959,
-    "landed": 0.8205,
+    "graded": 77,
+    "said": 0.6833,
+    "landed": 0.8182,
     "landed_minus_said": {
-     "n": 39,
-     "mean": 0.1246,
-     "lo": 0.0269,
-     "hi": 0.2187
+     "n": 77,
+     "mean": 0.1349,
+     "lo": 0.0625,
+     "hi": 0.203
     },
-    "log_loss": 0.465,
-    "brier": 0.1458,
+    "log_loss": 0.4976,
+    "brier": 0.1588,
     "calibration": [
      {
       "said": "50-60%",
-      "n": 9,
-      "said_mean": 0.578,
+      "n": 18,
+      "said_mean": 0.571,
       "landed": 0.667
      },
      {
       "said": "60-70%",
-      "n": 8,
-      "said_mean": 0.645,
-      "landed": 0.625
+      "n": 19,
+      "said_mean": 0.647,
+      "landed": 0.842
      },
      {
       "said": "70-80%",
-      "n": 19,
-      "said_mean": 0.746,
-      "landed": 0.947
+      "n": 37,
+      "said_mean": 0.742,
+      "landed": 0.865
      },
      {
       "said": "80-90%",
@@ -55,10 +55,10 @@
      }
     ],
     "return_per_unit": {
-     "n": 39,
-     "mean": 0.1426,
-     "lo": -0.0003,
-     "hi": 0.2852
+     "n": 77,
+     "mean": 0.1651,
+     "lo": 0.0592,
+     "hi": 0.2649
     }
    },
    "vs_closing_line": {
@@ -104,8 +104,8 @@
    "landed_minus_said": {
     "n": 305,
     "mean": -0.0353,
-    "lo": -0.0779,
-    "hi": 0.0071
+    "lo": -0.0774,
+    "hi": 0.0073
    },
    "log_loss": 0.6091,
    "brier": 0.2102,
@@ -144,8 +144,8 @@
    "return_per_unit": {
     "n": 305,
     "mean": -0.0908,
-    "lo": -0.1506,
-    "hi": -0.0321
+    "lo": -0.1463,
+    "hi": -0.032
    }
   },
   "The One": {
@@ -155,8 +155,8 @@
    "landed_minus_said": {
     "n": 8,
     "mean": -0.2376,
-    "lo": -0.4868,
-    "hi": 0.0405
+    "lo": -0.4781,
+    "hi": 0.0397
    },
    "log_loss": 0.7008,
    "brier": 0.2579,
@@ -206,14 +206,14 @@
    "landed_minus_said": {
     "n": 10,
     "mean": 0.0595,
-    "lo": -0.141,
-    "hi": 0.2676
+    "lo": -0.1277,
+    "hi": 0.2594
    },
    "legs_move_together": {
     "n": 111,
     "mean": 0.0068,
-    "lo": -0.0281,
-    "hi": 0.0406
+    "lo": -0.0273,
+    "hi": 0.0409
    }
   }
  },
@@ -226,7 +226,7 @@
    "landed_minus_said": {
     "n": 4,
     "mean": 0.1324,
-    "lo": -0.0874,
+    "lo": -0.2434,
     "hi": 0.3522
    },
    "log_loss": 0.4569,
@@ -254,15 +254,15 @@
    "return_per_unit": {
     "n": 4,
     "mean": 0.105,
-    "lo": -0.6,
-    "hi": 0.51
+    "lo": -0.3,
+    "hi": 0.505
    }
   },
   "calls_above_normal": {
-   "n": 39,
-   "mean": 0.2196,
-   "lo": 0.1184,
-   "hi": 0.3149
+   "n": 77,
+   "mean": 0.2477,
+   "lo": 0.1727,
+   "hi": 0.3187
   },
   "leans_above_normal": {
    "n": 4,

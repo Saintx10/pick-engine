@@ -1074,12 +1074,14 @@
      },
      "market": "1X2",
      "odds": 1.61,
+     "result": "win",
      "selection": "Home"
     }
    ],
    "name": "THE ONE",
    "odds": 1.61,
-   "result": null
+   "result": "win",
+   "settled_odds": 1.61
   },
   "climb": {
    "chance": 0.0968,
@@ -1104,6 +1106,7 @@
      },
      "market": "1X2",
      "odds": 1.56,
+     "result": "win",
      "selection": "Home"
     },
     {
@@ -1126,6 +1129,7 @@
      },
      "market": "1X2",
      "odds": 1.61,
+     "result": "win",
      "selection": "Home"
     },
     {
@@ -1148,6 +1152,7 @@
      },
      "market": "Over/Under",
      "odds": 1.54,
+     "result": "win",
      "selection": "Under 2.5"
     },
     {
@@ -1170,15 +1175,81 @@
      },
      "market": "1X2",
      "odds": 1.57,
+     "result": "lose",
      "selection": "Away"
     }
    ],
    "name": "THE NUMBER",
    "odds": 6.07,
-   "result": null
+   "result": "lose"
   },
   "date": "2026-12-20",
   "made_at": "2026-12-20T00:19+01:00",
   "matches": 10
+ },
+ "2026-12-21": {
+  "anchor": {
+   "chance": 0.2708,
+   "legs": [
+    {
+     "away": "Kocaelispor",
+     "book": "DraftKings",
+     "chance": 0.4947,
+     "competition": "Super Lig",
+     "fixture_id": 401888220,
+     "home": "Trabzonspor",
+     "id": "1x2-home",
+     "kickoff": "2026-12-21T18:00:00+01:00",
+     "kind": "result",
+     "label": "Trabzonspor to win",
+     "live": {
+      "event": "401888220",
+      "player": null,
+      "push": null,
+      "slug": "tur.1",
+      "win": "(hg > ag)"
+     },
+     "market": "1X2",
+     "odds": 1.48,
+     "selection": "Home"
+    },
+    {
+     "away": "FC Porto",
+     "book": "DraftKings",
+     "chance": 0.5474,
+     "competition": "Primeira Liga",
+     "fixture_id": 401885362,
+     "home": "FC Famalicao",
+     "id": "1x2-away",
+     "kickoff": "2026-12-21T21:45:00+01:00",
+     "kind": "result",
+     "label": "FC Porto to win",
+     "live": {
+      "event": "401885362",
+      "player": null,
+      "push": null,
+      "slug": "por.1",
+      "win": "(hg < ag)"
+     },
+     "market": "1X2",
+     "odds": 1.41,
+     "selection": "Away"
+    }
+   ],
+   "name": "THE ONE",
+   "odds": 2.09,
+   "result": null
+  },
+  "climb": {
+   "chance": null,
+   "legs": [],
+   "name": "THE NUMBER",
+   "note": "Not enough matches on the board for this ticket today.",
+   "odds": null,
+   "result": null
+  },
+  "date": "2026-12-21",
+  "made_at": "2026-12-21T00:17+01:00",
+  "matches": 2
  }
 }
