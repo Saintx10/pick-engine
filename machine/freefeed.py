@@ -40,6 +40,11 @@ ESPN_LEAGUE = {39: "eng.1", 140: "esp.1", 135: "ita.1", 78: "ger.1", 61: "fra.1"
                79: "ger.2", 136: "ita.2", 141: "esp.2", 62: "fra.2", 144: "bel.1", 197: "gre.1", 203: "tur.1",
                218: "aut.1", 119: "den.1", 103: "nor.1", 283: "rou.1", 113: "swe.1", 207: "sui.1", 128: "arg.1",
                71: "bra.1", 98: "jpn.1", 262: "mex.1", 357: "irl.1", 244: "fin.1", 169: "chn.1"}
+def slug_of(r: dict) -> str | None:
+    """ESPN's league code for a record; a fixture from a backup feed has none, so take it from its league id."""
+    return r.get("slug") or ESPN_LEAGUE.get(r.get("competition_id") or r.get("league_id"))
+
+
 NATIONS = {1: "fifa.world", 4: "uefa.euro", 6: "caf.nations", 9: "conmebol.america", 5: "uefa.nations",
            32: "fifa.worldq.uefa", 29: "fifa.worldq.caf", 34: "fifa.worldq.conmebol", 10: "fifa.friendly",
            30: "fifa.worldq.afc", 31: "fifa.worldq.concacaf", 7: "afc.asian.cup", 22: "concacaf.gold",

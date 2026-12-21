@@ -13,7 +13,7 @@ import ADMIN_HTML from "./admin.html";
 // ------------------------------------------------------------------ helpers
 // The worker's own version, raised with every change to it, and the app's (app/sw.js). /api/version shows both,
 // so a deploy can be checked on the live site without the Cloudflare dashboard.
-const BUILD = "2026-12-22.1", APP_CACHE = "blackbox-v54";
+const BUILD = "2026-12-22.2", APP_CACHE = "blackbox-v55";
 
 async function cachedFetch(url, ttl, ctx, as = "json") {
   const key = new Request("https://vigil-cache.internal/" + encodeURIComponent(url));

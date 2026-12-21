@@ -22,9 +22,9 @@ async function loadDay(d) {
 }
 function dayCap(p) {
   const r = p.result === "push" ? "void" : p.result;
-  return `<div class="cap ${r || ""}">${pair(p.home, p.away, p.home_logo, p.away_logo)}
+  return `<button class="cap ${r || ""}" data-match="d:${esc(p.fixture_id)}">${pair(p.home, p.away, p.home_logo, p.away_logo)}
     <span class="mid"><span class="line1">${esc(p.home)} <span class="dim">v</span> ${esc(p.away)}</span><span class="line2">${esc(said(p))}</span></span>
-    <span class="end"><span class="odds" style="font-size:17px">${odd(p.odds)}</span>${r ? `<span class="st ${r}">${WORD[r]}</span>` : p.final_score ? `<span class="t">${esc(p.final_score)}</span>` : ""}</span></div>`;
+    <span class="end"><span class="odds" style="font-size:17px">${odd(p.odds)}</span>${r ? `<span class="st ${r}">${WORD[r]}</span>` : p.final_score ? `<span class="t">${esc(p.final_score)}</span>` : ""}</span></button>`;
 }
 function daysHtml() {
   if (!DAYS.list) { loadDay(); return scan(4); }

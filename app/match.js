@@ -27,7 +27,7 @@ const callsB = p => callsOf(p).map(c => `<div class="cap ${c.open ? "live" : ""}
 function filmB(id) {
   const f = FILM[id];
   if (f === undefined) { FILM[id] = null; get(`films/${id}.json`).then(d => { FILM[id] = d || false; redraw(); }); }
-  if (!f) return f === false ? `<p class="empty">The film comes once the match is played.</p>` : scan(2);
+  if (!f) return f === false ? `<p class="empty">The film comes the night after the match.</p>` : scan(2);
   const top = Math.max(1, ...f.pressure.flat()), pairT = k => f.totals?.[k] ? `${f.totals[k][0]} - ${f.totals[k][1]}` : "--";
   const icon = {goal: "Goal", on: "On target", off: "Wide", blocked: "Blocked", corner: "Corner", yellow: "Yellow", red: "Red", sub: "Sub", offside: "Offside"};
   return `<div style="display:flex;align-items:center;gap:3px;height:90px">${f.pressure.map(([a, b]) => `<i style="flex:1;display:flex;flex-direction:column;justify-content:center;height:100%">
@@ -73,7 +73,8 @@ function numbersB(slug, id, home, away) {
 // ------------------------------------------------------------ the sheet
 SHEETS.match = {live: true, render(el, arg) {
   if (MT.id !== arg) { MT.id = arg; MT.tab = null; }
-  const fx = arg.startsWith("fx:"), p = fx ? null : allPicks().find(x => String(x.fixture_id) === arg), f = fx ? fxAll().find(x => x.id === arg.slice(3)) : null;
+  const fx = arg.startsWith("fx:"), day = arg.startsWith("d:"), pool = day ? [...(DAYS.b?.fixtures || []), ...(DAYS.b?.irrelevant || [])] : allPicks();
+  const p = fx ? null : pool.find(x => String(x.fixture_id) === (day ? arg.slice(2) : arg)), f = fx ? fxAll().find(x => x.id === arg.slice(3)) : null;
   if (!p && !f) { el.innerHTML = `<p class="empty">This match isn't on today's list any more.</p>`; return; }
   const home = p ? p.home : f.home.name, away = p ? p.away : f.away.name, hl = p ? p.home_logo : f.home.logo, al = p ? p.away_logo : f.away.logo;
   const slug = p ? p.slug || p.live?.slug : f.slug, ev = p ? p.event || p.live?.event || p.fixture_id : f.id;
@@ -82,12 +83,12 @@ SHEETS.match = {live: true, render(el, arg) {
     mid = sc ? esc(sc) : hhmm(p.kickoff); sub = s === "in" || p.state === "in" ? `<span class="st live">${esc(minute(p) || "LIVE")}</span>` : s === "" ? `<span class="t">${fmt(p.kickoff, {weekday: "short", day: "numeric"})}</span>` : `<span class="t">Full time</span>`; }
   else { mid = fxScore(f) || hhmm(f.kickoff); sub = f.state === "in" ? `<span class="st live">${esc(f.clock || "LIVE")}</span>` : `<span class="t">${f.state === "post" ? "Full time" : fmt(f.kickoff, {weekday: "short", day: "numeric"})}</span>`; }
   let h = faceOff(home, away, hl, al, mid, sub, p ? p.competition : f.league);
-  if (p) { const s = st(p), hw = how(p), lean = board().irrelevant.includes(p);
+  if (p) { const s = st(p), hw = how(p), lean = (day ? DAYS.b?.irrelevant || [] : board().irrelevant).includes(p);
     h += `<div class="panel ${s === "in" ? "cap live" : ""}" style="${hw ? `border-color:var(--${hw === "void" ? "dim" : hw})` : "border-color:color-mix(in srgb,var(--sig) 40%,transparent)"};display:block">
       <div class="row"><p class="t ${lean ? "" : "sig"}">${lean ? "A lean" : "The pick"}</p><span style="flex:none">${stTag(p)}</span></div>
       <p style="font:700 22px/1.25 var(--sans);margin:10px 0 4px">${esc(said(p))}</p>${bk(p) ? `<p class="t">${esc(bk(p))}</p>` : ""}
       <div class="row" style="margin-top:16px"><span><span class="big" style="font-size:36px">${odd(p.odds)}</span><span class="t" style="display:block;margin-top:6px">${p.book ? esc(String(p.book).toUpperCase()) : "No bookmaker price · the Machine's own"}</span></span>
-        <span style="flex:none">${p.id && s === "" ? addBtn(p.fixture_id, p.id) : ""}</span></div></div>
+        <span style="flex:none">${p.id && s === "" && !day ? addBtn(p.fixture_id, p.id) : ""}</span></div></div>
       <div class="row eq" style="margin-top:10px">${fact("Kickoff", p.kickoff ? fmt(p.kickoff, {weekday: "short", hour: "2-digit", minute: "2-digit"}) : "--")}${fact("Its score", esc(scoreOf(p).score || "--"))}</div>`; }
   else h += `<p class="note" style="text-align:center">Not read today: no pick and no price. Its memory and numbers are below.</p>`;
   const tabs = [p && (p.story || p.out?.home?.length || p.out?.away?.length) && ["story", "Story"], p?.more?.length && ["bets", "Other bets"], p && callsOf(p).length && ["calls", "Live calls"],

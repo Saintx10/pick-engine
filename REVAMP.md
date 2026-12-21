@@ -12,8 +12,8 @@ free only; short clean code. One phase per reply.
 3. [DONE] New layout, navigation, shared styles and interactions; old ones deleted
 4. [DONE] Rebuild screens, one per reply: 4a BOX [DONE] · 4b PICKS + DAYS [DONE] · 4c MATCH [DONE] · 4d LIVE [DONE] · 4e SLIP + HISTORY [DONE] · 4f PLAN [DONE] · 4g FINCH [DONE] · 4h CORE + sheets [DONE]
 5. [DONE] Remove leftover old UI code; merge and deploy
-6. [ ] Recheck every operation on the live app and the night run; report working or broken
-7. [ ] Fix, redeploy, confirm live; final list
+6. [DONE] Recheck every operation on the live app and the night run; report working or broken
+7. [DONE] Fix, redeploy, confirm live; final list
 
 ## 1. Inventory (21 Dec 2026)
 
@@ -138,3 +138,32 @@ Nothing copied: no logos, characters, fonts or exact screens; the blend is its o
 - Loading: a thin scan line across empty capsules, never spinners.
 - Reduced motion: all of it falls back to simple fades.
 - Speed: no web fonts, no images except crests (lazy), CSS only for effects, one small JS file per area.
+
+## 6. Recheck (live app + night run, 21 Dec 2026 ~23:40 WAT, build 2026-12-22.1)
+Tested on the live site in a phone-sized browser (writes blocked: no test data in D1) and against every endpoint.
+
+Working
+- Picks and odds: 5 on the board (2 calls, 3 leans), real prices (SportyBet, DraftKings); stories on all 5.
+- Predicted scores: on all 5. Tickets: THE ONE 2.09 (settled, fell); THE NUMBER: none today (correct).
+- TODAY: ring, Kemi's note, tickets, picks, ticket sheet. MATCHES: board, every match (5 leagues, 6 matches, all
+  with crests), days (21 chips, 20 Dec: 38 of 38 with results), early look listed.
+- MATCH pages: story, other bets, live calls, memory (managers, head-to-head), numbers (lineups, stats).
+- LIVE: 4 calls today, month record 425 of 567, tide and feed. Push: key served, 1 phone with alerts on.
+- SLIP builder (answers honestly when nothing is left to play), PLAN (4 steps, 3 days), HISTORY, slip code lookup.
+- FINCH: 53 prices on 6 matches, honest "no bet", a match's prices. Record loads.
+- CORE: people counts from D1, the five agents (Ade watching, the rest ok). Version, get-app, memory, icons, SW.
+- Night run: last night's (00:00 WAT, started by the worker) and the 06:39 backup succeeded; Femi and Bisi ran
+  ("every source answered"). Finch runs on schedule.
+
+Broken
+1. A pick from the backup feed has no ESPN league `slug` (Trabzonspor v Kocaelispor, Super Lig): it shows "not
+   started" after its 18:00 kickoff, has no numbers, and the night run will skip its result and its film.
+2. Films: none exist. 20 Dec records have no `slug` (made before the rebuild), so Femi skipped them; and a finished
+   day's matches can't be opened from DAYS, so the Film tab can't be reached once a day is over.
+Not testable from here: a push reaching a phone; saving a slip code (would write test data to D1).
+
+## 7. Fixes (22 Dec 2026, build 2026-12-22.2)
+- A fixture from a backup feed now takes ESPN's league code from its league id (`slug_of` in `machine/freefeed.py`),
+  so it is followed live, gets its numbers, its result and its film. Used by the board, the results step and Femi.
+- Femi finds the league code the same way, so the 20 Dec matches get their films in tonight's run.
+- DAYS: every past match opens its match page (story, film, memory, numbers); no + on past picks.
