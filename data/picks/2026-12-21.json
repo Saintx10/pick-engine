@@ -623,7 +623,8 @@
        "seated": false,
        "key": "luck:lucky_defence"
       }
-     ]
+     ],
+     "result": "lose"
     },
     {
      "id": "over-under-under-10",
@@ -703,7 +704,8 @@
        "seated": false,
        "key": "luck:lucky_defence"
       }
-     ]
+     ],
+     "result": "win"
     },
     {
      "id": "over-under-under-9-5",
@@ -783,7 +785,8 @@
        "seated": false,
        "key": "luck:lucky_defence"
       }
-     ]
+     ],
+     "result": "win"
     },
     {
      "id": "over-under-under-8-5",
@@ -863,7 +866,8 @@
        "seated": false,
        "key": "luck:lucky_defence"
       }
-     ]
+     ],
+     "result": "win"
     },
     {
      "id": "over-under-under-8",
@@ -943,7 +947,8 @@
        "seated": false,
        "key": "luck:lucky_defence"
       }
-     ]
+     ],
+     "result": "win"
     },
     {
      "id": "over-under-under-7-5",
@@ -1023,7 +1028,8 @@
        "seated": false,
        "key": "luck:lucky_defence"
       }
-     ]
+     ],
+     "result": "win"
     },
     {
      "id": "away-o-u-under-3-5",
@@ -1103,7 +1109,8 @@
        "seated": false,
        "key": "luck:lucky_defence"
       }
-     ]
+     ],
+     "result": "win"
     },
     {
      "id": "handicap-away-0-to-5",
@@ -1183,7 +1190,8 @@
        "seated": false,
        "key": "luck:lucky_defence"
       }
-     ]
+     ],
+     "result": "win"
     },
     {
      "id": "away-to-win-both-halves-no",
@@ -1263,7 +1271,8 @@
        "seated": false,
        "key": "luck:lucky_defence"
       }
-     ]
+     ],
+     "result": "win"
     },
     {
      "id": "over-under-under-7",
@@ -1343,7 +1352,8 @@
        "seated": false,
        "key": "luck:lucky_defence"
       }
-     ]
+     ],
+     "result": "win"
     },
     {
      "id": "both-halves-over-x-5-no-2-5",
@@ -1423,7 +1433,8 @@
        "seated": false,
        "key": "luck:lucky_defence"
       }
-     ]
+     ],
+     "result": "win"
     },
     {
      "id": "home-o-u-under-4-5",
@@ -1503,7 +1514,8 @@
        "seated": false,
        "key": "luck:lucky_defence"
       }
-     ]
+     ],
+     "result": "win"
     },
     {
      "id": "corners-over-under-under-11-5",
@@ -1583,7 +1595,8 @@
        "seated": false,
        "key": "luck:lucky_defence"
       }
-     ]
+     ],
+     "result": "lose"
     },
     {
      "id": "excluded-goals-1st-half-0",
@@ -1663,7 +1676,8 @@
        "seated": false,
        "key": "luck:lucky_defence"
       }
-     ]
+     ],
+     "result": "lose"
     },
     {
      "id": "goal-bounds-1st-half-1-3",
@@ -1743,7 +1757,8 @@
        "seated": false,
        "key": "luck:lucky_defence"
       }
-     ]
+     ],
+     "result": "lose"
     },
     {
      "id": "1st-half-over-under-over-0-5",
@@ -1823,7 +1838,8 @@
        "seated": false,
        "key": "luck:lucky_defence"
       }
-     ]
+     ],
+     "result": "lose"
     },
     {
      "id": "draw-or-over-x-5-yes-2-5",
@@ -1903,7 +1919,8 @@
        "seated": false,
        "key": "luck:lucky_defence"
       }
-     ]
+     ],
+     "result": "lose"
     },
     {
      "id": "home-to-win-either-half-yes",
@@ -1983,7 +2000,8 @@
        "seated": false,
        "key": "luck:lucky_defence"
       }
-     ]
+     ],
+     "result": "lose"
     }
    ],
    "seen": {
@@ -2657,7 +2675,8 @@
     "p_score_worst": null,
     "p_scorer": {
      "Paul Onuachu": 0.374
-    }
+    },
+    "result": "lose"
    },
    "pick": {
     "id": "1x2-home",
@@ -2809,9 +2828,13 @@
     ],
     "verdict": "7-4",
     "is_pick": true,
-    "p_if_pick_loses": null
+    "p_if_pick_loses": null,
+    "result": "lose"
    },
-   "published_at": "2026-12-21T00:10+01:00"
+   "published_at": "2026-12-21T00:10+01:00",
+   "slug": "tur.1",
+   "final_score": "0-1",
+   "learned": 0
   },
   {
    "fixture_id": 401885360,
@@ -2823,7 +2846,7 @@
    "away": "Benfica",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3822.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
-   "final_score": null,
+   "final_score": "2-5",
    "classification": "RELEVANT",
    "pick": {
     "id": "handicap-home-2-to-0",
@@ -2833,7 +2856,7 @@
     "priced": true,
     "priced_by": "SportyBet",
     "p_said": 0.433,
-    "result": null,
+    "result": "lose",
     "withdrawn": false
    },
    "lean": null,
@@ -2844,7 +2867,8 @@
     6
    ],
    "prediction": {
-    "score": "1-2"
+    "score": "1-2",
+    "result": "lose"
    },
    "reads": {
     "o": [
@@ -2950,7 +2974,8 @@
      "p_said": 0.2581,
      "priced": true,
      "priced_by": "SportyBet",
-     "odds_seen": 5.93
+     "odds_seen": 5.93,
+     "result": "lose"
     },
     {
      "id": "handicap-home-2-to-0",
@@ -2971,7 +2996,8 @@
      "p_said": 0.4333,
      "priced": true,
      "priced_by": "SportyBet",
-     "odds_seen": 3.7
+     "odds_seen": 3.7,
+     "result": "lose"
     },
     {
      "id": "away-o-u-under-2-5",
@@ -2992,7 +3018,8 @@
      "p_said": 0.4704,
      "priced": true,
      "priced_by": "SportyBet",
-     "odds_seen": 3.0
+     "odds_seen": 3.0,
+     "result": "lose"
     },
     {
      "id": "away-team-to-score-3-or-more-goals-in-a-row-no",
@@ -3012,7 +3039,8 @@
      "p_said": 0.5851,
      "priced": true,
      "priced_by": "SportyBet",
-     "odds_seen": 2.3
+     "odds_seen": 2.3,
+     "result": "lose"
     },
     {
      "id": "any-team-to-score-3-or-more-goals-in-a-row-no",
@@ -3032,7 +3060,8 @@
      "p_said": 0.5753,
      "priced": true,
      "priced_by": "SportyBet",
-     "odds_seen": 2.33
+     "odds_seen": 2.33,
+     "result": "lose"
     },
     {
      "id": "goal-bounds-away-0-2",
@@ -3053,7 +3082,8 @@
      "p_said": 0.4704,
      "priced": true,
      "priced_by": "SportyBet",
-     "odds_seen": 2.87
+     "odds_seen": 2.87,
+     "result": "lose"
     },
     {
      "id": "excluded-goals-away-3",
@@ -3074,7 +3104,8 @@
      "p_said": 0.4704,
      "priced": true,
      "priced_by": "SportyBet",
-     "odds_seen": 2.87
+     "odds_seen": 2.87,
+     "result": "lose"
     },
     {
      "id": "any-team-to-lead-by-3-goals-no",
@@ -3094,7 +3125,8 @@
      "p_said": 0.6105,
      "priced": true,
      "priced_by": "SportyBet",
-     "odds_seen": 2.2
+     "odds_seen": 2.2,
+     "result": "lose"
     }
    ],
    "ladder": [
@@ -3165,7 +3197,8 @@
      "p": 0.2961
     }
    ],
-   "published_at": "2026-12-21T18:33+01:00"
+   "published_at": "2026-12-21T18:33+01:00",
+   "learned": 3
   },
   {
    "fixture_id": 401879202,
@@ -3177,7 +3210,7 @@
    "away": "Aston Villa",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
-   "final_score": null,
+   "final_score": "0-2",
    "classification": "IRRELEVANT",
    "pick": null,
    "lean": {
@@ -3188,14 +3221,15 @@
     "priced": true,
     "priced_by": "SportyBet",
     "p_said": 1.0,
-    "result": null,
+    "result": "lose",
     "withdrawn": false
    },
    "label": "Under 23.5 Fouls",
    "story": "Between them they should make about 25 fouls (13 to 12). Chelsea are without Emegha, who scores 1 in 10 of their goals. Chelsea often come back when behind (won 62 of 294 after trailing). Only a lean, not a call: Under 23.5 Fouls. I see it ending 1-1.",
    "tunde": null,
    "prediction": {
-    "score": "1-1"
+    "score": "1-1",
+    "result": "lose"
    },
    "reads": {
     "o": [
@@ -3323,7 +3357,8 @@
      "p_said": 1.0,
      "priced": true,
      "priced_by": "SportyBet",
-     "odds_seen": 2.25
+     "odds_seen": 2.25,
+     "result": null
     },
     {
      "id": "1st-half-away-team-fouls-total-under-5-5",
@@ -3343,7 +3378,8 @@
      "p_said": 1.0,
      "priced": true,
      "priced_by": "SportyBet",
-     "odds_seen": 2.06
+     "odds_seen": 2.06,
+     "result": null
     },
     {
      "id": "1st-half-shots-1x2-home",
@@ -3363,7 +3399,8 @@
      "p_said": 0.7271,
      "priced": true,
      "priced_by": "SportyBet",
-     "odds_seen": 2.65
+     "odds_seen": 2.65,
+     "result": null
     },
     {
      "id": "1st-half-fouls-over-under-under-11-5",
@@ -3383,7 +3420,8 @@
      "p_said": 1.0,
      "priced": true,
      "priced_by": "SportyBet",
-     "odds_seen": 1.83
+     "odds_seen": 1.83,
+     "result": null
     },
     {
      "id": "1st-half-away-team-fouls-total-under-6-5",
@@ -3403,7 +3441,8 @@
      "p_said": 1.0,
      "priced": true,
      "priced_by": "SportyBet",
-     "odds_seen": 1.54
+     "odds_seen": 1.54,
+     "result": null
     },
     {
      "id": "xth-goal-scored-15-min-46-60",
@@ -3423,7 +3462,8 @@
      "p_said": 0.1338,
      "priced": true,
      "priced_by": "SportyBet",
-     "odds_seen": 9.25
+     "odds_seen": 9.25,
+     "result": "lose"
     },
     {
      "id": "1st-half-away-team-shots-o-u-under-5-5",
@@ -3443,7 +3483,8 @@
      "p_said": 0.5869,
      "priced": true,
      "priced_by": "SportyBet",
-     "odds_seen": 1.96
+     "odds_seen": 1.96,
+     "result": null
     },
     {
      "id": "1st-half-home-total-corners-over-1-5",
@@ -3463,7 +3504,8 @@
      "p_said": 0.8081,
      "priced": true,
      "priced_by": "SportyBet",
-     "odds_seen": 1.32
+     "odds_seen": 1.32,
+     "result": null
     }
    ],
    "ladder": [
@@ -3540,7 +3582,8 @@
      "p": 0.2616
     }
    ],
-   "published_at": "2026-12-21T18:33+01:00"
+   "published_at": "2026-12-21T18:33+01:00",
+   "learned": 2
   },
   {
    "fixture_id": 401882765,
@@ -3552,7 +3595,7 @@
    "away": "Real Betis",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
-   "final_score": null,
+   "final_score": "2-1",
    "classification": "IRRELEVANT",
    "pick": null,
    "lean": {
@@ -3563,14 +3606,15 @@
     "priced": true,
     "priced_by": "DraftKings",
     "p_said": 0.659,
-    "result": null,
+    "result": "win",
     "withdrawn": false
    },
    "label": "Under 3.5 Goals",
    "story": "Between them they should make about 2.9 goals (1.7 to 1.2). Athletic Club have scored 19 in their last 6. Only a lean, not a call: Under 3.5 Goals. I see it ending 1-1.",
    "tunde": null,
    "prediction": {
-    "score": "1-1"
+    "score": "1-1",
+    "result": "lose"
    },
    "reads": {
     "o": [
@@ -3661,7 +3705,8 @@
      "p_said": 0.6593,
      "priced": true,
      "priced_by": "DraftKings",
-     "odds_seen": 1.59
+     "odds_seen": 1.59,
+     "result": "win"
     },
     {
      "id": "1x2-draw",
@@ -3682,7 +3727,8 @@
      "p_said": 0.2839,
      "priced": true,
      "priced_by": "DraftKings",
-     "odds_seen": 3.8
+     "odds_seen": 3.8,
+     "result": "lose"
     },
     {
      "id": "double-chance-draw-or-away",
@@ -3703,7 +3749,8 @@
      "p_said": 0.5514,
      "priced": true,
      "priced_by": "DraftKings",
-     "odds_seen": 1.87
+     "odds_seen": 1.87,
+     "result": "lose"
     },
     {
      "id": "1x2-away",
@@ -3724,7 +3771,8 @@
      "p_said": 0.2675,
      "priced": true,
      "priced_by": "DraftKings",
-     "odds_seen": 3.75
+     "odds_seen": 3.75,
+     "result": "lose"
     },
     {
      "id": "1x2-home",
@@ -3745,7 +3793,8 @@
      "p_said": 0.4486,
      "priced": true,
      "priced_by": "DraftKings",
-     "odds_seen": 1.91
+     "odds_seen": 1.91,
+     "result": "win"
     },
     {
      "id": "over-under-over-3-5",
@@ -3766,11 +3815,13 @@
      "p_said": 0.3407,
      "priced": true,
      "priced_by": "DraftKings",
-     "odds_seen": 2.35
+     "odds_seen": 2.35,
+     "result": "lose"
     }
    ],
    "ladder": [],
-   "published_at": "2026-12-21T18:33+01:00"
+   "published_at": "2026-12-21T18:33+01:00",
+   "learned": 1
   },
   {
    "fixture_id": 401885362,

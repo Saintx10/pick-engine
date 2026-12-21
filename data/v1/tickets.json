@@ -1211,7 +1211,7 @@
      },
      "market": "1X2",
      "odds": 1.48,
-     "result": null,
+     "result": "lose",
      "selection": "Home"
     },
     {
@@ -1240,7 +1240,7 @@
    ],
    "name": "THE ONE",
    "odds": 2.09,
-   "result": null
+   "result": "lose"
   },
   "climb": {
    "chance": null,
@@ -1253,5 +1253,26 @@
   "date": "2026-12-21",
   "made_at": "2026-12-21T00:17+01:00",
   "matches": 2
+ },
+ "2026-12-22": {
+  "anchor": {
+   "chance": null,
+   "legs": [],
+   "name": "THE ONE",
+   "note": "Not enough matches on the board for this ticket today.",
+   "odds": null,
+   "result": null
+  },
+  "climb": {
+   "chance": null,
+   "legs": [],
+   "name": "THE NUMBER",
+   "note": "Not enough matches on the board for this ticket today.",
+   "odds": null,
+   "result": null
+  },
+  "date": "2026-12-22",
+  "made_at": "2026-12-22T00:08+01:00",
+  "matches": 0
  }
 }

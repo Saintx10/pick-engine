@@ -1,0 +1,603 @@
+{
+ "date": "2026-12-22",
+ "generated_at": "2026-12-22T00:05+01:00",
+ "architecture": "cortex",
+ "studied": 2,
+ "pick_bar": 1.02,
+ "fixtures": [
+  {
+   "fixture_id": 401885363,
+   "kickoff": "2026-12-22T19:45:00+01:00",
+   "competition": "Primeira Liga",
+   "competition_id": 94,
+   "slug": "por.1",
+   "home": "Braga",
+   "away": "Acad\u00e9mico de Viseu",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21607.png",
+   "final_score": null,
+   "classification": "IRRELEVANT",
+   "pick": null,
+   "lean": {
+    "id": "away-team-total-corners-under-3-5",
+    "market": "Away Team Total Corners",
+    "selection": "Under 3.5",
+    "min_odds": 1.43,
+    "priced": true,
+    "priced_by": "SportyBet",
+    "p_said": 0.857,
+    "result": null,
+    "withdrawn": false
+   },
+   "label": "Acad\u00e9mico de Viseu Under 3.5 Corners",
+   "story": "Between them they should make about 9 corners (7 to 2). Braga have scored 14 in their last 6. Braga have let in 9 in their last 6. Only a lean, not a call: Acad\u00e9mico de Viseu Under 3.5 Corners. I see it ending 2-1.",
+   "tunde": null,
+   "prediction": {
+    "score": "2-1"
+   },
+   "reads": {
+    "o": [
+     0.609,
+     0.231,
+     0.16
+    ],
+    "over": 0.582,
+    "btts": 0.574
+   },
+   "lam": [
+    2.03,
+    0.98
+   ],
+   "prof": [
+    [
+     0.151,
+     0.151,
+     0.151,
+     0.182,
+     0.182,
+     0.182
+    ],
+    [
+     0.141,
+     0.141,
+     0.141,
+     0.192,
+     0.192,
+     0.192
+    ]
+   ],
+   "lead": [
+    0.92,
+    0.92
+   ],
+   "trail": [
+    1.12,
+    1.12
+   ],
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "base": {
+    "g": [
+     1.919614374068651,
+     0.9199369578194351
+    ],
+    "y": [
+     1.5170072250377569,
+     3.3167241699918524
+    ],
+    "c": [
+     6.795079031632661,
+     1.9286898610020957
+    ]
+   },
+   "kind": "league:clear",
+   "threads": [
+    {
+     "kind": "form",
+     "side": "h",
+     "says": "Braga have scored 14 in their last 6",
+     "push": {
+      "g_h": 1.06
+     }
+    },
+    {
+     "kind": "form",
+     "side": "h",
+     "says": "Braga have let in 9 in their last 6",
+     "push": {
+      "g_a": 1.06
+     }
+    }
+   ],
+   "known": 1.0,
+   "options": [
+    {
+     "id": "1st-half-away-total-corners-under-1-5",
+     "price": 1.63,
+     "book": "SportyBet",
+     "worth": 1.077,
+     "agree": false,
+     "doubter": "ledger",
+     "chance": 0.74575,
+     "p": 0.6615,
+     "seen": {
+      "ledger": 1.077,
+      "story": 1.078
+     },
+     "market": "1st Half - Away Total Corners",
+     "selection": "Under 1.5",
+     "p_said": 0.7458,
+     "priced": true,
+     "priced_by": "SportyBet",
+     "odds_seen": 1.63
+    },
+    {
+     "id": "2nd-half-xth-goal-away",
+     "price": 4.25,
+     "book": "SportyBet",
+     "worth": 1.067,
+     "agree": false,
+     "doubter": "story",
+     "chance": 0.283375,
+     "p": 0.2511,
+     "seen": {
+      "ledger": 1.086,
+      "story": 1.067
+     },
+     "market": "2nd Half - Xth Goal",
+     "selection": "Away",
+     "p_said": 0.2834,
+     "priced": true,
+     "priced_by": "SportyBet",
+     "odds_seen": 4.25
+    },
+    {
+     "id": "last-goal-away",
+     "price": 3.6,
+     "book": "SportyBet",
+     "worth": 1.062,
+     "agree": false,
+     "doubter": "story",
+     "chance": 0.335125,
+     "p": 0.295,
+     "seen": {
+      "ledger": 1.077,
+      "story": 1.062
+     },
+     "market": "Last Goal",
+     "selection": "Away",
+     "p_said": 0.3351,
+     "priced": true,
+     "priced_by": "SportyBet",
+     "odds_seen": 3.6
+    },
+    {
+     "id": "1st-half-away-exact-corners-0-1",
+     "price": 1.59,
+     "book": "SportyBet",
+     "worth": 1.057,
+     "agree": false,
+     "doubter": "ledger",
+     "chance": 0.74575,
+     "p": 0.6659,
+     "seen": {
+      "ledger": 1.057,
+      "story": 1.059
+     },
+     "market": "1st Half - Away Exact Corners",
+     "selection": "0-1",
+     "p_said": 0.7458,
+     "priced": true,
+     "priced_by": "SportyBet",
+     "odds_seen": 1.59
+    },
+    {
+     "id": "1st-half-corner-handicap-home-0-5",
+     "price": 1.41,
+     "book": "SportyBet",
+     "worth": 1.055,
+     "agree": false,
+     "doubter": "ledger",
+     "chance": 0.8195,
+     "p": 0.7481,
+     "seen": {
+      "ledger": 1.055,
+      "story": 1.055
+     },
+     "market": "1st Half - Corner Handicap",
+     "selection": "Home (-0.5)",
+     "p_said": 0.8195,
+     "priced": true,
+     "priced_by": "SportyBet",
+     "odds_seen": 1.41
+    },
+    {
+     "id": "1st-half-corner-1x2-home",
+     "price": 1.4,
+     "book": "SportyBet",
+     "worth": 1.053,
+     "agree": false,
+     "doubter": "ledger",
+     "chance": 0.8195,
+     "p": 0.7521,
+     "seen": {
+      "ledger": 1.053,
+      "story": 1.053
+     },
+     "market": "1st Half - Corner 1X2",
+     "selection": "Home",
+     "p_said": 0.8195,
+     "priced": true,
+     "priced_by": "SportyBet",
+     "odds_seen": 1.4
+    },
+    {
+     "id": "1st-half-corner-handicap-home-1-5",
+     "price": 1.85,
+     "book": "SportyBet",
+     "worth": 1.053,
+     "agree": false,
+     "doubter": "ledger",
+     "chance": 0.646625,
+     "p": 0.5733,
+     "seen": {
+      "ledger": 1.053,
+      "story": 1.061
+     },
+     "market": "1st Half - Corner Handicap",
+     "selection": "Home (-1.5)",
+     "p_said": 0.6466,
+     "priced": true,
+     "priced_by": "SportyBet",
+     "odds_seen": 1.85
+    },
+    {
+     "id": "1st-half-away-total-corners-under-0-5",
+     "price": 3.4,
+     "book": "SportyBet",
+     "worth": 1.047,
+     "agree": false,
+     "doubter": "story",
+     "chance": 0.37375,
+     "p": 0.3079,
+     "seen": {
+      "ledger": 1.055,
+      "story": 1.047
+     },
+     "market": "1st Half - Away Total Corners",
+     "selection": "Under 0.5",
+     "p_said": 0.3738,
+     "priced": true,
+     "priced_by": "SportyBet",
+     "odds_seen": 3.4
+    }
+   ],
+   "ladder": [
+    {
+     "id": "corners-over-under-under-11-5",
+     "price": 1.35,
+     "book": "SportyBet",
+     "p": 0.7715
+    },
+    {
+     "id": "home-to-win-both-halves-no",
+     "price": 1.32,
+     "book": "SportyBet",
+     "p": 0.7666
+    },
+    {
+     "id": "1st-half-away-total-corners-under-1-5",
+     "price": 1.63,
+     "book": "SportyBet",
+     "p": 0.6615
+    },
+    {
+     "id": "1st-half-home-total-corners-over-2-5",
+     "price": 1.63,
+     "book": "SportyBet",
+     "p": 0.6143
+    },
+    {
+     "id": "handicap-away-0-2",
+     "price": 1.69,
+     "book": "SportyBet",
+     "p": 0.61
+    },
+    {
+     "id": "away-team-corner-range-0-2",
+     "price": 2.2,
+     "book": "SportyBet",
+     "p": 0.5443
+    },
+    {
+     "id": "highest-scoring-half-2nd-half",
+     "price": 2.2,
+     "book": "SportyBet",
+     "p": 0.4525
+    },
+    {
+     "id": "corner-handicap-home-4-5",
+     "price": 2.4,
+     "book": "SportyBet",
+     "p": 0.4395
+    },
+    {
+     "id": "last-goal-away",
+     "price": 3.6,
+     "book": "SportyBet",
+     "p": 0.295
+    },
+    {
+     "id": "next-goal-away",
+     "price": 3.5,
+     "book": "SportyBet",
+     "p": 0.2734
+    },
+    {
+     "id": "1st-half-exact-goals-0",
+     "price": 3.5,
+     "book": "SportyBet",
+     "p": 0.268
+    }
+   ],
+   "published_at": "2026-12-22T00:05+01:00"
+  },
+  {
+   "fixture_id": 401885358,
+   "kickoff": "2026-12-22T21:45:00+01:00",
+   "competition": "Primeira Liga",
+   "competition_id": 94,
+   "slug": "por.1",
+   "home": "Sporting CP",
+   "away": "Estoril",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12216.png",
+   "final_score": null,
+   "classification": "IRRELEVANT",
+   "pick": null,
+   "lean": {
+    "id": "over-under-over-3-5",
+    "market": "Over/Under",
+    "selection": "Over 3.5",
+    "min_odds": 1.98,
+    "priced": true,
+    "priced_by": "Bet365",
+    "p_said": 0.59,
+    "result": null,
+    "withdrawn": false
+   },
+   "label": "Over 3.5 Goals",
+   "story": "Between them they should make about 4.2 goals (3.4 to 0.8). Sporting CP often come back when behind (won 64 of 222 after trailing). Estoril are 18th and fighting to stay up. Sporting CP changed manager 48 days ago (Paulo Fonseca). Only a lean, not a call: Over 3.5 Goals. I see it ending 3-1.",
+   "tunde": null,
+   "prediction": {
+    "score": "3-1"
+   },
+   "reads": {
+    "o": [
+     0.862,
+     0.102,
+     0.036
+    ],
+    "over": 0.779,
+    "btts": 0.555
+   },
+   "lam": [
+    3.37,
+    0.79
+   ],
+   "prof": [
+    [
+     0.148,
+     0.148,
+     0.148,
+     0.186,
+     0.186,
+     0.186
+    ],
+    [
+     0.139,
+     0.139,
+     0.139,
+     0.195,
+     0.195,
+     0.195
+    ]
+   ],
+   "lead": [
+    0.92,
+    0.92
+   ],
+   "trail": [
+    1.232,
+    1.12
+   ],
+   "out": {
+    "home": [],
+    "away": []
+   },
+   "base": {
+    "g": [
+     3.120327538560721,
+     0.7680946573870863
+    ],
+    "y": [
+     1.6435193231336394,
+     2.6090806970656573
+    ],
+    "c": [
+     6.710180959183498,
+     2.6616104312041298
+    ]
+   },
+   "kind": "league:lopsided",
+   "threads": [
+    {
+     "kind": "manager",
+     "side": "h",
+     "says": "Sporting CP changed manager 48 days ago (Paulo Fonseca)",
+     "push": {
+      "g_h": 1.04
+     }
+    },
+    {
+     "kind": "character",
+     "side": "h",
+     "says": "Sporting CP often come back when behind (won 64 of 222 after trailing)",
+     "push": {
+      "trail_h": 1.1
+     }
+    },
+    {
+     "kind": "stakes",
+     "side": "a",
+     "says": "Estoril are 18th and fighting to stay up",
+     "push": {
+      "g_a": 1.03,
+      "y_a": 1.08
+     }
+    },
+    {
+     "kind": "h2h",
+     "side": "h",
+     "says": "Sporting CP won 5 of the last 5 meetings",
+     "push": {
+      "g_h": 1.04
+     }
+    }
+   ],
+   "known": 1.0,
+   "options": [
+    {
+     "id": "over-under-over-3-5",
+     "price": 1.98,
+     "book": "Bet365",
+     "worth": 0.999,
+     "agree": false,
+     "doubter": "ledger",
+     "chance": 0.590375,
+     "p": 0.5389,
+     "seen": {
+      "ledger": 0.999,
+      "story": 1.064,
+      "echo": 1.01
+     },
+     "market": "Over/Under",
+     "selection": "Over 3.5",
+     "p_said": 0.5904,
+     "priced": true,
+     "priced_by": "Bet365",
+     "odds_seen": 1.98
+    },
+    {
+     "id": "handicap-away-0-3",
+     "price": 1.61,
+     "book": "DraftKings",
+     "worth": 0.906,
+     "agree": false,
+     "doubter": "story",
+     "chance": 0.54125,
+     "p": 0.5643,
+     "seen": {
+      "ledger": 0.954,
+      "story": 0.906,
+      "echo": 0.947
+     },
+     "market": "Handicap",
+     "selection": "Away (0:3)",
+     "p_said": 0.5413,
+     "priced": true,
+     "priced_by": "DraftKings",
+     "odds_seen": 1.61
+    },
+    {
+     "id": "handicap-home-0-2",
+     "price": 2.2,
+     "book": "DraftKings",
+     "worth": 0.893,
+     "agree": false,
+     "doubter": "ledger",
+     "chance": 0.45875,
+     "p": 0.4357,
+     "seen": {
+      "ledger": 0.893,
+      "story": 0.958,
+      "echo": 0.902
+     },
+     "market": "Handicap",
+     "selection": "Home (0:2)",
+     "p_said": 0.4587,
+     "priced": true,
+     "priced_by": "DraftKings",
+     "odds_seen": 2.2
+    },
+    {
+     "id": "over-under-under-3-5",
+     "price": 1.88,
+     "book": "Bet365",
+     "worth": 0.864,
+     "agree": false,
+     "doubter": "story",
+     "chance": 0.409625,
+     "p": 0.4611,
+     "seen": {
+      "ledger": 0.926,
+      "story": 0.864,
+      "echo": 0.916
+     },
+     "market": "Over/Under",
+     "selection": "Under 3.5",
+     "p_said": 0.4096,
+     "priced": true,
+     "priced_by": "Bet365",
+     "odds_seen": 1.88
+    },
+    {
+     "id": "1x2-draw",
+     "price": 8.0,
+     "book": "DraftKings",
+     "worth": 0.818,
+     "agree": false,
+     "doubter": "story",
+     "chance": 0.102125,
+     "p": 0.1023,
+     "seen": {
+      "ledger": 0.871,
+      "story": 0.818,
+      "echo": 0.82
+     },
+     "market": "1X2",
+     "selection": "Draw",
+     "p_said": 0.1021,
+     "priced": true,
+     "priced_by": "DraftKings",
+     "odds_seen": 8.0
+    },
+    {
+     "id": "double-chance-draw-or-away",
+     "price": 4.5,
+     "book": "Bet365",
+     "worth": 0.779,
+     "agree": false,
+     "doubter": "story",
+     "chance": 0.1385,
+     "p": 0.1731,
+     "seen": {
+      "ledger": 0.865,
+      "story": 0.779,
+      "echo": 0.788
+     },
+     "market": "Double Chance",
+     "selection": "Draw or Away",
+     "p_said": 0.1385,
+     "priced": true,
+     "priced_by": "Bet365",
+     "odds_seen": 4.5
+    }
+   ],
+   "ladder": [],
+   "published_at": "2026-12-22T00:05+01:00"
+  }
+ ]
+}
