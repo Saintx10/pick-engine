@@ -59,7 +59,7 @@ class Brain:
         names = [K.name(t[s]["name"]) or t[s]["name"] for s in ("home", "away")]
         code = (K.club(names[0]).get("lg") or ("INT" if K.nation(names[0]) else None))
         cup = fx["league"]["id"] in {**EUROPE, **CUP_SLUGS} or code == "INT"
-        m = {"home": names[0], "away": names[1], "comp": code, "ko": cup,
+        m = {"home": names[0], "away": names[1], "show": (t["home"]["name"], t["away"]["name"]), "comp": code, "ko": cup,
              "referee": fx["fixture"].get("referee"), "out": fx.get("_out") or {}}
         P0 = S.params(m, self.L, [])
         kind = S.kind(P0["g"], code or "", m["ko"])
@@ -89,7 +89,8 @@ def record(fx: dict, th: dict) -> dict:
             "home_logo": t["home"].get("logo"), "away_logo": t["away"].get("logo"), "final_score": None,
             "classification": "RELEVANT" if D.get("call") else "IRRELEVANT",
             "pick": call if D.get("call") else None, "lean": None if D.get("call") else call, "label": label,
-            "story": S.tell(th["m"], th["threads"], D.get("score") or "", label, S.about(sim.names(c["rule"])) if c else None), "prediction": {"score": D.get("score")},
+            "story": S.tell(th["m"], th["threads"], D.get("score") or "", label,
+                           S.about(sim.names(c["rule"])) if c else None, th["P1"]), "prediction": {"score": D.get("score")},
             "reads": {"o": [g("1x2-home"), g("1x2-draw"), g("1x2-away")], "over": g("over-under-over-2-5"), "btts": g("gg-ng-yes")},
             "lam": [round(x, 2) for x in th["P1"]["g"]], "base": {k: th["P0"][k] for k in ("g", "y", "c")},
             "kind": th["kind"], "threads": th["threads"], "known": th["known"],

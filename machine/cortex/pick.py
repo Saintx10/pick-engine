@@ -6,8 +6,9 @@
 
 Every market on the list that a bookmaker prices at 1.30 or more is a thought. Each reading says what that
 price is worth to it (its chance x the price); the market's worth is the lowest of the three, so one doubter is
-enough to hold it back. The call is the market worth most, when that is clearly more than the stake back. With no
-agreement the Machine still says its lean, as a lean. Where no bookmaker prices the match, its own price is used
+enough to hold it back. The call is the market worth most, when that is clearly more than the stake back and Echo
+(real matches) could check it: a market only the simulator can read is never more than a lean. With no agreement
+the Machine still says its lean, as a lean. Where no bookmaker prices the match, its own price is used
 (the story's fair odds) and it says so. The score it gives is the likeliest one in which its pick lands.
 """
 from __future__ import annotations
@@ -18,8 +19,9 @@ import numpy as np
 
 from . import sim
 
-FLOOR, TOP, CALL, SILENT_ECHO = 1.30, 10.0, 1.02, 1.06   # price range shown; worth needed to call; when Echo is blind
-ANCHOR = 0.5    # each reading is met halfway by the bookmakers' own fair chance, so a model's noise is not an edge
+FLOOR, TOP, CALL = 1.30, 10.0, 1.02   # the price range shown; the worth all three readings must see to call
+ANCHOR, MARGIN = 0.5, 1.07   # each reading meets the bookmakers' fair chance halfway (a model's noise is no edge);
+                             # where only one side of a market is priced, its fair chance is the price less a margin
 CATALOG = {e["id"]: e for e in sim.CATALOG}
 
 
@@ -42,13 +44,14 @@ def decide(R_ledger: dict, R_story: dict, R_echo: dict, quotes: dict | None, F_s
         if price < FLOOR or price > TOP:
             continue
         reads = {"ledger": R_ledger.get(cid), "story": cs, "echo": R_echo.get(cid)}
-        if q and q.get("novig"):
-            reads = {k: v and (ANCHOR * v[0] + (1 - ANCHOR) * q["novig"] * (1 - v[1]), v[1]) for k, v in reads.items()}
+        if q:
+            fair = q.get("novig") or 1 / (price * MARGIN)
+            reads = {k: v and (ANCHOR * v[0] + (1 - ANCHOR) * fair * (1 - v[1]), v[1]) for k, v in reads.items()}
         worth = {k: _worth(v, price) for k, v in reads.items() if v}     # with its own (fair) price, the story's is 1
-        low, need = min(worth.values()), CALL if "echo" in worth else SILENT_ECHO
+        low = min(worth.values())
         doubter = min(worth, key=worth.get)
         thoughts.append({"id": cid, "price": round(float(price), 2), "book": book, "worth": round(float(low), 3),
-                         "agree": bool(low >= need) if book else None, "doubter": doubter, "chance": cs[0],
+                         "agree": bool(low >= CALL and "echo" in worth) if book else None, "doubter": doubter, "chance": cs[0],
                          "seen": {k: round(float(v), 3) for k, v in worth.items()}})
     if not thoughts:
         return {"call": False, "id": None, "thoughts": []}

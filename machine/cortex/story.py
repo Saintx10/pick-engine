@@ -108,6 +108,10 @@ def threads(m: dict, L, day: date) -> list[dict]:
         if ratio > 1.15 or ratio < 0.85:
             add("referee", "", f"{m['referee']} shows {ref[1]:.1f} cards a game", y_h=float(np.clip(ratio, 0.75, 1.35)),
                 y_a=float(np.clip(ratio, 0.75, 1.35)))
+    show = m.get("show") or names                  # the names people know, not the history's short ones
+    for t in T:
+        for old, new in zip(names, show):
+            t["says"] = t["says"].replace(old, new)
     return T
 
 
@@ -148,10 +152,19 @@ def about(names: set) -> set:
     return {one(n) for n in names}
 
 
-def tell(m: dict, T: list[dict], score: str, pick: str | None, on: set | None = None) -> str:
-    """The story in a few lines: the threads that bear on the pick first, then the strongest, then how it plays out."""
+NOUN = {"g": "goals", "s": "shots", "c": "corners", "f": "fouls", "y": "cards"}
+
+
+def tell(m: dict, T: list[dict], score: str, pick: str | None, on: set | None = None, P: dict | None = None) -> str:
+    """The story in a few lines: what the numbers expect of the thing the pick is about, the threads that bear on it,
+    then the strongest others, then how it plays out."""
     weight = lambda t: max(abs(np.log(v)) for v in t["push"].values())
     near = lambda t: bool(on and {STAT.get(k.split("_")[0]) for k in t["push"]} & on)
     lines = [t["says"] for t in sorted(T, key=lambda t: (not near(t), -weight(t)))[:3]]
+    if P and on and len(on) == 1:
+        (k,) = on
+        h, a = P[k]
+        f = (lambda x: f"{x:.1f}") if k == "g" else (lambda x: str(round(x)))
+        lines.insert(0, f"Between them they should make about {f(h + a)} {NOUN[k]} ({f(h)} to {f(a)})")
     end = f"It ends {score}" + (f": {pick}." if pick else ".")
     return ". ".join(lines + [end]) if lines else end
