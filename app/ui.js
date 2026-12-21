@@ -377,7 +377,6 @@ function alertNew() {
 }
 
 // ------------------------------------------------------------ SLIP: ask THE MACHINE for one, in plain words
-const bandTag = l => { const b = band(l); return b ? `<span class="band b-${b.k}" title="How sure THE MACHINE is">${b.word}</span>` : ""; };
 const pulseOf = k => T?.pulse?.legs?.[k] || 0;
 function lockedCard(x, i) {
   const legs = x.legs.map(nowLeg), g = group(legs, null);
@@ -408,7 +407,7 @@ function buildBox() {
     <div class="chips">${[2, 3, 5, 10, 20].map(v => `<button data-build="${v}" class="${built && parseFloat(wanted) === v ? "on" : ""}">${v}.00</button>`).join("")}</div>
     ${reply()}
     ${o ? o.legs.map(c => `<div class="leg"><div><div class="what">${esc(said(c.leg))}</div>${bkTag(c.leg)}<div class="who">${vs(c.leg.home, c.leg.away, c.leg.home_logo, c.leg.away_logo)} · ${hhmm(c.leg.kickoff)}${pulseOf(c.key) ? ` · on ${n(pulseOf(c.key), "slip")}` : ""}</div></div>
-      <div class="r"><b>${odd(c.odds)}</b>${bandTag(c.leg)}</div></div>`).join("")
+      <div class="r"><b>${odd(c.odds)}</b></div></div>`).join("")
       + `<div class="total"><span class="k">${n(o.legs.length, "PICK")}</span><span class="o num" style="font-size:30px">${odd(o.tot)}</span></div>
       <div class="acts"><button class="btn" data-build="use">EDIT</button><button class="btn go" data-build="lock">LOCK IT</button></div>` : ""}</div>`;
 }
@@ -425,7 +424,7 @@ function renderSlip() {
     h += `<div class="ticket"><div class="hd"><div><div class="k">IN PROGRESS · ${n(legs.length, "PICK")}</div><div class="o num">${odd(tot(ls))}</div></div>${pillG(g)}</div>
       ${ol ? `<div class="bubble ol-${ol.k}"><span class="who">THE MACHINE · ${ol.word}</span>${esc(ol.say)}</div>` : ""}
       ${legs.map(([k, l]) => `<div class="leg"><div><div class="what ${how(l) ? "c-" + how(l) : ""}">${esc(said(l))}</div>${bkTag(l)}<div class="who">${vs(l.home, l.away, l.home_logo, l.away_logo)} · ${when(l)}</div></div>
-        <div class="r" style="flex-direction:row;align-items:center;gap:8px"><span style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><b>${odd(l.odds)}</b>${bandTag(l)}</span><button class="add in" data-add="${esc(k)}" aria-label="Remove ${esc(said(l))}">×</button></div></div>`).join("")}
+        <div class="r" style="flex-direction:row;align-items:center;gap:8px"><span style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><b>${odd(l.odds)}</b></span><button class="add in" data-add="${esc(k)}" aria-label="Remove ${esc(said(l))}">×</button></div></div>`).join("")}
       <div class="acts"><button class="btn" data-slip="clear">CLEAR</button><button class="btn" data-slip="share">${SHARE_WORD}</button><button class="btn go" data-slip="lock">LOCK IT</button></div></div>`;
   }
   h += buildBox();
@@ -483,7 +482,6 @@ const HOW = [
   ["TICKETS", "<b>THE ONE</b> is the single pick it trusts most. <b>THE NUMBER</b> is a ready-made ticket between 6 and 10."],
   ["LIVE", "While matches are played it reads where each one is heading: shots, pressure, corners, cards, the score and the clock. When it sees the game turning, it calls it and your phone gets an alert, any minute."],
   ["PLAN", "Type what you have and your target. THE MACHINE builds the route, says how many days it takes, and shows today's step."],
-  ["ASK", "Ask about any club or country in CORE. The answer comes from THE MEMORY on your phone: 30 seasons and more of every club, every competition, every international since 1872."],
   ["THE FINCH", "Tell it the odds you want. It builds them only from prices it can show are wrong by more than they cost, sizes them carefully, and grades itself in the open."],
   ["PRIVACY", "No account, no sign-up. Your name, slips and history stay on this phone. Blackbox counts visits with a random number, never who you are."]];
 // ------------------------------------------------------------ light or dark (17 Dec 2026): system by default
@@ -500,7 +498,7 @@ sysLight?.addEventListener?.("change", () => theme() === "system" && applyTheme(
 let MIND = null, mindAt = 0;
 async function loadMind() {
   if (Date.now() - mindAt < 60e3) return; mindAt = Date.now();
-  const m = await get("api/mind"); if (m?.agents) { MIND = m; if (screen === "me" && document.activeElement?.id !== "askq") renderMe(); }
+  const m = await get("api/mind"); if (m?.agents) { MIND = m; if (screen === "me") renderMe(); }
 }
 const DOT = {ok: "c-win", watch: "c-in", fault: "c-lose"};
 function mindHtml() {
@@ -522,29 +520,6 @@ function mindHtml() {
       </div>`; }).join("")}</div>`;
   return h;
 }
-// ASK (19 Dec 2026): rebuilt on the phone. It answers from THE MEMORY (30+ seasons per club and competition,
-// every nation since 1872) with no AI and nothing sent anywhere. The old /api/ask chat is gone.
-function askHtml() {
-  return `<div class="sec"><span class="k">ASK</span><span class="k">FROM THE MEMORY</span></div><div class="chat card">
-    <div id="chatlog">${chatLog()}</div>
-    <div class="chips">${["How is Arsenal's season going?", "Real Madrid manager", "Liverpool v Everton", "Nigeria"].map(q => `<button data-askq="${esc(q)}">${esc(q.toUpperCase())}</button>`).join("")}</div>
-    <div class="askrow"><input id="askq" maxlength="200" placeholder="A club or a country, and what you want to know" autocomplete="off"><button class="btn go" data-asksend>ASK</button></div></div>`;
-}
-const CHAT = {log: [], busy: false};
-function chatLog() {
-  if (!CHAT.log.length) return `<p class="dim" style="font-size:13px;margin:10px 0">Ask about any club or country: its season, its manager, home and away, late goals, a head-to-head, its history.</p>`;
-  return CHAT.log.slice(-8).map(m => m.me ? `<p class="msg me">${esc(m.text)}</p>`
-    : `<div class="msg"><span class="k">${esc(m.name || "")}</span>${esc(m.text).replace(/\n/g, "<br>")}</div>`).join("") + (CHAT.busy ? `<div class="msg typing"><i></i><i></i><i></i></div>` : "");
-}
-async function askMind(q) {
-  q = String(q || "").trim(); if (!q || CHAT.busy) return;
-  CHAT.log.push({me: true, text: q}); CHAT.busy = true; $("#chatlog") && ($("#chatlog").innerHTML = chatLog());
-  const r = await askMemory(q).catch(() => "Something in the record didn't read. Ask again, please.");
-  CHAT.busy = false;
-  CHAT.log.push({name: "THE MACHINE", text: r});
-  if ($("#chatlog")) { $("#chatlog").innerHTML = chatLog(); $("#chatlog").lastElementChild?.scrollIntoView({block: "nearest", behavior: "smooth"}); }
-  track("ask");
-}
 // ------------------------------------------------------------ CORE: every phone is an admin (18 Dec 2026)
 // The Machine, open: how it teaches itself (app/brain.json, written each night by machine/showcase.py), what it
 // did tonight, the five agents and the people using it (/api/mind, counts only), and this phone's own controls.
@@ -553,37 +528,10 @@ async function loadBrainJson() {
   if (Date.now() - bjAt < 300e3) return; bjAt = Date.now();
   const d = await get("brain.json"); if (d) { BJ = d; if (screen === "me") renderMe(); }
 }
-const VERSE = [
-  ["I", "Midnight. It forgets.", "At 12:00 AM Lagos, every night, everything it learned is wiped. It starts again from nothing."],
-  ["II", "It lives the days again.", "It goes back to its first recorded day and plays each one forward, blind: only the days before are allowed in."],
-  ["III", "It hears its own echo.", "For every call it asks: how much of what I said was the match, and how much was me? That share is the echo."],
-  ["IV", "It finds its lean.", "Does it lean too sure, or too shy? One number, the same for every team, every league, every kind of bet."],
-  ["V", "It keeps only what wins blind.", "If the new echo and lean don't read the replayed days better than its raw word, they are thrown away."],
-  ["VI", "It forgets slowly.", "A day three weeks gone weighs half of yesterday. The newest answers speak loudest."]];
-function loopHtml() {
-  const B = BJ, R = B?.run;
-  let h = `<div class="sec"><span class="k">THE LOOP · HOW IT TEACHES ITSELF</span></div>
-    <div class="verse">${VERSE.map(([i, b, t]) => `<p><i>${i}</i><span><b>${b}</b> ${t}</span></p>`).join("")}</div>`;
-  h += `<div class="sec"><span class="k">THE BEND</span><span class="k">DRAG IT</span></div>
-    <div id="loopslot" class="loop"></div>
-    <div class="slide"><span>SAID</span><input type="range" id="loopm" min="0" max="100" value="100" aria-label="From what it said to the bent reading"><span>BENT</span></div>
-    <p class="note">Across: what it said. Up: what landed. The dotted line is the truth. Red, it said too much; green, too little. Slide to see the bend it uses now.</p>`;
-  if (B?.nights?.length) h += `<div class="sec"><span class="k">THE LAST ${B.nights.length} NIGHTS</span><span class="k">ONE SQUARE, ONE PICK</span></div>
-    <div class="cells">${B.nights.map(x => { const k = Math.min(12, x.picks), w = Math.round(x.landed / x.picks * k);
-      return `<div title="${esc(fmt(x.day + "T12:00:00Z", {day: "numeric", month: "short"}))}: ${x.landed} of ${x.picks}">${Array.from({length: k}, (_, i) => `<i class="${i < w ? "w" : "l"}"></i>`).join("")}</div>`; }).join("")}</div>`;
-  const brains = B?.brains?.length ? B.brains : MIND?.brains || [];
-  if (brains.length) h += `<div class="sec"><span class="k">THE DAWN DUELS</span><span class="k">LIT · THE NEW ONE WON</span></div>` + brains.map(b =>
-    `<div class="agent"><div class="row1"><b>${esc(b.name)}</b><span class="k">${b.version ? esc(b.version) : ""}</span></div><div class="duel">${Array.from({length: b.tries || 0}, (_, i) => `<i class="${i >= (b.tries || 0) - (b.wins || 0) ? "on" : ""}"></i>`).join("")}</div></div>`).join("");
-  if (R) h += `<div class="sec"><span class="k">TONIGHT'S RUN</span><span class="k">${R.at ? esc(hhmm(R.at)) : ""}</span></div>
-    <div class="trio"><div><span class="k">READ</span><b class="num">${R.read || 0}</b></div><div><span class="k">FUTURES</span><b class="num" style="font-size:20px;margin-top:16px">${((R.read || 0) * (R.futures_each || 60000)).toLocaleString("en")}</b></div><div><span class="k">PICKED</span><b class="num">${R.picks || 0}</b></div></div>`;
-  return h;
-}
 function renderMe() {
   loadMind(); loadBrainJson();
   const pushOnNow = store.get("bb-push") === "1" && "Notification" in window && Notification.permission === "granted";
   $("#s-me").innerHTML = `<h2 class="title">Core</h2><p class="sub">Every phone is an admin. This is the Machine, open.</p>
-    ${askHtml()}
-    ${loopHtml()}
     ${mindHtml()}
     <div class="sec"><span class="k">YOUR BOX</span></div>
     <div class="menu">
@@ -598,7 +546,6 @@ function renderMe() {
     <div class="sec"><span class="k">HOW IT WORKS</span></div>
     <div class="about">${HOW.map(([t, p]) => `<h3>${t}</h3><p>${p}</p>`).join("")}</div>
     <div class="care">${esc(VOICE?.care || "Bet only what you can lose. Picks are reads, never promises.")} Football always has surprises.</div>`;
-  Loop.mount($("#loopslot"), BJ?.curve, $("#loopm"));
 }
 
 // ------------------------------------------------------------ sheets: tickets, friends' slips, install steps
@@ -739,8 +686,6 @@ document.addEventListener("click", e => {
   if ((el = on("[data-f]"))) { buzz(); filter = el.dataset.f; renderPicks(); return; }
   if (on("[data-notify]")) { buzz(); pushOn(); return; }
   if (on("[data-lall]")) { buzz(); LIVE.all = !LIVE.all; renderLive(); return; }
-  if ((el = on("[data-askq]"))) { buzz(); askMind(el.dataset.askq); return; }
-  if (on("[data-asksend]")) { const i = $("#askq"); if (i) { askMind(i.value); i.value = ""; } return; }
   if (on("[data-lboard]")) { buzz(); LIVE.board = !LIVE.board; renderLive(); return; }
   if (on("[data-copylink]")) { share("BLACKBOX: tonight's football, read by THE MACHINE."); return; }
   if ((el = on("[data-lbuild]"))) { buzz(); const a = el.dataset.lbuild;
@@ -779,7 +724,6 @@ document.addEventListener("change", e => { if (e.target.id === "dpick" && e.targ
 document.addEventListener("keydown", e => {
   if (e.key === "Enter" && e.target.id === "tgt") runBuild(e.target.value);
   if (e.key === "Enter" && e.target.id === "ftgt") finchAct("go");
-  if (e.key === "Enter" && e.target.id === "askq") { askMind(e.target.value); e.target.value = ""; }
 });
 
 // touch: a ripple where the finger lands; pull down at the top to refresh; swipe sideways between the tabs

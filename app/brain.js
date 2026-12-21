@@ -220,47 +220,4 @@ const Brain = (() => {
 // ------------------------------------------------------------ THE LOOP, drawn: how the brain bends toward the truth
 // What it said (across) against what landed (up). The diagonal is the truth. Slide from "said" to "bent": every
 // band moves by the strategist's correction, and the gaps to the diagonal shrink. No numbers (Admin rule 5).
-const Loop = (() => {
-  let el = null, cv, ctx, data = [], m = 0, target = 1, raf = 0, W = 0, H = 0, dpr = 1, born = 0, intro = true;
-  function mount(slot, curve, slider) {
-    data = curve || []; if (!slot) return;
-    if (!el) {
-      el = document.createElement("div"); el.className = "loop"; cv = document.createElement("canvas"); el.appendChild(cv); ctx = cv.getContext("2d");
-      let drag = false;
-      const at = e => { intro = false; const r = el.getBoundingClientRect(); target = m = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); const s = document.getElementById("loopm"); if (s) s.value = Math.round(m * 100); kick(); };
-      el.addEventListener("pointerdown", e => { drag = true; el.setPointerCapture?.(e.pointerId); at(e); });
-      el.addEventListener("pointermove", e => drag && at(e));
-      el.addEventListener("pointerup", () => { drag = false; }); el.addEventListener("pointercancel", () => { drag = false; });
-      new ResizeObserver(() => kick()).observe(el);
-      born = performance.now(); m = 0; target = 1; intro = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-    }
-    slot.replaceWith(el);
-    if (slider) { slider.value = Math.round(target * 100); slider.oninput = () => { intro = false; target = m = slider.value / 100; kick(); }; }
-    kick();
-  }
-  const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };
-  function draw(t) {
-    raf = 0; if (!el?.isConnected || !el.offsetParent) return;
-    const r = el.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1);
-    if (Math.round(r.width * dpr) !== cv.width) { cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); }
-    W = r.width; H = r.height;
-    const s = getComputedStyle(document.documentElement), g = k => s.getPropertyValue(k).trim();
-    const ink = g("--ink"), line = g("--line"), line2 = g("--line2"), acc = g("--acc-t"), win = g("--win"), lose = g("--lose"), mute = g("--mute");
-    // the first look plays the bend once, slowly; after that it follows the finger
-    if (intro) { const k = Math.min(1, Math.max(0, (t - born - 500) / 2200)); m = 1 - Math.pow(1 - k, 3); if (k >= 1) intro = false; }
-    else m += (target - m) * 0.2;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-    const lo = 0.4, hi = 1, pad = 18, X = v => pad + (v - lo) / (hi - lo) * (W - pad * 2), Y = v => H - pad - (v - lo) / (hi - lo) * (H - pad * 2);
-    ctx.strokeStyle = line; ctx.lineWidth = 1;
-    for (let v = 0.5; v < 1; v += 0.1) { ctx.beginPath(); ctx.moveTo(X(v), pad); ctx.lineTo(X(v), H - pad); ctx.moveTo(pad, Y(v)); ctx.lineTo(W - pad, Y(v)); ctx.stroke(); }
-    ctx.strokeStyle = line2; ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.moveTo(X(lo), Y(lo)); ctx.lineTo(X(hi), Y(hi)); ctx.stroke(); ctx.setLineDash([]);
-    const pts = data.map(b => ({x: b.said + (b.fixed - b.said) * m, y: b.landed, n: b.n}));
-    pts.forEach(p => { ctx.strokeStyle = p.x > p.y ? lose : win; ctx.globalAlpha = 0.7; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(p.x), Y(p.y)); ctx.lineTo(X(p.x), Y(p.x)); ctx.stroke(); });
-    ctx.globalAlpha = 1; ctx.strokeStyle = acc; ctx.lineWidth = 1.5; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(X(p.x), Y(p.y)) : ctx.moveTo(X(p.x), Y(p.y))); ctx.stroke();
-    const mxn = Math.max(1, ...pts.map(p => p.n));
-    pts.forEach(p => { const z = 4 + 10 * Math.sqrt(p.n / mxn); ctx.fillStyle = ink; ctx.fillRect(X(p.x) - z / 2, Y(p.y) - z / 2, z, z); });
-    if (!pts.length) { ctx.fillStyle = mute; ctx.fillRect(W / 2 - 2, H / 2 - 2, 4, 4); }
-    if (intro || Math.abs(target - m) > 0.002) kick();
-  }
-  return {mount};
-})();
+

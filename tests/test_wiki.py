@@ -53,12 +53,10 @@ def test_a_vacant_post_or_a_caretaker_note_is_read_plainly():
 def test_the_brain_keeps_a_manager_spelt_differently_but_takes_a_new_one(monkeypatch):
     from machine.blackbox import live2 as L2
     from machine.feeds import people
-    from machine import reader as RD
     import pandas as pd
     monkeypatch.setattr(L2.CX, "managers", lambda h: None)
     monkeypatch.setattr(people, "managers_now", lambda: {"Villarreal": "Inigo Perez", "Crystal Palace": "Pierre Sage"})
     monkeypatch.setattr(W, "managers_now", lambda: {"Villarreal": "Iñigo Pérez", "Crystal Palace": "Thomas Frank"})
-    monkeypatch.setattr(RD, "managers", lambda: {})
     monkeypatch.setattr(W, "vacant_now", lambda: [])
     monkeypatch.setattr(W, "history_name", lambda c: None)
     got = L2._live_managers(pd.DataFrame())

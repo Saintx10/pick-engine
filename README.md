@@ -7,8 +7,7 @@ played. Users see the **Blackbox** app; everything else is a black box, visible 
 ## Admin's standing rules (never undo them)
 1. **No Dixon-Coles, anywhere.** The simulator needs the brain's learned scorelines and refuses to run without them.
 2. **A published pick is final** (`FROZEN = True` in `machine/finch.py`); later checks are recorded only.
-3. **The Reader reads team news every night** (`ON = True` in `machine/reader.py`, back on 18 Dec 2026): injuries,
-   suspensions and manager changes reach the picks; it spends at most $0.60 a night and $22 in all, then stops by itself.
+3. **Free only** (21 Dec 2026): no paid APIs, no paid AI, no keys that cost money. The Reader (paid AI) is gone.
 4. **Wikipedia is read every day** (`machine/feeds/wiki.py`): facts, never a calculation.
 5. **Decisive, no hedging** (18 Dec 2026): no odds floor anywhere, no "not worth it" wording. A pick and the odds to play it.
 6. **No favouritism**: nothing in the choice or the learning leans toward favourites, a team, or a bet type.
@@ -16,9 +15,7 @@ played. Users see the **Blackbox** app; everything else is a black box, visible 
 ## How it runs by itself
 | When (Lagos) | What | Where |
 |---|---|---|
-| 00:00 nightly | grade, learn, refresh feeds, THE LOOP relearns from scratch, decide, publish, tickets, the five agents, commit | `.github/workflows/daily.yml`, started on time by the worker's alarm |
-| 04:17 daily | rebuild each brain, blind duel, the better one stays | `upgrade.yml` |
-| Mondays | full challenger on seasons it never saw | `dream.yml` |
+| 00:00 nightly | grade, refresh feeds, decide, publish, tickets, Ade's secret check, commit | `.github/workflows/daily.yml`, started on time by the worker's alarm |
 | hourly | health checks | `worker/ops.js` |
 | every minute, always | THE MIND: one of the five agents wakes and does its duty (re-runs the night if no board exists by 02:00); THE TIDE reads live matches, live calls, alert outbox | `worker/mind.js`, `worker/index.js` |
 

@@ -13,7 +13,6 @@ from __future__ import annotations
 import numpy as np
 
 from .. import labels as LB
-from ..agents import strategist as SG
 from . import (BACKED, FLOOR, HOLDS, N_STORIES, READS, market_ids, simulate)
 
 PATTERN = 0.50                 # a part of the story is in the pattern when it happens in at least this share of the simulations
@@ -86,18 +85,15 @@ def decide(bb: dict, by_id: dict, home: str, away: str, quotes: dict | None = No
             continue
         q = (quotes or {}).get(mid) or {}
         book = q.get("best")           # the best real price for this exact market (19 Dec: the price you can get)
-        # the brain's chance through the strategist's blind-tested correction (machine/agents/strategist.py):
-        # the brain says ~71% where ~67% lands, so its own price is set from the corrected chance
-        raw = L2.win_chance(bb, mid, p)
+        pw = L2.win_chance(bb, mid, p)   # the brain's own chance, uncorrected (21 Dec: no confidence correction)
         nm = (normals or {}).get(mid)
-        pw = SG.chance(raw, e["market"], nm)
         price = float(book) if book else 1.0 / max(pw, 1e-6)
         if pw < 0.5 or price <= 1.0 or worst[j] <= HOLDS or (parts and inside[j] < BACKED) or L2.collapses(bb, mid):
             continue
         calls.append({"id": mid, "market": e["market"], "selection": e["selection"], "price": round(price, 2),
                       "priced_by": (q.get("book") or "bookmakers") if book else "the Machine", "real": bool(book), "held": int((shares[:, j] > HOLDS).sum()),
                       "held_in": [bool(x) for x in shares[:, j] > HOLDS],
-                      "_p": round(pw, 4), "_p_raw": round(raw, 4), "_worst": round(float(worst[j]), 4), "_inside": round(float(inside[j]), 4),
+                      "_p": round(pw, 4), "_worst": round(float(worst[j]), 4), "_inside": round(float(inside[j]), 4),
                       "normal": None if nm is None else round(float(nm), 4), "voice": None if nm is None else round(pw - float(nm), 4),
                       "clarity": None if nm is None else round(clarity(pw, float(nm)), 6),
                       "refund": round(L2.refund(bb, mid), 4)})

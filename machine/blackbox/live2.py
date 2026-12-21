@@ -170,11 +170,6 @@ def _live_managers(hist: pd.DataFrame) -> dict:
     except Exception as exc:
         print("coaches", repr(exc))
     try:
-        from .. import reader as RD
-        take(RD.managers())                        # the research notes, when they have read the club
-    except Exception:
-        pass
-    try:
         from ..feeds import wiki
         take(wiki.managers_now(), lock=True)       # Wikipedia, read every day: right where the others lag (9 Dec
         for team in wiki.vacant_now():             # checked: Pochettino at United, Frank at Palace, Belozoglu at Fenerbahce)
