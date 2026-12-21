@@ -1,68 +1,41 @@
 # pick-engine: Blackbox and THE MACHINE
 
-An autonomous football reader. Every night it studies the night's fixtures, plays each one out thousands of
-times, and publishes one pick per match it trusts (or nothing), two tickets, and live calls while matches are
-played. Users see the **Blackbox** app; everything else is a black box, visible only to the admin.
+An autonomous football reader. Every night it studies the day's fixtures, writes each one's story, plays each
+one out thousands of times, and publishes one answer per match (a call when its three readings agree, else a
+lean), two tickets, and live calls while matches are played. Users see the **Blackbox** app; everything else is a black box, visible only to the admin.
 
 ## Admin's standing rules (never undo them)
-1. **No Dixon-Coles, anywhere.** The simulator needs the brain's learned scorelines and refuses to run without them.
-2. **A published pick is final** (`FROZEN = True` in `machine/finch.py`); later checks are recorded only.
-3. **Free only** (21 Dec 2026): no paid APIs, no paid AI, no keys that cost money. The Reader (paid AI) is gone.
+1. **No Dixon-Coles, anywhere.**
+2. **A published pick is final** (`FROZEN = True` in `machine/cortex/run.py`). Only the admin's rebuild thinks again about matches not yet under way.
+3. **Free only** (21 Dec 2026): no paid APIs, no paid AI, no keys that cost money. Tell the admin before adding a new free source.
 4. **Wikipedia is read every day** (`machine/feeds/wiki.py`): facts, never a calculation.
-5. **Decisive, no hedging** (18 Dec 2026): no odds floor anywhere, no "not worth it" wording. A pick and the odds to play it.
+5. **One answer per match, at a real price of 1.30 or more** (21 Dec 2026). The Machine's own price is a last resort, when no bookmaker prices the match, and it says so.
 6. **No favouritism**: nothing in the choice or the learning leans toward favourites, a team, or a bet type.
+7. **No Elo, no confidence grading, no correcting the brain's chances** (21 Dec 2026).
 
 ## How it runs by itself
 | When (Lagos) | What | Where |
 |---|---|---|
-| 00:00 nightly | grade, refresh feeds, decide, publish, tickets, Ade's secret check, commit | `.github/workflows/daily.yml`, started on time by the worker's alarm |
+| 00:00 nightly | last night's results, the memory, grade and learn, the day's board, Wikipedia, tickets, Ade's secret check, commit | `.github/workflows/daily.yml`, started on time by the worker's alarm |
 | hourly | health checks | `worker/ops.js` |
-| every minute, always | THE MIND: one of the five agents wakes and does its duty (re-runs the night if no board exists by 02:00); THE TIDE reads live matches, live calls, alert outbox | `worker/mind.js`, `worker/index.js` |
+| every minute | live matches, live calls, the alert outbox | `worker/index.js` |
 
-No outside agent or person is in the loop. The research agent hand-off was removed (17 Dec 2026).
+## The brain (`machine/cortex`, 21 Dec 2026)
+- **The Ledger** works out, every night, what each club produces and allows: goals, first-half goals, shots, shots on target, corners, fouls, yellows and reds. It uses the last three years of matches, with recent ones counting more. Leagues are joined through cups and Europe. There is no Elo and no rating carried over.
+- **The story** is a set of threads, each a reason with its evidence: recent form, rest days, a new manager, the title or relegation race, head-to-head, the referee, the home ground, comebacks, late goals, and missing players. Each thread changes the numbers the match is played with.
+- **The simulator** plays the match minute by minute, 8,000 times, including the score state (a leading side sits deeper, a trailing side pushes, ten men fall back). It reads every market on the 800+ list that free data can settle: 1,602 selections.
+- **Echo** finds past matches the bookmakers priced like this one, and shows how they ended.
+- **The decision.** The Ledger alone, the story, and Echo must all value a market above the stake at its real price before it is a call. Otherwise it is a lean. The scoreline is the likeliest one in which the pick lands.
+- **Learning.** After every match, each thread's claim is checked against what happened. Kinds of thread gain or lose trust in that kind of match (`data/cortex/weights.json`).
 
-## The brain
-Brain v2 (`machine/blackbox/live2.py`, two networks averaged) reads each match from both clubs' last 20 matches
-and the fixture's context, and gives a chance for every market. `machine/sim/live.py` plays each match out in 12
-scenarios (60,000 simulations) and keeps calls that hold in all of them.
-
-**The pick (R28, 18 Dec 2026):** of the calls that hold, are more likely to land than not and that the match raises
-above an ordinary match, the **clearest**: how far the match lifts it above an ordinary match, times its chance. Never simply the surest: with no floor that is always a near-certainty at 1.03 that says nothing. No odds floor, no favourite, no preferred bet type. The price is the bookmaker's
-when known, else the fair 1/chance. "This is the pick. Play it." The correct score comes from the same brain's grid as
-the pick and always agrees with it; it is the score this match makes its own (chance squared over an ordinary match's),
-not simply the likeliest, which would be 1-1 almost every night.
-
-**THE LOOP (`machine/loop.py`), how it learns.** After *Edge of Tomorrow*: every night at 00:00 Lagos it forgets
-everything and lives every recorded day again, blind (each day judged only by what came before it). It learns two
-numbers, the same for every team, league and bet: the **echo** (how much of what it said was the match rather than
-itself) and the **lean** (too sure or too shy). They are kept only if the replay reads better than its raw word.
-
-**THE TIDE (`worker/index.js`), live.** Every minute it records each live match's shots, shots on target, corners,
-key passes and possession, and reads which way the last minutes lean (the tide) and how hard (the heat). A call is
-raised when the tide lifts an option clearly above the score alone; an alert goes to the phone at any minute.
-
-## The five agents (`machine/agents/` at night, `worker/mind.js` always on)
-They live in the Worker and wake every minute, each on its own beat, with a role, a personality and a memory
-(D1 `memory`). The Archivist feeds a football knowledge base (D1 `lexicon`: 96 terms plus every club's and league's
-habits, learned from results). Anyone can ask them a question from CORE (`/api/ask`); answers use only the board,
-the knowledge base and public records, never a percentage.
-
-| Agent | Work |
-|---|---|
-| **Sentinel** · security & privacy | pre-commit gate redacts any secret before the public repo sees it; flags personal data and internal fields in public files; worker side: rate limits, login lockout, audit trail (visitors known only by a daily-rotated salted hash) |
-| **Envoy** · social intelligence | the day's voice in the app (`app/voice.json`: warm after a good day, humble after a bad one, never pushes stakes); plain-language checks; worker side: daily users, retention, which screens people use |
-| **Strategist** · strategy & game theory | THE LOOP, the one correction used by every pick; the board as a portfolio (concentration, expected landings, quarter-Kelly where a bookmaker price exists); blind spots by market family |
-| **Mechanic** · maintenance | freshness of board, tickets, feeds and calibration; models on disk; every pipeline module imports; failed workflow runs; worker side: hourly health checks |
-| **Archivist** · data organisation | inventory and growth of every data area; compacts new ESPN match summaries to what is read; prunes stale files; match tapes from event feeds (goal timing, late goals, comebacks). It reads event feeds, not video frames. |
-
-Night reports are filed with the worker (`AGENT_KEY`) and kept out of the repository (`data/agents/`, gitignored).
+Prices come Nigerian bookmakers first: SportyBet (every market), then BetKing. ESPN (DraftKings, Bet365) and football-data.co.uk are the fallbacks (`machine/bookies.py`). The history comes from `machine/memory.py`, which draws on football-data.co.uk since 1993, Transfermarkt's open dataset, ESPN and Wikipedia.
 
 ## Blackbox (users) and Control (admin)
 - `app/index.html`, `app/core.js` (logic), `app/ui.js` (interface): BOX, PICKS, LIVE, PLAN, CORE, with My slip one tap
   away on the chip. BOX shows the brain itself (`app/brain.js`): every pick orbits the cube, the futures it ran stream
   into them, and tapping a pick opens its scoreline field. CORE is the Machine opened to every phone, read-only: how it
   teaches itself (the bend between what it said and what landed, to drag), the last nights, the dawn duels and the
-  agents. It reads `app/brain.json`, written each night by `machine/showcase.py` (counts and words only).
+  agents.
 - `/admin` (served from `worker/admin.html`, never a public file): users and analytics, the five agents,
   the security audit, the machine's internal files. Internal JSON in `app/` returns 404 to the public.
 - Slip: ask THE MACHINE for a slip (target odds, how brave, what to leave out); it answers in words
@@ -84,7 +57,7 @@ Hard rule (Admin, 19 Dec 2026): no paid APIs or keys. Every data source is free 
 | Where | Name | What for |
 |---|---|---|
 | Cloudflare (worker) | `ADMIN_KEY` | the admin passphrase for `/admin` |
-| Cloudflare + GitHub Actions | `AGENT_KEY` | the night run files agent reports; unlocks `/api/headlines` |
+| Cloudflare | `AGENT_KEY` | unlocks `/api/headlines` |
 | Cloudflare | `GH_TOKEN` | the alarm that starts the night run |
 
 The repository is public (free Actions minutes), so anything committed is public. Keep private things in D1 or secrets.
@@ -95,6 +68,6 @@ and the Worker bundle. Merge only when it is green.
 ```
 pip install -r requirements.txt
 python -m pytest -q tests
-python -m machine.agents night      # the five agents, locally
+python -m machine.cortex run        # the day's board, locally (needs data/history: python -m machine.memory)
 npx wrangler dev                    # app + worker + admin (put ADMIN_KEY / AGENT_KEY in .dev.vars)
 ```

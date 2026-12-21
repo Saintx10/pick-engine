@@ -317,5 +317,12 @@ if __name__ == "__main__" and sys.argv[1:2] == ["shape"]:
             print("\n####", u, "\n" + "\n".join(shape(_get(u))))
         except Exception as exc:
             print("\n####", u, repr(exc)[:200])
+if __name__ == "__main__" and sys.argv[1:2] == ["lines"]:       # one SportyBet match's raw lines and their mapping
+    ev = next((e for e in sportybet() if sys.argv[2].lower() in e["home"].lower()), None)
+    d = _get(f"{SPORTY}/event?" + urllib.parse.urlencode({"eventId": ev["id"], "productId": 3})) if ev else {}
+    for m in ((d or {}).get("data") or {}).get("markets") or []:
+        if len(sys.argv) < 4 or sys.argv[3].lower() in str(m.get("desc")).lower():
+            print(m.get("desc"), m.get("specifier"), "->", canon(str(m.get("desc")), ev["home"], ev["away"]),
+                  [(o.get("desc"), o.get("odds")) for o in m.get("outcomes") or []])
 if __name__ == "__main__" and sys.argv[1:2] == ["probe"]:
     print(json.dumps(probe(), indent=1, default=str))

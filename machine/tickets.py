@@ -51,15 +51,15 @@ TICKETS = {
 
 
 def _now():
-    from .daily import TZ
-    return datetime.now(TZ)
+    from zoneinfo import ZoneInfo
+    return datetime.now(ZoneInfo("Africa/Lagos"))
 
 
 def legs(doc: dict, now: datetime | None = None) -> dict[int, list[dict]]:
     """Every option that can go on a ticket, by match: not started yet, and priced by a real bookmaker for that exact
     market (19 Dec 2026: the odds must be real; never the Machine's own price shown as a bookmaker's)."""
     now = now or _now()
-    from .finch import live_rule
+    from .cortex.run import live_rule
     out: dict[int, list[dict]] = {}
     for r in doc.get("fixtures") or []:
         try:

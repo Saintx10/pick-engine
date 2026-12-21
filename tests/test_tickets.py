@@ -41,7 +41,7 @@ def test_settle():
 
 
 def test_legs_real_prices_and_started(monkeypatch):
-    monkeypatch.setattr("machine.finch.live_rule", lambda r, c: None)
+    monkeypatch.setattr("machine.cortex.run.live_rule", lambda r, c: None)
     now = datetime(2026, 12, 11, 12, tzinfo=timezone(timedelta(hours=1)))
     doc = {"fixtures": [
         {"fixture_id": 1, "home": "A", "away": "B", "kickoff": "2026-12-11T20:00:00+01:00",

@@ -35,13 +35,21 @@ HALTED = {"STATUS_SUSPENDED", "STATUS_POSTPONED", "STATUS_ABANDONED", "STATUS_CA
           "STATUS_FORFEIT", "STATUS_RESCHEDULED"}
 
 
+ESPN_LEAGUE = {39: "eng.1", 140: "esp.1", 135: "ita.1", 78: "ger.1", 61: "fra.1", 88: "ned.1", 94: "por.1",
+               253: "usa.1", 40: "eng.2", 41: "eng.3", 42: "eng.4", 43: "eng.5", 179: "sco.1", 180: "sco.2",
+               79: "ger.2", 136: "ita.2", 141: "esp.2", 62: "fra.2", 144: "bel.1", 197: "gre.1", 203: "tur.1",
+               218: "aut.1", 119: "den.1", 103: "nor.1", 283: "rou.1", 113: "swe.1", 207: "sui.1", 128: "arg.1",
+               71: "bra.1", 98: "jpn.1", 262: "mex.1", 357: "irl.1", 244: "fin.1", 169: "chn.1"}
+NATIONS = {1: "fifa.world", 4: "uefa.euro", 6: "caf.nations", 9: "conmebol.america", 5: "uefa.nations",
+           32: "fifa.worldq.uefa", 29: "fifa.worldq.caf", 34: "fifa.worldq.conmebol", 10: "fifa.friendly",
+           30: "fifa.worldq.afc", 31: "fifa.worldq.concacaf", 7: "afc.asian.cup", 22: "concacaf.gold",
+           536: "concacaf.nations.league", 960: "uefa.euroq", 36: "caf.nations_qual", 35: "afc.cupq"}
+
+
 def _slugs() -> dict[int, str]:
     """Only what the Machine watches is fetched (config.WATCH): a shorter, surer night."""
-    from .config import WATCH, WATCH_INTERNATIONAL
-    from .espn import COMP_SLUG
-    from .finch import ESPN_LEAGUE
-    nations = {k: COMP_SLUG[k] for k in WATCH_INTERNATIONAL if k in COMP_SLUG}
-    return {k: v for k, v in {**ESPN_LEAGUE, **EUROPE, **CUP_SLUGS, **nations}.items() if k in WATCH}
+    from .config import WATCH
+    return {k: v for k, v in {**ESPN_LEAGUE, **EUROPE, **CUP_SLUGS, **NATIONS}.items() if k in WATCH}
 
 
 def _get(url: str):

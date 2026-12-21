@@ -50,23 +50,6 @@ def test_a_vacant_post_or_a_caretaker_note_is_read_plainly():
     assert W._person("Thomas Frank (caretaker)") == "Thomas Frank"
 
 
-def test_the_brain_keeps_a_manager_spelt_differently_but_takes_a_new_one(monkeypatch):
-    from machine.blackbox import live2 as L2
-    from machine.feeds import people
-    import pandas as pd
-    monkeypatch.setattr(L2.CX, "managers", lambda h: None)
-    monkeypatch.setattr(people, "managers_now", lambda: {"Villarreal": "Inigo Perez", "Crystal Palace": "Pierre Sage"})
-    monkeypatch.setattr(W, "managers_now", lambda: {"Villarreal": "Iñigo Pérez", "Crystal Palace": "Thomas Frank"})
-    monkeypatch.setattr(W, "vacant_now", lambda: [])
-    monkeypatch.setattr(W, "history_name", lambda c: None)
-    got = L2._live_managers(pd.DataFrame())
-    assert got == {"Villarreal": "Inigo Perez", "Crystal Palace": "Thomas Frank"}
-    # 9 Dec: a word for "vacant" is never a manager
-    monkeypatch.setattr(W, "managers_now", lambda: {"Botafogo RJ": "vago"})
-    monkeypatch.setattr(people, "managers_now", lambda: {})
-    assert L2._live_managers(pd.DataFrame()) == {}
-
-
 def test_the_season_and_the_club_history():
     from datetime import date
     assert W.season_now("Q145", date(2026, 12, 7)) == "2026–27"      # England: August to May
