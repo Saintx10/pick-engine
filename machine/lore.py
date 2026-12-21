@@ -74,6 +74,7 @@ def club_names(games: pd.DataFrame, ids: dict) -> dict:
 def matches(G: pd.DataFrame, nm: dict) -> pd.DataFrame:
     """Every non-league game in the memory's shape: date, season, home, away, goals, comp, knockout."""
     g = G[~G.competition_type.eq("domestic_league")].dropna(subset=["home_club_goals", "away_club_goals"])
+    g = g.dropna(subset=["season", "date"])
     return pd.DataFrame({"date": pd.to_datetime(g["date"]), "season": g["season"].astype(int),
                          "home": g["home_club_id"].map(nm), "away": g["away_club_id"].map(nm),
                          "hg": g["home_club_goals"], "ag": g["away_club_goals"],
@@ -100,9 +101,21 @@ def game_states(G: pd.DataFrame, E: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(out, columns=["game_id", "club", "opp", "v", "gf", "ga", "sf", "cf", "led", "trailed", "lf", "la"])
 
 
+def _n(x) -> int:
+    """A whole number, 0 for anything missing."""
+    try:
+        return 0 if x is None or pd.isna(x) else int(x)
+    except (TypeError, ValueError):
+        return 0
+
+
+def _s(x) -> str:
+    return "" if x is None or (isinstance(x, float) and np.isnan(x)) else str(x)
+
+
 def _wdl(s: pd.DataFrame) -> list:
     r = np.sign(s.gf - s.ga)
-    return [len(s), int((r > 0).sum()), int((r == 0).sum()), int((r < 0).sum()), int(s.gf.sum()), int(s.ga.sum())]
+    return [len(s), int((r > 0).sum()), int((r == 0).sum()), int((r < 0).sum()), _n(s.gf.sum()), _n(s.ga.sum())]
 
 
 def states(S: pd.DataFrame) -> list:
@@ -189,14 +202,16 @@ def players(G: pd.DataFrame, E: pd.DataFrame, A: pd.DataFrame, L: pd.DataFrame, 
         if pid not in ls.index or club not in nm:
             continue
         p, t, q = P.loc[pid] if pid in P.index else pd.Series(dtype=object), tot.loc[pid], ls.loc[pid]
-        i = lambda s: int(s.get(pid, 0) or 0)
-        g = int(t.g)
+        if isinstance(p, pd.DataFrame):
+            p = p.iloc[0]
+        i = lambda s: _n(s.get(pid, 0))
+        g = _n(t.g)
         out.setdefault(nm[club], []).append([
-            str(p.get("name", "")), str(p.get("sub_position") or p.get("position") or ""), str(p.get("foot") or ""),
-            str(p.get("date_of_birth") or "")[:4], str(p.get("country_of_citizenship") or ""),
-            int(t.apps), i(starts), int(t.mins), g, int(t.a), int(t.y), int(t.r),
+            _s(p.get("name")), _s(p.get("sub_position")) or _s(p.get("position")), _s(p.get("foot")),
+            _s(p.get("date_of_birth"))[:4], _s(p.get("country_of_citizenship")),
+            _n(t.apps), i(starts), _n(t.mins), g, _n(t.a), _n(t.y), _n(t.r),
             i(late), i(opens), i(bench), i(big), i(pens), i(home), g - i(home),
-            [int(q.apps), int(q.mins), int(q.g), int(q.a)], int(p.get("market_value_in_eur") or 0)])
+            [_n(q.apps), _n(q.mins), _n(q.g), _n(q.a)], _n(p.get("market_value_in_eur"))])
     return {c: sorted(v, key=lambda r: -r[19][1])[:30] for c, v in out.items()}
 
 
@@ -215,9 +230,9 @@ def clubs(G: pd.DataFrame, S: pd.DataFrame, C: pd.DataFrame, nm: dict) -> dict:
              for k in fm.dropna().value_counts().index[:4]]
         crowd = g.loc[s.game_id[side == "home"], "attendance"].dropna()
         row = C[C.club_id == cid]
-        out[nm[cid]] = {"st": states(s), "fm": f, "crowd": int(crowd.mean()) if len(crowd) else None,
-                        "value": int(row.total_market_value.iloc[0] or 0) if len(row) and pd.notna(row.total_market_value.iloc[0]) else None,
-                        "age": float(row.average_age.iloc[0]) if len(row) and pd.notna(row.average_age.iloc[0]) else None}
+        out[nm[cid]] = {"st": states(s), "fm": f, "crowd": _n(crowd.mean()) if len(crowd) else None,
+                        "value": _n(row.total_market_value.iloc[0]) if len(row) else None,
+                        "age": round(float(row.average_age.iloc[0]), 1) if len(row) and pd.notna(row.average_age.iloc[0]) else None}
     return out
 
 

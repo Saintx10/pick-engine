@@ -16,6 +16,7 @@ def _data():
                 "away_club_name", "home_club_manager_name", "away_club_manager_name", "home_club_formation",
                 "away_club_formation", "attendance", "referee"])
     G["date"] = pd.to_datetime(G["date"])
+    G.loc[1, "home_club_position"] = float("nan")
     E = pd.DataFrame([
         (1, 10, 101, "Goals", 20, "Right-footed shot", None), (1, 20, 201, "Goals", 50, "Penalty", None),
         (1, 10, 102, "Goals", 88, "Header", None), (1, 10, 102, "Substitutions", 60, "", 102),
@@ -29,7 +30,8 @@ def _data():
                      columns=["game_id", "player_id", "player_club_id", "date", "yellow_cards", "red_cards", "goals", "assists", "minutes_played"])
     A["goals"] = A.apply(lambda r: int(((E.game_id == r.game_id) & (E.player_id == r.player_id) & (E.type == "Goals")).sum()), axis=1)
     L = pd.DataFrame([(1, 101, 10, "starting_lineup"), (1, 102, 10, "substitutes")], columns=["game_id", "player_id", "club_id", "type"])
-    P = pd.DataFrame([(101, "Bukayo", "Attack", "Right Winger", "left", "2001-09-05", "England", 120000000)],
+    P = pd.DataFrame([(101, "Bukayo", "Attack", "Right Winger", "left", "2001-09-05", "England", 120000000),
+                      (201, "Cole", None, None, None, None, None, float("nan"))],
                      columns=["player_id", "name", "position", "sub_position", "foot", "date_of_birth", "country_of_citizenship", "market_value_in_eur"])
     ours = pd.DataFrame({"date": pd.to_datetime(["2024-08-10", "2024-08-17", "2024-08-24"]), "home": ["Arsenal", "Chelsea", "Arsenal"],
                          "away": ["Chelsea", "Arsenal", "Chelsea"], "hg": [2, 0, 1], "ag": [1, 0, 3]})

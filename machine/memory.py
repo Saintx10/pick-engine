@@ -401,8 +401,9 @@ def build(refresh: bool = True) -> dict:
     try:                                         # players, managers, referees, every cup since 2012 (CC0)
         lg["date"] = pd.to_datetime(lg["date"], errors="coerce")
         lore = LO.build(lg, refresh=False) if (OFFLINE and LO.ready()) or not OFFLINE else {}
-    except Exception as exc:
-        print("memory: the lore did not load", repr(exc)[:200])
+    except Exception:
+        import traceback
+        print("memory: the lore did not load"); traceback.print_exc()
     tmm = lore.get("matches", pd.DataFrame())
     if len(tmm):
         tmm["comp"] = tmm["comp"].map(lambda c: TM.get(c[3:], c))

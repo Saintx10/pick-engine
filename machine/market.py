@@ -263,7 +263,8 @@ def parse_odds(odds_response: list) -> dict:
                         if odd > 1.0:
                             quotes[f"player:{PLAYER_BETS[bet['name']]}:{v.get('value')}"].append(odd)
                     continue
-                fn = BET_MAP.get(bet.get("name"))
+                name = str(bet.get("name") or "")
+                fn = BET_MAP.get(name) or (_named(name[1:]) if name.startswith("@") else None)   # "@": named as the catalog
                 if not fn:
                     continue
                 groups = defaultdict(list)
