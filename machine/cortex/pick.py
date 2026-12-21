@@ -8,7 +8,7 @@ Every market on the list that a bookmaker prices at 1.30 or more is a thought. E
 price is worth to it (its chance x the price); the market's worth is the lowest of the three, so one doubter is
 enough to hold it back. The call is the market worth most, when that is clearly more than the stake back and Echo
 (real matches) could check it: a market only the simulator can read is never more than a lean. With no agreement
-the Machine still says its lean, as a lean. Where no bookmaker prices the match, its own price is used
+the Machine still says its lean: the likeliest market no reading calls overpriced. Where no bookmaker prices the match, its own price is used
 (the story's fair odds) and it says so. The score it gives is the likeliest one in which its pick lands.
 """
 from __future__ import annotations
@@ -55,9 +55,10 @@ def decide(R_ledger: dict, R_story: dict, R_echo: dict, quotes: dict | None, F_s
                          "seen": {k: round(float(v), 3) for k, v in worth.items()}})
     if not thoughts:
         return {"call": False, "id": None, "thoughts": []}
-    if quotes:
-        best = max(thoughts, key=lambda t: (t["agree"], t["worth"], t["chance"]))
-    else:                                    # no bookmaker anywhere: the likeliest market the other readings don't doubt
+    agreed = [t for t in thoughts if t["agree"]]
+    if agreed:                               # the call: the market all three readings say is worth most
+        best = max(agreed, key=lambda t: (t["worth"], t["chance"]))
+    else:                                    # a lean: the likeliest market none of the readings says is overpriced
         best = max(thoughts, key=lambda t: (t["worth"] >= 0.97, t["chance"]))
     thoughts.sort(key=lambda t: -t["worth"])
     return {"call": bool(best["agree"]) if best["book"] else False, **best, "score": score(F_story, best["id"]),

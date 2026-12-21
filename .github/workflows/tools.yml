@@ -6,10 +6,10 @@ on:
   workflow_dispatch:
     inputs:
       cmd:
-        description: "bookies-probe | bookies-shape | lore-summary | cortex-dry"
+        description: "bookies-probe | bookies-shape | bookies-lines | lore-summary | cortex-dry"
         default: bookies-probe
       url:
-        description: "for bookies-shape: the address to outline"
+        description: "bookies-shape: the address to outline; bookies-lines: home team, then optionally a market word"
         default: ""
 
 permissions:
@@ -40,6 +40,7 @@ jobs:
           case "$CMD" in
             bookies-probe) python -m machine.bookies probe ;;
             bookies-shape) python -m machine.bookies shape "$URL" ;;
+            bookies-lines) python -m machine.bookies lines $URL ;;
             lore-summary) python -m machine.lore ;;
             cortex-dry)                          # the whole night on this branch's code; nothing is saved
               python -m machine.feeds update || true
