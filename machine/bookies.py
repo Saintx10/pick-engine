@@ -55,6 +55,7 @@ def sportybet(days: int = 2, pages: int = 12) -> list[dict]:
         q = urllib.parse.urlencode({"sportId": "sr:sport:1", "marketId": "1", "pageSize": 100, "pageNum": page,
                                     "option": 1, "timeline": 24 * days})
         d = _get(f"{SPORTY}/pcUpcomingEvents?{q}")
+        STATUS["SportyBet total"] = ((d or {}).get("data") or {}).get("totalNum")
         tours = ((d or {}).get("data") or {}).get("tournaments") or []
         evs = [e for t in tours for e in t.get("events") or []]
         if not evs:
@@ -170,16 +171,27 @@ def probe() -> dict:
         t = time.time()
         try:
             ev = fn()
-            rep[name] = {"ok": True, "events": len(ev), "secs": round(time.time() - t, 1),
+            rep[name] = {"ok": True, "events": len(ev), "secs": round(time.time() - t, 1), "status": dict(STATUS),
                          "sample": {k: str(v) for k, v in (ev[0] if ev else {}).items() if k != "books" and k != "bets"}}
             if name == "SportyBet" and ev:
+                from .market import parse_odds
                 bets = sportybet_markets(ev[0]["id"])
-                rep[name]["markets"] = len(bets)
-                rep[name]["market_names"] = [b["name"] for b in bets[:25]]
-            if name == "1xBet" and ev:
-                rep[name]["bets"] = ev[0]["bets"][:3]
+                q = parse_odds([{"bookmakers": [{"name": "SportyBet", "bets": bets}]}])
+                lines = sum(len(b["values"]) for b in bets)
+                rep[name].update({"markets": len(bets), "lines": lines, "mapped": len(q), "leagues": len({e["league"] for e in ev}),
+                                  "days": sorted({str(e["kickoff"])[:10] for e in ev})})
+                miss: dict = {}
+                for b in bets:
+                    if not any(k for k in parse_odds([{"bookmakers": [{"name": "S", "bets": [b]}]}])):
+                        miss.setdefault(b["name"], [v["value"] for v in b["values"]][:4])
+                rep[name]["unmapped"] = miss
         except Exception as exc:
             rep[name] = {"ok": False, "why": repr(exc)[:300], "secs": round(time.time() - t, 1)}
+            if name == "1xBet":
+                try:
+                    rep[name]["body"] = str(_get(f"{XBET}/Get1x2_VZip?sports=1&count=5&lng=en&mode=4&country=132"))[:400]
+                except Exception as e2:
+                    rep[name]["body"] = repr(e2)[:200]
     return rep
 
 
