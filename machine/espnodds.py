@@ -4,7 +4,7 @@ ESPN's public match summary carries two bookmakers for every league and cup the 
   DraftKings  match result, one goals line, one handicap line (opening and latest price for each)
   Bet365      match result, double chance, one goals line
 They are returned in API-Football's shape, so machine.market.parse_odds reads them unchanged. `opening()` gives
-DraftKings' opening prices (THE FINCH uses them for closing line value).
+DraftKings' opening prices (Finch uses them for closing line value).
 """
 from __future__ import annotations
 
@@ -109,6 +109,6 @@ def odds(slug: str, eid: str, doc: dict | None = None) -> list:
 
 
 def opening(doc: dict) -> dict | None:
-    """DraftKings' opening prices in the same shape (THE FINCH: closing line value)."""
+    """DraftKings' opening prices in the same shape (Finch: closing line value)."""
     o = next((x for x in doc.get("odds") or [] if (x.get("provider") or {}).get("name") == "DraftKings"), None)
     return draftkings(o, when=lambda s: (s or {}).get("open") or {}) if o else None

@@ -13,7 +13,7 @@ import ADMIN_HTML from "./admin.html";
 // ------------------------------------------------------------------ helpers
 // The worker's own version, raised with every change to it, and the app's (app/sw.js). /api/version shows both,
 // so a deploy can be checked on the live site without the Cloudflare dashboard.
-const BUILD = "2026-12-21.3", APP_CACHE = "blackbox-v51";
+const BUILD = "2026-12-21.4", APP_CACHE = "blackbox-v52";
 
 async function cachedFetch(url, ttl, ctx, as = "json") {
   const key = new Request("https://vigil-cache.internal/" + encodeURIComponent(url));
@@ -365,7 +365,7 @@ async function tickets(env, ctx) {
     colour(p, true);
   }
   doc.board = { date: board.date, studied: board.studied, matches: board.matches,
-                relevant: board.fixtures || [], irrelevant: board.irrelevant || [], record: board.record || null, halftime: ht, tides, score_rule: board.score_rule || 1 };
+                relevant: board.fixtures || [], irrelevant: board.irrelevant || [], record: board.record || null, halftime: ht, tides, score_rule: board.score_rule || 1, note: board.note || "" };
   if (partial) Object.defineProperty(doc, "partial", { value: true });
   // the database working for users: today's pulse, the live record, and settled calls written down
   try {
@@ -738,42 +738,14 @@ async function ring(env, cron) {
 
 // ---------------------------------------------------------------------- route
 // ------------------------------------------------------------ TODAY'S FIXTURES (16 Dec, Michael)
-// Every match today in every league Blackbox covers, with the goals THE MACHINE expects each side to score.
-// Two parts, so each call stays well inside Cloudflare's limit on outside requests. Ratings come from the night
-// run (app/ratings.json, machine/elo.export_app); a team it has no rating for is read from this season's
-// record on ESPN instead, and the app says so.
+// Every match today in every league Blackbox covers. Two parts, so each call stays well inside Cloudflare's limit
+// on outside requests. (21 Dec 2026: the Elo ratings that guessed each side's goals here are gone with Elo.)
 const FX_PARTS = [
   ["eng.1", "esp.1", "ita.1", "ger.1", "fra.1", "uefa.champions", "uefa.europa", "uefa.europa.conf", "ned.1", "por.1",
    "eng.2", "sco.1", "bel.1", "tur.1", "gre.1", "ger.2", "ita.2", "esp.2", "fra.2", "eng.fa", "eng.league_cup", "arg.1", "bra.1"],
   ["usa.1", "eng.3", "eng.4", "eng.5", "sco.2", "aut.1", "den.1", "nor.1", "rou.1", "swe.1", "sui.1",
    "jpn.1", "mex.1", "irl.1", "fin.1", "chn.1", "esp.copa_del_rey", "ita.coppa_italia", "ger.dfb_pokal", "sco.tennents", "ned.cup"]];
 const FX_LATE = new Set(["usa.1", "arg.1", "bra.1", "mex.1"]);
-const FX_SWAP = { "ø": "o", "Ø": "O", "æ": "ae", "Æ": "AE", "å": "a", "Å": "A", "ß": "ss", "ı": "i", "ł": "l", "Ł": "L", "đ": "d", "Đ": "D" };
-const fxNorm = n => String(n || "").replace(/[øØæÆåÅßıłŁđĐ]/g, c => FX_SWAP[c]).normalize("NFKD").replace(/[^\x00-\x7f]/g, "")
-  .toLowerCase().replace(/[^a-z0-9.' ]+/g, " ").replace(/\s+/g, " ").trim();
-function fxRatings(R) {
-  const stop = new Set(R.stop || []), tok = n => new Set(fxNorm(n).split(/[\s.\-/']+/).filter(t => t && !stop.has(t)));
-  const names = Object.keys(R.clubs || {}), toks = new Map(names.map(n => [n, tok(n)]));
-  const inside = (a, b) => [...a].every(x => b.has(x));
-  return name => {
-    const k = fxNorm(name), al = (R.alias || {})[k];
-    if (al && R.clubs[al]) return R.clubs[al];
-    if (R.clubs[k]) return R.clubs[k];
-    if ((R.deny || []).includes(k)) return null;
-    const te = tok(name); if (!te.size) return null;
-    const c = names.filter(n => toks.get(n).size && (inside(toks.get(n), te) || inside(te, toks.get(n)))).sort((a, b) => R.clubs[b][1] - R.clubs[a][1]);
-    if (!c.length || (c.length > 1 && R.clubs[c[0]][1] < 3 * R.clubs[c[1]][1])) return null;
-    return R.clubs[c[0]];
-  };
-}
-// this season's record, "W-D-L", as a rating: points per game around an ordinary 1.35, trusted more as games pass
-function fxForm(team) {
-  const rec = (team.records || []).find(r => /^\d+-\d+-\d+$/.test(r.summary || ""));
-  if (!rec) return null;
-  const [w, d, l] = rec.summary.split("-").map(Number), gp = w + d + l;
-  if (!gp) return null;
-  return 1500 + (gp / (gp + 5)) * ((3 * w + d) / gp - 1.35) * 220;
-}
 // ---------------------------------------------------------------- one match's page: form, lineups, numbers
 // The same ESPN match summary THE MACHINE already reads for team sheets (machine/players.py), trimmed to what a
 // match page shows. Lineups appear about an hour before kickoff; the numbers once the match starts.
@@ -803,8 +775,6 @@ async function matchInfo(ctx, slug, id) {
 async function fixtures(env, ctx, part) {
   const day = lagosDay(), cache = caches.default, key = new Request(`https://blackbox.internal/fixtures/${part}/${day}`);
   const hit = await cache.match(key); if (hit) return hit.json();
-  const R = await env.ASSETS.fetch(new Request("https://assets/ratings.json")).then(r => r.json()).catch(() => null);
-  const rate = R ? fxRatings(R) : () => null, gm = R?.goals?.clubs || { a_h: 0.32, a_a: 0.27, b: 0.67 }, adv = R?.home_adv?.clubs ?? 55;
   // ESPN refuses a date range (400 since Dec 2026), so one day per request: the Lagos day, and for the Americas
   // also the day before (their late kickoffs land after midnight in Lagos but on ESPN's previous day)
   const ymd = ms => new Date(ms).toISOString().slice(0, 10).replace(/-/g, "");
@@ -822,15 +792,9 @@ async function fixtures(env, ctx, part) {
         const c = e.competitions?.[0] || {}, side = Object.fromEntries((c.competitors || []).map(x => [x.homeAway, x]));
         if (!side.home || !side.away) continue;
         const st = c.status?.type || e.status?.type || {};
-        const rh = rate(side.home.team?.displayName), ra = rate(side.away.team?.displayName);
-        let x, basis;
-        if (rh && ra) { x = (rh[0] + (c.neutralSite ? 0 : adv) - ra[0]) / 400; basis = "ratings"; }
-        else { const fh = fxForm(side.home), fa = fxForm(side.away);
-          x = ((fh ?? 1500) + (c.neutralSite ? 0 : adv) - (fa ?? 1500)) / 400; basis = fh != null && fa != null ? "form" : "thin"; }
-        const lh = Math.exp(gm.a_h + gm.b * x), la = Math.exp(gm.a_a - gm.b * x);
         const team = s => ({ name: s.team?.displayName || "?", logo: s.team?.logo || "", score: s.score ?? null });
         list.push({ id: String(e.id), kickoff: e.date, state: st.state || "pre", detail: st.shortDetail || "", clock: c.status?.displayClock || "",
-          home: team(side.home), away: team(side.away), lam: [Math.round(lh * 1000) / 1000, Math.round(la * 1000) / 1000], basis });
+          home: team(side.home), away: team(side.away) });
       }
       list.sort((a, b) => Date.parse(a.kickoff) - Date.parse(b.kickoff));
       return list.length ? { slug, name, fixtures: list } : null;

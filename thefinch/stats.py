@@ -1,6 +1,6 @@
-"""The arithmetic of THE FINCH, one function per idea in the guide it follows
+"""The arithmetic of Finch, one function per idea in the guide it follows
 ("How to Use Statistics to Win on Prediction Markets"). Pure functions; numbers in, numbers out.
-A price c is a probability (1 / decimal odds); p is THE FINCH's own probability."""
+A price c is a probability (1 / decimal odds); p is Finch's own probability."""
 from __future__ import annotations
 
 import math

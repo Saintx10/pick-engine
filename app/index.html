@@ -16,6 +16,9 @@
   var light = t === "light" || (t === "system" && m && m.matches);
   document.documentElement.dataset.theme = light ? "light" : "dark";
   document.querySelector('meta[name="theme-color"]').content = light ? "#f3f3f0" : "#000000";
+  // each phone gets its own film-tech skin (21 Dec 2026), from its own random number; CORE can change it
+  var dev = +localStorage.getItem("bb-dev"); if (!dev) { dev = Math.floor(Math.random() * 2147483647) + 1; localStorage.setItem("bb-dev", dev); }
+  document.documentElement.dataset.skin = localStorage.getItem("bb-skin") || ["machine", "grid", "mother", "jarvis"][dev % 4];
 } catch (e) {} })();
 </script>
 <style>
@@ -89,9 +92,45 @@ h2.title{font:650 28px/1.05 var(--sans);letter-spacing:-.035em;margin:8px 0 16px
 .voice{margin:14px 0 2px;padding:0 0 0 12px;border-left:2px solid var(--acc-t)}
 .voice b{display:block;font-weight:600;font-size:14px;margin-bottom:2px}.voice p{color:var(--dim);font-size:13.5px}
 
-/* the brain */
-.brain{position:relative;margin:0 calc(-1*var(--pad));aspect-ratio:1/.92;max-height:460px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.brain canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* THE SCAN: the board as a radar sweep. A blip is a match: its bearing the kickoff hour, its distance how sure */
+.radar{position:relative;width:min(100%,330px);aspect-ratio:1;margin:4px auto 16px;border-radius:50%;border:1px solid var(--line2);overflow:hidden;
+  background:radial-gradient(circle,color-mix(in srgb,var(--acc) 8%,transparent),transparent 72%)}
+.radar .ring{position:absolute;border:1px solid var(--line);border-radius:50%}
+.radar .ax{position:absolute;background:var(--line)}.radar .ax.h{left:0;right:0;top:50%;height:1px}.radar .ax.v{top:0;bottom:0;left:50%;width:1px}
+.radar .sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 300deg,color-mix(in srgb,var(--acc) 40%,transparent) 360deg);animation:sweep 4.5s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+.blip{position:absolute;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:var(--ink);box-shadow:0 0 10px var(--ink);animation:ping 2.4s var(--ease) infinite}
+.blip.win{background:var(--win);box-shadow:0 0 10px var(--win)}.blip.lose{background:var(--lose);box-shadow:0 0 10px var(--lose)}
+.blip.lean{width:8px;height:8px;margin:-4px 0 0 -4px;opacity:.55}.blip.in{background:var(--acc);box-shadow:0 0 14px var(--acc)}.blip.void{background:var(--void);box-shadow:none}
+@keyframes ping{50%{transform:scale(.7);opacity:.7}}
+.radar .rlab{position:absolute;left:0;right:0;bottom:16%;text-align:center;font:700 9px/1 var(--mono);letter-spacing:.3em;color:var(--mute)}
+.radar .rmid{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;background:var(--acc)}
+@media (prefers-reduced-motion:reduce){.radar .sweep,.blip{animation:none}}
+/* the film: who had the game, five minutes at a time (Femi, from the play-by-play) */
+.film{display:flex;align-items:center;gap:2px;height:64px;margin:10px 0 4px}
+.film i{flex:1;display:flex;flex-direction:column;justify-content:center;height:100%}
+.film b,.film s{display:block;min-height:1px}.film b{background:var(--acc);opacity:.85}.film s{background:var(--dim)}
+.reel{max-height:220px;overflow:auto;font:500 12.5px/1.5 var(--mono);color:var(--dim)}.reel p{display:flex;gap:10px;padding:4px 0;border-bottom:1px solid var(--line)}
+.reel p b{min-width:34px;color:var(--ink)}.reel p.goal{color:var(--ink)}.reel p.goal b{color:var(--acc-t)}
+.pline{display:grid;grid-template-columns:1fr auto 52px 74px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.pline .bk{margin:0}.pline small{color:var(--mute);font:600 10px/1 var(--mono);text-align:right}.pline.hot b{color:var(--acc-t)}.pline.hot{border-left:2px solid var(--acc);padding-left:8px}
+.console .field{font-size:16px}
+.skins{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.skins button{padding:14px 12px;border:1px solid var(--line);text-align:left}.skins button.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.skins button b{display:block;font:700 12px/1 var(--mono);letter-spacing:.2em}.skins button span{display:block;margin-top:6px;font-size:11.5px;color:var(--dim)}
+.skins button i{display:inline-block;width:10px;height:10px;margin-right:8px;vertical-align:-1px}
+/* the skins: the same Machine, seen through four screens from film and television */
+:root[data-skin=grid]{--acc:#2ee6ff;--acc-t:#2ee6ff;--live:#2ee6ff;--bg:#00060a;--s1:#020d13;--s2:#04131b;--line:#0b2a36;--line2:#12404f;--dim:#7fa9b7;--mute:#3f6573;--bk:#bfe9f5}
+:root[data-skin=grid] .num,:root[data-skin=grid] h2.title{text-shadow:0 0 14px #2ee6ff55}
+:root[data-skin=mother]{--acc:#ffb000;--acc-t:#ffb000;--live:#ffb000;--bg:#010703;--s1:#03100a;--s2:#05160d;--line:#0d2a17;--line2:#164225;--ink:#c9ffd9;--dim:#6fbf8a;--mute:#3b7a52;--bk:#a8f0c0;--win:#7dff5a}
+:root[data-skin=mother] body{text-shadow:0 0 6px #6fff9a33}
+:root[data-skin=mother] body::after{background:repeating-linear-gradient(0deg,#00ff6a0d 0 1px,transparent 1px 3px)}
+:root[data-skin=jarvis]{--acc:#ff9d2e;--acc-t:#ff9d2e;--live:#ff9d2e;--bg:#01050b;--s1:#040c16;--s2:#06111d;--line:#0f2a40;--line2:#173d5a;--ink:#e6f4ff;--dim:#79a9c9;--mute:#3e6a88;--bk:#cfe8ff}
+:root[data-skin=jarvis] .radar{border-color:#4fc3ff66;box-shadow:0 0 30px #4fc3ff22 inset}
+:root[data-theme=light][data-skin]{--bg:#f3f3f0;--s1:#fff;--s2:#f8f8f5;--line:#e1e1db;--line2:#cfcfc8;--ink:#0b0b0c;--dim:#5a5a61;--mute:#8b8b92;--bk:#2a2a30;--win:#0c9a66}
+:root[data-theme=light][data-skin] body{text-shadow:none}
+:root[data-theme=light][data-skin=grid]{--acc-t:#007d94;--live:#007d94}:root[data-theme=light][data-skin=mother]{--acc-t:#9a6400;--live:#9a6400}
+:root[data-theme=light][data-skin=jarvis]{--acc-t:#b45d00;--live:#b45d00}:root[data-theme=light][data-skin=machine]{--acc-t:#8a6d00;--live:#8a6d00}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--r);margin-top:2px}
 .trio>*{padding:14px 14px 12px;text-align:left}.trio>*+*{border-left:1px solid var(--line)}
 .trio b{display:block;font:600 30px/1 var(--mono);letter-spacing:-.04em;margin-top:10px}
@@ -304,8 +343,6 @@ body[data-screen=slip] .slipchip,body[data-screen=match] .slipchip{opacity:0;poi
 .bubble{position:relative;margin-top:12px;padding:12px 14px;border-radius:var(--r2);border:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--ink);animation:rise .3s var(--ease) both}
 .bubble .who{display:block;margin-bottom:6px;font:700 9.5px/1 var(--mono);letter-spacing:.18em;color:var(--acc-t)}
 .bubble.solo{margin-top:16px}
-.bubble.ol-steady{border-color:color-mix(in srgb,var(--win) 40%,transparent)}.bubble.ol-fair{border-color:color-mix(in srgb,var(--acc-t) 35%,transparent)}.bubble.ol-long,.bubble.ol-longer{border-color:color-mix(in srgb,var(--warn) 40%,transparent)}.bubble.ol-moon{border-color:color-mix(in srgb,var(--lose) 40%,transparent)}
-.ol-steady{color:var(--win)}.ol-fair{color:var(--acc-t)}.ol-long,.ol-longer{color:var(--warn)}.ol-moon{color:var(--lose)}
 .bubble .rec{display:block;margin-top:8px;font:600 10px/1.3 var(--mono);letter-spacing:.1em;color:var(--mute)}
 .band{display:inline-block;padding:3px 5px;border-radius:3px;font:700 8.5px/1 var(--mono);letter-spacing:.14em;border:1px solid currentColor}
 .band.b-strong{color:var(--win)}.band.b-solid{color:var(--acc-t)}.band.b-fair{color:var(--dim)}
@@ -388,7 +425,6 @@ h1.hello{letter-spacing:.24em}
 <script src="lines.js"></script>
 <script src="core.js"></script>
 <script src="plan.js"></script>
-<script src="brain.js"></script>
 <script src="memory.js"></script>
 <script src="finch.js"></script>
 <script src="ui.js"></script>

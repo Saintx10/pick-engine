@@ -1,4 +1,4 @@
-"""THE FINCH's run (python -m thefinch.run [base]). Each run: price every match of today and tomorrow, forecast,
+"""Finch's run (python -m thefinch.run [base]). Each run: price every match of today and tomorrow, forecast,
 log every forecast before kickoff, grade what has finished, publish app/finch/today.json and record.json.
 `base` (needs data/history from football-data.co.uk): the base rates and the favourite-longshot table from
 30 seasons of closing prices, and each club's recent record against its prices."""
@@ -240,7 +240,7 @@ def run(now: datetime | None = None) -> dict:
                 if y is None:
                     r["void"] = True
     rec = record(rows)
-    # the names THE FINCH knows clubs by (football-data's)
+    # the names Finch knows clubs by (football-data's)
     from machine.teams import match as name_match
     known = list(base.get("clubs", {}))
     names = {}
@@ -300,7 +300,7 @@ def run(now: datetime | None = None) -> dict:
     doc = {"at": now.isoformat(timespec="minutes"), "version": VERSION, "level": rec["level"], "level_words": rec["level_words"],
            "model_error": rec["model_error"], "kelly": KELLY_STRONG if rec["level"] >= 3 else KELLY, "theme_cap": THEME_CAP,
            "max_drawdown": MAX_DRAWDOWN, "priced": len(cards), "matches": len({c["event"] for c in cards}),
-           "picks": sorted(passing, key=lambda c: -c["R_day"]), "near": near}
+           "picks": sorted(passing, key=lambda c: -c["R_day"]), "near": near, "board": book_of(cards)}
     (APP / "today.json").write_text(json.dumps(doc, separators=(",", ":")))
     (APP / "record.json").write_text(json.dumps({**rec, "bias": flb, "base_built": base.get("built"), "base_matches": base.get("matches")},
                                                 separators=(",", ":")))
@@ -372,8 +372,19 @@ def build_base() -> dict:
     return out
 
 
+def book_of(cards: list[dict]) -> list[dict]:
+    """Every price Finch holds, match by match, so a person can ask it for the odds: [label, odds, bookmaker,
+    the market's fair chance, Finch's own chance, clears the bar]."""
+    out = {}
+    for c in cards:
+        m = out.setdefault(c["event"], {k: c[k] for k in ("event", "home", "away", "kickoff", "league", "hl", "al")} | {"lines": []})
+        m["lines"].append([c["label"], c["odds"], c["book"], c["fair"], c["p"], c["pass"]])
+    return sorted(out.values(), key=lambda m: m["kickoff"])
+
+
 if __name__ == "__main__":
     if "base" in sys.argv:
         build_base()
     else:
         run()
+

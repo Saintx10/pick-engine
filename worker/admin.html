@@ -139,7 +139,7 @@ const VIEWS = {
       <div class="card" style="overflow:auto"><table><tr><th>WHEN</th><th>WHO</th><th>WHAT</th><th>PATH</th><th>DETAIL</th></tr>${d.rows.map(r => `<tr><td>${when(r.at)}</td><td class="num">${esc(r.who)}</td><td>${esc(r.kind)}</td><td>${esc(r.path)}</td><td>${esc(r.detail)}</td></tr>`).join("") || `<tr><td colspan=5 class="muted">Quiet.</td></tr>`}</table></div>`;
   },
   async machine() {
-    $("#main").innerHTML = `<h2>The machine's files</h2><div class="row"><select id="f">${["scorecard.json", "track.json", "upgrade.json", "latest.json", "tickets.json", "doctrine.json", "ratings.json", "wiki.json", "update.json"].map(n => `<option>${n}</option>`).join("")}</select>
+    $("#main").innerHTML = `<h2>The machine's files</h2><div class="row"><select id="f">${["latest.json", "tickets.json", "wiki.json"].map(n => `<option>${n}</option>`).join("")}</select>
       <button class="btn ghost" id="open">OPEN</button></div><div id="file" style="margin-top:12px"></div>`;
     const open = async () => { const d = await api("file?n=" + encodeURIComponent($("#f").value)); $("#file").innerHTML = `<pre style="max-height:70vh">${esc(JSON.stringify(d, null, 1))}</pre>`; };
     $("#open").onclick = open; open();

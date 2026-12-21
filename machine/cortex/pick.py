@@ -53,6 +53,7 @@ def decide(R_ledger: dict, R_story: dict, R_echo: dict, quotes: dict | None, F_s
         doubter = min(worth, key=worth.get)
         thoughts.append({"id": cid, "price": round(float(price), 2), "book": book, "worth": round(float(low), 3),
                          "agree": bool(low >= CALL and "echo" in worth) if book else None, "doubter": doubter, "chance": cs[0],
+                         "p": round(float(reads["story"][0]), 4),
                          "seen": {k: round(float(v), 3) for k, v in worth.items()}})
     if not thoughts:
         return {"call": False, "id": None, "thoughts": []}
@@ -61,9 +62,21 @@ def decide(R_ledger: dict, R_story: dict, R_echo: dict, quotes: dict | None, F_s
         best = max(agreed, key=lambda t: (t["worth"], t["chance"]))
     else:                                    # a lean: the likeliest market none of the readings says is overpriced
         best = max(thoughts, key=lambda t: (t["worth"] >= LEAN, t["chance"]))
-    thoughts.sort(key=lambda t: -t["worth"])
     return {"call": bool(best["agree"]) if best["book"] else False, **best, "score": score(F_story, best["id"]),
-            "thoughts": thoughts[:8]}
+            "ladder": ladder(thoughts), "thoughts": sorted(thoughts, key=lambda t: -t["worth"])[:8]}
+
+
+BANDS = ((1.30, 1.6), (1.6, 2.2), (2.2, 3.5), (3.5, TOP + 0.01))
+
+
+def ladder(thoughts: list[dict], each: int = 3) -> list[dict]:
+    """The match's other answers for slips of any size: in each price band, the likeliest markets no reading calls
+    overpriced (a slip of ten legs at 100 needs short prices; three legs at 10 need longer ones)."""
+    out = []
+    for lo, hi in BANDS:
+        band = [t for t in thoughts if lo <= t["price"] < hi and t["worth"] >= LEAN]
+        out += sorted(band, key=lambda t: -t["p"])[:each]
+    return out
 
 
 def score(F: dict, cid: str) -> str:

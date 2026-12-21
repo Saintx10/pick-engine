@@ -1,4 +1,4 @@
-"""THE FINCH follows its guide: the guide's own worked numbers, checked."""
+"""Finch follows its guide: the guide's own worked numbers, checked."""
 import math
 
 from thefinch import stats as S

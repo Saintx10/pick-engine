@@ -71,6 +71,11 @@ jobs:
       - name: The day's board (every match thought through; one answer each)
         if: env.SKIP != 'true' && env.MODE != 'grade'
         run: python -m machine.cortex run || { echo "The run failed once; trying again"; sleep 60; python -m machine.cortex run; }
+      - name: Tomorrow's early look (replaced by tomorrow night's own board)
+        if: env.SKIP != 'true' && env.MODE != 'grade'
+        run: python -m machine.cortex preview
+        timeout-minutes: 25
+        continue-on-error: true
       - name: Wikipedia, read every day (managers, squads, grounds; facts only)
         if: env.SKIP != 'true' && env.MODE != 'grade'
         run: python -m machine.feeds.wiki update || python -m machine.feeds.wiki board

@@ -44,19 +44,25 @@ Team news: Fantasy Premier League gives Premier League injuries and suspensions,
 Live alerts: one per match (its first call). Later reads wait on the LIVE screen for whoever looks.
 
 ## Blackbox (users) and Control (admin)
-- `app/index.html`, `app/core.js` (logic), `app/ui.js` (interface): BOX, PICKS, LIVE, PLAN, CORE, with My slip one tap
-  away on the chip. BOX shows the brain itself (`app/brain.js`): every pick orbits the cube, the futures it ran stream
-  into them, and tapping a pick opens its scoreline field. CORE is the Machine opened to every phone, read-only: how it
-  teaches itself (the bend between what it said and what landed, to drag), the last nights, the dawn duels and the
-  agents.
+- `app/index.html`, `app/core.js` (logic), `app/ui.js` (interface): BOX, PICKS, LIVE, PLAN, FINCH, CORE, with My slip
+  one tap away on the chip. Four film-tech skins (MACHINE, GRID, MOTHER, JARVIS): each phone starts on its own, picked
+  from its random number, and CORE changes it. BOX is THE SCAN, a radar of the board: each blip a match, its bearing
+  the kickoff, its distance how sure, its colour how it stands. Kemi's note sits under it.
 - `/admin` (served from `worker/admin.html`, never a public file): users and analytics, the five agents,
   the security audit, the machine's internal files. Internal JSON in `app/` returns 404 to the public.
-- Slip: ask THE MACHINE for a slip (target odds, how brave, what to leave out); it answers in words
-  (STRONG/SOLID/FAIR per pick, STEADY to MOONSHOT per slip). No percentages are ever shown.
-- Plan: a start, a goal and a pace (CALM 1.50, STEADY 2.00, BOLD 3.00). THE MACHINE stacks the tower (roll every win on,
-  or bank half), counts the days it should take from how many kickoff windows a day can carry a step, says in words how
-  long a shot it is, and builds and locks every step itself from the earliest window, with no tap, several times a day as windows open (an open live call that pays it can be used too), and settles it from the results: a landed step moves the money on, a fallen one ends the plan.
-  It all stays on the phone (`app/plan.js`).
+- Slip: say how many fixtures and what it should pay ("10 fixtures 100 odds", "3 fixtures 10 odds", or just "5").
+  Legs come from each match's answer and its ladder (the likeliest markets in every price band, all at real bookmaker
+  prices of 1.30 or more), one per match; of the slips with that many fixtures landing between the target and a
+  quarter above it, the one most likely to land. Anything that can't be done says why in plain words.
+- PICKS > DAYS: any day kept, and tomorrow's EARLY LOOK (read on the prices out now; tonight's run reads it again).
+- A match: the pick, the story, the other ways to play it (with +), Femi's film once it's played (who had the game,
+  five minutes a bar, and the reel), the memory, form, numbers and lineups.
+- Plan: what you have, your target and the odds per step. THE MACHINE lays out every bet (stake, odds, return), counts
+  the days from how many kickoff windows a day can carry a step, and builds and locks each step itself as windows open;
+  a landed step moves the money on, a fallen one ends the plan. It all stays on the phone (`app/plan.js`).
+- Finch (`app/finch.js`): ask it a match's odds ("odds for Arsenal": every price it holds, with what its own
+  statistics say each is worth, and THE MACHINE's prices beside them) or a slip ("3 fixtures 10 odds"), built only from
+  prices that clear its bar. The stats guide applies to Finch alone.
 - Live: one line of where things stand, then one card per match: why THE MACHINE called, its call and the
   minutes left to take it (other options fold away). Your matches come first, five calls show before SHOW ALL,
   board matches you don't hold fold away, and a short feed reacts to goals and results on the picks you hold.
