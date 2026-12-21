@@ -252,7 +252,7 @@ function render() {
   keepResults(); planTick(); planBuild();
   const el = $("#v-" + screen), typing = el.contains(document.activeElement) && document.activeElement.tagName === "INPUT";
   if (!typing) { (VIEWS[screen] || {render: e => e.innerHTML = scan(4)}).render(el); countUp(el); }
-  const sh = $("#sheet"); if (sh?.dataset.name && SHEETS[sh.dataset.name]?.live && !sh.contains(document.activeElement)) drawSheet(sh);
+  const sh = $("#sheet"); if (sh?.dataset.sheet && SHEETS[sh.dataset.sheet]?.live && !sh.contains(document.activeElement)) drawSheet(sh);
   const legs = slip().map(findLeg).filter(Boolean), L = todayLocks().length;
   $("#slipcap").classList.toggle("on", (legs.length > 0 || L > 0) && screen !== "build");
   $("#slipn").textContent = legs.length ? odd(tot(legs)) : L ? n(L, "locked", "locked") : "";
@@ -274,14 +274,14 @@ function go(t, back) {
 // sheets: one at a time, rising from below; arg is what it shows (a match id, ...)
 function openSheet(name, arg) {
   closeSheet(true);
-  const el = document.createElement("div"); el.className = "sheet"; el.id = "sheet"; el.dataset.name = name; el.dataset.arg = arg ?? "";
+  const el = document.createElement("div"); el.className = "sheet"; el.id = "sheet"; el.dataset.sheet = name; el.dataset.arg = arg ?? "";
   el.innerHTML = `<div class="body" role="dialog" aria-modal="true"><div class="grab"></div><div class="in"></div></div>`;
   document.body.appendChild(el); document.body.style.overflow = "hidden"; document.body.classList.add("under");
   drawSheet(el); track("sheet", name);
   requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("on")));
   history.pushState({screen, sheet: 1}, "");
 }
-function drawSheet(el) { const S = SHEETS[el.dataset.name], body = el.querySelector(".in"); if (!S) return; const y = el.firstChild.scrollTop; S.render(body, el.dataset.arg); countUp(body); el.firstChild.scrollTop = y; }
+function drawSheet(el) { const S = SHEETS[el.dataset.sheet], body = el.querySelector(".in"); if (!S) return; const y = el.firstChild.scrollTop; S.render(body, el.dataset.arg); countUp(body); el.firstChild.scrollTop = y; }
 function closeSheet(quick) {
   const el = $("#sheet"); if (!el) return;
   document.body.style.overflow = ""; document.body.classList.remove("under");

@@ -61,27 +61,6 @@ const Mem = (() => {
   return {ready, get, inText, compName, index: () => I};
 })();
 
-// ------------------------------------------------------------ the memory on a match page
-function memBlock(home, away) { return `<div data-mem="${esc(home)}|${esc(away)}"><div class="sk" style="height:120px"></div></div>`; }
-const rec6 = r => r ? `${r[1]}-${r[2]}-${r[3]}` : "--";
-async function fillMem() {
-  for (const el of $$("[data-mem]")) {
-    if (el.dataset.done) continue; el.dataset.done = "1";
-    const [h, a] = el.dataset.mem.split("|"), [H, A] = await Promise.all([Mem.get(h), Mem.get(a)]);
-    if (!H && !A) { el.innerHTML = ""; continue; }
-    const side = (p, nm, at) => { if (!p) return `<div><b>${esc(nm)}</b><p class="dim sm">Not in the memory yet.</p></div>`;
-      const c = p.comps?.[p.lg] || p, v = at === "h" ? c.h : c.a, tm = p.tm;
-      return `<div><b>${crestS("", nm)}${esc(nm)}</b>
-        <p class="mrow"><span>THIS SEASON</span>${rec6(p.now?.r)}</p>
-        <p class="mrow"><span>${at === "h" ? "AT HOME" : "AWAY"} · LEAGUE</span>${rec6(v)}</p>
-        ${tm?.n ? `<p class="mrow"><span>SCORED FIRST</span>${tm.first[1]} won of ${tm.first[0]}</p><p class="mrow"><span>LATE GOALS 76'+</span>${tm.bf[5]} for · ${tm.ba[5]} against</p>` : ""}
-        ${p.club?.manager ? `<p class="mrow"><span>MANAGER</span>${esc(p.club.manager)}</p>` : ""}</div>`; };
-    const m = H?.h2h?.[A?.name] || null;
-    el.innerHTML = `<div class="sec"><span class="k">THE MEMORY</span><span class="k">W-D-L</span></div><div class="mem2">${side(H, h, "h")}${side(A, a, "a")}</div>
-      ${m ? `<p class="note">Met ${m[0]} times in the league since ${esc(String(m[6][0] || "").slice(0, 4) || "then")}: ${esc(h)} won ${m[1]}, drew ${m[2]}, lost ${m[3]}. Last: ${esc(m[6].slice(-3).join(" · "))}.</p>` : ""}`;
-  }
-}
-
 // ------------------------------------------------------------ ASK: answered from the memory, in the Machine's admin's voice
 // Measured, exact, courteous. Counts in words and "x of y", never a percentage (Admin rule).
 const ORD = k => k + (k % 100 >= 11 && k % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][k % 10] || "th");
