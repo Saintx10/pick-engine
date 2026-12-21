@@ -50,6 +50,15 @@ function ring(arcs, inner, size = 220) {
   const seg = arcs.filter(([v]) => v > 0).map(([v, cls]) => { const len = Math.max(0, v * c - 4), s = `<circle class="${cls}" cx="${size / 2}" cy="${size / 2}" r="${r}" stroke-dasharray="${len} ${c}" stroke-dashoffset="${-at}"/>`; at += v * c; return s; }).join("");
   return `<div class="ring" style="width:${size}px;height:${size}px"><svg viewBox="0 0 ${size} ${size}"><circle class="bg" cx="${size / 2}" cy="${size / 2}" r="${r}"/>${seg}</svg><div class="in">${inner}</div></div>`;
 }
+// a pick as a capsule: both crests, the match, the pick, its odds and how it stands. Tap opens it, swipe right adds it.
+function pickCap(p) {
+  const s = st(p), h = how(p), k = legKey(p.fixture_id, p.id), sc = s !== "" ? p.score || p.final_score : "";
+  const cls = [s === "in" ? "live" : h, CHANGED.has(String(p.fixture_id)) ? "flash" : "", slip().includes(k) ? "held" : ""].join(" ");
+  return `<button class="cap ${cls}" data-match="${p.fixture_id}" ${s === "" && p.id ? `data-swipe="${esc(k)}"` : ""}><span class="hint">ADD</span>
+    ${pair(p.home, p.away, p.home_logo, p.away_logo)}
+    <span class="mid"><span class="line1">${esc(p.home)} <span class="dim">v</span> ${esc(p.away)}</span><span class="line2">${esc(said(p))}</span></span>
+    <span class="end"><span class="odds">${odd(p.odds)}</span>${s === "" ? `<span class="t">${sc || hhmm(p.kickoff)}</span>` : `<span class="t">${esc(sc || "")}</span>${stTag(p)}`}</span></button>`;
+}
 const scan = (k = 3) => `<div class="scan"></div>`.repeat(k);
 const sec = (a, b = "") => `<div class="sec"><span class="t">${a}</span><span class="t">${b}</span></div>`;
 // numbers that move: a changed figure counts to its new value
@@ -331,7 +340,7 @@ document.addEventListener("touchmove", e => {
 document.addEventListener("touchend", e => {
   if (!tx) return;
   const p = e.changedTouches[0], dx = p.clientX - tx.x, dy = p.clientY - tx.y, was = tx; tx = null;
-  if (was.swiping) { const c = was.cap; c.classList.remove("swipe"); c.style.transform = ""; if (dx > 90) toggleLeg(c.dataset.swipe); return; }
+  if (was.swiping) { const c = was.cap; c.classList.remove("swipe"); c.style.transform = ""; if (dx > 90) { store.set("bb-swiped", "1"); toggleLeg(c.dataset.swipe); } return; }
   const r = $("#pull");
   if (r) { if (was.pull > 90) { r.classList.add("go"); buzz(); fxAt = 0; Promise.all([load(), loadFx()]).finally(() => { r.remove(); toast("Up to date"); }); } else r.remove(); return; }
   if (was.free && Math.abs(dx) > 80 && Math.abs(dy) < 50 && !was.cap) { const i = TABS.indexOf(screen) + (dx < 0 ? 1 : -1); if (i >= 0 && i < TABS.length) { buzz(); go(TABS[i]); } }

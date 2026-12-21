@@ -10,7 +10,7 @@ free only; short clean code. One phase per reply.
 1. [DONE] Inventory: every screen, feature and operation (below)
 2. [DONE] Design plan: sources, screens, navigation, colour, type, motion, interactions
 3. [DONE] New layout, navigation, shared styles and interactions; old ones deleted
-4. [ ] Rebuild screens, one per reply: 4a BOX · 4b PICKS + DAYS · 4c MATCH · 4d LIVE · 4e SLIP + HISTORY · 4f PLAN · 4g FINCH · 4h CORE + sheets
+4. [ ] Rebuild screens, one per reply: 4a BOX [DONE] · 4b PICKS + DAYS · 4c MATCH · 4d LIVE · 4e SLIP + HISTORY · 4f PLAN · 4g FINCH · 4h CORE + sheets
 5. [ ] Remove leftover old UI code; merge and deploy
 6. [ ] Recheck every operation on the live app and the night run; report working or broken
 7. [ ] Fix, redeploy, confirm live; final list
@@ -67,6 +67,9 @@ free only; short clean code. One phase per reply.
   `VIEWS`, sheets in `SHEETS`, actions in `ACT` (`data-act="name:value"`). Screens show a loading scan until built.
 - `plan.js` and `finch.js` still draw the old way (compat handlers in `app.js`); rebuilt in 4f and 4g.
 - `memory.js` memBlock and `core.js` ORDER are old leftovers: 4c and phase 5.
+- 4a done: `today.js` (ring: landed/fell/live arcs, countdown or live count or tally on tap; Kemi's line; open call;
+  plan; tickets + ticket sheet; picks via shared `pickCap` in `app.js`; install card + iPhone sheet). Crests show as
+  initials only in the sandbox (ESPN's image host is blocked here); the live app loads them.
 - Skins replaced by four signal colours (`bb-signal`, seeded per phone); old `bb-skin` ignored.
 
 ## 2. Design plan: "Night Instrument"

@@ -85,6 +85,7 @@ h1{font:700 30px/1.1 var(--sans);letter-spacing:-.03em;margin:10px 0 18px}
 .cap.flash{animation:flash .9s var(--ease)}
 @keyframes glow{50%{box-shadow:0 0 0 1px color-mix(in srgb,var(--sig) 30%,transparent),0 0 24px -6px var(--sig)}}
 @keyframes flash{30%{background:color-mix(in srgb,var(--sig) 22%,transparent)}}
+.cap .mid,.line1,.line2{display:block}.cap .end .t{display:block}
 .line1{font:600 16px/1.3 var(--sans);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .line2{margin-top:3px;font-size:13px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .odds{font:700 20px/1 var(--sans);font-variant-numeric:tabular-nums}
@@ -107,7 +108,7 @@ h1{font:700 30px/1.1 var(--sans);letter-spacing:-.03em;margin:10px 0 18px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 22px;border-radius:99px;background:var(--glass2);font:600 15px/1 var(--sans);transition:transform .2s var(--spring),background .2s}
 .btn.go{background:var(--sig);color:var(--sig-ink)}.btn.wide{width:100%}.btn:disabled{opacity:.4}
 .btn.warn{background:color-mix(in srgb,var(--lose) 18%,transparent);color:var(--lose)}
-.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
+.row{display:flex;gap:10px;align-items:center}.row.eq{align-items:stretch}.row>*{flex:1}
 .add{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--edge);display:grid;place-items:center;font:500 22px/1 var(--sans);color:var(--dim);transition:transform .3s var(--spring),background .2s,color .2s}
 .add.in{background:var(--sig);border-color:var(--sig);color:var(--sig-ink);transform:rotate(45deg)}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--pad));padding:2px var(--pad) 6px}.chips::-webkit-scrollbar{display:none}
@@ -146,7 +147,8 @@ body.under .app{transform:scale(.96);opacity:.6;transition:transform .4s var(--e
 @keyframes scan{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 .pull{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 10px);z-index:40;width:34px;height:34px;margin-left:-17px;border-radius:50%;border:3px solid var(--glass2);border-top-color:var(--sig);opacity:0}
 .pull.go{animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-.cap.swipe{transition:none}.cap .hint{position:absolute;left:16px;opacity:0;color:var(--sig);font:700 11px/1 var(--mono);letter-spacing:.14em}
+.cap.swipe{transition:none}.cap .hint{position:absolute;left:-58px;opacity:0;color:var(--sig);font:700 11px/1 var(--mono);letter-spacing:.14em;transition:opacity .2s}.cap.swipe .hint{opacity:1}
+.cap.held{box-shadow:inset 3px 0 0 var(--sig)}
 .hello{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:32px;background:var(--night)}
 .hello h2{font:700 30px/1.15 var(--sans);letter-spacing:-.03em}
 ::view-transition-old(root){animation:.18s var(--ease) both fadeout}::view-transition-new(root){animation:.3s var(--ease) both fadein}
@@ -182,5 +184,6 @@ body.under .app{transform:scale(.96);opacity:.6;transition:transform .4s var(--e
 <script src="plan.js"></script>
 <script src="finch.js"></script>
 <script src="app.js"></script>
+<script src="today.js"></script>
 </body>
 </html>
