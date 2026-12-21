@@ -124,7 +124,7 @@ function renderToday() {
     <div><span class="k">LANDED</span><b class="num ${cnt("win") ? "c-win" : ""}">${cnt("win")}<span class="mute" style="font-size:15px">${cnt("lose") ? " / " + cnt("lose") : ""}</span></b></div>
     <div><span class="k">${live ? "LIVE" : "NEXT"}</span><b class="num ${live ? "c-in" : ""}" ${live ? "" : `id="count"`} style="${live ? "" : "font-size:20px;margin-top:16px"}">${live || ""}</b></div></div>
     <div class="bar">${rel.length ? rel.map(p => `<i class="${st(p) === "in" ? "in" + (how(p) ? " soft " + how(p) : "") : how(p)}"></i>`).join("") : "<i></i>"}</div>`;
-  if (B.note) h += `<div class="voice"><b>KEMI</b><p>${esc(B.note)}</p></div>`;
+  if (B.note) h += `<div class="voice"><b>KEMI · ${esc(B.note.title || "")}</b><p>${esc(B.note.body ?? B.note)}</p></div>`;
   else h += `<div class="voice"><p id="quote">${esc(nextLine())}</p></div>`;
   const hto = htOpen();
   if (hto.length) h += `<button class="card next alert press" style="margin-top:14px" data-go="live"><div style="min-width:0"><div class="k c-in">LIVE CALL · ${esc(hto[0].at)}</div>
