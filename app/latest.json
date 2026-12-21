@@ -1,8 +1,8 @@
 {
  "date": "2026-12-21",
- "generated_at": "2026-12-21T00:10+01:00",
+ "generated_at": "2026-12-21T18:01+01:00",
  "studied": 5,
- "pick_bar": 0.14,
+ "pick_bar": 1.02,
  "matches": 5,
  "fixtures": [
   {
@@ -14,24 +14,7 @@
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/997.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/995.png",
    "final_score": null,
-   "id": "1x2-home",
-   "market": "1X2",
-   "selection": "Home",
-   "odds": 1.48,
-   "book": "DraftKings",
-   "label": "Trabzonspor to win",
-   "p": 0.567,
-   "result": null,
-   "withdrawn": false,
    "story": "Trabzonspor win, both sides score",
-   "live": {
-    "slug": "tur.1",
-    "event": "401888220",
-    "win": "(hg > ag)",
-    "push": null,
-    "player": null
-   },
-   "predicted": "2-1",
    "reads": {
     "o": [
      0.592,
@@ -45,6 +28,17 @@
     1.8,
     0.9
    ],
+   "id": "1x2-home",
+   "market": "1X2",
+   "selection": "Home",
+   "odds": 1.48,
+   "book": "DraftKings",
+   "label": null,
+   "p": 0.5671,
+   "result": null,
+   "withdrawn": false,
+   "live": null,
+   "predicted": "2-1",
    "out": {
     "home": [],
     "away": []
@@ -59,42 +53,44 @@
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3822.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
    "final_score": null,
-   "id": "dc-1st-half-both-teams-score-draw-away-no",
-   "market": "DC & 1st Half Both Teams Score",
-   "selection": "Draw/Away & No",
-   "odds": 1.31,
-   "book": null,
-   "label": "Draw or Benfica, and Not Both Teams to Score in the 1st Half",
-   "p": 0.765,
+   "story": "Between them they should make about 3.7 goals (0.8 to 2.9). Benfica often come back when behind (won 65 of 224 after trailing). Benfica have let in 9 in their last 6. Benfica are second and chasing the title. It ends 1-2: Rio Ave not to lose by 2 or more (handicap 2:0).",
+   "reads": {
+    "o": [
+     0.063,
+     0.145,
+     0.792
+    ],
+    "over": 0.712,
+    "btts": 0.57
+   },
+   "lam": [
+    0.85,
+    2.89
+   ],
+   "id": "handicap-home-2-to-0",
+   "market": "Handicap",
+   "selection": "Home (2:0)",
+   "odds": 3.7,
+   "book": "SportyBet",
+   "label": "Rio Ave not to lose by 2 or more (handicap 2:0)",
+   "p": 0.433,
    "result": null,
    "withdrawn": false,
-   "story": "Benfica win, one side kept out",
    "live": {
     "slug": "por.1",
     "event": "401885360",
-    "win": "(((hg == ag) | (hg < ag)) & (~((hg1 > 0) & (ag1 > 0))))",
+    "win": "((hg + 2) > (ag + 0))",
     "push": null,
     "player": null
    },
-   "predicted": "0-2",
-   "reads": {
-    "o": [
-     0.05,
-     0.118,
-     0.832
-    ],
-    "over": 0.618,
-    "btts": 0.439
-   },
-   "lam": [
-    0.62,
-    2.5
-   ],
+   "predicted": "1-2",
    "out": {
     "home": [],
     "away": []
    }
-  },
+  }
+ ],
+ "irrelevant": [
   {
    "fixture_id": 401879202,
    "kickoff": "2026-12-21T21:00:00+01:00",
@@ -104,37 +100,37 @@
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
    "final_score": null,
-   "id": "gg-ng-yes",
-   "market": "GG/NG",
-   "selection": "Yes",
-   "odds": 1.67,
-   "book": null,
-   "label": "Both Teams to Score",
-   "p": 0.6,
+   "story": "Between them they should make about 25 fouls (13 to 12). Chelsea often come back when behind (won 62 of 294 after trailing). It ends 1-1: 1st Half: Same number of Fouls.",
+   "reads": {
+    "o": [
+     0.474,
+     0.256,
+     0.27
+    ],
+    "over": 0.681,
+    "btts": 0.712
+   },
+   "lam": [
+    1.93,
+    1.5
+   ],
+   "id": "1st-half-fouls-1x2-draw",
+   "market": "1st Half Fouls 1X2",
+   "selection": "Draw",
+   "odds": 6.3,
+   "book": "SportyBet",
+   "label": "1st Half: Same number of Fouls",
+   "p": 1.0,
    "result": null,
    "withdrawn": false,
-   "story": "Both sides score",
    "live": {
     "slug": "eng.1",
     "event": "401879202",
-    "win": "((hg > 0) & (ag > 0))",
+    "win": "(hf1 == af1)",
     "push": null,
     "player": null
    },
    "predicted": "1-1",
-   "reads": {
-    "o": [
-     0.462,
-     0.267,
-     0.271
-    ],
-    "over": 0.578,
-    "btts": 0.617
-   },
-   "lam": [
-    1.67,
-    1.26
-   ],
    "out": {
     "home": [],
     "away": []
@@ -149,37 +145,37 @@
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
    "final_score": null,
-   "id": "home-team-or-over-x-5-yes-2-5",
-   "market": "Home Team Or Over X.5",
-   "selection": "Yes (2.5)",
-   "odds": 1.34,
-   "book": null,
-   "label": "Athletic Club or Over 2.5 Goals",
-   "p": 0.745,
+   "story": "Between them they should make about 2.9 goals (1.7 to 1.2). Athletic Club have scored 19 in their last 6. It ends 1-1: Under 3.5 Goals.",
+   "reads": {
+    "o": [
+     0.449,
+     0.284,
+     0.268
+    ],
+    "over": 0.557,
+    "btts": 0.617
+   },
+   "lam": [
+    1.68,
+    1.22
+   ],
+   "id": "over-under-under-3-5",
+   "market": "Over/Under",
+   "selection": "Under 3.5",
+   "odds": 1.62,
+   "book": "DraftKings",
+   "label": "Under 3.5 Goals",
+   "p": 0.659,
    "result": null,
    "withdrawn": false,
-   "story": "Athletic Club win, both sides score",
    "live": {
     "slug": "esp.1",
     "event": "401882765",
-    "win": "((hg > ag) | (tg > 2.5))",
+    "win": "(tg < 3.5)",
     "push": null,
     "player": null
    },
-   "predicted": "2-1",
-   "reads": {
-    "o": [
-     0.516,
-     0.243,
-     0.241
-    ],
-    "over": 0.583,
-    "btts": 0.598
-   },
-   "lam": [
-    1.8,
-    1.18
-   ],
+   "predicted": "1-1",
    "out": {
     "home": [],
     "away": []
@@ -194,44 +190,43 @@
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12698.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/437.png",
    "final_score": null,
-   "id": "1x2-away",
-   "market": "1X2",
-   "selection": "Away",
-   "odds": 1.41,
-   "book": "DraftKings",
-   "label": "FC Porto to win",
-   "p": 0.666,
+   "story": "Between them they should make about 30 fouls (13 to 17). FC Porto often come back when behind (won 57 of 206 after trailing). FC Porto are top and chasing the title. It ends 0-1: FC Famalicao Over 9.5 Fouls.",
+   "reads": {
+    "o": [
+     0.182,
+     0.277,
+     0.541
+    ],
+    "over": 0.463,
+    "btts": 0.508
+   },
+   "lam": [
+    0.87,
+    1.61
+   ],
+   "id": "home-team-fouls-over-under-over-9-5",
+   "market": "Home Team Fouls Over/Under",
+   "selection": "Over 9.5",
+   "odds": 1.35,
+   "book": "SportyBet",
+   "label": "FC Famalicao Over 9.5 Fouls",
+   "p": 1.0,
    "result": null,
    "withdrawn": false,
-   "story": "FC Porto win, one side kept out",
    "live": {
     "slug": "por.1",
     "event": "401885362",
-    "win": "(hg < ag)",
+    "win": "(hf > 9.5)",
     "push": null,
     "player": null
    },
    "predicted": "0-1",
-   "reads": {
-    "o": [
-     0.101,
-     0.204,
-     0.695
-    ],
-    "over": 0.475,
-    "btts": 0.451
-   },
-   "lam": [
-    0.69,
-    1.85
-   ],
    "out": {
     "home": [],
     "away": []
    }
   }
  ],
- "irrelevant": [],
  "record": {
   "since": "2026-11-26",
   "landed": 282,
@@ -255,5 +250,5 @@
    }
   }
  },
- "score_rule": 3
+ "score_rule": 4
 }

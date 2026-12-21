@@ -1,7 +1,76 @@
 {
  "date": "2026-12-21",
- "generated_at": "2026-12-20T23:13+00:00",
+ "generated_at": "2026-12-21T17:07+00:00",
  "matches": [
+  {
+   "home": {
+    "club": "Trabzonspor",
+    "manager": "Thomas Reis",
+    "manager_since": "2026-09-17",
+    "vacant": false,
+    "squad_size": 30,
+    "on_loan": 8,
+    "ground": "Papara Park",
+    "capacity": 41500.0,
+    "city": "Trabzon",
+    "altitude_m": null,
+    "page": "Trabzonspor",
+    "changes": []
+   },
+   "away": {
+    "club": "Kocaelispor",
+    "manager": "Selçuk İnan",
+    "manager_since": "2025-07-01",
+    "vacant": false,
+    "squad_size": 29,
+    "on_loan": 2,
+    "ground": "Kocaeli Stadium",
+    "capacity": null,
+    "city": "İzmit",
+    "altitude_m": null,
+    "page": "Kocaelispor",
+    "changes": []
+   },
+   "kickoff": "2026-12-21T18:00:00+01:00",
+   "facts": [
+    "Trabzonspor: 4th so far (Süper Lig)",
+    "Trabzonspor: 3 managers in two years"
+   ]
+  },
+  {
+   "home": {
+    "club": "Rio Ave",
+    "manager": "Vasco Seabra",
+    "manager_since": null,
+    "vacant": false,
+    "squad_size": 32,
+    "on_loan": 1,
+    "ground": "Estádio do Rio Ave FC",
+    "capacity": 5300.0,
+    "city": "Vila do Conde",
+    "altitude_m": null,
+    "page": "Rio Ave F.C.",
+    "changes": []
+   },
+   "away": {
+    "club": "Benfica",
+    "manager": "Marco Silva",
+    "manager_since": "2026-06-10",
+    "vacant": false,
+    "squad_size": 27,
+    "on_loan": 8,
+    "ground": "Estádio da Luz",
+    "capacity": 68100.0,
+    "city": "São Domingos de Benfica",
+    "altitude_m": null,
+    "page": "S.L. Benfica",
+    "changes": []
+   },
+   "kickoff": "2026-12-21T19:45:00+01:00",
+   "facts": [
+    "Benfica: 2nd so far (Primeira Liga)"
+   ]
+  },
   {
    "home": {
     "club": "Chelsea",
@@ -112,75 +181,6 @@
   },
   {
    "home": {
-    "club": "Trabzonspor",
-    "manager": "Thomas Reis",
-    "manager_since": "2026-09-17",
-    "vacant": false,
-    "squad_size": 30,
-    "on_loan": 8,
-    "ground": "Papara Park",
-    "capacity": 41500.0,
-    "city": "Trabzon",
-    "altitude_m": null,
-    "page": "Trabzonspor",
-    "changes": []
-   },
-   "away": {
-    "club": "Kocaelispor",
-    "manager": "Selçuk İnan",
-    "manager_since": "2025-07-01",
-    "vacant": false,
-    "squad_size": 29,
-    "on_loan": 2,
-    "ground": "Kocaeli Stadium",
-    "capacity": null,
-    "city": "İzmit",
-    "altitude_m": null,
-    "page": "Kocaelispor",
-    "changes": []
-   },
-   "kickoff": "2026-12-21T18:00:00+01:00",
-   "facts": [
-    "Trabzonspor: 4th so far (Süper Lig)",
-    "Trabzonspor: 3 managers in two years"
-   ]
-  },
-  {
-   "home": {
-    "club": "Rio Ave",
-    "manager": "Vasco Seabra",
-    "manager_since": null,
-    "vacant": false,
-    "squad_size": 32,
-    "on_loan": 1,
-    "ground": "Estádio do Rio Ave FC",
-    "capacity": 5300.0,
-    "city": "Vila do Conde",
-    "altitude_m": null,
-    "page": "Rio Ave F.C.",
-    "changes": []
-   },
-   "away": {
-    "club": "Benfica",
-    "manager": "Marco Silva",
-    "manager_since": "2026-06-10",
-    "vacant": false,
-    "squad_size": 27,
-    "on_loan": 8,
-    "ground": "Estádio da Luz",
-    "capacity": 68100.0,
-    "city": "São Domingos de Benfica",
-    "altitude_m": null,
-    "page": "S.L. Benfica",
-    "changes": []
-   },
-   "kickoff": "2026-12-21T19:45:00+01:00",
-   "facts": [
-    "Benfica: 2nd so far (Primeira Liga)"
-   ]
-  },
-  {
-   "home": {
     "club": "FC Famalicao",
     "manager": "Ricardo",
     "manager_since": null,
@@ -215,6 +215,86 @@
   }
  ],
  "changes": [
+  {
+   "day": "2026-12-21",
+   "club": "Corinthians",
+   "what": "left the squad",
+   "player": "Yuri Alberto"
+  },
+  {
+   "day": "2026-12-21",
+   "club": "Cruzeiro",
+   "what": "left the squad",
+   "player": "Bruno Rodrigues"
+  },
+  {
+   "day": "2026-12-21",
+   "club": "Cruzeiro",
+   "what": "left the squad",
+   "player": "Fagner"
+  },
+  {
+   "day": "2026-12-21",
+   "club": "Cruzeiro",
+   "what": "left the squad",
+   "player": "Rodriguinho"
+  },
+  {
+   "day": "2026-12-21",
+   "club": "Cruzeiro",
+   "what": "left the squad",
+   "player": "Chico da Costa"
+  },
+  {
+   "day": "2026-12-21",
+   "at": "2026-12-21T17:07+00:00",
+   "club": "Independiente",
+   "what": "manager",
+   "from": "Jadson Viera",
+   "to": "Gustavo Álvarez"
+  },
+  {
+   "day": "2026-12-21",
+   "club": "Internacional",
+   "what": "left the squad",
+   "player": "Sergio Rochet"
+  },
+  {
+   "day": "2026-12-21",
+   "club": "Malaga",
+   "what": "joined the squad",
+   "player": "Sergio Akieme"
+  },
+  {
+   "day": "2026-12-21",
+   "at": "2026-12-21T17:07+00:00",
+   "club": "Mirassol",
+   "what": "manager",
+   "from": "Mozart Santos",
+   "to": "Rafael Guanaes"
+  },
+  {
+   "day": "2026-12-21",
+   "club": "Málaga",
+   "what": "joined the squad",
+   "player": "Sergio Akieme"
+  },
+  {
+   "day": "2026-12-21",
+   "at": "2026-12-21T17:07+00:00",
+   "club": "Vitória",
+   "what": "manager",
+   "from": "Tiago Margarido",
+   "to": "Álvaro Pacheco"
+  },
+  {
+   "day": "2026-12-21",
+   "at": "2026-12-21T17:07+00:00",
+   "club": "Vitória de Guimaraes",
+   "what": "manager",
+   "from": "Tiago Margarido",
+   "to": "Álvaro Pacheco"
+  },
   {
    "day": "2026-12-20",
    "at": "2026-12-20T23:13+00:00",
@@ -510,79 +590,7 @@
    "club": "AEK Athens",
    "what": "joined the squad",
    "player": "Spyros Christakopoulos"
-  },
-  {
-   "day": "2026-12-18",
-   "club": "AEK Athens",
-   "what": "joined the squad",
-   "player": "Argyris Argyriou"
-  },
-  {
-   "day": "2026-12-18",
-   "club": "AEK Athens FC",
-   "what": "joined the squad",
-   "player": "Spyros Christakopoulos"
-  },
-  {
-   "day": "2026-12-18",
-   "club": "AEK Athens FC",
-   "what": "joined the squad",
-   "player": "Argyris Argyriou"
-  },
-  {
-   "day": "2026-12-18",
-   "club": "Aberdeen",
-   "what": "joined the squad",
-   "player": "Andrew Fasanya"
-  },
-  {
-   "day": "2026-12-18",
-   "club": "Bodo/Glimt",
-   "what": "joined the squad",
-   "player": "Emil Kornvig"
-  },
-  {
-   "day": "2026-12-18",
-   "club": "Brann",
-   "what": "joined the squad",
-   "player": "Brage Haugen"
-  },
-  {
-   "day": "2026-12-18",
-   "club": "Brann",
-   "what": "left the squad",
-   "player": "Vetle Dragsnes"
-  },
-  {
-   "day": "2026-12-18",
-   "club": "Cardiff",
-   "what": "joined the squad",
-   "player": "Charlie Holt"
-  },
-  {
-   "day": "2026-12-18",
-   "club": "Cardiff",
-   "what": "joined the squad",
-   "player": "Jac Thomas"
-  },
-  {
-   "day": "2026-12-18",
-   "club": "Cardiff City",
-   "what": "joined the squad",
-   "player": "Charlie Holt"
-  },
-  {
-   "day": "2026-12-18",
-   "club": "Cardiff City",
-   "what": "joined the squad",
-   "player": "Jac Thomas"
-  },
-  {
-   "day": "2026-12-18",
-   "club": "Chapecoense",
-   "what": "joined the squad",
-   "player": "Dudu"
   }
  ],
- "clubs_known": 476
+ "clubs_known": 527
 }
