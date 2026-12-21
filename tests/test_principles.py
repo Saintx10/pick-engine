@@ -28,7 +28,6 @@ def _call(cid, p, above, odds=1.6):
 def test_ticket_legs_are_real_prices_at_130_or_more(monkeypatch):
     """19 Dec 2026 (Admin): the odds must be real; a leg is a bookmaker's price for that exact market, 1.30 or more."""
     from machine import tickets as T
-    monkeypatch.setattr(T.SG, "chance", lambda p, m=None, n=None: p)
     monkeypatch.setattr("machine.finch.live_rule", lambda r, c: None)
     fx = [{"fixture_id": i, "home": f"H{i}", "away": f"A{i}", "kickoff": "2030-01-01T20:00:00+01:00",
            "options": [{"id": "cheap", "market": "M", "selection": "S", "p_said": 0.85, "priced": True, "odds_seen": 1.12},

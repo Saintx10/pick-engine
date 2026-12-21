@@ -31,7 +31,6 @@ import re
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from .agents import strategist as SG
 
 ROOT = Path(__file__).resolve().parents[1]
 PICKS = ROOT / "data" / "picks"
@@ -77,7 +76,7 @@ def legs(doc: dict, now: datetime | None = None) -> dict[int, list[dict]]:
             if not odds or odds < FLOOR or odds > 6.0:
                 continue
             cautious = min(p, o.get("p_worst") if o.get("p_worst") is not None else p)
-            chance = SG.chance(cautious, None, o.get("normal"))
+            chance = cautious
             if not chance or chance <= 0.05:
                 continue
             out.setdefault(r["fixture_id"], []).append({

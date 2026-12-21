@@ -665,13 +665,7 @@ def analyse(dossiers: list[dict], art: dict, version: str, models: dict, force: 
     sart, cal = V1S.load(), V1M.model()
     # R9: the new brain (machine/blackbox) reads every match first; its reading of goals and
     # results replaces the old models' for those markets (blind test, 5 Dec 2026)
-    # the Reader reads team news first (only with a key, inside its budget; nothing depends on it)
-    try:
-        from . import reader as RD
-        news = RD.read_day(datetime.now(TZ).date().isoformat(), dossiers)
-    except Exception as exc:
-        print("reader", repr(exc))
-        news = {}
+    news = {}   # the Reader (a paid AI) is gone (21 Dec 2026)
     # R10: brain v2 decides (machine/blackbox/live2.py): every market read the same way
     try:
         from .blackbox import live2 as L2
@@ -963,12 +957,7 @@ def _versions() -> list[dict]:
 
 
 def _reader_status() -> dict:
-    try:
-        from . import reader as RD
-        b = RD.budget()
-        return {"on": b["on"], "spent": round(b["spent"], 2), "cap": b["total_cap"], "left": b["left"], "matches": b["matches"]}
-    except Exception:
-        return {"on": False}
+    return {"on": False}
 
 
 def score_view(grid) -> dict:

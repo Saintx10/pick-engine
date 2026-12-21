@@ -95,18 +95,6 @@ def test_the_pick_is_the_clearest_thing_the_match_says_never_a_near_certainty():
     assert m["pick"] is None
 
 
-def test_the_loop_learns_the_echo_blind_and_never_sees_the_market():
-    import inspect
-    from machine import loop as LP
-    days = {}
-    for d in range(14):         # the brain says 0.75 where 0.55 is normal; it lands 0.62: it hears matches too loud
-        days[f"2026-11-{d + 1:02d}"] = [(0.75, 0.55, int(i % 50 < 31)) for i in range(50)]
-    s = LP.live_again(days, write=False)
-    assert s["adopted"] and s["echo"] < 0.8 and s["blind"]["loop"] < s["blind"]["said"]
-    assert abs(LP.honest(0.75, 0.55, s["lean"], s["echo"]) - 0.62) < 0.03
-    assert set(inspect.signature(LP.honest).parameters) == {"said", "normal", "lean", "echo"}
-
-
 def test_club_names_the_feed_spells_differently(monkeypatch):
     monkeypatch.setattr(BB, "_NAMES", {"Leeds": "E0", "West Brom": "E1", "Chester": "E5", "Man United": "E0"})
     assert BB.name_in_history("Leeds United", "E0") == "Leeds"

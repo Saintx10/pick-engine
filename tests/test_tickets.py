@@ -41,7 +41,6 @@ def test_settle():
 
 
 def test_legs_real_prices_and_started(monkeypatch):
-    monkeypatch.setattr(T.SG, "chance", lambda p, m=None, n=None: p)
     monkeypatch.setattr("machine.finch.live_rule", lambda r, c: None)
     now = datetime(2026, 12, 11, 12, tzinfo=timezone(timedelta(hours=1)))
     doc = {"fixtures": [

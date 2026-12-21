@@ -15,10 +15,10 @@ ROOT = Path(__file__).resolve().parents[2]
 STATUS = ROOT / "data" / "v1" / "feeds" / "status.json"
 # how old a feed may get before it is yellow, then red (days)
 LIMITS = {"results": (2, 5), "cups": (4, 10), "managers": (3, 8), "injuries": (2, 5), "referees": (2, 5),
-          "line-ups": (2, 5), "reader": (2, 7), "wiki": (1, 3)}
+          "line-ups": (2, 5), "wiki": (1, 3)}
 NAMES = {"results": "League results", "cups": "Cup and European results", "managers": "Managers",
          "injuries": "Injuries and suspensions (Premier League)", "referees": "Referees", "line-ups": "Line-ups",
-         "reader": "The Reader (news)", "wiki": "Wikipedia (managers, squads, grounds)"}
+         "wiki": "Wikipedia (managers, squads, grounds)"}
 
 
 def load() -> dict:
@@ -50,8 +50,6 @@ def board() -> list[dict]:
         when = e.get("latest") or (e.get("delivered") or "")[:10]
         age = (today - date.fromisoformat(when[:10])).days if when else None
         light = "red" if age is None or age > dark else "yellow" if age > warn else "green"
-        if feed == "reader" and "off" in (e.get("detail") or ""):
-            light = "off"
         if feed == "referees" and light == "green" and (when or "")[:10] != today.isoformat():
             light = "yellow"     # none named for today yet: they come with the check an hour before each kickoff
         out.append({"feed": feed, "name": NAMES[feed], "light": light, "latest": when or None,
@@ -104,14 +102,6 @@ def update() -> None:
                + extra, latest)
     except Exception as exc:
         record("results", False, f"failed: {repr(exc)[:100]}")
-    try:
-        from .. import reader as RD
-        b = RD.budget()
-        record("reader", b["on"], (f"on, ${b['spent']:.2f} of ${b['total_cap']:.0f} used" if b["on"] else
-                                "off: paused by Admin" if not RD.ON else "off: no ANTHROPIC_API_KEY"),
-               None)
-    except Exception:
-        pass
 
 
 if __name__ == "__main__":

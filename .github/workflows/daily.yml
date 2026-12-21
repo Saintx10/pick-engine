@@ -80,14 +80,6 @@ jobs:
         if: env.SKIP != 'true' && env.MODE != 'recheck'
         run: python -m machine.finch grade
         continue-on-error: true
-      - name: The feedback loop (memory refit with the night's grades, blind spots, the report)
-        if: env.SKIP != 'true' && env.MODE != 'recheck'
-        run: python -m machine.v1.loop nightly
-        continue-on-error: true
-      - name: The mirror (how sure the Machine said it was against how often it landed, the same for every kind of bet; machine/mirror.py)
-        if: env.SKIP != 'true' && env.MODE != 'recheck'
-        run: python -m machine.mirror
-        continue-on-error: true
       - name: Update the Vigil Elo
         if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
         run: python -m machine.elo
@@ -108,14 +100,6 @@ jobs:
       - name: The picture again, with tonight's new cup and European results
         if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
         run: python -m machine.brain refresh
-        continue-on-error: true
-      - name: The evidence (call log, outside benchmarks, scorecard; pending timestamps finished)
-        if: env.SKIP != 'true' && env.MODE != 'recheck'
-        run: python -m machine.evidence.scorecard --upgrade
-        continue-on-error: true
-      - name: THE LOOP, the Machine relearns from scratch (its whole past lived again, each day blind; machine/loop.py)
-        if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
-        run: python -m machine.agents strategist
         continue-on-error: true
       - name: Midnight run (reset, verify, scan, simulate, publish)
         if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
@@ -150,10 +134,6 @@ jobs:
         if: env.SKIP != 'true'
         continue-on-error: true
         run: python -m machine.tickets
-      - name: The five agents (maintenance, data, strategy, voice, security), filed for the admin
-        if: env.SKIP != 'true'
-        continue-on-error: true
-        run: python -m machine.agents night
       - name: The brain, shown to every user (app/brain.json; counts and chances only; machine/showcase.py)
         if: env.SKIP != 'true'
         continue-on-error: true
@@ -164,8 +144,8 @@ jobs:
           git config user.name "the-machine"
           git config user.email "the-machine@users.noreply.github.com"
           git add data app
-          # the sentinel reads everything about to be published and redacts any secret before it leaves
-          python -m machine.agents gate || echo "the sentinel redacted something: see the admin console"
+          # Ade reads everything about to be published and redacts any secret before it leaves
+          python -m machine.crew.ade gate || echo "Ade redacted a secret"
           git diff --cached --quiet || git commit -m "Machine: $MODE $(TZ=Africa/Lagos date +%F)"
           # another job may push at the same moment: try three times before giving up
           for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; echo "push failed (try $i)"; sleep 20; done; exit 1
