@@ -308,8 +308,7 @@ document.addEventListener("click", e => {
   if ((el = on("[data-theme-set]"))) { buzz(); return setTheme(el.dataset.themeSet); }
   if ((el = on("[data-signal-set]"))) { buzz(); return setSignal(el.dataset.signalSet); }
   if ((el = on("[data-act]"))) { buzz(); const [a, v] = el.dataset.act.split(":"); return ACT[a]?.(v, el, e); }
-  // until PLAN and FINCH are rebuilt on the new parts (phase 4f, 4g)
-  if ((el = on("[data-plan]"))) { buzz(); return planAct(el.dataset.plan, el); }
+  // until FINCH is rebuilt on the new parts (phase 4g)
   if ((el = on("[data-finch]"))) { buzz(); return finchAct(el.dataset.finch); }
   if ((el = on("[data-fq]"))) { buzz(); return finchAct("go", el.dataset.fq); }
 });

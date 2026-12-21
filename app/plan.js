@@ -74,75 +74,62 @@ function planBuild(now = Date.now()) {
   return true;
 }
 
-// ------------------------------------------------------------ the screen
-const field = (id, v, label) => `<div class="q">${label}</div><input class="field" id="${id}" inputmode="decimal" autocomplete="off" value="${esc(v)}" aria-label="${label}">`;
+// ------------------------------------------------------------ the screen (Night Instrument, 22 Dec 2026)
+const okPlan = (start, goal) => start >= 1 && goal > start && stepsFor(start, goal) <= PLAN_MAX_STEPS;
+const pfield = (id, v, label, mode = "decimal") => `<div><label class="t" for="${id}">${label}</label><input class="field" id="${id}" inputmode="${mode}" autocomplete="off" value="${esc(v)}" style="text-align:center"></div>`;
 function planSetup() {
-  const start = num(pdraft.start), goal = num(pdraft.goal), ok = start >= 1 && goal > start && stepsFor(start, goal) <= PLAN_MAX_STEPS;
-  return `<h2 class="title">Plan</h2><div class="card asker">${field("p-start", pdraft.start, "What you have")}${field("p-goal", pdraft.goal, "Your target")}${field("p-step", pdraft.step || "1.60", "Odds per step")}
-    <div id="plan-prev">${planPreview(start, goal, ok)}</div></div>`;
+  return `<div class="row">${pfield("p-start", pdraft.start, "You have")}${pfield("p-goal", pdraft.goal, "Target")}</div>${pfield("p-step", pdraft.step || "1.60", "Odds per step")}
+    <div class="chips" style="margin-top:10px">${["1.30", "1.60", "2.00", "3.00"].map(v => `<button data-act="pstep:${v}" class="${odd(STEP()) === v ? "on" : ""}">${v}</button>`).join("")}</div>
+    <div id="plan-prev">${planPreview(num(pdraft.start), num(pdraft.goal))}</div>`;
 }
-function planPreview(start, goal, ok) {
-  if (!(start >= 1)) return say("Type what you have, like 10k.");
-  if (!(goal > start)) return say("The target has to be more than what you have.");
-  if (!ok) return say(`That is more than ${PLAN_MAX_STEPS} steps. A smaller target, please.`);
-  return say(`${money(start)} to ${money(goal)}. ${routeSay(route(start, goal))}`) + lineup(start, goal) + `<button class="btn go wide" data-plan="start" style="margin-top:14px">START</button>`;
+function planPreview(start, goal) {
+  if (!(start >= 1)) return `<p class="note">Type what you have, like 10k.</p>`;
+  if (!(goal > start)) return `<p class="note">The target has to be more than what you have.</p>`;
+  if (!okPlan(start, goal)) return `<p class="note">More than ${PLAN_MAX_STEPS} steps. A smaller target, please.</p>`;
+  const r = route(start, goal);
+  return `<div class="row eq" style="margin-top:18px;text-align:center"><div class="panel"><b class="big" style="font-size:34px">${r.n}</b><p class="t" style="margin-top:6px">${r.n === 1 ? "step" : "steps"}</p></div>
+      <div class="panel"><b class="big" style="font-size:34px">${r.days}</b><p class="t" style="margin-top:6px">${r.days === 1 ? "day" : "days"}</p></div></div>
+    <p class="note" style="text-align:center">${r.today ? `Today can carry ${Math.min(r.today, r.n)} of them.` : "Starts tomorrow: no step left today finishes in time."}</p>
+    ${rail(start, goal)}<button class="btn go wide" data-act="plan:start" style="margin-top:18px">Start</button>`;
 }
-// the exact lineup of bets: what goes on each step and what it returns
-function lineup(start, goal) {
+// the exact lineup of bets as a rail: what goes on each step and what it returns
+function rail(start, goal, at = -1) {
   const rows = []; let v = start;
   while (v < goal - 0.5 && rows.length < PLAN_MAX_STEPS) { const o = Math.min(STEP(), Math.max(1.3, goal / v)); rows.push([v, o, v * o]); v *= o; }
-  const show = rows.length > 8 ? [...rows.slice(0, 6), null, rows.at(-1)] : rows;
-  return `<div class="reel" style="margin-top:12px">${show.map((r, i) => r ? `<p><b>${i === 7 ? rows.length : i + 1}</b><span>${money(r[0])} at ${odd(r[1])} → ${money(r[2])}</span></p>` : `<p><b>…</b><span></span></p>`).join("")}</div>`;
-}
-const say = t => `<div class="bubble"><span class="who">THE MACHINE</span>${esc(t)}</div>`;
-function stepCard(p, s) {
-  const legs = stepLegs(s), g = group(legs, null);
-  return `<div class="ticket ${g.cls && g.cls !== "in" ? "b-" + g.cls : ""}"><div class="hd"><div><div class="k">TODAY'S STEP · ${p.steps.length}</div><div class="o num">${money(s.stake * s.odds)}</div><div class="dim sm">${money(s.stake)} at ${odd(s.odds)}</div></div>${pillG(g)}</div>
-    ${legs.map(l => `<div class="leg"><div><div class="what ${how(l) ? "c-" + how(l) : ""}">${esc(said(l))}</div>${bkTag(l)}<div class="who">${vs(l.home, l.away, l.home_logo, l.away_logo)}</div></div>
-      <div class="r"><b>${odd(l.odds)}</b><small>${when(l)}</small></div></div>`).join("")}
-    <div class="acts"><button class="btn" data-lshare="${esc(s.lock)}">${SHARE_WORD}</button></div></div>`;
+  const show = rows.length > 8 ? [...rows.slice(0, 6).map((r, i) => [i, r]), null, [rows.length - 1, rows.at(-1)]] : rows.map((r, i) => [i, r]);
+  return `<div style="margin:18px 4px 0">${show.map(x => x ? `<div class="row" style="gap:14px;padding:8px 0">
+    <span style="flex:none;width:12px;height:12px;border-radius:50%;border:2px solid var(--${x[0] < at ? "win" : x[0] === at ? "sig" : "faint"});${x[0] < at ? "background:var(--win)" : ""}"></span>
+    <span class="num" style="flex:3;font-size:15px">${money(x[1][0])} <span class="dim">at ${odd(x[1][1])}</span></span><b class="num" style="text-align:right">${money(x[1][2])}</b></div>`
+    : `<p class="t" style="padding:4px 0 4px 26px">…</p>`).join("")}</div>`;
 }
 function planActive(p) {
-  const s = curStep(p), done = p.steps.filter(x => x.result === "win").length, r = route(p.stake, p.goal);
-  let h = `<h2 class="title">Plan</h2><div class="trio"><div><span class="k">NOW</span><b class="num" style="font-size:20px">${money(p.stake)}</b></div>
-    <div><span class="k">TARGET</span><b class="num" style="font-size:20px">${money(p.goal)}</b></div><div><span class="k">STEPS LEFT</span><b class="num">${r.n}</b></div></div>`;
-  h += s?.lock ? stepCard(p, s) : say(`${done ? n(done, "step") + " landed. " : ""}${routeSay(r)} The next step builds itself when its window opens.`);
-  return h + `<button class="btn wide" data-plan="end" style="margin-top:14px">END THIS PLAN</button>`;
+  const s = curStep(p), r = route(p.stake, p.goal), legs = s?.lock ? stepLegs(s) : [], g = legs.length ? group(legs, null) : null;
+  let h = ring([[Math.log(p.stake / p.start) / Math.log(p.goal / p.start), "a-sig"]], `<div class="big" style="font-size:30px">${money(p.stake)}</div><p class="t" style="margin-top:8px">of ${money(p.goal)} · ${n(r.n, "step")} left</p>`);
+  if (s?.lock) h += sec(`Step ${p.steps.length}`, `${money(s.stake)} at ${odd(s.odds)}`) + legs.map(l => legRow(l)).join("")
+    + `<div class="row" style="margin-top:12px"><span class="big" style="font-size:30px">${money(s.stake * s.odds)}</span><span style="flex:none">${pillG(g)}</span></div>
+      <button class="btn wide" data-act="lshare:${esc(s.lock)}" style="margin-top:12px">Share this step</button>`;
+  else h += `<p class="note" style="text-align:center">${routeSay(r)} The next step builds itself when its window opens.</p>`;
+  return h + `<button class="btn warn wide" data-act="plan:end" style="margin-top:14px">End this plan</button>`;
 }
 function planOver(p) {
   const won = p.state === "done", landed = p.steps.filter(x => x.result === "win").length;
-  return `<h2 class="title">Plan</h2>${say(won ? `Target reached: ${money(p.stake)}, ${n(landed, "step")} in a row.`
-    : p.state === "fell" ? `Step ${p.steps.length} fell. The plan ends here.` : `Ended after ${n(landed, "landed step")}.`)}
-    <button class="btn go wide" data-plan="new" style="margin-top:14px">NEW PLAN</button>`;
+  return ring([[won ? 1 : Math.log(p.stake / p.start) / Math.log(p.goal / p.start), won ? "a-win" : "a-lose"]], `<div class="big" style="font-size:30px">${money(p.stake)}</div><p class="t" style="margin-top:8px">${won ? "Target reached" : p.state === "fell" ? `Step ${p.steps.length} fell` : "Ended"}</p>`)
+    + `<p class="note" style="text-align:center">${n(landed, "step")} landed.</p><button class="btn go wide" data-act="plan:new" style="margin-top:14px">New plan</button>`;
 }
-function planHtml() {
+function planHtml() { const p = plan(); return !p ? planSetup() : p.state === "on" ? planActive(p) : planOver(p); }
+ACT.plan = (a, el) => {
   const p = plan();
-  return (!p ? planSetup() : p.state === "on" ? planActive(p) : planOver(p))
-    + `<div class="sec"><span class="k">OR ONE SLIP</span></div><button class="card next press" data-go="slip"><div><div class="k">MY SLIP</div><div class="m">Fixtures and odds: it builds the slip</div></div><div class="t num">›</div></button>`;
-}
-const renderPlan = () => render();
-function planCard() {
-  const p = plan(); if (!p || p.state !== "on") return "";
-  const s = curStep(p);
-  return `<button class="card next press" style="margin-top:8px" data-go="plan"><div style="min-width:0"><div class="k">PLAN · ${money(p.start)} TO ${money(p.goal)}</div>
-    <div class="m">${s?.lock ? `Step ${p.steps.length} in play: ${money(s.stake)} at ${odd(s.odds)}` : "The next step builds itself"}</div></div><div class="t num">${money(p.stake)}</div></button>`;
-}
-function planAct(a, el) {
-  const p = plan();
-  if (a === "start") {
-    const start = num(pdraft.start), goal = num(pdraft.goal);
-    if (!(start >= 1 && goal > start && stepsFor(start, goal) <= PLAN_MAX_STEPS)) return;
-    savePlan({start, goal, step: STEP(), at: Date.now(), state: "on", stake: start, steps: []}); track("plan_start", String(stepsFor(start, goal))); planBuild();
-  }
+  if (a === "start") { const start = num(pdraft.start), goal = num(pdraft.goal); if (!okPlan(start, goal)) return;
+    savePlan({start, goal, step: STEP(), at: Date.now(), state: "on", stake: start, steps: []}); track("plan_start", String(stepsFor(start, goal))); planBuild(); toast("Plan started"); }
   else if (a === "end") { if (!p || !armed(el)) return; p.state = "ended"; savePlan(p); track("plan_end", String(p.steps.length)); }
   else if (a === "new") savePlan(null);
-  renderPlan(); window.scrollTo(0, 0);
-}
-// typing updates the words below only, so the field keeps its focus
+  render(); window.scrollTo(0, 0);
+};
+ACT.pstep = v => { pdraft.step = v; saveDraft(); render(); };
+// typing updates the preview only, so the field keeps its focus
 function planType(el) {
   const k = {"p-start": "start", "p-goal": "goal", "p-step": "step"}[el.id]; if (!k) return false;
   pdraft[k] = el.value; saveDraft();
-  const start = num(pdraft.start), goal = num(pdraft.goal), box = $("#plan-prev");
-  if (box) box.innerHTML = planPreview(start, goal, start >= 1 && goal > start && stepsFor(start, goal) <= PLAN_MAX_STEPS);
+  const box = $("#plan-prev"); if (box) box.innerHTML = planPreview(num(pdraft.start), num(pdraft.goal));
   return true;
 }
