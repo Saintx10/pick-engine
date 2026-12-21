@@ -299,5 +299,27 @@ CANDIDATES = ["https://1xbet.com/LineFeed/Get1x2_VZip?sports=1&count=5&lng=en&mo
               "https://www.betway.com.ng/sportsapi/br/v1/BetBook/Upcoming/?countryCode=NG&sportId=soccer&Skip=0&Take=5"]
 
 
+def shape(o, dep: int = 0, key: str = "", out: list | None = None) -> list:
+    """A JSON reply's outline: every key once, with a sample value (to read a new source's format)."""
+    out = [] if out is None else out
+    if dep > 8 or len(out) > 400:
+        return out
+    if isinstance(o, dict):
+        out.append("  " * dep + f"{key} {{ " + ", ".join(f"{k}={str(v)[:30]!r}" for k, v in o.items() if not isinstance(v, (dict, list))))
+        for k, v in o.items():
+            if isinstance(v, (dict, list)):
+                shape(v, dep + 1, k, out)
+    elif isinstance(o, list) and o:
+        out.append("  " * dep + f"{key} [{len(o)}]")
+        shape(o[0], dep + 1, key + "[0]", out)
+    return out
+
+
+if __name__ == "__main__" and sys.argv[1:2] == ["shape"]:
+    for u in sys.argv[2:]:
+        try:
+            print("\n####", u, "\n" + "\n".join(shape(_get(u))))
+        except Exception as exc:
+            print("\n####", u, repr(exc)[:200])
 if __name__ == "__main__" and sys.argv[1:2] == ["probe"]:
     print(json.dumps(probe(), indent=1, default=str))

@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       cmd:
-        description: "bookies-probe | lore-summary"
+        description: "bookies-probe | bookies-shape | lore-summary"
         default: bookies-probe
 
 permissions:
@@ -29,6 +29,12 @@ jobs:
         run: |
           case "$CMD" in
             bookies-probe) python -m machine.bookies probe ;;
+            bookies-shape) python -m machine.bookies shape \
+              "https://sportsapicdn-mobile.betking.com/api/feeds/prematch/mostpopularsports/en/1/5/15" \
+              "https://sportsapicdn-mobile.betking.com/api/feeds/prematch/mostpopularsports/en/1/500/48" \
+              "https://sportsapicdn-mobile.betking.com/api/feeds/prematch/Sports/en/0" \
+              "https://sportsapicdn-mobile.betking.com/api/feeds/prematch/en/4/0/0/0" \
+              "https://sportsapicdn-mobile.betking.com/api/feeds/prematch/Coupon/en/1/0/0" ;;
             lore-summary) python -m machine.lore ;;
             *) echo "unknown command: $CMD"; exit 1 ;;
           esac
