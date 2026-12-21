@@ -231,7 +231,7 @@ def clubs(G: pd.DataFrame, S: pd.DataFrame, C: pd.DataFrame, nm: dict) -> dict:
         crowd = g.loc[s.game_id[side == "home"], "attendance"].dropna()
         row = C[C.club_id == cid]
         out[nm[cid]] = {"st": states(s), "fm": f, "crowd": _n(crowd.mean()) if len(crowd) else None,
-                        "value": _n(row.total_market_value.iloc[0]) if len(row) else None,
+                        "value": (_n(row.total_market_value.iloc[0]) or None) if len(row) else None,
                         "age": round(float(row.average_age.iloc[0]), 1) if len(row) and pd.notna(row.average_age.iloc[0]) else None}
     return out
 
