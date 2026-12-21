@@ -6,14 +6,14 @@
 //
 // Secrets (Cloudflare dashboard, never in the repository):
 //   ADMIN_KEY  the admin's passphrase for /admin
-//   AGENT_KEY  shared with GitHub Actions: lets the night run file the agents' reports
+//   AGENT_KEY  shared with GitHub Actions: lets the night run read /api/headlines
 
-export const AGENTS = {
-  sentinel:  { name: "Sentinel",  role: "Security and privacy" },
-  envoy:     { name: "Envoy",     role: "Social intelligence" },
-  strategist:{ name: "Strategist",role: "Strategy and game theory" },
-  mechanic:  { name: "Mechanic",  role: "System maintenance" },
-  archivist: { name: "Archivist", role: "Data organisation" },
+export const AGENTS = {     // 21 Dec 2026: the five who work for the brain (machine/crew has their night work)
+  ade:   { name: "Ade",   role: "Butler: security, encryption, housekeeping" },
+  kemi:  { name: "Kemi",  role: "The human touch: words, humour, the morning note" },
+  tunde: { name: "Tunde", role: "Simulations and game theory" },
+  bisi:  { name: "Bisi",  role: "Maintenance: the runs, the feeds, the alerts" },
+  femi:  { name: "Femi",  role: "Upkeep and the match film" },
 };
 
 const enc = new TextEncoder();
@@ -47,6 +47,24 @@ const kvSet = (env, k, v) => env.DB.prepare("INSERT INTO kv (k, v) VALUES (?, ?)
 async function hmac(secret, msg) {
   const k = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   return [...new Uint8Array(await crypto.subtle.sign("HMAC", k, enc.encode(msg)))].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+// Ade's vault (21 Dec 2026): a phone's push address is the only thing in the database that leads to a device, so it
+// is kept sealed (AES-GCM, a fresh nonce each time) under a key made from the worker's ADMIN_KEY secret, which is
+// never in the database or the repository. Rows are found by a keyed hash of the address, never the address.
+const b64 = u8 => btoa(String.fromCharCode(...u8)), unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+let VAULT = null;
+async function vaultKey(env) {
+  return VAULT ||= crypto.subtle.importKey("raw", await crypto.subtle.digest("SHA-256", enc.encode("ade-vault:" + (env.ADMIN_KEY || "bbx"))),
+    "AES-GCM", false, ["encrypt", "decrypt"]);
+}
+export const tag = (env, text) => hmac("ade-tag:" + (env.ADMIN_KEY || "bbx"), text).then(h => h.slice(0, 32));
+export async function seal(env, text) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  return b64(iv) + "." + b64(new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await vaultKey(env), enc.encode(text))));
+}
+export async function unseal(env, box) {
+  try { const [iv, ct] = String(box).split("."); return new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(iv) }, await vaultKey(env), unb64(ct))); }
+  catch { return null; }      // a key that changed: the phone sends its address again the next time the app opens
 }
 function same(a, b) {               // constant time
   a = String(a || ""); b = String(b || "");
@@ -132,7 +150,7 @@ export async function track(env, body) {
 // Each returns a small report that merges with the night run's report for the admin view.
 const asset = (env, n) => env.ASSETS.fetch(new Request("https://assets/" + n)).then(r => r.ok ? r.json() : null).catch(() => null);
 
-async function mechanic(env) {
+async function bisi(env) {
   const out = { checks: [], at: Date.now() };
   const check = (name, ok, note) => out.checks.push({ name, ok: !!ok, note });
   const doc = await asset(env, "latest.json"), today = lagosDay(), h = (new Date().getUTCHours() + 1) % 24;
@@ -143,18 +161,11 @@ async function mechanic(env) {
   check("database", await opsReady(env), "D1");
   const backlog = (await env.DB.prepare("SELECT count(*) AS n FROM outbox").first())?.n || 0;
   check("alert_outbox", backlog < 500, `${backlog} waiting`);
-  const reps = (await env.DB.prepare("SELECT agent, max(at) AS at FROM reports GROUP BY agent").all()).results || [];
-  const lastNight = Object.fromEntries(reps.map(r => [r.agent, r.at]));
-  // the night run files its agents' reports with AGENT_KEY; one check for all five (18 Dec 2026: a key that differs
-  // between GitHub and Cloudflare showed as five faults)
-  const newest = Math.max(0, ...Object.values(lastNight).map(Number).filter(Number.isFinite));
-  const age = newest ? (Date.now() - newest) / 3600e3 : null;
-  check("night_reports", age !== null && age < 36, age === null ? "never filed: AGENT_KEY in GitHub must match the worker's" : `${age.toFixed(1)} h ago`);
   out.ok = out.checks.every(c => c.ok);
   return out;
 }
 
-async function archivist(env) {
+async function femi(env) {
   const day = n => Date.now() - n * 864e5, q = (s, ...a) => env.DB.prepare(s).bind(...a).run().then(r => r.meta?.changes || 0).catch(() => 0);
   return { pruned: {
     events: await q("DELETE FROM events WHERE at < ?", day(90)),
@@ -169,7 +180,7 @@ async function archivist(env) {
   }, at: Date.now() };
 }
 
-async function sentinel(env) {
+async function ade(env) {
   const since = Date.now() - 864e5;
   const rows = (await env.DB.prepare("SELECT kind, count(*) AS n FROM audit WHERE at >= ? GROUP BY kind").bind(since).all()).results || [];
   const worst = (await env.DB.prepare("SELECT who, count(*) AS n FROM audit WHERE at >= ? GROUP BY who ORDER BY n DESC LIMIT 5").bind(since).all()).results || [];
@@ -178,8 +189,8 @@ async function sentinel(env) {
   return { last24h: kinds, noisiest: worst, threat, secrets: { ADMIN_KEY: !!env.ADMIN_KEY, AGENT_KEY: !!env.AGENT_KEY, GH_TOKEN: !!env.GH_TOKEN }, at: Date.now() };
 }
 
-// Envoy: how people use it, and the day's tone for the app (a line chosen from how yesterday went)
-async function envoy(env) {
+// Kemi: how people use it, and the day's tone for the app (a line chosen from how yesterday went)
+async function kemi(env) {
   const today = lagosDay(), y = lagosDay(Date.now() - 864e5);
   const one = async (s, ...a) => (await env.DB.prepare(s).bind(...a).first())?.n || 0;
   const dau = await one("SELECT count(*) AS n FROM seen WHERE day = ?", today);
@@ -194,7 +205,7 @@ async function envoy(env) {
     last_day: last ? { date: last.date, landed: last.landed, fell: last.fell } : null, at: Date.now() };
 }
 
-async function strategist(env) {
+async function tunde(env) {
   const doc = await asset(env, "latest.json");
   const picks = (doc?.fixtures || []).filter(p => p.odds);
   const odds = picks.map(p => p.odds);
@@ -206,10 +217,10 @@ export async function hourly(env) {
   if (!await opsReady(env)) return { ok: false };
   const run = async (name, fn) => { try { return await fn(env); } catch (e) { return { error: String(e?.message || e).slice(0, 200) }; } };
   const live = {};
-  for (const [k, fn] of Object.entries({ mechanic, archivist, sentinel, envoy, strategist })) live[k] = await run(k, fn);
+  for (const [k, fn] of Object.entries({ bisi, femi, ade, kemi, tunde })) live[k] = await run(k, fn);
   await kvSet(env, "agents_live", live);
-  await kvSet(env, "tone", { mood: live.envoy?.mood || "steady", day: lagosDay() });
-  return { ok: true, mechanic: live.mechanic?.ok };
+  await kvSet(env, "tone", { mood: live.kemi?.mood || "steady", day: lagosDay() });
+  return { ok: true, bisi: live.bisi?.ok };
 }
 export const tone = env => kvGet(env, "tone");
 
@@ -274,13 +285,13 @@ export async function mind(env) {
     const n = night[k], l = live[k] || {};
     const state = n?.status || (!l.at && !l.checks ? "watch" : l.error ? "watch" : l.ok === false || l.threat === "high" ? "fault" : l.threat === "watch" ? "watch" : "ok");
     let now = "";
-    if (k === "mechanic" && l.checks) { const bad = l.checks.filter(c => !c.ok).length; now = bad ? `${bad} of ${l.checks.length} checks need a look` : `all ${l.checks.length} checks passing`; }
-    if (k === "sentinel" && l.threat) now = `threat level ${l.threat}`;
-    if (k === "archivist" && l.pruned) { const t = Object.values(l.pruned).reduce((x, y) => x + y, 0); now = t ? `tidied ${t} old records this hour` : "nothing old to tidy this hour"; }
-    if (k === "envoy" && l.mood) now = `${l.dau || 0} using it today, mood ${l.mood}`;
-    if (k === "strategist" && l.picks != null) now = `${l.picks} picks tonight${l.avg_odds ? `, average odds ${l.avg_odds}` : ""}`;
+    if (k === "bisi" && l.checks) { const bad = l.checks.filter(c => !c.ok).length; now = bad ? `${bad} of ${l.checks.length} checks need a look` : `all ${l.checks.length} checks passing`; }
+    if (k === "ade" && l.threat) now = `threat level ${l.threat}`;
+    if (k === "femi" && l.pruned) { const t = Object.values(l.pruned).reduce((x, y) => x + y, 0); now = t ? `tidied ${t} old records this hour` : "nothing old to tidy this hour"; }
+    if (k === "kemi" && l.mood) now = `${l.dau || 0} using it today, mood ${l.mood}`;
+    if (k === "tunde" && l.picks != null) now = `${l.picks} picks tonight${l.avg_odds ? `, average odds ${l.avg_odds}` : ""}`;
     if (!n && !l.at && !l.checks) now = now || "no report yet";
-    out.agents.push({ key: k, name: m.name, role: m.role, state, now, said: k === "sentinel" ? "" : String(n?.summary || "").slice(0, 280),
+    out.agents.push({ key: k, name: m.name, role: m.role, state, now, said: k === "ade" ? "" : String(n?.summary || "").slice(0, 280),
       night_at: n?.at || null, at: l.at || null });
   }
   const one = async (q, ...a) => { try { return (await env.DB.prepare(q).bind(...a).first())?.n || 0; } catch { return 0; } };

@@ -1,5 +1,5 @@
 // Network first for today's data, cache as a fallback so the app opens offline.
-const C = "blackbox-v50";
+const C = "blackbox-v51";
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(["./", "index.html", "core.js", "plan.js", "brain.js", "ui.js", "memory.js", "finch.js", "icon.svg", "manifest.webmanifest", "icons/icon-192.png", "icons/apple-180.png", "lines.js"]))); });
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C && k !== "bb-memory").map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {
@@ -13,6 +13,7 @@ self.addEventListener("push", e => {
   const show = (title, body, tag) => self.registration.showNotification(title, {body, tag, icon: "icons/icon-192.png", badge: "icons/icon-192.png", data: {url: "#live"}});
   e.waitUntil(fetch("api/calls", {cache: "no-store"}).then(r => r.json()).then(d => {
     const c = d.calls?.[0];
+    if (!c && d.note) return self.registration.showNotification(d.note.title, {body: d.note.body, tag: "note", icon: "icons/icon-192.png", badge: "icons/icon-192.png", data: {url: "#today"}});
     if (!c) return show("BLACKBOX LIVE", "THE MACHINE has a new live call.", "live");
     return show(`${c.at === "HT" ? "Half time" : c.at} · ${c.home} ${c.score} ${c.away}`, `${c.label} · ${c.odds.toFixed(2)}. Play it. ${c.read}`, `live-${c.home}-${c.at}`);
   }).catch(() => show("BLACKBOX LIVE", "THE MACHINE has a new live call.", "live")));
@@ -21,7 +22,8 @@ self.addEventListener("push", e => {
 self.addEventListener("notificationclick", e => {
   e.notification.close();
   e.waitUntil(self.clients.matchAll({type: "window", includeUncontrolled: true}).then(ws => {
-    const w = ws[0]; if (w) { w.focus(); w.postMessage?.({show: "live"}); return; }
-    return self.clients.openWindow("./#live");
+    const to = e.notification.data?.url === "#today" ? "today" : "live", w = ws[0];
+    if (w) { w.focus(); w.postMessage?.({show: to}); return; }
+    return self.clients.openWindow("./#" + to);
   }));
 });

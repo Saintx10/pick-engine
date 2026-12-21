@@ -13,7 +13,7 @@ import ADMIN_HTML from "./admin.html";
 // ------------------------------------------------------------------ helpers
 // The worker's own version, raised with every change to it, and the app's (app/sw.js). /api/version shows both,
 // so a deploy can be checked on the live site without the Cloudflare dashboard.
-const BUILD = "2026-12-21.2", APP_CACHE = "blackbox-v50";
+const BUILD = "2026-12-21.3", APP_CACHE = "blackbox-v51";
 
 async function cachedFetch(url, ttl, ctx, as = "json") {
   const key = new Request("https://vigil-cache.internal/" + encodeURIComponent(url));
@@ -559,7 +559,8 @@ async function liveCalls(picks, ev, ctx, env, tides = []) {
         calls = await liveKept(p.live.event, [...calls, { m, at, H: r.H, A: r.A, rd: r.rd, tide: r.tide, heat: r.heat,
           score: r.score, read: `${why} ${r.say}`.trim(), exact: r.exact,
           t: Date.now(), options: r.options.map(o => ({ id: `${atHT ? "HT" : m}-${o.id}`, label: o.label, market: o.market, selection: o.selection, odds: o.odds, win: o.win })) }].slice(-10), ctx, env, p);
-        await announce(env);
+        // 21 Dec 2026: one alert per match, its first call; later reads wait in the app for whoever asks
+        if (calls.length === 1) await announce(env);
       }
       if (td) tides.push({ fixture_id: p.fixture_id, tide: td.tide, heat: td.heat, m });
     }
@@ -588,15 +589,28 @@ async function ready(env) {
   try {
     await env.DB.batch([
       "CREATE TABLE IF NOT EXISTS calls (ev TEXT PRIMARY KEY, v TEXT, at INTEGER, home TEXT, away TEXT)",
-      "CREATE TABLE IF NOT EXISTS subs (endpoint TEXT PRIMARY KEY, phone TEXT, at INTEGER)",
+      // subs.endpoint is Ade's keyed hash of the push address; the address itself is sealed in box (ops.js vault)
+      "CREATE TABLE IF NOT EXISTS subs (endpoint TEXT PRIMARY KEY, phone TEXT, at INTEGER, box TEXT)",
       "CREATE TABLE IF NOT EXISTS outbox (endpoint TEXT PRIMARY KEY, at INTEGER)",
       "CREATE TABLE IF NOT EXISTS phones (id TEXT PRIMARY KEY, first TEXT, last TEXT, days INTEGER, kind TEXT, home INTEGER)",
       "CREATE TABLE IF NOT EXISTS seen (day TEXT, id TEXT, PRIMARY KEY (day, id))",
       "CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT)",
       // THE TIDE: each match being played, minute by minute (kept a day)
       "CREATE TABLE IF NOT EXISTS tide (ev TEXT, m INTEGER, v TEXT, at INTEGER, PRIMARY KEY (ev, m))"].map(q => env.DB.prepare(q)));
+    try { await env.DB.prepare("ALTER TABLE subs ADD COLUMN box TEXT").run(); } catch { /* already there */ }
     return DB_OK = true;
   } catch (e) { return DB_OK = false; }
+}
+// Ade seals push addresses written before the vault (once each; the plain address is then gone from the database)
+async function sealOld(env) {
+  const rows = (await env.DB.prepare("SELECT endpoint, phone, at FROM subs WHERE box IS NULL LIMIT 50").all()).results || [];
+  for (const r of rows) {
+    const id = await OPS.tag(env, r.endpoint), box = await OPS.seal(env, r.endpoint);
+    await env.DB.batch([env.DB.prepare("DELETE FROM subs WHERE endpoint = ?").bind(r.endpoint),
+      env.DB.prepare("INSERT OR REPLACE INTO subs (endpoint, phone, at, box) VALUES (?, ?, ?, ?)").bind(id, r.phone, r.at, box),
+      env.DB.prepare("DELETE FROM outbox WHERE endpoint = ?").bind(r.endpoint)]);
+  }
+  return rows.length;
 }
 const lagosDay = (ms = Date.now()) => new Date(ms + 3600e3).toISOString().slice(0, 10);
 const b64u = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -629,18 +643,20 @@ async function announce(env) {
 }
 // the minute watch sends from the outbox: a free worker may make 50 requests a run, so 30 alerts a minute
 async function sendOutbox(env) {
-  const rows = (await env.DB.prepare("SELECT endpoint FROM outbox ORDER BY at LIMIT 30").all()).results || [];
+  const rows = (await env.DB.prepare("SELECT o.endpoint AS id, s.box FROM outbox o LEFT JOIN subs s ON s.endpoint = o.endpoint ORDER BY o.at LIMIT 30").all()).results || [];
   if (!rows.length) return 0;
   const v = await vapid(env), key = await crypto.subtle.importKey("jwk", v.priv, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
   const enc = o => b64u(new TextEncoder().encode(JSON.stringify(o))), jwt = {};
-  for (const { endpoint } of rows) {
-    await env.DB.prepare("DELETE FROM outbox WHERE endpoint = ?").bind(endpoint).run();
+  for (const { id, box } of rows) {
+    await env.DB.prepare("DELETE FROM outbox WHERE endpoint = ?").bind(id).run();
+    const endpoint = box && await OPS.unseal(env, box);
+    if (!endpoint) continue;
     try {
       const aud = new URL(endpoint).origin;
       if (!jwt[aud]) { const h = enc({ typ: "JWT", alg: "ES256" }) + "." + enc({ aud, exp: Math.floor(Date.now() / 1e3) + 43200, sub: SITE_URL });
         jwt[aud] = h + "." + b64u(await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, key, new TextEncoder().encode(h))); }
       const r = await fetch(endpoint, { method: "POST", headers: { TTL: "900", Urgency: "high", Authorization: `vapid t=${jwt[aud]}, k=${v.pub}` } });
-      if (r.status === 404 || r.status === 410) await env.DB.prepare("DELETE FROM subs WHERE endpoint = ?").bind(endpoint).run();
+      if (r.status === 404 || r.status === 410) await env.DB.prepare("DELETE FROM subs WHERE endpoint = ?").bind(id).run();
     } catch {}
   }
   return rows.length;
@@ -651,6 +667,15 @@ async function openCalls(env) {
   const rows = (await env.DB.prepare("SELECT v, home, away FROM calls WHERE at >= ? ORDER BY at DESC LIMIT 5").bind(Date.now() - LIVE_OPEN * 6e4).all()).results || [];
   return rows.map(r => { const c = JSON.parse(r.v).at(-1), o = c?.options[0];
     return o && Date.now() - (c.t || 0) <= LIVE_OPEN * 6e4 ? { home: r.home, away: r.away, at: c.at, score: c.score, label: o.label, odds: o.odds, read: c.read } : null; }).filter(Boolean);
+}
+// Kemi's morning note, for a phone woken in the three hours after she sent it (machine/crew/kemi.py writes it)
+async function morningNote(env) {
+  try {
+    const at = JSON.parse((await env.DB.prepare("SELECT v FROM kv WHERE k = 'kemi_note_at'").first())?.v || "0");
+    if (Date.now() - at > 3 * 3600e3) return null;
+    const doc = await (await env.ASSETS.fetch(new Request("https://assets/latest.json"))).json();
+    return doc.note || null;
+  } catch { return null; }
 }
 // every minute: while a match on the board is being played, THE MACHINE watches it, then the outbox goes out
 async function watch(env, ctx) {
@@ -665,7 +690,8 @@ async function watch(env, ctx) {
   const sent = await sendOutbox(env);
   // THE MIND, always on: one agent's round a minute, each on its own beat (mind.js)
   let agent = null;
-  try { agent = await MIND.pulse(env, { dispatch: async () => !!env.GH_TOKEN && await dispatch(env, ...NIGHT), flush: () => sendOutbox(env) }); } catch {}
+  try { agent = await MIND.pulse(env, { dispatch: async () => !!env.GH_TOKEN && await dispatch(env, ...NIGHT), flush: () => sendOutbox(env),
+                                         seal: () => sealOld(env), announce: () => announce(env) }); } catch {}
   return { ok: true, playing, sent, agent };
 }
 const SITE_URL = "https://the-machine.showemimomichael99.workers.dev";
@@ -913,15 +939,16 @@ export default {
       try { await hello(env, await request.json()); } catch {}
       return respond({ ok: true }, 0);
     }
-    if (url.pathname === "/api/calls") return respond({ calls: await openCalls(env) }, 0);
+    if (url.pathname === "/api/calls") return respond({ calls: await openCalls(env), note: await morningNote(env) }, 0);
     if (url.pathname === "/api/push") {
       if (!await ready(env)) return respond({ error: "alerts are resting" }, 0);
       if (request.method === "GET") return respond({ key: (await vapid(env)).pub }, 0);
       try {
         const b = await request.json(), ep = String(b?.endpoint || "");
         if (!/^https:\/\/[^\s]{10,600}$/.test(ep)) return respond({ error: "endpoint" }, 0);
-        if (b.off) await env.DB.prepare("DELETE FROM subs WHERE endpoint = ?").bind(ep).run();
-        else await env.DB.prepare("INSERT OR REPLACE INTO subs (endpoint, phone, at) VALUES (?, ?, ?)").bind(ep, String(b.id || "").slice(0, 24), Date.now()).run();
+        const id = await OPS.tag(env, ep);
+        if (b.off) await env.DB.prepare("DELETE FROM subs WHERE endpoint = ? OR endpoint = ?").bind(id, ep).run();
+        else await env.DB.prepare("INSERT OR REPLACE INTO subs (endpoint, phone, at, box) VALUES (?, ?, ?, ?)").bind(id, String(b.id || "").slice(0, 24), Date.now(), await OPS.seal(env, ep)).run();
         return respond({ ok: true }, 0);
       } catch (e) { return respond({ error: "bad request" }, 0); }
     }

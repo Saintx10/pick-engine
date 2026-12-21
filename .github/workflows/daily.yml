@@ -64,6 +64,10 @@ jobs:
         if: env.SKIP != 'true'
         run: python -m machine.cortex grade
         continue-on-error: true
+      - name: Femi rebuilds each finished match as a film (ESPN play-by-play)
+        if: env.SKIP != 'true'
+        run: python -m machine.crew.femi
+        continue-on-error: true
       - name: The day's board (every match thought through; one answer each)
         if: env.SKIP != 'true' && env.MODE != 'grade'
         run: python -m machine.cortex run || { echo "The run failed once; trying again"; sleep 60; python -m machine.cortex run; }
@@ -71,6 +75,10 @@ jobs:
         if: env.SKIP != 'true' && env.MODE != 'grade'
         run: python -m machine.feeds.wiki update || python -m machine.feeds.wiki board
         timeout-minutes: 45
+        continue-on-error: true
+      - name: Bisi asks every free source whether it is answering
+        if: env.SKIP != 'true'
+        run: python -m machine.crew.bisi
         continue-on-error: true
       - name: The two tickets (machine/tickets.py)
         if: env.SKIP != 'true'

@@ -20,8 +20,9 @@ import numpy as np
 from . import sim
 
 FLOOR, TOP, CALL = 1.30, 10.0, 1.02   # the price range shown; the worth all three readings must see to call
-ANCHOR, MARGIN = 0.5, 1.07   # each reading meets the bookmakers' fair chance halfway (a model's noise is no edge);
-                             # where only one side of a market is priced, its fair chance is the price less a margin
+ANCHOR, MARGIN, LEAN = 0.5, 1.07, 0.93   # each reading meets the bookmakers' fair chance halfway (a model's noise is no edge);
+                             # where only one side of a market is priced, its fair chance is the price less a margin;
+                             # a lean must be worth at least what an ordinary market is (0.93 once anchored)
 CATALOG = {e["id"]: e for e in sim.CATALOG}
 
 
@@ -59,7 +60,7 @@ def decide(R_ledger: dict, R_story: dict, R_echo: dict, quotes: dict | None, F_s
     if agreed:                               # the call: the market all three readings say is worth most
         best = max(agreed, key=lambda t: (t["worth"], t["chance"]))
     else:                                    # a lean: the likeliest market none of the readings says is overpriced
-        best = max(thoughts, key=lambda t: (t["worth"] >= 0.97, t["chance"]))
+        best = max(thoughts, key=lambda t: (t["worth"] >= LEAN, t["chance"]))
     thoughts.sort(key=lambda t: -t["worth"])
     return {"call": bool(best["agree"]) if best["book"] else False, **best, "score": score(F_story, best["id"]),
             "thoughts": thoughts[:8]}
