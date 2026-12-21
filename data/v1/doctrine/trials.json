@@ -1,33 +1,33 @@
 {
- "date": "2026-12-14",
+ "date": "2026-12-21",
  "doctrine": "D4",
  "current": {
-  "per_1000_matches": 107.37,
-  "speaks_on": 0.4704,
+  "per_1000_matches": 110.44,
+  "speaks_on": 0.4682,
   "matches": 14000
  },
  "trials": [
   {
    "change": "SPEAK WHEN ABOVE NORMAL >= 0.12",
    "search": {
-    "per_1000": 8.23,
-    "lower": 4.75,
+    "per_1000": 7.76,
+    "lower": 4.31,
     "confidence": 0.99,
     "standard": {
-     "calls": 3484,
-     "said": 0.2446,
-     "landed": 0.218,
+     "calls": 3397,
+     "said": 0.2501,
+     "landed": 0.2327,
      "ok": true
     }
    },
    "confirm": {
-    "per_1000": 8.87,
-    "lower": 7.05,
+    "per_1000": 8.58,
+    "lower": 6.94,
     "confidence": 0.9,
     "standard": {
-     "calls": 4108,
-     "said": 0.2417,
-     "landed": 0.2103,
+     "calls": 4027,
+     "said": 0.2492,
+     "landed": 0.2162,
      "ok": true
     }
    },
@@ -36,24 +36,24 @@
   {
    "change": "SPEAK WHEN ABOVE NORMAL >= 0.13",
    "search": {
-    "per_1000": 4.68,
-    "lower": 2.07,
+    "per_1000": 3.65,
+    "lower": 1.28,
     "confidence": 0.99,
     "standard": {
-     "calls": 3240,
-     "said": 0.2537,
-     "landed": 0.2274,
+     "calls": 3187,
+     "said": 0.2584,
+     "landed": 0.2397,
      "ok": true
     }
    },
    "confirm": {
-    "per_1000": 4.33,
-    "lower": 3.05,
+    "per_1000": 3.94,
+    "lower": 2.74,
     "confidence": 0.9,
     "standard": {
-     "calls": 3832,
-     "said": 0.2501,
-     "landed": 0.2164,
+     "calls": 3798,
+     "said": 0.2567,
+     "landed": 0.22,
      "ok": true
     }
    },
@@ -62,24 +62,24 @@
   {
    "change": "SPEAK WHEN ABOVE NORMAL >= 0.15",
    "search": {
-    "per_1000": -3.49,
-    "lower": -5.97,
+    "per_1000": -4.7,
+    "lower": -7.25,
     "confidence": 0.99,
     "standard": {
-     "calls": 2797,
-     "said": 0.2718,
-     "landed": 0.2448,
+     "calls": 2773,
+     "said": 0.2762,
+     "landed": 0.2562,
      "ok": true
     }
    },
    "confirm": {
-    "per_1000": -3.45,
-    "lower": -4.68,
+    "per_1000": -3.55,
+    "lower": -4.86,
     "confidence": 0.9,
     "standard": {
-     "calls": 3336,
-     "said": 0.2665,
-     "landed": 0.2308,
+     "calls": 3283,
+     "said": 0.2749,
+     "landed": 0.2372,
      "ok": true
     }
    },
@@ -88,24 +88,24 @@
   {
    "change": "SPEAK WHEN ABOVE NORMAL >= 0.16",
    "search": {
-    "per_1000": -7.44,
-    "lower": -10.87,
+    "per_1000": -8.43,
+    "lower": -11.94,
     "confidence": 0.99,
     "standard": {
-     "calls": 2608,
-     "said": 0.2803,
-     "landed": 0.2528,
+     "calls": 2582,
+     "said": 0.2852,
+     "landed": 0.2659,
      "ok": true
     }
    },
    "confirm": {
-    "per_1000": -6.41,
-    "lower": -8.15,
+    "per_1000": -6.18,
+    "lower": -7.99,
     "confidence": 0.9,
     "standard": {
-     "calls": 3113,
-     "said": 0.2746,
-     "landed": 0.2401,
+     "calls": 3089,
+     "said": 0.2825,
+     "landed": 0.2456,
      "ok": true
     }
    },
@@ -114,24 +114,24 @@
   {
    "change": "LIMIT CARDS TO 2 PER DAY",
    "search": {
-    "per_1000": -3.27,
-    "lower": -5.06,
+    "per_1000": -3.24,
+    "lower": -4.95,
     "confidence": 0.99,
     "standard": {
-     "calls": 2916,
-     "said": 0.265,
-     "landed": 0.2353,
+     "calls": 2896,
+     "said": 0.269,
+     "landed": 0.2485,
      "ok": true
     }
    },
    "confirm": {
-    "per_1000": -2.48,
-    "lower": -3.36,
+    "per_1000": -2.54,
+    "lower": -3.37,
     "confidence": 0.9,
     "standard": {
-     "calls": 3463,
-     "said": 0.2605,
-     "landed": 0.2245,
+     "calls": 3457,
+     "said": 0.2667,
+     "landed": 0.2275,
      "ok": true
     }
    },
@@ -140,50 +140,50 @@
   {
    "change": "LIMIT CARDS TO 4 PER DAY",
    "search": {
-    "per_1000": 1.68,
-    "lower": 0.39,
+    "per_1000": 0.72,
+    "lower": -0.61,
     "confidence": 0.99,
     "standard": {
-     "calls": 3061,
-     "said": 0.2615,
-     "landed": 0.2344,
+     "calls": 3047,
+     "said": 0.265,
+     "landed": 0.2446,
      "ok": true
     }
    },
    "confirm": {
-    "per_1000": 1.37,
-    "lower": 0.72,
+    "per_1000": 1.55,
+    "lower": 0.82,
     "confidence": 0.9,
     "standard": {
-     "calls": 3643,
-     "said": 0.257,
-     "landed": 0.2215,
+     "calls": 3642,
+     "said": 0.2631,
+     "landed": 0.2244,
      "ok": true
     }
    },
-   "wins": true
+   "wins": false
   },
   {
    "change": "LIMIT CORNERS TO 2 PER DAY",
    "search": {
-    "per_1000": -0.1,
-    "lower": -0.6,
+    "per_1000": -0.05,
+    "lower": -0.71,
     "confidence": 0.99,
     "standard": {
-     "calls": 3002,
-     "said": 0.263,
-     "landed": 0.2353,
+     "calls": 2976,
+     "said": 0.2671,
+     "landed": 0.2488,
      "ok": true
     }
    },
    "confirm": {
-    "per_1000": -0.34,
-    "lower": -0.68,
+    "per_1000": -0.3,
+    "lower": -0.61,
     "confidence": 0.9,
     "standard": {
-     "calls": 3557,
-     "said": 0.2588,
-     "landed": 0.2232,
+     "calls": 3551,
+     "said": 0.2649,
+     "landed": 0.2262,
      "ok": true
     }
    },
@@ -192,24 +192,24 @@
   {
    "change": "LIMIT CORNERS TO 4 PER DAY",
    "search": {
-    "per_1000": 0.0,
-    "lower": 0.0,
+    "per_1000": 0.01,
+    "lower": -0.2,
     "confidence": 0.99,
     "standard": {
-     "calls": 3010,
-     "said": 0.2628,
-     "landed": 0.2348,
+     "calls": 2991,
+     "said": 0.2666,
+     "landed": 0.2476,
      "ok": true
     }
    },
    "confirm": {
-    "per_1000": -0.01,
-    "lower": -0.12,
+    "per_1000": -0.08,
+    "lower": -0.27,
     "confidence": 0.9,
     "standard": {
-     "calls": 3577,
-     "said": 0.2583,
-     "landed": 0.2226,
+     "calls": 3571,
+     "said": 0.2645,
+     "landed": 0.2254,
      "ok": true
     }
    },
@@ -218,24 +218,24 @@
   {
    "change": "LIMIT OTHERS TO 2 PER DAY",
    "search": {
-    "per_1000": -11.42,
-    "lower": -14.42,
+    "per_1000": -12.07,
+    "lower": -15.22,
     "confidence": 0.99,
     "standard": {
-     "calls": 2720,
-     "said": 0.2639,
-     "landed": 0.2331,
+     "calls": 2676,
+     "said": 0.267,
+     "landed": 0.2478,
      "ok": true
     }
    },
    "confirm": {
-    "per_1000": -11.23,
-    "lower": -12.8,
+    "per_1000": -10.89,
+    "lower": -12.56,
     "confidence": 0.9,
     "standard": {
-     "calls": 3197,
-     "said": 0.2591,
-     "landed": 0.2223,
+     "calls": 3194,
+     "said": 0.2648,
+     "landed": 0.2264,
      "ok": true
     }
    },
@@ -244,24 +244,24 @@
   {
    "change": "LIMIT OTHERS TO 4 PER DAY",
    "search": {
-    "per_1000": 6.74,
-    "lower": 4.38,
+    "per_1000": 7.45,
+    "lower": 4.88,
     "confidence": 0.99,
     "standard": {
-     "calls": 3202,
-     "said": 0.2608,
-     "landed": 0.2342,
+     "calls": 3189,
+     "said": 0.265,
+     "landed": 0.2472,
      "ok": true
     }
    },
    "confirm": {
-    "per_1000": 8.24,
-    "lower": 6.89,
+    "per_1000": 6.7,
+    "lower": 5.38,
     "confidence": 0.9,
     "standard": {
-     "calls": 3846,
-     "said": 0.2567,
-     "landed": 0.2234,
+     "calls": 3835,
+     "said": 0.2625,
+     "landed": 0.2233,
      "ok": true
     }
    },
@@ -270,5 +270,5 @@
  ],
  "adopted": null,
  "rested": false,
- "waiting": "a change passed its tests but the Machine rests 28 days between changes (last: 2026-12-12)"
+ "waiting": "a change passed its tests but the Machine rests 28 days between changes (last: 2026-12-19)"
 }

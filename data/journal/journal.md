@@ -148,3 +148,6 @@
 
 ## 2026-12-21 midnight
 - Short-term memory wiped (0 files). Rebuilt from core vV7 sealed 2026-12-21T00:01+01:00.
+
+## 2026-12-21 weekly review
+- Challenger V8: latest unseen season log-loss 2.882 vs 2.878; leak test passed. Deleted; the current version stays.
