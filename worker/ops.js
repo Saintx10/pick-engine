@@ -95,8 +95,7 @@ export const json = (data, status = 200, maxAge = 0, extra = {}) => harden(new R
   status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": maxAge ? `public, max-age=${maxAge}` : "no-store" } }), extra);
 
 // Internal files the night run writes into app/: served to the admin only.
-export const INTERNAL = new Set(["/latest.json", "/tickets.json", "/track.json", "/scorecard.json", "/doctrine.json",
-  "/upgrade.json", "/update.json", "/ratings.json", "/wiki.json"]);
+export const INTERNAL = new Set(["/latest.json", "/tickets.json", "/wiki.json"]);
 
 // per-isolate token bucket: cheap first line; D1 strikes for logins
 const BUCKET = new Map();
@@ -274,9 +273,6 @@ export async function liveRecord(env, days = 30) {
 // people use Blackbox. Counts only: no phone ids, no addresses, nothing that points to a person.
 export async function mind(env) {
   const out = { at: Date.now(), agents: [], brains: [], people: null };
-  const up = await asset(env, "upgrade.json");
-  out.brains = (up?.brains || []).map(b => ({ name: String(b.name || ""), version: b.version || null, tries: b.tries || 0,
-    wins: b.wins || 0, last_win: b.last_win || null, took_over: !!b.took_over, date: b.date || null }));
   if (!await opsReady(env)) return out;
   const live = (await kvGet(env, "agents_live")) || {};
   const rows = (await env.DB.prepare("SELECT agent, max(at) AS at, v FROM reports WHERE at >= ? GROUP BY agent").bind(Date.now() - 3 * 864e5).all().catch(() => ({}))).results || [];

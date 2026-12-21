@@ -1,6 +1,6 @@
-name: THE FINCH (prices, forecasts, grading; apart from the Machine's picks)
+name: Finch (prices, forecasts, grading; apart from the Machine's picks)
 
-# 19 Dec 2026 (Admin): THE FINCH runs on its own. Four times a day it prices every match of today and tomorrow
+# 19 Dec 2026 (Admin): Finch runs on its own. Four times a day it prices every match of today and tomorrow
 # (DraftKings and Bet365, free via ESPN), logs every forecast before kickoff, grades what finished, and
 # publishes app/finch/today.json and record.json. thefinch/__init__.py has the method.
 on:

@@ -1,5 +1,5 @@
-"""THE FINCH (19 Dec 2026, Admin). A separate workflow, apart from THE MACHINE's picks: the person asks for the
-odds they want ("give me 5 odds") and THE FINCH builds it, thinking only as the guide "How to Use Statistics to
+"""Finch (19 Dec 2026, Admin). A separate workflow, apart from THE MACHINE's picks: the person asks for the
+odds they want ("give me 5 odds") and Finch builds it, thinking only as the guide "How to Use Statistics to
 Win on Prediction Markets" says. Used here and nowhere else in the app.
 
 The one-page check, for every price, every run (thefinch/run.py):

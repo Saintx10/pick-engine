@@ -136,6 +136,13 @@ def test_the_night_run_publishes_once_and_freezes(monkeypatch, tmp_path):
     board = __import__("json").loads((tmp_path / "app" / "latest.json").read_text())
     assert board["matches"] == 2 and len(board["fixtures"]) + len(board["irrelevant"]) == 2 and board["note"]["title"]
     assert all(x["odds"] >= 1.30 and "%" not in (x["story"] or "") for x in board["fixtures"] + board["irrelevant"])
+    assert all(m["odds"] >= 1.30 and m["live"]["win"] for x in board["fixtures"] + board["irrelevant"] for m in x["more"])
+    latest = (tmp_path / "app" / "latest.json").read_text()
+    early = R.preview("2026-12-22")                               # tomorrow's early look: a board, never the day's picks
+    look = __import__("json").loads((tmp_path / "app" / "boards" / "2026-12-22.json").read_text())
+    idx = __import__("json").loads((tmp_path / "app" / "boards" / "index.json").read_text())
+    assert look["preview"] and early["studied"] == 2 and idx[0] == {**idx[0], "date": "2026-12-22", "preview": True}
+    assert (tmp_path / "app" / "latest.json").read_text() == latest and not (tmp_path / "picks" / "2026-12-22.json").exists()
     games.append(fx(3, "Mid3", "Mid4"))
     first = {x["fixture_id"]: x for x in doc["fixtures"]}
     doc2 = R.run("2026-12-21")                                   # FROZEN: the first two stand, the new one is added
@@ -152,3 +159,10 @@ def test_team_news_weighs_a_missing_player_by_his_goals():
     assert [x[0] for x in out] == ["Saka", "Havertz"] and out[0][1] == 0.5
     T = story.threads({"home": "Arsenal", "away": "Chelsea", "out": {"h": [["Saka", 0.5]]}}, None, date(2026, 12, 21))
     assert any(t["kind"] == "absence" and "Saka" in t["says"] for t in T)
+
+
+def test_the_ladder_offers_each_price_band_its_likeliest_fair_markets():
+    T = [{"id": f"m{i}", "price": pr, "worth": w, "p": q} for i, (pr, w, q) in enumerate(
+        [(1.35, 0.95, 0.7), (1.40, 0.90, 0.69), (1.45, 0.96, 0.66), (1.5, 0.97, 0.6), (1.5, 0.94, 0.62), (1.9, 0.99, 0.5), (3.0, 1.0, 0.33), (6.0, 0.80, 0.2)])]
+    L = pick.ladder(T)
+    assert [t["id"] for t in L] == ["m0", "m2", "m4", "m5", "m6"]          # overpriced ones (worth below 0.93) left out

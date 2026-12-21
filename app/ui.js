@@ -13,7 +13,7 @@ window.addEventListener("error", e => track("error", String(e.message || "").sli
 
 // ------------------------------------------------------------ state
 let screen = "today", filter = "all", side = "board", openId = null, fxOpen = null, friend = null;
-let VOICE = null, FX = null, fxAt = 0, built = null, wanted = store.get("bb-target") || "";
+let FX = null, fxAt = 0, built = null, wanted = store.get("bb-target") || "", wantN = Number(store.get("bb-n")) || 0;
 const seen = {}, MX = {};
 const NAME = () => store.get("bb-name") || "";
 HOOKS.history = () => { if (screen === "history") renderHistory(); };
@@ -52,7 +52,6 @@ async function load() {
   loadFx();
   if (friend && T && !friend.shown) { friend.shown = true; openSheet(friendView()); }
 }
-async function loadVoice() { VOICE = await get("voice.json"); if (screen === "today") renderToday(); }
 async function loadFx() {
   const live = (FX?.leagues || []).some(l => l.fixtures.some(f => f.state === "in"));
   if (FX && Date.now() - fxAt < (live || FX.down ? 60e3 : 300e3)) return;
@@ -104,20 +103,28 @@ function sayHello() {
   fetch("api/hello", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({id: String(devId()), kind, home: standalone()})}).catch(() => {});
 }
 
-// ------------------------------------------------------------ BOX: the brain at work, then the night in numbers
+// ------------------------------------------------------------ THE SCAN (21 Dec 2026): the board as a radar sweep.
+// Each match is a blip: its bearing is its kickoff on the clock face, its distance from the centre how sure the
+// answer is (the surest sit closest), its colour how it stands. Tap a blip to open the match.
+function radar(rel, lean = []) {
+  const blips = [...rel, ...lean].map(p => {
+    const k = p.kickoff ? new Date(p.kickoff) : null, a = k ? ((k.getUTCHours() + 1) % 12 + k.getUTCMinutes() / 60) / 12 * 2 * Math.PI : 0;
+    const r = 10 + 34 * (1 - Math.min(0.9, Math.max(0.3, chance(p) || 0.5))) / 0.6, s = st(p), c = s === "in" ? "in" : how(p);
+    return `<button class="blip ${c} ${lean.includes(p) ? "lean" : ""}" style="left:${(50 + r * Math.sin(a)).toFixed(1)}%;top:${(50 - r * Math.cos(a)).toFixed(1)}%" data-match="${p.fixture_id}" aria-label="${esc(p.home)} v ${esc(p.away)}"></button>`; }).join("");
+  return `<div class="radar"><i class="ring" style="inset:16%"></i><i class="ring" style="inset:32%"></i><i class="ax h"></i><i class="ax v"></i><div class="sweep"></div><i class="rmid"></i>${blips}<span class="rlab">${esc(SKINS[skin()][0])} · ${n(rel.length + lean.length, "MATCH", "MATCHES")}</span></div>`;
+}
 function renderToday() {
   const B = board(), rel = B.relevant, d = today();
   // 17 Dec 2026: "landed" and "fell" count settled picks only; a pick still being played counts as live
   const cnt = k => rel.filter(p => st(p) === k).length;
-  Brain.update(rel);
-  let h = `<h1 class="hello"><button data-name>${greet()} · ADMIN:</button> <span>${esc(NAME() || "UNKNOWN")}</span></h1><div id="brainslot"></div>`;
-  if (!T) { $("#s-today").innerHTML = h + `<div class="sk"></div>`.repeat(3); $("#brainslot").replaceWith(Brain.el); Brain.wake(); return; }
+  let h = `<h1 class="hello"><button data-name>${greet()} · ADMIN:</button> <span>${esc(NAME() || "UNKNOWN")}</span></h1>${radar(rel, B.irrelevant || [])}`;
+  if (!T) { $("#s-today").innerHTML = h + `<div class="sk"></div>`.repeat(3); return; }
   const live = cnt("in");
   h += `<div class="trio"><div><span class="k">PICKS</span><b class="num">${rel.length}</b></div>
     <div><span class="k">LANDED</span><b class="num ${cnt("win") ? "c-win" : ""}">${cnt("win")}<span class="mute" style="font-size:15px">${cnt("lose") ? " / " + cnt("lose") : ""}</span></b></div>
     <div><span class="k">${live ? "LIVE" : "NEXT"}</span><b class="num ${live ? "c-in" : ""}" ${live ? "" : `id="count"`} style="${live ? "" : "font-size:20px;margin-top:16px"}">${live || ""}</b></div></div>
     <div class="bar">${rel.length ? rel.map(p => `<i class="${st(p) === "in" ? "in" + (how(p) ? " soft " + how(p) : "") : how(p)}"></i>`).join("") : "<i></i>"}</div>`;
-  if (VOICE?.date && (VOICE.date === B.date || VOICE.date === T?.today)) h += `<div class="voice"><b>${esc(VOICE.headline)}</b><p>${esc(VOICE.line)}</p></div>`;
+  if (B.note) h += `<div class="voice"><b>KEMI</b><p>${esc(B.note)}</p></div>`;
   else h += `<div class="voice"><p id="quote">${esc(nextLine())}</p></div>`;
   const hto = htOpen();
   if (hto.length) h += `<button class="card next alert press" style="margin-top:14px" data-go="live"><div style="min-width:0"><div class="k c-in">LIVE CALL · ${esc(hto[0].at)}</div>
@@ -132,7 +139,6 @@ function renderToday() {
     + (rel.length > 6 ? `<button class="more wide" data-go="picks">ALL ${rel.length} PICKS</button>` : "");
   else h += `<p class="empty">No picks on tonight's board. Saying nothing is also a read. The next board comes with tonight's run.</p>`;
   $("#s-today").innerHTML = installCard() + h;
-  $("#brainslot").replaceWith(Brain.el); Brain.wake();
   countdown();
 }
 function countdown() {
@@ -187,7 +193,7 @@ function renderPicks() {
 const DAYS = {list: null, day: null, b: null};
 async function loadDay(d) {
   DAYS.list = DAYS.list || await get("boards/index.json") || [];
-  DAYS.day = d || DAYS.day || DAYS.list[0]?.date || T?.today; DAYS.b = null;
+  DAYS.day = d || DAYS.day || DAYS.list.find(x => !x.preview)?.date || T?.today; DAYS.b = null;
   if (side === "days") renderPicks();
   DAYS.b = await get(`boards/${DAYS.day}.json`) || {fixtures: []};
   if (side === "days" && screen === "picks") renderPicks();
@@ -196,10 +202,11 @@ function daysHtml() {
   if (!DAYS.list) { loadDay(); return `<div class="sk"></div>`.repeat(4); }
   const L = DAYS.list, d = DAYS.day, i = L.find(x => x.date === d) || {};
   let h = `<div class="inrow"><input class="field" type="date" id="dpick" value="${esc(d || "")}" min="${esc(L.at(-1)?.date || "")}" max="${esc(L[0]?.date || "")}" aria-label="Pick a day"></div>
-    <div class="chips">${L.slice(0, 14).map(x => `<button data-day="${x.date}" class="${x.date === d ? "on" : ""}">${esc(fmt(x.date + "T12:00:00Z", {weekday: "short", day: "numeric"}).toUpperCase())}</button>`).join("")}</div>`;
+    <div class="chips">${L.slice(0, 14).map(x => `<button data-day="${x.date}" class="${x.date === d ? "on" : ""}">${x.preview ? "EARLY LOOK · " : ""}${esc(fmt(x.date + "T12:00:00Z", {weekday: "short", day: "numeric"}).toUpperCase())}</button>`).join("")}</div>`;
   if (!DAYS.b) return h + `<div class="sk"></div>`.repeat(4);
   const ps = DAYS.b.fixtures || [];
-  h += `<div class="sec"><span class="k">${esc(fmt(d + "T12:00:00Z", {weekday: "long", day: "numeric", month: "long"}).toUpperCase())}</span><span class="k">${i.picks != null ? `${i.landed} LANDED · ${i.fell} FELL` : n(ps.length, "PICK")}</span></div>`;
+  h += `<div class="sec"><span class="k">${esc(fmt(d + "T12:00:00Z", {weekday: "long", day: "numeric", month: "long"}).toUpperCase())}</span><span class="k">${i.preview ? "EARLY LOOK" : i.picks != null ? `${i.landed} LANDED · ${i.fell} FELL` : n(ps.length, "PICK")}</span></div>`
+    + (i.preview ? `<p class="note">Tomorrow, read on the prices out now. Tonight's run reads it again with the team news, and that board is the one to play.</p>` : "");
   return h + (ps.length ? ps.map(p => row({...p, score: p.final_score})).join("").replace(/data-match="[^"]*"/g, "") : `<p class="empty">No picks were published that day.</p>`);
 }
 
@@ -220,6 +227,9 @@ function matchHtml(p) {
       <div class="fact"><span class="k">ITS SCORE</span><b class="num">${esc(so.score || "--")}</b></div>
       ${out.length ? `<div class="fact wide"><span class="k">MISSING</span><b style="font:500 13.5px/1.4 var(--sans)">${esc(out.join(", "))}</b></div>` : ""}</div>
     ${p.story ? `<p class="story">${esc(p.story)}</p>` : ""}
+    ${(p.more || []).length ? `<div class="sec"><span class="k">OTHER WAYS TO PLAY IT</span><span class="k">${p.more.length}</span></div>` + p.more.map(m =>
+      `<div class="opt"><span><span class="w">${esc(said(m))}</span>${m.book ? `<span class="bk">${esc(String(m.book).toUpperCase())}${st(p) === "" ? "" : " · " + esc(WORD[m.result] || word({...m, state: p.state}))}</span>` : ""}</span><span style="display:flex;align-items:center"><span class="x num">${odd(m.odds)}</span>${addBtn(p.fixture_id, m.id)}</span></div>`).join("") : ""}
+    ${p.final_score ? `<div data-film="${esc(p.fixture_id)}">${FILM[p.fixture_id] ? filmHtml(FILM[p.fixture_id]) : ""}</div>` : ""}
     ${calls.length ? `<div class="sec"><span class="k">LIVE CALLS IN THIS MATCH</span><span class="k">${calls.length}</span></div>` + calls.map(c =>
       `<div class="opt"><span><span class="w">${esc(c.options[0].label)}</span><span class="bk">${esc(c.at)} · ${esc(c.ht)}${c.open ? " · OPEN NOW" : ""}</span></span><span style="display:flex;align-items:center"><span class="x num">${odd(c.options[0].odds)}</span>${addBtn(p.fixture_id, "ht-" + c.options[0].id)}</span></div>`).join("") : ""}
     ${memBlock(p.home, p.away)}
@@ -263,12 +273,32 @@ async function fillMx() {
     for (const now of $$("[data-mx]")) if (now.dataset.mx === k) now.innerHTML = mxHtml(MX[k].d, now.dataset.h, now.dataset.a);
   }
 }
+// THE FILM (Femi): no free source has match video, so the match is rebuilt from its play-by-play
+const FILM = {};
+function filmHtml(f) {
+  if (!f?.reel?.length) return "";
+  const top = Math.max(1, ...f.pressure.flat()), T_ = f.totals || {}, pair = k => T_[k] ? `${T_[k][0]} - ${T_[k][1]}` : "--";
+  const icon = {goal: "GOAL", on: "ON TARGET", off: "WIDE", blocked: "BLOCKED", corner: "CORNER", yellow: "YELLOW", red: "RED", sub: "SUB", offside: "OFFSIDE", foul: "FOUL"};
+  return `<div class="sec"><span class="k">THE FILM · WHO HAD THE GAME</span><span class="k">${esc(f.score || "")}</span></div>
+    <div class="film">${f.pressure.map(([a, b]) => `<i title=""><b style="height:${a / top * 50}%"></b><s style="height:${b / top * 50}%"></s></i>`).join("")}</div>
+    <div class="fr"><span class="k">${esc(f.home)} ABOVE · ${esc(f.away)} BELOW · FIVE MINUTES A BAR</span></div>
+    <div class="facts" style="grid-template-columns:1fr 1fr 1fr"><div class="fact"><span class="k">ATTEMPTS</span><b>${pair("attempts")}</b></div><div class="fact"><span class="k">ON TARGET</span><b>${pair("on_target")}</b></div><div class="fact"><span class="k">CORNERS</span><b>${pair("corners")}</b></div></div>
+    <details style="margin-top:10px"><summary class="k">THE REEL · ${f.reel.length} MOMENTS</summary><div class="reel">${f.reel.filter(r => r[3] !== "foul").map(([m, , , k, t]) =>
+      `<p class="${k === "goal" ? "goal" : ""}"><b>${m}'</b><span>${icon[k] || ""} · ${esc(t)}</span></p>`).join("")}</div></details>`;
+}
+async function fillFilm() {
+  for (const el of $$("[data-film]")) {
+    const id = el.dataset.film; if (id in FILM) continue;
+    FILM[id] = null; FILM[id] = await get(`films/${id}.json`);
+    for (const now of $$(`[data-film="${id}"]`)) now.innerHTML = filmHtml(FILM[id]);
+  }
+}
 function renderMatch() {
   let h = "";
   if (openId) { const p = allPicks().find(x => String(x.fixture_id) === String(openId)); h = p ? matchHtml(p) : ""; }
   else if (fxOpen) { const f = fxAll().find(x => x.id === String(fxOpen)); h = f ? fxHtml(f) : ""; }
   $("#s-match").innerHTML = h || `<button class="back" data-back>‹ BACK</button><p class="empty">This match isn't on today's list any more.</p>`;
-  fillMx(); fillMem();
+  fillMx(); fillMem(); fillFilm();
 }
 
 // ------------------------------------------------------------ LIVE: a tracker that reacts while matches are played
@@ -342,12 +372,12 @@ function renderLive() {
   $("#s-live").innerHTML = h;
 }
 function liveBuilder() {
-  const o = lbuilt?.options?.at(-1), ol = o ? outlook(o.legs.map(c => c.o)) : null;
+  const o = lbuilt?.options?.at(-1);
   return `<div class="card" style="margin-top:12px"><div class="k">MAKE ONE SLIP FROM THE OPEN CALLS</div>
     <div class="chips" style="margin-top:12px">${[1.5, 2, 3, 5].map(v => `<button data-lbuild="${v}" class="${lbuilt && parseFloat(lwant) === v ? "on" : ""}">${odd(v)}</button>`).join("")}</div>
     ${lbuilt?.say ? `<div class="bubble"><span class="who">THE MACHINE</span>${esc(lbuilt.say)}</div>` : ""}
     ${o ? o.legs.map(c => `<div class="leg"><div><div class="what">${esc(c.o.label)}</div><div class="who">${vs(c.c.home, c.c.away, c.c.home_logo, c.c.away_logo)} · ${esc(c.c.at)}</div></div>
-      <div class="r"><b>${odd(c.odds)}</b></div></div>`).join("") + `<div class="total"><span class="k">${n(o.legs.length, "PICK")}${ol ? ` · <span class="ol-${ol.k}">${ol.word}</span>` : ""}</span><span class="o num" style="font-size:28px">${odd(o.tot)}</span></div>
+      <div class="r"><b>${odd(c.odds)}</b></div></div>`).join("") + `<div class="total"><span class="k">${n(o.legs.length, "PICK")}</span><span class="o num" style="font-size:28px">${odd(o.tot)}</span></div>
       <div class="acts"><button class="btn go" data-lbuild="lock">LOCK IT</button></div>` : ""}</div>`;
 }
 
@@ -361,6 +391,15 @@ async function pushOn() {
     if ((await r.json()).ok) { store.set("bb-push", "1"); track("push_on"); toast("Alerts are on"); }
   } catch {}
   renderLive();
+}
+async function repush() {
+  try {
+    const day = new Date().toISOString().slice(0, 10);
+    if (store.get("bb-push") !== "1" || store.get("bb-repush") === day || Notification.permission !== "granted") return;
+    const sub = await (await navigator.serviceWorker.ready).pushManager.getSubscription(); if (!sub) return store.set("bb-push", "0");
+    const r = await fetch("api/push", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({endpoint: sub.endpoint, id: String(devId())})});
+    if ((await r.json()).ok) store.set("bb-repush", day);
+  } catch {}
 }
 function alertNew() {
   const key = "bb-ht-" + boardDate(), had = new Set(JSON.parse(store.get(key) || "null") || []), first = store.get(key) === null;
@@ -393,18 +432,20 @@ function armed(btn) {
   return false;
 }
 function reply() {
-  if (!built) return `<div class="bubble"><span class="who">THE MACHINE</span>${esc(NAME() ? NAME() + ", tell" : "Tell")} me what it should pay. I'll build one slip from tonight's picks at real bookmaker prices.</div>`;
-  const o = built.options?.[0], ol = o ? outlook(o.legs.map(c => c.leg)) : null;
-  const hot = o ? o.legs.filter(c => pulseOf(c.key) > 0).length : 0;
-  const bits = [built.say, ol ? `${ol.word.charAt(0) + ol.word.slice(1).toLowerCase()}: ${ol.say}` : "", hot ? `${n(hot, "pick")} on it ${hot === 1 ? "is" : "are"} on other people's slips today.` : ""].filter(Boolean);
-  return `<div class="bubble ${ol ? "ol-" + ol.k : ""}"><span class="who">THE MACHINE</span>${bits.map(esc).join(" ")}</div>`;
+  if (!built) return `<div class="bubble"><span class="who">THE MACHINE</span>${esc(NAME() ? NAME() + ", say" : "Say")} how many fixtures and what it should pay. One slip from the matches left today, every pick at a real bookmaker price of 1.30 or more.</div>`;
+  const o = built.options?.[0], hot = o ? o.legs.filter(c => pulseOf(c.key) > 0).length : 0;
+  const bits = [built.say, o ? `${n(o.legs.length, "fixture")} at ${odd(o.tot)}, the likeliest slip that pays that.` : "", hot ? `${n(hot, "pick")} on it ${hot === 1 ? "is" : "are"} on other people's slips today.` : ""].filter(Boolean);
+  return `<div class="bubble"><span class="who">THE MACHINE</span>${bits.map(esc).join(" ")}</div>`;
 }
+// "10 fixtures, 100 odds": how many fixtures (or ANY) and the total odds; the last ask on this phone comes back
+const ASKS = [[10, 100], [3, 10], [5, 1.5], [0, 5], [2, 3]];
 function buildBox() {
   const o = built?.options?.[0];
   return `<div class="card asker"><div class="k">ASK FOR A SLIP</div>
-    <div class="q">What should it pay?</div>
-    <div class="inrow"><input class="field" id="tgt" inputmode="decimal" placeholder="e.g. 5.00" value="${esc(wanted)}" aria-label="Total odds"><button class="btn go" data-build="go">BUILD</button></div>
-    <div class="chips">${[2, 3, 5, 10, 20].map(v => `<button data-build="${v}" class="${built && parseFloat(wanted) === v ? "on" : ""}">${v}.00</button>`).join("")}</div>
+    <div class="q">How many fixtures, and what should it pay?</div>
+    <div class="inrow"><div class="stepper" style="flex:0 0 150px"><button data-fxn="-1" aria-label="Fewer fixtures">−</button><input id="fxn" inputmode="numeric" value="${wantN || "ANY"}" aria-label="Fixtures" readonly><button data-fxn="1" aria-label="More fixtures">+</button></div>
+      <input class="field" id="tgt" inputmode="decimal" placeholder="odds" value="${esc(wanted)}" aria-label="Total odds"><button class="btn go" data-build="go">BUILD</button></div>
+    <div class="chips">${ASKS.map(([k, v]) => `<button data-build="${k}|${v}" class="${built && wantN === k && parseFloat(wanted) === v ? "on" : ""}">${k ? k + " FIXTURES · " : ""}${odd(v)} ODDS</button>`).join("")}</div>
     ${reply()}
     ${o ? o.legs.map(c => `<div class="leg"><div><div class="what">${esc(said(c.leg))}</div>${bkTag(c.leg)}<div class="who">${vs(c.leg.home, c.leg.away, c.leg.home_logo, c.leg.away_logo)} · ${hhmm(c.leg.kickoff)}${pulseOf(c.key) ? ` · on ${n(pulseOf(c.key), "slip")}` : ""}</div></div>
       <div class="r"><b>${odd(c.odds)}</b></div></div>`).join("")
@@ -412,17 +453,18 @@ function buildBox() {
       <div class="acts"><button class="btn" data-build="use">EDIT</button><button class="btn go" data-build="lock">LOCK IT</button></div>` : ""}</div>`;
 }
 function runBuild(v) {
-  wanted = String(v).replace(",", ".").trim(); store.set("bb-target", wanted);
-  built = slipFor(parseFloat(wanted), allPicks()); track("slip_build", wanted); renderSlip();
+  const ask = readAsk(v);                        // "3 fixtures 10 odds" typed in the odds box works too
+  if (ask.n) wantN = ask.n;
+  wanted = Number.isFinite(ask.target) ? String(ask.target) : String(v).trim(); store.set("bb-target", wanted); store.set("bb-n", wantN);
+  built = slipFor(parseFloat(wanted), allPicks(), Date.now(), wantN); track("slip_build", `${wantN}|${wanted}`); renderSlip();
 }
 function renderSlip() {
   keepResults();
   const legs = slip().map(k => [k, findLeg(k)]).filter(x => x[1]), L = todayLocks(), past = locks().length - L.length;
   let h = `<button class="back" data-back>‹ BACK</button><h2 class="title">My slip</h2>`;
   if (legs.length) {
-    const ls = legs.map(x => x[1]), g = group(ls, null), ol = outlook(ls);
+    const ls = legs.map(x => x[1]), g = group(ls, null);
     h += `<div class="ticket"><div class="hd"><div><div class="k">IN PROGRESS · ${n(legs.length, "PICK")}</div><div class="o num">${odd(tot(ls))}</div></div>${pillG(g)}</div>
-      ${ol ? `<div class="bubble ol-${ol.k}"><span class="who">THE MACHINE · ${ol.word}</span>${esc(ol.say)}</div>` : ""}
       ${legs.map(([k, l]) => `<div class="leg"><div><div class="what ${how(l) ? "c-" + how(l) : ""}">${esc(said(l))}</div>${bkTag(l)}<div class="who">${vs(l.home, l.away, l.home_logo, l.away_logo)} · ${when(l)}</div></div>
         <div class="r" style="flex-direction:row;align-items:center;gap:8px"><span style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><b>${odd(l.odds)}</b></span><button class="add in" data-add="${esc(k)}" aria-label="Remove ${esc(said(l))}">×</button></div></div>`).join("")}
       <div class="acts"><button class="btn" data-slip="clear">CLEAR</button><button class="btn" data-slip="share">${SHARE_WORD}</button><button class="btn go" data-slip="lock">LOCK IT</button></div></div>`;
@@ -477,12 +519,14 @@ function renderHistory() {
 
 // ------------------------------------------------------------ YOU
 const HOW = [
-  ["THE BOARD", "At 00:00 every night THE MACHINE relearns everything, studies the day's matches and plays each one out 60,000 times. A match gets a pick when it says something an ordinary match wouldn't: the surest such call that holds however the game goes."],
-  ["THE PICK", "One pick, one price. The odds are a real bookmaker's price for that exact bet (DraftKings or Bet365), 1.30 or more. When no bookmaker prices a match, it says so plainly."],
+  ["THE BOARD", "Every night THE MACHINE tells each match's story from 30 seasons of memory (clubs, cups, nations, players and managers), plays it out minute by minute thousands of times over every market, and calls only what the story says and the price hasn't seen. No favourites. One answer and one scoreline a match."],
+  ["THE PICK", "One pick, one price: a real bookmaker's price, 1.30 or more. Nigerian books first (SportyBet, then BetKing), then the European ones ESPN carries. Only when no bookmaker prices it does THE MACHINE show its own price, and it says so."],
+  ["LEARNING", "Each morning it puts every story next to what happened and moves the weight of each signal for that kind of match. Nothing is graded; it just reads better."],
   ["TICKETS", "<b>THE ONE</b> is the single pick it trusts most. <b>THE NUMBER</b> is a ready-made ticket between 6 and 10."],
   ["LIVE", "While matches are played it reads where each one is heading: shots, pressure, corners, cards, the score and the clock. When it sees the game turning, it calls it and your phone gets an alert, any minute."],
-  ["PLAN", "Type what you have and your target. THE MACHINE builds the route, says how many days it takes, and shows today's step."],
-  ["THE FINCH", "Tell it the odds you want. It builds them only from prices it can show are wrong by more than they cost, sizes them carefully, and grades itself in the open."],
+  ["SLIPS", "Say how many fixtures and what it should pay: \"10 fixtures 100 odds\", \"3 fixtures 10 odds\". It builds the likeliest slip that pays that, or says plainly why it can't."],
+  ["PLAN", "Type what you have, your target and the odds per step. THE MACHINE builds the route, says how many days it takes, and shows today's step."],
+  ["FINCH", "Ask it a match's odds, or for a slip. It builds only from prices its statistics show are wrong by more than they cost, sizes them carefully, and keeps its record in the open."],
   ["PRIVACY", "No account, no sign-up. Your name, slips and history stay on this phone. Blackbox counts visits with a random number, never who you are."]];
 // ------------------------------------------------------------ light or dark (17 Dec 2026): system by default
 const theme = () => ["light", "dark"].includes(store.get("bb-theme")) ? store.get("bb-theme") : "system";
@@ -523,13 +567,13 @@ function mindHtml() {
 // ------------------------------------------------------------ CORE: every phone is an admin (18 Dec 2026)
 // The Machine, open: how it teaches itself (app/brain.json, written each night by machine/showcase.py), what it
 // did tonight, the five agents and the people using it (/api/mind, counts only), and this phone's own controls.
-let BJ = null, bjAt = 0;
-async function loadBrainJson() {
-  if (Date.now() - bjAt < 300e3) return; bjAt = Date.now();
-  const d = await get("brain.json"); if (d) { BJ = d; if (screen === "me") renderMe(); }
-}
+// SKINS (21 Dec 2026, Admin: "inspired by film and TV technology"): each phone starts on its own, CORE changes it
+const SKINS = {machine: ["MACHINE", "Black and yellow, the Machine's own eye", "#ffd400"], grid: ["GRID", "Cyan light on the dark of the grid", "#2ee6ff"],
+  mother: ["MOTHER", "Green phosphor, an old ship's computer", "#7dff9a"], jarvis: ["JARVIS", "Blue glass and amber, a suit's heads-up display", "#ff9d2e"]};
+const skin = () => document.documentElement.dataset.skin in SKINS ? document.documentElement.dataset.skin : "machine";
+function setSkin(k) { if (!(k in SKINS)) return; store.set("bb-skin", k); document.documentElement.dataset.skin = k; track("skin", k); render(); }
 function renderMe() {
-  loadMind(); loadBrainJson();
+  loadMind();
   const pushOnNow = store.get("bb-push") === "1" && "Notification" in window && Notification.permission === "granted";
   $("#s-me").innerHTML = `<h2 class="title">Core</h2><p class="sub">Every phone is an admin. This is the Machine, open.</p>
     ${mindHtml()}
@@ -542,10 +586,11 @@ function renderMe() {
       ${!NATIVE && !standalone() && (isAndroid() || isIOS()) ? `<button class="item" data-inst="${isAndroid() ? "apk" : "ios"}"><span>${isAndroid() ? "Get the app" : "Add to Home Screen"}</span><span>›</span></button>` : ""}
       <button class="item" data-copylink><span>Share Blackbox</span><span>›</span></button></div>
     <div class="sec"><span class="k">LOOK</span></div>
-    <div class="seg">${[["system", "SYSTEM"], ["light", "LIGHT"], ["dark", "DARK"]].map(([k, t]) => `<button data-theme-set="${k}" class="${theme() === k ? "on" : ""}">${t}</button>`).join("")}</div>
+    <div class="skins">${Object.entries(SKINS).map(([k, [nm, say, c]]) => `<button data-skinset="${k}" class="${skin() === k ? "on" : ""}"><b><i style="background:${c}"></i>${nm}</b><span>${say}</span></button>`).join("")}</div>
+    <div class="seg" style="margin-top:8px">${[["system", "SYSTEM"], ["light", "LIGHT"], ["dark", "DARK"]].map(([k, t]) => `<button data-theme-set="${k}" class="${theme() === k ? "on" : ""}">${t}</button>`).join("")}</div>
     <div class="sec"><span class="k">HOW IT WORKS</span></div>
     <div class="about">${HOW.map(([t, p]) => `<h3>${t}</h3><p>${p}</p>`).join("")}</div>
-    <div class="care">${esc(VOICE?.care || "Bet only what you can lose. Picks are reads, never promises.")} Football always has surprises.</div>`;
+    <div class="care">Bet only what you can lose. Picks are reads, never promises. Football always has surprises.</div>`;
 }
 
 // ------------------------------------------------------------ sheets: tickets, friends' slips, install steps
@@ -610,7 +655,7 @@ function render() {
   if (!$("#s-slip").contains(document.activeElement) || document.activeElement.tagName !== "INPUT") renderSlip();
   if (screen === "history") renderHistory();
   if (screen === "me") renderMe();
-  if (screen === "finch" && document.activeElement?.id !== "ftgt") renderFinch();
+  if (screen === "finch" && document.activeElement?.id !== "fask") renderFinch();
   if (screen === "match") { const y = window.scrollY; renderMatch(); window.scrollTo(0, y); }
 }
 // moving between screens: a view transition (direction-aware) where the phone has one, a quiet rise where it
@@ -696,7 +741,7 @@ document.addEventListener("click", e => {
     if (a === "go") runBuild($("#tgt")?.value || "");
     else if (a === "use") { const o = built?.options?.[0]; if (o) { saveSlip(o.legs.map(c => c.key)); built = null; render(); window.scrollTo(0, 0); } }
     else if (a === "lock") { const o = built?.options?.[0]; if (o && armed(el)) { lockNow(o.legs.map(c => [c.key, findLeg(c.key)]).filter(x => x[1]), "built"); built = null; render(); window.scrollTo(0, 0); } }
-    else runBuild(a);
+    else { const [k, v] = a.split("|"); if (v) { wantN = Number(k); runBuild(v); } else runBuild(a); }
     return; }
   if ((el = on("[data-slip]"))) { buzz(); const a = el.dataset.slip;
     if (a === "clear") { saveSlip([]); render(); }
@@ -708,6 +753,9 @@ document.addEventListener("click", e => {
   if ((el = on("[data-theme-flip]"))) { buzz(); setTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light"); return; }
   if ((el = on("[data-plan]"))) { buzz(); planAct(el.dataset.plan, el); return; }
   if ((el = on("[data-finch]"))) { buzz(); finchAct(el.dataset.finch); return; }
+  if ((el = on("[data-fq]"))) { buzz(); finchAct("go", el.dataset.fq); return; }
+  if ((el = on("[data-skinset]"))) { buzz(); setSkin(el.dataset.skinset); return; }
+  if ((el = on("[data-fxn]"))) { buzz(); wantN = Math.min(20, Math.max(0, wantN + Number(el.dataset.fxn))); store.set("bb-n", wantN); $("#fxn").value = wantN || "ANY"; return; }
   if ((el = on("[data-day]"))) { buzz(); loadDay(el.dataset.day); return; }
   if ((el = on("[data-inst]"))) { buzz(); const a = el.dataset.inst; track("install", a);
     if (a === "no") { store.set("bb-inst-no", Date.now()); renderToday(); }
@@ -723,7 +771,7 @@ document.addEventListener("input", e => planType(e.target));
 document.addEventListener("change", e => { if (e.target.id === "dpick" && e.target.value) loadDay(e.target.value); });
 document.addEventListener("keydown", e => {
   if (e.key === "Enter" && e.target.id === "tgt") runBuild(e.target.value);
-  if (e.key === "Enter" && e.target.id === "ftgt") finchAct("go");
+  if (e.key === "Enter" && e.target.id === "fask") finchAct("go");
 });
 
 // touch: a ripple where the finger lands; pull down at the top to refresh; swipe sideways between the tabs
@@ -736,7 +784,7 @@ document.addEventListener("pointerdown", e => {
 }, {passive: true});
 let tx = null;
 document.addEventListener("touchstart", e => { const p = e.touches[0];
-  tx = {x: p.clientX, y: p.clientY, top: window.scrollY <= 0, free: !e.target.closest(".chips,.seg,input,#sheet,#hi,.tabs,.brain,.loop,.pace,.stepper")}; }, {passive: true});
+  tx = {x: p.clientX, y: p.clientY, top: window.scrollY <= 0, free: !e.target.closest(".chips,.seg,input,#sheet,#hi,.tabs,.radar,.loop,.pace,.stepper")}; }, {passive: true});
 document.addEventListener("touchmove", e => {
   if (!tx || NATIVE) return;   // the Android app has its own pull-to-refresh
   const p = e.touches[0], dy = p.clientY - tx.y;
@@ -769,7 +817,7 @@ clock(); setInterval(clock, 1e3);
 render(); lit("today"); if (!NAME()) askName();
 track("open", NATIVE ? "app" : standalone() ? "home" : "web");
 let lastLoad = Date.now();
-load(); loadVoice();
+load(); repush();
 setTimeout(() => Mem.ready(), 4000);       // THE MEMORY: downloaded once to this phone, then only what changed
 setInterval(() => { const live = allPicks().some(p => st(p) === "in");
   if (!document.hidden && Date.now() - lastLoad >= (live ? 20e3 : 60e3)) { lastLoad = Date.now(); load(); } }, 5e3);

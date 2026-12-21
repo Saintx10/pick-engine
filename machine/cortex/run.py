@@ -99,6 +99,7 @@ def record(fx: dict, th: dict) -> dict:
             "out": {"home": th["m"]["out"]["h"], "away": th["m"]["out"]["a"]}, "base": {k: th["P0"][k] for k in ("g", "y", "c")},
             "kind": th["kind"], "threads": th["threads"], "known": th["known"],
             "options": [option(o) for o in D.get("thoughts") or []],
+            "ladder": [{k: o[k] for k in ("id", "price", "book", "p")} for o in D.get("ladder") or [] if o["id"] != D.get("id")],
             "published_at": datetime.now(TZ).isoformat(timespec="minutes")}
 
 
@@ -157,11 +158,19 @@ def board(doc: dict) -> dict:
             "label": r.get("label") or LB._line(c["market"], c["selection"], r["home"], r["away"]),
             "p": c.get("p_said"), "result": c.get("result"), "withdrawn": bool(c.get("withdrawn")),
             "live": live_rule(r, c), "predicted": (r.get("prediction") or {}).get("score"),
-            "out": {s: [x[0] for x in (r.get("out") or {}).get(s, [])][:4] for s in ("home", "away")}}
+            "out": {s: [x[0] for x in (r.get("out") or {}).get(s, [])][:4] for s in ("home", "away")},
+            "more": [more(r, o) for o in r.get("ladder") or [] if o["id"] in pick.CATALOG]}
     fx = [item(r, r["pick"]) for r in doc["fixtures"] if r.get("classification") == "RELEVANT" and r.get("pick")]
     quiet = [item(r, r["lean"]) for r in doc["fixtures"] if r.get("classification") != "RELEVANT" and r.get("lean")]
     return {"date": doc["date"], "generated_at": doc.get("generated_at"), "studied": doc.get("studied"),
             "pick_bar": doc.get("pick_bar"), "matches": len(doc["fixtures"]), "fixtures": fx, "irrelevant": quiet}
+
+
+def more(r: dict, o: dict) -> dict:
+    """One of the match's other answers, as a slip leg the worker follows live."""
+    c = pick.CATALOG[o["id"]]
+    return {"id": o["id"], "market": c["market"], "selection": c["selection"], "odds": o["price"], "book": o["book"], "p": o["p"],
+            "label": LB._line(c["market"], c["selection"], r["home"], r["away"]), "live": live_rule(r, {"id": o["id"]})}
 
 
 def machine_record(upto: str, days: int = 30) -> dict:
@@ -192,13 +201,20 @@ def public(doc: dict) -> None:
     out = APP / "boards"
     out.mkdir(parents=True, exist_ok=True)
     (out / f"{doc['date']}.json").write_text(json.dumps(pub, separators=(",", ":"), default=float))
+    index()
+
+
+def index() -> None:
+    """app/boards/index.json: every day kept, newest first (tomorrow's early look marked "preview")."""
+    out = APP / "boards"
     days = sorted((f.stem for f in out.glob("20*.json")), reverse=True)
     for d in days[BOARD_DAYS:]:
         (out / f"{d}.json").unlink(missing_ok=True)
     idx = []
     for d in days[:BOARD_DAYS]:
-        rs = [x.get("result") for x in json.loads((out / f"{d}.json").read_text()).get("fixtures") or []]
-        idx.append({"date": d, "picks": len(rs), "landed": rs.count("win"), "fell": rs.count("lose")})
+        b = json.loads((out / f"{d}.json").read_text())
+        rs = [x.get("result") for x in b.get("fixtures") or []]
+        idx.append({"date": d, "picks": len(rs), "landed": rs.count("win"), "fell": rs.count("lose"), "preview": bool(b.get("preview"))})
     (out / "index.json").write_text(json.dumps(idx, separators=(",", ":")))
 
 
@@ -249,12 +265,35 @@ def grade(days_back: int = 3) -> None:
     learn.save(W)
 
 
+def preview(day: str | None = None) -> dict:
+    """Tomorrow's early look (app/boards/<day>.json, "preview"): the same thinking on the prices out now. Not kept as
+    the day's picks: that night's run thinks again with the morning's team news and prices, and replaces it."""
+    day = day or (datetime.now(TZ).date() + timedelta(days=1)).isoformat()
+    api, brain, recs = FreeFeed(day), Brain(day), []
+    for fx in api.fixtures(day):
+        try:
+            recs.append(record(fx, brain.think(fx, parse_odds(api.get("odds", fixture=fx["fixture"]["id"])))))
+        except Exception as exc:
+            print("preview:", fx["teams"]["home"]["name"], "v", fx["teams"]["away"]["name"], repr(exc)[:200])
+    doc = {"date": day, "generated_at": datetime.now(TZ).isoformat(timespec="minutes"), "studied": len(recs),
+           "fixtures": sorted(recs, key=lambda r: r["kickoff"])}
+    out = APP / "boards" / f"{day}.json"
+    if out.exists() and not json.loads(out.read_text()).get("preview"):
+        return doc                                    # the day's own board is out: the early look is over
+    pub = board(doc) | {"preview": True}
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(pub, separators=(",", ":"), default=float))
+    index()
+    print(f"preview {day}: {len(recs)} matches, {len(pub['fixtures'])} calls")
+    return doc
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["run", "grade"])
+    ap.add_argument("cmd", choices=["run", "grade", "preview"])
     ap.add_argument("--date")
     a = ap.parse_args()
-    run(a.date) if a.cmd == "run" else grade()
+    {"run": run, "grade": lambda d=None: grade(), "preview": preview}[a.cmd](a.date)
 
 
 if __name__ == "__main__":

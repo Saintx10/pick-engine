@@ -129,47 +129,64 @@ const slipText = legs => `MY SLIP ${odd(legs.reduce((a, l) => a * (l.odds || 1),
 // fresh random slip each time, steered by those rules, so each tap and each phone gets its own.
 const LEG_MIN = 1.30,   // 19 Dec 2026: a leg is a main pick at a real bookmaker price of 1.30 or more
       MAX_TARGET = 100000, MAX_LEGS = 10;
-// ------------------------------------------------------------ how sure, in words (17 Dec 2026: never a percentage)
-// "p" is the night run's calibrated chance; older boards and live calls fall back to the price
+// a pick's chance (the night run's own, met halfway by the bookmaker's); never shown, only used to choose
 const chance = l => Number.isFinite(l?.p) && l.p > 0 ? l.p : l?.odds > 1 ? 0.95 / l.odds : null;
-const band = l => { const p = chance(l); return p == null ? null : p >= 0.78 ? {k: "strong", word: "STRONG"} : p >= 0.70 ? {k: "solid", word: "SOLID"} : {k: "fair", word: "FAIR"}; };
-const KINDS = [["cards", "Cards", /Booking|Card|Sending Off/], ["corners", "Corners", /Corner/], ["halves", "Halves", /^1st Half|^2nd Half|Half/],
-  ["handicap", "Handicaps", /Handicap/], ["goals", "Goals", /Goal|Over|Under|GG|Score/]];
-const kindOf = l => (KINDS.find(([, , rx]) => rx.test(l?.market || "")) || ["result"])[0];
-// a slip as a whole: its chance is every leg landing (the legs are different matches)
-function outlook(legs) {
-  const ps = legs.map(chance);
-  if (!legs.length || ps.some(p => p == null)) return null;
-  const P = ps.reduce((a, b) => a * b, 1);
-  return P >= 0.6 ? {k: "steady", word: "STEADY", say: "More likely to land than not. Still football."}
-    : P >= 0.35 ? {k: "fair", word: "FAIR SHOT", say: "A real chance either way. Most nights it is close."}
-    : P >= 0.15 ? {k: "long", word: "LONG SHOT", say: "It falls more often than it lands. Stake small."}
-    : P >= 0.05 ? {k: "longer", word: "VERY LONG SHOT", say: "Most nights a slip like this falls. Only what you'd happily lose."}
-    : {k: "moon", word: "MOONSHOT", say: "For fun only. Almost every night, something on it goes wrong."};
+// ------------------------------------------------------------ SLIPS (21 Dec 2026, Admin: "10 fixtures, 100 odds")
+// The person says how many fixtures and what total odds (or only the odds). The legs come from the matches not yet
+// started: each match's own answer and its ladder (machine/cortex/pick.py: in every price band, the likeliest
+// markets no reading calls overpriced), all at real bookmaker prices of 1.30 or more, one leg per match. Of every
+// slip with exactly that many fixtures whose total lands between the target and a quarter above it, the one most
+// likely to land. One answer, the same for everyone; every case that can't be done says why in plain words.
+function legsOf(p) {
+  const base = {home: p.home, away: p.away, kickoff: p.kickoff, fixture_id: p.fixture_id, home_logo: p.home_logo, away_logo: p.away_logo};
+  return [p, ...(p.more || []).map(m => ({...m, ...base}))].filter(l => l.id && l.book && l.odds >= LEG_MIN)
+    .map(l => ({key: legKey(p.fixture_id, l.id), leg: l, odds: l.odds, lo: Math.log(l.odds), lp: Math.log(chance(l) || 0.95 / l.odds)}));
 }
-// ------------------------------------------------------------ MY SLIP (19 Dec 2026, Admin: one answer, no options)
-// "Give me odds of about 5": from the main picks of matches that haven't started, at real bookmaker prices of
-// 1.30 or more, one pick per match. Of every slip that reaches the target (and stays within a quarter above it),
-// the one most likely to land, the fewest legs on a tie. One answer, the same for everyone.
-function slipFor(target, picks, now = Date.now()) {
-  if (!Number.isFinite(target) || target <= 1) return {say: "Type the total odds you want, like 2 or 5.", options: []};
+function slipFor(target, picks, now = Date.now(), want = 0) {
+  if (!Number.isFinite(target) || target <= 1) return {say: "Say the odds you want, like 5, or a number of fixtures and odds, like 10 fixtures 100 odds.", options: []};
   if (target > MAX_TARGET) return {say: `${odd(target)} can't be done. Try a smaller number.`, options: []};
-  const open = picks.filter(p => st(p) === "" && p.book && p.odds >= LEG_MIN && p.kickoff && new Date(p.kickoff) - now > 5 * 60e3);
-  if (!open.length) return {say: "No match left today has a pick at a real bookmaker price. The next board comes with tonight's run.", options: []};
-  const c = open.map(p => ({p, leg: p, key: legKey(p.fixture_id, p.id), odds: p.odds, ch: chance(p) || 0.95 / p.odds}))
-    .sort((x, y) => y.ch - x.ch).slice(0, 40);
-  const most = c.map(x => x.odds).sort((x, y) => y - x).slice(0, MAX_LEGS).reduce((x, y) => x * y, 1);
-  if (most < target * 0.97) return {say: `${odd(target)} can't be done today. The most the matches left can reach is about ${odd(most)}.`, options: [], most};
-  let best = null, steps = 0;
-  (function walk(i, legs, tot, P) {
-    if (++steps > 200000 || (best && P <= best.P)) return;
-    if (legs.length && tot >= target * 0.97) { if (tot <= target * 1.25 && (!best || P > best.P || (P === best.P && legs.length < best.legs.length))) best = {legs: [...legs], tot, P}; return; }
-    if (i >= c.length || legs.length >= MAX_LEGS) return;
-    legs.push(c[i]); walk(i + 1, legs, tot * c[i].odds, P * c[i].ch); legs.pop();
-    walk(i + 1, legs, tot, P);
-  })(0, [], 1, 1);
-  if (!best) return {say: `It can't land near ${odd(target)} with the prices left today.`, options: [], most};
-  return {say: best.tot > target * 1.08 ? `The closest it can make is ${odd(best.tot)}.` : "", options: [best], most};
+  const games = picks.filter(p => st(p) === "" && p.kickoff && new Date(p.kickoff) - now > 5 * 60e3).map(legsOf).filter(g => g.length).slice(0, 40);
+  if (!games.length) return {say: "No match left today has a pick at a real bookmaker price. The next board comes with tonight's run.", options: []};
+  const n = Math.min(Math.max(0, Math.round(want) || 0), 20), K = n || MAX_LEGS;
+  if (n > games.length) return {say: `Only ${games.length} ${games.length === 1 ? "match is" : "matches are"} left to play today, so ${n} fixtures can't be done. Try ${games.length} or fewer.`, options: []};
+  const lows = games.map(g => Math.min(...g.map(x => x.odds))).sort((a, b) => a - b), highs = games.map(g => Math.max(...g.map(x => x.odds))).sort((a, b) => b - a);
+  const least = lows.slice(0, n || 1).reduce((a, b) => a * b, 1), most = highs.slice(0, K).reduce((a, b) => a * b, 1);
+  if (n && target < least * 0.97) return {say: `${n} fixtures can't make ${odd(target)}: every pick is 1.30 or more, so ${n} make about ${odd(least)} at the least. Try fewer fixtures or more odds.`, options: [], most};
+  if (target > most * 1.03) return {say: `${odd(target)} can't be done${n ? ` with ${n} fixtures` : ""} today. The most the matches left can reach is about ${odd(most)}.`, options: [], most};
+  // exactly k legs from the first i matches, total odds in buckets of 1% (log), best joint chance
+  const STEP = 0.01, hi = Math.log(target * 1.25), lo = Math.log(target * 0.97), B = Math.ceil(hi / STEP) + 1, W = K + 1;
+  let cur = new Float64Array(W * B).fill(-Infinity); cur[0] = 0;
+  const back = [];
+  for (const g of games) {
+    const nxt = cur.slice(), from = new Int32Array(W * B).fill(-1);
+    for (let k = 0; k < K; k++) for (let b = 0; b < B; b++) {
+      const v = cur[k * B + b]; if (v === -Infinity) continue;
+      g.forEach((x, j) => { const nb = b + Math.round(x.lo / STEP); if (nb >= B) return;
+        const at = (k + 1) * B + nb, s = v + x.lp; if (s > nxt[at]) { nxt[at] = s; from[at] = b * 64 + j; } });
+    }
+    back.push(from); cur = nxt;
+  }
+  let best = null;
+  for (let k = n || 1; k <= (n || K); k++) for (let b = Math.ceil(lo / STEP); b < B; b++) {
+    const v = cur[k * B + b]; if (v > -Infinity && (!best || v > best.v + 1e-9)) best = {v, k, b};
+  }
+  if (!best) return {say: `It can't land near ${odd(target)}${n ? ` with ${n} fixtures` : ""} with the prices left today.`, options: [], most};
+  const legs = [];
+  for (let i = games.length - 1, k = best.k, b = best.b; i >= 0 && k > 0; i--) {
+    const f = back[i][k * B + b]; if (f < 0) continue;
+    const j = f % 64; legs.push(games[i][j]); b = Math.floor(f / 64); k--;
+  }
+  legs.reverse();
+  const tot = legs.reduce((a, x) => a * x.odds, 1);
+  return {say: tot > target * 1.08 ? `The closest it can make is ${odd(tot)}.` : "", options: [{legs, tot, P: Math.exp(best.v)}], most};
+}
+// "10 fixtures 100 odds", "3 games, 10 odds", "5 fixtures 1.50", "odds of 20", "7": what the person asked for
+function readAsk(q) {
+  const t = String(q || "").toLowerCase().replace(/,/g, " ");
+  const fx = /(\d+)\s*(?:fixtures?|games?|matches?|legs?|picks?|selections?)/.exec(t);
+  const rest = fx ? t.replace(fx[0], " ") : t;
+  const od = /(\d+(?:\.\d+)?)\s*(?:odds?|x)?/.exec(rest.replace(/odds?\s*(?:of)?\s*(\d)/, "$1"));
+  return {n: fx ? Number(fx[1]) : 0, target: od ? Number(od[1]) : NaN};
 }
 // randomness for the slips: this phone's own number, mixed with the moment and a fresh random draw, so every
 // tap on every phone starts somewhere new
