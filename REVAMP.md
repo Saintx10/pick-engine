@@ -8,7 +8,7 @@ free only; short clean code. One phase per reply.
 
 ## Phases
 1. [DONE] Inventory: every screen, feature and operation (below)
-2. [ ] Design plan: sources, screens, navigation, colour, type, motion, interactions
+2. [DONE] Design plan: sources, screens, navigation, colour, type, motion, interactions
 3. [ ] New layout, navigation, shared styles and interactions; old ones deleted
 4. [ ] Rebuild screens, one per reply: 4a BOX · 4b PICKS + DAYS · 4c MATCH · 4d LIVE · 4e SLIP + HISTORY · 4f PLAN · 4g FINCH · 4h CORE + sheets
 5. [ ] Remove leftover old UI code; merge and deploy
@@ -63,3 +63,51 @@ free only; short clean code. One phase per reply.
 
 ### Open
 - Nothing yet.
+
+## 2. Design plan: "Night Instrument"
+
+### Drawn from (and what was taken)
+- Metropolis (1927): symmetry, the face-off of two halves → a match is two crests facing each other across a centre line.
+- 2001: A Space Odyssey, Moon, Interstellar: calm voice, one eye, plain panels → one glowing ring as the Machine's presence; few words.
+- Star Trek (LCARS), Oblivion, The Expanse: rounded capsules, soft translucent glass panels → capsules for picks, glass sheets.
+- Alien, Severance, WarGames: terminal honesty, tiny uppercase labels → small mono captions only, never body text.
+- Tron, Tron: Legacy, Ghost in the Shell: thin light lines, glow on what is live → a hairline glow only on live things.
+- Arrival, Ex Machina, Her: circles, warmth, breathing → rings that fill (day progress, countdown, plan, pull-to-refresh).
+- Minority Report, Iron Man, Blade Runner 2049: gesture and depth → swipe to add, sheets that rise with depth, haze behind.
+- Star Wars, Dune, Andor, Battlestar Galactica: functional readouts, muted palette, one signal colour → mostly ink on night, one accent.
+Nothing copied: no logos, characters, fonts or exact screens; the blend is its own.
+
+### Look
+- Colour: night `#05070b`, glass panels `rgba(255,255,255,.04)` with a 1px edge `rgba(255,255,255,.08)`, ink `#e9eef5`,
+  dim `#8a93a3`. One signal colour per phone, seeded from its random number (ion `#6cf0ff`, ember `#ffb547`,
+  aurora `#9dff8a`, nova `#c9a2ff`), changeable in CORE. Landed `#5be38f`, fell `#ff5a6e`. Light mode: paper `#f4f5f7`, same rules.
+- Type: system sans (SF / Roboto / Segoe), large and clear; tabular numbers for odds and scores; 10px mono uppercase
+  captions only. Three sizes: 32 (hero numbers), 17 (names, picks), 12 (captions).
+- Space: 20px edges, 12px between capsules, one idea per capsule. No borders where space does the job.
+- Crests everywhere a club appears, 28px in lists, 64px on the match face-off; a lettered disc only when ESPN has none.
+
+### Screens and navigation
+- Dock: a floating glass capsule at the bottom, 5 icons with labels that appear on the active one:
+  TODAY · MATCHES · LIVE · BUILD · FINCH. CORE opens from the ring button top-right. The slip rides as a small
+  capsule above the dock when it holds picks.
+- TODAY: the Ring (day progress as arcs: landed, fell, live; countdown or live count inside, tap to cycle), Kemi's
+  line under it, then the day's picks as capsules (crest v crest, pick, odds), tickets as two wide capsules, plan capsule.
+- MATCHES: segmented BOARD · EVERY MATCH · DAYS, filter chips, capsules grouped by league; DAYS is a horizontal date strip (EARLY LOOK marked).
+- MATCH: a full sheet rising from the tapped capsule. Face-off (crests, score/clock), the pick in a glowing capsule
+  with odds and +, then tabs STORY · OTHER BETS · FILM · MEMORY · NUMBERS so only one block shows at a time.
+- LIVE: one status line, alerts switch, call cards (crests, tide line, call, odds, +), slip from open calls, tide list, feed.
+- BUILD: segmented SLIP · PLAN · HISTORY. SLIP: two big dials (fixtures, odds) with presets, the answer, legs, LOCK;
+  current slip and locked slips. PLAN: three fields, the route as a vertical rail of steps. HISTORY: days, slips.
+- FINCH: one ask line with chips, answers as capsules, the record folded.
+- CORE (sheet): people, five agents as small orbs with state, your settings (name, alerts, signal colour, light/dark, install, share), how it works (short).
+
+### Motion and interaction
+- Every tap: press scales to .97 with a ring pulse from the finger; haptic tick where the phone allows.
+- Sheets rise with a spring (260ms) and the page behind recedes slightly; back is swipe-down or the back gesture.
+- Numbers count to their new value; odds totals roll; a changed score flashes the capsule edge.
+- Live things breathe (slow glow); a new call slides in from the top with a soft chime-free buzz.
+- Swipe a pick capsule right to add it to the slip (left to remove); + buttons stay for clarity.
+- Pull down: the Ring fills, releases to refresh. Swipe sideways between dock screens.
+- Loading: a thin scan line across empty capsules, never spinners.
+- Reduced motion: all of it falls back to simple fades.
+- Speed: no web fonts, no images except crests (lazy), CSS only for effects, one small JS file per area.
