@@ -1,5 +1,5 @@
 // Blackbox core: the app's logic, no drawing. Pure functions and the phone's own storage.
-// (Lifted unchanged from the proven app where noted; the interface lives in ui.js.)
+// (Lifted unchanged from the proven app where noted; the interface lives in app.js and one file per screen.)
 'use strict';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const TZ = "Africa/Lagos";
@@ -17,7 +17,6 @@ const buzz = () => { try { navigator.vibrate?.(8); } catch {} };
 const said = l => l.label || `${l.selection} · ${l.market}`;
 // the market and the selection as the bookmaker lists them, so the bet can be found
 const bk = l => l.market && l.selection ? `${l.market} · ${l.selection}` : "";
-const bkTag = l => bk(l) ? `<span class="bk">${esc(bk(l))}</span>` : "";
 const copyLine = l => `${l.home} v ${l.away}: ${said(l)}${bk(l) ? ` [${bk(l)}]` : ""} (${odd(l.odds)})`;
 // settled: win, lose or void; while a match is played it is "in". A pick no goal still to come can change
 // (decided, set by the worker: Monaco "0 to 4 goals" at 5-0) is settled already: LANDED or FELL, not LOSING.
@@ -44,9 +43,8 @@ function group(legs, result) {
   return {cls: live ? "in" : "", word: live ? "LIVE" : "TO PLAY"};
 }
 
-// ------------------------------------------------------------ the day (state is filled by ui.js)
+// ------------------------------------------------------------ the day (state is filled by app.js)
 let T = null;
-const ORDER = ["today", "picks", "live", "plan", "finch", "me"];
 const board = () => T?.board || {relevant: [], irrelevant: []};
 const allPicks = () => [...board().relevant, ...board().irrelevant];
 const today = () => (T?.days || []).find(d => d.date === T.today) || {};
@@ -194,12 +192,6 @@ function devId() {
   let dev = Number(store.get("bb-dev"));
   if (!dev) { dev = Math.floor(Math.random() * 2 ** 31) + 1; store.set("bb-dev", dev); }
   return dev;
-}
-function rng() {
-  const dev = devId();
-  let a = (dev ^ Date.now() ^ Math.floor(Math.random() * 2 ** 31)) >>> 0;
-  try { a = (a ^ crypto.getRandomValues(new Uint32Array(1))[0]) >>> 0; } catch {}
-  return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
 // ------------------------------------------------------------ LIVE: THE MACHINE watching (worker: liveCalls)
 // THE MACHINE watches each match while it's played and makes a call whenever what it sees is worth one. Each call
