@@ -132,9 +132,9 @@ def test_the_night_run_publishes_once_and_freezes(monkeypatch, tmp_path):
     doc = R.run("2026-12-21")
     assert doc["architecture"] == "cortex" and len(doc["fixtures"]) == 2
     r = doc["fixtures"][0]
-    assert (r["pick"] or r["lean"])["min_odds"] >= 1.30 and r["prediction"]["score"] and "It ends" in r["story"]
+    assert (r["pick"] or r["lean"])["min_odds"] >= 1.30 and r["prediction"]["score"] and "ends" in r["story"]
     board = __import__("json").loads((tmp_path / "app" / "latest.json").read_text())
-    assert board["matches"] == 2 and len(board["fixtures"]) + len(board["irrelevant"]) == 2
+    assert board["matches"] == 2 and len(board["fixtures"]) + len(board["irrelevant"]) == 2 and board["note"]["title"]
     assert all(x["odds"] >= 1.30 and "%" not in (x["story"] or "") for x in board["fixtures"] + board["irrelevant"])
     games.append(fx(3, "Mid3", "Mid4"))
     first = {x["fixture_id"]: x for x in doc["fixtures"]}

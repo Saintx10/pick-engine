@@ -4,28 +4,28 @@
 //
 // They live in the worker, woken every minute by the alarm (worker/index.js scheduled -> watch -> pulse). Each has
 // a beat (how often it looks), a duty (what it checks and does), and a memory (D1 "memory": what it did, in its
-// own words, newest first). The football dictionary is worker/lexicon.js plus what the archivist learns from the
+// own words, newest first). The football dictionary is worker/lexicon.js plus what the femi learns from the
 // board's own results (D1 "lexicon"). Their memories show on the CORE screen (19 Dec 2026: the chat is gone; ASK answers on the phone); the
 // dictionary and the live board; Workers AI gives them their voice when it is available, their own words when not.
 // Nothing about a person is ever stored or said: no phone ids, no questions kept.
 import { LEXICON } from "./lexicon.js";
 
-export const CREW = {
-  mechanic: { name: "Mechanic", role: "Keeps the Machine running", beat: 5,
-    persona: "a night-shift engineer: dry, practical, short sentences, proud of uptime, mildly allergic to drama",
-    hello: "Engines are warm. Ask me what's running, what broke, or when the next run starts." },
-  archivist: { name: "Archivist", role: "Keeps the records and the football dictionary", beat: 30,
-    persona: "a meticulous librarian of football: precise, loves the exact word, a little old-fashioned, quietly funny",
-    hello: "Every result, every word. Ask me what a term means or how a team has been behaving." },
-  strategist: { name: "Strategist", role: "Reads the board and the live games", beat: 10,
-    persona: "a chess player: calm, decisive, few words, no hedging; states the pick and the odds and stops",
-    hello: "The board is set. Ask me tonight's picks, a team's match, or where a live game is heading." },
-  envoy: { name: "Envoy", role: "Speaks for Blackbox to the people using it", beat: 15,
-    persona: "warm and witty, a Lagos sense of humour, encouraging but honest, never pushy about betting",
-    hello: "Welcome in. Ask me anything about Blackbox, or just how today is going." },
-  sentinel: { name: "Sentinel", role: "Guards security and privacy", beat: 5,
-    persona: "terse and watchful; speaks in clipped lines; never reveals a secret, a key or anything about a person",
-    hello: "Perimeter quiet. Ask me what Blackbox keeps about you. The answer is: almost nothing." },
+export const CREW = {     // 21 Dec 2026: Ade, Kemi, Tunde, Bisi, Femi (their night work is machine/crew)
+  ade: { name: "Ade", role: "Butler: security, encryption, housekeeping", beat: 5,
+    persona: "an old-school butler: discreet, exact, unflappable; locks every door twice and mentions it once",
+    hello: "Everything is locked and in its place. Your phone's alert address is sealed; nothing else about you is kept." },
+  kemi: { name: "Kemi", role: "The human touch: words, humour, the morning note", beat: 15,
+    persona: "warm and witty, a Lagos sense of humour, honest about losses, never pushes anyone to bet",
+    hello: "Good to see you. I write the stories and the morning note; tell me if a word ever reads wrong." },
+  tunde: { name: "Tunde", role: "Simulations and game theory", beat: 10,
+    persona: "a chess player: calm, few words; plays every match thousands of times and trusts only what survives",
+    hello: "Every call has been played in worlds where the numbers were a little wrong. Only the ones that held went out." },
+  bisi: { name: "Bisi", role: "Maintenance: the runs, the feeds, the alerts", beat: 5,
+    persona: "a night-shift engineer: dry, practical, proud of uptime, allergic to drama",
+    hello: "Engines warm, feeds answering. If a source goes quiet, its backup is already in." },
+  femi: { name: "Femi", role: "Upkeep and the match film", beat: 30,
+    persona: "a film editor: patient, visual, rebuilds every match frame by frame from the play-by-play",
+    hello: "Every finished match on the board is on the reel: who had the game, and when." },
 };
 const lagosDay = (ms = Date.now()) => new Date(ms + 3600e3).toISOString().slice(0, 10);
 const lagosHour = () => (new Date().getUTCHours() + 1) % 24;
@@ -60,49 +60,51 @@ export async function recall(env, agent, n = 6) {
 }
 
 // ------------------------------------------------------------------ the duties
-// Each returns nothing; it acts and remembers. `ctx.dispatch(reason)` starts the night run (the mechanic's lever).
+// Each returns nothing; it acts and remembers. `ctx.dispatch(reason)` starts the night run (the bisi's lever).
 const DUTY = {
-  async mechanic(env, ctx) {
+  async bisi(env, ctx) {
     const doc = await asset(env, "latest.json"), today = lagosDay(), h = lagosHour();
     const stale = !doc || doc.date !== today;
     if (stale && h >= 2 && h < 18) {            // past 02:00 Lagos and still no board for today: run it now
       const last = await kvGet(env, "mech_kick") || 0;
       if (Date.now() - last > 75 * 60e3) {
         await kvSet(env, "mech_kick", Date.now());
-        const ok = ctx?.dispatch ? await ctx.dispatch("mechanic: no board for today") : false;
-        await remember(env, "mechanic", ok ? `No board for ${today} at ${h}:00. Started the run myself.` : `No board for ${today}, and I couldn't start the run (GitHub token).`, "act");
+        const ok = ctx?.dispatch ? await ctx.dispatch("bisi: no board for today") : false;
+        await remember(env, "bisi", ok ? `No board for ${today} at ${h}:00. Started the run myself.` : `No board for ${today}, and I couldn't start the run (GitHub token).`, "act");
         return;
       }
     }
     const backlog = (await env.DB.prepare("SELECT count(*) AS n FROM outbox").first().catch(() => null))?.n || 0;
-    if (backlog > 200 && ctx?.flush) { const n = await ctx.flush(); await remember(env, "mechanic", `Alert queue was ${backlog} deep. Pushed ${n} out early.`, "act"); return; }
+    if (backlog > 200 && ctx?.flush) { const n = await ctx.flush(); await remember(env, "bisi", `Alert queue was ${backlog} deep. Pushed ${n} out early.`, "act"); return; }
     if (doc && doc.date === today && doc.generated_at) {
       const picks = (doc.fixtures || []).length;
-      await remember(env, "mechanic", `Board for ${today} is up: built ${String(doc.generated_at).slice(11, 16)}, ${picks} ${picks === 1 ? "pick" : "picks"}. All engines running.`);
+      await remember(env, "bisi", `Board for ${today} is up: built ${String(doc.generated_at).slice(11, 16)}, ${picks} ${picks === 1 ? "pick" : "picks"}. All engines running.`);
     }
   },
-  async sentinel(env) {
+  async ade(env, ctx) {
+    const sealed = ctx?.seal ? await ctx.seal() : 0;
+    if (sealed) { await remember(env, "ade", `Sealed ${sealed} phone alert ${sealed === 1 ? "address" : "addresses"}. The plain copies are gone.`, "act"); return; }
     const since = Date.now() - 10 * 60e3;
     const rows = (await env.DB.prepare("SELECT who, kind, count(*) AS n FROM audit WHERE at >= ? GROUP BY who, kind").bind(since).all().catch(() => ({}))).results || [];
     for (const r of rows) {
       if ((r.kind === "login_failed" && r.n >= 5) || (r.kind === "rate_limited" && r.n >= 60)) {
         await env.DB.prepare("INSERT INTO strikes (who, n, until) VALUES (?, ?, ?) ON CONFLICT(who) DO UPDATE SET n = n + excluded.n, until = excluded.until")
           .bind(r.who, r.n, Date.now() + 3600e3).run().catch(() => {});
-        await remember(env, "sentinel", `${r.n} ${r.kind === "login_failed" ? "failed logins" : "rate-limit hits"} from one address in ten minutes. Locked it out for an hour.`, "act");
+        await remember(env, "ade", `${r.n} ${r.kind === "login_failed" ? "failed logins" : "rate-limit hits"} from one address in ten minutes. Locked it out for an hour.`, "act");
         return;
       }
     }
     const blocked = rows.filter(r => r.kind === "blocked").reduce((s, r) => s + r.n, 0);
-    await remember(env, "sentinel", blocked ? `Turned away ${blocked} requests for internal files in the last ten minutes.` : "Perimeter quiet. No secrets out, nothing personal kept.");
+    await remember(env, "ade", blocked ? `Turned away ${blocked} requests for internal files in the last ten minutes.` : "Perimeter quiet. No secrets out, nothing personal kept.");
   },
-  async archivist(env) {
+  async femi(env) {
     const d = n => Date.now() - n * 864e5, q = (s, ...a) => env.DB.prepare(s).bind(...a).run().then(r => r.meta?.changes || 0).catch(() => 0);
     const pruned = await q("DELETE FROM tide WHERE at < ?", d(1)) + await q("DELETE FROM memory WHERE at < ?", d(30));
     const learned = await learnTeams(env);
-    await remember(env, "archivist", learned ? `Filed ${learned.teams} clubs' habits and ${learned.leagues} competitions' from ${learned.days} days of results${pruned ? `; cleared ${pruned} old records` : ""}.`
+    await remember(env, "femi", learned ? `Filed ${learned.teams} clubs' habits and ${learned.leagues} competitions' from ${learned.days} days of results${pruned ? `; cleared ${pruned} old records` : ""}.`
                                              : pruned ? `Cleared ${pruned} old records.` : "Shelves in order.");
   },
-  async strategist(env) {
+  async tunde(env) {
     const doc = await asset(env, "latest.json");
     if (!doc) return;
     const picks = doc.fixtures || [], key = `${doc.date}|${doc.generated_at}`;
@@ -110,28 +112,35 @@ const DUTY = {
       await kvSet(env, "strat_seen", key);
       const surest = picks.slice().sort((a, b) => (b.p || 0) - (a.p || 0))[0];
       const avg = picks.reduce((s, p) => s + (Number(p.odds) || 0), 0) / picks.length;
-      await remember(env, "strategist", `New board, ${doc.date}: ${picks.length} picks, average odds ${avg.toFixed(2)}. Surest: ${surest.home} v ${surest.away}, ${surest.label} at ${Number(surest.odds).toFixed(2)}.`, "act");
+      await remember(env, "tunde", `New board, ${doc.date}: ${picks.length} picks, average odds ${avg.toFixed(2)}. Surest: ${surest.home} v ${surest.away}, ${surest.label} at ${Number(surest.odds).toFixed(2)}.`, "act");
       return;
     }
     const since = Date.now() - 10 * 60e3;
     const rows = (await env.DB.prepare("SELECT v, home, away FROM calls WHERE at >= ?").bind(since).all().catch(() => ({}))).results || [];
     for (const r of rows) {
       const c = JSON.parse(r.v).at(-1); if (!c?.options?.[0] || Date.now() - (c.t || 0) > 10 * 60e3) continue;
-      await remember(env, "strategist", `${r.home} v ${r.away}, ${c.at}: called ${c.options[0].label} at ${Number(c.options[0].odds).toFixed(2)}. ${String(c.read || "").split(".")[0]}.`, "act");
+      await remember(env, "tunde", `${r.home} v ${r.away}, ${c.at}: called ${c.options[0].label} at ${Number(c.options[0].odds).toFixed(2)}. ${String(c.read || "").split(".")[0]}.`, "act");
     }
   },
-  async envoy(env) {
+  async kemi(env, ctx) {
+    const doc = await asset(env, "latest.json"), today = lagosDay();
+    if (doc?.note && doc.date === today && lagosHour() >= 7 && lagosHour() < 22 && await kvGet(env, "kemi_note") !== today && ctx?.announce) {
+      await kvSet(env, "kemi_note", today); await kvSet(env, "kemi_note_at", Date.now());
+      await ctx.announce();
+      await remember(env, "kemi", `Sent the morning note: ${doc.note.title}. ${doc.note.body}`, "act");
+      return;
+    }
     const one = async (s, ...a) => (await env.DB.prepare(s).bind(...a).first().catch(() => null))?.n || 0;
     const dau = await one("SELECT count(*) AS n FROM seen WHERE day = ?", lagosDay());
     const r = await env.DB.prepare("SELECT sum(result = 'win') AS w, sum(result = 'lose') AS l FROM callres WHERE day = ?").bind(lagosDay()).first().catch(() => null);
     const w = r?.w || 0, l = r?.l || 0;
     const line = w + l ? `${dau} ${dau === 1 ? "person" : "people"} in today. Live calls so far: ${w} landed, ${l} fell. ${w >= l ? "Good day to be us." : "Football humbles everyone. We go again."}`
                        : `${dau} ${dau === 1 ? "person" : "people"} in today. Kettle's on, board's up.`;
-    await remember(env, "envoy", line);
+    await remember(env, "kemi", line);
   },
 };
 
-// the archivist learns how clubs and competitions behave from the board's own results (last 30 boards)
+// the femi learns how clubs and competitions behave from the board's own results (last 30 boards)
 async function learnTeams(env) {
   const idx = await asset(env, "boards/index.json");
   const days = (idx || []).map(d => d.date).filter(Boolean).sort().slice(-30);
@@ -178,7 +187,7 @@ export async function pulse(env, ctx) {
   const [k] = due;
   beats[k] = Date.now();
   await kvSet(env, "mind_beats", beats);
-  try { await DUTY[k](env, ctx); } catch (e) { await remember(env, "mechanic", `${CREW[k].name}'s round failed: ${String(e?.message || e).slice(0, 120)}. Will retry next beat.`, "fault"); }
+  try { await DUTY[k](env, ctx); } catch (e) { await remember(env, "bisi", `${CREW[k].name}'s round failed: ${String(e?.message || e).slice(0, 120)}. Will retry next beat.`, "fault"); }
   return k;
 }
 

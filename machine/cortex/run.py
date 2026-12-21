@@ -21,6 +21,7 @@ import pandas as pd
 from .. import labels as LB
 from ..freefeed import CUP_SLUGS, EUROPE, FreeFeed
 from ..market import parse_odds
+from ..crew import kemi, tunde
 from . import know as K, learn, news, pick, sim, story as S
 from .echo import Echo
 from .ledger import Ledger
@@ -72,7 +73,7 @@ class Brain:
         nv = lambda k, fb: (quotes.get(k) or {}).get("novig") or fb
         E = self.E.read(self.E.near(nv("1x2-home", R0["1x2-home"][0]), nv("1x2-away", R0["1x2-away"][0]),
                                     nv("over-under-over-2-5", R0["over-under-over-2-5"][0]))) if len(self.E) > 1000 else {}
-        D = pick.decide(R0, R1, E, quotes, F1)
+        D = tunde.check(pick.decide(R0, R1, E, quotes, F1), P1, quotes, seed)
         return {"m": m, "kind": kind, "threads": T, "P0": P0, "P1": P1, "R1": R1, "D": D, "known": self.L.knows(names[0]) and self.L.knows(names[1])}
 
 
@@ -90,8 +91,8 @@ def record(fx: dict, th: dict) -> dict:
             "home_logo": t["home"].get("logo"), "away_logo": t["away"].get("logo"), "final_score": None,
             "classification": "RELEVANT" if D.get("call") else "IRRELEVANT",
             "pick": call if D.get("call") else None, "lean": None if D.get("call") else call, "label": label,
-            "story": S.tell(th["m"], th["threads"], D.get("score") or "", label,
-                           S.about(sim.names(c["rule"])) if c else None, th["P1"]), "prediction": {"score": D.get("score")},
+            "story": kemi.story(S.reasons(th["threads"], S.about(sim.names(c["rule"])) if c else None, th["P1"]), label,
+                                D.get("score") or "", bool(D.get("call")), int(fx["fixture"]["id"])), "tunde": D.get("tunde"), "prediction": {"score": D.get("score")},
             "reads": {"o": [g("1x2-home"), g("1x2-draw"), g("1x2-away")], "over": g("over-under-over-2-5"), "btts": g("gg-ng-yes")},
             "lam": [round(x, 2) for x in th["P1"]["g"]], "prof": [[round(x, 3) for x in k] for k in th["P1"]["prof"]],
             "lead": [round(x, 3) for x in th["P1"]["lead"]], "trail": [round(x, 3) for x in th["P1"]["trail"]],
@@ -152,7 +153,8 @@ def board(doc: dict) -> dict:
         return {k: r.get(k) for k in ("fixture_id", "kickoff", "competition", "home", "away", "home_logo", "away_logo",
                                        "final_score", "story", "reads", "lam", "prof", "lead", "trail")} | {
             "id": c.get("id"), "market": c["market"], "selection": c["selection"], "odds": c.get("min_odds"),
-            "book": c.get("priced_by") if c.get("priced") else None, "label": r.get("label"),
+            "book": c.get("priced_by") if c.get("priced") else None,
+            "label": r.get("label") or LB._line(c["market"], c["selection"], r["home"], r["away"]),
             "p": c.get("p_said"), "result": c.get("result"), "withdrawn": bool(c.get("withdrawn")),
             "live": live_rule(r, c), "predicted": (r.get("prediction") or {}).get("score"),
             "out": {s: [x[0] for x in (r.get("out") or {}).get(s, [])][:4] for s in ("home", "away")}}
@@ -184,6 +186,7 @@ def machine_record(upto: str, days: int = 30) -> dict:
 def public(doc: dict) -> None:
     pub = board(doc)
     pub["record"], pub["score_rule"] = machine_record(doc["date"]), 4      # 4: the story's likeliest score with the pick
+    pub["note"] = kemi.morning(pub)                                          # the morning alert (worker/index.js)
     if json.loads((PICKS / "latest.json").read_text()).get("date", "") <= doc["date"]:
         (APP / "latest.json").write_text(json.dumps(pub, indent=1, default=float))
     out = APP / "boards"

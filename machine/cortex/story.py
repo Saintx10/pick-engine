@@ -155,9 +155,9 @@ def about(names: set) -> set:
 NOUN = {"g": "goals", "s": "shots", "c": "corners", "f": "fouls", "y": "cards"}
 
 
-def tell(m: dict, T: list[dict], score: str, pick: str | None, on: set | None = None, P: dict | None = None) -> str:
-    """The story in a few lines: what the numbers expect of the thing the pick is about, the threads that bear on it,
-    then the strongest others, then how it plays out."""
+def reasons(T: list[dict], on: set | None = None, P: dict | None = None) -> list[str]:
+    """Why: what the numbers expect of the thing the pick is about, the threads that bear on it, then the strongest
+    others (Kemi tells them: machine/crew/kemi.py)."""
     weight = lambda t: max(abs(np.log(v)) for v in t["push"].values())
     near = lambda t: bool(on and {STAT.get(k.split("_")[0]) for k in t["push"]} & on)
     lines = [t["says"] for t in sorted(T, key=lambda t: (not near(t), -weight(t)))[:3]]
@@ -166,5 +166,4 @@ def tell(m: dict, T: list[dict], score: str, pick: str | None, on: set | None = 
         h, a = P[k]
         f = (lambda x: f"{x:.1f}") if k == "g" else (lambda x: str(round(x)))
         lines.insert(0, f"Between them they should make about {f(h + a)} {NOUN[k]} ({f(h)} to {f(a)})")
-    end = f"It ends {score}" + (f": {pick}." if pick else ".")
-    return ". ".join(lines + [end]) if lines else end
+    return lines

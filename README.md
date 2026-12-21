@@ -16,7 +16,7 @@ lean), two tickets, and live calls while matches are played. Users see the **Bla
 ## How it runs by itself
 | When (Lagos) | What | Where |
 |---|---|---|
-| 00:00 nightly | last night's results, the memory, grade and learn, the day's board, Wikipedia, tickets, Ade's secret check, commit | `.github/workflows/daily.yml`, started on time by the worker's alarm |
+| 00:00 nightly | last night's results, the memory, grade and learn, Femi's films, the day's board, Wikipedia, Bisi's source check, tickets, Ade's secret check, commit | `.github/workflows/daily.yml`, started on time by the worker's alarm |
 | hourly | health checks | `worker/ops.js` |
 | every minute | live matches, live calls, the alert outbox | `worker/index.js` |
 
@@ -31,6 +31,17 @@ lean), two tickets, and live calls while matches are played. Users see the **Bla
 Prices come Nigerian bookmakers first: SportyBet (every market), then BetKing. ESPN (DraftKings, Bet365) and football-data.co.uk are the fallbacks (`machine/bookies.py`). The history comes from `machine/memory.py`, which draws on football-data.co.uk since 1993, Transfermarkt's open dataset, ESPN and Wikipedia.
 
 Team news: Fantasy Premier League gives Premier League injuries and suspensions, and each missing player's goals weigh the story (`machine/cortex/news.py`). No free injury list exists for other leagues; ESPN's line-ups show on each match's page about an hour before kickoff. Live matches are read from ESPN, which has a second address, then from LiveScore's public feed for anything ESPN misses. The live reading plays the rest of the match from the brain's own numbers: each side's goals, when it scores, and how it plays ahead and behind.
+
+## The crew (`machine/crew` at night, `worker/mind.js` and `worker/ops.js` all day)
+| Agent | Night (python) | All day (worker) |
+|---|---|---|
+| Ade, butler | redacts any secret before a commit | locks out abusive addresses, seals every phone's alert address (AES-GCM), prunes |
+| Kemi, the human touch | tells each match's story in a person's voice; writes the morning note | sends the morning note once the board is up (07:00 Lagos at the earliest) |
+| Tunde, simulations and game theory | replays each call in six worlds with the numbers nudged; a call that doesn't hold in five becomes a lean | follows the board and the live calls |
+| Bisi, maintenance | asks every free source whether it is answering (`data/v1/feeds/health.json`) | starts the run if there is no board by 02:00, flushes the alert queue |
+| Femi, upkeep and film | rebuilds each finished match from ESPN's play-by-play (`app/films/`) | files how clubs behave on the board, clears old records |
+
+Live alerts: one per match (its first call). Later reads wait on the LIVE screen for whoever looks.
 
 ## Blackbox (users) and Control (admin)
 - `app/index.html`, `app/core.js` (logic), `app/ui.js` (interface): BOX, PICKS, LIVE, PLAN, CORE, with My slip one tap

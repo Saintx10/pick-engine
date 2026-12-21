@@ -60,7 +60,7 @@ const api = async (p, o = {}) => { const r = await fetch("/api/admin/" + p, {cre
   if (r.status === 401) { login(); throw new Error("auth"); } return r.json(); };
 const ago = ms => { if (!ms) return "never"; const s = (Date.now() - ms) / 1e3; return s < 90 ? Math.round(s) + "s ago" : s < 5400 ? Math.round(s / 60) + "m ago" : s < 129600 ? Math.round(s / 3600) + "h ago" : Math.round(s / 86400) + "d ago"; };
 const when = ms => new Date(ms).toLocaleString("en-GB", {timeZone: "Africa/Lagos", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"});
-const COLORS = {sentinel: "#f87171", envoy: "#f472b6", strategist: "#60a5fa", mechanic: "#fbbf24", archivist: "#34d399"};
+const COLORS = {ade: "#f87171", kemi: "#f472b6", tunde: "#60a5fa", bisi: "#fbbf24", femi: "#34d399"};
 let view = "overview";
 
 function login() {
@@ -89,12 +89,12 @@ const VIEWS = {
   async overview() {
     const [o, a] = await Promise.all([api("overview"), api("agents")]);
     const u = o.users, m = Math.max(1, ...u.daily.map(d => d.n));
-    const live = a.live || {}, mech = live.mechanic || {};
+    const live = a.live || {}, mech = live.bisi || {};
     $("#main").innerHTML = `<div class="grid g4">${stat("TODAY", u.today, `${u.new_today} new`)}${stat("7 DAYS", u.week)}${stat("30 DAYS", u.month)}${stat("ALL TIME", u.all)}
       ${stat("RETURNING", u.returning, "came back on another day")}${stat("INSTALLED", u.installed, "home screen / app")}${stat("ALERTS ON", u.alerts_on)}${stat("LIVE CALLS", o.activity.live_calls_today, "today")}
       ${stat("SLIPS LOCKED", o.community?.slips_today, `${o.community?.slips_week ?? 0} this week`)}${stat("LIVE RECORD", o.community?.live_record ? `${o.community.live_record.landed}/${o.community.live_record.landed + o.community.live_record.fell}` : "–", "calls landed, 30 days")}</div>
       <div class="grid g2" style="margin-top:12px"><div class="card"><span class="k">DAILY USERS · 30 DAYS</span><div class="chart">${u.daily.map(d => `<div data-t="${d.day.slice(5)} · ${d.n}" style="height:${d.n / m * 100}%"></div>`).join("")}</div></div>
-      <div class="card"><span class="k">SYSTEM</span><div style="margin-top:10px">${(mech.checks || []).map(c => `<div class="find"><span class="dot ${c.ok ? "ok" : "fault"}"></span><b>${esc(c.name)}</b> <span class="muted">${esc(c.note || "")}</span></div>`).join("") || `<p class="muted">The mechanic hasn't run yet (hourly).</p>`}</div></div>
+      <div class="card"><span class="k">SYSTEM</span><div style="margin-top:10px">${(mech.checks || []).map(c => `<div class="find"><span class="dot ${c.ok ? "ok" : "fault"}"></span><b>${esc(c.name)}</b> <span class="muted">${esc(c.note || "")}</span></div>`).join("") || `<p class="muted">The bisi hasn't run yet (hourly).</p>`}</div></div>
       <div class="card"><span class="k">WHAT PEOPLE DO · 7 DAYS</span><div style="margin-top:10px">${hbars(o.activity.events, "ev")}</div></div>
       <div class="card"><span class="k">SCREENS OPENED · 7 DAYS</span><div style="margin-top:10px">${hbars(o.activity.tabs)}</div></div>
       <div class="card"><span class="k">MOST HELD PICKS TODAY</span><div style="margin-top:10px">${hbars((o.community?.popular || []).map(r => ({k: r.k.split("|")[1], n: r.n})))}</div></div>
@@ -132,7 +132,7 @@ const VIEWS = {
   },
   async security() {
     const [d, a] = await Promise.all([api("audit"), api("agents")]);
-    const s = a.live?.sentinel || {};
+    const s = a.live?.ade || {};
     $("#main").innerHTML = `<h2>Security</h2><div class="grid g4">${stat("THREAT", (s.threat || "–").toUpperCase())}${Object.entries(s.last24h || {}).map(([k, v]) => stat(k.replace(/_/g, " ").toUpperCase(), v, "last 24h")).join("")}
       ${Object.entries(s.secrets || {}).map(([k, v]) => stat(k, v ? "SET" : "MISSING", v ? "" : "set it in Cloudflare")).join("")}</div>
       <h2>Audit trail</h2><p class="muted" style="margin-bottom:10px">Visitors are known only by a salted hash of their address that changes every day.</p>
@@ -146,15 +146,15 @@ const VIEWS = {
   },
 };
 function detail(k, n, l) {
-  if (k === "strategist" && n?.calibration) { const c = n.calibration, p = n.portfolio || {};
+  if (k === "tunde" && n?.calibration) { const c = n.calibration, p = n.portfolio || {};
     return `<div class="find">Calibration in use: <b>${esc(c.adopted)}</b>${c.scores ? ` · blind log-loss ${Object.entries(c.scores).map(([x, v]) => `${x} ${v}`).join(", ")}` : ""}</div>
       <div class="find">Tonight: <b>${p.picks ?? 0}</b> picks, ~<b>${p.expected_landing ?? 0}</b> expected to land; top family <b>${esc(p.top_family || "–")}</b> (${Math.round((p.concentration || 0) * 100)}%)</div>`; }
-  if (k === "envoy") return `${n?.voice ? `<div class="find">Voice: <b>${esc(n.voice.headline)}</b> — ${esc(n.voice.line)}</div>` : ""}
+  if (k === "kemi") return `${n?.voice ? `<div class="find">Voice: <b>${esc(n.voice.headline)}</b> — ${esc(n.voice.line)}</div>` : ""}
       ${l ? `<div class="find">Users today <b>${l.dau}</b> · yesterday <b>${l.yesterday}</b> · came back <b>${l.returned_from_yesterday}</b>${l.retention != null ? ` (${Math.round(l.retention * 100)}%)` : ""} · mood <b>${esc(l.mood)}</b></div>` : ""}`;
-  if (k === "mechanic" && l?.checks) return `<div class="find">Live checks: ${l.checks.filter(c => !c.ok).map(c => `<b class="t-fault">${esc(c.name)}</b>`).join(", ") || `<b class="t-ok">all passing</b>`} <span class="k">${ago(l.at)}</span></div>`;
-  if (k === "archivist") return `${n?.tapes?.matches ? `<div class="find">Match tapes: <b>${n.tapes.matches}</b> matches · ${n.tapes.goals_per_match} goals a match · late goals ${Math.round(n.tapes.late_goal_share * 100)}% · comebacks ${Math.round(n.tapes.comebacks * 100)}%</div>` : ""}
+  if (k === "bisi" && l?.checks) return `<div class="find">Live checks: ${l.checks.filter(c => !c.ok).map(c => `<b class="t-fault">${esc(c.name)}</b>`).join(", ") || `<b class="t-ok">all passing</b>`} <span class="k">${ago(l.at)}</span></div>`;
+  if (k === "femi") return `${n?.tapes?.matches ? `<div class="find">Match tapes: <b>${n.tapes.matches}</b> matches · ${n.tapes.goals_per_match} goals a match · late goals ${Math.round(n.tapes.late_goal_share * 100)}% · comebacks ${Math.round(n.tapes.comebacks * 100)}%</div>` : ""}
       ${l?.pruned ? `<div class="find">Pruned this hour: ${Object.entries(l.pruned).filter(([, v]) => v).map(([x, v]) => `${x} ${v}`).join(", ") || "nothing due"}</div>` : ""}`;
-  if (k === "sentinel" && l) return `<div class="find">Threat level <b>${esc(l.threat)}</b> · ${Object.entries(l.last24h || {}).map(([x, v]) => `${x} ${v}`).join(", ") || "no incidents in 24h"}</div>`;
+  if (k === "ade" && l) return `<div class="find">Threat level <b>${esc(l.threat)}</b> · ${Object.entries(l.last24h || {}).map(([x, v]) => `${x} ${v}`).join(", ") || "no incidents in 24h"}</div>`;
   return "";
 }
 (async () => { try { await api("overview"); shell(); show("overview"); } catch {} })();
