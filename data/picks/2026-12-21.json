@@ -2838,7 +2838,11 @@
    },
    "lean": null,
    "label": "Rio Ave not to lose by 2 or more (handicap 2:0)",
-   "story": "Between them they should make about 3.7 goals (0.8 to 2.9). Benfica often come back when behind (won 65 of 224 after trailing). Benfica have let in 9 in their last 6. Benfica are second and chasing the title. It ends 1-2: Rio Ave not to lose by 2 or more (handicap 2:0).",
+   "story": "Between them they should make about 3.7 goals (0.8 to 2.9). Benfica often come back when behind (won 65 of 224 after trailing). Benfica have let in 9 in their last 6. Benfica are second and chasing the title. My read: it ends 1-2, and Rio Ave not to lose by 2 or more (handicap 2:0) lands.",
+   "tunde": [
+    6,
+    6
+   ],
    "prediction": {
     "score": "1-2"
    },
@@ -2855,17 +2859,47 @@
     0.85,
     2.89
    ],
+   "prof": [
+    [
+     0.145,
+     0.145,
+     0.145,
+     0.188,
+     0.188,
+     0.188
+    ],
+    [
+     0.131,
+     0.131,
+     0.131,
+     0.202,
+     0.202,
+     0.202
+    ]
+   ],
+   "lead": [
+    0.92,
+    0.92
+   ],
+   "trail": [
+    1.12,
+    1.232
+   ],
+   "out": {
+    "home": [],
+    "away": []
+   },
    "base": {
     "g": [
-     0.7997774582762311,
-     2.8019104049800863
+     0.7997774582762315,
+     2.8019104049800867
     ],
     "y": [
-     2.53181455946658,
+     2.531814559466579,
      1.7899776328255081
     ],
     "c": [
-     2.8263493379687916,
+     2.826349337968792,
      8.592256661510202
     ]
    },
@@ -2921,14 +2955,14 @@
      "id": "handicap-home-2-to-0",
      "price": 3.7,
      "book": "SportyBet",
-     "worth": 1.166,
+     "worth": 1.169,
      "agree": true,
      "doubter": "echo",
      "chance": 0.43325,
      "seen": {
-      "ledger": 1.271,
-      "story": 1.255,
-      "echo": 1.166
+      "ledger": 1.274,
+      "story": 1.259,
+      "echo": 1.169
      },
      "market": "Handicap",
      "selection": "Home (2:0)",
@@ -2938,122 +2972,124 @@
      "odds_seen": 3.7
     },
     {
-     "id": "away-team-to-score-3-or-more-goals-in-a-row-no",
-     "price": 2.29,
+     "id": "away-o-u-under-2-5",
+     "price": 3.0,
      "book": "SportyBet",
-     "worth": 1.139,
+     "worth": 1.15,
+     "agree": true,
+     "doubter": "echo",
+     "chance": 0.470375,
+     "seen": {
+      "ledger": 1.183,
+      "story": 1.158,
+      "echo": 1.15
+     },
+     "market": "Away O/U",
+     "selection": "Under 2.5",
+     "p_said": 0.4704,
+     "priced": true,
+     "priced_by": "SportyBet",
+     "odds_seen": 3.0
+    },
+    {
+     "id": "away-team-to-score-3-or-more-goals-in-a-row-no",
+     "price": 2.3,
+     "book": "SportyBet",
+     "worth": 1.143,
      "agree": false,
      "doubter": "story",
      "chance": 0.585125,
      "seen": {
-      "ledger": 1.165,
-      "story": 1.139
+      "ledger": 1.169,
+      "story": 1.143
      },
      "market": "Away Team To Score 3 or More Goals in a Row",
      "selection": "No",
      "p_said": 0.5851,
      "priced": true,
      "priced_by": "SportyBet",
-     "odds_seen": 2.29
+     "odds_seen": 2.3
     },
     {
      "id": "any-team-to-score-3-or-more-goals-in-a-row-no",
-     "price": 2.31,
+     "price": 2.33,
      "book": "SportyBet",
-     "worth": 1.133,
+     "worth": 1.138,
      "agree": false,
      "doubter": "story",
      "chance": 0.57525,
      "seen": {
-      "ledger": 1.154,
-      "story": 1.133
+      "ledger": 1.159,
+      "story": 1.138
      },
      "market": "Any Team To Score 3 or More Goals in a Row",
      "selection": "No",
      "p_said": 0.5753,
      "priced": true,
      "priced_by": "SportyBet",
-     "odds_seen": 2.31
+     "odds_seen": 2.33
     },
     {
-     "id": "away-team-to-lead-by-2-goals-no",
-     "price": 3.91,
+     "id": "goal-bounds-away-0-2",
+     "price": 2.87,
      "book": "SportyBet",
-     "worth": 1.13,
-     "agree": false,
-     "doubter": "story",
-     "chance": 0.367375,
-     "seen": {
-      "ledger": 1.145,
-      "story": 1.13
-     },
-     "market": "Away Team to lead by 2 Goals",
-     "selection": "No",
-     "p_said": 0.3674,
-     "priced": true,
-     "priced_by": "SportyBet",
-     "odds_seen": 3.91
-    },
-    {
-     "id": "winning-margin-away-by-1",
-     "price": 6.2,
-     "book": "SportyBet",
-     "worth": 1.129,
+     "worth": 1.135,
      "agree": true,
-     "doubter": "ledger",
-     "chance": 0.225,
+     "doubter": "echo",
+     "chance": 0.470375,
      "seen": {
-      "ledger": 1.129,
-      "story": 1.135,
-      "echo": 1.181
+      "ledger": 1.166,
+      "story": 1.142,
+      "echo": 1.135
      },
-     "market": "Winning Margin",
-     "selection": "Away by 1",
-     "p_said": 0.225,
+     "market": "Goal Bounds - Away",
+     "selection": "0-2",
+     "p_said": 0.4704,
      "priced": true,
      "priced_by": "SportyBet",
-     "odds_seen": 6.2
+     "odds_seen": 2.87
+    },
+    {
+     "id": "excluded-goals-away-3",
+     "price": 2.87,
+     "book": "SportyBet",
+     "worth": 1.135,
+     "agree": true,
+     "doubter": "echo",
+     "chance": 0.470375,
+     "seen": {
+      "ledger": 1.166,
+      "story": 1.142,
+      "echo": 1.135
+     },
+     "market": "Excluded Goals - Away",
+     "selection": "3+",
+     "p_said": 0.4704,
+     "priced": true,
+     "priced_by": "SportyBet",
+     "odds_seen": 2.87
     },
     {
      "id": "any-team-to-lead-by-3-goals-no",
-     "price": 2.19,
+     "price": 2.2,
      "book": "SportyBet",
-     "worth": 1.127,
+     "worth": 1.131,
      "agree": false,
      "doubter": "story",
      "chance": 0.6105,
      "seen": {
-      "ledger": 1.142,
-      "story": 1.127
+      "ledger": 1.146,
+      "story": 1.131
      },
      "market": "Any Team to lead by 3 Goals",
      "selection": "No",
      "p_said": 0.6105,
      "priced": true,
      "priced_by": "SportyBet",
-     "odds_seen": 2.19
-    },
-    {
-     "id": "away-team-to-lead-by-3-goals-no",
-     "price": 2.17,
-     "book": "SportyBet",
-     "worth": 1.127,
-     "agree": false,
-     "doubter": "story",
-     "chance": 0.615625,
-     "seen": {
-      "ledger": 1.143,
-      "story": 1.127
-     },
-     "market": "Away Team to lead by 3 Goals",
-     "selection": "No",
-     "p_said": 0.6156,
-     "priced": true,
-     "priced_by": "SportyBet",
-     "odds_seen": 2.17
+     "odds_seen": 2.2
     }
    ],
-   "published_at": "2026-12-21T18:01+01:00"
+   "published_at": "2026-12-21T18:19+01:00"
   },
   {
    "fixture_id": 401879202,
@@ -3069,46 +3105,107 @@
    "classification": "IRRELEVANT",
    "pick": null,
    "lean": {
-    "id": "1st-half-fouls-1x2-draw",
-    "market": "1st Half Fouls 1X2",
-    "selection": "Draw",
-    "min_odds": 6.3,
+    "id": "fouls-over-under-under-23-5",
+    "market": "Fouls Over/Under",
+    "selection": "Under 23.5",
+    "min_odds": 1.98,
     "priced": true,
     "priced_by": "SportyBet",
     "p_said": 1.0,
     "result": null,
     "withdrawn": false
    },
-   "label": "1st Half: Same number of Fouls",
-   "story": "Between them they should make about 25 fouls (13 to 12). Chelsea often come back when behind (won 62 of 294 after trailing). It ends 1-1: 1st Half: Same number of Fouls.",
+   "label": "Under 23.5 Fouls",
+   "story": "Between them they should make about 25 fouls (13 to 12). Chelsea are without Emegha, who scores 1 in 10 of their goals. Chelsea often come back when behind (won 62 of 294 after trailing). Only a lean, not a call: Under 23.5 Fouls. I see it ending 1-1.",
+   "tunde": null,
    "prediction": {
     "score": "1-1"
    },
    "reads": {
     "o": [
-     0.474,
-     0.256,
-     0.27
+     0.427,
+     0.271,
+     0.301
     ],
-    "over": 0.681,
-    "btts": 0.712
+    "over": 0.633,
+    "btts": 0.695
    },
    "lam": [
-    1.93,
+    1.72,
     1.5
    ],
+   "prof": [
+    [
+     0.124,
+     0.124,
+     0.124,
+     0.209,
+     0.209,
+     0.209
+    ],
+    [
+     0.138,
+     0.138,
+     0.138,
+     0.196,
+     0.196,
+     0.196
+    ]
+   ],
+   "lead": [
+    0.92,
+    0.92
+   ],
+   "trail": [
+    1.232,
+    1.12
+   ],
+   "out": {
+    "home": [
+     [
+      "Emegha",
+      0.133
+     ],
+     [
+      "James",
+      0.0
+     ],
+     [
+      "Hato",
+      0.0
+     ],
+     [
+      "Anselmino",
+      0.0
+     ]
+    ],
+    "away": [
+     [
+      "Goretzka",
+      0.037
+     ],
+     [
+      "Lindel\u00f6f",
+      0.0
+     ],
+     [
+      "Onana",
+      0.0
+     ]
+    ]
+   },
    "base": {
     "g": [
-     1.9250425845176287,
-     1.4973886299726142
+     1.9250425845176289,
+     1.497388629972614
     ],
     "y": [
-     2.616503679450379,
-     2.4946346863909623
+     2.616503679450378,
+     2.4946346863909628
     ],
     "c": [
-     6.040542538892579,
-     4.028399476751242
+     6.040542538892581,
+     4.028399476751241
     ]
    },
    "kind": "league:even",
@@ -3120,28 +3217,55 @@
      "push": {
       "trail_h": 1.1
      }
+    },
+    {
+     "kind": "absence",
+     "side": "h",
+     "says": "Chelsea are without Emegha, who scores 1 in 10 of their goals",
+     "push": {
+      "g_h": 0.8936
+     }
     }
    ],
    "known": 1.0,
    "options": [
     {
-     "id": "1st-half-fouls-1x2-draw",
-     "price": 6.3,
+     "id": "1st-half-fouls-over-under-under-10-5",
+     "price": 2.25,
      "book": "SportyBet",
-     "worth": 3.535,
+     "worth": 1.569,
      "agree": false,
      "doubter": "ledger",
      "chance": 1.0,
      "seen": {
-      "ledger": 3.535,
-      "story": 3.535
+      "ledger": 1.569,
+      "story": 1.569
      },
-     "market": "1st Half Fouls 1X2",
-     "selection": "Draw",
+     "market": "1st Half Fouls Over/Under",
+     "selection": "Under 10.5",
      "p_said": 1.0,
      "priced": true,
      "priced_by": "SportyBet",
-     "odds_seen": 6.3
+     "odds_seen": 2.25
+    },
+    {
+     "id": "1st-half-away-team-fouls-total-under-5-5",
+     "price": 2.06,
+     "book": "SportyBet",
+     "worth": 1.48,
+     "agree": false,
+     "doubter": "ledger",
+     "chance": 1.0,
+     "seen": {
+      "ledger": 1.48,
+      "story": 1.48
+     },
+     "market": "1st Half Away Team Fouls Total",
+     "selection": "Under 5.5",
+     "p_said": 1.0,
+     "priced": true,
+     "priced_by": "SportyBet",
+     "odds_seen": 2.06
     },
     {
      "id": "1st-half-shots-1x2-home",
@@ -3150,90 +3274,90 @@
      "worth": 1.436,
      "agree": false,
      "doubter": "ledger",
-     "chance": 0.724125,
+     "chance": 0.727125,
      "seen": {
       "ledger": 1.436,
-      "story": 1.438
+      "story": 1.441
      },
      "market": "1st Half Shots 1X2",
      "selection": "Home",
-     "p_said": 0.7241,
+     "p_said": 0.7271,
      "priced": true,
      "priced_by": "SportyBet",
      "odds_seen": 2.65
     },
     {
-     "id": "1st-half-home-team-fouls-total-over-4-5",
-     "price": 1.44,
+     "id": "1st-half-fouls-over-under-under-11-5",
+     "price": 1.83,
      "book": "SportyBet",
-     "worth": 1.194,
+     "worth": 1.373,
      "agree": false,
      "doubter": "ledger",
      "chance": 1.0,
      "seen": {
-      "ledger": 1.194,
-      "story": 1.194
+      "ledger": 1.373,
+      "story": 1.373
      },
-     "market": "1st Half Home Team Fouls Total",
-     "selection": "Over 4.5",
+     "market": "1st Half Fouls Over/Under",
+     "selection": "Under 11.5",
      "p_said": 1.0,
      "priced": true,
      "priced_by": "SportyBet",
-     "odds_seen": 1.44
+     "odds_seen": 1.83
+    },
+    {
+     "id": "1st-half-away-team-fouls-total-under-6-5",
+     "price": 1.54,
+     "book": "SportyBet",
+     "worth": 1.239,
+     "agree": false,
+     "doubter": "ledger",
+     "chance": 1.0,
+     "seen": {
+      "ledger": 1.239,
+      "story": 1.239
+     },
+     "market": "1st Half Away Team Fouls Total",
+     "selection": "Under 6.5",
+     "p_said": 1.0,
+     "priced": true,
+     "priced_by": "SportyBet",
+     "odds_seen": 1.54
     },
     {
      "id": "xth-goal-scored-15-min-46-60",
-     "price": 9.1,
+     "price": 9.2,
      "book": "SportyBet",
-     "worth": 1.04,
+     "worth": 1.044,
      "agree": false,
      "doubter": "ledger",
-     "chance": 0.135375,
+     "chance": 0.13375,
      "seen": {
-      "ledger": 1.04,
-      "story": 1.049
+      "ledger": 1.044,
+      "story": 1.045
      },
      "market": "Xth Goal Scored (15 Min)",
      "selection": "46-60",
-     "p_said": 0.1354,
+     "p_said": 0.1338,
      "priced": true,
      "priced_by": "SportyBet",
-     "odds_seen": 9.1
-    },
-    {
-     "id": "match-penalty-scored-yes",
-     "price": 3.78,
-     "book": "SportyBet",
-     "worth": 1.024,
-     "agree": false,
-     "doubter": "story",
-     "chance": 0.29475,
-     "seen": {
-      "ledger": 1.036,
-      "story": 1.024
-     },
-     "market": "Match Penalty Scored",
-     "selection": "Yes",
-     "p_said": 0.2948,
-     "priced": true,
-     "priced_by": "SportyBet",
-     "odds_seen": 3.78
+     "odds_seen": 9.2
     },
     {
      "id": "1st-half-away-team-shots-o-u-under-5-5",
      "price": 1.96,
      "book": "SportyBet",
-     "worth": 1.022,
+     "worth": 1.026,
      "agree": false,
-     "doubter": "story",
-     "chance": 0.580625,
+     "doubter": "ledger",
+     "chance": 0.586875,
      "seen": {
       "ledger": 1.026,
-      "story": 1.022
+      "story": 1.029
      },
      "market": "1st Half Away Team Shots O/U",
      "selection": "Under 5.5",
-     "p_said": 0.5806,
+     "p_said": 0.5869,
      "priced": true,
      "priced_by": "SportyBet",
      "odds_seen": 1.96
@@ -3244,40 +3368,21 @@
      "book": "SportyBet",
      "worth": 1.016,
      "agree": false,
-     "doubter": "ledger",
-     "chance": 0.81,
+     "doubter": "story",
+     "chance": 0.808125,
      "seen": {
       "ledger": 1.016,
-      "story": 1.017
+      "story": 1.016
      },
      "market": "1st Half - Home Total Corners",
      "selection": "Over 1.5",
-     "p_said": 0.81,
+     "p_said": 0.8081,
      "priced": true,
      "priced_by": "SportyBet",
      "odds_seen": 1.32
-    },
-    {
-     "id": "2nd-half-xth-goal-home",
-     "price": 2.05,
-     "book": "SportyBet",
-     "worth": 1.013,
-     "agree": false,
-     "doubter": "story",
-     "chance": 0.52,
-     "seen": {
-      "ledger": 1.026,
-      "story": 1.013
-     },
-     "market": "2nd Half - Xth Goal",
-     "selection": "Home",
-     "p_said": 0.52,
-     "priced": true,
-     "priced_by": "SportyBet",
-     "odds_seen": 2.05
     }
    ],
-   "published_at": "2026-12-21T18:01+01:00"
+   "published_at": "2026-12-21T18:19+01:00"
   },
   {
    "fixture_id": 401882765,
@@ -3304,7 +3409,8 @@
     "withdrawn": false
    },
    "label": "Under 3.5 Goals",
-   "story": "Between them they should make about 2.9 goals (1.7 to 1.2). Athletic Club have scored 19 in their last 6. It ends 1-1: Under 3.5 Goals.",
+   "story": "Between them they should make about 2.9 goals (1.7 to 1.2). Athletic Club have scored 19 in their last 6. Only a lean, not a call: Under 3.5 Goals. I see it ending 1-1.",
+   "tunde": null,
    "prediction": {
     "score": "1-1"
    },
@@ -3321,17 +3427,47 @@
     1.68,
     1.22
    ],
+   "prof": [
+    [
+     0.159,
+     0.159,
+     0.159,
+     0.175,
+     0.175,
+     0.175
+    ],
+    [
+     0.137,
+     0.137,
+     0.137,
+     0.197,
+     0.197,
+     0.197
+    ]
+   ],
+   "lead": [
+    0.92,
+    0.92
+   ],
+   "trail": [
+    1.12,
+    1.12
+   ],
+   "out": {
+    "home": [],
+    "away": []
+   },
    "base": {
     "g": [
-     1.5826748703202442,
+     1.5826748703202447,
      1.2233627762853057
     ],
     "y": [
-     2.0038165380976176,
-     1.8971525930954753
+     2.0038165380976167,
+     1.8971525930954765
     ],
     "c": [
-     6.963602782201615,
+     6.963602782201618,
      3.8404135371593524
     ]
    },
@@ -3359,7 +3495,7 @@
      "seen": {
       "ledger": 1.034,
       "story": 1.013,
-      "echo": 1.024
+      "echo": 1.014
      },
      "market": "Over/Under",
      "selection": "Under 3.5",
@@ -3370,83 +3506,83 @@
     },
     {
      "id": "1x2-draw",
-     "price": 3.9,
+     "price": 3.8,
      "book": "DraftKings",
-     "worth": 0.938,
+     "worth": 0.922,
      "agree": false,
      "doubter": "echo",
      "chance": 0.283875,
      "seen": {
-      "ledger": 0.999,
-      "story": 1.024,
-      "echo": 0.938
+      "ledger": 0.981,
+      "story": 1.005,
+      "echo": 0.922
      },
      "market": "1X2",
      "selection": "Draw",
      "p_said": 0.2839,
      "priced": true,
      "priced_by": "DraftKings",
-     "odds_seen": 3.9
-    },
-    {
-     "id": "1x2-away",
-     "price": 3.6,
-     "book": "DraftKings",
-     "worth": 0.917,
-     "agree": false,
-     "doubter": "echo",
-     "chance": 0.2675,
-     "seen": {
-      "ledger": 1.011,
-      "story": 0.953,
-      "echo": 0.917
-     },
-     "market": "1X2",
-     "selection": "Away",
-     "p_said": 0.2675,
-     "priced": true,
-     "priced_by": "DraftKings",
-     "odds_seen": 3.6
+     "odds_seen": 3.8
     },
     {
      "id": "double-chance-draw-or-away",
-     "price": 1.83,
+     "price": 1.87,
      "book": "DraftKings",
-     "worth": 0.91,
+     "worth": 0.899,
      "agree": false,
      "doubter": "echo",
      "chance": 0.551375,
      "seen": {
-      "ledger": 0.987,
-      "story": 0.969,
-      "echo": 0.91
+      "ledger": 0.996,
+      "story": 0.978,
+      "echo": 0.899
      },
      "market": "Double Chance",
      "selection": "Draw or Away",
      "p_said": 0.5514,
      "priced": true,
      "priced_by": "DraftKings",
-     "odds_seen": 1.83
+     "odds_seen": 1.87
+    },
+    {
+     "id": "1x2-away",
+     "price": 3.75,
+     "book": "DraftKings",
+     "worth": 0.893,
+     "agree": false,
+     "doubter": "echo",
+     "chance": 0.2675,
+     "seen": {
+      "ledger": 1.028,
+      "story": 0.968,
+      "echo": 0.893
+     },
+     "market": "1X2",
+     "selection": "Away",
+     "p_said": 0.2675,
+     "priced": true,
+     "priced_by": "DraftKings",
+     "odds_seen": 3.75
     },
     {
      "id": "1x2-home",
-     "price": 1.95,
+     "price": 1.91,
      "book": "DraftKings",
-     "worth": 0.902,
+     "worth": 0.892,
      "agree": false,
      "doubter": "ledger",
      "chance": 0.448625,
      "seen": {
-      "ledger": 0.902,
-      "story": 0.922,
-      "echo": 0.984
+      "ledger": 0.892,
+      "story": 0.911,
+      "echo": 0.991
      },
      "market": "1X2",
      "selection": "Home",
      "p_said": 0.4486,
      "priced": true,
      "priced_by": "DraftKings",
-     "odds_seen": 1.95
+     "odds_seen": 1.91
     },
     {
      "id": "over-under-over-3-5",
@@ -3459,7 +3595,7 @@
      "seen": {
       "ledger": 0.819,
       "story": 0.847,
-      "echo": 0.832
+      "echo": 0.846
      },
      "market": "Over/Under",
      "selection": "Over 3.5",
@@ -3469,7 +3605,7 @@
      "odds_seen": 2.25
     }
    ],
-   "published_at": "2026-12-21T18:01+01:00"
+   "published_at": "2026-12-21T18:19+01:00"
   },
   {
    "fixture_id": 401885362,
@@ -3496,7 +3632,8 @@
     "withdrawn": false
    },
    "label": "FC Famalicao Over 9.5 Fouls",
-   "story": "Between them they should make about 30 fouls (13 to 17). FC Porto often come back when behind (won 57 of 206 after trailing). FC Porto are top and chasing the title. It ends 0-1: FC Famalicao Over 9.5 Fouls.",
+   "story": "Between them they should make about 30 fouls (13 to 17). FC Porto often come back when behind (won 57 of 206 after trailing). FC Porto are top and chasing the title. Only a lean, not a call: FC Famalicao Over 9.5 Fouls. I see it ending 0-1.",
+   "tunde": null,
    "prediction": {
     "score": "0-1"
    },
@@ -3513,18 +3650,48 @@
     0.87,
     1.61
    ],
+   "prof": [
+    [
+     0.121,
+     0.121,
+     0.121,
+     0.213,
+     0.213,
+     0.213
+    ],
+    [
+     0.125,
+     0.125,
+     0.125,
+     0.209,
+     0.209,
+     0.209
+    ]
+   ],
+   "lead": [
+    0.92,
+    0.92
+   ],
+   "trail": [
+    1.12,
+    1.232
+   ],
+   "out": {
+    "home": [],
+    "away": []
+   },
    "base": {
     "g": [
-     0.8710047506007842,
-     1.5622736062962643
+     0.8710047506007843,
+     1.5622736062962639
     ],
     "y": [
-     2.4144466852426527,
-     2.6614767967895543
+     2.4144466852426523,
+     2.661476796789555
     ],
     "c": [
      4.111361597381791,
-     5.474535033642495
+     5.474535033642493
     ]
    },
    "kind": "league:clear",
@@ -3550,60 +3717,41 @@
    "options": [
     {
      "id": "1x2-never-down-home",
-     "price": 9.96,
+     "price": 9.6,
      "book": "SportyBet",
-     "worth": 1.219,
+     "worth": 1.191,
      "agree": false,
      "doubter": "story",
      "chance": 0.150875,
      "seen": {
-      "ledger": 1.315,
-      "story": 1.219
+      "ledger": 1.284,
+      "story": 1.191
      },
      "market": "1X2 - Never Down",
      "selection": "Home",
      "p_said": 0.1509,
      "priced": true,
      "priced_by": "SportyBet",
-     "odds_seen": 9.96
+     "odds_seen": 9.6
     },
     {
      "id": "1x2-2up-home",
-     "price": 7.85,
+     "price": 7.55,
      "book": "SportyBet",
-     "worth": 1.18,
+     "worth": 1.157,
      "agree": false,
      "doubter": "story",
      "chance": 0.195625,
      "seen": {
-      "ledger": 1.267,
-      "story": 1.18
+      "ledger": 1.24,
+      "story": 1.157
      },
      "market": "1X2 - 2UP",
      "selection": "Home",
      "p_said": 0.1956,
      "priced": true,
      "priced_by": "SportyBet",
-     "odds_seen": 7.85
-    },
-    {
-     "id": "2nd-half-xth-goal-home",
-     "price": 4.75,
-     "book": "SportyBet",
-     "worth": 1.15,
-     "agree": false,
-     "doubter": "story",
-     "chance": 0.290625,
-     "seen": {
-      "ledger": 1.168,
-      "story": 1.15
-     },
-     "market": "2nd Half - Xth Goal",
-     "selection": "Home",
-     "p_said": 0.2906,
-     "priced": true,
-     "priced_by": "SportyBet",
-     "odds_seen": 4.75
+     "odds_seen": 7.55
     },
     {
      "id": "away-team-to-score-2-or-more-goals-in-a-row-no",
@@ -3625,35 +3773,35 @@
      "odds_seen": 2.28
     },
     {
-     "id": "away-team-to-lead-by-2-goals-no",
-     "price": 1.97,
+     "id": "2nd-half-xth-goal-home",
+     "price": 4.6,
      "book": "SportyBet",
-     "worth": 1.127,
+     "worth": 1.131,
      "agree": false,
      "doubter": "story",
-     "chance": 0.6725,
+     "chance": 0.290625,
      "seen": {
-      "ledger": 1.142,
-      "story": 1.127
+      "ledger": 1.148,
+      "story": 1.131
      },
-     "market": "Away Team to lead by 2 Goals",
-     "selection": "No",
-     "p_said": 0.6725,
+     "market": "2nd Half - Xth Goal",
+     "selection": "Home",
+     "p_said": 0.2906,
      "priced": true,
      "priced_by": "SportyBet",
-     "odds_seen": 1.97
+     "odds_seen": 4.6
     },
     {
      "id": "xth-goal-scored-15-min-46-60",
      "price": 9.2,
      "book": "SportyBet",
-     "worth": 1.127,
+     "worth": 1.125,
      "agree": false,
      "doubter": "story",
      "chance": 0.15075,
      "seen": {
-      "ledger": 1.156,
-      "story": 1.127
+      "ledger": 1.154,
+      "story": 1.125
      },
      "market": "Xth Goal Scored (15 Min)",
      "selection": "46-60",
@@ -3661,6 +3809,44 @@
      "priced": true,
      "priced_by": "SportyBet",
      "odds_seen": 9.2
+    },
+    {
+     "id": "away-team-to-lead-by-2-goals-no",
+     "price": 1.96,
+     "book": "SportyBet",
+     "worth": 1.124,
+     "agree": false,
+     "doubter": "story",
+     "chance": 0.6725,
+     "seen": {
+      "ledger": 1.139,
+      "story": 1.124
+     },
+     "market": "Away Team to lead by 2 Goals",
+     "selection": "No",
+     "p_said": 0.6725,
+     "priced": true,
+     "priced_by": "SportyBet",
+     "odds_seen": 1.96
+    },
+    {
+     "id": "any-team-to-score-2-or-more-goals-in-a-row-no",
+     "price": 2.65,
+     "book": "SportyBet",
+     "worth": 1.119,
+     "agree": false,
+     "doubter": "story",
+     "chance": 0.494875,
+     "seen": {
+      "ledger": 1.143,
+      "story": 1.119
+     },
+     "market": "Any Team To Score 2 or More Goals in a Row",
+     "selection": "No",
+     "p_said": 0.4949,
+     "priced": true,
+     "priced_by": "SportyBet",
+     "odds_seen": 2.65
     },
     {
      "id": "1st-half-next-goal-none",
@@ -3680,28 +3866,9 @@
      "priced": true,
      "priced_by": "SportyBet",
      "odds_seen": 3.4
-    },
-    {
-     "id": "any-team-to-score-2-or-more-goals-in-a-row-no",
-     "price": 2.62,
-     "book": "SportyBet",
-     "worth": 1.112,
-     "agree": false,
-     "doubter": "story",
-     "chance": 0.494875,
-     "seen": {
-      "ledger": 1.136,
-      "story": 1.112
-     },
-     "market": "Any Team To Score 2 or More Goals in a Row",
-     "selection": "No",
-     "p_said": 0.4949,
-     "priced": true,
-     "priced_by": "SportyBet",
-     "odds_seen": 2.62
     }
    ],
-   "published_at": "2026-12-21T18:01+01:00"
+   "published_at": "2026-12-21T18:19+01:00"
   }
  ]
 }
