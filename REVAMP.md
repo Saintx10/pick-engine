@@ -10,7 +10,7 @@ free only; short clean code. One phase per reply.
 1. [DONE] Inventory: every screen, feature and operation (below)
 2. [DONE] Design plan: sources, screens, navigation, colour, type, motion, interactions
 3. [DONE] New layout, navigation, shared styles and interactions; old ones deleted
-4. [ ] Rebuild screens, one per reply: 4a BOX [DONE] · 4b PICKS + DAYS [DONE] · 4c MATCH [DONE] · 4d LIVE · 4e SLIP + HISTORY · 4f PLAN · 4g FINCH · 4h CORE + sheets
+4. [ ] Rebuild screens, one per reply: 4a BOX [DONE] · 4b PICKS + DAYS [DONE] · 4c MATCH [DONE] · 4d LIVE [DONE] · 4e SLIP + HISTORY · 4f PLAN · 4g FINCH · 4h CORE + sheets
 5. [ ] Remove leftover old UI code; merge and deploy
 6. [ ] Recheck every operation on the live app and the night run; report working or broken
 7. [ ] Fix, redeploy, confirm live; final list
@@ -75,6 +75,8 @@ free only; short clean code. One phase per reply.
 - 4c done: `match.js` sheet (face-off with big crests, the pick panel with +, kickoff, its score; tabs Story, Other
   bets, Live calls, Film, Memory, Numbers). Old memBlock/fillMem removed from `memory.js`. Sheets use `data-sheet`
   (not `data-name`, which opens the name screen). `askMemory` in `memory.js` has no caller (chat removed): phase 5.
+- 4d done: `live.js` (count playing, month record, alerts button, call cards with tide bar and +, show all, slip from
+  open calls with lock, the tide, your matches, other board matches, just now feed).
 - Skins replaced by four signal colours (`bb-signal`, seeded per phone); old `bb-skin` ignored.
 
 ## 2. Design plan: "Night Instrument"
