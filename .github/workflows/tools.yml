@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       cmd:
-        description: "bookies-probe | bookies-shape | lore-summary"
+        description: "bookies-probe | bookies-shape | lore-summary | cortex-dry"
         default: bookies-probe
       url:
         description: "for bookies-shape: the address to outline"
@@ -18,13 +18,19 @@ permissions:
 jobs:
   tool:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
+      - uses: actions/cache/restore@v4       # the night run's downloaded history, read only
+        if: inputs.cmd == 'cortex-dry'
+        with:
+          path: data/history
+          key: history-none
+          restore-keys: history-
       - run: pip install -r requirements.txt
       - name: Run
         env:
@@ -35,5 +41,13 @@ jobs:
             bookies-probe) python -m machine.bookies probe ;;
             bookies-shape) python -m machine.bookies shape "$URL" ;;
             lore-summary) python -m machine.lore ;;
+            cortex-dry)                          # the whole night on this branch's code; nothing is saved
+              python -m machine.feeds update || true
+              python -m machine.memory
+              python -m machine.cortex run
+              python -c "
+          import json; d = json.load(open('app/latest.json'))
+          print(d['date'], d['matches'], 'matches,', len(d['fixtures']), 'calls,', len(d['irrelevant']), 'leans')
+          for x in d['fixtures'] + d['irrelevant']: print(x['home'], 'v', x['away'], '|', x['label'], '@', x['odds'], x['book'], '|', x['predicted'], '|', x['story'])" ;;
             *) echo "unknown command: $CMD"; exit 1 ;;
           esac

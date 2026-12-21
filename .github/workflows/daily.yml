@@ -1,17 +1,17 @@
-name: Machine (midnight run, late price checks)
+name: Machine (the night run)
 
+# 21 Dec 2026: the new brain (machine/cortex). Results, the memory, grading and learning, then the day's board.
 on:
-  # Cloudflare's alarm clock starts these on time; GitHub's schedule is a late backup.
-  # 11 Dec 2026: GitHub's included minutes ran out; one night run a day, no waiting, one backup
+  # Cloudflare's alarm clock starts this on time (worker: mode auto); GitHub's schedule is a late backup.
   schedule:
     - cron: "0 1 * * *"        # 02:00 Lagos: the backup; if the night's board is out it stops at once
   workflow_dispatch:
     inputs:
       mode:
-        description: "full, auto (skip if today's run exists), teamsheet, feeds, recheck, republish or grade"
+        description: "full, auto (skip if today's board exists) or grade"
         default: full
       rebuild:
-        description: "Admin only: decide today again (calls on matches already under way stand)"
+        description: "Admin only: think again about every match not yet under way"
         default: "no"
 
 permissions:
@@ -24,26 +24,20 @@ concurrency:
 jobs:
   machine:
     runs-on: ubuntu-latest
-    timeout-minutes: 170
+    timeout-minutes: 120
     env:
-      # files the five agents' reports with the worker (admin console); also unlocks /api/headlines
-      AGENT_KEY: ${{ secrets.AGENT_KEY }}
-      GITHUB_TOKEN: ${{ github.token }}
       MODE: ${{ github.event.inputs.mode || 'auto' }}
       VIGIL_REBUILD_DAY: ${{ github.event.inputs.rebuild == 'yes' && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
         with:
-          # a run queued behind another Machine run must start from main as it is now,
-          # not from the commit it was dispatched at (6 Dec: stale db vs new sealed models)
-          ref: main
+          ref: main     # a run queued behind another starts from main as it is now
       - name: Already ran today?
         if: env.MODE == 'auto'
         run: |
           DAY=$(TZ=Africa/Lagos date +%F)
-          if [ -f "data/picks/$DAY.json" ] && grep -q '"fixtures": \[' "data/picks/$DAY.json" && grep -q '"pick_bar": [0-9]' "data/picks/$DAY.json"; then
-            # today's board exists: stop at once (11 Dec: every minute counts; the night run grades)
-            echo "SKIP=true" >> "$GITHUB_ENV"; echo "Today's run exists: nothing to do"; fi
+          if grep -qs '"architecture": "cortex"' "data/picks/$DAY.json"; then
+            echo "SKIP=true" >> "$GITHUB_ENV"; echo "Today's board exists: nothing to do"; fi
       - uses: actions/setup-python@v5
         if: env.SKIP != 'true'
         with:
@@ -52,93 +46,37 @@ jobs:
       - uses: actions/cache@v4
         if: env.SKIP != 'true'
         with:
-          # matches.csv.gz too: the hourly runs don't rebuild it, and without it the scorecard
-          # loses its outside benchmarks (vs Dixon-Coles read n=0 after every grade run, 7 Dec)
-          path: |
-            data/history
-            data/brain/raw
-            data/brain/matches.csv.gz
+          path: data/history
           key: history-${{ github.run_id }}
           restore-keys: history-
       - run: pip install -r requirements.txt
-      - name: The new brain's engine (PyTorch, CPU build)
-        run: pip install torch --index-url https://download.pytorch.org/whl/cpu
-      - name: Fetch the sealed score model (models branch)
-        run: |
-          git fetch -q origin models --depth 1
-          git show FETCH_HEAD:score_model.pkl.gz > data/v1/score_model.pkl.gz
-          git show FETCH_HEAD:market_models.pkl.gz > data/v1/market_models.pkl.gz
-          ls -la data/v1/*.pkl.gz
         if: env.SKIP != 'true'
-      - name: The match history for the brains (daytime runs, when the cache didn't bring it)
-        # without data/brain/matches.csv.gz both brains failed to read in every team-sheet run
-        # (FileNotFoundError), so the T-60 re-judge ran on the old models alone (found 7 Dec)
-        if: env.SKIP != 'true' && env.MODE != 'auto' && env.MODE != 'full'
-        run: "[ -f data/brain/matches.csv.gz ] || python -m machine.brain refresh"
-        continue-on-error: true
-      - name: Grade (free, ESPN) into the append-only ledger
-        if: env.SKIP != 'true' && env.MODE != 'recheck'
-        run: python -m machine.finch grade
-        continue-on-error: true
-      - name: Update the Vigil Elo
-        if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
-        run: python -m machine.elo
-        continue-on-error: true
-      - name: The own brain's picture of every team (latest results, point in time)
-        if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
-        # tried twice; if a source is down the run carries on with the cached picture rather than publish nothing
-        run: for i in 1 2; do python -m machine.brain refresh && exit 0; echo "refresh failed (try $i)"; sleep 45; done; exit 1
-        continue-on-error: true
-      - name: The feeds (cup and European results from ESPN, managers, injuries; each one's health recorded)
-        if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
+      - name: Last night's results from ESPN (leagues, cups, Europe)
+        if: env.SKIP != 'true'
         run: python -m machine.feeds update
         continue-on-error: true
-      - name: The national teams' latest results (from GitHub; the brain for internationals)
-        if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
-        run: python -m machine.blackbox.nations refresh
-        continue-on-error: true
-      - name: The picture again, with tonight's new cup and European results
-        if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
-        run: python -m machine.brain refresh
-        continue-on-error: true
-      - name: Midnight run (reset, verify, scan, simulate, publish)
-        if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
-        # a second try after a minute: one flaky source must never leave the night without a board
-        run: python -m machine.finch run || { echo "The run failed once; trying again"; sleep 60; python -m machine.finch run; }
-      - name: Wikipedia, read every day (every club's manager, squad, ground; then app/wiki.json; facts only, never a pick)
-        if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full' || env.MODE == 'feeds')
-        # Admin rule: Wikipedia is read every day. One request a second; the board is already out by now.
-        run: python -m machine.feeds.wiki update || python -m machine.feeds.wiki board
-        timeout-minutes: 45
-        continue-on-error: true
-      - name: THE MEMORY (30+ seasons per club and competition, every nation since 1872; app/memory, kept on each phone)
-        if: env.SKIP != 'true' && (env.MODE == 'auto' || env.MODE == 'full')
-        # football-data.co.uk 1993/94 on, engsoccerdata cups, martj42 internationals: downloaded once into the
-        # cached data/history, only this season fetched again each night
+      - name: THE MEMORY (30+ seasons per club, every cup, every nation; app/memory, and the brain's match table)
+        if: env.SKIP != 'true' && env.MODE != 'grade'
         run: python -m machine.memory
         timeout-minutes: 45
         continue-on-error: true
-      - name: Republish today from archived odds (no API calls)
-        if: env.MODE == 'republish'
-        run: python -m machine.finch republish
-      - name: Late price check
-        if: env.MODE == 'recheck'
-        run: python -m machine.finch recheck
-      - name: Refresh the free feeds and republish (no API-Football calls)
-        if: env.MODE == 'feeds'
-        run: python -m machine.finch feeds
-      - name: Team-sheet check (confirmed XIs + fresh price, about an hour before kickoff)
-        if: env.MODE == 'teamsheet'
-        run: python -m machine.finch teamsheet
-      - name: The two tickets (CLIMB and ANCHOR; graded, and today's made once; machine/tickets.py)
+      - name: Grade what has finished, and learn from it
+        if: env.SKIP != 'true'
+        run: python -m machine.cortex grade
+        continue-on-error: true
+      - name: The day's board (every match thought through; one answer each)
+        if: env.SKIP != 'true' && env.MODE != 'grade'
+        run: python -m machine.cortex run || { echo "The run failed once; trying again"; sleep 60; python -m machine.cortex run; }
+      - name: Wikipedia, read every day (managers, squads, grounds; facts only)
+        if: env.SKIP != 'true' && env.MODE != 'grade'
+        run: python -m machine.feeds.wiki update || python -m machine.feeds.wiki board
+        timeout-minutes: 45
+        continue-on-error: true
+      - name: The two tickets (machine/tickets.py)
         if: env.SKIP != 'true'
         continue-on-error: true
         run: python -m machine.tickets
-      - name: The brain, shown to every user (app/brain.json; counts and chances only; machine/showcase.py)
-        if: env.SKIP != 'true'
-        continue-on-error: true
-        run: python -m machine.showcase
-      - name: Save the Machine's memory
+      - name: Save
         if: env.SKIP != 'true'
         run: |
           git config user.name "the-machine"
@@ -147,23 +85,4 @@ jobs:
           # Ade reads everything about to be published and redacts any secret before it leaves
           python -m machine.crew.ade gate || echo "Ade redacted a secret"
           git diff --cached --quiet || git commit -m "Machine: $MODE $(TZ=Africa/Lagos date +%F)"
-          # another job may push at the same moment: try three times before giving up
           for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; echo "push failed (try $i)"; sleep 20; done; exit 1
-      - name: Make sure the app is serving the board it just made
-        if: always() && env.SKIP != 'true'
-        run: |
-          # Cloudflare rebuilds the app on every push, but it has skipped one before (4 Dec):
-          # if the live app still shows an older board a few minutes later, push again to wake it.
-          # latest.json is internal (404 to the public): compare the picks the app serves through /api/tickets
-          SIG='import json,sys;d=json.load(sys.stdin);f=d.get("fixtures") or (d.get("board") or {}).get("relevant") or [];print(",".join(sorted(str(r.get("fixture_id"))+":"+str(r.get("id")) for r in f if r.get("id"))))'
-          MINE=$(python3 -c "$SIG" < app/latest.json)
-          for i in 1 2 3 4 5 6; do
-            sleep 60
-            LIVE=$(curl -s "https://the-machine.showemimomichael99.workers.dev/api/tickets?t=$(date +%s)" | python3 -c "$SIG" || true)
-            [ "$LIVE" = "$MINE" ] && { echo "The app serves tonight's board"; exit 0; }
-          done
-          echo "The app serves another board: redeploying"
-          git config user.name "the-machine"
-          git config user.email "the-machine@users.noreply.github.com"
-          git commit --allow-empty -m "Redeploy: the app was serving an older board"
-          git pull --rebase -X theirs && git push

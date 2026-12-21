@@ -14,8 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 STATUS = ROOT / "data" / "v1" / "feeds" / "status.json"
 # how old a feed may get before it is yellow, then red (days)
-LIMITS = {"results": (2, 5), "cups": (4, 10), "managers": (3, 8), "injuries": (2, 5), "referees": (2, 5),
-          "line-ups": (2, 5), "wiki": (1, 3)}
+LIMITS = {"results": (2, 5), "cups": (4, 10), "managers": (3, 8), "wiki": (1, 3)}
 NAMES = {"results": "League results", "cups": "Cup and European results", "managers": "Managers",
          "injuries": "Injuries and suspensions (Premier League)", "referees": "Referees", "line-ups": "Line-ups",
          "wiki": "Wikipedia (managers, squads, grounds)"}
@@ -50,58 +49,22 @@ def board() -> list[dict]:
         when = e.get("latest") or (e.get("delivered") or "")[:10]
         age = (today - date.fromisoformat(when[:10])).days if when else None
         light = "red" if age is None or age > dark else "yellow" if age > warn else "green"
-        if feed == "referees" and light == "green" and (when or "")[:10] != today.isoformat():
-            light = "yellow"     # none named for today yet: they come with the check an hour before each kickoff
         out.append({"feed": feed, "name": NAMES[feed], "light": light, "latest": when or None,
                     "detail": e.get("detail"), "checked": e.get("checked")})
     return out
 
 
 def update() -> None:
-    from . import cups, people
-    try:
-        r = cups.update()
-        record("cups", r.get("total", 0) > 0, f"{r['total']:,} matches this season, {r['added']} new", r.get("latest"))
-        print("cups", r)
-    except Exception as exc:
-        record("cups", False, f"failed: {repr(exc)[:100]}")
-        print("cups failed", repr(exc))
-    try:
-        r = people.coaches()
-        ch = r.get("changes") or []
-        if "Wikipedia" in (r.get("why") or ""):   # retired here on 19 Dec: the Wikipedia reader records "managers"
-            print("managers: read by the Wikipedia feed (machine.feeds.wiki update)")
-        else:
-            record("managers", r.get("ok", False),
-                   f"{r.get('clubs', 0)} clubs' managers checked" + ("; changes: " + ", ".join(f"{c['club']} {c['from']} to {c['to']}" for c in ch) if ch else ""),
-                   date.today().isoformat() if r.get("ok") else None)
-            print("managers", r)
-    except Exception as exc:
-        record("managers", False, f"failed: {repr(exc)[:100]}")
-    try:
-        r = people.injuries()
-        record("injuries", r.get("ok", False), f"{r.get('players', 0)} players out or doubtful at {r.get('clubs', 0)} clubs",
-               date.today().isoformat() if r.get("ok") else None)
-        print("injuries", r)
-    except Exception as exc:
-        record("injuries", False, f"failed: {repr(exc)[:100]}")
-    try:
-        from ..brain import data as D
-        from . import leagues as LG
-        h = D.load()
-        latest = str(h["date"].max().date())
-        try:                                   # this week's results from ESPN until football-data posts them
-            r = LG.update(h)
-            print("leagues", r)
-            extra = f"; {r['waiting']} newer from ESPN" + (f" ({r['unplaced']} not placed)" if r["unplaced"] else "")
-            latest = max(latest, r["latest"] or latest)
+    """Last night's league and cup results from ESPN (machine/cortex/results.py)."""
+    import pandas as pd
+    from ..cortex import results
+    got = results.update()
+    for feed, f in (("results", "league_rows_live.csv.gz"), ("cups", "cup_rows_live.csv.gz")):
+        try:
+            d = pd.read_csv(ROOT / "data" / "v1" / f)
+            record(feed, True, f"{len(d):,} matches from ESPN this season, {got.get(f, 0)} new last night", str(d.date.max())[:10])
         except Exception as exc:
-            print("leagues failed", repr(exc))
-            extra = f"; ESPN top-up failed: {repr(exc)[:60]}"
-        record("results", True, f"{len(h):,} league matches on record (football-data to {str(h['date'].max().date())})"
-               + extra, latest)
-    except Exception as exc:
-        record("results", False, f"failed: {repr(exc)[:100]}")
+            record(feed, False, f"failed: {repr(exc)[:100]}")
 
 
 if __name__ == "__main__":

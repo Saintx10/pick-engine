@@ -75,6 +75,8 @@ TM = {"FAC": "FAC", "CL": "UCL", "EL": "UEL", "UCOL": "UECL", "CDR": "CDR", "CIT
 LEGEND = __doc__.split("What a club holds", 1)[1].split('"""')[0].strip()
 
 
+FRAME = ["date", "season", "comp", "ko", "home", "away", "hg", "ag", "hg1", "ag1", "referee", "hs", "as_", "hst", "ast",
+         "hf", "af", "hc", "ac", "hy", "ay", "hr", "ar", "avg_h", "avg_d", "avg_a", "ps_h", "ps_d", "ps_a", "avg_o25", "avg_u25"]
 OFFLINE = "--offline" in sys.argv          # build from what is already downloaded (tests, local runs)
 
 
@@ -410,6 +412,7 @@ def build(refresh: bool = True) -> dict:
     m = pd.concat([tmm, lg, cups(fd, refresh)], ignore_index=True)
     m["date"] = pd.to_datetime(m["date"], errors="coerce")
     m = m.dropna(subset=["date"]).drop_duplicates(["date", "home", "away"], keep="last")
+    m[[c for c in FRAME if c in m]].sort_values("date").to_csv(CACHE / "frame.csv.gz", index=False)   # the brain's (machine/cortex)
     L = long(m)
     L["season"] = pd.to_numeric(L["season"], errors="coerce").fillna(L.date.dt.year).astype(int)
     alias = {}

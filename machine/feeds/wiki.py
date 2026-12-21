@@ -120,25 +120,16 @@ def our_clubs(days: int = 60) -> dict:
     """Every club the Machine has studied in the last `days` days (its name -> competition)."""
     out = {}
     cut = (date.today() - timedelta(days=days)).isoformat()
-    for f in sorted(glob.glob(str(ROOT / "data" / "dossiers" / "*.json"))):
+    from ..cortex.know import name
+    for f in sorted(glob.glob(str(ROOT / "data" / "picks" / "20*.json"))):    # every match on the night boards
         if Path(f).stem < cut:
             continue
-        ds = _load(Path(f), [])
-        for d in (ds if isinstance(ds, list) else ds.get("dossiers", [])):
-            comp = d.get("competition")
-            comp = comp.get("name") if isinstance(comp, dict) else comp
+        for r in _load(Path(f), {}).get("fixtures") or []:
             for side in ("home", "away"):
-                out[d[side]["name"]] = comp
-                fd = d[side].get("fd_name")
-                # only a name that really is this club (9 Dec 2026: old dossiers had Manchester United as
-                # 'Minnesota United', Internazionale as Brazil's 'Internacional')
-                from ..teams import _same_club, norm
-                if fd and (_same_club(norm(d[side]["name"]), norm(fd)) or norm(fd) == norm(_alias(d[side]["name"]))):
-                    FD_NAME[d[side]["name"]] = fd
-    for f in sorted(glob.glob(str(ROOT / "data" / "v1" / "reader" / "fixtures-*.json")))[-3:]:
-        for m in _load(Path(f), []):
-            out.setdefault(m["home"], m.get("competition"))
-            out.setdefault(m["away"], m.get("competition"))
+                out[r[side]] = r.get("competition")
+                fd = name(r[side])
+                if fd:
+                    FD_NAME[r[side]] = fd
     return out
 
 
@@ -575,16 +566,9 @@ def _alias(name: str) -> str:
 
 
 def history_name(club: str) -> str | None:
-    """The club as the match history spells it, by the careful matcher (machine/teams.match, strict)."""
-    from ..blackbox.live import history
-    from ..teams import match
-    if not _HIST:
-        h = history()
-        _HIST.extend(sorted(set(h["home"]) | set(h["away"])))
-    return match(club, _HIST, strict=True)
-
-
-_HIST: list = []
+    """The club as the memory spells it (machine/cortex/know.name: aliases, then the careful matcher)."""
+    from ..cortex.know import name
+    return name(club)
 
 
 def vacant_now() -> list:

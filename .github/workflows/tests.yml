@@ -27,8 +27,8 @@ jobs:
       - name: No undefined names or broken code (pyflakes, errors only)
         run: |
           python -m pyflakes machine thefinch tests | grep -E "undefined name|syntax|invalid|unexpected" && exit 1 || true
-      - name: The test suite (test_gather_live_paths reads football-data.co.uk live, so it runs in the night run only)
-        run: python -m pytest -q --deselect tests/test_gather_mock.py::test_gather_live_paths
+      - name: The test suite
+        run: python -m pytest -q
 
   app-and-worker:
     runs-on: ubuntu-latest
