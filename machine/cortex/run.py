@@ -224,6 +224,7 @@ def grade(days_back: int = 3) -> None:
     from ..teams import match
     from ..timeline import actual, results_on
     now, cache, W = datetime.now(timezone.utc), {}, learn.load()
+    untaught = not W["seen"]             # no lesson ever kept: matches already graded are read again for theirs
     for k in range(days_back, -1, -1):
         day = (datetime.now(TZ).date() - timedelta(days=k)).isoformat()
         path = PICKS / f"{day}.json"
@@ -235,7 +236,7 @@ def grade(days_back: int = 3) -> None:
             ko = datetime.fromisoformat(r["kickoff"])
             if not r.get("slug") and slug_of(r):
                 r["slug"] = slug_of(r)
-            if r.get("final_score") or not r.get("slug") or ko.astimezone(timezone.utc) + timedelta(hours=2, minutes=30) > now:
+            if (r.get("final_score") and not untaught) or not r.get("slug") or ko.astimezone(timezone.utc) + timedelta(hours=2, minutes=30) > now:
                 continue
             m = None
             for dd in {ko.astimezone(timezone.utc).date().isoformat(), ko.date().isoformat(),
@@ -261,11 +262,11 @@ def grade(days_back: int = 3) -> None:
             r["learned"] = learn.update(W, r, flat, late)
             changed = True
         if changed:
+            learn.save(W)                       # first: a match marked graded is never read for its lesson again
             path.write_text(json.dumps(doc, indent=1, default=float))
             if json.loads((PICKS / "latest.json").read_text()).get("date") == day:
                 (PICKS / "latest.json").write_text(path.read_text())
             public(doc)
-    learn.save(W)
 
 
 def preview(day: str | None = None) -> dict:

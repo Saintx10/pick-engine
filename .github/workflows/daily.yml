@@ -61,6 +61,7 @@ jobs:
         timeout-minutes: 45
         continue-on-error: true
       - name: Grade what has finished, and learn from it
+        id: grade
         if: env.SKIP != 'true'
         run: python -m machine.cortex grade
         continue-on-error: true
@@ -99,3 +100,6 @@ jobs:
           python -m machine.crew.ade gate || echo "Ade redacted a secret"
           git diff --cached --quiet || git commit -m "Machine: $MODE $(TZ=Africa/Lagos date +%F)"
           for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; echo "push failed (try $i)"; sleep 20; done; exit 1
+      - name: Say so when grading broke (the board is already saved; a green run must mean it learned)
+        if: always() && steps.grade.outcome == 'failure'
+        run: echo "::error::Grading and learning failed; see that step's log"; exit 1

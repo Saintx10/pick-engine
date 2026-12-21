@@ -103,6 +103,34 @@ def test_learning_trusts_threads_that_held_and_doubts_those_that_did_not():
     assert learn.held({"trail_h": 1.1}, rec["base"], {"hg": 1, "ag": 2, "trh": False}, [0, 0]) is None
 
 
+def test_grading_a_night_keeps_its_lessons(monkeypatch, tmp_path):
+    import json
+    from machine import timeline
+    from machine.cortex import run as R
+    ko = pd.Timestamp.now(tz="Africa/Lagos") - pd.Timedelta(days=1)
+    day, picks = ko.date().isoformat(), tmp_path / "picks"
+    picks.mkdir()
+    game = {"fixture_id": 1, "kickoff": ko.isoformat(), "slug": "eng.1", "home": "Arsenal", "away": "Chelsea", "final_score": None,
+            "kind": "league:even", "base": {"g": [1.4, 1.1], "y": [1.7, 1.9]}, "pick": None,
+            "lean": {"id": "1x2-home", "result": None}, "threads": [{"kind": "form", "push": {"g_h": 1.06}}]}
+    for name in (day, "latest"):
+        (picks / f"{name}.json").write_text(json.dumps({"date": day, "architecture": "cortex", "fixtures": [game]}))
+    monkeypatch.setattr(R, "PICKS", picks)
+    monkeypatch.setattr(R, "public", lambda doc: None)
+    monkeypatch.setattr(R.learn, "PATH", tmp_path / "w.json")
+    monkeypatch.setattr(timeline, "results_on", lambda slug, d: [{"home": "Arsenal", "away": "Chelsea", "cards": [], "stats": {},
+                                                                  "goals": [(10, 1, 1), (50, 2, 1), (80, 2, 2)]}])
+    seen = lambda: json.loads((tmp_path / "w.json").read_text())["seen"]
+    R.grade()
+    r = json.loads((picks / f"{day}.json").read_text())["fixtures"][0]
+    assert r["final_score"] == "2-1" and r["lean"]["result"] == "win" and seen() == {"league:even": {"form": [1, 1]}}
+    R.grade()                                                    # a match teaches once
+    assert seen() == {"league:even": {"form": [1, 1]}}
+    (tmp_path / "w.json").write_text('{"seen": {}, "w": {}}')    # graded, but its lesson was lost: read again
+    R.grade()
+    assert seen() == {"league:even": {"form": [1, 1]}}
+
+
 def test_threads_from_the_memory_are_plain_sentences():
     T = story.threads({"home": "Arsenal", "away": "Aston Villa", "comp": "E0"}, None, date(2026, 12, 21))
     assert all(isinstance(t["says"], str) and "%" not in t["says"] and t["push"] for t in T)

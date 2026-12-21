@@ -52,7 +52,7 @@ def held(push: dict, base: dict, F: dict, late: list) -> bool | None:
         if got is None or got == exp:
             continue
         votes.append((got > exp) == up)
-    return None if not votes else sum(votes) * 2 > len(votes)
+    return None if not votes else bool(sum(votes) * 2 > len(votes))      # never numpy's: the count goes to JSON
 
 
 def update(doc: dict, rec: dict, F: dict, late: list) -> int:
@@ -65,7 +65,7 @@ def update(doc: dict, rec: dict, F: dict, late: list) -> int:
         w = doc["w"].setdefault(kind, {}).get(t["kind"], 1.0)
         doc["w"][kind][t["kind"]] = round(min(max(w * math.exp(RATE if h else -RATE), LOW), HIGH), 4)
         s = doc["seen"].setdefault(kind, {}).setdefault(t["kind"], [0, 0])
-        s[0] += h
+        s[0] += int(h)
         s[1] += 1
         n += 1
     return n
