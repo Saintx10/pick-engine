@@ -21,7 +21,7 @@ import pandas as pd
 from .. import labels as LB
 from ..freefeed import CUP_SLUGS, EUROPE, FreeFeed
 from ..market import parse_odds
-from . import know as K, learn, pick, sim, story as S
+from . import know as K, learn, news, pick, sim, story as S
 from .echo import Echo
 from .ledger import Ledger
 
@@ -53,6 +53,7 @@ class Brain:
         self.day = date.fromisoformat(day)
         f = frame()
         self.L, self.E, self.W = Ledger(f, pd.Timestamp(day)), Echo(f[f.date < pd.Timestamp(day)]), learn.load()
+        self.out = news.absences()
 
     def think(self, fx: dict, quotes: dict) -> dict:
         t = fx["teams"]
@@ -60,7 +61,7 @@ class Brain:
         code = (K.club(names[0]).get("lg") or ("INT" if K.nation(names[0]) else None))
         cup = fx["league"]["id"] in {**EUROPE, **CUP_SLUGS} or code == "INT"
         m = {"home": names[0], "away": names[1], "show": (t["home"]["name"], t["away"]["name"]), "comp": code, "ko": cup,
-             "referee": fx["fixture"].get("referee"), "out": fx.get("_out") or {}}
+             "referee": fx["fixture"].get("referee"), "out": {"h": self.out.get(names[0], []), "a": self.out.get(names[1], [])}}
         P0 = S.params(m, self.L, [])
         kind = S.kind(P0["g"], code or "", m["ko"])
         T = S.threads(m, self.L, self.day)
@@ -92,7 +93,9 @@ def record(fx: dict, th: dict) -> dict:
             "story": S.tell(th["m"], th["threads"], D.get("score") or "", label,
                            S.about(sim.names(c["rule"])) if c else None, th["P1"]), "prediction": {"score": D.get("score")},
             "reads": {"o": [g("1x2-home"), g("1x2-draw"), g("1x2-away")], "over": g("over-under-over-2-5"), "btts": g("gg-ng-yes")},
-            "lam": [round(x, 2) for x in th["P1"]["g"]], "base": {k: th["P0"][k] for k in ("g", "y", "c")},
+            "lam": [round(x, 2) for x in th["P1"]["g"]], "prof": [[round(x, 3) for x in k] for k in th["P1"]["prof"]],
+            "lead": [round(x, 3) for x in th["P1"]["lead"]], "trail": [round(x, 3) for x in th["P1"]["trail"]],
+            "out": {"home": th["m"]["out"]["h"], "away": th["m"]["out"]["a"]}, "base": {k: th["P0"][k] for k in ("g", "y", "c")},
             "kind": th["kind"], "threads": th["threads"], "known": th["known"],
             "options": [option(o) for o in D.get("thoughts") or []],
             "published_at": datetime.now(TZ).isoformat(timespec="minutes")}
@@ -147,7 +150,7 @@ def live_rule(r: dict, c: dict) -> dict | None:
 def board(doc: dict) -> dict:
     def item(r, c):
         return {k: r.get(k) for k in ("fixture_id", "kickoff", "competition", "home", "away", "home_logo", "away_logo",
-                                       "final_score", "story", "reads", "lam")} | {
+                                       "final_score", "story", "reads", "lam", "prof", "lead", "trail")} | {
             "id": c.get("id"), "market": c["market"], "selection": c["selection"], "odds": c.get("min_odds"),
             "book": c.get("priced_by") if c.get("priced") else None, "label": r.get("label"),
             "p": c.get("p_said"), "result": c.get("result"), "withdrawn": bool(c.get("withdrawn")),
