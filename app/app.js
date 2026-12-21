@@ -164,7 +164,6 @@ function alertNew() {
       {body: `${c.options[0].label} · ${odd(c.options[0].odds)}. ${c.read}`, tag: "ht-" + c.fixture_id + "-" + c.at, icon: "icons/icon-192.png", data: {url: "#live"}})).catch(() => {});
 }
 // ------------------------------------------------------------ slips: lock, remember, share
-const pulseOf = k => T?.pulse?.legs?.[k] || 0;
 async function remember(keys, locked) {
   try {
     const legs = keys.map(findLeg).filter(Boolean);

@@ -44,10 +44,11 @@ Team news: Fantasy Premier League gives Premier League injuries and suspensions,
 Live alerts: one per match (its first call). Later reads wait on the LIVE screen for whoever looks.
 
 ## Blackbox (users) and Control (admin)
-- `app/index.html`, `app/core.js` (logic), `app/ui.js` (interface): BOX, PICKS, LIVE, PLAN, FINCH, CORE, with My slip
-  one tap away on the chip. Four film-tech skins (MACHINE, GRID, MOTHER, JARVIS): each phone starts on its own, picked
-  from its random number, and CORE changes it. BOX is THE SCAN, a radar of the board: each blip a match, its bearing
-  the kickoff, its distance how sure, its colour how it stands. Kemi's note sits under it.
+- The app, "Night Instrument" (rebuilt 22 Dec 2026, see `REVAMP.md`): `app/index.html` (styles), `app/core.js`,
+  `memory.js`, `plan.js`, `finch.js` (logic), `app.js` (shell: data loop, dock, sheets, gestures), and one file per
+  screen: `today.js` (the day's ring, note, tickets), `matches.js` (picks, every match, days), `match.js` (the match
+  sheet), `live.js`, `build.js` (slip, plan, history), `mind.js` (CORE sheet). Club crests everywhere; four signal
+  colours (each phone starts on its own), light or dark. Swipe a pick right to add it; swipe between tabs.
 - `/admin` (served from `worker/admin.html`, never a public file): users and analytics, the five agents,
   the security audit, the machine's internal files. Internal JSON in `app/` returns 404 to the public.
 - Slip: say how many fixtures and what it should pay ("10 fixtures 100 odds", "3 fixtures 10 odds", or just "5").

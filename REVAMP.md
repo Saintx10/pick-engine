@@ -11,7 +11,7 @@ free only; short clean code. One phase per reply.
 2. [DONE] Design plan: sources, screens, navigation, colour, type, motion, interactions
 3. [DONE] New layout, navigation, shared styles and interactions; old ones deleted
 4. [DONE] Rebuild screens, one per reply: 4a BOX [DONE] · 4b PICKS + DAYS [DONE] · 4c MATCH [DONE] · 4d LIVE [DONE] · 4e SLIP + HISTORY [DONE] · 4f PLAN [DONE] · 4g FINCH [DONE] · 4h CORE + sheets [DONE]
-5. [ ] Remove leftover old UI code; merge and deploy
+5. [DONE] Remove leftover old UI code; merge and deploy
 6. [ ] Recheck every operation on the live app and the night run; report working or broken
 7. [ ] Fix, redeploy, confirm live; final list
 
