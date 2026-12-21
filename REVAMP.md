@@ -13,7 +13,7 @@ free only; short clean code. One phase per reply.
 4. [DONE] Rebuild screens, one per reply: 4a BOX [DONE] · 4b PICKS + DAYS [DONE] · 4c MATCH [DONE] · 4d LIVE [DONE] · 4e SLIP + HISTORY [DONE] · 4f PLAN [DONE] · 4g FINCH [DONE] · 4h CORE + sheets [DONE]
 5. [DONE] Remove leftover old UI code; merge and deploy
 6. [DONE] Recheck every operation on the live app and the night run; report working or broken
-7. [ ] Fix, redeploy, confirm live; final list
+7. [DONE] Fix, redeploy, confirm live; final list
 
 ## 1. Inventory (21 Dec 2026)
 
@@ -161,3 +161,9 @@ Broken
 2. Films: none exist. 20 Dec records have no `slug` (made before the rebuild), so Femi skipped them; and a finished
    day's matches can't be opened from DAYS, so the Film tab can't be reached once a day is over.
 Not testable from here: a push reaching a phone; saving a slip code (would write test data to D1).
+
+## 7. Fixes (22 Dec 2026, build 2026-12-22.2)
+- A fixture from a backup feed now takes ESPN's league code from its league id (`slug_of` in `machine/freefeed.py`),
+  so it is followed live, gets its numbers, its result and its film. Used by the board, the results step and Femi.
+- Femi finds the league code the same way, so the 20 Dec matches get their films in tonight's run.
+- DAYS: every past match opens its match page (story, film, memory, numbers); no + on past picks.

@@ -19,6 +19,7 @@ import numpy as np
 import pandas as pd
 
 from .. import labels as LB
+from ..freefeed import slug_of
 from ..freefeed import CUP_SLUGS, EUROPE, FreeFeed
 from ..market import parse_odds
 from ..crew import kemi, tunde
@@ -87,7 +88,7 @@ def record(fx: dict, th: dict) -> dict:
     label = LB._line(c["market"], c["selection"], home, away) if c else None
     g = lambda k: round(R1.get(k, (0, 0))[0], 3)
     return {"fixture_id": fx["fixture"]["id"], "kickoff": fx["fixture"]["date"], "competition": fx["league"]["name"],
-            "competition_id": fx["league"]["id"], "slug": (fx.get("_espn") or {}).get("slug"), "home": home, "away": away,
+            "competition_id": fx["league"]["id"], "slug": (fx.get("_espn") or {}).get("slug") or slug_of({"competition_id": fx["league"]["id"]}), "home": home, "away": away,
             "home_logo": t["home"].get("logo"), "away_logo": t["away"].get("logo"), "final_score": None,
             "classification": "RELEVANT" if D.get("call") else "IRRELEVANT",
             "pick": call if D.get("call") else None, "lean": None if D.get("call") else call, "label": label,
@@ -144,9 +145,9 @@ def run(day: str | None = None) -> dict:
 # ---------------------------------------------------------------- the board the app reads
 def live_rule(r: dict, c: dict) -> dict | None:
     rule = (pick.CATALOG.get(c.get("id")) or {}).get("rule")
-    if not r.get("slug") or not rule or int(r["fixture_id"]) < 400000000:
+    if not slug_of(r) or not rule or int(r["fixture_id"]) < 400000000:
         return None
-    return {"slug": r["slug"], "event": str(r["fixture_id"]), "win": rule["win"], "push": rule.get("push"), "player": None}
+    return {"slug": slug_of(r), "event": str(r["fixture_id"]), "win": rule["win"], "push": rule.get("push"), "player": None}
 
 
 def board(doc: dict) -> dict:
@@ -232,6 +233,8 @@ def grade(days_back: int = 3) -> None:
         changed = False
         for r in doc["fixtures"]:
             ko = datetime.fromisoformat(r["kickoff"])
+            if not r.get("slug") and slug_of(r):
+                r["slug"] = slug_of(r)
             if r.get("final_score") or not r.get("slug") or ko.astimezone(timezone.utc) + timedelta(hours=2, minutes=30) > now:
                 continue
             m = None

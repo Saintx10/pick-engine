@@ -14,6 +14,7 @@ import urllib.request
 from datetime import date, timedelta
 
 from . import ROOT
+from ..freefeed import slug_of
 
 FILMS, KEEP = ROOT / "app" / "films", 14
 KIND = {"shot-on-target": "on", "shot-off-target": "off", "shot-blocked": "blocked", "corner-awarded": "corner",
@@ -63,10 +64,10 @@ def run(days: int = 2) -> int:
     for k in range(days, -1, -1):
         p = ROOT / "data" / "picks" / f"{(date.today() - timedelta(days=k)).isoformat()}.json"
         for r in (json.loads(p.read_text()).get("fixtures") or []) if p.exists() else []:
-            out = FILMS / f"{r['fixture_id']}.json"
-            if not r.get("final_score") or not r.get("slug") or out.exists():
+            out, slug = FILMS / f"{r['fixture_id']}.json", slug_of(r)
+            if not r.get("final_score") or not slug or out.exists():
                 continue
-            url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{r['slug']}/summary?event={r['fixture_id']}"
+            url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/summary?event={r['fixture_id']}"
             try:
                 with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=20) as h:
                     f = film(json.load(h), r["home"], r["away"])
