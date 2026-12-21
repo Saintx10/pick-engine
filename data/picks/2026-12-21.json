@@ -2891,8 +2891,8 @@
    },
    "base": {
     "g": [
-     0.7997774582762315,
-     2.8019104049800867
+     0.7997774582762311,
+     2.801910404980086
     ],
     "y": [
      2.531814559466579,
@@ -2940,6 +2940,7 @@
      "agree": false,
      "doubter": "ledger",
      "chance": 0.258125,
+     "p": 0.2079,
      "seen": {
       "ledger": 1.224,
       "story": 1.233
@@ -2959,6 +2960,7 @@
      "agree": true,
      "doubter": "echo",
      "chance": 0.43325,
+     "p": 0.3402,
      "seen": {
       "ledger": 1.274,
       "story": 1.259,
@@ -2979,6 +2981,7 @@
      "agree": true,
      "doubter": "echo",
      "chance": 0.470375,
+     "p": 0.3861,
      "seen": {
       "ledger": 1.183,
       "story": 1.158,
@@ -2999,6 +3002,7 @@
      "agree": false,
      "doubter": "story",
      "chance": 0.585125,
+     "p": 0.4968,
      "seen": {
       "ledger": 1.169,
       "story": 1.143
@@ -3018,6 +3022,7 @@
      "agree": false,
      "doubter": "story",
      "chance": 0.57525,
+     "p": 0.4884,
      "seen": {
       "ledger": 1.159,
       "story": 1.138
@@ -3037,6 +3042,7 @@
      "agree": true,
      "doubter": "echo",
      "chance": 0.470375,
+     "p": 0.398,
      "seen": {
       "ledger": 1.166,
       "story": 1.142,
@@ -3057,6 +3063,7 @@
      "agree": true,
      "doubter": "echo",
      "chance": 0.470375,
+     "p": 0.398,
      "seen": {
       "ledger": 1.166,
       "story": 1.142,
@@ -3077,6 +3084,7 @@
      "agree": false,
      "doubter": "story",
      "chance": 0.6105,
+     "p": 0.5141,
      "seen": {
       "ledger": 1.146,
       "story": 1.131
@@ -3089,7 +3097,75 @@
      "odds_seen": 2.2
     }
    ],
-   "published_at": "2026-12-21T18:19+01:00"
+   "ladder": [
+    {
+     "id": "over-under-under-5-5",
+     "price": 1.3,
+     "book": "SportyBet",
+     "p": 0.7957
+    },
+    {
+     "id": "match-cards-1st-half-1",
+     "price": 1.33,
+     "book": "SportyBet",
+     "p": 0.7688
+    },
+    {
+     "id": "corners-over-under-over-8-5",
+     "price": 1.34,
+     "book": "SportyBet",
+     "p": 0.7639
+    },
+    {
+     "id": "over-under-under-4-5",
+     "price": 1.66,
+     "book": "SportyBet",
+     "p": 0.6382
+    },
+    {
+     "id": "goal-bounds-0-4",
+     "price": 1.61,
+     "book": "SportyBet",
+     "p": 0.6359
+    },
+    {
+     "id": "excluded-goals-5",
+     "price": 1.61,
+     "book": "SportyBet",
+     "p": 0.6359
+    },
+    {
+     "id": "any-team-to-lead-by-3-goals-no",
+     "price": 2.2,
+     "book": "SportyBet",
+     "p": 0.5141
+    },
+    {
+     "id": "away-team-to-score-3-or-more-goals-in-a-row-no",
+     "price": 2.3,
+     "book": "SportyBet",
+     "p": 0.4968
+    },
+    {
+     "id": "1st-half-over-under-under-1-5",
+     "price": 2.2,
+     "book": "SportyBet",
+     "p": 0.4963
+    },
+    {
+     "id": "home-team-shots-on-target-o-u-over-3-5",
+     "price": 3.85,
+     "book": "SportyBet",
+     "p": 0.3193
+    },
+    {
+     "id": "1st-half-corner-range-7",
+     "price": 3.5,
+     "book": "SportyBet",
+     "p": 0.2961
+    }
+   ],
+   "published_at": "2026-12-21T18:33+01:00"
   },
   {
    "fixture_id": 401879202,
@@ -3196,8 +3272,8 @@
    },
    "base": {
     "g": [
-     1.9250425845176289,
-     1.497388629972614
+     1.9250425845176287,
+     1.4973886299726142
     ],
     "y": [
      2.616503679450378,
@@ -3237,6 +3313,7 @@
      "agree": false,
      "doubter": "ledger",
      "chance": 1.0,
+     "p": 0.6974,
      "seen": {
       "ledger": 1.569,
       "story": 1.569
@@ -3256,6 +3333,7 @@
      "agree": false,
      "doubter": "ledger",
      "chance": 1.0,
+     "p": 0.7184,
      "seen": {
       "ledger": 1.48,
       "story": 1.48
@@ -3275,6 +3353,7 @@
      "agree": false,
      "doubter": "ledger",
      "chance": 0.727125,
+     "p": 0.5139,
      "seen": {
       "ledger": 1.436,
       "story": 1.441
@@ -3294,6 +3373,7 @@
      "agree": false,
      "doubter": "ledger",
      "chance": 1.0,
+     "p": 0.75,
      "seen": {
       "ledger": 1.373,
       "story": 1.373
@@ -3313,6 +3393,7 @@
      "agree": false,
      "doubter": "ledger",
      "chance": 1.0,
+     "p": 0.8043,
      "seen": {
       "ledger": 1.239,
       "story": 1.239
@@ -3326,22 +3407,23 @@
     },
     {
      "id": "xth-goal-scored-15-min-46-60",
-     "price": 9.2,
+     "price": 9.25,
      "book": "SportyBet",
-     "worth": 1.044,
+     "worth": 1.048,
      "agree": false,
      "doubter": "ledger",
      "chance": 0.13375,
+     "p": 0.1135,
      "seen": {
-      "ledger": 1.044,
-      "story": 1.045
+      "ledger": 1.048,
+      "story": 1.05
      },
      "market": "Xth Goal Scored (15 Min)",
      "selection": "46-60",
      "p_said": 0.1338,
      "priced": true,
      "priced_by": "SportyBet",
-     "odds_seen": 9.2
+     "odds_seen": 9.25
     },
     {
      "id": "1st-half-away-team-shots-o-u-under-5-5",
@@ -3351,6 +3433,7 @@
      "agree": false,
      "doubter": "ledger",
      "chance": 0.586875,
+     "p": 0.5248,
      "seen": {
       "ledger": 1.026,
       "story": 1.029
@@ -3370,6 +3453,7 @@
      "agree": false,
      "doubter": "story",
      "chance": 0.808125,
+     "p": 0.7695,
      "seen": {
       "ledger": 1.016,
       "story": 1.016
@@ -3382,7 +3466,81 @@
      "odds_seen": 1.32
     }
    ],
-   "published_at": "2026-12-21T18:19+01:00"
+   "ladder": [
+    {
+     "id": "away-team-fouls-over-under-under-14-5",
+     "price": 1.4,
+     "book": "SportyBet",
+     "p": 0.8385
+    },
+    {
+     "id": "1st-half-away-team-fouls-total-under-6-5",
+     "price": 1.54,
+     "book": "SportyBet",
+     "p": 0.8043
+    },
+    {
+     "id": "1st-half-home-total-corners-over-1-5",
+     "price": 1.32,
+     "book": "SportyBet",
+     "p": 0.7695
+    },
+    {
+     "id": "away-team-fouls-over-under-under-13-5",
+     "price": 1.6,
+     "book": "SportyBet",
+     "p": 0.7919
+    },
+    {
+     "id": "fouls-over-under-under-24-5",
+     "price": 1.77,
+     "book": "SportyBet",
+     "p": 0.7601
+    },
+    {
+     "id": "1st-half-fouls-over-under-under-11-5",
+     "price": 1.83,
+     "book": "SportyBet",
+     "p": 0.75
+    },
+    {
+     "id": "1st-half-fouls-over-under-under-10-5",
+     "price": 2.25,
+     "book": "SportyBet",
+     "p": 0.6974
+    },
+    {
+     "id": "away-team-fouls-over-under-under-11-5",
+     "price": 2.29,
+     "book": "SportyBet",
+     "p": 0.6931
+    },
+    {
+     "id": "1st-half-shots-1x2-home",
+     "price": 2.65,
+     "book": "SportyBet",
+     "p": 0.5139
+    },
+    {
+     "id": "1st-half-next-goal-none",
+     "price": 3.6,
+     "book": "SportyBet",
+     "p": 0.2696
+    },
+    {
+     "id": "match-penalty-scored-yes",
+     "price": 3.78,
+     "book": "SportyBet",
+     "p": 0.2625
+    },
+    {
+     "id": "1st-half-1x2-away",
+     "price": 3.7,
+     "book": "SportyBet",
+     "p": 0.2616
+    }
+   ],
+   "published_at": "2026-12-21T18:33+01:00"
   },
   {
    "fixture_id": 401882765,
@@ -3401,7 +3559,7 @@
     "id": "over-under-under-3-5",
     "market": "Over/Under",
     "selection": "Under 3.5",
-    "min_odds": 1.62,
+    "min_odds": 1.59,
     "priced": true,
     "priced_by": "DraftKings",
     "p_said": 0.659,
@@ -3459,8 +3617,8 @@
    },
    "base": {
     "g": [
-     1.5826748703202447,
-     1.2233627762853057
+     1.5826748703202445,
+     1.2233627762853059
     ],
     "y": [
      2.0038165380976167,
@@ -3486,23 +3644,24 @@
    "options": [
     {
      "id": "over-under-under-3-5",
-     "price": 1.62,
+     "price": 1.59,
      "book": "DraftKings",
-     "worth": 1.013,
+     "worth": 1.004,
      "agree": false,
      "doubter": "story",
      "chance": 0.65925,
+     "p": 0.6321,
      "seen": {
-      "ledger": 1.034,
-      "story": 1.013,
-      "echo": 1.014
+      "ledger": 1.024,
+      "story": 1.004,
+      "echo": 1.004
      },
      "market": "Over/Under",
      "selection": "Under 3.5",
      "p_said": 0.6593,
      "priced": true,
      "priced_by": "DraftKings",
-     "odds_seen": 1.62
+     "odds_seen": 1.59
     },
     {
      "id": "1x2-draw",
@@ -3512,6 +3671,7 @@
      "agree": false,
      "doubter": "echo",
      "chance": 0.283875,
+     "p": 0.2645,
      "seen": {
       "ledger": 0.981,
       "story": 1.005,
@@ -3532,6 +3692,7 @@
      "agree": false,
      "doubter": "echo",
      "chance": 0.551375,
+     "p": 0.5229,
      "seen": {
       "ledger": 0.996,
       "story": 0.978,
@@ -3552,6 +3713,7 @@
      "agree": false,
      "doubter": "echo",
      "chance": 0.2675,
+     "p": 0.2581,
      "seen": {
       "ledger": 1.028,
       "story": 0.968,
@@ -3572,6 +3734,7 @@
      "agree": false,
      "doubter": "ledger",
      "chance": 0.448625,
+     "p": 0.4773,
      "seen": {
       "ledger": 0.892,
       "story": 0.911,
@@ -3586,26 +3749,28 @@
     },
     {
      "id": "over-under-over-3-5",
-     "price": 2.25,
+     "price": 2.35,
      "book": "DraftKings",
-     "worth": 0.819,
+     "worth": 0.835,
      "agree": false,
      "doubter": "ledger",
      "chance": 0.34075,
+     "p": 0.3679,
      "seen": {
-      "ledger": 0.819,
-      "story": 0.847,
-      "echo": 0.846
+      "ledger": 0.835,
+      "story": 0.865,
+      "echo": 0.864
      },
      "market": "Over/Under",
      "selection": "Over 3.5",
      "p_said": 0.3407,
      "priced": true,
      "priced_by": "DraftKings",
-     "odds_seen": 2.25
+     "odds_seen": 2.35
     }
    ],
-   "published_at": "2026-12-21T18:19+01:00"
+   "ladder": [],
+   "published_at": "2026-12-21T18:33+01:00"
   },
   {
    "fixture_id": 401885362,
@@ -3682,8 +3847,8 @@
    },
    "base": {
     "g": [
-     0.8710047506007843,
-     1.5622736062962639
+     0.8710047506007842,
+     1.5622736062962643
     ],
     "y": [
      2.4144466852426523,
@@ -3723,6 +3888,7 @@
      "agree": false,
      "doubter": "story",
      "chance": 0.150875,
+     "p": 0.1241,
      "seen": {
       "ledger": 1.284,
       "story": 1.191
@@ -3742,6 +3908,7 @@
      "agree": false,
      "doubter": "story",
      "chance": 0.195625,
+     "p": 0.1532,
      "seen": {
       "ledger": 1.24,
       "story": 1.157
@@ -3761,6 +3928,7 @@
      "agree": false,
      "doubter": "story",
      "chance": 0.5955,
+     "p": 0.5039,
      "seen": {
       "ledger": 1.174,
       "story": 1.149
@@ -3780,6 +3948,7 @@
      "agree": false,
      "doubter": "story",
      "chance": 0.290625,
+     "p": 0.2459,
      "seen": {
       "ledger": 1.148,
       "story": 1.131
@@ -3799,6 +3968,7 @@
      "agree": false,
      "doubter": "story",
      "chance": 0.15075,
+     "p": 0.1223,
      "seen": {
       "ledger": 1.154,
       "story": 1.125
@@ -3818,6 +3988,7 @@
      "agree": false,
      "doubter": "story",
      "chance": 0.6725,
+     "p": 0.5737,
      "seen": {
       "ledger": 1.139,
       "story": 1.124
@@ -3837,6 +4008,7 @@
      "agree": false,
      "doubter": "story",
      "chance": 0.494875,
+     "p": 0.4222,
      "seen": {
       "ledger": 1.143,
       "story": 1.119
@@ -3856,6 +4028,7 @@
      "agree": false,
      "doubter": "story",
      "chance": 0.399375,
+     "p": 0.3286,
      "seen": {
       "ledger": 1.151,
       "story": 1.117
@@ -3868,7 +4041,75 @@
      "odds_seen": 3.4
     }
    ],
-   "published_at": "2026-12-21T18:19+01:00"
+   "ladder": [
+    {
+     "id": "home-team-fouls-over-under-over-10-5",
+     "price": 1.45,
+     "book": "SportyBet",
+     "p": 0.8259
+    },
+    {
+     "id": "1st-half-away-o-u-under-1-5",
+     "price": 1.31,
+     "book": "SportyBet",
+     "p": 0.8121
+    },
+    {
+     "id": "shots-over-under-under-25-5",
+     "price": 1.65,
+     "book": "SportyBet",
+     "p": 0.6599
+    },
+    {
+     "id": "handicap-home-2-to-0",
+     "price": 1.8,
+     "book": "SportyBet",
+     "p": 0.6337
+    },
+    {
+     "id": "away-to-score-in-both-halves-no",
+     "price": 1.69,
+     "book": "SportyBet",
+     "p": 0.6333
+    },
+    {
+     "id": "away-team-to-score-2-or-more-goals-in-a-row-no",
+     "price": 2.28,
+     "book": "SportyBet",
+     "p": 0.5039
+    },
+    {
+     "id": "any-team-to-lead-by-2-goals-no",
+     "price": 2.2,
+     "book": "SportyBet",
+     "p": 0.5009
+    },
+    {
+     "id": "over-under-under-2-5",
+     "price": 2.2,
+     "book": "SportyBet",
+     "p": 0.4885
+    },
+    {
+     "id": "1st-half-exact-goals-0",
+     "price": 3.6,
+     "book": "SportyBet",
+     "p": 0.3284
+    },
+    {
+     "id": "next-goal-home",
+     "price": 3.8,
+     "book": "SportyBet",
+     "p": 0.2781
+    },
+    {
+     "id": "last-goal-home",
+     "price": 3.9,
+     "book": "SportyBet",
+     "p": 0.2716
+    }
+   ],
+   "published_at": "2026-12-21T18:33+01:00"
   }
  ]
 }
