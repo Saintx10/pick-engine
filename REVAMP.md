@@ -10,7 +10,7 @@ free only; short clean code. One phase per reply.
 1. [DONE] Inventory: every screen, feature and operation (below)
 2. [DONE] Design plan: sources, screens, navigation, colour, type, motion, interactions
 3. [DONE] New layout, navigation, shared styles and interactions; old ones deleted
-4. [ ] Rebuild screens, one per reply: 4a BOX [DONE] · 4b PICKS + DAYS [DONE] · 4c MATCH [DONE] · 4d LIVE [DONE] · 4e SLIP + HISTORY [DONE] · 4f PLAN [DONE] · 4g FINCH · 4h CORE + sheets
+4. [ ] Rebuild screens, one per reply: 4a BOX [DONE] · 4b PICKS + DAYS [DONE] · 4c MATCH [DONE] · 4d LIVE [DONE] · 4e SLIP + HISTORY [DONE] · 4f PLAN [DONE] · 4g FINCH [DONE] · 4h CORE + sheets
 5. [ ] Remove leftover old UI code; merge and deploy
 6. [ ] Recheck every operation on the live app and the night run; report working or broken
 7. [ ] Fix, redeploy, confirm live; final list
@@ -83,6 +83,9 @@ free only; short clean code. One phase per reply.
 - 4f done: PLAN drawing in `plan.js` rebuilt (have/target/odds per step with presets, steps + days, the rail of
   bets, Start; active: progress ring, the step's legs, share, End; over: ring + New plan). Old `data-plan` handler
   removed. `plan.js` and `finch.js` now load after `app.js` (they register ACT).
+- 4g done: FINCH drawing in `finch.js` rebuilt (ask line + chips, the slip with stake and legs that open to their five
+  checks, a match's prices with what each is worth, the record folding). Old `data-finch`/`data-fq` handlers removed;
+  `data-act` values may now contain colons.
 - Skins replaced by four signal colours (`bb-signal`, seeded per phone); old `bb-skin` ignored.
 
 ## 2. Design plan: "Night Instrument"

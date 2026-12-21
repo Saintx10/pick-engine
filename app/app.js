@@ -307,10 +307,7 @@ document.addEventListener("click", e => {
   if (on("[data-name]")) return askName();
   if ((el = on("[data-theme-set]"))) { buzz(); return setTheme(el.dataset.themeSet); }
   if ((el = on("[data-signal-set]"))) { buzz(); return setSignal(el.dataset.signalSet); }
-  if ((el = on("[data-act]"))) { buzz(); const [a, v] = el.dataset.act.split(":"); return ACT[a]?.(v, el, e); }
-  // until FINCH is rebuilt on the new parts (phase 4g)
-  if ((el = on("[data-finch]"))) { buzz(); return finchAct(el.dataset.finch); }
-  if ((el = on("[data-fq]"))) { buzz(); return finchAct("go", el.dataset.fq); }
+  if ((el = on("[data-act]"))) { buzz(); const [a, ...r] = el.dataset.act.split(":"), v = r.join(":"); return ACT[a]?.(v, el, e); }
 });
 document.addEventListener("input", e => { ACT.input?.(e.target); planType(e.target); });
 document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.dataset.enter) ACT[e.target.dataset.enter]?.(e.target.value, e.target); });
