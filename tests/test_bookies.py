@@ -30,8 +30,21 @@ def test_books_skips_a_failing_source(monkeypatch):
     ko = datetime(2026, 12, 21, 15, tzinfo=timezone.utc)
     ev = {"id": "sr:match:1", "home": "Chelsea", "away": "Aston Villa", "kickoff": ko, "league": "Premier League"}
     monkeypatch.setattr(B, "_LISTS", {})
-    monkeypatch.setattr(B, "SOURCES", (("SportyBet", lambda: [ev]), ("1xBet", lambda: 1 / 0), ("football-data", lambda: [])))
+    monkeypatch.setattr(B, "SOURCES", (("SportyBet", lambda: [ev]), ("BetKing", lambda: 1 / 0), ("football-data", lambda: [])))
     monkeypatch.setattr(B, "sportybet_markets", lambda i, h, a: [{"name": "@1X2", "values": [{"value": "Home", "odd": "2"}]}])
     monkeypatch.setattr(B.time, "sleep", lambda s: None)
     got = B.books("Chelsea", "Aston Villa", ko)
-    assert [b["name"] for b in got] == ["SportyBet"] and B.STATUS["1xBet"].startswith("failed")
+    assert [b["name"] for b in got] == ["SportyBet"] and B.STATUS["BetKing"].startswith("failed")
+
+
+def test_betking_reads_its_main_markets(monkeypatch):
+    odd = lambda n, o: {"OddAttribute": {"OddName": n}, "Outcome": {"OddOutcome": o}}
+    item = {"ItemID": 1, "ItemName": "Chelsea - Aston Villa", "ItemDate": "2026-12-21T21:00:00+01:00", "TournamentName": "Premier League",
+            "OddsCollection": [{"OddsType": {"OddsTypeName": "1X2"}, "MatchOdds": [odd("1", 1.9), odd("1", 1.9), odd("X", 3.6), odd("2", 4.1)]},
+                               {"OddsType": {"OddsTypeName": "Total Goals 2.5"}, "MatchOdds": [odd("Over", 1.7), odd("Under", 2.1)]},
+                               {"OddsType": {"OddsTypeName": "1X2 - Half-Time UP"}, "MatchOdds": [odd("1", 2.5), odd("X", 2.1), odd("2", 4.8)]}]}
+    monkeypatch.setattr(B, "_get", lambda url: [{"AreaMatches": [{"Items": [item]}, {"Items": [item]}]}])
+    (ev,) = B.betking()
+    q = M.parse_odds([{"bookmakers": [{"name": "BetKing", "bets": ev["bets"]}]}])
+    assert ev["home"] == "Chelsea" and q["1x2-home"]["best"] == 1.9 and q["1x2-home"]["books"] == 1
+    assert q["over-under-over-2-5"]["best"] == 1.7 and q["1st-half-1x2-draw"]["best"] == 2.1

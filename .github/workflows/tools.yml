@@ -8,6 +8,9 @@ on:
       cmd:
         description: "bookies-probe | bookies-shape | lore-summary"
         default: bookies-probe
+      url:
+        description: "for bookies-shape: the address to outline"
+        default: ""
 
 permissions:
   contents: read
@@ -26,17 +29,11 @@ jobs:
       - name: Run
         env:
           CMD: ${{ inputs.cmd }}
+          URL: ${{ inputs.url }}
         run: |
           case "$CMD" in
             bookies-probe) python -m machine.bookies probe ;;
-            bookies-shape) python -c "
-          from machine.bookies import _get; import json
-          d = _get('https://sportsapicdn-mobile.betking.com/api/feeds/prematch/mostpopularsports/en/1/20/48')
-          it = d[0]['AreaMatches'][0]['Items'][0]
-          print(it['ItemName'], [c['OddsType']['OddsTypeName'] + ' ' + str(c.get('SpecialBetValue')) for c in it['OddsCollection']])
-          for c in it['OddsCollection'][:3]: print(json.dumps(c)[:1800])
-          print(json.dumps(d[0]['AreaMatches'][0]['AreaMarkets'])[:2500])
-          print([a['AreaName'] for a in d[0]['Areas']], [len(x.get('Items') or []) for x in d[0]['AreaMatches']])" ;;
+            bookies-shape) python -m machine.bookies shape "$URL" ;;
             lore-summary) python -m machine.lore ;;
             *) echo "unknown command: $CMD"; exit 1 ;;
           esac

@@ -2,7 +2,7 @@
 
     1  SportyBet (Nigeria)   its own website's JSON: every market it prices for a match (hundreds), named exactly as
                              the 800+ market list was written (machine/catalog/markets.json)
-    2  1xBet (Nigeria)       its own website's JSON: the main markets
+    2  BetKing (Nigeria)     its own app's JSON: the main markets (1xBet's turns GitHub's machines away)
     3  ESPN                  DraftKings and Bet365 (machine/espnodds.py), read by the night run already
     4  football-data.co.uk   fixtures.csv: Bet365, Pinnacle and the market average for this week's league games
 
@@ -33,7 +33,6 @@ from . import teams as T
 UA = {"User-Agent": "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36",
       "Accept": "application/json, text/plain, */*"}
 SPORTY = "https://www.sportybet.com/api/ng/factsCenter"
-XBET = "https://1xbet.ng/LineFeed"
 FD = "https://www.football-data.co.uk/fixtures.csv"
 STATUS: dict = {}            # source -> "ok N" / "failed: why" (the night run records it for Bisi)
 
@@ -168,25 +167,36 @@ def sportybet_markets(event_id: str, home: str = "", away: str = "") -> list[dic
     return bets
 
 
-# ---------------------------------------------------------------- 2 1xBet
-XMARKETS = {(1, 1): ("@1X2", "Home"), (1, 2): ("@1X2", "Draw"), (1, 3): ("@1X2", "Away"),
-            (8, 4): ("@Double Chance", "Home or Draw"), (8, 5): ("@Double Chance", "Home or Away"),
-            (8, 6): ("@Double Chance", "Draw or Away"), (19, 180): ("@GG/NG", "Yes"), (19, 181): ("@GG/NG", "No")}
+# ---------------------------------------------------------------- 2 BetKing
+KING = "https://sportsapicdn-mobile.betking.com/api/feeds/prematch/mostpopularsports/en/1/500/48"
+KNAMES = {"1X2": ("@1X2", {"1": "Home", "X": "Draw", "2": "Away"}),
+          "Double Chance": ("@Double Chance", {"1X": "Home or Draw", "12": "Home or Away", "X2": "Draw or Away"}),
+          "GG/NG": ("@GG/NG", {"GG": "Yes", "NG": "No", "Yes": "Yes", "No": "No"}),
+          "Draw No Bet": ("@Draw No Bet", {"1": "Home", "2": "Away"}),
+          "1X2 - Half-Time": ("@1st Half - 1X2", {"1": "Home", "X": "Draw", "2": "Away"})}
 
 
-def onexbet() -> list[dict]:
-    d = _get(f"{XBET}/Get1x2_VZip?sports=1&count=1000&lng=en&mode=4&country=132&getEmpty=true")
-    out = []
-    for g in (d or {}).get("Value") or []:
-        bets: dict = {}
-        for e in g.get("E") or []:
-            k = XMARKETS.get((e.get("G"), e.get("T")))
-            if k:
-                bets.setdefault(k[0], []).append({"value": k[1], "odd": str(e.get("C"))})
-            elif e.get("G") == 17 and e.get("T") in (9, 10) and e.get("P"):          # total goals over / under
-                bets.setdefault("@Over/Under", []).append({"value": f"{'Over' if e['T'] == 9 else 'Under'} {e['P']:g}", "odd": str(e.get("C"))})
-        out.append({"id": g.get("I"), "home": g.get("O1"), "away": g.get("O2"), "kickoff": datetime.fromtimestamp(g.get("S", 0), tz=timezone.utc),
-                    "league": g.get("L"), "bets": [{"name": k, "values": v} for k, v in bets.items()]})
+def betking() -> list[dict]:
+    """BetKing's football list for the next two days, with its main markets (1X2, double chance, goal lines,
+    GG/NG, draw no bet, half-time 1X2)."""
+    out, seen = [], set()
+    for area in (_get(KING) or [{}])[0].get("AreaMatches") or []:
+        for it in area.get("Items") or []:
+            if it["ItemID"] in seen or " - " not in it.get("ItemName", ""):
+                continue
+            seen.add(it["ItemID"])
+            bets: dict = {}
+            for c in it.get("OddsCollection") or []:
+                name = (c.get("OddsType") or {}).get("OddsTypeName", "").replace(" UP", "")
+                for sel, odd in {(m["OddAttribute"]["OddName"], m["Outcome"]["OddOutcome"]) for m in c.get("MatchOdds") or []}:
+                    if name.startswith("Total Goals ") and sel in ("Over", "Under"):
+                        bets.setdefault("@Over/Under", []).append({"value": f"{sel} {name[12:]}", "odd": odd})
+                    elif sel in KNAMES.get(name, ("", {}))[1]:
+                        key, names = KNAMES[name]
+                        bets.setdefault(key, []).append({"value": names[sel], "odd": odd})
+            home, away = it["ItemName"].split(" - ", 1)
+            out.append({"id": it["ItemID"], "home": home, "away": away, "kickoff": datetime.fromisoformat(it["ItemDate"]),
+                        "league": it.get("TournamentName"), "bets": [{"name": k, "values": v} for k, v in bets.items()]})
     return out
 
 
@@ -220,7 +230,7 @@ def find(home: str, away: str, kickoff: datetime, events: list[dict], minutes: i
     return None
 
 
-SOURCES = (("SportyBet", sportybet), ("1xBet", onexbet), ("football-data", football_data))
+SOURCES = (("SportyBet", sportybet), ("BetKing", betking), ("football-data", football_data))
 _LISTS: dict = {}
 
 
@@ -237,7 +247,7 @@ def _lists() -> dict:
 
 
 def books(home: str, away: str, kickoff: datetime, deep: bool = True) -> list[dict]:
-    """Every bookmaker that prices this match, Nigerian first: SportyBet (every market), 1xBet, then
+    """Every bookmaker that prices this match, Nigerian first: SportyBet (every market), BetKing, then
     football-data's Bet365 / Pinnacle / average. [] when none lists it."""
     ls, out = _lists(), []
     e = find(home, away, kickoff, ls["SportyBet"])
@@ -247,9 +257,9 @@ def books(home: str, away: str, kickoff: datetime, deep: bool = True) -> list[di
             time.sleep(0.3)
         except Exception as exc:
             STATUS["SportyBet markets"] = f"failed: {repr(exc)[:120]}"
-    e = find(home, away, kickoff, ls["1xBet"])
+    e = find(home, away, kickoff, ls["BetKing"])
     if e:
-        out.append({"name": "1xBet", "bets": e["bets"]})
+        out.append({"name": "BetKing", "bets": e["bets"]})
     e = find(home, away, kickoff, ls["football-data"], minutes=24 * 60)
     if e:
         out += e["books"]
@@ -277,26 +287,12 @@ def probe() -> dict:
                     if not any(k for k in parse_odds([{"bookmakers": [{"name": "S", "bets": [b]}]}])):
                         miss.setdefault(b["name"], [v["value"] for v in b["values"]][:4])
                 rep[name]["unmapped"] = miss
+            if name == "BetKing" and ev:
+                from .market import parse_odds
+                rep[name]["mapped"] = sorted(parse_odds([{"bookmakers": [{"name": name, "bets": ev[0]["bets"]}]}]))
         except Exception as exc:
             rep[name] = {"ok": False, "why": repr(exc)[:300], "secs": round(time.time() - t, 1)}
-            if name == "1xBet":
-                try:
-                    rep[name]["body"] = str(_get(f"{XBET}/Get1x2_VZip?sports=1&count=5&lng=en&mode=4&country=132"))[:400]
-                except Exception as e2:
-                    rep[name]["body"] = repr(e2)[:200]
-    for url in CANDIDATES:                         # other Nigerian bookmakers that could stand in for 1xBet
-        try:
-            rep.setdefault("candidates", {})[url] = str(_get(url))[:300]
-        except Exception as exc:
-            rep.setdefault("candidates", {})[url] = repr(exc)[:200]
     return rep
-
-
-CANDIDATES = ["https://1xbet.com/LineFeed/Get1x2_VZip?sports=1&count=5&lng=en&mode=4&country=132",
-              "https://www.msport.com/api/ng/facts-center/query/frontend/upcoming-events?sportId=sr:sport:1&pageSize=5&pageNum=1",
-              "https://sportsapicdn-mobile.betking.com/api/feeds/prematch/mostpopularsports/en/1/5/15",
-              "https://sports.bet9ja.com/desktop/feapi/PalimpsestAjax/GetEventsInDailyBundleV3?DISP=0&v_cache_version=1",
-              "https://www.betway.com.ng/sportsapi/br/v1/BetBook/Upcoming/?countryCode=NG&sportId=soccer&Skip=0&Take=5"]
 
 
 def shape(o, dep: int = 0, key: str = "", out: list | None = None) -> list:

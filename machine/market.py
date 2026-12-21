@@ -61,7 +61,7 @@ def _catalog_index():
 
 
 BY = _catalog_index()
-LOCAL = {"SportyBet", "1xBet"}     # where our users bet: their price is the one shown (machine/bookies.py)
+LOCAL = {"SportyBet", "BetKing"}     # where our users bet: their price is the one shown (machine/bookies.py)
 DCN = {"Home/Draw": "Home or Draw", "Home/Away": "Home or Away", "Draw/Away": "Draw or Away"}
 HA = {"Home": "Home", "Away": "Away"}
 YN2 = {"Yes": "Yes", "No": "No"}
