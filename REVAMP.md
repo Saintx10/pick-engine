@@ -9,7 +9,7 @@ free only; short clean code. One phase per reply.
 ## Phases
 1. [DONE] Inventory: every screen, feature and operation (below)
 2. [DONE] Design plan: sources, screens, navigation, colour, type, motion, interactions
-3. [ ] New layout, navigation, shared styles and interactions; old ones deleted
+3. [DONE] New layout, navigation, shared styles and interactions; old ones deleted
 4. [ ] Rebuild screens, one per reply: 4a BOX · 4b PICKS + DAYS · 4c MATCH · 4d LIVE · 4e SLIP + HISTORY · 4f PLAN · 4g FINCH · 4h CORE + sheets
 5. [ ] Remove leftover old UI code; merge and deploy
 6. [ ] Recheck every operation on the live app and the night run; report working or broken
@@ -62,7 +62,12 @@ free only; short clean code. One phase per reply.
 | Night run | `daily.yml` (results, memory, grade+learn, Femi, board, early look, Wikipedia, Bisi, tickets), started by the worker cron |
 
 ### Open
-- Nothing yet.
+- Phase 3 done (22 Dec): new `index.html` (shell + all shared styles) and `app.js` (data loop, alerts, slips, navigation,
+  sheets, ripple, pull, swipe-to-add, count-up, ring, crests). `ui.js` and `lines.js` deleted. Views register in
+  `VIEWS`, sheets in `SHEETS`, actions in `ACT` (`data-act="name:value"`). Screens show a loading scan until built.
+- `plan.js` and `finch.js` still draw the old way (compat handlers in `app.js`); rebuilt in 4f and 4g.
+- `memory.js` memBlock and `core.js` ORDER are old leftovers: 4c and phase 5.
+- Skins replaced by four signal colours (`bb-signal`, seeded per phone); old `bb-skin` ignored.
 
 ## 2. Design plan: "Night Instrument"
 
