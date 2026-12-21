@@ -4,6 +4,10 @@ name: THE MEMORY (build now; the night run builds it every night too)
 # international since 1872 (martj42), written to app/memory for the phones. Run by hand after a change.
 on:
   workflow_dispatch:
+    inputs:
+      save:
+        description: "commit the result (no: a test run, the log shows the summary)"
+        default: "yes"
 
 permissions:
   contents: write
@@ -15,11 +19,11 @@ concurrency:
 jobs:
   memory:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -31,9 +35,28 @@ jobs:
           restore-keys: history-
       - run: pip install -r requirements.txt
       - run: python -m machine.memory
+      - name: What it holds
+        run: |
+          ls -la app/memory
+          python - <<'PY'
+          import json, glob
+          i = json.load(open("app/memory/index.json"))
+          print("clubs", len(i["clubs"]), "with badges", sum(1 for v in i["clubs"].values() if v[2]), "flags", len(i.get("flags", {})))
+          print("cups", len(i["cups"]))
+          for f in glob.glob("app/memory/c-E0.json"):
+              d = json.load(open(f)); a = d.get("Arsenal") or next(iter(d.values()))
+              print(a["name"], sorted(a), json.dumps({k: a.get(k) for k in ("st", "fm", "crowd", "value", "age")})[:400])
+              print((a.get("sq") or [])[:3])
+              print({k: v for k, v in a["comps"].items()}.keys())
+          m = json.load(open("app/memory/managers.json")) if glob.glob("app/memory/managers.json") else {}
+          print("managers", len(m), json.dumps(m.get("Mikel Arteta"))[:500])
+          r = json.load(open("app/memory/referees.json")) if glob.glob("app/memory/referees.json") else {}
+          print("referees", len(r), list(r.items())[:2])
+          PY
       - run: python -m thefinch.run base
         continue-on-error: true
       - name: Save
+        if: inputs.save != 'no'
         run: |
           git config user.name "the-machine"
           git config user.email "the-machine@users.noreply.github.com"
