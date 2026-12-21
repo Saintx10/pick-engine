@@ -6,8 +6,11 @@ on:
   workflow_dispatch:
     inputs:
       cmd:
-        description: "bookies-probe | lore-summary"
+        description: "bookies-probe | bookies-shape | lore-summary"
         default: bookies-probe
+      url:
+        description: "for bookies-shape: the address to outline"
+        default: ""
 
 permissions:
   contents: read
@@ -26,9 +29,11 @@ jobs:
       - name: Run
         env:
           CMD: ${{ inputs.cmd }}
+          URL: ${{ inputs.url }}
         run: |
           case "$CMD" in
             bookies-probe) python -m machine.bookies probe ;;
+            bookies-shape) python -m machine.bookies shape "$URL" ;;
             lore-summary) python -m machine.lore ;;
             *) echo "unknown command: $CMD"; exit 1 ;;
           esac
