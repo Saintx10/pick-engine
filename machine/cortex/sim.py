@@ -1,10 +1,10 @@
 """TUNDE'S SIMULATOR: a match played minute by minute, thousands of times, so every market can be read.
 
-Each minute both sides may shoot, hit the target, win a corner, foul, be caught offside, be booked or sent off,
-and score. How often depends on what the Ledger and the story expect, on the clock (each side's own goal timing)
-and on the score: a side that leads sits a little deeper, a side that trails pushes, ten men fall back. The
-facts it records are the ones the market list settles on (machine/catalog/markets.json), named as machine/grade
-and machine/timeline name them for real matches.
+Each minute both sides may shoot, hit the target, win a corner, foul, be booked or sent off, and score
+(offsides are left out: no free source records them, so the Machine has nothing to learn them from). How often
+depends on what the Ledger and the story expect, on the clock (each side's own goal timing) and on the score: a
+side that leads sits a little deeper, a side that trails pushes, ten men fall back. The facts it records are the
+ones the market list settles on (machine/catalog/markets.json), named as machine/timeline names them.
 """
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ def simulate(P: dict, n: int = 6000, seed: int = 7) -> dict:
     rng = np.random.default_rng(seed)
     z = lambda: np.zeros(n, int)
     side = lambda: [z(), z()]
-    goals, goals1, corn, corn1, shots, shots1, sot, sot1, sot2, fouls, fouls1, offs, offs1 = (side() for _ in range(13))
+    goals, goals1, corn, corn1, shots, shots1, sot, sot1, sot2, fouls, fouls1 = (side() for _ in range(11))
     yel, yel1, red, red1 = side(), side(), side(), side()
     diff, hi, lo, run, prev = z(), z(), z(), z(), z()
     runs = side()
@@ -77,15 +77,14 @@ def simulate(P: dict, n: int = 6000, seed: int = 7) -> dict:
             s = rng.poisson(r("s") * push)
             t = rng.binomial(s, min(P["t"][k] / max(P["s"][k], 1e-9), 1.0))
             f = rng.poisson(r("f") * (1.1 if late else 1.0))
-            o = rng.poisson(r("o") * push)
             heat = (1.25 if not first else 0.8) * np.where(late & (abs(diff) <= 1), 1.15, 1.0)
             y = rng.random(n) < r("y") * heat
             rr = (rng.random(n) < r("r") * heat) & (red[k] == 0)
-            shots[k] += s; sot[k] += t; fouls[k] += f; offs[k] += o; yel[k] += y; red[k] += rr
+            shots[k] += s; sot[k] += t; fouls[k] += f; yel[k] += y; red[k] += rr
             booked = y | rr
             fb[booked & (fb == 0)] = k + 1
             if first:
-                shots1[k] += s; sot1[k] += t; fouls1[k] += f; offs1[k] += o; yel1[k] += y; red1[k] += rr
+                shots1[k] += s; sot1[k] += t; fouls1[k] += f; yel1[k] += y; red1[k] += rr
                 fb1[booked & (fb1 == 0)] = k + 1
             else:
                 sot2[k] += t
@@ -95,7 +94,7 @@ def simulate(P: dict, n: int = 6000, seed: int = 7) -> dict:
     F["tg2"] = F["tg"] - F["tg1"]
     F.update(mlh=np.maximum(hi, 0), mla=np.maximum(-lo, 0), trh=lo < 0, tra=hi > 0, runh=runs[0], runa=runs[1],
              fg=fg, fgm=fgm, lg=lg, fg1=fg1, fg2=fg2, g10=early[10], g30=early[30], g50=early[50], pens=pens)
-    for name, (full, half) in {"c": (corn, corn1), "s": (shots, shots1), "st": (sot, sot1), "f": (fouls, fouls1), "o": (offs, offs1)}.items():
+    for name, (full, half) in {"c": (corn, corn1), "s": (shots, shots1), "st": (sot, sot1), "f": (fouls, fouls1)}.items():
         a = "as_" if name == "s" else f"a{name}"
         F[f"h{name}"], F[a], F[f"h{name}1"], F[f"a{name}1"] = full[0], full[1], half[0], half[1]
         F[f"t{name}"], F[f"t{name}1"] = full[0] + full[1], half[0] + half[1]

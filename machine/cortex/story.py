@@ -7,9 +7,11 @@ simulator plays with; how much each kind of thread is trusted in each kind of ma
 """
 from __future__ import annotations
 
+import re
 from datetime import date
 
 import numpy as np
+import pandas as pd
 
 from . import know as K
 from .sim import LEAD, TRAIL
@@ -56,7 +58,8 @@ def threads(m: dict, L, day: date) -> list[dict]:
                 **{f"g_{s}": 0.93 if worse else 0.96, f"g_{o}": 1.04})
         since = (p.get("club") or {}).get("manager_since")
         if since:
-            days = (day - date.fromisoformat(since[:10])).days
+            when = pd.to_datetime(str(since)[:10].replace("-00", "-01"), errors="coerce")
+            days = (pd.Timestamp(day) - when).days if not pd.isna(when) else -1
             if 0 <= days <= 70:
                 add("manager", s, f"{n} changed manager {days} days ago ({(p.get('club') or {}).get('manager')})", **{f"g_{s}": 1.04})
         seas = (p.get("seasons") or [[0]])[0]
@@ -73,10 +76,12 @@ def threads(m: dict, L, day: date) -> list[dict]:
             if comeback > 0.2 or comeback < 0.08:
                 add("character", s, f"{n} {'often come back' if comeback > 0.2 else 'rarely come back'} when behind "
                                     f"(won {st[7]} of {st[6]} after trailing)", **{f"trail_{s}": 1.1 if comeback > 0.2 else 0.92})
-            late = st[8] / max(st[8] + st[9], 1)
-            if st[8] + st[9] >= 40 and (late > 0.6 or late < 0.4):
-                add("late", s, f"{n} {'finish strongly' if late > 0.6 else 'fade late'} ({st[8]} late goals for, {st[9]} against)",
-                    **{f"late_{s}": 1.12 if late > 0.6 else 0.9})
+            r = p.get("r") or [0] * 6
+            late, usual = st[8] / max(st[8] + st[9], 1), r[4] / max(r[4] + r[5], 1)   # their share of late goals vs of all
+            if st[8] + st[9] >= 40 and abs(late - usual) > 0.08:
+                add("late", s, f"{n} {'finish strongly' if late > usual else 'fade late'}: {round(late * 10)} in 10 of the "
+                               f"late goals in their games are theirs, against {round(usual * 10)} in 10 overall",
+                    **{f"late_{s}": 1.12 if late > usual else 0.9})
         for who, share in (m.get("out") or {}).get(s, [])[:3]:
             if share >= 0.12:
                 add("absence", s, f"{n} are without {who}, who scores {round(share * 10)} in 10 of their goals",
@@ -113,7 +118,6 @@ def params(m: dict, L, T: list[dict], weights: dict | None = None) -> dict:
     P = {"g": list(d("g", (1.45, 1.15))), "s": list(d("s", (12.5, 10.5))), "t": list(d("t", (4.5, 3.8))),
          "c": list(d("c", (5.4, 4.4))), "f": list(d("f", (11.0, 11.5))), "y": list(d("y", (1.7, 1.9))),
          "r": list(d("r", (0.06, 0.07))), "lead": [LEAD, LEAD], "trail": [TRAIL, TRAIL], "pen": 0.1}
-    P["o"] = [2.0 * P["s"][0] / 12.5, 2.0 * P["s"][1] / 10.5]
     share = [min(max(e["g1"][k] / max(e["g"][k], 1e-6), 0.35), 0.55) if "g1" in e else 0.45 for k in (0, 1)]
     late = [1.0, 1.0]
     for t in T:
@@ -130,8 +134,24 @@ def params(m: dict, L, T: list[dict], weights: dict | None = None) -> dict:
     return P
 
 
-def tell(m: dict, T: list[dict], score: str, pick: str | None) -> str:
-    """The story in a few lines: the strongest threads, then how it plays out."""
-    lines = [t["says"] for t in sorted(T, key=lambda t: -max(abs(np.log(v)) for v in t["push"].values()))[:3]]
+STAT = {"g": "g", "late": "g", "trail": "g", "s": "s", "t": "s", "c": "c", "f": "f", "y": "y", "r": "y"}
+
+
+def about(names: set) -> set:
+    """What a market is about (g goals, c corners, s shots, f fouls, y cards), from the facts its rule reads."""
+    def one(n):
+        for stat, pat in (("c", r"[hatfl]c1?"), ("s", r"[hat]st?[12]?|as_1?"), ("f", r"[hat]f1?"),
+                          ("y", r"[ha]r1?|rd1?|[ha]?b[kp]1?|cd[12]?|fb1?")):
+            if re.fullmatch(pat, n):
+                return stat
+        return "g"
+    return {one(n) for n in names}
+
+
+def tell(m: dict, T: list[dict], score: str, pick: str | None, on: set | None = None) -> str:
+    """The story in a few lines: the threads that bear on the pick first, then the strongest, then how it plays out."""
+    weight = lambda t: max(abs(np.log(v)) for v in t["push"].values())
+    near = lambda t: bool(on and {STAT.get(k.split("_")[0]) for k in t["push"]} & on)
+    lines = [t["says"] for t in sorted(T, key=lambda t: (not near(t), -weight(t)))[:3]]
     end = f"It ends {score}" + (f": {pick}." if pick else ".")
     return ". ".join(lines + [end]) if lines else end

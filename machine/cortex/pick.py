@@ -18,7 +18,8 @@ import numpy as np
 
 from . import sim
 
-FLOOR, CALL, SILENT_ECHO = 1.30, 1.02, 1.06     # shortest price shown; worth needed to call; when Echo can't see it
+FLOOR, TOP, CALL, SILENT_ECHO = 1.30, 10.0, 1.02, 1.06   # price range shown; worth needed to call; when Echo is blind
+ANCHOR = 0.5    # each reading is met halfway by the bookmakers' own fair chance, so a model's noise is not an edge
 CATALOG = {e["id"]: e for e in sim.CATALOG}
 
 
@@ -38,9 +39,11 @@ def decide(R_ledger: dict, R_story: dict, R_echo: dict, quotes: dict | None, F_s
             if quotes:                       # a priced match: only priced markets are thought about
                 continue
             price, book = (1 - cs[1]) / max(cs[0], 1e-9), None       # the Machine's own fair price
-        if price < FLOOR or price > 15:
+        if price < FLOOR or price > TOP:
             continue
         reads = {"ledger": R_ledger.get(cid), "story": cs, "echo": R_echo.get(cid)}
+        if q and q.get("novig"):
+            reads = {k: v and (ANCHOR * v[0] + (1 - ANCHOR) * q["novig"] * (1 - v[1]), v[1]) for k, v in reads.items()}
         worth = {k: _worth(v, price) for k, v in reads.items() if v}     # with its own (fair) price, the story's is 1
         low, need = min(worth.values()), CALL if "echo" in worth else SILENT_ECHO
         doubter = min(worth, key=worth.get)

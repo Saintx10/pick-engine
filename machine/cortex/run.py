@@ -89,7 +89,7 @@ def record(fx: dict, th: dict) -> dict:
             "home_logo": t["home"].get("logo"), "away_logo": t["away"].get("logo"), "final_score": None,
             "classification": "RELEVANT" if D.get("call") else "IRRELEVANT",
             "pick": call if D.get("call") else None, "lean": None if D.get("call") else call, "label": label,
-            "story": S.tell(th["m"], th["threads"], D.get("score") or "", label), "prediction": {"score": D.get("score")},
+            "story": S.tell(th["m"], th["threads"], D.get("score") or "", label, S.about(sim.names(c["rule"])) if c else None), "prediction": {"score": D.get("score")},
             "reads": {"o": [g("1x2-home"), g("1x2-draw"), g("1x2-away")], "over": g("over-under-over-2-5"), "btts": g("gg-ng-yes")},
             "lam": [round(x, 2) for x in th["P1"]["g"]], "base": {k: th["P0"][k] for k in ("g", "y", "c")},
             "kind": th["kind"], "threads": th["threads"], "known": th["known"],
