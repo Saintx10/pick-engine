@@ -34,6 +34,12 @@ KEEP = {"Date": "date", "Time": "time", "HomeTeam": "home", "AwayTeam": "away",
         "PC>2.5": "ps_o25", "PC<2.5": "ps_u25"}
 
 
+
+def day(col: pd.Series) -> pd.Series:
+    """football-data writes 10/08/2018 (day first); a saved copy may hold 2018-08-10, which dayfirst would swap."""
+    iso = col.astype(str).str.match(r"\d{4}-")
+    return pd.to_datetime(col.where(iso), errors="coerce").fillna(pd.to_datetime(col.where(~iso), dayfirst=True, errors="coerce", format="mixed"))
+
 def read_any(path) -> pd.DataFrame:
     """football-data files are mostly UTF-8, a few older ones Windows-1252."""
     try:
@@ -58,7 +64,7 @@ def fetch(league: str, season: str, refresh: bool = False) -> pd.DataFrame:
     raw = read_any(path)
     df = raw[[c for c in KEEP if c in raw.columns]].rename(columns=KEEP)
     df = df.dropna(subset=["home", "away", "hg", "ag"])
-    df["date"] = pd.to_datetime(df["date"], dayfirst=True, errors="coerce")
+    df["date"] = day(df["date"])
     df["league"], df["season"] = league, season
     return df
 
@@ -76,7 +82,7 @@ def fetch_extra(code: str, refresh: bool = False, first: int = 2019) -> pd.DataF
                              "AvgCH": "avg_h", "AvgCD": "avg_d", "AvgCA": "avg_a"})
     df = df[[c for c in ("date", "time", "home", "away", "hg", "ag", "ps_h", "ps_d", "ps_a",
                          "avg_h", "avg_d", "avg_a", "Season") if c in df.columns]]
-    df["date"] = pd.to_datetime(df["date"], dayfirst=True, errors="coerce")
+    df["date"] = day(df["date"])
     df = df.dropna(subset=["home", "away", "hg", "ag", "date"])
     df = df[df["date"].dt.year >= first]
     df["league"], df["season"] = code, df.pop("Season").astype(str)
