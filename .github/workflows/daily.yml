@@ -116,7 +116,7 @@ jobs:
         # football-data.co.uk 1993/94 on, engsoccerdata cups, martj42 internationals: downloaded once into the
         # cached data/history, only this season fetched again each night
         run: python -m machine.memory
-        timeout-minutes: 30
+        timeout-minutes: 45
         continue-on-error: true
       - name: Republish today from archived odds (no API calls)
         if: env.MODE == 'republish'

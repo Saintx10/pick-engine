@@ -25,10 +25,25 @@ What a club holds (the legend is written into app/memory/index.json for the app)
   h2h   every opponent met in the league: [n, w, d, l, gf, ga, last five results]
   pl    this season's scorers: [name, goals, matches, shots]
   club  Wikipedia: manager, manager since, ground, city, capacity, founded
+  logo  the club's badge (ESPN)
+  bh    behaviour, from every match: rest [3 days or fewer, 6 days or more] each [n, w, d, l, gf, ga];
+        after a win / after a draw / after a loss, the next match [n, w, d, l, gf, ga];
+        against the league's top third / middle third / bottom third (that season's final table);
+        season phase (first, middle, last third of the league season), points a game;
+        volatility: [spread of the goal difference, share of matches decided by one goal]
+  st    game states since 2012 (Transfermarkt): [scored first n, won; conceded first n, not lost; led n, lost;
+        trailed n, won; late goals for, late goals against]
+  fm    formations since 2012: [shape, n, w, d, l]
+  crowd average home crowd; value the squad's value in euros; age the squad's average age (July 2026)
+  sq    the squad, each player's record since 2012 (see index.json "players")
+Also written: managers.json (every manager with 20+ games: spells, home, away, big games, knockouts, game
+states, formations, first change minute, cards) and referees.json (games, cards, reds, penalties a game,
+home / draw / away, goals a game).
 """
 from __future__ import annotations
 
 import glob
+from collections import Counter
 import gzip
 import hashlib
 import json
@@ -40,7 +55,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from . import badges as BD
 from . import history as H
+from . import lore as LO
 from . import teams as T
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -53,6 +70,8 @@ NATIONS = f"{GH}/martj42/international_results/master/" + "{f}.csv"
 CUPS = {"FAC": "FA Cup", "EFLC": "League Cup", "UCL": "Champions League", "UEL": "Europa League",
         "UECL": "Conference League", "CDR": "Copa del Rey", "CIT": "Coppa Italia", "DFB": "DFB-Pokal",
         "SFA": "Scottish Cup", "KNVB": "KNVB Cup", "CDF": "Coupe de France", "TP": "Taca de Portugal"}
+TM = {"FAC": "FAC", "CL": "UCL", "EL": "UEL", "UCOL": "UECL", "CDR": "CDR", "CIT": "CIT", "DFB": "DFB",
+      "SFA": "SFA", "NLP": "KNVB"}                 # Transfermarkt's code for a cup we already hold under our own
 LEGEND = __doc__.split("What a club holds", 1)[1].split('"""')[0].strip()
 
 
@@ -295,6 +314,27 @@ def _h2h(g: pd.DataFrame, opps: set) -> dict:
     return out
 
 
+def _r(s: pd.DataFrame) -> list:
+    w, d = _i((s.res > 0).sum()), _i((s.res == 0).sum())
+    return [len(s), w, d, len(s) - w - d, _i(s.gf.sum()), _i(s.ga.sum())]
+
+
+def behaviour(g: pd.DataFrame, pos: dict) -> dict:
+    """How a club behaves beyond its record: rest, reaction to the last result, opponent class, season phase,
+    volatility. g is one club's matches in date order; pos {(team, season, league): position, of n}."""
+    rest = g.date.diff().dt.days
+    prev = g.res.shift()
+    lg = g[~g.comp.isin(CUPS) & ~g.comp.astype(str).str.startswith("tm:")]
+    tier = np.array([(lambda x: None if x is None else min(2, int(3 * (x[0] - 1) / x[1])))(pos.get((o, s, c))) for o, s, c in zip(lg.opp, lg.season, lg.comp)], dtype=object)
+    k = lg.groupby(["season", "comp"]).cumcount() / lg.groupby(["season", "comp"]).res.transform("size")
+    pts = np.where(lg.res > 0, 3, np.where(lg.res == 0, 1, 0))
+    ppg = [round(float(pts[(k >= a) & (k < b)].mean()), 2) if ((k >= a) & (k < b)).any() else None for a, b in ((0, 1 / 3), (1 / 3, 2 / 3), (2 / 3, 1.01))]
+    gd = g.gf - g.ga
+    return {"rest": [_r(g[rest <= 3]), _r(g[rest >= 6])], "after": [_r(g[prev > 0]), _r(g[prev == 0]), _r(g[prev < 0])],
+            "tier": [_r(lg[tier == t]) for t in (0, 1, 2)], "phase": ppg,
+            "vol": [round(float(gd.std()), 2) if len(gd) > 1 else None, round(float((gd.abs() == 1).mean()), 3) if len(gd) else None]}
+
+
 def base(L: pd.DataFrame) -> dict:
     """Each competition's ordinary match over the last ten seasons (home side's view)."""
     h = L[(L.v == "H") & (L.season >= L.season.max() - 10)]
@@ -308,6 +348,18 @@ def base(L: pd.DataFrame) -> dict:
 
 
 # ---------------------------------------------------------------- nations
+CONF = [("CAF", "Africa"), ("UEFA", "UEFA|Euro"), ("CONMEBOL", "Copa Am|CONMEBOL"), ("AFC", "AFC|Asia"),
+        ("CONCACAF", "CONCACAF|Gold Cup"), ("OFC", "Oceania|OFC")]
+
+
+def _conf(g: pd.DataFrame) -> str | None:
+    """The confederation, from the tournaments a nation has played in the last 20 years."""
+    c = g[g.date >= g.date.max() - pd.Timedelta(days=20 * 365)].comp.astype(str)
+    n = {k: int(c.str.contains(rx).sum()) for k, rx in CONF}
+    best = max(n, key=n.get)
+    return best if n[best] else None
+
+
 def nations(refresh: bool = False) -> dict:
     res = pd.read_csv(_get(NATIONS.format(f="results"), CACHE / "nations_results.csv", refresh), parse_dates=["date"])
     gs = pd.read_csv(_get(NATIONS.format(f="goalscorers"), CACHE / "nations_goalscorers.csv", refresh), parse_dates=["date"])
@@ -321,7 +373,7 @@ def nations(refresh: bool = False) -> dict:
     for team, g in L.groupby("team"):
         if len(g) < 20:
             continue
-        top = g.comp.value_counts().index[:8]
+        top = [c for c, n in g.comp.value_counts().items() if n >= 3]     # every tournament it has played
         mine = gs[gs.team == team].dropna(subset=["minute"])
         bf = np.bincount(np.minimum(mine.minute // 15, 5).astype(int), minlength=6)[:6].tolist()
         theirs = gs[((gs.home_team == team) | (gs.away_team == team)) & (gs.team != team)].dropna(subset=["minute"])
@@ -329,7 +381,7 @@ def nations(refresh: bool = False) -> dict:
         fs = [first.get((r.date, r.team if r.v != "A" else r.opp, r.opp if r.v != "A" else r.team)) for r in g.itertuples()]
         sf = g[[f == team for f in fs]]; cf = g[[f not in (None, team) for f in fs]]
         top_s = mine[~mine.own_goal.astype(str).eq("True")].scorer.value_counts()
-        out[team] = {"name": team, **rec(g), "first": int(g.date.min().year),
+        out[team] = {"name": team, **rec(g), "first": int(g.date.min().year), "conf": _conf(g), "bh": behaviour(g, {}),
                      "comps": {c: rec(g[g.comp == c]) for c in top},
                      "years": [[int(y), *rec(s)["r"]] for y, s in g[g.date >= g.date.max() - pd.Timedelta(days=30 * 365)].groupby(g.date.dt.year)],
                      "tm": {"n": len(sf) + len(cf), "first": [len(sf), _i((sf.res > 0).sum())], "cfirst": [len(cf), _i((cf.res >= 0).sum())], "bf": bf, "ba": ba},
@@ -345,7 +397,16 @@ def build(refresh: bool = True) -> dict:
     OUT.mkdir(parents=True, exist_ok=True)
     lg = leagues(refresh)
     fd = sorted(set(lg.home.dropna()) | set(lg.away.dropna()))
-    m = pd.concat([lg, cups(fd, refresh)], ignore_index=True)
+    lore = {}
+    try:                                         # players, managers, referees, every cup since 2012 (CC0)
+        lg["date"] = pd.to_datetime(lg["date"], errors="coerce")
+        lore = LO.build(lg, refresh=False) if (OFFLINE and LO.ready()) or not OFFLINE else {}
+    except Exception as exc:
+        print("memory: the lore did not load", repr(exc)[:200])
+    tmm = lore.get("matches", pd.DataFrame())
+    if len(tmm):
+        tmm["comp"] = tmm["comp"].map(lambda c: TM.get(c[3:], c))
+    m = pd.concat([tmm, lg, cups(fd, refresh)], ignore_index=True)
     m["date"] = pd.to_datetime(m["date"], errors="coerce")
     m = m.dropna(subset=["date"]).drop_duplicates(["date", "home", "away"], keep="last")
     L = long(m)
@@ -356,11 +417,16 @@ def build(refresh: bool = True) -> dict:
         alias.update(dict(zip(r.home_espn, r.home))); alias.update(dict(zip(r.away_espn, r.away)))
     tm, pl = timing(alias)
     wk = wiki()
-    tables, spells = table(L[~L.comp.isin(CUPS)]), eras(L, wk)
+    cupset = set(CUPS) | set(L.comp[L.comp.astype(str).str.startswith("tm:")].unique())
+    tables, spells = table(L[~L.comp.isin(cupset)]), eras(L, wk)
+    size = Counter((s, c) for (_, s, c) in tables)                  # (team, season, league): (position, of n)
+    pos = {(t, s, c): (v[0], size[(s, c)]) for (t, s, c), v in tables.items()}
+    logos, flags = BD.collect(fd, alias) if not OFFLINE else ({}, {})
     now = int(L.season.max())
-    cur = L[(L.season >= now - 2) & ~L.comp.isin(CUPS)]
+    cur = L[(L.season >= now - 2) & ~L.comp.isin(cupset)]
     home_lg = cur.sort_values("date").groupby("team").comp.last()      # the league each club plays in now
-    files, index = {}, {"built": date.today().isoformat(), "legend": LEGEND, "cups": CUPS,
+    files, index = {}, {"built": date.today().isoformat(), "legend": LEGEND, "players": LO.PLAYER,
+                        "cups": {**CUPS, **{k: v for k, v in (lore.get("comps") or {}).items() if k[3:] not in TM}},
                         "leagues": {**H.LEAGUES, **H.EXTRA}, "base": base(L), "clubs": {}}
     aka = {}
     for e, f in alias.items():
@@ -377,6 +443,11 @@ def build(refresh: bool = True) -> dict:
         p["seasons"] = sorted([[s, c, *v] for (t, s, c), v in tables.items() if t == team], reverse=True)
         p["eras"], p["tm"], p["pl"] = spells.get(team, []), tm.get(team), pl.get(team, [])
         p["form"] = _form(g)
+        p["bh"] = behaviour(g, pos)
+        p["logo"] = logos.get(team)
+        p.update({k: v for k, v in ((lore.get("clubs") or {}).get(team) or {}).items() if v is not None})
+        if (lore.get("players") or {}).get(team):
+            p["sq"] = lore["players"][team]
         w = wk.get(team) or {}
         if w:
             p["club"] = {k: w.get(k) for k in ("manager", "manager_since", "ground", "city", "capacity", "league")}
@@ -384,13 +455,17 @@ def build(refresh: bool = True) -> dict:
             aka.setdefault(team, set()).update(n for n in [w.get("en_page"), *(w.get("names") or [])] if n and len(n) > 3)
         p["h2h"] = _h2h(g, set(cur[cur.comp == lgc].team))
         files.setdefault(lgc, {})[team] = p
-        index["clubs"][team] = [lgc, sorted(aka.get(team, set()) - {team})]
+        index["clubs"][team] = [lgc, sorted(aka.get(team, set()) - {team}), logos.get(team)]
     sizes = {}
     for lgc, clubs in files.items():
         sizes[f"c-{lgc}.json"] = _write(OUT / f"c-{lgc}.json", clubs)
     nat = nations(refresh)
     sizes["nations.json"] = _write(OUT / "nations.json", nat)
     index["nations"] = sorted(nat)
+    index["flags"] = {k: v for k, v in flags.items() if k in nat}
+    for k, f in (("managers", "managers.json"), ("referees", "referees.json")):
+        if lore.get(k):
+            sizes[f] = _write(OUT / f, lore[k])
     index["files"] = sizes
     _write(OUT / "index.json", index)
     print("memory:", len(index["clubs"]), "clubs,", len(nat), "nations,", len(L) // 2, "matches,",
