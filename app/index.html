@@ -81,7 +81,7 @@ h1{font:700 30px/1.1 var(--sans);letter-spacing:-.03em;margin:10px 0 18px}
   transition:transform .2s var(--ease),background .2s,border-color .3s;touch-action:pan-y}
 .cap .mid{flex:1;min-width:0}.cap .end{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
 .cap.live{border-color:color-mix(in srgb,var(--sig) 45%,transparent);animation:glow 2.4s ease-in-out infinite}
-.cap.win{border-color:color-mix(in srgb,var(--win) 45%,transparent)}.cap.lose{border-color:color-mix(in srgb,var(--lose) 40%,transparent)}
+.cap.win,.cap.lose{color:var(--ink)}.cap.win{border-color:color-mix(in srgb,var(--win) 45%,transparent)}.cap.lose{border-color:color-mix(in srgb,var(--lose) 40%,transparent)}
 .cap.flash{animation:flash .9s var(--ease)}
 @keyframes glow{50%{box-shadow:0 0 0 1px color-mix(in srgb,var(--sig) 30%,transparent),0 0 24px -6px var(--sig)}}
 @keyframes flash{30%{background:color-mix(in srgb,var(--sig) 22%,transparent)}}
@@ -185,5 +185,6 @@ body.under .app{transform:scale(.96);opacity:.6;transition:transform .4s var(--e
 <script src="finch.js"></script>
 <script src="app.js"></script>
 <script src="today.js"></script>
+<script src="matches.js"></script>
 </body>
 </html>
