@@ -598,6 +598,12 @@ def vacant_now() -> list:
     return out
 
 
+def managers_read_today() -> int:
+    """How many clubs' managers Wikipedia gave in the last day (the "managers" light on the feed board)."""
+    cut = (datetime.now(timezone.utc) - timedelta(days=1)).isoformat()
+    return sum(1 for v in _load(CLUBS, {}).values() if v.get("manager") and (v.get("read") or "") >= cut)
+
+
 def managers_now(days: int = 3) -> dict:
     """club (as the match history spells it) -> today's manager by Wikipedia, read in the last few days."""
     cut = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
@@ -687,6 +693,9 @@ if __name__ == "__main__":
                                      f"{r.get('read', 0)} of {r.get('clubs', 0)} clubs read; {r.get('changes', 0)} changes")
                    + (f"; {len(r['unfound'])} clubs not found" if r.get("unfound") else ""),
                    date.today().isoformat() if r["ok"] else None)
+            if r["ok"] and not r.get("refused_today"):    # managers come from here since 19 Dec (feeds/people.coaches retired)
+                n = managers_read_today()
+                record("managers", n > 0, f"{n} clubs' managers read from Wikipedia", date.today().isoformat() if n else None)
             print(json.dumps(r, ensure_ascii=False)[:3000])
         except Exception as exc:
             record("wiki", False, f"failed: {repr(exc)[:100]}")

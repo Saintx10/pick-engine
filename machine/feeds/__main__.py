@@ -71,10 +71,13 @@ def update() -> None:
     try:
         r = people.coaches()
         ch = r.get("changes") or []
-        record("managers", r.get("ok", False),
-               f"{r.get('clubs', 0)} clubs' managers checked" + ("; changes: " + ", ".join(f"{c['club']} {c['from']} to {c['to']}" for c in ch) if ch else ""),
-               date.today().isoformat() if r.get("ok") else None)
-        print("managers", r)
+        if "Wikipedia" in (r.get("why") or ""):   # retired here on 19 Dec: the Wikipedia reader records "managers"
+            print("managers: read by the Wikipedia feed (machine.feeds.wiki update)")
+        else:
+            record("managers", r.get("ok", False),
+                   f"{r.get('clubs', 0)} clubs' managers checked" + ("; changes: " + ", ".join(f"{c['club']} {c['from']} to {c['to']}" for c in ch) if ch else ""),
+                   date.today().isoformat() if r.get("ok") else None)
+            print("managers", r)
     except Exception as exc:
         record("managers", False, f"failed: {repr(exc)[:100]}")
     try:
