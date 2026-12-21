@@ -125,8 +125,9 @@ class FreeFeed:
 
     # ------------------------------------------------------------ odds
     def odds(self, fixture: int) -> list:
-        """Real prices from ESPN's match summary (DraftKings, Bet365): free, no key (machine/espnodds.py)."""
-        from . import espnodds
+        """Real prices, free and keyless: Nigerian bookmakers first (machine/bookies.py), then ESPN's DraftKings
+        and Bet365 (machine/espnodds.py) and football-data.co.uk. Each source that fails is skipped."""
+        from . import bookies, espnodds
         f = None
         for d in (self.day, (date.fromisoformat(self.day) + timedelta(days=1)).isoformat()):
             f = next((x for x in self.fixtures(d) if x["fixture"]["id"] == int(fixture)), None)
@@ -135,10 +136,18 @@ class FreeFeed:
         e = (f or {}).get("_espn") or {}
         if not e.get("id"):
             return []
-        p = self.cache / f"espnodds_{e['id']}.json"
+        p = self.cache / f"odds_{e['id']}.json"
         if p.exists():
             return json.loads(p.read_text())
-        out = espnodds.odds(e["slug"], e["id"])
+        t = f["teams"]
+        try:
+            local = bookies.books(t["home"]["name"], t["away"]["name"], datetime.fromisoformat(f["fixture"]["date"]))
+        except Exception as exc:
+            print(f"[bookies] {fixture}: {exc}")
+            local = []
+        espn = espnodds.odds(e["slug"], e["id"])
+        found = local + [b for item in espn for b in item.get("bookmakers", [])]
+        out = [{"bookmakers": found}] if found else []
         p.write_text(json.dumps(out))
         return out
 

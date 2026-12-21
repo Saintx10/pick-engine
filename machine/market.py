@@ -61,6 +61,7 @@ def _catalog_index():
 
 
 BY = _catalog_index()
+LOCAL = {"SportyBet", "1xBet"}     # where our users bet: their price is the one shown (machine/bookies.py)
 DCN = {"Home/Draw": "Home or Draw", "Home/Away": "Home or Away", "Draw/Away": "Draw or Away"}
 HA = {"Home": "Home", "Away": "Away"}
 YN2 = {"Yes": "Yes", "No": "No"}
@@ -247,7 +248,8 @@ def _power(odds: list[float]) -> list[float]:
 
 
 def parse_odds(odds_response: list) -> dict:
-    """-> {catalog_id: {"best", "median", "books", "novig"}}. The no-vig chance is
+    """-> {catalog_id: {"best", "top", "median", "books", "book", "novig"}}. "best" is the price shown: a Nigerian
+    bookmaker's when one prices it, else the highest ("top"). The no-vig chance is
     worked out inside each bookmaker's own complete set of outcomes, then the
     median is taken across bookmakers."""
     quotes, novig, who = defaultdict(list), defaultdict(list), {}
@@ -285,11 +287,12 @@ def parse_odds(odds_response: list) -> dict:
                         if not cid:
                             continue
                         quotes[cid].append(odd)
-                        if odd > who.get(cid, (0, ""))[0]:
-                            who[cid] = (odd, bk.get("name") or "")
+                        rank = (bk.get("name") in LOCAL, odd)          # a Nigerian bookmaker's price first, then the best
+                        if rank > who.get(cid, ((False, 0), ""))[0]:
+                            who[cid] = (rank, bk.get("name") or "")
                         if fair is not None:
                             novig[cid].append(fair[i])
-    return {k: {"best": max(v), "median": round(float(np.median(v)), 3), "books": len(v), "book": who.get(k, (0, ""))[1],
+    return {k: {"best": who[k][0][1], "top": max(v), "median": round(float(np.median(v)), 3), "books": len(v), "book": who[k][1],
                 "novig": float(np.median(novig[k])) if novig.get(k) else None}
             for k, v in quotes.items()}
 
