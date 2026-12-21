@@ -1,6 +1,6 @@
 // Network first for today's data, cache as a fallback so the app opens offline.
 const C = "blackbox-v53";
-self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(["./", "index.html", "core.js", "memory.js", "plan.js", "finch.js", "app.js", "today.js", "matches.js", "match.js", "live.js", "icon.svg", "manifest.webmanifest", "icons/icon-192.png", "icons/apple-180.png"]))); });
+self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(["./", "index.html", "core.js", "memory.js", "plan.js", "finch.js", "app.js", "today.js", "matches.js", "match.js", "live.js", "build.js", "icon.svg", "manifest.webmanifest", "icons/icon-192.png", "icons/apple-180.png"]))); });
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C && k !== "bb-memory").map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {
   const path = new URL(e.request.url).pathname;

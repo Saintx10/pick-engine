@@ -108,7 +108,7 @@ h1{font:700 30px/1.1 var(--sans);letter-spacing:-.03em;margin:10px 0 18px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 22px;border-radius:99px;background:var(--glass2);font:600 15px/1 var(--sans);transition:transform .2s var(--spring),background .2s}
 .btn.go{background:var(--sig);color:var(--sig-ink)}.btn.wide{width:100%}.btn:disabled{opacity:.4}
 .btn.warn{background:color-mix(in srgb,var(--lose) 18%,transparent);color:var(--lose)}
-.row{display:flex;gap:10px;align-items:center}.row.eq{align-items:stretch}.row>.cr,.row>.pair{flex:none}.row>*{flex:1}
+.row{display:flex;gap:10px;align-items:center}.row.eq{align-items:stretch}.row>.cr,.row>.pair{flex:none}.row>.panel+.panel,.row>.cap+.cap{margin-top:0}.row>*{flex:1}
 .add{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--edge);display:grid;place-items:center;font:500 22px/1 var(--sans);color:var(--dim);transition:transform .3s var(--spring),background .2s,color .2s}
 .add.in{background:var(--sig);border-color:var(--sig);color:var(--sig-ink);transform:rotate(45deg)}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--pad));padding:2px var(--pad) 6px}.chips::-webkit-scrollbar{display:none}
@@ -188,5 +188,6 @@ body.under .app{transform:scale(.96);opacity:.6;transition:transform .4s var(--e
 <script src="matches.js"></script>
 <script src="match.js"></script>
 <script src="live.js"></script>
+<script src="build.js"></script>
 </body>
 </html>

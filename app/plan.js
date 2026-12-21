@@ -120,7 +120,7 @@ function planHtml() {
   return (!p ? planSetup() : p.state === "on" ? planActive(p) : planOver(p))
     + `<div class="sec"><span class="k">OR ONE SLIP</span></div><button class="card next press" data-go="slip"><div><div class="k">MY SLIP</div><div class="m">Fixtures and odds: it builds the slip</div></div><div class="t num">›</div></button>`;
 }
-function renderPlan() { const y = window.scrollY; $("#s-plan").innerHTML = planHtml(); window.scrollTo(0, y); }
+const renderPlan = () => render();
 function planCard() {
   const p = plan(); if (!p || p.state !== "on") return "";
   const s = curStep(p);
