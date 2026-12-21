@@ -30,6 +30,8 @@ lean), two tickets, and live calls while matches are played. Users see the **Bla
 
 Prices come Nigerian bookmakers first: SportyBet (every market), then BetKing. ESPN (DraftKings, Bet365) and football-data.co.uk are the fallbacks (`machine/bookies.py`). The history comes from `machine/memory.py`, which draws on football-data.co.uk since 1993, Transfermarkt's open dataset, ESPN and Wikipedia.
 
+Team news: Fantasy Premier League gives Premier League injuries and suspensions, and each missing player's goals weigh the story (`machine/cortex/news.py`). No free injury list exists for other leagues; ESPN's line-ups show on each match's page about an hour before kickoff. Live matches are read from ESPN, which has a second address, then from LiveScore's public feed for anything ESPN misses. The live reading plays the rest of the match from the brain's own numbers: each side's goals, when it scores, and how it plays ahead and behind.
+
 ## Blackbox (users) and Control (admin)
 - `app/index.html`, `app/core.js` (logic), `app/ui.js` (interface): BOX, PICKS, LIVE, PLAN, CORE, with My slip one tap
   away on the chip. BOX shows the brain itself (`app/brain.js`): every pick orbits the cube, the futures it ran stream

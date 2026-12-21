@@ -13,7 +13,7 @@ import ADMIN_HTML from "./admin.html";
 // ------------------------------------------------------------------ helpers
 // The worker's own version, raised with every change to it, and the app's (app/sw.js). /api/version shows both,
 // so a deploy can be checked on the live site without the Cloudflare dashboard.
-const BUILD = "2026-12-21.1", APP_CACHE = "blackbox-v50";
+const BUILD = "2026-12-21.2", APP_CACHE = "blackbox-v50";
 
 async function cachedFetch(url, ttl, ctx, as = "json") {
   const key = new Request("https://vigil-cache.internal/" + encodeURIComponent(url));
@@ -125,6 +125,18 @@ function liveFacts(e) {
     else if (x.yellowCard || x.redCard) cards.push([mi, half, t, !!x.redCard]);
   }
   goals.sort((a, b) => a[1] - b[1] || a[0] - b[0]); cards.sort((a, b) => a[1] - b[1] || a[0] - b[0]);
+  const F = matchFacts(goals, cards, scorers);
+  const st = c.status?.type || e.status?.type || {};
+  teamStats(F, side.home.statistics, side.away.statistics, st.state === "post" ? 90 : liveMinute(st.shortDetail || st.detail)[0]);
+  // 9 Dec 2026: ESPN calls a suspended, postponed or abandoned match "post" but not completed (Rayo v
+  // Athletic showed FULL TIME 0-0 before kickoff). Such a match is "halt": no score is judged.
+  const halt = st.state === "post" && st.completed === false;
+  return { state: halt ? "halt" : st.state, detail: halt ? (st.description || st.detail || "Suspended") : (st.shortDetail || st.detail),
+           clock: c.status?.displayClock,
+           score: `${F.hg}-${F.ag}`, F, scorers: scorers.filter(s => !s[5]).map(s => [s[0], s[1], s[2], s[3]]), goals, cards };
+}
+// goals [minute, half, side], cards [minute, half, side, red], scorers [.., penalty]: every number a rule reads
+function matchFacts(goals, cards, scorers) {
   const F = goalFacts(goals);
   const cnt = (t, red, half) => cards.filter(x => x[2] === t && x[3] === red && (!half || x[1] === half)).length;
   const hy = cnt(1, false), ay = cnt(2, false), hy1 = cnt(1, false, 1), ay1 = cnt(2, false, 1);
@@ -134,14 +146,47 @@ function liveFacts(e) {
     cd: hy + ay + hr + ar, cd1: hy1 + ay1 + hr1 + ar1, fb: cards[0]?.[2] || 0, fb1: cards.find(x => x[1] === 1)?.[2] || 0,
     pens: scorers.filter(s => s[4]).length });
   F.bk = F.hbk + F.abk; F.bk1 = F.hbk1 + F.abk1; F.bp = F.hbp + F.abp; F.bp1 = 10 * (hy1 + ay1) + 25 * (hr1 + ar1); F.cd2 = F.cd - F.cd1;
-  const st = c.status?.type || e.status?.type || {};
-  teamStats(F, side.home.statistics, side.away.statistics, st.state === "post" ? 90 : liveMinute(st.shortDetail || st.detail)[0]);
-  // 9 Dec 2026: ESPN calls a suspended, postponed or abandoned match "post" but not completed (Rayo v
-  // Athletic showed FULL TIME 0-0 before kickoff). Such a match is "halt": no score is judged.
-  const halt = st.state === "post" && st.completed === false;
-  return { state: halt ? "halt" : st.state, detail: halt ? (st.description || st.detail || "Suspended") : (st.shortDetail || st.detail),
-           clock: c.status?.displayClock,
-           score: `${F.hg}-${F.ag}`, F, scorers: scorers.filter(s => !s[5]).map(s => [s[0], s[1], s[2], s[3]]), goals, cards };
+  return F;
+}
+
+// ---------------------------------------------------------------- the second live source: LiveScore (21 Dec 2026)
+// When ESPN can't be read or doesn't carry a match, LiveScore's public app feed (free, no key) gives the score,
+// the clock, every goal and card by minute (with the score after it), and the team numbers.
+const LS = "https://prod-public-api.livescore.com/v1/api/app";
+const LS_STATS = { wonCorners: "Cos", foulsCommitted: "Fls", totalShots: "Ths", shotsOnTarget: "Shon", offsides: "Ofs", possessionPct: "Pss" };
+const looseName = (a, b) => { const n = x => (x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\b(fc|cf|afc|sc|ac)\b|[^a-z ]/g, "").trim();
+  const x = n(a), y = n(b); return !!x && !!y && (x.includes(y) || y.includes(x) || sameName(a, b)); };
+async function liveScore(miss, ctx) {
+  const out = {}, evs = [];
+  const days = [...new Set(miss.map(w => new Date(w.kickoff).toISOString().slice(0, 10).replace(/-/g, "")))];
+  for (const d of days.slice(0, 2)) try { for (const s of (await cachedFetch(`${LS}/date/soccer/${d}/0`, 60, ctx)).Stages || []) evs.push(...(s.Events || [])); } catch {}
+  for (const w of miss.slice(0, 6)) {
+    const e = evs.find(x => looseName(x.T1?.[0]?.Nm, w.home) && looseName(x.T2?.[0]?.Nm, w.away));
+    if (!e) continue;
+    try {
+      const [sb, st] = await Promise.all([cachedFetch(`${LS}/scoreboard/soccer/${e.Eid}`, 60, ctx),
+                                          cachedFetch(`${LS}/statistics/soccer/${e.Eid}`, 60, ctx).catch(() => null)]);
+      const goals = [], cards = [], scorers = [];
+      let was = [0, 0];
+      for (const half of ["1", "2"]) for (const g of sb["Incs-s"]?.[half] || []) {
+        const mi = Math.min(Number(g.Min) || 0, half === "1" ? 45 : 90), h = Number(half);
+        const sc = (g.Sc || []).map(Number);
+        if (sc.length === 2 && sc[0] + sc[1] > was[0] + was[1]) {
+          const t = sc[0] > was[0] ? 1 : 2, who = (g.Incs || [g]).find(x => x.Pn);
+          goals.push([mi, h, t]); scorers.push([mi, h, t, who?.Pn || "", Number(who?.IT) === 37, Number(who?.IT) === 39]); was = sc;
+        }
+        for (const x of g.Incs || [g]) if ([43, 44, 45].includes(Number(x.IT))) cards.push([mi, h, x.Nm === "1" || Number(x.Nm) === 1 ? 1 : 2, Number(x.IT) !== 43]);
+      }
+      const F = matchFacts(goals, cards, scorers), eps = String(sb.Eps || e.Eps || "");
+      const state = /^NS$/.test(eps) ? "pre" : /^(FT|AET|AP)$/.test(eps) ? "post" : /Postp|Canc|Aband|Susp/i.test(eps) ? "halt" : "in";
+      const detail = eps === "FT" ? "FT" : eps.replace(/^(\d+)\+(\d+)'$/, "$1'+$2'");
+      const side = n => { const x = (st?.Stat || []).find(y => Number(y.Tnb) === n); return x && Object.entries(LS_STATS).map(([name, k]) => ({ name, displayValue: x[k] })); };
+      if (state !== "pre") teamStats(F, side(1), side(2), state === "post" ? 90 : liveMinute(detail)[0]);
+      out[w.event] = { state, detail, clock: null, score: `${F.hg}-${F.ag}`, F, goals, cards, src: "LiveScore",
+                       scorers: scorers.filter(x => !x[5]).map(x => x.slice(0, 4)) };
+    } catch { /* this match stays unread */ }
+  }
+  return out;
 }
 
 // The ESPN day a match is filed under: its kickoff in US Eastern time (UTC-5).
@@ -180,11 +225,10 @@ async function live(slugs, ctx, want) {
   const out = {}, slugOf = {};
   let failed = 0;
   const read = async (slug, day) => {
-    const url = `https://site.api.espn.com/apis/site/v2/sports/soccer/${slug}/scoreboard?dates=${day}`;
     // 17 Dec 2026: a read that failed used to pass in silence, and every pick showed "to play" mid-match.
-    // Now it is tried a second time, and a read that still fails is counted, so the day is never built on it.
-    for (let tries = 0; tries < 2; tries++) try {
-      const j = await cachedFetch(url, 60, ctx, "json");
+    // Now ESPN's second address is tried, and a read that still fails is counted (LiveScore then stands in).
+    for (const host of ["site.api.espn.com", "site.web.api.espn.com"]) try {
+      const j = await cachedFetch(`https://${host}/apis/site/v2/sports/soccer/${slug}/scoreboard?dates=${day}`, 60, ctx, "json");
       for (const e of j.events || []) { const f = liveFacts(e); if (f) { out[e.id] = f; slugOf[e.id] = slug; } }
       return;
     } catch (e) { /* tried again once */ }
@@ -206,6 +250,9 @@ async function live(slugs, ctx, want) {
     const teams = await summaryStats(slugOf[w.event], w.event, ctx);
     if (teams?.home && teams?.away) teamStats(f.F, teams.home, teams.away, f.state === "post" ? 90 : liveMinute(f.detail)[0]);
   }
+  // what ESPN could not give, from kickoff to the final whistle: the second source
+  const miss = (want || []).filter(w => w.event && w.home && w.kickoff && !out[w.event] && Date.parse(w.kickoff) < now + 5 * 60e3 && Date.parse(w.kickoff) > now - 3 * 3600e3);
+  if (miss.length) try { const got = await liveScore(miss, ctx); Object.assign(out, got); failed = Math.max(0, failed - Object.keys(got).length); } catch {}
   Object.defineProperty(out, "failed", { value: failed });   // not sent to the app
   return out;
 }
@@ -282,7 +329,7 @@ async function tickets(env, ctx) {
   const byEvent = {};
   for (const l of all) {
     if (!l.live?.event) continue;
-    const w = byEvent[l.live.event] ||= { event: l.live.event, slug: l.live.slug, kickoff: l.kickoff, names: new Set() };
+    const w = byEvent[l.live.event] ||= { event: l.live.event, slug: l.live.slug, kickoff: l.kickoff, home: l.home, away: l.away, names: new Set() };
     for (const n of ruleNames(l.live)) w.names.add(n);
   }
   const want = Object.values(byEvent).map(w => ({ ...w, names: [...w.names] }));
@@ -402,10 +449,15 @@ function readAt(p, e, m, shots, td) {
   const g = (e.goals || []).filter(upto), H = g.filter(x => x[2] === 1).length, A = g.length - H;
   const reds = (e.cards || []).filter(x => x[3] && upto(x)), hr = reds.some(x => x[2] === 1), ar = reds.some(x => x[2] === 2);
   const so = byMinute(m), rest = (1 - so) * 1.05;   // 1.05: added time
+  // 21 Dec 2026: the brain's own match (machine/cortex): when each side scores (six quarter hours, from its
+  // history) and how it plays ahead and behind. Without it, an ordinary side's clock.
+  const left = k => Array.isArray(p.prof?.[k]) ? 1.05 * p.prof[k].reduce((s, x, i) => s + x * Math.min(1, Math.max(0, (15 * (i + 1) - m) / 15)), 0) / p.prof[k].reduce((s, x) => s + x, 0) : rest;
+  const [restH, restA] = [left(0), left(1)];
+  const ahead = k => p.lead?.[k] ?? 1.05, behind = k => p.trail?.[k] ?? 1.12;
   const d = H - A;
   // the clock and the score only ("flat"): what anyone could say without watching
   const flat = (rh, ra) => {
-    if (d < 0) { rh *= 1.12; ra *= 1.05; } else if (d > 0) { ra *= 1.12; rh *= 1.05; }
+    if (d < 0) { rh *= behind(0); ra *= ahead(1); } else if (d > 0) { ra *= behind(1); rh *= ahead(0); }
     if (d >= 2) rh *= 0.9; if (d <= -2) ra *= 0.9;
     if (hr) { rh *= 0.7; ra *= 1.25; } if (ar) { ra *= 0.7; rh *= 1.25; }
     return [rh, ra];
@@ -414,7 +466,7 @@ function readAt(p, e, m, shots, td) {
   const made = shots ? [0.32 * shots.hst + 0.06 * Math.max(shots.hs - shots.hst, 0), 0.32 * shots.ast + 0.06 * Math.max(shots.as_ - shots.ast, 0)]
                      : [0.7 * H + 0.3 * so * lh, 0.7 * A + 0.3 * so * la];
   const lean = (x, l) => Math.min(1.35, Math.max(0.65, (x + so * l) / (2 * so * l)));
-  let rh = rest * lh * lean(made[0], lh), ra = rest * la * lean(made[1], la);
+  let rh = restH * lh * lean(made[0], lh), ra = restA * la * lean(made[1], la);
   // 2. THE TIDE: where the game is flowing now, and how open it is (each a third at most)
   if (td) {
     const s = 0.33 * td.tide * Math.min(1, td.heat);
@@ -424,8 +476,8 @@ function readAt(p, e, m, shots, td) {
   }
   [rh, ra] = flat(rh, ra);
   // and all of it together never expects more than 1.3 times the goals it expected for the time left
-  const cap = 1.3 * rest * (lh + la) / (rh + ra); if (cap < 1) { rh *= cap; ra *= cap; }
-  const [fh, fa] = flat(rest * lh, rest * la);
+  const cap = 1.3 * (restH * lh + restA * la) / (rh + ra); if (cap < 1) { rh *= cap; ra *= cap; }
+  const [fh, fa] = flat(restH * lh, restA * la);
   // the rest of the match, every score
   const h2 = (e.goals || []).filter(x => x[1] === 2 && upto(x)), H2 = h2.filter(x => x[2] === 1).length, A2 = h2.length - H2;
   const grid = (xh, xa) => { const ph = pois(xh), pa = pois(xa); return f => { let s = 0; for (let i = 0; i < 10; i++) for (let j = 0; j < 10; j++) if (f(H + i, A + j, H2 + i, A2 + j)) s += ph[i] * pa[j]; return s; }; };

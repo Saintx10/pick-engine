@@ -3,7 +3,7 @@ from datetime import date
 import numpy as np
 import pandas as pd
 
-from machine.cortex import echo, learn, pick, sim, story
+from machine.cortex import echo, learn, news, pick, sim, story
 from machine.cortex.ledger import Ledger
 
 
@@ -126,6 +126,7 @@ def test_the_night_run_publishes_once_and_freezes(monkeypatch, tmp_path):
         monkeypatch.setattr(R, k, v)
     (tmp_path / "app").mkdir()
     monkeypatch.setattr(R.learn, "PATH", tmp_path / "w.json")
+    monkeypatch.setattr(R.news, "absences", lambda: {"Arsenal": [["Saka", 0.25]]})
     monkeypatch.setattr(R, "datetime", type("D", (), {"now": staticmethod(lambda tz=None: pd.Timestamp("2026-12-21T12:00", tz=tz).to_pydatetime()),
                                                        "fromisoformat": staticmethod(R.datetime.fromisoformat)}))
     doc = R.run("2026-12-21")
@@ -139,3 +140,15 @@ def test_the_night_run_publishes_once_and_freezes(monkeypatch, tmp_path):
     first = {x["fixture_id"]: x for x in doc["fixtures"]}
     doc2 = R.run("2026-12-21")                                   # FROZEN: the first two stand, the new one is added
     assert len(doc2["fixtures"]) == 3 and all(first[x["fixture_id"]] == x for x in doc2["fixtures"] if x["fixture_id"] in first)
+
+
+def test_team_news_weighs_a_missing_player_by_his_goals():
+    d = {"teams": [{"id": 1, "name": "Arsenal"}],
+         "elements": [{"team": 1, "web_name": "Saka", "goals_scored": 6, "status": "i", "chance_of_playing_next_round": 0},
+                      {"team": 1, "web_name": "Odegaard", "goals_scored": 2, "status": "d", "chance_of_playing_next_round": 75},
+                      {"team": 1, "web_name": "Havertz", "goals_scored": 4, "status": "s", "chance_of_playing_next_round": None},
+                      {"team": 1, "web_name": "Rice", "goals_scored": 0, "status": "a"}]}
+    out = news.fpl(d)["Arsenal"]
+    assert [x[0] for x in out] == ["Saka", "Havertz"] and out[0][1] == 0.5
+    T = story.threads({"home": "Arsenal", "away": "Chelsea", "out": {"h": [["Saka", 0.5]]}}, None, date(2026, 12, 21))
+    assert any(t["kind"] == "absence" and "Saka" in t["says"] for t in T)
