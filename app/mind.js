@@ -23,8 +23,8 @@ SHEETS.core = {live: true, render(el) {
   h += sec("Your settings") + setRow("Name", esc(NAME() || "Set"), "data-name") + setRow("Live call alerts", pushOnNow ? "On" : "Turn on", pushOnNow ? "" : "data-notify")
     + (inst ? isAndroid() ? `<a class="cap" href="get-app" style="min-height:54px"><span class="mid"><span class="line1">Get the app</span></span><span class="t" style="flex:none">Open</span></a>` : setRow("Add to Home Screen", "Open", 'data-act="inst:ios"') : "")
     + setRow("Share Blackbox", "Open", 'data-act="shareapp"');
-  h += sec("Accent colour") + `<div class="row" style="justify-content:space-between">${Object.entries(SIGNALS).map(([k, c]) => `<button data-signal-set="${k}" aria-label="${{ion: "Sky blue", ember: "Amber", aurora: "Lime", nova: "Lilac"}[k]}" aria-pressed="${signal() === k}" style="flex:none;width:64px;height:48px;border-radius:10px;
-      background:${c};box-shadow:${signal() === k ? `0 0 0 3px var(--night),0 0 0 5px ${c},0 0 0 5px ${c}` : "none"};transition:box-shadow .3s var(--ease)"></button>`).join("")}</div>
+  h += sec("The light") + `<p class="note" style="margin-top:0">The colour that means live.</p><div class="row" style="gap:20px;margin:14px 5px 6px">${Object.entries(SIGNALS).map(([k, c]) => `<button data-signal-set="${k}" aria-label="${{ion: "Sky blue", ember: "Amber", aurora: "Lime", nova: "Lilac"}[k]}" aria-pressed="${signal() === k}" style="flex:none;width:40px;height:40px;border-radius:50%;
+      background:${c};box-shadow:${signal() === k ? `0 0 0 3px var(--night),0 0 0 4.5px var(--ink),0 0 0 4.5px var(--ink)` : "none"};transition:box-shadow .3s var(--ease)"></button>`).join("")}</div>
     <div class="seg" style="margin-top:16px">${[["system", "System"], ["light", "Light"], ["dark", "Dark"]].map(([k, t]) => `<button data-theme-set="${k}" class="${theme() === k ? "on" : ""}">${t}</button>`).join("")}</div>`;
   h += sec("How it works") + HOW.map(([t, p]) => `<details class="cap" style="display:block"><summary style="list-style:none;cursor:pointer" class="line1">${t}</summary><p class="dim" style="font-size:15px;margin-top:8px">${p}</p></details>`).join("");
   h += sec("Who's here");
@@ -36,7 +36,7 @@ SHEETS.core = {live: true, render(el) {
       <p class="t" style="text-align:center;margin-top:10px">${Number(P.all) || 0} phones so far, ${Number(P.installed) || 0} with the app. ${n(Number(P.slips_today) || 0, "slip")} locked today.</p>`;
     h += sec("The agents", L ? `${(L.words || 0) + (L.team || 0) + (L.league || 0)} words known` : "") + MIND.agents.map(a => { const m = (C[a.key]?.memory || [])[0];
       return `<details class="cap" style="display:block"><summary class="row" style="list-style:none;cursor:pointer;gap:12px">
-        <i style="flex:none;width:10px;height:10px;border-radius:50%;background:var(--${a.state === "fault" ? "lose" : a.state === "watch" ? "sig" : "win"})"></i>
+        <i style="flex:none;width:7px;height:7px;border-radius:50%;background:var(--${a.state === "fault" ? "lose" : a.state === "watch" ? "sig" : "win"})"></i>
         <span class="mid"><span class="line1">${esc(a.name)}</span><span class="line2">${esc(a.role)}</span></span><span class="t" style="flex:none">${m ? ago(m.at) : ""}</span></summary>
         <p class="dim" style="font-size:15px;margin-top:10px">${esc(m?.text || a.now || "Quiet for now.")}</p></details>`; }).join("");
   }

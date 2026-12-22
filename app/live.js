@@ -14,9 +14,9 @@ const tideOf = id => (board().tides || []).find(x => String(x.fixture_id) === St
 function tideBar(t, h, a, hl, al) {
   if (!t) return "";
   const w = Math.round(Math.min(1, Math.abs(t.tide)) * 50), hot = t.heat >= 1.4 ? 1 : t.heat <= 0.5 ? .35 : .7;
-  return `<div class="row" style="gap:8px;margin:12px 0 4px">${crestS(hl, h, "s")}<div style="flex:1;position:relative;height:10px;border-radius:3px;background:var(--glass2);${kit(h, a)}">
-    <i style="position:absolute;top:0;bottom:0;${t.tide >= 0 ? "right:50%" : "left:50%"};width:${w}%;border-radius:3px;background:var(--${t.tide >= 0 ? "h" : "a"});opacity:${hot};box-shadow:0 0 0 1px var(--dim);transition:width .8s var(--ease)"></i>
-    <b style="position:absolute;left:50%;top:-3px;width:2px;height:16px;background:var(--dim)"></b></div>${crestS(al, a, "s")}</div>`;
+  return `<div class="row" style="gap:8px;margin:12px 0 4px">${crestS(hl, h, "s")}<div style="flex:1;position:relative;height:2px;background:var(--edge);${kit(h, a)}">
+    <i style="position:absolute;top:-1px;height:4px;${t.tide >= 0 ? "right:50%" : "left:50%"};width:${w}%;border-radius:3px;background:var(--${t.tide >= 0 ? "h" : "a"});opacity:${hot};transition:width .8s var(--ease)"></i>
+    <b style="position:absolute;left:50%;top:-3px;width:1px;height:8px;background:var(--dim)"></b></div>${crestS(al, a, "s")}</div>`;
 }
 function callCard(c) {
   const top = c.options[0], l = findLeg(legKey(c.fixture_id, "ht-" + top.id)) || top, hw = how(l), s = st(l);
@@ -32,12 +32,12 @@ function liveBuilder() {
   return sec("Slip from open calls") + `<div class="chips">${["1.5", "2", "3", "5"].map(v => `<button data-act="lbuild:${v}" class="${lbuilt && lwant === v ? "on" : ""}">${odd(v)}</button>`).join("")}</div>
     ${lbuilt?.say ? `<p class="note">${esc(lbuilt.say)}</p>` : ""}
     ${o ? o.legs.map(c => `<div class="cap" style="min-height:58px">${pair(c.c.home, c.c.away, c.c.home_logo, c.c.away_logo)}<span class="mid"><span class="line1">${esc(c.o.label)}</span><span class="line2">${esc(c.c.home)} v ${esc(c.c.away)}, ${esc(c.c.at)}</span></span><span class="odds">${odd(c.odds)}</span></div>`).join("")
-      + `<div class="row" style="margin-top:14px"><span class="big" style="font-size:34px">${odd(o.tot)}</span><button class="btn go" data-act="lbuild:lock" style="flex:none">Lock slip</button></div>` : ""}`;
+      + `<div class="row" style="margin-top:14px"><span class="big" style="font-size:42px">${odd(o.tot)}</span><button class="btn go" data-act="lbuild:lock" style="flex:none">Lock slip</button></div>` : ""}`;
 }
 VIEWS.live = {render(el) {
   const all = HT(), open = htOpen(), playing = allPicks().filter(p => st(p) === "in"), LR = T?.live_record;
   const took = c => holds({fixture_id: c.fixture_id, id: "ht-" + c.options[0].id}), calls = [...all.filter(took), ...all.filter(c => !took(c))];
-  let h = `<h1>Live</h1><div class="row" style="gap:12px"><span class="big sig" style="flex:none">${counter("lplay", playing.length)}</span>
+  let h = `<h1>Live</h1><div class="row" style="gap:12px"><span class="big" style="flex:none">${counter("lplay", playing.length)}</span>
     <span>${playing.length === 1 ? "pick" : "picks"} playing now${open.length ? `, <b class="sig">${n(open.length, "call")} open</b>` : all.length ? `, ${n(all.length, "call")} today` : ""}</span></div>
     ${LR && LR.landed + LR.fell ? `<p class="t" style="margin-top:10px">${LR.landed} of ${LR.landed + LR.fell} live calls landed this month</p>` : ""}`;
   if (!pushIsOn() && pushReady() && Notification.permission !== "denied") h += `<button class="btn wide" data-notify style="margin-top:16px">Alert me when a call comes</button>`;

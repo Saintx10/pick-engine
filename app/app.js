@@ -1,4 +1,4 @@
-// Blackbox shell (Matchday, 22 Dec 2026): the data loop, navigation, sheets, motion and the shared parts every
+// Blackbox (Orbit, 22 Dec 2026): the data loop, navigation, sheets, motion and the shared parts every
 // view draws with. Views register in VIEWS (today, matches, live, build, finch) and in SHEETS (match, core, ...).
 'use strict';
 const VIEWS = {}, SHEETS = {}, ACT = {};
@@ -49,7 +49,7 @@ function logoOf(nm) {
 // ------------------------------------------------------------ colours: a club's own, and an ink that reads on it
 const rgb = h => [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16));
 const lum = h => { const [r, g, b] = rgb(h).map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
-const inkOn = h => 1.05 / (lum(h) + .05) >= (lum(h) + .05) / .0633 ? "#fff" : "#10231c";
+const inkOn = h => 1.05 / (lum(h) + .05) >= (lum(h) + .05) / .0633 ? "#fff" : "#141a21";
 const far = (a, b) => { const x = rgb(a), y = rgb(b); return Math.hypot(...x.map((v, i) => v - y[i])); };
 const SPARE = ["7a2e3a", "24507a", "6b5a1e", "4a3a78", "1f6a63", "8a4a1c"];      // a club with no colour on file always gets the same one
 const spare = nm => SPARE[[...String(nm || "")].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % SPARE.length];
@@ -59,24 +59,37 @@ function huesOf(nm) {
   if (c.length === 2 && !hasHue(c[0]) && hasHue(c[1])) c.reverse();      // black or white first tells two clubs apart less well
   return c.length ? c : [spare(nm)];
 }
+// a club's colour as a thin line on this ground: moved toward the ink until it can be seen
+const hex = c => c.map(v => Math.round(v).toString(16).padStart(2, "0")).join("");
+function seen(h) {
+  const lit = document.documentElement.dataset.theme === "light", bg = lum(GROUND[lit ? "light" : "dark"].slice(1)), ink = lit ? [20, 26, 33] : [232, 237, 240];
+  let c = rgb(h); for (let i = 0; i < 14; i++) { const l = lum(hex(c)), r = (Math.max(l, bg) + .05) / (Math.min(l, bg) + .05); if (r >= 2.4) break; c = c.map((v, j) => v + (ink[j] - v) * .12); }
+  return hex(c);
+}
+function pairHues(h, a) {
+  const H = seen(huesOf(h)[0]), all = [...huesOf(a), spare(a), "8f9ba6"].map(seen);
+  return [H, all.find(c => far(c, H) > 95) || all.at(-1)];
+}
 function kit(h, a) {     // both clubs' colours; the away side changes shirt when they clash
-  const H = huesOf(h)[0], A = [...huesOf(a), spare(a), "f2f2f2"].find(c => far(c, H) > 95) || "f2f2f2";
-  return `--h:#${H};--hi:${inkOn(H)};--a:#${A};--ai:${inkOn(A)}`;
+  const [H, A] = pairHues(h, a); return `--h:#${H};--a:#${A}`;
 }
 const initial = nm => esc((String(nm || "").trim()[0] || "?").toUpperCase());
 const letter = (nm, size) => { const c = huesOf(nm)[0]; return `<span class="cr ph ${size}" style="--c:#${c};--ci:${inkOn(c)}" aria-hidden="true">${initial(nm)}</span>`; };
 const small = (u, px) => { const p = u.slice(ESPN.length); return p.startsWith("/i/") ? `${ESPN}/combiner/i?img=${p}&w=${px}&h=${px}` : u; };   // 8 KB, not 40
+const NODARK = new Set();       // clubs with no crest drawn for a dark ground
 const DEAD = new Set();         // pictures that would not load, so a redraw doesn't flicker through them again
 function crestS(u, nm, size = "") {
   u = fromEspn(u) || logoOf(nm);
-  return !u || DEAD.has(u) ? letter(nm, size)
-    : `<img class="cr ${size}" src="${esc(small(u, size === "l" ? 168 : 72))}" data-full="${esc(u)}" data-nm="${esc(nm)}" data-size="${size}" alt="" loading="lazy" decoding="async">`;
+  if (!u || DEAD.has(u)) return letter(nm, size);
+  const px = size[0] === "l" ? 168 : 72, night = document.documentElement.dataset.theme === "dark" && u.includes("/soccer/500/") && !NODARK.has(u);
+  return `<img class="cr ${size}" src="${esc(small(night ? u.replace("/500/", "/500-dark/") : u, px))}" data-night="${night ? 1 : ""}" data-px="${px}" data-full="${esc(u)}" data-nm="${esc(nm)}" data-size="${size}" alt="" loading="lazy" decoding="async">`;
 }
-// a picture that fails: the full-size one, then the club's letter on its own colour
+// a picture that fails: the everyday crest, the full-size one, then the club's letter on its own colour
 document.addEventListener("error", e => {
   const i = e.target; if (!(i instanceof HTMLImageElement)) return;
   if (i.dataset.lg != null) return i.remove();
   if (!i.classList.contains("cr")) return;
+  if (i.dataset.night) { NODARK.add(i.dataset.full); i.dataset.night = ""; i.src = small(i.dataset.full, i.dataset.px); return; }
   if (i.dataset.full && i.getAttribute("src") !== i.dataset.full) { i.src = i.dataset.full; return; }
   if (navigator.onLine) DEAD.add(i.dataset.full);
   i.outerHTML = letter(i.dataset.nm, i.dataset.size);
@@ -97,9 +110,12 @@ function ring(arcs, inner, size = 220) {
   const seg = arcs.filter(([v]) => v > 0).map(([v, cls]) => { const len = Math.max(0, v * c - 4), s = `<circle class="${cls}" cx="${size / 2}" cy="${size / 2}" r="${r}" stroke-dasharray="${len} ${c}" stroke-dashoffset="${-at}"/>`; at += v * c; return s; }).join("");
   return `<div class="ring" style="width:${size}px;height:${size}px"><svg viewBox="0 0 ${size} ${size}"><circle class="bg" cx="${size / 2}" cy="${size / 2}" r="${r}"/>${seg}</svg><div class="in">${inner}</div></div>`;
 }
-// a match, large: the clubs' colours meet, crests either side, the clock or the score between
-const banner = (h, a, hl, al, mid, sub) => `<div class="bn" style="${kit(h, a)}"><div class="s1">${crestS(hl, h, "l")}<p class="nm">${esc(h)}</p></div>
-  <div class="mid">${mid}${sub}</div><div class="s2">${crestS(al, a, "l")}<p class="nm">${esc(a)}</p></div></div>`;
+// a match, face to face: a crest on each side of a ring drawn in both clubs' colours, the clock or the score inside
+const arc = (a, b, c) => { const p = t => `${125 + 122 * Math.sin(t * Math.PI / 180)} ${125 - 122 * Math.cos(t * Math.PI / 180)}`; return `<path d="M${p(a)}A122 122 0 0 1 ${p(b)}" style="stroke:var(--${c})"/>`; };
+function banner(h, a, hl, al, mid, sub) {
+  return `<div class="face" style="${kit(h, a)}"><svg viewBox="0 0 250 250" aria-hidden="true">${arc(4, 66, "a")}${arc(114, 176, "a")}${arc(184, 246, "h")}${arc(294, 356, "h")}</svg>
+    ${crestS(hl, h, "l")}${crestS(al, a, "l r")}<div class="mid">${mid}${sub}</div></div><p class="names"><span>${esc(h)}</span><span>${esc(a)}</span></p>`;
+}
 // a match in a list: m = {home, away, hl, al, score, at, live, over}, then whatever sits under it
 function matchCard(m, attr, cls = "", under = "") {
   const [x, y] = /^\s*\d+\s*-\s*\d+/.test(m.score || "") ? m.score.split("-").map(v => parseInt(v)) : [null, null];
@@ -107,7 +123,7 @@ function matchCard(m, attr, cls = "", under = "") {
   return `<article class="mc ${cls}" ${attr} style="${kit(m.home, m.away)}"><button class="top1"><span class="teams">${side(m.home, m.hl, x, y)}${side(m.away, m.al, y, x)}</span>
     <span class="at ${m.live ? "sig" : ""}">${esc(m.at || "")}</span></button>${under}</article>`;
 }
-const pickStrip = (p, add = true) => `<div class="pk"><span class="what">${esc(said(p))}${p.book ? `<small>${esc(p.book)}</small>` : p.odds ? "<small>The Machine's own price</small>" : ""}</span>${goingTag(p)}<span class="odds">${odd(p.odds)}</span>${add && st(p) === "" && p.id ? addBtn(p.fixture_id, p.id) : ""}</div>`;
+const pickStrip = (p, add = true) => `<div class="pk"><span class="what">${esc(said(p))}${p.book ? `<small>${esc(p.book)}</small>` : p.odds ? `<small class="own">The Machine's own price</small>` : ""}</span>${goingTag(p)}<span class="odds">${odd(p.odds)}</span>${add && st(p) === "" && p.id ? addBtn(p.fixture_id, p.id) : ""}</div>`;
 // a pick: the match, then what to play and its price. Tap opens it; + or a swipe right adds it.
 function pickCap(p) {
   const s = st(p), playing = s === "in" || p.state === "in", k = legKey(p.fixture_id, p.id), sc = s !== "" ? p.score || p.final_score : "";
@@ -297,12 +313,12 @@ const sysLight = window.matchMedia ? matchMedia("(prefers-color-scheme: light)")
 function applyTheme() {
   const t = theme(), light = t === "light" || (t === "system" && !!sysLight?.matches);
   document.documentElement.dataset.theme = light ? "light" : "dark";
-  $('meta[name="theme-color"]').content = light ? "#e8eeea" : "#10231c";
+  $('meta[name="theme-color"]').content = GROUND[light ? "light" : "dark"];
 }
 function setTheme(t) { store.set("bb-theme", t); applyTheme(); track("theme", t); render(); }
-sysLight?.addEventListener?.("change", () => theme() === "system" && applyTheme());
-const SIGNALS = {ion: "#84ccff", ember: "#ffc04d", aurora: "#c6ec62", nova: "#dabaff"};
-const signal = () => document.documentElement.dataset.signal in SIGNALS ? document.documentElement.dataset.signal : "ion";
+sysLight?.addEventListener?.("change", () => { if (theme() === "system") { applyTheme(); render(); } });
+const SIGNALS = {ember: "#ffb45e", ion: "#7fd0ff", aurora: "#b9e86a", nova: "#d3b8ff"};
+const signal = () => document.documentElement.dataset.signal in SIGNALS ? document.documentElement.dataset.signal : "ember";
 function setSignal(k) { if (!(k in SIGNALS)) return; store.set("bb-signal", k); document.documentElement.dataset.signal = k; track("signal", k); render(); }
 
 // ------------------------------------------------------------ drawing and moving
@@ -311,7 +327,7 @@ function render() {
   const lp = $("#livepill"); lp.classList.toggle("on", live || open > 0); lp.querySelector("span").textContent = open ? n(open, "call") : "Live";
   $("#livedot").classList.toggle("on", open > 0);
   keepResults(); planTick(); planBuild();
-  const el = $("#v-" + screen), typing = el.contains(document.activeElement) && document.activeElement.tagName === "INPUT";
+  const el = $("#v-" + screen), typing = screen === "today" && Orbit.held() || el.contains(document.activeElement) && document.activeElement.tagName === "INPUT";
   if (!typing) { keepFolds(el, () => (VIEWS[screen] || {render: e => e.innerHTML = scan(4)}).render(el)); countUp(el); }
   const sh = $("#sheet"); if (sh?.dataset.sheet && SHEETS[sh.dataset.sheet]?.live && !(sh.contains(document.activeElement) && document.activeElement.matches("input,textarea"))) drawSheet(sh);
   const legs = slip().map(findLeg).filter(Boolean), L = todayLocks().length;
@@ -327,17 +343,20 @@ function go(t, back) {
   const swap = () => {
     screen = t; track("tab", t);
     $$(".view").forEach(x => x.classList.toggle("on", x.id === "v-" + t));
-    $$("#dock [data-go]").forEach(x => x.classList.toggle("on", x.dataset.go === t));
+    $("#dock").style.setProperty("--i", TABS.indexOf(t)); $$("#dock [data-go]").forEach(x => x.classList.toggle("on", x.dataset.go === t));
     render(); window.scrollTo(0, 0);
   };
   if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches && !document.hidden) document.startViewTransition(swap);
   else swap();
 }
-// sheets: one at a time, rising from below; arg is what it shows (a match id, ...)
+// sheets: one at a time, opening like an iris from the last tap; arg is what it shows (a match id, ...)
+const TAP = {x: innerWidth / 2, y: innerHeight / 2};
+document.addEventListener("pointerdown", e => { TAP.x = e.clientX; TAP.y = e.clientY; }, {capture: true, passive: true});
 function openSheet(name, arg) {
   const had = !!$("#sheet"), from = document.activeElement; closeSheet(true);
   const el = document.createElement("div"); el.className = "sheet"; el.id = "sheet"; el.dataset.sheet = name; el.dataset.arg = arg ?? "";
-  el.innerHTML = `<div class="body" role="dialog" aria-modal="true" aria-label="${{match: "Match", core: "Settings and about", ticket: "Ticket", friend: "A slip for you", ios: "Install"}[name] || ""}"><div class="bar"><div class="grab"></div><button class="x" data-close aria-label="Close">×</button></div><div class="in"></div></div>`;
+  el.innerHTML = `<div class="body" role="dialog" aria-modal="true" aria-label="${{match: "Match", core: "Settings and about", ticket: "Ticket", friend: "A slip for you", ios: "Install"}[name] || ""}"><div class="bar"><button class="x" data-close aria-label="Close">×</button></div><div class="in"></div></div>`;
+  el.style.setProperty("--x", TAP.x + "px"); el.style.setProperty("--y", TAP.y + "px");
   document.body.appendChild(el); document.body.style.overflow = "hidden"; el.from = from; el.querySelector(".x").focus({preventScroll: true});
   drawSheet(el); track("sheet", name);
   requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("on")));
@@ -353,7 +372,7 @@ function closeSheet(quick) {
   const el = $("#sheet"); if (!el) return;
   document.body.style.overflow = ""; if (el.from?.isConnected) el.from.focus({preventScroll: true});
   if (quick) return el.remove();
-  el.id = ""; el.classList.remove("on"); el.querySelector(".body").style.transform = ""; setTimeout(() => el.remove(), 300);
+  el.id = ""; el.classList.remove("on"); el.querySelector(".body").style.transform = ""; setTimeout(() => el.remove(), 500);
 }
 const closeOrBack = () => history.state?.sheet ? history.back() : closeSheet();
 window.addEventListener("popstate", e => {
@@ -380,18 +399,10 @@ document.addEventListener("input", e => { ACT.input?.(e.target); planType(e.targ
 document.addEventListener("keydown", e => { if (e.key === "Escape" && $("#sheet")) return closeOrBack(); if (e.key === "Enter" && e.target.dataset.enter) ACT[e.target.dataset.enter]?.(e.target.value, e.target); });
 document.addEventListener("change", e => { if (e.target.dataset.change) ACT[e.target.dataset.change]?.(e.target.value, e.target); });
 
-// touch: a ring where the finger lands; pull to refresh; swipe between places; swipe a pick right to add it
-document.addEventListener("pointerdown", e => {
-  const b = e.target.closest(".btn,button.cap,.mc,.chips button,.tk"); if (!b || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 1.6, i = document.createElement("span");
-  i.className = "rip"; i.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
-  if (e.target.closest(".add")) return;
-  if (getComputedStyle(b).position === "static") b.style.position = "relative";
-  b.style.overflow = "hidden"; b.appendChild(i); setTimeout(() => i.remove(), 600);
-}, {passive: true});
+// touch: pull to refresh; swipe between places; swipe a pick right to add it
 let tx = null;
 document.addEventListener("touchstart", e => { const p = e.touches[0], cap = e.target.closest("[data-swipe]");
-  tx = {x: p.clientX, y: p.clientY, top: window.scrollY <= 0 && !$("#sheet"), cap, free: !$("#sheet") && !e.target.closest(".chips,.seg,input,.dock,.hello"),
+  tx = {x: p.clientX, y: p.clientY, top: window.scrollY <= 0 && !$("#sheet"), cap, free: !$("#sheet") && !e.target.closest(".chips,.seg,input,.dock,.hello,.orbit"),
     sheet: e.target.closest(".sheet .bar") && $("#sheet .body")}; }, {passive: true});
 document.addEventListener("touchmove", e => {
   if (!tx) return;

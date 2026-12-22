@@ -5,7 +5,7 @@ const MT = {tab: null, id: null}, MX = {}, FILM = {}, MEMO = {};
 const redraw = () => { const s = $("#sheet"); if (s?.dataset.sheet === "match") drawSheet(s); };
 ACT.mtab = v => { MT.tab = v; redraw(); };
 
-const faceOff = (home, away, hl, al, mid, sub, comp, slug) => banner(home, away, hl, al, `<b>${mid}</b>`, sub) + (comp ? `<div style="margin-bottom:14px">${league(comp, slug)}</div>` : "");
+const faceOff = (home, away, hl, al, mid, sub, comp) => `<p class="t" style="text-align:center;margin-bottom:10px">${esc(comp || "")}</p>` + banner(home, away, hl, al, `<b>${mid}</b>`, sub) + "";
 const fact = (k, v) => `<div class="panel" style="padding:12px 14px"><p class="t">${k}</p><p class="odds" style="margin-top:6px">${v}</p></div>`;
 // ------------------------------------------------------------ the blocks
 function storyB(p) {
@@ -26,7 +26,7 @@ function filmB(id) {
   const full = f.reel.some(r => ["off", "blocked", "corner", "offside", "foul"].includes(r[3]));
   const top = Math.max(1, ...f.pressure.flat()), pairT = k => f.totals?.[k] ? `${f.totals[k][0]}-${f.totals[k][1]}` : "--";
   const bar = (v, side, c) => `<b style="display:block;position:absolute;left:0;right:0;${side}:50%;height:${v / top * 50}%;background:var(--${c})"></b>`;
-  return (full ? `<div style="padding:10px;border-radius:10px;background:var(--glass2)"><div style="display:flex;gap:3px;height:100px;${kit(f.home, f.away)}">${f.pressure.map(([a, b]) => `<i style="flex:1;position:relative">${bar(a, "bottom", "h")}${bar(b, "top", "a")}</i>`).join("")}</div></div>
+  return (full ? `<div><div style="display:flex;gap:3px;height:100px;${kit(f.home, f.away)}">${f.pressure.map(([a, b]) => `<i style="flex:1;position:relative">${bar(a, "bottom", "h")}${bar(b, "top", "a")}</i>`).join("")}</div></div>
     <p class="t" style="margin:8px 0 16px">Pressure, five minutes a bar. ${esc(f.home)} above the line, ${esc(f.away)} below.</p>
     <div class="row eq">${fact("Attempts", pairT("attempts"))}${fact("On target", pairT("on_target"))}${fact("Corners", pairT("corners"))}</div>` : `<p class="note" style="margin-top:0">Only the main events are on record for this match.</p>`)
     + `<div style="margin-top:14px">${f.reel.filter(r => r[3] !== "foul").map(([m, , , k, t]) => `<p style="display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--edge);font-size:15px">
@@ -60,7 +60,7 @@ function numbersB(slug, id, home, away) {
   let h = d.form?.home || d.form?.away ? `<h2 class="odds">Recent form</h2>${[[home, d.form.home], [away, d.form.away]].map(([nm, f]) => `<div class="row" style="padding:10px 0"><span class="vs">${crestS("", nm)}${esc(nm)}</span><span style="flex:none">${fm(f)}</span></div>`).join("")}` : "";
   if (d.stats?.length) h += `<h2 class="odds" style="margin-top:22px">Match stats</h2>` + d.stats.map(x => { const a = parseFloat(x.home) || 0, b = parseFloat(x.away) || 0, t = a + b || 1;
     return `<div style="margin-top:12px"><div class="row" style="font-size:14px"><b class="num">${esc(x.home)}${x.unit}</b><span class="t" style="text-align:center;flex:2">${esc(x.label)}</span><b class="num" style="text-align:right">${esc(x.away)}${x.unit}</b></div>
-      <div style="display:flex;gap:3px;height:10px;margin-top:6px;${kit(home, away)}"><b style="width:${a / t * 100}%;background:var(--h);border-radius:2px;box-shadow:inset 0 0 0 1px var(--edge)"></b><b style="width:${b / t * 100}%;background:var(--a);border-radius:2px;box-shadow:inset 0 0 0 1px var(--edge)"></b></div></div>`; }).join("");
+      <div style="display:flex;gap:3px;height:3px;margin-top:8px;${kit(home, away)}"><b style="width:${a / t * 100}%;background:var(--h);border-radius:2px"></b><b style="width:${b / t * 100}%;background:var(--a);border-radius:2px"></b></div></div>`; }).join("");
   const Lu = d.lineups || {}, col = (l, nm) => `<div style="min-width:0"><p class="t">${esc(nm)}${l.formation ? ", " + esc(l.formation) : ""}</p>${l.xi.map(x => `<p style="font-size:13.5px;padding:5px 0;${x.off ? "color:var(--dim)" : ""}"><b class="num dim" style="display:inline-block;width:24px">${esc(x.n)}</b>${esc(x.name)}</p>`).join("")}</div>`;
   h += Lu.home && Lu.away ? `<h2 class="odds" style="margin:22px 0 10px">Lineups</h2><div class="row" style="align-items:flex-start">${col(Lu.home, home)}${col(Lu.away, away)}</div>` : `<p class="note">Lineups come about an hour before kickoff.</p>`;
   return h;
@@ -80,11 +80,11 @@ SHEETS.match = {live: true, render(el, arg) {
   let h = faceOff(home, away, hl, al, mid, sub, p ? p.competition : f.league, slug);
   if (p) { const s = st(p), hw = how(p), lean = (day ? DAYS.b?.irrelevant || [] : board().irrelevant).includes(p);
     h += `<div class="panel" style="border-color:var(--${hw ? hw === "void" ? "dim" : hw : "sig"})">
-      <div class="row"><p class="t ${lean ? "" : "sig"}">${lean ? "A lean" : "The pick"}</p><span style="flex:none">${goingTag(p)}</span></div>
-      <p style="font:800 30px/1.02 var(--tall);margin:8px 0 6px">${esc(said(p))}</p>${bk(p) ? `<p class="t">${esc(bk(p))}</p>` : ""}
-      <div class="row" style="margin-top:16px"><span><span class="big sig">${odd(p.odds)}</span><span class="t" style="display:block;margin-top:4px">${p.book ? "at " + esc(p.book) : "The Machine's own price: no bookmaker lists one"}</span></span>
+      <div class="row"><p class="t">${lean ? "A lean" : "The pick"}</p><span style="flex:none">${goingTag(p)}</span></div>
+      <p style="font:400 28px/1.2 var(--tall);margin:4px 0 4px">${esc(said(p))}</p>${bk(p) ? `<p class="t">${esc(bk(p))}</p>` : ""}
+      <div class="row" style="margin-top:16px"><span><span class="big">${odd(p.odds)}</span><span class="t" style="display:block;margin-top:4px">${p.book ? "at " + esc(p.book) : "The Machine's own price: no bookmaker lists one"}</span></span>
         <span style="flex:none">${p.id && s === "" && !day ? addBtn(p.fixture_id, p.id) : ""}</span></div></div>
-      <div class="row eq" style="margin-top:10px">${fact("Kickoff, Lagos time", p.kickoff ? hhmm(p.kickoff) : "--")}${fact("Predicted score", esc(scoreOf(p).score || "--"))}</div>`; }
+      <div class="row eq" style="margin-top:20px;padding-top:18px;border-top:1px solid var(--edge)">${fact("Kickoff, Lagos", p.kickoff ? hhmm(p.kickoff) : "--")}${fact("Predicted score", esc(scoreOf(p).score || "--"))}</div>`; }
   else h += `<p class="note">The Machine has no pick for this match. The clubs' history and match stats are below.</p>`;
   const tabs = [p && (p.story || p.out?.home?.length || p.out?.away?.length) && ["story", "Story"], p?.more?.length && ["bets", "Other bets"], p && callsOf(p).length && ["calls", "Live calls"],
     p?.final_score && ["film", "Film"], ["memory", "History"], slug && ["numbers", "Form and stats"]].filter(Boolean);
