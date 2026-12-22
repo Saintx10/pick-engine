@@ -1,7 +1,7 @@
 // Blackbox core: the app's logic, no drawing. Pure functions and the phone's own storage.
 // (Lifted unchanged from the proven app where noted; the interface lives in app.js and one file per screen.)
 'use strict';
-const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const $ = s => document.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const TZ = "Africa/Lagos";
 const NATIVE = window.VigilApp || null;
 const SHARE_WORD = navigator.share ? "SHARE" : "COPY";   // one button: the phone's share sheet, or copy where there is none

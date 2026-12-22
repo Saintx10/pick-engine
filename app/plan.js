@@ -74,7 +74,7 @@ function planBuild(now = Date.now()) {
   return true;
 }
 
-// ------------------------------------------------------------ the screen (Night Instrument, 22 Dec 2026)
+// ------------------------------------------------------------ the screen (Matchday, 22 Dec 2026)
 const okPlan = (start, goal) => start >= 1 && goal > start && stepsFor(start, goal) <= PLAN_MAX_STEPS;
 const pfield = (id, v, label, mode = "decimal") => `<div><label class="t" for="${id}">${label}</label><input class="field" id="${id}" inputmode="${mode}" autocomplete="off" value="${esc(v)}" style="text-align:center"></div>`;
 function planSetup() {
@@ -90,7 +90,7 @@ function planPreview(start, goal) {
   return `<div class="row eq" style="margin-top:18px;text-align:center"><div class="panel"><b class="big" style="font-size:34px">${r.n}</b><p class="t" style="margin-top:6px">${r.n === 1 ? "step" : "steps"}</p></div>
       <div class="panel"><b class="big" style="font-size:34px">${r.days}</b><p class="t" style="margin-top:6px">${r.days === 1 ? "day" : "days"}</p></div></div>
     <p class="note" style="text-align:center">${r.today ? `Today can carry ${Math.min(r.today, r.n)} of them.` : "Starts tomorrow: no step left today finishes in time."}</p>
-    ${rail(start, goal)}<button class="btn go wide" data-act="plan:start" style="margin-top:18px">Start</button>`;
+    ${rail(start, goal)}<button class="btn go wide" data-act="plan:start" style="margin-top:18px">Start plan</button>`;
 }
 // the exact lineup of bets as a rail: what goes on each step and what it returns
 function rail(start, goal, at = -1) {
@@ -98,13 +98,13 @@ function rail(start, goal, at = -1) {
   while (v < goal - 0.5 && rows.length < PLAN_MAX_STEPS) { const o = Math.min(STEP(), Math.max(1.3, goal / v)); rows.push([v, o, v * o]); v *= o; }
   const show = rows.length > 8 ? [...rows.slice(0, 6).map((r, i) => [i, r]), null, [rows.length - 1, rows.at(-1)]] : rows.map((r, i) => [i, r]);
   return `<div style="margin:18px 4px 0">${show.map(x => x ? `<div class="row" style="gap:14px;padding:8px 0">
-    <span style="flex:none;width:12px;height:12px;border-radius:50%;border:2px solid var(--${x[0] < at ? "win" : x[0] === at ? "sig" : "faint"});${x[0] < at ? "background:var(--win)" : ""}"></span>
+    <span style="flex:none;width:14px;height:14px;border-radius:3px;border:3px solid var(--${x[0] < at ? "win" : x[0] === at ? "sig" : "faint"});${x[0] < at ? "background:var(--win)" : ""}"></span>
     <span class="num" style="flex:3;font-size:15px">${money(x[1][0])} <span class="dim">at ${odd(x[1][1])}</span></span><b class="num" style="text-align:right">${money(x[1][2])}</b></div>`
     : `<p class="t" style="padding:4px 0 4px 26px">…</p>`).join("")}</div>`;
 }
 function planActive(p) {
   const s = curStep(p), r = route(p.stake, p.goal), legs = s?.lock ? stepLegs(s) : [], g = legs.length ? group(legs, null) : null;
-  let h = ring([[Math.log(p.stake / p.start) / Math.log(p.goal / p.start), "a-sig"]], `<div class="big" style="font-size:30px">${money(p.stake)}</div><p class="t" style="margin-top:8px">of ${money(p.goal)} · ${n(r.n, "step")} left</p>`);
+  let h = ring([[Math.log(p.stake / p.start) / Math.log(p.goal / p.start), "a-sig"]], `<div class="big" style="font-size:30px">${money(p.stake)}</div><p class="t" style="margin-top:6px">of ${money(p.goal)}<br>${n(r.n, "step")} left</p>`);
   if (s?.lock) h += sec(`Step ${p.steps.length}`, `${money(s.stake)} at ${odd(s.odds)}`) + legs.map(l => legRow(l)).join("")
     + `<div class="row" style="margin-top:12px"><span class="big" style="font-size:30px">${money(s.stake * s.odds)}</span><span style="flex:none">${pillG(g)}</span></div>
       <button class="btn wide" data-act="lshare:${esc(s.lock)}" style="margin-top:12px">Share this step</button>`;

@@ -167,3 +167,22 @@ Not testable from here: a push reaching a phone; saving a slip code (would write
   so it is followed live, gets its numbers, its result and its film. Used by the board, the results step and Femi.
 - Femi finds the league code the same way, so the 20 Dec matches get their films in tonight's run.
 - DAYS: every past match opens its match page (story, film, memory, numbers); no + on past picks.
+
+## 8. Matchday (22 Dec 2026, build 2026-12-22.3)
+The look in section 2 ("Night Instrument") is replaced. Logic, brain, agents and database untouched.
+
+- **Why no club had a crest:** the service worker fetched ESPN's pictures itself, and its own `connect-src 'self'` refused
+  them. It showed only once the worker was in control, so a fresh test browser missed it. `sw.js` now leaves other sites' files to the browser
+  (`tests/test_app_shell.py` guards it).
+- **Look:** a match is its two clubs' own colours meeting on a diagonal, both crests large, the clock or score between.
+  Pitch-green ground (`#10231c`, light `#e8eeea`), plain surfaces, one accent. Sofia Sans Extra Condensed (OFL, hosted
+  here) for names, scores and odds; the phone's own font for the rest. Crests sit on white. Sentence case.
+- **Shared parts** (`app.js`): `banner` (large match), `matchCard` + `pickStrip` (a match in a list), `kit` (both clubs'
+  colours, the away side changes when they clash), `crestS`, `league`, `picksList`, `waiting`.
+- **`app/clubs.json`** (`machine/clubs.py`): crest id, colours and league badges, for old slips and past days.
+- **Today** leads with the match that matters now, and shows the leans on a day with no calls. **Settings** come first in the orb's sheet.
+- **Fixed on the way:** closing a match no longer throws the list back to the top; folds no longer mix between a screen and
+  a sheet; a slow answer for one day no longer lands on another; a failed load says so with Try again; offline says so;
+  the name can be skipped; sheets close by swipe down or Escape.
+- **Films:** pressure bars sit above or below the line; where ESPN keeps only the main events (27 of 87 films so far), the
+  sheet says so instead of counting the goals as every attempt.
