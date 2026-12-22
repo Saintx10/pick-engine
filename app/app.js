@@ -1,4 +1,4 @@
-// Blackbox shell (Night Instrument, 22 Dec 2026): the data loop, navigation, sheets, motion and the shared parts every
+// Blackbox shell (Matchday, 22 Dec 2026): the data loop, navigation, sheets, motion and the shared parts every
 // view draws with. Views register in VIEWS (today, matches, live, build, finch) and in SHEETS (match, core, ...).
 'use strict';
 const VIEWS = {}, SHEETS = {}, ACT = {};
@@ -19,48 +19,109 @@ window.addEventListener("error", e => track("error", String(e.message || "").sli
 // ------------------------------------------------------------ shared parts
 const n = (k, one, many = one + (/[a-z]/.test(one) ? "s" : "S")) => `${k} ${k === 1 ? one : many}`;
 const tot = legs => legs.reduce((a, l) => a * (l.odds || 1), 1);
-// every club's crest, by name, from the board and every fixture of the day; a lettered disc where ESPN has none
-const LOGOS = {t: null, fx: null, m: new Map()};
+const nice = w => { w = String(w ?? ""); return w === w.toUpperCase() && w.length > 2 ? w[0] + w.slice(1).toLowerCase() : w; };   // "GOING WELL" as people write it
+const title = w => String(w ?? "").toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase());
+// the club directory (machine/clubs.py): every club's crest, colours and league, for whatever today's lists don't carry
+let CLUBS = {leagues: {}, comps: {}, clubs: {}};
+fetch("clubs.json").then(r => r.ok ? r.json() : null).then(d => { if (d?.clubs) { CLUBS = d; LOGOS.t = undefined; LOGOS.hue = null; render(); } }).catch(() => {});
+const ESPN = "https://a.espncdn.com", picPath = id => !id ? "" : id[0] === "/" ? id : `/i/teamlogos/soccer/500/${id}.png`;
+const plainName = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const LOGOS = {t: undefined, fx: null, m: new Map(), dir: null, hue: null};
+function clubRow(nm) {
+  if (!LOGOS.hue) {
+    LOGOS.hue = new Map();
+    for (const [k, v] of Object.entries(CLUBS.clubs)) for (const x of [k, v[3]]) { const p = plainName(x); if (p && (!LOGOS.hue.has(p) || (!LOGOS.hue.get(p)[0] && v[0]))) LOGOS.hue.set(p, v); }
+  }
+  return CLUBS.clubs[nm] || LOGOS.hue.get(plainName(nm)) || null;
+}
+const fromEspn = u => String(u || "").startsWith(ESPN + "/") ? u : "";    // the only picture host the page may load from
 function logoOf(nm) {
   if (!nm) return "";
   if (LOGOS.t !== T || LOGOS.fx !== FX) {
-    const m = new Map(), put = (k, u) => { if (k && u && !m.has(k)) m.set(k, u); };
+    const m = new Map(), put = (k, u) => { if (k && fromEspn(u) && !m.has(k)) m.set(k, u); };
     for (const p of allPicks()) { put(p.home, p.home_logo); put(p.away, p.away_logo); }
     for (const l of FX?.leagues || []) for (const f of l.fixtures || []) { put(f.home?.name, f.home?.logo); put(f.away?.name, f.away?.logo); }
     Object.assign(LOGOS, {t: T, fx: FX, m});
   }
-  return LOGOS.m.get(nm) || "";
+  const row = LOGOS.m.get(nm) ? null : clubRow(nm);
+  return LOGOS.m.get(nm) || (row?.[0] ? ESPN + picPath(row[0]) : "");
+}
+// ------------------------------------------------------------ colours: a club's own, and an ink that reads on it
+const rgb = h => [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16));
+const lum = h => { const [r, g, b] = rgb(h).map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+const inkOn = h => 1.05 / (lum(h) + .05) >= (lum(h) + .05) / .0633 ? "#fff" : "#10231c";
+const far = (a, b) => { const x = rgb(a), y = rgb(b); return Math.hypot(...x.map((v, i) => v - y[i])); };
+const SPARE = ["7a2e3a", "24507a", "6b5a1e", "4a3a78", "1f6a63", "8a4a1c"];      // a club with no colour on file always gets the same one
+const spare = nm => SPARE[[...String(nm || "")].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % SPARE.length];
+const hasHue = h => { const x = rgb(h); return Math.max(...x) - Math.min(...x) > 40; };
+function huesOf(nm) {
+  const r = clubRow(nm), c = [r?.[1], r?.[2]].filter(x => /^[0-9a-f]{6}$/.test(x || ""));
+  if (c.length === 2 && !hasHue(c[0]) && hasHue(c[1])) c.reverse();      // black or white first tells two clubs apart less well
+  return c.length ? c : [spare(nm)];
+}
+function kit(h, a) {     // both clubs' colours; the away side changes shirt when they clash
+  const H = huesOf(h)[0], A = [...huesOf(a), spare(a), "f2f2f2"].find(c => far(c, H) > 95) || "f2f2f2";
+  return `--h:#${H};--hi:${inkOn(H)};--a:#${A};--ai:${inkOn(A)}`;
 }
 const initial = nm => esc((String(nm || "").trim()[0] || "?").toUpperCase());
+const letter = (nm, size) => { const c = huesOf(nm)[0]; return `<span class="cr ph ${size}" style="--c:#${c};--ci:${inkOn(c)}" aria-hidden="true">${initial(nm)}</span>`; };
+const small = (u, px) => { const p = u.slice(ESPN.length); return p.startsWith("/i/") ? `${ESPN}/combiner/i?img=${p}&w=${px}&h=${px}` : u; };   // 8 KB, not 40
+const DEAD = new Set();         // pictures that would not load, so a redraw doesn't flicker through them again
 function crestS(u, nm, size = "") {
-  u = u || logoOf(nm);
-  return u ? `<img class="cr ${size}" src="${esc(u)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;cr ph ${size}&quot;>${initial(nm)}</span>'">`
-    : `<span class="cr ph ${size}">${initial(nm)}</span>`;
+  u = fromEspn(u) || logoOf(nm);
+  return !u || DEAD.has(u) ? letter(nm, size)
+    : `<img class="cr ${size}" src="${esc(small(u, size === "l" ? 168 : 72))}" data-full="${esc(u)}" data-nm="${esc(nm)}" data-size="${size}" alt="" loading="lazy" decoding="async">`;
 }
+// a picture that fails: the full-size one, then the club's letter on its own colour
+document.addEventListener("error", e => {
+  const i = e.target; if (!(i instanceof HTMLImageElement)) return;
+  if (i.dataset.lg != null) return i.remove();
+  if (!i.classList.contains("cr")) return;
+  if (i.dataset.full && i.getAttribute("src") !== i.dataset.full) { i.src = i.dataset.full; return; }
+  if (navigator.onLine) DEAD.add(i.dataset.full);
+  i.outerHTML = letter(i.dataset.nm, i.dataset.size);
+}, true);
+const league = (name, slug) => { const id = CLUBS.leagues[slug || CLUBS.comps[name]]?.[1];
+  return `<span class="lg">${id ? `<img data-lg src="${ESPN}/combiner/i?img=/i/leaguelogos/soccer/500/${esc(id)}.png&w=52&h=52" alt="" loading="lazy">` : ""}<span>${esc(name || "")}</span></span>`; };
 const pair = (h, a, hl, al) => `<span class="pair">${crestS(hl, h)}${crestS(al, a)}</span>`;
-const vs = (h, a, hl, al) => `<span class="vs">${crestS(hl, h)}${esc(h)} <i>v</i> ${crestS(al, a)}${esc(a)}</span>`;
 const stTag = l => { const s = st(l), h = how(l);
-  return s === "in" ? `<span class="st live">${esc(minute(l) || word(l))}</span>` : s ? `<span class="st ${h}">${word(l)}</span>` : ""; };
-const pillG = g => `<span class="st ${g.cls === "in" ? "live" : g.cls}">${g.word}</span>`;
+  return s === "in" ? `<span class="st live">${esc(minute(l) || nice(word(l)))}</span>` : s ? `<span class="st ${h}">${nice(word(l))}</span>` : ""; };
+// how the pick itself is going (the clock sits with the teams)
+const goingTag = l => { const s = st(l); return s ? `<span class="st ${how(l) || (s === "in" ? "live" : "")}">${nice(word(l))}</span>` : ""; };
+const pillG = g => `<span class="st ${g.cls === "in" ? "live" : g.cls}">${nice(g.word)}</span>`;
 const addBtn = (fid, id) => { const k = legKey(fid, id), on = slip().includes(k);
-  return `<button class="add ${on ? "in" : ""}" data-add="${esc(k)}" aria-label="${on ? "Remove from" : "Add to"} my slip">+</button>`; };
-// the ring: arcs [[share 0..1, class]] around a centre
+  return `<button class="add ${on ? "in" : ""}" data-add="${esc(k)}" aria-pressed="${on}" aria-label="${on ? "Remove from" : "Add to"} my slip"><span>+</span></button>`; };
+// arcs [[share 0..1, class]] around a centre
 function ring(arcs, inner, size = 220) {
   const r = size / 2 - 8, c = 2 * Math.PI * r; let at = 0;
   const seg = arcs.filter(([v]) => v > 0).map(([v, cls]) => { const len = Math.max(0, v * c - 4), s = `<circle class="${cls}" cx="${size / 2}" cy="${size / 2}" r="${r}" stroke-dasharray="${len} ${c}" stroke-dashoffset="${-at}"/>`; at += v * c; return s; }).join("");
   return `<div class="ring" style="width:${size}px;height:${size}px"><svg viewBox="0 0 ${size} ${size}"><circle class="bg" cx="${size / 2}" cy="${size / 2}" r="${r}"/>${seg}</svg><div class="in">${inner}</div></div>`;
 }
-// a pick as a capsule: both crests, the match, the pick, its odds and how it stands. Tap opens it, swipe right adds it.
-function pickCap(p) {
-  const s = st(p), h = how(p), k = legKey(p.fixture_id, p.id), sc = s !== "" ? p.score || p.final_score : "";
-  const cls = [s === "in" ? "live" : h, CHANGED.has(String(p.fixture_id)) ? "flash" : "", slip().includes(k) ? "held" : ""].join(" ");
-  return `<button class="cap ${cls}" data-match="${p.fixture_id}" ${s === "" && p.id ? `data-swipe="${esc(k)}"` : ""}><span class="hint">ADD</span>
-    ${pair(p.home, p.away, p.home_logo, p.away_logo)}
-    <span class="mid"><span class="line1">${esc(p.home)} <span class="dim">v</span> ${esc(p.away)}</span><span class="line2">${esc(said(p))}</span></span>
-    <span class="end"><span class="odds">${odd(p.odds)}</span>${s === "" ? `<span class="t">${sc || hhmm(p.kickoff)}</span>` : `<span class="t">${esc(sc || "")}</span>${stTag(p)}`}</span></button>`;
+// a match, large: the clubs' colours meet, crests either side, the clock or the score between
+const banner = (h, a, hl, al, mid, sub) => `<div class="bn" style="${kit(h, a)}"><div class="s1">${crestS(hl, h, "l")}<p class="nm">${esc(h)}</p></div>
+  <div class="mid">${mid}${sub}</div><div class="s2">${crestS(al, a, "l")}<p class="nm">${esc(a)}</p></div></div>`;
+// a match in a list: m = {home, away, hl, al, score, at, live, over}, then whatever sits under it
+function matchCard(m, attr, cls = "", under = "") {
+  const [x, y] = /^\s*\d+\s*-\s*\d+/.test(m.score || "") ? m.score.split("-").map(v => parseInt(v)) : [null, null];
+  const side = (nm, l, g, o) => `<span class="tm ${m.over && g < o ? "lost" : ""}">${crestS(l, nm)}<span>${esc(nm)}</span>${g != null ? `<b>${g}</b>` : ""}</span>`;
+  return `<article class="mc ${cls}" ${attr} style="${kit(m.home, m.away)}"><button class="top1"><span class="teams">${side(m.home, m.hl, x, y)}${side(m.away, m.al, y, x)}</span>
+    <span class="at ${m.live ? "sig" : ""}">${esc(m.at || "")}</span></button>${under}</article>`;
 }
+const pickStrip = (p, add = true) => `<div class="pk"><span class="what">${esc(said(p))}${p.book ? `<small>${esc(p.book)}</small>` : p.odds ? "<small>The Machine's own price</small>" : ""}</span>${goingTag(p)}<span class="odds">${odd(p.odds)}</span>${add && st(p) === "" && p.id ? addBtn(p.fixture_id, p.id) : ""}</div>`;
+// a pick: the match, then what to play and its price. Tap opens it; + or a swipe right adds it.
+function pickCap(p) {
+  const s = st(p), playing = s === "in" || p.state === "in", k = legKey(p.fixture_id, p.id), sc = s !== "" ? p.score || p.final_score : "";
+  const cls = [playing ? "live" : "", CHANGED.has(String(p.fixture_id)) ? "flash" : "", slip().includes(k) ? "held" : ""].join(" ");
+  return matchCard({home: p.home, away: p.away, hl: p.home_logo, al: p.away_logo, score: sc, live: playing, over: !playing && sc, at: playing ? minute(p) || "Live" : s !== "" ? "FT" : hhmm(p.kickoff)},
+    `data-match="${esc(p.fixture_id)}" ${s === "" && p.id ? `data-swipe="${esc(k)}"` : ""}`, cls, pickStrip(p));
+}
+const picksList = ps => `<div class="list">${ps.map(pickCap).join("")}</div>`;
 const scan = (k = 3) => `<div class="scan"></div>`.repeat(k);
-const sec = (a, b = "") => `<div class="sec"><span class="t">${a}</span><span class="t">${b}</span></div>`;
+const sec = (a, b = "") => `<div class="sec"><h2>${a}</h2><span class="t">${b}</span></div>`;
+// the first load failed: say so, with a way on
+let DOWN = false;
+const waiting = k => DOWN ? `<div class="empty"><p>Today's matches didn't load. Check your connection, then try again.</p><button class="btn go wide" data-act="retry" style="margin-top:14px">Try again</button></div>` : scan(k);
+ACT.retry = () => { DOWN = false; render(); load(); };
 // numbers that move: a changed figure counts to its new value
 function countUp(root = document) {
   for (const el of root.querySelectorAll("[data-count]")) {
@@ -75,7 +136,7 @@ const counter = (key, v, dec = 0) => { const was = COUNTS[key]; COUNTS[key] = v;
 
 // ------------------------------------------------------------ the data
 async function load() {
-  T = (await get("api/tickets")) || T;
+  const got = await get("api/tickets"); T = got?.board || got?.days ? got : T; DOWN = !T;
   react(); render();
   if (T) { alertNew(); sayHello(); if (friend && !friend.shown) { friend.shown = true; openSheet("friend"); } }
   loadFx();
@@ -124,7 +185,7 @@ function react() {
 }
 function event(head, line, cls, loud) {
   FEED.unshift({head, line, cls, at: Date.now()}); FEED.length = Math.min(FEED.length, 20);
-  if (loud) { toast(`${head}: ${line}`); try { navigator.vibrate?.(cls === "lose" ? [60] : [20, 40, 20]); } catch {} }
+  if (loud) { toast(`${nice(head)}: ${line}`); try { navigator.vibrate?.(cls === "lose" ? [60] : [20, 40, 20]); } catch {} }
 }
 // ------------------------------------------------------------ alerts
 const pushReady = () => "Notification" in window && "serviceWorker" in navigator && "PushManager" in window;
@@ -210,7 +271,7 @@ function toast(msg) {
 }
 function share(text, url = SITE()) {
   track("share");
-  if (navigator.share) { navigator.share({title: "BLACKBOX", text, url}).catch(() => {}); return; }
+  if (navigator.share) { navigator.share({title: "Blackbox", text, url}).catch(() => {}); return; }
   copy(text + "\n" + url);
 }
 // ------------------------------------------------------------ the person
@@ -219,13 +280,14 @@ const isAndroid = () => /android/i.test(navigator.userAgent);
 const standalone = () => !!(navigator.standalone || window.matchMedia?.("(display-mode: standalone)").matches);
 function askName() {
   const el = document.createElement("div"); el.className = "hello"; el.id = "hello";
-  el.innerHTML = `<span class="word"><i></i>BLACKBOX</span><h2>${NAME() ? "What should we call you now?" : "What should we call you?"}</h2>
+  el.innerHTML = `<span class="word"><i></i>Blackbox</span><h2>${NAME() ? "What should we call you now?" : "What should we call you?"}</h2>
     <input class="field" id="nm" maxlength="24" autocomplete="given-name" placeholder="Your name" value="${esc(NAME())}">
-    <p class="dim" style="font-size:14px">It stays on this phone.</p><button class="btn go wide" id="nmok" ${NAME() ? "" : "disabled"}>Continue</button>`;
+    <p class="dim" style="font-size:14px">It stays on this phone.</p><button class="btn go wide" id="nmok" ${NAME() ? "" : "disabled"}>Continue</button>${NAME() ? "" : `<button class="btn wide" id="nmno">Skip</button>`}`;
   document.body.appendChild(el);
   const i = $("#nm"), ok = $("#nmok");
   i.addEventListener("input", () => ok.disabled = !i.value.trim());
   const save = () => { const v = i.value.trim().replace(/\s+/g, " "); if (!v) return; store.set("bb-name", v); el.remove(); render(); };
+  $("#nmno")?.addEventListener("click", () => { store.set("bb-noname", "1"); el.remove(); });
   ok.addEventListener("click", save); i.addEventListener("keydown", e => e.key === "Enter" && save());
   setTimeout(() => i.focus(), 250);
 }
@@ -235,18 +297,18 @@ const sysLight = window.matchMedia ? matchMedia("(prefers-color-scheme: light)")
 function applyTheme() {
   const t = theme(), light = t === "light" || (t === "system" && !!sysLight?.matches);
   document.documentElement.dataset.theme = light ? "light" : "dark";
-  $('meta[name="theme-color"]').content = light ? "#f4f5f7" : "#05070b";
+  $('meta[name="theme-color"]').content = light ? "#e8eeea" : "#10231c";
 }
 function setTheme(t) { store.set("bb-theme", t); applyTheme(); track("theme", t); render(); }
 sysLight?.addEventListener?.("change", () => theme() === "system" && applyTheme());
-const SIGNALS = {ion: "#6cf0ff", ember: "#ffb547", aurora: "#9dff8a", nova: "#c9a2ff"};
+const SIGNALS = {ion: "#84ccff", ember: "#ffc04d", aurora: "#c6ec62", nova: "#dabaff"};
 const signal = () => document.documentElement.dataset.signal in SIGNALS ? document.documentElement.dataset.signal : "ion";
 function setSignal(k) { if (!(k in SIGNALS)) return; store.set("bb-signal", k); document.documentElement.dataset.signal = k; track("signal", k); render(); }
 
 // ------------------------------------------------------------ drawing and moving
 function render() {
   const open = htOpen().length, live = allPicks().some(p => st(p) === "in");
-  const lp = $("#livepill"); lp.classList.toggle("on", live || open > 0); lp.querySelector("span").textContent = open ? `${open} CALL${open > 1 ? "S" : ""}` : "LIVE";
+  const lp = $("#livepill"); lp.classList.toggle("on", live || open > 0); lp.querySelector("span").textContent = open ? n(open, "call") : "Live";
   $("#livedot").classList.toggle("on", open > 0);
   keepResults(); planTick(); planBuild();
   const el = $("#v-" + screen), typing = el.contains(document.activeElement) && document.activeElement.tagName === "INPUT";
@@ -254,43 +316,44 @@ function render() {
   const sh = $("#sheet"); if (sh?.dataset.sheet && SHEETS[sh.dataset.sheet]?.live && !(sh.contains(document.activeElement) && document.activeElement.matches("input,textarea"))) drawSheet(sh);
   const legs = slip().map(findLeg).filter(Boolean), L = todayLocks().length;
   $("#slipcap").classList.toggle("on", (legs.length > 0 || L > 0) && screen !== "build");
+  $("#slipw").textContent = legs.length ? `My slip, ${n(legs.length, "pick")}` : "My slips";
   $("#slipn").textContent = legs.length ? odd(tot(legs)) : L ? n(L, "locked", "locked") : "";
+  $("#offline").classList.toggle("on", !navigator.onLine);
 }
 function go(t, back) {
   if (!TABS.includes(t)) return;
-  if (t === screen) { window.scrollTo({top: 0, behavior: "smooth"}); return; }
+  if (t === screen) { if (back) return; window.scrollTo({top: 0, behavior: "smooth"}); return; }
   if (!back) history.pushState({screen: t}, "");
   const swap = () => {
     screen = t; track("tab", t);
     $$(".view").forEach(x => x.classList.toggle("on", x.id === "v-" + t));
     $$("#dock [data-go]").forEach(x => x.classList.toggle("on", x.dataset.go === t));
     render(); window.scrollTo(0, 0);
-    const el = $("#v-" + t); el.classList.add("in"); setTimeout(() => el.classList.remove("in"), 700);
   };
   if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches && !document.hidden) document.startViewTransition(swap);
   else swap();
 }
 // sheets: one at a time, rising from below; arg is what it shows (a match id, ...)
 function openSheet(name, arg) {
-  closeSheet(true);
+  const had = !!$("#sheet"), from = document.activeElement; closeSheet(true);
   const el = document.createElement("div"); el.className = "sheet"; el.id = "sheet"; el.dataset.sheet = name; el.dataset.arg = arg ?? "";
-  el.innerHTML = `<div class="body" role="dialog" aria-modal="true"><div class="grab"></div><button class="x" data-close aria-label="Close">×</button><div class="in"></div></div>`;
-  document.body.appendChild(el); document.body.style.overflow = "hidden"; document.body.classList.add("under");
+  el.innerHTML = `<div class="body" role="dialog" aria-modal="true" aria-label="${{match: "Match", core: "Settings and about", ticket: "Ticket", friend: "A slip for you", ios: "Install"}[name] || ""}"><div class="bar"><div class="grab"></div><button class="x" data-close aria-label="Close">×</button></div><div class="in"></div></div>`;
+  document.body.appendChild(el); document.body.style.overflow = "hidden"; el.from = from; el.querySelector(".x").focus({preventScroll: true});
   drawSheet(el); track("sheet", name);
   requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("on")));
-  history.pushState({screen, sheet: 1}, "");
+  history[had && history.state?.sheet ? "replaceState" : "pushState"]({screen, sheet: 1}, "");
 }
 // a redraw keeps every fold the way the person left it (same folds in the same places)
 function keepFolds(el, draw) {
   const was = $$("details", el).map(d => d.open); draw(); const now = $$("details", el);
   if (was.length && now.length === was.length) now.forEach((d, i) => d.open = was[i]);
 }
-function drawSheet(el) { const S = SHEETS[el.dataset.sheet], body = el.querySelector(".in"); if (!S) return; const y = el.firstChild.scrollTop; keepFolds(body, () => S.render(body, el.dataset.arg)); countUp(body); el.firstChild.scrollTop = y; }
+function drawSheet(el) { const S = SHEETS[el.dataset.sheet], body = el.querySelector(".in"); if (!S) return; const y = el.firstChild.scrollTop, bars = $$(".chips", body).map(c => c.scrollLeft); keepFolds(body, () => S.render(body, el.dataset.arg)); countUp(body); el.firstChild.scrollTop = y; $$(".chips", body).forEach((c, i) => c.scrollLeft = bars[i] || 0); }
 function closeSheet(quick) {
   const el = $("#sheet"); if (!el) return;
-  document.body.style.overflow = ""; document.body.classList.remove("under");
+  document.body.style.overflow = ""; if (el.from?.isConnected) el.from.focus({preventScroll: true});
   if (quick) return el.remove();
-  el.classList.remove("on"); setTimeout(() => el.remove(), 300);
+  el.id = ""; el.classList.remove("on"); el.querySelector(".body").style.transform = ""; setTimeout(() => el.remove(), 300);
 }
 const closeOrBack = () => history.state?.sheet ? history.back() : closeSheet();
 window.addEventListener("popstate", e => {
@@ -314,23 +377,26 @@ document.addEventListener("click", e => {
   if ((el = on("[data-act]"))) { buzz(); const [a, ...r] = el.dataset.act.split(":"), v = r.join(":"); return ACT[a]?.(v, el, e); }
 });
 document.addEventListener("input", e => { ACT.input?.(e.target); planType(e.target); });
-document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.dataset.enter) ACT[e.target.dataset.enter]?.(e.target.value, e.target); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("#sheet")) return closeOrBack(); if (e.key === "Enter" && e.target.dataset.enter) ACT[e.target.dataset.enter]?.(e.target.value, e.target); });
 document.addEventListener("change", e => { if (e.target.dataset.change) ACT[e.target.dataset.change]?.(e.target.value, e.target); });
 
 // touch: a ring where the finger lands; pull to refresh; swipe between places; swipe a pick right to add it
 document.addEventListener("pointerdown", e => {
-  const b = e.target.closest(".btn,.cap,.chips button,.seg button,.dock button,.add,.orb"); if (!b || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const b = e.target.closest(".btn,button.cap,.mc,.chips button,.tk"); if (!b || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 1.6, i = document.createElement("span");
   i.className = "rip"; i.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+  if (e.target.closest(".add")) return;
   if (getComputedStyle(b).position === "static") b.style.position = "relative";
   b.style.overflow = "hidden"; b.appendChild(i); setTimeout(() => i.remove(), 600);
 }, {passive: true});
 let tx = null;
-document.addEventListener("touchstart", e => { const p = e.touches[0], cap = e.target.closest(".cap[data-swipe]");
-  tx = {x: p.clientX, y: p.clientY, top: window.scrollY <= 0 && !$("#sheet"), cap, free: !$("#sheet") && !e.target.closest(".chips,.seg,input,.dock,.hello")}; }, {passive: true});
+document.addEventListener("touchstart", e => { const p = e.touches[0], cap = e.target.closest("[data-swipe]");
+  tx = {x: p.clientX, y: p.clientY, top: window.scrollY <= 0 && !$("#sheet"), cap, free: !$("#sheet") && !e.target.closest(".chips,.seg,input,.dock,.hello"),
+    sheet: e.target.closest(".sheet .bar") && $("#sheet .body")}; }, {passive: true});
 document.addEventListener("touchmove", e => {
   if (!tx) return;
   const p = e.touches[0], dx = p.clientX - tx.x, dy = p.clientY - tx.y;
+  if (tx.sheet) { tx.sheet.style.transition = "none"; tx.sheet.style.transform = `translateY(${Math.max(0, dy)}px)`; return; }
   if (tx.cap && Math.abs(dx) > Math.abs(dy) && dx > 0) { tx.swiping = true; tx.cap.classList.add("swipe"); tx.cap.style.transform = `translateX(${Math.min(dx, 110) * .7}px)`; return; }
   if (!NATIVE && tx.top && tx.free && dy > 0 && Math.abs(dx) < 40) {
     let r = $("#pull"); if (!r) { r = document.createElement("div"); r.id = "pull"; r.className = "pull"; document.body.appendChild(r); }
@@ -340,6 +406,7 @@ document.addEventListener("touchmove", e => {
 document.addEventListener("touchend", e => {
   if (!tx) return;
   const p = e.changedTouches[0], dx = p.clientX - tx.x, dy = p.clientY - tx.y, was = tx; tx = null;
+  if (was.sheet) { was.sheet.style.transition = ""; was.sheet.style.transform = ""; if (dy > 90) closeOrBack(); return; }
   if (was.swiping) { const c = was.cap; c.classList.remove("swipe"); c.style.transform = ""; if (dx > 90) { store.set("bb-swiped", "1"); toggleLeg(c.dataset.swipe); } return; }
   const r = $("#pull");
   if (r) { if (was.pull > 90) { r.classList.add("go"); buzz(); fxAt = 0; Promise.all([load(), loadFx()]).finally(() => { r.remove(); toast("Up to date"); }); } else r.remove(); return; }
@@ -357,13 +424,14 @@ document.addEventListener("DOMContentLoaded", () => {
     get("api/slip?c=" + c).then(r => { if (!r?.keys?.length) return toast("That slip link has expired."); friend = {keys: r.keys, date: r.day}; if (T) { friend.shown = true; openSheet("friend"); } });
   }
   else if (location.hash.length > 1) show(location.hash.slice(1));
-  render(); if (!NAME()) askName();
+  render(); if (!NAME() && !store.get("bb-noname")) askName();
   track("open", NATIVE ? "app" : standalone() ? "home" : "web");
   load(); repush();
   setTimeout(() => Mem.ready(), 4000);       // THE MEMORY: downloaded once to this phone, then only what changed
   let last = Date.now();
   setInterval(() => { const live = allPicks().some(p => st(p) === "in");
     if (!document.hidden && Date.now() - last >= (live ? 20e3 : 60e3)) { last = Date.now(); load(); } }, 5e3);
+  for (const ev of ["online", "offline"]) window.addEventListener(ev, () => { render(); if (navigator.onLine) load(); });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) { last = Date.now(); load(); } });
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
   navigator.serviceWorker?.addEventListener?.("message", e => { if (e.data?.show) show(e.data.show); });
