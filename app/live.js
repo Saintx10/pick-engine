@@ -14,18 +14,18 @@ const tideOf = id => (board().tides || []).find(x => String(x.fixture_id) === St
 function tideBar(t, h, a, hl, al) {
   if (!t) return "";
   const w = Math.round(Math.min(1, Math.abs(t.tide)) * 50), hot = t.heat >= 1.4 ? 1 : t.heat <= 0.5 ? .35 : .7;
-  return `<div class="row" style="gap:8px;margin:12px 0 4px">${crestS(hl, h, "s")}<div style="flex:1;position:relative;height:2px;background:var(--edge);${kit(h, a)}">
-    <i style="position:absolute;top:-1px;height:4px;${t.tide >= 0 ? "right:50%" : "left:50%"};width:${w}%;border-radius:3px;background:var(--${t.tide >= 0 ? "h" : "a"});opacity:${hot};transition:width .8s var(--ease)"></i>
-    <b style="position:absolute;left:50%;top:-3px;width:1px;height:8px;background:var(--dim)"></b></div>${crestS(al, a, "s")}</div>`;
+  return `<div class="row" style="gap:8px;margin:12px 0 4px">${crestS(hl, h, "s")}<div style="flex:1;position:relative;height:8px;border-radius:4px;background:var(--glass2);${kit(h, a)}">
+    <i style="position:absolute;top:0;height:8px;${t.tide >= 0 ? "right:50%" : "left:50%"};width:${w}%;border-radius:3px;background:var(--${t.tide >= 0 ? "h" : "a"});opacity:${hot};transition:width .8s var(--ease)"></i>
+    <b style="position:absolute;left:50%;top:-3px;width:2px;height:14px;background:var(--dim)"></b></div>${crestS(al, a, "s")}</div>`;
 }
 function callCard(c) {
   const top = c.options[0], l = findLeg(legKey(c.fixture_id, "ht-" + top.id)) || top, hw = how(l), s = st(l);
   const tag = c.open ? `<span class="st live">Open, ${n(c.left || 1, "minute")} left</span>` : s === "in" ? `<span class="st live">${esc(l.minute || "Live")}</span>` : hw ? `<span class="st ${hw}">${nice(st(l) === "in" ? word(l) : WORD[hw] || word(l))}</span>` : "";
-  return `<div class="panel" style="${c.open ? "border-color:var(--sig)" : hw ? `border-color:var(--${hw === "void" ? "dim" : hw})` : ""}">
+  return `<div class="panel">
     <div>${tag}</div><div style="display:grid;gap:8px;margin:12px 0 14px">${[[c.home, c.home_logo, 0], [c.away, c.away_logo, 1]].map(([nm, lg, i]) => `<span class="tm">${crestS(lg, nm)}<span>${esc(nm)}</span><b>${esc(String(l.score || c.ht || "").split("-")[i] ?? "")}</b></span>`).join("")}</div>
     ${tideBar(tideOf(c.fixture_id), c.home, c.away, c.home_logo, c.away_logo)}
     <p class="dim" style="font-size:15px;margin-top:8px">${esc(c.read)}</p>
-    <div class="row" style="margin-top:12px"><span class="line1" style="white-space:normal">${esc(top.label)}</span><span class="odds sig" style="flex:none">${odd(top.odds)}</span><span style="flex:none">${addBtn(c.fixture_id, "ht-" + top.id)}</span></div></div>`;
+    <div class="row" style="margin-top:12px"><span class="line1" style="white-space:normal">${esc(top.label)}</span><span class="odds" style="flex:none">${odd(top.odds)}</span><span style="flex:none">${addBtn(c.fixture_id, "ht-" + top.id)}</span></div></div>`;
 }
 function liveBuilder() {
   const o = lbuilt?.options?.at(-1);
@@ -38,7 +38,7 @@ VIEWS.live = {render(el) {
   const all = HT(), open = htOpen(), playing = allPicks().filter(p => st(p) === "in"), LR = T?.live_record;
   const took = c => holds({fixture_id: c.fixture_id, id: "ht-" + c.options[0].id}), calls = [...all.filter(took), ...all.filter(c => !took(c))];
   let h = `<h1>Live</h1><div class="row" style="gap:12px"><span class="big" style="flex:none">${counter("lplay", playing.length)}</span>
-    <span>${playing.length === 1 ? "pick" : "picks"} playing now${open.length ? `, <b class="sig">${n(open.length, "call")} open</b>` : all.length ? `, ${n(all.length, "call")} today` : ""}</span></div>
+    <span>${playing.length === 1 ? "pick" : "picks"} playing now${open.length ? `, <b class="lose">${n(open.length, "call")} open</b>` : all.length ? `, ${n(all.length, "call")} today` : ""}</span></div>
     ${LR && LR.landed + LR.fell ? `<p class="t" style="margin-top:10px">${LR.landed} of ${LR.landed + LR.fell} live calls landed this month</p>` : ""}`;
   if (!pushIsOn() && pushReady() && Notification.permission !== "denied") h += `<button class="btn wide" data-notify style="margin-top:16px">Alert me when a call comes</button>`;
   else if (!pushIsOn() && isIOS() && !standalone()) h += `<p class="note">On iPhone, add Blackbox to your Home Screen to get alerts.</p>`;

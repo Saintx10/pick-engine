@@ -1,5 +1,4 @@
-// TODAY: the dial (orbit.js), Kemi's line, then what else there is as plain lines: a live call, the plan, the tickets,
-// the lists. Everything about a match is on the dial or one tap behind it.
+// HOME: one match on a poster with its pick, the rest as small posters, then four labelled ways on and the tickets.
 'use strict';
 const nextOf = a => a.filter(x => x.kickoff && new Date(x.kickoff) > Date.now()).sort((x, y) => new Date(x.kickoff) - new Date(y.kickoff))[0];
 function clockTo(iso) {
@@ -7,37 +6,32 @@ function clockTo(iso) {
   return (h ? h + ":" : "") + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
 }
 setInterval(() => { const el = $("#cd"); if (el) el.textContent = clockTo(el.dataset.at); }, 1000);
-// where the dial starts: one of yours playing, any pick playing, the next pick, then the next match anywhere
-function firstKey() {
+// home leads with one match: one of yours playing, any pick playing, the next pick, then the next match anywhere
+function lead() {
   const ps = allPicks(), on = ps.filter(p => st(p) === "in" || p.state === "in"), p = on.find(holds) || on[0] || nextOf(board().relevant) || nextOf(ps);
-  if (p) return "p" + p.fixture_id;
-  const all = fxAll(), f = all.find(x => x.state === "in") || nextOf(all.filter(x => x.state === "pre")); return f ? "f" + f.id : "";
+  if (p) return {p};
+  const all = fxAll(), f = all.find(x => x.state === "in") || nextOf(all.filter(x => x.state === "pre")); return f ? {f} : null;
 }
-const hues = (h, a) => pairHues(h, a).map(rgb);
-const mins = m => { const v = parseInt(m); return v ? Math.min(1, v / 90) : /ht|half/i.test(m || "") ? .5 : .02; };
-function pickItem(p) {
-  const s = st(p), live = s === "in" || p.state === "in", sc = s !== "" ? p.score || p.final_score || "" : "", lean = board().irrelevant.includes(p), nm = `${p.home} v ${p.away}`;
-  return {key: "p" + p.fixture_id, at: p.kickoff, open: ["match", p.fixture_id], pick: true, hue: hues(p.home, p.away), part: live ? mins(minute(p)) : 1, cls: live ? "live" : s,
-    say: `${nm}, ${sc || hhmm(p.kickoff)}`, crests: pair(p.home, p.away, p.home_logo, p.away_logo),
-    core: (sc || live ? `<b>${esc(sc || "0-0")}</b>` : countNow(p.kickoff)) + `<span class="vsn">${esc(p.home)}<br>${esc(p.away)}</span>` + (live ? `<small class="sig">${esc(minute(p) || "Live")}</small>` : `<small>${sc ? "Full time" : hhmm(p.kickoff)}</small>`),
-    foot: `<p class="t">${lean ? "A lean, not a call" : "The pick"}</p><p class="say">${esc(said(p))}</p><div class="go2"><span class="odds">${odd(p.odds)}</span><span class="t">${p.book ? esc(p.book) : "The Machine's own price"}</span>${s !== "" ? goingTag(p) : p.id ? addBtn(p.fixture_id, p.id) : ""}</div>`};
+function posterHtml({p, f}) {
+  const live = p ? st(p) === "in" || p.state === "in" : f.state === "in", h = p ? p.home : f.home.name, a = p ? p.away : f.away.name, ko = p ? p.kickoff : f.kickoff, sc = p ? p.score : fxScore(f);
+  return `<article class="poster" ${p ? `data-match="${esc(p.fixture_id)}"` : `data-fx="${esc(f.id)}"`}>${pic(h, a, p ? p.home_logo : f.home.logo, p ? p.away_logo : f.away.logo, live)}<div class="txt">
+    <p class="when"><span>${esc(p ? p.competition || "" : f.league || "")}</span>${live ? `<span class="sig">Live, ${esc((p ? minute(p) : f.clock) || "now")}</span>` : `<span>${hhmm(ko)}, in <b id="cd" data-at="${esc(ko)}">${clockTo(ko)}</b></span>`}</p>
+    <h2>${live && sc ? `${esc(h)} ${esc(sc)} ${esc(a)}` : `${esc(h)} v ${esc(a)}`}</h2>
+    ${p ? `<div class="do"><p>${esc(said(p))}<span>${board().irrelevant.includes(p) ? "A lean, not a full call" : "The pick"}${p.book ? ", " + esc(p.book) : own(p)}</span></p>${st(p) === "" && p.id ? oddsBtn(p, "Add") : `<span class="odds">${odd(p.odds)}</span>${goingTag(p)}`}</div>` : ""}</div></article>`;
 }
-function fxItem(f) {
-  const live = f.state === "in", sc = fxScore(f), h = f.home.name, a = f.away.name;
-  return {key: "f" + f.id, at: f.kickoff, open: ["fx", f.id], hue: hues(h, a), part: live ? mins(f.clock) : 1, cls: live ? "live" : "", say: `${h} v ${a}, ${sc || hhmm(f.kickoff)}`, crests: pair(h, a, f.home.logo, f.away.logo),
-    core: (sc ? `<b>${esc(sc)}</b>` : countNow(f.kickoff)) + `<span class="vsn">${esc(h)}<br>${esc(a)}</span><small class="${live ? "sig" : ""}">${live ? esc(f.clock || "Live") : f.state === "post" ? "Full time" : hhmm(f.kickoff)}</small>`,
-    foot: `<p class="t">${esc(f.league || "")}</p><p class="say dim">No pick on this one</p>`};
-}
-const countNow = iso => new Date(iso) - Date.now() < 864e5 ? `<b id="cd" data-at="${esc(iso)}">${clockTo(iso)}</b>` : `<b>${hhmm(iso)}</b>`;
-function dayItems() {
-  const ps = allPicks().map(pickItem), fs = fxAll().filter(f => !fxBoard(f));
-  return [...ps, ...(ps.length + fs.length <= 30 ? fs.map(fxItem) : [])].sort((a, b) => new Date(a.at) - new Date(b.at));
+function miniHtml(x) {
+  const p = x.p, f = x.f, live = p ? st(p) === "in" || p.state === "in" : f.state === "in", h = p ? p.home : f.home.name, a = p ? p.away : f.away.name, sc = p ? st(p) !== "" && (p.score || p.final_score) : fxScore(f);
+  return `<button class="mini" ${p ? `data-match="${esc(p.fixture_id)}"` : `data-fx="${esc(f.id)}"`}>${pic(h, a, p ? p.home_logo : f.home.logo, p ? p.away_logo : f.away.logo, live)}<span class="txt"><b>${esc(h)} v ${esc(a)}</b>
+    <span class="${live ? "lose" : ""}">${sc ? esc(sc) + ", " : ""}${live ? esc((p ? minute(p) : f.clock) || "live") : sc ? "full time" : hhmm(p ? p.kickoff : f.kickoff)}</span></span></button>`;
 }
 // how the day is going, in words
 function tally(rel) {
   const k = p => st(p) === "in" ? "in" : how(p), c = x => rel.filter(p => k(p) === x).length, left = rel.filter(p => st(p) === "").length;
   return [[c("win"), "landed"], [c("lose"), "fell"], [c("in"), "playing"], [left, "to play"]].filter(([v]) => v).map(([v, w]) => `${v} ${w}`).join(", ");
 }
+const WAYS = [["slip", "Build a slip", "Pick your odds", '<circle cx="62" cy="0" r="44" fill="#6a5cff"/><circle cx="34" cy="18" r="12" fill="#ffd84a"/>'], ["plan", "Follow a plan", "From small to target", '<path d="M62 0v62A62 62 0 0 1 0 0Z" fill="#ff6b5e"/><path d="M62 0v30A30 30 0 0 1 32 0Z" fill="#ffd84a"/>'],
+  ["history", "Your history", "Slips you locked", '<path d="M10 0h52v14H10zM26 22h36v12H26zM42 42h20v12H42z" fill="#1fb58f"/>'], ["days", "Past results", "Any day's picks", '<path d="M62 0v52L10 0Z" fill="#ffd84a"/><circle cx="50" cy="12" r="12" fill="#6a5cff"/>']];
+ACT.way = k => { if (k === "days") { go("matches"); return loadDay((DAYS.list || []).find(x => !x.preview && x.date !== T?.today)?.date || "past"); } store.set("bb-build", k); if (k === "history") settlePast(); go("build"); };
 
 function ticketCap(k) {
   const t = today()[k], g = group(t.legs, t.result);
@@ -57,28 +51,22 @@ ACT.inst = a => { track("install", a); if (a === "no") { store.set("bb-inst-no",
 VIEWS.today = {render(el) {
   const B = board(), hr = Number(fmt(Date.now(), {hour: "2-digit", hour12: false})) % 24;
   const greet = hr >= 5 && hr < 12 ? "Good morning" : hr >= 12 && hr < 17 ? "Good afternoon" : hr >= 17 && hr < 22 ? "Good evening" : "Still up";
-  const hi = `<h1 class="hi"><button data-name aria-label="Change your name">${greet}${NAME() ? `, ${esc(NAME())}` : ""}</button></h1>`, slot = `<div id="dial"></div>`;
-  if (!T && DOWN) { el.innerHTML = hi + waiting(0); return; }
-  const items = T ? dayItems() : [];
-  let h = "";
-  if (T) {
-    const say = tally(allPicks()), call = htOpen()[0], P = plan(), tk = ["anchor", "climb"].filter(k => today()[k]?.legs?.length), all = fxAll().length;
-    if (!items.length) h += `<p class="empty" style="text-align:center;margin:0 auto">${FX ? "No matches today. The next board comes after midnight." : "Reading today's matches."}</p>`;
-    if (B.note) h += `<p class="note" style="text-align:center;margin:18px auto 0">${esc(B.note.body ?? B.note)}</p>`;
-    h += `<div style="margin-top:26px;border-top:1px solid var(--edge)">`;
-    if (call) h += `<button class="cap" data-go="live"><span class="mid"><span class="t sig">Live call at ${esc(call.at)}</span><span class="line1">${esc(call.options[0].label)}</span><span class="line2">${esc(call.home)} v ${esc(call.away)}</span></span><span class="odds sig">${odd(call.options[0].odds)}</span></button>`;
-    if (P?.state === "on") { const s = curStep(P); h += `<button class="cap" data-act="toplan"><span class="mid"><span class="line1">Your plan</span><span class="line2">${s?.lock ? "Step " + P.steps.length : "Next step soon"}</span></span><span class="odds">${money(P.stake)}</span></button>`; }
-    h += tk.map(ticketCap).join("");
-    h += `<button class="cap" data-act="${B.relevant.length + B.irrelevant.length ? "toboard" : "tofx"}"><span class="mid"><span class="line1">${B.relevant.length ? n(B.relevant.length, "pick") : B.irrelevant.length ? n(B.irrelevant.length, "lean") + ", no full call" : "No picks today"}</span>${say ? `<span class="line2">${say}</span>` : ""}</span><span class="t">See list</span></button>`;
-    if (all) h += `<button class="cap" data-act="tofx"><span class="mid"><span class="line1">${n(all, "match", "matches")} today</span></span><span class="t">See all</span></button>`;
-    h += `</div>` + installCap() + `<p class="note" style="margin-top:26px;font-size:14px">18+. Picks are reads, never promises. Bet only what you can lose.</p>`;
-  }
-  el.innerHTML = hi + slot + h;
-  $("#dial").replaceWith(Orbit.el, Orbit.foot); Orbit.set(items, firstKey());
-  if (T && FX && !items.length) Orbit.el.remove();
+  let h = `<h1><button data-name aria-label="Change your name">${greet}${NAME() ? `, ${esc(NAME())}` : ""}</button></h1>`;
+  if (!T) { el.innerHTML = h + waiting(3); return; }
+  const top = lead(), call = htOpen()[0], P = plan(), tk = ["anchor", "climb"].filter(k => today()[k]?.legs?.length);
+  h += top ? posterHtml(top) : `<p class="empty">${FX ? "No matches left today. The next board comes after midnight." : "Loading today's matches."}</p>`;
+  if (B.note) h += `<p class="note">${esc(B.note.body ?? B.note)}</p>`;
+  if (call) h += `<button class="cap" data-go="live" style="margin-top:12px"><span class="mid"><span class="st live">Live call at ${esc(call.at)}</span><span class="line1">${esc(call.options[0].label)}</span><span class="line2">${esc(call.home)} v ${esc(call.away)}</span></span><span class="odds">${odd(call.options[0].odds)}</span></button>`;
+  if (P?.state === "on") { const s = curStep(P); h += `<button class="cap" data-act="toplan" style="margin-top:12px"><span class="mid"><span class="line1">Your plan</span><span class="line2">${s?.lock ? "Step " + P.steps.length : "Next step soon"}</span></span><span class="odds">${money(P.stake)}</span></button>`; }
+  const when_ = x => new Date(x.p ? x.p.kickoff : x.f.kickoff), rank = x => { const s = x.p ? st(x.p) || (x.p.state === "in" ? "in" : "") : x.f.state === "pre" ? "" : x.f.state; return s === "in" ? 0 : s === "" ? 1 : 2; };
+  const rest = [...allPicks().filter(p => p !== top?.p).map(p => ({p})), ...fxAll().filter(f => !fxBoard(f) && f.id !== top?.f?.id).map(f => ({f}))].sort((a, b) => rank(a) - rank(b) || !!b.p - !!a.p || when_(a) - when_(b));
+  if (rest.length) h += sec("More matches", "See all", "tofx") + `<div class="minis">${rest.slice(0, 10).map(miniHtml).join("")}</div>`;
+  const say = tally(allPicks()); if (say && allPicks().length > 2) h += `<p class="note">${n(allPicks().length, "pick")} today: ${say}.</p>`;
+  h += sec("What next?") + `<div class="ways">${WAYS.map(([k, t, d, a]) => `<button data-act="way:${k}"><svg viewBox="0 0 62 62" aria-hidden="true">${a}</svg><b>${t}</b><span>${d}</span></button>`).join("")}</div>`;
+  if (tk.length) h += sec("The Machine's tickets") + tk.map(ticketCap).join("");
+  el.innerHTML = h + installCap() + `<p class="note" style="margin-top:26px;font-size:14px">18+. Picks are reads, never promises. Bet only what you can lose.</p>`;
 }};
-ACT.tofx = () => { MV.side = "all"; go("matches"); };
-ACT.toboard = () => { MV.side = "board"; go("matches"); };
+ACT.tofx = () => { MV.filter = "all"; DAYS.day = null; go("matches"); };
 
 // a ticket, opened
 SHEETS.ticket = {live: true, render(el, k) {

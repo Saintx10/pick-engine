@@ -44,13 +44,11 @@ Team news: Fantasy Premier League gives Premier League injuries and suspensions,
 Live alerts: one per match (its first call). Later reads wait on the LIVE screen for whoever looks.
 
 ## Blackbox (users) and Control (admin)
-- The app, "Orbit" (22 Dec 2026, see the end of `REVAMP.md`), all drawn by JavaScript: `app/index.html` only loads it;
-  `theme.js` (every style), `shell.js` (the frame), `orbit.js` (the dial on TODAY), `core.js`,
-  `memory.js`, `plan.js`, `finch.js` (logic), `app.js` (shell: data loop, dock, sheets, gestures), and one file per
-  screen: `today.js` (the dial's matches, note, tickets), `matches.js` (picks, every match, days), `match.js` (the match
-  sheet), `live.js`, `build.js` (slip, plan, history), `mind.js` (settings sheet). Club crests and club colours
-  everywhere, from ESPN and `app/clubs.json` (`python -m machine.clubs`, once each August); four colours
-  for the live light (amber unless changed), light or dark. Swipe a pick right to add it; swipe between tabs.
+- The app, "Poster" (22 Dec 2026, see the end of `REVAMP.md`), all drawn by JavaScript: `app/index.html` only loads it;
+  `theme.js` (every style), `shell.js` (the frame), `art.js` (each match's abstract poster), `core.js`, `memory.js`, `plan.js`,
+  `finch.js` (logic), `app.js` (data loop, shared parts, sheets, gestures), and one file per screen: `today.js` (home), `matches.js` (one page: a day
+  strip and filters), `match.js`, `live.js`, `build.js` (slip, plan, history), `mind.js` (settings). Crests, club colours and league badges
+  come from ESPN and `app/clubs.json` (`python -m machine.clubs`, once each August). A pick's price is its add button.
 - `/admin` (served from `worker/admin.html`, never a public file): users and analytics, the five agents,
   the security audit, the machine's internal files. Internal JSON in `app/` returns 404 to the public.
 - Slip: say how many fixtures and what it should pay ("10 fixtures 100 odds", "3 fixtures 10 odds", or just "5").
