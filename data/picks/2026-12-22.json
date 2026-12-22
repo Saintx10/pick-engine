@@ -15,7 +15,7 @@
    "away": "Acad\u00e9mico de Viseu",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21607.png",
-   "final_score": null,
+   "final_score": "3-2",
    "classification": "IRRELEVANT",
    "pick": null,
    "lean": {
@@ -26,14 +26,15 @@
     "priced": true,
     "priced_by": "SportyBet",
     "p_said": 0.857,
-    "result": null,
+    "result": "lose",
     "withdrawn": false
    },
    "label": "Acad\u00e9mico de Viseu Under 3.5 Corners",
    "story": "Between them they should make about 9 corners (7 to 2). Braga have scored 14 in their last 6. Braga have let in 9 in their last 6. Only a lean, not a call: Acad\u00e9mico de Viseu Under 3.5 Corners. I see it ending 2-1.",
    "tunde": null,
    "prediction": {
-    "score": "2-1"
+    "score": "2-1",
+    "result": "lose"
    },
    "reads": {
     "o": [
@@ -131,7 +132,8 @@
      "p_said": 0.7458,
      "priced": true,
      "priced_by": "SportyBet",
-     "odds_seen": 1.63
+     "odds_seen": 1.63,
+     "result": null
     },
     {
      "id": "2nd-half-xth-goal-away",
@@ -151,7 +153,8 @@
      "p_said": 0.2834,
      "priced": true,
      "priced_by": "SportyBet",
-     "odds_seen": 4.25
+     "odds_seen": 4.25,
+     "result": "win"
     },
     {
      "id": "last-goal-away",
@@ -171,7 +174,8 @@
      "p_said": 0.3351,
      "priced": true,
      "priced_by": "SportyBet",
-     "odds_seen": 3.6
+     "odds_seen": 3.6,
+     "result": "lose"
     },
     {
      "id": "1st-half-away-exact-corners-0-1",
@@ -191,7 +195,8 @@
      "p_said": 0.7458,
      "priced": true,
      "priced_by": "SportyBet",
-     "odds_seen": 1.59
+     "odds_seen": 1.59,
+     "result": null
     },
     {
      "id": "1st-half-corner-handicap-home-0-5",
@@ -211,7 +216,8 @@
      "p_said": 0.8195,
      "priced": true,
      "priced_by": "SportyBet",
-     "odds_seen": 1.41
+     "odds_seen": 1.41,
+     "result": null
     },
     {
      "id": "1st-half-corner-1x2-home",
@@ -231,7 +237,8 @@
      "p_said": 0.8195,
      "priced": true,
      "priced_by": "SportyBet",
-     "odds_seen": 1.4
+     "odds_seen": 1.4,
+     "result": null
     },
     {
      "id": "1st-half-corner-handicap-home-1-5",
@@ -251,7 +258,8 @@
      "p_said": 0.6466,
      "priced": true,
      "priced_by": "SportyBet",
-     "odds_seen": 1.85
+     "odds_seen": 1.85,
+     "result": null
     },
     {
      "id": "1st-half-away-total-corners-under-0-5",
@@ -271,7 +279,8 @@
      "p_said": 0.3738,
      "priced": true,
      "priced_by": "SportyBet",
-     "odds_seen": 3.4
+     "odds_seen": 3.4,
+     "result": null
     }
    ],
    "ladder": [
@@ -342,7 +351,8 @@
      "p": 0.268
     }
    ],
-   "published_at": "2026-12-22T00:05+01:00"
+   "published_at": "2026-12-22T00:05+01:00",
+   "learned": 2
   },
   {
    "fixture_id": 401885358,

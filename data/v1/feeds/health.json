@@ -1,22 +1,22 @@
 {
- "at": "2026-12-21T23:08+00:00",
+ "at": "2026-12-22T23:10+00:00",
  "sources": {
   "ESPN": {
    "ok": true,
    "for": "fixtures, results, live",
-   "note": "14 KB",
+   "note": "2 KB",
    "backup": "ESPN second address"
   },
   "ESPN second address": {
    "ok": true,
    "for": "backup",
-   "note": "14 KB",
+   "note": "2 KB",
    "backup": "LiveScore"
   },
   "LiveScore": {
    "ok": true,
    "for": "live backup",
-   "note": "42 KB",
+   "note": "28 KB",
    "backup": null
   },
   "SportyBet": {
@@ -28,13 +28,13 @@
   "BetKing": {
    "ok": true,
    "for": "prices (main markets)",
-   "note": "13868 KB",
+   "note": "18154 KB",
    "backup": "ESPN odds, football-data"
   },
   "football-data": {
    "ok": true,
    "for": "prices, history",
-   "note": "49 KB",
+   "note": "3 KB",
    "backup": null
   },
   "Fantasy Premier League": {

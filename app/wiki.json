@@ -1,78 +1,201 @@
 {
- "date": "2026-12-22",
- "generated_at": "2026-12-21T23:08+00:00",
+ "date": "2026-12-23",
+ "generated_at": "2026-12-22T23:10+00:00",
  "matches": [
   {
    "home": {
-    "club": "Braga",
-    "manager": "Franclim Carvalho",
-    "manager_since": null,
-    "vacant": false,
-    "squad_size": 27,
-    "on_loan": 10,
-    "ground": "Estádio Municipal de Braga",
-    "capacity": 30286.0,
-    "city": "Real, Dume e Semelhe",
-    "altitude_m": null,
-    "page": "S.C. Braga",
-    "changes": []
-   },
-   "away": {
-    "club": "Académico de Viseu",
-    "manager": "Bruno Pinheiro",
-    "manager_since": null,
-    "vacant": false,
-    "squad_size": 31,
-    "on_loan": 3,
-    "ground": "Estádio do Fontelo",
-    "capacity": 6912.0,
-    "city": "Viseu",
-    "altitude_m": null,
-    "page": "Académico de Viseu F.C.",
-    "changes": []
-   },
-   "kickoff": "2026-12-22T19:45:00+01:00",
-   "facts": [
-    "Académico de Viseu: promoted last season"
-   ]
-  },
-  {
-   "home": {
-    "club": "Sporting CP",
-    "manager": "Paulo Fonseca",
-    "manager_since": "2026-11-04",
+    "club": "Olympiacos",
+    "manager": "Imanol Alguacil",
+    "manager_since": "2026-09-10",
     "vacant": false,
     "squad_size": 29,
-    "on_loan": 4,
-    "ground": "Estádio José Alvalade",
-    "capacity": 52095.0,
-    "city": "Lumiar",
+    "on_loan": 6,
+    "ground": "Karaiskakis Stadium",
+    "capacity": 33334.0,
+    "city": "Piraeus Municipality",
     "altitude_m": null,
-    "page": "Sporting CP",
+    "page": "Olympiacos F.C.",
     "changes": []
    },
    "away": {
-    "club": "Estoril",
-    "manager": "Leandro Pires",
-    "manager_since": null,
+    "club": "AEK Athens",
+    "manager": "Marko Nikolić",
+    "manager_since": "2025-07-01",
     "vacant": false,
-    "squad_size": 31,
-    "on_loan": 1,
-    "ground": "Estádio António Coimbra da Mota",
-    "capacity": 5094.0,
-    "city": "Cascais e Estoril",
+    "squad_size": 30,
+    "on_loan": 7,
+    "ground": "Agia Sophia Stadium",
+    "capacity": 31100.0,
+    "city": "Nea Filadelfeia-Nea Chalkidona Municipality",
     "altitude_m": null,
-    "page": "G.D. Estoril Praia",
-    "changes": []
+    "page": "AEK Athens F.C.",
+    "changes": [
+     {
+      "day": "2026-12-18",
+      "club": "AEK Athens",
+      "what": "joined the squad",
+      "player": "Spyros Christakopoulos"
+     },
+     {
+      "day": "2026-12-18",
+      "club": "AEK Athens",
+      "what": "joined the squad",
+      "player": "Argyris Argyriou"
+     }
+    ]
    },
-   "kickoff": "2026-12-22T21:45:00+01:00",
+   "kickoff": "2026-12-23T19:00:00+01:00",
    "facts": [
-    "Sporting CP: new manager, Paulo Fonseca (since 2026-11-04)",
-    "Sporting CP: 3rd so far (Primeira Liga)"
+    "AEK Athens: Spyros Christakopoulos joined the squad",
+    "AEK Athens: Argyris Argyriou joined the squad",
+    "Olympiacos: 2nd so far (Super League Greece)",
+    "AEK Athens: 3rd so far (Super League)"
    ]
   }
  ],
  "changes": [
+  {
+   "day": "2026-12-22",
+   "at": "2026-12-22T23:10+00:00",
+   "club": "Ajax",
+   "what": "manager",
+   "from": "Míchel",
+   "to": "Míchel Sánchez"
+  },
+  {
+   "day": "2026-12-22",
+   "at": "2026-12-22T23:10+00:00",
+   "club": "Ajax Amsterdam",
+   "what": "manager",
+   "from": "Míchel",
+   "to": "Míchel Sánchez"
+  },
+  {
+   "day": "2026-12-22",
+   "club": "Barnet",
+   "what": "joined the squad",
+   "player": "Aaron Talwar"
+  },
+  {
+   "day": "2026-12-22",
+   "club": "Barnet",
+   "what": "joined the squad",
+   "player": "Matteo Brown"
+  },
+  {
+   "day": "2026-12-22",
+   "club": "Barnet",
+   "what": "joined the squad",
+   "player": "Micah Macarthy"
+  },
+  {
+   "day": "2026-12-22",
+   "club": "Barnet",
+   "what": "joined the squad",
+   "player": "Ethan Goumal"
+  },
+  {
+   "day": "2026-12-22",
+   "club": "Crawley Town",
+   "what": "left the squad",
+   "player": "Justin Ferizaj"
+  },
+  {
+   "day": "2026-12-22",
+   "club": "Crawley Town",
+   "what": "left the squad",
+   "player": "Jackson Izquierdo"
+  },
+  {
+   "day": "2026-12-22",
+   "club": "Fluminense",
+   "what": "left the squad",
+   "player": "Ganso"
+  },
+  {
+   "day": "2026-12-22",
+   "club": "Grimsby Town",
+   "what": "joined the squad",
+   "player": "Samuel Lavelle"
+  },
+  {
+   "day": "2026-12-22",
+   "club": "Grimsby Town",
+   "what": "joined the squad",
+   "player": "Henry Brown"
+  },
+  {
+   "day": "2026-12-22",
+   "club": "Grimsby Town",
+   "what": "joined the squad",
+   "player": "Elliot Smith"
+  },
+  {
+   "day": "2026-12-22",
+   "club": "Grimsby Town",
+   "what": "joined the squad",
+   "player": "Alex Graham"
+  },
+  {
+   "day": "2026-12-22",
+   "club": "Grimsby Town",
+   "what": "left the squad",
+   "player": "Charlie Elliott"
+  },
+  {
+   "day": "2026-12-22",
+   "club": "Grimsby Town",
+   "what": "left the squad",
+   "player": "Seb Auton"
+  },
+  {
+   "day": "2026-12-22",
+   "at": "2026-12-22T23:10+00:00",
+   "club": "Independiente",
+   "what": "manager",
+   "from": "Jadson Viera",
+   "to": "Gustavo Álvarez"
+  },
+  {
+   "day": "2026-12-22",
+   "club": "Independiente",
+   "what": "left the squad",
+   "player": "Rodrigo Rey"
+  },
+  {
+   "day": "2026-12-22",
+   "at": "2026-12-22T23:10+00:00",
+   "club": "Mirassol",
+   "what": "manager",
+   "from": "Rafael Guanaes",
+   "to": "Mozart Santos"
+  },
+  {
+   "day": "2026-12-22",
+   "club": "Mirassol",
+   "what": "left the squad",
+   "player": "Neto Moura"
+  },
+  {
+   "day": "2026-12-22",
+   "club": "Nashville SC",
+   "what": "joined the squad",
+   "player": "Alex Harris"
+  },
+  {
+   "day": "2026-12-22",
+   "club": "VfL Wolfsburg",
+   "what": "joined the squad",
+   "player": "Tim Oermann"
+  },
+  {
+   "day": "2026-12-22",
+   "at": "2026-12-22T23:10+00:00",
+   "club": "Volos NFC",
+   "what": "manager",
+   "from": "Juan Carlos Garrido",
+   "to": "Savvas Pantelidis"
+  },
   {
    "day": "2026-12-21",
    "club": "Corinthians",
@@ -322,138 +445,6 @@
    "club": "Sevilla",
    "what": "left the squad",
    "player": "Edin Bolić"
-  },
-  {
-   "day": "2026-12-19",
-   "club": "Sevilla",
-   "what": "left the squad",
-   "player": "Bastian Schwaab"
-  },
-  {
-   "day": "2026-12-19",
-   "club": "Sevilla",
-   "what": "left the squad",
-   "player": "Ibra Sow"
-  },
-  {
-   "day": "2026-12-19",
-   "club": "Sevilla",
-   "what": "left the squad",
-   "player": "Jesuly"
-  },
-  {
-   "day": "2026-12-19",
-   "club": "Sevilla",
-   "what": "left the squad",
-   "player": "Edu Altozano"
-  },
-  {
-   "day": "2026-12-19",
-   "club": "Sevilla",
-   "what": "left the squad",
-   "player": "Gabriel Jălade"
-  },
-  {
-   "day": "2026-12-19",
-   "club": "Sevilla",
-   "what": "left the squad",
-   "player": "Dennis Şărdan"
-  },
-  {
-   "day": "2026-12-19",
-   "club": "Sevilla",
-   "what": "left the squad",
-   "player": "Samir Baljić"
-  },
-  {
-   "day": "2026-12-19",
-   "club": "Sevilla",
-   "what": "left the squad",
-   "player": "Dagur Šükür"
-  },
-  {
-   "day": "2026-12-19",
-   "club": "Sevilla",
-   "what": "left the squad",
-   "player": "Francesco Grafitelli"
-  },
-  {
-   "day": "2026-12-19",
-   "club": "Sevilla",
-   "what": "left the squad",
-   "player": "Tamiou Kpebane"
-  },
-  {
-   "day": "2026-12-19",
-   "club": "Sevilla",
-   "what": "left the squad",
-   "player": "Marc Scuri"
-  },
-  {
-   "day": "2026-12-19",
-   "club": "Sevilla",
-   "what": "left the squad",
-   "player": "Dejan Patkulić"
-  },
-  {
-   "day": "2026-12-19",
-   "club": "Sevilla",
-   "what": "left the squad",
-   "player": "Adrián Pérez"
-  },
-  {
-   "day": "2026-12-19",
-   "club": "FK Jablonec",
-   "what": "left the squad",
-   "player": "Sebastian Nebyla"
-  },
-  {
-   "day": "2026-12-19",
-   "club": "Jablonec",
-   "what": "left the squad",
-   "player": "Sebastian Nebyla"
-  },
-  {
-   "day": "2026-12-19",
-   "club": "Kawasaki Frontale",
-   "what": "left the squad",
-   "player": "Yu Kobayashi"
-  },
-  {
-   "day": "2026-12-19",
-   "club": "Luton",
-   "what": "joined the squad",
-   "player": "Nathan Bishop"
-  },
-  {
-   "day": "2026-12-19",
-   "club": "Malaga",
-   "what": "joined the squad",
-   "player": "Ramón"
-  },
-  {
-   "day": "2026-12-19",
-   "club": "Malaga",
-   "what": "joined the squad",
-   "player": "Haitam"
-  },
-  {
-   "day": "2026-12-19",
-   "club": "Malaga",
-   "what": "left the squad",
-   "player": "Ramón Enríquez"
-  },
-  {
-   "day": "2026-12-19",
-   "club": "Malaga",
-   "what": "left the squad",
-   "player": "Haitam Abaida"
-  },
-  {
-   "day": "2026-12-19",
-   "club": "Motherwell",
-   "what": "joined the squad",
-   "player": "Tobi Oluwayemi"
   }
  ],
  "clubs_known": 527

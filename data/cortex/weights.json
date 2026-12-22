@@ -1,4 +1,58 @@
 {
- "seen": {},
- "w": {}
+ "seen": {
+  "league:clear": {
+   "form": [
+    2,
+    2
+   ],
+   "stakes": [
+    1,
+    1
+   ]
+  },
+  "league:even": {
+   "absence": [
+    1,
+    1
+   ],
+   "character": [
+    0,
+    1
+   ],
+   "form": [
+    1,
+    1
+   ]
+  },
+  "league:lopsided": {
+   "character": [
+    1,
+    1
+   ],
+   "form": [
+    1,
+    1
+   ],
+   "stakes": [
+    1,
+    1
+   ]
+  }
+ },
+ "w": {
+  "league:clear": {
+   "form": 1.1735,
+   "stakes": 1.0833
+  },
+  "league:even": {
+   "absence": 1.0833,
+   "character": 0.9231,
+   "form": 1.0833
+  },
+  "league:lopsided": {
+   "character": 1.0833,
+   "form": 1.0833,
+   "stakes": 1.0833
+  }
+ }
 }

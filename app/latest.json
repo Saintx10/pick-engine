@@ -1,50 +1,50 @@
 {
- "date": "2026-12-22",
- "generated_at": "2026-12-22T00:05+01:00",
- "studied": 2,
+ "date": "2026-12-23",
+ "generated_at": "2026-12-23T00:07+01:00",
+ "studied": 1,
  "pick_bar": 1.02,
- "matches": 2,
+ "matches": 1,
  "fixtures": [],
  "irrelevant": [
   {
-   "fixture_id": 401885363,
-   "kickoff": "2026-12-22T19:45:00+01:00",
-   "competition": "Primeira Liga",
-   "home": "Braga",
-   "away": "Acad\u00e9mico de Viseu",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21607.png",
+   "fixture_id": 401896717,
+   "kickoff": "2026-12-23T19:00:00+01:00",
+   "competition": "Greek Super League",
+   "home": "Olympiacos",
+   "away": "AEK Athens",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/435.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/887.png",
    "final_score": null,
-   "story": "Between them they should make about 9 corners (7 to 2). Braga have scored 14 in their last 6. Braga have let in 9 in their last 6. Only a lean, not a call: Acad\u00e9mico de Viseu Under 3.5 Corners. I see it ending 2-1.",
+   "story": "Between them they should make about 23 shots (14 to 9). Olympiacos often come back when behind (won 43 of 197 after trailing). Olympiacos have scored 17 in their last 6. Olympiacos have let in 8 in their last 6. Only a lean, not a call: Under 28.5 Shots. I see it ending 1-1.",
    "reads": {
     "o": [
-     0.609,
-     0.231,
-     0.16
+     0.46,
+     0.304,
+     0.236
     ],
-    "over": 0.582,
-    "btts": 0.574
+    "over": 0.432,
+    "btts": 0.513
    },
    "lam": [
-    2.03,
+    1.44,
     0.98
    ],
    "prof": [
     [
-     0.151,
-     0.151,
-     0.151,
-     0.182,
-     0.182,
-     0.182
+     0.117,
+     0.117,
+     0.117,
+     0.217,
+     0.217,
+     0.217
     ],
     [
-     0.141,
-     0.141,
-     0.141,
-     0.192,
-     0.192,
-     0.192
+     0.12,
+     0.12,
+     0.12,
+     0.213,
+     0.213,
+     0.213
     ]
    ],
    "lead": [
@@ -52,91 +52,43 @@
     0.92
    ],
    "trail": [
-    1.12,
+    1.223,
     1.12
    ],
-   "id": "away-team-total-corners-under-3-5",
-   "market": "Away Team Total Corners",
-   "selection": "Under 3.5",
-   "odds": 1.43,
+   "id": "shots-over-under-under-28-5",
+   "market": "Shots Over/Under",
+   "selection": "Under 28.5",
+   "odds": 1.3,
    "book": "SportyBet",
-   "label": "Acad\u00e9mico de Viseu Under 3.5 Corners",
-   "p": 0.857,
+   "label": "Under 28.5 Shots",
+   "p": 0.868,
    "result": null,
    "withdrawn": false,
    "live": {
-    "slug": "por.1",
-    "event": "401885363",
-    "win": "(ac < 3.5)",
+    "slug": "gre.1",
+    "event": "401896717",
+    "win": "(ts < 28.5)",
     "push": null,
     "player": null
    },
-   "predicted": "2-1",
+   "predicted": "1-1",
    "out": {
     "home": [],
     "away": []
    },
    "more": [
     {
-     "id": "corners-over-under-under-11-5",
-     "market": "Corners - Over/Under",
-     "selection": "Under 11.5",
-     "odds": 1.35,
-     "book": "SportyBet",
-     "p": 0.7715,
-     "label": "Under 11.5 Corners",
-     "live": {
-      "slug": "por.1",
-      "event": "401885363",
-      "win": "(tc < 11.5)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "home-to-win-both-halves-no",
-     "market": "Home To Win Both Halves",
-     "selection": "No",
+     "id": "away-team-shots-over-under-under-12-5",
+     "market": "Away Team Shots Over/Under",
+     "selection": "Under 12.5",
      "odds": 1.32,
      "book": "SportyBet",
-     "p": 0.7666,
-     "label": "Braga not to win both halves",
+     "p": 0.7847,
+     "label": "AEK Athens Under 12.5 Shots",
      "live": {
-      "slug": "por.1",
-      "event": "401885363",
-      "win": "(~((hg1 > ag1) & (hg2 > ag2)))",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "1st-half-away-total-corners-under-1-5",
-     "market": "1st Half - Away Total Corners",
-     "selection": "Under 1.5",
-     "odds": 1.63,
-     "book": "SportyBet",
-     "p": 0.6615,
-     "label": "1st Half: Acad\u00e9mico de Viseu Under 1.5 Corners",
-     "live": {
-      "slug": "por.1",
-      "event": "401885363",
-      "win": "(ac1 < 1.5)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "1st-half-home-total-corners-over-2-5",
-     "market": "1st Half - Home Total Corners",
-     "selection": "Over 2.5",
-     "odds": 1.63,
-     "book": "SportyBet",
-     "p": 0.6143,
-     "label": "1st Half: Braga Over 2.5 Corners",
-     "live": {
-      "slug": "por.1",
-      "event": "401885363",
-      "win": "(hc1 > 2.5)",
+      "slug": "gre.1",
+      "event": "401896717",
+      "win": "(as_ < 12.5)",
       "push": null,
       "player": null
      }
@@ -145,187 +97,163 @@
      "id": "handicap-away-0-2",
      "market": "Handicap",
      "selection": "Away (0:2)",
-     "odds": 1.69,
+     "odds": 1.3,
      "book": "SportyBet",
-     "p": 0.61,
-     "label": "Acad\u00e9mico de Viseu not to lose by 2 or more (handicap 0:2)",
+     "p": 0.7697,
+     "label": "AEK Athens not to lose by 2 or more (handicap 0:2)",
      "live": {
-      "slug": "por.1",
-      "event": "401885363",
+      "slug": "gre.1",
+      "event": "401896717",
       "win": "((hg + 0) < (ag + 2))",
       "push": null,
       "player": null
      }
     },
     {
-     "id": "away-team-corner-range-0-2",
-     "market": "Away Team Corner Range",
-     "selection": "0-2",
-     "odds": 2.2,
+     "id": "shots-over-under-under-26-5",
+     "market": "Shots Over/Under",
+     "selection": "Under 26.5",
+     "odds": 1.6,
      "book": "SportyBet",
-     "p": 0.5443,
-     "label": "Acad\u00e9mico de Viseu: 0 to 2 Corners",
+     "p": 0.6735,
+     "label": "Under 26.5 Shots",
      "live": {
-      "slug": "por.1",
-      "event": "401885363",
-      "win": "((ac >= 0) & (ac <= 2))",
+      "slug": "gre.1",
+      "event": "401896717",
+      "win": "(ts < 26.5)",
       "push": null,
       "player": null
      }
     },
     {
-     "id": "highest-scoring-half-2nd-half",
-     "market": "Highest Scoring Half",
-     "selection": "2nd half",
-     "odds": 2.2,
+     "id": "home-team-to-score-2-or-more-goals-in-a-row-no",
+     "market": "Home Team To Score 2 or More Goals in a Row",
+     "selection": "No",
+     "odds": 1.63,
      "book": "SportyBet",
-     "p": 0.4525,
-     "label": "Most Goals in the 2nd Half",
+     "p": 0.6236,
+     "label": "Olympiacos not to score 2 or more Goals in a row",
      "live": {
-      "slug": "por.1",
-      "event": "401885363",
-      "win": "(tg1 < tg2)",
+      "slug": "gre.1",
+      "event": "401896717",
+      "win": "(~(runh >= 2))",
       "push": null,
       "player": null
      }
     },
     {
-     "id": "corner-handicap-home-4-5",
-     "market": "Corner Handicap",
-     "selection": "Home (-4.5)",
-     "odds": 2.4,
+     "id": "shots-over-under-under-25-5",
+     "market": "Shots Over/Under",
+     "selection": "Under 25.5",
+     "odds": 1.81,
      "book": "SportyBet",
-     "p": 0.4395,
-     "label": "Corner handicap: Braga -4.5",
+     "p": 0.6033,
+     "label": "Under 25.5 Shots",
      "live": {
-      "slug": "por.1",
-      "event": "401885363",
-      "win": "((hc + -4.5) > ac)",
+      "slug": "gre.1",
+      "event": "401896717",
+      "win": "(ts < 25.5)",
       "push": null,
       "player": null
      }
     },
     {
-     "id": "last-goal-away",
-     "market": "Last Goal",
-     "selection": "Away",
+     "id": "1st-half-1x2-draw",
+     "market": "1st Half - 1X2",
+     "selection": "Draw",
+     "odds": 2.25,
+     "book": "SportyBet",
+     "p": 0.4742,
+     "label": "1st Half: Draw",
+     "live": {
+      "slug": "gre.1",
+      "event": "401896717",
+      "win": "(hg1 == ag1)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "shots-over-under-under-23-5",
+     "market": "Shots Over/Under",
+     "selection": "Under 23.5",
+     "odds": 2.45,
+     "book": "SportyBet",
+     "p": 0.4548,
+     "label": "Under 23.5 Shots",
+     "live": {
+      "slug": "gre.1",
+      "event": "401896717",
+      "win": "(ts < 23.5)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "goal-bounds-away-1",
+     "market": "Goal Bounds - Away",
+     "selection": "1",
+     "odds": 2.44,
+     "book": "SportyBet",
+     "p": 0.3811,
+     "label": "AEK Athens: Exactly 1 Goal",
+     "live": {
+      "slug": "gre.1",
+      "event": "401896717",
+      "win": "(ag == 1)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "winning-margin-draw",
+     "market": "Winning Margin",
+     "selection": "Draw",
+     "odds": 3.5,
+     "book": "SportyBet",
+     "p": 0.2843,
+     "label": "Draw",
+     "live": {
+      "slug": "gre.1",
+      "event": "401896717",
+      "win": "(hg == ag)",
+      "push": null,
+      "player": null
+     }
+    },
+    {
+     "id": "1x2-draw",
+     "market": "1X2",
+     "selection": "Draw",
      "odds": 3.6,
      "book": "SportyBet",
-     "p": 0.295,
-     "label": "Acad\u00e9mico de Viseu to score last",
+     "p": 0.2821,
+     "label": "Draw",
      "live": {
-      "slug": "por.1",
-      "event": "401885363",
-      "win": "(lg == 2)",
+      "slug": "gre.1",
+      "event": "401896717",
+      "win": "(hg == ag)",
       "push": null,
       "player": null
      }
     },
     {
-     "id": "next-goal-away",
-     "market": "Next Goal",
-     "selection": "Away",
-     "odds": 3.5,
+     "id": "1x2-1up-draw",
+     "market": "1X2 - 1UP",
+     "selection": "Draw",
+     "odds": 3.6,
      "book": "SportyBet",
-     "p": 0.2734,
-     "label": "Acad\u00e9mico de Viseu to score first",
+     "p": 0.2817,
+     "label": "Draw",
      "live": {
-      "slug": "por.1",
-      "event": "401885363",
-      "win": "(fg == 2)",
-      "push": null,
-      "player": null
-     }
-    },
-    {
-     "id": "1st-half-exact-goals-0",
-     "market": "1st Half - Exact Goals",
-     "selection": "0",
-     "odds": 3.5,
-     "book": "SportyBet",
-     "p": 0.268,
-     "label": "1st Half: Exactly 0 Goals",
-     "live": {
-      "slug": "por.1",
-      "event": "401885363",
-      "win": "(tg1 == 0)",
+      "slug": "gre.1",
+      "event": "401896717",
+      "win": "(hg == ag)",
       "push": null,
       "player": null
      }
     }
    ]
-  },
-  {
-   "fixture_id": 401885358,
-   "kickoff": "2026-12-22T21:45:00+01:00",
-   "competition": "Primeira Liga",
-   "home": "Sporting CP",
-   "away": "Estoril",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12216.png",
-   "final_score": null,
-   "story": "Between them they should make about 4.2 goals (3.4 to 0.8). Sporting CP often come back when behind (won 64 of 222 after trailing). Estoril are 18th and fighting to stay up. Sporting CP changed manager 48 days ago (Paulo Fonseca). Only a lean, not a call: Over 3.5 Goals. I see it ending 3-1.",
-   "reads": {
-    "o": [
-     0.862,
-     0.102,
-     0.036
-    ],
-    "over": 0.779,
-    "btts": 0.555
-   },
-   "lam": [
-    3.37,
-    0.79
-   ],
-   "prof": [
-    [
-     0.148,
-     0.148,
-     0.148,
-     0.186,
-     0.186,
-     0.186
-    ],
-    [
-     0.139,
-     0.139,
-     0.139,
-     0.195,
-     0.195,
-     0.195
-    ]
-   ],
-   "lead": [
-    0.92,
-    0.92
-   ],
-   "trail": [
-    1.232,
-    1.12
-   ],
-   "id": "over-under-over-3-5",
-   "market": "Over/Under",
-   "selection": "Over 3.5",
-   "odds": 1.98,
-   "book": "Bet365",
-   "label": "Over 3.5 Goals",
-   "p": 0.59,
-   "result": null,
-   "withdrawn": false,
-   "live": {
-    "slug": "por.1",
-    "event": "401885358",
-    "win": "(tg > 3.5)",
-    "push": null,
-    "player": null
-   },
-   "predicted": "3-1",
-   "out": {
-    "home": [],
-    "away": []
-   },
-   "more": []
   }
  ],
  "record": {
