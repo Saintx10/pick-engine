@@ -186,3 +186,19 @@ The look in section 2 ("Night Instrument") is replaced. Logic, brain, agents and
   the name can be skipped; sheets close by swipe down or Escape.
 - **Films:** pressure bars sit above or below the line; where ESPN keeps only the main events (27 of 87 films so far), the
   sheet says so instead of counting the goals as every attempt.
+
+## 9. Orbit (22 Dec 2026, build 2026-12-22.4)
+Sections 2 and 8's looks are replaced. Admin: minimal, sci-fi, all in JavaScript. Logic, brain, agents and database untouched.
+
+- **All JavaScript:** `index.html` only loads scripts. `theme.js` sets every style before the first paint, `shell.js` builds
+  the frame, `orbit.js` is the dial. No framework, no build step.
+- **The dial:** the day's matches in kickoff order as crests on a ring. Turn it (finger, tap, arrow keys); the match at the
+  top fills the centre with its clock or score, and its pick reads underneath. The inner line is both clubs' colours and fills with the
+  minutes while a match is played. It draws only while something moves.
+- **Rules of the look:** no cards or boxes, only space and hairlines; circles are the only shape; ink on a slate ground
+  (`#141a21`, light `#eef1f2`); one light (`--sig`, amber unless changed) that only ever means live or needing you now. Jura (OFL, hosted here) for
+  numbers and titles. Crests use ESPN's own dark-ground versions in dark mode. Pages open like an iris from the finger.
+- **Drawn from, as principles only** (no logo, character, font or screen copied): 2001 and Moon, one calm light and few words;
+  Interstellar and The Expanse, orbital charts read by turning; Arrival, meaning held in a circle; Oblivion and Ex Machina, thin line and
+  bare space; Minority Report, the hand moves the data; Alien and Andor, readouts that say only what is needed; Tron, colour as a line of light;
+  Her, a quiet voice; Gattaca and THX 1138, empty rooms; Blade Runner 2049, one warm colour in a cold one.

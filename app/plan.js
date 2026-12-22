@@ -74,9 +74,9 @@ function planBuild(now = Date.now()) {
   return true;
 }
 
-// ------------------------------------------------------------ the screen (Matchday, 22 Dec 2026)
+// ------------------------------------------------------------ the screen (Orbit, 22 Dec 2026)
 const okPlan = (start, goal) => start >= 1 && goal > start && stepsFor(start, goal) <= PLAN_MAX_STEPS;
-const pfield = (id, v, label, mode = "decimal") => `<div><label class="t" for="${id}">${label}</label><input class="field" id="${id}" inputmode="${mode}" autocomplete="off" value="${esc(v)}" style="text-align:center"></div>`;
+const pfield = (id, v, label, mode = "decimal") => `<div><label class="t" for="${id}">${label}</label><input class="field" id="${id}" inputmode="${mode}" autocomplete="off" value="${esc(v)}"></div>`;
 function planSetup() {
   return `<div class="row">${pfield("p-start", pdraft.start, "You have")}${pfield("p-goal", pdraft.goal, "Target")}</div>${pfield("p-step", pdraft.step || "1.60", "Odds per step")}
     <div class="chips" style="margin-top:10px">${["1.30", "1.60", "2.00", "3.00"].map(v => `<button data-act="pstep:${v}" class="${odd(STEP()) === v ? "on" : ""}">${v}</button>`).join("")}</div>
@@ -98,7 +98,7 @@ function rail(start, goal, at = -1) {
   while (v < goal - 0.5 && rows.length < PLAN_MAX_STEPS) { const o = Math.min(STEP(), Math.max(1.3, goal / v)); rows.push([v, o, v * o]); v *= o; }
   const show = rows.length > 8 ? [...rows.slice(0, 6).map((r, i) => [i, r]), null, [rows.length - 1, rows.at(-1)]] : rows.map((r, i) => [i, r]);
   return `<div style="margin:18px 4px 0">${show.map(x => x ? `<div class="row" style="gap:14px;padding:8px 0">
-    <span style="flex:none;width:14px;height:14px;border-radius:3px;border:3px solid var(--${x[0] < at ? "win" : x[0] === at ? "sig" : "faint"});${x[0] < at ? "background:var(--win)" : ""}"></span>
+    <span style="flex:none;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--${x[0] < at ? "win" : x[0] === at ? "sig" : "faint"});${x[0] < at ? "background:var(--win)" : ""}"></span>
     <span class="num" style="flex:3;font-size:15px">${money(x[1][0])} <span class="dim">at ${odd(x[1][1])}</span></span><b class="num" style="text-align:right">${money(x[1][2])}</b></div>`
     : `<p class="t" style="padding:4px 0 4px 26px">…</p>`).join("")}</div>`;
 }

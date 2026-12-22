@@ -57,7 +57,7 @@ function finchBuild(target, want = 0) {
   const kelly = Math.max(0, (best.P - 1 / best.O) / (1 - 1 / best.O)) * (D.kelly || 0.25);
   return {say: "", ...best, size: Math.min(kelly, D.theme_cap || 0.15)};
 }
-// ------------------------------------------------------------ the screen (Matchday, 22 Dec 2026)
+// ------------------------------------------------------------ the screen (Orbit, 22 Dec 2026)
 const kv = (k, v, c = "") => `<div class="row" style="padding:9px 0;border-bottom:1px solid var(--edge);font-size:14px"><span class="t">${k}</span><b class="num ${c}" style="text-align:right">${v}</b></div>`;
 const naira = v => "₦" + Math.round(v).toLocaleString("en-NG");
 // one leg that clears the bar; tap to see the five checks it passed
