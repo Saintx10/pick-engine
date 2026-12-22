@@ -5,7 +5,7 @@ const MT = {tab: null, id: null}, MX = {}, FILM = {}, MEMO = {};
 const redraw = () => { const s = $("#sheet"); if (s?.dataset.sheet === "match") drawSheet(s); };
 ACT.mtab = v => { MT.tab = v; redraw(); };
 
-const faceOff = (home, away, hl, al, mid, sub, comp) => `<p class="t" style="text-align:center;margin-bottom:10px">${esc(comp || "")}</p>` + banner(home, away, hl, al, `<b>${mid}</b>`, sub) + "";
+const faceOff = (home, away, hl, al, mid, sub, comp, live) => banner(home, away, hl, al, `<b>${mid}</b>`, sub, live) + (comp ? `<p class="t" style="text-align:center;margin:-6px 0 16px">${esc(comp)}</p>` : "");
 const fact = (k, v) => `<div class="panel" style="padding:12px 14px"><p class="t">${k}</p><p class="odds" style="margin-top:6px">${v}</p></div>`;
 // ------------------------------------------------------------ the blocks
 function storyB(p) {
@@ -60,7 +60,7 @@ function numbersB(slug, id, home, away) {
   let h = d.form?.home || d.form?.away ? `<h2 class="odds">Recent form</h2>${[[home, d.form.home], [away, d.form.away]].map(([nm, f]) => `<div class="row" style="padding:10px 0"><span class="vs">${crestS("", nm)}${esc(nm)}</span><span style="flex:none">${fm(f)}</span></div>`).join("")}` : "";
   if (d.stats?.length) h += `<h2 class="odds" style="margin-top:22px">Match stats</h2>` + d.stats.map(x => { const a = parseFloat(x.home) || 0, b = parseFloat(x.away) || 0, t = a + b || 1;
     return `<div style="margin-top:12px"><div class="row" style="font-size:14px"><b class="num">${esc(x.home)}${x.unit}</b><span class="t" style="text-align:center;flex:2">${esc(x.label)}</span><b class="num" style="text-align:right">${esc(x.away)}${x.unit}</b></div>
-      <div style="display:flex;gap:3px;height:3px;margin-top:8px;${kit(home, away)}"><b style="width:${a / t * 100}%;background:var(--h);border-radius:2px"></b><b style="width:${b / t * 100}%;background:var(--a);border-radius:2px"></b></div></div>`; }).join("");
+      <div style="display:flex;gap:3px;height:8px;margin-top:7px;${kit(home, away)}"><b style="width:${a / t * 100}%;background:var(--h);border-radius:2px"></b><b style="width:${b / t * 100}%;background:var(--a);border-radius:2px"></b></div></div>`; }).join("");
   const Lu = d.lineups || {}, col = (l, nm) => `<div style="min-width:0"><p class="t">${esc(nm)}${l.formation ? ", " + esc(l.formation) : ""}</p>${l.xi.map(x => `<p style="font-size:13.5px;padding:5px 0;${x.off ? "color:var(--dim)" : ""}"><b class="num dim" style="display:inline-block;width:24px">${esc(x.n)}</b>${esc(x.name)}</p>`).join("")}</div>`;
   h += Lu.home && Lu.away ? `<h2 class="odds" style="margin:22px 0 10px">Lineups</h2><div class="row" style="align-items:flex-start">${col(Lu.home, home)}${col(Lu.away, away)}</div>` : `<p class="note">Lineups come about an hour before kickoff.</p>`;
   return h;
@@ -77,14 +77,14 @@ SHEETS.match = {live: true, render(el, arg) {
   if (p) { const s = st(p), sc = s !== "" ? p.score || p.final_score : "";
     mid = sc ? esc(sc) : hhmm(p.kickoff); sub = s === "in" || p.state === "in" ? `<span class="sig">${esc(minute(p) || "Live")}</span>` : s === "" ? `<span>${fmt(p.kickoff, {weekday: "short", day: "numeric", month: "short"})}</span>` : `<span>Full time</span>`; }
   else { mid = fxScore(f) || hhmm(f.kickoff); sub = f.state === "in" ? `<span class="sig">${esc(f.clock || "Live")}</span>` : `<span>${f.state === "post" ? "Full time" : fmt(f.kickoff, {weekday: "short", day: "numeric", month: "short"})}</span>`; }
-  let h = faceOff(home, away, hl, al, mid, sub, p ? p.competition : f.league, slug);
+  let h = faceOff(home, away, hl, al, mid, sub, p ? p.competition : f.league, sub.includes('class="sig"'));
   if (p) { const s = st(p), hw = how(p), lean = (day ? DAYS.b?.irrelevant || [] : board().irrelevant).includes(p);
-    h += `<div class="panel" style="border-color:var(--${hw ? hw === "void" ? "dim" : hw : "sig"})">
+    h += `<div class="panel" >
       <div class="row"><p class="t">${lean ? "A lean" : "The pick"}</p><span style="flex:none">${goingTag(p)}</span></div>
-      <p style="font:400 28px/1.2 var(--tall);margin:4px 0 4px">${esc(said(p))}</p>${bk(p) ? `<p class="t">${esc(bk(p))}</p>` : ""}
+      <p style="font:800 26px/1.15 var(--sans);letter-spacing:-.02em;margin:6px 0 4px">${esc(said(p))}</p>${bk(p) ? `<p class="t">${esc(bk(p))}</p>` : ""}
       <div class="row" style="margin-top:16px"><span><span class="big">${odd(p.odds)}</span><span class="t" style="display:block;margin-top:4px">${p.book ? "at " + esc(p.book) : "The Machine's own price: no bookmaker lists one"}</span></span>
-        <span style="flex:none">${p.id && s === "" && !day ? addBtn(p.fixture_id, p.id) : ""}</span></div></div>
-      <div class="row eq" style="margin-top:20px;padding-top:18px;border-top:1px solid var(--edge)">${fact("Kickoff, Lagos", p.kickoff ? hhmm(p.kickoff) : "--")}${fact("Predicted score", esc(scoreOf(p).score || "--"))}</div>`; }
+        </div>${p.id && s === "" && !day ? (on => `<button class="btn ${on ? "" : "go"} wide" data-add="${esc(legKey(p.fixture_id, p.id))}" aria-pressed="${on}" style="margin-top:16px">${on ? "Take off your slip" : "Add to your slip"}</button>`)(slip().includes(legKey(p.fixture_id, p.id))) : ""}</div>
+      <div class="row eq" style="margin-top:10px">${fact("Kickoff, Lagos", p.kickoff ? hhmm(p.kickoff) : "--")}${fact("Predicted score", esc(scoreOf(p).score || "--"))}</div>`; }
   else h += `<p class="note">The Machine has no pick for this match. The clubs' history and match stats are below.</p>`;
   const tabs = [p && (p.story || p.out?.home?.length || p.out?.away?.length) && ["story", "Story"], p?.more?.length && ["bets", "Other bets"], p && callsOf(p).length && ["calls", "Live calls"],
     p?.final_score && ["film", "Film"], ["memory", "History"], slug && ["numbers", "Form and stats"]].filter(Boolean);

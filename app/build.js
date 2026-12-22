@@ -30,8 +30,8 @@ function askBox() {
   const o = built?.options?.[0];
   return `<div class="panel"><h2 class="odds">Build me a slip</h2>
     <div class="row" style="margin-top:14px;align-items:flex-start"><div><p class="t">Fixtures</p><div class="row" style="margin-top:8px;gap:4px">
-        <button class="add" data-act="fxn:-1" aria-label="Fewer fixtures"><span>−</span></button><b class="big" id="fxn" aria-live="polite" style="font-size:36px;text-align:center">${wantN || "Any"}</b><button class="add" data-act="fxn:1" aria-label="More fixtures"><span>+</span></button></div></div>
-      <div><p class="t">Total odds</p><input class="field" id="tgt" inputmode="decimal" placeholder="10" value="${esc(wanted)}" data-enter="askgo" aria-label="Total odds" style="margin-top:8px;font-size:36px;height:46px"></div></div>
+        <button class="add" data-act="fxn:-1" aria-label="Fewer fixtures"><span>−</span></button><b class="big" id="fxn" aria-live="polite" style="font-size:28px;text-align:center">${wantN || "Any"}</b><button class="add" data-act="fxn:1" aria-label="More fixtures"><span>+</span></button></div></div>
+      <div><p class="t">Total odds</p><input class="field" id="tgt" inputmode="decimal" placeholder="10" value="${esc(wanted)}" data-enter="askgo" aria-label="Total odds" style="margin-top:8px;font-size:24px;text-align:center"></div></div>
     <button class="btn go wide" data-act="ask:go" style="margin-top:16px">Build slip</button>
     <div class="chips" style="margin-top:12px">${ASKS.map(([k, v]) => `<button data-act="ask:${k}|${v}" class="${built && wantN === k && parseFloat(wanted) === v ? "on" : ""}">${k ? n(k, "fixture") + ", " : ""}${v} odds</button>`).join("")}</div>
     ${built?.say ? `<p class="note">${esc(built.say)}</p>` : ""}
@@ -49,7 +49,7 @@ function lockedCard(x, i) {
   const legs = x.legs.map(nowLeg), g = group(legs, null);
   return `<details class="panel" style="display:block"><summary style="list-style:none;cursor:pointer" class="row"><span><span class="t">Slip ${i + 1}, locked ${hhmm(x.at)}</span>
     <span class="odds" style="display:block;margin-top:6px;font-size:34px">${odd(tot(legs))}</span></span><span style="flex:none;display:flex;gap:8px;align-items:center">${pillG(g)}</span></summary>
-    <div style="display:flex;gap:4px;margin:12px 0">${legs.map(l => `<i style="flex:1;height:3px;background:var(--${how(l) === "win" ? "win" : how(l) === "lose" ? "lose" : st(l) === "in" ? "sig" : "edge"})"></i>`).join("")}</div>
+    <div style="display:flex;gap:4px;margin:12px 0">${legs.map(l => `<i style="flex:1;height:6px;border-radius:3px;background:var(--${how(l) === "win" ? "win" : how(l) === "lose" ? "lose" : st(l) === "in" ? "sig" : "glass2"})"></i>`).join("")}</div>
     ${legs.map(l => legRow(l)).join("")}<button class="btn wide" data-act="lshare:${x.id}" style="margin-top:12px">Share this slip</button></details>`;
 }
 function slipTab() {
@@ -57,10 +57,10 @@ function slipTab() {
   const legs = slip().map(k => [k, findLeg(k)]).filter(x => x[1]), L = todayLocks();
   let h = "";
   if (legs.length) { const ls = legs.map(x => x[1]);
-    h += `<div class="panel" style="border-color:var(--sig)"><h2 class="odds">Your slip</h2>${total(ls, group(ls, null))}
+    h += `<div class="panel"><h2 class="odds">Your slip</h2>${total(ls, group(ls, null))}
       ${legs.map(([k, l]) => legRow(l, `<button class="add in" data-add="${esc(k)}" aria-label="Take off my slip"><span>+</span></button>`)).join("")}
       <div class="row" style="margin-top:14px"><button class="btn" data-act="slip:clear">Clear</button><button class="btn" data-act="slip:share">Share</button><button class="btn go" data-act="slip:lock">Lock slip</button></div></div>`; }
-  h += `<div style="margin-top:${legs.length ? 44 : 14}px">${askBox()}</div>`;
+  h += `<div style="margin-top:${legs.length ? 12 : 0}px">${askBox()}</div>`;
   if (!legs.length) h += `<p class="note">To build one by hand, tap + on any pick.</p>`;
   if (L.length) h += sec("Locked today", L.length) + L.map(lockedCard).join("");
   if (T?.pulse?.slips) h += `<p class="note" style="text-align:center">${n(T.pulse.slips, "slip")} locked across Blackbox today.</p>`;

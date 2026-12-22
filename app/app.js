@@ -1,4 +1,4 @@
-// Blackbox (Orbit, 22 Dec 2026): the data loop, navigation, sheets, motion and the shared parts every
+// Blackbox (Poster, 22 Dec 2026): the data loop, navigation, sheets, motion and the shared parts every
 // view draws with. Views register in VIEWS (today, matches, live, build, finch) and in SHEETS (match, core, ...).
 'use strict';
 const VIEWS = {}, SHEETS = {}, ACT = {};
@@ -81,7 +81,7 @@ const DEAD = new Set();         // pictures that would not load, so a redraw doe
 function crestS(u, nm, size = "") {
   u = fromEspn(u) || logoOf(nm);
   if (!u || DEAD.has(u)) return letter(nm, size);
-  const px = size[0] === "l" ? 168 : 72, night = document.documentElement.dataset.theme === "dark" && u.includes("/soccer/500/") && !NODARK.has(u);
+  const px = size[0] === "l" ? 168 : 72, night = size !== "l" && document.documentElement.dataset.theme === "dark" && u.includes("/soccer/500/") && !NODARK.has(u);
   return `<img class="cr ${size}" src="${esc(small(night ? u.replace("/500/", "/500-dark/") : u, px))}" data-night="${night ? 1 : ""}" data-px="${px}" data-full="${esc(u)}" data-nm="${esc(nm)}" data-size="${size}" alt="" loading="lazy" decoding="async">`;
 }
 // a picture that fails: the everyday crest, the full-size one, then the club's letter on its own colour
@@ -106,34 +106,33 @@ const addBtn = (fid, id) => { const k = legKey(fid, id), on = slip().includes(k)
   return `<button class="add ${on ? "in" : ""}" data-add="${esc(k)}" aria-pressed="${on}" aria-label="${on ? "Remove from" : "Add to"} my slip"><span>+</span></button>`; };
 // arcs [[share 0..1, class]] around a centre
 function ring(arcs, inner, size = 220) {
-  const r = size / 2 - 8, c = 2 * Math.PI * r; let at = 0;
+  const r = size / 2 - 9, c = 2 * Math.PI * r; let at = 0;
   const seg = arcs.filter(([v]) => v > 0).map(([v, cls]) => { const len = Math.max(0, v * c - 4), s = `<circle class="${cls}" cx="${size / 2}" cy="${size / 2}" r="${r}" stroke-dasharray="${len} ${c}" stroke-dashoffset="${-at}"/>`; at += v * c; return s; }).join("");
   return `<div class="ring" style="width:${size}px;height:${size}px"><svg viewBox="0 0 ${size} ${size}"><circle class="bg" cx="${size / 2}" cy="${size / 2}" r="${r}"/>${seg}</svg><div class="in">${inner}</div></div>`;
 }
-// a match, face to face: a crest on each side of a ring drawn in both clubs' colours, the clock or the score inside
-const arc = (a, b, c) => { const p = t => `${125 + 122 * Math.sin(t * Math.PI / 180)} ${125 - 122 * Math.cos(t * Math.PI / 180)}`; return `<path d="M${p(a)}A122 122 0 0 1 ${p(b)}" style="stroke:var(--${c})"/>`; };
-function banner(h, a, hl, al, mid, sub) {
-  return `<div class="face" style="${kit(h, a)}"><svg viewBox="0 0 250 250" aria-hidden="true">${arc(4, 66, "a")}${arc(114, 176, "a")}${arc(184, 246, "h")}${arc(294, 356, "h")}</svg>
-    ${crestS(hl, h, "l")}${crestS(al, a, "l r")}<div class="mid">${mid}${sub}</div></div><p class="names"><span>${esc(h)}</span><span>${esc(a)}</span></p>`;
-}
-// a match in a list: m = {home, away, hl, al, score, at, live, over}, then whatever sits under it
-function matchCard(m, attr, cls = "", under = "") {
+// the top of a match: its poster with both crests, or the whole head of its page with the clock or score between the names
+const pic = (h, a, hl, al, live) => `<div class="pic ${live ? "live" : ""}">${Art.of(h, a)}<span class="disc">${crestS(hl, h, "l")}</span><span class="disc">${crestS(al, a, "l")}</span></div>`;
+const banner = (h, a, hl, al, mid, sub, live) => `<div class="head">${pic(h, a, hl, al, live)}<div class="sides"><p>${esc(h)}</p><div class="mid">${mid}${sub}</div><p>${esc(a)}</p></div></div>`;
+// the price is the button: tap it and the pick is on your slip
+const oddsBtn = (p, word = "") => { const k = legKey(p.fixture_id, p.id), on = slip().includes(k);
+  return `<button class="ob ${on ? "in" : ""}" data-add="${esc(k)}" aria-pressed="${on}" aria-label="${on ? "Take off your slip" : "Add to your slip"}: ${esc(said(p))} at ${odd(p.odds)}">${word ? (on ? "Added " : word + " ") : ""}${odd(p.odds)}</button>`; };
+const own = p => p.book || !p.odds ? "" : ", The Machine's own price";
+// a match in a list: m = {home, away, hl, al, score, at, live, over}; p is its pick, if it has one
+function matchCard(m, attr, cls = "", p = null, can = true) {
   const [x, y] = /^\s*\d+\s*-\s*\d+/.test(m.score || "") ? m.score.split("-").map(v => parseInt(v)) : [null, null];
   const side = (nm, l, g, o) => `<span class="tm ${m.over && g < o ? "lost" : ""}">${crestS(l, nm)}<span>${esc(nm)}</span>${g != null ? `<b>${g}</b>` : ""}</span>`;
-  return `<article class="mc ${cls}" ${attr} style="${kit(m.home, m.away)}"><button class="top1"><span class="teams">${side(m.home, m.hl, x, y)}${side(m.away, m.al, y, x)}</span>
-    <span class="at ${m.live ? "sig" : ""}">${esc(m.at || "")}</span></button>${under}</article>`;
+  const end = !p ? `<span class="none">No pick</span>` : can && st(p) === "" && p.id ? oddsBtn(p) : `<span class="odds">${odd(p.odds)}</span>${goingTag(p)}`;
+  return `<article class="mc ${cls}" ${attr}><button class="top1"><span class="at ${m.live ? "sig" : ""}">${esc(m.at || "")}</span><span class="teams">${side(m.home, m.hl, x, y)}${side(m.away, m.al, y, x)}${p ? `<span class="what">${esc(said(p))}${own(p)}</span>` : ""}</span></button><span class="end1">${end}</span></article>`;
 }
-const pickStrip = (p, add = true) => `<div class="pk"><span class="what">${esc(said(p))}${p.book ? `<small>${esc(p.book)}</small>` : p.odds ? `<small class="own">The Machine's own price</small>` : ""}</span>${goingTag(p)}<span class="odds">${odd(p.odds)}</span>${add && st(p) === "" && p.id ? addBtn(p.fixture_id, p.id) : ""}</div>`;
-// a pick: the match, then what to play and its price. Tap opens it; + or a swipe right adds it.
+// a pick: tap opens it; its price or a swipe right adds it
 function pickCap(p) {
   const s = st(p), playing = s === "in" || p.state === "in", k = legKey(p.fixture_id, p.id), sc = s !== "" ? p.score || p.final_score : "";
-  const cls = [playing ? "live" : "", CHANGED.has(String(p.fixture_id)) ? "flash" : "", slip().includes(k) ? "held" : ""].join(" ");
   return matchCard({home: p.home, away: p.away, hl: p.home_logo, al: p.away_logo, score: sc, live: playing, over: !playing && sc, at: playing ? minute(p) || "Live" : s !== "" ? "FT" : hhmm(p.kickoff)},
-    `data-match="${esc(p.fixture_id)}" ${s === "" && p.id ? `data-swipe="${esc(k)}"` : ""}`, cls, pickStrip(p));
+    `data-match="${esc(p.fixture_id)}" ${s === "" && p.id ? `data-swipe="${esc(k)}"` : ""}`, CHANGED.has(String(p.fixture_id)) ? "flash" : "", p);
 }
 const picksList = ps => `<div class="list">${ps.map(pickCap).join("")}</div>`;
 const scan = (k = 3) => `<div class="scan"></div>`.repeat(k);
-const sec = (a, b = "") => `<div class="sec"><h2>${a}</h2><span class="t">${b}</span></div>`;
+const sec = (a, b = "", more = "") => `<div class="sec"><h2>${a}</h2>${more ? `<button data-act="${more}">${b}</button>` : `<span class="t">${b}</span>`}</div>`;
 // the first load failed: say so, with a way on
 let DOWN = false;
 const waiting = k => DOWN ? `<div class="empty"><p>Today's matches didn't load. Check your connection, then try again.</p><button class="btn go wide" data-act="retry" style="margin-top:14px">Try again</button></div>` : scan(k);
@@ -317,8 +316,8 @@ function applyTheme() {
 }
 function setTheme(t) { store.set("bb-theme", t); applyTheme(); track("theme", t); render(); }
 sysLight?.addEventListener?.("change", () => { if (theme() === "system") { applyTheme(); render(); } });
-const SIGNALS = {ember: "#ffb45e", ion: "#7fd0ff", aurora: "#b9e86a", nova: "#d3b8ff"};
-const signal = () => document.documentElement.dataset.signal in SIGNALS ? document.documentElement.dataset.signal : "ember";
+const SIGNALS = {house: ["#3b2ee0", "#ffd84a"], ember: ["#b93c06", "#ffa45c"], aurora: ["#0b6e64", "#6fe7d2"], nova: ["#9a1aa8", "#f3b0ff"]};   // by day, by night
+const signal = () => document.documentElement.dataset.signal in SIGNALS ? document.documentElement.dataset.signal : "house";
 function setSignal(k) { if (!(k in SIGNALS)) return; store.set("bb-signal", k); document.documentElement.dataset.signal = k; track("signal", k); render(); }
 
 // ------------------------------------------------------------ drawing and moving
@@ -327,12 +326,12 @@ function render() {
   const lp = $("#livepill"); lp.classList.toggle("on", live || open > 0); lp.querySelector("span").textContent = open ? n(open, "call") : "Live";
   $("#livedot").classList.toggle("on", open > 0);
   keepResults(); planTick(); planBuild();
-  const el = $("#v-" + screen), typing = screen === "today" && Orbit.held() || el.contains(document.activeElement) && document.activeElement.tagName === "INPUT";
+  const el = $("#v-" + screen), typing = el.contains(document.activeElement) && document.activeElement.tagName === "INPUT";
   if (!typing) { keepFolds(el, () => (VIEWS[screen] || {render: e => e.innerHTML = scan(4)}).render(el)); countUp(el); }
   const sh = $("#sheet"); if (sh?.dataset.sheet && SHEETS[sh.dataset.sheet]?.live && !(sh.contains(document.activeElement) && document.activeElement.matches("input,textarea"))) drawSheet(sh);
   const legs = slip().map(findLeg).filter(Boolean), L = todayLocks().length;
   $("#slipcap").classList.toggle("on", (legs.length > 0 || L > 0) && screen !== "build");
-  $("#slipw").textContent = legs.length ? `My slip, ${n(legs.length, "pick")}` : "My slips";
+  $("#slipw").textContent = legs.length ? `Your slip, ${n(legs.length, "pick")}` : "Your slips today";
   $("#slipn").textContent = legs.length ? odd(tot(legs)) : L ? n(L, "locked", "locked") : "";
   $("#offline").classList.toggle("on", !navigator.onLine);
 }
@@ -343,20 +342,17 @@ function go(t, back) {
   const swap = () => {
     screen = t; track("tab", t);
     $$(".view").forEach(x => x.classList.toggle("on", x.id === "v-" + t));
-    $("#dock").style.setProperty("--i", TABS.indexOf(t)); $$("#dock [data-go]").forEach(x => x.classList.toggle("on", x.dataset.go === t));
+    $$("#dock [data-go]").forEach(x => x.classList.toggle("on", x.dataset.go === t));
     render(); window.scrollTo(0, 0);
   };
   if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches && !document.hidden) document.startViewTransition(swap);
   else swap();
 }
-// sheets: one at a time, opening like an iris from the last tap; arg is what it shows (a match id, ...)
-const TAP = {x: innerWidth / 2, y: innerHeight / 2};
-document.addEventListener("pointerdown", e => { TAP.x = e.clientX; TAP.y = e.clientY; }, {capture: true, passive: true});
+// sheets: one at a time, rising over the page; arg is what it shows (a match id, ...)
 function openSheet(name, arg) {
   const had = !!$("#sheet"), from = document.activeElement; closeSheet(true);
   const el = document.createElement("div"); el.className = "sheet"; el.id = "sheet"; el.dataset.sheet = name; el.dataset.arg = arg ?? "";
-  el.innerHTML = `<div class="body" role="dialog" aria-modal="true" aria-label="${{match: "Match", core: "Settings and about", ticket: "Ticket", friend: "A slip for you", ios: "Install"}[name] || ""}"><div class="bar"><button class="x" data-close aria-label="Close">×</button></div><div class="in"></div></div>`;
-  el.style.setProperty("--x", TAP.x + "px"); el.style.setProperty("--y", TAP.y + "px");
+  el.innerHTML = `<div class="body" role="dialog" aria-modal="true" aria-label="${{match: "Match", core: "Settings and about", ticket: "Ticket", friend: "A slip for you", ios: "Install"}[name] || ""}"><div class="bar"><button class="x" data-close >Back</button></div><div class="in"></div></div>`;
   document.body.appendChild(el); document.body.style.overflow = "hidden"; el.from = from; el.querySelector(".x").focus({preventScroll: true});
   drawSheet(el); track("sheet", name);
   requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("on")));
@@ -364,10 +360,11 @@ function openSheet(name, arg) {
 }
 // a redraw keeps every fold the way the person left it (same folds in the same places)
 function keepFolds(el, draw) {
-  const was = $$("details", el).map(d => d.open); draw(); const now = $$("details", el);
+  const was = $$("details", el).map(d => d.open), rows = $$(".chips,.strip,.minis", el).map(c => c.scrollLeft); draw(); const now = $$("details", el), after = $$(".chips,.strip,.minis", el);
+  if (after.length === rows.length) after.forEach((c, i) => c.scrollLeft = rows[i]);
   if (was.length && now.length === was.length) now.forEach((d, i) => d.open = was[i]);
 }
-function drawSheet(el) { const S = SHEETS[el.dataset.sheet], body = el.querySelector(".in"); if (!S) return; const y = el.firstChild.scrollTop, bars = $$(".chips", body).map(c => c.scrollLeft); keepFolds(body, () => S.render(body, el.dataset.arg)); countUp(body); el.firstChild.scrollTop = y; $$(".chips", body).forEach((c, i) => c.scrollLeft = bars[i] || 0); }
+function drawSheet(el) { const S = SHEETS[el.dataset.sheet], body = el.querySelector(".in"); if (!S) return; const y = el.firstChild.scrollTop; keepFolds(body, () => S.render(body, el.dataset.arg)); countUp(body); el.firstChild.scrollTop = y; }
 function closeSheet(quick) {
   const el = $("#sheet"); if (!el) return;
   document.body.style.overflow = ""; if (el.from?.isConnected) el.from.focus({preventScroll: true});
@@ -402,7 +399,7 @@ document.addEventListener("change", e => { if (e.target.dataset.change) ACT[e.ta
 // touch: pull to refresh; swipe between places; swipe a pick right to add it
 let tx = null;
 document.addEventListener("touchstart", e => { const p = e.touches[0], cap = e.target.closest("[data-swipe]");
-  tx = {x: p.clientX, y: p.clientY, top: window.scrollY <= 0 && !$("#sheet"), cap, free: !$("#sheet") && !e.target.closest(".chips,.seg,input,.dock,.hello,.orbit"),
+  tx = {x: p.clientX, y: p.clientY, top: window.scrollY <= 0 && !$("#sheet"), cap, free: !$("#sheet") && !e.target.closest(".chips,.strip,.minis,.seg,input,.dock,.hello"),
     sheet: e.target.closest(".sheet .bar") && $("#sheet .body")}; }, {passive: true});
 document.addEventListener("touchmove", e => {
   if (!tx) return;

@@ -74,7 +74,7 @@ function planBuild(now = Date.now()) {
   return true;
 }
 
-// ------------------------------------------------------------ the screen (Orbit, 22 Dec 2026)
+// ------------------------------------------------------------ the screen (Poster, 22 Dec 2026)
 const okPlan = (start, goal) => start >= 1 && goal > start && stepsFor(start, goal) <= PLAN_MAX_STEPS;
 const pfield = (id, v, label, mode = "decimal") => `<div><label class="t" for="${id}">${label}</label><input class="field" id="${id}" inputmode="${mode}" autocomplete="off" value="${esc(v)}"></div>`;
 function planSetup() {
@@ -98,7 +98,7 @@ function rail(start, goal, at = -1) {
   while (v < goal - 0.5 && rows.length < PLAN_MAX_STEPS) { const o = Math.min(STEP(), Math.max(1.3, goal / v)); rows.push([v, o, v * o]); v *= o; }
   const show = rows.length > 8 ? [...rows.slice(0, 6).map((r, i) => [i, r]), null, [rows.length - 1, rows.at(-1)]] : rows.map((r, i) => [i, r]);
   return `<div style="margin:18px 4px 0">${show.map(x => x ? `<div class="row" style="gap:14px;padding:8px 0">
-    <span style="flex:none;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--${x[0] < at ? "win" : x[0] === at ? "sig" : "faint"});${x[0] < at ? "background:var(--win)" : ""}"></span>
+    <span style="flex:none;width:12px;height:12px;border-radius:50%;border:3px solid var(--${x[0] < at ? "win" : x[0] === at ? "sig" : "faint"});${x[0] < at ? "background:var(--win)" : ""}"></span>
     <span class="num" style="flex:3;font-size:15px">${money(x[1][0])} <span class="dim">at ${odd(x[1][1])}</span></span><b class="num" style="text-align:right">${money(x[1][2])}</b></div>`
     : `<p class="t" style="padding:4px 0 4px 26px">…</p>`).join("")}</div>`;
 }

@@ -9,7 +9,7 @@ async function loadFinch() {
   if (Date.now() - FINCH.at < 120e3) return; FINCH.at = Date.now();
   const [d, r] = await Promise.all([get("finch/today.json"), get("finch/record.json")]);
   if (d) FINCH.d = d; if (r) FINCH.r = r;
-  if (FINCH.q && FINCH.d && !FINCH.a) FINCH.a = finchAnswer(FINCH.q);
+  if (FINCH.q && FINCH.d && (!FINCH.a || FINCH.a.wait)) FINCH.a = finchAnswer(FINCH.q);
   if (screen === "finch") render();
 }
 const fo = p => p > 0 ? odd(1 / p) : "--";                       // a chance, shown as the odds it is worth
@@ -19,7 +19,7 @@ const named = (team, w) => plain(team).split(/\s+/).some(t => t.length > 2 && (t
 
 // what the person asked: a slip (odds, maybe fixtures) or one match's odds (a club's name)
 function finchAnswer(q) {
-  const D = FINCH.d; if (!D) return {say: "Finch hasn't priced today yet. It prices four times a day."};
+  const D = FINCH.d; if (!D) return {wait: true, say: "Finch hasn't priced today yet. It prices four times a day."};
   const words = plain(q).replace(/\b(odds?|for|of|the|price|prices|give|me|show|what|are|is|vs?|versus|against|and|fixtures?|games?|matches?|legs?|picks?|slip|build|a|i|want)\b/g, " ")
     .split(/\s+/).filter(w => w.length > 2);
   if (words.length) {
@@ -57,7 +57,7 @@ function finchBuild(target, want = 0) {
   const kelly = Math.max(0, (best.P - 1 / best.O) / (1 - 1 / best.O)) * (D.kelly || 0.25);
   return {say: "", ...best, size: Math.min(kelly, D.theme_cap || 0.15)};
 }
-// ------------------------------------------------------------ the screen (Orbit, 22 Dec 2026)
+// ------------------------------------------------------------ the screen (Poster, 22 Dec 2026)
 const kv = (k, v, c = "") => `<div class="row" style="padding:9px 0;border-bottom:1px solid var(--edge);font-size:14px"><span class="t">${k}</span><b class="num ${c}" style="text-align:right">${v}</b></div>`;
 const naira = v => "₦" + Math.round(v).toLocaleString("en-NG");
 // one leg that clears the bar; tap to see the five checks it passed
@@ -108,7 +108,7 @@ VIEWS.finch = {render(el) {
     <div class="chips" style="margin-top:12px">${["3 fixtures 10 odds", "5 odds", "2 fixtures 3 odds", `odds for ${club}`].map(s => `<button data-act="finch:${esc(s)}" class="${FINCH.q === s ? "on" : ""}">${esc(s)}</button>`).join("")}</div><div id="fans"></div>`;
   if (!D) { el.innerHTML = h + `<div style="margin-top:14px">${scan(2)}</div>` + finchRecord(); return; }
   if (A?.say) h += `<p class="note">${esc(A.say)}</p>${A.other ? `<button class="btn wide" data-act="toslip" style="margin-top:10px">The Machine's slip builder</button>` : ""}`;
-  if (A?.legs) h += `<div class="panel" style="display:block;margin-top:18px;border-color:var(--sig)">
+  if (A?.legs) h += `<div class="panel" style="display:block;margin-top:18px">
       <div class="row"><span><span class="t">${n(A.legs.length, "fixture")} , worth ${fo(A.P)}</span><span class="big" style="display:block;margin-top:6px">${counter("fo", A.O, 2)}</span></span>
         <span style="flex:none;text-align:right"><span class="t">Stake</span><b class="num" style="display:block;margin-top:6px">${naira(A.size * 1e5)}</b><span class="t">per ₦100,000</span></span></div>
       <div style="margin-top:12px">${A.legs.map(c => legCheck(c, D)).join("")}</div>

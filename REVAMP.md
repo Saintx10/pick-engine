@@ -202,3 +202,15 @@ Sections 2 and 8's looks are replaced. Admin: minimal, sci-fi, all in JavaScript
   Interstellar and The Expanse, orbital charts read by turning; Arrival, meaning held in a circle; Oblivion and Ex Machina, thin line and
   bare space; Minority Report, the hand moves the data; Alien and Andor, readouts that say only what is needed; Tron, colour as a line of light;
   Her, a quiet voice; Gattaca and THX 1138, empty rooms; Blade Runner 2049, one warm colour in a cold one.
+
+## 10. Poster (22 Dec 2026, build 2026-12-22.6)
+Admin: the dial, colours and lettering of section 9 go, and things must be easy to find; "go abstract". `orbit.js` is gone.
+
+- **Structure:** HOME is one match on a poster with its pick, the rest as small posters, then four labelled ways on (build a slip, follow
+  a plan, your history, past results). MATCHES is one page: a day strip, then All, Picks, Live, To play, Finished, by league. The bar names
+  every place under its icon. A pick's price is the button that adds it. Pages have a Back button.
+- **Abstract:** `art.js` cuts each match a poster of flat shapes from both clubs' colours, placed by a number made from their names: the same
+  match always gets the same picture. It carries no hint about the pick (rule 7: no confidence shown). One shape drifts while the match is live.
+- **Look:** white by day, deep violet by night; one button colour (blue-violet by day, yellow by night; three others in settings); red means live. Schibsted Grotesk (OFL, hosted here).
+- **Fixed:** asking Finch before its prices arrive no longer sticks on "hasn't priced today".
+- The app icon matches the new mark on the web. The Android app's own icon and splash still need a release.
