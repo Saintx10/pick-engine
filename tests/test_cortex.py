@@ -278,9 +278,10 @@ def test_team_news_weighs_a_missing_player_by_his_goals():
 
 
 def test_the_ladder_offers_each_price_band_its_best_kept_worth_one_a_market():
+    """Level within TIE, the plainest market leads; the 1X2 appears once in its band."""
     ids = ["1x2-home", "1x2-away", "gg-ng-yes", "over-under-over-2-5", "double-chance-home-or-draw"]
     T = [{"id": i, "price": pr, "low": w} for i, pr, w in zip(ids, (1.35, 1.40, 1.45, 1.9, 3.0), (0.95, 0.94, 0.96, 0.99, 0.9))]
-    assert [t["id"] for t in pick.ladder(T)] == ["gg-ng-yes", "1x2-home", "over-under-over-2-5", "double-chance-home-or-draw"]
+    assert [t["id"] for t in pick.ladder(T)] == ["1x2-home", "gg-ng-yes", "over-under-over-2-5", "double-chance-home-or-draw"]
 
 
 def test_a_match_the_memory_does_not_know_never_reaches_the_app():
@@ -288,3 +289,11 @@ def test_a_match_the_memory_does_not_know_never_reaches_the_app():
     r = {"kickoff": "2026-12-23T20:00:00+01:00", "home": "A", "away": "B", "pick": None, "lean": None, "story": "No pick here", "prediction": {"score": "1-0"}}
     b = R.board({"date": "2026-12-23", "fixtures": [{**r, "fixture_id": 1, "known": False}, {**r, "fixture_id": 2, "known": True}]})
     assert b["matches"] == 1 and [x["fixture_id"] for x in b["none"]] == [2]
+
+
+def test_the_ledger_says_known_in_a_plain_bool():
+    """23 Dec 2026: a numpy False slipped past `is not False` and put unread matches on the board."""
+    from machine.cortex.ledger import Ledger
+    led = Ledger.__new__(Ledger)
+    led.ix, led.n = {"A": 0, "B": 1}, np.array([2.0, 9.0])
+    assert led.knows("A") is False and led.knows("B") is True and led.knows("C") is False

@@ -14,7 +14,7 @@ import ADMIN_HTML from "./admin.html";
 // ------------------------------------------------------------------ helpers
 // The worker's own version, raised with every change to it, and the app's (app/sw.js). /api/version shows both,
 // so a deploy can be checked on the live site without the Cloudflare dashboard.
-const BUILD = "2026-12-23.1", APP_CACHE = "blackbox-v59";
+const BUILD = "2026-12-23.2", APP_CACHE = "blackbox-v60";
 
 async function cachedFetch(url, ttl, ctx, as = "json") {
   const key = new Request("https://vigil-cache.internal/" + encodeURIComponent(url));
@@ -366,7 +366,7 @@ async function tickets(env, ctx) {
     colour(p, true);
   }
   doc.board = { date: board.date, studied: board.studied, matches: board.matches,
-                relevant: board.fixtures || [], irrelevant: board.irrelevant || [], record: board.record || null, halftime: ht, tides, score_rule: board.score_rule || 1, note: board.note || "" };
+                relevant: board.fixtures || [], irrelevant: board.irrelevant || [], none: board.none || [], record: board.record || null, halftime: ht, tides, score_rule: board.score_rule || 1, note: board.note || "" };
   if (partial) Object.defineProperty(doc, "partial", { value: true });
   // the database working for users: today's pulse, the live record, and settled calls written down
   try {

@@ -3,16 +3,16 @@
 The owner's ask: delete the whole interface and build a unique one from scratch; show only leagues the brain
 reads; better stories; a pick logic with no mistakes or clashes; the five agents visibly at work, 24/7; Finch
 rebuilt on the statistics guide (its odds for a fixture: 1.20 or more, no top); a new icon; then merge and go live.
-Free only. One phase per reply; this file says where we are. A new session reads this first.
+Free only. This file says where we are. A new session reads this first.
 
 ## Phases
 1. [DONE] Audit: leagues, pick logic, data, agents, Finch. Plan below.
 2. [DONE] Leagues: one list of the leagues the brain reads, used by the board, every-match list, LIVE and Finch.
 3. [DONE] Pick logic: rebuild the choice of a fixture's pick (rules below), with tests that catch clashes.
-4. [ ] Story: rewrite how a match is told (short, plain, every claim tied to a number that backs the pick).
+4. [DONE] Story: rewrite how a match is told (short, plain, every claim tied to a number that backs the pick).
 5. [DONE] Agents 24/7: each agent works on the worker's clock (every minute or hour), writes what it did; the app shows it live.
-6. [ ] Finch: rebuilt on the guide; its own odds for every market of a fixture, 1.20 and up; the five checks shown.
-7. [ ] Interface: delete every screen, style and icon; build the new design from scratch (concept below).
+6. [DONE] Finch: rebuilt on the guide; its own odds for every market of a fixture, 1.20 and up; the five checks shown.
+7. [DONE] Interface: delete every screen, style and icon; build the new design from scratch (concept below).
 8. [ ] Test everything (unit tests, browser on the live data, a full night run), merge, deploy, confirm live.
 
 ## 1. Audit (findings)
@@ -121,3 +121,12 @@ verdict in brackets, tabs story / other answers / live calls / film / history / 
 sw.js (blackbox-v59), manifest, new icon (amber target brackets, crimson seal, white bolt).
 Next: 7b matches (every match by house) + days + live; 7c slips + plan + history; 7d Finch + the watch (agents,
 settings, alerts, install).
+
+## The redo (23 Dec 2026, the owner: "redo everything at one go")
+- Brain: the bookmakers' fair price sets each match, 12,000 simulations and 400 real matches read every market from it
+  (`machine/cortex/anchor.py`, `pick.py`); a backtest on 26,204 matches showed the old way of arguing with the price lost.
+- Finch: every market from the same model, 1.20 and up; the five checks shown (`thefinch/`, `app/finch.js`).
+- Fixed: one identical foul count for every match; SportyBet prices lost to short club names; a men's match could take a
+  women's price; matches with clubs the memory doesn't know reached the board (a numpy False); long shots on tickets.
+- Interface: TWO HOUSES. Each match is a banner in its clubs' colours torn by a bolt that leans, in play, towards the side
+  under pressure. `today, matches, live, slips, plan, finch, watch, match`.js; ink and paper themes; new icon.

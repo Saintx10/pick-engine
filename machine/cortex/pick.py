@@ -149,19 +149,21 @@ def decide(R: dict, E: dict, quotes: dict | None, F: dict) -> dict:
     best = max((t for t in likely if t["low"] >= top - TIE), key=lambda t: (min(t["books"], 2), PLAIN[t["id"]], t["chance"]), default=None)
     if not best:
         return {"call": False, "id": None, "score": sc, "thoughts": [], "ladder": [], "considered": len(thoughts)}
-    return {**best, "call": best["agree"], "score": sc, "considered": len(thoughts),
-            "ladder": ladder(good), "thoughts": sorted(likely, key=lambda t: -t["low"])[:8]}
+    rungs = ladder(good)
+    return {**best, "call": best["agree"], "score": sc, "considered": len(thoughts), "ladder": rungs,
+            "thoughts": [best] + [t for t in rungs if t["id"] != best["id"]]}
 
 
 BANDS = ((1.30, 1.6), (1.6, 2.2), (2.2, 3.5), (3.5, TOP + 0.01))
 
 
 def ladder(thoughts: list[dict], each: int = 3) -> list[dict]:
-    """The match's other answers for slips of any size: in each price band, the best-kept worth, one per market."""
+    """The match's other answers for slips of any size: in each price band, the best-kept worth (the plainest
+    when level), one per market."""
     out = []
     for lo, hi in BANDS:
         seen = {}
-        for t in sorted((t for t in thoughts if lo <= t["price"] < hi), key=lambda t: -t["low"]):
+        for t in sorted((t for t in thoughts if lo <= t["price"] < hi), key=lambda t: (-round(t["low"] / TIE), -PLAIN[t["id"]])):
             seen.setdefault(CATALOG[t["id"]]["market"], t)
         out += list(seen.values())[:each]
     return out

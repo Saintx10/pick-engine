@@ -4,21 +4,11 @@ CLIMB:  one ticket a day with total odds between 6 and 10.
 ANCHOR: one ticket a day with total odds of 1.5 or more, as few legs as it takes.
 
 How it thinks
-- Every match on the day's board offers its options (results, goals, corners, cards, halves, handicaps...),
-  each with the Machine's chance from its match simulations. Nothing comes from a bookmaker.
-- A leg's chance is the cautious one: the lower of the main and the worst-case simulation, then put through
-  the mirror (machine/mirror.py), which learns every night how often the Machine's calls land against how sure
-  it said it was, the same for every kind of bet.
-- A leg's odds are the Machine's own price for it (0.95 / chance, the same price every call uses), and no leg
-  is ever below 1.25.
+- Every match the brain read offers its answer and its ladder (machine/cortex/pick.py), each with its chance and a
+  real bookmaker's price of 1.30 or more. Calls and fairly priced leans both count.
 - One leg per match. Among all the ways to reach the ticket's total, it takes the one with the highest
   chance that every leg lands (an exact search over every match and option, not a rule of thumb). With
   honest prices, fewer, surer legs usually beat many short ones, so the search finds the shape by itself.
-
-How it learns
-- The mirror refits every night on everything graded so far (recent nights count most) and is used only
-  when a blind test on the last week says it reads better than the Machine's own chances. The tickets use it
-  as it stands on the night they are made.
 
 A ticket is made once per day and never changed after (the record is only honest if nothing moves).
 Graded from the same results as every option: a lost leg loses the ticket; a void leg counts as odds 1.
@@ -38,6 +28,7 @@ STATE = ROOT / "data" / "v1" / "tickets.json"
 APP = ROOT / "app" / "tickets.json"
 
 FLOOR = 1.30            # 19 Dec 2026: every leg at a real price of 1.30 or more
+LONG = 2.5              # 23 Dec 2026: no long shots on a ticket; the Machine's error weighs most on them
 STEP = 0.01             # the search works in steps of 1% of the total odds
 KEEP_DAYS = 45          # days shown in the app
 
@@ -66,14 +57,14 @@ def legs(doc: dict, now: datetime | None = None) -> dict[int, list[dict]]:
             ko = datetime.fromisoformat(r["kickoff"])
         except Exception:
             continue
-        if ko <= now + timedelta(minutes=5) or r.get("classification") not in (None, "RELEVANT"):
+        if ko <= now + timedelta(minutes=5) or r.get("known") is False or not (r.get("pick") or r.get("lean")):
             continue
         for o in r.get("options") or []:
             p = o.get("p_said")
             if p is None or o.get("withdrawn") or "@" in (o.get("id") or "") or o.get("knows") is False:
                 continue
             odds = o.get("odds_seen") if o.get("priced") else None
-            if not odds or odds < FLOOR or odds > 6.0:
+            if not odds or odds < FLOOR or odds > LONG:
                 continue
             cautious = min(p, o.get("p_worst") if o.get("p_worst") is not None else p)
             chance = cautious

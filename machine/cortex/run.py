@@ -105,7 +105,7 @@ def record(fx: dict, th: dict) -> dict:
             "out": {"home": th["m"]["out"]["h"], "away": th["m"]["out"]["a"]}, "base": {k: th["P0"][k] for k in ("g", "y", "c")},
             "kind": th["kind"], "threads": th["threads"], "known": th["known"],
             "options": [option(o) for o in D.get("thoughts") or []],
-            "ladder": [{k: o[k] for k in ("id", "price", "book", "p")} for o in D.get("ladder") or [] if o["id"] != D.get("id")],
+            "ladder": [{"id": o["id"], "price": o["price"], "book": o["book"], "p": o["chance"]} for o in D.get("ladder") or [] if o["id"] != D.get("id")],
             "published_at": datetime.now(TZ).isoformat(timespec="minutes")}
 
 
@@ -119,7 +119,7 @@ def finch_model(day: str, models: dict) -> None:
         if old.stem < (date.fromisoformat(day) - timedelta(days=2)).isoformat():
             old.unlink()
     cat = APP / "finch" / "catalog.json"
-    rows = json.dumps([[e["market"], e["selection"]] for e in sim.CATALOG], separators=(",", ":"))
+    rows = json.dumps([[e["market"], e["selection"], e["id"]] for e in sim.CATALOG], separators=(",", ":"))
     if not cat.exists() or cat.read_text() != rows:
         cat.write_text(rows)
 

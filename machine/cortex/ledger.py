@@ -49,7 +49,7 @@ class Ledger:
         return {"att": att, "dfn": dfn, "bh": bh, "ba": ba}
 
     def knows(self, team: str) -> bool:
-        return team in self.ix and self.n[self.ix[team]] >= 3
+        return bool(team in self.ix and self.n[self.ix[team]] >= 3)       # a plain bool: the board tests `is False`
 
     def expect(self, home: str, away: str, neutral: bool = False) -> dict:
         """{stat: (home, away)} expected per match: g goals, g1 first-half goals, s shots, t on target, c corners,

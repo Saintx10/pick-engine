@@ -1,57 +1,51 @@
-// TODAY: the night's list. Each match a numbered case file: the house banner, the two crests, the Machine's answer
-// (a sealed CALL, or a LEAN under watch), its price and where it stands. Then the two tickets.
+// TODAY: the calls as banners, then the rest of the night on one thread by kickoff, then the two tickets.
 'use strict';
 const day = () => (T?.days || []).find(d => d.date === T.today) || {};
-const order = a => a.slice().sort((x, y) => (st(y) === "in") - (st(x) === "in") || new Date(x.kickoff) - new Date(y.kickoff));
-// one case file; n is its number on the list
-function caseCard(p, n, o = {}) {
-  const s = st(p), sc = scoreNow(p), lean = o.lean ?? (board().irrelevant || []).includes(p), slug = p.slug || p.live?.slug;
-  const mid = sc ? `<div class="mid ${s === "in" ? "live" : ""}">${esc(sc)}<small>${s === "in" ? esc(minute(p) || "LIVE") : "FT"}</small></div>`
-                 : `<div class="mid">${hhmm(p.kickoff)}<small>${o.date ? dayName(p.kickoff).toUpperCase() : "KICKOFF"}</small></div>`;
-  return `<button class="case ${s === "win" || s === "lose" ? s : ""} ${o.watched ? "br" : ""}" data-m="${esc((o.prefix || "") + p.fixture_id)}" style="--house:${house(slug)}">
-    <div class="meta"><span>${n != null ? `<b>No. ${String(n).padStart(2, "0")}</b> · ` : ""}${esc(p.competition || "")}</span><span>${tag(p) || (lean ? "UNDER WATCH" : "")}</span></div>
-    <div class="vs"><div class="side">${crest(p.home, p.home_logo)}<span>${esc(p.home)}</span></div>${mid}<div class="side a">${crest(p.away, p.away_logo)}<span>${esc(p.away)}</span></div></div>
-    ${p.id ? `<div class="verdict"><span class="seal ${lean ? "lean" : ""}">${lean ? "LEAN" : "CALL"}</span><span class="what">${esc(said(p))}<small>${esc(p.book ? "at " + p.book : "the Machine's own price")}</small></span><span class="odds">${odd(p.odds)}</span></div>` : ""}
-  </button>`;
-}
+const byKick = a => a.slice().sort((x, y) => new Date(x.kickoff) - new Date(y.kickoff));
+const many = (n, w, ws = w + "s") => `${n} ${n === 1 ? w : ws}`;
+const tideOf = p => (board().tides || []).find(t => String(t.fixture_id) === String(p.fixture_id));
+const boltAt = p => { const t = tideOf(p); return t ? Math.round(50 + Math.max(-1, Math.min(1, t.tide)) * 10) : 50; };   // towards the side under pressure
+const priceAt = p => p.book ? `at ${p.book}` : "the Machine's own price";
+const callCard = (p, pre = "") => `<button class="call" data-m="${esc(pre + p.fixture_id)}">${plate(p, midOf(p), {x: boltAt(p)})}
+  <span class="say"><span class="w"><b>${esc(said(p))}</b><small>${esc(p.competition || "")}, ${esc(priceAt(p))}</small></span><span class="end"><span class="odds">${odd(p.odds)}</span>${tag(p)}</span></span></button>`;
+// one line on the thread: the two crests, the answer, the match, the price or how it stands
+const matchRow = (p, pre = "") => { const s = scoreNow(p);
+  return `<button class="row" data-m="${esc(pre + p.fixture_id)}">${pair(p)}<span class="t"><b>${esc(p.id ? said(p) : "No pick")}</b><small>${esc(shortName(p.home))} ${s ? `<b class="num" style="display:inline;font-size:inherit">${esc(s)}</b>` : "v"} ${esc(shortName(p.away))}${minute(p) ? ", " + esc(minute(p)) : ""}</small></span>
+    <span class="end">${p.id ? `<span class="odds">${odd(p.odds)}</span>` : ""}${tag(p)}</span></button>`; };
+const threadOf = (ps, pre = "") => { const G = {};
+  for (const p of byKick(ps)) (G[p.kickoff] ??= []).push(p);
+  return `<div class="thread">${Object.entries(G).map(([k, g]) => `<h3 class="${g.some(p => st(p) === "in" || p.state === "in") ? "now" : g.every(p => scoreNow(p)) ? "done" : ""}">${hhmm(k)}</h3>${g.map(p => matchRow(p, pre)).join("")}`).join("")}</div>`; };
+
+const until = iso => { const s = Math.max(0, Math.floor((new Date(iso) - Date.now()) / 1e3)), h = Math.floor(s / 3600);
+  return (h ? h + ":" : "") + String(Math.floor(s / 60) % 60).padStart(h ? 2 : 1, "0") + ":" + String(s % 60).padStart(2, "0"); };
+setInterval(() => { const el = $("#cd"); if (el) el.textContent = until(el.dataset.at); }, 1000);
 function nextUp() {
-  const live = allPicks().filter(p => st(p) === "in");
-  if (live.length) return `${live.length} on the list ${live.length === 1 ? "is" : "are"} being played now.`;
-  const n = allPicks().filter(p => p.kickoff && new Date(p.kickoff) > Date.now()).sort((a, b) => new Date(a.kickoff) - new Date(b.kickoff))[0];
-  return n ? `Next file opens <b class="num" id="cd" data-at="${esc(n.kickoff)}">${clockTo(n.kickoff)}</b> · ${esc(n.home)} v ${esc(n.away)}` : "Every file on today's list is closed. The next list comes after midnight, Lagos time.";
+  const live = playing(), n = byKick(allPicks()).find(p => new Date(p.kickoff) > Date.now());
+  if (live.length) return `<button class="next" data-go="live"><i class="pulse red"></i><span>${many(live.length, "match", "matches")} being played now</span></button>`;
+  return n ? `<button class="next" data-m="${esc(n.fixture_id)}">${pair(n)}<span style="flex:1">Next kickoff</span><b class="num" id="cd" data-at="${esc(n.kickoff)}">${until(n.kickoff)}</b></button>` : "";
 }
-function clockTo(iso) {
-  const ms = Math.max(0, new Date(iso) - Date.now()), h = Math.floor(ms / 36e5), m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
-  return (h ? h + ":" : "") + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
-}
-setInterval(() => { const el = $("#cd"); if (el) el.textContent = clockTo(el.dataset.at); }, 1000);
 function ticketCard(k) {
   const t = day()[k]; if (!t) return "";
   const legs = t.legs || [], res = t.result || (legs.length ? overall(legs.map(l => findLeg(legKey(l.fixture_id, l.id)) || l)) : "");
-  return `<button class="ticket" data-sheet="ticket" data-arg="${k}"><div class="row"><h3>${esc(t.name)}</h3>${res ? `<span class="tag ${res}">${WORD[res] || "LIVE"}</span>` : ""}</div>
-    <div class="row" style="margin-top:8px"><span class="dim" style="font-size:13px">${esc(legs.length ? `${legs.length} ${legs.length === 1 ? "pick" : "picks"}` : t.note || "")}</span>${t.odds ? `<b class="odds" style="font-size:20px">${odd(t.odds)}</b>` : ""}</div></button>`;
+  return `<button class="panel" style="width:100%;margin:0" data-sheet="ticket" data-arg="${k}"><b>${k === "climb" ? "The Number" : "The One"}</b><div class="total" style="font-size:36px;margin:10px 0 8px">${t.odds ? odd(t.odds) : "None"}</div>
+    ${res ? `<span class="tag ${res}">${WORD[res]}</span>` : `<span class="dim small">${legs.length ? many(legs.length, "pick") : "Nothing fits today"}</span>`}</button>`;
 }
 VIEWS.today = {render() {
-  const calls = order(board().relevant || []), leans = order(board().irrelevant || []), b = board();
-  const rec = T?.live_record, landed = (b.record?.landed ?? 0), played = (b.record?.played ?? 0);
-  if (!T) return `<div class="scan"></div><div class="scan"></div><div class="scan"></div>`;
-  return `<div class="head"><p class="lab">The list · ${esc(b.date ? dayName(b.date + "T12:00:00Z") : "")}</p>
-      <h1>${calls.length ? `${calls.length} ${calls.length === 1 ? "call" : "calls"} tonight.` : "No calls tonight."}</h1>
-      <p>${leans.length ? `${leans.length} more under watch. ` : ""}${played ? `Since ${dayName(b.record.since + "T12:00:00Z")}: ${landed} of ${played} landed.` : ""}${rec?.landed != null ? ` Live, last ${rec.days} days: ${rec.landed} landed, ${rec.fell} fell.` : ""}</p></div>
-    <div class="ticker"><i></i><span>${nextUp()}</span></div>
-    ${calls.length ? `<div class="sec"><h2>Sealed calls</h2><span>value at the price</span></div>${calls.map((p, i) => caseCard(p, i + 1, {lean: false, watched: true})).join("")}` : ""}
-    ${leans.length ? `<div class="sec"><h2>Under watch</h2><span>leans, not calls</span></div>${leans.map((p, i) => caseCard(p, calls.length + i + 1, {lean: true})).join("")}` : ""}
-    ${!calls.length && !leans.length ? `<div class="empty"><b>The Machine is reading tonight's matches.</b>The list opens after midnight, Lagos time.</div>` : ""}
-    ${day().climb || day().anchor ? `<div class="sec"><h2>Tickets</h2><span>built from the list</span></div>${ticketCard("climb")}${ticketCard("anchor")}` : ""}
-    ${b.note?.body ? `<p class="note">${esc(b.note.body)}</p>` : ""}`;
+  const b = board(), calls = byKick(b.relevant || []), rest = [...(b.irrelevant || []), ...(b.none || [])], r = b.record, hi = store.get("bb-name");
+  const h = Number(fmt(Date.now(), {hour: "2-digit", hour12: false})), part = h < 12 ? "morning" : h < 17 ? "afternoon" : "evening";
+  return `<h1>${calls.length ? many(calls.length, "call") : rest.length ? "No calls" : "Quiet day"}</h1>
+    <p class="lead">${hi ? `Good ${part}, ${esc(hi)}. ` : ""}${b.date ? dayName(b.date + "T12:00:00Z") : ""}${b.matches ? `, ${many(b.matches, "match", "matches")} read` : ""}.${r?.played ? ` ${r.landed} of the last ${r.played} calls landed.` : ""}</p>
+    ${nextUp()}${calls.map(p => callCard(p)).join("")}
+    ${rest.length ? `<div class="sec"><h2>${calls.length ? "The rest" : "Leans"}</h2><span>the best answer, not a call</span></div>${threadOf(rest)}` : ""}
+    ${!calls.length && !rest.length ? `<div class="empty"><b>No matches in our leagues today</b>The next board comes after midnight, Lagos time.</div>` : ""}
+    ${day().climb || day().anchor ? `<div class="sec"><h2>Today's tickets</h2></div><div class="two">${ticketCard("anchor")}${ticketCard("climb")}</div>` : ""}`;
 }};
-SHEETS.ticket = {live: true, title: k => day()[k]?.name || "Ticket", render(k) {
-  const t = day()[k] || {}, legs = (t.legs || []).map(l => findLeg(legKey(l.fixture_id, l.id)) || l), keys = legs.map(l => legKey(l.fixture_id, l.id));
-  return `<p class="lab">${esc(T?.tickets?.[k]?.line || "")}</p><h3 style="font-size:40px;font-weight:900;margin:10px 0 6px" class="odds">${t.odds ? odd(t.odds) : "--"}</h3>
-    ${legs.length ? legs.map(l => `<div class="line">${crest(l.home, l.home_logo)}<div class="w"><b>${esc(said(l))}</b><small>${esc(l.home)} v ${esc(l.away)} · ${scoreNow(l) || hhmm(l.kickoff)}</small></div>${tag(l)}<b class="odds">${odd(l.odds)}</b></div>`).join("")
-      : `<p class="empty">${esc(t.note || "No ticket today.")}</p>`}
-    ${legs.length ? `<div class="grid2" style="margin-top:18px"><button class="btn go" data-act="tlock:${k}">Lock it</button><button class="btn" data-act="tshare:${k}">Share</button></div>` : ""}`;
+const legRow = l => `<button class="row" ${l.fixture_id && pickOf(l.fixture_id) ? `data-m="${esc(l.fixture_id)}"` : ""}>${pair(l)}<span class="t"><b>${esc(said(l))}</b><small>${esc(shortName(l.home))} v ${esc(shortName(l.away))}, ${esc(scoreNow(l) || hhmm(l.kickoff))}${minute(l) ? " " + esc(minute(l)) : ""}</small></span><span class="end"><span class="odds">${odd(l.odds)}</span>${tag(l)}</span></button>`;
+SHEETS.ticket = {live: true, title: k => k === "climb" ? "The Number" : "The One", render(k) {
+  const t = day()[k] || {}, legs = (t.legs || []).map(l => findLeg(legKey(l.fixture_id, l.id)) || l);
+  return `<div class="total">${t.odds ? odd(t.odds) : "None"}</div><p class="note">${esc(T?.tickets?.[k]?.line || "")}</p>
+    ${legs.length ? `<div class="gap">${legs.map(legRow).join("")}</div><div class="two gap"><button class="btn go" data-act="tlock:${k}">Lock it</button><button class="btn" data-act="tshare:${k}">Share</button></div>` : `<p class="empty">${esc(t.note || "No ticket today.")}</p>`}`;
 }};
-ACT.tlock = k => { const t = day()[k]; if (lockSlip((t.legs || []).map(l => legKey(l.fixture_id, l.id)), t.name)) { toast("Locked · it's in your slips"); buzz(); } };
-ACT.tshare = k => { const t = day()[k], legs = (t.legs || []).map(l => findLeg(legKey(l.fixture_id, l.id)) || l);
-  share(slipText(legs, t.name), slipLink(legs.map(l => legKey(l.fixture_id, l.id)))); };
+const ticketKeys = k => (day()[k].legs || []).map(l => legKey(l.fixture_id, l.id));
+ACT.tlock = k => lockKeys(ticketKeys(k), day()[k].name);
+ACT.tshare = k => shareLegs((day()[k].legs || []).map(l => ({...l, key: legKey(l.fixture_id, l.id)})), day()[k].name);
