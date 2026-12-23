@@ -49,3 +49,26 @@ Finch (`thefinch/`)
   model's measured error (guide 03); otherwise the likeliest market at 1.30+ as a lean, said plainly.
 - The predicted score is the likeliest score overall, and the pick must agree with it (a test checks every board).
 - The story is written from the same numbers that chose the pick.
+
+## Owner's decisions (23 Dec 2026)
+Leagues (phase 2): the top 11 worldwide, plus the European cups, plus the Americas. 18 in all; nothing else is shown.
+- Top 11: Premier League, La Liga, Serie A, Bundesliga, Ligue 1, Eredivisie, Primeira Liga, Championship,
+  Belgian Pro League, Super Lig, Scottish Premiership.
+- Europe: Champions League, Europa League, Conference League.
+- Americas: Brasileirao, Liga Profesional Argentina, Liga MX, MLS.
+- Leaving the app: Austria, Switzerland, Denmark, Greece, Norway, domestic cups, national teams.
+
+Markets (phase 3): keep every market (70+), no grouping. "No mistakes": no rule can stop a pick from losing (football
+has luck), so the logic must make sure every loss comes from the match and never from the code.
+- Each market's settlement rule is tested against real finished matches.
+- A pick is never the best of hundreds of noisy guesses: each market's probability is calibrated on its own
+  history, and its edge must beat that market's own measured error (wide for exotics, narrow for the result).
+- Every board is checked before it goes out: pick, predicted score, story and price all agree, or the match is held.
+
+Look (phase 7): built from the owner's shows (Person of Interest, Game of Thrones, House of the Dragon, Vikings, The
+Flash, Suits, The Blacklist, The Good Doctor), blended into one original look, no logos or characters copied.
+Working name "DOSSIER":
+- Each match is a case file, numbered like a list (The Blacklist), watched by a machine (Person of Interest).
+- Each league is a house with its own banner colour and crest wall (Thrones, Dragons, Vikings).
+- Speed lines and lightning when a call lands live (The Flash).
+- Sharp tailored type and clean lines (Suits); calm clinical charts for the numbers (The Good Doctor).
