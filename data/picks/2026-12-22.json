@@ -364,7 +364,7 @@
    "away": "Estoril",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12216.png",
-   "final_score": null,
+   "final_score": "3-1",
    "classification": "IRRELEVANT",
    "pick": null,
    "lean": {
@@ -375,14 +375,15 @@
     "priced": true,
     "priced_by": "Bet365",
     "p_said": 0.59,
-    "result": null,
+    "result": "win",
     "withdrawn": false
    },
    "label": "Over 3.5 Goals",
    "story": "Between them they should make about 4.2 goals (3.4 to 0.8). Sporting CP often come back when behind (won 64 of 222 after trailing). Estoril are 18th and fighting to stay up. Sporting CP changed manager 48 days ago (Paulo Fonseca). Only a lean, not a call: Over 3.5 Goals. I see it ending 3-1.",
    "tunde": null,
    "prediction": {
-    "score": "3-1"
+    "score": "3-1",
+    "result": "win"
    },
    "reads": {
     "o": [
@@ -498,7 +499,8 @@
      "p_said": 0.5904,
      "priced": true,
      "priced_by": "Bet365",
-     "odds_seen": 1.98
+     "odds_seen": 1.98,
+     "result": "win"
     },
     {
      "id": "handicap-away-0-3",
@@ -519,7 +521,8 @@
      "p_said": 0.5413,
      "priced": true,
      "priced_by": "DraftKings",
-     "odds_seen": 1.61
+     "odds_seen": 1.61,
+     "result": "win"
     },
     {
      "id": "handicap-home-0-2",
@@ -540,7 +543,8 @@
      "p_said": 0.4587,
      "priced": true,
      "priced_by": "DraftKings",
-     "odds_seen": 2.2
+     "odds_seen": 2.2,
+     "result": "lose"
     },
     {
      "id": "over-under-under-3-5",
@@ -561,7 +565,8 @@
      "p_said": 0.4096,
      "priced": true,
      "priced_by": "Bet365",
-     "odds_seen": 1.88
+     "odds_seen": 1.88,
+     "result": "lose"
     },
     {
      "id": "1x2-draw",
@@ -582,7 +587,8 @@
      "p_said": 0.1021,
      "priced": true,
      "priced_by": "DraftKings",
-     "odds_seen": 8.0
+     "odds_seen": 8.0,
+     "result": "lose"
     },
     {
      "id": "double-chance-draw-or-away",
@@ -603,11 +609,14 @@
      "p_said": 0.1385,
      "priced": true,
      "priced_by": "Bet365",
-     "odds_seen": 4.5
+     "odds_seen": 4.5,
+     "result": "lose"
     }
    ],
    "ladder": [],
-   "published_at": "2026-12-22T00:05+01:00"
+   "published_at": "2026-12-22T00:05+01:00",
+   "calibrated": true,
+   "learned": 4
   }
  ]
 }

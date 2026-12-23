@@ -26,16 +26,24 @@
   },
   "league:lopsided": {
    "character": [
-    1,
-    1
+    2,
+    2
    ],
    "form": [
     1,
     1
    ],
-   "stakes": [
-    1,
+   "h2h": [
+    0,
     1
+   ],
+   "manager": [
+    0,
+    1
+   ],
+   "stakes": [
+    2,
+    2
    ]
   }
  },
@@ -50,9 +58,11 @@
    "form": 1.0833
   },
   "league:lopsided": {
-   "character": 1.0833,
+   "character": 1.1735,
    "form": 1.0833,
-   "stakes": 1.0833
+   "h2h": 0.9231,
+   "manager": 0.9231,
+   "stakes": 1.1735
   }
  }
 }
