@@ -42,8 +42,7 @@ Finch (`thefinch/`)
   The ask: Finch's own odds for every market of a fixture, 1.20 and up, no top.
 
 ## Plan for the pick (phase 3)
-- Markets: a short list of core markets the evidence can judge (result, double chance, draw no bet, goals over/
-  under, both teams to score, team goals, handicap, corners). One list, tested, no exotics.
+- Markets: every market (70+), each with a tested settlement rule and its own measured error (see decisions).
 - One probability per market from one model (the simulation), calibrated against history (guide 05); the
   bookmaker's price with its margin removed (guide 02); edge = p - c - costs; a call only when the edge beats the
   model's measured error (guide 03); otherwise the likeliest market at 1.30+ as a lean, said plainly.
