@@ -12,18 +12,35 @@ ODD = ["Football rarely reads the script, but this one has a strong outline.",
        "Nothing is certain on a football pitch, which is why we watch."]
 
 
-def story(reasons: list[str], label: str | None, score: str, call: bool, seed: int) -> str:
-    """Each match's story: the reasons, then how it plays out, said the way a person would."""
-    rnd = random.Random(seed)
-    out = list(reasons)
-    if label:
-        out.append(f"My read: it ends {score}, and {label} lands." if call else
-                   f"Only a lean, not a call: {label}. I see it ending {score}.")
-    else:
-        out.append(f"I see it ending {score}.")
-    if call and rnd.random() < 0.25:
-        out.append(rnd.choice(ODD))
-    return " ".join(s if s.endswith((".", "!", "?")) else s + "." for s in out)
+def out_of(p: float, other: float) -> int:
+    """The count to say chances in (never a percentage): 10, or 20 / 50 when p is small or reads the same as other."""
+    return next((d for d in (10, 20) if round(p * d) >= 2 and round(p * d) != round(other * d)), 50)
+
+
+def count(p: float, d: int) -> str:
+    return f"{max(round(p * d), 1)} in {d}"
+
+
+def story(D: dict, label: str | None, sides: tuple, reasons: list[str], seed: int) -> str:
+    """Each match's story, from the very numbers that chose its answer (machine/cortex/pick.py): the answer, how
+    often it lands, what each side should do, the likeliest score (which the answer always fits), and for a lean
+    the one check it did not pass. Plain, short, the pick always named."""
+    score = D.get("score") or ""
+    if not label:
+        return f"No pick: nothing on this match passed every check. Likeliest score {score}."
+    price, p = D.get("price") or 0, D.get("chance") or 0
+    d = out_of(p, 1 / price) if price else 10
+    out = [f"The call: {label} at {price:.2f}." if D.get("call") else f"A lean, not a call: {label} at {price:.2f}.",
+           f"It lands about {count(p, d)} times; the price needs {count(1 / price, d)}." if price else ""]
+    out += [r if r.endswith((".", "!", "?")) else r + "." for r in reasons[:3]]
+    out.append(f"Likeliest score: {score}, and the pick lands in it.")
+    if not D.get("call"):
+        out.append("No bookmaker prices it yet, so it stays a lean." if not D.get("book") else
+                   "Real matches have not checked this market, so it stays a lean." if not D.get("echo") else
+                   "The price is fair, not generous, so it stays a lean.")
+    elif random.Random(seed).random() < 0.25:
+        out.append(random.Random(seed).choice(ODD))
+    return " ".join(x for x in out if x)
 
 
 def morning(board: dict) -> dict:

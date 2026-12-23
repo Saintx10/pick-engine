@@ -155,7 +155,7 @@ def about(names: set) -> set:
 NOUN = {"g": "goals", "s": "shots", "c": "corners", "f": "fouls", "y": "cards"}
 
 
-def reasons(T: list[dict], on: set | None = None, P: dict | None = None) -> list[str]:
+def reasons(T: list[dict], on: set | None = None, P: dict | None = None, sides: tuple = ("Home", "Away")) -> list[str]:
     """Why: what the numbers expect of the thing the pick is about, the threads that bear on it, then the strongest
     others (Kemi tells them: machine/crew/kemi.py)."""
     weight = lambda t: max(abs(np.log(v)) for v in t["push"].values())
@@ -165,5 +165,5 @@ def reasons(T: list[dict], on: set | None = None, P: dict | None = None) -> list
         (k,) = on
         h, a = P[k]
         f = (lambda x: f"{x:.1f}") if k == "g" else (lambda x: str(round(x)))
-        lines.insert(0, f"Between them they should make about {f(h + a)} {NOUN[k]} ({f(h)} to {f(a)})")
+        lines.insert(0, f"Expect about {f(h + a)} {NOUN[k]}: {sides[0]} {f(h)}, {sides[1]} {f(a)}")
     return lines

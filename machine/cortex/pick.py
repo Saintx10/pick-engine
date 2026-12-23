@@ -145,4 +145,7 @@ def audit(rec: dict) -> str | None:
         return "pick does not fit the predicted score"
     if any(o["id"] == c["id"] for o in rec.get("ladder") or []):
         return "pick repeated on its ladder"
+    st, sc = rec.get("story") or "", (rec.get("prediction") or {}).get("score") or ""
+    if (rec.get("label") or "") not in st or sc not in st or "%" in st:
+        return "story does not tell the pick and its score"
     return None

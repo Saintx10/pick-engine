@@ -13,9 +13,12 @@ def test_tunde_lets_a_call_stand_only_if_it_holds_when_the_numbers_are_nudged():
 
 
 def test_kemi_tells_a_call_and_a_lean_differently_and_writes_the_morning_note():
-    call = kemi.story(["Arsenal have scored 14 in their last 6"], "Arsenal to win", "2-0", True, 1)
-    lean = kemi.story([], "Over 2.5 Goals", "2-1", False, 1)
-    assert call.startswith("Arsenal have scored 14") and "lands" in call and "Only a lean" in lean
+    D = {"call": True, "price": 1.8, "chance": 0.62, "score": "2-0", "echo": True}
+    call = kemi.story(D, "Arsenal to win", ("Arsenal", "Chelsea"), ["Arsenal have scored 14 in their last 6"], 1)
+    lean = kemi.story({**D, "call": False, "echo": False, "book": "SportyBet"}, "Over 2.5 Goals", ("A", "B"), [], 1)
+    assert call.startswith("The call: Arsenal to win at 1.80") and "12 in 20 times; the price needs 11 in 20" in call and "Arsenal have scored 14" in call
+    assert "2-0" in call and "%" not in call + lean and lean.startswith("A lean") and "stays a lean" in lean
+    assert kemi.out_of(0.06, 0.5) == 50 and kemi.out_of(0.62, 0.55) == 10 and kemi.story({"score": "1-1"}, None, ("A", "B"), [], 1).startswith("No pick")
     note = kemi.morning({"fixtures": [{"home": "A", "away": "B", "label": "A to win", "odds": 1.5, "p": 0.7}]})
     assert "1 call" in note["title"] and "A v B" in note["body"] and "%" not in note["body"]
 

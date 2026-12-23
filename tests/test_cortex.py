@@ -147,10 +147,12 @@ def test_markets_learn_how_their_chances_really_landed():
 
 
 def test_the_board_check_holds_anything_that_clashes():
-    good = {"classification": "RELEVANT", "pick": {"id": "1x2-home", "min_odds": 1.6}, "fits": 0.7, "ladder": []}
+    good = {"classification": "RELEVANT", "pick": {"id": "1x2-home", "min_odds": 1.6}, "fits": 0.7, "ladder": [],
+            "label": "A to win", "prediction": {"score": "2-1"}, "story": "The call: A to win at 1.60. Likeliest score: 2-1."}
     assert pick.audit(good) is None and pick.audit({"pick": None, "lean": None}) is None
     assert pick.audit({**good, "fits": 0.2}) and pick.audit({**good, "classification": "IRRELEVANT"})
     assert pick.audit({**good, "pick": {"id": "1x2-home", "min_odds": 1.1}})
+    assert pick.audit({**good, "story": "The call: B to win."}) and pick.audit({**good, "story": good["story"] + " 60%"})
     assert pick.audit({**good, "ladder": [{"id": "1x2-home"}]}) and pick.audit({**good, "pick": {"id": "nope", "min_odds": 2}})
 
 

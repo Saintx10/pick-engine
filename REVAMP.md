@@ -87,3 +87,9 @@ Phase 3 done (machine/cortex/pick.py rewritten):
   must land in it. audit() checks every record before the board goes out; a failing one is held, not shown.
 - Tests: 279 paired markets split every simulated match exactly once (catches any rule typo); a finished match
   settles every market as the simulator reads it; value-only calls; split or unread markets never called.
+
+Phase 4 done (machine/crew/kemi.py story, machine/cortex/story.py reasons): every story is written from the
+numbers that chose the answer, in this order: the call or lean and its price; how often it lands beside what the
+price needs, as counts ("12 in 20 ... needs 11 in 20", never percentages); what each side should do, by name;
+the strongest threads; the likeliest score, which the pick always lands in; for a lean, the one check it missed.
+pick.audit() holds any record whose story does not name its pick and score, or shows a percentage.
