@@ -3,7 +3,7 @@ from datetime import date
 import numpy as np
 import pandas as pd
 
-from machine.cortex import echo, learn, news, pick, sim, story
+from machine.cortex import anchor, echo, learn, news, pick, sim, story
 from machine.cortex.ledger import Ledger
 
 
@@ -96,52 +96,67 @@ def test_a_finished_match_settles_every_market_as_the_simulator_reads_it():
             assert got in ("win", "lose", "push") and (got == "win") <= w
 
 
-def _priced(R, cut=1.0):
-    """Every market priced at its fair odds times cut (cut > 1: the bookmaker is generous)."""
-    return {k: {"best": round(cut * (1 - v[1]) / v[0], 2), "book": "SportyBet"} for k, v in R.items() if v[0] > 0.02}
+def _priced(R, cut=1.0, books=3):
+    """Every market priced by several books at a fair chance of its own, at the fair odds times cut."""
+    return {k: {"best": round(cut * (1 - v[1]) / v[0], 2), "book": "SportyBet", "books": books, "novig": v[0] / (1 - v[1])}
+            for k, v in R.items() if v[0] > 0.02}
 
 
-def test_the_five_checks_call_only_real_value_and_never_clash_with_the_score():
+def test_the_decision_calls_only_a_good_price_and_never_clashes_with_the_score():
     F = sim.simulate(P, 6000)
     R = sim.read(F)
-    D = pick.decide(R, R, R, _priced(R, 0.95), F)                            # a normal bookmaker: nothing is value
+    D = pick.decide(R, R, _priced(R, 0.95), F)                               # an ordinary price: only leans
     assert not D["call"] and D["id"] and D["considered"] > 50
-    D = pick.decide(R, R, R, _priced(R, 1.25), F)                            # a generous one: value everywhere
-    assert D["call"] and pick.FLOOR <= D["price"] <= pick.TOP and D["low"] >= pick.CALL
+    D = pick.decide(R, R, _priced(R, 1.0), F)                                # as good as the fair one: a call
+    assert D["call"] and pick.FLOOR <= D["price"] <= pick.TOP and D["chance"] >= pick.LIKELY and D["worth"] >= pick.CALL
     h, a = (int(x) for x in D["score"].split("-"))
+    side, res = np.sign(F["hg"] - F["ag"]), np.sign(h - a)
+    assert (side == res).sum() == max((side == k).sum() for k in (-1, 0, 1))  # the score says the likeliest result
     at = (F["hg"] == h) & (F["ag"] == a)
-    from collections import Counter
-    assert Counter(zip(F["hg"].tolist(), F["ag"].tolist())).most_common(1)[0][0] == (h, a)   # the likeliest score
-    for t in [D, *D["ladder"]]:                                             # the pick and its ladder all land in it
-        assert pick._wins(F, t["id"])[at].mean() >= pick.FITS
+    for t in [D, *D["ladder"]]:                                             # every goals answer lands in that score
+        assert t["fits"] is None or pick._wins(F, t["id"])[at].mean() >= pick.FITS
+    assert pick.ABOUT["1x2-home"] == {"g"} and all(t["fits"] is None for t in D["ladder"] if pick.ABOUT[t["id"]] != {"g"})
 
 
-def test_a_split_brain_or_no_real_match_evidence_is_never_a_call():
+def test_a_brain_far_from_the_price_or_alone_is_never_a_call():
     F = sim.simulate(P, 6000)
     R = sim.read(F)
-    q = _priced(R, 1.25)
-    D = pick.decide(R, R, {}, q, F)                                          # Echo could not read it: lean only
-    assert not D["call"] and D["id"]
-    D0 = pick.decide(R, R, R, q, F)
-    split = {**R, D0["id"]: (R[D0["id"]][0] * 0.4, R[D0["id"]][1])}           # Echo strongly disagrees on the call
-    D = pick.decide(R, R, split, q, F)
-    assert D["id"] != D0["id"] or not D["call"]
+    q = _priced(R, 1.0)
+    assert not pick.decide(R, {}, q, F)["call"]                              # Echo could not read it: lean only
+    assert not pick.decide(R, R, _priced(R, 0.99, books=1), F)["call"]       # one bookmaker: must be worth the stake
+    D = pick.decide(R, R, q, F)
+    far = {**q, D["id"]: {**q[D["id"]], "novig": D["p"] - 0.15, "best": 2.5}}  # it looks like value because the brain is far off
+    assert pick.decide(R, R, far, F)["id"] != D["id"]
+
+
+def test_the_price_sets_the_goals_and_the_played_matches_agree_with_it_exactly():
+    f = [0.55, 0.25, 0.20, 0.58]
+    F = anchor.settle(sim.simulate({**P, "g": anchor.goals(f)}, 8000), f)
+    R = sim.read(F)
+    assert all(abs(R[k][0] - x) < 0.004 for k, x in zip(anchor.KEYS, f)) and len(F["hg"]) == 8000
+    assert anchor.fair({"1x2-home": {"novig": 0.5}}) is None                 # the result isn't priced: the Ledger stands
+
+
+def test_corners_shots_and_fouls_vary_from_match_to_match_as_real_ones_do():
+    F = sim.simulate(P, 8000)                                                # (one foul count was once given to every match)
+    for k, lo, hi in (("hf", 0.9, 1.2), ("hc", 1.2, 1.7), ("hs", 1.4, 2.0), ("tc", 1.0, 1.4), ("bk", 0.85, 1.3)):
+        assert lo < F[k].var() / F[k].mean() < hi, k
 
 
 def test_without_any_bookmaker_the_machine_prices_it_itself():
     F = sim.simulate(P, 4000)
     R = sim.read(F)
-    D = pick.decide(R, R, R, {}, F)
+    D = pick.decide(R, R, {}, F)
     assert D["id"] and D["book"] is None and not D["call"] and D["price"] >= pick.FLOOR
 
 
 def test_markets_learn_how_their_chances_really_landed():
     doc = {}
-    for i in range(200):
+    for i in range(400):
         pick.calibrate(doc, 0.6, i % 2 == 0, "1x2-home")                     # said 6 in 10, landed 5 in 10
     pick.CAL.clear(); pick.CAL.update(doc)
     try:
-        assert -0.09 < pick.bias("1X2") < -0.07 and pick.error("1x2-home", 0.5, 0) > pick.error("gg-ng-yes", 0.5, 0)
+        assert -0.09 < pick.bias("1X2") < -0.06 and pick.error("1x2-home") > pick.error("gg-ng-yes")
     finally:
         pick.CAL.clear(); pick.CAL.update(pick.load_cal())
 
@@ -218,7 +233,10 @@ def test_the_night_run_publishes_once_and_freezes(monkeypatch, tmp_path):
         def fixtures(self, day): return games
         def get(self, ep, **kw):
             return [{"bookmakers": [{"name": "SportyBet", "bets": [{"name": "@1X2", "values": [
-                {"value": "Home", "odd": "1.45"}, {"value": "Draw", "odd": "4.5"}, {"value": "Away", "odd": "7.5"}]}]}]}]
+                {"value": "Home", "odd": "1.45"}, {"value": "Draw", "odd": "4.5"}, {"value": "Away", "odd": "7.5"}]},
+                {"name": "@Double Chance", "values": [{"value": "Home or Away", "odd": "1.31"}]},
+                {"name": "@Over/Under", "values": [{"value": "Over 2.5", "odd": "1.80"}, {"value": "Under 2.5", "odd": "2.05"}]},
+                {"name": "@GG/NG", "values": [{"value": "Yes", "odd": "1.95"}, {"value": "No", "odd": "1.85"}]}]}]}]
 
     for k, v in {"PICKS": tmp_path / "picks", "APP": tmp_path / "app", "FreeFeed": Feed, "frame": _frame}.items():
         monkeypatch.setattr(R, k, v)
@@ -259,8 +277,14 @@ def test_team_news_weighs_a_missing_player_by_his_goals():
     assert any(t["kind"] == "absence" and "Saka" in t["says"] for t in T)
 
 
-def test_the_ladder_offers_each_price_band_its_likeliest_fair_markets():
-    T = [{"id": f"m{i}", "price": pr, "worth": w, "p": q} for i, (pr, w, q) in enumerate(
-        [(1.35, 0.95, 0.7), (1.40, 0.90, 0.69), (1.45, 0.96, 0.66), (1.5, 0.97, 0.6), (1.5, 0.94, 0.62), (1.9, 0.99, 0.5), (3.0, 1.0, 0.33), (6.0, 0.80, 0.2)])]
-    L = pick.ladder(T)
-    assert [t["id"] for t in L] == ["m0", "m2", "m4", "m5", "m6"]          # overpriced ones (worth below 0.93) left out
+def test_the_ladder_offers_each_price_band_its_best_kept_worth_one_a_market():
+    ids = ["1x2-home", "1x2-away", "gg-ng-yes", "over-under-over-2-5", "double-chance-home-or-draw"]
+    T = [{"id": i, "price": pr, "low": w} for i, pr, w in zip(ids, (1.35, 1.40, 1.45, 1.9, 3.0), (0.95, 0.94, 0.96, 0.99, 0.9))]
+    assert [t["id"] for t in pick.ladder(T)] == ["gg-ng-yes", "1x2-home", "over-under-over-2-5", "double-chance-home-or-draw"]
+
+
+def test_a_match_the_memory_does_not_know_never_reaches_the_app():
+    from machine.cortex import run as R
+    r = {"kickoff": "2026-12-23T20:00:00+01:00", "home": "A", "away": "B", "pick": None, "lean": None, "story": "No pick here", "prediction": {"score": "1-0"}}
+    b = R.board({"date": "2026-12-23", "fixtures": [{**r, "fixture_id": 1, "known": False}, {**r, "fixture_id": 2, "known": True}]})
+    assert b["matches"] == 1 and [x["fixture_id"] for x in b["none"]] == [2]

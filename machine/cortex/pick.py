@@ -1,39 +1,47 @@
 """THE DECISION (Revamp 2, 23 Dec 2026): every market on the list, one answer per match, no clashes.
 
-Built on the stats guide's five checks, in order, for every one of the 1,630 selections a bookmaker prices:
-    PRICE        the best price, 1.30 to 10 (guide 01)
-    PROBABILITY  the three readings (Ledger: the clubs' numbers; Story: after the story's threads; Echo: real matches
-                 priced like this one) blended, corrected by how that market has really landed (calibration.json,
-                 guide 05), then met halfway by the bookmaker's fair chance with its margin removed (guide 02, 04)
-    EDGE         worth = chance x price + void; a CALL needs worth >= 1 + FEE even after the market's own error is
-                 taken off the chance (guide 03). Each market's error is its own: wide for exotics, narrow for the result
-    EVIDENCE     a call needs Echo (real matches) to have read it; readings that disagree by more than twice the
-                 error mean the brain is split on it, and a split market is never said (guide 08, 17)
-    AGREEMENT    the predicted score is the likeliest score of the match, and every market said (the pick and every
-                 option on its ladder) must land in that score: nothing on a match contradicts anything else
-With no call, the answer is the lean: the likeliest market that passes everything but the edge and is not
-overpriced. audit() checks every finished record before it is published; one that fails is held, not shown.
+What it stands on was measured on real matches the brain had not seen (data/cortex/backtest.json):
+  - the bookmakers' fair price calls results and goals better than the Ledger or any mix with it, so the price sets
+    the goals (machine/cortex/anchor.py) and every market is read from the same played matches;
+  - said 5.75, 6.75 and 7.75 in 10, landed 5.77, 6.77 and 7.76, over 161 markets of 1,000 matches;
+  - disagreeing with the price loses; getting a better price than the fair one is the only edge that held up.
+So, for every one of the 1,630 selections with a real price from 1.30 to 10:
+    PRICE        the best one a person can take, against the fair one (guide 01, 02)
+    PROBABILITY  the played matches and Echo (real matches priced alike), corrected by how that market has landed
+                 since (calibration.json), met by the bookmakers' own fair chance where they price both sides (04, 05)
+    EDGE         worth = chance x price + void; low = the same after the market's own measured error (03)
+    EVIDENCE     Echo must have read it, and the two readings must not be apart by more than twice the error (08, 17)
+    AGREEMENT    the predicted score is the likeliest score of the likeliest result, and a goals or result answer
+                 (the pick and every option on its ladder) must land in it: nothing on a match contradicts the rest
+The answer is the likely market (LIKELY or more) that keeps the most of its worth after its error. It is a CALL when
+two bookmakers or more price it, both sides of it, and the price taken is as good as the fair one or nearly (CALL):
+on 70,000 past prices that roughly broke even, while ordinary prices lost 3 to 6 in every 100. One bookmaker's word needs a
+price worth the whole stake. Everything else is a LEAN. audit() checks every record; one that fails is held, not shown.
 """
 from __future__ import annotations
 
 import json
 import math
-from collections import Counter
 from pathlib import Path
 
 import numpy as np
 
 from . import sim
+from .story import about
 
 FLOOR, TOP = 1.30, 10.0            # the price range said
-FEE, LEAN = 0.02, 0.93             # a call beats the stake by FEE after its error; a lean is not overpriced
-ANCHOR, MARGIN = 0.5, 1.07         # meet the bookmakers halfway; a one-sided price's fair chance is the price less a margin
-WEIGHT = {"story": 0.4, "ledger": 0.2, "echo": 0.4}
-KAPPA = {"main": 0.06, "combo": 0.08, "correct score": 0.08, "exact": 0.08, "path / timing": 0.10, "player": 0.12}
-SPLIT, FITS, SHRINK = 2.0, 0.5, 50  # split readings; P(lands | the predicted score) needed; calibration's prior weight
+CALL, LEAN = 0.98, 0.93            # a call's price gives back at least 0.98 of the stake; a lean is not overpriced
+APART = 0.08                       # further than this from the bookmakers' fair chance, the brain is the one likely wrong
+LIKELY = 0.55                      # the answer lands more often than not
+ANCHOR, MARGIN = 0.35, 1.07        # the brain's say against a full fair price; a one-sided price less a margin
+TIE = 0.02                         # answers this close are level: the one most bookmakers price is said
+SPLIT, FITS, SHRINK = 2.0, 0.5, 150  # split readings; P(lands | the predicted score) needed; calibration's prior weight
 CATALOG = {e["id"]: e for e in sim.CATALOG}
 CAL_PATH = Path(__file__).resolve().parents[2] / "data" / "cortex" / "calibration.json"
-CALL = 1 + FEE                     # kept for the board's "pick_bar"
+BACK = json.loads((CAL_PATH.parent / "backtest.json").read_text())
+ABOUT = {k: about(sim.names(e["rule"])) for k, e in CATALOG.items()}     # goals, corners, shots, fouls, cards
+
+PLAIN = {k: -len(e["market"] + e["selection"]) // 12 - 2 * ("Odd" in e["market"]) for k, e in CATALOG.items()}   # said simply
 
 
 def load_cal() -> dict:
@@ -55,10 +63,10 @@ def calibrate(doc: dict, said: float, landed: bool, cid: str) -> None:
     c["n"] += 1; c["p"] += said; c["y"] += float(landed)
 
 
-def error(cid: str, p: float, spread: float) -> float:
-    c = CATALOG[cid]
-    k = KAPPA.get(c.get("complexity"), 0.10) + (c.get("penalty") or 0)
-    return max(k * math.sqrt(max(p * (1 - p), 1e-4)), spread / 2) + abs(bias(c["market"]))
+def error(cid: str) -> float:
+    """How far this market's said chances have missed: measured on real matches, or the wide end when it couldn't be."""
+    m = CATALOG[cid]["market"]
+    return BACK["markets"].get(m, BACK["default"]) + abs(bias(m))
 
 
 def _wins(F: dict, cid: str) -> np.ndarray:
@@ -66,88 +74,96 @@ def _wins(F: dict, cid: str) -> np.ndarray:
 
 
 def score(F: dict) -> str:
-    """The likeliest scoreline of the match (not of the pick: the pick must fit it, never the other way)."""
-    (h, a), _ = Counter(zip(F["hg"].tolist(), F["ag"].tolist())).most_common(1)[0]
-    return f"{h}-{a}"
-
-
-def blend(cid: str, reads: dict) -> tuple[float, float, float]:
-    """The Machine's chance for one selection: the readings weighed, corrected by the market's landing record.
-    -> (chance it wins, chance it voids, how far apart the readings are)."""
-    got = {k: v for k, v in reads.items() if v}
-    ps, push = [v[0] for v in got.values()], reads["story"][1]
-    p = sum(WEIGHT[k] * v[0] for k, v in got.items()) / sum(WEIGHT[k] for k in got)
-    return min(max(p + bias(CATALOG[cid]["market"]), 0.0), 1 - push), push, max(ps) - min(ps)
+    """The likeliest scoreline of the likeliest result, so the score and the result always say the same thing."""
+    side = np.sign(F["hg"] - F["ag"])
+    at = side == max((1, -1, 0), key=lambda s: (side == s).sum())
+    k = np.bincount(np.minimum(F["hg"][at], 19) * 20 + np.minimum(F["ag"][at], 19)).argmax()
+    return f"{k // 20}-{k % 20}"
 
 
 INDEX = {e["id"]: i for i, e in enumerate(sim.CATALOG)}
 
 
-def model(R_ledger: dict, R_story: dict, R_echo: dict) -> dict:
-    """Every selection's chance for Finch (app/finch/model/<day>.json): w[i] = chance it wins in thousandths, by
-    catalog order; v = the void chance where there is one."""
-    w, v = [0] * len(INDEX), {}
-    for cid, cs in R_story.items():
-        p, push, _ = blend(cid, {"ledger": R_ledger.get(cid), "story": cs, "echo": R_echo.get(cid)})
-        w[INDEX[cid]] = round(p * 1000)
+def blend(cid: str, played: tuple, echo: tuple | None) -> tuple[float, float, float]:
+    """The brain's chance: the played matches and the real ones, half each (better than either alone, measured),
+    corrected by the market's landing record. -> (wins, voids, how far apart the two are)."""
+    p, push = played
+    gap = abs(p - echo[0]) if echo else 0.0
+    p = (p + echo[0]) / 2 if echo else p
+    return min(max(p + bias(CATALOG[cid]["market"]), 0.0), 1 - push), push, gap
+
+
+def model(R: dict, E: dict, quotes: dict | None = None) -> dict:
+    """Every selection for Finch (app/finch/model/<day>.json), by catalog order: w[i] = the brain's chance it wins in
+    thousandths; v = its void chance where there is one; q = {i: [real price, the fair chance in thousandths or 0,
+    bookmaker]} from 1.20 up."""
+    w, v, q = [0] * len(INDEX), {}, {}
+    for cid, c in R.items():
+        p, push, _ = blend(cid, c, E.get(cid))
+        i = INDEX[cid]
+        w[i] = round(p * 1000)
         if push >= 0.0005:
-            v[INDEX[cid]] = round(push * 1000)
-    return {"w": w, "v": v}
+            v[i] = round(push * 1000)
+        x = (quotes or {}).get(cid)
+        if x and x["best"] >= 1.2 and p:
+            q[i] = [x["best"], round((x.get("novig") or 0) * 1000), x["book"]]
+    return {"w": w, "v": v, "q": q}
 
 
-def think(cid: str, reads: dict, q: dict | None, price: float, at: np.ndarray, F: dict) -> dict:
+def think(cid: str, played: tuple, echo: tuple | None, q: dict | None, price: float, at: np.ndarray, F: dict) -> dict:
     """One selection through the five checks."""
-    got = {k: v for k, v in reads.items() if v}
-    p, push, spread = blend(cid, reads)
-    err = error(cid, p, spread)
-    if q:
-        fair = q.get("novig") or 1 / (price * MARGIN)
-        a = ANCHOR * p + (1 - ANCHOR) * fair * (1 - push)
-    else:
-        a = p
-    w = _wins(F, cid)
-    fits = float(w[at].mean()) if at.any() else 0.0
-    t = {"id": cid, "price": round(float(price), 2), "book": q.get("book") if q else None, "chance": round(a, 4),
-         "p": round(p, 4), "err": round(err, 4), "worth": round(a * price + push, 3),
-         "low": round((a - err) * price + push, 3), "fits": round(fits, 3), "echo": "echo" in got,
-         "split": spread > SPLIT * err}
-    t["ok"] = t["fits"] >= FITS and not t["split"]                  # sayable at all
-    t["agree"] = bool(t["ok"] and q and t["echo"] and t["low"] >= CALL)
+    p, push, gap = blend(cid, played, echo)
+    err, chance, apart = error(cid), p, 0.0
+    if q and q.get("novig"):
+        chance, apart = ANCHOR * p + (1 - ANCHOR) * q["novig"] * (1 - push), abs(p - q["novig"] * (1 - push))
+    elif q:
+        chance = (p + (1 - push) / (price * MARGIN)) / 2
+    fits = float(_wins(F, cid)[at].mean()) if ABOUT[cid] == {"g"} and at.any() else None
+    t = {"id": cid, "price": round(float(price), 2), "book": q.get("book") if q else None, "chance": round(chance, 4),
+         "p": round(p, 4), "err": round(err, 4), "worth": round(chance * price + push, 3),
+         "books": (q or {}).get("books") or 0, "low": round((chance - err) * price + push, 3), "fits": None if fits is None else round(fits, 3), "echo": echo is not None}
+    t["ok"] = (fits is None or fits >= FITS) and gap <= SPLIT * max(err, 0.02) and apart <= APART
+    t["agree"] = bool(t["ok"] and q and q.get("novig") and t["echo"] and chance >= LIKELY
+                      and t["worth"] >= (CALL if (q.get("books") or 1) > 1 else 1.0))
     return t
 
 
-def decide(R_ledger: dict, R_story: dict, R_echo: dict, quotes: dict | None, F_story: dict) -> dict:
-    """-> {"call", "id", "price", "book", "chance", "score", "ladder", "thoughts", "considered"}."""
-    sc = score(F_story)
+def decide(R: dict, E: dict, quotes: dict | None, F: dict) -> dict:
+    """R: every market read from the played matches F; E: from Echo's real ones; quotes: machine/market.parse_odds.
+    -> {"call", "id", "price", "book", "chance", "score", "ladder", "thoughts", "considered"}."""
+    sc = score(F)
     h, a = (int(x) for x in sc.split("-"))
-    at = (F_story["hg"] == h) & (F_story["ag"] == a)
+    at = (F["hg"] == h) & (F["ag"] == a)
     thoughts = []
-    for cid, cs in R_story.items():
+    for cid, c in R.items():
         q = (quotes or {}).get(cid)
         if quotes and not q:
             continue                                                # a priced match: only priced markets
-        price = q["best"] if q else (1 - cs[1]) / max(cs[0], 1e-9)  # unpriced: the Machine's own fair price
-        if not FLOOR <= price <= TOP:
-            continue
-        thoughts.append(think(cid, {"ledger": R_ledger.get(cid), "story": cs, "echo": R_echo.get(cid)}, q, price, at, F_story))
-    calls = [t for t in thoughts if t["agree"]]
-    leans = [t for t in thoughts if t["ok"] and t["worth"] >= LEAN]
-    best = max(calls or leans, key=lambda t: (t["chance"], t["low"]), default=None)
+        price = q["best"] if q else (1 - c[1]) / max(c[0], 1e-9)    # unpriced: the Machine's own fair price
+        if FLOOR <= price <= TOP:
+            thoughts.append(think(cid, c, E.get(cid), q, price, at, F))
+    good = [t for t in thoughts if t["ok"] and t["worth"] >= LEAN]
+    likely = [t for t in good if t["chance"] >= LIKELY] or good
+    likely = [t for t in likely if t["agree"]] or likely
+    top = max((t["low"] for t in likely), default=0)
+    best = max((t for t in likely if t["low"] >= top - TIE), key=lambda t: (min(t["books"], 2), PLAIN[t["id"]], t["chance"]), default=None)
     if not best:
         return {"call": False, "id": None, "score": sc, "thoughts": [], "ladder": [], "considered": len(thoughts)}
     return {**best, "call": best["agree"], "score": sc, "considered": len(thoughts),
-            "ladder": ladder(leans), "thoughts": sorted(leans, key=lambda t: -t["chance"])[:8]}
+            "ladder": ladder(good), "thoughts": sorted(likely, key=lambda t: -t["low"])[:8]}
 
 
 BANDS = ((1.30, 1.6), (1.6, 2.2), (2.2, 3.5), (3.5, TOP + 0.01))
 
 
 def ladder(thoughts: list[dict], each: int = 3) -> list[dict]:
-    """The match's other answers for slips of any size: in each price band, the likeliest sayable markets."""
+    """The match's other answers for slips of any size: in each price band, the best-kept worth, one per market."""
     out = []
     for lo, hi in BANDS:
-        band = [t for t in thoughts if lo <= t["price"] < hi and t.get("ok", True) and t["worth"] >= LEAN]
-        out += sorted(band, key=lambda t: -t["p"])[:each]
+        seen = {}
+        for t in sorted((t for t in thoughts if lo <= t["price"] < hi), key=lambda t: -t["low"]):
+            seen.setdefault(CATALOG[t["id"]]["market"], t)
+        out += list(seen.values())[:each]
     return out
 
 

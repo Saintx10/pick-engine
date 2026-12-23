@@ -17,6 +17,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 CATALOG = [e for e in json.loads((ROOT / "machine/catalog/markets.json").read_text()) if e.get("rule")]
 H1, H2 = 47, 49                 # steps in each half, stoppage time included (labelled 45 and 90)
+SWING = {"c": 0.085, "s": 0.05}  # how much more a side's corners and shots vary, match to match, than pure chance (measured)
 LEAD, TRAIL = 0.92, 1.12        # a leading side's attack, a trailing side's (before each club's own habit)
 
 
@@ -38,6 +39,9 @@ def simulate(P: dict, n: int = 6000, seed: int = 7) -> dict:
     prof = [np.repeat(np.asarray(P["prof"][k], float), [16, 16, 15, 16, 16, 17]) for k in (0, 1)]
     for k in (0, 1):
         prof[k] *= len(prof[k]) / prof[k].sum()
+    # one side's good day is the other's bad one: the two swings pull apart
+    tilt = rng.standard_normal(n)
+    swing = {k: [np.exp(np.sqrt(v) * t - v / 2) for t in (tilt, -0.6 * tilt + 0.8 * rng.standard_normal(n))] for k, v in SWING.items()}
     for step in range(H1 + H2):
         first, mi = step < H1, minute(step)
         late = mi >= 70
@@ -66,7 +70,7 @@ def simulate(P: dict, n: int = 6000, seed: int = 7) -> dict:
             run = np.where(g, np.where(prev == k + 1, run + 1, 1), run)
             prev = np.where(g, k + 1, prev)
             runs[k] = np.where(g, np.maximum(runs[k], run), runs[k])
-            c = rng.random(n) < r("c") * push
+            c = rng.random(n) < r("c") * push * swing["c"][k]
             corn[k] += c
             fc[c & (fc == 0)] = k + 1
             lc[c] = k + 1
@@ -74,9 +78,9 @@ def simulate(P: dict, n: int = 6000, seed: int = 7) -> dict:
                 corn1[k] += c
                 fc1[c & (fc1 == 0)] = k + 1
                 lc1[c] = k + 1
-            s = rng.poisson(r("s") * push)
+            s = rng.poisson(r("s") * push * swing["s"][k])
             t = rng.binomial(s, min(P["t"][k] / max(P["s"][k], 1e-9), 1.0))
-            f = rng.poisson(r("f") * (1.1 if late else 1.0))
+            f = rng.poisson(r("f") * (1.1 if late else 1.0), n)
             heat = (1.25 if not first else 0.8) * np.where(late & (abs(diff) <= 1), 1.15, 1.0)
             y = rng.random(n) < r("y") * heat
             rr = (rng.random(n) < r("r") * heat) & (red[k] == 0)

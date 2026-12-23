@@ -5,10 +5,10 @@ from machine.cortex import story
 def test_tunde_lets_a_call_stand_only_if_it_holds_when_the_numbers_are_nudged():
     P = story.params({"home": "A", "away": "B"}, None, [])
     P["g"] = [2.6, 0.5]
-    strong = tunde.holds(P, "1x2-home", 1.55, 1 / 1.8)       # the home win is far likelier than 1.55 says
-    weak = tunde.holds(P, "1x2-away", 9.0, 1 / 12)           # the away win at 9.0 is not
+    strong = tunde.holds(P, None, "1x2-home", 1.55, 1 / 1.45)       # the home win is far likelier than 1.55 says
+    weak = tunde.holds(P, None, "1x2-away", 9.0, 1 / 12)           # the away win at 9.0 is not
     assert strong == tunde.WORLDS and weak == 0
-    D = tunde.check({"call": True, "id": "1x2-away", "price": 9.0}, P, {}, 3)
+    D = tunde.check({"call": True, "id": "1x2-away", "price": 9.0}, P, None, {}, 3)
     assert D["call"] is False and D["tunde"][0] < tunde.NEED
 
 
@@ -16,9 +16,9 @@ def test_kemi_tells_a_call_and_a_lean_differently_and_writes_the_morning_note():
     D = {"call": True, "price": 1.8, "chance": 0.62, "score": "2-0", "echo": True}
     call = kemi.story(D, "Arsenal to win", ("Arsenal", "Chelsea"), ["Arsenal have scored 14 in their last 6"], 1)
     lean = kemi.story({**D, "call": False, "echo": False, "book": "SportyBet"}, "Over 2.5 Goals", ("A", "B"), [], 1)
-    assert call.startswith("The call: Arsenal to win at 1.80") and "12 in 20 times; the price needs 11 in 20" in call and "Arsenal have scored 14" in call
+    assert call.startswith("The call: Arsenal to win at 1.80") and "about 6 times in 10, a little more than the price asks" in call and "Arsenal have scored 14" in call
     assert "2-0" in call and "%" not in call + lean and lean.startswith("A lean") and "stays a lean" in lean
-    assert kemi.out_of(0.06, 0.5) == 50 and kemi.out_of(0.62, 0.55) == 20 and kemi.out_of(0.72, 0.55) == 10 and kemi.story({"score": "1-1"}, None, ("A", "B"), [], 1).startswith("No pick")
+    assert kemi.count(0.06) == "1 in 20" and kemi.count(0.72) == "7 times in 10" and kemi.story({"score": "1-1"}, None, ("A", "B"), [], 1).startswith("No pick")
     note = kemi.morning({"fixtures": [{"home": "A", "away": "B", "label": "A to win", "odds": 1.5, "p": 0.7}]})
     assert "1 call" in note["title"] and "A v B" in note["body"] and "%" not in note["body"]
 

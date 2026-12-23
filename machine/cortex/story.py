@@ -26,6 +26,10 @@ def kind(lam: tuple, comp: str, ko: bool) -> str:
     return f"{'int' if comp == 'INT' else 'cup' if ko else 'league'}:{shape}"
 
 
+def nth(n: int) -> str:
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
 def _ppg(r) -> float | None:
     return (3 * r[1] + r[2]) / r[0] if r and r[0] else None
 
@@ -69,7 +73,7 @@ def threads(m: dict, L, day: date) -> list[dict]:
             if pos <= 2:
                 add("stakes", s, f"{n} are {['top', 'second'][pos - 1]} and chasing the title", **{f"g_{s}": 1.03})
             elif pos >= size - 2:
-                add("stakes", s, f"{n} are {pos}th and fighting to stay up", **{f"g_{s}": 1.03, f"y_{s}": 1.08})
+                add("stakes", s, f"{n} are {nth(pos)} and fighting to stay up", **{f"g_{s}": 1.03, f"y_{s}": 1.08})
         st = p.get("st")
         if st and st[6] >= 30:
             comeback = st[7] / st[6]

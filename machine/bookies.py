@@ -220,14 +220,37 @@ def football_data() -> list[dict]:
 
 
 # ---------------------------------------------------------------- matching a fixture
+SHORT = {"man": "manchester", "utd": "united", "nottm": "nottingham", "sint": "st", "saint": "st", "wolves": "wolverhampton",
+         "spurs": "tottenham", "qpr": "queens", "psg": "paris", "gladbach": "monchengladbach", "ath": "athletic", "sp": "sporting"}
+OTHER = re.compile(r"\b(u ?\d\d|under ?\d\d|women|ladies|w|ii|b|reserves?|res|youth|srl|academy)\b")
+
+
+def _tokens(name: str) -> set:
+    return {SHORT.get(w, w) for w in re.findall(r"[a-z0-9]+", T.norm(name).replace("'", ""))}
+
+
+def _related(a: str, b: str) -> bool:
+    """The two names share a word that names a club ("Man City" and "Manchester City", "Genk" and "Racing Genk"),
+    never United for City."""
+    x, y = _tokens(a), _tokens(b)
+    gx, gy = x & T.GENERIC, y & T.GENERIC
+    if gx and gy and not gx & gy:
+        return False
+    return any(len(w) >= 4 for w in (x & y) - T.GENERIC - {"real", "sporting", "racing", "athletic", "union", "dynamo", "royal"})
+
+
 def find(home: str, away: str, kickoff: datetime, events: list[dict], minutes: int = 90) -> dict | None:
-    """The bookmaker's event for our fixture: kick-off within `minutes` and both clubs matching strictly."""
-    for e in events:
-        if abs((e["kickoff"] - kickoff).total_seconds()) > minutes * 60:
-            continue
-        if T.match(e["home"] or "", [home], strict=True) and T.match(e["away"] or "", [away], strict=True):
+    """The bookmaker's event for our fixture: both clubs matching strictly near the kick-off; or, when a bookmaker
+    shortens a name, both clubs related at the same kick-off, if only one event fits (a club plays one match at a time)."""
+    near = [e for e in events if e["home"] and e["away"] and abs((e["kickoff"] - kickoff).total_seconds()) <= minutes * 60]
+    kind = lambda n: bool(OTHER.search(T.norm(n)))                 # a women's or youth side is another club
+    same = lambda a, b: kind(a) == kind(b) and bool(T.match(a, [b], strict=True))
+    for e in near:
+        if same(e["home"], home) and same(e["away"], away):
             return e
-    return None
+    ok = [e for e in near if abs((e["kickoff"] - kickoff).total_seconds()) <= max(900, (minutes - 90) * 60)
+          and (same(e["home"], home) or kind(e["home"]) == kind(home) and _related(e["home"], home)) and (same(e["away"], away) or kind(e["away"]) == kind(away) and _related(e["away"], away))]
+    return ok[0] if len(ok) == 1 else None
 
 
 SOURCES = (("SportyBet", sportybet), ("BetKing", betking), ("football-data", football_data))
