@@ -4,7 +4,7 @@ import fs from "fs";
 import { DatabaseSync } from "node:sqlite";
 const [dir, tmp] = process.argv.slice(2);
 fs.copyFileSync(dir + "/lexicon.js", tmp + "/lexicon.js");
-fs.writeFileSync(tmp + "/mind.mjs", fs.readFileSync(dir + "/mind.js", "utf8").replace('"./lexicon.js"', '"./lexicon.js"'));
+fs.copyFileSync(dir + "/mind.js", tmp + "/mind.mjs");
 const db = new DatabaseSync(":memory:");
 ["CREATE TABLE kv (k TEXT PRIMARY KEY, v TEXT)", "CREATE TABLE outbox (endpoint TEXT, at INTEGER)", "CREATE TABLE audit (at INTEGER, who TEXT, kind TEXT, path TEXT, detail TEXT)",
  "CREATE TABLE strikes (who TEXT PRIMARY KEY, n INTEGER, until INTEGER)", "CREATE TABLE tide (ev TEXT, m INTEGER, v TEXT, at INTEGER)",
