@@ -1,4 +1,4 @@
-// The app's slip builder (app/core.js slipFor, readAsk), checked offline: node slips.mjs <core.js>
+// The app's slip builder (app/lib.js slipFor, readAsk), checked offline: node slips.mjs <lib.js>
 import fs from "fs";
 globalThis.window = {}; Object.defineProperty(globalThis, "navigator", {value: {}, configurable: true}); globalThis.document = {querySelector() {}, querySelectorAll() { return []; }};
 globalThis.localStorage = {getItem() { return null; }, setItem() {}};

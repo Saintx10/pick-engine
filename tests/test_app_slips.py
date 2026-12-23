@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 @pytest.mark.skipif(not shutil.which("node"), reason="node is not installed")
 def test_slips_are_built_to_the_fixtures_and_odds_asked():
-    r = json.loads(subprocess.run(["node", str(ROOT / "tests/slips.mjs"), str(ROOT / "app/core.js")],
+    r = json.loads(subprocess.run(["node", str(ROOT / "tests/slips.mjs"), str(ROOT / "app/lib.js")],
                                   capture_output=True, text=True, check=True).stdout)
     assert r["ten"]["legs"] == 10 and r["ten"]["matches"] == 10 and 97 <= r["ten"]["tot"] <= 125
     assert r["three"]["legs"] == 3 and 9.7 <= r["three"]["tot"] <= 12.5

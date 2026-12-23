@@ -111,3 +111,13 @@ Finch (thefinch/run.py) then:
   (quarter Kelly, half only at level 3+, 15% per match, drawdown-scaled). Each card carries "checks" with all five.
 - VERSION F2 is logged as a new variant (guide 08). The app's Finch screen (phase 7) builds any odds asked for from
   "own" and shows the checks on priced lines.
+
+Phase 7a done: the old interface is deleted (app.js, core.js, theme.js, art.js, shell.js, every screen, the icon).
+New: DOSSIER. app/style.css (ink by night, paper by day), app/lib.js (formats, a pick's state, crests and houses,
+the slip and locked slips, the slip builder, ported with its tests), app/app.js (frame, data, router, sheet,
+toasts, the lightning streak when a pick lands, alerts, the Android bridge), app/today.js (the list as numbered case
+files, sealed calls then leans under watch, the two tickets), app/match.js (the case file: banner, face-off,
+verdict in brackets, tabs story / other answers / live calls / film / history / form & stats), app/memory.js,
+sw.js (blackbox-v59), manifest, new icon (amber target brackets, crimson seal, white bolt).
+Next: 7b matches (every match by house) + days + live; 7c slips + plan + history; 7d Finch + the watch (agents,
+settings, alerts, install).
