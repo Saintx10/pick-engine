@@ -7,7 +7,7 @@ Free only. One phase per reply; this file says where we are. A new session reads
 
 ## Phases
 1. [DONE] Audit: leagues, pick logic, data, agents, Finch. Plan below.
-2. [ ] Leagues: one list of the leagues the brain reads, used by the board, every-match list, LIVE and Finch.
+2. [DONE] Leagues: one list of the leagues the brain reads, used by the board, every-match list, LIVE and Finch.
 3. [ ] Pick logic: rebuild the choice of a fixture's pick (rules below), with tests that catch clashes.
 4. [ ] Story: rewrite how a match is told (short, plain, every claim tied to a number that backs the pick).
 5. [ ] Agents 24/7: each agent works on the worker's clock (every minute or hour), writes what it did; the app shows it live.
@@ -55,7 +55,13 @@ Leagues (phase 2): the top 11 worldwide, plus the European cups, plus the Americ
   Belgian Pro League, Super Lig, Scottish Premiership.
 - Europe: Champions League, Europa League, Conference League.
 - Americas: Brasileirao, Liga Profesional Argentina, Liga MX, MLS.
-- Leaving the app: Austria, Switzerland, Denmark, Greece, Norway, domestic cups, national teams.
+- National teams stay (owner, 23 Dec 2026): World Cup, Euro, AFCON, Copa America, Asian Cup, Gold Cup, Nations
+  Leagues, the qualifiers and friendlies. 35 competitions in all.
+- Leaving the app: Austria, Switzerland, Denmark, Greece, Norway, the domestic cups.
+
+Phase 2 done: `worker/leagues.json` is the one list. `machine/config.py` builds WATCH from it (brain, night run,
+Finch); `worker/index.js` imports it for the every-match list (part 0 clubs, part 1 national teams).
+`tests/test_leagues.py` fails if any of them drifts. Goes live with the rest in phase 8.
 
 Markets (phase 3): keep every market (70+), no grouping. "No mistakes": no rule can stop a pick from losing (football
 has luck), so the logic must make sure every loss comes from the match and never from the code.

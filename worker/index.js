@@ -8,6 +8,7 @@
 // Hourly and nightly alarms dispatch the Machine's runs on GitHub Actions; the agents' hourly duties run here.
 import * as OPS from "./ops.js";
 import * as MIND from "./mind.js";
+import LEAGUES from "./leagues.json";
 import ADMIN_HTML from "./admin.html";
 
 // ------------------------------------------------------------------ helpers
@@ -738,14 +739,10 @@ async function ring(env, cron) {
 
 // ---------------------------------------------------------------------- route
 // ------------------------------------------------------------ TODAY'S FIXTURES (16 Dec, Michael)
-// Every match today in every league Blackbox covers. Two parts, so each call stays well inside Cloudflare's limit
+// Every match today in every competition Blackbox reads (worker/leagues.json, the one list). Two parts, so each call stays well inside Cloudflare's limit
 // on outside requests. (21 Dec 2026: the Elo ratings that guessed each side's goals here are gone with Elo.)
-const FX_PARTS = [
-  ["eng.1", "esp.1", "ita.1", "ger.1", "fra.1", "uefa.champions", "uefa.europa", "uefa.europa.conf", "ned.1", "por.1",
-   "eng.2", "sco.1", "bel.1", "tur.1", "gre.1", "ger.2", "ita.2", "esp.2", "fra.2", "eng.fa", "eng.league_cup", "arg.1", "bra.1"],
-  ["usa.1", "eng.3", "eng.4", "eng.5", "sco.2", "aut.1", "den.1", "nor.1", "rou.1", "swe.1", "sui.1",
-   "jpn.1", "mex.1", "irl.1", "fin.1", "chn.1", "esp.copa_del_rey", "ita.coppa_italia", "ger.dfb_pokal", "sco.tennents", "ned.cup"]];
-const FX_LATE = new Set(["usa.1", "arg.1", "bra.1", "mex.1"]);
+const FX_PARTS = [[...LEAGUES.top, ...LEAGUES.europe, ...LEAGUES.americas].map(l => l.slug), LEAGUES.nations.map(l => l.slug)];
+const FX_LATE = new Set(LEAGUES.americas.map(l => l.slug));
 // ---------------------------------------------------------------- one match's page: form, lineups, numbers
 // The same ESPN match summary THE MACHINE already reads for team sheets (machine/players.py), trimmed to what a
 // match page shows. Lineups appear about an hour before kickoff; the numbers once the match starts.
