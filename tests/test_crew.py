@@ -18,7 +18,7 @@ def test_kemi_tells_a_call_and_a_lean_differently_and_writes_the_morning_note():
     lean = kemi.story({**D, "call": False, "echo": False, "book": "SportyBet"}, "Over 2.5 Goals", ("A", "B"), [], 1)
     assert call.startswith("The call: Arsenal to win at 1.80") and "12 in 20 times; the price needs 11 in 20" in call and "Arsenal have scored 14" in call
     assert "2-0" in call and "%" not in call + lean and lean.startswith("A lean") and "stays a lean" in lean
-    assert kemi.out_of(0.06, 0.5) == 50 and kemi.out_of(0.62, 0.55) == 10 and kemi.story({"score": "1-1"}, None, ("A", "B"), [], 1).startswith("No pick")
+    assert kemi.out_of(0.06, 0.5) == 50 and kemi.out_of(0.62, 0.55) == 20 and kemi.out_of(0.72, 0.55) == 10 and kemi.story({"score": "1-1"}, None, ("A", "B"), [], 1).startswith("No pick")
     note = kemi.morning({"fixtures": [{"home": "A", "away": "B", "label": "A to win", "odds": 1.5, "p": 0.7}]})
     assert "1 call" in note["title"] and "A v B" in note["body"] and "%" not in note["body"]
 
