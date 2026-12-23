@@ -23,7 +23,7 @@ from ..freefeed import slug_of
 from ..freefeed import CUP_SLUGS, EUROPE, FreeFeed
 from ..market import parse_odds
 from ..crew import kemi, tunde
-from . import know as K, learn, news, pick, sim, story as S
+from . import anchor, know as K, learn, news, pick, sim, story as S
 from .echo import Echo
 from .ledger import Ledger
 
@@ -69,13 +69,16 @@ class Brain:
         T = S.threads(m, self.L, self.day)
         P1 = S.params(m, self.L, T, learn.weights(self.W, kind))
         seed = int(fx["fixture"]["id"]) % 100000
-        F0, F1 = sim.simulate(P0, 4000, seed), sim.simulate(P1, 8000, seed + 1)
-        R0, R1 = sim.read(F0), sim.read(F1)
-        nv = lambda k, fb: (quotes.get(k) or {}).get("novig") or fb
-        E = self.E.read(self.E.near(nv("1x2-home", R0["1x2-home"][0]), nv("1x2-away", R0["1x2-away"][0]),
-                                    nv("over-under-over-2-5", R0["over-under-over-2-5"][0]))) if len(self.E) > 1000 else {}
-        D = tunde.check(pick.decide(R0, R1, E, quotes, F1), P1, quotes, seed)
-        return {"m": m, "kind": kind, "threads": T, "P0": P0, "P1": P1, "R1": R1, "D": D, "known": self.L.knows(names[0]) and self.L.knows(names[1])}
+        f = anchor.fair(quotes)                                  # the price sets the goals; the story shapes the rest
+        if f:
+            P1["g"] = anchor.goals(f, sum(P1["g"]))
+        F = sim.simulate(P1, 12000, seed)
+        F = anchor.settle(F, f, seed) if f else F
+        R = sim.read(F)
+        x = f or [R[k][0] for k in anchor.KEYS]
+        E = self.E.read(self.E.near(x[0], x[2], x[3])) if len(self.E) > 1000 else {}
+        D = tunde.check(pick.decide(R, E, quotes, F), P1, f, quotes, seed)
+        return {"m": m, "kind": kind, "threads": T, "P0": P0, "P1": P1, "R1": R, "D": D, "model": pick.model(R, E, quotes), "known": self.L.knows(names[0]) and self.L.knows(names[1])}
 
 
 def record(fx: dict, th: dict) -> dict:
@@ -92,16 +95,33 @@ def record(fx: dict, th: dict) -> dict:
             "home_logo": t["home"].get("logo"), "away_logo": t["away"].get("logo"), "final_score": None,
             "classification": "RELEVANT" if D.get("call") else "IRRELEVANT",
             "pick": call if D.get("call") else None, "lean": None if D.get("call") else call, "label": label,
-            "story": kemi.story(S.reasons(th["threads"], S.about(sim.names(c["rule"])) if c else None, th["P1"]), label,
-                                D.get("score") or "", bool(D.get("call")), int(fx["fixture"]["id"])), "tunde": D.get("tunde"), "prediction": {"score": D.get("score")},
+            "story": kemi.story(D, label, (home, away), S.reasons(th["threads"], S.about(sim.names(c["rule"])) if c else None,
+                                                                  th["P1"], (home, away)), int(fx["fixture"]["id"])),
+            "tunde": D.get("tunde"), "prediction": {"score": D.get("score")},
+            "fits": D.get("fits"), "considered": D.get("considered"),
             "reads": {"o": [g("1x2-home"), g("1x2-draw"), g("1x2-away")], "over": g("over-under-over-2-5"), "btts": g("gg-ng-yes")},
             "lam": [round(x, 2) for x in th["P1"]["g"]], "prof": [[round(x, 3) for x in k] for k in th["P1"]["prof"]],
             "lead": [round(x, 3) for x in th["P1"]["lead"]], "trail": [round(x, 3) for x in th["P1"]["trail"]],
             "out": {"home": th["m"]["out"]["h"], "away": th["m"]["out"]["a"]}, "base": {k: th["P0"][k] for k in ("g", "y", "c")},
             "kind": th["kind"], "threads": th["threads"], "known": th["known"],
             "options": [option(o) for o in D.get("thoughts") or []],
-            "ladder": [{k: o[k] for k in ("id", "price", "book", "p")} for o in D.get("ladder") or [] if o["id"] != D.get("id")],
+            "ladder": [{"id": o["id"], "price": o["price"], "book": o["book"], "p": o["chance"]} for o in D.get("ladder") or [] if o["id"] != D.get("id")],
             "published_at": datetime.now(TZ).isoformat(timespec="minutes")}
+
+
+def finch_model(day: str, models: dict) -> None:
+    """Finch prices every market from the Machine's own chances (thefinch/run.py): the day's model, the market list
+    it is indexed by, and nothing older than two days."""
+    d = APP / "finch" / "model"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / f"{day}.json").write_text(json.dumps({"day": day, "m": models}, separators=(",", ":")))
+    for old in d.glob("*.json"):
+        if old.stem < (date.fromisoformat(day) - timedelta(days=2)).isoformat():
+            old.unlink()
+    cat = APP / "finch" / "catalog.json"
+    rows = json.dumps([[e["market"], e["selection"], e["id"]] for e in sim.CATALOG], separators=(",", ":"))
+    if not cat.exists() or cat.read_text() != rows:
+        cat.write_text(rows)
 
 
 def option(t: dict) -> dict:
@@ -123,21 +143,32 @@ def run(day: str | None = None) -> dict:
             if (FROZEN and not rebuild and not switch) or started(r)}
     api = FreeFeed(day)
     brain, recs = Brain(day), dict(keep)
+    mpath = APP / "finch" / "model" / f"{day}.json"
+    models = json.loads(mpath.read_text())["m"] if mpath.exists() else {}
     for fx in api.fixtures(day):
         fid = fx["fixture"]["id"]
         if fid in recs or fx["fixture"]["status"]["short"] != "NS":
             continue
         try:
             quotes = parse_odds(api.get("odds", fixture=fid))
-            recs[fid] = record(fx, brain.think(fx, quotes))
+            th = brain.think(fx, quotes)
+            recs[fid] = record(fx, th)
+            if th["known"]:
+                models[str(fid)] = th["model"]
         except Exception as exc:
             print("cortex:", fx["teams"]["home"]["name"], "v", fx["teams"]["away"]["name"], repr(exc)[:200])
+    for fid, r in recs.items():                                     # the board's check: nothing that clashes goes out
+        why = None if fid in keep else pick.audit(r)
+        if why:
+            print("cortex: held", r["home"], "v", r["away"], why)
+            recs[fid] = {**r, "classification": "IRRELEVANT", "pick": None, "lean": None, "label": None, "held": why}
     doc = {"date": day, "generated_at": old.get("generated_at") if keep and not switch else now.isoformat(timespec="minutes"),
            "architecture": "cortex", "studied": len(recs), "pick_bar": pick.CALL,
            "fixtures": sorted(recs.values(), key=lambda r: r["kickoff"])}
     path.write_text(json.dumps(doc, indent=1, default=float))
     (PICKS / "latest.json").write_text(path.read_text())
     public(doc)
+    finch_model(day, models)
     print(f"cortex {day}: {len(recs)} matches, {sum(r['classification'] == 'RELEVANT' for r in recs.values())} calls")
     return doc
 
@@ -161,10 +192,13 @@ def board(doc: dict) -> dict:
             "live": live_rule(r, c), "predicted": (r.get("prediction") or {}).get("score"),
             "out": {s: [x[0] for x in (r.get("out") or {}).get(s, [])][:4] for s in ("home", "away")},
             "more": [more(r, o) for o in r.get("ladder") or [] if o["id"] in pick.CATALOG]}
-    fx = [item(r, r["pick"]) for r in doc["fixtures"] if r.get("classification") == "RELEVANT" and r.get("pick")]
-    quiet = [item(r, r["lean"]) for r in doc["fixtures"] if r.get("classification") != "RELEVANT" and r.get("lean")]
-    return {"date": doc["date"], "generated_at": doc.get("generated_at"), "studied": doc.get("studied"),
-            "pick_bar": doc.get("pick_bar"), "matches": len(doc["fixtures"]), "fixtures": fx, "irrelevant": quiet}
+    read = [r for r in doc["fixtures"] if r.get("known") is not False]      # clubs the memory doesn't know: never shown
+    none = [{k: r.get(k) for k in ("fixture_id", "kickoff", "competition", "home", "away", "home_logo", "away_logo", "final_score", "story")}
+            | {"predicted": (r.get("prediction") or {}).get("score")} for r in read if not r.get("pick") and not r.get("lean")]
+    fx = [item(r, r["pick"]) for r in read if r.get("classification") == "RELEVANT" and r.get("pick")]
+    quiet = [item(r, r["lean"]) for r in read if r.get("classification") != "RELEVANT" and r.get("lean")]
+    return {"date": doc["date"], "generated_at": doc.get("generated_at"), "studied": len(read),
+            "pick_bar": doc.get("pick_bar"), "matches": len(read), "fixtures": fx, "irrelevant": quiet, "none": none}
 
 
 def more(r: dict, o: dict) -> dict:
@@ -223,7 +257,7 @@ def index() -> None:
 def grade(days_back: int = 3) -> None:
     from ..teams import match
     from ..timeline import actual, results_on
-    now, cache, W = datetime.now(timezone.utc), {}, learn.load()
+    now, cache, W, cal = datetime.now(timezone.utc), {}, learn.load(), pick.load_cal()
     untaught = not W["seen"]             # no lesson ever kept: matches already graded are read again for theirs
     for k in range(days_back, -1, -1):
         day = (datetime.now(TZ).date() - timedelta(days=k)).isoformat()
@@ -255,6 +289,11 @@ def grade(days_back: int = 3) -> None:
             for c in [r.get("pick"), r.get("lean"), *(r.get("options") or [])]:
                 if c and c.get("id") in pick.CATALOG:
                     c["result"] = sim.settle(F, pick.CATALOG[c["id"]]["rule"])
+            if not r.get("calibrated"):                 # each market learns how its said chances really landed
+                for o in r.get("options") or []:
+                    if o.get("result") in ("win", "lose") and o.get("p") is not None and o["id"] in pick.CATALOG:
+                        pick.calibrate(cal, o["p"], o["result"] == "win", o["id"])
+                r["calibrated"] = True
             if r.get("prediction"):
                 r["prediction"]["result"] = "win" if r["prediction"].get("score") == r["final_score"] else "lose"
             flat = {k: np.ravel(v)[0] for k, v in F.items()}
@@ -263,6 +302,7 @@ def grade(days_back: int = 3) -> None:
             changed = True
         if changed:
             learn.save(W)                       # first: a match marked graded is never read for its lesson again
+            pick.CAL_PATH.write_text(json.dumps(cal, indent=1))
             path.write_text(json.dumps(doc, indent=1, default=float))
             if json.loads((PICKS / "latest.json").read_text()).get("date") == day:
                 (PICKS / "latest.json").write_text(path.read_text())
@@ -273,10 +313,13 @@ def preview(day: str | None = None) -> dict:
     """Tomorrow's early look (app/boards/<day>.json, "preview"): the same thinking on the prices out now. Not kept as
     the day's picks: that night's run thinks again with the morning's team news and prices, and replaces it."""
     day = day or (datetime.now(TZ).date() + timedelta(days=1)).isoformat()
-    api, brain, recs = FreeFeed(day), Brain(day), []
+    api, brain, recs, models = FreeFeed(day), Brain(day), [], {}
     for fx in api.fixtures(day):
         try:
-            recs.append(record(fx, brain.think(fx, parse_odds(api.get("odds", fixture=fx["fixture"]["id"])))))
+            th = brain.think(fx, parse_odds(api.get("odds", fixture=fx["fixture"]["id"])))
+            recs.append(record(fx, th))
+            if th["known"]:
+                models[str(fx["fixture"]["id"])] = th["model"]
         except Exception as exc:
             print("preview:", fx["teams"]["home"]["name"], "v", fx["teams"]["away"]["name"], repr(exc)[:200])
     doc = {"date": day, "generated_at": datetime.now(TZ).isoformat(timespec="minutes"), "studied": len(recs),
@@ -284,6 +327,7 @@ def preview(day: str | None = None) -> dict:
     out = APP / "boards" / f"{day}.json"
     if out.exists() and not json.loads(out.read_text()).get("preview"):
         return doc                                    # the day's own board is out: the early look is over
+    finch_model(day, models)
     pub = board(doc) | {"preview": True}
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(pub, separators=(",", ":"), default=float))

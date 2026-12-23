@@ -48,3 +48,17 @@ def test_betking_reads_its_main_markets(monkeypatch):
     q = M.parse_odds([{"bookmakers": [{"name": "BetKing", "bets": ev["bets"]}]}])
     assert ev["home"] == "Chelsea" and q["1x2-home"]["best"] == 1.9 and q["1x2-home"]["books"] == 1
     assert q["over-under-over-2-5"]["best"] == 1.7 and q["1st-half-1x2-draw"]["best"] == 2.1
+
+
+def test_a_bookmaker_that_shortens_club_names_is_still_matched_and_never_wrongly():
+    from datetime import datetime, timezone
+    from machine import bookies as B
+    ko = datetime(2026, 12, 26, 15, tzinfo=timezone.utc)
+    ev = [{"id": i, "home": h, "away": a, "kickoff": ko} for i, (h, a) in enumerate(
+        [("Newcastle", "Man City"), ("Fulham", "Brighton"), ("Man Utd", "Nottingham Forest"), ("Genk", "Lommel SK"),
+         ("RSC Anderlecht", "St. Truidense VV"), ("Chelsea FC Women", "Arsenal Women"), ("Real Betis", "Sevilla")])]
+    got = lambda h, a: (B.find(h, a, ko, ev) or {}).get("id")
+    assert got("Newcastle United", "Manchester City") == 0 and got("Fulham", "Brighton & Hove Albion") == 1
+    assert got("Manchester United", "Nottingham Forest") == 2 and got("Racing Genk", "Lommel SK") == 3
+    assert got("Anderlecht", "Sint-Truidense") == 4 and got("Chelsea", "Arsenal") is None and got("Real Madrid", "Sevilla") is None
+    assert got("Newcastle United", "Manchester United") is None

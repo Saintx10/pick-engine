@@ -1,14 +1,12 @@
-// THE MEMORY on this phone (19 Dec 2026): every club's and nation's past, per competition (machine/memory.py).
-// Downloaded once into the phone's own app storage (Cache Storage: no permission needed), then only the files
-// that changed are fetched again after each night's run. ASK answers from it here, on the phone; nothing is sent.
+// THE MEMORY on this phone: every club's and nation's past per competition (machine/memory.py). Downloaded once
+// into the phone's own storage, then only the files that changed after each night's run.
 'use strict';
 const Mem = (() => {
-  const C = "bb-memory", HK = "bb-mem-h";
+  const C = "bb-memory", HK = "bb-mem-h", files = {};
   let I = null, names = null;
-  const files = {};
   const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
     .replace(/\b(fc|cf|afc|sc|ac|cd|fk|sk|bk|if|sv|club|de|the)\b/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
-  const open = () => ("caches" in window ? caches.open(C).catch(() => null) : Promise.resolve(null));
+  const open = () => "caches" in window ? caches.open(C).catch(() => null) : Promise.resolve(null);
   async function grab(f, fresh) {
     const url = "memory/" + f, c = await open();
     if (!fresh && c) { const r = await c.match(url); if (r) return r.json(); }
@@ -19,44 +17,29 @@ const Mem = (() => {
   }
   async function ready() {
     if (I) return I;
-    const net = await fetch("memory/index.json", {cache: "no-store"}).then(r => r.ok ? r.json() : null).catch(() => null), c = await open();
+    const c = await open(), net = await get("memory/index.json");
     if (net && c) await c.put("memory/index.json", new Response(JSON.stringify(net)));
-    I = net || (c && await c.match("memory/index.json").then(r => r?.json()).catch(() => null)) || null;
+    I = net || (c && await c.match("memory/index.json").then(r => r?.json()).catch(() => null));
     if (!I) return null;
     names = new Map();
     for (const [club, [lg, aka]] of Object.entries(I.clubs || {})) for (const n of [club, ...(aka || [])]) if (!names.has(norm(n))) names.set(norm(n), {kind: "club", key: club, lg});
     for (const n of I.nations || []) if (!names.has(norm(n))) names.set(norm(n), {kind: "nation", key: n});
-    // the night's changes, once, in the background
-    const had = JSON.parse(store.get(HK) || "{}"), now = {};
-    for (const [f, [h]] of Object.entries(I.files || {})) now[f] = h;
-    const todo = Object.keys(now).filter(f => had[f] !== now[f]);
-    (async () => { for (const f of todo) { if (await grab(f, true)) { had[f] = now[f]; store.set(HK, JSON.stringify(had)); } } })();
+    const had = json(HK, {}), todo = Object.entries(I.files || {}).filter(([f, [h]]) => had[f] !== h);
+    (async () => { for (const [f, [h]] of todo) if (await grab(f, true)) { had[f] = h; store.set(HK, JSON.stringify(had)); } })();
     return I;
   }
-  const file = async f => files[f] || (files[f] = grab(f, false));
-  // a name as any source spells it ("Man United", "Manchester United", ESPN's) to the memory's own
   function find(nm) {
-    if (!names) return null;
-    const k = norm(nm); if (!k) return null;
+    const k = norm(nm); if (!names || !k) return null;
     if (names.has(k)) return names.get(k);
     let best = null;
     for (const [n, v] of names) if (n.length > 3 && (k.includes(n) || n.includes(k)) && (!best || n.length > best.n.length)) best = {n, v};
     return best?.v || null;
   }
-  async function get(nm) {
+  async function get_(nm) {
     if (!await ready()) return null;
     const w = find(nm); if (!w) return null;
-    const d = await file(w.kind === "club" ? `c-${w.lg}.json` : "nations.json");
+    const f = w.kind === "club" ? `c-${w.lg}.json` : "nations.json", d = await (files[f] ||= grab(f, false));
     const p = d?.[w.key]; return p ? {...p, kind: w.kind} : null;
   }
-  // every club or nation named in a sentence, longest name first
-  async function inText(q) {
-    if (!await ready()) return [];
-    const k = " " + norm(q) + " ", out = [];
-    const hits = [...names.keys()].filter(n => n.length > 2 && k.includes(" " + n + " ")).sort((a, b) => b.length - a.length);
-    for (const n of hits) { const v = names.get(n); if (!out.some(x => x.key === v.key) && !out.some(x => x.n.includes(n))) out.push({...v, n}); }
-    return out.slice(0, 2);
-  }
-  const compName = c => I?.cups?.[c] || I?.leagues?.[c] || c;
-  return {ready, get, inText, compName, index: () => I};
+  return {get: get_, ready};
 })();

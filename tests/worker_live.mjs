@@ -2,6 +2,7 @@
 import fs from "fs";
 let src = fs.readFileSync(process.argv[2], "utf8")
   .replace(/^import .*$/mg, "").replace(/export default \{[\s\S]*$/, "");
+src = `const LEAGUES = ${fs.readFileSync(new URL("../worker/leagues.json", import.meta.url), "utf8")};\n` + src;
 const fake = {
   "d/date/soccer/20261221/0": { Stages: [{ Events: [{ Eid: "9", T1: [{ Nm: "Brighton" }], T2: [{ Nm: "Ipswich Town" }], Eps: "67'" }] }] },
   "d/scoreboard/soccer/9": { Eps: "45+2'", "Incs-s": { "1": [{ Min: "36", Nm: "1", IT: "36", Pn: "D. Gómez", Sc: [1, 0] }, { Min: "40", Nm: "2", IT: "43", Pn: "X" }],

@@ -78,24 +78,18 @@ COMPETITIONS = {
     35: ("Asian Cup Qualifiers", 3, None),
 }
 
-# What the Machine watches (Admin, 9 Dec 2026: fewer leagues, done perfectly). Every league above still
-# teaches the brain (its history stays in training); only these are observed and picked.
-WATCH_LEAGUES = {
-    39: "Premier League", 140: "La Liga", 135: "Serie A", 78: "Bundesliga", 61: "Ligue 1",
-    88: "Eredivisie", 94: "Primeira Liga", 144: "Belgian Pro League", 203: "Super Lig", 40: "Championship",
-    179: "Scottish Premiership", 218: "Austrian Bundesliga", 207: "Swiss Super League", 119: "Danish Superliga",
-    197: "Greek Super League", 103: "Eliteserien",                       # Norway: plays through Europe's summer
-    71: "Brasileirao Serie A", 128: "Liga Profesional Argentina", 262: "Liga MX", 253: "MLS",
-}
-WATCH_EUROPE = {2: "UEFA Champions League", 3: "UEFA Europa League", 848: "UEFA Conference League"}
-WATCH_CUPS = {45: "FA Cup", 143: "Copa del Rey", 137: "Coppa Italia", 81: "DFB-Pokal"}   # quarter-finals on only
-# national teams, whenever they play (9 Dec 2026: their own brain, blind-tested; machine/blackbox/nations.py)
-WATCH_INTERNATIONAL = {1: "World Cup", 4: "Euro", 6: "Africa Cup of Nations", 9: "Copa America", 7: "Asian Cup",
-                       22: "Gold Cup", 5: "UEFA Nations League", 536: "CONCACAF Nations League",
-                       32: "World Cup qualifiers (Europe)", 29: "World Cup qualifiers (Africa)",
-                       34: "World Cup qualifiers (South America)", 30: "World Cup qualifiers (Asia)",
-                       31: "World Cup qualifiers (CONCACAF)", 960: "Euro qualifiers", 36: "AFCON qualifiers",
-                       35: "Asian Cup qualifiers", 10: "International friendlies"}
+# What the Machine watches (owner, 23 Dec 2026): the top 11, the European cups, the Americas and the national
+# teams, from the one list in worker/leagues.json that the worker's every-match list reads too. Every league in
+# COMPETITIONS above still teaches the brain (its history stays in training); only these are observed and picked.
+import json as _json
+from pathlib import Path as _Path
+
+LEAGUES = _json.loads((_Path(__file__).resolve().parents[1] / "worker" / "leagues.json").read_text())
+_names = lambda *g: {x["id"]: x["name"] for k in g for x in LEAGUES[k]}
+WATCH_LEAGUES = _names("top", "americas")
+WATCH_EUROPE = _names("europe")
+WATCH_CUPS: dict = {}                       # domestic cups left the app (owner, 23 Dec 2026)
+WATCH_INTERNATIONAL = _names("nations")
 WATCH = set(WATCH_LEAGUES) | set(WATCH_EUROPE) | set(WATCH_CUPS) | set(WATCH_INTERNATIONAL)
 
 # The owner's clubs: their matches always make the list when in the window

@@ -10,6 +10,6 @@ const answers = url => { let took = false; on.fetch({request: {method: "GET", ur
 out.crest = answers("https://a.espncdn.com/i/teamlogos/soccer/500/359.png");
 out.own = answers("https://blackbox.test/api/tickets");
 // 2. every file the service worker stores exists, or none of them are stored
-const list = JSON.parse("[" + /addAll\(\[(.*?)\]\)/s.exec(fs.readFileSync(app + "/sw.js", "utf8"))[1] + "]");
+const list = JSON.parse("[" + /const SHELL = \[(.*?)\];/s.exec(fs.readFileSync(app + "/sw.js", "utf8"))[1] + "]");
 out.missing = list.filter(f => f !== "./" && !fs.existsSync(app + "/" + f));
 console.log(JSON.stringify(out));

@@ -1,7 +1,5 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
-    <!-- the BLACKBOX mark (17 Dec 2026): a box, its top face solid, its sides in two shades of the same white -->
-    <path android:fillColor="#FFFFFFFF" android:pathData="M12,2.5L20.5,7.4L12,12.3L3.5,7.4Z" />
-    <path android:fillColor="#B3FFFFFF" android:pathData="M3.5,8.6L11.4,13.2V21.8L3.5,17.2Z" />
-    <path android:fillColor="#73FFFFFF" android:pathData="M12.6,13.2L20.5,8.6V17.2L12.6,21.8Z" />
+    <!-- the bolt between the two houses (23 Dec 2026) -->
+    <path android:fillColor="#FFFFFFFF" android:pathData="M14.5,2H19L14,10.5H18.5L8,22H5.5L10.5,12.5H6Z" />
 </vector>

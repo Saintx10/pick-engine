@@ -45,11 +45,12 @@ async function ready(env) {
 const kvGet = async (env, k) => { try { return JSON.parse((await env.DB.prepare("SELECT v FROM kv WHERE k = ?").bind(k).first())?.v || "null"); } catch { return null; } };
 const kvSet = (env, k, v) => env.DB.prepare("INSERT INTO kv (k, v) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v").bind(k, JSON.stringify(v)).run();
 
-// an agent writes down what it did; the same words twice in a row are written once
+// an agent writes down what it did; the same words twice in a row are written once and their time moves on,
+// so the app always shows when each agent last looked (Revamp 2: "are they doing their work?")
 export async function remember(env, agent, text, kind = "did") {
   if (!text || !await ready(env)) return;
-  const last = await env.DB.prepare("SELECT text FROM memory WHERE agent = ? ORDER BY at DESC LIMIT 1").bind(agent).first().catch(() => null);
-  if (last?.text === text) return;
+  const last = await env.DB.prepare("SELECT rowid AS id, text FROM memory WHERE agent = ? ORDER BY at DESC LIMIT 1").bind(agent).first().catch(() => null);
+  if (last?.text === text) { await env.DB.prepare("UPDATE memory SET at = ? WHERE rowid = ?").bind(Date.now(), last.id).run().catch(() => {}); return; }
   await env.DB.prepare("INSERT INTO memory (at, agent, kind, text) VALUES (?, ?, ?, ?)").bind(Date.now(), agent, kind, String(text).slice(0, 300)).run();
 }
 export async function recall(env, agent, n = 6) {
@@ -79,7 +80,7 @@ const DUTY = {
     if (doc && doc.date === today && doc.generated_at) {
       const picks = (doc.fixtures || []).length;
       await remember(env, "bisi", `Board for ${today} is up: built ${String(doc.generated_at).slice(11, 16)}, ${picks} ${picks === 1 ? "pick" : "picks"}. All engines running.`);
-    }
+    } else await remember(env, "bisi", `Waiting for the night run to build ${today}'s board. Feeds and alerts answering.`);
   },
   async ade(env, ctx) {
     const sealed = ctx?.seal ? await ctx.seal() : 0;
@@ -106,7 +107,7 @@ const DUTY = {
   },
   async tunde(env) {
     const doc = await asset(env, "latest.json");
-    if (!doc) return;
+    if (!doc) return remember(env, "tunde", "No board to study yet. Waiting for the night run.");
     const picks = doc.fixtures || [], key = `${doc.date}|${doc.generated_at}`;
     if (await kvGet(env, "strat_seen") !== key && picks.length) {
       await kvSet(env, "strat_seen", key);
@@ -117,10 +118,15 @@ const DUTY = {
     }
     const since = Date.now() - 10 * 60e3;
     const rows = (await env.DB.prepare("SELECT v, home, away FROM calls WHERE at >= ?").bind(since).all().catch(() => ({}))).results || [];
+    let said = 0;
     for (const r of rows) {
-      const c = JSON.parse(r.v).at(-1); if (!c?.options?.[0] || Date.now() - (c.t || 0) > 10 * 60e3) continue;
+      let c; try { c = JSON.parse(r.v).at(-1); } catch { continue; }
+      if (!c?.options?.[0] || Date.now() - (c.t || 0) > 10 * 60e3) continue;
       await remember(env, "tunde", `${r.home} v ${r.away}, ${c.at}: called ${c.options[0].label} at ${Number(c.options[0].odds).toFixed(2)}. ${String(c.read || "").split(".")[0]}.`, "act");
+      said++;
     }
+    if (!said) await remember(env, "tunde", rows.length ? `Watching ${rows.length} live ${rows.length === 1 ? "match" : "matches"}. No new call yet.`
+      : `${picks.length} ${picks.length === 1 ? "call" : "calls"} on today's board. No match live right now; I play the next ones again.`);
   },
   async kemi(env, ctx) {
     const doc = await asset(env, "latest.json"), today = lagosDay();
@@ -187,6 +193,10 @@ export async function pulse(env, ctx) {
   const [k] = due;
   beats[k] = Date.now();
   await kvSet(env, "mind_beats", beats);
+  const day = lagosDay(), n = await kvGet(env, "mind_rounds");
+  const rounds = n?.day === day ? n : { day };
+  rounds[k] = (rounds[k] || 0) + 1;
+  await kvSet(env, "mind_rounds", rounds);
   try { await DUTY[k](env, ctx); } catch (e) { await remember(env, "bisi", `${CREW[k].name}'s round failed: ${String(e?.message || e).slice(0, 120)}. Will retry next beat.`, "fault"); }
   return k;
 }
@@ -196,8 +206,12 @@ const norm = s => String(s || "").toLowerCase().normalize("NFKD").replace(/[^\x0
 
 // what THE MIND shows: each agent's persona, latest memories and the dictionary's size
 export async function minds(env) {
-  const out = {};
-  for (const k of Object.keys(CREW)) out[k] = { persona: CREW[k].persona, hello: CREW[k].hello, memory: (await recall(env, k, 4)).map(m => ({ at: m.at, text: m.text, kind: m.kind })) };
+  const out = {}, beats = await kvGet(env, "mind_beats") || {}, n = await kvGet(env, "mind_rounds") || {};
+  const rounds = n.day === lagosDay() ? n : {};
+  for (const k of Object.keys(CREW)) out[k] = { persona: CREW[k].persona, hello: CREW[k].hello, every: CREW[k].beat,
+    last_round: beats[k] || null, rounds_today: rounds[k] || 0,
+    on: !!beats[k] && Date.now() - beats[k] < 3 * CREW[k].beat * 60e3,       // missed fewer than three rounds: on duty
+    memory: (await recall(env, k, 8)).map(m => ({ at: m.at, text: m.text, kind: m.kind })) };
   const learned = await ready(env) ? (await env.DB.prepare("SELECT kind, count(*) AS n FROM lexicon GROUP BY kind").all().catch(() => ({}))).results || [] : [];
   return { crew: out, lexicon: { words: LEXICON.length, ...Object.fromEntries(learned.map(r => [r.kind, r.n])) } };
 }

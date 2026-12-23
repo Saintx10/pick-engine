@@ -26,6 +26,10 @@ def kind(lam: tuple, comp: str, ko: bool) -> str:
     return f"{'int' if comp == 'INT' else 'cup' if ko else 'league'}:{shape}"
 
 
+def nth(n: int) -> str:
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
 def _ppg(r) -> float | None:
     return (3 * r[1] + r[2]) / r[0] if r and r[0] else None
 
@@ -69,7 +73,7 @@ def threads(m: dict, L, day: date) -> list[dict]:
             if pos <= 2:
                 add("stakes", s, f"{n} are {['top', 'second'][pos - 1]} and chasing the title", **{f"g_{s}": 1.03})
             elif pos >= size - 2:
-                add("stakes", s, f"{n} are {pos}th and fighting to stay up", **{f"g_{s}": 1.03, f"y_{s}": 1.08})
+                add("stakes", s, f"{n} are {nth(pos)} and fighting to stay up", **{f"g_{s}": 1.03, f"y_{s}": 1.08})
         st = p.get("st")
         if st and st[6] >= 30:
             comeback = st[7] / st[6]
@@ -155,7 +159,7 @@ def about(names: set) -> set:
 NOUN = {"g": "goals", "s": "shots", "c": "corners", "f": "fouls", "y": "cards"}
 
 
-def reasons(T: list[dict], on: set | None = None, P: dict | None = None) -> list[str]:
+def reasons(T: list[dict], on: set | None = None, P: dict | None = None, sides: tuple = ("Home", "Away")) -> list[str]:
     """Why: what the numbers expect of the thing the pick is about, the threads that bear on it, then the strongest
     others (Kemi tells them: machine/crew/kemi.py)."""
     weight = lambda t: max(abs(np.log(v)) for v in t["push"].values())
@@ -165,5 +169,5 @@ def reasons(T: list[dict], on: set | None = None, P: dict | None = None) -> list
         (k,) = on
         h, a = P[k]
         f = (lambda x: f"{x:.1f}") if k == "g" else (lambda x: str(round(x)))
-        lines.insert(0, f"Between them they should make about {f(h + a)} {NOUN[k]} ({f(h)} to {f(a)})")
+        lines.insert(0, f"Expect about {f(h + a)} {NOUN[k]}: {sides[0]} {f(h)}, {sides[1]} {f(a)}")
     return lines

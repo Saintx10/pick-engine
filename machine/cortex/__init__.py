@@ -4,7 +4,7 @@
     story.py    the reasons this match should go one way, each with its evidence, and what each one changes
     sim.py      the match played minute by minute, thousands of times, read for every market on the list
     echo.py     past matches priced like this one, and how they ended
-    pick.py     the three readings must agree; one answer per match, at a real price of 1.30 or more
+    pick.py     the five checks on every market (price, probability, edge, evidence, agreement); one answer per match
     learn.py    after each match, which kinds of reason held up in which kinds of match
     results.py  last night's results from ESPN
     run.py      the night run, the board the app reads, grading

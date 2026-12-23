@@ -1,6 +1,7 @@
-// The app's slip builder (app/core.js slipFor, readAsk), checked offline: node slips.mjs <core.js>
+// The app's slip builder (app/lib.js slipFor, readAsk), checked offline: node slips.mjs <lib.js>
 import fs from "fs";
-globalThis.window = {}; Object.defineProperty(globalThis, "navigator", {value: {}, configurable: true}); globalThis.document = {querySelector() {}, querySelectorAll() { return []; }};
+globalThis.window = {}; Object.defineProperty(globalThis, "navigator", {value: {}, configurable: true}); globalThis.document = {querySelector() {}, querySelectorAll() { return []; }, addEventListener() {}};
+globalThis.fetch = async () => ({ok: false});
 globalThis.localStorage = {getItem() { return null; }, setItem() {}};
 const src = fs.readFileSync(process.argv[2], "utf8") + "\n;globalThis.API = {slipFor, readAsk};";
 (0, eval)(src);

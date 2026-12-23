@@ -1,0 +1,46 @@
+{
+  "_": "THE one list of competitions Blackbox reads and shows (owner, 23 Dec 2026). The brain, Finch (machine/config.py) and the worker's every-match list (worker/index.js) all read this file; nothing else appears in the app. id: API-Football league id; slug: ESPN's code.",
+  "top": [
+    {"id": 39, "slug": "eng.1", "name": "Premier League"},
+    {"id": 140, "slug": "esp.1", "name": "La Liga"},
+    {"id": 135, "slug": "ita.1", "name": "Serie A"},
+    {"id": 78, "slug": "ger.1", "name": "Bundesliga"},
+    {"id": 61, "slug": "fra.1", "name": "Ligue 1"},
+    {"id": 88, "slug": "ned.1", "name": "Eredivisie"},
+    {"id": 94, "slug": "por.1", "name": "Primeira Liga"},
+    {"id": 40, "slug": "eng.2", "name": "Championship"},
+    {"id": 144, "slug": "bel.1", "name": "Belgian Pro League"},
+    {"id": 203, "slug": "tur.1", "name": "Super Lig"},
+    {"id": 179, "slug": "sco.1", "name": "Scottish Premiership"}
+  ],
+  "europe": [
+    {"id": 2, "slug": "uefa.champions", "name": "Champions League"},
+    {"id": 3, "slug": "uefa.europa", "name": "Europa League"},
+    {"id": 848, "slug": "uefa.europa.conf", "name": "Conference League"}
+  ],
+  "americas": [
+    {"id": 71, "slug": "bra.1", "name": "Brasileirao"},
+    {"id": 128, "slug": "arg.1", "name": "Liga Profesional Argentina"},
+    {"id": 262, "slug": "mex.1", "name": "Liga MX"},
+    {"id": 253, "slug": "usa.1", "name": "MLS"}
+  ],
+  "nations": [
+    {"id": 1, "slug": "fifa.world", "name": "World Cup"},
+    {"id": 4, "slug": "uefa.euro", "name": "Euro"},
+    {"id": 6, "slug": "caf.nations", "name": "Africa Cup of Nations"},
+    {"id": 9, "slug": "conmebol.america", "name": "Copa America"},
+    {"id": 7, "slug": "afc.asian.cup", "name": "Asian Cup"},
+    {"id": 22, "slug": "concacaf.gold", "name": "Gold Cup"},
+    {"id": 5, "slug": "uefa.nations", "name": "UEFA Nations League"},
+    {"id": 536, "slug": "concacaf.nations.league", "name": "CONCACAF Nations League"},
+    {"id": 32, "slug": "fifa.worldq.uefa", "name": "World Cup qualifiers (Europe)"},
+    {"id": 29, "slug": "fifa.worldq.caf", "name": "World Cup qualifiers (Africa)"},
+    {"id": 34, "slug": "fifa.worldq.conmebol", "name": "World Cup qualifiers (South America)"},
+    {"id": 30, "slug": "fifa.worldq.afc", "name": "World Cup qualifiers (Asia)"},
+    {"id": 31, "slug": "fifa.worldq.concacaf", "name": "World Cup qualifiers (CONCACAF)"},
+    {"id": 960, "slug": "uefa.euroq", "name": "Euro qualifiers"},
+    {"id": 36, "slug": "caf.nations_qual", "name": "AFCON qualifiers"},
+    {"id": 35, "slug": "afc.cupq", "name": "Asian Cup qualifiers"},
+    {"id": 10, "slug": "fifa.friendly", "name": "International friendlies"}
+  ]
+}

@@ -1,61 +1,36 @@
-// LIVE: one line on where things stand, alerts, the calls (one card per match, yours first), a slip from the open
-// calls, the tide of every match playing, your matches, the rest, and what just happened.
+// LIVE: the matches being played (the bolt leans towards the side under pressure), the calls the Machine makes in play, a
+// slip from the open ones, and what just happened.
 'use strict';
-const LV = {all: false, rest: false};
-ACT.lall = () => { LV.all = !LV.all; render(); };
-ACT.lrest = () => { LV.rest = !LV.rest; render(); };
-ACT.lbuild = v => {
-  if (v === "lock") { const o = lbuilt?.options?.at(-1); const b = $("[data-act='lbuild:lock']");
-    if (o && armed(b)) { lockNow(o.legs.map(c => [c.key, findLeg(c.key)]).filter(x => x[1]), "live"); lbuilt = null; store.set("bb-build", "slip"); go("build"); } return; }
-  lwant = v; store.set("bb-ltarget", v); lbuilt = liveSlip(parseFloat(v)); render();
-};
-const tideOf = id => (board().tides || []).find(x => String(x.fixture_id) === String(id));
-// which way a game flows (toward a crest) and how hot it is; no numbers
-function tideBar(t, h, a, hl, al) {
-  if (!t) return "";
-  const w = Math.round(Math.min(1, Math.abs(t.tide)) * 50), hot = t.heat >= 1.4 ? 1 : t.heat <= 0.5 ? .35 : .7;
-  return `<div class="row" style="gap:8px;margin:12px 0 4px">${crestS(hl, h, "s")}<div style="flex:1;position:relative;height:8px;border-radius:4px;background:var(--glass2);${kit(h, a)}">
-    <i style="position:absolute;top:0;height:8px;${t.tide >= 0 ? "right:50%" : "left:50%"};width:${w}%;border-radius:3px;background:var(--${t.tide >= 0 ? "h" : "a"});opacity:${hot};transition:width .8s var(--ease)"></i>
-    <b style="position:absolute;left:50%;top:-3px;width:2px;height:14px;background:var(--dim)"></b></div>${crestS(al, a, "s")}</div>`;
+const LV = {want: "", slip: null};
+const calls = () => board().halftime || [];
+const callKey = c => legKey(c.fixture_id, "ht-" + c.options[0].id);
+// of every set of open calls near the odds asked (one a match), the one closest above it with the fewest legs
+function liveSlip(want) {
+  const by = {}; for (const c of calls().filter(c => c.open)) by[c.fixture_id] = c;
+  const cs = Object.values(by).slice(0, 10); let best = null;
+  for (let m = 1; m < 1 << cs.length; m++) {
+    const legs = cs.filter((_, i) => m >> i & 1), tot = legs.reduce((a, c) => a * c.options[0].odds, 1);
+    if (tot >= want * .97 && (!best || tot < best.tot - 1e-9)) best = {legs, tot};
+  }
+  return best || {legs: [], most: cs.reduce((a, c) => a * c.options[0].odds, 1)};
 }
-function callCard(c) {
-  const top = c.options[0], l = findLeg(legKey(c.fixture_id, "ht-" + top.id)) || top, hw = how(l), s = st(l);
-  const tag = c.open ? `<span class="st live">Open, ${n(c.left || 1, "minute")} left</span>` : s === "in" ? `<span class="st live">${esc(l.minute || "Live")}</span>` : hw ? `<span class="st ${hw}">${nice(st(l) === "in" ? word(l) : WORD[hw] || word(l))}</span>` : "";
-  return `<div class="panel">
-    <div>${tag}</div><div style="display:grid;gap:8px;margin:12px 0 14px">${[[c.home, c.home_logo, 0], [c.away, c.away_logo, 1]].map(([nm, lg, i]) => `<span class="tm">${crestS(lg, nm)}<span>${esc(nm)}</span><b>${esc(String(l.score || c.ht || "").split("-")[i] ?? "")}</b></span>`).join("")}</div>
-    ${tideBar(tideOf(c.fixture_id), c.home, c.away, c.home_logo, c.away_logo)}
-    <p class="dim" style="font-size:15px;margin-top:8px">${esc(c.read)}</p>
-    <div class="row" style="margin-top:12px"><span class="line1" style="white-space:normal">${esc(top.label)}</span><span class="odds" style="flex:none">${odd(top.odds)}</span><span style="flex:none">${addBtn(c.fixture_id, "ht-" + top.id)}</span></div></div>`;
+ACT.lwant = v => { LV.want = v; LV.slip = liveSlip(Number(v)); render(); };
+ACT.llock = () => { lockKeys(LV.slip.legs.map(callKey), "Live"); LV.want = ""; LV.slip = null; };
+function callBox(c) {
+  const o = c.options[0], k = callKey(c), l = findLeg(k) || o;
+  return `<div class="row call2"><button data-m="${esc(c.fixture_id)}">${pair(c)}</button><span class="t"><b>${esc(o.label)}</b><small>${esc(shortName(c.home))} ${esc(l.score || c.ht || "")} ${esc(shortName(c.away))}</small></span>
+    <span class="end"><span class="odds">${odd(o.odds)}</span>${c.open ? `<span class="tag in">${esc(c.left ? c.left + " min left" : "Open")}</span>` : tag(l)}</span>${c.open ? addBtn(k) : ""}${c.open && c.read ? `<p>${esc(c.read)}</p>` : ""}</div>`;
 }
-function liveBuilder() {
-  const o = lbuilt?.options?.at(-1);
-  return sec("Slip from open calls") + `<div class="chips">${["1.5", "2", "3", "5"].map(v => `<button data-act="lbuild:${v}" class="${lbuilt && lwant === v ? "on" : ""}">${odd(v)}</button>`).join("")}</div>
-    ${lbuilt?.say ? `<p class="note">${esc(lbuilt.say)}</p>` : ""}
-    ${o ? o.legs.map(c => `<div class="cap" style="min-height:58px">${pair(c.c.home, c.c.away, c.c.home_logo, c.c.away_logo)}<span class="mid"><span class="line1">${esc(c.o.label)}</span><span class="line2">${esc(c.c.home)} v ${esc(c.c.away)}, ${esc(c.c.at)}</span></span><span class="odds">${odd(c.odds)}</span></div>`).join("")
-      + `<div class="row" style="margin-top:14px"><span class="big" style="font-size:42px">${odd(o.tot)}</span><button class="btn go" data-act="lbuild:lock" style="flex:none">Lock slip</button></div>` : ""}`;
-}
-VIEWS.live = {render(el) {
-  const all = HT(), open = htOpen(), playing = allPicks().filter(p => st(p) === "in"), LR = T?.live_record;
-  const took = c => holds({fixture_id: c.fixture_id, id: "ht-" + c.options[0].id}), calls = [...all.filter(took), ...all.filter(c => !took(c))];
-  let h = `<h1>Live</h1><div class="row" style="gap:12px"><span class="big" style="flex:none">${counter("lplay", playing.length)}</span>
-    <span>${playing.length === 1 ? "pick" : "picks"} playing now${open.length ? `, <b class="lose">${n(open.length, "call")} open</b>` : all.length ? `, ${n(all.length, "call")} today` : ""}</span></div>
-    ${LR && LR.landed + LR.fell ? `<p class="t" style="margin-top:10px">${LR.landed} of ${LR.landed + LR.fell} live calls landed this month</p>` : ""}`;
-  if (!pushIsOn() && pushReady() && Notification.permission !== "denied") h += `<button class="btn wide" data-notify style="margin-top:16px">Alert me when a call comes</button>`;
-  else if (!pushIsOn() && isIOS() && !standalone()) h += `<p class="note">On iPhone, add Blackbox to your Home Screen to get alerts.</p>`;
-  if (!T) { el.innerHTML = h + waiting(3); return; }
-  if (calls.length) h += sec("Calls", open.length ? open.length + " open" : all.length) + (LV.all ? calls : calls.slice(0, 5)).map(callCard).join("")
-    + (calls.length > 5 ? `<button class="btn wide" data-act="lall" style="margin-top:12px">${LV.all ? "Fewer" : `All ${calls.length} calls`}</button>` : "");
-  else h += `<p class="empty" style="margin-top:20px">${playing.length ? "Reading every game minute by minute. When one turns, it calls it." : "Live calls start once a match on the board kicks off."}</p>`;
-  if (open.length > 1) h += liveBuilder();
-  const soon = allPicks().filter(p => st(p) === "" && new Date(p.kickoff) > Date.now()).sort((a, b) => new Date(a.kickoff) - new Date(b.kickoff));
-  if (!playing.length && soon.length) h += sec("Up next") + picksList(soon.slice(0, 4));
-  const flow = playing.filter(p => tideOf(p.fixture_id));
-  if (flow.length) h += sec("Who's on top", "") + flow.map(p => `<button class="cap" data-match="${p.fixture_id}" style="display:block">
-    <span class="row"><span class="line1">${esc(p.home)} <b class="num">${esc(p.score || "0-0")}</b> ${esc(p.away)}</span><span class="t sig" style="flex:none;text-align:right">${esc(minute(p) || "Live")}</span></span>${tideBar(tideOf(p.fixture_id), p.home, p.away, p.home_logo, p.away_logo)}</button>`).join("");
-  const mine = playing.filter(holds), rest = playing.filter(p => !holds(p));
-  if (mine.length) h += sec("Your matches", mine.length) + picksList(mine);
-  if (rest.length) h += `<button class="btn wide" data-act="lrest" style="margin-top:16px">${LV.rest ? "Hide" : "Show"} ${mine.length ? "other " : ""}matches playing (${rest.length})</button>` + (LV.rest ? `<div style="margin-top:12px">${picksList(rest)}</div>` : "");
-  if (FEED.length) h += sec("Just now") + FEED.slice(0, 5).map(f => `<div class="row" style="padding:10px 4px;border-bottom:1px solid var(--edge);font-size:14px">
-    <b class="${f.cls === "live" ? "sig" : f.cls}" style="flex:none;min-width:84px">${esc(nice(f.head))}</b><span class="dim" style="flex:3">${esc(f.line)}</span><span class="t" style="flex:none">${hhmm(f.at)}</span></div>`).join("");
-  el.innerHTML = h;
+VIEWS.live = {render() {
+  const on = playing(), open = calls().filter(c => c.open), past = calls().filter(c => !c.open), r = T?.live_record, mine = held(), s = LV.slip;
+  const yours = p => [...mine].some(k => k.startsWith(p.fixture_id + "|")), soon = byKick(allPicks()).filter(p => st(p) === "" && new Date(p.kickoff) > Date.now()).slice(0, 4);
+  return `<h1>${on.length ? many(on.length, "match", "matches") + " on" : "Live"}</h1>
+    <p class="lead">${on.length ? "The bolt leans towards the side under pressure." : "Nothing is being played right now."}${r?.landed ? ` ${r.landed} of ${r.landed + r.fell} live calls landed in ${r.days} days.` : ""}</p>
+    ${!alertsSet() ? `<button class="btn" data-act="alerts" style="margin-bottom:16px">Alert me when a call comes</button>` : ""}
+    ${open.length ? `<div class="sec" style="margin-top:14px"><h2>Open calls</h2><span>act in time</span></div>${open.map(callBox).join("")}` : ""}
+    ${open.length > 1 ? `<div class="panel gap"><b>Slip from open calls</b><div class="pills gap" style="padding-bottom:0">${["1.5", "2", "3", "5"].map(v => `<button data-act="lwant:${v}" class="${LV.want === v ? "on" : ""}">${v} odds</button>`).join("")}</div>
+      ${s ? s.legs.length ? `<p class="gap">${s.legs.map(c => esc(c.options[0].label)).join(" + ")}</p><button class="btn go gap" data-act="llock">Lock at ${odd(s.tot)}</button>` : `<p class="note">The open calls reach ${odd(s.most)} at most.</p>` : ""}</div>` : ""}
+    ${on.length ? `<div class="sec"><h2>Being played</h2></div>${on.slice().sort((a, b) => yours(b) - yours(a)).map(p => callCard(p)).join("")}` : soon.length ? `<div class="sec"><h2>Up next</h2></div>${threadOf(soon)}` : ""}
+    ${past.length ? `<div class="sec"><h2>Calls today</h2><span>${many(past.length, "call")}</span></div>${past.slice(-12).reverse().map(callBox).join("")}` : ""}
+    ${FEED.length ? `<div class="sec"><h2>Just now</h2></div>${FEED.slice(0, 8).map(f => `<div class="log"><small>${hhmm(f.at)}</small><span class="${f.kind}">${esc(f.text)}</span></div>`).join("")}` : ""}`;
 }};

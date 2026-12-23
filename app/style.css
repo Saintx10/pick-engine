@@ -1,0 +1,149 @@
+/* BLACKBOX: TWO HOUSES (Revamp 2, 23 Dec 2026). Every match is a banner in its two clubs' own colours, torn by a bolt of
+   lightning; in play the bolt moves towards the side under pressure. The app itself is only ink and bone: colour
+   belongs to the clubs and to results. The night hangs on one thread, by kickoff. One font, few words. */
+@font-face{font-family:Grotesk;src:url(fonts/grotesk-latin.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Grotesk;src:url(fonts/grotesk-latin-ext.woff2) format("woff2");font-weight:400 900;font-display:swap;
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1EFF}
+:root{--bg:#0c0d10;--panel:#15171c;--panel2:#20232a;--line:#2c3038;--text:#f2eee5;--dim:#a0a4ad;--win:#3ddc84;--lose:#ff6464;--onwin:#04140b;
+  --r:14px;--ease:cubic-bezier(.2,.8,.2,1);--sans:Grotesk,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+:root[data-theme=paper]{--bg:#f2ede2;--panel:#fffcf5;--panel2:#e8e1d2;--line:#d5ccba;--text:#17150f;--dim:#625c50;--win:#0c7a43;--lose:#c02a2a;--onwin:#fff;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{font:16px/1.45 var(--sans);color:var(--text);background:var(--bg);min-height:100dvh;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit;-webkit-tap-highlight-color:transparent}
+input{font:inherit;font-size:17px;color:var(--text);background:var(--panel2);border:1.5px solid transparent;border-radius:12px;padding:13px 15px;width:100%;outline:0;min-width:0}
+input:focus{border-color:var(--text)}
+input::placeholder{color:var(--dim)}
+img{display:block}
+a{color:inherit}
+b{font-weight:750}
+:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.dim{color:var(--dim)}.small{font-size:13.5px}
+.win{color:var(--win)}.lose{color:var(--lose)}
+
+/* the frame */
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 18px 12px;background:var(--bg)}
+.mark{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;letter-spacing:-.02em}
+.mark svg{width:30px;height:30px;border-radius:8px;box-shadow:0 0 0 1px var(--line)}
+.watch{display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:99px;background:var(--panel2);font-weight:650;font-size:14px}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--win);animation:pulse 2s infinite;flex:none}
+.pulse.off{background:var(--dim);animation:none}.pulse.red{background:var(--lose)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,currentColor 40%,transparent)}70%,100%{box-shadow:0 0 0 8px transparent}}
+main{padding:6px 16px calc(116px + env(safe-area-inset-bottom));max-width:620px;margin:0 auto}
+.view{display:none}.view.on{display:block;animation:rise .35s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.dock{position:fixed;z-index:6;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.dock button{flex:1;max-width:120px;display:grid;justify-items:center;gap:4px;padding:6px 0;font-size:12px;font-weight:650;color:var(--dim);position:relative}
+.dock svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+.dock .on{color:var(--text)}.dock .on svg{fill:currentColor;fill-opacity:.18}
+.dock i{position:absolute;top:4px;right:calc(50% - 18px);width:8px;height:8px;border-radius:50%;background:var(--lose);display:none}.dock i.on{display:block}
+.dock em{position:absolute;top:0;right:calc(50% - 24px);min-width:18px;height:18px;border-radius:9px;padding:0 5px;background:var(--text);color:var(--bg);font:750 11px/18px var(--sans);text-align:center}
+
+/* headings */
+h1{font-size:44px;line-height:1;font-weight:900;letter-spacing:-.045em;margin:14px 2px 10px}
+.lead{color:var(--dim);margin:0 2px 18px}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:32px 2px 12px}
+.sec h2{font-size:21px;font-weight:850;letter-spacing:-.025em}
+.sec span{font-size:14px;color:var(--dim)}
+
+/* the banner: two houses torn by lightning. --h --a their colours, --x where the bolt stands */
+.plate{--x:50%;position:relative;display:grid;grid-template-columns:1fr 1fr;height:172px;overflow:hidden;background:var(--a);isolation:isolate}
+.plate::before,.plate::after{content:"";position:absolute;inset:0;z-index:-1;transition:clip-path 1.2s var(--ease)}
+.plate::before{background:var(--bg);clip-path:polygon(0 0,calc(var(--x) + 11.5%) 0,calc(var(--x) - 13%) 53%,calc(var(--x) + 19%) 44%,calc(var(--x) - 8.5%) 100%,0 100%)}
+.plate::after{background:var(--h);clip-path:polygon(0 0,calc(var(--x) + 8.5%) 0,calc(var(--x) - 19%) 57%,calc(var(--x) + 11%) 48.5%,calc(var(--x) - 11.5%) 100%,0 100%)}
+.house{display:flex;flex-direction:column;justify-content:space-between;padding:16px;min-width:0;color:var(--ht);font-weight:850;font-size:18px;line-height:1.08;letter-spacing:-.02em}
+.house.a{align-items:flex-end;text-align:right;color:var(--at);flex-direction:column-reverse}
+.house>span:not(.disc){max-width:calc(2*(var(--x) - 10%))}.house.a>span:not(.disc){max-width:calc(2*(90% - var(--x)))}
+.disc{width:58px;height:58px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 2px 10px #0003}
+.disc img{width:40px;height:40px;object-fit:contain}
+.disc.x{color:#17150f;font-size:17px;font-weight:850;letter-spacing:0}
+.disc.s{width:34px;height:34px;box-shadow:0 0 0 1px var(--line)}.disc.s img{width:23px;height:23px}.disc.s.x{font-size:11px}
+.pair{display:flex;flex:none}.pair .disc+.disc{margin-left:-9px}
+.plate.big{height:236px;border-radius:var(--r)}.plate.big .disc{width:78px;height:78px}.plate.big .disc img{width:54px;height:54px}.plate.big .house{font-size:22px;padding:20px}
+
+/* a call: the banner and its answer */
+.call{display:block;width:100%;border-radius:20px;overflow:hidden;background:var(--panel);margin-bottom:14px;position:relative;transition:transform .15s}
+.call:active,.row:active{transform:scale(.985)}
+.say{display:flex;align-items:center;gap:14px;padding:15px 16px 16px}
+.say .w{flex:1;min-width:0}
+.say .w b{display:block;font-size:21px;line-height:1.12;font-weight:850;letter-spacing:-.025em}
+.say .w small{display:block;margin-top:5px;font-size:14px;color:var(--dim)}
+.say .end{display:grid;justify-items:end;gap:7px}
+.say .odds{line-height:1;font-size:32px;font-weight:900;letter-spacing:-.045em}
+.tag{font-size:12.5px;font-weight:800;padding:4px 9px;border-radius:7px;background:var(--panel2);white-space:nowrap;color:var(--text)}
+.tag.win{background:var(--win);color:var(--onwin)}.tag.lose{color:var(--lose)}.tag.in{color:var(--lose)}
+.struck .plate::before,.struck.row .t::before{animation:strike .7s 2}
+@keyframes strike{20%,60%{background:#fff}}
+
+/* the thread: the night by kickoff */
+.thread{position:relative;padding-left:26px}
+.thread::before{content:"";position:absolute;left:6px;top:8px;bottom:14px;width:2px;background:var(--line)}
+.thread h3{position:relative;font-size:16px;font-weight:850;margin:22px 0 4px}
+.thread h3::before{content:"";position:absolute;left:-26px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--dim)}
+.thread h3.now::before{border-color:var(--lose);background:var(--lose)}.thread h3.done::before{background:var(--dim)}
+.row{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;border-bottom:1px solid var(--line);min-height:62px;transition:transform .15s}
+.row:last-child{border-bottom:0}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;line-height:1.22;font-size:16px}
+.row .t small{display:block;color:var(--dim);font-size:13.5px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .odds{font-size:19px;font-weight:850;letter-spacing:-.02em}
+.row .end{display:grid;justify-items:end;gap:4px;flex:none}
+
+/* pieces */
+.panel{background:var(--panel);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.btn{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;min-height:50px;padding:0 18px;border-radius:12px;font-weight:750;font-size:16px;background:var(--panel2);text-decoration:none}
+.btn.go{background:var(--text);color:var(--bg)}.btn.warn{color:var(--lose)}
+.btn:active{transform:scale(.98)}.btn:disabled{opacity:.45}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gap{margin-top:12px}
+.fact span{display:block;font-size:13.5px;color:var(--dim)}.fact b{display:block;font-size:24px;font-weight:850;letter-spacing:-.03em;margin-top:2px}
+.pills{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 12px}.pills::-webkit-scrollbar{display:none}.pills.gap{margin-top:12px}.panel .pills{flex-wrap:wrap;margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+.pills button{flex:none;min-height:42px;padding:0 15px;border-radius:99px;font-size:14.5px;font-weight:650;background:var(--panel2)}
+.pills .on{background:var(--text);color:var(--bg)}
+.days button{display:grid;justify-items:center;padding:8px 14px;border-radius:14px;line-height:1.2}.days small{font-size:12px;opacity:.75;font-weight:600}
+.empty{padding:34px 10px;text-align:center;color:var(--dim)}.empty b{display:block;color:var(--text);font-size:20px;font-weight:850;letter-spacing:-.02em;margin-bottom:6px}
+.note{font-size:14px;color:var(--dim);margin-top:12px}
+.next{display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:var(--r);padding:14px 16px;font-size:15px;margin-bottom:16px;width:100%}
+.next b{font-size:19px;font-weight:850}
+.add{flex:none;width:40px;height:40px;border-radius:50%;background:var(--panel2);font-size:21px;font-weight:600;display:grid;place-items:center}
+.add.on{background:var(--text);color:var(--bg)}
+.total{font-size:58px;font-weight:900;letter-spacing:-.06em;line-height:1}
+.bar{height:8px;border-radius:4px;background:var(--panel2);overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--text);border-radius:4px;transition:width .8s var(--ease)}
+.scan{height:172px;border-radius:20px;margin-bottom:14px;background:linear-gradient(100deg,var(--panel) 30%,var(--panel2) 50%,var(--panel) 70%);background-size:220% 100%;animation:scan 1.3s infinite}
+.scan.s{height:62px;border-radius:12px}
+@keyframes scan{to{background-position:-120% 0}}
+
+/* a file opened over everything */
+.sheet{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;transform:translateY(102%);visibility:hidden;transition:transform .38s var(--ease),visibility 0s .38s;overscroll-behavior:contain}
+.sheet.on{transform:none;visibility:visible;transition:transform .38s var(--ease)}
+.sheet .bar0{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--bg);font-weight:750}
+.sheet .in{max-width:620px;margin:0 auto;padding:6px 16px calc(44px + env(safe-area-inset-bottom))}
+.x0{width:42px;height:42px;border-radius:50%;background:var(--panel2);display:grid;place-items:center;font-size:22px}
+.score{position:absolute;z-index:1;left:var(--x);top:50%;transform:translate(-50%,-50%);background:var(--bg);color:var(--text);padding:7px 14px;border-radius:12px;font-weight:900;font-size:19px;letter-spacing:-.02em;text-align:center;line-height:1.05;white-space:nowrap}
+.score small{display:block;font-size:12px;font-weight:700;letter-spacing:0;color:var(--dim);margin-top:3px}.score.in small{color:var(--lose)}
+.plate.big .score{font-size:30px;padding:10px 18px}
+.verdict{padding:22px 2px 4px}
+.verdict h2{font-size:33px;line-height:1.03;font-weight:900;letter-spacing:-.045em}
+.verdict .odds{font-size:46px;font-weight:900;letter-spacing:-.055em;line-height:1}
+.story{font-size:17.5px;line-height:1.6;margin-top:16px}
+.tabs{display:flex;gap:20px;border-bottom:1px solid var(--line);margin:26px -16px 0;padding:0 16px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;padding:12px 0;font-weight:700;color:var(--dim);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs .on{color:var(--text);border-color:var(--text)}
+.bars{display:flex;gap:3px;height:110px;margin-top:18px}.bars i{flex:1;position:relative}.bars b{position:absolute;left:0;right:0;border-radius:2px}
+.vs{display:flex;justify-content:space-between;gap:10px;font-size:15px;margin-top:14px}.vs span{color:var(--dim)}
+.track{display:flex;gap:3px;height:7px;margin-top:6px}.track b{border-radius:3px}
+
+/* the watch: five agents */
+.agent{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);width:100%}
+.face{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:24px;font-weight:900;background:var(--text);color:var(--bg)}
+.agent .say1{font-size:16px;line-height:1.4;margin-top:4px}
+.log{border-left:2px solid var(--line);padding:2px 0 14px 16px;margin-left:5px;font-size:15px}.log small{display:block;color:var(--dim)}
+.five{display:flex;gap:5px}.five i{width:11px;height:11px;border-radius:50%;background:var(--line)}.five i.on{background:var(--win)}
+
+.toast{position:fixed;z-index:30;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,40px);opacity:0;visibility:hidden;transition:transform .3s var(--ease),opacity .3s,visibility 0s .3s;background:var(--text);color:var(--bg);
+  padding:13px 18px;border-radius:14px;font-weight:700;font-size:15px;width:max-content;max-width:92vw}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .3s var(--ease),opacity .2s}
+.toast.win{background:var(--win);color:var(--onwin)}.toast.lose{background:var(--lose);color:#1a0505}
+.row.call2{flex-wrap:wrap}.row.call2 p{flex-basis:100%;color:var(--dim);font-size:14.5px;margin-top:-2px}
+@media (max-width:350px){.plate.big .house{font-size:18px;padding:16px}h1{font-size:38px}.house{font-size:16px}.say .odds{font-size:27px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

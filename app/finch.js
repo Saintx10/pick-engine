@@ -1,120 +1,90 @@
-// FINCH (rebuilt 21 Dec 2026): ask it for odds or for a slip. "Odds for Arsenal" shows every price it holds for the
-// match with what its own statistics say each is worth; "3 fixtures 10 odds" or "5 odds" builds a slip only from
-// prices its statistics say are wrong by more than they cost (thefinch/, apart from THE MACHINE's picks), and says
-// plainly when that can't be done. It follows its guide and nothing else: price -> probability -> edge -> evidence
-// -> size, judged by outcome minus price, never win rate. No percentages: chances show as odds.
+// FINCH: the statistician (thefinch/). It prices every market of every match from 1.20 up, no top: a real bookmaker's price
+// where there is one, its own fair price where there isn't, and it backs only a price that passes the guide's five checks.
 'use strict';
-const FINCH = {d: null, r: null, at: 0, q: store.get("bb-finch") || "", a: null};
+const FI = {today: null, rec: null, cat: null, models: {}, q: "", made: null, find: "", band: 0, at: 0}, FMIN = 1.2, STEP_IN = .35;
+const BANDS = [["Likely", 1.2, 1.8], ["Middle", 1.8, 4], ["Long", 4, 15], ["Very long", 15, 1e9]];
 async function loadFinch() {
-  if (Date.now() - FINCH.at < 120e3) return; FINCH.at = Date.now();
-  const [d, r] = await Promise.all([get("finch/today.json"), get("finch/record.json")]);
-  if (d) FINCH.d = d; if (r) FINCH.r = r;
-  if (FINCH.q && FINCH.d && (!FINCH.a || FINCH.a.wait)) FINCH.a = finchAnswer(FINCH.q);
-  if (screen === "finch") render();
+  if (Date.now() - FI.at < 3e5) return; FI.at = Date.now();
+  [FI.today, FI.rec, FI.cat] = await Promise.all([get("finch/today.json"), get("finch/record.json"), FI.cat || get("finch/catalog.json")]);
+  const days = new Set((FI.today?.board || []).filter(m => m.model).map(m => lagosDay(+new Date(m.kickoff))));
+  for (const d of days) Object.assign(FI.models, (await get(`finch/model/${d}.json`))?.m);
+  FI.lines = {}; render(true); if ($("#sheet").dataset.sheet?.startsWith("finch")) drawSheet();
 }
-const fo = p => p > 0 ? odd(1 / p) : "--";                       // a chance, shown as the odds it is worth
-const per100 = (p, o) => Math.round((p * o - 1) * 100);           // expected return on ₦100 staked
-const plain = x => String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z ]/g, " ");
-const named = (team, w) => plain(team).split(/\s+/).some(t => t.length > 2 && (t.startsWith(w) || w.startsWith(t)));
-
-// what the person asked: a slip (odds, maybe fixtures) or one match's odds (a club's name)
-function finchAnswer(q) {
-  const D = FINCH.d; if (!D) return {wait: true, say: "Finch hasn't priced today yet. It prices four times a day."};
-  const words = plain(q).replace(/\b(odds?|for|of|the|price|prices|give|me|show|what|are|is|vs?|versus|against|and|fixtures?|games?|matches?|legs?|picks?|slip|build|a|i|want)\b/g, " ")
-    .split(/\s+/).filter(w => w.length > 2);
-  if (words.length) {
-    const ms = (D.board || []).filter(m => words.some(w => named(m.home, w) || named(m.away, w)));
-    return ms.length ? {odds: ms.slice(0, 3)} : {say: `I hold no price for "${q.trim()}". I price the next 40 hours of the leagues ESPN carries.`};
-  }
-  const ask = readAsk(q);
-  return finchBuild(ask.target, ask.n);
+const open = () => (FI.today?.board || []).filter(m => new Date(m.kickoff) - Date.now() > 3e5);
+const asPick = m => ({fixture_id: m.event, home: m.home, away: m.away, home_logo: m.hl, away_logo: m.al, kickoff: m.kickoff, competition: m.league});
+// a price's fair chance, stepped towards the Machine's in log odds, as thefinch/run.py does
+const step = (q, m) => { const L = x => Math.log(x / (1 - x)), c = x => Math.min(1 - 1e-4, Math.max(1e-4, x)); return 1 / (1 + Math.exp(-(L(c(q)) + STEP_IN * (L(c(m)) - L(c(q)))))); };
+const inWords = (m, [mk, sel]) => { const f = s => s.replace(/\bHome Team\b|\bHome\b/g, shortName(m.home)).replace(/\bAway Team\b|\bAway\b/g, shortName(m.away)); 
+  return /^(yes|no|over|under|odd|even|none|[\d+-])/i.test(sel) ? {label: `${f(mk)}: ${f(sel)}`, market: ""} : {label: f(sel), market: f(mk)}; };
+// every market of a match: [{id, label, market, odds, book (null: Finch's own), p}], likeliest first
+function linesOf(m) {
+  FI.lines ??= {}; if (FI.lines[m.event]) return FI.lines[m.event];
+  const M = FI.models[m.event], fresh = new Map(m.lines.map(([label, odds, book, , p, , id]) => [id, {id, label, market: "", odds, book, p}])), out = [...fresh.values()];
+  if (M && FI.cat) FI.cat.forEach(([mk, sel, id], i) => {
+    const w = M.w[i] / 1000, v = (M.v[i] || 0) / 1000, q = M.q?.[i]; if (!w || fresh.has(id)) return;
+    const p = q ? q[1] ? step(q[1] / 1000, w / (1 - v)) * (1 - v) : (w + 1 / (q[0] * 1.07)) / 2 : w;
+    out.push({id, ...inWords(m, [mk, sel]), odds: q ? q[0] : Math.round((1 - v) / w * 100) / 100, book: q ? q[2] : null, p});
+  });
+  return FI.lines[m.event] = out.filter(l => l.odds >= FMIN).sort((a, b) => b.p - a.p);
 }
-// legs that each clear the bar, one per match, not started, exactly that many fixtures when asked; of the slips
-// within a quarter above the target, the one with the biggest edge over its compounded model error
-function finchBuild(target, want = 0) {
-  const D = FINCH.d, tail = " THE MACHINE's slip builder can make it from its own picks.";
-  if (!(target > 1)) return {say: "Ask for odds, like \"5 odds\" or \"3 fixtures 10 odds\", or for a match's prices, like \"odds for Arsenal\"."};
-  const now = Date.now(), legs = (D.picks || []).filter(c => c.pass && new Date(c.kickoff) - now > 10 * 60e3);
-  const one = new Map(); for (const c of legs) if (!one.has(c.event) || one.get(c.event).R < c.R) one.set(c.event, c);
-  const C = [...one.values()].sort((a, b) => b.R - a.R).slice(0, 30), err = D.model_error || 0.03, n = Math.round(want) || 0;
-  if (!C.length) return {other: true, say: `Nothing on today's prices is wrong by more than it costs, so I can't build ${odd(target)}. The honest answer is no bet. Prices checked: ${D.priced} on ${D.matches} matches.` + tail};
-  if (n > C.length) return {other: true, say: `Only ${C.length} ${C.length === 1 ? "price clears" : "prices clear"} the bar today, so I can't give you ${n} fixtures. I won't pad a slip with bets that don't.` + tail};
-  let best = null;
-  (function walk(i, pick, O, P, V) {
-    if (pick.length && O >= target * 0.97 && (!n || pick.length === n)) {
-      const e = P - 1 / O, bar = P * Math.sqrt(V) + 0.005;
-      if (O <= target * 1.25 && e > bar && (!best || e / bar > best.k)) best = {legs: [...pick], O, P, k: e / bar};
-      return;
-    }
-    if (i >= C.length || pick.length >= (n || 8)) return;
-    const x = C[i]; pick.push(x); walk(i + 1, pick, O * x.odds, P * x.p, V + (err / x.p) ** 2); pick.pop(); walk(i + 1, pick, O, P, V);
-  })(0, [], 1, 1, 0);
-  if (!best) {
-    const most = [...C].sort((a, b) => b.odds - a.odds).slice(0, n || 8).reduce((a, c) => a * c.odds, 1);
-    return {other: true, say: most < target * 0.97 ? `The prices that clear the bar today reach ${odd(most)} at most${n ? ` with ${n} fixtures` : ""}, short of ${odd(target)}.` + tail
-      : `I can reach ${odd(target)}${n ? ` with ${n} fixtures` : ""}, but not with an edge that beats the error it carries once the legs are multiplied. No bet is the better answer.` + tail};
-  }
-  const kelly = Math.max(0, (best.P - 1 / best.O) / (1 - 1 / best.O)) * (D.kelly || 0.25);
-  return {say: "", ...best, size: Math.min(kelly, D.theme_cap || 0.15)};
+// a match as the slip builder reads it: its real prices only, the best-kept worth in every band
+function asGame(m) {
+  const top = BANDS.flatMap(([, a, b], i) => linesOf(m).filter(l => l.book && l.odds >= a && l.odds < b && l.p > .02).sort((x, y) => y.p * y.odds - x.p * x.odds).slice(0, [24, 20, 12, 4][i]));
+  return top.length ? {...asPick(m), ...top[0], more: top.slice(1)} : null;
 }
-// ------------------------------------------------------------ the screen (Poster, 22 Dec 2026)
-const kv = (k, v, c = "") => `<div class="row" style="padding:9px 0;border-bottom:1px solid var(--edge);font-size:14px"><span class="t">${k}</span><b class="num ${c}" style="text-align:right">${v}</b></div>`;
-const naira = v => "₦" + Math.round(v).toLocaleString("en-NG");
-// one leg that clears the bar; tap to see the five checks it passed
-const legCheck = (c, D) => `<details class="cap" style="display:block"><summary class="row" style="list-style:none;cursor:pointer;gap:12px">${pair(c.home, c.away, c.hl, c.al)}
-    <span class="mid"><span class="line1">${esc(c.label)}</span><span class="line2">${esc(c.home)} v ${esc(c.away)}, ${hhmm(c.kickoff)}</span></span><span class="odds sig">${odd(c.odds)}</span></summary>
-  <div style="margin-top:10px">${kv("Price", `${odd(c.odds)} ${esc(c.book || "")}`)}${kv("Worth", fo(c.p))}${kv("Edge on ₦100", naira(per100(c.p, c.odds)), "win")}${kv("Evidence", "Level " + D.level)}${kv("Size per ₦100,000", naira(c.size * 1e5))}</div></details>`;
-// one match's prices: Finch's own with what each is worth (lit when it clears the bar), then THE MACHINE's
-function oddsCard(m) {
-  const p = allPicks().find(x => named(x.home, plain(m.home).trim().split(/\s+/)[0]) && named(x.away, plain(m.away).trim().split(/\s+/)[0]));
-  const local = p ? [p, ...(p.more || [])].filter(l => l.book && l.odds) : [];
-  const row = (a, b, o, w, hot) => `<div class="row" style="padding:10px 0;border-bottom:1px solid var(--edge);font-size:14px"><span style="flex:3;${hot ? "color:var(--sig)" : ""}">${esc(a)}</span>
-    <span class="t" style="text-align:right">${esc(b || "")}</span><b class="num" style="flex:none;min-width:44px;text-align:right">${odd(o)}</b><span class="t" style="flex:none;min-width:58px;text-align:right">${w}</span></div>`;
-  return `<div class="panel" style="display:block"><p class="t">${esc(m.league || "")}, ${fmt(m.kickoff, {weekday: "short"})} ${hhmm(m.kickoff)}</p>
-    <div class="row" style="margin:12px 0;gap:10px">${crestS(m.hl, m.home)}<b style="flex:1">${esc(m.home)}</b><span class="t" style="flex:none">v</span><b style="flex:1;text-align:right">${esc(m.away)}</b>${crestS(m.al, m.away)}</div>
-    <div class="row t" style="font-size:13px"><span style="flex:3">Line</span><span></span><span style="flex:none;min-width:44px;text-align:right">Price</span><span style="flex:none;min-width:58px;text-align:right">Worth</span></div>
-    ${m.lines.map(([label, o, book, , pp, pass]) => row(label, book, o, fo(pp), pass)).join("")}
-    ${local.length ? `<p class="t" style="margin-top:14px">The Machine's board</p>` + local.map(l => row(said(l), l.book, l.odds, "", false)).join("") : ""}
-    <p class="note">Highlighted lines pay more than Finch thinks they should.</p></div>`;
-}
-function finchRecord() {
-  const R = FINCH.r; if (!R) return "";
-  let h = `<details class="panel" style="display:block;margin-top:22px"><summary class="row" style="cursor:pointer"><span class="odds">Finch's record</span><span class="st">Level ${R.level} of 4</span></summary><div style="margin-top:10px">`;
-  h += kv("Evidence", esc(R.level_words)) + kv("Forecasts graded", R.forecasts);
-  if (R.forecasts) h += kv("Brier · ours / market", `${R.brier} / ${R.brier_market}`) + kv("Log loss", R.log_loss) + kv("Brier skill", R.skill, R.skill > 0 ? "win" : "lose");
-  h += kv("Trades · matches", `${R.trades} · ${R.events}`);
-  if (R.trades) h += kv("Outcome minus price", `${naira((R.mean_outcome_minus_price || 0) * 100)} per ₦100 · t ${R.t_edge ?? "--"}/${R.t_bar}`)
-    + kv("Profit at ₦100 a trade", naira(R.profit_units * 100), R.profit_units >= 0 ? "win" : "lose") + kv("Trades still needed", R.trades_needed ? R.trades_needed.toLocaleString("en") : "--")
-    + kv("Closing line value", R.clv_n ? `${naira(R.clv_mean * 100)} per ₦100 · t ${R.t_clv}` : "none yet");
-  if (R.monte_carlo?.runs) h += kv("Bad-run drawdown (1 in 20)", `${naira(R.monte_carlo.dd_1_in_20 * 1e5)} per ₦100,000`);
-  h += kv("Variants tried", `${R.variants} · bar t ${R.t_bar}`) + kv("Out of sample", esc(R.out_of_sample));
-  if (R.calibration?.length) h += `<p class="t" style="margin-top:14px">Said · landed like</p>` + R.calibration.map(([, k, pp, f]) => kv(`Said ${fo(pp)}`, `${f > 0 ? fo(f) : "never"} · ${k}`)).join("");
-  return h + `</div></details>`;
-}
-ACT.finch = (q, el) => {
-  FINCH.q = String(q === "go" ? $("#fask")?.value || "" : q).trim(); if (!FINCH.q) return;
-  document.activeElement?.blur(); store.set("bb-finch", FINCH.q); FINCH.a = finchAnswer(FINCH.q); track("finch", FINCH.q.slice(0, 40)); render();
-  setTimeout(() => $("#fans")?.scrollIntoView({behavior: "smooth", block: "start"}), 60);
+TYPE.fq = v => { FI.q = v; };
+ACT.fask = v => {
+  if (typeof v === "string" && v) FI.q = v;
+  const q = FI.q.trim().toLowerCase(); FI.made = null; if (!q) return;
+  track("ask", q);
+  const plain = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const club = plain(q).replace(/\b(odds?|for|give|me|the|match|v|vs|of|on|win|a|please|\d+(\.\d+)?)\b/g, " ").trim().split(/\s+/).filter(w => w.length > 2 && !/^(fixtures?|games?|matches|legs?|picks?|selections?)$/.test(w));
+  const hit = club.length && open().find(m => club.some(w => plain(m.home + " " + m.away + " " + shortName(m.home) + " " + shortName(m.away)).includes(w)));
+  if (hit) { render(); return openSheet("finchm", hit.event); }
+  if (club.length) FI.made = {say: `No match left on Finch's board fits "${FI.q.trim()}".`, options: []};
+  else { const {n, target} = readAsk(q); FI.made = slipFor(target, open().map(asGame).filter(Boolean), Date.now(), n, FMIN); }
+  render();
 };
-ACT.toslip = () => { store.set("bb-build", "slip"); go("build"); };
-ACT.fgo = v => ACT.finch(v || "go");
-ACT.fshare = () => FINCH.a?.legs && share(`FINCH ${odd(FINCH.a.O)}\n` + FINCH.a.legs.map(c => `${c.home} v ${c.away}: ${c.label} (${odd(c.odds)} ${c.book || ""})`).join("\n"));
-VIEWS.finch = {render(el) {
+const finchPick = c => `<button class="row" data-sheet="finchp" data-arg="${esc(c.event + "~" + c.id)}">${pair(asPick(c))}<span class="t"><b>${esc(c.label)}</b><small>${esc(shortName(c.home))} v ${esc(shortName(c.away))}, ${hhmm(c.kickoff)}</small></span><span class="end"><span class="odds">${odd(c.odds)}</span><span class="five">${checks(c).map(x => `<i class="${x[2] ? "on" : ""}"></i>`).join("")}</span></span></button>`;
+const tens = p => `${(p * 10).toFixed(1)} in 10`;
+const checks = c => [["Price", `${odd(c.odds)} at ${c.book} asks for ${tens(c.c)}.`, c.odds >= FMIN],
+  ["Probability", `With the bookmaker's cut taken out the market thinks ${tens(c.fair)}. Finch thinks ${tens(c.p)}.`, c.p > c.c],
+  ["Edge", c.pass ? "The gap is bigger than the cost and Finch's own error." : "The gap is smaller than the cost and Finch's own error.", c.pass],
+  ["Evidence", `Finch's record so far shows ${FI.today?.level_words || "nothing yet"}.`, (FI.today?.level || 0) >= 2],
+  ["Size", c.size > 0 ? `Stake about ${money(c.size * 1e5)} of every ₦100,000 you keep for this.` : "Stake nothing.", c.size > 0]];
+const allCards = () => [...(FI.today?.picks || []), ...(FI.today?.near || [])];
+VIEWS.finch = {open: loadFinch, render() {
   loadFinch();
-  const D = FINCH.d, A = FINCH.a, club = plain((D?.board || [])[0]?.home || "Arsenal").trim().split(/\s+/)[0];
-  let h = `<h1>Finch</h1><p class="dim" style="margin-top:-8px">A second opinion on price. Ask for a match's odds, or for a slip.</p>
-    <div class="row" style="margin-top:18px;gap:8px"><input class="field" id="fask" placeholder="3 fixtures 10 odds" value="${esc(FINCH.q)}" data-enter="fgo" aria-label="Ask Finch" autocomplete="off" enterkeyhint="go">
-      <button class="btn go" data-act="finch:go" style="flex:none">Ask</button></div>
-    <div class="chips" style="margin-top:12px">${["3 fixtures 10 odds", "5 odds", "2 fixtures 3 odds", `odds for ${club}`].map(s => `<button data-act="finch:${esc(s)}" class="${FINCH.q === s ? "on" : ""}">${esc(s)}</button>`).join("")}</div><div id="fans"></div>`;
-  if (!D) { el.innerHTML = h + `<div style="margin-top:14px">${scan(2)}</div>` + finchRecord(); return; }
-  if (A?.say) h += `<p class="note">${esc(A.say)}</p>${A.other ? `<button class="btn wide" data-act="toslip" style="margin-top:10px">The Machine's slip builder</button>` : ""}`;
-  if (A?.legs) h += `<div class="panel" style="display:block;margin-top:18px">
-      <div class="row"><span><span class="t">${n(A.legs.length, "fixture")} , worth ${fo(A.P)}</span><span class="big" style="display:block;margin-top:6px">${counter("fo", A.O, 2)}</span></span>
-        <span style="flex:none;text-align:right"><span class="t">Stake</span><b class="num" style="display:block;margin-top:6px">${naira(A.size * 1e5)}</b><span class="t">per ₦100,000</span></span></div>
-      <div style="margin-top:12px">${A.legs.map(c => legCheck(c, D)).join("")}</div>
-      <p class="note">Back on ₦100: about ${naira(per100(A.P, A.O) + 100)}. It can still lose.</p><button class="btn wide" data-act="fshare">Share</button></div>`;
-  if (A?.odds) h += A.odds.map(oddsCard).join("");
-  else if (!A?.legs) h += sec("Worth more than the price", `${(D.picks || []).length} of ${D.priced}`)
-    + ((D.picks || []).length ? D.picks.slice(0, 8).map(c => legCheck(c, D)).join("") : `<p class="empty">Finch checked ${D.priced} prices today and none beats its cost. Its advice is no bet.</p>`);
-  el.innerHTML = h + finchRecord();
+  const d = FI.today, r = FI.rec, m = FI.made, o = m?.options?.[0], ms = open();
+  return `<h1>Finch</h1><p class="lead">A second mind that only trusts prices. Ask it for odds on any match, from 1.20 up.</p>
+    <form class="panel" data-send="fask"><input data-type="fq" value="${esc(FI.q)}" placeholder="Arsenal, or 3 fixtures 10 odds" autocomplete="off" aria-label="Ask Finch"><button class="btn go gap">Ask Finch</button></form>
+    <div class="pills">${["5 odds", "3 fixtures 10 odds", "5 fixtures 50 odds"].map(x => `<button data-act="fask:${x}">${x}</button>`).join("")}</div>
+    ${m?.say ? `<p class="note" style="margin:0 2px 14px">${esc(m.say)}</p>` : ""}
+    ${o ? `<div class="total">${odd(o.tot)}</div><div class="gap">${o.legs.map(({leg: l}) => `<button class="row" data-sheet="finchm" data-arg="${esc(l.fixture_id)}">${pair(l)}<span class="t"><b>${esc(l.label)}</b><small>${esc(shortName(l.home))} v ${esc(shortName(l.away))}${l.market ? ", " + esc(l.market) : ""}</small></span><span class="end"><span class="odds">${odd(l.odds)}</span><small class="dim">${esc(l.book)}</small></span></button>`).join("")}</div><button class="btn gap" data-act="fshare">Share it</button>` : ""}
+    ${!d ? `<div class="scan s"></div><div class="scan s"></div>` : `<div class="sec"><h2>${d.picks?.length ? "Finch would back" : "Nothing worth backing"}</h2><span>five checks</span></div>
+      ${d.picks?.length ? d.picks.slice(0, 12).map(finchPick).join("") : `<p class="lead">No price today passes all five checks. ${d.near?.length ? "These came closest." : ""}</p>${(d.near || []).filter(c => new Date(c.kickoff) > Date.now()).slice(0, 4).map(finchPick).join("")}`}
+      ${ms.length ? `<div class="sec"><h2>Every match it prices</h2><span>${ms.length}</span></div>${ms.map(x => `<button class="row" data-sheet="finchm" data-arg="${esc(x.event)}">${pair(asPick(x))}<span class="t"><b>${esc(shortName(x.home))} v ${esc(shortName(x.away))}</b><small>${esc(x.league)}, ${dayName(x.kickoff)} ${hhmm(x.kickoff)}</small></span><span class="end small dim">${linesOf(x).length} prices</span></button>`).join("")}` : ""}`}
+    ${r?.forecasts ? `<div class="sec"><h2>Its record</h2><span>nothing hidden</span></div><div class="panel"><div class="three"><div class="fact"><span>Forecasts</span><b>${r.forecasts}</b></div><div class="fact"><span>Backed</span><b>${r.trades}</b></div><div class="fact"><span>Landed</span><b>${r.won}</b></div></div>
+      <p class="note">${r.trades ? `One unit on each: ${r.profit_units >= 0 ? "up" : "down"} ${Math.abs(r.profit_units).toFixed(1)} units. ` : ""}Its forecasts are ${r.skill > .002 ? "a little better than" : r.skill < -.002 ? "a little worse than" : "level with"} the bookmakers' own so far${r.trades < 100 ? ", and it is too early to trust it with real money" : ""}.</p></div>` : ""}`;
+}};
+ACT.fshare = () => { const L = FI.made.options[0].legs.map(x => ({...x.leg, market: ""})); track("share", "finch"); share(slipText(L, "Finch"), SITE()); };
+SHEETS.finchp = {title: () => "The five checks", render(arg) {
+  const c = allCards().find(x => x.event + "~" + x.id === arg); if (!c) return `<p class="empty">This price has gone.</p>`;
+  return `${plate(asPick(c), `<span class="score">${hhmm(c.kickoff)}</span>`, {big: 1})}<div class="verdict"><h2>${esc(c.label)}</h2><div class="odds" style="margin-top:12px">${odd(c.odds)}</div></div>
+    ${checks(c).map(([t, w, ok], i) => `<div class="row"><b class="face" style="width:36px;height:36px;border-radius:50%;font-size:16px;${ok ? "background:var(--win);color:var(--onwin)" : "background:var(--panel2);color:var(--dim)"}">${i + 1}</b><span class="t"><b>${t}</b><small style="white-space:normal">${esc(w)}</small></span></div>`).join("")}`;
+}};
+TYPE.ffind = v => { FI.find = v; $("#flines").innerHTML = flines($("#sheet").dataset.arg); };
+ACT.fband = i => { FI.band = Number(i); drawSheet(); };
+function flines(ev) {
+  const m = open().find(x => x.event === ev), q = FI.find.toLowerCase().trim(), [, a, b] = BANDS[FI.band];
+  const L = m ? linesOf(m).filter(l => q ? (l.label + " " + l.market).toLowerCase().includes(q) : l.odds >= a && l.odds < b) : [];
+  L.sort((x, y) => !!y.book - !!x.book || y.p - x.p);
+  return L.slice(0, 60).map(l => `<div class="row"><span class="t"><b>${esc(l.label)}</b><small>${esc(l.market)}</small></span><span class="end"><span class="odds">${odd(l.odds)}</span><small class="dim">${esc(l.book || "Finch's own")}</small></span></div>`).join("")
+    + (L.length > 60 ? `<p class="note">${L.length - 60} more. Search to narrow them down.</p>` : !L.length ? `<p class="empty">Nothing here.</p>` : "");
+}
+SHEETS.finchm = {open: () => { FI.find = ""; FI.band = 0; drawSheet(); }, title: () => "Finch's prices", render(ev) {
+  const m = open().find(x => x.event === ev); if (!m) return `<p class="empty">This match has kicked off.</p>`;
+  return `${plate(asPick(m), `<span class="score">${hhmm(m.kickoff)}<small>${dayName(m.kickoff)}</small></span>`, {big: 1})}
+    <input class="gap" data-type="ffind" placeholder="Search corners, both teams, cards" value="${esc(FI.find)}" autocomplete="off" aria-label="Search markets">
+    <div class="pills gap" style="padding-bottom:0">${BANDS.map(([t], i) => `<button data-act="fband:${i}" class="${i === FI.band ? "on" : ""}">${t}</button>`).join("")}</div><div id="flines">${flines(ev)}</div>`;
 }};

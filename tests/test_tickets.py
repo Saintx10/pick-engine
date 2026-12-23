@@ -44,10 +44,10 @@ def test_legs_real_prices_and_started(monkeypatch):
     monkeypatch.setattr("machine.cortex.run.live_rule", lambda r, c: None)
     now = datetime(2026, 12, 11, 12, tzinfo=timezone(timedelta(hours=1)))
     doc = {"fixtures": [
-        {"fixture_id": 1, "home": "A", "away": "B", "kickoff": "2026-12-11T20:00:00+01:00",
+        {"fixture_id": 1, "home": "A", "away": "B", "kickoff": "2026-12-11T20:00:00+01:00", "lean": {"id": "y"},
          "options": [{"id": "x", "market": "M", "selection": "S", "p_said": 0.9},      # no bookmaker price: never a leg
                      {"id": "y", "market": "M", "selection": "S", "p_said": 0.6, "p_worst": 0.5, "priced": True, "odds_seen": 1.55}]},
-        {"fixture_id": 2, "home": "C", "away": "D", "kickoff": "2026-12-11T11:00:00+01:00",   # already started
+        {"fixture_id": 2, "home": "C", "away": "D", "kickoff": "2026-12-11T11:00:00+01:00", "lean": {"id": "z"},   # already started
          "options": [{"id": "z", "market": "M", "selection": "S", "p_said": 0.6}]}]}
     out = T.legs(doc, now)
     assert list(out) == [1] and [o["id"] for o in out[1]] == ["y"]
