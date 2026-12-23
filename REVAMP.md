@@ -100,3 +100,14 @@ trace. Now the same line again moves its time on, every round says something (ev
 /api/mind crew.<agent> carries every, last_round, rounds_today, on (missed fewer than three rounds) and the last
 8 lines. tests/test_mind.py runs a whole day of minute beats on a real SQLite: all five on, all day.
 The app shows this in phase 7.
+
+Phase 6 done (Finch F2): the night run publishes the Machine's chance for every one of the 1,630 selections of each
+match it studies (app/finch/model/<day>.json, ~7 KB a match, two days kept; app/finch/catalog.json names them).
+Finch (thefinch/run.py) then:
+- gives its own odds for every market of the match, 1.20 and up, no top (board[].own: [catalog index, odds, chance]);
+- for the markets a bookmaker prices, runs the five checks of the guide: price (margin removed), probability (base
+  rate, favourite-longshot table, clubs' records, then the Machine's chance in log odds, weight 0.5), edge over fee +
+  delay + its own measured error, evidence level (win rate < profit < edge t > 3 < CLV, out of sample), size
+  (quarter Kelly, half only at level 3+, 15% per match, drawdown-scaled). Each card carries "checks" with all five.
+- VERSION F2 is logged as a new variant (guide 08). The app's Finch screen (phase 7) builds any odds asked for from
+  "own" and shows the checks on priced lines.

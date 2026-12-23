@@ -75,7 +75,7 @@ class Brain:
         E = self.E.read(self.E.near(nv("1x2-home", R0["1x2-home"][0]), nv("1x2-away", R0["1x2-away"][0]),
                                     nv("over-under-over-2-5", R0["over-under-over-2-5"][0]))) if len(self.E) > 1000 else {}
         D = tunde.check(pick.decide(R0, R1, E, quotes, F1), P1, quotes, seed)
-        return {"m": m, "kind": kind, "threads": T, "P0": P0, "P1": P1, "R1": R1, "D": D, "known": self.L.knows(names[0]) and self.L.knows(names[1])}
+        return {"m": m, "kind": kind, "threads": T, "P0": P0, "P1": P1, "R1": R1, "D": D, "model": pick.model(R0, R1, E), "known": self.L.knows(names[0]) and self.L.knows(names[1])}
 
 
 def record(fx: dict, th: dict) -> dict:
@@ -106,6 +106,21 @@ def record(fx: dict, th: dict) -> dict:
             "published_at": datetime.now(TZ).isoformat(timespec="minutes")}
 
 
+def finch_model(day: str, models: dict) -> None:
+    """Finch prices every market from the Machine's own chances (thefinch/run.py): the day's model, the market list
+    it is indexed by, and nothing older than two days."""
+    d = APP / "finch" / "model"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / f"{day}.json").write_text(json.dumps({"day": day, "m": models}, separators=(",", ":")))
+    for old in d.glob("*.json"):
+        if old.stem < (date.fromisoformat(day) - timedelta(days=2)).isoformat():
+            old.unlink()
+    cat = APP / "finch" / "catalog.json"
+    rows = json.dumps([[e["market"], e["selection"]] for e in sim.CATALOG], separators=(",", ":"))
+    if not cat.exists() or cat.read_text() != rows:
+        cat.write_text(rows)
+
+
 def option(t: dict) -> dict:
     """A thought as the slip builders read it (machine/tickets.py)."""
     c = pick.CATALOG[t["id"]]
@@ -125,13 +140,16 @@ def run(day: str | None = None) -> dict:
             if (FROZEN and not rebuild and not switch) or started(r)}
     api = FreeFeed(day)
     brain, recs = Brain(day), dict(keep)
+    mpath = APP / "finch" / "model" / f"{day}.json"
+    models = json.loads(mpath.read_text())["m"] if mpath.exists() else {}
     for fx in api.fixtures(day):
         fid = fx["fixture"]["id"]
         if fid in recs or fx["fixture"]["status"]["short"] != "NS":
             continue
         try:
             quotes = parse_odds(api.get("odds", fixture=fid))
-            recs[fid] = record(fx, brain.think(fx, quotes))
+            th = brain.think(fx, quotes)
+            recs[fid], models[str(fid)] = record(fx, th), th["model"]
         except Exception as exc:
             print("cortex:", fx["teams"]["home"]["name"], "v", fx["teams"]["away"]["name"], repr(exc)[:200])
     for fid, r in recs.items():                                     # the board's check: nothing that clashes goes out
@@ -145,6 +163,7 @@ def run(day: str | None = None) -> dict:
     path.write_text(json.dumps(doc, indent=1, default=float))
     (PICKS / "latest.json").write_text(path.read_text())
     public(doc)
+    finch_model(day, models)
     print(f"cortex {day}: {len(recs)} matches, {sum(r['classification'] == 'RELEVANT' for r in recs.values())} calls")
     return doc
 

@@ -14,13 +14,16 @@ from pathlib import Path
 from statistics import NormalDist
 from zoneinfo import ZoneInfo
 
-from . import (DELAY, FEE, KELLY, KELLY_STRONG, MAX_DRAWDOWN, MIN_ODDS, MODEL_ERROR, PRIOR_N, THEME_CAP, VERSION)
+from . import (DELAY, FEE, KELLY, KELLY_STRONG, MAX_DRAWDOWN, MIN_ODDS, MODEL_ERROR, MODEL_WEIGHT, PRIOR_N, THEME_CAP,
+               VERSION)
 from . import stats as S
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA, APP = ROOT / "data" / "finch", ROOT / "app" / "finch"
 BASE, VARIANTS = DATA / "base.json", DATA / "variants.json"
 TZ = ZoneInfo("Africa/Lagos")
+# the Machine's market list, in its own order (machine/cortex/sim.py CATALOG): the model is indexed by it
+INDEX = {e["id"]: i for i, e in enumerate(e for e in json.loads((ROOT / "machine/catalog/markets.json").read_text()) if e.get("rule"))}
 BOARD = "https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={d}"
 WIN = {"1X2|Home": lambda h, a, L: h > a, "1X2|Draw": lambda h, a, L: h == a, "1X2|Away": lambda h, a, L: h < a,
        "DC|Home/Draw": lambda h, a, L: h >= a, "DC|Home/Away": lambda h, a, L: h != a, "DC|Draw/Away": lambda h, a, L: h <= a,
@@ -136,8 +139,52 @@ def club_lr(base: dict, club: str | None, venue: str) -> float:
     return S.logit(post) - S.logit(pbar)
 
 
-def probabilities(e: dict, mk: dict, base: dict, names: dict) -> dict:
-    """{(market, selection): p}"""
+def cid_of(m: str, s: str) -> str | None:
+    """The Machine's market id for a bookmaker line (machine/catalog/markets.json)."""
+    if m == "1X2":
+        return "1x2-" + s.lower()
+    if m == "DC":
+        return "double-chance-" + s.lower().replace("/", "-or-")
+    if m.startswith("OU"):
+        return f"over-under-{s.split()[0].lower()}-{m[2:].replace('.', '-')}"
+    return None
+
+
+def load_models() -> dict:
+    """{ESPN event id: {"w": [...], "v": {...}}} from the Machine's last nights (machine/cortex/run.py finch_model)."""
+    out = {}
+    for f in sorted((APP / "model").glob("*.json")):
+        out.update(json.loads(f.read_text()).get("m", {}))
+    return out
+
+
+def chance(model: dict | None, cid: str | None) -> tuple[float, float] | None:
+    """(wins, voids) for one selection from a match's model, or None."""
+    if not model or cid not in INDEX:
+        return None
+    i = INDEX[cid]
+    w = model["w"][i] / 1000
+    return (w, model["v"].get(str(i), model["v"].get(i, 0)) / 1000) if w else None
+
+
+def own(model: dict, priced: dict) -> list[list]:
+    """Finch's own odds for every market of a match, 1.20 and up, likeliest first: [catalog index, odds]. A market
+    a bookmaker prices takes Finch's corrected chance (priced: {cid: p}); the rest are the Machine's fair odds."""
+    out = []
+    for cid, i in INDEX.items():
+        c = chance(model, cid)
+        if not c:
+            continue
+        w, v = c
+        p = priced.get(cid, w)
+        o = (1 - v) / p if p > 0 else 0
+        if o >= MIN_ODDS:
+            out.append([i, round(o, 2), round(p, 4)])
+    return sorted(out, key=lambda x: -x[2])
+
+
+def probabilities(e: dict, mk: dict, base: dict, names: dict, model: dict | None = None) -> dict:
+    """{(market, selection): p}: the price's base rate and the clubs' records, then the Machine's chance (guide 04)."""
     p = {}
     x = mk.get("1X2", {})
     if all(x.get(s, {}).get("fair") for s in ("Home", "Draw", "Away")):
@@ -155,6 +202,12 @@ def probabilities(e: dict, mk: dict, base: dict, names: dict) -> dict:
                 if c.get("fair"):
                     kind = "OU2.5-" + s[0] if m == "OU2.5" else None
                     p[(m, s)] = c["fair"] + (bias_at(base, kind, c["fair"]) if kind else 0.0)
+    for k, q in p.items():
+        c = chance(model, cid_of(*k))
+        if c and 0 < q < 1:
+            q = min(max(q, 1e-4), 1 - 1e-4)
+            m_ = min(max(c[0] / max(1 - c[1], 1e-9), 1e-4), 1 - 1e-4)
+            p[k] = S.bayes(q, MODEL_WEIGHT * (S.logit(m_) - S.logit(q)))
     return p
 
 
@@ -228,6 +281,7 @@ def run(now: datetime | None = None) -> dict:
         variants.append({"version": VERSION, "from": today.isoformat(), "kelly": KELLY, "prior_n": PRIOR_N, "theme_cap": THEME_CAP})
         VARIANTS.write_text(json.dumps(variants, indent=1))
     rows = read_ledger()
+    models = load_models()
     evs = events([today - timedelta(days=1), today, today + timedelta(days=1)])
     # grade what has finished
     for e in evs:
@@ -259,7 +313,8 @@ def run(now: datetime | None = None) -> dict:
         for t in (e["home"], e["away"]):
             if t not in names:
                 names[t] = name_match(t, known, strict=True) if known else None
-        P = probabilities(e, mk, base, names)
+        model = models.get(str(e["id"]))
+        P = probabilities(e, mk, base, names, model)
         days = max((ko + timedelta(hours=2) - now).total_seconds() / 86400, 0.05)
         for (m, s), p in P.items():
             cell = mk.get(m, {}).get(s) or {}
@@ -286,6 +341,9 @@ def run(now: datetime | None = None) -> dict:
             cards.append({"event": e["id"], "league": e["league"], "kickoff": e["kickoff"], "home": e["home"], "away": e["away"],
                           "hl": e["hl"], "al": e["al"], "market": m, "sel": s, "label": label(e, m, s), "odds": cell["odds"],
                           "book": cell["book"], "c": round(c, 4), "fair": round(cell["fair"], 4), "p": round(p, 4),
+                          "id": cid_of(m, s), "model": (chance(model, cid_of(m, s)) or [None])[0],
+                          "checks": {"price": round(c, 4), "probability": round(p, 4), "edge": bool(ed > bar),
+                                     "evidence": rec["level"], "size": round(size, 4)},
                           "edge": round(ed, 4), "bar": round(bar, 4), "pass": ok, "kelly": round(S.kelly(p, c), 4),
                           "size": round(size, 4), "R": round(R, 4), "R_day": round(S.per_day(R, days), 5), "days": round(days, 2)})
     # one match is one theme: its stakes together stay under the cap
@@ -300,7 +358,7 @@ def run(now: datetime | None = None) -> dict:
     doc = {"at": now.isoformat(timespec="minutes"), "version": VERSION, "level": rec["level"], "level_words": rec["level_words"],
            "model_error": rec["model_error"], "kelly": KELLY_STRONG if rec["level"] >= 3 else KELLY, "theme_cap": THEME_CAP,
            "max_drawdown": MAX_DRAWDOWN, "priced": len(cards), "matches": len({c["event"] for c in cards}),
-           "picks": sorted(passing, key=lambda c: -c["R_day"]), "near": near, "board": book_of(cards)}
+           "picks": sorted(passing, key=lambda c: -c["R_day"]), "near": near, "board": book_of(cards, evs, models)}
     (APP / "today.json").write_text(json.dumps(doc, separators=(",", ":")))
     (APP / "record.json").write_text(json.dumps({**rec, "bias": flb, "base_built": base.get("built"), "base_matches": base.get("matches")},
                                                 separators=(",", ":")))
@@ -372,14 +430,23 @@ def build_base() -> dict:
     return out
 
 
-def book_of(cards: list[dict]) -> list[dict]:
-    """Every price Finch holds, match by match, so a person can ask it for the odds: [label, odds, bookmaker,
-    the market's fair chance, Finch's own chance, clears the bar]."""
+def book_of(cards: list[dict], evs: list[dict], models: dict) -> list[dict]:
+    """Every match Finch can price, so a person can ask it for the odds: the bookmaker lines through the five checks
+    ([label, odds, bookmaker, the market's fair chance, Finch's chance, clears the bar, catalog id]) and Finch's own
+    odds for every market of the match ("own": [catalog index, odds, chance], app/finch/catalog.json names them)."""
     out = {}
     for c in cards:
-        m = out.setdefault(c["event"], {k: c[k] for k in ("event", "home", "away", "kickoff", "league", "hl", "al")} | {"lines": []})
-        m["lines"].append([c["label"], c["odds"], c["book"], c["fair"], c["p"], c["pass"]])
-    return sorted(out.values(), key=lambda m: m["kickoff"])
+        m = out.setdefault(c["event"], {"lines": []})
+        m["lines"].append([c["label"], c["odds"], c["book"], c["fair"], c["p"], c["pass"], c["id"]])
+    for e in evs:
+        model = models.get(str(e["id"]))
+        if e["state"] != "pre" or (not model and e["id"] not in out):
+            continue
+        m = out.setdefault(e["id"], {"lines": []})
+        m.update({k: e[k] for k in ("home", "away", "kickoff", "league", "hl", "al")}, event=e["id"])
+        priced = {ln[6]: ln[4] for ln in m["lines"] if ln[6]}
+        m["own"] = own(model, priced) if model else []
+    return sorted((m for m in out.values() if "home" in m), key=lambda m: m["kickoff"])
 
 
 if __name__ == "__main__":

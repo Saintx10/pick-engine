@@ -71,14 +71,35 @@ def score(F: dict) -> str:
     return f"{h}-{a}"
 
 
+def blend(cid: str, reads: dict) -> tuple[float, float, float]:
+    """The Machine's chance for one selection: the readings weighed, corrected by the market's landing record.
+    -> (chance it wins, chance it voids, how far apart the readings are)."""
+    got = {k: v for k, v in reads.items() if v}
+    ps, push = [v[0] for v in got.values()], reads["story"][1]
+    p = sum(WEIGHT[k] * v[0] for k, v in got.items()) / sum(WEIGHT[k] for k in got)
+    return min(max(p + bias(CATALOG[cid]["market"]), 0.0), 1 - push), push, max(ps) - min(ps)
+
+
+INDEX = {e["id"]: i for i, e in enumerate(sim.CATALOG)}
+
+
+def model(R_ledger: dict, R_story: dict, R_echo: dict) -> dict:
+    """Every selection's chance for Finch (app/finch/model/<day>.json): w[i] = chance it wins in thousandths, by
+    catalog order; v = the void chance where there is one."""
+    w, v = [0] * len(INDEX), {}
+    for cid, cs in R_story.items():
+        p, push, _ = blend(cid, {"ledger": R_ledger.get(cid), "story": cs, "echo": R_echo.get(cid)})
+        w[INDEX[cid]] = round(p * 1000)
+        if push >= 0.0005:
+            v[INDEX[cid]] = round(push * 1000)
+    return {"w": w, "v": v}
+
+
 def think(cid: str, reads: dict, q: dict | None, price: float, at: np.ndarray, F: dict) -> dict:
     """One selection through the five checks."""
     got = {k: v for k, v in reads.items() if v}
-    ps = [v[0] for v in got.values()]
-    push = reads["story"][1]
-    p = sum(WEIGHT[k] * v[0] for k, v in got.items()) / sum(WEIGHT[k] for k in got)
-    p = min(max(p + bias(CATALOG[cid]["market"]), 0.0), 1 - push)
-    err = error(cid, p, max(ps) - min(ps))
+    p, push, spread = blend(cid, reads)
+    err = error(cid, p, spread)
     if q:
         fair = q.get("novig") or 1 / (price * MARGIN)
         a = ANCHOR * p + (1 - ANCHOR) * fair * (1 - push)
@@ -89,7 +110,7 @@ def think(cid: str, reads: dict, q: dict | None, price: float, at: np.ndarray, F
     t = {"id": cid, "price": round(float(price), 2), "book": q.get("book") if q else None, "chance": round(a, 4),
          "p": round(p, 4), "err": round(err, 4), "worth": round(a * price + push, 3),
          "low": round((a - err) * price + push, 3), "fits": round(fits, 3), "echo": "echo" in got,
-         "split": max(ps) - min(ps) > SPLIT * err}
+         "split": spread > SPLIT * err}
     t["ok"] = t["fits"] >= FITS and not t["split"]                  # sayable at all
     t["agree"] = bool(t["ok"] and q and t["echo"] and t["low"] >= CALL)
     return t
