@@ -94,6 +94,7 @@ def record(fx: dict, th: dict) -> dict:
             "pick": call if D.get("call") else None, "lean": None if D.get("call") else call, "label": label,
             "story": kemi.story(S.reasons(th["threads"], S.about(sim.names(c["rule"])) if c else None, th["P1"]), label,
                                 D.get("score") or "", bool(D.get("call")), int(fx["fixture"]["id"])), "tunde": D.get("tunde"), "prediction": {"score": D.get("score")},
+            "fits": D.get("fits"), "considered": D.get("considered"),
             "reads": {"o": [g("1x2-home"), g("1x2-draw"), g("1x2-away")], "over": g("over-under-over-2-5"), "btts": g("gg-ng-yes")},
             "lam": [round(x, 2) for x in th["P1"]["g"]], "prof": [[round(x, 3) for x in k] for k in th["P1"]["prof"]],
             "lead": [round(x, 3) for x in th["P1"]["lead"]], "trail": [round(x, 3) for x in th["P1"]["trail"]],
@@ -132,6 +133,11 @@ def run(day: str | None = None) -> dict:
             recs[fid] = record(fx, brain.think(fx, quotes))
         except Exception as exc:
             print("cortex:", fx["teams"]["home"]["name"], "v", fx["teams"]["away"]["name"], repr(exc)[:200])
+    for fid, r in recs.items():                                     # the board's check: nothing that clashes goes out
+        why = None if fid in keep else pick.audit(r)
+        if why:
+            print("cortex: held", r["home"], "v", r["away"], why)
+            recs[fid] = {**r, "classification": "IRRELEVANT", "pick": None, "lean": None, "label": None, "held": why}
     doc = {"date": day, "generated_at": old.get("generated_at") if keep and not switch else now.isoformat(timespec="minutes"),
            "architecture": "cortex", "studied": len(recs), "pick_bar": pick.CALL,
            "fixtures": sorted(recs.values(), key=lambda r: r["kickoff"])}
@@ -223,7 +229,7 @@ def index() -> None:
 def grade(days_back: int = 3) -> None:
     from ..teams import match
     from ..timeline import actual, results_on
-    now, cache, W = datetime.now(timezone.utc), {}, learn.load()
+    now, cache, W, cal = datetime.now(timezone.utc), {}, learn.load(), pick.load_cal()
     untaught = not W["seen"]             # no lesson ever kept: matches already graded are read again for theirs
     for k in range(days_back, -1, -1):
         day = (datetime.now(TZ).date() - timedelta(days=k)).isoformat()
@@ -255,6 +261,11 @@ def grade(days_back: int = 3) -> None:
             for c in [r.get("pick"), r.get("lean"), *(r.get("options") or [])]:
                 if c and c.get("id") in pick.CATALOG:
                     c["result"] = sim.settle(F, pick.CATALOG[c["id"]]["rule"])
+            if not r.get("calibrated"):                 # each market learns how its said chances really landed
+                for o in r.get("options") or []:
+                    if o.get("result") in ("win", "lose") and o.get("p") is not None and o["id"] in pick.CATALOG:
+                        pick.calibrate(cal, o["p"], o["result"] == "win", o["id"])
+                r["calibrated"] = True
             if r.get("prediction"):
                 r["prediction"]["result"] = "win" if r["prediction"].get("score") == r["final_score"] else "lose"
             flat = {k: np.ravel(v)[0] for k, v in F.items()}
@@ -263,6 +274,7 @@ def grade(days_back: int = 3) -> None:
             changed = True
         if changed:
             learn.save(W)                       # first: a match marked graded is never read for its lesson again
+            pick.CAL_PATH.write_text(json.dumps(cal, indent=1))
             path.write_text(json.dumps(doc, indent=1, default=float))
             if json.loads((PICKS / "latest.json").read_text()).get("date") == day:
                 (PICKS / "latest.json").write_text(path.read_text())

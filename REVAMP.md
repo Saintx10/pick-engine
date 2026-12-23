@@ -8,7 +8,7 @@ Free only. One phase per reply; this file says where we are. A new session reads
 ## Phases
 1. [DONE] Audit: leagues, pick logic, data, agents, Finch. Plan below.
 2. [DONE] Leagues: one list of the leagues the brain reads, used by the board, every-match list, LIVE and Finch.
-3. [ ] Pick logic: rebuild the choice of a fixture's pick (rules below), with tests that catch clashes.
+3. [DONE] Pick logic: rebuild the choice of a fixture's pick (rules below), with tests that catch clashes.
 4. [ ] Story: rewrite how a match is told (short, plain, every claim tied to a number that backs the pick).
 5. [ ] Agents 24/7: each agent works on the worker's clock (every minute or hour), writes what it did; the app shows it live.
 6. [ ] Finch: rebuilt on the guide; its own odds for every market of a fixture, 1.20 and up; the five checks shown.
@@ -77,3 +77,13 @@ Working name "DOSSIER":
 - Each league is a house with its own banner colour and crest wall (Thrones, Dragons, Vikings).
 - Speed lines and lightning when a call lands live (The Flash).
 - Sharp tailored type and clean lines (Suits); calm clinical charts for the numbers (The Good Doctor).
+
+Phase 3 done (machine/cortex/pick.py rewritten):
+- All 1,630 selections (254 markets) go through the five checks: price 1.30-10; chance blended from Ledger,
+  Story and Echo, corrected by the market's own landing record (data/cortex/calibration.json, learned every night
+  from every settled option), met halfway by the bookmaker's fair chance; a call only when worth beats 1.02 after
+  the market's own error; Echo must have read it; split readings are never said.
+- No clashes: the predicted score is now the likeliest score of the match, and the pick and every ladder option
+  must land in it. audit() checks every record before the board goes out; a failing one is held, not shown.
+- Tests: 279 paired markets split every simulated match exactly once (catches any rule typo); a finished match
+  settles every market as the simulator reads it; value-only calls; split or unread markets never called.

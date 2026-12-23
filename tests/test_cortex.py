@@ -63,20 +63,69 @@ def test_story_threads_push_the_numbers_and_learned_weights_scale_them():
     assert story.kind((1.5, 1.4), "E0", False) == "league:even" and story.kind((2.8, 0.6), "UCL", True) == "cup:lopsided"
 
 
-def test_a_call_needs_all_three_readings_and_a_price_of_1_30():
-    F = sim.simulate(P, 4000)
+def test_every_paired_market_splits_every_match_exactly_once():
+    """Over/Under, Yes/No, Odd/Even, Home/Draw/Away at the same line: in every simulated match exactly one lands
+    (or the line voids both). A typo in any of the 1,630 rules fails here."""
+    import re
+    F = sim.simulate(P, 3000)
+    lead, env = re.compile(r"^(Over|Under|Yes|No|Home|Draw|Away|Odd|Even)\b\s*(.*)$"), {"__builtins__": {}}
+    groups = {}
+    for e in sim.CATALOG:
+        m = lead.match(e["selection"])
+        if m and sim.names(e["rule"]) <= F.keys():
+            groups.setdefault((e["market"], m.group(2)), {})[m.group(1)] = e
+    sets, n = [{"Over", "Under"}, {"Yes", "No"}, {"Odd", "Even"}, {"Home", "Draw", "Away"}], 0
+    for (mk, rest), d in groups.items():
+        if set(d) not in sets or "&" in mk + rest or rest.startswith("/") or "UP" in mk or " Or " in mk:
+            continue                                                         # combos and early payouts overlap by design
+        tot = sum(np.asarray(eval(e["rule"]["win"], env, F), int) for e in d.values())
+        push = next((np.asarray(eval(e["rule"]["push"], env, F), int) for e in d.values() if e["rule"].get("push")), 0)
+        assert (tot + push == 1).all(), (mk, rest)
+        n += 1
+    assert n > 250
+
+
+def test_a_finished_match_settles_every_market_as_the_simulator_reads_it():
+    F = sim.simulate(P, 50, seed=11)
     R = sim.read(F)
-    q = lambda p, book="SportyBet": {"best": p, "book": book}
-    home = R["1x2-home"][0]
-    quotes = {"1x2-home": q(round(1.15 / home, 2)), "1x2-draw": q(1.2)}          # the draw is under the 1.30 floor
-    D = pick.decide(R, R, R, quotes, F)
-    assert D["call"] and D["id"] == "1x2-home" and D["price"] >= pick.FLOOR
-    assert all(t["price"] >= pick.FLOOR for t in D["thoughts"])
-    doubt = {**R, "1x2-home": (home * 0.8, 0.0)}                                 # Echo doubts it
-    D = pick.decide(R, R, doubt, quotes, F)
-    assert not D["call"] and D["thoughts"][0]["doubter"] == "echo"
-    hg, ag = (int(x) for x in pick.score(F, "1x2-home").split("-"))
-    assert hg > ag
+    for i in (0, 17, 42):
+        one = {k: v[i:i + 1] for k, v in F.items()}
+        for cid in R:
+            got = sim.settle(one, pick.CATALOG[cid]["rule"])
+            w = np.asarray(eval(pick.CATALOG[cid]["rule"]["win"], {"__builtins__": {}}, one), bool)[0]
+            assert got in ("win", "lose", "push") and (got == "win") <= w
+
+
+def _priced(R, cut=1.0):
+    """Every market priced at its fair odds times cut (cut > 1: the bookmaker is generous)."""
+    return {k: {"best": round(cut * (1 - v[1]) / v[0], 2), "book": "SportyBet"} for k, v in R.items() if v[0] > 0.02}
+
+
+def test_the_five_checks_call_only_real_value_and_never_clash_with_the_score():
+    F = sim.simulate(P, 6000)
+    R = sim.read(F)
+    D = pick.decide(R, R, R, _priced(R, 0.95), F)                            # a normal bookmaker: nothing is value
+    assert not D["call"] and D["id"] and D["considered"] > 50
+    D = pick.decide(R, R, R, _priced(R, 1.25), F)                            # a generous one: value everywhere
+    assert D["call"] and pick.FLOOR <= D["price"] <= pick.TOP and D["low"] >= pick.CALL
+    h, a = (int(x) for x in D["score"].split("-"))
+    at = (F["hg"] == h) & (F["ag"] == a)
+    from collections import Counter
+    assert Counter(zip(F["hg"].tolist(), F["ag"].tolist())).most_common(1)[0][0] == (h, a)   # the likeliest score
+    for t in [D, *D["ladder"]]:                                             # the pick and its ladder all land in it
+        assert pick._wins(F, t["id"])[at].mean() >= pick.FITS
+
+
+def test_a_split_brain_or_no_real_match_evidence_is_never_a_call():
+    F = sim.simulate(P, 6000)
+    R = sim.read(F)
+    q = _priced(R, 1.25)
+    D = pick.decide(R, R, {}, q, F)                                          # Echo could not read it: lean only
+    assert not D["call"] and D["id"]
+    D0 = pick.decide(R, R, R, q, F)
+    split = {**R, D0["id"]: (R[D0["id"]][0] * 0.4, R[D0["id"]][1])}           # Echo strongly disagrees on the call
+    D = pick.decide(R, R, split, q, F)
+    assert D["id"] != D0["id"] or not D["call"]
 
 
 def test_without_any_bookmaker_the_machine_prices_it_itself():
@@ -84,6 +133,25 @@ def test_without_any_bookmaker_the_machine_prices_it_itself():
     R = sim.read(F)
     D = pick.decide(R, R, R, {}, F)
     assert D["id"] and D["book"] is None and not D["call"] and D["price"] >= pick.FLOOR
+
+
+def test_markets_learn_how_their_chances_really_landed():
+    doc = {}
+    for i in range(200):
+        pick.calibrate(doc, 0.6, i % 2 == 0, "1x2-home")                     # said 6 in 10, landed 5 in 10
+    pick.CAL.clear(); pick.CAL.update(doc)
+    try:
+        assert -0.09 < pick.bias("1X2") < -0.07 and pick.error("1x2-home", 0.5, 0) > pick.error("gg-ng-yes", 0.5, 0)
+    finally:
+        pick.CAL.clear(); pick.CAL.update(pick.load_cal())
+
+
+def test_the_board_check_holds_anything_that_clashes():
+    good = {"classification": "RELEVANT", "pick": {"id": "1x2-home", "min_odds": 1.6}, "fits": 0.7, "ladder": []}
+    assert pick.audit(good) is None and pick.audit({"pick": None, "lean": None}) is None
+    assert pick.audit({**good, "fits": 0.2}) and pick.audit({**good, "classification": "IRRELEVANT"})
+    assert pick.audit({**good, "pick": {"id": "1x2-home", "min_odds": 1.1}})
+    assert pick.audit({**good, "ladder": [{"id": "1x2-home"}]}) and pick.audit({**good, "pick": {"id": "nope", "min_odds": 2}})
 
 
 def test_echo_finds_matches_priced_alike():
@@ -160,7 +228,7 @@ def test_the_night_run_publishes_once_and_freezes(monkeypatch, tmp_path):
     doc = R.run("2026-12-21")
     assert doc["architecture"] == "cortex" and len(doc["fixtures"]) == 2
     r = doc["fixtures"][0]
-    assert (r["pick"] or r["lean"])["min_odds"] >= 1.30 and r["prediction"]["score"] and "ends" in r["story"]
+    assert (r["pick"] or r["lean"])["min_odds"] >= 1.30 and r["prediction"]["score"] in r["story"]
     board = __import__("json").loads((tmp_path / "app" / "latest.json").read_text())
     assert board["matches"] == 2 and len(board["fixtures"]) + len(board["irrelevant"]) == 2 and board["note"]["title"]
     assert all(x["odds"] >= 1.30 and "%" not in (x["story"] or "") for x in board["fixtures"] + board["irrelevant"])
