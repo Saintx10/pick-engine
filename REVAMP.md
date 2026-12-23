@@ -10,7 +10,7 @@ Free only. One phase per reply; this file says where we are. A new session reads
 2. [DONE] Leagues: one list of the leagues the brain reads, used by the board, every-match list, LIVE and Finch.
 3. [DONE] Pick logic: rebuild the choice of a fixture's pick (rules below), with tests that catch clashes.
 4. [ ] Story: rewrite how a match is told (short, plain, every claim tied to a number that backs the pick).
-5. [ ] Agents 24/7: each agent works on the worker's clock (every minute or hour), writes what it did; the app shows it live.
+5. [DONE] Agents 24/7: each agent works on the worker's clock (every minute or hour), writes what it did; the app shows it live.
 6. [ ] Finch: rebuilt on the guide; its own odds for every market of a fixture, 1.20 and up; the five checks shown.
 7. [ ] Interface: delete every screen, style and icon; build the new design from scratch (concept below).
 8. [ ] Test everything (unit tests, browser on the live data, a full night run), merge, deploy, confirm live.
@@ -93,3 +93,10 @@ numbers that chose the answer, in this order: the call or lean and its price; ho
 price needs, as counts ("12 in 20 ... needs 11 in 20", never percentages); what each side should do, by name;
 the strongest threads; the likeliest score, which the pick always lands in; for a lean, the one check it missed.
 pick.audit() holds any record whose story does not name its pick and score, or shows a percentage.
+
+Phase 5 done (worker/mind.js): the five agents already worked every minute in the worker (one round a minute, each
+on its beat: Ade and Bisi 5 min, Tunde 10, Kemi 15, Femi 30); they looked asleep because unchanged news left no
+trace. Now the same line again moves its time on, every round says something (even "nothing new"), and
+/api/mind crew.<agent> carries every, last_round, rounds_today, on (missed fewer than three rounds) and the last
+8 lines. tests/test_mind.py runs a whole day of minute beats on a real SQLite: all five on, all day.
+The app shows this in phase 7.
