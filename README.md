@@ -34,7 +34,7 @@ he has been gone the surer that is (the brain measures this itself). Someone sen
 injury list as well. Before kickoff: the real line-ups. (Tried and thrown out: betting sites keep offering injured players, so they tell us nothing.)
 
 ## The exam (`store/exam.json`)
-Studied up to 30 June 2024, then faced every league match to 23 December 2026: 10,088 picks landed, 3,631 missed.
+Studied up to 30 June 2024, then faced every league match to 23 December 2026: 10,028 picks landed, 3,672 missed.
 Good judgement is not proof of a profit: past prices have not shown one.
 
 ## Run
