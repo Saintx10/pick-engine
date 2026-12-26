@@ -7453,7 +7453,8 @@
       "Under 2.5"
      ],
      "odds": 1.12,
-     "weight": 189
+     "weight": 189,
+     "result": "won"
     },
     {
      "bet": "home_corners_over35",
@@ -7465,7 +7466,8 @@
       "Over 3.5"
      ],
      "odds": 1.19,
-     "weight": 281
+     "weight": 281,
+     "result": "won"
     },
     {
      "bet": "h2_home_draw",
@@ -7477,7 +7479,8 @@
       "Home or Draw"
      ],
      "odds": 1.3,
-     "weight": 357
+     "weight": 357,
+     "result": "won"
     },
     {
      "bet": "away_under15",
@@ -7489,7 +7492,8 @@
       "Under 1.5"
      ],
      "odds": 1.51,
-     "weight": 521
+     "weight": 521,
+     "result": "won"
     },
     {
      "bet": "both",
@@ -7501,7 +7505,8 @@
       "Yes"
      ],
      "odds": 1.56,
-     "weight": 632
+     "weight": 632,
+     "result": "lost"
     }
    ],
    "clubs": {
@@ -7554,8 +7559,8 @@
     "h": "Robin Mirisola",
     "a": "Norman Bassette"
    },
-   "result": null,
-   "final": null,
+   "result": "won",
+   "final": "0-0",
    "made": "2026-12-26T14:38+01:00",
    "site_path": "Belgium/Pro_League/Oud-Heverlee_Leuven_vs_KVC_Westerlo/sr:match:72366524",
    "late": {
@@ -8846,7 +8851,7 @@
       "",
       "Draw or Away"
      ],
-     "odds": 1.12,
+     "odds": 1.13,
      "weight": 152
     },
     {
@@ -8906,7 +8911,7 @@
       "total=5.5",
       "Under 5.5"
      ],
-     "odds": 1.28,
+     "odds": 1.26,
      "weight": 288
     },
     {
@@ -8918,7 +8923,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.24,
+     "odds": 1.25,
      "weight": 291
     },
     {
@@ -8930,7 +8935,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.24,
+     "odds": 1.25,
      "weight": 309
     },
     {
@@ -8954,7 +8959,7 @@
       "goalnr=1",
       "Away"
      ],
-     "odds": 1.41,
+     "odds": 1.42,
      "weight": 405
     },
     {
@@ -8978,7 +8983,7 @@
       "",
       "Away"
      ],
-     "odds": 1.46,
+     "odds": 1.48,
      "weight": 521
     },
     {
@@ -8990,7 +8995,7 @@
       "total=4.5",
       "Under 4.5"
      ],
-     "odds": 1.53,
+     "odds": 1.51,
      "weight": 548
     },
     {
@@ -9002,7 +9007,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.47,
+     "odds": 1.48,
      "weight": 575
     },
     {
@@ -9364,7 +9369,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.51,
+     "odds": 1.53,
      "weight": 521
     },
     {
@@ -9376,7 +9381,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.46,
+     "odds": 1.47,
      "weight": 521
     },
     {
@@ -9388,7 +9393,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.29,
+     "odds": 1.3,
      "weight": 521
     },
     {
@@ -9412,7 +9417,7 @@
       "goalnr=1",
       "Away"
      ],
-     "odds": 1.62,
+     "odds": 1.63,
      "weight": 604
     },
     {
@@ -9589,5 +9594,5 @@
    "odds": 1.56
   }
  },
- "priced": "2026-12-26T20:01+01:00"
+ "priced": "2026-12-26T20:16+01:00"
 }
