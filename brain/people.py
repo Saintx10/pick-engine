@@ -28,6 +28,28 @@ PEOPLE = STORE / "people"
 STAT = {"totalGoals": "g", "goalAssists": "as", "totalShots": "sh", "shotsOnTarget": "st", "foulsCommitted": "f", "yellowCards": "y", "redCards": "r"}
 
 
+STYLE = {"possessionPct": "ball", "totalPasses": "passes", "accuratePasses": "passes_ok", "totalLongBalls": "long", "totalCrosses": "crosses", "totalTackles": "tackles",
+         "interceptions": "steals", "totalClearance": "clear", "offsides": "offside", "saves": "saves", "blockedShots": "blocked"}
+
+
+def style(d: dict) -> dict:
+    """How each side played, where it was measured (ESPN writes 0 for what it never counted)"""
+    out = {}
+    for t in (d.get("boxscore") or {}).get("teams") or []:
+        v = {}
+        for x in t.get("statistics") or []:
+            if x.get("name") in STYLE:
+                try:
+                    v[STYLE[x["name"]]] = float(x.get("displayValue") or 0)
+                except ValueError:
+                    pass
+        if v.get("ball"):
+            if not v.get("passes"):                                              # no detailed count in this match
+                v = {k: v[k] for k in ("ball", "offside", "saves", "blocked") if k in v}
+            out[t.get("homeAway", "home")[0]] = v
+    return out if len(out) == 2 else {}
+
+
 def line(pos: str) -> str:
     """ESPN's position code -> G, D, M, F, or '' for the bench"""
     p = (pos or "").upper()
@@ -55,6 +77,7 @@ def boil(d: dict, slug: str) -> dict | None:
             (xi if x.get("starter") else bench).append(who)
             out["names"][a["id"]] = a.get("displayName")
         out[s[0]] = {"team": r["team"]["displayName"], "shape": r.get("formation"), "xi": xi, "bench": bench}
+    out["style"] = style(d)
     ev = {"goals": [], "cards": [], "pens": []}
     for k in d.get("keyEvents") or []:
         t, m = (k.get("type") or {}).get("text") or "", (k.get("clock") or {}).get("value")
@@ -98,7 +121,7 @@ def page(slug: str, eid: str) -> dict | None:
 def held() -> set:
     out = set()
     for p in PEOPLE.glob("*.json.gz"):
-        out |= {r["id"] for r in json.loads(gzip.decompress(p.read_bytes()))["matches"]}
+        out |= {r["id"] for r in json.loads(gzip.decompress(p.read_bytes()))["matches"] if "style" in r}
     return out
 
 
@@ -190,13 +213,16 @@ def enrich(m: pd.DataFrame) -> pd.DataFrame:
             at[h, a, d + k] = i
     m = m.copy()
     m["rec"] = [at.get((h, a, d.toordinal()), -1) for h, a, d in zip(m.home, m.away, m.date)]
-    cols = {k: np.full(len(m), np.nan) for k in ("k1h", "k1a", "b1h", "b1a", "lateh", "latea", "first")}
+    cols = {k: np.full(len(m), np.nan) for k in ("k1h", "k1a", "b1h", "b1a", "lateh", "latea", "first", *[k + s for k in STYLE.values() for s in "ha"])}
     ref = m["ref"].tolist() if "ref" in m else [None] * len(m)
     for i, j in enumerate(m.rec):
         if j < 0:
             continue
         r = R[j]
         ref[i] = r["ref"] or ref[i]
+        for s in "ha":
+            for k, v in ((r.get("style") or {}).get(s) or {}).items():
+                cols[k + s][i] = v
         g = r["goals"]
         if len(g) == m.hg.iat[i] + m.ag.iat[i]:
             cols["first"][i] = 0 if not g else 1 if g[0][2] == "h" else 2

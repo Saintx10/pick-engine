@@ -21,7 +21,8 @@ import pandas as pd
 import torch
 
 from . import choose as C
-from . import collect, people
+from . import clubs as towns
+from . import collect, people, portrait
 from . import markets as K
 from .collect import ROOT, STORE
 from .learn import LIBRARY, earned, minds, usual
@@ -54,6 +55,9 @@ def think(fx: list[dict], m: pd.DataFrame) -> list[dict]:
     maybe, sure, ref = (torch.from_numpy(np.stack([w[k] for w in who])) for k in ("maybe", "sure", "ref"))
     late = np.array([w["late"] for w in who])
     p, n, nor = torch.from_numpy(x["price"]), torch.from_numpy(x["neutral"]), torch.from_numpy(H.normal[c.numpy()].astype("float32"))
+    tab, men, art = H.town
+    rnd = torch.from_numpy(np.stack([towns.around(tab, men, art, r["comp"], towns.season_of(r["comp"], day.date()), r["home"], r["away"], day.date().toordinal()) for r in fx]))
+    known = portrait.paint(m, H.house, H.town, day.date())
     lib = int((m.date < pd.Timestamp(LIBRARY)).sum())
     said, memory, cells, whatif = [], [], [], {}
     with torch.no_grad():
@@ -63,7 +67,7 @@ def think(fx: list[dict], m: pd.DataFrame) -> list[dict]:
             S1 = torch.where(torch.from_numpy(met[h])[:, None], S[h], born)
             S2 = torch.where(torch.from_numpy(met[a])[:, None], S[a], born)
             g = torch.from_numpy(np.concatenate([gaps(last[h], d), gaps(last[a], d)], 1))
-            ask = lambda s1=S1, s2=S2, g=g, n=n, p=p, w=maybe, r=ref * 0: net.judge(s1, s2, c, g, n, p, nor, w, r)
+            ask = lambda s1=S1, s2=S2, g=g, n=n, p=p, w=maybe, r=ref * 0, o=rnd: net.judge(s1, s2, c, g, n, p, nor, w, r, o)
             eyes, told = ask(p=p * 0), ask()
             full = ask(w=sure, r=ref)
             said += [C.chances(*eyes[:2]), C.chances(*told[:2])] + ([C.chances(*full[:2])] if late.any() else [])
@@ -72,7 +76,8 @@ def think(fx: list[dict], m: pd.DataFrame) -> list[dict]:
             plain = torch.stack([ordinary(S, last, met, H, int(k), d, net) for k in c])
             week = torch.from_numpy(np.tile(gaps(np.array([d - 7]), d), (len(f), 2)))
             for k, q in {"home": ask(s1=plain, p=p * 0), "away": ask(s2=plain, p=p * 0), "ground": ask(n=1 - n, p=p * 0), "rest": ask(g=week, p=p * 0),
-                         "missing": ask(w=torch.cat([maybe[:, :0], maybe * torch.tensor(([0.] * 6 + [1., 1.]) * 2)], 1), p=p * 0), "own": eyes, "all": told}.items():
+                         "missing": ask(w=torch.cat([maybe[:, :0], maybe * torch.tensor(([0.] * 6 + [1., 1.]) * 2)], 1), p=p * 0), "table": ask(o=rnd * torch.tensor(([0.] * 5 + [1.] * 3) * 2 + [1.] * 3), p=p * 0), "manager": ask(o=rnd * torch.tensor(([1.] * 5 + [0.] * 3) * 2 + [1.] * 3), p=p * 0),
+                         "journey": ask(o=rnd * torch.tensor([1.] * 16 + [0.] * 3), p=p * 0), "own": eyes, "all": told}.items():
                 whatif.setdefault(k, []).append(C.chances(*q[:2]))
     whatif = {k: np.mean(v, 0) for k, v in whatif.items()}
     may = np.tile(earned(), (len(fx), 1))                            # only subjects it has proved itself on...
@@ -89,13 +94,14 @@ def think(fx: list[dict], m: pd.DataFrame) -> list[dict]:
         fs = lambda z: np.bincount((K.h1 + K.h2) * 20 + K.a1 + K.a2, z, 400)
         inside = K.meaning(*C.SITE[s])
         t = int(fs(cells[i] * (inside[1] if inside[0] == "goals" else 1)).argmax())      # the final score it pictures with the pick landing
-        push = {k: float(whatif["own"][i, b] - whatif[k][i, b]) for k in ("home", "away", "ground", "rest", "missing")}
+        push = {k: float(whatif["own"][i, b] - whatif[k][i, b]) for k in ("home", "away", "ground", "rest", "missing", "table", "manager", "journey")}
         push["price"] = float(whatif["all"][i, b] - whatif["own"][i, b])
         out.append({"id": r["id"], "kickoff": r["ko"].isoformat(timespec="minutes"), "league": r["league"], "slug": r["slug"], "home": r["show_h"], "away": r["show_a"],
                     "club_h": r["home"], "club_a": r["away"], "logo_h": r.get("logo_h"), "logo_a": r.get("logo_a"),
                     "pick": C.SAY[s].format(**name), "bet": s, "about": str(C.FAMILY[b]), "market": dict(zip(("id", "line", "pick"), C.SITE[s])),
                     "firm": bool(firm[i]), "score": f"{t // 20}-{t % 20}", "odds": ((r.get("site") or {}).get(C.SITE[s]) or (None,))[0],
-                    **argue(r, name, b, push, juries[:, i, b], i, whatif, who[i], m), "standing": [n for n, z in zip(C.NAMES, stands[i]) if z], "missing": who[i]["names"], "watch": who[i]["watch"],
+                    **argue(r, name, b, push, juries[:, i, b], i, whatif, who[i], m, [known.get(r["home"]), known.get(r["away"])], rnd[i].numpy()), "standing": [n for n, z in zip(C.NAMES, stands[i]) if z], "clubs": {z: {q: k[q] for q in ("now", "manager", "in_charge_since", "how_they_play", "how_they_fare")} if (k := known.get(r[y])) and k["league"] == r["league"] else None for z, y in (("h", "home"), ("a", "away"))},
+                    "missing": who[i]["names"], "watch": who[i]["watch"],
                     "result": None, "final": None, "made": datetime.now(TZ).isoformat(timespec="minutes")})
     return out
 
@@ -158,7 +164,7 @@ def listed(x: list[str]) -> str:
     return x[0] if len(x) == 1 else ", ".join(x[:-1]) + " and " + x[-1]
 
 
-def argue(r, name, b, push, past, i, whatif, who, m) -> dict:
+def argue(r, name, b, push, past, i, whatif, who, m, known, near) -> dict:
     """The case for the pick, the case against it, and what would change its mind. The order comes from asking the brain "what if
     this were different?"; the words are facts anyone can check."""
     def say(k: str) -> str | None:
@@ -180,6 +186,15 @@ def argue(r, name, b, push, past, i, whatif, who, m) -> dict:
         if k == "missing":
             z = [f"{name[s]} are without {listed([p['name'] for p in who['names'][s][:3]])}" for s in "ha" if who["names"].get(s)]
             return "; ".join(z) or None
+        same = all(z and z["league"] == r["league"] for z in known)
+        if k == "table":
+            return f"The table: {name['h']} are {known[0]['now']}; {name['a']} are {known[1]['now']}" if same else None
+        if k == "manager":
+            new = [f"{z['manager']} has only been in charge of {name[s]} since {z['in_charge_since']}" for z, s in zip(known, "ha") if z and z["in_charge_since"] and (r["ko"].date() - datetime.fromisoformat(z["in_charge_since"]).date()).days < 90]
+            return "; ".join(new) or None
+        if k == "journey":
+            km = float(np.expm1(near[17] * 7)) if near[16] else None
+            return None if km is None else "They are neighbours: a local derby" if km < 20 else f"{name['a']} travel about {round(km, -2 if km >= 1000 else -1):.0f} km" if km > 300 else None
         return {"price": "The bookmakers see it the same way" if push["price"] > 0 else "The bookmakers are less convinced"}[k]
     order = sorted(push, key=lambda k: -abs(push[k]))
     good = [s for k in order if push[k] >= .02 and (s := say(k))][:4]
@@ -293,11 +308,14 @@ def main() -> None:
     if not a.no_collect or not (STORE / "matches.csv.gz").exists():
         print("collected", len(collect.build()), "matches")
         print("read", people.fill(say=lambda *z, **k: None), "new match pages")
+        towns.refresh(load())
     m = load()
     print("graded", grade(m))
     pick_day(a.day, m)
     pick_day((pd.Timestamp(a.day) + pd.Timedelta(days=1)).date().isoformat(), m, before=6)      # the Americas play while Lagos sleeps
     publish(a.day)
+    H = History(m)
+    print("portraits of", len(portrait.write(m, H.house, H.town)), "clubs")
     for t in collect.TROUBLE[:20]:
         print("trouble:", t)
 

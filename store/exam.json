@@ -2,16 +2,16 @@
  "studied_until": "2024-07-01",
  "exam_to": "2026-12-23",
  "leagues": {
-  "landed": 10028,
-  "missed": 3672
+  "landed": 10025,
+  "missed": 3669
  },
  "europe": {
-  "landed": 1040,
-  "missed": 344
+  "landed": 1035,
+  "missed": 351
  },
  "nations": {
-  "landed": 2177,
-  "missed": 448
+  "landed": 2163,
+  "missed": 458
  },
  "open_matches": {
   "landed": 0,
@@ -19,383 +19,467 @@
  },
  "chosen_from": {
   "result": {
-   "landed": 5280,
-   "missed": 1782
+   "landed": 4448,
+   "missed": 1487
   },
   "goals": {
-   "landed": 2567,
-   "missed": 843
+   "landed": 2371,
+   "missed": 731
+  },
+  "halves": {
+   "landed": 1184,
+   "missed": 503
   },
   "corners": {
-   "landed": 915,
-   "missed": 492
+   "landed": 743,
+   "missed": 330
   },
   "cards": {
    "landed": 601,
-   "missed": 281
+   "missed": 307
   },
   "shots": {
-   "landed": 481,
-   "missed": 168
+   "landed": 535,
+   "missed": 235
   },
   "timing": {
-   "landed": 184,
-   "missed": 106
+   "landed": 143,
+   "missed": 76
   }
  },
  "subjects": {
   "result": {
-   "landed": 9987,
-   "missed": 3750,
+   "landed": 10035,
+   "missed": 3702,
    "earned": true
   },
   "goals": {
-   "landed": 10488,
-   "missed": 3249,
+   "landed": 10498,
+   "missed": 3239,
    "earned": true
   },
   "halves": {
-   "landed": 9999,
-   "missed": 3649,
-   "earned": false
+   "landed": 10066,
+   "missed": 3582,
+   "earned": true
   },
   "corners": {
-   "landed": 9427,
-   "missed": 4134,
+   "landed": 9468,
+   "missed": 4093,
    "earned": true
   },
   "cards": {
-   "landed": 9656,
-   "missed": 3992,
+   "landed": 9740,
+   "missed": 3908,
    "earned": true
   },
   "shots": {
-   "landed": 9320,
-   "missed": 4241,
+   "landed": 9319,
+   "missed": 4242,
    "earned": true
   },
   "timing": {
-   "landed": 9148,
-   "missed": 4179,
+   "landed": 9262,
+   "missed": 4107,
    "earned": true
   }
  },
  "by_league": {
   "BRA": {
-   "landed": 704,
-   "missed": 291
+   "landed": 733,
+   "missed": 263
   },
   "USA": {
-   "landed": 964,
-   "missed": 342
+   "landed": 951,
+   "missed": 354
   },
   "MEX": {
-   "landed": 631,
-   "missed": 201
+   "landed": 628,
+   "missed": 195
   },
   "ARG": {
-   "landed": 914,
-   "missed": 411
+   "landed": 883,
+   "missed": 444
   },
   "B1": {
-   "landed": 559,
-   "missed": 199
-  },
-  "SC0": {
-   "landed": 423,
-   "missed": 144
-  },
-  "E1": {
-   "landed": 988,
-   "missed": 379
-  },
-  "N1": {
-   "landed": 545,
-   "missed": 218
-  },
-  "P1": {
-   "landed": 589,
-   "missed": 157
-  },
-  "T1": {
-   "landed": 591,
+   "landed": 557,
    "missed": 201
   },
+  "SC0": {
+   "landed": 421,
+   "missed": 146
+  },
+  "E1": {
+   "landed": 967,
+   "missed": 401
+  },
+  "N1": {
+   "landed": 553,
+   "missed": 210
+  },
+  "P1": {
+   "landed": 593,
+   "missed": 153
+  },
+  "T1": {
+   "landed": 615,
+   "missed": 177
+  },
   "SP1": {
-   "landed": 681,
-   "missed": 252
+   "landed": 694,
+   "missed": 239
   },
   "E0": {
-   "landed": 652,
-   "missed": 268
+   "landed": 659,
+   "missed": 261
   },
   "F1": {
-   "landed": 563,
-   "missed": 175
+   "landed": 560,
+   "missed": 178
   },
   "I1": {
-   "landed": 677,
-   "missed": 243
+   "landed": 665,
+   "missed": 255
   },
   "D1": {
-   "landed": 547,
-   "missed": 191
+   "landed": 546,
+   "missed": 192
   }
  },
  "claims": {
   "draw_away": {
-   "landed": 1884,
-   "missed": 685
+   "landed": 1466,
+   "missed": 509
   },
   "home": {
-   "landed": 1376,
-   "missed": 543
+   "landed": 1303,
+   "missed": 499
   },
   "home_draw": {
-   "landed": 1505,
-   "missed": 315
+   "landed": 1208,
+   "missed": 258
   },
   "home_under25": {
-   "landed": 657,
-   "missed": 113
+   "landed": 730,
+   "missed": 124
   },
   "away": {
-   "landed": 515,
-   "missed": 239
+   "landed": 471,
+   "missed": 221
   },
-  "home_over05": {
-   "landed": 347,
-   "missed": 118
+  "h1_draw_away": {
+   "landed": 310,
+   "missed": 133
   },
   "away_under15": {
-   "landed": 314,
-   "missed": 145
+   "landed": 295,
+   "missed": 134
+  },
+  "home_either": {
+   "landed": 264,
+   "missed": 130
   },
   "away_over05": {
-   "landed": 295,
-   "missed": 119
+   "landed": 222,
+   "missed": 100
+  },
+  "home_over05": {
+   "landed": 220,
+   "missed": 63
   },
   "home_corners_under55": {
-   "landed": 239,
-   "missed": 149
+   "landed": 173,
+   "missed": 99
   },
   "home_under15": {
-   "landed": 178,
-   "missed": 109
+   "landed": 165,
+   "missed": 85
   },
-  "corners_home": {
-   "landed": 158,
-   "missed": 89
-  },
-  "away_under25": {
-   "landed": 222,
-   "missed": 24
-  },
-  "cards_over45": {
-   "landed": 136,
-   "missed": 87
-  },
-  "away_corners_over35": {
-   "landed": 142,
-   "missed": 80
-  },
-  "goals_under45": {
-   "landed": 172,
-   "missed": 45
-  },
-  "cards_over25": {
-   "landed": 172,
-   "missed": 36
+  "away_either": {
+   "landed": 171,
+   "missed": 78
   },
   "goals_under35": {
-   "landed": 149,
-   "missed": 49
+   "landed": 173,
+   "missed": 57
   },
-  "home_over15": {
-   "landed": 128,
-   "missed": 60
+  "corners_home": {
+   "landed": 162,
+   "missed": 61
+  },
+  "cards_over45": {
+   "landed": 134,
+   "missed": 78
+  },
+  "away_under25": {
+   "landed": 195,
+   "missed": 16
   },
   "cards_over35": {
-   "landed": 116,
-   "missed": 49
+   "landed": 129,
+   "missed": 70
   },
-  "home_corners_over35": {
-   "landed": 115,
-   "missed": 40
+  "h2_draw_away": {
+   "landed": 137,
+   "missed": 51
   },
-  "shots_over225": {
-   "landed": 115,
-   "missed": 33
+  "goals_under45": {
+   "landed": 152,
+   "missed": 36
   },
-  "home_corners_over45": {
-   "landed": 90,
-   "missed": 38
-  },
-  "away_cards_over25": {
-   "landed": 70,
+  "home_over15": {
+   "landed": 118,
    "missed": 50
   },
+  "h1_home_draw": {
+   "landed": 126,
+   "missed": 37
+  },
+  "home_corners_over35": {
+   "landed": 119,
+   "missed": 27
+  },
+  "away_corners_over35": {
+   "landed": 91,
+   "missed": 55
+  },
+  "fouls_under255": {
+   "landed": 80,
+   "missed": 45
+  },
+  "away_cards_over25": {
+   "landed": 68,
+   "missed": 42
+  },
+  "cards_over25": {
+   "landed": 89,
+   "missed": 21
+  },
   "sot_under95": {
-   "landed": 96,
+   "landed": 84,
    "missed": 23
   },
-  "first_home": {
-   "landed": 61,
-   "missed": 48
+  "home_corners_over45": {
+   "landed": 75,
+   "missed": 31
   },
-  "h1_corners_under55": {
-   "landed": 67,
-   "missed": 22
-  },
-  "away_cards_over15": {
-   "landed": 59,
-   "missed": 19
-  },
-  "goals_under25": {
-   "landed": 34,
-   "missed": 32
+  "h2_over05": {
+   "landed": 54,
+   "missed": 28
   },
   "home_cards_over15": {
-   "landed": 35,
+   "landed": 49,
    "missed": 30
   },
-  "away_corners_under45": {
-   "landed": 43,
+  "h1_under15": {
+   "landed": 53,
    "missed": 20
   },
-  "sot_under85": {
-   "landed": 51,
-   "missed": 12
-  },
-  "fouls_over255": {
-   "landed": 32,
-   "missed": 22
-  },
-  "h1_cards_over05": {
-   "landed": 34,
-   "missed": 19
-  },
-  "corners_under115": {
+  "goals_under25": {
    "landed": 37,
-   "missed": 13
+   "missed": 36
+  },
+  "away_cards_over15": {
+   "landed": 53,
+   "missed": 18
   },
   "shots_under245": {
-   "landed": 31,
-   "missed": 15
-  },
-  "away_corners_over45": {
-   "landed": 20,
+   "landed": 43,
    "missed": 24
   },
-  "shots_under265": {
-   "landed": 31,
-   "missed": 12
-  },
-  "corners_away": {
-   "landed": 18,
-   "missed": 24
-  },
-  "both": {
-   "landed": 31,
-   "missed": 11
-  },
-  "away_corners_under55": {
-   "landed": 37,
-   "missed": 4
-  },
-  "shots_over245": {
-   "landed": 31,
-   "missed": 10
-  },
-  "goals_over15": {
-   "landed": 28,
-   "missed": 12
+  "h2_home_draw": {
+   "landed": 50,
+   "missed": 16
   },
   "fouls_over235": {
+   "landed": 38,
+   "missed": 27
+  },
+  "fouls_over255": {
+   "landed": 42,
+   "missed": 23
+  },
+  "h1_corners_under55": {
+   "landed": 48,
+   "missed": 16
+  },
+  "shots_over245": {
+   "landed": 47,
+   "missed": 17
+  },
+  "shots_under265": {
+   "landed": 45,
+   "missed": 13
+  },
+  "h1_cards_under15": {
+   "landed": 32,
+   "missed": 24
+  },
+  "sot_under85": {
+   "landed": 36,
+   "missed": 20
+  },
+  "fouls_over215": {
+   "landed": 35,
+   "missed": 16
+  },
+  "home_cards_over25": {
+   "landed": 28,
+   "missed": 21
+  },
+  "shots_over225": {
+   "landed": 34,
+   "missed": 10
+  },
+  "away_corners_under45": {
+   "landed": 29,
+   "missed": 15
+  },
+  "cards_over55": {
+   "landed": 24,
+   "missed": 13
+  },
+  "both": {
+   "landed": 23,
+   "missed": 14
+  },
+  "h1_cards_over05": {
+   "landed": 23,
+   "missed": 13
+  },
+  "goals_over15": {
    "landed": 26,
    "missed": 9
   },
-  "fouls_under255": {
-   "landed": 19,
-   "missed": 12
-  },
-  "h1_corners_under45": {
-   "landed": 19,
-   "missed": 12
-  },
-  "fouls_over215": {
+  "first_home": {
    "landed": 20,
-   "missed": 9
+   "missed": 14
+  },
+  "corners_under115": {
+   "landed": 27,
+   "missed": 7
+  },
+  "away_corners_over45": {
+   "landed": 13,
+   "missed": 15
+  },
+  "corners_away": {
+   "landed": 16,
+   "missed": 12
   },
   "sot_over75": {
-   "landed": 16,
-   "missed": 5
+   "landed": 22,
+   "missed": 4
   },
-  "sot_over85": {
-   "landed": 11,
-   "missed": 3
+  "away_corners_under55": {
+   "landed": 24,
+   "missed": 1
   },
-  "away_over15": {
-   "landed": 8,
+  "fouls_under235": {
+   "landed": 14,
+   "missed": 9
+  },
+  "away_cards_under25": {
+   "landed": 10,
+   "missed": 7
+  },
+  "h1_cards_under25": {
+   "landed": 10,
    "missed": 4
   },
   "corners_under105": {
-   "landed": 6,
-   "missed": 6
-  },
-  "cards_over55": {
-   "landed": 6,
+   "landed": 9,
    "missed": 5
   },
-  "home_cards_over25": {
-   "landed": 6,
+  "h1_corners_under45": {
+   "landed": 9,
    "missed": 5
   },
-  "home_corners_over55": {
-   "landed": 6,
-   "missed": 3
+  "away_over15": {
+   "landed": 7,
+   "missed": 5
+  },
+  "cards_under55": {
+   "landed": 8,
+   "missed": 4
+  },
+  "h2_under15": {
+   "landed": 7,
+   "missed": 2
+  },
+  "goals_over25": {
+   "landed": 7,
+   "missed": 1
+  },
+  "h2_over15": {
+   "landed": 5,
+   "missed": 2
+  },
+  "sot_over85": {
+   "landed": 7,
+   "missed": 0
   },
   "sot_under75": {
+   "landed": 3,
+   "missed": 3
+  },
+  "goal_each_half": {
+   "landed": 3,
+   "missed": 3
+  },
+  "h1_over05": {
    "landed": 2,
    "missed": 3
   },
-  "h1_cards_under25": {
-   "landed": 1,
-   "missed": 3
+  "cards_under45": {
+   "landed": 3,
+   "missed": 1
   },
-  "goals_over25": {
+  "home_cards_under25": {
+   "landed": 2,
+   "missed": 2
+  },
+  "fouls_under215": {
+   "landed": 3,
+   "missed": 1
+  },
+  "home_corners_over55": {
+   "landed": 2,
+   "missed": 1
+  },
+  "home_cards_under15": {
    "landed": 3,
    "missed": 0
   },
   "home_over25": {
    "landed": 1,
-   "missed": 2
-  },
-  "first_away": {
-   "landed": 1,
-   "missed": 2
+   "missed": 1
   },
   "corners_under95": {
    "landed": 2,
    "missed": 0
   },
-  "corners_over95": {
-   "landed": 1,
-   "missed": 1
+  "h2_home": {
+   "landed": 2,
+   "missed": 0
   },
-  "home_corners_under45": {
+  "shots_over265": {
+   "landed": 2,
+   "missed": 0
+  },
+  "corners_over95": {
    "landed": 0,
    "missed": 1
   },
-  "h1_cards_under15": {
+  "away_cards_under15": {
    "landed": 1,
    "missed": 0
   },
-  "cards_under55": {
+  "home_corners_under45": {
    "landed": 1,
    "missed": 0
   },
-  "corners_over75": {
+  "h1_corners_over35": {
    "landed": 1,
    "missed": 0
   }

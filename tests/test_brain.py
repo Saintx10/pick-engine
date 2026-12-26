@@ -8,7 +8,7 @@ import torch
 from brain import choose as C
 from brain.collect import COLS, _dec, espn_event, same_clubs
 from brain import markets as K
-from brain import people
+from brain import clubs, people
 from brain.mind import COUNT, History, Mind, fair, live, look, spread
 
 
@@ -102,7 +102,7 @@ def test_no_peeking():
 def test_pictures_are_chances():
     m = table(); H = History(m); net = Mind(H.after[0].shape[1], 1).eval()
     with torch.no_grad():
-        q, c, _ = net.judge(*(torch.zeros(3, 64),) * 2, torch.zeros(3, dtype=torch.long), torch.zeros(3, 4), torch.zeros(3), torch.zeros(3, 6), torch.tensor([[10., 4, 25, 9, 24, 4.7, 1.4]] * 3), torch.zeros(3, 2 * people.FULL), torch.zeros(3, 4))
+        q, c, _ = net.judge(*(torch.zeros(3, 64),) * 2, torch.zeros(3, dtype=torch.long), torch.zeros(3, 4), torch.zeros(3), torch.zeros(3, 6), torch.tensor([[10., 4, 25, 9, 24, 4.7, 1.4]] * 3), torch.zeros(3, 2 * people.FULL), torch.zeros(3, 4), torch.zeros(3, clubs.SIZE))
         P = C.picture(q, c)
         for k in ["goals", *COUNT]:
             assert torch.allclose(P[k].sum(1), torch.ones(3), atol=1e-3), k
@@ -179,3 +179,36 @@ def test_corners_are_counted_when_the_commentary_names_a_club_its_own_way():
     d = {"header": {"id": "1", "competitions": [{"date": "2026-01-01T20:00Z"}]}, "rosters": [side("home", "1", "Bayern Munich"), side("away", "2", "TSG Hoffenheim")],
          "commentary": [c("FC Bayern München", 600), c("TSG 1899 Hoffenheim", 2700), c("FC Bayern München", 3000)] + [{"text": "Foul", "time": {}}] * 50}
     assert [x[1:] for x in people.boil(d, "ger.1")["corners"]] == [["h", 1], ["a", 1], ["h", 0]]
+
+
+def test_the_table_and_what_is_at_stake():
+    rows = [("A", "B", 1, 0), ("C", "D", 0, 0), ("A", "C", 2, 0), ("B", "D", 0, 1), ("A", "D", 1, 1), ("B", "C", 0, 3)]
+    m = pd.DataFrame([{"date": pd.Timestamp("2026-08-01") + pd.Timedelta(days=i), "comp": "E0", "season": "2026", "home": h, "away": a, "hg": x, "ag": y} for i, (h, a, x, y) in enumerate(rows)])
+    t = clubs.Table(m)
+    for r in m.itertuples():
+        t.note(r.comp, r.season, r.home, r.away, r.hg, r.ag)
+    z = {c: t.stand("E0", "2026", c) for c in "ABCD"}
+    assert z["A"][2] == 0 and z["B"][2] == 1 and z["A"][3] > 0 > z["B"][3] and z["B"][4] < 0
+    assert (clubs.Table(m).stand("E0", "2026", "A") == 0).all()                  # no table before anything was played
+
+
+def test_a_change_of_manager_counts_from_the_day_he_came():
+    b = clubs.Benches.__new__(clubs.Benches)
+    from datetime import date
+    d = lambda *x: date(*x).toordinal()
+    b.came, b.seen, b.now = {"A": [(d(2025, 11, 1), "Old", False), (d(2026, 3, 1), "New", True)]}, __import__("collections").defaultdict(set, {"A": {2025, 2026}}), {}
+    assert b.who("A", d(2026, 2, 1))[0] == "Old" and b.who("A", d(2026, 3, 11)) == ("New", 10, True) and b.who("Z", d(2026, 1, 1)) is None
+
+
+def test_wikipedia_tables_with_merged_cells():
+    t = """<table class="wikitable"><tr><th>Team</th><th>Outgoing manager</th><th>Manner</th><th rowspan=2>Date of vacancy</th><th>Position</th><th>Incoming manager</th><th>Date of appointment</th></tr>
+      <tr><td rowspan="2"><a href="/wiki/A_F.C.">A</a></td><td>X[1]</td><td>Sacked</td><td>1 May 2026</td><td rowspan=3>Pre-season</td><td>Y (caretaker)</td><td>2 May 2026[3]</td></tr>
+      <tr><td>Y</td><td>End</td><td>1 June 2026</td><td>Z</td><td>3 June 2026</td></tr><tr><td><a href="/wiki/B_F.C.">B</a></td><td>P</td><td>Left</td><td>4 May 2026</td><td>Q</td><td></td></tr></table>"""
+    s = clubs.season(t)
+    assert s["changes"] == [["A", "X", "2026-05-01", "Y", "2026-05-02", True], ["A", "Y", "2026-06-01", "Z", "2026-06-03", False], ["B", "P", "2026-05-04", "Q", None, False]]
+    assert s["teams"] == {"A": "A_F.C.", "B": "B_F.C."}
+
+
+def test_managers_names_come_clean():
+    assert clubs.person("Leonardo Ponzio (caretaker) 13") == "Leonardo Ponzio" and clubs.person("Vacant") == clubs.person("Pre-season") == clubs.person("24 May 2026") == ""
+    assert clubs.same("Gary O'Neil", "Gary O’Neil") and clubs.same("Vitor Bruno", "Vítor Bruno") and not clubs.same("Xabi Alonso", "Enzo Maresca")

@@ -33,7 +33,7 @@ INTL = "https://raw.githubusercontent.com/martj42/international_results/master/r
 FIRST = 2005
 STATS = ["ht", "s", "st", "c", "f", "y", "r", "xg"]      # half-time goals, shots, on target, corners, fouls, yellows, reds, xG
 COLS = ["date", "comp", "home", "away", "hg", "ag", "neutral"] + [f"{x}{s}" for x in STATS for s in ("h", "a")] \
-    + ["o1", "ox", "o2", "oo", "ou", "c1", "cx", "c2", "co", "cu", "ref"]      # prices: o = when we'd pick, c = at kickoff
+    + ["o1", "ox", "o2", "oo", "ou", "c1", "cx", "c2", "co", "cu", "ref", "season"]      # prices: o = when we'd pick, c = at kickoff
 ONEFILE = [v[1] for v in AMERICAS.values()] + [c for c in WIDER.values() if len(c) == 3]   # one file, all seasons
 TROUBLE: list[str] = []
 
@@ -99,6 +99,8 @@ def fd_table(b: bytes, comp: str) -> pd.DataFrame:
                         "comp": comp, "home": d["Home"].astype(str).str.strip(), "away": d["Away"].astype(str).str.strip(), "neutral": 0})
     for k, names in {**FIELD, **PRICE}.items():
         out[k] = _first(d, names)
+    if "Season" in d:                                      # one file, all seasons
+        out["season"] = d["Season"].astype(str).str[:4]
     if "Referee" in d:
         out["ref"] = d["Referee"]
     if comp in ONEFILE:         # these files hold only kickoff prices: they stand for both
@@ -116,7 +118,14 @@ def football_data(now: date) -> pd.DataFrame:
     jobs += [(f"{FD}/new/{c}.csv", f"fd/{c}.csv", False, c) for c in ONEFILE]
     with ThreadPoolExecutor(6) as ex:
         got = list(ex.map(lambda j: keep(*j[:3]), jobs))
-    return pd.concat([fd_table(b, j[3]) for b, j in zip(got, jobs) if b], ignore_index=True)
+    out = []
+    for b, j in zip(got, jobs):
+        if b:
+            t = fd_table(b, j[3])
+            if "season" not in t:
+                t["season"] = "20" + j[1][3:5]
+            out.append(t)
+    return pd.concat(out, ignore_index=True)
 
 
 # ------------------------------------------------------------------ ESPN
@@ -273,6 +282,8 @@ def build(now: date | None = None) -> pd.DataFrame:
     f.loc[(over < 0.95) | (over > 1.35), ["o1", "ox", "o2"]] = np.nan                                   # a misprinted price
     f = f[(f.hg >= 0) & (f.ag >= 0)]
     f = f.reindex(columns=COLS).drop_duplicates(["date", "home", "away"]).sort_values(["date", "comp", "home"], ignore_index=True)
+    league = f.comp.isin({v[1] for v in {**TOP, **AMERICAS}.values()} | set(SECOND) | set(WIDER.values()))
+    f.loc[league, "season"] = f[league].groupby("comp").season.ffill()         # last night's scores belong to the season under way
     STORE.mkdir(exist_ok=True)
     f.to_csv(STORE / "matches.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
     return f

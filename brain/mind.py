@@ -22,17 +22,22 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 from .collect import STATS, STORE
-from . import people
+from . import clubs as towns, people
 from .markets import A1, A2, CELLS, GRID, a1, a2, h1, h2
 
 EXTRA = {"k1": 2.5, "b1": 1., "late": .7}                               # first-half corners and bookings, goals after the 75th minute
 G = 8                       # final scores 0..7 a side, where the half-time score was never recorded
 COUNT = ["corners", "cards", "shots", "sot", "fouls", "corners1", "cards1"]     # the last two: in the first half
 SIZE = 64                   # numbers in a memory
+SLOW = 32                   # of those, how many hold a club's character, which changes over years; the rest hold its form
+LOOKS = (1 / 3, 1 / 3, 1 / 3)     # how much each lesson counts: its own eyes, told the price, told the line-ups
+DECAY = 1e-2
+SIDE = .1                   # how much the counts (corners, bookings, shots...) count beside the goals
 WINDOW = 10                 # days lived between one lesson and the next
 SCALE = {"g": 1.5, "ht": .8, "s": 12, "st": 4.5, "c": 5, "f": 12, "y": 2, "r": 1, "xg": 1.5}
-SEEN = ["g"] + STATS + list(EXTRA)
-SCALE |= EXTRA
+PLAY = {"ball": 50, "passes": 420, "passes_ok": 340, "long": 60, "crosses": 18, "tackles": 17, "steals": 9, "clear": 24, "offside": 2, "saves": 3, "blocked": 3}     # how they played
+SEEN = ["g"] + STATS + list(EXTRA) + list(PLAY)
+SCALE |= EXTRA | PLAY
 torch.set_num_threads(2)
 
 
@@ -93,14 +98,19 @@ def lately(day: np.ndarray, comp: np.ndarray, count: np.ndarray, ncomp: int) -> 
 
 
 class Mind(nn.Module):
-    def __init__(self, seen: int, comps: int, size: int = SIZE):
+    def __init__(self, seen: int, comps: int, size: int | None = None, slow: int | None = None):
         super().__init__()
-        self.size = size
+        size, slow = size or SIZE, SLOW if slow is None else slow
+        self.size, self.slow = size, slow
         self.born = nn.Embedding(comps, size)                          # what it assumes of a club it has never met, by competition
         self.place = nn.Embedding(comps, 12)
         self.notice = nn.Sequential(nn.Linear(seen + size + 12, size), nn.GELU())
-        self.rewrite = nn.GRUCell(size, size)
-        self.view = nn.Sequential(nn.Linear(size * 2 + 12 + 5 + 2 * people.FULL + 4, 128), nn.GELU(), nn.Dropout(.1), nn.Linear(128, 64), nn.GELU())
+        self.form = nn.GRUCell(size, size - slow)
+        self.character = nn.GRUCell(size, slow) if slow else None
+        if slow:                                                       # starts out reluctant to change its mind about who a club is
+            with torch.no_grad():
+                self.character.bias_ih[slow:2 * slow] += 3.
+        self.view = nn.Sequential(nn.Linear(size * 2 + 12 + 5 + 2 * people.FULL + 4 + towns.SIZE, 128), nn.GELU(), nn.Dropout(.1), nn.Linear(128, 64), nn.GELU())
         self.hear = nn.Sequential(nn.Linear(6 + 64, 64), nn.GELU())
         self.goals = nn.Linear(64 + 64 + 6, 4)
         self.shape = nn.Linear(64 + 64 + 6, A1 * A1 + A2 * A2 + G * G)
@@ -118,10 +128,11 @@ class Mind(nn.Module):
         self.register_buffer("second", cell[2] * A2 + cell[3], persistent=False)
         self.register_buffer("end", (cell[0] + cell[2]).clamp(max=G - 1) * G + (cell[1] + cell[3]).clamp(max=G - 1), persistent=False)
 
-    def judge(self, h, a, comp, gaps, neutral, price, normal, who, ref):
+    def judge(self, h, a, comp, gaps, neutral, price, normal, who, ref, round_):
         """Two memories and today's facts -> how likely each way the goals can fall is (as logs), the counts, and its impression
-        of the match. `who`: who is missing. `ref`: what the referee is like (zeros: not named yet)."""
-        v = self.view(torch.cat([h, a, self.place(comp), gaps, neutral[:, None], who, ref], 1))
+        of the match. `who`: who is missing. `ref`: what the referee is like (zeros: not named yet).
+        `round_`: what surrounds the match: the table, the managers, the journey."""
+        v = self.view(torch.cat([h, a, self.place(comp), gaps, neutral[:, None], who, ref, round_], 1))
         z = torch.cat([v, self.hear(torch.cat([price, v], 1)), price], 1)
         w = self.shape(z)
         x, y, e = w[:, :A1 * A1], w[:, A1 * A1:A1 * A1 + A2 * A2], w[:, -G * G:]
@@ -130,7 +141,9 @@ class Mind(nn.Module):
         return F.log_softmax(cells, 1), torch.cat([c[..., :1] + normal.log()[..., None], c[..., 1:]], 2), v
 
     def remember(self, mine, his, comp, seen):
-        return self.rewrite(self.notice(torch.cat([seen, his, self.place(comp)], 1)), mine)
+        x = self.notice(torch.cat([seen, his, self.place(comp)], 1))
+        f = self.form(x, mine[:, self.slow:])
+        return torch.cat([self.character(x, mine[:, :self.slow]), f], 1) if self.slow else f
 
 
 def spread(c: torch.Tensor, h: torch.Tensor, a: torch.Tensor) -> torch.Tensor:
@@ -153,7 +166,7 @@ def lesson(q: torch.Tensor, c: torch.Tensor, v: torch.Tensor, t: dict, idx, end:
     x = t["count"][idx]
     have = ~torch.isnan(x[..., 0])
     if have.any():
-        out = out - .1 * spread(c[have], x[have][:, 0], x[have][:, 1]).sum()
+        out = out - SIDE * spread(c[have], x[have][:, 0], x[have][:, 1]).sum()
     return out
 
 
@@ -179,14 +192,16 @@ class History:
         self.t["normal"] = torch.from_numpy(normal)
         ctx, self.house = people.context(m, self.x["count"], normal)
         self.t |= {k: torch.from_numpy(v) for k, v in ctx.items()}
+        near, self.town = towns.context(m)
+        self.t["round"] = torch.from_numpy(near)
         n = people.FULL                                                 # a result is remembered together with who was missing on each side
-        self.after = [torch.from_numpy(np.concatenate([v, ctx["sure"][:, a:a + n], ctx["sure"][:, b:b + n], ctx["ref"]], 1)) for v, a, b in zip(self.x["after"], (0, n), (n, 0))]
+        self.after = [torch.from_numpy(np.concatenate([v, ctx["sure"][:, a:a + n], ctx["sure"][:, b:b + n], ctx["ref"], near], 1)) for v, a, b in zip(self.x["after"], (0, n), (n, 0))]
         cut = np.flatnonzero(np.diff(self.day)) + 1
         self.days = np.split(np.arange(len(m)), cut)
 
 
 def load() -> pd.DataFrame:
-    m = pd.read_csv(STORE / "matches.csv.gz", parse_dates=["date"], low_memory=False)
+    m = pd.read_csv(STORE / "matches.csv.gz", parse_dates=["date"], low_memory=False, dtype={"season": str})
     m = m[m.home != m.away]
     # a club plays once a day: anything else is the same match told twice
     k = pd.concat([m[["date", "home"]].rename(columns={"home": "t"}), m[["date", "away"]].rename(columns={"away": "t"})])
@@ -217,16 +232,16 @@ def live(net: Mind, H: History, start=None, opt=None, sch=None, stop: int | None
         ht, at = torch.from_numpy(h), torch.from_numpy(a)
         mh, ma = S[ht], S[at]
         gp = torch.from_numpy(np.concatenate([gaps(last[h], d), gaps(last[a], d)], 1))
-        price, neu, nor, maybe, sure, ref = (H.t[k][idx] for k in ("price", "neutral", "normal", "maybe", "sure", "ref"))
+        price, neu, nor, maybe, sure, ref, rnd = (H.t[k][idx] for k in ("price", "neutral", "normal", "maybe", "sure", "ref", "round"))
         # three times: with its own eyes; told the price; and told the line-ups and the referee too
         asked = ((torch.zeros_like(price), maybe, ref * 0), (price, maybe, ref * 0), (price, sure, ref))
         if out is not None and idx[0] >= out:
             for i in looks:
                 x, who, r = asked[i]
-                P[i].append(read(*net.judge(mh, ma, c, gp, neu, x, nor, who, r)))
+                P[i].append(read(*net.judge(mh, ma, c, gp, neu, x, nor, who, r, rnd)))
         elif opt and (learn_until is None or d < learn_until):
-            for x, who, r in asked:
-                loss = loss + lesson(*net.judge(mh, ma, c, gp, neu, x, nor, who, r), H.t, idx, net.end) / 3
+            for (x, who, r), w in zip(asked, LOOKS):
+                loss = loss + w * lesson(*net.judge(mh, ma, c, gp, neu, x, nor, who, r, rnd), H.t, idx, net.end)
             seen += len(idx)
         S = S.index_copy(0, torch.cat([ht, at]), torch.cat([net.remember(mh, ma, c, H.after[0][idx]), net.remember(ma, mh, c, H.after[1][idx])]))
         last[h], last[a] = d, d
@@ -245,7 +260,7 @@ def school(H: History, epochs: int, seed: int, learn_until: int | None = None, s
     """Teach one mind: live through the whole history `epochs` times."""
     torch.manual_seed(seed); np.random.seed(seed)
     net = Mind(H.after[0].shape[1], len(H.comps))
-    opt = torch.optim.AdamW(net.parameters(), lr=2e-3, weight_decay=1e-2)
+    opt = torch.optim.AdamW(net.parameters(), lr=2e-3, weight_decay=DECAY)
     stop = next((i for i, d in enumerate(H.days) if learn_until and H.day[d[0]] >= learn_until), None)
     steps = epochs * (len(H.days[:stop]) // WINDOW)
     sch = torch.optim.lr_scheduler.OneCycleLR(opt, 3e-3, total_steps=steps + epochs + 5, pct_start=.15)
