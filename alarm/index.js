@@ -21,6 +21,7 @@ export function due(board, now) {
 }
 
 export default {
+  fetch: (request, env) => env.ASSETS.fetch(request),
   async scheduled(event, env) {
     if (event.cron === "10 23 * * *") return start(env, "brain.yml", { study: new Date(event.scheduledTime + 3600e3).getUTCDay() === 1 ? "yes" : "no" });
     if (event.cron === "10 8 * * *") return start(env, "brain.yml");
