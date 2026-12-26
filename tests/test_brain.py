@@ -264,3 +264,11 @@ def test_one_fifty_is_one_bet_or_the_surest_pair():
     d = day_doc(3, 1.24); d["picks"][2]["claims"][0]["odds"] = 1.52
     assert set_day(d, now)["features"]["fifty"] == {"legs": [{"id": "2", "bet": "home", "say": "T2 to win", "odds": 1.52}], "odds": 1.52}
     assert "fifty" not in set_day(day_doc(3, 3.0), now)["features"]
+
+
+def test_view_and_results_disagreeing():
+    import numpy as np
+    from brain.run import rates
+    x = "last 6 matches: won 0, drew 2, lost 4, scored 6, let in 14"
+    assert rates("Bournemouth", np.float32(.1), x).startswith("It still rates Bournemouth above")
+    assert rates("Bournemouth", np.float32(-.1), x) == f"It rates Bournemouth below the usual side in this competition ({x})"

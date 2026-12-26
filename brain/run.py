@@ -187,19 +187,31 @@ def listed(x: list[str]) -> str:
     return x[0] if len(x) == 1 else ", ".join(x[:-1]) + " and " + x[-1]
 
 
+def rates(show: str, up: float, x: str) -> str:
+    """Its view of a club beside the club's last few results; where the two disagree it says so."""
+    won, lost = (int(re.search(rf"{z} (\d+)", x)[1]) for z in ("won", "lost"))
+    view = f"{show} {'above' if up > 0 else 'below'} the usual side in this competition"
+    return f"It still rates {view}, whatever the recent results ({x})" if (won - lost) * up < 0 else f"It rates {view} ({x})"
+
+
 def argue(r, name, b, push, past, i, whatif, who, m, known, near) -> dict:
     """The case for the pick, the case against it, and what would change its mind. The order comes from asking the brain "what if
     this were different?"; the words are facts anyone can check."""
     def say(k: str) -> str | None:
+        try:
+            return word(k)
+        except Exception as e:                                       # a reason it cannot put into words is left out, never the pick
+            collect.TROUBLE.append(f"no words for {k} in {r['home']} v {r['away']}: {e!r}")
+            return None
+
+    def word(k: str) -> str | None:
         if k in ("home", "away"):
             club, show = (r["home"], name["h"]) if k == "home" else (r["away"], name["a"])
             x, w = recent(m, club), C.NAMES.index("home" if k == "home" else "away")
             up = whatif["own"][i, w] - whatif[k][i, w]                # how it rates them against the usual side of this competition
             if not x or abs(up) < .02:
                 return f"{show}, {x}" if x else None
-            won, lost = (int(re.search(f"{z} (\\d+)", x)[1]) for z in ("won", "lost"))
-            still = (won - lost) * up < 0                             # its view and the last few results disagree: say so
-            return f"It {'still ' * still}rates {show} {'above' if up > 0 else 'below'} the usual side in this competition{', whatever the recent results' * still} ({x})"
+            return rates(show, up, x)
         if k == "ground":
             return "It is played on neutral ground" if r.get("neutral") else f"{name['h']} are at home"
         if k == "rest":
@@ -412,9 +424,12 @@ def main() -> None:
     if a.late:                                                       # through the day: results, prices, line-ups
         before = (pd.Timestamp(a.day) - pd.Timedelta(days=1)).date().isoformat()
         print("settled", settle(before) + settle(a.day), "| priced", reprice(a.day))
+        publish(a.day)                                               # first, so nothing later can hold results back
         if waiting(a.day):
             print("final look at", final_look(a.day, load()), "matches")
         publish(a.day)
+        for t in collect.TROUBLE[:20]:
+            print("trouble:", t)
         return
     if not a.no_collect or not (STORE / "matches.csv.gz").exists():
         print("collected", len(collect.build()), "matches")
