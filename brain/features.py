@@ -1,0 +1,50 @@
+"""WHAT USERS GET, built only from what the brain stands behind. Add a feature here, then a screen for it in public/features/.
+
+    Full Card     a pick for every match of the day
+    The Six       the six picks that were hardest to break; fewer when fewer stand, and it says so
+    One Fifty     one bet a day at 1.50 or just above
+    Tailor        a slip cut to what a user asks for: made on the phone (public/tailor.js) from each match's claims
+
+A day's Six and One Fifty are set once and never changed. Matches found later in the day can only fill empty places.
+"""
+from __future__ import annotations
+
+from datetime import datetime, timedelta
+
+FLOOR = 1.30                                                  # no pick is offered at less than this
+SIX, FIFTY = 6, (1.50, 1.65)
+
+
+def tray(picks: list[dict], now: datetime) -> list[tuple]:
+    """(pick, claim) for everything still worth choosing: not started, not in the small hours, survived everything"""
+    out = []
+    for r in picks:
+        k = datetime.fromisoformat(r["kickoff"])
+        if r["firm"] and k > now + timedelta(minutes=20) and k.hour >= 6:
+            out += [(r, c) for c in r.get("claims") or []]
+    return out
+
+
+def leg(r: dict, c: dict) -> dict:
+    return {"id": r["id"], "bet": c["bet"], "say": c["say"], "odds": c["odds"]}
+
+
+def set_day(doc: dict, now: datetime) -> dict:
+    f, picks = doc.setdefault("features", {}), doc["picks"]
+    six = f.setdefault("six", [])
+    used = {x["id"] for x in six}
+    mine = [(r, c) for r, c in tray(picks, now) if c["bet"] == r["bet"] and c["odds"] >= FLOOR and r["id"] not in used]
+    six += [leg(r, c) for r, c in sorted(mine, key=lambda z: z[1]["weight"])[:SIX - len(six)]]
+    if not f.get("fifty"):
+        all_ = tray(picks, now)
+        one = sorted(((c["weight"], r, c) for r, c in all_ if FIFTY[0] <= c["odds"] <= FIFTY[1]), key=lambda z: z[0])
+        if one:
+            f["fifty"] = {"legs": [leg(*one[0][1:])], "odds": one[0][2]["odds"]}
+        else:                                                  # no single bet there today: the surest pair that makes it
+            top = sorted(all_, key=lambda z: z[1]["weight"])[:400]
+            two = [(a[1]["weight"] + b[1]["weight"], a, b) for i, a in enumerate(top) for b in top[i + 1:]
+                   if a[0]["id"] != b[0]["id"] and FIFTY[0] <= a[1]["odds"] * b[1]["odds"] <= FIFTY[1]]
+            if two:
+                _, a, b = min(two, key=lambda z: z[0])
+                f["fifty"] = {"legs": [leg(*a), leg(*b)], "odds": round(a[1]["odds"] * b[1]["odds"], 2)}
+    return doc

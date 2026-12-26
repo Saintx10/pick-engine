@@ -18,6 +18,7 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+        with: {ref: "${{ github.ref_name }}"}
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip, cache-dependency-path: brain/requirements.txt}
       - uses: actions/cache@v4
@@ -46,5 +47,5 @@ jobs:
           git commit -qm "Brain: $(TZ=Africa/Lagos date +'%F %H:%M')"
           for i in 1 2 3; do                     # only this branch, only its newest commits: the project's old history is huge
             git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
-            sleep 15; git fetch -q --depth=20 origin "$GITHUB_REF_NAME" && git rebase -X theirs FETCH_HEAD
+            sleep 15; git fetch -q --depth=20 origin "$GITHUB_REF_NAME" && git rebase --autostash -X theirs FETCH_HEAD
           done; exit 1

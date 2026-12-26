@@ -25,6 +25,7 @@ from . import clubs as towns
 from . import collect, people, portrait
 from . import markets as K
 from .collect import ROOT, STORE
+from .features import FLOOR, set_day
 from .learn import LIBRARY, earned, minds, usual
 from .markets import alike
 from .mind import MANNER, History, gaps, live, load, look
@@ -81,13 +82,14 @@ def think(fx: list[dict], m: pd.DataFrame) -> list[dict]:
                          "journey": ask(o=without(rnd, 16, 17, 18), p=p * 0), "way_h": ask(o=without(rnd, *range(towns.SIZE, towns.SIZE + W2)), p=p * 0), "way_a": ask(o=without(rnd, *range(towns.SIZE + W2, towns.SIZE + 2 * W2)), p=p * 0), "own": eyes, "all": told}.items():
                 whatif.setdefault(k, []).append(C.chances(*q[:2]))
     whatif = {k: np.mean(v, 0) for k, v in whatif.items()}
-    may = np.tile(earned(), (len(fx), 1))                            # only subjects it has proved itself on...
-    for i, r in enumerate(fx):                                       # ...and, where we can see the site, only bets it really offers
-        sold = np.array([C.SITE[s] in (r.get("site") or {}) for s in C.NAMES])
-        if (may[i] & sold).any():
-            may[i] &= sold
+    can = np.tile(earned(), (len(fx), 1))                            # only subjects it has proved itself on...
+    price = np.array([[((r.get("site") or {}).get(C.SITE[s]) or (0,))[0] for s in C.NAMES] for r in fx], float)
+    may = can & (price >= FLOOR)                                     # ...and only bets really on sale, at a price worth taking
+    priced = may.any(1)
+    may[~priced] = can[~priced]
     juries = np.concatenate(memory)
-    j, firm, stands = C.decide(np.stack(said), juries, U, may)
+    j, firm, stands = C.decide(np.stack(said), juries, U, may, priced)
+    trust = np.concatenate([np.stack(said), juries]).min(0)          # a claim is only as good as its least convinced voice
     cells, out = np.mean(cells, 0), []
     for i, r in enumerate(fx):
         b, s = int(j[i]), C.NAMES[j[i]]
@@ -100,8 +102,9 @@ def think(fx: list[dict], m: pd.DataFrame) -> list[dict]:
         out.append({"id": r["id"], "kickoff": r["ko"].isoformat(timespec="minutes"), "league": r["league"], "slug": r["slug"], "home": r["show_h"], "away": r["show_a"],
                     "club_h": r["home"], "club_a": r["away"], "logo_h": r.get("logo_h"), "logo_a": r.get("logo_a"),
                     "pick": C.SAY[s].format(**name), "bet": s, "about": str(C.FAMILY[b]), "market": dict(zip(("id", "line", "pick"), C.SITE[s])),
-                    "firm": bool(firm[i]), "score": f"{t // 20}-{t % 20}", "odds": ((r.get("site") or {}).get(C.SITE[s]) or (None,))[0],
-                    **argue(r, name, b, push, juries[:, i, b], i, whatif, who[i], m, [known.get(r["home"]), known.get(r["away"])], rnd[i].numpy()), "standing": [n for n, z in zip(C.NAMES, stands[i]) if z], "clubs": {z: {q: k[q] for q in ("now", "manager", "in_charge_since", "how_they_play", "how_they_fare")} if (k := known.get(r[y])) and k["league"] == r["league"] else None for z, y in (("h", "home"), ("a", "away"))},
+                    "firm": bool(firm[i]), "score": f"{t // 20}-{t % 20}", "odds": (o := ((r.get("site") or {}).get(C.SITE[s]) or (None,))[0]), "odds_made": o,
+                    **argue(r, name, b, push, juries[:, i, b], i, whatif, who[i], m, [known.get(r["home"]), known.get(r["away"])], rnd[i].numpy()), "standing": [n for n, z in zip(C.NAMES, stands[i]) if z], "site_id": r.get("site_id"),
+                    "claims": claims(i, name, price, trust, stands & can & (trust > np.nan_to_num(U, nan=9.))), "clubs": {z: {q: k[q] for q in ("now", "manager", "in_charge_since", "how_they_play", "how_they_fare")} if (k := known.get(r[y])) and k["league"] == r["league"] else None for z, y in (("h", "home"), ("a", "away"))},
                     "missing": who[i]["names"], "watch": who[i]["watch"],
                     "result": None, "final": None, "made": datetime.now(TZ).isoformat(timespec="minutes")})
     return out
@@ -123,6 +126,14 @@ def ordinary(S, last, met, H, comp: int, d: int, net):
     here[np.r_[H.h[H.c == comp], H.a[H.c == comp]]] = True
     k = np.flatnonzero(here & met & (last > d - 60))
     return S[torch.from_numpy(k)].mean(0) if len(k) else net.born.weight[comp]
+
+
+def claims(i: int, name: dict, price, trust, stands) -> list[dict]:
+    """Everything the brain stands behind about this match that is on sale, surest first: what the features are built from.
+    `weight` only puts claims in order (lower is surer); it is never shown."""
+    k = [j for j in np.argsort(-trust[i]) if stands[i, j] and price[i, j] > 1.05]
+    return [{"bet": C.NAMES[j], "say": C.SAY[C.NAMES[j]].format(**name), "about": str(C.FAMILY[j]), "market": list(C.SITE[C.NAMES[j]]), "odds": round(float(price[i, j]), 2),
+             "weight": int(round(-1000 * np.log(trust[i, j])))} for j in k]
 
 
 def people_today(fx: list[dict], house: people.Clubhouse, day: int) -> list[dict]:
@@ -245,6 +256,66 @@ def grade(m: pd.DataFrame) -> int:
     return n
 
 
+def settle(day: str) -> int:
+    """The same afternoon: what has finished, straight from the match pages. Every claim is settled, not only the picks, so a
+    slip someone saved can be marked too."""
+    path = PICKS / f"{day}.json"
+    doc = json.loads(path.read_text()) if path.exists() else {"picks": []}
+    now = pd.Timestamp.now(tz="Africa/Lagos")
+    wait = {r["id"]: r for r in doc["picks"] if r["result"] is None and now - pd.Timestamp(r["kickoff"]) > pd.Timedelta(minutes=105)
+            or any(c.get("result") is None for c in r.get("claims") or []) and pd.Timedelta(minutes=105) < now - pd.Timestamp(r["kickoff"]) < pd.Timedelta(hours=30)}
+    n, rows = 0, []
+    for slug, when in sorted({(r["slug"], (pd.Timestamp(r["kickoff"]).tz_convert("America/New_York")).strftime("%Y%m%d")) for r in wait.values()}):
+        for e in collect.espn(slug, when, False):
+            r = wait.get(e["id"])
+            if r and e["status"] in ("STATUS_POSTPONED", "STATUS_CANCELED", "STATUS_ABANDONED", "STATUS_FORFEIT"):
+                for z in [r, *(r.get("claims") or [])]:
+                    z["result"] = z.get("result") or "void"
+            elif r and e["done"] and e.get("hg") == e.get("hg"):
+                g = people.page(slug, e["id"]) or {}
+                x = {k: v for k, v in e.items() if k[:-1] in ("s", "st", "c", "f", "y", "r", "ht") or k in ("hg", "ag")}
+                goals, cards, corners = g.get("goals") or [], g.get("cards") or [], g.get("corners")
+                if len(goals) == e["hg"] + e["ag"]:
+                    x["first"] = 0 if not goals else 1 if goals[0][2] == "h" else 2
+                for s in "ha":
+                    if cards or e.get("y" + s) == 0:
+                        x["b1" + s] = sum((z[2] == s) * (1 + z[4]) for z in cards if z[1] == 1)
+                    if corners is not None and len(corners) == e.get("ch", -1) + e.get("ca", -1):
+                        x["k1" + s] = sum(z[1] == s and z[2] for z in corners)
+                rows.append((r, x))
+    if rows:
+        W = C.won(look(pd.DataFrame([x for _, x in rows])))
+        say = lambda w: None if w != w else "won" if w else "lost"
+        for (r, x), w in zip(rows, W):
+            r["final"] = f"{int(x['hg'])}-{int(x['ag'])}"
+            for c in r.get("claims") or []:
+                c["result"] = c.get("result") or say(w[C.NAMES.index(c["bet"])])
+            if r["result"] is None:
+                r["result"] = say(w[C.NAMES.index(r["bet"])])
+                n += r["result"] is not None
+    if wait:
+        path.write_text(json.dumps(doc, indent=1, ensure_ascii=False))
+    return n
+
+
+def reprice(day: str) -> int:
+    """The price of every claim as it is on sale right now. What a pick was priced at when it was made is kept beside it."""
+    path = PICKS / f"{day}.json"
+    doc = json.loads(path.read_text()) if path.exists() else {"picks": []}
+    now = pd.Timestamp.now(tz="Africa/Lagos")
+    open_ = {r["site_id"]: r for r in doc["picks"] if r.get("site_id") and pd.Timestamp(r["kickoff"]) > now}
+    seen = K.prices(set(open_)) if open_ else {}
+    for i, p in seen.items():
+        r = open_[i]
+        for c in r.get("claims") or []:
+            c["odds"] = p.get(tuple(c["market"]), c["odds"])
+        r["odds"] = p.get(tuple(C.SITE[r["bet"]]), r["odds"])
+    if seen:
+        doc["priced"] = now.isoformat(timespec="minutes")
+        path.write_text(json.dumps(doc, indent=1, ensure_ascii=False))
+    return len(seen)
+
+
 def keep_offers(day: str, fx: list[dict]) -> None:
     """Every price and every bookmaker's view we saw, for each market we can work out. Nobody keeps these, so we do: the brain
     can be marked against the bookmaker market by market, and learn from it."""
@@ -257,18 +328,26 @@ def keep_offers(day: str, fx: list[dict]) -> None:
 
 
 def publish(day: str) -> None:
-    """What the app reads: the day's picks, and the true record so far (how many landed, how many didn't)."""
+    """What the app reads. board.json: the day. results.json: every pick ever made, landed or not."""
     PUBLIC.mkdir(exist_ok=True)
-    rec, days = {"landed": 0, "missed": 0}, []
-    for p in sorted(PICKS.glob("20*.json")):
-        d = json.loads(p.read_text())["picks"]
-        won, lost = (sum(r["result"] == k for r in d) for k in ("won", "lost"))
-        rec["landed"] += won; rec["missed"] += lost
-        days.append({"day": p.stem, "picks": len(d), "landed": won, "missed": lost})
+    write = lambda name, x: (PUBLIC / name).write_text(json.dumps(x, ensure_ascii=False, separators=(",", ":")))
     path = PICKS / f"{day}.json"
     doc = json.loads(path.read_text()) if path.exists() else {"made": None, "picks": []}
-    (PUBLIC / "board.json").write_text(json.dumps({"day": day, "made": doc["made"], "record": rec, "days": days[-60:],
-                                                   "picks": [{k: v for k, v in r.items() if k not in ("club_h", "club_a", "standing")} for r in doc["picks"]]}, ensure_ascii=False, separators=(",", ":")))
+    hide = ("club_h", "club_a", "standing", "slug", "usual", "chance", "chances", "learned", "agree", "own_eyes")
+    write("board.json", {"day": day, "made": doc["made"], "priced": doc.get("priced") or doc["made"], "features": doc.get("features") or {},
+                         "picks": [{k: v for k, v in r.items() if k not in hide} for r in doc["picks"]]})
+    days = []
+    for p in sorted(PICKS.glob("20*.json"), reverse=True)[:120]:
+        d = json.loads(p.read_text())
+        f, by = d.get("features") or {}, {r["id"]: r for r in d["picks"]}
+        mark = lambda z: next((c.get("result") for c in by.get(z["id"], {}).get("claims") or [] if c["bet"] == z["bet"]), None)
+        fifty = f.get("fifty")
+        got = [mark(z) for z in fifty["legs"]] if fifty else []
+        days.append({"day": p.stem, "picks": [{"id": r["id"], "home": r["home"], "away": r["away"], "league": r["league"], "say": r["pick"], "odds": r.get("odds_made") or r["odds"], "final": r["final"], "result": r["result"]} for r in d["picks"]],
+                     "six": [z["id"] for z in f.get("six") or []],
+                     "fifty": {**fifty, "legs": [{**z, "home": by[z["id"]]["home"], "away": by[z["id"]]["away"], "final": by[z["id"]]["final"]} for z in fifty["legs"] if z["id"] in by],
+                               "result": "lost" if "lost" in got else None if None in got else "void" if set(got) == {"void"} else "won"} if fifty else None})
+    write("results.json", {"days": [d for d in days if d["picks"]]})
 
 
 # ------------------------------------------------------------------ the day
@@ -281,8 +360,16 @@ def pick_day(day: str, m: pd.DataFrame, before: int = 24) -> None:
     keep_offers(day, fx)
     new = think(fx, m) if fx else []
     if new or before == 24:
-        path.write_text(json.dumps({"day": day, "made": now.isoformat(timespec="minutes"), "picks": sorted(old + new, key=lambda r: r["kickoff"])}, indent=1, ensure_ascii=False))
+        doc = json.loads(path.read_text()) if path.exists() else {}
+        doc |= {"day": day, "made": now.isoformat(timespec="minutes"), "picks": sorted(old + new, key=lambda r: r["kickoff"])}
+        path.write_text(json.dumps(set_day(doc, now.to_pydatetime()) if before == 24 else doc, indent=1, ensure_ascii=False))
     print(day, len(new), "new picks,", len(old), "kept")
+
+
+def waiting(day: str, minutes: int = 95) -> bool:
+    """Is any match close enough to kickoff for its line-ups to be out?"""
+    path, now = PICKS / f"{day}.json", pd.Timestamp.now(tz="Africa/Lagos")
+    return path.exists() and any(not r.get("late") and pd.Timedelta(0) < pd.Timestamp(r["kickoff"]) - now < pd.Timedelta(minutes=minutes) for r in json.loads(path.read_text())["picks"])
 
 
 def final_look(day: str, m: pd.DataFrame, minutes: int = 95) -> int:
@@ -314,10 +401,12 @@ def main() -> None:
     ap.add_argument("--late", action="store_true")
     a = ap.parse_args()
     PICKS.mkdir(parents=True, exist_ok=True)
-    if a.late:
-        n = final_look(a.day, load())
+    if a.late:                                                       # through the day: results, prices, line-ups
+        before = (pd.Timestamp(a.day) - pd.Timedelta(days=1)).date().isoformat()
+        print("settled", settle(before) + settle(a.day), "| priced", reprice(a.day))
+        if waiting(a.day):
+            print("final look at", final_look(a.day, load()), "matches")
         publish(a.day)
-        print("final look at", n, "matches")
         return
     if not a.no_collect or not (STORE / "matches.csv.gz").exists():
         print("collected", len(collect.build()), "matches")

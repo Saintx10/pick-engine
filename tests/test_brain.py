@@ -224,3 +224,43 @@ def test_a_portrait_forms_slowly_and_never_peeks():
     assert (out[0] == 0).all() and now[0, 0] > .2 > abs(now[1:, 0]).max()
     m2 = m.copy(); m2.loc[40:, ["ballh", "balla"]] = 1.
     assert np.array_equal(manner(m2, day, np.zeros(n, int), h, a, 6, 1)[0][:41], out[:41])
+
+
+def test_a_priced_pick_is_about_this_match_and_hard_to_break():
+    n = len(C.NAMES)
+    a, b, c = (C.NAMES.index(x) for x in ("h2_over05", "home", "home_draw"))
+    usual, minds, juries = np.full((1, n), .5), np.full((2, 1, n), .3), np.full((2, 1, n), .3)
+    usual[0, [a, b, c]] = .80, .45, .70
+    minds[:, 0, a], minds[:, 0, b], minds[:, 0, c] = .79, [.62, .70], .80
+    juries[:, 0, a], juries[:, 0, b], juries[:, 0, c] = .79, .66, [.68, .90]
+    may = np.zeros((1, n), bool); may[0, [a, b, c]] = True
+    j, firm, _ = C.decide(minds, juries, usual, may, np.array([True]))
+    assert C.NAMES[j[0]] == "home" and firm[0]          # the other two are surer, but true of any match
+
+
+def day_doc(n, odds=1.4):
+    say = lambda i, o, w, b="home": {"bet": b, "say": f"T{i} to win", "odds": o, "weight": w, "about": "result", "market": ["1", "", "Home"]}
+    return {"picks": [{"id": str(i), "kickoff": f"2026-12-26T{15 + i % 6}:00+01:00", "firm": True, "bet": "home", "pick": f"T{i} to win", "odds": odds, "home": f"T{i}", "away": f"U{i}", "claims": [say(i, odds, 100 + i)]} for i in range(n)]}
+
+
+def test_the_six_never_pads_itself_and_never_changes():
+    from datetime import datetime
+    from brain.features import set_day
+    now = datetime.fromisoformat("2026-12-26T09:00+01:00")
+    d = set_day(day_doc(4), now)
+    assert [x["id"] for x in d["features"]["six"]] == ["0", "1", "2", "3"]
+    first = [dict(x) for x in d["features"]["six"]]
+    d["picks"] = day_doc(9)["picks"]
+    assert set_day(d, now)["features"]["six"][:4] == first and len(d["features"]["six"]) == 6
+    assert set_day(day_doc(5, 1.25), now)["features"]["six"] == []               # nothing at 1.30: nothing offered
+
+
+def test_one_fifty_is_one_bet_or_the_surest_pair():
+    from datetime import datetime
+    from brain.features import set_day
+    now, d = datetime.fromisoformat("2026-12-26T09:00+01:00"), day_doc(3, 1.24)
+    f = set_day(d, now)["features"]["fifty"]
+    assert len(f["legs"]) == 2 and 1.5 <= f["odds"] <= 1.65 and f["legs"][0]["id"] != f["legs"][1]["id"]
+    d = day_doc(3, 1.24); d["picks"][2]["claims"][0]["odds"] = 1.52
+    assert set_day(d, now)["features"]["fifty"] == {"legs": [{"id": "2", "bet": "home", "say": "T2 to win", "odds": 1.52}], "odds": 1.52}
+    assert "fifty" not in set_day(day_doc(3, 3.0), now)["features"]

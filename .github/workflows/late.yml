@@ -1,5 +1,5 @@
-name: The final look, before kickoff
-# Every 20 minutes: has a match with a pick published its line-ups? If so the brain thinks again with the real names and the referee.
+name: Through the day
+# Results, fresh prices, and the final look at matches whose line-ups are out. Started by the alarm on Cloudflare; the timer is a backup.
 on:
   schedule: [{cron: "7,27,47 * * * *"}]
   workflow_dispatch: {}
@@ -11,8 +11,10 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with: {ref: "${{ github.ref_name }}"}
       - id: due
-        run: echo "now=$(python3 -m brain.due)" >> "$GITHUB_OUTPUT"
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "now=yes" >> "$GITHUB_OUTPUT"; else echo "now=$(python3 -m brain.due)" >> "$GITHUB_OUTPUT"; fi
       - if: steps.due.outputs.now == 'yes'
         uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip, cache-dependency-path: brain/requirements.txt}
@@ -36,5 +38,5 @@ jobs:
           git commit -qm "Final look: $(TZ=Africa/Lagos date +'%F %H:%M')"
           for i in 1 2 3; do
             git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
-            sleep 15; git fetch -q --depth=20 origin "$GITHUB_REF_NAME" && git rebase -X theirs FETCH_HEAD
+            sleep 15; git fetch -q --depth=20 origin "$GITHUB_REF_NAME" && git rebase --autostash -X theirs FETCH_HEAD
           done; exit 1

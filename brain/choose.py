@@ -8,9 +8,10 @@ goals", "Leeds to score first"). Then it tries to break each claim:
   the juries    each mind calls up the past matches that felt most like this one, as a jury. Every jury must say: yes, that is
                 how it mostly went. One jury that saw otherwise, and the claim falls.
 
-Of the claims still standing, the pick is the most telling one: what sets this match apart most from an ordinary match of its
-competition. "Over 0.5 goals" stands nearly every time, and says nothing. Where no claim survives everything, the match is
-called open, and it gives the claim that came closest.
+A claim must also be about THIS match: even its least convinced voice has to find it likelier here than in an ordinary match of
+the competition. "Over 0.5 goals" stands nearly every time, and says nothing. Of what is left, on sale at 1.30 or more, the pick
+is the claim that was hardest to break: the one whose least convinced voice is the most convinced. Where nothing is priced it falls back on the most telling claim: what sets this match apart most from an ordinary one. Where no claim survives
+everything, the match is called open, and it gives the claim that came closest.
 """
 from __future__ import annotations
 
@@ -127,14 +128,19 @@ def recall(now: np.ndarray, then: np.ndarray, came: np.ndarray) -> np.ndarray:
     return torch.cat(out, 1).numpy()
 
 
-def decide(minds: np.ndarray, juries: np.ndarray, usual: np.ndarray, may: np.ndarray | None = None) -> tuple:
-    """minds [readings, matches, claims], juries [juries, matches, claims] -> (the claim chosen, did it survive everything,
+def decide(minds: np.ndarray, juries: np.ndarray, usual: np.ndarray, may: np.ndarray | None = None, priced: np.ndarray | None = None) -> tuple:
+    """`priced` [matches]: the claims allowed are all on sale at a fair price, so the hardest to break is chosen.
+    minds [readings, matches, claims], juries [juries, matches, claims] -> (the claim chosen, did it survive everything,
     which claims are still standing). `usual` is nan where a competition has no record of a claim: then it keeps quiet."""
     ok = ~np.isnan(usual) & (True if may is None else may)
     voices = np.concatenate([minds > .5, juries > .5])
     telling = learned(minds.mean(0), np.nan_to_num(usual, nan=.5))
     stands = voices.all(0)
     score = np.where(ok, voices.mean(0), -1.0)                                # nothing survived: the one with the most voices behind it
+    if priced is not None:
+        least = np.concatenate([minds, juries]).min(0)
+        about = least > np.nan_to_num(usual, nan=9.)                          # likelier here than usual, whoever you ask
+        telling = np.where(priced[:, None], np.where(about, 1 + least, telling / 10), telling)
     best = np.where(ok & stands, 10 + telling, np.where(score >= score.max(1, keepdims=True) - 1e-9, telling, -1.0))
     best = np.where(ok, best, -2.0)
     j = best.argmax(1)

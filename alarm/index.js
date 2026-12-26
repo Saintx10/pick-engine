@@ -1,6 +1,7 @@
 // THE ALARM: GitHub's own timers can be hours late, so Cloudflare wakes the brain on the minute. It does nothing else.
 // 00:10 and 09:10 Lagos: the brain's run (Mondays at 00:10 it studies everything again first).
-// Every 15 minutes: if a match with a pick is about to start and hasn't had its final look, ask for one.
+// Every 15 minutes: a match about to start gets its final look. Every half hour while there is anything left to play or to mark:
+// fresh prices and results.
 // Needs the secret GH_TOKEN (allowed to start this project's Actions), already set on this worker.
 const REPO = "Saintx10/pick-engine";
 
@@ -20,12 +21,20 @@ export function due(board, now) {
   });
 }
 
+export function open(board, now) {
+  return (board.picks || []).some((p) => {
+    const since = now - Date.parse(p.kickoff);
+    return since < 0 ? since > -14 * 3600e3 : !p.result && since > 105 * 60e3 && since < 12 * 3600e3;
+  });
+}
+
 export default {
   fetch: (request, env) => env.ASSETS.fetch(request),
   async scheduled(event, env) {
     if (event.cron === "10 23 * * *") return start(env, "brain.yml", { study: new Date(event.scheduledTime + 3600e3).getUTCDay() === 1 ? "yes" : "no" });
     if (event.cron === "10 8 * * *") return start(env, "brain.yml");
     const board = await (await env.ASSETS.fetch("https://alarm/board.json")).json();
-    if (due(board, event.scheduledTime)) return start(env, "late.yml");
+    const half = new Date(event.scheduledTime).getUTCMinutes() % 30 === 0;
+    if (due(board, event.scheduledTime) || (half && open(board, event.scheduledTime))) return start(env, "late.yml");
   },
 };

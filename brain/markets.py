@@ -232,6 +232,23 @@ def events(site: str = "Football.com", pages: int = 12) -> list[dict]:
     return out
 
 
+def prices(ids: set, site: str = "Football.com", pages: int = 14) -> dict:
+    """What our statements cost right now in these matches, a hundred matches to a request -> {match: {(market, line, pick): price}}"""
+    from .choose import SITE
+    out, want = {}, set(SITE.values())
+    markets = "%2C".join(sorted({k[0] for k in want}, key=int))
+    for p in range(1, pages + 1):
+        b = get(f"{SITES[site]}/pcUpcomingEvents?sportId=sr%3Asport%3A1&marketId={markets}&pageSize=100&pageNum={p}")
+        t = ((json.loads(b) if b else {}).get("data") or {}).get("tournaments") or []
+        for e in (e for x in t for e in x["events"] if e["eventId"] in ids):
+            out[e["eventId"]] = {k: float(o["odds"]) for m in e.get("markets") or [] for o in m.get("outcomes") or [] if str(o.get("isActive")) == "1"
+                                 and (k := (str(m["id"]), m.get("specifier") or "", o["desc"].replace(e["homeTeamName"], "Home").replace(e["awayTeamName"], "Away"))) in want}
+        if not t or len(out) == len(ids):
+            break
+        time.sleep(.5)
+    return out
+
+
 def event(eid: str, site: str = "Football.com") -> list[dict]:
     """Every market of one match."""
     b = get(f"{SITES[site]}/event?eventId={eid.replace(':', '%3A')}&productId=3")
@@ -265,7 +282,10 @@ def offers(fx: list[dict]) -> None:
     for r in fx:
         ko = r["ko"].timestamp() * 1000
         near = [(alike(r["show_h"], e["home"]) + alike(r["show_a"], e["away"]), min(alike(r["show_h"], e["home"]), alike(r["show_a"], e["away"])), e) for e in ev if abs(e["ms"] - ko) <= 20 * 60e3]
-        near = sorted((z for z in near if z[1] >= .5), key=lambda z: -z[0])
+        sure = sorted((z for z in near if z[1] >= .5), key=lambda z: -z[0])
+        # "Wolves" for Wolverhampton Wanderers: a club plays once at a time, so one side by its full name at the same minute is enough
+        half = [z for z in near if max(plain(r["show_h"]) == plain(z[2]["home"]), plain(r["show_a"]) == plain(z[2]["away"]))]
+        near = sure or (half if len(half) == 1 else [])
         if not near or (len(near) > 1 and near[0][0] == near[1][0]):
             continue
         r["site_id"], r["site"] = near[0][2]["id"], {}
