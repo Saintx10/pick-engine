@@ -33,6 +33,7 @@ SLOW = 32                   # of those, how many hold a club's character, which 
 LOOKS = (1 / 3, 1 / 3, 1 / 3)     # how much each lesson counts: its own eyes, told the price, told the line-ups
 DECAY = 1e-2
 SIDE = .1                   # how much the counts (corners, bookings, shots...) count beside the goals
+LEAN, ROLL, HUSH = False, False, 0.
 WINDOW = 10                 # days lived between one lesson and the next
 SCALE = {"g": 1.5, "ht": .8, "s": 12, "st": 4.5, "c": 5, "f": 12, "y": 2, "r": 1, "xg": 1.5}
 PLAY = {"ball": 50, "passes": 420, "passes_ok": 340, "long": 60, "crosses": 18, "tackles": 17, "steals": 9, "clear": 24, "offside": 2, "saves": 3, "blocked": 3}     # how they played
@@ -110,7 +111,7 @@ class Mind(nn.Module):
         if slow:                                                       # starts out reluctant to change its mind about who a club is
             with torch.no_grad():
                 self.character.bias_ih[slow:2 * slow] += 3.
-        self.view = nn.Sequential(nn.Linear(size * 2 + 12 + 5 + 2 * people.FULL + 4 + towns.SIZE, 128), nn.GELU(), nn.Dropout(.1), nn.Linear(128, 64), nn.GELU())
+        self.view = nn.Sequential(nn.Linear(size * 2 + 12 + 5 + 2 * people.FULL + 4 + towns.SIZE + 4 * len(MANNER), 128), nn.GELU(), nn.Dropout(.1), nn.Linear(128, 64), nn.GELU())
         self.hear = nn.Sequential(nn.Linear(6 + 64, 64), nn.GELU())
         self.goals = nn.Linear(64 + 64 + 6, 4)
         self.shape = nn.Linear(64 + 64 + 6, A1 * A1 + A2 * A2 + G * G)
@@ -141,6 +142,8 @@ class Mind(nn.Module):
         return F.log_softmax(cells, 1), torch.cat([c[..., :1] + normal.log()[..., None], c[..., 1:]], 2), v
 
     def remember(self, mine, his, comp, seen):
+        if self.training and HUSH:
+            seen = F.dropout(seen, HUSH)
         x = self.notice(torch.cat([seen, his, self.place(comp)], 1))
         f = self.form(x, mine[:, self.slow:])
         return torch.cat([self.character(x, mine[:, :self.slow]), f], 1) if self.slow else f
@@ -170,6 +173,36 @@ def lesson(q: torch.Tensor, c: torch.Tensor, v: torch.Tensor, t: dict, idx, end:
     return out
 
 
+MANNER = ["ball", "long", "crosses", "tackles", "steals", "s", "st", "c", "f", "ht"]      # what makes a portrait of how a club plays
+
+
+def manner(m: pd.DataFrame, day: np.ndarray, comp: np.ndarray, h: np.ndarray, a: np.ndarray, nclub: int, ncomp: int) -> tuple[np.ndarray, np.ndarray]:
+    """How each club plays and what it allows, over its last twenty matches or so, against what is normal in its competition
+    lately: a settled portrait, not the noise of one match. -> (before each match [home, away], and now)"""
+    k = len(MANNER)
+    X = np.stack([np.stack([pd.to_numeric(m[c + s], errors="coerce").to_numpy(float) if c + s in m else np.full(len(m), np.nan) for c in MANNER], 1) for s in "ha"], 1)      # [match, side, thing]
+    norm, seen = np.ones((ncomp, k)), np.zeros((ncomp, k))
+    me, n = np.zeros((nclub, 2 * k)), np.zeros((nclub, 2 * k))
+    out = np.zeros((len(m), 2, 2 * k), "float32")
+    see = lambda c: me[c] * np.minimum(n[c] / 6, 1)                              # hardly seen yet: hardly any opinion
+    for idx in np.split(np.arange(len(day)), np.flatnonzero(np.diff(day)) + 1):
+        out[idx, 0], out[idx, 1] = see(h[idx]), see(a[idx])
+        for i in idx:
+            x, c = X[i], comp[i]
+            t = x.mean(0)
+            ok = ~np.isnan(t)
+            if not ok.any():
+                continue
+            seen[c, ok] += 1
+            norm[c, ok] += (t[ok] - norm[c, ok]) / np.minimum(seen[c, ok], 200)
+            z = np.clip((x - norm[c]) / np.maximum(norm[c], .3), -1.5, 1.5)
+            for q, own, opp in ((h[i], z[0], z[1]), (a[i], z[1], z[0])):
+                v = np.concatenate([own, opp]); g = ~np.isnan(v)
+                n[q, g] += 1
+                me[q, g] += (v[g] - me[q, g]) / np.minimum(n[q, g], 20)
+    return out.reshape(len(m), -1), see(np.arange(nclub)).astype("float32")
+
+
 def gaps(last: np.ndarray, day: int) -> np.ndarray:
     d = np.clip(day - last, 0, 400).astype("float32")
     return np.stack([np.log1p(d) / 3, (d <= 4).astype("float32")], 1)
@@ -193,9 +226,10 @@ class History:
         ctx, self.house = people.context(m, self.x["count"], normal)
         self.t |= {k: torch.from_numpy(v) for k, v in ctx.items()}
         near, self.town = towns.context(m)
-        self.t["round"] = torch.from_numpy(near)
+        self.ways, self.ways_now = manner(m, self.day, self.c, self.h, self.a, len(self.clubs), len(self.comps)) if ROLL else (np.zeros((len(m), 4 * len(MANNER)), "float32"), None)
+        self.t["round"] = torch.from_numpy(np.concatenate([near, self.ways], 1))
         n = people.FULL                                                 # a result is remembered together with who was missing on each side
-        self.after = [torch.from_numpy(np.concatenate([v, ctx["sure"][:, a:a + n], ctx["sure"][:, b:b + n], ctx["ref"], near], 1)) for v, a, b in zip(self.x["after"], (0, n), (n, 0))]
+        self.after = [torch.from_numpy(v) for v in self.x["after"]] if LEAN else [torch.from_numpy(np.concatenate([v, ctx["sure"][:, a:a + n], ctx["sure"][:, b:b + n], ctx["ref"], near], 1)) for v, a, b in zip(self.x["after"], (0, n), (n, 0))]
         cut = np.flatnonzero(np.diff(self.day)) + 1
         self.days = np.split(np.arange(len(m)), cut)
 

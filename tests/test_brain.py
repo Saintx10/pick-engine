@@ -9,7 +9,7 @@ from brain import choose as C
 from brain.collect import COLS, _dec, espn_event, same_clubs
 from brain import markets as K
 from brain import clubs, people
-from brain.mind import COUNT, History, Mind, fair, live, look, spread
+from brain.mind import COUNT, MANNER, manner, History, Mind, fair, live, look, spread
 
 
 def table(n=60, seed=0):
@@ -102,7 +102,7 @@ def test_no_peeking():
 def test_pictures_are_chances():
     m = table(); H = History(m); net = Mind(H.after[0].shape[1], 1).eval()
     with torch.no_grad():
-        q, c, _ = net.judge(*(torch.zeros(3, 64),) * 2, torch.zeros(3, dtype=torch.long), torch.zeros(3, 4), torch.zeros(3), torch.zeros(3, 6), torch.tensor([[10., 4, 25, 9, 24, 4.7, 1.4]] * 3), torch.zeros(3, 2 * people.FULL), torch.zeros(3, 4), torch.zeros(3, clubs.SIZE))
+        q, c, _ = net.judge(*(torch.zeros(3, 64),) * 2, torch.zeros(3, dtype=torch.long), torch.zeros(3, 4), torch.zeros(3), torch.zeros(3, 6), torch.tensor([[10., 4, 25, 9, 24, 4.7, 1.4]] * 3), torch.zeros(3, 2 * people.FULL), torch.zeros(3, 4), torch.zeros(3, clubs.SIZE + 4 * len(MANNER)))
         P = C.picture(q, c)
         for k in ["goals", *COUNT]:
             assert torch.allclose(P[k].sum(1), torch.ones(3), atol=1e-3), k
@@ -212,3 +212,15 @@ def test_wikipedia_tables_with_merged_cells():
 def test_managers_names_come_clean():
     assert clubs.person("Leonardo Ponzio (caretaker) 13") == "Leonardo Ponzio" and clubs.person("Vacant") == clubs.person("Pre-season") == clubs.person("24 May 2026") == ""
     assert clubs.same("Gary O'Neil", "Gary O’Neil") and clubs.same("Vitor Bruno", "Vítor Bruno") and not clubs.same("Xabi Alonso", "Enzo Maresca")
+
+
+def test_a_portrait_forms_slowly_and_never_peeks():
+    n = 60
+    m = table(n).assign(**{k + s: 10. for k in MANNER for s in "ha"})
+    m["ballh"], m["balla"] = np.where(m.home == "A", 65., np.where(m.away == "A", 35., 50.)), np.where(m.away == "A", 65., np.where(m.home == "A", 35., 50.))
+    day, i = np.arange(n), {c: k for k, c in enumerate("ABCDEF")}
+    h, a = m.home.map(i).to_numpy(), m.away.map(i).to_numpy()
+    out, now = manner(m, day, np.zeros(n, int), h, a, 6, 1)
+    assert (out[0] == 0).all() and now[0, 0] > .2 > abs(now[1:, 0]).max()
+    m2 = m.copy(); m2.loc[40:, ["ballh", "balla"]] = 1.
+    assert np.array_equal(manner(m2, day, np.zeros(n, int), h, a, 6, 1)[0][:41], out[:41])
