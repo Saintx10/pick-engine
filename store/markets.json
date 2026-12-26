@@ -1,5 +1,5 @@
 {
-"count": 334,
+"count": 337,
 "worked_out": 177,
 "markets": {
 "1": {
@@ -1746,7 +1746,8 @@
 "total=55.5",
 "total=65.5",
 "total=15.5",
-"total=5.5"
+"total=5.5",
+"total=75.5"
 ],
 "picks": [
 "Over 25.5",
@@ -1779,7 +1780,8 @@
 "total=5.5",
 "total=6.5",
 "total=1.5",
-"total=0.5"
+"total=0.5",
+"total=7.5"
 ],
 "picks": [
 "Over 2.5",
@@ -5968,6 +5970,38 @@
 ],
 "worked_out": false
 },
+"900633": {
+"name": "1st Half Home Saves Over/Under",
+"group": "Teams",
+"rule": "Total number of saves for the home team in the first half. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"total=1.5"
+],
+"picks": [
+"Over 1.5",
+"Under 1.5"
+],
+"worked_out": false
+},
+"900634": {
+"name": "1st Half Away Saves Over/Under",
+"group": "Teams",
+"rule": "Total number of saves for the away team in the first half. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"total=0.5"
+],
+"picks": [
+"Over 0.5",
+"Under 0.5"
+],
+"worked_out": false
+},
 "900638": {
 "name": "1st Half Home Goal Kicks Total",
 "group": "Teams",
@@ -6137,6 +6171,21 @@
 ],
 "worked_out": false
 },
+"900666": {
+"name": "1st Half Saves 1X2",
+"group": "Half",
+"rule": "Team with most saves in the first half. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [
+"Home",
+"Draw",
+"Away"
+],
+"worked_out": false
+},
 "900669": {
 "name": "1st Half Saves Over/Under",
 "group": "Half",
@@ -6146,11 +6195,17 @@
 "SportyBet"
 ],
 "lines": [
-"total=2.5"
+"total=2.5",
+"total=1.5",
+"total=3.5"
 ],
 "picks": [
 "Over 2.5",
-"Under 2.5"
+"Under 2.5",
+"Over 1.5",
+"Under 1.5",
+"Over 3.5",
+"Under 3.5"
 ],
 "worked_out": false
 },
