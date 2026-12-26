@@ -1,2 +1,29 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pick Engine</title>
-<body style="font:18px/1.5 system-ui;display:grid;place-items:center;min-height:100vh;margin:0"><p>Something new is being built here.</p></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nod: football picks with reasons</title>
+<meta name="description" content="A pick for every match today, with the reasons. Six for the day, one at 1.50, or a slip cut to what you ask for.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1d1d" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Nod">
+<meta property="og:description" content="Football picks with reasons, for every match today.">
+<meta property="og:image" content="/icon-512.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="preload" href="/font/text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/app.css">
+<script type="module" src="/js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to picks</a>
+<header class="top"><a class="mark" href="#/today" aria-label="Nod, today">n<span>o</span>d</a><p id="date"></p></header>
+<nav id="nav" aria-label="Sections"></nav>
+<main id="main" tabindex="-1"><p class="quiet loading">Getting today's picks</p></main>
+<dialog id="match" aria-labelledby="match-pick"></dialog>
+<p id="toast" role="status" aria-live="polite"></p>
+<noscript><p>Nod needs JavaScript switched on to show today's picks.</p></noscript>
+</body>
+</html>

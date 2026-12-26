@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import gzip
 import json
+import re
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -103,7 +104,7 @@ def think(fx: list[dict], m: pd.DataFrame) -> list[dict]:
                     "club_h": r["home"], "club_a": r["away"], "logo_h": r.get("logo_h"), "logo_a": r.get("logo_a"),
                     "pick": C.SAY[s].format(**name), "bet": s, "about": str(C.FAMILY[b]), "market": dict(zip(("id", "line", "pick"), C.SITE[s])),
                     "firm": bool(firm[i]), "score": f"{t // 20}-{t % 20}", "odds": (o := ((r.get("site") or {}).get(C.SITE[s]) or (None,))[0]), "odds_made": o,
-                    **argue(r, name, b, push, juries[:, i, b], i, whatif, who[i], m, [known.get(r["home"]), known.get(r["away"])], rnd[i].numpy()), "standing": [n for n, z in zip(C.NAMES, stands[i]) if z], "site_id": r.get("site_id"),
+                    **argue(r, name, b, push, juries[:, i, b], i, whatif, who[i], m, [known.get(r["home"]), known.get(r["away"])], rnd[i].numpy()), "standing": [n for n, z in zip(C.NAMES, stands[i]) if z], "site_id": r.get("site_id"), "site_path": r.get("site_path"),
                     "claims": claims(i, name, price, trust, stands & can & (trust > np.nan_to_num(U, nan=9.))), "clubs": {z: {q: k[q] for q in ("now", "manager", "in_charge_since", "how_they_play", "how_they_fare")} if (k := known.get(r[y])) and k["league"] == r["league"] else None for z, y in (("h", "home"), ("a", "away"))},
                     "missing": who[i]["names"], "watch": who[i]["watch"],
                     "result": None, "final": None, "made": datetime.now(TZ).isoformat(timespec="minutes")})
@@ -196,7 +197,9 @@ def argue(r, name, b, push, past, i, whatif, who, m, known, near) -> dict:
             up = whatif["own"][i, w] - whatif[k][i, w]                # how it rates them against the usual side of this competition
             if not x or abs(up) < .02:
                 return f"{show}, {x}" if x else None
-            return f"It rates {show} {'above' if up > 0 else 'below'} the usual side in this competition ({x})"
+            won, lost = (int(re.search(f"{z} (\\d+)", x)[1]) for z in ("won", "lost"))
+            still = (won - lost) * up < 0                             # its view and the last few results disagree: say so
+            return f"It {'still ' * still}rates {show} {'above' if up > 0 else 'below'} the usual side in this competition{', whatever the recent results' * still} ({x})"
         if k == "ground":
             return "It is played on neutral ground" if r.get("neutral") else f"{name['h']} are at home"
         if k == "rest":
@@ -309,7 +312,7 @@ def reprice(day: str) -> int:
         r = open_[i]
         for c in r.get("claims") or []:
             c["odds"] = p.get(tuple(c["market"]), c["odds"])
-        r["odds"] = p.get(tuple(C.SITE[r["bet"]]), r["odds"])
+        r["odds"], r["site_path"] = p.get(tuple(C.SITE[r["bet"]]), r["odds"]), p.get("path") or r.get("site_path")
     if seen:
         doc["priced"] = now.isoformat(timespec="minutes")
         path.write_text(json.dumps(doc, indent=1, ensure_ascii=False))
@@ -334,7 +337,9 @@ def publish(day: str) -> None:
     path = PICKS / f"{day}.json"
     doc = json.loads(path.read_text()) if path.exists() else {"made": None, "picks": []}
     hide = ("club_h", "club_a", "standing", "slug", "usual", "chance", "chances", "learned", "agree", "own_eyes")
-    write("board.json", {"day": day, "made": doc["made"], "priced": doc.get("priced") or doc["made"], "features": doc.get("features") or {},
+    names = json.loads(K.CATALOGUE.read_text())["markets"]
+    used = {c["market"][0] for r in doc["picks"] for c in r.get("claims") or []} | {r["market"]["id"] for r in doc["picks"]}
+    write("board.json", {"day": day, "markets": {i: names[i]["name"] for i in sorted(used, key=int) if i in names}, "made": doc["made"], "priced": doc.get("priced") or doc["made"], "features": doc.get("features") or {},
                          "picks": [{k: v for k, v in r.items() if k not in hide} for r in doc["picks"]]})
     days = []
     for p in sorted(PICKS.glob("20*.json"), reverse=True)[:120]:
@@ -347,6 +352,9 @@ def publish(day: str) -> None:
                      "six": [z["id"] for z in f.get("six") or []],
                      "fifty": {**fifty, "legs": [{**z, "home": by[z["id"]]["home"], "away": by[z["id"]]["away"], "final": by[z["id"]]["final"]} for z in fifty["legs"] if z["id"] in by],
                                "result": "lost" if "lost" in got else None if None in got else "void" if set(got) == {"void"} else "won"} if fifty else None})
+    (PUBLIC / "claims").mkdir(exist_ok=True)                          # how every claim turned out, to mark the slips people kept
+    for p in sorted(PICKS.glob("20*.json"), reverse=True)[:30]:
+        write(f"claims/{p.stem}.json", {r["id"]: {"final": r["final"], "claims": {c["bet"]: c["result"] for c in r.get("claims") or [] if c.get("result")}} for r in json.loads(p.read_text())["picks"] if r["final"] or r["result"] == "void"})
     write("results.json", {"days": [d for d in days if d["picks"]]})
 
 

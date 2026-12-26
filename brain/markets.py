@@ -227,22 +227,28 @@ def events(site: str = "Football.com", pages: int = 12) -> list[dict]:
         if not t:
             break
         out += [{"id": e["eventId"], "home": e["homeTeamName"], "away": e["awayTeamName"], "ms": e["estimateStartTime"], "n": e.get("totalMarketSize") or 0,
-                 "league": f"{x['categoryName']} / {x['name']}"} for x in t for e in x["events"]]
+                 "league": f"{x['categoryName']} / {x['name']}", "path": address(x["categoryName"], x["name"], e["homeTeamName"], e["awayTeamName"], e["eventId"])} for x in t for e in x["events"]]
         time.sleep(.5)
     return out
 
 
+def address(country: str, league: str, home: str, away: str, i: str) -> str:
+    """Where the match lives on the site, so a phone can open it."""
+    return "/".join(re.sub(r"[\s/]+", "_", z.strip()) for z in (country, league, f"{home} vs {away}")) + "/" + i
+
+
 def prices(ids: set, site: str = "Football.com", pages: int = 14) -> dict:
-    """What our statements cost right now in these matches, a hundred matches to a request -> {match: {(market, line, pick): price}}"""
+    """What our statements cost right now in these matches, a hundred matches to a request -> {match: {(market, line, pick): price, path: where it is}}"""
     from .choose import SITE
     out, want = {}, set(SITE.values())
     markets = "%2C".join(sorted({k[0] for k in want}, key=int))
     for p in range(1, pages + 1):
         b = get(f"{SITES[site]}/pcUpcomingEvents?sportId=sr%3Asport%3A1&marketId={markets}&pageSize=100&pageNum={p}")
         t = ((json.loads(b) if b else {}).get("data") or {}).get("tournaments") or []
-        for e in (e for x in t for e in x["events"] if e["eventId"] in ids):
+        for x, e in ((x, e) for x in t for e in x["events"] if e["eventId"] in ids):
             out[e["eventId"]] = {k: float(o["odds"]) for m in e.get("markets") or [] for o in m.get("outcomes") or [] if str(o.get("isActive")) == "1"
                                  and (k := (str(m["id"]), m.get("specifier") or "", o["desc"].replace(e["homeTeamName"], "Home").replace(e["awayTeamName"], "Away"))) in want}
+            out[e["eventId"]]["path"] = address(x["categoryName"], x["name"], e["homeTeamName"], e["awayTeamName"], e["eventId"])
         if not t or len(out) == len(ids):
             break
         time.sleep(.5)
@@ -288,7 +294,7 @@ def offers(fx: list[dict]) -> None:
         near = sure or (half if len(half) == 1 else [])
         if not near or (len(near) > 1 and near[0][0] == near[1][0]):
             continue
-        r["site_id"], r["site"] = near[0][2]["id"], {}
+        r["site_id"], r["site"], r["site_path"] = near[0][2]["id"], {}, near[0][2]["path"]
         ms = event(near[0][2]["id"])
         learn_names(cat, ms, "Football.com")                    # a market we have never seen joins the catalogue
         for m in ms:

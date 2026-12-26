@@ -1,4 +1,6 @@
-# The Pick Engine (the brain)
+# Nod
+
+The app (`public/`) and the brain behind it (`brain/`). The brain picks; the app only shows and arranges what the brain said.
 
 One pick for every match in the top 11 leagues, MLS, Argentina, Brazil, Mexico, the European cups and the national teams.
 Free data only. It runs by itself. It argues its way to a pick; it does not hand out percentages.
@@ -10,24 +12,39 @@ Free data only. It runs by itself. It argues its way to a pick; it does not hand
 | Know the markets | `brain/markets.py` | every market on SportyBet and Football.com, its rule, and what makes it win (`store/markets.json`) |
 | Know the clubs | `brain/clubs.py`, `brain/portrait.py` | managers and every change, founding, ground, official champions, neighbours, the table; and a portrait of each club in words (`store/clubs/portraits.json`) |
 | Understand | `brain/mind.py` | four minds; each keeps a memory of every club in two parts, its lasting character and its current form |
-| Decide | `brain/choose.py` | makes claims, tries to break them, and keeps the most telling one that nothing could break |
+| Decide | `brain/choose.py` | makes claims, tries to break them, and keeps the one at 1.30 or more that is hardest to break and is really about this match |
 | Learn | `brain/learn.py` | studies all of history again every Monday; `exam` tests it on matches it has never seen |
+| The features | `brain/features.py` | The Six and One Fifty, chosen once a day from everything the brain stands behind |
 | The night | `brain/run.py` | collect, grade, think, explain, publish `public/board.json` for the app |
-| The final look | `brain/run.py --late` | when line-ups and referees are out, about an hour before kickoff: does the pick still stand? |
+| The final look | `brain/run.py --late` | through the day: marks finished matches, reads the prices again, and when the line-ups are out asks if the pick still stands |
 
 ## How it thinks
 1. It pictures the match: goals in each half, corners, bookings, shots, fouls. From that picture it can judge every claim it knows how to make.
 2. Four minds that studied apart must all believe a claim, with their own eyes and again after hearing the bookmakers.
 3. Each mind then calls up the past matches that felt most like this one, as a jury. Every jury must confirm that is how they mostly went.
-4. Of the claims still standing, the pick is the most telling: what sets this match apart most from an ordinary one.
+4. Of the claims still standing and on sale at 1.30 or more, the pick is the one hardest to break that also says something about this match, not just about football.
 5. It says why, what speaks against it, and what would change its mind. Where no claim survives, it calls the match open.
 
 ## Rules it keeps
-- Nobody tells it what matters. No ratings, no formula for form or home advantage, no minimum odds, no favourite bet type.
+- Nobody tells it what matters. No ratings, no formula for form or home advantage, no favourite bet type. The one rule from outside: no pick is on sale below 1.30.
 - Nothing shown carries a percentage: not the pick, not the reasons, not the record (so many landed, so many missed).
 - It never sees a match's result, or anything later, before it speaks (`tests/test_brain.py::test_no_peeking`).
 - It may only pick from subjects it has proved itself on in the exam, and only bets the site offers for that match.
 - A pick is never changed once made. The final look is written beside it. Every pick is graded.
+
+## The app
+Plain files in `public/`, nothing to build. Installs on a phone, opens without a connection.
+
+| Feature | What it is |
+|---|---|
+| Full Card | every match today, each with its pick |
+| The Six | the six picks hardest to argue against; when there are fewer it says so |
+| One Fifty | one pick a day at 1.50 to 1.65, or two together when no single one will do |
+| Tailor | say what slip you want in your own words and it is cut from what the brain stands behind, on the phone (`public/js/tailor.js`) |
+
+To add a feature: one entry in the list at the bottom of `public/js/screens.js`. The name of the app is in `index.html`, `manifest.webmanifest`,
+`js/app.js`, `js/match.js` and the share text in `js/screens.js`.
+Prices come from Football.com's public pages, which carry the same prices as SportyBet; each is matched by the exact market, line and side.
 
 ## Who is missing
 Every league: worked out from the line-ups themselves. A regular who has dropped out of the squad is probably still out, and the longer
@@ -42,7 +59,8 @@ portrait of each club, weighed fresh before each match, made it better, most of 
 Sources: ESPN match pages, Wikipedia season pages (read slowly, one at a time), Wikidata, football-data.co.uk.
 
 ## The exam (`store/exam.json`)
-Studied up to 30 June 2024, then faced every league match to 23 December 2026: 9,977 picks landed, 3,697 missed.
+Studied up to 30 June 2024, then faced every league match to 23 December 2026: 9,439 picks at 1.30 or more landed, 4,146 missed. The Six: 2,601 landed, 1,060 missed.
+The One Fifty: 460 landed, 271 missed. Prices in the exam are worked out, because nobody keeps the old ones for most of these markets.
 Good judgement is not proof of a profit: past prices have not shown one.
 
 ## What wakes it
@@ -55,6 +73,8 @@ timers are only a backup: they can be hours late. `app/build.sh` must stay: Clou
     python -m brain.people 2018       # any match pages we don't hold yet
     python -m brain.markets           # read every market again
     python -m brain.learn exam        # the exam again
-    python -m pytest -q
+    python -m pytest -q               # the brain
+    node --test tests/tailor.test.mjs # does Tailor understand people?
+    python tests/walk.py              # opens the app and walks through every screen
 
 `store/people/`, `store/prices.csv` and `store/offers/` only ever grow. Never delete them.
