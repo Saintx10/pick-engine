@@ -38,7 +38,7 @@ Studied up to 30 June 2024, then faced every league match to 23 December 2026: 1
 Good judgement is not proof of a profit: past prices have not shown one.
 
 ## Run
-    pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install -r requirements.txt
+    pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install -r brain/requirements.txt
     python -m brain.run               # today
     python -m brain.people 2018       # any match pages we don't hold yet
     python -m brain.markets           # read every market again

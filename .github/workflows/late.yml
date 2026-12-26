@@ -15,7 +15,7 @@ jobs:
         run: echo "now=$(python3 -m brain.due)" >> "$GITHUB_OUTPUT"
       - if: steps.due.outputs.now == 'yes'
         uses: actions/setup-python@v5
-        with: {python-version: "3.12", cache: pip}
+        with: {python-version: "3.12", cache: pip, cache-dependency-path: brain/requirements.txt}
       - if: steps.due.outputs.now == 'yes'
         uses: actions/cache/restore@v4
         with:
@@ -24,7 +24,7 @@ jobs:
           restore-keys: table-
       - if: steps.due.outputs.now == 'yes'
         run: |
-          pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q -r requirements.txt
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q -r brain/requirements.txt
           [ -f store/matches.csv.gz ] || python -m brain.collect
           python -W ignore -m brain.run --late
       - if: steps.due.outputs.now == 'yes'

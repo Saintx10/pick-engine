@@ -19,13 +19,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: {python-version: "3.12", cache: pip}
+        with: {python-version: "3.12", cache: pip, cache-dependency-path: brain/requirements.txt}
       - uses: actions/cache@v4
         with:
           path: store/raw
           key: raw-${{ github.run_id }}
           restore-keys: raw-
-      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install -r requirements.txt
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install -r brain/requirements.txt
       - run: python -m pytest -q
       - name: Study again (Mondays, or when asked)
         run: |
