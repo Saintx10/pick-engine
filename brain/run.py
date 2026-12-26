@@ -27,7 +27,7 @@ from . import markets as K
 from .collect import ROOT, STORE
 from .learn import LIBRARY, earned, minds, usual
 from .markets import alike
-from .mind import History, gaps, live, load, look
+from .mind import MANNER, History, gaps, live, load, look
 
 TZ = ZoneInfo("Africa/Lagos")
 PICKS, PUBLIC = STORE / "picks", ROOT / "public"
@@ -57,6 +57,7 @@ def think(fx: list[dict], m: pd.DataFrame) -> list[dict]:
     p, n, nor = torch.from_numpy(x["price"]), torch.from_numpy(x["neutral"]), torch.from_numpy(H.normal[c.numpy()].astype("float32"))
     tab, men, art = H.town
     rnd = torch.from_numpy(np.stack([towns.around(tab, men, art, r["comp"], towns.season_of(r["comp"], day.date()), r["home"], r["away"], day.date().toordinal()) for r in fx]))
+    rnd = torch.cat([rnd, torch.from_numpy(np.concatenate([H.ways_now[h], H.ways_now[a]], 1))], 1)
     known = portrait.paint(m, H.house, H.town, day.date())
     lib = int((m.date < pd.Timestamp(LIBRARY)).sum())
     said, memory, cells, whatif = [], [], [], {}
@@ -76,8 +77,8 @@ def think(fx: list[dict], m: pd.DataFrame) -> list[dict]:
             plain = torch.stack([ordinary(S, last, met, H, int(k), d, net) for k in c])
             week = torch.from_numpy(np.tile(gaps(np.array([d - 7]), d), (len(f), 2)))
             for k, q in {"home": ask(s1=plain, p=p * 0), "away": ask(s2=plain, p=p * 0), "ground": ask(n=1 - n, p=p * 0), "rest": ask(g=week, p=p * 0),
-                         "missing": ask(w=torch.cat([maybe[:, :0], maybe * torch.tensor(([0.] * 6 + [1., 1.]) * 2)], 1), p=p * 0), "table": ask(o=rnd * torch.tensor(([0.] * 5 + [1.] * 3) * 2 + [1.] * 3), p=p * 0), "manager": ask(o=rnd * torch.tensor(([1.] * 5 + [0.] * 3) * 2 + [1.] * 3), p=p * 0),
-                         "journey": ask(o=rnd * torch.tensor([1.] * 16 + [0.] * 3), p=p * 0), "own": eyes, "all": told}.items():
+                         "missing": ask(w=torch.cat([maybe[:, :0], maybe * torch.tensor(([0.] * 6 + [1., 1.]) * 2)], 1), p=p * 0), "table": ask(o=without(rnd, 0, 1, 2, 3, 4, 8, 9, 10, 11, 12), p=p * 0), "manager": ask(o=without(rnd, 5, 6, 7, 13, 14, 15), p=p * 0),
+                         "journey": ask(o=without(rnd, 16, 17, 18), p=p * 0), "way_h": ask(o=without(rnd, *range(towns.SIZE, towns.SIZE + W2)), p=p * 0), "way_a": ask(o=without(rnd, *range(towns.SIZE + W2, towns.SIZE + 2 * W2)), p=p * 0), "own": eyes, "all": told}.items():
                 whatif.setdefault(k, []).append(C.chances(*q[:2]))
     whatif = {k: np.mean(v, 0) for k, v in whatif.items()}
     may = np.tile(earned(), (len(fx), 1))                            # only subjects it has proved itself on...
@@ -94,7 +95,7 @@ def think(fx: list[dict], m: pd.DataFrame) -> list[dict]:
         fs = lambda z: np.bincount((K.h1 + K.h2) * 20 + K.a1 + K.a2, z, 400)
         inside = K.meaning(*C.SITE[s])
         t = int(fs(cells[i] * (inside[1] if inside[0] == "goals" else 1)).argmax())      # the final score it pictures with the pick landing
-        push = {k: float(whatif["own"][i, b] - whatif[k][i, b]) for k in ("home", "away", "ground", "rest", "missing", "table", "manager", "journey")}
+        push = {k: float(whatif["own"][i, b] - whatif[k][i, b]) for k in ("home", "away", "ground", "rest", "missing", "table", "manager", "journey", "way_h", "way_a")}
         push["price"] = float(whatif["all"][i, b] - whatif["own"][i, b])
         out.append({"id": r["id"], "kickoff": r["ko"].isoformat(timespec="minutes"), "league": r["league"], "slug": r["slug"], "home": r["show_h"], "away": r["show_a"],
                     "club_h": r["home"], "club_a": r["away"], "logo_h": r.get("logo_h"), "logo_a": r.get("logo_a"),
@@ -104,6 +105,16 @@ def think(fx: list[dict], m: pd.DataFrame) -> list[dict]:
                     "missing": who[i]["names"], "watch": who[i]["watch"],
                     "result": None, "final": None, "made": datetime.now(TZ).isoformat(timespec="minutes")})
     return out
+
+
+W2 = 2 * len(MANNER)
+
+
+def without(x: torch.Tensor, *cols) -> torch.Tensor:
+    """The same match, as if these things were not known"""
+    x = x.clone()
+    x[:, list(cols)] = 0
+    return x
 
 
 def ordinary(S, last, met, H, comp: int, d: int, net):
@@ -192,12 +203,15 @@ def argue(r, name, b, push, past, i, whatif, who, m, known, near) -> dict:
         if k == "manager":
             new = [f"{z['manager']} has only been in charge of {name[s]} since {z['in_charge_since']}" for z, s in zip(known, "ha") if z and z["in_charge_since"] and (r["ko"].date() - datetime.fromisoformat(z["in_charge_since"]).date()).days < 90]
             return "; ".join(new) or None
+        if k in ("way_h", "way_a"):
+            z, s = known[k == "way_a"], k[-1]
+            return f"How {name[s]} play: they {listed(z['how_they_play'][:3])}" if z and z["how_they_play"] else None
         if k == "journey":
             km = float(np.expm1(near[17] * 7)) if near[16] else None
             return None if km is None else "They are neighbours: a local derby" if km < 20 else f"{name['a']} travel about {round(km, -2 if km >= 1000 else -1):.0f} km" if km > 300 else None
         return {"price": "The bookmakers see it the same way" if push["price"] > 0 else "The bookmakers are less convinced"}[k]
     order = sorted(push, key=lambda k: -abs(push[k]))
-    good = [s for k in order if push[k] >= .02 and (s := say(k))][:4]
+    good = [s for k in order if push[k] >= .02 and (s := say(k))][:5]
     bad = [s for k in order if push[k] <= -.02 and (s := say(k))][:3]
     (good if (past > .5).all() else bad).append("It has seen many matches like this one before, and " + ("that is how they usually went" if (past > .5).all() else "they did not always go this way"))
     if who["late"] and who["referee"] and abs(who["ref"][0]) > .1 and C.FAMILY[b] in ("cards", "timing", "shots"):

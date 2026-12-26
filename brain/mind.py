@@ -1,14 +1,20 @@
 """UNDERSTAND: the brain itself.
 
-Every club has a living memory: a list of numbers whose meaning nobody chose. After each match the brain rewrites the
-memories of both clubs, from what happened, what the bookmakers expected, how their price moved before kickoff, and the
-memory of the opponent it happened against. So a win over a strong side is remembered differently from a win over a weak
-one, and strength travels from club to club across leagues and cups without any rating, table or formula being given.
+Every club has a living memory, a list of numbers whose meaning nobody chose, in two parts. Its CHARACTER is slow to change:
+who a club is, over years. Its FORM changes week by week. After each match the brain rewrites the memories of both clubs, from
+what happened, what the bookmakers expected, how their price moved before kickoff, and the memory of the opponent it happened
+against. So a win over a strong side is remembered differently from a win over a weak one, and strength travels from club to
+club across leagues and cups without any rating or formula being given.
 
-Before a match it looks at the two memories, the rest each side has had, the ground and the competition, and answers with
-one picture of the match: how likely each way the goals can fall is (each side, each half), and how many corners, bookings,
-shots, shots on target and fouls each side will have. Every bet is read off that one picture (brain/markets.py), so no two
-answers about a match can disagree. It answers twice: with its own eyes only, and again after hearing the bookmakers' price.
+Before a match it looks at the two memories, and beside them at what surrounds the match: a settled portrait of how each club
+plays and what it allows, against what is normal in its league; who is missing; the table and what is still to play for; how
+long each manager has been there; the ground, the rest, the journey. (Fed match by match into the memory, those things only
+made noise. Weighed fresh before each match, they help. That was tried, not assumed: 29 ways of learning, side by side.)
+
+It answers with one picture of the match: how likely each way the goals can fall is (each side, each half), and how many
+corners, bookings, shots, shots on target and fouls each side will have. Every bet is read off that one picture
+(brain/markets.py), so no two answers about a match can disagree. It answers with its own eyes only, again after hearing the
+bookmakers' price, and once more when the line-ups and the referee are known.
 
 It was shown what happened, in the order it happened, and nothing else. What matters, it had to find.
 """
@@ -30,15 +36,13 @@ G = 8                       # final scores 0..7 a side, where the half-time scor
 COUNT = ["corners", "cards", "shots", "sot", "fouls", "corners1", "cards1"]     # the last two: in the first half
 SIZE = 64                   # numbers in a memory
 SLOW = 32                   # of those, how many hold a club's character, which changes over years; the rest hold its form
-LOOKS = (1 / 3, 1 / 3, 1 / 3)     # how much each lesson counts: its own eyes, told the price, told the line-ups
-DECAY = 1e-2
+LOOKS = (.5, .25, .25)      # how much each lesson counts: its own eyes, told the price, told the line-ups
 SIDE = .1                   # how much the counts (corners, bookings, shots...) count beside the goals
-LEAN, ROLL, HUSH, VEIL = False, False, 0., 0.
+HUSH, VEIL = .2, .3         # while studying, some of what it sees is blotted out, and now and then the portraits: it must not lean on any one thing
 WINDOW = 10                 # days lived between one lesson and the next
 SCALE = {"g": 1.5, "ht": .8, "s": 12, "st": 4.5, "c": 5, "f": 12, "y": 2, "r": 1, "xg": 1.5}
-PLAY = {"ball": 50, "passes": 420, "passes_ok": 340, "long": 60, "crosses": 18, "tackles": 17, "steals": 9, "clear": 24, "offside": 2, "saves": 3, "blocked": 3}     # how they played
-SEEN = ["g"] + STATS + list(EXTRA) + list(PLAY)
-SCALE |= EXTRA | PLAY
+SEEN = ["g"] + STATS + list(EXTRA)
+SCALE |= EXTRA
 torch.set_num_threads(2)
 
 
@@ -99,18 +103,16 @@ def lately(day: np.ndarray, comp: np.ndarray, count: np.ndarray, ncomp: int) -> 
 
 
 class Mind(nn.Module):
-    def __init__(self, seen: int, comps: int, size: int | None = None, slow: int | None = None):
+    def __init__(self, seen: int, comps: int, size: int = SIZE, slow: int = SLOW):
         super().__init__()
-        size, slow = size or SIZE, SLOW if slow is None else slow
         self.size, self.slow = size, slow
         self.born = nn.Embedding(comps, size)                          # what it assumes of a club it has never met, by competition
         self.place = nn.Embedding(comps, 12)
         self.notice = nn.Sequential(nn.Linear(seen + size + 12, size), nn.GELU())
         self.form = nn.GRUCell(size, size - slow)
-        self.character = nn.GRUCell(size, slow) if slow else None
-        if slow:                                                       # starts out reluctant to change its mind about who a club is
-            with torch.no_grad():
-                self.character.bias_ih[slow:2 * slow] += 3.
+        self.character = nn.GRUCell(size, slow)
+        with torch.no_grad():                                          # starts out reluctant to change its mind about who a club is
+            self.character.bias_ih[slow:2 * slow] += 3.
         self.view = nn.Sequential(nn.Linear(size * 2 + 12 + 5 + 2 * people.FULL + 4 + towns.SIZE + 4 * len(MANNER), 128), nn.GELU(), nn.Dropout(.1), nn.Linear(128, 64), nn.GELU())
         self.hear = nn.Sequential(nn.Linear(6 + 64, 64), nn.GELU())
         self.goals = nn.Linear(64 + 64 + 6, 4)
@@ -133,7 +135,7 @@ class Mind(nn.Module):
         """Two memories and today's facts -> how likely each way the goals can fall is (as logs), the counts, and its impression
         of the match. `who`: who is missing. `ref`: what the referee is like (zeros: not named yet).
         `round_`: what surrounds the match: the table, the managers, the journey."""
-        if self.training and VEIL:
+        if self.training:
             round_ = torch.cat([round_[:, :towns.SIZE], round_[:, towns.SIZE:] * (torch.rand(len(h), 1) > VEIL)], 1)
         v = self.view(torch.cat([h, a, self.place(comp), gaps, neutral[:, None], who, ref, round_], 1))
         z = torch.cat([v, self.hear(torch.cat([price, v], 1)), price], 1)
@@ -144,11 +146,10 @@ class Mind(nn.Module):
         return F.log_softmax(cells, 1), torch.cat([c[..., :1] + normal.log()[..., None], c[..., 1:]], 2), v
 
     def remember(self, mine, his, comp, seen):
-        if self.training and HUSH:
+        if self.training:
             seen = F.dropout(seen, HUSH)
         x = self.notice(torch.cat([seen, his, self.place(comp)], 1))
-        f = self.form(x, mine[:, self.slow:])
-        return torch.cat([self.character(x, mine[:, :self.slow]), f], 1) if self.slow else f
+        return torch.cat([self.character(x, mine[:, :self.slow]), self.form(x, mine[:, self.slow:])], 1)
 
 
 def spread(c: torch.Tensor, h: torch.Tensor, a: torch.Tensor) -> torch.Tensor:
@@ -228,10 +229,9 @@ class History:
         ctx, self.house = people.context(m, self.x["count"], normal)
         self.t |= {k: torch.from_numpy(v) for k, v in ctx.items()}
         near, self.town = towns.context(m)
-        self.ways, self.ways_now = manner(m, self.day, self.c, self.h, self.a, len(self.clubs), len(self.comps)) if ROLL else (np.zeros((len(m), 4 * len(MANNER)), "float32"), None)
+        self.ways, self.ways_now = manner(m, self.day, self.c, self.h, self.a, len(self.clubs), len(self.comps))
         self.t["round"] = torch.from_numpy(np.concatenate([near, self.ways], 1))
-        n = people.FULL                                                 # a result is remembered together with who was missing on each side
-        self.after = [torch.from_numpy(v) for v in self.x["after"]] if LEAN else [torch.from_numpy(np.concatenate([v, ctx["sure"][:, a:a + n], ctx["sure"][:, b:b + n], ctx["ref"], near], 1)) for v, a, b in zip(self.x["after"], (0, n), (n, 0))]
+        self.after = [torch.from_numpy(v) for v in self.x["after"]]
         cut = np.flatnonzero(np.diff(self.day)) + 1
         self.days = np.split(np.arange(len(m)), cut)
 
@@ -296,7 +296,7 @@ def school(H: History, epochs: int, seed: int, learn_until: int | None = None, s
     """Teach one mind: live through the whole history `epochs` times."""
     torch.manual_seed(seed); np.random.seed(seed)
     net = Mind(H.after[0].shape[1], len(H.comps))
-    opt = torch.optim.AdamW(net.parameters(), lr=2e-3, weight_decay=DECAY)
+    opt = torch.optim.AdamW(net.parameters(), lr=2e-3, weight_decay=1e-2)
     stop = next((i for i, d in enumerate(H.days) if learn_until and H.day[d[0]] >= learn_until), None)
     steps = epochs * (len(H.days[:stop]) // WINDOW)
     sch = torch.optim.lr_scheduler.OneCycleLR(opt, 3e-3, total_steps=steps + epochs + 5, pct_start=.15)

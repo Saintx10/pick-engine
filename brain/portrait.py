@@ -18,7 +18,7 @@ from . import people
 from .leagues import AMERICAS, TOP
 
 LEAGUE = {v[1]: v[0] for v in {**TOP, **AMERICAS}.values()}
-LAST = 38                                    # "how they play": their last matches, about a season's worth
+LAST, FRESH = 38, 400                        # "how they play": their last matches, about a season's worth, and none older than this many days
 # trait: (what it is measured from, how it reads near the top of the league, how it reads near the bottom)
 TRAITS = {"ball": ("ball", "keep the ball more than almost anyone", "let the other side have the ball"),
           "direct": (None, "go long early", "build with short passes"), "crosses": ("crosses", "put a lot of balls into the box from wide", "rarely cross"),
@@ -72,7 +72,8 @@ def paint(m: pd.DataFrame, house: people.Clubhouse, town: tuple, today: date | N
         now = sorted(tab.t[comp, season])
         done, order = places(m, comp), None
         order = done[season]
-        mine = {c: seen(x[(x.home == c) | (x.away == c)].tail(LAST), c) for c in now}
+        y = x[x.date >= pd.Timestamp(today) - pd.Timedelta(days=FRESH)]          # a club just promoted is judged on this season, not on its last visit years ago
+        mine = {c: seen(y[(y.home == c) | (y.away == c)].tail(LAST), c) for c in now}
         level = pd.DataFrame({c: {k: o[v[0] or k].mean() if o[v[0] or k].notna().sum() >= 10 else np.nan for k, v in TRAITS.items()} for c, o in mine.items()}).T
         rank = level.rank(ascending=False)
         half = set(order[: len(order) // 2])
@@ -105,7 +106,7 @@ def paint(m: pd.DataFrame, house: people.Clubhouse, town: tuple, today: date | N
                       "now": f"{ordinal(order.index(c) + 1)} of {len(order)} after {t[3]} matches, {t[0]} points",
                       "how_they_play": [s for _, s in sorted(style, key=lambda q: q[0])],
                       "how_they_fare": {"at_home": wdl(home), "away": wdl(away), "against_the_top_half": wdl(strong), "against_the_bottom_half": wdl(weak),
-                                        "after_scoring_first": wdl(ahead) if len(ahead) else None, "after_going_behind": wdl(behind) if len(behind) else None},
+                                        "after_scoring_first": wdl(ahead) if len(ahead) else None, "after_going_behind": wdl(behind) if len(behind) else None, "from_matches": len(o)},
                       "history": {"seasons_in_this_league_since_2005": len(past), "champions": [y for y, _ in men.won[c]], "titles_in_all": max((n for _, n in men.won[c]), default=0) or None,
                                   "last_five": [f"{s}: {ordinal(past[s])}" for s in sorted(past)[-5:]]},
                       "neighbours": local, "key_men": [names.get(i, "?") for i in key], "probably_missing": [names.get(i, "?") for i in gone if reg[i][0] >= .3 and gone[i] > .5]}
