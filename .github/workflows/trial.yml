@@ -1,0 +1,22 @@
+name: Trials (which way of learning is best)
+on:
+  workflow_dispatch:
+    inputs:
+      cfgs: {description: "a JSON list of settings", required: true}
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix: {cfg: "${{ fromJSON(inputs.cfgs) }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/cache/restore@v4
+        with: {path: store/raw, key: raw-none, restore-keys: raw-}
+      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q -r brain/requirements.txt
+      - run: python -m brain.collect | tail -1
+      - env: {CFG: "${{ toJSON(matrix.cfg) }}"}
+        run: OMP_NUM_THREADS=1 python -W ignore trial/trial.py
