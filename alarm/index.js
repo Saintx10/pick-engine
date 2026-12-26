@@ -1,0 +1,30 @@
+// THE ALARM: GitHub's own timers can be hours late, so Cloudflare wakes the brain on the minute. It does nothing else.
+// 00:10 and 09:10 Lagos: the brain's run (Mondays at 00:10 it studies everything again first).
+// Every 15 minutes: if a match with a pick is about to start and hasn't had its final look, ask for one.
+// Needs the secret GH_TOKEN (allowed to start this project's Actions), already set on this worker.
+const REPO = "Saintx10/pick-engine";
+
+async function start(env, file, inputs = {}) {
+  const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${file}/dispatches`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env.GH_TOKEN}`, Accept: "application/vnd.github+json", "User-Agent": "pick-engine-alarm" },
+    body: JSON.stringify({ ref: "main", inputs }),
+  });
+  if (!r.ok) throw new Error(`${file}: ${r.status} ${(await r.text()).slice(0, 200)}`);
+}
+
+export function due(board, now) {
+  return (board.picks || []).some((p) => {
+    const wait = Date.parse(p.kickoff) - now;
+    return !p.late && wait > 0 && wait < 70 * 60e3;
+  });
+}
+
+export default {
+  async scheduled(event, env) {
+    if (event.cron === "10 23 * * *") return start(env, "brain.yml", { study: new Date(event.scheduledTime + 3600e3).getUTCDay() === 1 ? "yes" : "no" });
+    if (event.cron === "10 8 * * *") return start(env, "brain.yml");
+    const board = await (await env.ASSETS.fetch("https://alarm/board.json")).json();
+    if (due(board, event.scheduledTime)) return start(env, "late.yml");
+  },
+};

@@ -1,4 +1,5 @@
 name: The brain, every night
+# Started on time by the alarm on Cloudflare (alarm/index.js); the timers below are only a backup, because GitHub's can be hours late.
 # 00:10 Lagos: collect, grade, pick the day. 09:10 Lagos: the same again, for late prices and matches (picks already made never change).
 # Mondays: it studies everything again from the start, with the week's new matches in it.
 on:
@@ -28,7 +29,7 @@ jobs:
       - run: python -m pytest -q
       - name: Study again (Mondays, or when asked)
         run: |
-          if [ "${{ inputs.study }}" = "yes" ] || { [ "${{ github.event.schedule }}" = "10 23 * * *" ] && [ "$(TZ=Africa/Lagos date +%u)" = "1" ]; }; then
+          if [ "${{ inputs.study }}" = "yes" ]; then
             python -m brain.collect && python -m brain.people && python -W ignore -m brain.learn full
           fi
       - run: python -W ignore -m brain.run ${{ inputs.day && format('--day {0}', inputs.day) || '' }}
