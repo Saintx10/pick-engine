@@ -148,8 +148,8 @@
     "h": "Nicolas Jackson",
     "a": "Dominic Calvert-Lewin"
    },
-   "result": null,
-   "final": null,
+   "result": "won",
+   "final": "2-0",
    "made": "2026-12-26T10:41+01:00",
    "late": {
     "stands": true,
@@ -335,8 +335,8 @@
     "h": "Ruben Rodrigues",
     "a": "Largie Ramazani"
    },
-   "result": null,
-   "final": null,
+   "result": "won",
+   "final": "2-1",
    "made": "2026-12-26T10:41+01:00",
    "late": {
     "stands": true,
@@ -524,8 +524,8 @@
     "h": "Nicolo Tresoldi",
     "a": "Aurelien Scheidler"
    },
-   "result": null,
-   "final": null,
+   "result": "lost",
+   "final": "2-2",
    "made": "2026-12-26T10:41+01:00",
    "late": {
     "stands": true,
@@ -697,8 +697,8 @@
     "h": "Sydie Peck",
     "a": "Amario Cozier-Duberry"
    },
-   "result": null,
-   "final": null,
+   "result": "lost",
+   "final": "1-0",
    "made": "2026-12-26T10:41+01:00",
    "late": {
     "stands": true,
@@ -1422,7 +1422,7 @@
    },
    "firm": true,
    "score": "3-0",
-   "odds": 1.3,
+   "odds": 1.34,
    "odds_made": 1.3,
    "why": [
     "It rates Celtic above the usual side in this competition (last 6 matches: won 5, drew 0, lost 1, scored 17, let in 8)",
@@ -1497,7 +1497,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.09,
+     "odds": 1.1,
      "weight": 146
     },
     {
@@ -1521,7 +1521,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.08,
+     "odds": 1.09,
      "weight": 170
     },
     {
@@ -1545,7 +1545,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.09,
+     "odds": 1.1,
      "weight": 179
     },
     {
@@ -1557,7 +1557,7 @@
       "total=0.5",
       "Over 0.5"
      ],
-     "odds": 1.11,
+     "odds": 1.12,
      "weight": 189
     },
     {
@@ -1581,7 +1581,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.2,
+     "odds": 1.19,
      "weight": 208
     },
     {
@@ -1593,7 +1593,7 @@
       "",
       "Home"
      ],
-     "odds": 1.2,
+     "odds": 1.21,
      "weight": 247
     },
     {
@@ -1617,7 +1617,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.19,
+     "odds": 1.21,
      "weight": 330
     },
     {
@@ -1629,7 +1629,7 @@
       "total=4.5",
       "Under 4.5"
      ],
-     "odds": 1.25,
+     "odds": 1.26,
      "weight": 339
     },
     {
@@ -1665,7 +1665,7 @@
       "total=2.5",
       "Over 2.5"
      ],
-     "odds": 1.3,
+     "odds": 1.34,
      "weight": 458
     },
     {
@@ -1689,7 +1689,7 @@
       "total=3.5",
       "Under 3.5"
      ],
-     "odds": 1.57,
+     "odds": 1.6,
      "weight": 574
     },
     {
@@ -1701,7 +1701,7 @@
       "",
       "Home"
      ],
-     "odds": 1.5,
+     "odds": 1.53,
      "weight": 575
     },
     {
@@ -1713,7 +1713,7 @@
       "",
       "Home"
      ],
-     "odds": 1.43,
+     "odds": 1.45,
      "weight": 604
     },
     {
@@ -1725,7 +1725,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.53,
+     "odds": 1.58,
      "weight": 633
     }
    ],
@@ -2186,7 +2186,63 @@
    "result": null,
    "final": null,
    "made": "2026-12-26T14:38+01:00",
-   "site_path": "England/Championship/Charlton_Athletic_vs_Southampton/sr:match:72340206"
+   "site_path": "England/Championship/Charlton_Athletic_vs_Southampton/sr:match:72340206",
+   "late": {
+    "stands": true,
+    "now_says": "Southampton under 2.5 bookings",
+    "bet": "away_cards_under25",
+    "why": [
+     "How Charlton Athletic play: they create few shots (1st in the league for it), allow a lot of shots (2nd in the league for it) and win few corners (2nd in the league for it)",
+     "How Southampton play: they play clean (1st in the league for it), score late goals (1st in the league for it) and build with short passes (2nd in the league for it)",
+     "It rates Charlton Athletic below the usual side in this competition (last 6 matches: won 2, drew 2, lost 2, scored 8, let in 6)",
+     "The table: Charlton Athletic are 17th of 24 after 22 matches, 25 points; Southampton are 5th of 24 after 22 matches, 39 points",
+     "It has seen many matches like this one before, and that is how they usually went"
+    ],
+    "against": [],
+    "missing": {
+     "h": [
+      {
+       "name": "Tyler Bindon",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Amari'i Bell",
+       "why": "on the bench"
+      },
+      {
+       "name": "Charlie Kelman",
+       "why": "on the bench"
+      },
+      {
+       "name": "Dan McNamara",
+       "why": "on the bench"
+      },
+      {
+       "name": "Ivan Mesik",
+       "why": "on the bench"
+      }
+     ],
+     "a": [
+      {
+       "name": "James Bree",
+       "why": "not in the squad"
+      },
+      {
+       "name": "James Ward-Prowse",
+       "why": "on the bench"
+      },
+      {
+       "name": "Kuryu Matsuki",
+       "why": "on the bench"
+      },
+      {
+       "name": "Flynn Downes",
+       "why": "not in the squad"
+      }
+     ]
+    },
+    "at": "2026-12-26T15:31+01:00"
+   }
   },
   {
    "id": "401878301",
@@ -2415,7 +2471,56 @@
    "result": null,
    "final": null,
    "made": "2026-12-26T14:38+01:00",
-   "site_path": "Scotland/Premiership/Dundee_FC_vs_St_Mirren_FC/sr:match:72201792"
+   "site_path": "Scotland/Premiership/Dundee_FC_vs_St_Mirren_FC/sr:match:72201792",
+   "late": {
+    "stands": true,
+    "now_says": "St Mirren not to lose the second half",
+    "bet": "h2_draw_away",
+    "why": [
+     "It rates Dundee below the usual side in this competition (last 6 matches: won 1, drew 0, lost 5, scored 4, let in 12)",
+     "How Dundee play: they let the other side have the ball (1st in the league for it), allow a lot of shots (1st in the league for it) and play clean (1st in the league for it)",
+     "The bookmakers see it the same way",
+     "It has seen many matches like this one before, and that is how they usually went"
+    ],
+    "against": [
+     "It rates St Mirren below the usual side in this competition (last 6 matches: won 2, drew 1, lost 3, scored 10, let in 16)"
+    ],
+    "missing": {
+     "h": [
+      {
+       "name": "Alan Forrest",
+       "why": "on the bench"
+      },
+      {
+       "name": "Bradley Fink",
+       "why": "on the bench"
+      },
+      {
+       "name": "Charlie Reilly",
+       "why": "not in the squad"
+      }
+     ],
+     "a": [
+      {
+       "name": "Killian Phillips",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Ryan Carr",
+       "why": "on the bench"
+      },
+      {
+       "name": "Eseosa Sule",
+       "why": "on the bench"
+      },
+      {
+       "name": "Luke Thomas",
+       "why": "not in the squad"
+      }
+     ]
+    },
+    "at": "2026-12-26T15:31+01:00"
+   }
   },
   {
    "id": "401879197",
@@ -2515,7 +2620,7 @@
       "total=0.5",
       "Over 0.5"
      ],
-     "odds": 1.22,
+     "odds": 1.21,
      "weight": 247
     },
     {
@@ -2551,7 +2656,7 @@
       "total=5.5",
       "Under 5.5"
      ],
-     "odds": 1.25,
+     "odds": 1.22,
      "weight": 306
     },
     {
@@ -2635,7 +2740,7 @@
       "total=4.5",
       "Under 4.5"
      ],
-     "odds": 1.51,
+     "odds": 1.46,
      "weight": 510
     },
     {
@@ -2784,7 +2889,7 @@
    },
    "firm": true,
    "score": "1-1",
-   "odds": 1.37,
+   "odds": 1.34,
    "odds_made": 1.38,
    "why": [
     "It rates Falkirk below the usual side in this competition (last 6 matches: won 1, drew 3, lost 2, scored 6, let in 7)",
@@ -2848,7 +2953,7 @@
       "total=2.5",
       "Under 2.5"
      ],
-     "odds": 1.21,
+     "odds": 1.19,
      "weight": 247
     },
     {
@@ -2860,7 +2965,7 @@
       "",
       "Draw or Away"
      ],
-     "odds": 1.37,
+     "odds": 1.34,
      "weight": 421
     },
     {
@@ -2872,7 +2977,7 @@
       "",
       "Draw or Away"
      ],
-     "odds": 1.43,
+     "odds": 1.4,
      "weight": 470
     },
     {
@@ -2884,7 +2989,7 @@
       "total=4.5",
       "Over 4.5"
      ],
-     "odds": 1.51,
+     "odds": 1.48,
      "weight": 617
     },
     {
@@ -2896,7 +3001,7 @@
       "",
       "Draw or Away"
      ],
-     "odds": 1.51,
+     "odds": 1.46,
      "weight": 633
     },
     {
@@ -2908,7 +3013,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.74,
+     "odds": 1.68,
      "weight": 652
     },
     {
@@ -2920,7 +3025,7 @@
       "total=5.5",
       "Under 5.5"
      ],
-     "odds": 1.77,
+     "odds": 1.78,
      "weight": 682
     }
    ],
@@ -3038,7 +3143,7 @@
    },
    "firm": true,
    "score": "0-1",
-   "odds": 1.31,
+   "odds": 1.33,
    "odds_made": 1.32,
    "why": [
     "It rates Brighton & Hove Albion above the usual side in this competition (last 6 matches: won 2, drew 4, lost 0, scored 9, let in 4)",
@@ -3105,7 +3210,7 @@
       "total=2.5",
       "Under 2.5"
      ],
-     "odds": 1.06,
+     "odds": 1.07,
      "weight": 116
     },
     {
@@ -3129,7 +3234,7 @@
       "",
       "Draw or Away"
      ],
-     "odds": 1.2,
+     "odds": 1.21,
      "weight": 267
     },
     {
@@ -3153,7 +3258,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.31,
+     "odds": 1.33,
      "weight": 309
     },
     {
@@ -3201,7 +3306,7 @@
       "",
       "Draw or Away"
      ],
-     "odds": 1.18,
+     "odds": 1.19,
      "weight": 352
     },
     {
@@ -3213,7 +3318,7 @@
       "total=11.5",
       "Under 11.5"
      ],
-     "odds": 1.36,
+     "odds": 1.39,
      "weight": 375
     },
     {
@@ -3261,7 +3366,7 @@
       "",
       "Away"
      ],
-     "odds": 1.76,
+     "odds": 1.77,
      "weight": 633
     },
     {
@@ -3285,7 +3390,7 @@
       "total=4.5",
       "Under 4.5"
      ],
-     "odds": 1.81,
+     "odds": 1.84,
      "weight": 661
     },
     {
@@ -3297,7 +3402,7 @@
       "goalnr=1",
       "Away"
      ],
-     "odds": 1.51,
+     "odds": 1.52,
      "weight": 662
     }
    ],
@@ -3650,7 +3755,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.46,
+     "odds": 1.48,
      "weight": 548
     },
     {
@@ -3662,7 +3767,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.59,
+     "odds": 1.6,
      "weight": 644
     },
     {
@@ -3891,7 +3996,7 @@
       "total=2.5",
       "Under 2.5"
      ],
-     "odds": 1.17,
+     "odds": 1.18,
      "weight": 191
     },
     {
@@ -3927,7 +4032,7 @@
       "total=5.5",
       "Under 5.5"
      ],
-     "odds": 1.57,
+     "odds": 1.55,
      "weight": 633
     }
    ],
@@ -4458,7 +4563,7 @@
       "total=5.5",
       "Under 5.5"
      ],
-     "odds": 1.4,
+     "odds": 1.39,
      "weight": 389
     },
     {
@@ -4482,7 +4587,7 @@
       "total=11.5",
       "Under 11.5"
      ],
-     "odds": 1.33,
+     "odds": 1.32,
      "weight": 470
     },
     {
@@ -4554,7 +4659,7 @@
       "total=4.5",
       "Under 4.5"
      ],
-     "odds": 1.79,
+     "odds": 1.77,
      "weight": 631
     }
    ],
@@ -4835,7 +4940,7 @@
       "total=5.5",
       "Under 5.5"
      ],
-     "odds": 1.92,
+     "odds": 1.91,
      "weight": 662
     },
     {
@@ -4991,7 +5096,7 @@
    },
    "firm": true,
    "score": "2-1",
-   "odds": 1.29,
+   "odds": 1.28,
    "odds_made": 1.31,
    "why": [
     "It rates Bristol City below the usual side in this competition (last 6 matches: won 0, drew 1, lost 5, scored 4, let in 15)",
@@ -5058,7 +5163,7 @@
       "total=2.5",
       "Under 2.5"
      ],
-     "odds": 1.06,
+     "odds": 1.05,
      "weight": 78
     },
     {
@@ -5094,7 +5199,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.18,
+     "odds": 1.17,
      "weight": 267
     },
     {
@@ -5106,7 +5211,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.29,
+     "odds": 1.28,
      "weight": 309
     },
     {
@@ -5118,7 +5223,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.2,
+     "odds": 1.19,
      "weight": 314
     },
     {
@@ -5142,7 +5247,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.34,
+     "odds": 1.32,
      "weight": 445
     },
     {
@@ -5166,7 +5271,7 @@
       "goalnr=1",
       "Home"
      ],
-     "odds": 1.52,
+     "odds": 1.51,
      "weight": 548
     },
     {
@@ -5925,7 +6030,7 @@
    },
    "firm": true,
    "score": "1-1",
-   "odds": 1.34,
+   "odds": 1.33,
    "odds_made": 1.35,
    "why": [
     "It rates Tottenham Hotspur above the usual side in this competition (last 6 matches: won 2, drew 2, lost 2, scored 7, let in 6)",
@@ -6001,7 +6106,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.34,
+     "odds": 1.33,
      "weight": 255
     },
     {
@@ -6037,7 +6142,7 @@
       "total=5.5",
       "Under 5.5"
      ],
-     "odds": 1.56,
+     "odds": 1.57,
      "weight": 350
     },
     {
@@ -6061,7 +6166,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.73,
+     "odds": 1.7,
      "weight": 445
     },
     {
@@ -6259,7 +6364,7 @@
       "total=0.5",
       "Over 0.5"
      ],
-     "odds": 1.14,
+     "odds": 1.15,
      "weight": 172
     },
     {
@@ -6271,7 +6376,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.24,
+     "odds": 1.25,
      "weight": 227
     },
     {
@@ -6295,7 +6400,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.22,
+     "odds": 1.23,
      "weight": 267
     },
     {
@@ -6307,7 +6412,7 @@
       "",
       "Home or Away"
      ],
-     "odds": 1.26,
+     "odds": 1.27,
      "weight": 288
     },
     {
@@ -6367,7 +6472,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.38,
+     "odds": 1.4,
      "weight": 470
     },
     {
@@ -6379,7 +6484,7 @@
       "goalnr=1",
       "Home"
      ],
-     "odds": 1.59,
+     "odds": 1.61,
      "weight": 490
     },
     {
@@ -6403,7 +6508,7 @@
       "",
       "Home"
      ],
-     "odds": 1.78,
+     "odds": 1.81,
      "weight": 662
     },
     {
@@ -6643,7 +6748,7 @@
       "total=2.5",
       "Under 2.5"
      ],
-     "odds": 1.07,
+     "odds": 1.08,
      "weight": 98
     },
     {
@@ -6655,7 +6760,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.18,
+     "odds": 1.19,
      "weight": 189
     },
     {
@@ -6679,7 +6784,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.2,
+     "odds": 1.21,
      "weight": 190
     },
     {
@@ -6739,7 +6844,7 @@
       "",
       "Home or Away"
      ],
-     "odds": 1.22,
+     "odds": 1.23,
      "weight": 309
     },
     {
@@ -6763,7 +6868,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.35,
+     "odds": 1.36,
      "weight": 330
     },
     {
@@ -6787,7 +6892,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.31,
+     "odds": 1.32,
      "weight": 421
     },
     {
@@ -6823,7 +6928,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.57,
+     "odds": 1.58,
      "weight": 509
     },
     {
@@ -6835,7 +6940,7 @@
       "total=5.5",
       "Over 5.5"
      ],
-     "odds": 1.5,
+     "odds": 1.51,
      "weight": 548
     },
     {
@@ -6847,7 +6952,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.53,
+     "odds": 1.51,
      "weight": 565
     },
     {
@@ -6859,7 +6964,7 @@
       "",
       "Home"
      ],
-     "odds": 1.61,
+     "odds": 1.64,
      "weight": 575
     },
     {
@@ -6871,7 +6976,7 @@
       "goalnr=1",
       "Home"
      ],
-     "odds": 1.5,
+     "odds": 1.52,
      "weight": 614
     },
     {
@@ -7078,7 +7183,7 @@
       "total=2.5",
       "Under 2.5"
      ],
-     "odds": 1.13,
+     "odds": 1.14,
      "weight": 189
     },
     {
@@ -7114,7 +7219,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.54,
+     "odds": 1.55,
      "weight": 521
     },
     {
@@ -7126,7 +7231,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.52,
+     "odds": 1.51,
      "weight": 632
     }
    ],
@@ -8338,7 +8443,7 @@
       "",
       "Draw or Away"
      ],
-     "odds": 1.14,
+     "odds": 1.13,
      "weight": 152
     },
     {
@@ -8410,7 +8515,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.24,
+     "odds": 1.23,
      "weight": 291
     },
     {
@@ -8422,7 +8527,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.26,
+     "odds": 1.25,
      "weight": 309
     },
     {
@@ -8446,7 +8551,7 @@
       "goalnr=1",
       "Away"
      ],
-     "odds": 1.44,
+     "odds": 1.42,
      "weight": 405
     },
     {
@@ -8470,7 +8575,7 @@
       "",
       "Away"
      ],
-     "odds": 1.5,
+     "odds": 1.48,
      "weight": 521
     },
     {
@@ -8494,7 +8599,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.52,
+     "odds": 1.51,
      "weight": 575
     },
     {
@@ -9001,5 +9106,5 @@
    "odds": 1.56
   }
  },
- "priced": "2026-12-26T15:16+01:00"
+ "priced": "2026-12-26T15:31+01:00"
 }
