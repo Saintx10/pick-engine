@@ -55,7 +55,7 @@ def main():
                 c.route("**/board.json", lambda r: r.fulfill(json=board)); c.route("**/results.json", lambda r: r.fulfill(json=results(board)))
                 c.route("**/claims/*.json", lambda r: r.fulfill(json={p["id"]: {"claims": {x["bet"]: "won" for x in p.get("claims") or []}} for p in board["picks"] if p["result"]}))
             g = c.new_page(); g.on("pageerror", lambda e: bad.append(str(e))); g.on("console", lambda m: m.type == "error" and "ERR_" not in m.text and bad.append(m.text))
-            g.goto(url); g.wait_for_selector("#main section")
+            g.goto(url); g.wait_for_selector("#main > *")
             return g
 
         def snap(g, name):
@@ -64,30 +64,38 @@ def main():
             if SHOTS: g.screenshot(path=str(SHOTS / f"{name}.png"))
 
         for name, board, at in (("day", BOARD, "14:45"), ("night", played(BOARD), "23:30"), ("awkward", awkward(BOARD), "14:45"), ("empty", quiet_day(BOARD), "09:00")):
-            for size in ((390, 844), (320, 568), (1280, 800)):
-                g = phone(board, at, size); w = f"{name}-{size[0]}"
+            for size in ((390, 844), (320, 568), (844, 390), (820, 1180), (1440, 900)):
+                g = phone(board, at, size); w = f"{name}-{size[0]}"; g.wait_for_timeout(1100 if SHOTS else 100)
                 snap(g, w)
-                for tab in ("Tailor", "Full Card", "Results"):
-                    g.click(f"nav >> text={tab}"); g.wait_for_timeout(60); snap(g, f"{w}-{tab.replace(' ', '')}")
+                for tab in ("tailor", "card", "results"):
+                    g.click(f"nav a[href='#/{tab}']"); g.wait_for_selector(f"main[data-screen={tab}]"); g.wait_for_timeout(450); snap(g, f"{w}-{tab}")
                 if board["picks"]:
-                    g.click("nav >> text=Full Card"); g.click(".pick >> nth=9"); g.wait_for_selector("dialog[open]"); snap(g, f"{w}-match")
-                    g.keyboard.press("Escape"); g.wait_for_timeout(120); assert g.url.endswith("#/card"), g.url
-                    g.click(".pick >> nth=9"); g.go_back(); g.wait_for_timeout(120); assert not g.query_selector("dialog[open]"), "back closes the match"
+                    g.click("nav a[href='#/card']"); g.wait_for_selector(".wall"); g.wait_for_timeout(450); g.click(".wall .pick >> nth=9"); g.wait_for_selector("dialog[open]"); g.wait_for_timeout(1300 if SHOTS else 450); snap(g, f"{w}-match")
+                    g.keyboard.press("Escape"); g.wait_for_timeout(500); assert g.url.endswith("#/card") and not g.query_selector("dialog[open]"), g.url
+                    g.click(".wall .pick >> nth=9"); g.wait_for_timeout(500); g.go_back(); g.wait_for_timeout(500); assert not g.query_selector("dialog[open]"), "back closes the match"
                 g.context.close()
 
-        # Tailor from start to finish: ask, swap, remove, stake, keep, share, and a friend opening the link
-        g = phone(BOARD); g.click("text=What slip do you want?"); g.fill("#ask", "8 odds, no corners"); g.keyboard.press("Enter"); g.wait_for_selector(".sum")
-        assert "no corners" in g.inner_text(".heard") and 7 < float(g.inner_text(".sum span >> nth=1")) < 9.5
+        # Today: seven to swipe through; and when there aren't six it says so
+        g = phone(BOARD); assert g.locator(".slide").count() == 7; g.click(".pips button >> nth=3"); g.wait_for_timeout(900); assert g.inner_text("#name") == "The Six" and g.evaluate("Math.round(document.querySelector('.deck').scrollLeft / innerWidth)") == 3
+        g = phone(awkward(BOARD)); assert "Only 4 today" in g.inner_text(".deck")
+
+        # Tailor from start to finish: turn the odds, switch a kind off, say it, swap, remove, stake, keep, share, and a friend opening the link
+        g = phone(BOARD); g.click("nav a[href='#/tailor']"); g.wait_for_selector(".legs"); g.wait_for_timeout(500)
+        num = lambda: float(g.inner_text("#total").replace(",", ""))
+        a = num(); g.focus(".ruler"); [g.keyboard.press("PageUp") for _ in range(3)]; g.wait_for_timeout(500); assert num() > a * 1.8, (a, num())
+        g.click("[data-kind=corners]"); assert "corner" not in g.inner_text(".legs") and g.get_attribute("[data-kind=corners]", "aria-pressed") == "false"
+        g.fill("#ask", "8 odds, no bookings"); g.keyboard.press("Enter"); g.wait_for_timeout(300); assert 7 < num() < 9.5 and "booking" not in g.inner_text(".legs") and g.get_attribute("[data-kind=cards]", "aria-pressed") == "false"
         n = g.locator("[data-drop]").count(); g.click("[data-swap='0']"); g.click("[data-drop='0']"); assert g.locator("[data-drop]").count() == n - 1
-        g.fill("#stake", "500"); total = float(g.inner_text(".sum span >> nth=1")); back = int(g.inner_text(".stake output").strip("₦").replace(",", "")); assert abs(back - 500 * total) <= 3, (back, total)
-        g.click("[data-keep]"); assert g.locator(".kept").count() == 1; g.click("[data-share]"); g.wait_for_timeout(150); text = g.evaluate("navigator.clipboard.readText()"); assert "Nod slip" in text, text
-        link = text.split("\n")[-1]; f = phone(BOARD); f.goto(link); f.reload(); f.wait_for_selector(".sum"); assert f.locator("[data-drop]").count() == n - 1 and "Someone shared" in f.inner_text(".heard"); snap(f, "shared")
-        for ask, want in (("only mls", "Nothing"), ("100000 odds", "closest"), ("30 matches", "only")): g.fill("#ask", ask); g.click("form .go"); assert want in g.inner_text("#cut"), (ask, g.inner_text("#cut")[:200])
-        g.fill("#ask", "<img src=x onerror=alert(1)>"); g.click("form .go"); assert not g.query_selector("#cut img")
+        g.fill("#stake", "500"); back = int(g.inner_text(".pays output").strip("₦").replace(",", "")); assert abs(back - 500 * num()) <= 3, (back, num())
+        g.click("[data-keep]"); assert g.locator(".kept details").count() == 1; g.click("[data-share]"); g.wait_for_timeout(150); text = g.evaluate("navigator.clipboard.readText()"); assert "Nod" in text, text
+        link = text.split("\n")[-1]; f = phone(BOARD); f.goto(link); f.reload(); f.wait_for_selector(".legs"); f.wait_for_timeout(500); assert f.locator("[data-drop]").count() == n - 1; snap(f, "shared")
+        for ask, want in (("only mls", "Nothing fits"), ("100000 odds", "Closest"), ("30 matches", "Only")): g.fill("#ask", ask); g.keyboard.press("Enter"); g.wait_for_timeout(200); assert want in g.inner_text("#cut"), (ask, g.inner_text("#cut")[:200])
+        g.fill("#ask", "<img src=x onerror=alert(1)>"); g.keyboard.press("Enter"); assert not g.query_selector("#main img")
+        g.click("[data-get]"); g.wait_for_selector("#get[open]"); snap(g, "get")
 
         # without a connection it still opens
-        g = phone(None, service_workers="allow"); g.evaluate("navigator.serviceWorker.ready"); g.reload(); g.wait_for_selector("#main section"); g.wait_for_timeout(400); g.context.set_offline(True); srv.shutdown(); srv.server_close()
-        g.reload(); g.wait_for_selector("#main section, #main .fifty"); assert "Can't reach" not in g.inner_text("main"), "offline"
+        g = phone(None, service_workers="allow"); g.evaluate("navigator.serviceWorker.ready"); g.reload(); g.wait_for_selector("#main > *"); g.wait_for_timeout(600); g.context.set_offline(True); srv.shutdown(); srv.server_close()
+        g.reload(); g.wait_for_selector("#main > *"); assert "No connection" not in g.inner_text("main"), "offline"
         chrome.close()
     assert not bad, bad
     print("every screen opens, nothing broken")

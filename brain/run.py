@@ -360,7 +360,7 @@ def publish(day: str) -> None:
         mark = lambda z: next((c.get("result") for c in by.get(z["id"], {}).get("claims") or [] if c["bet"] == z["bet"]), None)
         fifty = f.get("fifty")
         got = [mark(z) for z in fifty["legs"]] if fifty else []
-        days.append({"day": p.stem, "picks": [{"id": r["id"], "home": r["home"], "away": r["away"], "league": r["league"], "say": r["pick"], "odds": r.get("odds_made") or r["odds"], "final": r["final"], "result": r["result"]} for r in d["picks"]],
+        days.append({"day": p.stem, "picks": [{"id": r["id"], "home": r["home"], "away": r["away"], "league": r["league"], "bet": r["bet"], "say": r["pick"], "odds": r.get("odds_made") or r["odds"], "final": r["final"], "result": r["result"]} for r in d["picks"]],
                      "six": [z["id"] for z in f.get("six") or []],
                      "fifty": {**fifty, "legs": [{**z, "home": by[z["id"]]["home"], "away": by[z["id"]]["away"], "final": by[z["id"]]["final"]} for z in fifty["legs"] if z["id"] in by],
                                "result": "lost" if "lost" in got else None if None in got else "void" if set(got) == {"void"} else "won"} if fifty else None})

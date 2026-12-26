@@ -1,0 +1,15 @@
+plugins { id "com.android.application" }
+def host = "the-machine.showemimomichael99.workers.dev"
+android {
+  namespace "app.nod.picks"
+  compileSdk 35
+  defaultConfig {
+    applicationId "app.nod.picks"; minSdk 23; targetSdk 35; versionCode 1; versionName "1.0"
+    manifestPlaceholders = [host: host]
+    resValue "string", "url", "https://$host/#/today"
+    resValue "string", "statements", '[{\\"relation\\": [\\"delegate_permission/common.handle_all_urls\\"], \\"target\\": {\\"namespace\\": \\"web\\", \\"site\\": \\"https://' + host + '\\"}}]'
+  }
+  lint { checkReleaseBuilds false }
+  buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile("proguard-android-optimize.txt") } }
+}
+dependencies { implementation "com.google.androidbrowserhelper:androidbrowserhelper:2.5.0" }

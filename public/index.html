@@ -3,12 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nod: football picks with reasons</title>
-<meta name="description" content="A pick for every match today, with the reasons. Six for the day, one at 1.50, or a slip cut to what you ask for.">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1d1d1d" media="(prefers-color-scheme: dark)">
+<title>Nod</title>
+<meta name="description" content="Football picks. One for every match, every day.">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="Nod">
-<meta property="og:description" content="Football picks with reasons, for every match today.">
+<meta property="og:description" content="Football picks. One for every match, every day.">
 <meta property="og:image" content="/icon-512.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
@@ -17,13 +16,13 @@
 <link rel="stylesheet" href="/app.css">
 <script type="module" src="/js/app.js"></script>
 </head>
-<body>
-<a class="skip" href="#main">Skip to picks</a>
-<header class="top"><a class="mark" href="#/today" aria-label="Nod, today">n<span>o</span>d</a><p id="date"></p></header>
+<body class="nodding">
+<header><a class="mark" href="#/today" aria-label="Nod, today">n<i></i>d</a><div id="bar"></div></header>
+<main id="main" tabindex="-1"></main>
 <nav id="nav" aria-label="Sections"></nav>
-<main id="main" tabindex="-1"><p class="quiet loading">Getting today's picks</p></main>
 <dialog id="match" aria-labelledby="match-pick"></dialog>
+<dialog id="get" aria-label="Get the app"></dialog>
 <p id="toast" role="status" aria-live="polite"></p>
-<noscript><p>Nod needs JavaScript switched on to show today's picks.</p></noscript>
+<noscript><p>Nod needs JavaScript switched on.</p></noscript>
 </body>
 </html>
