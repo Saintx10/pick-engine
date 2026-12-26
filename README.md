@@ -40,11 +40,12 @@ Plain files in `public/`, nothing to build. Installs on a phone, opens without a
 | Full Card | every match today, each with its pick |
 | The Six | the six picks hardest to argue against; when there are fewer it says so |
 | One Fifty | one pick a day at 1.50 to 1.65, or two together when no single one will do |
-| Tailor | say what slip you want in your own words and it is cut from what the brain stands behind, on the phone (`public/js/tailor.js`) |
+| History | the slips you saved, and every pick ever made |
+| Tailor | say the odds you want and the surest slip that comes to it is cut from what the brain stands behind, on the phone (`public/js/tailor.js`) |
 
-The screen is always the same two things: the core (`public/js/core.js`, a cloud of points that is the brain, with the day's matches in orbit) and a
-list. It nods when a pick landed and shakes its head when one missed. To add a feature: one section in `public/js/screens.js`, saying what is in
-orbit, what is written in the middle and what the list holds. Phone, sideways, tablet and computer layouts are at the bottom of `public/app.css`.
+Colour means one thing: how a pick stands. Green is landed or landing, red is missed or not landing, grey is void. While a match is on, the phone
+reads the score from ESPN's free pages every half minute and `public/js/live.js` judges every kind of bet; the brain's own marking has the last
+word. Every screen is one page with one scroll. To add a feature: one entry in the list at the bottom of `public/js/screens.js`.
 The Android app (`android/`, built as `public/nod.apk`) is a thin shell that opens the site full screen, so it is never out of date. It must be
 signed with the same key every time; the key is not in here. The site vouches for it in `public/.well-known/assetlinks.json`.
 Prices come from Football.com's public pages, which carry the same prices as SportyBet; each is matched by the exact market, line and side.
@@ -77,7 +78,7 @@ timers are only a backup: they can be hours late. `app/build.sh` must stay: Clou
     python -m brain.markets           # read every market again
     python -m brain.learn exam        # the exam again
     python -m pytest -q               # the brain
-    node --test tests/tailor.test.mjs # does Tailor understand people?
+    node --test tests/tailor.test.mjs # Tailor, and the live colours
     python tests/walk.py              # opens the app and walks through every screen
 
 `store/people/`, `store/prices.csv` and `store/offers/` only ever grow. Never delete them.

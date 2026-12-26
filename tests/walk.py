@@ -17,7 +17,7 @@ class Quiet(SimpleHTTPRequestHandler):
 def results(b):
     f = b["features"].get("fifty")
     by = {p["id"]: p for p in b["picks"]}
-    return {"days": [{"day": b["day"], "picks": [{k: p.get(k) for k in ("id", "home", "away", "league", "odds", "final", "result")} | {"say": p["pick"]} for p in b["picks"]],
+    return {"days": [{"day": b["day"], "picks": [{k: p.get(k) for k in ("id", "home", "away", "league", "bet", "odds", "final", "result")} | {"say": p["pick"]} for p in b["picks"]],
                       "six": [x["id"] for x in b["features"].get("six", [])],
                       "fifty": f and {**f, "legs": [{**x, **{k: by[x["id"]][k] for k in ("home", "away", "final")}} for x in f["legs"]], "result": "won"}}] if b["picks"] else []}
 
@@ -38,6 +38,20 @@ def awkward(b):
     return b
 
 
+def espn(board, minute):
+    """What ESPN would say `minute` minutes after four o'clock: every home side one up, a corner and two bookings each."""
+    def answer(route):
+        slug = route.request.url.split("/soccer/")[1].split("/")[0]; ev = []
+        for p in board["picks"]:
+            if p["slug"] != slug: continue
+            m = minute + (16 - int(p["kickoff"][11:13])) * 60 - int(p["kickoff"][14:16]); on = 0 <= m < 110
+            ev.append({"id": p["id"], "status": {"clock": min(m, 90) * 60, "displayClock": f"{min(m, 90)}'", "period": 1 if m < 47 else 2, "type": {"name": "STATUS_IN_PROGRESS" if on else "STATUS_SCHEDULED", "state": "in" if on else "pre"}},
+                       "competitions": [{"competitors": [{"homeAway": k, "team": {"id": k}, "score": "1" if k == "home" else "0", "statistics": [{"name": "wonCorners", "displayValue": "1"}]} for k in ("home", "away")],
+                                         "details": [{"clock": {"displayValue": "8'"}, "team": {"id": "home"}, "scoringPlay": True}] + [{"clock": {"displayValue": "9'"}, "team": {"id": k}, "yellowCard": True} for k in ("home", "home", "away", "away")]}]})
+        route.fulfill(json={"events": ev})
+    return answer
+
+
 def quiet_day(b):
     return {**b, "picks": [], "features": {"six": [], "fifty": None}}
 
@@ -53,7 +67,7 @@ def main():
             c.add_init_script(f"const D=Date,skew=D.parse('{DAY}T{at}+01:00')-D.now();Date=class extends D{{constructor(...a){{a.length?super(...a):super(D.now()+skew)}}static now(){{return D.now()+skew}}}};delete Navigator.prototype.share;")
             if board:
                 c.route("**/board.json", lambda r: r.fulfill(json=board)); c.route("**/results.json", lambda r: r.fulfill(json=results(board)))
-                c.route("**/claims/*.json", lambda r: r.fulfill(json={p["id"]: {"claims": {x["bet"]: "won" for x in p.get("claims") or []}} for p in board["picks"] if p["result"]}))
+                c.route("https://site.api.espn.com/**", espn(board, int(at[:2]) * 60 + int(at[3:]) - 960)); c.route("**/claims/*.json", lambda r: r.fulfill(json={p["id"]: {"claims": {x["bet"]: "won" for x in p.get("claims") or []}} for p in board["picks"] if p["result"]}))
             g = c.new_page(); g.on("pageerror", lambda e: bad.append(str(e))); g.on("console", lambda m: m.type == "error" and "ERR_" not in m.text and bad.append(m.text))
             g.goto(url); g.wait_for_selector("#main > *")
             return g
@@ -63,38 +77,44 @@ def main():
             assert "%" not in g.inner_text("body") and "undefined" not in g.inner_text("body") and "null" not in g.inner_text("body"), name
             if SHOTS: g.screenshot(path=str(SHOTS / f"{name}.png"))
 
-        for name, board, at in (("day", BOARD, "14:45"), ("night", played(BOARD), "23:30"), ("awkward", awkward(BOARD), "14:45"), ("empty", quiet_day(BOARD), "09:00")):
+        for name, board, at in (("day", BOARD, "14:45"), ("live", BOARD, "16:40"), ("night", played(BOARD), "23:30"), ("awkward", awkward(BOARD), "14:45"), ("empty", quiet_day(BOARD), "09:00")):
             for size in ((390, 844), (320, 568), (844, 390), (820, 1180), (1440, 900)):
-                g = phone(board, at, size); w = f"{name}-{size[0]}"; g.wait_for_timeout(1800 if SHOTS else 100); snap(g, w)
-                for tab in ("tailor", "card", "results"):
-                    g.click(f"nav a[href='#/{tab}']"); g.wait_for_selector(f"body[data-at={tab}]"); g.wait_for_timeout(1800 if SHOTS else 80); snap(g, f"{w}-{tab}")
+                g = phone(board, at, size); w = f"{name}-{size[0]}"; g.wait_for_timeout(1200 if SHOTS else 100); snap(g, w)
+                for tab in ("tailor", "card", "history"):
+                    g.click(f"nav a[href='#/{tab}']"); g.wait_for_function(f"document.querySelector('nav [aria-current]').hash === '#/{tab}'"); g.wait_for_timeout(700 if SHOTS else 280); snap(g, f"{w}-{tab}")
+                    assert g.evaluate("[...document.querySelectorAll('main, main *')].every((e) => !/auto|scroll/.test(getComputedStyle(e).overflowY))"), "one page, one scroll"
                 if board["picks"]:
-                    g.click("nav a[href='#/card']"); g.click("[data-row] >> nth=9"); assert g.locator(".row.open").count() == 1 and g.get_attribute("[data-row] >> nth=9", "aria-expanded") == "true"
-                    g.wait_for_timeout(400); g.click(".row.open .btn.quiet"); g.wait_for_selector(".full"); g.wait_for_timeout(500 if SHOTS else 60); snap(g, f"{w}-match")
-                    g.go_back(); g.wait_for_selector(".row.open"); assert g.url.endswith("#/card") and g.evaluate("(() => { const r = document.querySelector('.row.open').getBoundingClientRect(), m = document.querySelector('main').getBoundingClientRect(); return r.bottom > m.top && r.top < m.bottom })()"), "back returns to the same place"
-                    g.click(".row.open .btn.quiet"); g.wait_for_selector(".full"); g.keyboard.press("Escape"); g.wait_for_selector(".row.open")
+                    g.click("nav a[href='#/card']"); g.wait_for_timeout(300); g.click(".line >> nth=9"); g.wait_for_selector(".match"); g.wait_for_timeout(500 if SHOTS else 280); snap(g, f"{w}-match"); assert g.evaluate("scrollY") == 0
+                    g.go_back(); g.wait_for_selector(".blocks"); g.wait_for_timeout(300); g.evaluate("scrollTo(0, 500)"); y = g.evaluate("scrollY"); g.evaluate("document.querySelectorAll('.line')[12].click()"); g.wait_for_selector(".match"); g.wait_for_timeout(300); g.go_back(); g.wait_for_selector(".blocks"); g.wait_for_timeout(300)
+                    assert abs(g.evaluate("scrollY") - y) < 2, ("back returns to the same place", y, g.evaluate("scrollY"))
                 g.context.close()
 
-        # Today: One Fifty and The Six; and when there aren't six it says so. Turning the orbit opens the next line.
-        g = phone(BOARD); assert g.locator(".row").count() == 7 and "The Six" in g.inner_text("main")
-        s = g.locator("#stage").bounding_box(); x, y = s["x"] + s["width"] / 2, s["y"] + s["height"] / 2
-        g.mouse.move(x, y); g.mouse.down(); g.mouse.move(x - 150, y, steps=8); g.mouse.up(); assert "open" not in (g.get_attribute(".row >> nth=0", "class") or "") and g.locator(".row.open").count() == 1, "turning the orbit"
-        g = phone(awkward(BOARD)); assert "only 4 good enough today" in g.inner_text("main")
+        # a finger can scroll from anywhere: the orb, the big number, a pick, a button. And a live update never moves the page.
+        g = phone(BOARD, "16:40", has_touch=True); cdp = g.context.new_cdp_session(g)
+        for tab, spots in (("today", (".hero canvas", ".hero h1", ".line .what")), ("tailor", ("#odds", ".quick button", "#cut .line")), ("card", (".line .price", ".head")), ):
+            for spot in spots:
+                g.goto(url + f"#/{tab}"); g.reload(); g.wait_for_selector(spot); g.wait_for_timeout(300); r = g.locator(spot).first.bounding_box(); x, y = min(r["x"] + r["width"] / 2, 380), min(r["y"] + r["height"] / 2, 700)
+                cdp.send("Input.synthesizeScrollGesture", {"x": x, "y": y, "yDistance": -300, "speed": 1500}); assert g.evaluate("scrollY") >= min(60, g.evaluate("document.documentElement.scrollHeight - innerHeight")) > 0, f"{spot} on {tab} won't scroll"
+        g.goto(url + "#/card"); g.reload(); g.wait_for_selector(".line.good"); g.evaluate("scrollTo(0, 700)"); y = g.evaluate("scrollY"); g.context.unroute("https://site.api.espn.com/**"); g.context.route("https://site.api.espn.com/**", espn(BOARD, 44)); was = g.inner_text("main")
+        g.wait_for_function("document.querySelector('main').innerText.includes(\"44'\")", timeout=40000); assert g.evaluate("scrollY") == y and g.inner_text("main") != was, "a live update moved the page"
 
-        # Tailor from start to finish: turn the dial, switch a kind off, say it, swap, remove, stake, keep, share, and a friend opening the link
-        g = phone(BOARD); g.click("nav a[href='#/tailor']"); g.wait_for_selector("#cut .row"); g.wait_for_timeout(500)
-        num = lambda: float(g.inner_text(".big").replace(",", ""))
-        a = num(); g.focus("#stage"); [g.keyboard.press("PageUp") for _ in range(3)]; g.wait_for_timeout(700); assert num() > a * 1.8, (a, num())
-        up = num(); g.mouse.move(x + 110, y - 60); g.mouse.down(); g.mouse.move(x + 125, y + 10, steps=6); g.mouse.up(); g.wait_for_timeout(700); assert num() > up, ("turning the dial", up, num())
-        g.click("[data-kind=corners]"); assert "corner" not in g.inner_text("#cut") and g.get_attribute("[data-kind=corners]", "aria-pressed") == "false"
-        g.fill("#ask", "8 odds, no bookings"); g.keyboard.press("Enter"); g.wait_for_timeout(700); assert 7 < num() < 9.5 and "booking" not in g.inner_text("#cut") and g.get_attribute("[data-kind=cards]", "aria-pressed") == "false"
-        n = g.locator("[data-drop]").count(); g.click("[data-swap='0']"); g.click("[data-drop='0']"); g.wait_for_timeout(600); assert g.locator("[data-drop]").count() == n - 1
-        g.fill("#stake", "500"); back = int(g.inner_text(".pays output").strip("₦").replace(",", "")); assert abs(back - 500 * num()) <= 3, (back, num())
-        g.click("[data-keep]"); assert g.locator("details").count() == 1; g.click("[data-share]"); g.wait_for_timeout(150); text = g.evaluate("navigator.clipboard.readText()"); assert "Nod" in text, text
-        link = text.split("\n")[-1]; f = phone(BOARD); f.goto(link); f.reload(); f.wait_for_selector("#cut .row"); f.wait_for_timeout(500); assert f.locator("[data-drop]").count() == n - 1 and "Shared with you" in f.inner_text("main"); snap(f, "shared")
-        for ask, want in (("only mls", "Nothing fits"), ("100000 odds", "closest"), ("30 matches", "Only")): g.fill("#ask", ask); g.keyboard.press("Enter"); g.wait_for_timeout(200); assert want in g.inner_text("#cut"), (ask, g.inner_text("#cut")[:200])
-        g.fill("#ask", "<img src=x onerror=alert(1)>"); g.keyboard.press("Enter"); assert not g.query_selector("main img")
-        g.wait_for_timeout(2800); g.click("[data-get]"); g.wait_for_selector("#get[open]"); snap(g, "get")
+        # colours: a home win is green at 1-0, an away win red, an over that is already in is settled, a match called off is grey
+        g = phone(BOARD, "16:40"); tone = lambda id, bet: g.evaluate("([i, b]) => import('/js/ui.js').then((u) => { const s = u.stand({ id: i, kickoff: '" + DAY + "T16:00+01:00' }, b, null); return [s.tone, s.over]; })", [id, bet])
+        g.click("nav a[href='#/card']"); g.wait_for_selector(".line.good"); four = next(p["id"] for p in BOARD["picks"] if p["kickoff"][11:16] == "16:00")
+        assert tone(four, "home") == ["good", False] and tone(four, "away") == ["bad", False] and tone(four, "cards_over25") == ["good", True] and tone(four, "h2_home") == ["wait", False] and tone(four, "goals_under05") == ["bad", True]
+        v = played(BOARD); g = phone(v, "23:30"); g.click("nav a[href='#/card']"); g.wait_for_selector(".line.off .badge"); assert g.evaluate("getComputedStyle(document.querySelector('.line.off .badge')).backgroundColor") == "rgb(125, 135, 142)"
+
+        g = phone(awkward(BOARD)); assert "Only 4 today" in g.inner_text("main") and "1.77" in g.inner_text(".hero")
+
+        # Tailor: only the odds. Tap one, type one, save it, find it in History, share it, a friend opens it
+        g = phone(BOARD); g.click("nav a[href='#/tailor']"); g.wait_for_selector("#cut .line"); num = lambda: float(g.inner_text("#cut .head b").replace(",", "")); assert g.locator("main input, main select, main textarea").count() == 1
+        for n in (2, 10, 100, 500): g.click(f"[data-odds='{n}']"); assert n * .95 < num() < n * 1.2, (n, num())
+        g.click(".ask label"); g.keyboard.type("7.5"); g.wait_for_timeout(400); assert 7.3 < num() < 9; g.keyboard.press("Enter"); g.wait_for_timeout(100); n = g.locator("#cut .line").count()
+        g.click(".ask label"); g.keyboard.type("<b>"); g.keyboard.press("Enter"); assert g.input_value("#odds") == "7.5" and g.locator("#cut .line").count() == n
+        g.click("[data-keep]"); assert g.inner_text("[data-keep]") == "Saved"; g.click("[data-share]"); g.wait_for_timeout(150); text = g.evaluate("navigator.clipboard.readText()"); assert "Total" in text, text
+        g.click("nav a[href='#/history']"); g.wait_for_selector(".fold"); assert g.locator(".fold").count() == 1; g.click("summary"); assert g.locator(".fold .line").count() == n; g.click("[data-tab=nod]"); g.wait_for_selector(".tally")
+        f = phone(BOARD); f.goto(text.split("\n")[-1]); f.reload(); f.wait_for_selector("#cut .line"); assert f.locator("#cut .line").count() == n and "Shared with you" in f.inner_text("main"); snap(f, "shared")
+        g.wait_for_timeout(2600); g.click("[data-get]"); g.wait_for_selector("#get[open]"); snap(g, "get")
 
         # caught in the middle of an update: the first load gets an old file, the second is whole
         c = chrome.new_context(service_workers="block"); g = c.new_page(); hits = []

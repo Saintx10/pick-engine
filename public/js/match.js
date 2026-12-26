@@ -1,8 +1,7 @@
-// Why a pick, and one match in full.
-import { esc, time, odds, state, line, names, brief, icon } from "./ui.js";
+// One match: the score, the pick, why, the two sides, what else is good in it.
+import { esc, time, odds, stand, line, names, brief, icon, live } from "./ui.js";
 
-const SITE = "https://www.sportybet.com/ng/sport/football/";
-const won = (t) => t.match(/won (\d+), drew (\d+), lost (\d+)/)?.slice(1).join("-") || "";
+const SITE = "https://www.sportybet.com/ng/sport/football/", won = (t) => t?.match(/won (\d+), drew (\d+), lost (\d+)/)?.slice(1).join("-") || "";
 
 // the brain's reasons, in as few words as they can bear. What it doesn't know how to shorten it leaves whole.
 export function short(p, t) {
@@ -16,26 +15,19 @@ export function short(p, t) {
   if ((g = t.match(/^Rest: .+? (\d+) days ago, .+? (\d+) days ago/))) return `${g[1]} days' rest against ${g[2]}`;
   return esc(t);
 }
-const reasons = (p, n) => `<ul class="why">${p.why.slice(0, n).map((t) => `<li class="for"><span class="hide">For: </span>${short(p, t)}</li>`).join("")}${p.against.slice(0, 2).map((t) => `<li class="but"><span class="hide">Against: </span>${short(p, t)}</li>`).join("")}</ul>`;
-const site = (p) => (state(p) === "before" && p.site_path ? `<a class="btn" href="${SITE}${esc(encodeURI(p.site_path))}" target="_blank" rel="noopener">Open SportyBet</a>` : "");
 
-// what a line opens to
-export function peek(p, bet) {
-  return `${!bet || bet === p.bet ? reasons(p, 3) : ""}${p.late?.stands && state(p) === "before" ? `<p class="soft">Line-ups are out. It still stands.</p>` : ""}<p class="acts">${site(p)}<a class="btn quiet" href="#/match/${esc(p.id)}/${esc(bet || p.bet)}">The match</a></p>`;
-}
-
-export function match(p, board, bet) {
-  const c = (bet && bet !== p.bet && p.claims?.find((x) => x.bet === bet)) || null, s = state({ kickoff: p.kickoff, result: c ? c.result : p.result }), b = c?.bet || p.bet;
-  const [H, A] = names(p), h = p.clubs?.h, a = p.clubs?.a, out = (k) => (p.missing?.[k] || []).filter((m) => !/on the bench/.test(m.why)).slice(0, 4).map((m) => m.name.split(" ").slice(-1)[0]).join(", ");
-  const place = (x) => x?.now?.match(/^\d+\w\w/)?.[0] || "", style = (x) => x?.how_they_play?.[0]?.replace(/ \([^)]*\)/, "") || "";
-  const rows = [["Place", place(h), place(a)], ["Home and away", won(h?.how_they_fare?.at_home || ""), won(a?.how_they_fare?.away || "")], ["Scoring first", won(h?.how_they_fare?.after_scoring_first || ""), won(a?.how_they_fare?.after_scoring_first || "")], ["Style", style(h), style(a)], ["Manager", h?.manager, a?.manager], ["Out", out("h"), out("a")]].filter((r) => r[1] || r[2]);
-  const others = (p.claims || []).filter((x) => x.bet !== b && x.odds >= 1.3).slice(0, 6), where = board.markets?.[c ? c.market[0] : p.market.id];
-  return `<article class="full"><button class="round back" data-back aria-label="Back">${icon.back}</button>
-    <h1 tabindex="-1">${esc(brief(p, c?.say ?? p.pick))}</h1>
-    <p class="soft">${esc(H)} v ${esc(A)}<br>${esc(p.league)}, ${time(p.kickoff)}${where ? `<br>Market: ${esc(where)}` : ""}</p>
-    ${p.late && !c && !p.late.stands ? `<p class="now">The line-ups changed its mind. Now ${esc(brief(p, p.late.now_says))}.</p>` : ""}
-    <p class="acts">${s === "before" ? site(p) : ""}</p>
-    ${c ? "" : reasons(p, 5)}
-    ${rows.length ? `<table><thead><tr><th scope="col">${esc(H)}</th><td></td><th scope="col">${esc(A)}</th></tr></thead><tbody>${rows.map(([n, x, y]) => `<tr><td>${esc(x || "–")}</td><th scope="row">${n}</th><td>${esc(y || "–")}</td></tr>`).join("")}</tbody></table>` : ""}
-    ${others.length ? `<h2>Also good here</h2><ul class="list">${others.map((x) => line(p, { ...x, result: x.result ?? null })).join("")}</ul>` : ""}</article>`;
+export function match(p, bet) {
+  const c = (bet && bet !== p.bet && p.claims?.find((x) => x.bet === bet)) || null, b = c?.bet || p.bet, s = stand(p, b, c ? c.result : p.result), f = live[p.id], [H, A] = names(p), h = p.clubs?.h, a = p.clubs?.a;
+  const out = (k) => (p.missing?.[k] || []).filter((m) => !/on the bench/.test(m.why)).slice(0, 4).map((m) => m.name.split(" ").at(-1)).join(", "), place = (x) => x?.now?.match(/^\d+\w\w/)?.[0] || "";
+  const now = f && f.state !== "pre" ? [["Corners", f.corners], ["Bookings", f.cards], ["On target", f.sot]].filter((r) => r[1]).map(([n, x]) => [n, x[0], x[1]]) : [];
+  const about = [["Place", place(h), place(a)], ["Home and away", won(h?.how_they_fare?.at_home), won(a?.how_they_fare?.away)], ["Manager", h?.manager, a?.manager], ["Out", out("h"), out("a")]].filter((r) => r[1] || r[2]);
+  const table = (rows) => `<dl class="sides">${rows.map(([n, x, y]) => `<div><dd>${esc(x === "" || x == null ? "–" : x)}</dd><dt>${n}</dt><dd>${esc(y === "" || y == null ? "–" : y)}</dd></div>`).join("")}</dl>`;
+  const others = (p.claims || []).filter((x) => x.bet !== b && x.odds >= 1.3).slice(0, 6), why = c ? "" : `${p.why.slice(0, 4).map((t) => `<li>${short(p, t)}</li>`).join("")}${p.against.slice(0, 2).map((t) => `<li class="but">${short(p, t)}</li>`).join("")}`;
+  return `<div class="page match"><div class="col"><p class="quiet">${esc(p.league)}, ${time(p.kickoff)}</p>
+      <div class="score"><h2>${esc(H)}</h2><b>${s.score ? esc(s.score) : "v"}</b><h2>${esc(A)}</h2></div>
+      <section class="panel pickbox ${s.tone}"><p class="state ${s.tone}${s.on && !s.over ? " on" : ""}">${esc(s.word === time(p.kickoff) ? "Not started" : s.word)}</p><h1 tabindex="-1">${esc(brief(p, c?.say ?? p.pick))}</h1><p class="big">${odds(c?.odds ?? p.odds)}</p></section>
+      ${!s.over && !s.on && p.site_path ? `<a class="btn" href="${SITE}${esc(encodeURI(p.site_path))}" target="_blank" rel="noopener">Open on SportyBet</a>` : ""}
+      ${now.length ? `<h3>${f.state === "in" ? "Now" : "The match"}</h3>${table(now)}` : ""}</div>
+    <div class="col">${why ? `<h3>Why</h3><ul class="why">${why}</ul>` : ""}${about.length ? `<h3>The sides</h3>${table(about)}` : ""}
+      ${others.length ? `<h3>Also good here</h3><ul class="panel list">${others.map((x) => line(p, { ...x, result: x.result ?? null })).join("")}</ul>` : ""}</div></div>`;
 }

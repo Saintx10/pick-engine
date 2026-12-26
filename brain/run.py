@@ -348,7 +348,7 @@ def publish(day: str) -> None:
     write = lambda name, x: (PUBLIC / name).write_text(json.dumps(x, ensure_ascii=False, separators=(",", ":")))
     path = PICKS / f"{day}.json"
     doc = json.loads(path.read_text()) if path.exists() else {"made": None, "picks": []}
-    hide = ("club_h", "club_a", "standing", "slug", "usual", "chance", "chances", "learned", "agree", "own_eyes")
+    hide = ("club_h", "club_a", "standing", "usual", "chance", "chances", "learned", "agree", "own_eyes")
     names = json.loads(K.CATALOGUE.read_text())["markets"]
     used = {c["market"][0] for r in doc["picks"] for c in r.get("claims") or []} | {r["market"]["id"] for r in doc["picks"]}
     write("board.json", {"day": day, "markets": {i: names[i]["name"] for i in sorted(used, key=int) if i in names}, "made": doc["made"], "priced": doc.get("priced") or doc["made"], "features": doc.get("features") or {},
