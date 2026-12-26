@@ -1,10 +1,10 @@
 plugins { id "com.android.application" }
-def host = "the-machine.showemimomichael99.workers.dev"
+def host = "nodpicks.pages.dev"
 android {
   namespace "app.nod.picks"
   compileSdk 35
   defaultConfig {
-    applicationId "app.nod.picks"; minSdk 23; targetSdk 35; versionCode 2; versionName "2.0"
+    applicationId "app.nod.picks"; minSdk 23; targetSdk 35; versionCode 3; versionName "3.0"
     manifestPlaceholders = [host: host]
     resValue "string", "url", "https://$host/#/today"
     resValue "string", "statements", '[{\\"relation\\": [\\"delegate_permission/common.handle_all_urls\\"], \\"target\\": {\\"namespace\\": \\"web\\", \\"site\\": \\"https://' + host + '\\"}}]'

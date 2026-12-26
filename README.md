@@ -1,5 +1,7 @@
 # Nod
 
+Live at https://nodpicks.pages.dev (Cloudflare Pages: `public/`, with `functions/` handing over the day's data).
+
 The app (`public/`) and the brain behind it (`brain/`). The brain picks; the app only shows and arranges what the brain said.
 
 One pick for every match in the top 11 leagues, MLS, Argentina, Brazil, Mexico, the European cups and the national teams.
