@@ -8235,7 +8235,8 @@
       "Over 0.5"
      ],
      "odds": 1.06,
-     "weight": 134
+     "weight": 134,
+     "result": "won"
     },
     {
      "bet": "draw_away",
@@ -8247,7 +8248,8 @@
       "Draw or Away"
      ],
      "odds": 1.09,
-     "weight": 152
+     "weight": 152,
+     "result": "won"
     },
     {
      "bet": "h2_draw_away",
@@ -8259,7 +8261,8 @@
       "Draw or Away"
      ],
      "odds": 1.12,
-     "weight": 154
+     "weight": 154,
+     "result": "won"
     },
     {
      "bet": "h1_draw_away",
@@ -8271,7 +8274,8 @@
       "Draw or Away"
      ],
      "odds": 1.11,
-     "weight": 208
+     "weight": 208,
+     "result": "won"
     },
     {
      "bet": "home_away",
@@ -8283,7 +8287,8 @@
       "Home or Away"
      ],
      "odds": 1.14,
-     "weight": 220
+     "weight": 220,
+     "result": "won"
     },
     {
      "bet": "away_either",
@@ -8295,7 +8300,8 @@
       "Yes"
      ],
      "odds": 1.16,
-     "weight": 256
+     "weight": 256,
+     "result": "won"
     },
     {
      "bet": "home_under15",
@@ -8307,7 +8313,8 @@
       "Under 1.5"
      ],
      "odds": 1.21,
-     "weight": 309
+     "weight": 309,
+     "result": "won"
     },
     {
      "bet": "home_corners_under55",
@@ -8319,7 +8326,8 @@
       "Under 5.5"
      ],
      "odds": 1.18,
-     "weight": 352
+     "weight": 352,
+     "result": "lost"
     },
     {
      "bet": "sot_over75",
@@ -8331,7 +8339,8 @@
       "Over 7.5"
      ],
      "odds": 1.2,
-     "weight": 375
+     "weight": 375,
+     "result": "won"
     },
     {
      "bet": "first_away",
@@ -8343,7 +8352,8 @@
       "Away"
      ],
      "odds": 1.32,
-     "weight": 383
+     "weight": 383,
+     "result": "won"
     },
     {
      "bet": "away",
@@ -8355,7 +8365,8 @@
       "Away"
      ],
      "odds": 1.31,
-     "weight": 392
+     "weight": 392,
+     "result": "won"
     },
     {
      "bet": "away_over15",
@@ -8367,7 +8378,8 @@
       "Over 1.5"
      ],
      "odds": 1.32,
-     "weight": 463
+     "weight": 463,
+     "result": "won"
     },
     {
      "bet": "home_corners_under45",
@@ -8379,7 +8391,8 @@
       "Under 4.5"
      ],
      "odds": 1.38,
-     "weight": 495
+     "weight": 495,
+     "result": "lost"
     },
     {
      "bet": "sot_over85",
@@ -8391,7 +8404,8 @@
       "Over 8.5"
      ],
      "odds": 1.36,
-     "weight": 495
+     "weight": 495,
+     "result": "won"
     },
     {
      "bet": "away_corners_over55",
@@ -8403,7 +8417,8 @@
       "Over 5.5"
      ],
      "odds": 1.37,
-     "weight": 498
+     "weight": 498,
+     "result": "won"
     },
     {
      "bet": "h2_away",
@@ -8415,7 +8430,8 @@
       "Away"
      ],
      "odds": 1.6,
-     "weight": 599
+     "weight": 599,
+     "result": "won"
     }
    ],
    "clubs": {
@@ -8468,8 +8484,8 @@
     "h": "Greg Kiltie",
     "a": "Ryan Naderi"
    },
-   "result": null,
-   "final": null,
+   "result": "won",
+   "final": "1-4",
    "made": "2026-12-26T14:38+01:00",
    "site_path": "Scotland/Premiership/Kilmarnock_FC_vs_Rangers/sr:match:72201798",
    "late": {
