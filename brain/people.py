@@ -22,6 +22,7 @@ import pandas as pd
 
 from .collect import ESPN, STORE, TROUBLE, get, keep
 from .leagues import SHOWN
+from .markets import alike
 
 PEOPLE = STORE / "people"
 STAT = {"totalGoals": "g", "goalAssists": "as", "totalShots": "sh", "shotsOnTarget": "st", "foulsCommitted": "f", "yellowCards": "y", "redCards": "r"}
@@ -69,14 +70,19 @@ def boil(d: dict, slug: str) -> dict | None:
         if t.startswith("Penalty") and half <= 2:
             ev["pens"].append(row)
     out |= ev
-    corners, names = [], {out["h"]["team"]: "h", out["a"]["team"]: "a"}
-    com = d.get("commentary") or []
+    com, corners, said = d.get("commentary") or [], [], {}
     for k in com:
         if m := re.match(r"Corner,\s+(.+?)\. Conceded", k.get("text") or ""):
-            v = (k.get("time") or {})
-            if m[1] in names:
-                corners.append([round((v.get("value") or 0) / 60), names[m[1]], int("+" in (v.get("displayValue") or "") and (v.get("value") or 0) <= 2700 or (v.get("value") or 0) <= 2700)])
-    out["corners"] = corners if len(com) > 45 else None                          # None: this league has no running commentary
+            v = k.get("time") or {}
+            corners.append([round((v.get("value") or 0) / 60), m[1], int((v.get("value") or 0) <= 2700)])
+            said[m[1]] = alike(m[1], out["h"]["team"]) + (m[1] == out["h"]["team"]) - alike(m[1], out["a"]["team"]) - (m[1] == out["a"]["team"])
+    if len(said) == 2:                                                           # the commentary may write a club's name its own way
+        x, y = sorted(said, key=said.get)
+        said = {x: "a", y: "h"} if said[x] != said[y] else {}
+    else:
+        said = {x: "h" if v > 0 else "a" for x, v in said.items() if v}
+    corners = [[t, said[x], h] for t, x, h in corners] if all(x in said for _, x, _ in corners) else None
+    out["corners"] = corners if corners and len(com) > 45 else None                          # None: this league has no running commentary
     return out
 
 
@@ -110,6 +116,18 @@ def store(rows: list[dict]) -> None:
             old[r["id"]] = r
         d["matches"] = sorted(old.values(), key=lambda r: (r["date"], r["id"]))
         p.write_bytes(gzip.compress(json.dumps(d, separators=(",", ":"), ensure_ascii=False).encode(), mtime=0))
+
+
+def mend(m: pd.DataFrame, workers: int = 10) -> int:
+    """Read again the pages whose corners don't add up to the official count."""
+    R = m.attrs["pages"]
+    jobs = [(R[j]["slug"], R[j]["id"]) for j, h, a in zip(m.rec, m.ch, m.ca) if j >= 0 and R[j]["corners"] is not None and h == h and len(R[j]["corners"]) != h + a]
+    print(len(jobs), "pages to read again", flush=True)
+    for i in range(0, len(jobs), 2000):
+        with ThreadPoolExecutor(workers) as ex:
+            store([r for r in ex.map(lambda z: page(*z), jobs[i:i + 2000]) if r])
+        print(i + 2000, flush=True)
+    return len(jobs)
 
 
 def fill(since: int | None = None, workers: int = 10, say=print) -> int:
@@ -187,7 +205,7 @@ def enrich(m: pd.DataFrame) -> pd.DataFrame:
         for s in "ha":
             if any(any(x[3:]) for x in r["h"]["xi"] + r["a"]["xi"]) or r["cards"]:
                 cols["b1" + s][i] = sum((x[2] == s) * (1 + x[4]) for x in r["cards"] if x[1] == 1)
-            if r["corners"] is not None:
+            if r["corners"] is not None and len(r["corners"]) == m.ch.iat[i] + m.ca.iat[i]:      # only where they add up to the official count
                 cols["k1" + s][i] = sum(x[1] == s and x[2] for x in r["corners"])
     for k, v in cols.items():
         m[k] = v

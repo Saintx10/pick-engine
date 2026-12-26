@@ -171,3 +171,11 @@ def test_final_look_is_due_only_just_before_kickoff(tmp_path):
 def test_no_percentages_reach_the_board():
     assert people.plain_note("Knock - 50% chance of playing") == "Knock" and people.plain_note("Hamstring injury - Expected back 1 Feb") == "Hamstring injury - Expected back 1 Feb"
     assert people.plain_note(None) is None
+
+
+def test_corners_are_counted_when_the_commentary_names_a_club_its_own_way():
+    side = lambda s, i, n: {"homeAway": s, "team": {"id": i, "displayName": n}, "roster": []}
+    c = lambda n, t: {"text": f"Corner,  {n}. Conceded by Somebody.", "time": {"value": t}}
+    d = {"header": {"id": "1", "competitions": [{"date": "2026-01-01T20:00Z"}]}, "rosters": [side("home", "1", "Bayern Munich"), side("away", "2", "TSG Hoffenheim")],
+         "commentary": [c("FC Bayern München", 600), c("TSG 1899 Hoffenheim", 2700), c("FC Bayern München", 3000)] + [{"text": "Foul", "time": {}}] * 50}
+    assert [x[1:] for x in people.boil(d, "ger.1")["corners"]] == [["h", 1], ["a", 1], ["h", 0]]
