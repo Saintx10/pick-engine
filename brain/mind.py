@@ -33,7 +33,7 @@ SLOW = 32                   # of those, how many hold a club's character, which 
 LOOKS = (1 / 3, 1 / 3, 1 / 3)     # how much each lesson counts: its own eyes, told the price, told the line-ups
 DECAY = 1e-2
 SIDE = .1                   # how much the counts (corners, bookings, shots...) count beside the goals
-LEAN, ROLL, HUSH = False, False, 0.
+LEAN, ROLL, HUSH, VEIL = False, False, 0., 0.
 WINDOW = 10                 # days lived between one lesson and the next
 SCALE = {"g": 1.5, "ht": .8, "s": 12, "st": 4.5, "c": 5, "f": 12, "y": 2, "r": 1, "xg": 1.5}
 PLAY = {"ball": 50, "passes": 420, "passes_ok": 340, "long": 60, "crosses": 18, "tackles": 17, "steals": 9, "clear": 24, "offside": 2, "saves": 3, "blocked": 3}     # how they played
@@ -133,6 +133,8 @@ class Mind(nn.Module):
         """Two memories and today's facts -> how likely each way the goals can fall is (as logs), the counts, and its impression
         of the match. `who`: who is missing. `ref`: what the referee is like (zeros: not named yet).
         `round_`: what surrounds the match: the table, the managers, the journey."""
+        if self.training and VEIL:
+            round_ = torch.cat([round_[:, :towns.SIZE], round_[:, towns.SIZE:] * (torch.rand(len(h), 1) > VEIL)], 1)
         v = self.view(torch.cat([h, a, self.place(comp), gaps, neutral[:, None], who, ref, round_], 1))
         z = torch.cat([v, self.hear(torch.cat([price, v], 1)), price], 1)
         w = self.shape(z)
