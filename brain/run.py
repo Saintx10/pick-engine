@@ -180,7 +180,7 @@ def argue(r, name, b, push, past, i, whatif, who, m) -> dict:
         if k == "missing":
             z = [f"{name[s]} are without {listed([p['name'] for p in who['names'][s][:3]])}" for s in "ha" if who["names"].get(s)]
             return "; ".join(z) or None
-        return {"price": "The bookmakers see it the same way" if push["price"] > 0 else "The bookmakers lean the other way"}[k]
+        return {"price": "The bookmakers see it the same way" if push["price"] > 0 else "The bookmakers are less convinced"}[k]
     order = sorted(push, key=lambda k: -abs(push[k]))
     good = [s for k in order if push[k] >= .02 and (s := say(k))][:4]
     bad = [s for k in order if push[k] <= -.02 and (s := say(k))][:3]
