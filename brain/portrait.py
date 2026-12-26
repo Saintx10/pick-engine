@@ -20,7 +20,7 @@ from .leagues import AMERICAS, TOP
 LEAGUE = {v[1]: v[0] for v in {**TOP, **AMERICAS}.values()}
 LAST, FRESH = 38, 400                        # "how they play": their last matches, about a season's worth, and none older than this many days
 # trait: (what it is measured from, how it reads near the top of the league, how it reads near the bottom)
-TRAITS = {"ball": ("ball", "keep the ball more than almost anyone", "let the other side have the ball"),
+TRAITS = {"ball": ("ball", "keep the ball", "let the other side have the ball"),
           "direct": (None, "go long early", "build with short passes"), "crosses": ("crosses", "put a lot of balls into the box from wide", "rarely cross"),
           "tackles": ("tackles", "tackle a lot", None), "shots": ("s", "shoot a lot", "create few shots"), "faced": (None, "allow a lot of shots", "allow very few shots"),
           "corners": ("c", "win a lot of corners", "win few corners"), "fouls": ("f", "foul a lot", "play clean"), "cards": (None, "collect many bookings", "are rarely booked"),
@@ -86,9 +86,9 @@ def paint(m: pd.DataFrame, house: people.Clubhouse, town: tuple, today: date | N
                 q, n = rank.at[c, t], int(level[t].notna().sum())
                 if q == q and n >= 10:
                     if high and q <= 3:
-                        style.append((q, f"{high} ({'most' if q == 1 else ordinal(int(q)) + ' most'} in the league)"))
+                        style.append((q, f"{high} ({ordinal(int(q))} in the league for it)"))
                     elif low and q > n - 3:
-                        style.append((n + 1 - q, f"{low} ({'fewest' if q == n else ordinal(int(n + 1 - q)) + ' lowest'} in the league)"))
+                        style.append((n + 1 - q, f"{low} ({ordinal(int(n + 1 - q))} in the league for it)"))
             home, away = o[o.at_home], o[~o.at_home]
             strong, weak = o[o.other.isin(half)], o[~o.other.isin(half)]
             ahead, behind = o[o["first"] == 1], o[o["first"] == -1]
@@ -107,7 +107,8 @@ def paint(m: pd.DataFrame, house: people.Clubhouse, town: tuple, today: date | N
                       "how_they_play": [s for _, s in sorted(style, key=lambda q: q[0])],
                       "how_they_fare": {"at_home": wdl(home), "away": wdl(away), "against_the_top_half": wdl(strong), "against_the_bottom_half": wdl(weak),
                                         "after_scoring_first": wdl(ahead) if len(ahead) else None, "after_going_behind": wdl(behind) if len(behind) else None, "from_matches": len(o)},
-                      "history": {"seasons_in_this_league_since_2005": len(past), "champions": [y for y, _ in men.won[c]], "titles_in_all": max((n for _, n in men.won[c]), default=0) or None,
+                      "history": {"seasons_in_this_league_since_2005": len(past), "champions": sorted(y for y, _, z in men.won[c] if z != "E1"), "titles_in_all": max((n for _, n, z in men.won[c] if z != "E1"), default=0) or None,
+                                  "won_the_second_division": sorted(y for y, _, z in men.won[c] if z == "E1") or None,
                                   "last_five": [f"{s}: {ordinal(past[s])}" for s in sorted(past)[-5:]]},
                       "neighbours": local, "key_men": [names.get(i, "?") for i in key], "probably_missing": [names.get(i, "?") for i in gone if reg[i][0] >= .3 and gone[i] > .5]}
     return out

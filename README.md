@@ -8,7 +8,8 @@ Free data only. It runs by itself. It argues its way to a pick; it does not hand
 | Collect | `brain/collect.py` | every free match we can reach since 2005, in one table that grows nightly |
 | People and minutes | `brain/people.py` | line-ups, benches, who is missing, referees, and the minute of goals, cards and corners, since 2018 (`store/people/`) |
 | Know the markets | `brain/markets.py` | every market on SportyBet and Football.com, its rule, and what makes it win (`store/markets.json`) |
-| Understand | `brain/mind.py` | four minds; each keeps a living memory of every club and rewrites it after every match |
+| Know the clubs | `brain/clubs.py`, `brain/portrait.py` | managers and every change, founding, ground, official champions, neighbours, the table; and a portrait of each club in words (`store/clubs/portraits.json`) |
+| Understand | `brain/mind.py` | four minds; each keeps a memory of every club in two parts, its lasting character and its current form |
 | Decide | `brain/choose.py` | makes claims, tries to break them, and keeps the most telling one that nothing could break |
 | Learn | `brain/learn.py` | studies all of history again every Monday; `exam` tests it on matches it has never seen |
 | The night | `brain/run.py` | collect, grade, think, explain, publish `public/board.json` for the app |
@@ -33,9 +34,20 @@ Every league: worked out from the line-ups themselves. A regular who has dropped
 he has been gone the surer that is (the brain measures this itself). Someone sent off last time is out. Premier League: the league's own
 injury list as well. Before kickoff: the real line-ups. (Tried and thrown out: betting sites keep offering injured players, so they tell us nothing.)
 
+## Knowing the clubs
+How they play (possession, long balls, crosses, tackles, shots, corners, fouls), how they fare (home, away, against the strong and the weak,
+after scoring first or going behind), who manages them and since when, titles, neighbours, key men, who is missing, what is at stake.
+Twenty-nine ways of teaching it this were tried side by side. Raw style numbers from every match made its judgement worse; a settled
+portrait of each club, weighed fresh before each match, made it better, most of all on shots, corners, bookings and goals.
+Sources: ESPN match pages, Wikipedia season pages (read slowly, one at a time), Wikidata, football-data.co.uk.
+
 ## The exam (`store/exam.json`)
-Studied up to 30 June 2024, then faced every league match to 23 December 2026: 10,028 picks landed, 3,672 missed.
+Studied up to 30 June 2024, then faced every league match to 23 December 2026: 9,977 picks landed, 3,697 missed.
 Good judgement is not proof of a profit: past prices have not shown one.
+
+## What wakes it
+Cloudflare (`alarm/index.js`, `wrangler.jsonc`) starts the night run at 00:10 and 09:10 Lagos and the final looks on time. GitHub's own
+timers are only a backup: they can be hours late. `app/build.sh` must stay: Cloudflare runs it before every deploy.
 
 ## Run
     pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install -r brain/requirements.txt

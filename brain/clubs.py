@@ -309,7 +309,7 @@ class Benches:
                     self.seen[ours[a]].add(y)
             for a, nth in s.get("champions") or []:
                 if a in ours:
-                    self.won[ours[a]].append((y, nth))
+                    self.won[ours[a]].append((y, nth, k.split()[0]))
             for n, left, gone, who, came, cover in s["changes"]:
                 o = ours.get(s["teams"].get(n))
                 if not (o and who):
