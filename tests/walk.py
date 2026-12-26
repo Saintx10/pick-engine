@@ -96,6 +96,10 @@ def main():
         g.fill("#ask", "<img src=x onerror=alert(1)>"); g.keyboard.press("Enter"); assert not g.query_selector("main img")
         g.wait_for_timeout(2800); g.click("[data-get]"); g.wait_for_selector("#get[open]"); snap(g, "get")
 
+        # caught in the middle of an update: the first load gets an old file, the second is whole
+        c = chrome.new_context(service_workers="block"); g = c.new_page(); hits = []
+        c.route("**/js/ui.js", lambda r: (hits.append(1), r.fulfill(body="export const old = 1", content_type="text/javascript") if len(hits) == 1 else r.continue_())); g.goto(url); g.wait_for_selector("#main > *", timeout=9000)
+
         # without a connection it still opens
         g = phone(None, service_workers="allow"); g.evaluate("navigator.serviceWorker.ready"); g.reload(); g.wait_for_selector("#main > *"); g.wait_for_timeout(600); g.context.set_offline(True); srv.shutdown(); srv.server_close()
         g.reload(); g.wait_for_selector("#main > *"); assert "No connection" not in g.inner_text("main"), "offline"
