@@ -1,0 +1,173 @@
+"""What must never break. python -m pytest -q"""
+import json
+
+import numpy as np
+import pandas as pd
+import torch
+
+from brain import choose as C
+from brain.collect import COLS, _dec, espn_event, same_clubs
+from brain import markets as K
+from brain import people
+from brain.mind import COUNT, History, Mind, fair, live, look, spread
+
+
+def table(n=60, seed=0):
+    r = np.random.default_rng(seed)
+    clubs = list("ABCDEF")
+    rows = []
+    for i in range(n):
+        h, a = r.choice(clubs, 2, replace=False)
+        rows.append({"date": pd.Timestamp("2024-01-01") + pd.Timedelta(days=i), "comp": "X", "home": h, "away": a, "hg": r.integers(0, 4), "ag": r.integers(0, 4),
+                     "o1": 2.1, "ox": 3.4, "o2": 3.6, "oo": 1.9, "ou": 1.9})
+    return pd.DataFrame(rows).reindex(columns=COLS)
+
+
+def test_statements_settle_right():
+    m = table(1).assign(hg=2, ag=1, hth=0, hta=1, ch=6, ca=5, yh=1, ya=2, rh=0, ra=1, sh=14, sa=9)
+    w = dict(zip(C.NAMES, C.won(look(m))[0]))
+    for k in ("home", "home_draw", "goals_over25", "both", "goals_under35", "home_over15", "away_under15", "h1_away", "h2_home", "more_h2", "goal_each_half",
+              "corners_over105", "corners_home", "cards_over45", "away_cards_over25", "shots_over225"):
+        assert w[k] == 1, k
+    for k in ("away", "draw", "goals_over35", "not_both", "h1_both", "home_both_halves", "corners_over115", "cards_over55", "shots_over245"):
+        assert w[k] == 0, k
+    assert np.isnan(w["fouls_over215"])                                          # never recorded: neither won nor lost
+    rough = dict(zip(C.NAMES, C.won(look(m.assign(hth=np.nan, hta=np.nan)))[0]))
+    assert rough["home"] == 1 and rough["both"] == 1 and np.isnan(rough["h1_away"])
+
+
+def test_every_statement_is_on_the_site_and_understood():
+    cat = json.loads(K.CATALOGUE.read_text())["markets"]
+    for k, (i, line, word) in C.SITE.items():
+        assert i in cat, k
+        if len(cat[i]["picks"]) < 12:
+            assert word in cat[i]["picks"], (k, cat[i]["picks"])
+
+
+def test_opposites_share_every_match():
+    pairs = [("1", "", ("Home", "Draw", "Away")), ("18", "total=2.5", ("Over 2.5", "Under 2.5")), ("29", "", ("Yes", "No")), ("52", "", ("1st half", "2nd half", "Equal")), ("30", "", ("None", "Only Home", "Only Away", "Both teams")),
+             ("15", "", ("Home by 1", "Home by 2", "Home by 3+", "Away by 1", "Away by 2", "Away by 3+", "Draw")), ("55", "", ("No/No", "Yes/No", "Yes/Yes", "No/Yes")), ("169", "", ("0-8", "9-11", "12+")), ("139", "total=3.5", ("Over 3.5", "Under 3.5"))]
+    for i, line, words in pairs:
+        assert (sum(K.meaning(i, line, w)[1] for w in words) == 1).all(), i
+
+
+def test_stakes_that_come_back():
+    at = lambda *x: next(z for z in range(K.CELLS) if (K.h1[z], K.a1[z], K.h2[z], K.a2[z]) == x)
+    _, w, v = K.meaning("11", "", "Home")
+    assert w[at(1, 0, 0, 0)] == 1 and v[at(0, 0, 1, 1)] == 1 and w[at(0, 1, 0, 0)] == v[at(0, 1, 0, 0)] == 0
+    _, w, v = K.meaning("16", "hcp=-0.25", "Home (-0.25)")
+    assert (w[at(0, 0, 0, 0)], v[at(0, 0, 0, 0)]) == (0, .5) and w[at(1, 0, 0, 0)] == 1
+    _, w, v = K.meaning("14", "hcp=0:1", "Home (0:1)")
+    assert w[at(1, 0, 1, 0)] == 1 and w[at(1, 0, 0, 0)] == 0
+    assert K.meaning("40", "", "Somebody") is None                               # a player bet: not yet
+
+
+def test_one_doubter_breaks_a_claim():
+    n, (i, j, z) = len(C.NAMES), (C.NAMES.index(x) for x in ("away", "goals_over15", "corners_over95"))
+    usual, minds, juries = np.full((1, n), .5), np.full((3, 1, n), .4), np.full((4, 1, n), .4)
+    usual[0, [i, j, z]] = .3, .95, np.nan
+    minds[:, 0, [i, j, z]], juries[:, 0, [i, j, z]] = (.7, .98, .99), .9
+    pick, firm, _ = C.decide(minds, juries, usual)
+    assert C.NAMES[pick[0]] == "away" and firm[0]                                # telling, not obvious; and quiet where it has no record
+    for voices in (minds, juries):
+        old = voices[1, 0, i]; voices[1, 0, i] = .45
+        pick, firm, _ = C.decide(minds, juries, usual)
+        assert C.NAMES[pick[0]] == "goals_over15" and firm[0]
+        voices[1, 0, i] = old
+    minds[0, 0], juries[0, 0] = .4, .4
+    pick, firm, _ = C.decide(minds, juries, usual)
+    assert not firm[0] and C.NAMES[pick[0]] == "away"                            # an open match still gets its best claim
+
+
+def test_recall_finds_the_matches_that_felt_the_same():
+    r = np.random.default_rng(0)
+    then = np.concatenate([r.normal(0, .1, (200, 5)), r.normal(5, .1, (200, 5))])
+    came = np.full((400, len(C.NAMES)), 0.); came[200:] = 1
+    j = C.recall(np.array([[0.] * 5, [5.] * 5]), then, came)
+    assert j.shape == (C.JURIES, 2, len(C.NAMES)) and (j[:, 0] == 0).all() and (j[:, 1] == 1).all()
+
+
+def test_no_peeking():
+    """A match's own result, and anything later, must not change what the brain said before it."""
+    m = table()
+    torch.manual_seed(0)
+    H = History(m); net = Mind(H.after[0].shape[1], 1).eval()
+    m2 = m.copy(); m2.loc[40:, ["hg", "ag"]] = 7; m2.loc[40:, "c1"] = 1.2; m2.loc[40:, ["cx", "c2"]] = 9.0
+    with torch.no_grad():
+        p, q = live(net, H, out=0, read=lambda q, c, v: C.chances(q, c))[1], live(net, History(m2), out=0, read=lambda q, c, v: C.chances(q, c))[1]
+    for x, y in zip(p, q):
+        assert (x[:41] == y[:41]).all() and not (x[42:] == y[42:]).all()
+
+
+def test_pictures_are_chances():
+    m = table(); H = History(m); net = Mind(H.after[0].shape[1], 1).eval()
+    with torch.no_grad():
+        q, c, _ = net.judge(*(torch.zeros(3, 64),) * 2, torch.zeros(3, dtype=torch.long), torch.zeros(3, 4), torch.zeros(3), torch.zeros(3, 6), torch.tensor([[10., 4, 25, 9, 24, 4.7, 1.4]] * 3), torch.zeros(3, 2 * people.FULL), torch.zeros(3, 4))
+        P = C.picture(q, c)
+        for k in ["goals", *COUNT]:
+            assert torch.allclose(P[k].sum(1), torch.ones(3), atol=1e-3), k
+        g = K.GRID["corners"]                                                    # nearly nothing falls off the edge of the picture
+        assert float(spread(c[:, None, 0], torch.tensor(g[0]).float()[None], torch.tensor(g[1]).float()[None]).exp().sum(1).min()) > .98
+
+
+def club_night(day, xi, bench=(), red=()):
+    return {"xi": [[i, "GDDDDMMMFFF"[n], 0, int(i == 11), 0, 1, 0, 0, 0, int(i in red)] for n, i in enumerate(xi)], "bench": [[i, "", 0, 0, 0, 0, 0, 0, 0, 0] for i in bench]}
+
+
+def test_who_is_missing():
+    c = people.Clubhouse()
+    full = list(range(1, 12))
+    for d in range(1, 7):
+        c.note("A", d, club_night(d, full, [12]))
+    assert not c.expected(c.regulars("A", 8))                                    # everybody was there last time
+    c.note("A", 8, club_night(8, full[:10] + [12], red=[3]))                     # 11, who scores the goals, dropped out; 3 was sent off
+    reg = c.regulars("A", 9)
+    out = c.expected(reg)
+    assert set(out) == {3, 11} and out[3] == 1 and 0 < out[11] < 1
+    assert c.expected(reg, fit=[11]) == {3: 1} and c.expected(reg, out=[5])[5] == 1
+    v = c.weigh(reg, c.absent(reg, set(full[:10]) | {12}), True)
+    assert v[3] > 0 and v[4] > .8 and v[0] == 0 and v[7] == 1                    # an attacker is gone, and most of the goals with him
+    assert not c.regulars("A", 400)                                              # last season's team tells us nothing now
+
+
+def test_same_referee_under_two_spellings():
+    assert people.refkey("J Brooks") == people.refkey("John Brooks") == "j brooks" and people.refkey(None) is None and people.refkey(float("nan")) is None
+
+
+def test_who_scores_first():
+    at = lambda *x: next(z for z in range(K.CELLS) if (K.h1[z], K.a1[z], K.h2[z], K.a2[z]) == x)
+    home, away, none = (K.meaning("8", "goalnr=1", w)[1] for w in ("Home", "Away", "None"))
+    assert np.allclose(home + away + none, 1) and home[at(1, 0, 0, 3)] == 1 and home[at(0, 0, 1, 1)] == .5 and none[at(0, 0, 0, 0)] == 1
+
+
+def test_prices():
+    assert _dec("+120") == 2.2 and _dec("-200") == 1.5 and _dec("EVEN") == 2.0 and _dec("OFF") is None
+    assert abs(fair([2.0], [3.5], [4.0]).sum() - 1) < 1e-9
+
+
+def test_same_club_found_by_its_matches():
+    m = table(); e = m.assign(slug="eng.1", done=True, home=m.home.map(lambda x: "FC " + x * 3), away=m.away.map(lambda x: "FC " + x * 3))
+    names = same_clubs(e, m.assign(comp="E0"))
+    assert names == {"FC " + x * 3: x for x in "ABCDEF"}
+
+
+def test_extra_time_does_not_count():
+    g = lambda team, t: {"scoringPlay": True, "team": {"id": team}, "clock": {"value": t}}
+    e = {"id": "1", "date": "2026-01-01T20:00Z", "status": {"type": {"name": "STATUS_FINAL_AET", "completed": True}},
+         "competitions": [{"competitors": [{"homeAway": "home", "score": "2", "team": {"id": "1", "displayName": "A"}}, {"homeAway": "away", "score": "1", "team": {"id": "2", "displayName": "B"}}],
+                           "details": [g("1", 600), g("2", 4000), g("1", 6300)]}]}
+    r = espn_event(e, "eng.fa")
+    assert (r["hg"], r["ag"]) == (1, 1)
+
+
+def test_final_look_is_due_only_just_before_kickoff(tmp_path):
+    from datetime import datetime
+    from brain.due import due
+    t = lambda x: datetime.fromisoformat(f"2026-12-26T{x}+01:00")
+    (tmp_path / "2026-12-26.json").write_text(json.dumps({"picks": [{"kickoff": "2026-12-26T16:00+01:00"}, {"kickoff": "2026-12-26T21:00+01:00", "late": {"stands": True}}]}))
+    assert due(t("15:10"), tmp_path) and not due(t("12:00"), tmp_path) and not due(t("16:05"), tmp_path) and not due(t("20:30"), tmp_path)
+
+
+def test_no_percentages_reach_the_board():
+    assert people.plain_note("Knock - 50% chance of playing") == "Knock" and people.plain_note("Hamstring injury - Expected back 1 Feb") == "Hamstring injury - Expected back 1 Feb"
+    assert people.plain_note(None) is None

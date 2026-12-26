@@ -1,0 +1,48 @@
+# The Pick Engine (the brain)
+
+One pick for every match in the top 11 leagues, MLS, Argentina, Brazil, Mexico, the European cups and the national teams.
+Free data only. It runs by itself. It argues its way to a pick; it does not hand out percentages.
+
+| Step | File | What it does |
+|---|---|---|
+| Collect | `brain/collect.py` | every free match we can reach since 2005, in one table that grows nightly |
+| People and minutes | `brain/people.py` | line-ups, benches, who is missing, referees, and the minute of goals, cards and corners, since 2018 (`store/people/`) |
+| Know the markets | `brain/markets.py` | every market on SportyBet and Football.com, its rule, and what makes it win (`store/markets.json`) |
+| Understand | `brain/mind.py` | four minds; each keeps a living memory of every club and rewrites it after every match |
+| Decide | `brain/choose.py` | makes claims, tries to break them, and keeps the most telling one that nothing could break |
+| Learn | `brain/learn.py` | studies all of history again every Monday; `exam` tests it on matches it has never seen |
+| The night | `brain/run.py` | collect, grade, think, explain, publish `public/board.json` for the app |
+| The final look | `brain/run.py --late` | when line-ups and referees are out, about an hour before kickoff: does the pick still stand? |
+
+## How it thinks
+1. It pictures the match: goals in each half, corners, bookings, shots, fouls. From that picture it can judge every claim it knows how to make.
+2. Four minds that studied apart must all believe a claim, with their own eyes and again after hearing the bookmakers.
+3. Each mind then calls up the past matches that felt most like this one, as a jury. Every jury must confirm that is how they mostly went.
+4. Of the claims still standing, the pick is the most telling: what sets this match apart most from an ordinary one.
+5. It says why, what speaks against it, and what would change its mind. Where no claim survives, it calls the match open.
+
+## Rules it keeps
+- Nobody tells it what matters. No ratings, no formula for form or home advantage, no minimum odds, no favourite bet type.
+- Nothing shown carries a percentage: not the pick, not the reasons, not the record (so many landed, so many missed).
+- It never sees a match's result, or anything later, before it speaks (`tests/test_brain.py::test_no_peeking`).
+- It may only pick from subjects it has proved itself on in the exam, and only bets the site offers for that match.
+- A pick is never changed once made. The final look is written beside it. Every pick is graded.
+
+## Who is missing
+Every league: worked out from the line-ups themselves. A regular who has dropped out of the squad is probably still out, and the longer
+he has been gone the surer that is (the brain measures this itself). Someone sent off last time is out. Premier League: the league's own
+injury list as well. Before kickoff: the real line-ups. (Tried and thrown out: betting sites keep offering injured players, so they tell us nothing.)
+
+## The exam (`store/exam.json`)
+Studied up to 30 June 2024, then faced every league match to 23 December 2026: 10,088 picks landed, 3,631 missed.
+Good judgement is not proof of a profit: past prices have not shown one.
+
+## Run
+    pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install -r requirements.txt
+    python -m brain.run               # today
+    python -m brain.people 2018       # any match pages we don't hold yet
+    python -m brain.markets           # read every market again
+    python -m brain.learn exam        # the exam again
+    python -m pytest -q
+
+`store/people/`, `store/prices.csv` and `store/offers/` only ever grow. Never delete them.

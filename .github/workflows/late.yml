@@ -1,0 +1,40 @@
+name: The final look, before kickoff
+# Every 20 minutes: has a match with a pick published its line-ups? If so the brain thinks again with the real names and the referee.
+on:
+  schedule: [{cron: "7,27,47 * * * *"}]
+  workflow_dispatch: {}
+permissions: {contents: write}
+concurrency: {group: brain, cancel-in-progress: false}
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - id: due
+        run: echo "now=$(python3 -m brain.due)" >> "$GITHUB_OUTPUT"
+      - if: steps.due.outputs.now == 'yes'
+        uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - if: steps.due.outputs.now == 'yes'
+        uses: actions/cache/restore@v4
+        with:
+          path: store/matches.csv.gz
+          key: table-none
+          restore-keys: table-
+      - if: steps.due.outputs.now == 'yes'
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q -r requirements.txt
+          [ -f store/matches.csv.gz ] || python -m brain.collect
+          python -W ignore -m brain.run --late
+      - if: steps.due.outputs.now == 'yes'
+        timeout-minutes: 8
+        run: |
+          git config user.name "the-brain"; git config user.email "the-brain@users.noreply.github.com"
+          git add store/picks public
+          git diff --cached --quiet && exit 0
+          git commit -qm "Final look: $(TZ=Africa/Lagos date +'%F %H:%M')"
+          for i in 1 2 3; do
+            git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep 15; git fetch -q --depth=20 origin "$GITHUB_REF_NAME" && git rebase -X theirs FETCH_HEAD
+          done; exit 1

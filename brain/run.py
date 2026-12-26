@@ -1,0 +1,306 @@
+"""THE NIGHT, start to finish, by itself.
+
+    python -m brain.run                 collect, grade what has finished, think about today's matches
+    python -m brain.run --day D         the same for another day
+    python -m brain.run --late          the final look: line-ups and referees are out, does each pick still stand?
+    python -m brain.run --no-collect    use the data already here
+
+A pick, once made, is never changed; the final look is written beside it. Everything is in store/picks/<day>.json, and
+public/board.json is what the app reads. No percentages anywhere: a pick, the reasons for it, and what speaks against it.
+"""
+from __future__ import annotations
+
+import argparse
+import gzip
+import json
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+import numpy as np
+import pandas as pd
+import torch
+
+from . import choose as C
+from . import collect, people
+from . import markets as K
+from .collect import ROOT, STORE
+from .learn import LIBRARY, earned, minds, usual
+from .markets import alike
+from .mind import History, gaps, live, load, look
+
+TZ = ZoneInfo("Africa/Lagos")
+PICKS, PUBLIC = STORE / "picks", ROOT / "public"
+
+
+# ------------------------------------------------------------------ thinking
+def think(fx: list[dict], m: pd.DataFrame) -> list[dict]:
+    """Every fixture through every mind, then one pick each, with the argument for and against it."""
+    f = pd.DataFrame([{k: v for k, v in r.items() if k != "site"} for r in fx])
+    day = pd.Timestamp(f.ko.iloc[0].date())
+    pages = m.attrs["pages"]
+    m = m[m.date < day].reset_index(drop=True)                       # nothing from the day itself is ever seen
+    m.attrs["pages"] = pages
+    clubs = sorted(set(m.home) | set(m.away) | set(f.home) | set(f.away))
+    team = minds()
+    comps = team[0][1]
+    H = History(m, clubs, comps)
+    W = C.won(H.x)
+    x, U = look(f), np.stack([usual(m, W, c, day) for c in f.comp])
+    x["price"][(f.comp == "INT").to_numpy()] = 0                   # it has never studied prices for national teams, and misreads them
+    d, ci = (day - pd.Timestamp("2000-01-01")).days, {c: i for i, c in enumerate(clubs)}
+    h, a = f.home.map(ci).to_numpy(), f.away.map(ci).to_numpy()
+    c = torch.tensor([comps.index(z) for z in f.comp])
+    who = people_today(fx, H.house, day.toordinal() if hasattr(day, "toordinal") else day.date().toordinal())
+    maybe, sure, ref = (torch.from_numpy(np.stack([w[k] for w in who])) for k in ("maybe", "sure", "ref"))
+    late = np.array([w["late"] for w in who])
+    p, n, nor = torch.from_numpy(x["price"]), torch.from_numpy(x["neutral"]), torch.from_numpy(H.normal[c.numpy()].astype("float32"))
+    lib = int((m.date < pd.Timestamp(LIBRARY)).sum())
+    said, memory, cells, whatif = [], [], [], {}
+    with torch.no_grad():
+        for net, _ in team:
+            (S, last, met), seen, _ = live(net, H, out=lib, read=lambda q, c, v: v.numpy(), looks=(0,))
+            born = net.born(c)
+            S1 = torch.where(torch.from_numpy(met[h])[:, None], S[h], born)
+            S2 = torch.where(torch.from_numpy(met[a])[:, None], S[a], born)
+            g = torch.from_numpy(np.concatenate([gaps(last[h], d), gaps(last[a], d)], 1))
+            ask = lambda s1=S1, s2=S2, g=g, n=n, p=p, w=maybe, r=ref * 0: net.judge(s1, s2, c, g, n, p, nor, w, r)
+            eyes, told = ask(p=p * 0), ask()
+            full = ask(w=sure, r=ref)
+            said += [C.chances(*eyes[:2]), C.chances(*told[:2])] + ([C.chances(*full[:2])] if late.any() else [])
+            memory.append(C.recall(eyes[2].numpy(), seen[0], W[lib:]))
+            cells.append((full if late.any() else told)[0].exp().numpy().astype(float))
+            plain = torch.stack([ordinary(S, last, met, H, int(k), d, net) for k in c])
+            week = torch.from_numpy(np.tile(gaps(np.array([d - 7]), d), (len(f), 2)))
+            for k, q in {"home": ask(s1=plain, p=p * 0), "away": ask(s2=plain, p=p * 0), "ground": ask(n=1 - n, p=p * 0), "rest": ask(g=week, p=p * 0),
+                         "missing": ask(w=torch.cat([maybe[:, :0], maybe * torch.tensor(([0.] * 6 + [1., 1.]) * 2)], 1), p=p * 0), "own": eyes, "all": told}.items():
+                whatif.setdefault(k, []).append(C.chances(*q[:2]))
+    whatif = {k: np.mean(v, 0) for k, v in whatif.items()}
+    may = np.tile(earned(), (len(fx), 1))                            # only subjects it has proved itself on...
+    for i, r in enumerate(fx):                                       # ...and, where we can see the site, only bets it really offers
+        sold = np.array([C.SITE[s] in (r.get("site") or {}) for s in C.NAMES])
+        if (may[i] & sold).any():
+            may[i] &= sold
+    juries = np.concatenate(memory)
+    j, firm, stands = C.decide(np.stack(said), juries, U, may)
+    cells, out = np.mean(cells, 0), []
+    for i, r in enumerate(fx):
+        b, s = int(j[i]), C.NAMES[j[i]]
+        name = {"h": r["show_h"], "a": r["show_a"]}
+        fs = lambda z: np.bincount((K.h1 + K.h2) * 20 + K.a1 + K.a2, z, 400)
+        inside = K.meaning(*C.SITE[s])
+        t = int(fs(cells[i] * (inside[1] if inside[0] == "goals" else 1)).argmax())      # the final score it pictures with the pick landing
+        push = {k: float(whatif["own"][i, b] - whatif[k][i, b]) for k in ("home", "away", "ground", "rest", "missing")}
+        push["price"] = float(whatif["all"][i, b] - whatif["own"][i, b])
+        out.append({"id": r["id"], "kickoff": r["ko"].isoformat(timespec="minutes"), "league": r["league"], "slug": r["slug"], "home": r["show_h"], "away": r["show_a"],
+                    "club_h": r["home"], "club_a": r["away"], "logo_h": r.get("logo_h"), "logo_a": r.get("logo_a"),
+                    "pick": C.SAY[s].format(**name), "bet": s, "about": str(C.FAMILY[b]), "market": dict(zip(("id", "line", "pick"), C.SITE[s])),
+                    "firm": bool(firm[i]), "score": f"{t // 20}-{t % 20}", "odds": ((r.get("site") or {}).get(C.SITE[s]) or (None,))[0],
+                    **argue(r, name, b, push, juries[:, i, b], i, whatif, who[i], m), "standing": [n for n, z in zip(C.NAMES, stands[i]) if z], "missing": who[i]["names"], "watch": who[i]["watch"],
+                    "result": None, "final": None, "made": datetime.now(TZ).isoformat(timespec="minutes")})
+    return out
+
+
+def ordinary(S, last, met, H, comp: int, d: int, net):
+    """The everyday club of a competition, to ask: what if it weren't them?"""
+    here = np.zeros(len(H.clubs), bool)
+    here[np.r_[H.h[H.c == comp], H.a[H.c == comp]]] = True
+    k = np.flatnonzero(here & met & (last > d - 60))
+    return S[torch.from_numpy(k)].mean(0) if len(k) else net.born.weight[comp]
+
+
+def people_today(fx: list[dict], house: people.Clubhouse, day: int) -> list[dict]:
+    """Who is missing in each of today's matches: from the line-ups so far, the Premier League's own list, and, once they are
+    out, the real line-ups and the referee."""
+    rows = people.news() if any(r["slug"] == "eng.1" for r in fx) else []
+    official = {r["club"] for r in rows}
+    out = []
+    for r in fx:
+        w = {"maybe": [], "sure": [], "names": {}, "watch": {}, "late": False, "ref": house.referee((r.get("page") or {}).get("ref")), "referee": (r.get("page") or {}).get("ref")}
+        for s, club, show in (("h", r["home"], r["show_h"]), ("a", r["away"], r["show_a"])):
+            reg = house.regulars(club, day)
+            names = people.who_is(reg) if reg else {}
+            note, fit = {}, set()
+            if r["slug"] == "eng.1" and rows:
+                mine = max(official, key=lambda t: alike(show, t) + (t.lower() == club.lower()))
+                note, fit = people.match_news([z for z in rows if z["club"] == mine], reg, names)
+            gone = house.expected(reg, out=note, fit=fit)
+            w["maybe"].append(house.weigh(reg, gone, False))
+            page = (r.get("page") or {}).get(s) or {}
+            xi = {z[0] for z in page.get("xi") or []}
+            if len(xi) == 11:
+                squad = xi | {z[0] for z in page["bench"]}
+                w["late"] = True
+                w["sure"].append(house.weigh(reg, house.absent(reg, xi), True))
+                w["names"][s] = [{"name": names.get(i, "?"), "why": "not in the squad" if i not in squad else "on the bench"} for i in reg if i not in xi and reg[i][0] >= .5]
+            else:
+                w["sure"].append(w["maybe"][-1])
+                w["names"][s] = [{"name": names.get(i, "?"), "why": people.plain_note(note.get(i)) or ("sent off last time" if reg[i][5] else "out of the squad lately")}
+                                 for i in sorted(gone, key=lambda i: -reg[i][0]) if reg[i][0] >= .3 and (gone[i] > .5 or i in note)]
+            here = [i for i in reg if i not in gone and (not xi or i in xi)]
+            top = max(here, key=lambda i: reg[i][2] + reg[i][3], default=None)
+            w["watch"][s] = names.get(top) if top is not None else None
+        w["maybe"], w["sure"] = np.concatenate(w["maybe"]), np.concatenate(w["sure"])
+        out.append(w)
+    return out
+
+
+# ------------------------------------------------------------------ the argument, in words
+def recent(m: pd.DataFrame, club: str, n: int = 6) -> str | None:
+    x = m[(m.home == club) | (m.away == club)].tail(n)
+    if len(x) < n:
+        return None
+    f, a = np.where(x.home == club, x.hg, x.ag), np.where(x.home == club, x.ag, x.hg)
+    w, l = int((f > a).sum()), int((f < a).sum())
+    return f"last {n} matches: won {w}, drew {n - w - l}, lost {l}, scored {int(f.sum())}, let in {int(a.sum())}"
+
+
+def listed(x: list[str]) -> str:
+    return x[0] if len(x) == 1 else ", ".join(x[:-1]) + " and " + x[-1]
+
+
+def argue(r, name, b, push, past, i, whatif, who, m) -> dict:
+    """The case for the pick, the case against it, and what would change its mind. The order comes from asking the brain "what if
+    this were different?"; the words are facts anyone can check."""
+    def say(k: str) -> str | None:
+        if k in ("home", "away"):
+            club, show = (r["home"], name["h"]) if k == "home" else (r["away"], name["a"])
+            x, w = recent(m, club), C.NAMES.index("home" if k == "home" else "away")
+            up = whatif["own"][i, w] - whatif[k][i, w]                # how it rates them against the usual side of this competition
+            if not x or abs(up) < .02:
+                return f"{show}, {x}" if x else None
+            return f"It rates {show} {'above' if up > 0 else 'below'} the usual side in this competition ({x})"
+        if k == "ground":
+            return "It is played on neutral ground" if r.get("neutral") else f"{name['h']} are at home"
+        if k == "rest":
+            rest = {}
+            for s, club in (("h", r["home"]), ("a", r["away"])):
+                z = m[(m.home == club) | (m.away == club)].date
+                rest[s] = (pd.Timestamp(r["ko"].date()) - z.iloc[-1]).days if len(z) else None
+            return f"Rest: {name['h']} last played {rest['h']} days ago, {name['a']} {rest['a']} days ago" if None not in rest.values() else None
+        if k == "missing":
+            z = [f"{name[s]} are without {listed([p['name'] for p in who['names'][s][:3]])}" for s in "ha" if who["names"].get(s)]
+            return "; ".join(z) or None
+        return {"price": "The bookmakers see it the same way" if push["price"] > 0 else "The bookmakers lean the other way"}[k]
+    order = sorted(push, key=lambda k: -abs(push[k]))
+    good = [s for k in order if push[k] >= .02 and (s := say(k))][:4]
+    bad = [s for k in order if push[k] <= -.02 and (s := say(k))][:3]
+    (good if (past > .5).all() else bad).append("It has seen many matches like this one before, and " + ("that is how they usually went" if (past > .5).all() else "they did not always go this way"))
+    if who["late"] and who["referee"] and abs(who["ref"][0]) > .1 and C.FAMILY[b] in ("cards", "timing", "shots"):
+        good.append(f"The referee, {who['referee']}, books {'more' if who['ref'][0] > 0 else 'fewer'} players than most")
+    for s, club in (("h", r["home"]), ("a", r["away"])):
+        if int(((m.home == club) | (m.away == club)).sum()) < 15:
+            bad.append(f"It hardly knows {name[s]} yet")
+    turn = [k for k in ("home", "away", "ground", "rest", "missing") if whatif["own"][i, b] > .5 >= whatif[k][i, b]]
+    words = {"home": f"{name['h']} play below themselves", "away": f"{name['a']} play below themselves", "ground": "the ground counted for nothing", "rest": "tired legs didn't matter", "missing": "the missing players were back"}
+    return {"why": good, "against": bad, "changes_if": [words[k] for k in turn[:2]]}
+
+
+# ------------------------------------------------------------------ the record
+def grade(m: pd.DataFrame) -> int:
+    x = m[m.date >= pd.Timestamp.now() - pd.Timedelta(days=40)].reset_index(drop=True)
+    W, n = C.won(look(x)), 0
+    at = {(h, a, d.toordinal()): i for i, (h, a, d) in enumerate(zip(x.home, x.away, x.date))}
+    for p in sorted(PICKS.glob("20*.json")):
+        doc = json.loads(p.read_text())
+        for r in doc["picks"]:
+            if r["result"] is None:
+                o = pd.Timestamp(r["kickoff"]).tz_convert("UTC").tz_localize(None).toordinal()
+                i = next((at[k] for k in ((r["club_h"], r["club_a"], o + z) for z in (0, -1, 1)) if k in at), None)
+                if i is None:
+                    continue
+                r["final"], w = f"{int(x.hg[i])}-{int(x.ag[i])}", W[i, C.NAMES.index(r["bet"])]
+                if w == w:                                             # corners, bookings and shots can arrive a day or two later
+                    r["result"] = "won" if w else "lost"
+                    n += 1
+        p.write_text(json.dumps(doc, indent=1, ensure_ascii=False))
+    return n
+
+
+def keep_offers(day: str, fx: list[dict]) -> None:
+    """Every price and every bookmaker's view we saw, for each market we can work out. Nobody keeps these, so we do: the brain
+    can be marked against the bookmaker market by market, and learn from it."""
+    rows = {r["id"]: {"home": r["home"], "away": r["away"], "m": [[*k, *v] for k, v in r["site"].items()]} for r in fx if r.get("site")}
+    if rows:
+        p = STORE / "offers" / f"{day}.json.gz"
+        p.parent.mkdir(exist_ok=True)
+        old = json.loads(gzip.decompress(p.read_bytes())) if p.exists() else {}
+        p.write_bytes(gzip.compress(json.dumps(old | rows, separators=(",", ":"), ensure_ascii=False).encode(), mtime=0))
+
+
+def publish(day: str) -> None:
+    """What the app reads: the day's picks, and the true record so far (how many landed, how many didn't)."""
+    PUBLIC.mkdir(exist_ok=True)
+    rec, days = {"landed": 0, "missed": 0}, []
+    for p in sorted(PICKS.glob("20*.json")):
+        d = json.loads(p.read_text())["picks"]
+        won, lost = (sum(r["result"] == k for r in d) for k in ("won", "lost"))
+        rec["landed"] += won; rec["missed"] += lost
+        days.append({"day": p.stem, "picks": len(d), "landed": won, "missed": lost})
+    path = PICKS / f"{day}.json"
+    doc = json.loads(path.read_text()) if path.exists() else {"made": None, "picks": []}
+    (PUBLIC / "board.json").write_text(json.dumps({"day": day, "made": doc["made"], "record": rec, "days": days[-60:],
+                                                   "picks": [{k: v for k, v in r.items() if k not in ("club_h", "club_a", "standing")} for r in doc["picks"]]}, ensure_ascii=False, separators=(",", ":")))
+
+
+# ------------------------------------------------------------------ the day
+def pick_day(day: str, m: pd.DataFrame, before: int = 24) -> None:
+    path = PICKS / f"{day}.json"
+    old = json.loads(path.read_text())["picks"] if path.exists() else []
+    held, now = {r["id"] for r in old}, pd.Timestamp.now(tz="Africa/Lagos")
+    fx = [r for r in collect.fixtures(day) if r["id"] not in held and r["ko"] > now and r["ko"].hour < before and r["status"] == "STATUS_SCHEDULED"]
+    collect.save_prices(fx)
+    keep_offers(day, fx)
+    new = think(fx, m) if fx else []
+    if new or before == 24:
+        path.write_text(json.dumps({"day": day, "made": now.isoformat(timespec="minutes"), "picks": sorted(old + new, key=lambda r: r["kickoff"])}, indent=1, ensure_ascii=False))
+    print(day, len(new), "new picks,", len(old), "kept")
+
+
+def final_look(day: str, m: pd.DataFrame, minutes: int = 95) -> int:
+    """Line-ups come out about an hour before kickoff. Think again with the real names and the referee, and say whether the pick stands."""
+    path = PICKS / f"{day}.json"
+    if not path.exists():
+        return 0
+    doc, now = json.loads(path.read_text()), pd.Timestamp.now(tz="Africa/Lagos")
+    due = {r["id"]: r for r in doc["picks"] if not r.get("late") and pd.Timedelta(0) < pd.Timestamp(r["kickoff"]) - now < pd.Timedelta(minutes=minutes)}
+    if not due:
+        return 0
+    fx = []
+    for r in collect.fixtures(day):
+        if r["id"] in due and (p := people.page(r["slug"], r["id"])) and all(len(p[s]["xi"]) == 11 for s in "ha"):
+            r["page"] = p
+            fx.append(r)
+    for new in think(fx, m) if fx else []:
+        r = due[new["id"]]
+        holds = r["bet"] in new["standing"] or new["bet"] == r["bet"]
+        r["late"] = {"stands": holds, "now_says": r["pick"] if holds else new["pick"], "bet": r["bet"] if holds else new["bet"], "why": new["why"], "against": new["against"], "missing": new["missing"], "at": now.isoformat(timespec="minutes")}
+    path.write_text(json.dumps(doc, indent=1, ensure_ascii=False))
+    return len(fx)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--day", default=datetime.now(TZ).date().isoformat())
+    ap.add_argument("--no-collect", action="store_true")
+    ap.add_argument("--late", action="store_true")
+    a = ap.parse_args()
+    PICKS.mkdir(parents=True, exist_ok=True)
+    if a.late:
+        n = final_look(a.day, load())
+        publish(a.day)
+        print("final look at", n, "matches")
+        return
+    if not a.no_collect or not (STORE / "matches.csv.gz").exists():
+        print("collected", len(collect.build()), "matches")
+        print("read", people.fill(say=lambda *z, **k: None), "new match pages")
+    m = load()
+    print("graded", grade(m))
+    pick_day(a.day, m)
+    pick_day((pd.Timestamp(a.day) + pd.Timedelta(days=1)).date().isoformat(), m, before=6)      # the Americas play while Lagos sleeps
+    publish(a.day)
+    for t in collect.TROUBLE[:20]:
+        print("trouble:", t)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,49 @@
+name: The brain, every night
+# 00:10 Lagos: collect, grade, pick the day. 09:10 Lagos: the same again, for late prices and matches (picks already made never change).
+# Mondays: it studies everything again from the start, with the week's new matches in it.
+on:
+  schedule:
+    - cron: "10 23 * * *"
+    - cron: "10 8 * * *"
+  workflow_dispatch:
+    inputs:
+      study: {description: "study everything again first (yes/no)", default: "no"}
+      day: {description: "a day to pick (YYYY-MM-DD); empty means today", default: ""}
+permissions: {contents: write}
+concurrency: {group: brain, cancel-in-progress: false}
+jobs:
+  night:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - uses: actions/cache@v4
+        with:
+          path: store/raw
+          key: raw-${{ github.run_id }}
+          restore-keys: raw-
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install -r requirements.txt
+      - run: python -m pytest -q
+      - name: Study again (Mondays, or when asked)
+        run: |
+          if [ "${{ inputs.study }}" = "yes" ] || { [ "${{ github.event.schedule }}" = "10 23 * * *" ] && [ "$(TZ=Africa/Lagos date +%u)" = "1" ]; }; then
+            python -m brain.collect && python -m brain.people && python -W ignore -m brain.learn full
+          fi
+      - run: python -W ignore -m brain.run ${{ inputs.day && format('--day {0}', inputs.day) || '' }}
+      - uses: actions/cache/save@v4                # the finished table, for the final looks later in the day
+        with:
+          path: store/matches.csv.gz
+          key: table-${{ github.run_id }}
+      - name: Save
+        timeout-minutes: 8
+        run: |
+          git config user.name "the-brain"; git config user.email "the-brain@users.noreply.github.com"
+          git add store public
+          git diff --cached --quiet && exit 0
+          git commit -qm "Brain: $(TZ=Africa/Lagos date +'%F %H:%M')"
+          for i in 1 2 3; do                     # only this branch, only its newest commits: the project's old history is huge
+            git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep 15; git fetch -q --depth=20 origin "$GITHUB_REF_NAME" && git rebase -X theirs FETCH_HEAD
+          done; exit 1

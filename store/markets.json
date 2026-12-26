@@ -1,0 +1,6569 @@
+{
+"count": 332,
+"worked_out": 177,
+"markets": {
+"1": {
+"name": "1X2",
+"group": "Main",
+"rule": "Which team will win the match. Overtime not included.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home",
+"Draw",
+"Away"
+],
+"worked_out": true
+},
+"2": {
+"name": "To Qualify",
+"group": "Main",
+"rule": "Predict which team will qualify to the next round. (For Finals – Team to Win the Trophy)",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [
+"Home",
+"Away"
+],
+"worked_out": false
+},
+"5": {
+"name": "Winning Method",
+"group": "Main",
+"rule": "Predict the winning team and the winning method in the match. Please note match with multiple legs will consider a combined result of all legs.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [
+"Home regular time",
+"Away regular time",
+"Home overtime",
+"Away overtime",
+"Home penalties",
+"Away penalties"
+],
+"worked_out": false
+},
+"8": {
+"name": "Next Goal",
+"group": "Goals",
+"rule": "Predict which team will score the Nth goal in the match. Overtime not included.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"goalnr=1"
+],
+"picks": [
+"Home",
+"None",
+"Away"
+],
+"worked_out": true
+},
+"9": {
+"name": "Last Goal",
+"group": "Goals",
+"rule": "Predict which team will score the last goal in the match. Overtime not included.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home",
+"None",
+"Away"
+],
+"worked_out": true
+},
+"10": {
+"name": "Double Chance",
+"group": "Main",
+"rule": "Predict the match result combining two of the three possible outcomes (1X, X2 or 12). Overtime not included.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home or Draw",
+"Home or Away",
+"Draw or Away"
+],
+"worked_out": true
+},
+"11": {
+"name": "Draw No Bet",
+"group": "Main",
+"rule": "Predict the winner of the match. If the teams draw, the selection will be voided.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home",
+"Away"
+],
+"worked_out": true
+},
+"12": {
+"name": "Home No Bet",
+"group": "Main",
+"rule": "Predict the result at regular time. If Home team wins, the selection will be voided.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Draw",
+"Away"
+],
+"worked_out": true
+},
+"13": {
+"name": "Away No Bet",
+"group": "Main",
+"rule": "Predict the result at regular time. If Away team wins, the selection will be voided.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home",
+"Draw"
+],
+"worked_out": true
+},
+"14": {
+"name": "Handicap",
+"group": "Main",
+"rule": "Predict the winner in regular time taking in consideration the handicap in brackets.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"hcp=0:1",
+"hcp=0:2",
+"hcp=0:3",
+"hcp=0:4",
+"hcp=1:0",
+"hcp=2:0",
+"hcp=3:0",
+"hcp=4:0",
+"hcp=5:0",
+"hcp=0:5",
+"hcp=0:6"
+],
+"picks": [
+"Home (0:1)",
+"Draw (0:1)",
+"Away (0:1)",
+"Home (0:2)",
+"Draw (0:2)",
+"Away (0:2)",
+"Home (0:3)",
+"Draw (0:3)",
+"Away (0:3)",
+"Home (0:4)",
+"Draw (0:4)",
+"Away (0:4)"
+],
+"worked_out": true
+},
+"15": {
+"name": "Winning Margin",
+"group": "Main",
+"rule": "Predict by how many goals the winning team will win the match.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"variant=sr:winning_margin:3+"
+],
+"picks": [
+"Home by 1",
+"Home by 2",
+"Home by 3+",
+"Away by 1",
+"Away by 2",
+"Away by 3+",
+"Draw"
+],
+"worked_out": true
+},
+"16": {
+"name": "Handicap",
+"group": "Main",
+"rule": "Predict the winner in regular time taking in consideration the handicap in brackets. Quarter ball (0.25; 0.75; 1.25 etc.) advantage can be settled as won,lost or half won/half lost while the other half of the stake is returned. Half ball (0.5; 1.5; 2.5 etc.) advantage can be settled as won or lost. Whole ball (1; 2; 3 etc.) advantage can be settled as won, lost or void. For further information please refer to the How to Play\" section.\"",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"hcp=-0.5",
+"hcp=-1",
+"hcp=-1.5",
+"hcp=-2",
+"hcp=0",
+"hcp=0.5",
+"hcp=1",
+"hcp=1.5",
+"hcp=2",
+"hcp=2.5",
+"hcp=3",
+"hcp=-2.5",
+"hcp=-3",
+"hcp=-3.5",
+"hcp=3.5",
+"hcp=-4",
+"hcp=-4.5"
+],
+"picks": [
+"Home (-0.5)",
+"Away (+0.5)",
+"Home (-1.0)",
+"Away (+1.0)",
+"Home (-1.5)",
+"Away (+1.5)",
+"Home (-2.0)",
+"Away (+2.0)",
+"Home (0)",
+"Away (0)",
+"Home (+0.5)",
+"Away (-0.5)"
+],
+"worked_out": true
+},
+"18": {
+"name": "Over/Under",
+"group": "Main",
+"rule": "Predict whether the total number of goals scored in regular time is over/under a given line. Half line (0.5; 1.5; 2.5 etc.) can be settled as won or lost. Whole line (1; 2; 3 etc.) can be settled as won, lost or void. For further information please refer to the “How to Play” section.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=0.5",
+"total=1",
+"total=1.5",
+"total=2",
+"total=2.5",
+"total=3",
+"total=3.5",
+"total=4",
+"total=4.5",
+"total=5",
+"total=5.5",
+"total=6",
+"total=6.5"
+],
+"picks": [
+"Over 0.5",
+"Under 0.5",
+"Over 1",
+"Under 1",
+"Over 1.5",
+"Under 1.5",
+"Over 2",
+"Under 2",
+"Over 2.5",
+"Under 2.5",
+"Over 3",
+"Under 3"
+],
+"worked_out": true
+},
+"19": {
+"name": "Home O/U",
+"group": "Goals",
+"rule": "Predict whether the total number of goals scored by Home team in regular time is over/under a given line.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=0.5",
+"total=1.5",
+"total=2.5",
+"total=3.5",
+"total=4.5",
+"total=5.5"
+],
+"picks": [
+"Over 0.5",
+"Under 0.5",
+"Over 1.5",
+"Under 1.5",
+"Over 2.5",
+"Under 2.5",
+"Over 3.5",
+"Under 3.5",
+"Over 4.5",
+"Under 4.5",
+"Over 5.5",
+"Under 5.5"
+],
+"worked_out": true
+},
+"20": {
+"name": "Away O/U",
+"group": "Goals",
+"rule": "Predict whether the total number of goals scored by Away team in regular time is over/under a given line.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=0.5",
+"total=1.5",
+"total=2.5",
+"total=3.5",
+"total=4.5",
+"total=5.5"
+],
+"picks": [
+"Over 0.5",
+"Under 0.5",
+"Over 1.5",
+"Under 1.5",
+"Over 2.5",
+"Under 2.5",
+"Over 3.5",
+"Under 3.5",
+"Over 4.5",
+"Under 4.5",
+"Over 5.5",
+"Under 5.5"
+],
+"worked_out": true
+},
+"21": {
+"name": "Exact Goals",
+"group": "Goals",
+"rule": "Predict the exact number of goals at regular time.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"variant=sr:exact_goals:6+"
+],
+"picks": [
+"0",
+"1",
+"2",
+"3",
+"4",
+"5",
+"6+"
+],
+"worked_out": true
+},
+"23": {
+"name": "Home Team Exact Goals",
+"group": "Goals",
+"rule": "Predict the exact number of goals scored by Home team in regular time.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"variant=sr:exact_goals:3+"
+],
+"picks": [
+"0",
+"1",
+"2",
+"3+"
+],
+"worked_out": true
+},
+"24": {
+"name": "Away Team Exact Goals",
+"group": "Goals",
+"rule": "Predict the exact number of goals scored by Away team in regular time.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"variant=sr:exact_goals:3+"
+],
+"picks": [
+"0",
+"1",
+"2",
+"3+"
+],
+"worked_out": true
+},
+"25": {
+"name": "Goal Range",
+"group": "Goals",
+"rule": "Predict the range of goals scored at regular time.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"variant=sr:goal_range:7+"
+],
+"picks": [
+"0-1",
+"2-3",
+"4-6",
+"7+"
+],
+"worked_out": true
+},
+"26": {
+"name": "Odd/Even",
+"group": "Main",
+"rule": "Predict whether the total number of goals in the match will be odd or even. No goal counts as even.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Odd",
+"Even"
+],
+"worked_out": true
+},
+"27": {
+"name": "Home Team Odd/Even",
+"group": "Main",
+"rule": "Predict whether the total number of goals scored by Home team in regular time will be odd or even. No goal counts as even.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Odd",
+"Even"
+],
+"worked_out": true
+},
+"28": {
+"name": "Away Team Odd/Even",
+"group": "Main",
+"rule": "Predict whether the total number of goals scored by Away team in regular time will be odd or even. No goal counts as even.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Odd",
+"Even"
+],
+"worked_out": true
+},
+"29": {
+"name": "GG/NG",
+"group": "Goals",
+"rule": "Predict whether both teams will score in the match at regular time. *Yes (GG both teams score) *No (NG any team not to score ).",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"30": {
+"name": "Which Team To Score",
+"group": "Main",
+"rule": "Predict which team will score in the match.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"None",
+"Only Home",
+"Only Away",
+"Both teams"
+],
+"worked_out": true
+},
+"31": {
+"name": "Home Team Clean Sheet",
+"group": "Main",
+"rule": "Will Home team keep a clean sheet in regular time.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"32": {
+"name": "Away Team Clean Sheet",
+"group": "Main",
+"rule": "Will Away team keep a clean sheet in regular time.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"33": {
+"name": "Home Team Win To Nil",
+"group": "Combo",
+"rule": "Will Home team win the game and keep a clean sheet at regular time.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"34": {
+"name": "Away Team Win To Nil",
+"group": "Combo",
+"rule": "Will Away team win the game and keep a clean sheet at regular time.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"35": {
+"name": "1X2 & GG/NG",
+"group": "Combo",
+"rule": "Predict the winner in regular time and whether both teams will score.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home & yes",
+"Home & no",
+"Draw & yes",
+"Draw & no",
+"Away & yes",
+"Away & no"
+],
+"worked_out": true
+},
+"36": {
+"name": "Over/Under & GG/NG",
+"group": "Combo",
+"rule": "Predict whether the total number of goals at regular time is over/under a given line and if both teams will score.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=2.5"
+],
+"picks": [
+"Over 2.5 & Yes",
+"Under 2.5 & Yes",
+"Over 2.5 & No",
+"Under 2.5 & No"
+],
+"worked_out": true
+},
+"37": {
+"name": "1X2 & Over/Under",
+"group": "Combo",
+"rule": "Predict the winner in regular time and whether the total number of goals at regular time is over/under a given line.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=1.5",
+"total=2.5",
+"total=3.5",
+"total=4.5",
+"total=5.5",
+"total=6.5",
+"total=7.5"
+],
+"picks": [
+"Home & Under 1.5",
+"Home & Over 1.5",
+"Draw & Under 1.5",
+"Draw & Over 1.5",
+"Away & Under 1.5",
+"Away & Over 1.5",
+"Home & Under 2.5",
+"Home & Over 2.5",
+"Draw & Under 2.5",
+"Draw & Over 2.5",
+"Away & Under 2.5",
+"Away & Over 2.5"
+],
+"worked_out": true
+},
+"38": {
+"name": "Xth Goalscorer",
+"group": "Players",
+"rule": "Predict whether one of the listed players will score the Nth goal at regular time. Own goals do not count.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"39": {
+"name": "Last Goalscorer",
+"group": "Players",
+"rule": "Predict whether one of the listed players will score the last goal in regular time. Own goals do not count.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"40": {
+"name": "Anytime Goalscorer",
+"group": "Players",
+"rule": "Predict whether one of the listed players will score at regular time. Own goals do not count.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"41": {
+"name": "Correct score [x:y]",
+"group": "Main",
+"rule": "Predict the correct score at the end of regular time. The market will be voided if the final result of the match is not reflected within the outcomes.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"score=0:0"
+],
+"picks": [
+"0:0",
+"1:0",
+"2:0",
+"3:0",
+"4:0",
+"5:0",
+"6:0",
+"0:1",
+"1:1",
+"2:1",
+"3:1",
+"4:1"
+],
+"worked_out": true
+},
+"45": {
+"name": "Correct Score",
+"group": "Main",
+"rule": "Predict the correct score at the end of regular time.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"0:0",
+"1:0",
+"2:0",
+"3:0",
+"4:0",
+"0:1",
+"1:1",
+"2:1",
+"3:1",
+"4:1",
+"0:2",
+"1:2"
+],
+"worked_out": true
+},
+"46": {
+"name": "Halftime/fulltime correct score",
+"group": "Main",
+"rule": "Predict the correct score at the end of the 1st Half and the final result at regular time.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"0:0 0:0",
+"0:0 0:1",
+"0:0 0:2",
+"0:0 0:3",
+"0:0 1:0",
+"0:0 1:1",
+"0:0 1:2",
+"0:0 2:0",
+"0:0 2:1",
+"0:0 3:0",
+"0:0 4+",
+"0:1 0:1"
+],
+"worked_out": true
+},
+"47": {
+"name": "Halftime/Fulltime",
+"group": "Main",
+"rule": "Predict the result at the end of the 1st Half and the final result at regular time.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home/Home",
+"Home/Draw",
+"Home/Away",
+"Draw/Home",
+"Draw/Draw",
+"Draw/Away",
+"Away/Home",
+"Away/Draw",
+"Away/Away"
+],
+"worked_out": true
+},
+"48": {
+"name": "Home To Win Both Halves",
+"group": "Main",
+"rule": "Will Home team score more goals than the Away team in both halves.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"49": {
+"name": "Away To Win Both Halves",
+"group": "Main",
+"rule": "Will Away team score more goals than the Home team in both halves.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"50": {
+"name": "Home To Win Either Half",
+"group": "Main",
+"rule": "Will Home team win at least one of the halves.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"51": {
+"name": "Away To Win Either Half",
+"group": "Main",
+"rule": "Will Away team win at least one of the halves.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"52": {
+"name": "Highest Scoring Half",
+"group": "Main",
+"rule": "Predict in which Half most goals will be scored.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"1st half",
+"2nd half",
+"Equal"
+],
+"worked_out": true
+},
+"53": {
+"name": "Home Highest Scoring Half",
+"group": "Main",
+"rule": "Predict the Half with most goals scored by Home team.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"1st half",
+"2nd half",
+"Equal"
+],
+"worked_out": true
+},
+"54": {
+"name": "Away Highest Scoring Half",
+"group": "Main",
+"rule": "Predict the Half with most goals scored by Away team.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"1st half",
+"2nd half",
+"Equal"
+],
+"worked_out": true
+},
+"55": {
+"name": "1st/2nd Half GG/NG",
+"group": "Goals",
+"rule": "Will both teams score at least one goal each during 1st/2nd Half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"No/No",
+"Yes/No",
+"Yes/Yes",
+"No/Yes"
+],
+"worked_out": true
+},
+"56": {
+"name": "Home To Score In Both Halves",
+"group": "Goals",
+"rule": "Predict if Home team will score in both halves.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"57": {
+"name": "Away To Score In Both Halves",
+"group": "Goals",
+"rule": "Predict if Away team will score in both halves.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"58": {
+"name": "Both Halves Over X.5",
+"group": "Goals",
+"rule": "Predict whether the number of goals scored in each Half is over the given line.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=1.5"
+],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"59": {
+"name": "Both Halves Under X.5",
+"group": "Goals",
+"rule": "Predict whether the number of goals scored in each Half is under the given line.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=1.5"
+],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"60": {
+"name": "1st Half - 1X2",
+"group": "Half",
+"rule": "Which team will win the 1st Half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home",
+"Draw",
+"Away"
+],
+"worked_out": true
+},
+"62": {
+"name": "1st Half - Next Goal",
+"group": "Half",
+"rule": "Predict which team will score the Nth goal in the 1st Half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"goalnr=1"
+],
+"picks": [
+"Home",
+"None",
+"Away"
+],
+"worked_out": true
+},
+"63": {
+"name": "1st Half - Double Chance",
+"group": "Half",
+"rule": "Predict the result of the 1st Half combining two of the three possible outcomes (1X, X2 or 12).",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home or Draw",
+"Home or Away",
+"Draw or Away"
+],
+"worked_out": true
+},
+"64": {
+"name": "1st Half - Draw No Bet",
+"group": "Half",
+"rule": "Predict the winner of the 1st Half. If the teams draw, the selection will be voided.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home",
+"Away"
+],
+"worked_out": true
+},
+"65": {
+"name": "1st Half - Handicap",
+"group": "Half",
+"rule": "Predict the winner in 1st Half taking in consideration the handicap in brackets.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"hcp=0:1",
+"hcp=0:2",
+"hcp=1:0",
+"hcp=2:0"
+],
+"picks": [
+"Home (0:1)",
+"Draw (0:1)",
+"Away (0:1)",
+"Home (0:2)",
+"Draw (0:2)",
+"Away (0:2)",
+"Home (1:0)",
+"Draw (1:0)",
+"Away (1:0)",
+"Home (2:0)",
+"Draw (2:0)",
+"Away (2:0)"
+],
+"worked_out": true
+},
+"66": {
+"name": "1st Half - Handicap",
+"group": "Half",
+"rule": "Predict the winner in 1st Half taking in consideration the handicap in brackets. Quarter ball (0.25; 0.75; 1.25 etc.) advantage can be settled as won,lost or half won/half lost while the other half of the stake is returned. Half ball (0.5; 1.5; 2.5 etc.) advantage can be settled as won or lost. Whole ball (1; 2; 3 etc.) advantage can be settled as won, lost or void. For further information please refer to the How to Play\" section.\"",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"hcp=-0.5",
+"hcp=-1",
+"hcp=0",
+"hcp=0.5",
+"hcp=1",
+"hcp=1.5",
+"hcp=-1.5",
+"hcp=-2"
+],
+"picks": [
+"Home (-0.5)",
+"Away (+0.5)",
+"Home (-1.0)",
+"Away (+1.0)",
+"Home (0)",
+"Away (0)",
+"Home (+0.5)",
+"Away (-0.5)",
+"Home (+1.0)",
+"Away (-1.0)",
+"Home (+1.5)",
+"Away (-1.5)"
+],
+"worked_out": true
+},
+"68": {
+"name": "1st Half - Over/Under",
+"group": "Half",
+"rule": "Predict whether the total number of goals scored in 1st Half is over/under a given line. Quarter line (0.75; 1.25; 1.75 etc.) can be settled as won,lost or half won/half lost while the other half of the stake is returned. Half line (0.5; 1.5; 2.5 etc.) can be settled as won or lost. Whole line (1; 2; 3 etc.) can be settled as won, lost or void. For further information please refer to the “How to Play” section.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=0.5",
+"total=1",
+"total=1.5",
+"total=2",
+"total=2.5",
+"total=3"
+],
+"picks": [
+"Over 0.5",
+"Under 0.5",
+"Over 1",
+"Under 1",
+"Over 1.5",
+"Under 1.5",
+"Over 2",
+"Under 2",
+"Over 2.5",
+"Under 2.5",
+"Over 3",
+"Under 3"
+],
+"worked_out": true
+},
+"69": {
+"name": "1st Half - Home O/U",
+"group": "Goals",
+"rule": "Predict whether the total number of goals scored by Home team in the 1st Half is over/under a given line.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=0.5",
+"total=1.5",
+"total=2.5"
+],
+"picks": [
+"Over 0.5",
+"Under 0.5",
+"Over 1.5",
+"Under 1.5",
+"Over 2.5",
+"Under 2.5"
+],
+"worked_out": true
+},
+"70": {
+"name": "1st Half - Away O/U",
+"group": "Goals",
+"rule": "Predict whether the total number of goals scored by Away team in the 1st Half is over/under a given line.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=0.5",
+"total=1.5",
+"total=2.5"
+],
+"picks": [
+"Over 0.5",
+"Under 0.5",
+"Over 1.5",
+"Under 1.5",
+"Over 2.5",
+"Under 2.5"
+],
+"worked_out": true
+},
+"71": {
+"name": "1st Half - Exact Goals",
+"group": "Goals",
+"rule": "Predict the exact number of goals scored in the 1st Half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"variant=sr:exact_goals:3+"
+],
+"picks": [
+"0",
+"1",
+"2",
+"3+"
+],
+"worked_out": true
+},
+"74": {
+"name": "1st Half - Odd/Even",
+"group": "Half",
+"rule": "Predict whether the total number of goals scored in the 1st Half will be odd or even. No goal counts as even.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Odd",
+"Even"
+],
+"worked_out": true
+},
+"75": {
+"name": "1st Half - GG/NG",
+"group": "Goals",
+"rule": "Will both teams score at least one goal each in the 1st Half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"76": {
+"name": "1st Half - Home Clean Sheet",
+"group": "Half",
+"rule": "Will Home team keep a clean sheet in the 1st Half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"77": {
+"name": "1st Half - Away Clean Sheet",
+"group": "Half",
+"rule": "Will Away team keep a clean sheet in the 1st Half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"78": {
+"name": "1st Half - 1X2 & GG/NG",
+"group": "Half",
+"rule": "Predict the result in the 1st Half and whether both teams will score in the 1st Half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home & yes",
+"Home & no",
+"Draw & yes",
+"Draw & no",
+"Away & yes",
+"Away & no"
+],
+"worked_out": true
+},
+"79": {
+"name": "1st Half - 1X2 & Total",
+"group": "Half",
+"rule": "Predict the result in the 1st Half and whether the total number of goals scored in the 1st Half is over/under a given line.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=1.5"
+],
+"picks": [
+"Home & Under 1.5",
+"Home & Over 1.5",
+"Draw & Under 1.5",
+"Draw & Over 1.5",
+"Away & Under 1.5",
+"Away & Over 1.5"
+],
+"worked_out": true
+},
+"81": {
+"name": "1st Half - Correct Score",
+"group": "Half",
+"rule": "Predict the correct score in the 1st Half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"0:0",
+"1:1",
+"2:2",
+"1:0",
+"2:0",
+"2:1",
+"0:1",
+"0:2",
+"1:2",
+"Other"
+],
+"worked_out": true
+},
+"83": {
+"name": "2nd Half - 1X2",
+"group": "Half",
+"rule": "Which team will win the 2nd Half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home",
+"Draw",
+"Away"
+],
+"worked_out": true
+},
+"84": {
+"name": "2nd Half - Xth Goal",
+"group": "Goals",
+"rule": "Predict which team will score the Nth goal in the 2nd Half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"goalnr=1"
+],
+"picks": [
+"Home",
+"None",
+"Away"
+],
+"worked_out": false
+},
+"85": {
+"name": "2nd Half - Double Chance",
+"group": "Half",
+"rule": "Predict the result of the 2nd Half combining two of the three possible outcomes (1X, X2 or 12).",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home or Draw",
+"Home or Away",
+"Draw or Away"
+],
+"worked_out": true
+},
+"86": {
+"name": "2nd Half - Draw No Bet",
+"group": "Half",
+"rule": "Predict the winner of the 2nd Half. If the teams draw, the selection will be voided.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home",
+"Away"
+],
+"worked_out": true
+},
+"87": {
+"name": "2nd Half - Handicap X:Y",
+"group": "Half",
+"rule": "Predict the winner in 2nd Half taking in consideration the handicap in brackets.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"hcp=0:1",
+"hcp=0:2",
+"hcp=1:0",
+"hcp=2:0",
+"hcp=0:3"
+],
+"picks": [
+"Home (0:1)",
+"Draw (0:1)",
+"Away (0:1)",
+"Home (0:2)",
+"Draw (0:2)",
+"Away (0:2)",
+"Home (1:0)",
+"Draw (1:0)",
+"Away (1:0)",
+"Home (2:0)",
+"Draw (2:0)",
+"Away (2:0)"
+],
+"worked_out": true
+},
+"88": {
+"name": "2nd Half - Handicap",
+"group": "Half",
+"rule": "Predict the winner in 2nd Half taking in consideration the handicap in brackets. Quarter ball (0.25; 0.75; 1.25 etc.) advantage can be settled as won,lost or half won/half lost while the other half of the stake is returned. Half ball (0.5; 1.5; 2.5 etc.) advantage can be settled as won or lost. Whole ball (1; 2; 3 etc.) advantage can be settled as won, lost or void. For further information please refer to the How to Play\" section.\"",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"hcp=-0.5",
+"hcp=-1",
+"hcp=0",
+"hcp=0.5",
+"hcp=1",
+"hcp=1.5",
+"hcp=-1.5",
+"hcp=-2",
+"hcp=2",
+"hcp=-2.5"
+],
+"picks": [
+"Home (-0.5)",
+"Away (+0.5)",
+"Home (-1.0)",
+"Away (+1.0)",
+"Home (0)",
+"Away (0)",
+"Home (+0.5)",
+"Away (-0.5)",
+"Home (+1.0)",
+"Away (-1.0)",
+"Home (+1.5)",
+"Away (-1.5)"
+],
+"worked_out": true
+},
+"90": {
+"name": "2nd Half - Total",
+"group": "Half",
+"rule": "Predict whether the total number of goals scored in the 2nd Half is over/under a given line.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=0.5",
+"total=1",
+"total=1.5",
+"total=2",
+"total=2.5",
+"total=3",
+"total=3.5"
+],
+"picks": [
+"Over 0.5",
+"Under 0.5",
+"Over 1",
+"Under 1",
+"Over 1.5",
+"Under 1.5",
+"Over 2",
+"Under 2",
+"Over 2.5",
+"Under 2.5",
+"Over 3",
+"Under 3"
+],
+"worked_out": true
+},
+"91": {
+"name": "2nd Half - Home Team Total",
+"group": "Goals",
+"rule": "Predict whether the total number of goals scored by Home team in the 2nd Half is over/under a given line.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=0.5",
+"total=1.5",
+"total=2.5"
+],
+"picks": [
+"Over 0.5",
+"Under 0.5",
+"Over 1.5",
+"Under 1.5",
+"Over 2.5",
+"Under 2.5"
+],
+"worked_out": true
+},
+"92": {
+"name": "2nd Half - Away Team Total",
+"group": "Goals",
+"rule": "Predict whether the total number of goals scored by Away team in the 2nd Half is over/under a given line.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=0.5",
+"total=1.5",
+"total=2.5"
+],
+"picks": [
+"Over 0.5",
+"Under 0.5",
+"Over 1.5",
+"Under 1.5",
+"Over 2.5",
+"Under 2.5"
+],
+"worked_out": true
+},
+"93": {
+"name": "2nd Half - Exact Goals",
+"group": "Goals",
+"rule": "Predict the exact number of goals scored in the 2nd Half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"variant=sr:exact_goals:2+"
+],
+"picks": [
+"0",
+"1",
+"2+"
+],
+"worked_out": true
+},
+"94": {
+"name": "2nd Half - Odd/Even",
+"group": "Half",
+"rule": "Predict whether the total number of goals scored in the 2nd Half will be odd or even. No goal counts as even.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Odd",
+"Even"
+],
+"worked_out": true
+},
+"95": {
+"name": "2nd Half - GG/NG",
+"group": "Goals",
+"rule": "Will both teams score at least one goal each in the 2nd Half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"96": {
+"name": "2nd Half - Home Clean Sheet",
+"group": "Half",
+"rule": "Will Home team keep a clean sheet in the 2nd Half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"97": {
+"name": "2nd Half - Away Clean Sheet",
+"group": "Half",
+"rule": "Will Away team keep a clean sheet in the 2nd Half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"98": {
+"name": "2nd Half - Correct Score",
+"group": "Half",
+"rule": "Predict the correct score in the 2nd Half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"0:0",
+"0:1",
+"0:2",
+"1:0",
+"1:1",
+"1:2",
+"2:0",
+"2:1",
+"2:2",
+"Other"
+],
+"worked_out": true
+},
+"100": {
+"name": "Xth Goal Scored (15 Min)",
+"group": "Minutes",
+"rule": "Predict at which time interval (15 mins) will the Nth goal be scored.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"goalnr=1"
+],
+"picks": [
+"1-15",
+"16-30",
+"31-45",
+"46-60",
+"61-75",
+"76-90",
+"None"
+],
+"worked_out": false
+},
+"101": {
+"name": "Xth Goal Scored (10 Min)",
+"group": "Minutes",
+"rule": "Predict at which time interval (10mins) will the Nth goal be scored.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"goalnr=1"
+],
+"picks": [
+"1-10",
+"11-20",
+"21-30",
+"31-40",
+"41-50",
+"51-60",
+"61-70",
+"71-80",
+"81-90",
+"None"
+],
+"worked_out": false
+},
+"112": {
+"name": "Overtime & Goal",
+"group": "Main",
+"rule": "*Yes (there is overtime and goal in the overtime) *No (there is no overtime or there is no goal in the overtime).",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": false
+},
+"122": {
+"name": "Will There Be A P. S.",
+"group": "Combo",
+"rule": "Predict if there will be a penalty shootout in the match.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": false
+},
+"136": {
+"name": "Bookings 1X2",
+"group": "Bookings",
+"rule": "Predict which team will be given more bookings at regular time. *Yellow Card = 1 booking; *Red Card = 2 bookings. The second Yellow Card for a player which leads to a Red Card is not considered.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home",
+"Draw",
+"Away"
+],
+"worked_out": true
+},
+"137": {
+"name": "Xth Booking",
+"group": "Bookings",
+"rule": "Which team will be given the Nth booking.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"bookingnr=1"
+],
+"picks": [
+"Home",
+"None",
+"Away"
+],
+"worked_out": false
+},
+"138": {
+"name": "Total Booking Points",
+"group": "Bookings",
+"rule": "Predict whether the total number of booking points in the regular time is over/under a given line. *Yellow Card = 10 points, *Red Card = 25 points. The second Yellow Card for a player which leads to a Red Card is not considered.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=25.5",
+"total=35.5",
+"total=45.5",
+"total=55.5",
+"total=65.5",
+"total=15.5"
+],
+"picks": [
+"Over 25.5",
+"Under 25.5",
+"Over 35.5",
+"Under 35.5",
+"Over 45.5",
+"Under 45.5",
+"Over 55.5",
+"Under 55.5",
+"Over 65.5",
+"Under 65.5",
+"Over 15.5",
+"Under 15.5"
+],
+"worked_out": false
+},
+"139": {
+"name": "Bookings - Over/Under",
+"group": "Bookings",
+"rule": "Predict whether the total number of bookings given in the regular time is over/under a given line. *Yellow Card = 1 booking, *Red Card = 2 bookings. The second Yellow Card for a player which leads to a Red Card is not considered.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=2.5",
+"total=3.5",
+"total=4.5",
+"total=5.5",
+"total=6.5",
+"total=1.5"
+],
+"picks": [
+"Over 2.5",
+"Under 2.5",
+"Over 3.5",
+"Under 3.5",
+"Over 4.5",
+"Under 4.5",
+"Over 5.5",
+"Under 5.5",
+"Over 6.5",
+"Under 6.5",
+"Over 1.5",
+"Under 1.5"
+],
+"worked_out": true
+},
+"142": {
+"name": "Exact Bookings",
+"group": "Bookings",
+"rule": "Predict the exact number of bookings given at regular time. *Yellow Card = 1 booking, *Red Card = 2 bookings. The second yellow card for a player which leads to a red card is not considered.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"0-3",
+"4",
+"5",
+"6",
+"7",
+"8",
+"9",
+"10",
+"11",
+"12+"
+],
+"worked_out": true
+},
+"143": {
+"name": "Home Team Exact Bookings",
+"group": "Bookings",
+"rule": "Predict the exact number of bookings given to Home team in regular time. *Yellow Card = 1 booking, *Red Card = 2 bookings. The second yellow card for a player which leads to a red card is not considered.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"0-1",
+"2",
+"3",
+"4+"
+],
+"worked_out": true
+},
+"144": {
+"name": "Away Team Exact Bookings",
+"group": "Bookings",
+"rule": "Predict the exact number of bookings given to Away team in regular time. *Yellow Card = 1 booking, *Red Card = 2 bookings. The second yellow card for a player which leads to a red card is not considered.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"0-1",
+"2",
+"3",
+"4+"
+],
+"worked_out": true
+},
+"146": {
+"name": "Sending Off",
+"group": "Bookings",
+"rule": "Predict if there will be player(s) sent off at regular time.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": false
+},
+"147": {
+"name": "Home Team Sending Off",
+"group": "Bookings",
+"rule": "Predict if there will be Home team player(s) sent off at regular time.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": false
+},
+"148": {
+"name": "Away Team Sending Off",
+"group": "Bookings",
+"rule": "Predict if there will be Away team player(s) sent off at regular time.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": false
+},
+"149": {
+"name": "1st Half - Booking 1X2",
+"group": "Bookings",
+"rule": "Predict which team will be given more bookings in the 1st Half. *yellow card = 1 booking; *red card = 2 bookings. The second Yellow Card for a player which leads to a Red Card is not considered.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home",
+"Draw",
+"Away"
+],
+"worked_out": true
+},
+"150": {
+"name": "1st Half - Xth Booking",
+"group": "Bookings",
+"rule": "Which team will be given the Nth booking in the 1st Half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"bookingnr=1"
+],
+"picks": [
+"Home",
+"None",
+"Away"
+],
+"worked_out": false
+},
+"151": {
+"name": "1st Half - Total Booking Points",
+"group": "Bookings",
+"rule": "Predict whether the total number of booking points in the 1st Half is over/under a given line. *yellow card = 10 points, *red card = 25 points. The second yellow card for a player which leads to a red card is not considered.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=15.5",
+"total=25.5",
+"total=35.5",
+"total=5.5"
+],
+"picks": [
+"Over 15.5",
+"Under 15.5",
+"Over 25.5",
+"Under 25.5",
+"Over 35.5",
+"Under 35.5",
+"Over 5.5",
+"Under 5.5"
+],
+"worked_out": false
+},
+"152": {
+"name": "1st Half - Total Bookings",
+"group": "Bookings",
+"rule": "Predict whether the total number of bookings given in the 1st Half is over/under a given line. *Yellow Card = 1 booking, *Red Card = 2 bookings.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=1.5",
+"total=0.5",
+"total=2.5",
+"total=3.5"
+],
+"picks": [
+"Over 1.5",
+"Under 1.5",
+"Over 0.5",
+"Under 0.5",
+"Over 2.5",
+"Under 2.5",
+"Over 3.5",
+"Under 3.5"
+],
+"worked_out": true
+},
+"155": {
+"name": "1st Half - Exact Bookings",
+"group": "Bookings",
+"rule": "Predict the exact number of bookings given in 1st Half. *Yellow Card = 1 booking, *Red Card = 2 bookings. The second yellow card for a player which leads to a red card is not considered.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"0",
+"1",
+"2",
+"3",
+"4",
+"5",
+"6+"
+],
+"worked_out": true
+},
+"156": {
+"name": "1st Half - Home Exact Bookings",
+"group": "Bookings",
+"rule": "Predict the exact number of bookings given to Home team in the 1st Half. *Yellow Card = 1 booking, *Red Card = 2 bookings. The second yellow card for a player which leads to a red card is not considered.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"0",
+"1",
+"2",
+"3+"
+],
+"worked_out": true
+},
+"157": {
+"name": "1st Half - Away Exact Bookings",
+"group": "Bookings",
+"rule": "Predict the exact number of bookings given to Away team in the 1st Half. *Yellow Card = 1 booking, *Red Card = 2 bookings. The second yellow card for a player which leads to a red card is not considered.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"0",
+"1",
+"2",
+"3+"
+],
+"worked_out": true
+},
+"159": {
+"name": "1st Half - Sending Off",
+"group": "Bookings",
+"rule": "Predict if there will be player(s) sent off in the 1st Half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": false
+},
+"160": {
+"name": "1st Half - Home Team Sending Off",
+"group": "Bookings",
+"rule": "Predict if there will be Home team player(s) sent off in the 1st Half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": false
+},
+"161": {
+"name": "1st Half - Away Sending Off",
+"group": "Bookings",
+"rule": "Predict if there will be Away team player(s) sent off in the 1st Half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": false
+},
+"162": {
+"name": "Corners 1X2",
+"group": "Corners",
+"rule": "Predict the team with most corners at regular time.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home",
+"Draw",
+"Away"
+],
+"worked_out": true
+},
+"163": {
+"name": "Xth Corner",
+"group": "Corners",
+"rule": "Predict which team will take the Nth corner at regular time.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"cornernr=1"
+],
+"picks": [
+"Home",
+"None",
+"Away"
+],
+"worked_out": false
+},
+"164": {
+"name": "Last Corner",
+"group": "Corners",
+"rule": "Predict which team will take the last corner at regular time.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home",
+"None",
+"Away"
+],
+"worked_out": false
+},
+"165": {
+"name": "Corner Handicap",
+"group": "Corners",
+"rule": "Predict the team with most corners at regular time taking in consideration the handicap in brackets.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"hcp=-0.5",
+"hcp=-1.5",
+"hcp=-2.5",
+"hcp=1.5",
+"hcp=2.5",
+"hcp=3.5",
+"hcp=0.5",
+"hcp=-3.5",
+"hcp=-4.5"
+],
+"picks": [
+"Home (-0.5)",
+"Away (+0.5)",
+"Home (-1.5)",
+"Away (+1.5)",
+"Home (-2.5)",
+"Away (+2.5)",
+"Home (+1.5)",
+"Away (-1.5)",
+"Home (+2.5)",
+"Away (-2.5)",
+"Home (+3.5)",
+"Away (-3.5)"
+],
+"worked_out": true
+},
+"166": {
+"name": "Corners - Over/Under",
+"group": "Corners",
+"rule": "Predict whether the total number of corners at regular time is over/under a given line.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=10.5",
+"total=11.5",
+"total=12.5",
+"total=8.5",
+"total=9.5",
+"total=7.5",
+"total=13.5"
+],
+"picks": [
+"Over 10.5",
+"Under 10.5",
+"Over 11.5",
+"Under 11.5",
+"Over 12.5",
+"Under 12.5",
+"Over 8.5",
+"Under 8.5",
+"Over 9.5",
+"Under 9.5",
+"Over 7.5",
+"Under 7.5"
+],
+"worked_out": true
+},
+"169": {
+"name": "Corner Range",
+"group": "Corners",
+"rule": "Predict the range of corners at regular time.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"variant=sr:point_range:12+"
+],
+"picks": [
+"0-8",
+"9-11",
+"12+"
+],
+"worked_out": true
+},
+"170": {
+"name": "Home Team Corner Range",
+"group": "Corners",
+"rule": "Predict the range of corners for the Home team at regular time.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"variant=sr:point_range:7+"
+],
+"picks": [
+"0-2",
+"3-4",
+"5-6",
+"7+"
+],
+"worked_out": true
+},
+"171": {
+"name": "Away Team Corner Range",
+"group": "Corners",
+"rule": "Predict the range of corners for the Away team at regular time.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"variant=sr:point_range:7+"
+],
+"picks": [
+"0-2",
+"3-4",
+"5-6",
+"7+"
+],
+"worked_out": true
+},
+"172": {
+"name": "Odd/Even Corners",
+"group": "Corners",
+"rule": "Predict whether the total number of corners in the match will be odd or even. No corner counts as even.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Odd",
+"Even"
+],
+"worked_out": true
+},
+"173": {
+"name": "1st Half - Corner 1X2",
+"group": "Corners",
+"rule": "Predict the team with most corners in the 1st Half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home",
+"Draw",
+"Away"
+],
+"worked_out": true
+},
+"174": {
+"name": "1st Half - Xth Corner",
+"group": "Corners",
+"rule": "Predict which team will take the Xth corner in the 1st Half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"cornernr=1"
+],
+"picks": [
+"Home",
+"None",
+"Away"
+],
+"worked_out": false
+},
+"175": {
+"name": "1st Half - Last Corner",
+"group": "Corners",
+"rule": "Predict which team will take the last corner in the 1st Half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home",
+"None",
+"Away"
+],
+"worked_out": false
+},
+"176": {
+"name": "1st Half - Corner Handicap",
+"group": "Corners",
+"rule": "Predict the team with most corners in the 1st Half taking in consideration the handicap in brackets.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"hcp=-0.5",
+"hcp=-1.5",
+"hcp=0.5",
+"hcp=1.5",
+"hcp=2.5",
+"hcp=-2.5"
+],
+"picks": [
+"Home (-0.5)",
+"Away (+0.5)",
+"Home (-1.5)",
+"Away (+1.5)",
+"Home (+0.5)",
+"Away (-0.5)",
+"Home (+1.5)",
+"Away (-1.5)",
+"Home (+2.5)",
+"Away (-2.5)",
+"Home (-2.5)",
+"Away (+2.5)"
+],
+"worked_out": true
+},
+"177": {
+"name": "1st Half - Total Corners",
+"group": "Corners",
+"rule": "Predict whether the total number of corners in the 1st Half is over/under a given line.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=3.5",
+"total=4.5",
+"total=5.5",
+"total=6.5",
+"total=2.5"
+],
+"picks": [
+"Over 3.5",
+"Under 3.5",
+"Over 4.5",
+"Under 4.5",
+"Over 5.5",
+"Under 5.5",
+"Over 6.5",
+"Under 6.5",
+"Over 2.5",
+"Under 2.5"
+],
+"worked_out": true
+},
+"180": {
+"name": "1st Half - Home Exact Corners",
+"group": "Corners",
+"rule": "Predict the exact number of Home team corners in the 1st Half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"0-1",
+"2",
+"3",
+"4+"
+],
+"worked_out": true
+},
+"181": {
+"name": "1st Half - Away Exact Corners",
+"group": "Corners",
+"rule": "Predict the exact number of Away team corners in the 1st Half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"0-1",
+"2",
+"3",
+"4+"
+],
+"worked_out": true
+},
+"182": {
+"name": "1st Half - Corner Range",
+"group": "Corners",
+"rule": "Predict the range of corners in the 1st Half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"variant=sr:point_range:7+_2"
+],
+"picks": [
+"0-4",
+"5-6",
+"7+"
+],
+"worked_out": true
+},
+"183": {
+"name": "1st Half - Odd/Even Corners",
+"group": "Corners",
+"rule": "Predict whether the total number of corners in the 1st Half will be odd or even. No corner counts as even.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Odd",
+"Even"
+],
+"worked_out": true
+},
+"184": {
+"name": "Xth Goal & 1X2",
+"group": "Combo",
+"rule": "Predict which team will score the Nth goal and which team will win the match.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"goalnr=1"
+],
+"picks": [
+"Home goal & Home",
+"Home goal & Draw",
+"Home goal & Away",
+"Away goal & Home",
+"Away goal & Draw",
+"Away goal & Away",
+"No goal"
+],
+"worked_out": false
+},
+"220": {
+"name": "Will There Be Overtime",
+"group": "Main",
+"rule": "Predict whether overtime will be played in the match.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": false
+},
+"540": {
+"name": "DC & 1st Half Both Teams Score",
+"group": "Combo",
+"rule": "Predict the match result combining two of the three possible outcomes and whether both teams will score in the 1st Half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home/Draw & Yes",
+"Home/Draw & No",
+"Home/Away & Yes",
+"Home/Away & No",
+"Draw/Away & Yes",
+"Draw/Away & No"
+],
+"worked_out": true
+},
+"541": {
+"name": "DC & 2nd Half Both Teams Score",
+"group": "Combo",
+"rule": "Predict the match result combining two of the three possible outcomes and whether both teams will score in the 2nd Half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home/Draw & Yes",
+"Home/Draw & No",
+"Home/Away & Yes",
+"Home/Away & No",
+"Draw/Away & Yes",
+"Draw/Away & No"
+],
+"worked_out": true
+},
+"542": {
+"name": "1st Half - DC & GG/NG",
+"group": "Half",
+"rule": "Predict the result in the 1st Half combining two of the three possible outcomes and whether both teams will score in the 1st Half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home/Draw & Yes",
+"Home/Draw & No",
+"Home/Away & Yes",
+"Home/Away & No",
+"Draw/Away & Yes",
+"Draw/Away & No"
+],
+"worked_out": true
+},
+"543": {
+"name": "2nd Half - 1X2 & GG/NG",
+"group": "Half",
+"rule": "Predict the result in the 2nd Half and whether both teams will score in the 2nd Half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home & yes",
+"Home & no",
+"Draw & yes",
+"Draw & no",
+"Away & yes",
+"Away & no"
+],
+"worked_out": true
+},
+"544": {
+"name": "2nd Half - 1X2 & Total",
+"group": "Half",
+"rule": "Predict the result in the 2nd Half and whether the total number of goals scored in the 2nd Half is over/under a given line.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=1.5"
+],
+"picks": [
+"Home & Under 1.5",
+"Home & Over 1.5",
+"Draw & Under 1.5",
+"Draw & Over 1.5",
+"Away & Under 1.5",
+"Away & Over 1.5"
+],
+"worked_out": true
+},
+"545": {
+"name": "2nd Half - DC & GG/NG",
+"group": "Half",
+"rule": "Predict the result in the 2nd Half combining two of the three possible outcomes and whether both teams will score in the 2nd Half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home/Draw & Yes",
+"Home/Draw & No",
+"Home/Away & Yes",
+"Home/Away & No",
+"Draw/Away & Yes",
+"Draw/Away & No"
+],
+"worked_out": true
+},
+"546": {
+"name": "Double Chance & GG/NG",
+"group": "Combo",
+"rule": "Predict the match result combining two of the three possible outcomes and whether both teams will score.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home/Draw & Yes",
+"Home/Draw & No",
+"Home/Away & Yes",
+"Home/Away & No",
+"Draw/Away & Yes",
+"Draw/Away & No"
+],
+"worked_out": true
+},
+"547": {
+"name": "Double Chance & Total",
+"group": "Combo",
+"rule": "Predict the match result combining two of the three possible outcomes and whether the total number of goals scored in regular time are over/under a given line .",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=1.5",
+"total=2.5",
+"total=3.5",
+"total=4.5"
+],
+"picks": [
+"Home/Draw & Under 1.5",
+"Home/Away & Under 1.5",
+"Draw/Away & Under 1.5",
+"Home/Draw & Over 1.5",
+"Home/Away & Over 1.5",
+"Draw/Away & Over 1.5",
+"Home/Draw & Under 2.5",
+"Home/Away & Under 2.5",
+"Draw/Away & Under 2.5",
+"Home/Draw & Over 2.5",
+"Home/Away & Over 2.5",
+"Draw/Away & Over 2.5"
+],
+"worked_out": true
+},
+"548": {
+"name": "Multigoals",
+"group": "Goals",
+"rule": "Predict how many goals will be scored in regular time.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"1-2",
+"1-3",
+"1-4",
+"1-5",
+"1-6",
+"2-3",
+"2-4",
+"2-5",
+"2-6",
+"3-4",
+"3-5",
+"3-6"
+],
+"worked_out": true
+},
+"549": {
+"name": "Home Team Multigoals",
+"group": "Goals",
+"rule": "Predict how many goals will Home team score in regular time.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"1-2",
+"1-3",
+"2-3",
+"4+",
+"No goal"
+],
+"worked_out": true
+},
+"550": {
+"name": "Away Team Multigoals",
+"group": "Goals",
+"rule": "Predict how many goals will Away team score in regular time.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"1-2",
+"1-3",
+"2-3",
+"4+",
+"No goal"
+],
+"worked_out": true
+},
+"551": {
+"name": "Multiscores",
+"group": "Main",
+"rule": "Predict the final result of the game in regular time.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"1:0, 2:0 or 3:0",
+"0:1, 0:2 or 0:3",
+"4:0, 5:0 or 6:0",
+"0:4, 0:5 or 0:6",
+"2:1, 3:1 or 4:1",
+"1:2, 1:3 or 1:4",
+"3:2, 4:2, 4:3 or 5:1",
+"2:3, 2:4, 3:4 or 1:5",
+"Other Homewin",
+"Other Awaywin",
+"Draw"
+],
+"worked_out": true
+},
+"552": {
+"name": "1st Half - Multigoals",
+"group": "Goals",
+"rule": "Predict how many goals will be scored in 1st Half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"1-2",
+"1-3",
+"2-3",
+"4+",
+"No goal"
+],
+"worked_out": true
+},
+"553": {
+"name": "2nd Half - Multigoals",
+"group": "Goals",
+"rule": "Predict how many goals will be scored in 2nd Half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"1-2",
+"1-3",
+"2-3",
+"4+",
+"No goal"
+],
+"worked_out": true
+},
+"770": {
+"name": "Player Assists",
+"group": "Players",
+"rule": "Predict whether a player will assist in the match. Overtime included. Check our How to play section for full details.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"775": {
+"name": "Player Goals",
+"group": "Players",
+"rule": "Predict whether a player will score in the match. Overtime included. Check our How to play section for full details.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"776": {
+"name": "Player shots",
+"group": "Players",
+"rule": "Predict how many shots will a player attempt in the match. Overtime included. Check our How to play section for full details.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"777": {
+"name": "Player shots on goal",
+"group": "Players",
+"rule": "Predict how many shots on goal will a player attempt in the match. Overtime included. Check our How to play section for full details.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"780": {
+"name": "Player tackles",
+"group": "Players",
+"rule": "Predict the total number of tackles for a certain player. Overtime included. Check How to play section for full description",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"818": {
+"name": "Halftime/Fulltime & Total",
+"group": "Combo",
+"rule": "Predict the result at the end of the 1st Half and the final result at regular time and whether the total number of goals scored in the regular time is over/under a given line.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=1.5",
+"total=2.5",
+"total=3.5",
+"total=4.5"
+],
+"picks": [
+"Home/Home & under 1.5",
+"draw/Home & under 1.5",
+"draw/draw & under 1.5",
+"draw/Away & under 1.5",
+"Away/Away & under 1.5",
+"Home/Home & over 1.5",
+"Home/draw & over 1.5",
+"Home/Away & over 1.5",
+"draw/Home & over 1.5",
+"draw/draw & over 1.5",
+"draw/Away & over 1.5",
+"Away/Home & over 1.5"
+],
+"worked_out": true
+},
+"819": {
+"name": "HT/FT & 1st Half Total",
+"group": "Combo",
+"rule": "Predict the result at the end of the 1st Half and the final result at regular time and whether the total number of goals scored in the 1st Half is over/under a given line.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=0.5",
+"total=1.5",
+"total=2.5"
+],
+"picks": [
+"draw/Home & under 0.5",
+"draw/draw & under 0.5",
+"draw/Away & under 0.5",
+"Home/Home & over 0.5",
+"Home/draw & over 0.5",
+"Home/Away & over 0.5",
+"draw/Home & over 0.5",
+"draw/draw & over 0.5",
+"draw/Away & over 0.5",
+"Away/Home & over 0.5",
+"Away/draw & over 0.5",
+"Away/Away & over 0.5"
+],
+"worked_out": true
+},
+"820": {
+"name": "HT/FT & Exact Goals",
+"group": "Combo",
+"rule": "Predict the result at the end of the 1st Half and the final result at regular time and the exact number of goals scored in regular time.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"draw/draw & 0",
+"Home/Home & 1",
+"draw/Home & 1",
+"draw/Away & 1",
+"Away/Away & 1",
+"Home/Home & 2",
+"Home/draw & 2",
+"draw/Home & 2",
+"draw/draw & 2",
+"draw/Away & 2",
+"Away/draw & 2",
+"Away/Away & 2"
+],
+"worked_out": true
+},
+"854": {
+"name": "Home Team Or Over X.5",
+"group": "Combo",
+"rule": "Predict if Home team will win or the total number of goals will be over a given line at regular time. NO wins if both outcomes do not happen.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=2.5"
+],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"855": {
+"name": "Home Team Or Under X.5",
+"group": "Combo",
+"rule": "Predict if Home team will win or the total number of goals will be under a given line at regular time. NO wins if both outcomes do not happen.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=2.5"
+],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"856": {
+"name": "Draw Or Over X.5",
+"group": "Combo",
+"rule": "Predict if the match will end in a draw or the total number of goals will be over a given line at regular time. NO wins if both outcomes do not happen.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=2.5"
+],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"857": {
+"name": "Draw Or Under X.5",
+"group": "Combo",
+"rule": "Predict if the match will end in a draw or the total number of goals will be under a given line at regular time. NO wins if both outcomes do not happen.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=2.5"
+],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"858": {
+"name": "Away Team Or Over X.5",
+"group": "Combo",
+"rule": "Predict if Away team will win or the total number of goals will be over a given line at regular time. NO wins if both outcomes do not happen.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=2.5"
+],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"859": {
+"name": "Away Team Or Under X.5",
+"group": "Combo",
+"rule": "Predict if Away team will win or the total number of goals will be under a given line at regular time. NO wins if both outcomes do not happen.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=2.5"
+],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"860": {
+"name": "Home Team Or GG/NG",
+"group": "Combo",
+"rule": "Predict if Home team will win or both teams will score at regular time. NO wins if both outcomes do not happen.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"861": {
+"name": "Draw Or GG/NG",
+"group": "Combo",
+"rule": "Predict if the match will end in a draw or both teams will score at regular time. NO wins if both outcomes do not happen.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"862": {
+"name": "Away Team Or GG/NG",
+"group": "Combo",
+"rule": "Predict if Away team will win or both teams will score at regular time. NO wins if both outcomes do not happen.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"863": {
+"name": "Home Or Any Clean Sheet",
+"group": "Combo",
+"rule": "Predict if Home team will win or any of the teams will keep a clean sheet at regular time. NO wins if both outcomes do not happen.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"864": {
+"name": "Draw Or Any Clean Sheet",
+"group": "Combo",
+"rule": "Predict if the match will end in a draw or any of the teams will keep a clean sheet at regular time. NO wins if both outcomes do not happen.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"865": {
+"name": "Away Or Any Clean Sheet",
+"group": "Combo",
+"rule": "Predict if Away team will win or any of the teams will keep a clean sheet at regular time. NO wins if both outcomes do not happen.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"888": {
+"name": "Anytime & 1X2",
+"group": "Players",
+"rule": "Predict whether the player will score in regular time and the final result in regular time. Own goals do not count.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"889": {
+"name": "Anytime & Correct score",
+"group": "Players",
+"rule": "Predict whether the player will score in regular time and the correct score in regular time. Own goals do not count.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"890": {
+"name": "1st goalsc & Correct",
+"group": "Players",
+"rule": "Predict whether the player will score the 1st goal and the correct score in regular time. Own goals do not count.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"891": {
+"name": "1st goalsc & 1X2",
+"group": "Players",
+"rule": "Predict whether the player will score the 1st goal and the final result in regular time. Own goals do not count.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"1179": {
+"name": "1st H Res Or Match Res",
+"group": "Combo",
+"rule": "Predict the winning outcome of the 1st Half or Full Time. Only one prediction has to occur for the bet to be a winner.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home",
+"Draw",
+"Away"
+],
+"worked_out": true
+},
+"1191": {
+"name": "Player to be carded",
+"group": "Bookings",
+"rule": "Predict whether a player will receive any card in the match. Overtime included. Bets on non-starters will be voided.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"variant=pre:playerprops:72221534:1056631",
+"variant=pre:playerprops:72221534:1065654",
+"variant=pre:playerprops:72221534:1107697",
+"variant=pre:playerprops:72221534:1265128",
+"variant=pre:playerprops:72221534:1297742",
+"variant=pre:playerprops:72221534:1321798",
+"variant=pre:playerprops:72221534:1363568",
+"variant=pre:playerprops:72221534:1436414",
+"variant=pre:playerprops:72221534:1630352",
+"variant=pre:playerprops:72221534:1632510",
+"variant=pre:playerprops:72221534:1653565",
+"variant=pre:playerprops:72221534:1722002",
+"variant=pre:playerprops:72221534:1850922",
+"variant=pre:playerprops:72221534:1938216",
+"variant=pre:playerprops:72221534:1951496",
+"variant=pre:playerprops:72221534:1987393",
+"variant=pre:playerprops:72221534:2059277",
+"variant=pre:playerprops:72221534:2131960",
+"variant=pre:playerprops:72221534:2155654",
+"variant=pre:playerprops:72221534:2221324",
+"variant=pre:playerprops:72221534:2266525",
+"variant=pre:playerprops:72221534:2278985",
+"variant=pre:playerprops:72221534:2281013",
+"variant=pre:playerprops:72221534:2284493",
+"variant=pre:playerprops:72221534:2336441",
+"variant=pre:playerprops:72221534:2397923",
+"variant=pre:playerprops:72221534:2592883",
+"variant=pre:playerprops:72221534:262911",
+"variant=pre:playerprops:72221534:2891569",
+"variant=pre:playerprops:72221534:322391",
+"variant=pre:playerprops:72221534:356398",
+"variant=pre:playerprops:72221534:361420",
+"variant=pre:playerprops:72221534:44566",
+"variant=pre:playerprops:72221534:548188",
+"variant=pre:playerprops:72221534:809778",
+"variant=pre:playerprops:72221534:810644",
+"variant=pre:playerprops:72221534:934234",
+"variant=pre:playerprops:72221534:944820",
+"variant=pre:playerprops:72221534:94758",
+"variant=pre:playerprops:72221534:954708"
+],
+"picks": [
+"Brooks, David (Away) 1+",
+"Kulusevski, Dejan (Home) 1+",
+"Marmoush, Omar (Home) 1+",
+"Tonali, Sandro (Home) 1+",
+"Gallagher, Conor (Home) 1+",
+"Kudus, Mohammed (Home) 1+",
+"Porro, Pedro (Home) 1+",
+"Evanilson (Away) 1+",
+"van Hecke, Jan-Paul (Home) 1+",
+"Diakite, Bafode (Away) 1+",
+"Hill, James (Away) 1+",
+"Udogie, Destiny (Home) 1+"
+],
+"worked_out": false
+},
+"60000": {
+"name": "GG/NG 2+",
+"group": "Goals",
+"rule": "Predict whether both teams will score 2 or more goals each in the match at regular time. *Yes (GG both teams score 2+ goals) *No (NG any team not to score 2+ goals).",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"60010": {
+"name": "Any To Score 2+ Goals in a Row",
+"group": "Goals",
+"rule": "Predict whether any team will score 2 or more goals in a row.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": false
+},
+"60011": {
+"name": "Home To Score 2+ Goals in a Row",
+"group": "Goals",
+"rule": "Predict whether the Home team will score 2 or more goals in a row.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": false
+},
+"60012": {
+"name": "Away To Score 2+ Goals in a Row",
+"group": "Goals",
+"rule": "Predict whether the Away team will score 2 or more goals in a row.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": false
+},
+"60020": {
+"name": "Any To Score 3+ Goals in a Row",
+"group": "Goals",
+"rule": "Predict whether any team will score 3 or more goals in a row.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": false
+},
+"60021": {
+"name": "Home To Score 3+ Goals in a Row",
+"group": "Goals",
+"rule": "Predict whether the Home team will score 3 or more goals in a row.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": false
+},
+"60022": {
+"name": "Away To Score 3+ Goals in a Row",
+"group": "Goals",
+"rule": "Predict whether the Away team will score 3 or more goals in a row.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": false
+},
+"60045": {
+"name": "Any Team Over X.5",
+"group": "Goals",
+"rule": "Predict whether at least one team will score more goals than the given line during Regular Time.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"total=1.5",
+"total=2.5"
+],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"60100": {
+"name": "1X2 - 2UP",
+"group": "EarlyWin",
+"rule": "2UP pays your 1X2 bets immediately if your team takes a two-goal lead. Once settled, the final result no longer matters!\n\nIf the 2UP condition is not met, your selection is treated as a normal 1X2 bet.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home",
+"Draw",
+"Away"
+],
+"worked_out": false
+},
+"60101": {
+"name": "1X2 - DrawSave",
+"group": "EarlyWin",
+"rule": "DrawSave pays your Single and Multiple X bets earlier if the score is level at the 90th minute.\n\nOnce settled, the final result no longer matters! If the DrawSave condition is not met, but the match ends in a Draw, you still win!",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [
+"Home",
+"Draw",
+"Away"
+],
+"worked_out": false
+},
+"60110": {
+"name": "Double Chance - 1UP",
+"group": "EarlyWin",
+"rule": "1UP pays your Double Chance bets immediately if your team leads in the score at any moment during the match. Valid for: \nHome or Draw - if Home team leads\nDraw or Away - if Away team lead\n\nOnce settled, the final result no longer matters! If the 1UP condition is not met, your selection is treated as a normal Double Chance bet.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home or Draw",
+"Home or Away",
+"Draw or Away"
+],
+"worked_out": false
+},
+"60180": {
+"name": "Over/Under - EarlyGoals",
+"group": "EarlyWin",
+"rule": "EarlyGoals pays your Over bets immediately if a certain number of goals is scored by a certain minute:\nOver 1.5 - 1 goal by 10 min\nOver 2.5 - 2 goals by 30 min\nOver 3.5 - 3 goals by 50 min\n\nOnce settled, the final result no longer matters! If the EarlyGoals condition is not met, your selection is treated as a normal Over/Under bet.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"minsnr=10|total=1.5",
+"minsnr=30|total=2.5",
+"minsnr=50|total=3.5"
+],
+"picks": [
+"Over 1.5",
+"Under 1.5",
+"Over 2.5",
+"Under 2.5",
+"Over 3.5",
+"Under 3.5"
+],
+"worked_out": false
+},
+"60181": {
+"name": "Home O/U - EarlyGoals",
+"group": "EarlyWin",
+"rule": "EarlyGoals pays your Over bets immediately if a certain number of goals is scored by a certain minute:\nOver 1.5 - 1 goal by 10 min\nOver 2.5 - 2 goals by 30 min\n\nOnce settled, the final result no longer matters! If the EarlyGoals condition is not met, your selection is treated as a normal Over/Under bet.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"minsnr=10|total=1.5",
+"minsnr=30|total=2.5"
+],
+"picks": [
+"Over 1.5",
+"Under 1.5",
+"Over 2.5",
+"Under 2.5"
+],
+"worked_out": false
+},
+"60182": {
+"name": "Away O/U - EarlyGoals",
+"group": "EarlyWin",
+"rule": "EarlyGoals pays your Over bets immediately if a certain number of goals is scored by a certain minute:\nOver 1.5 - 1 goal by 10 min\nOver 2.5 - 2 goals by 30 min\n\nOnce settled, the final result no longer matters! If the EarlyGoals condition is not met, your selection is treated as a normal Over/Under bet.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"minsnr=10|total=1.5",
+"minsnr=30|total=2.5"
+],
+"picks": [
+"Over 1.5",
+"Under 1.5",
+"Over 2.5",
+"Under 2.5"
+],
+"worked_out": false
+},
+"60200": {
+"name": "1X2 - 1UP",
+"group": "EarlyWin",
+"rule": "1UP pays your 1X2 bets immediately if your team takes a one-goal lead. Once settled, the final result no longer matters!\n\nIf the 1UP condition is not met, your selection is treated as a normal 1X2 bet.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home",
+"Draw",
+"Away"
+],
+"worked_out": false
+},
+"60210": {
+"name": "1X2 - Never Down",
+"group": "Main",
+"rule": "Your selection wins only if your team wins the match without ever falling behind at any point. Your selection loses if your team falls behind in the score at any time during the match, if the match ends in a draw (including 0-0) or your team loses; or if the match is abandoned after your team has already fallen behind.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home",
+"Draw",
+"Away"
+],
+"worked_out": false
+},
+"60300": {
+"name": "Any Team To Go 1UP",
+"group": "EarlyWin",
+"rule": "Predict whether any team will lead by 1 goal at any moment during the match.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": false
+},
+"60301": {
+"name": "Any Team To Go 2UP",
+"group": "EarlyWin",
+"rule": "Predict whether any team will lead by 2 goals at any moment during the match.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": false
+},
+"60302": {
+"name": "Any Team To Go 3UP",
+"group": "EarlyWin",
+"rule": "Predict whether any team will lead by 3 goals at any moment during the match.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": false
+},
+"60303": {
+"name": "Home Team To Go 1UP",
+"group": "EarlyWin",
+"rule": "Predict whether home team will lead by 1 goal at any moment during the match.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": false
+},
+"60304": {
+"name": "Home Team To Go 2UP",
+"group": "EarlyWin",
+"rule": "Predict whether home team will lead by 2 goals at any moment during the match.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": false
+},
+"60305": {
+"name": "Home Team To Go 3UP",
+"group": "EarlyWin",
+"rule": "Predict whether home team will lead by 3 goals at any moment during the match.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": false
+},
+"60306": {
+"name": "Away Team To Go 1UP",
+"group": "EarlyWin",
+"rule": "Predict whether away team will lead by 1 goal at any moment during the match.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": false
+},
+"60307": {
+"name": "Away Team To Go 2UP",
+"group": "EarlyWin",
+"rule": "Predict whether away team will lead by 2 goals at any moment during the match.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": false
+},
+"60308": {
+"name": "Away Team To Go 3UP",
+"group": "EarlyWin",
+"rule": "Predict whether away team will lead by 3 goals at any moment during the match.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": false
+},
+"61180": {
+"name": "Over/Under - GoalRush",
+"group": "EarlyWin",
+"rule": "With GoalRush, your settlement odds depend on when your selection wins:\n- Won in the 1st half: the higher odds apply\n- Won in the 2nd half: the lower odds apply\n- Lost: no payout applies",
+"sites": [
+"Football.com"
+],
+"lines": [
+"rangesnr=2|total=0.5",
+"rangesnr=2|total=1.5"
+],
+"picks": [
+"Over 0.5",
+"Under 0.5",
+"Over 1.5",
+"Under 1.5"
+],
+"worked_out": false
+},
+"61181": {
+"name": "Home O/U - GoalRush",
+"group": "EarlyWin",
+"rule": "With GoalRush, your settlement odds depend on when your selection wins:\n- Won in the 1st half: the higher odds apply\n- Won in the 2nd half: the lower odds apply\n- Lost: no payout applies",
+"sites": [
+"Football.com"
+],
+"lines": [
+"rangesnr=2|total=0.5"
+],
+"picks": [
+"Over 0.5",
+"Under 0.5"
+],
+"worked_out": false
+},
+"61182": {
+"name": "Away O/U - GoalRush",
+"group": "EarlyWin",
+"rule": "With GoalRush, your settlement odds depend on when your selection wins:\n- Won in the 1st half: the higher odds apply\n- Won in the 2nd half: the lower odds apply\n- Lost: no payout applies",
+"sites": [
+"Football.com"
+],
+"lines": [
+"rangesnr=2|total=0.5"
+],
+"picks": [
+"Over 0.5",
+"Under 0.5"
+],
+"worked_out": false
+},
+"450001": {
+"name": "Goal Bounds",
+"group": "Goals",
+"rule": "Goal Bounds is a bet where you predict the number of goals scored by both teams in a certain goals range.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"0",
+"0-1",
+"0-2",
+"0-3",
+"0-4",
+"1",
+"1-2",
+"1-3",
+"1-4",
+"1-5+",
+"2",
+"2-3"
+],
+"worked_out": true
+},
+"450002": {
+"name": "Goal Bounds - Home",
+"group": "Goals",
+"rule": "Goal Bounds - Home is a bet where you predict the number of goals scored by the Home team in a certain goals range.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"0",
+"0-1",
+"0-2",
+"1",
+"1-2",
+"1-3+",
+"2",
+"2-3+",
+"3+"
+],
+"worked_out": true
+},
+"450003": {
+"name": "Goal Bounds - Away",
+"group": "Goals",
+"rule": "Goal Bounds - Away is a bet where you predict the number of goals scored by the Away team in a certain goals range.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"0",
+"0-1",
+"0-2",
+"1",
+"1-2",
+"1-3+",
+"2",
+"2-3+",
+"3+"
+],
+"worked_out": true
+},
+"450004": {
+"name": "Excluded Goals",
+"group": "Goals",
+"rule": "Excluded Goals is a bet where you bet against a certain amount of goals in the match.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"0",
+"1",
+"2",
+"3",
+"4",
+"5+"
+],
+"worked_out": true
+},
+"450005": {
+"name": "Excluded Goals - Home",
+"group": "Goals",
+"rule": "Excluded Number of Goals - Home is a bet where you bet against a certain number of Home goals in the match",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"0",
+"1",
+"2",
+"3+"
+],
+"worked_out": true
+},
+"450006": {
+"name": "Excluded Goals - Away",
+"group": "Goals",
+"rule": "Excluded Number of Goals - Away is a bet where you bet against a certain number of Away goals in the match",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"0",
+"1",
+"2",
+"3+"
+],
+"worked_out": true
+},
+"800054": {
+"name": "Match Shots Outside Box",
+"group": "Match",
+"rule": "Total number of shots from outside the box. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"10+",
+"11+",
+"12+",
+"13+",
+"14+",
+"15+",
+"16+",
+"9+",
+"8+"
+],
+"worked_out": false
+},
+"800063": {
+"name": "Match Cards",
+"group": "Bookings",
+"rule": "Total number of cards received in Regular time. *Yellow Card = 1 booking, *Red Card = 2 bookings. The second Yellow Card for a player which leads to a Red Card is not considered. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"4+",
+"5+",
+"6+",
+"7+",
+"8+",
+"3+",
+"9+",
+"2+",
+"10+"
+],
+"worked_out": true
+},
+"800064": {
+"name": "Match Cards 1st Half",
+"group": "Bookings",
+"rule": "Total number of cards in the 1st half. *Yellow Card = 1 booking, *Red Card = 2 bookings. The second Yellow Card for a player which leads to a Red Card is not considered. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"1+",
+"2+",
+"3+",
+"4+",
+"5+"
+],
+"worked_out": true
+},
+"800065": {
+"name": "Match Cards 2nd Half",
+"group": "Bookings",
+"rule": "Total number of cards in the 2nd half (regular time only) *Yellow Card = 1 booking, *Red Card = 2 bookings. The second Yellow Card for a player which leads to a Red Card is not considered. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"2+",
+"3+",
+"4+",
+"5+",
+"6+",
+"7+",
+"8+"
+],
+"worked_out": false
+},
+"800097": {
+"name": "Player Fouls Won",
+"group": "Players",
+"rule": "Predict the number of fouls a certain player will win for their team. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"800109": {
+"name": "Player Not to Score",
+"group": "Players",
+"rule": "Wins if the player does not score in the game (regular time only). Bets on non-starters will be voided. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"800118": {
+"name": "First Player Carded",
+"group": "Players",
+"rule": "Who will be the first player to receive a booking in the match (regular time only)",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"800119": {
+"name": "Player To Be Sent Off",
+"group": "Players",
+"rule": "Will the specified player receive a red card (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"800123": {
+"name": "Match Penalty Scored",
+"group": "Match",
+"rule": "Will there be a goal scored from a penalty in the match. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes"
+],
+"worked_out": false
+},
+"800189": {
+"name": "To Score From Outside the Box",
+"group": "Players",
+"rule": "Predict if a player will score a goal from outside of the box. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"800190": {
+"name": "To Score A Header",
+"group": "Players",
+"rule": "Will the specified player score with a header (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"800191": {
+"name": "Player to Score Free-Kick",
+"group": "Players",
+"rule": "Will the specified player score from a free-kick (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"800201": {
+"name": "First to Score for their Team",
+"group": "Players",
+"rule": "Who will be the first player to score for their respective team (regular time only)",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"800231": {
+"name": "Player SOT outside box",
+"group": "Players",
+"rule": "Total shots on target made by a player from outside the penalty box (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"800233": {
+"name": "Player left foot shots on target",
+"group": "Players",
+"rule": "Total left-footed shots on target by the specified player (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"800234": {
+"name": "Player right foot SOT",
+"group": "Players",
+"rule": "Total right-footed shots on target by the specified player (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"800236": {
+"name": "Player to score with left foot",
+"group": "Players",
+"rule": "A left-footed goal to be scored by the specified player (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"800237": {
+"name": "Player to score with right foot",
+"group": "Players",
+"rule": "A right-footed goal to be scored by the specified player (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"800238": {
+"name": "Player to score in 1st half",
+"group": "Players",
+"rule": "Will a specified player score in the 1st half. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"800239": {
+"name": "Player to score in 2nd half",
+"group": "Players",
+"rule": "Will a specified player score in the 2nd half. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"800249": {
+"name": "To score in first 10 mins",
+"group": "Players",
+"rule": "Will the specified player score in the first 10 minutes of the match",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"800251": {
+"name": "Player to score in both halves",
+"group": "Players",
+"rule": "Will a player score in both halves (regular time only)",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"800261": {
+"name": "Player 2nd half shots on target",
+"group": "Players",
+"rule": "Predict the number of shots on target a certain player will produce in the 2nd half. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"800262": {
+"name": "Team Assists",
+"group": "Teams",
+"rule": "Total number of assists made by the specified team (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"800280": {
+"name": "Player Offsides",
+"group": "Players",
+"rule": "Total number of offsides made by a player (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"800285": {
+"name": "Player 1st half shots on target",
+"group": "Players",
+"rule": "Predict the number of shots on target made by a player in the 1st half. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"800287": {
+"name": "Team 2nd half shots on target",
+"group": null,
+"rule": "Predict the team's number of shots on target in the second half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"800289": {
+"name": "Player To Score or Assist",
+"group": "Players",
+"rule": "Will the specified player either score or make an assist? (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"800290": {
+"name": "Player To Score and Assist",
+"group": "Players",
+"rule": "Will the specified player score AND have an assist (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"800291": {
+"name": "Player Fouls",
+"group": "Players",
+"rule": "Total number of fouls committed by a player. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"800292": {
+"name": "Player Passes",
+"group": "Players",
+"rule": "How many passes will a player make in the match (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"800296": {
+"name": "Player To Be Carded",
+"group": null,
+"rule": "Will a player receive a card in the match (regular time only)",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Michele Di Gregorio (Away)",
+"David Brooks (Away)",
+"Brandon Austin (Home)",
+"Djordje Petrovic (Away)",
+"Dejan Kulusevski (Home)",
+"Omar Marmoush (Home)",
+"Sandro Tonali (Home)",
+"Conor Gallagher (Home)",
+"Mykhailo Mudryk (Home)",
+"Mohammed Kudus (Home)",
+"Pedro Porro (Home)",
+"Evanilson (Away)"
+],
+"worked_out": false
+},
+"800297": {
+"name": "Player Saves",
+"group": "Players",
+"rule": "Total number of saves made by a player (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"800829": {
+"name": "Each GK 1+ Save in Each Half",
+"group": "Players",
+"rule": "Predict whether both goalkeepers make at least one save in each half of the match.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"800833": {
+"name": "GG or Over 2.5 Goals",
+"group": "Combo",
+"rule": "Predict whether both teams score at least one goal or the match has three or more goals in total.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"810001": {
+"name": "Goal Bounds - 1st Half",
+"group": "Half",
+"rule": "Goal Bounds - 1st Half is a bet where you predict the number of goals of both teams in a certain goals range in 1st half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"0",
+"0-1",
+"0-2",
+"1",
+"1-2",
+"1-3+",
+"2",
+"2-3+",
+"3+"
+],
+"worked_out": true
+},
+"810002": {
+"name": "Excluded Goals - 1st Half",
+"group": "Half",
+"rule": "Excluded Goals 1st Half is a bet where you bet against a certain amount of goals in the First Half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"0",
+"1",
+"2",
+"3+"
+],
+"worked_out": true
+},
+"820001": {
+"name": "Pre-canned BB",
+"group": "Main",
+"rule": "Pre-canned BB",
+"sites": [
+"SportyBet"
+],
+"lines": [
+"id=-9196701991307145305",
+"id=-9168201032449657154",
+"id=-9159970973460757862",
+"id=-9123125437365710108",
+"id=-9084601179174505724",
+"id=-9034215353057121717",
+"id=-9011141200557138983",
+"id=-9010383305307079014",
+"id=-8970650074781878032",
+"id=-8914853099623293901",
+"id=-8908054262870796609",
+"id=-8881737356804435125",
+"id=-8816807062587112844",
+"id=-8813170759958767498",
+"id=-8769714349849418371",
+"id=-8741477532709040652",
+"id=-8737739338644795157",
+"id=-8729025873673787396",
+"id=-8697885229055379515",
+"id=-8688442251602229593",
+"id=-8669438507576444800",
+"id=-8636885988857186637",
+"id=-8555809707660746826",
+"id=-8519956636388436947",
+"id=-8516506942777126142",
+"id=-8443997673950949911",
+"id=-8403408082742854578",
+"id=-8382488819652056489",
+"id=-8370684269631562101",
+"id=-8342919377013183166",
+"id=-8334524757636905036",
+"id=-8306956636498840664",
+"id=-8260593793934719054",
+"id=-8234302583171012769",
+"id=-8226676055998117257",
+"id=-8215405362148301379",
+"id=-8089388106086723349",
+"id=-8065810187127452661",
+"id=-8057025680000989924",
+"id=-8029023422180688950"
+],
+"picks": [],
+"worked_out": false
+},
+"820002": {
+"name": "Smart Combo",
+"group": "Main",
+"rule": "Smart Combo",
+"sites": [
+"SportyBet"
+],
+"lines": [
+"id=6989f97c6f92773f2fd37d5d",
+"id=6989f97c6f92773f2fd37d5a",
+"id=6989f97c6f92773f2fd37d5e",
+"id=6989f97d6f92773f2fd37d5f",
+"id=6989f97b6f92773f2fd37d58",
+"id=6989f97d6f92773f2fd37d60",
+"id=6989f97b6f92773f2fd37d59",
+"id=6989f97b6f92773f2fd37d57",
+"id=6989f97d6f92773f2fd37d61",
+"id=6989f97c8440fc55c38c49f1",
+"id=6989f97d8440fc55c38c49f6",
+"id=6989f97d8440fc55c38c49f4",
+"id=6989f97d8440fc55c38c49f3",
+"id=6989f97c8440fc55c38c49f2"
+],
+"picks": [],
+"worked_out": false
+},
+"830101": {
+"name": "H2H Most Goals",
+"group": "Players",
+"rule": "Which player will score the most goals? (own goals do not count) Bets will be voided if either player is a non-starter.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"830162": {
+"name": "H2H Player Shots on Target",
+"group": "Players",
+"rule": "Which player will have the most shots on target? Bets will be voided if either player is a non-starter. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"830230": {
+"name": "H2H Player total shots",
+"group": "Players",
+"rule": "Which player will have the most total shots? Bets will be voided if either player is a non-starter. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"830281": {
+"name": "H2H Player Assists",
+"group": "Players",
+"rule": "Which player will record the most assists? Bets will be voided if either player is a non-starter. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"830289": {
+"name": "H2H Most Goals + Assists",
+"group": "Players",
+"rule": "Which player will record the most goals + assists combined? Bets will be voided if either player is a non-starter. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"830291": {
+"name": "H2H Player Fouls",
+"group": "Players",
+"rule": "Which player will commit the most fouls? Bets will be voided if either player is a non-starter. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"830297": {
+"name": "H2H Player Saves",
+"group": "Players",
+"rule": "Which player will make the most saves? Bets will be voided if either player is a non-starter. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"900027": {
+"name": "GG in Both Halves Yes/No",
+"group": "Goals",
+"rule": "Predict whether both teams will score in both halves",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"900029": {
+"name": "2nd Half Home Total Odd/Even",
+"group": "Half",
+"rule": "Predict whether the total number of goals scored by Home Team in 2nd Half will be odd or even. No goal counts as even",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Even",
+"Odd"
+],
+"worked_out": true
+},
+"900030": {
+"name": "2nd Half Away Total Odd/Even",
+"group": "Half",
+"rule": "Predict whether the total number of goals scored by Away Team in 2nd Half will be odd or even. No goal counts as even",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Even",
+"Odd"
+],
+"worked_out": true
+},
+"900031": {
+"name": "HT Away Total Odd/Even",
+"group": "Half",
+"rule": "Predict whether the total number of goals scored by Away Team in 1st Half will be odd or even. No goal counts as even",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Even",
+"Odd"
+],
+"worked_out": true
+},
+"900032": {
+"name": "HT Home Total Odd/Even",
+"group": "Half",
+"rule": "Predict whether the total number of goals scored by Home Team in 1st Half will be odd or even. No goal counts as even",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Even",
+"Odd"
+],
+"worked_out": true
+},
+"900036": {
+"name": "HT Home to Win to Nil Yes/No",
+"group": "Combo",
+"rule": "Will Home Team win the 1st Half without conceding a goal in 1st Half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"900037": {
+"name": "HT Away to Win to Nil Yes/No",
+"group": "Combo",
+"rule": "Will Away Team win the 1st Half without conceding a goal in 1st Half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"900038": {
+"name": "2nd Half Home to Win to Nil Y/N",
+"group": "Combo",
+"rule": "Will Home Team win the 2nd Half without conceding a goal in 2nd Half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"900041": {
+"name": "No Draw Both Teams To Score Y/N",
+"group": "Combo",
+"rule": "Predict whether both teams will score and one of the teams will win the match.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"900042": {
+"name": "HT DC and Over/Under",
+"group": "Combo",
+"rule": "Predict the result in 1st Half combining two of the three possible outcomes and whether the total number of goals scored in 1st Half is over/under a given line.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=1.5"
+],
+"picks": [
+"Home/Draw & Over 1.5",
+"Home/Away & Over 1.5",
+"Draw/Away & Over 1.5",
+"Home/Draw & Under 1.5",
+"Home/Away & Under 1.5",
+"Draw/Away & Under 1.5"
+],
+"worked_out": true
+},
+"900043": {
+"name": "2nd Half DC and Over/Under",
+"group": "Combo",
+"rule": "Predict the result in 2nd Half combining two of the three possible outcomes and whether the total number of goals scored in 2nd Half is over/under a given line.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=1.5",
+"total=2.5"
+],
+"picks": [
+"Home/Draw & Over 1.5",
+"Home/Away & Over 1.5",
+"Draw/Away & Over 1.5",
+"Home/Draw & Under 1.5",
+"Home/Away & Under 1.5",
+"Draw/Away & Under 1.5",
+"Home/Draw & Over 2.5",
+"Home/Away & Over 2.5",
+"Draw/Away & Over 2.5",
+"Home/Draw & Under 2.5",
+"Home/Away & Under 2.5",
+"Draw/Away & Under 2.5"
+],
+"worked_out": true
+},
+"900052": {
+"name": "2nd Half Away to Win to Nil Y/N",
+"group": "Combo",
+"rule": "Will Away Team win the 2nd Half without conceding a goal in 2nd Half.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"900053": {
+"name": "BG Correct Score",
+"group": "Main",
+"rule": "Predict the correct score at the end of regular time.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [
+"0:0",
+"1:1",
+"2:2",
+"3:3",
+"0:1",
+"0:2",
+"0:3",
+"0:4",
+"0:5",
+"1:2",
+"1:3",
+"1:4"
+],
+"worked_out": false
+},
+"900300": {
+"name": "Home Team Total Corners",
+"group": "Corners",
+"rule": "Predict whether the total number of corners for the Home team at regular time is over/under a given line.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=4.5",
+"total=5.5",
+"total=6.5",
+"total=7.5",
+"total=8.5",
+"total=2.5",
+"total=3.5",
+"total=1.5",
+"total=9.5"
+],
+"picks": [
+"Over 4.5",
+"Under 4.5",
+"Over 5.5",
+"Under 5.5",
+"Over 6.5",
+"Under 6.5",
+"Over 7.5",
+"Under 7.5",
+"Over 8.5",
+"Under 8.5",
+"Over 2.5",
+"Under 2.5"
+],
+"worked_out": true
+},
+"900301": {
+"name": "Away Team Total Corners",
+"group": "Corners",
+"rule": "Predict whether the total number of corners for the Away team at regular time is over/under a given line.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=2.5",
+"total=3.5",
+"total=4.5",
+"total=5.5",
+"total=6.5",
+"total=7.5",
+"total=8.5",
+"total=1.5",
+"total=9.5",
+"total=0.5"
+],
+"picks": [
+"Over 2.5",
+"Under 2.5",
+"Over 3.5",
+"Under 3.5",
+"Over 4.5",
+"Under 4.5",
+"Over 5.5",
+"Under 5.5",
+"Over 6.5",
+"Under 6.5",
+"Over 7.5",
+"Under 7.5"
+],
+"worked_out": true
+},
+"900302": {
+"name": "1st Half - Home Total Corners",
+"group": "Corners",
+"rule": "Predict whether the total number of corners for Home team in the 1st Half is over/under a given line.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=1.5",
+"total=2.5",
+"total=3.5",
+"total=4.5",
+"total=5.5",
+"total=0.5"
+],
+"picks": [
+"Over 1.5",
+"Under 1.5",
+"Over 2.5",
+"Under 2.5",
+"Over 3.5",
+"Under 3.5",
+"Over 4.5",
+"Under 4.5",
+"Over 5.5",
+"Under 5.5",
+"Over 0.5",
+"Under 0.5"
+],
+"worked_out": true
+},
+"900303": {
+"name": "1st Half - Away Total Corners",
+"group": "Corners",
+"rule": "Predict whether the total number of corners for Away team in the 1st Half is over/under a given line.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=0.5",
+"total=1.5",
+"total=2.5",
+"total=3.5",
+"total=4.5",
+"total=5.5"
+],
+"picks": [
+"Over 0.5",
+"Under 0.5",
+"Over 1.5",
+"Under 1.5",
+"Over 2.5",
+"Under 2.5",
+"Over 3.5",
+"Under 3.5",
+"Over 4.5",
+"Under 4.5",
+"Over 5.5",
+"Under 5.5"
+],
+"worked_out": true
+},
+"900304": {
+"name": "Home Team Total Bookings",
+"group": "Bookings",
+"rule": "Predict whether the total number of bookings given to the Home team in regular time is over/under a given line. *Yellow Card = 1 booking, *Red Card = 2 bookings. The second yellow card for a player which leads to a red card is not considered.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=0.5",
+"total=1.5",
+"total=2.5",
+"total=3.5",
+"total=4.5",
+"total=5.5"
+],
+"picks": [
+"Over 0.5",
+"Under 0.5",
+"Over 1.5",
+"Under 1.5",
+"Over 2.5",
+"Under 2.5",
+"Over 3.5",
+"Under 3.5",
+"Over 4.5",
+"Under 4.5",
+"Over 5.5",
+"Under 5.5"
+],
+"worked_out": true
+},
+"900305": {
+"name": "Away Team Total Bookings",
+"group": "Bookings",
+"rule": "Predict whether the total number of bookings given to the Away team in regular time is over/under a given line. *Yellow Card = 1 booking, *Red Card = 2 bookings. The second yellow card for a player which leads to a red card is not considered.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=0.5",
+"total=1.5",
+"total=2.5",
+"total=3.5",
+"total=4.5"
+],
+"picks": [
+"Over 0.5",
+"Under 0.5",
+"Over 1.5",
+"Under 1.5",
+"Over 2.5",
+"Under 2.5",
+"Over 3.5",
+"Under 3.5",
+"Over 4.5",
+"Under 4.5"
+],
+"worked_out": true
+},
+"900306": {
+"name": "1st Half - Home Total Bookings",
+"group": "Bookings",
+"rule": "Predict whether the total number of bookings given to the Home team in the 1st Half is over/under a given line. *Yellow Card = 1 booking, *Red Card = 2 bookings. The second yellow card for a player which leads to a red card is not considered.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=0.5",
+"total=1.5",
+"total=2.5"
+],
+"picks": [
+"Over 0.5",
+"Under 0.5",
+"Over 1.5",
+"Under 1.5",
+"Over 2.5",
+"Under 2.5"
+],
+"worked_out": true
+},
+"900307": {
+"name": "1st Half - Away Total Bookings",
+"group": "Bookings",
+"rule": "Predict whether the total number of bookings given to the Away team in the 1st Half is over/under a given line. *Yellow Card = 1 booking, *Red Card = 2 bookings. The second yellow card for a player which leads to a red card is not considered.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=0.5",
+"total=1.5",
+"total=2.5"
+],
+"picks": [
+"Over 0.5",
+"Under 0.5",
+"Over 1.5",
+"Under 1.5",
+"Over 2.5",
+"Under 2.5"
+],
+"worked_out": true
+},
+"900312": {
+"name": "Bookings Handicap",
+"group": "Bookings",
+"rule": "Predict which team will have more bookings considering the handicap. *Yellow Card = 1 booking, *Red Card = 2 bookings. The second yellow card for a player which leads to a red card is not considered.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"hcp=-0.5",
+"hcp=0.5",
+"hcp=1.5",
+"hcp=-1.5",
+"hcp=-2.5",
+"hcp=2.5",
+"hcp=-3.5"
+],
+"picks": [
+"Home -0.5",
+"Away +0.5",
+"Home +0.5",
+"Away -0.5",
+"Home +1.5",
+"Away -1.5",
+"Home -1.5",
+"Away +1.5",
+"Home -2.5",
+"Away +2.5",
+"Home +2.5",
+"Away -2.5"
+],
+"worked_out": true
+},
+"900318": {
+"name": "Shots on Target 1X2",
+"group": "Match",
+"rule": "Team with most shots on target in the match (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home",
+"Draw",
+"Away"
+],
+"worked_out": true
+},
+"900320": {
+"name": "Shots 1X2",
+"group": "Match",
+"rule": "Team with most shots in the match (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home",
+"Draw",
+"Away"
+],
+"worked_out": true
+},
+"900342": {
+"name": "Fouls Over/Under",
+"group": "Match",
+"rule": "Total number of fouls committed in the match (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=21.5",
+"total=22.5",
+"total=23.5",
+"total=24.5",
+"total=25.5",
+"total=26.5",
+"total=27.5",
+"total=19.5",
+"total=20.5",
+"total=18.5",
+"total=28.5",
+"total=29.5"
+],
+"picks": [
+"Over 21.5",
+"Under 21.5",
+"Over 22.5",
+"Under 22.5",
+"Over 23.5",
+"Under 23.5",
+"Over 24.5",
+"Under 24.5",
+"Over 25.5",
+"Under 25.5",
+"Over 26.5",
+"Under 26.5"
+],
+"worked_out": true
+},
+"900393": {
+"name": "Shots on Target Over/Under",
+"group": "Match",
+"rule": "Total number of shots on target in the match (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=10.5",
+"total=11.5",
+"total=12.5",
+"total=13.5",
+"total=5.5",
+"total=6.5",
+"total=7.5",
+"total=8.5",
+"total=9.5",
+"total=4.5",
+"total=14.5",
+"total=3.5",
+"total=15.5"
+],
+"picks": [
+"Over 10.5",
+"Under 10.5",
+"Over 11.5",
+"Under 11.5",
+"Over 12.5",
+"Under 12.5",
+"Over 13.5",
+"Under 13.5",
+"Over 5.5",
+"Under 5.5",
+"Over 6.5",
+"Under 6.5"
+],
+"worked_out": true
+},
+"900394": {
+"name": "Shots Over/Under",
+"group": "Match",
+"rule": "Total number of shots in the match (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=23.5",
+"total=24.5",
+"total=25.5",
+"total=26.5",
+"total=27.5",
+"total=28.5",
+"total=29.5",
+"total=30.5",
+"total=31.5",
+"total=32.5",
+"total=33.5",
+"total=22.5",
+"total=21.5",
+"total=34.5",
+"total=35.5",
+"total=18.5",
+"total=19.5",
+"total=20.5"
+],
+"picks": [
+"Over 23.5",
+"Under 23.5",
+"Over 24.5",
+"Under 24.5",
+"Over 25.5",
+"Under 25.5",
+"Over 26.5",
+"Under 26.5",
+"Over 27.5",
+"Under 27.5",
+"Over 28.5",
+"Under 28.5"
+],
+"worked_out": true
+},
+"900396": {
+"name": "Offsides Over/Under",
+"group": "Match",
+"rule": "Total number of offsides in the match (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=1.5",
+"total=2.5",
+"total=3.5",
+"total=4.5",
+"total=5.5",
+"total=6.5",
+"total=0.5",
+"total=7.5"
+],
+"picks": [
+"Over 1.5",
+"Under 1.5",
+"Over 2.5",
+"Under 2.5",
+"Over 3.5",
+"Under 3.5",
+"Over 4.5",
+"Under 4.5",
+"Over 5.5",
+"Under 5.5",
+"Over 6.5",
+"Under 6.5"
+],
+"worked_out": false
+},
+"900538": {
+"name": "1st Half Substitutions O/U",
+"group": "Match",
+"rule": "Total number of substitutions made in the first half. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=0.5"
+],
+"picks": [
+"Over 0.5",
+"Under 0.5"
+],
+"worked_out": false
+},
+"900539": {
+"name": "Fouls 1X2",
+"group": "Match",
+"rule": "Team with most fouls committed in the match (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home",
+"Draw",
+"Away"
+],
+"worked_out": true
+},
+"900541": {
+"name": "1st Half Fouls Over/Under",
+"group": "Half",
+"rule": "Total number of fouls committed in the first half. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=10.5",
+"total=11.5",
+"total=12.5",
+"total=13.5",
+"total=9.5"
+],
+"picks": [
+"Over 10.5",
+"Under 10.5",
+"Over 11.5",
+"Under 11.5",
+"Over 12.5",
+"Under 12.5",
+"Over 13.5",
+"Under 13.5",
+"Over 9.5",
+"Under 9.5"
+],
+"worked_out": false
+},
+"900544": {
+"name": "Home Team Fouls Over/Under",
+"group": "Teams",
+"rule": "Total number of fouls committed by the home team in the match (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=10.5",
+"total=11.5",
+"total=12.5",
+"total=13.5",
+"total=8.5",
+"total=9.5",
+"total=14.5"
+],
+"picks": [
+"Over 10.5",
+"Under 10.5",
+"Over 11.5",
+"Under 11.5",
+"Over 12.5",
+"Under 12.5",
+"Over 13.5",
+"Under 13.5",
+"Over 8.5",
+"Under 8.5",
+"Over 9.5",
+"Under 9.5"
+],
+"worked_out": true
+},
+"900545": {
+"name": "Away Team Fouls Over/Under",
+"group": "Teams",
+"rule": "Total number of fouls committed by the away team in the match (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=11.5",
+"total=12.5",
+"total=13.5",
+"total=14.5",
+"total=10.5",
+"total=9.5",
+"total=15.5"
+],
+"picks": [
+"Over 11.5",
+"Under 11.5",
+"Over 12.5",
+"Under 12.5",
+"Over 13.5",
+"Under 13.5",
+"Over 14.5",
+"Under 14.5",
+"Over 10.5",
+"Under 10.5",
+"Over 9.5",
+"Under 9.5"
+],
+"worked_out": true
+},
+"900546": {
+"name": "Home Team Shots on Target O/U",
+"group": "Teams",
+"rule": "Total number of shots on target for the home team in the match (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=2.5",
+"total=3.5",
+"total=4.5",
+"total=5.5",
+"total=6.5",
+"total=1.5",
+"total=7.5",
+"total=8.5",
+"total=9.5",
+"total=0.5"
+],
+"picks": [
+"Over 2.5",
+"Under 2.5",
+"Over 3.5",
+"Under 3.5",
+"Over 4.5",
+"Under 4.5",
+"Over 5.5",
+"Under 5.5",
+"Over 6.5",
+"Under 6.5",
+"Over 1.5",
+"Under 1.5"
+],
+"worked_out": true
+},
+"900547": {
+"name": "Away Team Shots on Target O/U",
+"group": "Teams",
+"rule": "Total number of shots on target for the away team in the match (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=2.5",
+"total=3.5",
+"total=4.5",
+"total=5.5",
+"total=6.5",
+"total=7.5",
+"total=8.5",
+"total=1.5",
+"total=0.5"
+],
+"picks": [
+"Over 2.5",
+"Under 2.5",
+"Over 3.5",
+"Under 3.5",
+"Over 4.5",
+"Under 4.5",
+"Over 5.5",
+"Under 5.5",
+"Over 6.5",
+"Under 6.5",
+"Over 7.5",
+"Under 7.5"
+],
+"worked_out": true
+},
+"900550": {
+"name": "1st Half Shots On Target Total",
+"group": "Half",
+"rule": "Total number of shots on target in the first half. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=3.5",
+"total=4.5"
+],
+"picks": [
+"Over 3.5",
+"Under 3.5",
+"Over 4.5",
+"Under 4.5"
+],
+"worked_out": false
+},
+"900552": {
+"name": "Home Team Shots Over/Under",
+"group": "Teams",
+"rule": "Total number of shots for the home team in the match (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=12.5",
+"total=13.5",
+"total=14.5",
+"total=15.5",
+"total=16.5",
+"total=10.5",
+"total=11.5",
+"total=9.5",
+"total=8.5",
+"total=17.5",
+"total=18.5",
+"total=19.5",
+"total=20.5",
+"total=21.5",
+"total=22.5",
+"total=23.5",
+"total=6.5",
+"total=7.5"
+],
+"picks": [
+"Over 12.5",
+"Under 12.5",
+"Over 13.5",
+"Under 13.5",
+"Over 14.5",
+"Under 14.5",
+"Over 15.5",
+"Under 15.5",
+"Over 16.5",
+"Under 16.5",
+"Over 10.5",
+"Under 10.5"
+],
+"worked_out": true
+},
+"900553": {
+"name": "Away Team Shots Over/Under",
+"group": "Teams",
+"rule": "Total number of shots for the away team in the match (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=10.5",
+"total=11.5",
+"total=12.5",
+"total=13.5",
+"total=14.5",
+"total=15.5",
+"total=16.5",
+"total=17.5",
+"total=18.5",
+"total=19.5",
+"total=8.5",
+"total=9.5",
+"total=6.5",
+"total=7.5",
+"total=20.5",
+"total=21.5"
+],
+"picks": [
+"Over 10.5",
+"Under 10.5",
+"Over 11.5",
+"Under 11.5",
+"Over 12.5",
+"Under 12.5",
+"Over 13.5",
+"Under 13.5",
+"Over 14.5",
+"Under 14.5",
+"Over 15.5",
+"Under 15.5"
+],
+"worked_out": true
+},
+"900556": {
+"name": "1st Half Shots Over/Under",
+"group": "Half",
+"rule": "Total number of shots in the first half. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=12.5",
+"total=14.5",
+"total=13.5"
+],
+"picks": [
+"Over 12.5",
+"Under 12.5",
+"Over 14.5",
+"Under 14.5",
+"Over 13.5",
+"Under 13.5"
+],
+"worked_out": false
+},
+"900568": {
+"name": "Home Offsides Over/Under",
+"group": "Teams",
+"rule": "Total number of home team offsides in the match (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=0.5",
+"total=1.5",
+"total=2.5",
+"total=3.5"
+],
+"picks": [
+"Over 0.5",
+"Under 0.5",
+"Over 1.5",
+"Under 1.5",
+"Over 2.5",
+"Under 2.5",
+"Over 3.5",
+"Under 3.5"
+],
+"worked_out": false
+},
+"900569": {
+"name": "Away Offsides Over/Under",
+"group": "Teams",
+"rule": "Total number of away team offsides in the match (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=0.5",
+"total=1.5",
+"total=2.5",
+"total=3.5",
+"total=4.5"
+],
+"picks": [
+"Over 0.5",
+"Under 0.5",
+"Over 1.5",
+"Under 1.5",
+"Over 2.5",
+"Under 2.5",
+"Over 3.5",
+"Under 3.5",
+"Over 4.5",
+"Under 4.5"
+],
+"worked_out": false
+},
+"900570": {
+"name": "1X2 Offsides",
+"group": "Match",
+"rule": "Which team will have more offsides in the match (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home",
+"Draw",
+"Away"
+],
+"worked_out": false
+},
+"900580": {
+"name": "1st Half Offsides Over/Under",
+"group": "Half",
+"rule": "Total number of offsides in the first half. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=1.5",
+"total=2.5",
+"total=3.5",
+"total=0.5"
+],
+"picks": [
+"Over 1.5",
+"Under 1.5",
+"Over 2.5",
+"Under 2.5",
+"Over 3.5",
+"Under 3.5",
+"Over 0.5",
+"Under 0.5"
+],
+"worked_out": false
+},
+"900606": {
+"name": "Goal Scored by a Substitution",
+"group": "Match",
+"rule": "Goal scored by a player who came on as a substitution (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": false
+},
+"900609": {
+"name": "Saves Over/Under",
+"group": "Match",
+"rule": "Total number of saves in the match (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=5.5"
+],
+"picks": [
+"Over 5.5",
+"Under 5.5"
+],
+"worked_out": false
+},
+"900614": {
+"name": "Tackles Over/Under",
+"group": "Match",
+"rule": "Total number of tackles in the match (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=34.5",
+"total=31.5",
+"total=32.5",
+"total=30.5",
+"total=28.5",
+"total=33.5",
+"total=29.5",
+"total=35.5",
+"total=36.5"
+],
+"picks": [
+"Over 34.5",
+"Under 34.5",
+"Over 31.5",
+"Under 31.5",
+"Over 32.5",
+"Under 32.5",
+"Over 30.5",
+"Under 30.5",
+"Over 28.5",
+"Under 28.5",
+"Over 33.5",
+"Under 33.5"
+],
+"worked_out": false
+},
+"900615": {
+"name": "Home Team Tackles Over/Under",
+"group": "Teams",
+"rule": "Total number of tackles for the home team in the match (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=16.5",
+"total=17.5",
+"total=18.5",
+"total=19.5",
+"total=15.5",
+"total=13.5",
+"total=14.5"
+],
+"picks": [
+"Over 16.5",
+"Under 16.5",
+"Over 17.5",
+"Under 17.5",
+"Over 18.5",
+"Under 18.5",
+"Over 19.5",
+"Under 19.5",
+"Over 15.5",
+"Under 15.5",
+"Over 13.5",
+"Under 13.5"
+],
+"worked_out": false
+},
+"900616": {
+"name": "Away Team Tackles Over/Under",
+"group": "Teams",
+"rule": "Total number of tackles for the away team in the match (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=17.5",
+"total=11.5",
+"total=12.5",
+"total=13.5",
+"total=14.5",
+"total=18.5",
+"total=19.5",
+"total=15.5"
+],
+"picks": [
+"Over 17.5",
+"Under 17.5",
+"Over 11.5",
+"Under 11.5",
+"Over 12.5",
+"Under 12.5",
+"Over 13.5",
+"Under 13.5",
+"Over 14.5",
+"Under 14.5",
+"Over 18.5",
+"Under 18.5"
+],
+"worked_out": false
+},
+"900617": {
+"name": "Posts and Crossbars O/U",
+"group": "Match",
+"rule": "Total number of posts and crossbars hit in the match (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=0.5"
+],
+"picks": [
+"Over 0.5",
+"Under 0.5"
+],
+"worked_out": false
+},
+"900618": {
+"name": "1X2 Posts and Crossbars",
+"group": "Match",
+"rule": "Which team will hit more posts and crossbars in the match (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home",
+"Draw",
+"Away"
+],
+"worked_out": false
+},
+"900619": {
+"name": "Home Posts and Crossbars O/U",
+"group": "Teams",
+"rule": "Total number of posts and crossbars hit by the home team in the match (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=0.5"
+],
+"picks": [
+"Over 0.5",
+"Under 0.5"
+],
+"worked_out": false
+},
+"900620": {
+"name": "Away Posts and Crossbars O/U",
+"group": "Teams",
+"rule": "Total number of posts and crossbars hit by the away team in the match (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=0.5"
+],
+"picks": [
+"Over 0.5",
+"Under 0.5"
+],
+"worked_out": false
+},
+"900622": {
+"name": "Goal Kicks Over/Under",
+"group": "Match",
+"rule": "Total number of goal kicks in the match (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=12.5",
+"total=13.5",
+"total=14.5",
+"total=15.5",
+"total=16.5",
+"total=17.5",
+"total=18.5",
+"total=19.5",
+"total=20.5",
+"total=11.5",
+"total=10.5",
+"total=21.5"
+],
+"picks": [
+"Over 12.5",
+"Under 12.5",
+"Over 13.5",
+"Under 13.5",
+"Over 14.5",
+"Under 14.5",
+"Over 15.5",
+"Under 15.5",
+"Over 16.5",
+"Under 16.5",
+"Over 17.5",
+"Under 17.5"
+],
+"worked_out": false
+},
+"900623": {
+"name": "Home Team Goal Kicks Over/Under",
+"group": "Teams",
+"rule": "Total number of goal kicks for the home team in the match (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=5.5",
+"total=6.5",
+"total=7.5",
+"total=8.5",
+"total=9.5",
+"total=10.5",
+"total=11.5",
+"total=3.5",
+"total=4.5"
+],
+"picks": [
+"Over 5.5",
+"Under 5.5",
+"Over 6.5",
+"Under 6.5",
+"Over 7.5",
+"Under 7.5",
+"Over 8.5",
+"Under 8.5",
+"Over 9.5",
+"Under 9.5",
+"Over 10.5",
+"Under 10.5"
+],
+"worked_out": false
+},
+"900624": {
+"name": "Away Team Goal Kicks Over/Under",
+"group": "Teams",
+"rule": "Total number of goal kicks for the away team in the match (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=10.5",
+"total=6.5",
+"total=7.5",
+"total=8.5",
+"total=9.5",
+"total=4.5",
+"total=5.5"
+],
+"picks": [
+"Over 10.5",
+"Under 10.5",
+"Over 6.5",
+"Under 6.5",
+"Over 7.5",
+"Under 7.5",
+"Over 8.5",
+"Under 8.5",
+"Over 9.5",
+"Under 9.5",
+"Over 4.5",
+"Under 4.5"
+],
+"worked_out": false
+},
+"900629": {
+"name": "Goal Kicks 1x2",
+"group": "Match",
+"rule": "Team with most goal kicks in the match (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home",
+"Draw",
+"Away"
+],
+"worked_out": false
+},
+"900638": {
+"name": "1st Half Home Goal Kicks Total",
+"group": "Teams",
+"rule": "Total number of goal kicks for the home team in the first half. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=3.5",
+"total=4.5",
+"total=2.5"
+],
+"picks": [
+"Over 3.5",
+"Under 3.5",
+"Over 4.5",
+"Under 4.5",
+"Over 2.5",
+"Under 2.5"
+],
+"worked_out": false
+},
+"900639": {
+"name": "1st Half Away Goal Kicks Total",
+"group": "Teams",
+"rule": "Total number of goal kicks for the away team in the first half. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=2.5",
+"total=4.5",
+"total=3.5"
+],
+"picks": [
+"Over 2.5",
+"Under 2.5",
+"Over 4.5",
+"Under 4.5",
+"Over 3.5",
+"Under 3.5"
+],
+"worked_out": false
+},
+"900647": {
+"name": "1st Half Fouls 1X2",
+"group": "Half",
+"rule": "Team with most fouls in the first half. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home",
+"Draw",
+"Away"
+],
+"worked_out": false
+},
+"900652": {
+"name": "1st Half Shots On Target 1X2",
+"group": "Half",
+"rule": "Team with most shots on target in the first half. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home",
+"Draw",
+"Away"
+],
+"worked_out": false
+},
+"900654": {
+"name": "1st H Home Shots on Target O/U",
+"group": "Teams",
+"rule": "Total number of shots on target for the home team in the first half. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=1.5",
+"total=2.5"
+],
+"picks": [
+"Over 1.5",
+"Under 1.5",
+"Over 2.5",
+"Under 2.5"
+],
+"worked_out": false
+},
+"900655": {
+"name": "1st H Away Shots on Target O/U",
+"group": "Teams",
+"rule": "Total number of shots on target for the away team in the first half. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=1.5",
+"total=2.5",
+"total=3.5"
+],
+"picks": [
+"Over 1.5",
+"Under 1.5",
+"Over 2.5",
+"Under 2.5",
+"Over 3.5",
+"Under 3.5"
+],
+"worked_out": false
+},
+"900661": {
+"name": "1st Half Goal Kicks Over/Under",
+"group": "Half",
+"rule": "Total number of goal kicks in the first half. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=6.5",
+"total=7.5",
+"total=8.5",
+"total=5.5",
+"total=9.5"
+],
+"picks": [
+"Over 6.5",
+"Under 6.5",
+"Over 7.5",
+"Under 7.5",
+"Over 8.5",
+"Under 8.5",
+"Over 5.5",
+"Under 5.5",
+"Over 9.5",
+"Under 9.5"
+],
+"worked_out": false
+},
+"900663": {
+"name": "1st Half Goal Kicks 1X2",
+"group": "Half",
+"rule": "Team with most goal kicks in the first half. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home",
+"Draw",
+"Away"
+],
+"worked_out": false
+},
+"900669": {
+"name": "1st Half Saves Over/Under",
+"group": "Half",
+"rule": "Total number of saves in the first half. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=2.5"
+],
+"picks": [
+"Over 2.5",
+"Under 2.5"
+],
+"worked_out": false
+},
+"900670": {
+"name": "1st Half Offsides 1X2",
+"group": "Half",
+"rule": "Which team will have more offsides in the first half. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home",
+"Draw",
+"Away"
+],
+"worked_out": false
+},
+"900674": {
+"name": "1st Half Home Offsides O/U",
+"group": "Teams",
+"rule": "Total number of home team offsides in the first half. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=1.5",
+"total=2.5",
+"total=0.5"
+],
+"picks": [
+"Over 1.5",
+"Under 1.5",
+"Over 2.5",
+"Under 2.5",
+"Over 0.5",
+"Under 0.5"
+],
+"worked_out": false
+},
+"900675": {
+"name": "1st Half Away Offsides O/U",
+"group": "Teams",
+"rule": "Total number of away team offsides in the first half. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=1.5",
+"total=2.5",
+"total=0.5"
+],
+"picks": [
+"Over 1.5",
+"Under 1.5",
+"Over 2.5",
+"Under 2.5",
+"Over 0.5",
+"Under 0.5"
+],
+"worked_out": false
+},
+"900678": {
+"name": "1st Half Away Team Shots O/U",
+"group": "Teams",
+"rule": "Total number of shots for the away team in the first half. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=6.5",
+"total=7.5",
+"total=8.5",
+"total=4.5",
+"total=5.5"
+],
+"picks": [
+"Over 6.5",
+"Under 6.5",
+"Over 7.5",
+"Under 7.5",
+"Over 8.5",
+"Under 8.5",
+"Over 4.5",
+"Under 4.5",
+"Over 5.5",
+"Under 5.5"
+],
+"worked_out": false
+},
+"900679": {
+"name": "1st Half Home Team Shots O/U",
+"group": "Teams",
+"rule": "Total number of shots for the home team in the first half. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=6.5",
+"total=5.5",
+"total=7.5"
+],
+"picks": [
+"Over 6.5",
+"Under 6.5",
+"Over 5.5",
+"Under 5.5",
+"Over 7.5",
+"Under 7.5"
+],
+"worked_out": false
+},
+"900680": {
+"name": "1st Half Shots 1X2",
+"group": "Half",
+"rule": "Team with most shots in the first half. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home",
+"Draw",
+"Away"
+],
+"worked_out": false
+},
+"900686": {
+"name": "1st Half Home Team Fouls Total",
+"group": "Teams",
+"rule": "Total number of fouls committed by the home team in the first half. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=5.5",
+"total=4.5",
+"total=6.5"
+],
+"picks": [
+"Over 5.5",
+"Under 5.5",
+"Over 4.5",
+"Under 4.5",
+"Over 6.5",
+"Under 6.5"
+],
+"worked_out": false
+},
+"900687": {
+"name": "1st Half Away Team Fouls Total",
+"group": "Teams",
+"rule": "Total number of fouls committed by the away team in the first half. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=5.5",
+"total=6.5",
+"total=4.5",
+"total=7.5"
+],
+"picks": [
+"Over 5.5",
+"Under 5.5",
+"Over 6.5",
+"Under 6.5",
+"Over 4.5",
+"Under 4.5",
+"Over 7.5",
+"Under 7.5"
+],
+"worked_out": false
+},
+"900756": {
+"name": "1st Half Posts and Crossbars O/U",
+"group": "Half",
+"rule": "Total number of posts and crossbars hit in the first half. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=0.5"
+],
+"picks": [
+"Over 0.5",
+"Under 0.5"
+],
+"worked_out": false
+},
+"900769": {
+"name": "Throw-Ins Over/Under",
+"group": "Match",
+"rule": "Total number of throw-ins in the match (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=33.5",
+"total=34.5",
+"total=35.5",
+"total=36.5",
+"total=37.5",
+"total=38.5",
+"total=39.5",
+"total=40.5",
+"total=41.5",
+"total=29.5",
+"total=30.5",
+"total=31.5",
+"total=32.5"
+],
+"picks": [
+"Over 33.5",
+"Under 33.5",
+"Over 34.5",
+"Under 34.5",
+"Over 35.5",
+"Under 35.5",
+"Over 36.5",
+"Under 36.5",
+"Over 37.5",
+"Under 37.5",
+"Over 38.5",
+"Under 38.5"
+],
+"worked_out": false
+},
+"900778": {
+"name": "Home Team Throw-Ins Over/Under",
+"group": "Teams",
+"rule": "Total number of throw-ins for the home team in the match (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=16.5",
+"total=17.5",
+"total=18.5",
+"total=19.5",
+"total=14.5",
+"total=15.5"
+],
+"picks": [
+"Over 16.5",
+"Under 16.5",
+"Over 17.5",
+"Under 17.5",
+"Over 18.5",
+"Under 18.5",
+"Over 19.5",
+"Under 19.5",
+"Over 14.5",
+"Under 14.5",
+"Over 15.5",
+"Under 15.5"
+],
+"worked_out": false
+},
+"900779": {
+"name": "Away Team Throw-Ins Over/Under",
+"group": "Teams",
+"rule": "Total number of throw-ins for the away team in the match (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=16.5",
+"total=17.5",
+"total=18.5",
+"total=19.5",
+"total=20.5",
+"total=21.5",
+"total=22.5",
+"total=14.5",
+"total=15.5"
+],
+"picks": [
+"Over 16.5",
+"Under 16.5",
+"Over 17.5",
+"Under 17.5",
+"Over 18.5",
+"Under 18.5",
+"Over 19.5",
+"Under 19.5",
+"Over 20.5",
+"Under 20.5",
+"Over 21.5",
+"Under 21.5"
+],
+"worked_out": false
+},
+"900780": {
+"name": "Throw-Ins 1X2",
+"group": "Match",
+"rule": "Team with most throw-ins in the match (regular time only). Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home",
+"Draw",
+"Away"
+],
+"worked_out": false
+},
+"900782": {
+"name": "1st Half Throw-Ins Over/Under",
+"group": "Half",
+"rule": "Total number of throw-ins in the first half. Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=18.5",
+"total=19.5",
+"total=20.5",
+"total=16.5",
+"total=17.5"
+],
+"picks": [
+"Over 18.5",
+"Under 18.5",
+"Over 19.5",
+"Under 19.5",
+"Over 20.5",
+"Under 20.5",
+"Over 16.5",
+"Under 16.5",
+"Over 17.5",
+"Under 17.5"
+],
+"worked_out": false
+},
+"900791": {
+"name": "1st Half Throw-Ins 1X2",
+"group": "Half",
+"rule": "Team with most throw-ins in the first half.Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home",
+"Draw",
+"Away"
+],
+"worked_out": false
+},
+"900795": {
+"name": "1st Half Home Throw-Ins Total",
+"group": "Teams",
+"rule": "Total number of throw-ins for the home team in the first half.Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=8.5",
+"total=9.5",
+"total=7.5"
+],
+"picks": [
+"Over 8.5",
+"Under 8.5",
+"Over 9.5",
+"Under 9.5",
+"Over 7.5",
+"Under 7.5"
+],
+"worked_out": false
+},
+"900796": {
+"name": "1st Half Away Throw-Ins Total",
+"group": "Teams",
+"rule": "Total number of throw-ins for the away team in the first half.Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [
+"total=9.5",
+"total=11.5",
+"total=8.5",
+"total=7.5"
+],
+"picks": [
+"Over 9.5",
+"Under 9.5",
+"Over 11.5",
+"Under 11.5",
+"Over 8.5",
+"Under 8.5",
+"Over 7.5",
+"Under 7.5"
+],
+"worked_out": false
+},
+"900834": {
+"name": "1st Half Posts and Crossbars 1X2",
+"group": "Half",
+"rule": "Which team will hit more posts and crossbars in the first half.Market settlement is based on Opta stats.",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Home",
+"Draw",
+"Away"
+],
+"worked_out": false
+},
+"900984": {
+"name": "Goal in Both Halves",
+"group": "Goals",
+"rule": "Predict whether there will be at least one goal scored in each half",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"900986": {
+"name": "Goal Scored with a Header",
+"group": "Match",
+"rule": "Will there be a headed goal scored in the match (regular time only)",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": false
+},
+"900987": {
+"name": "Penalty Awarded",
+"group": "Match",
+"rule": "Will there be a penalty awarded in the match (regular time only)",
+"sites": [
+"Football.com",
+"SportyBet"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": false
+}
+}
+}
