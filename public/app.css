@@ -152,3 +152,5 @@ dialog { border: 0; color: var(--ink); background: var(--paper); } dialog::backd
   main[data-screen=results] .score { height: min(34cqw, 24rem); padding-top: 2.5rem; } .score span { width: calc(var(--s) * min(30cqw, 21rem)); font-size: calc(var(--s) * min(12cqw, 8.5rem)); }
 }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+
+.tailor:has(#cut > .none:only-child) .total { opacity: .12; }
