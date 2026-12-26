@@ -42,10 +42,9 @@ Plain files in `public/`, nothing to build. Installs on a phone, opens without a
 | One Fifty | one pick a day at 1.50 to 1.65, or two together when no single one will do |
 | Tailor | say what slip you want in your own words and it is cut from what the brain stands behind, on the phone (`public/js/tailor.js`) |
 
-Every bet is a drawing (`public/js/shape.js`): shapes breaking through a line for "over", staying beneath it for "under", two crossing
-circles for the result, the half of the match shaded. Solid is landed, hollow is missed. New kinds of bet get their drawing there.
-To add a feature: one entry in the list at the bottom of `public/js/screens.js`. Phone, small phone, sideways, tablet and computer each have
-their own layout, at the bottom of `public/app.css`.
+The screen is always the same two things: the core (`public/js/core.js`, a cloud of points that is the brain, with the day's matches in orbit) and a
+list. It nods when a pick landed and shakes its head when one missed. To add a feature: one section in `public/js/screens.js`, saying what is in
+orbit, what is written in the middle and what the list holds. Phone, sideways, tablet and computer layouts are at the bottom of `public/app.css`.
 The Android app (`android/`, built as `public/nod.apk`) is a thin shell that opens the site full screen, so it is never out of date. It must be
 signed with the same key every time; the key is not in here. The site vouches for it in `public/.well-known/assetlinks.json`.
 Prices come from Football.com's public pages, which carry the same prices as SportyBet; each is matched by the exact market, line and side.

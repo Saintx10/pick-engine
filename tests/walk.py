@@ -65,33 +65,36 @@ def main():
 
         for name, board, at in (("day", BOARD, "14:45"), ("night", played(BOARD), "23:30"), ("awkward", awkward(BOARD), "14:45"), ("empty", quiet_day(BOARD), "09:00")):
             for size in ((390, 844), (320, 568), (844, 390), (820, 1180), (1440, 900)):
-                g = phone(board, at, size); w = f"{name}-{size[0]}"; g.wait_for_timeout(1100 if SHOTS else 100)
-                snap(g, w)
+                g = phone(board, at, size); w = f"{name}-{size[0]}"; g.wait_for_timeout(1800 if SHOTS else 100); snap(g, w)
                 for tab in ("tailor", "card", "results"):
-                    g.click(f"nav a[href='#/{tab}']"); g.wait_for_selector(f"main[data-screen={tab}]"); g.wait_for_timeout(450); snap(g, f"{w}-{tab}")
+                    g.click(f"nav a[href='#/{tab}']"); g.wait_for_selector(f"body[data-at={tab}]"); g.wait_for_timeout(1800 if SHOTS else 80); snap(g, f"{w}-{tab}")
                 if board["picks"]:
-                    g.click("nav a[href='#/card']"); g.wait_for_selector(".wall"); g.wait_for_timeout(450); g.click(".wall .pick >> nth=9"); g.wait_for_selector("dialog[open]"); g.wait_for_timeout(1300 if SHOTS else 450); snap(g, f"{w}-match")
-                    g.keyboard.press("Escape"); g.wait_for_timeout(500); assert g.url.endswith("#/card") and not g.query_selector("dialog[open]"), g.url
-                    g.click(".wall .pick >> nth=9"); g.wait_for_timeout(500); g.go_back(); g.wait_for_timeout(500); assert not g.query_selector("dialog[open]"), "back closes the match"
+                    g.click("nav a[href='#/card']"); g.click("[data-row] >> nth=9"); assert g.locator(".row.open").count() == 1 and g.get_attribute("[data-row] >> nth=9", "aria-expanded") == "true"
+                    g.wait_for_timeout(400); g.click(".row.open .btn.quiet"); g.wait_for_selector(".full"); g.wait_for_timeout(500 if SHOTS else 60); snap(g, f"{w}-match")
+                    g.go_back(); g.wait_for_selector(".row.open"); assert g.url.endswith("#/card") and g.evaluate("(() => { const r = document.querySelector('.row.open').getBoundingClientRect(), m = document.querySelector('main').getBoundingClientRect(); return r.bottom > m.top && r.top < m.bottom })()"), "back returns to the same place"
+                    g.click(".row.open .btn.quiet"); g.wait_for_selector(".full"); g.keyboard.press("Escape"); g.wait_for_selector(".row.open")
                 g.context.close()
 
-        # Today: seven to swipe through; and when there aren't six it says so
-        g = phone(BOARD); assert g.locator(".slide").count() == 7; g.click(".pips button >> nth=3"); g.wait_for_timeout(900); assert g.inner_text("#name") == "The Six" and g.evaluate("Math.round(document.querySelector('.deck').scrollLeft / innerWidth)") == 3
-        g = phone(awkward(BOARD)); assert "Only 4 today" in g.inner_text(".deck")
+        # Today: One Fifty and The Six; and when there aren't six it says so. Turning the orbit opens the next line.
+        g = phone(BOARD); assert g.locator(".row").count() == 7 and "The Six" in g.inner_text("main")
+        s = g.locator("#stage").bounding_box(); x, y = s["x"] + s["width"] / 2, s["y"] + s["height"] / 2
+        g.mouse.move(x, y); g.mouse.down(); g.mouse.move(x - 150, y, steps=8); g.mouse.up(); assert "open" not in (g.get_attribute(".row >> nth=0", "class") or "") and g.locator(".row.open").count() == 1, "turning the orbit"
+        g = phone(awkward(BOARD)); assert "only 4 good enough today" in g.inner_text("main")
 
-        # Tailor from start to finish: turn the odds, switch a kind off, say it, swap, remove, stake, keep, share, and a friend opening the link
-        g = phone(BOARD); g.click("nav a[href='#/tailor']"); g.wait_for_selector(".legs"); g.wait_for_timeout(500)
-        num = lambda: float(g.inner_text("#total").replace(",", ""))
-        a = num(); g.focus(".ruler"); [g.keyboard.press("PageUp") for _ in range(3)]; g.wait_for_timeout(500); assert num() > a * 1.8, (a, num())
-        g.click("[data-kind=corners]"); assert "corner" not in g.inner_text(".legs") and g.get_attribute("[data-kind=corners]", "aria-pressed") == "false"
-        g.fill("#ask", "8 odds, no bookings"); g.keyboard.press("Enter"); g.wait_for_timeout(300); assert 7 < num() < 9.5 and "booking" not in g.inner_text(".legs") and g.get_attribute("[data-kind=cards]", "aria-pressed") == "false"
-        n = g.locator("[data-drop]").count(); g.click("[data-swap='0']"); g.click("[data-drop='0']"); assert g.locator("[data-drop]").count() == n - 1
+        # Tailor from start to finish: turn the dial, switch a kind off, say it, swap, remove, stake, keep, share, and a friend opening the link
+        g = phone(BOARD); g.click("nav a[href='#/tailor']"); g.wait_for_selector("#cut .row"); g.wait_for_timeout(500)
+        num = lambda: float(g.inner_text(".big").replace(",", ""))
+        a = num(); g.focus("#stage"); [g.keyboard.press("PageUp") for _ in range(3)]; g.wait_for_timeout(700); assert num() > a * 1.8, (a, num())
+        up = num(); g.mouse.move(x + 110, y - 60); g.mouse.down(); g.mouse.move(x + 125, y + 10, steps=6); g.mouse.up(); g.wait_for_timeout(700); assert num() > up, ("turning the dial", up, num())
+        g.click("[data-kind=corners]"); assert "corner" not in g.inner_text("#cut") and g.get_attribute("[data-kind=corners]", "aria-pressed") == "false"
+        g.fill("#ask", "8 odds, no bookings"); g.keyboard.press("Enter"); g.wait_for_timeout(700); assert 7 < num() < 9.5 and "booking" not in g.inner_text("#cut") and g.get_attribute("[data-kind=cards]", "aria-pressed") == "false"
+        n = g.locator("[data-drop]").count(); g.click("[data-swap='0']"); g.click("[data-drop='0']"); g.wait_for_timeout(600); assert g.locator("[data-drop]").count() == n - 1
         g.fill("#stake", "500"); back = int(g.inner_text(".pays output").strip("₦").replace(",", "")); assert abs(back - 500 * num()) <= 3, (back, num())
-        g.click("[data-keep]"); assert g.locator(".kept details").count() == 1; g.click("[data-share]"); g.wait_for_timeout(150); text = g.evaluate("navigator.clipboard.readText()"); assert "Nod" in text, text
-        link = text.split("\n")[-1]; f = phone(BOARD); f.goto(link); f.reload(); f.wait_for_selector(".legs"); f.wait_for_timeout(500); assert f.locator("[data-drop]").count() == n - 1; snap(f, "shared")
-        for ask, want in (("only mls", "Nothing fits"), ("100000 odds", "Closest"), ("30 matches", "Only")): g.fill("#ask", ask); g.keyboard.press("Enter"); g.wait_for_timeout(200); assert want in g.inner_text("#cut"), (ask, g.inner_text("#cut")[:200])
-        g.fill("#ask", "<img src=x onerror=alert(1)>"); g.keyboard.press("Enter"); assert not g.query_selector("#main img")
-        g.click("[data-get]"); g.wait_for_selector("#get[open]"); snap(g, "get")
+        g.click("[data-keep]"); assert g.locator("details").count() == 1; g.click("[data-share]"); g.wait_for_timeout(150); text = g.evaluate("navigator.clipboard.readText()"); assert "Nod" in text, text
+        link = text.split("\n")[-1]; f = phone(BOARD); f.goto(link); f.reload(); f.wait_for_selector("#cut .row"); f.wait_for_timeout(500); assert f.locator("[data-drop]").count() == n - 1 and "Shared with you" in f.inner_text("main"); snap(f, "shared")
+        for ask, want in (("only mls", "Nothing fits"), ("100000 odds", "closest"), ("30 matches", "Only")): g.fill("#ask", ask); g.keyboard.press("Enter"); g.wait_for_timeout(200); assert want in g.inner_text("#cut"), (ask, g.inner_text("#cut")[:200])
+        g.fill("#ask", "<img src=x onerror=alert(1)>"); g.keyboard.press("Enter"); assert not g.query_selector("main img")
+        g.wait_for_timeout(2800); g.click("[data-get]"); g.wait_for_selector("#get[open]"); snap(g, "get")
 
         # without a connection it still opens
         g = phone(None, service_workers="allow"); g.evaluate("navigator.serviceWorker.ready"); g.reload(); g.wait_for_selector("#main > *"); g.wait_for_timeout(600); g.context.set_offline(True); srv.shutdown(); srv.server_close()

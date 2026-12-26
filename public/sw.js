@@ -1,5 +1,5 @@
 // Opens instantly and works without a connection: the app from the phone, the picks from the network when there is one.
-const V = "nod-2", SHELL = ["/", "/app.css", "/js/app.js", "/js/ui.js", "/js/screens.js", "/js/match.js", "/js/shape.js", "/js/tailor.js", "/font/text.woff2", "/font/text-ext.woff2", "/icon.svg", "/manifest.webmanifest"];
+const V = "nod-3", SHELL = ["/", "/app.css", "/js/app.js", "/js/ui.js", "/js/screens.js", "/js/match.js", "/js/core.js", "/js/tailor.js", "/font/wide.woff2", "/font/text.woff2", "/font/text-ext.woff2", "/icon.svg", "/manifest.webmanifest"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== V).map((x) => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", (e) => {

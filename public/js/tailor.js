@@ -20,6 +20,9 @@ const KINDS = [
   { id: "halves", say: "half-time bets", re: /\b(half[- ]?time|first half|second half|1st half|2nd half|halves|ht)\b/, is: (c) => /^h[12]_|half|halves|either/.test(c.bet) },
 ];
 
+// the five things a claim can be about, for the switches on the screen
+export const about = (c) => (/corner/.test(c.bet) ? "corners" : /card/.test(c.bet) ? "cards" : /^(shots|sot|fouls)/.test(c.bet) ? "shots" : /goal|over|under|both|first_/.test(c.bet) ? "goals" : "result");
+
 const LEAGUES = {
   "Premier League": ["premier league", "epl", "premiership", "prem"], "La Liga": ["la liga", "laliga", "spain", "spanish"], "Serie A": ["serie a", "italy", "italian"],
   Bundesliga: ["bundesliga", "germany", "german"], "Ligue 1": ["ligue 1", "ligue one", "france", "french"], Eredivisie: ["eredivisie", "holland", "netherlands", "dutch"],
