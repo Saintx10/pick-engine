@@ -1,6 +1,6 @@
 {
  "day": "2026-12-26",
- "made": "2026-12-26T01:32+01:00",
+ "made": "2026-12-26T01:47+01:00",
  "picks": [
   {
    "id": "401878737",
@@ -2062,6 +2062,295 @@
    "made": "2026-12-26T01:34+01:00"
   },
   {
+   "id": "401880074",
+   "kickoff": "2026-12-26T16:00+01:00",
+   "league": "Championship",
+   "slug": "eng.2",
+   "home": "Cardiff City",
+   "away": "Millwall",
+   "club_h": "Cardiff",
+   "club_a": "Millwall",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/soccer/500/347.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/soccer/500/391.png",
+   "pick": "Cardiff City or draw",
+   "bet": "home_draw",
+   "about": "result",
+   "market": {
+    "id": "10",
+    "line": "",
+    "pick": "Home or Draw"
+   },
+   "firm": true,
+   "score": "1-1",
+   "odds": 1.36,
+   "why": [
+    "It rates Cardiff City above the usual side in this competition (last 6 matches: won 3, drew 1, lost 2, scored 12, let in 12)",
+    "Cardiff City are at home",
+    "It has seen many matches like this one before, and that is how they usually went"
+   ],
+   "against": [
+    "The bookmakers lean the other way"
+   ],
+   "changes_if": [],
+   "standing": [
+    "home_draw",
+    "home_away",
+    "goals_over15",
+    "goals_under35",
+    "goals_under45",
+    "home_over05",
+    "home_under25",
+    "away_over05",
+    "away_under15",
+    "away_under25",
+    "h1_home_draw",
+    "h1_draw_away",
+    "h1_over05",
+    "h1_under15",
+    "h2_home_draw",
+    "h2_over05",
+    "home_either",
+    "corners_over75",
+    "corners_over85",
+    "corners_over95",
+    "corners_under115",
+    "home_corners_over35",
+    "home_corners_over45",
+    "away_corners_over35",
+    "away_corners_under55",
+    "cards_over25",
+    "cards_under45",
+    "cards_under55",
+    "home_cards_under25",
+    "away_cards_over15",
+    "away_cards_under25",
+    "sot_under95",
+    "fouls_under235",
+    "fouls_under255",
+    "h1_corners_over35",
+    "h1_corners_under55",
+    "h1_cards_over05",
+    "h1_cards_under25"
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "William Fish",
+      "why": "out of the squad lately"
+     }
+    ],
+    "a": [
+     {
+      "name": "Daniel Kelly",
+      "why": "out of the squad lately"
+     }
+    ]
+   },
+   "watch": {
+    "h": "Jack Moylan",
+    "a": "Kyrell Lisbie"
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-26T01:48+01:00"
+  },
+  {
+   "id": "401878300",
+   "kickoff": "2026-12-26T16:00+01:00",
+   "league": "Scottish Premiership",
+   "slug": "sco.1",
+   "home": "Falkirk",
+   "away": "Dundee United",
+   "club_h": "Falkirk",
+   "club_a": "Dundee United",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/soccer/500/254.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/soccer/500/264.png",
+   "pick": "Falkirk under 1.5 goals",
+   "bet": "home_under15",
+   "about": "goals",
+   "market": {
+    "id": "19",
+    "line": "total=1.5",
+    "pick": "Under 1.5"
+   },
+   "firm": true,
+   "score": "1-1",
+   "odds": 1.75,
+   "why": [
+    "It rates Falkirk below the usual side in this competition (last 6 matches: won 1, drew 3, lost 2, scored 6, let in 7)",
+    "It has seen many matches like this one before, and that is how they usually went"
+   ],
+   "against": [
+    "The bookmakers lean the other way",
+    "It rates Dundee United below the usual side in this competition (last 6 matches: won 3, drew 0, lost 3, scored 9, let in 13)",
+    "Falkirk are at home"
+   ],
+   "changes_if": [],
+   "standing": [
+    "home_draw",
+    "home_away",
+    "goals_over15",
+    "goals_under35",
+    "goals_under45",
+    "home_over05",
+    "home_under15",
+    "home_under25",
+    "away_over05",
+    "away_under15",
+    "away_under25",
+    "h1_home_draw",
+    "h1_draw_away",
+    "h1_over05",
+    "h1_under15",
+    "h2_home_draw",
+    "h2_draw_away",
+    "h2_over05",
+    "goal_each_half",
+    "corners_over75",
+    "corners_over85",
+    "corners_under115",
+    "home_corners_over35",
+    "home_corners_under55",
+    "away_corners_over35",
+    "away_corners_under55",
+    "cards_over25",
+    "cards_over35",
+    "cards_under45",
+    "cards_under55",
+    "home_cards_over15",
+    "home_cards_under25",
+    "away_cards_over15",
+    "away_cards_under25",
+    "shots_over225",
+    "sot_over75",
+    "fouls_over215",
+    "fouls_under255",
+    "h1_corners_over35",
+    "h1_corners_under55",
+    "h1_cards_over05",
+    "h1_cards_under15",
+    "h1_cards_under25"
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Finley Barbrook",
+      "why": "out of the squad lately"
+     },
+     {
+      "name": "Liam Henderson",
+      "why": "out of the squad lately"
+     }
+    ],
+    "a": []
+   },
+   "watch": {
+    "h": "Jacob Murrell",
+    "a": "Jesse Randall"
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-26T01:48+01:00"
+  },
+  {
+   "id": "401879196",
+   "kickoff": "2026-12-26T16:00+01:00",
+   "league": "Premier League",
+   "slug": "eng.1",
+   "home": "Ipswich Town",
+   "away": "Brentford",
+   "club_h": "Ipswich",
+   "club_a": "Brentford",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
+   "pick": "Brentford or draw",
+   "bet": "draw_away",
+   "about": "result",
+   "market": {
+    "id": "10",
+    "line": "",
+    "pick": "Draw or Away"
+   },
+   "firm": true,
+   "score": "1-2",
+   "odds": 1.2,
+   "why": [
+    "It rates Brentford above the usual side in this competition (last 6 matches: won 3, drew 2, lost 1, scored 13, let in 6)",
+    "It rates Ipswich Town below the usual side in this competition (last 6 matches: won 0, drew 1, lost 5, scored 3, let in 15)",
+    "It has seen many matches like this one before, and that is how they usually went"
+   ],
+   "against": [
+    "Ipswich Town are at home"
+   ],
+   "changes_if": [],
+   "standing": [
+    "home_away",
+    "draw_away",
+    "goals_over15",
+    "goals_over25",
+    "goals_under35",
+    "goals_under45",
+    "home_over05",
+    "home_under15",
+    "home_under25",
+    "away_over05",
+    "away_under25",
+    "h1_draw_away",
+    "h1_over05",
+    "h1_under15",
+    "h2_draw_away",
+    "h2_over05",
+    "goal_each_half",
+    "away_either",
+    "corners_over75",
+    "corners_over85",
+    "corners_under115",
+    "home_corners_over35",
+    "home_corners_under55",
+    "away_corners_over35",
+    "away_corners_over45",
+    "cards_over25",
+    "cards_under45",
+    "cards_under55",
+    "home_cards_over15",
+    "home_cards_under25",
+    "away_cards_over15",
+    "away_cards_under25",
+    "shots_over225",
+    "sot_over75",
+    "sot_under95",
+    "fouls_under235",
+    "fouls_under255",
+    "first_away",
+    "h1_corners_over35",
+    "h1_corners_under55",
+    "h1_cards_over05",
+    "h1_cards_under15",
+    "h1_cards_under25"
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Exequiel Palacios",
+      "why": "Hamstring injury - Unknown return date"
+     }
+    ],
+    "a": [
+     {
+      "name": "Caoimhín Kelleher",
+      "why": "Suspended until 30 Dec"
+     }
+    ]
+   },
+   "watch": {
+    "h": "Julio Enciso",
+    "a": "Jaidon Anthony"
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-26T01:48+01:00"
+  },
+  {
    "id": "401878902",
    "kickoff": "2026-12-26T18:15+01:00",
    "league": "Belgian Pro League",
@@ -2564,6 +2853,102 @@
    "result": null,
    "final": null,
    "made": "2026-12-26T01:34+01:00"
+  },
+  {
+   "id": "401878732",
+   "kickoff": "2026-12-26T21:00+01:00",
+   "league": "Premier League",
+   "slug": "eng.1",
+   "home": "Newcastle United",
+   "away": "Manchester City",
+   "club_h": "Newcastle",
+   "club_a": "Man City",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
+   "pick": "Manchester City or draw",
+   "bet": "draw_away",
+   "about": "result",
+   "market": {
+    "id": "10",
+    "line": "",
+    "pick": "Draw or Away"
+   },
+   "firm": true,
+   "score": "1-2",
+   "odds": 1.29,
+   "why": [
+    "It rates Manchester City above the usual side in this competition (last 6 matches: won 3, drew 2, lost 1, scored 14, let in 7)",
+    "It has seen many matches like this one before, and that is how they usually went"
+   ],
+   "against": [
+    "It rates Newcastle United above the usual side in this competition (last 6 matches: won 4, drew 1, lost 1, scored 12, let in 5)",
+    "The bookmakers lean the other way",
+    "Newcastle United are at home"
+   ],
+   "changes_if": [
+    "Manchester City play below themselves"
+   ],
+   "standing": [
+    "home_away",
+    "draw_away",
+    "goals_over15",
+    "goals_under35",
+    "goals_under45",
+    "home_over05",
+    "home_under15",
+    "home_under25",
+    "away_over05",
+    "away_under25",
+    "h1_home_draw",
+    "h1_draw_away",
+    "h1_over05",
+    "h1_under15",
+    "h2_draw_away",
+    "h2_over05",
+    "goal_each_half",
+    "away_either",
+    "corners_over75",
+    "corners_over85",
+    "corners_under105",
+    "corners_under115",
+    "home_corners_over35",
+    "home_corners_under45",
+    "home_corners_under55",
+    "away_corners_over35",
+    "cards_over25",
+    "cards_over35",
+    "cards_under55",
+    "home_cards_over15",
+    "away_cards_over15",
+    "away_cards_under25",
+    "shots_over225",
+    "sot_over75",
+    "sot_under95",
+    "fouls_under235",
+    "fouls_under255",
+    "first_away",
+    "h1_corners_over35",
+    "h1_corners_under45",
+    "h1_corners_under55",
+    "h1_cards_over05",
+    "h1_cards_under25"
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Amar Dedic",
+      "why": "out of the squad lately"
+     }
+    ],
+    "a": []
+   },
+   "watch": {
+    "h": "Harvey Barnes",
+    "a": "Erling Haaland"
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-26T01:48+01:00"
   }
  ]
 }
