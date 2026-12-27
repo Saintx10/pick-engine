@@ -2364,7 +2364,8 @@
       "Over 0.5"
      ],
      "odds": 1.13,
-     "weight": 208
+     "weight": 208,
+     "result": "won"
     },
     {
      "bet": "home_draw",
@@ -2376,7 +2377,8 @@
       "Home or Draw"
      ],
      "odds": 1.17,
-     "weight": 227
+     "weight": 227,
+     "result": "won"
     },
     {
      "bet": "h1_home_draw",
@@ -2388,7 +2390,8 @@
       "Home or Draw"
      ],
      "odds": 1.16,
-     "weight": 247
+     "weight": 247,
+     "result": "won"
     },
     {
      "bet": "h2_home_draw",
@@ -2400,7 +2403,8 @@
       "Home or Draw"
      ],
      "odds": 1.19,
-     "weight": 251
+     "weight": 251,
+     "result": "won"
     },
     {
      "bet": "home_corners_over35",
@@ -2412,7 +2416,8 @@
       "Over 3.5"
      ],
      "odds": 1.17,
-     "weight": 293
+     "weight": 293,
+     "result": "won"
     },
     {
      "bet": "away_corners_under55",
@@ -2424,7 +2429,8 @@
       "Under 5.5"
      ],
      "odds": 1.25,
-     "weight": 352
+     "weight": 352,
+     "result": "won"
     },
     {
      "bet": "home_either",
@@ -2436,7 +2442,8 @@
       "Yes"
      ],
      "odds": 1.32,
-     "weight": 375
+     "weight": 375,
+     "result": "won"
     },
     {
      "bet": "away_under15",
@@ -2448,7 +2455,8 @@
       "Under 1.5"
      ],
      "odds": 1.26,
-     "weight": 421
+     "weight": 421,
+     "result": "won"
     },
     {
      "bet": "corners_home",
@@ -2460,7 +2468,8 @@
       "Home"
      ],
      "odds": 1.5,
-     "weight": 506
+     "weight": 506,
+     "result": "won"
     },
     {
      "bet": "home",
@@ -2472,7 +2481,8 @@
       "Home"
      ],
      "odds": 1.6,
-     "weight": 575
+     "weight": 575,
+     "result": "won"
     },
     {
      "bet": "first_home",
@@ -2484,7 +2494,8 @@
       "Home"
      ],
      "odds": 1.5,
-     "weight": 601
+     "weight": 601,
+     "result": "won"
     },
     {
      "bet": "away_corners_under45",
@@ -2496,7 +2507,8 @@
       "Under 4.5"
      ],
      "odds": 1.5,
-     "weight": 604
+     "weight": 604,
+     "result": "won"
     }
    ],
    "clubs": {
@@ -2548,8 +2560,8 @@
     "h": "Tiago Araújo",
     "a": "Snayder Porozo"
    },
-   "result": null,
-   "final": null,
+   "result": "won",
+   "final": "3-0",
    "made": "2026-12-27T00:15+01:00",
    "late": {
     "stands": true,
