@@ -2701,7 +2701,8 @@
       "Under 2.5"
      ],
      "odds": 1.11,
-     "weight": 155
+     "weight": 155,
+     "result": "won"
     },
     {
      "bet": "goals_under45",
@@ -2713,7 +2714,8 @@
       "Under 4.5"
      ],
      "odds": 1.13,
-     "weight": 166
+     "weight": 166,
+     "result": "won"
     },
     {
      "bet": "h2_draw_away",
@@ -2725,7 +2727,8 @@
       "Draw or Away"
      ],
      "odds": 1.33,
-     "weight": 359
+     "weight": 359,
+     "result": "lost"
     },
     {
      "bet": "h1_draw_away",
@@ -2737,7 +2740,8 @@
       "Draw or Away"
      ],
      "odds": 1.28,
-     "weight": 382
+     "weight": 382,
+     "result": "won"
     },
     {
      "bet": "goals_under35",
@@ -2749,7 +2753,8 @@
       "Under 3.5"
      ],
      "odds": 1.37,
-     "weight": 383
+     "weight": 383,
+     "result": "won"
     },
     {
      "bet": "draw_away",
@@ -2761,7 +2766,8 @@
       "Draw or Away"
      ],
      "odds": 1.37,
-     "weight": 398
+     "weight": 398,
+     "result": "lost"
     },
     {
      "bet": "home_under15",
@@ -2773,7 +2779,8 @@
       "Under 1.5"
      ],
      "odds": 1.47,
-     "weight": 495
+     "weight": 495,
+     "result": "lost"
     },
     {
      "bet": "home_corners_under55",
@@ -2785,7 +2792,8 @@
       "Under 5.5"
      ],
      "odds": 1.71,
-     "weight": 575
+     "weight": 575,
+     "result": "won"
     },
     {
      "bet": "h2_under15",
@@ -2797,7 +2805,8 @@
       "Under 1.5"
      ],
      "odds": 1.73,
-     "weight": 653
+     "weight": 653,
+     "result": "lost"
     }
    ],
    "clubs": {
@@ -2864,8 +2873,8 @@
     "h": "Simion Michez",
     "a": "Anosike Ementa"
    },
-   "result": null,
-   "final": null,
+   "result": "lost",
+   "final": "2-1",
    "made": "2026-12-27T00:15+01:00",
    "late": {
     "stands": true,
