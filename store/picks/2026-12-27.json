@@ -94,7 +94,8 @@
       "Under 2.5"
      ],
      "odds": 1.07,
-     "weight": 74
+     "weight": 74,
+     "result": "won"
     },
     {
      "bet": "home_over05",
@@ -106,7 +107,8 @@
       "Over 0.5"
      ],
      "odds": 1.1,
-     "weight": 170
+     "weight": 170,
+     "result": "won"
     },
     {
      "bet": "home_draw",
@@ -118,7 +120,8 @@
       "Home or Draw"
      ],
      "odds": 1.17,
-     "weight": 172
+     "weight": 172,
+     "result": "won"
     },
     {
      "bet": "goals_under45",
@@ -130,7 +133,8 @@
       "Under 4.5"
      ],
      "odds": 1.24,
-     "weight": 208
+     "weight": 208,
+     "result": "won"
     },
     {
      "bet": "h1_home_draw",
@@ -142,7 +146,8 @@
       "Home or Draw"
      ],
      "odds": 1.17,
-     "weight": 227
+     "weight": 227,
+     "result": "won"
     },
     {
      "bet": "h2_home_draw",
@@ -154,7 +159,8 @@
       "Home or Draw"
      ],
      "odds": 1.19,
-     "weight": 227
+     "weight": 227,
+     "result": "won"
     },
     {
      "bet": "away_under15",
@@ -166,7 +172,8 @@
       "Under 1.5"
      ],
      "odds": 1.33,
-     "weight": 288
+     "weight": 288,
+     "result": "won"
     },
     {
      "bet": "away_corners_under55",
@@ -178,7 +185,8 @@
       "Under 5.5"
      ],
      "odds": 1.31,
-     "weight": 305
+     "weight": 305,
+     "result": "lost"
     },
     {
      "bet": "home_either",
@@ -190,7 +198,8 @@
       "Yes"
      ],
      "odds": 1.29,
-     "weight": 328
+     "weight": 328,
+     "result": "won"
     },
     {
      "bet": "home_corners_over45",
@@ -202,7 +211,8 @@
       "Over 4.5"
      ],
      "odds": 1.25,
-     "weight": 375
+     "weight": 375,
+     "result": "won"
     },
     {
      "bet": "goals_under35",
@@ -214,7 +224,8 @@
       "Under 3.5"
      ],
      "odds": 1.6,
-     "weight": 429
+     "weight": 429,
+     "result": "won"
     },
     {
      "bet": "first_home",
@@ -226,7 +237,8 @@
       "Home"
      ],
      "odds": 1.49,
-     "weight": 460
+     "weight": 460,
+     "result": "won"
     },
     {
      "bet": "h1_under15",
@@ -238,7 +250,8 @@
       "Under 1.5"
      ],
      "odds": 1.65,
-     "weight": 481
+     "weight": 481,
+     "result": "won"
     },
     {
      "bet": "home",
@@ -250,7 +263,8 @@
       "Home"
      ],
      "odds": 1.58,
-     "weight": 501
+     "weight": 501,
+     "result": "won"
     },
     {
      "bet": "away_corners_under45",
@@ -262,7 +276,8 @@
       "Under 4.5"
      ],
      "odds": 1.57,
-     "weight": 504
+     "weight": 504,
+     "result": "lost"
     },
     {
      "bet": "home_over15",
@@ -274,7 +289,8 @@
       "Over 1.5"
      ],
      "odds": 1.5,
-     "weight": 590
+     "weight": 590,
+     "result": "lost"
     },
     {
      "bet": "home_corners_over55",
@@ -286,7 +302,8 @@
       "Over 5.5"
      ],
      "odds": 1.47,
-     "weight": 633
+     "weight": 633,
+     "result": "lost"
     }
    ],
    "clubs": {
@@ -336,8 +353,8 @@
     "h": "Cláudio Braga",
     "a": "Owen Elding"
    },
-   "result": null,
-   "final": null,
+   "result": "won",
+   "final": "1-0",
    "made": "2026-12-27T00:15+01:00",
    "late": {
     "stands": true,
@@ -1204,7 +1221,7 @@
       "total=0.5",
       "Over 0.5"
      ],
-     "odds": 1.06,
+     "odds": 1.05,
      "weight": 116
     },
     {
@@ -1216,7 +1233,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.12,
+     "odds": 1.11,
      "weight": 208
     },
     {
@@ -1252,7 +1269,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.2,
+     "odds": 1.19,
      "weight": 241
     },
     {
@@ -1288,7 +1305,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.14,
+     "odds": 1.13,
      "weight": 314
     },
     {
@@ -1312,7 +1329,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.32,
+     "odds": 1.31,
      "weight": 421
     },
     {
@@ -1336,7 +1353,7 @@
       "goalnr=1",
       "Home"
      ],
-     "odds": 1.39,
+     "odds": 1.38,
      "weight": 470
     },
     {
@@ -1348,7 +1365,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.33,
+     "odds": 1.32,
      "weight": 470
     },
     {
@@ -1372,7 +1389,7 @@
       "",
       "Home"
      ],
-     "odds": 1.4,
+     "odds": 1.38,
      "weight": 575
     },
     {
@@ -1960,7 +1977,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.65,
+     "odds": 1.68,
      "weight": 521
     }
    ],
@@ -2661,7 +2678,7 @@
       "",
       "Draw or Away"
      ],
-     "odds": 1.11,
+     "odds": 1.1,
      "weight": 137
     },
     {
@@ -2673,7 +2690,7 @@
       "",
       "Draw or Away"
      ],
-     "odds": 1.14,
+     "odds": 1.13,
      "weight": 155
     },
     {
@@ -2721,7 +2738,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.21,
+     "odds": 1.2,
      "weight": 267
     },
     {
@@ -2733,7 +2750,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.22,
+     "odds": 1.2,
      "weight": 309
     },
     {
@@ -2793,7 +2810,7 @@
       "goalnr=1",
       "Away"
      ],
-     "odds": 1.33,
+     "odds": 1.31,
      "weight": 369
     },
     {
@@ -2805,7 +2822,7 @@
       "",
       "Away"
      ],
-     "odds": 1.42,
+     "odds": 1.4,
      "weight": 374
     },
     {
@@ -2817,7 +2834,7 @@
       "total=2.5",
       "Under 2.5"
      ],
-     "odds": 1.24,
+     "odds": 1.27,
      "weight": 375
     },
     {
@@ -2841,7 +2858,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.48,
+     "odds": 1.46,
      "weight": 429
     },
     {
@@ -2853,7 +2870,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.46,
+     "odds": 1.45,
      "weight": 445
     },
     {
@@ -2901,7 +2918,7 @@
       "total=2.5",
       "Over 2.5"
      ],
-     "odds": 1.59,
+     "odds": 1.6,
      "weight": 632
     }
    ],
@@ -3026,5 +3043,5 @@
    "odds": 1.59
   }
  },
- "priced": "2026-12-27T14:30+01:00"
+ "priced": "2026-12-27T15:00+01:00"
 }
