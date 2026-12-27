@@ -481,7 +481,8 @@
       "Under 2.5"
      ],
      "odds": 1.14,
-     "weight": 149
+     "weight": 149,
+     "result": "won"
     },
     {
      "bet": "home_over05",
@@ -493,7 +494,8 @@
       "Over 0.5"
      ],
      "odds": 1.13,
-     "weight": 227
+     "weight": 227,
+     "result": "won"
     },
     {
      "bet": "home_draw",
@@ -505,7 +507,8 @@
       "Home or Draw"
      ],
      "odds": 1.29,
-     "weight": 277
+     "weight": 277,
+     "result": "won"
     },
     {
      "bet": "h1_home_draw",
@@ -517,7 +520,8 @@
       "Home or Draw"
      ],
      "odds": 1.25,
-     "weight": 288
+     "weight": 288,
+     "result": "won"
     },
     {
      "bet": "h2_home_draw",
@@ -529,7 +533,8 @@
       "Home or Draw"
      ],
      "odds": 1.29,
-     "weight": 288
+     "weight": 288,
+     "result": "lost"
     },
     {
      "bet": "home_either",
@@ -541,7 +546,8 @@
       "Yes"
      ],
      "odds": 1.44,
-     "weight": 445
+     "weight": 445,
+     "result": "won"
     },
     {
      "bet": "away_under15",
@@ -553,7 +559,8 @@
       "Under 1.5"
      ],
      "odds": 1.56,
-     "weight": 458
+     "weight": 458,
+     "result": "lost"
     },
     {
      "bet": "corners_home",
@@ -565,7 +572,8 @@
       "Home"
      ],
      "odds": 1.6,
-     "weight": 548
+     "weight": 548,
+     "result": "won"
     },
     {
      "bet": "first_home",
@@ -577,7 +585,8 @@
       "Home"
      ],
      "odds": 1.68,
-     "weight": 563
+     "weight": 563,
+     "result": "won"
     },
     {
      "bet": "both",
@@ -589,7 +598,8 @@
       "Yes"
      ],
      "odds": 1.48,
-     "weight": 662
+     "weight": 662,
+     "result": "won"
     },
     {
      "bet": "home",
@@ -601,7 +611,8 @@
       "Home"
      ],
      "odds": 1.94,
-     "weight": 681
+     "weight": 681,
+     "result": "lost"
     }
    ],
    "clubs": {
@@ -650,8 +661,8 @@
     "h": "Mihajlo Cvetkovic",
     "a": "Samed Bazdar"
    },
-   "result": null,
-   "final": null,
+   "result": "won",
+   "final": "2-2",
    "made": "2026-12-27T00:15+01:00",
    "late": {
     "stands": true,
@@ -1138,7 +1149,7 @@
    },
    "firm": true,
    "score": "2-0",
-   "odds": 1.43,
+   "odds": 1.45,
    "odds_made": 1.44,
    "why": [
     "It rates Lommel SK below the usual side in this competition (last 6 matches: won 1, drew 3, lost 2, scored 9, let in 9)",
@@ -1233,7 +1244,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.11,
+     "odds": 1.1,
      "weight": 208
     },
     {
@@ -1257,7 +1268,7 @@
       "total=5.5",
       "Under 5.5"
      ],
-     "odds": 1.21,
+     "odds": 1.22,
      "weight": 239
     },
     {
@@ -1269,7 +1280,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.18,
+     "odds": 1.17,
      "weight": 241
     },
     {
@@ -1281,7 +1292,7 @@
       "",
       "Home"
      ],
-     "odds": 1.28,
+     "odds": 1.29,
      "weight": 308
     },
     {
@@ -1317,7 +1328,7 @@
       "total=4.5",
       "Under 4.5"
      ],
-     "odds": 1.43,
+     "odds": 1.45,
      "weight": 409
     },
     {
@@ -1329,7 +1340,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.3,
+     "odds": 1.28,
      "weight": 421
     },
     {
@@ -1353,7 +1364,7 @@
       "goalnr=1",
       "Home"
      ],
-     "odds": 1.37,
+     "odds": 1.36,
      "weight": 470
     },
     {
@@ -1377,7 +1388,7 @@
       "total=5.5",
       "Over 5.5"
      ],
-     "odds": 1.41,
+     "odds": 1.4,
      "weight": 473
     },
     {
@@ -1389,7 +1400,7 @@
       "",
       "Home"
      ],
-     "odds": 1.36,
+     "odds": 1.35,
      "weight": 575
     },
     {
@@ -1401,7 +1412,7 @@
       "total=3.5",
       "Under 3.5"
      ],
-     "odds": 1.88,
+     "odds": 1.9,
      "weight": 682
     }
    ],
@@ -1588,7 +1599,7 @@
       "total=2.5",
       "Under 2.5"
      ],
-     "odds": 1.05,
+     "odds": 1.06,
      "weight": 98
     },
     {
@@ -1600,7 +1611,7 @@
       "total=2.5",
       "Under 2.5"
      ],
-     "odds": 1.21,
+     "odds": 1.2,
      "weight": 227
     },
     {
@@ -1612,7 +1623,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.2,
+     "odds": 1.21,
      "weight": 247
     },
     {
@@ -1624,7 +1635,7 @@
       "total=0.5",
       "Over 0.5"
      ],
-     "odds": 1.24,
+     "odds": 1.25,
      "weight": 267
     },
     {
@@ -1636,7 +1647,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.25,
+     "odds": 1.26,
      "weight": 288
     },
     {
@@ -1648,7 +1659,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.24,
+     "odds": 1.25,
      "weight": 288
     },
     {
@@ -1696,7 +1707,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.29,
+     "odds": 1.3,
      "weight": 352
     },
     {
@@ -1732,7 +1743,7 @@
       "total=4.5",
       "Under 4.5"
      ],
-     "odds": 1.45,
+     "odds": 1.44,
      "weight": 458
     },
     {
@@ -1744,7 +1755,7 @@
       "total=4.5",
       "Over 4.5"
      ],
-     "odds": 1.47,
+     "odds": 1.48,
      "weight": 521
     },
     {
@@ -1873,7 +1884,62 @@
    },
    "result": null,
    "final": null,
-   "made": "2026-12-27T00:15+01:00"
+   "made": "2026-12-27T00:15+01:00",
+   "late": {
+    "stands": true,
+    "now_says": "Under 3.5 goals",
+    "bet": "goals_under35",
+    "why": [
+     "How Santa Clara play: they foul a lot (2nd in the league for it) and collect many bookings (2nd in the league for it)",
+     "It has seen many matches like this one before, and that is how they usually went"
+    ],
+    "against": [
+     "Estrela travel about 1400 km"
+    ],
+    "missing": {
+     "h": [
+      {
+       "name": "Lucas Soares",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Tiago Ribeiro",
+       "why": "on the bench"
+      },
+      {
+       "name": "Gonçalo Paciência",
+       "why": "on the bench"
+      },
+      {
+       "name": "Vinícius Lopes",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Daniel Borges",
+       "why": "on the bench"
+      }
+     ],
+     "a": [
+      {
+       "name": "Max Scholze",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Santiago Serra",
+       "why": "on the bench"
+      },
+      {
+       "name": "Abraham Marcus",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Lucas Mincarelli",
+       "why": "on the bench"
+      }
+     ]
+    },
+    "at": "2026-12-27T15:31+01:00"
+   }
   },
   {
    "id": "401879195",
@@ -2830,7 +2896,7 @@
       "",
       "Away"
      ],
-     "odds": 1.34,
+     "odds": 1.33,
      "weight": 341
     },
     {
@@ -3087,5 +3153,5 @@
    "odds": 1.59
   }
  },
- "priced": "2026-12-27T15:16+01:00"
+ "priced": "2026-12-27T15:31+01:00"
 }
