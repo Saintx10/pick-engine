@@ -696,7 +696,7 @@
    },
    "firm": true,
    "score": "1-2",
-   "odds": 1.38,
+   "odds": 1.34,
    "odds_made": 1.4,
    "why": [
     "It still rates Chelsea above the usual side in this competition, whatever the recent results (last 6 matches: won 2, drew 1, lost 3, scored 11, let in 13)",
@@ -763,7 +763,7 @@
       "total=2.5",
       "Under 2.5"
      ],
-     "odds": 1.08,
+     "odds": 1.07,
      "weight": 99
     },
     {
@@ -787,7 +787,7 @@
       "total=0.5",
       "Over 0.5"
      ],
-     "odds": 1.19,
+     "odds": 1.2,
      "weight": 247
     },
     {
@@ -799,7 +799,7 @@
       "",
       "Draw or Away"
      ],
-     "odds": 1.2,
+     "odds": 1.19,
      "weight": 288
     },
     {
@@ -811,7 +811,7 @@
       "",
       "Draw or Away"
      ],
-     "odds": 1.19,
+     "odds": 1.18,
      "weight": 288
     },
     {
@@ -823,7 +823,7 @@
       "",
       "Draw or Away"
      ],
-     "odds": 1.22,
+     "odds": 1.21,
      "weight": 288
     },
     {
@@ -835,7 +835,7 @@
       "",
       "Home or Away"
      ],
-     "odds": 1.25,
+     "odds": 1.24,
      "weight": 330
     },
     {
@@ -871,7 +871,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.38,
+     "odds": 1.34,
      "weight": 398
     },
     {
@@ -907,7 +907,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.35,
+     "odds": 1.33,
      "weight": 521
     },
     {
@@ -931,7 +931,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.56,
+     "odds": 1.57,
      "weight": 548
     },
     {
@@ -943,7 +943,7 @@
       "total=2.5",
       "Over 2.5"
      ],
-     "odds": 1.6,
+     "odds": 1.63,
      "weight": 633
     },
     {
@@ -955,7 +955,7 @@
       "total=8.5",
       "Over 8.5"
      ],
-     "odds": 1.41,
+     "odds": 1.4,
      "weight": 648
     },
     {
@@ -967,7 +967,7 @@
       "goalnr=1",
       "Away"
      ],
-     "odds": 1.49,
+     "odds": 1.47,
      "weight": 662
     },
     {
@@ -1050,7 +1050,55 @@
    },
    "result": null,
    "final": null,
-   "made": "2026-12-27T00:15+01:00"
+   "made": "2026-12-27T00:15+01:00",
+   "late": {
+    "stands": true,
+    "now_says": "Coventry City under 1.5 goals",
+    "bet": "home_under15",
+    "why": [
+     "It still rates Chelsea above the usual side in this competition, whatever the recent results (last 6 matches: won 2, drew 1, lost 3, scored 11, let in 13)",
+     "It has seen many matches like this one before, and that is how they usually went"
+    ],
+    "against": [
+     "The bookmakers are less convinced",
+     "Coventry City are at home"
+    ],
+    "missing": {
+     "h": [
+      {
+       "name": "Jay Da Silva",
+       "why": "on the bench"
+      },
+      {
+       "name": "Jack Rudoni",
+       "why": "on the bench"
+      },
+      {
+       "name": "Matt Grimes",
+       "why": "on the bench"
+      },
+      {
+       "name": "Caleb Yirenkyi",
+       "why": "on the bench"
+      },
+      {
+       "name": "Brandon Thomas-Asante",
+       "why": "on the bench"
+      }
+     ],
+     "a": [
+      {
+       "name": "Levi Colwill",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Romeo Lavia",
+       "why": "on the bench"
+      }
+     ]
+    },
+    "at": "2026-12-27T14:01+01:00"
+   }
   },
   {
    "id": "401878905",
@@ -1787,7 +1835,7 @@
    },
    "firm": true,
    "score": "1-1",
-   "odds": 1.59,
+   "odds": 1.58,
    "odds_made": 1.59,
    "why": [
     "It rates Nottingham Forest above the usual side in this competition (last 6 matches: won 2, drew 3, lost 1, scored 8, let in 8)",
@@ -1888,7 +1936,7 @@
       "total=3.5",
       "Over 3.5"
      ],
-     "odds": 1.59,
+     "odds": 1.58,
      "weight": 375
     },
     {
@@ -2637,7 +2685,7 @@
       "",
       "Draw or Away"
      ],
-     "odds": 1.13,
+     "odds": 1.12,
      "weight": 156
     },
     {
@@ -2661,7 +2709,7 @@
       "",
       "Home or Away"
      ],
-     "odds": 1.18,
+     "odds": 1.17,
      "weight": 208
     },
     {
@@ -2853,7 +2901,7 @@
       "total=2.5",
       "Over 2.5"
      ],
-     "odds": 1.6,
+     "odds": 1.59,
      "weight": 632
     }
    ],
@@ -2978,5 +3026,5 @@
    "odds": 1.59
   }
  },
- "priced": "2026-12-27T13:31+01:00"
+ "priced": "2026-12-27T14:00+01:00"
 }
