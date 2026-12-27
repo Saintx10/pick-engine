@@ -2619,7 +2619,7 @@
    },
    "firm": true,
    "score": "1-1",
-   "odds": 1.34,
+   "odds": 1.33,
    "odds_made": 1.35,
    "why": [
     "It rates KV Mechelen below the usual side in this competition (last 6 matches: won 1, drew 1, lost 4, scored 6, let in 16)",
@@ -2694,7 +2694,7 @@
       "total=4.5",
       "Under 4.5"
      ],
-     "odds": 1.14,
+     "odds": 1.13,
      "weight": 166
     },
     {
@@ -2706,7 +2706,7 @@
       "",
       "Draw or Away"
      ],
-     "odds": 1.34,
+     "odds": 1.33,
      "weight": 359
     },
     {
@@ -2718,7 +2718,7 @@
       "",
       "Draw or Away"
      ],
-     "odds": 1.29,
+     "odds": 1.28,
      "weight": 382
     },
     {
@@ -2730,7 +2730,7 @@
       "total=3.5",
       "Under 3.5"
      ],
-     "odds": 1.38,
+     "odds": 1.37,
      "weight": 383
     },
     {
@@ -2754,7 +2754,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.48,
+     "odds": 1.47,
      "weight": 495
     },
     {
@@ -2766,7 +2766,7 @@
       "total=5.5",
       "Under 5.5"
      ],
-     "odds": 1.76,
+     "odds": 1.71,
      "weight": 575
     },
     {
@@ -2778,7 +2778,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.74,
+     "odds": 1.73,
      "weight": 653
     }
    ],
@@ -2982,7 +2982,7 @@
       "total=0.5",
       "Over 0.5"
      ],
-     "odds": 1.09,
+     "odds": 1.11,
      "weight": 113
     },
     {
@@ -2994,7 +2994,7 @@
       "",
       "Draw or Away"
      ],
-     "odds": 1.11,
+     "odds": 1.13,
      "weight": 137
     },
     {
@@ -3006,7 +3006,7 @@
       "",
       "Draw or Away"
      ],
-     "odds": 1.14,
+     "odds": 1.15,
      "weight": 155
     },
     {
@@ -3018,7 +3018,7 @@
       "",
       "Draw or Away"
      ],
-     "odds": 1.12,
+     "odds": 1.13,
      "weight": 156
     },
     {
@@ -3030,7 +3030,7 @@
       "total=5.5",
       "Under 5.5"
      ],
-     "odds": 1.16,
+     "odds": 1.15,
      "weight": 183
     },
     {
@@ -3042,7 +3042,7 @@
       "",
       "Home or Away"
      ],
-     "odds": 1.17,
+     "odds": 1.19,
      "weight": 208
     },
     {
@@ -3054,7 +3054,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.2,
+     "odds": 1.24,
      "weight": 267
     },
     {
@@ -3066,7 +3066,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.23,
+     "odds": 1.22,
      "weight": 309
     },
     {
@@ -3090,7 +3090,7 @@
       "total=11.5",
       "Under 11.5"
      ],
-     "odds": 1.42,
+     "odds": 1.41,
      "weight": 330
     },
     {
@@ -3102,7 +3102,7 @@
       "",
       "Away"
      ],
-     "odds": 1.33,
+     "odds": 1.34,
      "weight": 341
     },
     {
@@ -3114,7 +3114,7 @@
       "total=5.5",
       "Under 5.5"
      ],
-     "odds": 1.45,
+     "odds": 1.44,
      "weight": 353
     },
     {
@@ -3126,7 +3126,7 @@
       "goalnr=1",
       "Away"
      ],
-     "odds": 1.32,
+     "odds": 1.36,
      "weight": 369
     },
     {
@@ -3138,7 +3138,7 @@
       "",
       "Away"
      ],
-     "odds": 1.41,
+     "odds": 1.47,
      "weight": 374
     },
     {
@@ -3150,7 +3150,7 @@
       "total=2.5",
       "Under 2.5"
      ],
-     "odds": 1.27,
+     "odds": 1.26,
      "weight": 375
     },
     {
@@ -3186,7 +3186,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.44,
+     "odds": 1.53,
      "weight": 445
     },
     {
@@ -3198,7 +3198,7 @@
       "total=10.5",
       "Under 10.5"
      ],
-     "odds": 1.66,
+     "odds": 1.64,
      "weight": 480
     },
     {
@@ -3234,7 +3234,7 @@
       "total=2.5",
       "Over 2.5"
      ],
-     "odds": 1.56,
+     "odds": 1.67,
      "weight": 632
     }
    ],
@@ -3305,7 +3305,57 @@
    },
    "result": null,
    "final": null,
-   "made": "2026-12-27T00:15+01:00"
+   "made": "2026-12-27T00:15+01:00",
+   "late": {
+    "stands": true,
+    "now_says": "Crystal Palace under 4.5 corners",
+    "bet": "home_corners_under45",
+    "why": [
+     "It has seen many matches like this one before, and that is how they usually went"
+    ],
+    "against": [
+     "It rates Arsenal above the usual side in this competition (last 6 matches: won 2, drew 3, lost 1, scored 13, let in 11)"
+    ],
+    "missing": {
+     "h": [
+      {
+       "name": "Quinten Timber",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Jean-Philippe Mateta",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Óscar Mingueza",
+       "why": "on the bench"
+      }
+     ],
+     "a": [
+      {
+       "name": "Ezri Konsa",
+       "why": "on the bench"
+      },
+      {
+       "name": "Piero Hincapié",
+       "why": "on the bench"
+      },
+      {
+       "name": "Noni Madueke",
+       "why": "on the bench"
+      },
+      {
+       "name": "Jurriën Timber",
+       "why": "on the bench"
+      },
+      {
+       "name": "Bruno Guimarães",
+       "why": "on the bench"
+      }
+     ]
+    },
+    "at": "2026-12-27T19:01+01:00"
+   }
   }
  ],
  "features": {
@@ -3359,5 +3409,5 @@
    "odds": 1.59
   }
  },
- "priced": "2026-12-27T18:31+01:00"
+ "priced": "2026-12-27T19:01+01:00"
 }
