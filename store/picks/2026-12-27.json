@@ -2083,7 +2083,8 @@
       "Over 2.5"
      ],
      "odds": 1.18,
-     "weight": 173
+     "weight": 173,
+     "result": "won"
     },
     {
      "bet": "home_over05",
@@ -2095,7 +2096,8 @@
       "Over 0.5"
      ],
      "odds": 1.17,
-     "weight": 282
+     "weight": 282,
+     "result": "won"
     },
     {
      "bet": "home_away",
@@ -2107,7 +2109,8 @@
       "Home or Away"
      ],
      "odds": 1.28,
-     "weight": 329
+     "weight": 329,
+     "result": "won"
     },
     {
      "bet": "cards_over35",
@@ -2119,7 +2122,8 @@
       "Over 3.5"
      ],
      "odds": 1.49,
-     "weight": 375
+     "weight": 375,
+     "result": "won"
     },
     {
      "bet": "fouls_over215",
@@ -2131,7 +2135,8 @@
       "Over 21.5"
      ],
      "odds": 1.28,
-     "weight": 445
+     "weight": 445,
+     "result": "won"
     },
     {
      "bet": "home_cards_over15",
@@ -2143,7 +2148,8 @@
       "Over 1.5"
      ],
      "odds": 1.68,
-     "weight": 521
+     "weight": 521,
+     "result": "won"
     }
    ],
    "clubs": {
@@ -2206,8 +2212,8 @@
     "h": "Bruno Fernandes",
     "a": "Liam Delap"
    },
-   "result": null,
-   "final": null,
+   "result": "won",
+   "final": "2-0",
    "made": "2026-12-27T00:15+01:00",
    "late": {
     "stands": true,
@@ -3006,7 +3012,7 @@
       "",
       "Draw or Away"
      ],
-     "odds": 1.15,
+     "odds": 1.16,
      "weight": 155
     },
     {
@@ -3018,7 +3024,7 @@
       "",
       "Draw or Away"
      ],
-     "odds": 1.13,
+     "odds": 1.14,
      "weight": 156
     },
     {
@@ -3042,7 +3048,7 @@
       "",
       "Home or Away"
      ],
-     "odds": 1.19,
+     "odds": 1.2,
      "weight": 208
     },
     {
@@ -3066,7 +3072,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.22,
+     "odds": 1.23,
      "weight": 309
     },
     {
@@ -3138,7 +3144,7 @@
       "",
       "Away"
      ],
-     "odds": 1.47,
+     "odds": 1.48,
      "weight": 374
     },
     {
@@ -3234,7 +3240,7 @@
       "total=2.5",
       "Over 2.5"
      ],
-     "odds": 1.67,
+     "odds": 1.65,
      "weight": 632
     }
    ],
@@ -3409,5 +3415,5 @@
    "odds": 1.59
   }
  },
- "priced": "2026-12-27T19:01+01:00"
+ "priced": "2026-12-27T19:30+01:00"
 }
