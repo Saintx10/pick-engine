@@ -1636,7 +1636,8 @@
       "Under 2.5"
      ],
      "odds": 1.06,
-     "weight": 98
+     "weight": 98,
+     "result": "won"
     },
     {
      "bet": "home_under25",
@@ -1648,7 +1649,8 @@
       "Under 2.5"
      ],
      "odds": 1.21,
-     "weight": 227
+     "weight": 227,
+     "result": "lost"
     },
     {
      "bet": "h1_home_draw",
@@ -1660,7 +1662,8 @@
       "Home or Draw"
      ],
      "odds": 1.21,
-     "weight": 247
+     "weight": 247,
+     "result": "won"
     },
     {
      "bet": "home_over05",
@@ -1672,7 +1675,8 @@
       "Over 0.5"
      ],
      "odds": 1.25,
-     "weight": 267
+     "weight": 267,
+     "result": "won"
     },
     {
      "bet": "home_draw",
@@ -1684,7 +1688,8 @@
       "Home or Draw"
      ],
      "odds": 1.26,
-     "weight": 288
+     "weight": 288,
+     "result": "won"
     },
     {
      "bet": "h2_home_draw",
@@ -1696,7 +1701,8 @@
       "Home or Draw"
      ],
      "odds": 1.25,
-     "weight": 288
+     "weight": 288,
+     "result": "won"
     },
     {
      "bet": "goals_under35",
@@ -1708,7 +1714,8 @@
       "Under 3.5"
      ],
      "odds": 1.29,
-     "weight": 309
+     "weight": 309,
+     "result": "lost"
     },
     {
      "bet": "home_corners_over35",
@@ -1720,7 +1727,8 @@
       "Over 3.5"
      ],
      "odds": 1.22,
-     "weight": 330
+     "weight": 330,
+     "result": "won"
     },
     {
      "bet": "sot_under95",
@@ -1732,7 +1740,8 @@
       "Under 9.5"
      ],
      "odds": 1.36,
-     "weight": 330
+     "weight": 330,
+     "result": "won"
     },
     {
      "bet": "away_under15",
@@ -1744,7 +1753,8 @@
       "Under 1.5"
      ],
      "odds": 1.31,
-     "weight": 352
+     "weight": 352,
+     "result": "won"
     },
     {
      "bet": "away_corners_under55",
@@ -1756,7 +1766,8 @@
       "Under 5.5"
      ],
      "odds": 1.2,
-     "weight": 352
+     "weight": 352,
+     "result": "won"
     },
     {
      "bet": "shots_under265",
@@ -1768,7 +1779,8 @@
       "Under 26.5"
      ],
      "odds": 1.63,
-     "weight": 398
+     "weight": 398,
+     "result": "won"
     },
     {
      "bet": "away_corners_under45",
@@ -1780,7 +1792,8 @@
       "Under 4.5"
      ],
      "odds": 1.44,
-     "weight": 458
+     "weight": 458,
+     "result": "won"
     },
     {
      "bet": "home_corners_over45",
@@ -1792,7 +1805,8 @@
       "Over 4.5"
      ],
      "odds": 1.48,
-     "weight": 521
+     "weight": 521,
+     "result": "won"
     },
     {
      "bet": "corners_home",
@@ -1804,7 +1818,8 @@
       "Home"
      ],
      "odds": 1.55,
-     "weight": 521
+     "weight": 521,
+     "result": "won"
     },
     {
      "bet": "sot_under85",
@@ -1816,7 +1831,8 @@
       "Under 8.5"
      ],
      "odds": 1.62,
-     "weight": 521
+     "weight": 521,
+     "result": "won"
     },
     {
      "bet": "h2_under15",
@@ -1828,7 +1844,8 @@
       "Under 1.5"
      ],
      "odds": 1.62,
-     "weight": 527
+     "weight": 527,
+     "result": "lost"
     },
     {
      "bet": "shots_under245",
@@ -1840,7 +1857,8 @@
       "Under 24.5"
      ],
      "odds": 2.05,
-     "weight": 627
+     "weight": 627,
+     "result": "won"
     },
     {
      "bet": "corners_under95",
@@ -1852,7 +1870,8 @@
       "Under 9.5"
      ],
      "odds": 1.72,
-     "weight": 662
+     "weight": 662,
+     "result": "won"
     }
    ],
    "clubs": {
@@ -1918,8 +1937,8 @@
     "h": "Brenner",
     "a": "Ianis Stoica"
    },
-   "result": null,
-   "final": null,
+   "result": "lost",
+   "final": "4-0",
    "made": "2026-12-27T00:15+01:00",
    "late": {
     "stands": true,
@@ -2829,7 +2848,51 @@
    },
    "result": null,
    "final": null,
-   "made": "2026-12-27T00:15+01:00"
+   "made": "2026-12-27T00:15+01:00",
+   "late": {
+    "stands": true,
+    "now_says": "Zulte-Waregem not to lose the second half",
+    "bet": "h2_draw_away",
+    "why": [
+     "It rates KV Mechelen below the usual side in this competition (last 6 matches: won 1, drew 1, lost 4, scored 6, let in 16)",
+     "It has seen many matches like this one before, and that is how they usually went"
+    ],
+    "against": [
+     "KV Mechelen are at home",
+     "It rates Zulte-Waregem below the usual side in this competition (last 6 matches: won 2, drew 2, lost 2, scored 13, let in 15)"
+    ],
+    "missing": {
+     "h": [
+      {
+       "name": "Nacho Miras",
+       "why": "on the bench"
+      },
+      {
+       "name": "Mike Eerdhuijzen",
+       "why": "on the bench"
+      },
+      {
+       "name": "Marco Decherf",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Cedric Jan Van Meirvenne",
+       "why": "on the bench"
+      },
+      {
+       "name": "Kobe Corbanie",
+       "why": "not in the squad"
+      }
+     ],
+     "a": [
+      {
+       "name": "Benoit De Jaegere",
+       "why": "on the bench"
+      }
+     ]
+    },
+    "at": "2026-12-27T18:31+01:00"
+   }
   },
   {
    "id": "401878735",
@@ -3296,5 +3359,5 @@
    "odds": 1.59
   }
  },
- "priced": "2026-12-27T18:16+01:00"
+ "priced": "2026-12-27T18:31+01:00"
 }
