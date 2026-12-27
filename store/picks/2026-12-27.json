@@ -3010,7 +3010,8 @@
       "Over 0.5"
      ],
      "odds": 1.11,
-     "weight": 113
+     "weight": 113,
+     "result": "won"
     },
     {
      "bet": "draw_away",
@@ -3022,7 +3023,8 @@
       "Draw or Away"
      ],
      "odds": 1.13,
-     "weight": 137
+     "weight": 137,
+     "result": "won"
     },
     {
      "bet": "h2_draw_away",
@@ -3034,7 +3036,8 @@
       "Draw or Away"
      ],
      "odds": 1.16,
-     "weight": 155
+     "weight": 155,
+     "result": "won"
     },
     {
      "bet": "h1_draw_away",
@@ -3046,7 +3049,8 @@
       "Draw or Away"
      ],
      "odds": 1.14,
-     "weight": 156
+     "weight": 156,
+     "result": "won"
     },
     {
      "bet": "home_corners_under55",
@@ -3058,7 +3062,8 @@
       "Under 5.5"
      ],
      "odds": 1.15,
-     "weight": 183
+     "weight": 183,
+     "result": "won"
     },
     {
      "bet": "home_away",
@@ -3070,7 +3075,8 @@
       "Home or Away"
      ],
      "odds": 1.2,
-     "weight": 208
+     "weight": 208,
+     "result": "lost"
     },
     {
      "bet": "away_either",
@@ -3082,7 +3088,8 @@
       "Yes"
      ],
      "odds": 1.24,
-     "weight": 267
+     "weight": 267,
+     "result": "lost"
     },
     {
      "bet": "home_under15",
@@ -3094,7 +3101,8 @@
       "Under 1.5"
      ],
      "odds": 1.23,
-     "weight": 309
+     "weight": 309,
+     "result": "won"
     },
     {
      "bet": "home_corners_under45",
@@ -3106,7 +3114,8 @@
       "Under 4.5"
      ],
      "odds": 1.35,
-     "weight": 329
+     "weight": 329,
+     "result": "won"
     },
     {
      "bet": "corners_under115",
@@ -3118,7 +3127,8 @@
       "Under 11.5"
      ],
      "odds": 1.41,
-     "weight": 330
+     "weight": 330,
+     "result": "won"
     },
     {
      "bet": "corners_away",
@@ -3130,7 +3140,8 @@
       "Away"
      ],
      "odds": 1.34,
-     "weight": 341
+     "weight": 341,
+     "result": "won"
     },
     {
      "bet": "h1_corners_under55",
@@ -3142,7 +3153,8 @@
       "Under 5.5"
      ],
      "odds": 1.44,
-     "weight": 353
+     "weight": 353,
+     "result": "won"
     },
     {
      "bet": "first_away",
@@ -3154,7 +3166,8 @@
       "Away"
      ],
      "odds": 1.36,
-     "weight": 369
+     "weight": 369,
+     "result": "won"
     },
     {
      "bet": "away",
@@ -3166,7 +3179,8 @@
       "Away"
      ],
      "odds": 1.48,
-     "weight": 374
+     "weight": 374,
+     "result": "lost"
     },
     {
      "bet": "away_cards_under25",
@@ -3178,7 +3192,8 @@
       "Under 2.5"
      ],
      "odds": 1.26,
-     "weight": 375
+     "weight": 375,
+     "result": "lost"
     },
     {
      "bet": "away_corners_over45",
@@ -3190,7 +3205,8 @@
       "Over 4.5"
      ],
      "odds": 1.29,
-     "weight": 421
+     "weight": 421,
+     "result": "won"
     },
     {
      "bet": "home_cards_over15",
@@ -3202,7 +3218,8 @@
       "Over 1.5"
      ],
      "odds": 1.46,
-     "weight": 429
+     "weight": 429,
+     "result": "won"
     },
     {
      "bet": "away_over15",
@@ -3214,7 +3231,8 @@
       "Over 1.5"
      ],
      "odds": 1.53,
-     "weight": 445
+     "weight": 445,
+     "result": "lost"
     },
     {
      "bet": "corners_under105",
@@ -3226,7 +3244,8 @@
       "Under 10.5"
      ],
      "odds": 1.64,
-     "weight": 480
+     "weight": 480,
+     "result": "won"
     },
     {
      "bet": "home_corners_under35",
@@ -3238,7 +3257,8 @@
       "Under 3.5"
      ],
      "odds": 1.75,
-     "weight": 604
+     "weight": 604,
+     "result": "won"
     },
     {
      "bet": "away_corners_over55",
@@ -3250,7 +3270,8 @@
       "Over 5.5"
      ],
      "odds": 1.57,
-     "weight": 617
+     "weight": 617,
+     "result": "won"
     },
     {
      "bet": "goals_over25",
@@ -3262,7 +3283,8 @@
       "Over 2.5"
      ],
      "odds": 1.65,
-     "weight": 632
+     "weight": 632,
+     "result": "lost"
     }
    ],
    "clubs": {
@@ -3330,8 +3352,8 @@
     "h": "Yéremy Pino",
     "a": "Noni Madueke"
    },
-   "result": null,
-   "final": null,
+   "result": "won",
+   "final": "1-1",
    "made": "2026-12-27T00:15+01:00",
    "late": {
     "stands": true,
