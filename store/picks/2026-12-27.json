@@ -2039,7 +2039,7 @@
       "total=0.5",
       "Over 0.5"
      ],
-     "odds": 1.19,
+     "odds": 1.17,
      "weight": 282
     },
     {
@@ -2153,7 +2153,62 @@
    },
    "result": null,
    "final": null,
-   "made": "2026-12-27T00:15+01:00"
+   "made": "2026-12-27T00:15+01:00",
+   "late": {
+    "stands": true,
+    "now_says": "Over 3.5 bookings",
+    "bet": "cards_over35",
+    "why": [
+     "It rates Nottingham Forest above the usual side in this competition (last 6 matches: won 2, drew 3, lost 1, scored 8, let in 8)",
+     "How Manchester United play: they shoot a lot (1st in the league for it)",
+     "It still rates Manchester United above the usual side in this competition, whatever the recent results (last 6 matches: won 1, drew 1, lost 4, scored 8, let in 13)",
+     "It has seen many matches like this one before, and that is how they usually went"
+    ],
+    "against": [],
+    "missing": {
+     "h": [
+      {
+       "name": "Diogo Dalot",
+       "why": "on the bench"
+      },
+      {
+       "name": "Leny Yoro",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Matheus Cunha",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Amad Diallo",
+       "why": "on the bench"
+      },
+      {
+       "name": "Joshua Zirkzee",
+       "why": "on the bench"
+      }
+     ],
+     "a": [
+      {
+       "name": "James McAtee",
+       "why": "on the bench"
+      },
+      {
+       "name": "Neco Williams",
+       "why": "on the bench"
+      },
+      {
+       "name": "Nikola Milenkovic",
+       "why": "on the bench"
+      },
+      {
+       "name": "Ryan Yates",
+       "why": "on the bench"
+      }
+     ]
+    },
+    "at": "2026-12-27T16:31+01:00"
+   }
   },
   {
    "id": "401878904",
@@ -2709,7 +2764,7 @@
    },
    "firm": true,
    "score": "0-2",
-   "odds": 1.38,
+   "odds": 1.36,
    "odds_made": 1.4,
    "why": [
     "It rates Arsenal above the usual side in this competition (last 6 matches: won 2, drew 3, lost 1, scored 13, let in 11)",
@@ -2824,7 +2879,7 @@
       "total=5.5",
       "Under 5.5"
      ],
-     "odds": 1.18,
+     "odds": 1.17,
      "weight": 183
     },
     {
@@ -2872,7 +2927,7 @@
       "total=4.5",
       "Under 4.5"
      ],
-     "odds": 1.38,
+     "odds": 1.36,
      "weight": 329
     },
     {
@@ -2884,7 +2939,7 @@
       "total=11.5",
       "Under 11.5"
      ],
-     "odds": 1.41,
+     "odds": 1.42,
      "weight": 330
     },
     {
@@ -2908,7 +2963,7 @@
       "total=5.5",
       "Under 5.5"
      ],
-     "odds": 1.44,
+     "odds": 1.45,
      "weight": 353
     },
     {
@@ -2944,7 +2999,7 @@
       "total=2.5",
       "Under 2.5"
      ],
-     "odds": 1.24,
+     "odds": 1.27,
      "weight": 375
     },
     {
@@ -2956,7 +3011,7 @@
       "total=4.5",
       "Over 4.5"
      ],
-     "odds": 1.3,
+     "odds": 1.29,
      "weight": 421
     },
     {
@@ -2968,7 +3023,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.48,
+     "odds": 1.46,
      "weight": 429
     },
     {
@@ -2992,7 +3047,7 @@
       "total=10.5",
       "Under 10.5"
      ],
-     "odds": 1.64,
+     "odds": 1.66,
      "weight": 480
     },
     {
@@ -3004,7 +3059,7 @@
       "total=3.5",
       "Under 3.5"
      ],
-     "odds": 1.79,
+     "odds": 1.77,
      "weight": 604
     },
     {
@@ -3016,7 +3071,7 @@
       "total=5.5",
       "Over 5.5"
      ],
-     "odds": 1.6,
+     "odds": 1.57,
      "weight": 617
     },
     {
@@ -3153,5 +3208,5 @@
    "odds": 1.59
   }
  },
- "priced": "2026-12-27T16:01+01:00"
+ "priced": "2026-12-27T16:31+01:00"
 }
