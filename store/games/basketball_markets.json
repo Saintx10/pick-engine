@@ -42,7 +42,8 @@
 "hcp=0:9",
 "hcp=0:4",
 "hcp=0:5",
-"hcp=0:10"
+"hcp=0:10",
+"hcp=1:0"
 ],
 "picks": [
 "Home (0:9)",
@@ -220,7 +221,9 @@
 "hcp=-9.5",
 "hcp=-0.5",
 "hcp=0.5",
-"hcp=1.5"
+"hcp=1.5",
+"hcp=2.5",
+"hcp=3.5"
 ],
 "picks": [
 "Home (-1.5)",
@@ -693,7 +696,10 @@
 "total=112.5",
 "total=114.5",
 "total=103.5",
-"total=105.5"
+"total=105.5",
+"total=113.5",
+"total=115.5",
+"total=117.5"
 ],
 "picks": [
 "Over 102.5",
@@ -888,7 +894,8 @@
 "total=223",
 "total=230",
 "total=222",
-"total=219"
+"total=219",
+"total=229"
 ],
 "picks": [
 "Under 218",
@@ -1005,7 +1012,13 @@
 "hcp=0.5|quarternr=3",
 "hcp=1.5|quarternr=2",
 "hcp=1.5|quarternr=4",
-"hcp=-5.5|quarternr=3"
+"hcp=-5.5|quarternr=3",
+"hcp=1.5|quarternr=1",
+"hcp=1.5|quarternr=3",
+"hcp=2.5|quarternr=1",
+"hcp=2.5|quarternr=2",
+"hcp=2.5|quarternr=3",
+"hcp=2.5|quarternr=4"
 ],
 "picks": [
 "Home (-0.5)",
@@ -1367,7 +1380,8 @@
 "total=219.5|hcp=-9.5",
 "total=223.5|hcp=-4.5",
 "total=230.5|hcp=-5.5",
-"total=222.5|hcp=-10.5"
+"total=222.5|hcp=-10.5",
+"total=230.5|hcp=1.5"
 ],
 "picks": [
 "Home (-9.5) & over 219.5",
@@ -1425,7 +1439,8 @@
 "total=53.5|hcp=-3.5",
 "total=57.5|hcp=-1.5",
 "total=56.5|hcp=-1.5",
-"total=54.5|hcp=-3.5"
+"total=54.5|hcp=-3.5",
+"total=57.5|hcp=0.5"
 ],
 "picks": [
 "Home (-3.5) & over 53.5",
@@ -1455,7 +1470,8 @@
 "total=114.5",
 "total=111.5",
 "total=108.5",
-"total=107.5"
+"total=107.5",
+"total=115.5"
 ],
 "picks": [
 "Home & Under 106.5",
@@ -1485,7 +1501,8 @@
 "total=114.5|hcp=-2.5",
 "total=111.5|hcp=-2.5",
 "total=108.5|hcp=-5.5",
-"total=107.5|hcp=-5.5"
+"total=107.5|hcp=-5.5",
+"total=115.5|hcp=0.5"
 ],
 "picks": [
 "Home (-5.5) & over 106.5",
@@ -1513,7 +1530,8 @@
 "lines": [
 "total=63.5",
 "total=64.5",
-"total=66.5"
+"total=66.5",
+"total=65.5"
 ],
 "picks": [
 "Over 63.5",
@@ -1521,7 +1539,9 @@
 "Over 64.5",
 "Under 64.5",
 "Over 66.5",
-"Under 66.5"
+"Under 66.5",
+"Over 65.5",
+"Under 65.5"
 ],
 "worked_out": false
 },
