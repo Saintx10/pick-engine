@@ -1,0 +1,495 @@
+{
+"count": 24,
+"worked_out": 12,
+"markets": {
+"186": {
+"name": "Winner",
+"group": "Main",
+"rule": "Who will win the match.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [
+"Home",
+"Away"
+],
+"worked_out": true
+},
+"187": {
+"name": "Game Handicap",
+"group": "Main",
+"rule": "The winner of the match adding or subtracting the indicated game spread to the final result.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"hcp=-1.5",
+"hcp=-2.5",
+"hcp=-3.5",
+"hcp=1.5",
+"hcp=2.5",
+"hcp=3.5",
+"hcp=-4.5",
+"hcp=-5.5",
+"hcp=-0.5",
+"hcp=0.5"
+],
+"picks": [
+"Home (-1.5)",
+"Away (+1.5)",
+"Home (-2.5)",
+"Away (+2.5)",
+"Home (-3.5)",
+"Away (+3.5)",
+"Home (+1.5)",
+"Away (-1.5)",
+"Home (+2.5)",
+"Away (-2.5)",
+"Home (+3.5)",
+"Away (-3.5)"
+],
+"worked_out": true
+},
+"188": {
+"name": "Set Handicap",
+"group": "Main",
+"rule": "The winner of the match adding or subtracting the indicated set spread to the final result.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"hcp=-1.5",
+"hcp=1.5"
+],
+"picks": [
+"Home (-1.5)",
+"Away (+1.5)",
+"Home (+1.5)",
+"Away (-1.5)"
+],
+"worked_out": true
+},
+"189": {
+"name": "Total Games",
+"group": "Main",
+"rule": "Predict whether the total number of games is over/under a given line. A tiebreak is regarded as a game.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"total=23.5",
+"total=24.5",
+"total=25.5",
+"total=20.5",
+"total=21.5",
+"total=22.5"
+],
+"picks": [
+"Over 23.5",
+"Under 23.5",
+"Over 24.5",
+"Under 24.5",
+"Over 25.5",
+"Under 25.5",
+"Over 20.5",
+"Under 20.5",
+"Over 21.5",
+"Under 21.5",
+"Over 22.5",
+"Under 22.5"
+],
+"worked_out": true
+},
+"190": {
+"name": "Competitor1 total games",
+"group": "Main",
+"rule": "Predict how many games will player 1 win in the match.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"total=11.5",
+"total=12.5",
+"total=13.5"
+],
+"picks": [
+"Over 11.5",
+"Under 11.5",
+"Over 12.5",
+"Under 12.5",
+"Over 13.5",
+"Under 13.5"
+],
+"worked_out": true
+},
+"191": {
+"name": "Competitor2 total games",
+"group": "Main",
+"rule": "Predict how many games will player 2 win in the match.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"total=11.5",
+"total=12.5",
+"total=13.5",
+"total=10.5",
+"total=8.5",
+"total=9.5"
+],
+"picks": [
+"Over 11.5",
+"Under 11.5",
+"Over 12.5",
+"Under 12.5",
+"Over 13.5",
+"Under 13.5",
+"Over 10.5",
+"Under 10.5",
+"Over 8.5",
+"Under 8.5",
+"Over 9.5",
+"Under 9.5"
+],
+"worked_out": true
+},
+"192": {
+"name": "Competitor1 to win a set",
+"group": "Main",
+"rule": "Will player 1 win a set.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"193": {
+"name": "Competitor2 to win a set",
+"group": "Main",
+"rule": "Will player 2 win a set.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": true
+},
+"194": {
+"name": "Any set to nil",
+"group": "Specials",
+"rule": "Any of the sets to finish 6:0 or 0:6.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": false
+},
+"196": {
+"name": "Exact sets",
+"group": "Specials",
+"rule": "The exact number of sets played in the match.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"variant=sr:exact_sets:bestof:3"
+],
+"picks": [
+"2",
+"3"
+],
+"worked_out": false
+},
+"198": {
+"name": "Odd/even games",
+"group": "Specials",
+"rule": "Predict whether the total number of games played in the match will be odd (1,3,5,7,9...) or even (0,2,4,6,8...).",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [
+"Odd",
+"Even"
+],
+"worked_out": false
+},
+"199": {
+"name": "Correct score",
+"group": "Main",
+"rule": "The correct score of the match in terms of sets won by each player.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"variant=sr:correct_score:bestof:3"
+],
+"picks": [
+"2:0",
+"2:1",
+"1:2",
+"0:2"
+],
+"worked_out": false
+},
+"201": {
+"name": "Double result (1st set/match)",
+"group": "Specials",
+"rule": "First set/match winner.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [
+"Home/Home",
+"Away/Home",
+"Home/Away",
+"Away/Away"
+],
+"worked_out": false
+},
+"202": {
+"name": "Current Set Winner",
+"group": "Main",
+"rule": "Who will win the set.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"setnr=1",
+"setnr=2"
+],
+"picks": [
+"Home",
+"Away"
+],
+"worked_out": true
+},
+"203": {
+"name": "xth set - game handicap",
+"group": "Sets",
+"rule": "The winner of the set adding or subtracting the indicated game spread to the final result.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"setnr=1|hcp=-1.5",
+"setnr=1|hcp=1.5",
+"setnr=1|hcp=-2.5",
+"setnr=1|hcp=-0.5"
+],
+"picks": [
+"Home (-1.5)",
+"Away (+1.5)",
+"Home (+1.5)",
+"Away (-1.5)",
+"Home (-2.5)",
+"Away (+2.5)",
+"Home (-0.5)",
+"Away (+0.5)"
+],
+"worked_out": true
+},
+"204": {
+"name": "xth set - total games",
+"group": "Sets",
+"rule": "Predict how many games will be played in the set.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"setnr=1|total=10.5",
+"setnr=1|total=12.5",
+"setnr=1|total=6.5",
+"setnr=1|total=7.5",
+"setnr=1|total=8.5",
+"setnr=1|total=9.5"
+],
+"picks": [
+"Over 10.5",
+"Under 10.5",
+"Over 12.5",
+"Under 12.5",
+"Over 6.5",
+"Under 6.5",
+"Over 7.5",
+"Under 7.5",
+"Over 8.5",
+"Under 8.5",
+"Over 9.5",
+"Under 9.5"
+],
+"worked_out": true
+},
+"207": {
+"name": "xth set - correct score",
+"group": "Sets",
+"rule": "The correct score in the set in terms of games won by each player.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"setnr=1"
+],
+"picks": [
+"6:0",
+"6:1",
+"6:2",
+"6:3",
+"6:4",
+"7:5",
+"7:6",
+"0:6",
+"1:6",
+"2:6",
+"3:6",
+"4:6"
+],
+"worked_out": false
+},
+"314": {
+"name": "Total sets",
+"group": "Main",
+"rule": "Predict how many sets will be played in the match.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"total=2.5"
+],
+"picks": [
+"Over 2.5",
+"Under 2.5"
+],
+"worked_out": true
+},
+"850": {
+"name": "Competitor1 to win exactly 1 set",
+"group": "Specials",
+"rule": "Will player 1 win exactly one set in the match.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": false
+},
+"851": {
+"name": "Competitor2 to win exactly 1 set",
+"group": "Specials",
+"rule": "Will player 2 win exactly one set in the match.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": false
+},
+"1055": {
+"name": "Winner & total",
+"group": "Specials",
+"rule": "Predict the winner of the match and whether the number of games played in the match will be over/under specific line.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"total=24.5",
+"total=21.5",
+"total=23.5"
+],
+"picks": [
+"Home & over 24.5",
+"Away & over 24.5",
+"Home & under 24.5",
+"Away & under 24.5",
+"Home & over 21.5",
+"Away & over 21.5",
+"Home & under 21.5",
+"Away & under 21.5",
+"Home & over 23.5",
+"Away & over 23.5",
+"Home & under 23.5",
+"Away & under 23.5"
+],
+"worked_out": false
+},
+"1056": {
+"name": "1st Set - Winner & Total",
+"group": "Specials",
+"rule": "Predict the winner of the set and whether the number of games played in this set will be over/under specific line.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"setnr=1|total=10.5",
+"setnr=1|total=9.5"
+],
+"picks": [
+"Home & over 10.5",
+"Away & over 10.5",
+"Home & under 10.5",
+"Away & under 10.5",
+"Home & over 9.5",
+"Away & over 9.5",
+"Home & under 9.5",
+"Away & under 9.5"
+],
+"worked_out": false
+},
+"1209": {
+"name": "1st Set - Exact Score Group",
+"group": "Specials",
+"rule": "Predict the final result in the set.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"setnr=1"
+],
+"picks": [
+"Home 6-0, 6-1, 6-2",
+"Home 6-3, 6-4",
+"Home 7-5, 7-6",
+"Away 6-0, 6-1, 6-2",
+"Away 6-3, 6-4",
+"Away 7-5, 7-6"
+],
+"worked_out": false
+},
+"1211": {
+"name": "Match to end x:y",
+"group": "Specials",
+"rule": "Predict the final result in the match.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"score=0:2",
+"score=2:0"
+],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": false
+}
+}
+}

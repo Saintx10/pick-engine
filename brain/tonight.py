@@ -1,0 +1,372 @@
+"""THE OTHER SPORTS, every day: find the games, think, price, pick, mark. What brain/run.py does for football.
+
+A game is picked as soon as it is on sale. Games up to eight in the morning belong to the night before: that is when America plays.
+Every pick is kept in store/games/picks/<day>.json and never changed.
+"""
+from __future__ import annotations
+
+import json
+import re
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+
+import numpy as np
+import pandas as pd
+import torch
+
+from . import games as G
+from . import markets as K
+from . import sense as S
+from .choose import decide
+from .collect import TROUBLE, get
+from .features import FLOOR
+
+TZ = ZoneInfo("Africa/Lagos")
+PICKS = G.HOLD / "picks"
+DAWN = 8
+
+
+# ------------------------------------------------------------------ what is on, and what it costs
+def fixtures(sport: str, now: pd.Timestamp, until: pd.Timestamp) -> list[dict]:
+    """Every game that starts between now and then, from the same pages its history came from"""
+    out = {}
+    days = pd.date_range((now - pd.Timedelta(hours=14)).date(), until.date())
+    for lg, (slug, extra, *_) in G.SPORTS[sport]["leagues"].items():
+        for d in ([days[0]] if sport == "tennis" else days):                  # a tennis page holds the whole tournament
+            rows, who = G.rows(get(f"{G.ESPN}/{slug}/scoreboard?dates={d:%Y%m%d}&limit=400{extra}"), sport, lg)
+            for r in rows:
+                ko = pd.Timestamp(r["ko"]).tz_convert(TZ)
+                if r["state"] == "pre" and r["status"] == "STATUS_SCHEDULED" and r["timed"] and now < ko < until:
+                    out[r["id"]] = {**r, "ko": ko, "sport": sport, "h": who[r["home"]], "a": who[r["away"]]}
+    return list(out.values())
+
+
+def shelf(sport: str) -> list[dict]:
+    """Every game of ours on the site now, with the price of each claim: (market, line, pick) -> (price, the site's own chance)"""
+    want = {c["site"] for c in S.CLAIMS[sport]}
+    ids = "%2C".join(sorted({w[0] for w in want}, key=int))
+    out = []
+    for p in range(1, 9):
+        b = get(f"{K.SITES['Football.com']}/pcUpcomingEvents?sportId=sr%3Asport%3A{G.SPORTS[sport]['site']}&marketId={ids}&pageSize=100&pageNum={p}")
+        t = ((json.loads(b) if b else {}).get("data") or {}).get("tournaments") or []
+        for x in t:
+            if not re.search(G.SITE_NAMES[sport], f"{x['categoryName']}/{x['name']}"):
+                continue
+            for e in x["events"]:
+                q = {}
+                for m in e.get("markets") or []:
+                    for o in m.get("outcomes") or []:
+                        k = (str(m["id"]), m.get("specifier") or "", o["desc"].replace(e["homeTeamName"], "Home").replace(e["awayTeamName"], "Away"))
+                        if k in want and str(o.get("isActive")) == "1":
+                            q[k] = (float(o["odds"]), float(o.get("probability") or 0))
+                out.append({"id": e["eventId"], "home": e["homeTeamName"], "away": e["awayTeamName"], "ms": e["estimateStartTime"], "prices": q, "path": K.address(x["categoryName"], x["name"], e["homeTeamName"], e["awayTeamName"], e["eventId"])})
+        if len(t) == 0:
+            break
+    return out
+
+
+def words(t: str) -> set:
+    import unicodedata
+    t = unicodedata.normalize("NFKD", t or "").encode("ascii", "ignore").decode().lower()
+    return {w for w in re.split(r"[^a-z0-9]+", t) if len(w) > 1}
+
+
+def same(sport: str, a: str, b: str) -> float:
+    """Are these two names one side? ("Prizmic, Dino" and "Dino Prizmic"; "LA Clippers" and "Los Angeles Clippers")"""
+    x, y = words(a), words(b)
+    return len(x & y) / max(min(len(x), len(y)), 1)
+
+
+def put_on_sale(fx: list[dict], stall: list[dict]) -> None:
+    """Find each game on the site. Where the site names the sides the other way round (tennis, neutral grounds), ours turns to match."""
+    slack = 6 * 3600e3 if fx and fx[0]["sport"] == "tennis" else 45 * 60e3      # tennis starts when the court is free
+    for r in fx:
+        ms, best = r["ko"].timestamp() * 1000, []
+        for e in stall:
+            if abs(e["ms"] - ms) <= slack:
+                straight = min(same(r["sport"], r["h"]["name"], e["home"]), same(r["sport"], r["a"]["name"], e["away"]))
+                turned = min(same(r["sport"], r["h"]["name"], e["away"]), same(r["sport"], r["a"]["name"], e["home"]))
+                best.append((max(straight, turned), turned > straight, -abs(e["ms"] - ms), e))
+        best = sorted((z for z in best if z[0] >= .5), key=lambda z: (-z[0], -z[2]))
+        if not best or (len(best) > 1 and best[1][0] == best[0][0] and best[1][3]["id"] != best[0][3]["id"] and r["sport"] != "tennis"):
+            continue
+        _, turn, _, e = best[0]
+        if turn:
+            r["home"], r["away"], r["h"], r["a"] = r["away"], r["home"], r["a"], r["h"]
+        r |= {"site_id": e["id"], "site_names": (e["home"], e["away"]), "site_path": e["path"], "prices": e["prices"], "turned": turn}
+
+
+def heard(r: dict) -> dict:
+    """What the bookmaker expects, in the terms the brain studied: chance to win, handicap, total"""
+    q, sport = r.get("prices") or {}, r["sport"]
+    ids = {"basketball": ("219", "223", "225"), "gridiron": ("219", "223", "225"), "hockey": ("406", "410", "412")}.get(sport)
+    if not ids:
+        return {"win": np.nan, "hcp": np.nan, "tot": np.nan}
+    w = (q.get((ids[0], "", "Home")) or (0, 0))[1]
+    even = lambda mid, side, key: min(((abs(v[1] - .5), k[1]) for k, v in q.items() if k[0] == mid and k[2].startswith(side) and v[1] > 0), default=(1, None))
+    dh, h = even(ids[1], "Home", "hcp"); dt, t = even(ids[2], "Over", "total")
+    num = lambda x: float(x.split("=")[1])
+    return {"win": w if 0 < w < 1 else np.nan, "hcp": num(h) if h and dh < .12 else np.nan, "tot": num(t) if t and dt < .12 else np.nan}
+
+
+def catalogue(sport: str, games: list[dict]) -> dict:
+    """Every market the site offers on these games, added to what we already hold: its name, its rule in the site's words, its picks"""
+    p = G.HOLD / f"{sport}_markets.json"
+    cat = json.loads(p.read_text())["markets"] if p.exists() else {}
+    for r in games:
+        rows = K.event(r["site_id"])
+        for m in rows:                                                       # some are named after tonight's teams
+            m["name"] = (m.get("name") or m.get("desc") or "").replace(r["site_names"][0], "Home").replace(r["site_names"][1], "Away")
+        K.learn_names(cat, rows, "Football.com")
+    known = {c["site"][0] for c in S.CLAIMS[sport]}
+    for i, c in cat.items():
+        c["worked_out"] = i in known
+    p.write_text(json.dumps({"count": len(cat), "worked_out": sum(c["worked_out"] for c in cat.values()), "markets": dict(sorted(cat.items(), key=lambda z: int(z[0])))}, indent=0, ensure_ascii=False))
+    return cat
+
+
+# ------------------------------------------------------------------ thinking
+def think(sport: str, fx: list[dict], d: pd.DataFrame) -> list[dict]:
+    """Every game through every mind, then one pick each, with the case for and against it"""
+    today = min(r["ko"] for r in fx).tz_convert("UTC").tz_localize(None).normalize()
+    f = pd.DataFrame([{**{k: r.get(k) for k in ("id", "comp", "season", "post", "neutral", "home", "away", "bo")}, **heard(r)} for r in fx])
+    net, comps = S.minds(sport)
+    d = d[d.day < today - pd.Timedelta(days=0)] if sport != "tennis" else d
+    H = S.Past(d, sport, sides=sorted(set(d.home) | set(d.away) | set(f.home) | set(f.away)), comps=comps, sd=net.sd.numpy())
+    W, claims = S.won(H.x, sport), S.CLAIMS[sport]
+    si = {c: i for i, c in enumerate(H.sides)}
+    kin = np.array([(c[:3] + str(int(b or 3))) if sport == "tennis" else c for c, b in zip(f.comp, f.bo)])
+    nor = np.stack([H.normal_now.get(k, H.normal[-1]) for k in kin])
+    f["bo"] = pd.to_numeric(f.bo, errors="coerce")
+    h, a, dn = f.home.map(si).to_numpy(), f.away.map(si).to_numpy(), (today - pd.Timestamp("2000-01-01")).days
+    near = torch.from_numpy(np.stack([np.stack([H.see_now(x, dn), H.see_now(y, dn)]) for x, y in zip(h, a)]).astype("float32"))
+    c = torch.tensor([comps.index(z) if z in comps else 0 for z in f.comp])
+    facts, price, normal = torch.from_numpy(H.facts(f)), torch.from_numpy(H.price(f, nor)), torch.from_numpy(nor.astype("float32"))
+    lib = int((H.day < S.num(S.LIBRARY)).sum())
+    with torch.no_grad():
+        (mem, met), seen, _ = S.live(net, H, out=lib, looks=(0,))
+        side = lambda i: torch.where(torch.from_numpy(met[i])[None, :, None], mem[:, i], net.born[:, c])
+        s1, s2 = side(h), side(a)
+        ask = lambda s1=s1, s2=s2, n=near, q=facts, p=price: S.said(net, *net.judge(s1, s2, c, n, q, normal, p))
+        eyes, told = ask(p=price * 0), ask()
+        same_day = near.clone(); same_day[:, :, :3] = torch.tensor([np.log1p(3) / 3, 0., .5])
+        plain = torch.stack([mem[:, torch.from_numpy(np.flatnonzero(met & (H_last(H, k, sport, dn))))].mean(1) if H_last(H, k, sport, dn).any() else mem.mean(1) for k in f.comp], 1)
+        flat = near.clone(); flat[:, 0, 4:] = 0; flat2 = near.clone(); flat2[:, 1, 4:] = 0
+        what = {"home": ask(s1=plain, n=flat, p=price * 0), "away": ask(s2=plain, n=flat2, p=price * 0), "rest": ask(n=same_day, p=price * 0), "ground": ask(s1=s2, s2=s1, n=near.flip(1), p=price * 0)}
+    n = len(claims)
+    juries = np.stack([S.jury(sport, eyes[i][:, n:], seen[0][i][:, n:], W[lib:], kin, H.kin[lib:]) for i in range(net.k)])
+    eyes, told, what = eyes[..., :n], told[..., :n], {k: v[..., :n].mean(0) for k, v in what.items()}
+    if sport == "tennis" or not price[:, 3:].any():
+        told = eyes
+    voices = np.concatenate([eyes, told])
+    U = np.stack([S.usual(W, H.kin, H.day, k, dn) for k in kin])
+    cost = np.array([[(r["prices"].get(q["site"]) or (0,))[0] for q in claims] for r in fx], float)
+    can = np.tile(S.earned(sport), (len(fx), 1)); may = can & (cost >= FLOOR) & ~np.isnan(U)      # it speaks only where it has a recent record to go by
+    j, firm, stands = decide(voices, juries, U, may, may.any(1))
+    trust, out = np.concatenate([voices, juries]).min(0), []
+    for i, r in enumerate(fx):
+        if not may[i].any():
+            continue                                                         # nothing it may say is on sale yet: later
+        b, q = int(j[i]), claims[j[i]]
+        name = {"h": short(sport, r["h"]), "a": short(sport, r["a"])}
+        own = eyes.mean(0)[i, b]
+        push = {k: float(own - v[i, b]) for k, v in what.items() if k != "ground"} | {"price": float(told.mean(0)[i, b] - own)}
+        out.append({"id": f"{r['id']}", "sport": sport, "kickoff": r["ko"].isoformat(timespec="minutes"), "league": r["event"] if sport == "tennis" else r["comp"], "slug": G.SPORTS[sport]["leagues"][r["comp"].split()[0] if sport == "tennis" else r["comp"]][0],
+                    "home": r["h"]["name"], "away": r["a"]["name"], "side_h": r["home"], "side_a": r["away"], "short_h": name["h"], "short_a": name["a"], "logo_h": r["h"].get("logo"), "logo_a": r["a"].get("logo"), "bo": int(r.get("bo") or 0) or None,
+                    "pick": say(q, name), "bet": q["key"], "about": q["family"], "market": dict(zip(("id", "line", "pick"), q["site"])), "firm": bool(firm[i]), "odds": round(cost[i, b], 2), "odds_made": round(cost[i, b], 2),
+                    **argue(sport, r, q, name, push, juries[:, i, b], H, W, kin[i], b), "site_id": r["site_id"], "site_path": r["site_path"],
+                    "claims": [{"bet": claims[k]["key"], "say": say(claims[k], name), "about": claims[k]["family"], "market": list(claims[k]["site"]), "odds": round(cost[i, k], 2), "weight": int(round(-1000 * np.log(trust[i, k])))}
+                               for k in pickable(trust[i], stands[i] & can[i] & (cost[i] > 1.05) & (trust[i] > np.nan_to_num(U[i], nan=9.)), claims)],
+                    "sides": [record(H, r["home"], r["comp"]), record(H, r["away"], r["comp"])], "missing": {"h": [], "a": []},
+                    "result": None, "final": None, "made": datetime.now(TZ).isoformat(timespec="minutes")})
+    return out
+
+
+def H_last(H, comp: str, sport: str, dn: int) -> np.ndarray:
+    """The sides playing in this league these days: together, the everyday side of it"""
+    k = (H.day > dn - 60) & ((H.kin == comp) if sport != "tennis" else np.array([x[:3] == comp[:3] for x in H.kin]))
+    out = np.zeros(len(H.sides), bool); out[np.r_[H.h[k], H.a[k]]] = True
+    return out
+
+
+def pickable(trust, ok, claims) -> list[int]:
+    """The claims worth offering, surest first: a line has dozens of neighbours, so no more than six of a kind"""
+    seen, out = {}, []
+    for k in np.argsort(-trust):
+        if ok[k]:
+            q = (claims[k]["part"], claims[k]["var"], claims[k]["up"])
+            seen[q] = seen.get(q, 0) + 1
+            if seen[q] <= 6:
+                out.append(int(k))
+    return out[:40]
+
+
+def short(sport: str, x: dict) -> str:
+    return x["name"].split(" ", 1)[1] if sport == "tennis" and " " in x["name"] else x.get("short") or x["name"]
+
+
+def say(q: dict, name: dict) -> str:
+    return q["say"].format(**name)
+
+
+# ------------------------------------------------------------------ the case, in facts anyone can check
+def lately(H, side: str, n: int = 10) -> pd.DataFrame:
+    x = H.d[(H.d.home == side) | (H.d.away == side)].tail(n)
+    mine = (x.home == side).to_numpy()
+    return pd.DataFrame({"f": np.where(mine, x.hs, x["as"]), "a": np.where(mine, x["as"], x.hs), "home": mine, "day": x.day.to_numpy()}, index=x.index)
+
+
+def record(H, side: str, comp: str) -> dict:
+    """This season so far, and the last five"""
+    d = H.d[(H.d.home == side) | (H.d.away == side)]
+    if not len(d):
+        return {}
+    d = d[(d.season == d.season.iloc[-1]) & (d.day > d.day.iloc[-1] - pd.Timedelta(days=330))]
+    x = lately(H, side, len(d)); w = x.f > x.a
+    r = lambda q: f"{int(w[q].sum())}-{int((~w[q]).sum())}"
+    return {"won": r(x.home | True), "home": r(x.home), "away": r(~x.home), "last": ["W" if z else "L" for z in w.tail(5)]}
+
+
+def argue(sport, r, q, name, push, past, H, W, kin, b) -> dict:
+    good, bad = [], []
+    unit = {"basketball": "points", "gridiron": "points", "hockey": "goals", "tennis": "games"}[sport]
+    usual_ = H.normal_now.get(kin, H.normal[-1])[0]
+    def word(k):
+        """The fact, and whether it speaks for the pick (None: a fact cannot say)"""
+        if k in ("home", "away"):
+            side, show = (r["home"], name["h"]) if k == "home" else (r["away"], name["a"])
+            x = lately(H, side)
+            if len(x) < 5:
+                return f"It hardly knows {show} yet", False
+            if q["var"] in ("t", "h", "a") and sport != "tennis":
+                whole, own = q["var"] == "t", (q["var"] == "h") == (k == "home")
+                v = (x.f + x.a if whole else x.f if own else x.a).mean()
+                more, how = v > usual_ / (1 if whole else 2), "games average" if whole else "average" if own else "let in"
+                return f"{show} {how} {v:.{0 if v > 20 else 1}f} {unit}, {'more' if more else 'fewer'} than most", more == q["up"]
+            n = int((x.f > x.a).sum())
+            if n * 2 == len(x) or q["var"] == "t":
+                return None, None                                            # says nothing either way
+            return f"{show} won {'all' if n == len(x) else n or 'none'} of the last {len(x)}", (n * 2 > len(x)) == ((k == "home") == (q["up"] if q["var"] in "mh" else not q["up"]))
+        if k == "rest":
+            z = [(pd.Timestamp(r["ko"].tz_convert("UTC").date()) - lately(H, s, 1).day.iloc[-1]).days if len(lately(H, s, 1)) else None for s in (r["home"], r["away"])]
+            if None in z or z[0] == z[1]:
+                return None, None
+            t = [n for n, s in zip((name["h"], name["a"]), z) if s <= 1]
+            return f"{t[0]} played last night" if len(t) == 1 and sport in ("basketball", "hockey") else f"{name['h']} rested {z[0]} days, {name['a']} {z[1]}" if max(z) < 40 else None, None
+        return "Bookmakers agree" if push["price"] > 0 else "Bookmakers doubt it", None
+    for k in sorted(push, key=lambda k: -abs(push[k])):
+        if abs(push[k]) >= .015:
+            t, speaks = word(k)
+            if t and speaks in (None, push[k] > 0):                          # a fact that points the other way explains nothing
+                (good if push[k] > 0 else bad).append(t)
+    n = int(round(float(np.mean(past)) * 64))
+    (good if n > 32 else bad).append(f"{n} of 64 similar games went this way")
+    return {"why": good[:4], "against": bad[:3], "changes_if": []}
+
+
+def injured(sport: str, picks: list[dict]) -> None:
+    """Who is out, as the league's own page has it. Shown beside the pick; the bookmakers' price already knows."""
+    for slug in {r["slug"] for r in picks if sport in ("basketball", "hockey", "gridiron") and "college" not in r["slug"]}:
+        b = get(f"{G.ESPN}/{slug}/injuries")
+        out = {t["displayName"]: [{"name": i["athlete"]["displayName"], "why": i.get("status", "").lower()} for i in t.get("injuries") or [] if str(i.get("status")).lower() in ("out", "injured reserve", "doubtful")] for t in (json.loads(b) if b else {}).get("injuries") or []}
+        for r in picks:
+            if r["slug"] == slug:
+                r["missing"] = {"h": out.get(r["home"], [])[:6], "a": out.get(r["away"], [])[:6]}
+
+
+# ------------------------------------------------------------------ the day
+def read(day: str) -> dict:
+    p = PICKS / f"{day}.json"
+    return json.loads(p.read_text()) if p.exists() else {"day": day, "picks": []}
+
+
+def write(doc: dict) -> None:
+    PICKS.mkdir(parents=True, exist_ok=True)
+    doc["picks"].sort(key=lambda r: (r["kickoff"], r["id"]))
+    (PICKS / f"{doc['day']}.json").write_text(json.dumps(doc, indent=1, ensure_ascii=False))
+
+
+def pick(day: str, fresh: bool = True, only: list | None = None) -> int:
+    """Pick everything that starts before tomorrow's dawn, is on sale and has no pick yet."""
+    now = pd.Timestamp.now(tz=TZ); end = pd.Timestamp(day, tz=TZ) + pd.Timedelta(days=1, hours=DAWN)
+    docs, n = {}, 0
+    doc = lambda k: docs.setdefault(k, read(k))
+    for sport in only or G.SPORTS:
+        try:
+            if not (G.HOLD / "minds" / f"{sport}.pt").exists():
+                continue
+            fx = [r for r in fixtures(sport, now + pd.Timedelta(minutes=10), end) if all(z["id"] != r["id"] for z in doc(r["ko"].date().isoformat())["picks"])]
+            if not fx:
+                continue
+            put_on_sale(fx, shelf(sport))
+            fx = [r for r in fx if r.get("prices")]
+            if fresh and fx:
+                catalogue(sport, sorted(fx, key=lambda r: -len(r["prices"]))[:2])      # a market never seen before joins the list
+            new = think(sport, fx, G.load(sport, fresh=fresh)[0]) if fx else []
+            injured(sport, new)
+            for r in new:
+                doc(r["kickoff"][:10])["picks"].append(r)
+            n += len(new); print(sport, len(fx), "on sale,", len(new), "picked")
+        except Exception as e:                                                # one sport in trouble never stops the others
+            TROUBLE.append(f"{sport}: {type(e).__name__} {e}")
+    for d in docs.values():
+        if d["picks"]:
+            d["made"] = d.get("made") or now.isoformat(timespec="minutes"); write(d)
+    return n
+
+
+def settle(day: str) -> int:
+    """What has finished: every claim, not only the picks."""
+    doc, now, n = read(day), pd.Timestamp.now(tz=TZ), 0
+    wait = {r["id"]: r for r in doc["picks"] if r["result"] is None and now - pd.Timestamp(r["kickoff"]) > pd.Timedelta(minutes=60)}
+    if not wait:
+        return 0
+    pages = {}
+    for r in wait.values():
+        t = pd.Timestamp(r["kickoff"])
+        for d in {(t.tz_convert("America/New_York") - pd.Timedelta(days=z)).strftime("%Y%m%d") for z in ((0,) if r["sport"] != "tennis" else (0, 1))}:
+            pages.setdefault((r["sport"], r["slug"], d), None)
+    got = {}
+    for (sport, slug, d) in pages:
+        lg = next(k for k, v in G.SPORTS[sport]["leagues"].items() if v[0] == slug)
+        rows, _ = G.rows(get(f"{G.ESPN}/{slug}/scoreboard?dates={d}&limit=400{G.SPORTS[sport]['leagues'][lg][1]}"), sport, lg)
+        got |= {x["id"]: x for x in rows}
+    for i, r in wait.items():
+        x = got.get(i)
+        if not x or x["state"] != "post":
+            continue
+        dead = re.search("CANCEL|POSTPON|WALKOVER|FORFEIT|SUSPEND|ABANDON", str(x["status"])) or x.get("quit")
+        if dead:                                                             # called off, or a player gave up: the stake comes back
+            for z in (r, *r["claims"]):
+                z["result"] = "void"
+            r["final"] = None; n += 1
+            continue
+        if x["home"] != r["side_h"]:                                         # we had turned the sides to match the site
+            x = {**x, "home": x["away"], "away": x["home"], "hs": x["as"], "as": x["hs"], **{f"p{q}{s}": x.get(f"p{q}{'a' if s == 'h' else 'h'}") for q in range(1, 6) for s in "ha"}}
+        t = pd.DataFrame([x]).reindex(columns=G.COLS)
+        for c in G.COLS[8:]:
+            t[c] = pd.to_numeric(t[c], errors="coerce")
+        w = dict(zip([c["key"] for c in S.CLAIMS[r["sport"]]], S.won(S.scores(t, r["sport"]), r["sport"])[0]))
+        tell = lambda k: None if (v := w.get(k)) is None or v != v else "won" if v else "lost"
+        r["final"] = f"{int(x['hs'])}-{int(x['as'])}"
+        r["result"] = tell(r["bet"]) or "void"
+        for c in r["claims"]:
+            c["result"] = tell(c["bet"]) or "void"
+        n += 1
+    if n:
+        write(doc)
+    return n
+
+
+def reprice(day: str) -> int:
+    doc, now, n = read(day), pd.Timestamp.now(tz=TZ), 0
+    for sport in {r["sport"] for r in doc["picks"] if pd.Timestamp(r["kickoff"]) > now}:
+        stall = {e["id"]: e for e in shelf(sport)}
+        for r in doc["picks"]:
+            if r["sport"] == sport and pd.Timestamp(r["kickoff"]) > now and (e := stall.get(r["site_id"])):
+                for c in r["claims"]:
+                    c["odds"] = (e["prices"].get(tuple(c["market"])) or (c["odds"],))[0]
+                r["odds"] = (e["prices"].get(tuple(r["market"].values())) or (r["odds"],))[0]; n += 1
+    if n:
+        doc["priced"] = now.isoformat(timespec="minutes"); write(doc)
+    return n

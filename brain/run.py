@@ -14,6 +14,8 @@ import argparse
 import gzip
 import json
 import re
+import urllib.error
+import urllib.request
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -23,7 +25,7 @@ import torch
 
 from . import choose as C
 from . import clubs as towns
-from . import collect, people, portrait
+from . import collect, people, portrait, tonight
 from . import markets as K
 from .collect import ROOT, STORE
 from .features import FLOOR, set_day
@@ -342,32 +344,89 @@ def keep_offers(day: str, fx: list[dict]) -> None:
         p.write_bytes(gzip.compress(json.dumps(old | rows, separators=(",", ":"), ensure_ascii=False).encode(), mtime=0))
 
 
+def page(day: str) -> dict:
+    p = PICKS / f"{day}.json"
+    return json.loads(p.read_text()) if p.exists() else {"day": day, "made": None, "picks": []}
+
+
+def after(day: str) -> str:
+    return (pd.Timestamp(day) + pd.Timedelta(days=1)).date().isoformat()
+
+
+def everything(day: str) -> list[dict]:
+    """Every sport's picks for a day by the calendar, football first"""
+    return [{"sport": "football", **r} for r in page(day)["picks"]] + tonight.read(day)["picks"]
+
+
+def whole(day: str) -> list[dict]:
+    """The day as people live it: today, and tonight until dawn"""
+    late = [r for r in everything(after(day)) if int(r["kickoff"][11:13]) < tonight.DAWN]
+    return sorted(everything(day) + late, key=lambda r: (r["kickoff"], r["id"]))
+
+
+def features(day: str) -> None:
+    """The Six and One Fifty, from every sport"""
+    doc = page(day)
+    set_day(doc, datetime.now(TZ), whole(day))
+    (PICKS / f"{day}.json").write_text(json.dumps(doc, indent=1, ensure_ascii=False))
+
+
+BADGES = STORE / "badges.json"                                       # which clubs have a badge drawn for dark screens: asked once each
+
+
+def small(url: str | None, dark: dict) -> str | None:
+    """A badge the size it is shown, not the size of a poster, and the one drawn for dark screens where there is one"""
+    if not url or "espncdn.com" not in url:
+        return url
+    path = url.split("espncdn.com")[1].split("?")[0]
+    at = lambda p: f"https://a.espncdn.com/combiner/i?img={p}&w=80&h=80"
+    night = path.replace("/500/", "/500-dark/")
+    if night == path or "countries" in path:
+        return at(path)
+    if path not in dark:
+        try:
+            urllib.request.urlopen(urllib.request.Request(at(night), method="HEAD"), timeout=20).close(); dark[path] = 1
+        except urllib.error.HTTPError as e:
+            if e.code != 404:
+                return at(path)                                          # not an answer: ask again next time
+            dark[path] = 0
+        except OSError:
+            return at(path)
+    return at(night if dark[path] else path)
+
+
 def publish(day: str) -> None:
-    """What the app reads. board.json: the day. results.json: every pick ever made, landed or not."""
+    """What the app reads. board.json: today and tonight. results.json: every pick ever made, landed or not."""
     PUBLIC.mkdir(exist_ok=True)
     write = lambda name, x: (PUBLIC / name).write_text(json.dumps(x, ensure_ascii=False, separators=(",", ":")))
-    path = PICKS / f"{day}.json"
-    doc = json.loads(path.read_text()) if path.exists() else {"made": None, "picks": []}
-    hide = ("club_h", "club_a", "standing", "usual", "chance", "chances", "learned", "agree", "own_eyes")
+    doc, picks = page(day), whole(day)
+    dark = json.loads(BADGES.read_text()) if BADGES.exists() else {}
+    hide = ("club_h", "club_a", "standing", "usual", "chance", "chances", "learned", "agree", "own_eyes", "side_h", "side_a")
     names = json.loads(K.CATALOGUE.read_text())["markets"]
-    used = {c["market"][0] for r in doc["picks"] for c in r.get("claims") or []} | {r["market"]["id"] for r in doc["picks"]}
-    write("board.json", {"day": day, "markets": {i: names[i]["name"] for i in sorted(used, key=int) if i in names}, "made": doc["made"], "priced": doc.get("priced") or doc["made"], "features": doc.get("features") or {},
-                         "picks": [{k: v for k, v in r.items() if k not in hide} for r in doc["picks"]]})
-    days = []
-    for p in sorted(PICKS.glob("20*.json"), reverse=True)[:120]:
-        d = json.loads(p.read_text())
-        f, by = d.get("features") or {}, {r["id"]: r for r in d["picks"]}
+    used = {c["market"][0] for r in picks if r["sport"] == "football" for c in r.get("claims") or []} | {r["market"]["id"] for r in picks if r["sport"] == "football"}
+    said = {(r["sport"], z) for r in picks for z in [r["market"]["id"], *(c["market"][0] for c in r.get("claims") or [])]}
+    other = {p.stem.split("_")[0]: json.loads(p.read_text())["markets"] for p in sorted(tonight.G.HOLD.glob("*_markets.json"))}
+    write("board.json", {"day": day, "markets": {i: names[i]["name"] for i in sorted(used, key=int) if i in names} | {f"{s}:{i}": other[s][i]["name"] for s, i in sorted(said) if i in other.get(s, {})},
+                         "made": doc["made"], "priced": max([x for x in (doc.get("priced"), doc["made"], tonight.read(day).get("priced"), tonight.read(after(day)).get("priced")) if x], default=None), "features": doc.get("features") or {},
+                         "picks": [{**{k: v for k, v in r.items() if k not in hide}, "logo_h": small(r.get("logo_h"), dark), "logo_a": small(r.get("logo_a"), dark)} for r in picks]})
+    days, brief = [], lambda r: {"id": r["id"], "sport": r["sport"], "kickoff": r["kickoff"], "home": r["home"], "away": r["away"], "logo_h": small(r.get("logo_h"), dark), "logo_a": small(r.get("logo_a"), dark), "league": r["league"], "bet": r["bet"], "say": r["pick"], "odds": r.get("odds_made") or r["odds"], "final": r["final"], "result": r["result"]}
+    held = sorted({p.stem for f in (PICKS, tonight.PICKS) for p in f.glob("20*.json")}, reverse=True)
+    today = [x for x in held if x <= day]
+    for x in today[:120]:
+        rows, f = everything(x), page(x).get("features") or {}
+        by = {r["id"]: r for r in rows + whole(x)}
         mark = lambda z: next((c.get("result") for c in by.get(z["id"], {}).get("claims") or [] if c["bet"] == z["bet"]), None)
-        fifty = f.get("fifty")
+        fifty, six = f.get("fifty"), [z["id"] for z in f.get("six") or []]
         got = [mark(z) for z in fifty["legs"]] if fifty else []
-        days.append({"day": p.stem, "picks": [{"id": r["id"], "home": r["home"], "away": r["away"], "league": r["league"], "bet": r["bet"], "say": r["pick"], "odds": r.get("odds_made") or r["odds"], "final": r["final"], "result": r["result"]} for r in d["picks"]],
-                     "six": [z["id"] for z in f.get("six") or []],
-                     "fifty": {**fifty, "legs": [{**z, "home": by[z["id"]]["home"], "away": by[z["id"]]["away"], "final": by[z["id"]]["final"]} for z in fifty["legs"] if z["id"] in by],
+        mine = {r["id"] for r in rows}
+        days.append({"day": x, "picks": [brief(r) for r in rows], "six": six, "more": [brief(by[i]) for i in six if i not in mine and i in by],
+                     "fifty": {**fifty, "legs": [{**z, **{k: brief(by[z["id"]])[k] for k in ("sport", "kickoff", "home", "away", "logo_h", "logo_a", "final")}} for z in fifty["legs"] if z["id"] in by],
                                "result": "lost" if "lost" in got else None if None in got else "void" if set(got) == {"void"} else "won"} if fifty else None})
     (PUBLIC / "claims").mkdir(exist_ok=True)                          # how every claim turned out, to mark the slips people kept
-    for p in sorted(PICKS.glob("20*.json"), reverse=True)[:30]:
-        write(f"claims/{p.stem}.json", {r["id"]: {"final": r["final"], "claims": {c["bet"]: c["result"] for c in r.get("claims") or [] if c.get("result")}} for r in json.loads(p.read_text())["picks"] if r["final"] or r["result"] == "void"})
+    for x in today[:30]:
+        write(f"claims/{x}.json", {r["id"]: {"final": r["final"], "claims": {c["bet"]: c["result"] for c in r.get("claims") or [] if c.get("result")}} for r in everything(x) if r["final"] or r["result"] == "void"})
     write("results.json", {"days": [d for d in days if d["picks"]]})
+    BADGES.write_text(json.dumps(dict(sorted(dark.items())), indent=0))
 
 
 # ------------------------------------------------------------------ the day
@@ -382,7 +441,7 @@ def pick_day(day: str, m: pd.DataFrame, before: int = 24) -> None:
     if new or before == 24:
         doc = json.loads(path.read_text()) if path.exists() else {}
         doc |= {"day": day, "made": now.isoformat(timespec="minutes"), "picks": sorted(old + new, key=lambda r: r["kickoff"])}
-        path.write_text(json.dumps(set_day(doc, now.to_pydatetime()) if before == 24 else doc, indent=1, ensure_ascii=False))
+        path.write_text(json.dumps(doc, indent=1, ensure_ascii=False))
     print(day, len(new), "new picks,", len(old), "kept")
 
 
@@ -424,9 +483,12 @@ def main() -> None:
     if a.late:                                                       # through the day: results, prices, line-ups
         before = (pd.Timestamp(a.day) - pd.Timedelta(days=1)).date().isoformat()
         print("settled", settle(before) + settle(a.day), "| priced", reprice(a.day))
+        print("other sports: settled", tonight.settle(before) + tonight.settle(a.day), "| priced", tonight.reprice(a.day) + tonight.reprice(after(a.day)))
         publish(a.day)                                               # first, so nothing later can hold results back
         if waiting(a.day):
             print("final look at", final_look(a.day, load()), "matches")
+        tonight.pick(a.day, fresh=False)                             # whatever has come on sale since
+        features(a.day)                                              # only ever fills empty places
         publish(a.day)
         for t in collect.TROUBLE[:20]:
             print("trouble:", t)
@@ -438,7 +500,10 @@ def main() -> None:
     m = load()
     print("graded", grade(m))
     pick_day(a.day, m)
-    pick_day((pd.Timestamp(a.day) + pd.Timedelta(days=1)).date().isoformat(), m, before=6)      # the Americas play while Lagos sleeps
+    pick_day(after(a.day), m, before=6)                              # the Americas play while Lagos sleeps
+    before = (pd.Timestamp(a.day) - pd.Timedelta(days=1)).date().isoformat()
+    print("other sports: settled", tonight.settle(before) + tonight.settle(a.day), "| picked", tonight.pick(a.day))
+    features(a.day)
     publish(a.day)
     H = History(m)
     print("portraits of", len(portrait.write(m, H.house, H.town)), "clubs")

@@ -15,9 +15,9 @@ async function start(env, file, inputs = {}) {
 }
 
 export function due(board, now) {
-  return (board.picks || []).some((p) => {
+  return (board.picks || []).some((p) => {                 // only football has a final look: line-ups
     const wait = Date.parse(p.kickoff) - now;
-    return !p.late && wait > 0 && wait < 70 * 60e3;
+    return (p.sport || "football") === "football" && !p.late && wait > 0 && wait < 70 * 60e3;
   });
 }
 

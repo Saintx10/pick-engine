@@ -1,0 +1,737 @@
+{
+"count": 41,
+"worked_out": 9,
+"markets": {
+"1": {
+"name": "1X2",
+"group": "Main",
+"rule": "Which team will win the match. Overtime not included.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [
+"Home",
+"Draw",
+"Away"
+],
+"worked_out": false
+},
+"47": {
+"name": "Halftime/fulltime",
+"group": "Main",
+"rule": "Predict the result at the end of the 1st Half and the final result at regular time.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [
+"Home/Home",
+"Home/Draw",
+"Home/Away",
+"Draw/Home",
+"Draw/Draw",
+"Draw/Away",
+"Away/Home",
+"Away/Draw",
+"Away/Away"
+],
+"worked_out": false
+},
+"60": {
+"name": "1st half - 1x2",
+"group": "Half",
+"rule": "Which team will win the 1st Half.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [
+"Home",
+"Draw",
+"Away"
+],
+"worked_out": false
+},
+"64": {
+"name": "1st half - draw no bet",
+"group": "Half",
+"rule": "Predict the winner of the 1st Half. If the teams draw, the selection will be voided.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [
+"Home",
+"Away"
+],
+"worked_out": false
+},
+"66": {
+"name": "1st half - handicap (2 way)",
+"group": "Half",
+"rule": "Predict the winner in the 1st Half taking in consideration the handicap in brackets.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"hcp=2.5",
+"hcp=-6.5",
+"hcp=-3.5",
+"hcp=-7.5",
+"hcp=-0.5",
+"hcp=-4.5"
+],
+"picks": [
+"Home (+2.5)",
+"Away (-2.5)",
+"Home (-6.5)",
+"Away (+6.5)",
+"Home (-3.5)",
+"Away (+3.5)",
+"Home (-7.5)",
+"Away (+7.5)",
+"Home (-0.5)",
+"Away (+0.5)",
+"Home (-4.5)",
+"Away (+4.5)"
+],
+"worked_out": true
+},
+"68": {
+"name": "1st half - total",
+"group": "Half",
+"rule": "Predict whether the total number of points scored in the 1st Half is over/under a given line.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"total=21.5",
+"total=25.5",
+"total=24.5",
+"total=23.5",
+"total=26.5"
+],
+"picks": [
+"Over 21.5",
+"Under 21.5",
+"Over 25.5",
+"Under 25.5",
+"Over 24.5",
+"Under 24.5",
+"Over 23.5",
+"Under 23.5",
+"Over 26.5",
+"Under 26.5"
+],
+"worked_out": true
+},
+"74": {
+"name": "1st half - odd/even",
+"group": "Half",
+"rule": "Predict whether the total number of points scored in the 1st Half will be odd or even. No point counts as even.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [
+"Odd",
+"Even"
+],
+"worked_out": false
+},
+"83": {
+"name": "2nd Half - 1X2",
+"group": "Half",
+"rule": "Which team will win the 2nd Half.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [
+"Home",
+"Draw",
+"Away"
+],
+"worked_out": false
+},
+"219": {
+"name": "Winner (incl. overtime)",
+"group": "Main",
+"rule": "Which team will win the match. Overtime included.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [
+"Home",
+"Away"
+],
+"worked_out": true
+},
+"220": {
+"name": "Will there be overtime",
+"group": "Specials",
+"rule": "Predict whether overtime will be played in the match.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": false
+},
+"223": {
+"name": "Handicap (incl. overtime)",
+"group": "Main",
+"rule": "Predict the winner taking in consideration the handicap in brackets. Overtime included.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"hcp=1.5",
+"hcp=2.5",
+"hcp=3.5",
+"hcp=4.5",
+"hcp=5.5",
+"hcp=-10.5",
+"hcp=-11.5",
+"hcp=-7.5",
+"hcp=-8.5",
+"hcp=-9.5",
+"hcp=10.5",
+"hcp=8.5",
+"hcp=9.5",
+"hcp=-4.5",
+"hcp=-5.5",
+"hcp=-6.5",
+"hcp=-12.5",
+"hcp=-13.5",
+"hcp=-14.5",
+"hcp=-1.5",
+"hcp=-2.5",
+"hcp=-3.5",
+"hcp=6.5"
+],
+"picks": [
+"Home (+1.5)",
+"Away (-1.5)",
+"Home (+2.5)",
+"Away (-2.5)",
+"Home (+3.5)",
+"Away (-3.5)",
+"Home (+4.5)",
+"Away (-4.5)",
+"Home (+5.5)",
+"Away (-5.5)",
+"Home (-10.5)",
+"Away (+10.5)"
+],
+"worked_out": true
+},
+"225": {
+"name": "Over/Under (incl. overtime)",
+"group": "Main",
+"rule": "Predict whether the total number of points scored in the match is over/under a given line. Overtime included.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"total=41.5",
+"total=42.5",
+"total=43.5",
+"total=44.5",
+"total=45.5",
+"total=48.5",
+"total=49.5",
+"total=50.5",
+"total=51.5",
+"total=52.5",
+"total=54.5",
+"total=55.5",
+"total=56.5",
+"total=46.5",
+"total=47.5"
+],
+"picks": [
+"Over 41.5",
+"Under 41.5",
+"Over 42.5",
+"Under 42.5",
+"Over 43.5",
+"Under 43.5",
+"Over 44.5",
+"Under 44.5",
+"Over 45.5",
+"Under 45.5",
+"Over 48.5",
+"Under 48.5"
+],
+"worked_out": true
+},
+"227": {
+"name": "Home Over/Under (incl. overtime)",
+"group": "Points",
+"rule": "Predict whether the total number of points scored by Home team is over/under a given line. Overtime included.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"total=19.5",
+"total=30.5",
+"total=28.5",
+"total=26.5",
+"total=18.5"
+],
+"picks": [
+"Over 19.5",
+"Under 19.5",
+"Over 30.5",
+"Under 30.5",
+"Over 28.5",
+"Under 28.5",
+"Over 26.5",
+"Under 26.5",
+"Over 18.5",
+"Under 18.5"
+],
+"worked_out": true
+},
+"228": {
+"name": "Away Over/Under (incl. overtime)",
+"group": "Points",
+"rule": "Predict whether the total number of points scored by Away team is over/under a given line. Overtime included.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"total=23.5",
+"total=19.5",
+"total=20.5",
+"total=15.5"
+],
+"picks": [
+"Over 23.5",
+"Under 23.5",
+"Over 19.5",
+"Under 19.5",
+"Over 20.5",
+"Under 20.5",
+"Over 15.5",
+"Under 15.5"
+],
+"worked_out": true
+},
+"229": {
+"name": "Odd/even (incl. overtime)",
+"group": "Points",
+"rule": "Predict whether the total number of points in the match will be odd or even. Overtime included.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [
+"Odd",
+"Even"
+],
+"worked_out": false
+},
+"230": {
+"name": "Race to x points (incl. OT)",
+"group": "Points",
+"rule": "Which team will reach X points in the match first. Overtime included.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"pointnr=10",
+"pointnr=15",
+"pointnr=20"
+],
+"picks": [
+"Home",
+"Away"
+],
+"worked_out": false
+},
+"235": {
+"name": "xth quarter - 1x2",
+"group": "Quarters",
+"rule": "Which team will win the Xth quarter.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"quarternr=1"
+],
+"picks": [
+"Home",
+"Draw",
+"Away"
+],
+"worked_out": false
+},
+"236": {
+"name": "xth quarter - total",
+"group": "Quarters",
+"rule": "Predict whether the total number of points scored in the Xth quarter is over/under a given line.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"total=9.5|quarternr=1"
+],
+"picks": [
+"Over 9.5",
+"Under 9.5"
+],
+"worked_out": true
+},
+"302": {
+"name": "xth quarter - draw no bet",
+"group": "Quarters",
+"rule": "Predict the winner of the Xth quarter. If the teams draw, the selection will be voided.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"quarternr=1"
+],
+"picks": [
+"Home",
+"Away"
+],
+"worked_out": false
+},
+"303": {
+"name": "xth quarter - handicap",
+"group": "Quarters",
+"rule": "Predict the winner of the Xth quarter taking in consideration the handicap in brackets.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"hcp=-0.5|quarternr=1",
+"hcp=-1.5|quarternr=1"
+],
+"picks": [
+"Home (-0.5)",
+"Away (+0.5)",
+"Home (-1.5)",
+"Away (+1.5)"
+],
+"worked_out": true
+},
+"616": {
+"name": "Competitor1 odd/even (incl. OT)",
+"group": "Points",
+"rule": "Predict whether the total number of points scored in the match by Home Team will be odd or even. No point counts as even. Overtime included.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [
+"Odd",
+"Even"
+],
+"worked_out": false
+},
+"617": {
+"name": "Competitor2 odd/even (incl. OT)",
+"group": "Points",
+"rule": "Predict whether the total number of points scored in the match by Away Team will be odd or even. No point counts as even. Overtime included.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [
+"Odd",
+"Even"
+],
+"worked_out": false
+},
+"618": {
+"name": "1st half - competitor1 odd/even",
+"group": "Half",
+"rule": "Predict whether the total number of points scored in the 1st Half by Home Team will be odd or even. No point counts as even.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [
+"Odd",
+"Even"
+],
+"worked_out": false
+},
+"619": {
+"name": "1st half - competitor2 odd/even",
+"group": "Half",
+"rule": "Predict whether the total number of points scored in the 1st Half by Away Team will be odd or even. No point counts as even.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [
+"Odd",
+"Even"
+],
+"worked_out": false
+},
+"914": {
+"name": "Player total passing yards",
+"group": "Players",
+"rule": "Predict how many passing yards will a player attempt in the match. Overtime included. Check our How to play section for full details.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"915": {
+"name": "Player total pass completions",
+"group": "Players",
+"rule": "Predict how many passes will a player complete in the match. Overtime included. Check our How to play section for full details.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"916": {
+"name": "Player total passing touchdowns",
+"group": "Players",
+"rule": "Predict how many passing touchdowns will a player attempt in the match. Overtime included. Check our How to play section for full details.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"917": {
+"name": "Player total carries",
+"group": "Players",
+"rule": "Predict how many carries will a player attempt in the match. Overtime included. Check our How to play section for full details.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"918": {
+"name": "Player total rushing yards",
+"group": "Players",
+"rule": "Predict how many rushing yards will a player attempt in the match. Overtime included. Check our How to play section for full details.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"919": {
+"name": "Player total receiving yards",
+"group": "Players",
+"rule": "Predict how many receiving yards will a player attempt in the match. Overtime included. Check our How to play section for full details.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"920": {
+"name": "Player total receptions",
+"group": "Players",
+"rule": "Predict how many receptions will a player attempt in the match. Overtime included. Check our How to play section for full details.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"931": {
+"name": "Total touchdowns (incl. OT)",
+"group": "Specials",
+"rule": "Predict whether the total number of touchdowns scored in the match is over/under a given line. Overtime included.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"total=5.5"
+],
+"picks": [
+"Over 5.5",
+"Under 5.5"
+],
+"worked_out": false
+},
+"932": {
+"name": "Total field goals (incl. OT)",
+"group": "Specials",
+"rule": "Predict whether the total number of field goals scored in the match is over/under a given line. Overtime included.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"total=3.5"
+],
+"picks": [
+"Over 3.5",
+"Under 3.5"
+],
+"worked_out": false
+},
+"1173": {
+"name": "Winner OT & Total OT",
+"group": "Points",
+"rule": "Predict the winner of the game and the total points. Overtime included.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"total=50.5"
+],
+"picks": [
+"Home & over 50.5",
+"Away & over 50.5",
+"Home & under 50.5",
+"Away & under 50.5"
+],
+"worked_out": false
+},
+"1174": {
+"name": "HC & Total (including OT)",
+"group": "Points",
+"rule": "Predict whether the handicap will be covered and the total points. Overtime included.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"total=50.5|hcp=-6.5"
+],
+"picks": [
+"Home (-6.5) & over 50.5",
+"Home (-6.5) & under 50.5",
+"Away (+6.5) & over 50.5",
+"Away (+6.5) & under 50.5"
+],
+"worked_out": false
+},
+"1175": {
+"name": "1st Q 1x2 & 1st Q Total",
+"group": "Points",
+"rule": "Predict the first quarter winner and total points.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"total=9.5"
+],
+"picks": [
+"Home & Under 9.5",
+"Home & Over 9.5",
+"Draw & Under 9.5",
+"Draw & Over 9.5",
+"Away & Under 9.5",
+"Away & Over 9.5"
+],
+"worked_out": false
+},
+"1176": {
+"name": "1st Q HC & 1st Q Total",
+"group": "Points",
+"rule": "Predict whether the first quarter spread will be covered and the total points.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"total=9.5|hcp=-0.5",
+"total=9.5|hcp=-1.5"
+],
+"picks": [
+"Home (-0.5) & over 9.5",
+"Home (-0.5) & under 9.5",
+"Away (+0.5) & over 9.5",
+"Away (+0.5) & under 9.5",
+"Home (-1.5) & over 9.5",
+"Home (-1.5) & under 9.5",
+"Away (+1.5) & over 9.5",
+"Away (+1.5) & under 9.5"
+],
+"worked_out": false
+},
+"1177": {
+"name": "1st Half 1x2 & Total",
+"group": "Points",
+"rule": "Predict the first half winner and total points.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"total=24.5"
+],
+"picks": [
+"Home & Under 24.5",
+"Home & Over 24.5",
+"Draw & Under 24.5",
+"Draw & Over 24.5",
+"Away & Under 24.5",
+"Away & Over 24.5"
+],
+"worked_out": false
+},
+"1178": {
+"name": "1st Half HC & Total",
+"group": "Points",
+"rule": "Predict whether the first half spread will be covered and the total points.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"total=24.5|hcp=-3.5",
+"total=24.5|hcp=-4.5"
+],
+"picks": [
+"Home (-3.5) & over 24.5",
+"Home (-3.5) & under 24.5",
+"Away (+3.5) & over 24.5",
+"Away (+3.5) & under 24.5",
+"Home (-4.5) & over 24.5",
+"Home (-4.5) & under 24.5",
+"Away (+4.5) & over 24.5",
+"Away (+4.5) & under 24.5"
+],
+"worked_out": false
+},
+"1234": {
+"name": "Player - 1st Touchd (incl. OT)",
+"group": "Players",
+"rule": "Predict which player will score the 1st Touchdown in the game",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"1235": {
+"name": "Player Touchd (incl. Overtime)",
+"group": "Players",
+"rule": "Predict the total number of Touchdowns scored by a player. If the player listed is a QB, only rushing Touchdowns are added to the final count.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+}
+}
+}

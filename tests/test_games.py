@@ -1,0 +1,119 @@
+"""The other sports: what must never break. python -m pytest -q"""
+import json
+
+import numpy as np
+import pandas as pd
+import pytest
+import torch
+
+from brain import features, games as G, sense as S, tonight as N
+
+SPORTS = list(S.CLAIMS)
+
+
+def table(sport, n=80, seed=0):
+    r = np.random.default_rng(seed); rows = []
+    for i in range(n):
+        h, a = r.choice(list("ABCDEF"), 2, replace=False)
+        q = {f"p{k}{s}": float(r.integers(0, 3) if sport == "hockey" else r.integers(15, 35)) for k in range(1, G.SPORTS[sport]["periods"] + 1) for s in "ha"}
+        if sport == "tennis":
+            q = {k: np.nan for k in q}; hs, as_ = (2, 0) if r.random() < .5 else (0, 2)
+            for k in (1, 2):
+                q[f"p{k}h"], q[f"p{k}a"] = (6., float(r.integers(0, 5))) if hs else (float(r.integers(0, 5)), 6.)
+            if r.random() < .4:                                                     # one that went the distance
+                q["p3h"], q["p3a"] = q["p2h"], q["p2a"]; q["p2h"], q["p2a"] = q["p2a"], q["p2h"]; hs, as_ = (2, 1) if hs else (1, 2)
+        else:
+            hs, as_ = (sum(q[f"p{k}{s}"] for k in range(1, G.SPORTS[sport]["periods"] + 1)) for s in "ha"); hs += hs == as_
+        rows.append({"id": str(100 + i), "ko": f"2024-01-01T00:{i % 60:02d}Z", "comp": "ATP1" if sport == "tennis" else "X", "season": 2024, "post": 0, "neutral": 0, "home": h, "away": a, "hs": float(hs), "as": float(as_), "bo": 3. if sport == "tennis" else np.nan, "day": pd.Timestamp("2024-01-01") + pd.Timedelta(days=i), "win": .6, "hcp": -2.5, "tot": 40.} | q)
+    d = pd.DataFrame(rows)
+    return d.reindex(columns=list(dict.fromkeys([*G.COLS, *d.columns])))
+
+
+@pytest.mark.parametrize("sport", SPORTS)
+def test_every_claim_is_on_the_site_word_for_word(sport):
+    cat = json.loads((G.HOLD / f"{sport}_markets.json").read_text())["markets"]
+    for c in S.CLAIMS[sport]:
+        m, line, word = c["site"]
+        assert m in cat and cat[m]["worked_out"], c["key"]
+        kinds = lambda x: "|".join(p.split("=")[0] for p in x.split("|")) if x else ""
+        assert kinds(line) in {kinds(x) for x in cat[m]["lines"] or [""]}, (c["key"], line, cat[m]["lines"][:3])
+        assert word.split(" (")[0].split(" ")[0] in {p.split(" ")[0] for p in cat[m]["picks"]}, (c["key"], word, cat[m]["picks"])
+    assert len({c["key"] for c in S.CLAIMS[sport]}) == len({c["site"] for c in S.CLAIMS[sport]}) == len(S.CLAIMS[sport])
+
+
+def test_claims_settle_right():
+    d = table("basketball", 1).assign(p1h=30., p1a=25., p2h=20., p2a=28., hs=112., **{"as": 108.})
+    w = dict(zip([c["key"] for c in S.CLAIMS["basketball"]], S.won(S.scores(d, "basketball"), "basketball")[0]))
+    for k in ("full.win.home", "full.spread.home.-3.5", "full.spread.away.4.5", "full.total.over.219.5", "full.total.under.220.5", "full.home.over.111.5", "h1.spread.away.-2.5", "q1.spread.home.-4.5", "q1.total.under.55.5"):
+        assert w[k] == 1, k
+    for k in ("full.win.away", "full.spread.home.-4.5", "full.total.over.220.5", "h1.spread.home.2.5", "h1.total.over.103.5"):
+        assert w[k] == 0, k
+    d = table("hockey", 1).assign(hs=3., **{"as": 2.}, p1h=0., p1a=1., p2h=1., p2a=1., p3h=1., p3a=0.)          # won in overtime: a draw in normal time
+    w = dict(zip([c["key"] for c in S.CLAIMS["hockey"]], S.won(S.scores(d, "hockey"), "hockey")[0]))
+    assert w["full.win.home"] == 1 and w["reg.spread.home.-0.5"] == 0 and w["reg.spread.home.0.5"] == w["reg.spread.away.0.5"] == 1 and w["reg.home.over.2.5"] == 0 and w["full.total.over.4.5"] == 1
+
+
+@pytest.mark.parametrize("sport", SPORTS)
+def test_a_picture_is_whole_and_opposites_share_it(sport):
+    H = S.Past(table(sport), sport); net = S.Sense(sport, H.after[0].shape[1], len(H.comps), H.sd).eval(); net.start_from(H, 10 ** 6)
+    with torch.no_grad():
+        m = torch.randn(S.MINDS, 3, S.SIZE); pic, _ = net.judge(m, -m, torch.zeros(3, dtype=torch.long), H.t_near[:3], H.t_facts[:3], H.t_norm[:3], H.t_price[:3])
+        f = S.falls(S.one(pic, 0), sport); p = S.chances(S.one(pic, 0), sport)
+    for k, (q, _) in f.items():
+        assert torch.allclose(q.sum(1), torch.ones(3), atol=.03), k
+    at = {c["key"]: i for i, c in enumerate(S.CLAIMS[sport])}
+    for k, i in at.items():
+        if ".total.over." in k:
+            assert np.allclose(p[:, i] + p[:, at[k.replace("over", "under")]], 1, atol=1e-3), k
+
+
+@pytest.mark.parametrize("sport", SPORTS)
+def test_no_peeking(sport):
+    d = table(sport, 360); e = d.copy(); e.loc[320:, ["hs", "as"]] = [[2., 0.]] * 40 if sport == "tennis" else [[9., 1.]] * 40; e.loc[321:, "win"] = .9
+    A = S.Past(d, sport); B = S.Past(e, sport, sd=A.sd)
+    torch.manual_seed(1); net = S.Sense(sport, A.after[0].shape[1], len(A.comps), A.sd).eval()
+    with torch.no_grad():
+        for p in net.out.values(): torch.nn.init.normal_(p.w, std=.05)
+        x, y = S.live(net, A, out=0)[1], S.live(net, B, out=0)[1]
+    assert np.allclose(x[0][:, :321], y[0][:, :321], atol=1e-6) and not np.allclose(x[0][:, 325:], y[0][:, 325:], atol=1e-6)
+
+
+def espn(h=("1", 110), a=("2", 104), state="post", name="STATUS_FINAL"):
+    line = lambda t: [{"value": t / 4}] * 4
+    return json.dumps({"events": [{"id": "9", "date": "2026-12-27T00:00Z", "name": "x", "season": {"year": 2027, "type": 2}, "status": {"type": {"state": state, "name": name}},
+                                   "competitions": [{"id": "9", "date": "2026-12-27T00:00Z", "competitors": [{"id": h[0], "homeAway": "home", "score": str(h[1]), "linescores": line(h[1]), "team": {"id": h[0], "displayName": "Home Side"}},
+                                                                                                          {"id": a[0], "homeAway": "away", "score": str(a[1]), "linescores": line(a[1]), "team": {"id": a[0], "displayName": "Away Side"}}]}]}]}).encode()
+
+
+def book(tmp_path, monkeypatch, page, side_h):
+    monkeypatch.setattr(N, "PICKS", tmp_path); monkeypatch.setattr(N, "get", lambda u: page)
+    ids = sorted(G.rows(page, "basketball", "NBA")[0][0][k] for k in ("home", "away")); first = next(i for i in ids if i.endswith(side_h)); other = next(i for i in ids if i != first)
+    N.write({"day": "2026-12-27", "picks": [{"id": "9", "sport": "basketball", "slug": "basketball/nba", "kickoff": "2026-12-27T01:00+01:00", "side_h": first, "side_a": other, "bet": "full.win.home", "result": None, "final": None, "claims": [{"bet": "full.win.home"}, {"bet": "full.home.over.109.5"}]}]})
+    N.settle("2026-12-27")
+    return N.read("2026-12-27")["picks"][0]
+
+
+def test_results_are_marked_the_way_the_site_names_the_sides(tmp_path, monkeypatch):
+    r = book(tmp_path, monkeypatch, espn(), "1"); assert (r["result"], r["final"], r["claims"][1]["result"]) == ("won", "110-104", "won")
+    r = book(tmp_path, monkeypatch, espn(), "2"); assert (r["result"], r["final"], r["claims"][1]["result"]) == ("lost", "104-110", "lost")          # we had turned them
+    r = book(tmp_path, monkeypatch, espn(name="STATUS_POSTPONED"), "1"); assert r["result"] == "void" and r["final"] is None
+    r = book(tmp_path, monkeypatch, espn(state="in", name="STATUS_IN_PROGRESS"), "1"); assert r["result"] is None
+
+
+def test_games_are_found_on_the_site_even_turned_round():
+    ko = pd.Timestamp("2026-12-27T01:00+01:00"); ms = ko.timestamp() * 1000
+    f = lambda sport, h, a: {"sport": sport, "ko": ko, "home": "H", "away": "A", "h": {"name": h}, "a": {"name": a}}
+    shelf = [{"id": "s1", "home": "LA Clippers", "away": "Boston Celtics", "ms": ms, "path": "p", "prices": {}}, {"id": "s2", "home": "Los Angeles Lakers", "away": "Miami Heat", "ms": ms, "path": "p", "prices": {}}, {"id": "s3", "home": "Sinner, Jannik", "away": "Prizmic, Dino", "ms": ms, "path": "p", "prices": {}}]
+    r = f("basketball", "Boston Celtics", "Los Angeles Clippers"); N.put_on_sale([r], shelf); assert r["site_id"] == "s1" and r["turned"] and r["home"] == "A" and r["h"]["name"] == "Los Angeles Clippers"
+    r = f("tennis", "Jannik Sinner", "Dino Prizmic"); N.put_on_sale([r], shelf); assert r["site_id"] == "s3" and not r["turned"]
+    r = f("basketball", "Utah Jazz", "Denver Nuggets"); N.put_on_sale([r], shelf); assert "site_id" not in r
+
+
+def test_the_six_takes_every_sport_and_tonight():
+    from datetime import datetime
+    p = lambda i, ko, s, w: {"id": str(i), "sport": s, "kickoff": f"{ko}+01:00", "bet": "b", "firm": True, "claims": [{"bet": "b", "say": "x", "odds": 1.4, "weight": w}]}
+    picks = [p(1, "2026-12-28T02:00", "basketball", 1), p(2, "2026-12-28T20:00", "football", 5), p(3, "2026-12-29T01:30", "hockey", 2), p(4, "2026-12-28T21:00", "football", 9)]
+    doc = {"day": "2026-12-28"}; features.set_day(doc, datetime.fromisoformat("2026-12-28T00:30+01:00"), picks)
+    assert [x["id"] for x in doc["features"]["six"]] == ["3", "2", "4"]                                    # last night's small hours are over; tonight's count
+    features.set_day(doc, datetime.fromisoformat("2026-12-28T09:30+01:00"), picks + [p(5, "2026-12-28T22:00", "tennis", 0)])
+    assert [x["id"] for x in doc["features"]["six"]] == ["3", "2", "4", "5"]                               # what was chosen stays; empty places fill

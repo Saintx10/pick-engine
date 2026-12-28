@@ -33,7 +33,7 @@ jobs:
         timeout-minutes: 8
         run: |
           git config user.name "the-brain"; git config user.email "the-brain@users.noreply.github.com"
-          git add store/picks public
+          git add store/picks store/games store/badges.json public
           git diff --cached --quiet && exit 0
           git commit -qm "Final look: $(TZ=Africa/Lagos date +'%F %H:%M')"
           for i in 1 2 3; do

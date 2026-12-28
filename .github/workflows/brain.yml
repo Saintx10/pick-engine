@@ -1,21 +1,21 @@
 name: The brain, every night
 # Started on time by the alarm on Cloudflare (alarm/index.js); the timers below are only a backup, because GitHub's can be hours late.
 # 00:10 Lagos: collect, grade, pick the day. 09:10 Lagos: the same again, for late prices and matches (picks already made never change).
-# Mondays: it studies everything again from the start, with the week's new matches in it.
+# Mondays: when the day's picks are out, it studies everything again from the start, with the week's new matches in it.
 on:
   schedule:
     - cron: "10 23 * * *"
     - cron: "10 8 * * *"
   workflow_dispatch:
     inputs:
-      study: {description: "study everything again first (yes/no)", default: "no"}
+      study: {description: "study everything again afterwards (yes/no)", default: "no"}
       day: {description: "a day to pick (YYYY-MM-DD); empty means today", default: ""}
 permissions: {contents: write}
-concurrency: {group: brain, cancel-in-progress: false}
 jobs:
   night:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 60
+    concurrency: {group: brain, cancel-in-progress: false}
     steps:
       - uses: actions/checkout@v4
         with: {ref: "${{ github.ref_name }}"}
@@ -28,11 +28,6 @@ jobs:
           restore-keys: raw-
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install -r brain/requirements.txt
       - run: python -m pytest -q
-      - name: Study again (Mondays, or when asked)
-        run: |
-          if [ "${{ inputs.study }}" = "yes" ]; then
-            python -m brain.collect && python -m brain.people && python -W ignore -m brain.learn full
-          fi
       - run: python -W ignore -m brain.run ${{ inputs.day && format('--day {0}', inputs.day) || '' }}
       - uses: actions/cache/save@v4                # the finished table, for the final looks later in the day
         with:
@@ -48,4 +43,37 @@ jobs:
           for i in 1 2 3; do                     # only this branch, only its newest commits: the project's old history is huge
             git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
             sleep 15; git fetch -q --depth=20 origin "$GITHUB_REF_NAME" && git rebase --autostash -X theirs FETCH_HEAD
+          done; exit 1
+
+  study:                                         # on its own, so results and prices never wait for it
+    needs: night
+    if: inputs.study == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    concurrency: {group: study, cancel-in-progress: false}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ github.ref_name }}"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip, cache-dependency-path: brain/requirements.txt}
+      - uses: actions/cache/restore@v4
+        with:
+          path: store/raw
+          key: raw-${{ github.run_id }}
+          restore-keys: raw-
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install -r brain/requirements.txt
+      - run: python -m brain.collect && python -m brain.people && python -W ignore -m brain.learn full
+      - run: python -W ignore -m brain.sense full
+      - name: Save
+        if: always()
+        timeout-minutes: 8
+        run: |
+          git config user.name "the-brain"; git config user.email "the-brain@users.noreply.github.com"
+          git add store/minds store/games/minds
+          git diff --cached --quiet && exit 0
+          git commit -qm "Studied everything again: $(TZ=Africa/Lagos date +'%F %H:%M')"
+          git checkout -q -- . ; git clean -fdq store public
+          for i in 1 2 3 4 5; do
+            git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep 15; git fetch -q --depth=20 origin "$GITHUB_REF_NAME" && git rebase -X theirs FETCH_HEAD
           done; exit 1

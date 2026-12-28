@@ -1,9 +1,10 @@
 // Nod. Reads what the brain wrote (board.json, results.json) and the live scores, draws the screen in the address, answers to touch.
-import { toast, icon, day, setLive } from "./ui.js";
+import { toast, icon, day, setLive, setDay } from "./ui.js";
 import { SCREENS, tailorDoes, markKept, choose, slipHTML, quickHTML, aboutHalfCorners } from "./screens.js";
 import { match } from "./match.js";
 import { pull, playing } from "./live.js";
 import { Orb } from "./orb.js";
+import "./lib/number-flow.js";
 
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)], main = $("#main"), sheet = $("#get"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let board = null, results = null, at = "today", inside = null, seen = 0, install = null, orb = null, drawn = "";
@@ -15,7 +16,7 @@ async function get(name) { const r = await fetch(name, { cache: "no-cache" }); i
 async function load(quiet) {
   try {
     const [b, r] = await Promise.all([get("/board.json"), get("/results.json")]); if (board?.day !== b.day) tailorDoes.fresh();
-    board = b; results = r; board.features ||= {}; seen = Date.now(); $("#date").textContent = day(board.day); await markKept(); draw(quiet); watch();
+    board = b; results = r; setDay(b.day); board.features ||= {}; seen = Date.now(); $("#date").textContent = day(board.day); await markKept(); draw(quiet); watch();
   } catch (e) {
     if (!board) main.innerHTML = `<div class="nothing"><h1>No connection</h1><p><button class="btn" data-again>Try again</button></p></div>`; else if (!quiet) toast("No connection");
   }
@@ -34,12 +35,19 @@ const screen = () => SCREENS.find((s) => s.id === at) || SCREENS[0];
 function draw(quiet) {
   const p = inside && board.picks.find((x) => x.id === inside[0]); if (!p) inside = null;
   if (quiet && at === "tailor" && !inside && document.activeElement?.id === "odds") return;      // never pull the page from under someone
-  const html = p ? match(p, inside[1]) : screen().draw(board, results); if (quiet && html === drawn) return;
+  const html = p ? match(p, inside[1], board) : screen().draw(board, results); if (quiet && html === drawn) return;
   const y = scrollY; drawn = html; main.innerHTML = html; if (quiet) scrollTo(0, y);
   document.title = at === "today" && !p ? "Nod" : `${p ? "Match" : screen().name} | Nod`; $("#back").hidden = !p; $(".name").hidden = !!p;
-  $("#nav").innerHTML = SCREENS.map((x) => `<a href="#/${x.id}"${x.id === at ? ' aria-current="page"' : ""}>${icon[x.id]}<span>${x.name}</span></a>`).join("");
+  $("#nav").innerHTML = SCREENS.map((x) => `<a href="#/${x.id}"${x.id === at ? ' aria-current="page"' : ""}>${icon[x.id + (x.id === at ? "On" : "")]}<span>${x.name}</span></a>`).join("");
+  roll();
   const c = $("canvas", main); if (c) { const t = c.dataset.orb; orb = Orb(c, quiet ? orb?.last || t : "wait", calm); orb.last = t; orb.tone(t); } else orb = null;
 }
+
+// the slip's odds roll from what they were to what they are
+let rolled = 0;
+function roll() { const n = $("#total"); if (!n) return; n.format = { minimumFractionDigits: 2, maximumFractionDigits: 2 }; n.locales = "en-NG"; if (n.animated != null) n.animated = !calm; const to = +n.dataset.value; if (rolled && rolled !== to) { n.update(rolled); requestAnimationFrame(() => n.update(to)); } else n.update(to); rolled = to; }
+// a badge that won't load: the one for light screens, then the club's first letter
+document.addEventListener("error", (e) => { const i = e.target; if (!i.matches?.("img.crest")) return; if (i.src.includes("500-dark")) i.src = i.src.replace("500-dark", "500"); else { const x = document.createElement("i"); x.className = `${i.className} none`; x.textContent = i.dataset.initial; i.replaceWith(x); } }, true);
 
 const key = () => (inside ? "match" : at);
 function route() {
@@ -60,9 +68,9 @@ function getApp() {
 sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });
 
 /* ---------- touch ---------- */
-const recut = (field) => { $("#cut").innerHTML = slipHTML(board); $(".quick").innerHTML = quickHTML(); if (field) $("#odds").value = tailorDoes.value(); orb?.nod(); drawn = ""; };
+const recut = (field) => { $("#cut").innerHTML = slipHTML(board); roll(); $(".quick").innerHTML = quickHTML(); if (field) $("#odds").value = tailorDoes.value(); orb?.nod(); drawn = ""; };
 document.addEventListener("click", (e) => {
-  const t = e.target.closest("[data-back],[data-close],[data-again],[data-get],[data-install],[data-odds],[data-keep],[data-share],[data-forget],[data-tab],[data-which],canvas,nav a"); if (!t) return;
+  const t = e.target.closest("[data-back],[data-close],[data-again],[data-get],[data-install],[data-odds],[data-keep],[data-share],[data-forget],[data-tab],[data-which],[data-sport],canvas,nav a"); if (!t) return;
   const d = t.dataset;
   if (t.matches("nav a[aria-current]") && !inside) { e.preventDefault(); scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); }
   else if ("back" in d) { if (spots[at] != null) history.back(); else location.hash = "#/" + at; }
@@ -75,6 +83,7 @@ document.addEventListener("click", (e) => {
   else if ("share" in d) { tailorDoes.share(board); recut(); }
   else if ("forget" in d) { tailorDoes.forget(+d.forget); draw(true); }
   else if ("tab" in d) { choose.tab(d.tab); draw(true); $(`[data-tab=${d.tab}]`)?.focus({ preventScroll: true }); }
+  else if ("sport" in d) { buzz(); choose.sport(d.sport); const x = $(".sports").scrollLeft; draw(); $(".sports").scrollLeft = x; $(`[data-sport=${d.sport}]`)?.focus({ preventScroll: true }); $(`[data-sport=${d.sport}]`)?.scrollIntoView({ inline: "center", block: "nearest", behavior: calm ? "auto" : "smooth" }); }
   else if ("which" in d) { choose.which(d.which); draw(true); $(`[data-which=${d.which}]`)?.focus({ preventScroll: true }); }
   else if (t.matches("canvas")) orb?.nod();
 });

@@ -4,7 +4,8 @@ Live at https://nodpicks.pages.dev (Cloudflare Pages: `public/`, with `functions
 
 The app (`public/`) and the brain behind it (`brain/`). The brain picks; the app only shows and arranges what the brain said.
 
-One pick for every match in the top 11 leagues, MLS, Argentina, Brazil, Mexico, the European cups and the national teams.
+Football: one pick for every match in the top 11 leagues, MLS, Argentina, Brazil, Mexico, the European cups and the national teams.
+And, thought about the same way: basketball (NBA, WNBA), hockey (NHL), American football (NFL, college) and tennis (ATP, WTA).
 Free data only. It runs by itself. It argues its way to a pick; it does not hand out percentages.
 
 | Step | File | What it does |
@@ -15,9 +16,10 @@ Free data only. It runs by itself. It argues its way to a pick; it does not hand
 | Know the clubs | `brain/clubs.py`, `brain/portrait.py` | managers and every change, founding, ground, official champions, neighbours, the table; and a portrait of each club in words (`store/clubs/portraits.json`) |
 | Understand | `brain/mind.py` | four minds; each keeps a memory of every club in two parts, its lasting character and its current form |
 | Decide | `brain/choose.py` | makes claims, tries to break them, and keeps the one at 1.30 or more that is hardest to break and is really about this match |
-| Learn | `brain/learn.py` | studies all of history again every Monday; `exam` tests it on matches it has never seen |
+| Learn | `brain/learn.py` | studies all of history again every Monday, after the day's picks are out; `exam` tests it on matches it has never seen |
 | The features | `brain/features.py` | The Six and One Fifty, chosen once a day from everything the brain stands behind |
 | The night | `brain/run.py` | collect, grade, think, explain, publish `public/board.json` for the app |
+| The other sports | `brain/games.py`, `brain/sense.py`, `brain/tonight.py` | collect, understand and pick basketball, hockey, American football and tennis (below) |
 | The final look | `brain/run.py --late` | through the day: marks finished matches, reads the prices again, and when the line-ups are out asks if the pick still stands |
 
 ## How it thinks
@@ -26,6 +28,19 @@ Free data only. It runs by itself. It argues its way to a pick; it does not hand
 3. Each mind then calls up the past matches that felt most like this one, as a jury. Every jury must confirm that is how they mostly went.
 4. Of the claims still standing and on sale at 1.30 or more, the pick is the one hardest to break that also says something about this match, not just about football.
 5. It says why, what speaks against it, and what would change its mind. Where no claim survives, it calls the match open.
+
+## The other sports
+The same way of thinking, a brain for each. `games.py` keeps every game since 2001 (tennis: 2009) with the score of every period and the
+prices of the day; `sense.py` gives every team or player a character and a form, pictures the score of the whole game and of its first
+parts, and argues: four minds, twice each, then the jury of the 64 most similar games; `tonight.py` finds the games, reads the prices,
+picks and marks. All their markets on the site are in `store/games/<sport>_markets.json`; `worked_out` says which it can judge.
+What it measures against moves with the times: how much is scored these days, and how far scores swing. A sport's subjects speak only
+once they have passed the exam (`store/games/<sport>_exam.json`). A day runs until eight the next morning: that is when America plays.
+To add a sport: its leagues in `games.py`, its picture and claims in `sense.py`, its name and icon in `public/js/ui.js` and `icons.js`.
+
+    python -m brain.games base <sport>      its whole past
+    python -m brain.sense exam <sport>      then its exam
+    python -m brain.sense full <sport>      then everything, for real
 
 ## Rules it keeps
 - Nobody tells it what matters. No ratings, no formula for form or home advantage, no favourite bet type. The one rule from outside: no pick is on sale below 1.30.
@@ -39,15 +54,16 @@ Plain files in `public/`, nothing to build. Installs on a phone, opens without a
 
 | Feature | What it is |
 |---|---|
-| Full Card | every match today, each with its pick |
+| Full Card | every match today and tonight, each with its pick, one sport at a time or all together |
 | The Six | the six picks hardest to argue against; when there are fewer it says so |
 | One Fifty | one pick a day at 1.50 to 1.65, or two together when no single one will do |
 | History | the slips you saved, and every pick ever made |
 | Tailor | say the odds you want and the surest slip that comes to it is cut from what the brain stands behind, on the phone (`public/js/tailor.js`) |
 
 Colour means one thing: how a pick stands. Green is landed or landing, red is missed or not landing, grey is void. While a match is on, the phone
-reads the score from ESPN's free pages every half minute and `public/js/live.js` judges every kind of bet; the brain's own marking has the last
-word. Every screen is one page with one scroll. To add a feature: one entry in the list at the bottom of `public/js/screens.js`.
+reads the score from ESPN's free pages every half minute (tennis: every few minutes, its page is heavy) and `public/js/live.js` judges every kind of bet; the brain's own marking has the last
+word. Every screen is one page with one scroll.
+Icons are Phosphor's and the rolling number is NumberFlow (both MIT). Badges belong to their clubs and are shown straight from ESPN's pages, never kept here. To add a feature: one entry in the list at the bottom of `public/js/screens.js`.
 The Android app (`android/`, built as `public/nod.apk`) is a thin shell that opens the site full screen, so it is never out of date. It must be
 signed with the same key every time; the key is not in here. The site vouches for it in `public/.well-known/assetlinks.json`.
 Prices come from Football.com's public pages, which carry the same prices as SportyBet; each is matched by the exact market, line and side.

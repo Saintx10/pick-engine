@@ -240,12 +240,13 @@ def test_a_priced_pick_is_about_this_match_and_hard_to_break():
 
 def day_doc(n, odds=1.4):
     say = lambda i, o, w, b="home": {"bet": b, "say": f"T{i} to win", "odds": o, "weight": w, "about": "result", "market": ["1", "", "Home"]}
-    return {"picks": [{"id": str(i), "kickoff": f"2026-12-26T{15 + i % 6}:00+01:00", "firm": True, "bet": "home", "pick": f"T{i} to win", "odds": odds, "home": f"T{i}", "away": f"U{i}", "claims": [say(i, odds, 100 + i)]} for i in range(n)]}
+    return {"day": "2026-12-26", "picks": [{"id": str(i), "kickoff": f"2026-12-26T{15 + i % 6}:00+01:00", "firm": True, "bet": "home", "pick": f"T{i} to win", "odds": odds, "home": f"T{i}", "away": f"U{i}", "claims": [say(i, odds, 100 + i)]} for i in range(n)]}
 
 
 def test_the_six_never_pads_itself_and_never_changes():
     from datetime import datetime
-    from brain.features import set_day
+    from brain import features
+    set_day = lambda d, now: features.set_day(d, now, d["picks"])
     now = datetime.fromisoformat("2026-12-26T09:00+01:00")
     d = set_day(day_doc(4), now)
     assert [x["id"] for x in d["features"]["six"]] == ["0", "1", "2", "3"]
@@ -257,7 +258,8 @@ def test_the_six_never_pads_itself_and_never_changes():
 
 def test_one_fifty_is_one_bet_or_the_surest_pair():
     from datetime import datetime
-    from brain.features import set_day
+    from brain import features
+    set_day = lambda d, now: features.set_day(d, now, d["picks"])
     now, d = datetime.fromisoformat("2026-12-26T09:00+01:00"), day_doc(3, 1.24)
     f = set_day(d, now)["features"]["fifty"]
     assert len(f["legs"]) == 2 and 1.5 <= f["odds"] <= 1.65 and f["legs"][0]["id"] != f["legs"][1]["id"]

@@ -1,0 +1,449 @@
+{
+"count": 24,
+"worked_out": 8,
+"markets": {
+"1": {
+"name": "3 Way",
+"group": "Main",
+"rule": "Which team will win the match. Overtime not included.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [
+"Home",
+"Draw",
+"Away"
+],
+"worked_out": true
+},
+"8": {
+"name": "xth goal",
+"group": "Main",
+"rule": "Predict which team will score the Nth goal in the match.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"goalnr=1"
+],
+"picks": [
+"Home",
+"None",
+"Away"
+],
+"worked_out": false
+},
+"10": {
+"name": "Double Chance",
+"group": "Main",
+"rule": "Predict the match result combining two of the three possible outcomes (1X, X2 or 12).",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [
+"Home or Draw",
+"Home or Away",
+"Draw or Away"
+],
+"worked_out": true
+},
+"14": {
+"name": "Handicap 2 way",
+"group": "Main",
+"rule": "Predict the winner in regular time taking in consideration the handicap in brackets.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"hcp=0:1",
+"hcp=0:2",
+"hcp=1:0"
+],
+"picks": [
+"Home (0:1)",
+"Draw (0:1)",
+"Away (0:1)",
+"Home (0:2)",
+"Draw (0:2)",
+"Away (0:2)",
+"Home (1:0)",
+"Draw (1:0)",
+"Away (1:0)"
+],
+"worked_out": false
+},
+"16": {
+"name": "Handicap 3 way",
+"group": "Main",
+"rule": "Predict the winner in regular time taking in consideration the handicap in brackets.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"hcp=-0.5",
+"hcp=-1.5",
+"hcp=0.5",
+"hcp=-2.5"
+],
+"picks": [
+"Home (-0.5)",
+"Away (+0.5)",
+"Home (-1.5)",
+"Away (+1.5)",
+"Home (+0.5)",
+"Away (-0.5)",
+"Home (-2.5)",
+"Away (+2.5)"
+],
+"worked_out": false
+},
+"18": {
+"name": "Total",
+"group": "Main",
+"rule": "Predict whether the total number of goals scored in the regular time is over/under a given line.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"total=4.5",
+"total=5.5",
+"total=6",
+"total=6.5",
+"total=7.5"
+],
+"picks": [
+"Over 4.5",
+"Under 4.5",
+"Over 5.5",
+"Under 5.5",
+"Over 6",
+"Under 6",
+"Over 6.5",
+"Under 6.5",
+"Over 7.5",
+"Under 7.5"
+],
+"worked_out": false
+},
+"19": {
+"name": "Competitor1 total",
+"group": "Teams",
+"rule": "Predict whether the total number of goals scored by Home team in regular time is over/under a given line.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"total=1.5",
+"total=2.5",
+"total=3.5",
+"total=4.5",
+"total=5.5"
+],
+"picks": [
+"Over 1.5",
+"Under 1.5",
+"Over 2.5",
+"Under 2.5",
+"Over 3.5",
+"Under 3.5",
+"Over 4.5",
+"Under 4.5",
+"Over 5.5",
+"Under 5.5"
+],
+"worked_out": true
+},
+"20": {
+"name": "Competitor2 total",
+"group": "Teams",
+"rule": "Predict whether the total number of goals scored by Away team in regular time is over/under a given line.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"total=0.5",
+"total=1.5",
+"total=2.5",
+"total=3.5",
+"total=4.5"
+],
+"picks": [
+"Over 0.5",
+"Under 0.5",
+"Over 1.5",
+"Under 1.5",
+"Over 2.5",
+"Under 2.5",
+"Over 3.5",
+"Under 3.5",
+"Over 4.5",
+"Under 4.5"
+],
+"worked_out": true
+},
+"26": {
+"name": "Odd/Even",
+"group": "Main",
+"rule": "Predict whether the total number of goals in the match will be odd or even. No goal counts as even.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [
+"Odd",
+"Even"
+],
+"worked_out": false
+},
+"29": {
+"name": "Both teams to score",
+"group": "Main",
+"rule": "Predict whether both teams will score in the match at regular time. *Yes (GG both teams score) *No (NG any team not to score ).",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [
+"Yes",
+"No"
+],
+"worked_out": false
+},
+"37": {
+"name": "1x2 & total",
+"group": "Combo",
+"rule": "Predict the winner in regular time and whether the total number of goals at regular time is over/under a given line.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"total=5.5"
+],
+"picks": [
+"Home & Under 5.5",
+"Home & Over 5.5",
+"Draw & Under 5.5",
+"Draw & Over 5.5",
+"Away & Under 5.5",
+"Away & Over 5.5"
+],
+"worked_out": false
+},
+"199": {
+"name": "Correct score",
+"group": "Main",
+"rule": "Predict the correct score of the match.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"variant=sr:correct_score:max:7"
+],
+"picks": [
+"0:0",
+"0:1",
+"0:2",
+"0:3",
+"0:4",
+"0:5",
+"0:6",
+"0:7",
+"1:0",
+"1:1",
+"1:2",
+"1:3"
+],
+"worked_out": false
+},
+"406": {
+"name": "Winner (incl. OT and pen.)",
+"group": "Main",
+"rule": "Which team will win the match. Overtime and Penalties included.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [
+"Home",
+"Away"
+],
+"worked_out": true
+},
+"410": {
+"name": "Handicap 2 (incl. OT and pen.)",
+"group": "Main",
+"rule": "Predict the winner taking in consideration the handicap in brackets. Overtime and Penalties included.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"hcp=-1.5",
+"hcp=-2.5",
+"hcp=-3.5"
+],
+"picks": [
+"Home (-1.5)",
+"Away (+1.5)",
+"Home (-2.5)",
+"Away (+2.5)",
+"Home (-3.5)",
+"Away (+3.5)"
+],
+"worked_out": true
+},
+"412": {
+"name": "Total (OT and P)",
+"group": "Main",
+"rule": "Predict whether the total number of goals scored in the match is over/under a given line. Overtime and Penalties included.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"total=5",
+"total=5.5",
+"total=6",
+"total=6.5",
+"total=7",
+"total=7.5"
+],
+"picks": [
+"Over 5",
+"Under 5",
+"Over 5.5",
+"Under 5.5",
+"Over 6",
+"Under 6",
+"Over 6.5",
+"Under 6.5",
+"Over 7",
+"Under 7",
+"Over 7.5",
+"Under 7.5"
+],
+"worked_out": true
+},
+"443": {
+"name": "Xth period - 1X2",
+"group": "Periods",
+"rule": "Predict the winner of the Nth period.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"periodnr=1"
+],
+"picks": [
+"Home",
+"Draw",
+"Away"
+],
+"worked_out": false
+},
+"444": {
+"name": "Xth period - Xth goal",
+"group": "Periods",
+"rule": "Predict which team will score the Nth goal in the Xth period.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"periodnr=1|goalnr=1"
+],
+"picks": [
+"Home",
+"None",
+"Away"
+],
+"worked_out": false
+},
+"446": {
+"name": "Xth period - total",
+"group": "Periods",
+"rule": "Predict whether the total number of goals scored in the Xth period is over/under a given line.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"total=1.5|periodnr=1"
+],
+"picks": [
+"Over 1.5",
+"Under 1.5"
+],
+"worked_out": true
+},
+"462": {
+"name": "Xth period - odd/even",
+"group": "Periods",
+"rule": "Predict whether the total number of goals in the period will be odd or even. No goal counts as even.",
+"sites": [
+"Football.com"
+],
+"lines": [
+"periodnr=1"
+],
+"picks": [
+"Odd",
+"Even"
+],
+"worked_out": false
+},
+"719": {
+"name": "Player Saves (incl. OT)",
+"group": "Players",
+"rule": "Predict how many saves will a player make in the match. Overtime included, Penalty shootouts not included.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"768": {
+"name": "Player Points (incl. Overtime)",
+"group": "Players",
+"rule": "Predict how many points will a player have in the match. Overtime included, Penalty shootouts not included.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"770": {
+"name": "Player Assists (incl. Overtime)",
+"group": "Players",
+"rule": "Predict how many assists will a player have in the match. Overtime included, Penalty shootouts not included.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"775": {
+"name": "Player Goals (incl. Overtime)",
+"group": "Players",
+"rule": "Predict how many goals will a player have in the match. Overtime included, Penalty shootouts not included.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+},
+"777": {
+"name": "Player Shots On Goal (incl. OT)",
+"group": "Players",
+"rule": "Predict how many shots on goal will a player make in the match. Overtime included, Penalty shootouts not included.",
+"sites": [
+"Football.com"
+],
+"lines": [],
+"picks": [],
+"worked_out": false
+}
+}
+}

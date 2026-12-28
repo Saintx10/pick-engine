@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { cut, total, cloth, FLOOR } from "../public/js/tailor.js";
-import { facts, judge } from "../public/js/live.js";
+import { facts, game, judge } from "../public/js/live.js";
 
 const board = JSON.parse(fs.readFileSync(new URL("./board.sample.json", import.meta.url))), now = Date.parse(board.day + "T14:45+01:00");
 
@@ -43,4 +43,22 @@ test("green while it is good, red when it isn't, settled as soon as it is", () =
   assert.deepEqual(j("away_cards_over15", { min: 80, cards: [[9, "A"], [70, "A"]] }), [true, true]);
   assert.deepEqual(j("corners_home", { corners: [4, 2] }), [true, false]);
   assert.deepEqual(j("home", { name: "STATUS_POSTPONED", state: "post" }), [null, true]);
+});
+
+// the other sports: a game made by hand
+const play = (sport, slug, home, away, o = {}) => game({ competitors: [["home", home], ["away", away]].map(([homeAway, x]) => ({ homeAway, team: { id: homeAway }, score: String(x.reduce((a, b) => a + b, 0)), linescores: x.map((value, i) => ({ value, winner: sport === "tennis" && (o.sets || [])[i] === homeAway })) })) },
+  { sport, slug, bo: o.bo, side_h: o.turned && "NBA:away" }, { period: o.period || home.length, displayClock: o.clock || "0:00", type: { name: o.name || "STATUS_IN_PROGRESS", state: o.state || "in" } });
+const g = (bet, f) => { const x = judge(bet, f); return [x.good, x.done]; };
+
+test("big scores: green while it is heading there", () => {
+  const f = play("basketball", "basketball/nba", [30, 25], [20, 25], { clock: "6:00" });                       // 55-45 after eighteen minutes
+  assert.deepEqual(g("full.win.home", f), [true, false]); assert.deepEqual(g("full.spread.home.-12.5", f), [false, false]); assert.deepEqual(g("full.spread.away.12.5", f), [true, false]);
+  assert.deepEqual(g("full.total.over.225.5", f), [true, false]); assert.deepEqual(g("full.total.under.225.5", f), [false, false]); assert.deepEqual(g("full.total.over.99.5", f), [true, true]);
+  assert.deepEqual(g("q1.total.over.49.5", f), [true, true]); assert.deepEqual(g("q1.spread.home.-10.5", f), [false, true]); assert.equal(f.clock, "Q2");
+  const t = play("basketball", "basketball/nba", [30, 25], [20, 25], { clock: "6:00", turned: true }); assert.deepEqual(g("full.win.home", t), [false, false]); assert.deepEqual(t.goals, [45, 55]);
+});
+test("hockey: normal time ends before overtime; tennis: sets and games", () => {
+  const h = play("hockey", "hockey/nhl", [1, 1, 0, 0], [0, 1, 1, 0], { period: 4 }); assert.deepEqual(g("reg.spread.home.0.5", h), [true, true]); assert.deepEqual(g("reg.spread.home.-0.5", h), [false, true]); assert.deepEqual(g("full.win.home", h), [null, false]); assert.equal(h.clock, "OT");
+  const t = play("tennis", "tennis/atp", [6, 3], [4, 1], { sets: ["home"] }); assert.deepEqual(g("sets.home.over.0.5", t), [true, true]); assert.deepEqual(g("set1.win.home", t), [true, true]); assert.deepEqual(g("games.total.over.22.5", t), [null, false]); assert.equal(t.clock, "Set 2");
+  assert.deepEqual(g("full.win.home", play("hockey", "hockey/nhl", [1], [0], { name: "STATUS_POSTPONED", state: "post" })), [null, true]);
 });

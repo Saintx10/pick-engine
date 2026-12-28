@@ -1,5 +1,7 @@
 // Small pieces every screen is made of.
 import { judge } from "./live.js";
+import { icon } from "./icons.js";
+export { icon };
 
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 export const time = (iso) => iso.slice(11, 16);                                    // every time is Lagos time, as written by the brain
@@ -9,10 +11,16 @@ export const day = (d) => new Date(d + "T12:00Z").toLocaleDateString("en-GB", { 
 
 // the names people use: "Man City", not "Manchester City FC". The betting site writes them that way in its addresses.
 const trim = (n) => n.replace(/\b(AFC|FC|CF|SC|MFC)\b/g, "").replace(/\s+/g, " ").trim();
+export const SPORTS = { football: "Football", basketball: "Basketball", hockey: "Hockey", gridiron: "NFL & College", tennis: "Tennis" };
 export function names(p) {
+  if (p.short_h) return [p.short_h, p.short_a];
   const s = p.site_path?.split("/").at(-2)?.split("_vs_").map((x) => trim(x.replace(/_/g, " ")));
   return s?.length === 2 && s[0] && s[1] ? s : [trim(p.home), trim(p.away)];
 }
+// a club's badge (a flag in tennis). Where there is none, its first letters.
+export const crest = (p, k, cls = "") => { const u = p[`logo_${k}`], n = names(p)[k === "h" ? 0 : 1] || "?"; return u ? `<img class="crest ${cls}" src="${esc(u)}" alt="" width="40" height="40" loading="lazy" decoding="async" data-initial="${esc(n.slice(0, 1))}">` : `<i class="crest none ${cls}">${esc(n.slice(0, 1))}</i>`; };
+let today = ""; export const setDay = (d) => { today = d; };
+export const night = (p) => !!today && p.kickoff.slice(0, 10) > today;      // after midnight: tonight, by the board's day
 export const brief = (p, text) => { const [h, a] = names(p); return text.replaceAll(p.home, h).replaceAll(p.away, a); };
 
 // HOW A PICK STANDS. The only place colours come from.
@@ -24,7 +32,7 @@ export function stand(p, bet = p.bet, result = p.result, now = Date.now()) {
   if (result === "void" || f?.off) return { tone: "off", word: "Void", over: true, score };
   if (result === "won" || result === "lost") return { tone: result === "won" ? "good" : "bad", word: result === "won" ? "Landed" : "Missed", over: true, score };
   if (now < Date.parse(p.kickoff) && f?.state !== "in") return { tone: "wait", word: time(p.kickoff), over: false, score: "" };
-  if (!f || f.state === "pre") return { tone: "wait", word: now - Date.parse(p.kickoff) < 130 * 60e3 ? "Live" : "Marking", over: false, on: true, score };
+  if (!f || f.state === "pre") return { tone: "wait", word: now - Date.parse(p.kickoff) < (p.sport && p.sport !== "football" ? 210 : 130) * 60e3 ? "Live" : "Marking", over: false, on: true, score };
   const j = judge(bet, f), tone = j.good == null ? "wait" : j.good ? "good" : "bad";
   return j.done ? { tone, word: j.good == null ? "Marking" : j.good ? "Landed" : "Missed", over: j.good != null, on: f.state === "in", score } : { tone, word: f.clock || "Live", over: false, on: true, score };
 }
@@ -37,19 +45,18 @@ export function slipStand(all) {
   return { tone: !on.length ? "wait" : on.some((s) => s.tone === "bad") ? "bad" : on.some((s) => s.tone === "good") ? "good" : "wait", word: on.length ? `${n} of ${real.length}` : "Waiting", over: false, on: !!on.length };
 }
 
-const svg = (d, w = 1.75) => `<svg viewBox="0 0 24 24" aria-hidden="true" stroke-width="${w}"><path d="${d}"/></svg>`;
-export const icon = {
-  good: svg("M6 12.500l4 4 8-9", 2.5), bad: svg("M7.500 7.500l9 9m0-9l-9 9", 2.5), off: svg("M7 12h10", 2.5), back: svg("M15 5l-7 7 7 7"), get: svg("M12 4v11m-5-5 5 5 5-5M5 20h14"), shut: svg("M6 6l12 12M18 6 6 18"), more: svg("M9 5l7 7-7 7"),
-  today: svg("M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0M12 12m-2.500 0a2.500 2.500 0 1 0 5 0a2.500 2.500 0 1 0-5 0"), tailor: svg("M4 8h9m5 0h2M4 16h2m5 0h9M13 8a2.500 2.500 0 1 0 5 0a2.500 2.500 0 1 0-5 0M6 16a2.500 2.500 0 1 0 5 0a2.500 2.500 0 1 0-5 0"), card: svg("M4 6h16M4 12h16M4 18h16"), history: svg("M4 12a8 8 0 1 0 2.600-5.900L4 8.500M4 4v4.500h4.500M12 8v4.500l3 2"),
-};
-export const badge = (s) => (s.over ? `<span class="badge ${s.tone}" role="img" aria-label="${s.word}">${icon[s.tone] || ""}</span>` : `<span class="clock ${s.tone}${s.on ? " on" : ""}">${esc(s.word)}</span>`);
-export const versus = (p, s) => { const [h, a] = names(p); return s.score ? `${esc(h)} <b>${esc(s.score)}</b> ${esc(a)}` : `${esc(h)} v ${esc(a)}`; };
+export const badge = (s, sport, late) => (s.over ? `<span class="badge ${s.tone}" role="img" aria-label="${s.word}">${icon[s.tone] || ""}</span>` : `<span class="clock ${s.tone}${s.on ? " on" : ""}${s.word.length > 6 ? " long" : ""}">${esc(s.word)}${late && !s.on ? `<small>${late}</small>` : ""}${sport && !s.on ? `<span role="img" aria-label="${SPORTS[sport]}">${icon[sport]}</span>` : ""}</span>`);
+export const versus = (p, s) => { const [h, a] = names(p); return `<span class="vs"><span>${crest(p, "h")}${esc(h)}</span>${s.score ? `<b>${esc(s.score)}</b>` : `<i>v</i>`}<span>${crest(p, "a")}${esc(a)}</span></span>`; };
 
-// a pick in a list. The same line everywhere: how it stands, the pick, the match, the price in its colour.
-export function line(p, c = {}) {
+// in a list each side has its own line, its score beside it
+const pair = (p, s) => { const n = names(p), g = s.score ? s.score.split("-") : []; return `<span class="pair">${["h", "a"].map((k, i) => `<span>${crest(p, k)}${esc(n[i])}</span><b>${esc(g[i] ?? "")}</b>`).join("")}</span>`; };
+
+// a pick in a list. The same line everywhere: how it stands, the pick, the match, the price in its colour. `mixed`: more than one sport in this list.
+export function line(p, c = {}, mixed = false) {
   const bet = c.bet || p.bet, s = stand(p, bet, c.result !== undefined ? c.result : p.result), changed = !c.say && p.late && !p.late.stands && !s.over;
-  return `<li><a class="line ${s.tone}" ${p.link === false ? "" : `href="#/match/${esc(p.id)}/${esc(bet)}"`}>${badge(s)}<span class="what"><b>${esc(brief(p, c.say ?? p.pick))}</b><small>${changed ? `Line-ups say ${esc(brief(p, p.late.now_says))}` : versus(p, s)}</small></span><span class="price">${odds(c.odds ?? p.odds)}</span></a></li>`;
+  return `<li><a class="line ${s.tone}" ${p.link === false ? "" : `href="#/match/${esc(p.id)}/${esc(bet)}"`}>${badge(s, mixed ? p.sport : "", night(p) && day(p.kickoff.slice(0, 10)).slice(0, 3))}<span class="what"><b>${esc(brief(p, c.say ?? p.pick))}</b><small>${changed ? `Line-ups say ${esc(brief(p, p.late.now_says))}` : pair(p, s)}</small></span><span class="price">${odds(c.odds ?? p.odds)}</span></a></li>`;
 }
+export const mixed = (picks) => new Set(picks.map((p) => p.sport)).size > 1;
 
 let gone;
 export function toast(t) { const e = document.getElementById("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(gone); gone = setTimeout(() => e.classList.remove("on"), 2400); }
