@@ -16,6 +16,8 @@ export const lit = () => document.documentElement.dataset.mode === "light";
 // a club's badge (a flag in tennis). Where there is none, its first letters.
 export const crest = (p, k, cls = "") => { const u = lit() ? p[`logo_${k}`]?.replace("500-dark", "500") : p[`logo_${k}`], n = names(p)[k === "h" ? 0 : 1] || "?"; return u ? `<img class="crest ${cls}" src="${esc(u)}" alt="" width="40" height="40" loading="lazy" decoding="async" data-initial="${esc(n.slice(0, 1))}">` : `<i class="crest none ${cls}">${esc(n.slice(0, 1))}</i>`; };
 let today = ""; export const setDay = (d) => { today = d; };
+// the day's name in front of a time that isn't today's: "Wed 04:00"
+export const when = (p) => `${night(p) ? `${day(p.kickoff.slice(0, 10)).slice(0, 3)} ` : ""}${time(p.kickoff)}`;
 export const night = (p) => !!today && p.kickoff.slice(0, 10) > today;      // after midnight: tonight, by the board's day
 
 // HOW A PICK STANDS. The only place colours come from.

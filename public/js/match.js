@@ -1,5 +1,5 @@
 // One match: the score, the pick, why, the two sides, what else is good in it.
-import { esc, time, odds, stand, still, names, brief, icon, live, crest, night, SPORTS } from "./ui.js";
+import { esc, time, odds, stand, still, names, brief, icon, live, crest, when, SPORTS } from "./ui.js";
 
 const SITE = "https://www.sportybet.com/ng/sport/", WAY = { football: "football", basketball: "basketball", hockey: "iceHockey", gridiron: "americanFootball", tennis: "tennis" }, won = (t) => t?.match(/won (\d+), drew (\d+), lost (\d+)/)?.slice(1).join("-") || "";
 
@@ -29,7 +29,7 @@ export function match(p, bet, board) {
   const cell = (v) => (v?.html ? v.html : esc(v === "" || v == null ? "–" : v));
   const table = (rows) => `<dl class="sides">${rows.map(([n, x, y]) => `<div><dd>${cell(x)}</dd><dt>${n}</dt><dd>${cell(y)}</dd></div>`).join("")}</dl>`;
   const id = c ? c.market[0] : p.market?.id, where = shelf(board.markets?.[other ? `${p.sport}:${id}` : id], other && [H, A]), others = (p.claims || []).filter((x) => x.bet !== b && x.odds >= 1.3).slice(0, 6), why = c ? "" : `${p.why.slice(0, 4).map((t) => `<li>${short(p, t)}</li>`).join("")}${p.against.slice(0, 2).map((t) => `<li class="but">${short(p, t)}</li>`).join("")}`;
-  return `<div class="page match"><div class="col"><p class="quiet where">${icon[p.sport || "football"]}${esc(p.league)}, ${night(p) ? "tonight " : ""}${time(p.kickoff)}</p>
+  return `<div class="page match"><div class="col"><p class="quiet where">${icon[p.sport || "football"]}${esc(p.league)}, ${when(p)}</p>
       <div class="score"><h2>${crest(p, "h", "large")}${esc(H)}</h2><b>${s.score ? esc(s.score) : "v"}</b><h2>${crest(p, "a", "large")}${esc(A)}</h2></div>
       <section class="panel pickbox ${s.tone}"><p class="state ${s.tone}${s.on && !s.over ? " on" : ""}">${esc(s.word === time(p.kickoff) ? "Not started" : s.word)}</p><h1 tabindex="-1">${esc(brief(p, c?.say ?? p.pick))}</h1><p class="big">${odds(c?.odds ?? p.odds)}</p></section>
       ${!s.over && !s.on && p.site_path ? `<a class="btn" href="${SITE}${WAY[p.sport || "football"]}/${esc(encodeURI(p.site_path))}" target="_blank" rel="noopener">Open on SportyBet</a>${where ? `<p class="quiet where">Market: ${esc(where)}</p>` : ""}` : ""}

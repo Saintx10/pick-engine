@@ -1,5 +1,5 @@
 // THE SCREENS. Each is a name, an icon and a function that draws it. To add a feature: write one, add it to the list at the bottom.
-import { esc, line, odds, plural, day, stand, slipStand, badge, versus, store, toast, names, brief, icon, mixed, night, SPORTS } from "./ui.js";
+import { esc, line, odds, plural, day, stand, slipStand, badge, versus, store, toast, names, brief, icon, mixed, when, SPORTS } from "./ui.js";
 import { cut, total } from "./tailor.js";
 import { leg } from "./names.js";
 import { climb } from "./climb.js";
@@ -16,7 +16,7 @@ export const daily = (b) => ({ fifty: (b.features.fifty?.legs || []).map((l) => 
 function today(b) {
   if (!b.picks.length) return nothing("Nothing on today", "Back at midnight");
   const { fifty, six } = daily(b), s = fifty.length ? slipStand(fifty.map(how)) : null, one = fifty.length === 1 ? how(fifty[0]) : null, tone = (one || s)?.tone || "off", price = total(fifty), was = b.features.fifty?.odds, cost = `<p class="big">${odds(price)}</p>${was && Math.abs(price - was) >= .03 ? `<p class="was">It was ${odds(was)} when Nod chose it</p>` : ""}`;
-  const top = one ? `<a class="hero ${tone}" href="#/match/${esc(fifty[0].p.id)}/${esc(fifty[0].c.bet)}"><canvas data-orb="${tone}" aria-hidden="true"></canvas><p class="label">One Fifty</p><p class="state ${tone}${one.on && !one.over ? " on" : ""}">${esc(one.word)}${!one.on && !one.over && night(fifty[0].p) ? " tonight" : ""}</p><h1>${esc(brief(fifty[0].p, fifty[0].c.say))}</h1><p class="quiet match-line">${versus(fifty[0].p, one)}</p>${cost}</a>`
+  const top = one ? `<a class="hero ${tone}" href="#/match/${esc(fifty[0].p.id)}/${esc(fifty[0].c.bet)}"><canvas data-orb="${tone}" aria-hidden="true"></canvas><p class="label">One Fifty</p><p class="state ${tone}${one.on && !one.over ? " on" : ""}">${esc(!one.on && !one.over ? when(fifty[0].p) : one.word)}</p><h1>${esc(brief(fifty[0].p, fifty[0].c.say))}</h1><p class="quiet match-line">${versus(fifty[0].p, one)}</p>${cost}</a>`
     : s ? `<section class="hero ${tone}"><canvas data-orb="${tone}" aria-hidden="true"></canvas><p class="label">One Fifty</p><p class="state ${tone}${s.on && !s.over ? " on" : ""}">${esc(s.word)}</p><ul class="duo">${fifty.map(({ p, c }) => line(p, c, true)).join("")}</ul>${cost}</section>`
     : `<section class="hero off"><canvas data-orb="off" aria-hidden="true"></canvas><p class="label">One Fifty</p><h1>None today</h1><p class="quiet">Nothing was good enough</p></section>`;
   return `<div class="page duo-col"><div class="col stick">${top}</div><div class="col"><h2 class="head">The Six<span class="pips">${[0, 1, 2, 3, 4, 5].map((i) => `<i class="${six[i] ? how(six[i]).tone : "none"}"></i>`).join("")}</span></h2>
@@ -75,7 +75,7 @@ function card(b) {
     ${b.picks.length > 8 ? `<label class="search">${icon.find}<span class="hide">Find a team</span><input id="seek" type="search" enterkeyhint="search" autocomplete="off" placeholder="Find a team or league" value="${esc(seek)}"></label>` : ""}
     <div id="found">${found()}</div>${law(b)}</div>`;
   function found() { return `<div class="tools">${sport !== "all" && all.length > 1 || have.length === 1 && all.length > 1 ? `<select data-league aria-label="League"><option value="">Every league</option>${all.map((l) => `<option${l === league ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>` : `<span></span>`}<span class="quiet">${plural(d.length, "match", "matches")}</span></div>
-    <div class="blocks">${block("Live", on)}${hours.map((h) => block(`${h.slice(11)}${h.slice(0, 10) > b.day ? " tonight" : ""}`, next.filter((x) => x.p.kickoff.slice(0, 16) === h))).join("")}${block("Finished", done)}</div>${d.length ? "" : nothing("Nothing found", "Try another name")}`; }
+    <div class="blocks">${block("Live", on)}${hours.map((h) => block(when({ kickoff: h }), next.filter((x) => x.p.kickoff.slice(0, 16) === h))).join("")}${block("Finished", done)}</div>${d.length ? "" : nothing("Nothing found", "Try another name")}`; }
 }
 
 /* ---------- History: your slips, and everything Nod ever said ---------- */
