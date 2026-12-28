@@ -451,7 +451,7 @@
       "total=2.5",
       "Under 2.5"
      ],
-     "odds": 1.67,
+     "odds": 1.68,
      "weight": 569
     },
     {
@@ -1189,7 +1189,7 @@
       "hcp=-0.5",
       "Home (-0.5)"
      ],
-     "odds": 1.51,
+     "odds": 1.46,
      "weight": 633
     }
    ],
@@ -1609,8 +1609,212 @@
    "result": null,
    "final": null,
    "made": "2026-12-28T17:47+01:00"
+  },
+  {
+   "id": "401874424",
+   "sport": "gridiron",
+   "kickoff": "2026-12-29T20:00+01:00",
+   "league": "College Football",
+   "slug": "football/college-football",
+   "home": "South Carolina Gamecocks",
+   "away": "East Carolina Pirates",
+   "side_h": "College Football:2579",
+   "side_a": "College Football:151",
+   "short_h": "South Carolina",
+   "short_a": "East Carolina",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/ncaa/500/2579.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/ncaa/500/151.png",
+   "bo": null,
+   "pick": "East Carolina +16.5",
+   "bet": "full.spread.away.16.5",
+   "about": "handicap",
+   "market": {
+    "id": "223",
+    "line": "hcp=-16.5",
+    "pick": "Away (+16.5)"
+   },
+   "firm": true,
+   "odds": 1.78,
+   "odds_made": 1.78,
+   "why": [
+    "East Carolina won 7 of the last 10",
+    "50 of 64 similar games went this way"
+   ],
+   "against": [
+    "Bookmakers doubt it"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:76881370",
+   "site_path": "USA/NCAA_Division_I,_FBS_Post_Season/South_Carolina_Gamecocks_vs_East_Carolina_Pirates/sr:match:76881370",
+   "claims": [
+    {
+     "bet": "full.spread.away.16.5",
+     "say": "East Carolina +16.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-16.5",
+      "Away (+16.5)"
+     ],
+     "odds": 1.78,
+     "weight": 395
+    },
+    {
+     "bet": "full.spread.away.15.5",
+     "say": "East Carolina +15.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-15.5",
+      "Away (+15.5)"
+     ],
+     "odds": 1.75,
+     "weight": 418
+    },
+    {
+     "bet": "full.spread.away.14.5",
+     "say": "East Carolina +14.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-14.5",
+      "Away (+14.5)"
+     ],
+     "odds": 1.73,
+     "weight": 444
+    },
+    {
+     "bet": "full.home.under.30.5",
+     "say": "South Carolina under 30.5 points",
+     "about": "side total",
+     "market": [
+      "227",
+      "total=30.5",
+      "Under 30.5"
+     ],
+     "odds": 1.84,
+     "weight": 508
+    }
+   ],
+   "sides": [
+    {
+     "won": "6-6",
+     "home": "4-3",
+     "away": "2-3",
+     "last": [
+      "W",
+      "W",
+      "L",
+      "L",
+      "L"
+     ]
+    },
+    {
+     "won": "7-5",
+     "home": "4-2",
+     "away": "3-3",
+     "last": [
+      "W",
+      "W",
+      "W",
+      "W",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-29T00:02+01:00"
+  },
+  {
+   "id": "401874425",
+   "sport": "gridiron",
+   "kickoff": "2026-12-29T23:30+01:00",
+   "league": "College Football",
+   "slug": "football/college-football",
+   "home": "Clemson Tigers",
+   "away": "Oklahoma State Cowboys",
+   "side_h": "College Football:228",
+   "side_a": "College Football:197",
+   "short_h": "Clemson",
+   "short_a": "Oklahoma St",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/ncaa/500/228.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/ncaa/500/197.png",
+   "bo": null,
+   "pick": "Oklahoma St over 23.5 points",
+   "bet": "full.away.over.23.5",
+   "about": "side total",
+   "market": {
+    "id": "228",
+    "line": "total=23.5",
+    "pick": "Over 23.5"
+   },
+   "firm": true,
+   "odds": 1.77,
+   "odds_made": 1.77,
+   "why": [
+    "Oklahoma St average 45 points, more than most",
+    "38 of 64 similar games went this way"
+   ],
+   "against": [
+    "Clemson let in 17.5 points, fewer than most"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:76881462",
+   "site_path": "USA/NCAA_Division_I,_FBS_Post_Season/Clemson_Tigers_vs_Oklahoma_State_Cowboys/sr:match:76881462",
+   "claims": [
+    {
+     "bet": "full.away.over.23.5",
+     "say": "Oklahoma St over 23.5 points",
+     "about": "side total",
+     "market": [
+      "228",
+      "total=23.5",
+      "Over 23.5"
+     ],
+     "odds": 1.77,
+     "weight": 662
+    }
+   ],
+   "sides": [
+    {
+     "won": "8-4",
+     "home": "4-3",
+     "away": "4-1",
+     "last": [
+      "W",
+      "W",
+      "L",
+      "W",
+      "W"
+     ]
+    },
+    {
+     "won": "8-4",
+     "home": "5-1",
+     "away": "3-3",
+     "last": [
+      "L",
+      "W",
+      "L",
+      "W",
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-29T00:02+01:00"
   }
  ],
  "made": "2026-12-28T17:46+01:00",
- "priced": "2026-12-28T23:31+01:00"
+ "priced": "2026-12-29T00:00+01:00"
 }

@@ -815,7 +815,8 @@
       "Over 1.5"
      ],
      "odds": 1.13,
-     "weight": 152
+     "weight": 152,
+     "result": "won"
     },
     {
      "bet": "h2_over05",
@@ -827,7 +828,8 @@
       "Over 0.5"
      ],
      "odds": 1.14,
-     "weight": 170
+     "weight": 170,
+     "result": "won"
     },
     {
      "bet": "corners_home",
@@ -839,7 +841,8 @@
       "Home"
      ],
      "odds": 1.06,
-     "weight": 189
+     "weight": 189,
+     "result": "won"
     },
     {
      "bet": "home",
@@ -851,7 +854,8 @@
       "Home"
      ],
      "odds": 1.14,
-     "weight": 208
+     "weight": 208,
+     "result": "won"
     },
     {
      "bet": "away_under15",
@@ -863,7 +867,8 @@
       "Under 1.5"
      ],
      "odds": 1.09,
-     "weight": 208
+     "weight": 208,
+     "result": "won"
     },
     {
      "bet": "first_home",
@@ -875,7 +880,8 @@
       "Home"
      ],
      "odds": 1.17,
-     "weight": 219
+     "weight": 219,
+     "result": "won"
     },
     {
      "bet": "away_corners_under45",
@@ -887,7 +893,8 @@
       "Under 4.5"
      ],
      "odds": 1.11,
-     "weight": 267
+     "weight": 267,
+     "result": "won"
     },
     {
      "bet": "h1_over05",
@@ -899,7 +906,8 @@
       "Over 0.5"
      ],
      "odds": 1.21,
-     "weight": 267
+     "weight": 267,
+     "result": "won"
     },
     {
      "bet": "home_over15",
@@ -911,7 +919,8 @@
       "Over 1.5"
      ],
      "odds": 1.22,
-     "weight": 288
+     "weight": 288,
+     "result": "won"
     },
     {
      "bet": "sot_over75",
@@ -923,7 +932,8 @@
       "Over 7.5"
      ],
      "odds": 1.23,
-     "weight": 338
+     "weight": 338,
+     "result": "lost"
     },
     {
      "bet": "h1_corners_over35",
@@ -935,7 +945,8 @@
       "Over 3.5"
      ],
      "odds": 1.32,
-     "weight": 350
+     "weight": 350,
+     "result": "won"
     },
     {
      "bet": "home_corners_over55",
@@ -947,7 +958,8 @@
       "Over 5.5"
      ],
      "odds": 1.23,
-     "weight": 363
+     "weight": 363,
+     "result": "won"
     },
     {
      "bet": "away_corners_under35",
@@ -959,7 +971,8 @@
       "Under 3.5"
      ],
      "odds": 1.29,
-     "weight": 394
+     "weight": 394,
+     "result": "won"
     },
     {
      "bet": "corners_over85",
@@ -971,7 +984,8 @@
       "Over 8.5"
      ],
      "odds": 1.32,
-     "weight": 420
+     "weight": 420,
+     "result": "won"
     },
     {
      "bet": "goals_over25",
@@ -983,7 +997,8 @@
       "Over 2.5"
      ],
      "odds": 1.42,
-     "weight": 470
+     "weight": 470,
+     "result": "won"
     },
     {
      "bet": "goal_each_half",
@@ -995,7 +1010,8 @@
       "Yes"
      ],
      "odds": 1.37,
-     "weight": 470
+     "weight": 470,
+     "result": "won"
     },
     {
      "bet": "h1_home",
@@ -1007,7 +1023,8 @@
       "Home"
      ],
      "odds": 1.44,
-     "weight": 495
+     "weight": 495,
+     "result": "won"
     },
     {
      "bet": "h2_home",
@@ -1019,7 +1036,8 @@
       "Home"
      ],
      "odds": 1.37,
-     "weight": 575
+     "weight": 575,
+     "result": "won"
     },
     {
      "bet": "h2_over15",
@@ -1031,7 +1049,8 @@
       "Over 1.5"
      ],
      "odds": 1.68,
-     "weight": 578
+     "weight": 578,
+     "result": "lost"
     },
     {
      "bet": "sot_over85",
@@ -1043,7 +1062,8 @@
       "Over 8.5"
      ],
      "odds": 1.42,
-     "weight": 604
+     "weight": 604,
+     "result": "lost"
     },
     {
      "bet": "corners_over95",
@@ -1055,7 +1075,8 @@
       "Over 9.5"
      ],
      "odds": 1.54,
-     "weight": 610
+     "weight": 610,
+     "result": "won"
     },
     {
      "bet": "h1_corners_over45",
@@ -1067,7 +1088,8 @@
       "Over 4.5"
      ],
      "odds": 1.68,
-     "weight": 631
+     "weight": 631,
+     "result": "won"
     }
    ],
    "clubs": {
@@ -1119,8 +1141,8 @@
     "h": "Gabri Veiga",
     "a": "Song Min-Kyu"
    },
-   "result": null,
-   "final": null,
+   "result": "won",
+   "final": "3-1",
    "made": "2026-12-28T00:34+01:00",
    "late": {
     "stands": true,
