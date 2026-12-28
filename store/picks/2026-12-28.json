@@ -145,7 +145,7 @@
       "total=5.5",
       "Under 5.5"
      ],
-     "odds": 1.15,
+     "odds": 1.16,
      "weight": 288
     },
     {
@@ -157,7 +157,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.28,
+     "odds": 1.29,
      "weight": 330
     },
     {
@@ -169,7 +169,7 @@
       "total=3.5",
       "Over 3.5"
      ],
-     "odds": 1.22,
+     "odds": 1.21,
      "weight": 352
     },
     {
@@ -217,7 +217,7 @@
       "total=4.5",
       "Under 4.5"
      ],
-     "odds": 1.34,
+     "odds": 1.37,
      "weight": 521
     },
     {
@@ -229,7 +229,7 @@
       "total=4.5",
       "Over 4.5"
      ],
-     "odds": 1.48,
+     "odds": 1.47,
      "weight": 540
     },
     {
@@ -253,7 +253,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.72,
+     "odds": 1.71,
      "weight": 619
     },
     {
@@ -265,7 +265,7 @@
       "",
       "Away"
      ],
-     "odds": 1.53,
+     "odds": 1.51,
      "weight": 662
     }
    ],
@@ -331,7 +331,62 @@
    },
    "result": null,
    "final": null,
-   "made": "2026-12-28T00:34+01:00"
+   "made": "2026-12-28T00:34+01:00",
+   "late": {
+    "stands": true,
+    "now_says": "Braga to win either half",
+    "bet": "away_either",
+    "why": [
+     "It rates Braga above the usual side in this competition (last 6 matches: won 3, drew 1, lost 2, scored 13, let in 11)",
+     "How Braga play: they keep the ball (2nd in the league for it) and build with short passes (2nd in the league for it)",
+     "It rates Maritimo below the usual side in this competition (last 6 matches: won 0, drew 1, lost 5, scored 5, let in 15)",
+     "Franclim Carvalho has only been in charge of Braga since 2026-10-20",
+     "It has seen many matches like this one before, and that is how they usually went"
+    ],
+    "against": [
+     "Maritimo are at home",
+     "Braga travel about 1200 km"
+    ],
+    "missing": {
+     "h": [
+      {
+       "name": "Rodrigo Andrade",
+       "why": "on the bench"
+      },
+      {
+       "name": "Raphael Guzzo",
+       "why": "on the bench"
+      },
+      {
+       "name": "Fran Vieites",
+       "why": "on the bench"
+      },
+      {
+       "name": "Gábor Szalai",
+       "why": "on the bench"
+      },
+      {
+       "name": "Tomas Tavares",
+       "why": "on the bench"
+      }
+     ],
+     "a": [
+      {
+       "name": "Adrian Leon Barisic",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Fran Navarro",
+       "why": "on the bench"
+      },
+      {
+       "name": "Gustaf Lagerbielke",
+       "why": "on the bench"
+      }
+     ]
+    },
+    "at": "2026-12-28T18:17+01:00"
+   }
   },
   {
    "id": "401885355",
@@ -421,7 +476,7 @@
       "total=5.5",
       "Under 5.5"
      ],
-     "odds": 1.18,
+     "odds": 1.19,
      "weight": 309
     },
     {
@@ -541,7 +596,7 @@
       "",
       "Home"
      ],
-     "odds": 1.57,
+     "odds": 1.58,
      "weight": 553
     },
     {
@@ -1057,5 +1112,5 @@
    "odds": 1.57
   }
  },
- "priced": "2026-12-28T18:06+01:00"
+ "priced": "2026-12-28T18:16+01:00"
 }
