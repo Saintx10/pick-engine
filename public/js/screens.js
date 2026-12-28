@@ -102,8 +102,8 @@ function nods(b, r) {
     ${days.map((d, i) => fold(`d${d.d}`, `<span class="when"><b>${esc(day(d.d))}</b></span><span class="quiet">${tell(d.x.map((y) => y.s))}</span>${strip(d.x.map((y) => y.s))}`, `<ul class="list">${d.x.map(({ p, l }) => line(p, { bet: l.bet, say: l.say, odds: l.odds, result: l.result ?? null }, mixed(d.x.map((y) => y.p)))).join("")}</ul>`)).join("")}`;
 }
 function history(b, r) {
-  tab ??= slips.get().length ? "mine" : "nod";
-  return `<div class="page thin"><div class="tabs" role="group" aria-label="Whose history">${[["mine", "My slips"], ["nod", "Nod's picks"]].map(([k, s]) => `<button data-tab="${k}" aria-pressed="${k === tab}">${s}</button>`).join("")}</div>${tab === "mine" ? mine(b) : nods(b, r)}</div>`;
+  const on = tab ?? (slips.get().length ? "mine" : "nod");
+  return `<div class="page thin"><div class="tabs" role="group" aria-label="Whose history">${[["mine", "My slips"], ["nod", "Nod's picks"]].map(([k, s]) => `<button data-tab="${k}" aria-pressed="${k === on}">${s}</button>`).join("")}</div>${on === "mine" ? mine(b) : nods(b, r)}</div>`;
 }
 export const choose = { seek: (t) => { seek = t; }, league: (l) => { league = l; }, sport: (x) => { sport = x; league = ""; }, tab: (t) => { tab = t; }, which: (w) => { kind = w; }, fold: (k, on) => { on ? opened.add(k) : opened.delete(k); } };
 

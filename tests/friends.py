@@ -1,5 +1,5 @@
 """Two mates and a stranger, on real screens, against a running copy of the profile server (tests/people.sh). python tests/friends.py [folder for pictures] [address]"""
-import json, re, sys, time
+import json, os, re, sys, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
@@ -11,10 +11,10 @@ TAG = str(int(time.time()))[-5:]; ADA, BEN, WORD = f"ada_{TAG}", f"Ben_{TAG}", "
 def main():
     bad = []
     with sync_playwright() as pw:
-        chrome = pw.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-proxy-server"] if "localhost" in URL else [])
+        chrome = pw.chromium.launch(executable_path="/usr/bin/google-chrome", **({"args": ["--no-proxy-server"]} if "localhost" in URL else {"proxy": {"server": os.environ["HTTPS_PROXY"]}} if os.environ.get("HTTPS_PROXY") else {}))
 
         def phone(size=(390, 844)):
-            c = chrome.new_context(viewport={"width": size[0], "height": size[1]}, timezone_id="Africa/Lagos", permissions=["clipboard-read", "clipboard-write"], service_workers="block"); c.add_init_script("delete Navigator.prototype.share;localStorage.getItem('nod.guided')||localStorage.setItem('nod.guided','1')")
+            c = chrome.new_context(viewport={"width": size[0], "height": size[1]}, timezone_id="Africa/Lagos", permissions=["clipboard-read", "clipboard-write"], service_workers="block", ignore_https_errors="localhost" not in URL); c.add_init_script("delete Navigator.prototype.share;localStorage.getItem('nod.guided')||localStorage.setItem('nod.guided','1')")
             c.route("https://a.espncdn.com/**", lambda r: r.fulfill(status=404, body="")); c.route("https://site.api.espn.com/**", lambda r: r.fulfill(json={"events": []}))
             g = c.new_page(); g.set_default_timeout(15000); g.on("pageerror", lambda e: bad.append(str(e))); g.on("console", lambda m: m.type == "error" and "Failed to load" not in m.text and bad.append(m.text)); return g
 
@@ -29,7 +29,7 @@ def main():
         a = phone(); to(a, "#/tailor"); a.click("[data-odds='3']"); a.click("[data-keep]"); to(a, "#/you"); a.click("[data-do=ask-join]")
         for name, word, why in (("ada", "short", None), (ADA, "aaaaaaaaaa", "easy to guess"), (ADA, ADA, "easy to guess")):
             fill(a, name=name, **{"pass": word}); a.wait_for_timeout(200); assert a.locator("#sheet form").count(), "still asking"; why and expect(a.locator(".wrong")).to_contain_text(why)
-        a.click("[data-do=peek]"); assert a.get_attribute("#pass", "type") == "text"; fill(a, name=ADA, **{"pass": WORD}); a.wait_for_selector(".who h1"); said(a, "Welcome"); a.wait_for_timeout(1500); snap(a, "you"); assert a.evaluate("JSON.parse(localStorage['nod.slips'])[0].mine") is True
+        a.click("[data-do=peek]"); assert a.get_attribute("#pass", "type") == "text"; fill(a, name=ADA, **{"pass": WORD}); a.wait_for_selector(".who h1"); said(a, "Welcome"); a.wait_for_timeout(3000); snap(a, "you"); assert a.evaluate("JSON.parse(localStorage['nod.slips'])[0].mine") is True
 
         # Ben: the name is taken, whatever its capitals. Finds Ada, follows her, sees her slip
         b = phone((320, 568)); to(b, "#/you"); b.click("[data-do=ask-join]"); fill(b, name=ADA.upper(), **{"pass": WORD}); expect(b.locator(".wrong")).to_have_text("That name is taken"); fill(b, name=BEN, **{"pass": WORD}); b.wait_for_selector(".who h1"); b.wait_for_timeout(800)
@@ -44,11 +44,11 @@ def main():
         # a stranger opens the link from a message, then signs in as Ada on a second phone: everything is there
         to(a, "#/history"); a.click("summary"); a.click("[data-do=share]"); said(a, "Copied"); link = a.evaluate("navigator.clipboard.readText()").split("\n")[-1]; assert re.search(r"/s/[0-9a-f]{10}$", link), link
         s = phone(); s.goto(link); s.wait_for_selector(".pickbox"); assert ADA in s.inner_text("main") and "#/s/" in s.url; s.click("[data-do=send]"); s.wait_for_selector("#sheet form"); s.click("[data-do=ask-in]"); fill(s, name=ADA, **{"pass": "not this one"}); expect(s.locator(".wrong")).to_have_text("Wrong name or password")
-        fill(s, name=ADA.upper(), **{"pass": WORD}); s.wait_for_selector("#to"); s.keyboard.press("Escape"); to(s, "#/history"); s.wait_for_selector(".fold"); assert s.locator(".fold").count() == a.locator(".fold").count() == 1
+        fill(s, name=ADA.upper(), **{"pass": WORD}); s.wait_for_selector("#to"); s.keyboard.press("Escape"); to(s, "#/history"); s.wait_for_selector("[data-tab=mine][aria-pressed=true]"); a.wait_for_selector(".fold"); assert s.locator(".fold").count() == a.locator(".fold").count() == 1
         # a climb started on one phone is on the other
-        to(s, "#/climb"); s.click("[data-do=climb-start]"); s.wait_for_timeout(1500); a.reload(); a.wait_for_timeout(1500); to(a, "#/climb"); assert "Step 1 of 10" in a.inner_text("main")
+        to(s, "#/climb"); s.click("[data-do=climb-start]"); s.wait_for_timeout(3000); a.reload(); a.wait_for_timeout(3000); to(a, "#/climb"); assert "Step 1 of 10" in a.inner_text("main")
         # removed on one phone, gone on the other
-        to(s, "#/history"); s.click("summary"); s.click("[data-do=forget]"); s.wait_for_timeout(6500); a.reload(); a.wait_for_timeout(1800); to(a, "#/history"); a.click("[data-tab=mine]"); assert "No slips yet" in a.inner_text("main"); to(b, link.split("/", 3)[3].replace("s/", "#/s/")); b.wait_for_selector("text=That slip is gone")
+        to(s, "#/history"); s.click("summary"); s.click("[data-do=forget]"); s.wait_for_timeout(7500); a.reload(); a.wait_for_timeout(3000); to(a, "#/history"); a.click("[data-tab=mine]"); assert "No slips yet" in a.inner_text("main"); to(b, link.split("/", 3)[3].replace("s/", "#/s/")); b.wait_for_selector("text=That slip is gone")
 
         # settings: hide, recovery code, new password, the other phone is signed out, forgotten password
         to(a, "#/you"); a.click("[data-v=settings]"); snap(a, "settings"); a.click("#shown"); a.wait_for_selector("text=Only you can see them"); to(b, f"#/u/{ADA}"); b.wait_for_selector("text=keeps their slips private"); snap(b, "private")
@@ -57,7 +57,7 @@ def main():
         # blocking, then leaving for good
         to(s, f"#/u/{BEN}"); s.click("[data-do=block]"); s.click("[data-do=block-now]"); s.wait_for_selector("text=You blocked them"); to(b, "#/today"); to(b, f"#/u/{ADA}"); b.wait_for_selector("text=Nobody has that name")
         to(s, "#/you"); s.click("[data-v=settings]"); s.click("[data-do=ask-leave]"); snap(s, "leave"); fill(s, **{"pass": "third time lucky"}); said(s, "deleted"); to(s, "#/you"); s.wait_for_selector(".pitch")
-        to(b, "#/you"); b.click("[data-v=settings]"); b.click("[data-do=out]"); b.wait_for_selector(".pitch"); assert b.evaluate("JSON.parse(localStorage['nod.slips']).length") == 0; b.click("[data-do=ask-in]"); fill(b, name=BEN, **{"pass": WORD}); b.wait_for_selector(".who h1"); b.wait_for_timeout(1500); assert b.evaluate("JSON.parse(localStorage['nod.slips']).length") >= 1
+        to(b, "#/you"); b.click("[data-v=settings]"); b.click("[data-do=out]"); b.wait_for_selector(".pitch"); assert b.evaluate("JSON.parse(localStorage['nod.slips']).length") == 0; b.click("[data-do=ask-in]"); fill(b, name=BEN, **{"pass": WORD}); b.wait_for_selector(".who h1"); b.wait_for_timeout(3500); assert b.evaluate("JSON.parse(localStorage['nod.slips']).length") >= 1
         b.click("[data-v=settings]"); b.click("[data-do=ask-leave]"); fill(b, **{"pass": WORD}); said(b, "deleted")
         chrome.close()
     assert not bad, bad
