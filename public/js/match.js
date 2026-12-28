@@ -1,5 +1,5 @@
 // One match: the score, the pick, why, the two sides, what else is good in it.
-import { esc, time, odds, stand, line, names, brief, icon, live, crest, night, SPORTS } from "./ui.js";
+import { esc, time, odds, stand, still, names, brief, icon, live, crest, night, SPORTS } from "./ui.js";
 
 const SITE = "https://www.sportybet.com/ng/sport/", WAY = { football: "football", basketball: "basketball", hockey: "iceHockey", gridiron: "americanFootball", tennis: "tennis" }, won = (t) => t?.match(/won (\d+), drew (\d+), lost (\d+)/)?.slice(1).join("-") || "";
 
@@ -35,5 +35,5 @@ export function match(p, bet, board) {
       ${!s.over && !s.on && p.site_path ? `<a class="btn" href="${SITE}${WAY[p.sport || "football"]}/${esc(encodeURI(p.site_path))}" target="_blank" rel="noopener">Open on SportyBet</a>${where ? `<p class="quiet where">Market: ${esc(where)}</p>` : ""}` : ""}
       ${now.length ? `<h3>${f.state === "in" ? "Now" : "The match"}</h3>${table(now)}` : ""}</div>
     <div class="col">${why ? `<h3>Why</h3><ul class="why">${why}</ul>` : ""}${about.length ? `<h3>The sides</h3>${table(about)}` : ""}
-      ${others.length ? `<h3>Also good here</h3><ul class="panel list">${others.map((x) => line(p, { ...x, result: x.result ?? null })).join("")}</ul>` : ""}</div></div>`;
+      ${others.length ? `<h3>Also good here</h3><ul class="panel list">${others.map((x) => still(p, x)).join("")}</ul>` : ""}</div></div>`;
 }

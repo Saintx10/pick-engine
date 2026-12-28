@@ -1,9 +1,12 @@
 // THE ORB: the brain, as a small living light. White while it waits, green when the pick is good, red when it isn't, grey when it's off.
 // It nods when you touch it. Plain canvas; it stops when it's out of sight and never gets in the way of scrolling.
-const TONE = { good: [46, 229, 143], bad: [255, 77, 87], off: [120, 130, 137], wait: [238, 244, 248] }, GOLD = Math.PI * (3 - Math.sqrt(5));
+const VAR = { good: "--good", bad: "--bad", off: "--off", wait: "--orb" }, pen = document.createElement("canvas").getContext("2d", { willReadFrequently: true }), GOLD = Math.PI * (3 - Math.sqrt(5));
+
+// the theme's own colours, as numbers
+const tones = () => { const c = getComputedStyle(document.documentElement); return Object.fromEntries(Object.entries(VAR).map(([k, v]) => { pen.fillStyle = "#888"; pen.fillStyle = c.getPropertyValue(v).trim(); pen.fillRect(0, 0, 1, 1); return [k, [...pen.getImageData(0, 0, 1, 1).data].slice(0, 3)]; })); };
 
 export function Orb(canvas, tone = "wait", calm = false) {
-  const g = canvas.getContext("2d"), N = 720, P = Array.from({ length: N }, (_, i) => { const y = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - y * y); return [Math.cos(i * GOLD) * r, y, Math.sin(i * GOLD) * r]; });
+  const TONE = tones(), g = canvas.getContext("2d"), N = 720, P = Array.from({ length: N }, (_, i) => { const y = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - y * y); return [Math.cos(i * GOLD) * r, y, Math.sin(i * GOLD) * r]; });
   let W = 0, raf = 0, last = 0, seen = true, at = -9, rgb = [...(TONE[tone] || TONE.wait)], want = rgb.slice(), dead = false;
   const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = canvas.clientWidth; canvas.width = canvas.height = W * d; g.setTransform(d, 0, 0, d, 0, 0); wake(); };
   const wake = () => { if (!raf && !dead && seen && !document.hidden) raf = requestAnimationFrame(frame); };

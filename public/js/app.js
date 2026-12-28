@@ -1,24 +1,30 @@
 // Nod. Reads what the brain wrote (board.json, results.json) and the live scores, draws the screen in the address, answers to touch.
-import { toast, icon, day, setLive, setDay } from "./ui.js";
-import { SCREENS, tailorDoes, markKept, choose, slipHTML, quickHTML, aboutHalfCorners } from "./screens.js";
+import { toast, icon, face, day, setLive, setDay, share, store, esc } from "./ui.js";
+import { SCREENS, tailorDoes, markKept, choose, slips, slipKey, slipHTML, quickHTML, aboutHalfCorners, setSite } from "./screens.js";
 import { match } from "./match.js";
+import * as You from "./me.js";
+import * as Climb from "./climb.js";
+import { guide, step } from "./guide.js";
 import { pull, playing } from "./live.js";
 import { Orb } from "./orb.js";
 import "./lib/number-flow.js";
 
-const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)], main = $("#main"), sheet = $("#get"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let board = null, results = null, at = "today", inside = null, seen = 0, install = null, orb = null, drawn = "";
-const spots = {}, inApp = matchMedia("(display-mode: standalone)").matches || navigator.standalone || document.referrer.startsWith("android-app://");
-const buzz = () => { try { navigator.vibrate?.(5); } catch { /* not every phone may */ } };
+const $ = (s, e = document) => e.querySelector(s), main = $("#main"), sheet = $("#sheet"), tour = $("#guide"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches, smooth = calm ? "auto" : "smooth";
+let board = null, results = null, at = "today", inside = null, seen = 0, install = null, orb = null, drawn = "", tapped = false;
+const spots = {}, buzz = () => { try { navigator.vibrate?.(5); } catch { /* not every phone may */ } };
+// inside the app (installed, or the Android one) there is nothing to download
+const kept = (() => { try { if (document.referrer.startsWith("android-app://")) sessionStorage.setItem("nod.app", 1); return !!sessionStorage.getItem("nod.app"); } catch { return false; } })();
+const inApp = kept || matchMedia("(display-mode: standalone), (display-mode: minimal-ui), (display-mode: fullscreen)").matches || !!navigator.standalone;
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
 async function get(name) { const r = await fetch(name, { cache: "no-cache" }); if (!r.ok) throw new Error(name); return r.json(); }
 async function load(quiet) {
   try {
-    const [b, r] = await Promise.all([get("/board.json"), get("/results.json")]); if (board?.day !== b.day) tailorDoes.fresh();
-    board = b; results = r; setDay(b.day); board.features ||= {}; seen = Date.now(); $("#date").textContent = day(board.day); await markKept(); draw(quiet); watch();
+    const [b, r] = await Promise.all([get("/board.json"), get("/results.json")]); if (board && board.day !== b.day) tailorDoes.fresh();
+    const first = !board; board = b; results = r; setDay(b.day); board.features ||= {}; seen = Date.now(); $("#date").textContent = day(board.day);
+    if (first) route(true); else draw(true); await markKept(); draw(true); watch(); You.hello();
   } catch (e) {
-    if (!board) main.innerHTML = `<div class="nothing"><h1>No connection</h1><p><button class="btn" data-again>Try again</button></p></div>`; else if (!quiet) toast("No connection");
+    if (!board) main.innerHTML = `<div class="nothing"><h1>No connection</h1><p><button class="btn" data-again>Try again</button></p></div>`; else if (!quiet) toast("No connection"); if (!(e instanceof TypeError) && !/json/.test(e.message)) console.error(e);
   }
 }
 
@@ -31,77 +37,111 @@ async function watch() {
 }
 
 /* ---------- drawing ---------- */
-const screen = () => SCREENS.find((s) => s.id === at) || SCREENS[0];
+const screen = () => SCREENS.find((s) => s.id === at) || SCREENS[0], page = () => inside && You.PAGES[inside[0]];
+const busy = () => { const e = document.activeElement; return e && main.contains(e) && /^(INPUT|SELECT)$/.test(e.tagName) && e.type !== "checkbox"; };      // never pull the page from under someone who is typing
 function draw(quiet) {
-  const p = inside && board.picks.find((x) => x.id === inside[0]); if (!p) inside = null;
-  if (quiet && at === "tailor" && !inside && document.activeElement?.id === "odds") return;      // never pull the page from under someone
-  const html = p ? match(p, inside[1], board) : screen().draw(board, results); if (quiet && html === drawn) return;
-  const y = scrollY; drawn = html; main.innerHTML = html; if (quiet) scrollTo(0, y);
-  document.title = at === "today" && !p ? "Nod" : `${p ? "Match" : screen().name} | Nod`; $("#back").hidden = !p; $(".name").hidden = !!p;
-  $("#nav").innerHTML = SCREENS.map((x) => `<a href="#/${x.id}"${x.id === at ? ' aria-current="page"' : ""}>${icon[x.id + (x.id === at ? "On" : "")]}<span>${x.name}</span></a>`).join("");
+  if (!board) return; const p = inside?.[0] === "match" && board.picks.find((x) => x.id === inside[1]), g = page(); if (inside && !p && !g) { inside = null; if (!quiet) toast("That match is no longer on the card"); }
+  if (quiet && busy()) return;
+  const html = p ? match(p, inside[2], board) : g ? g.draw(board, inside[1]) : screen().draw(board, results); if (quiet && html === drawn) return;
+  const y = scrollY, on = quiet && main.contains(document.activeElement) && document.activeElement.dataset.do ? `[data-do="${document.activeElement.dataset.do}"]${document.activeElement.dataset.v ? `[data-v="${document.activeElement.dataset.v}"]` : ""}` : "", side = $(".sports")?.scrollLeft; drawn = html; main.innerHTML = html; if (quiet) { scrollTo(0, y); if (side) $(".sports")?.scrollTo(side, 0); if (on) $(on, main)?.focus({ preventScroll: true }); }
+  document.title = at === "today" && !inside ? "Nod" : `${p ? "Match" : g ? g.title : screen().name} | Nod`; $("#back").hidden = !inside; $(".name").hidden = !!inside;
+  $("#nav").innerHTML = SCREENS.map((x) => `<a href="#/${x.id}"${x.id === at && !inside ? ' aria-current="page"' : ""}>${icon[x.id + (x.id === at && !inside ? "On" : "")]}<span>${x.name}</span></a>`).join("");
   roll();
   const c = $("canvas", main); if (c) { const t = c.dataset.orb; orb = Orb(c, quiet ? orb?.last || t : "wait", calm); orb.last = t; orb.tone(t); } else orb = null;
 }
+function badge() { const y = $("#you"), me = You.me; y.innerHTML = me ? face(me.name) : icon.you; y.dataset.name = me ? me.name : "You"; y.setAttribute("aria-label", me ? `Your profile${me.unread ? `, ${me.unread} new` : ""}` : "You: profile and settings"); y.toggleAttribute("data-new", !!me?.unread); }
 
-// the slip's odds roll from what they were to what they are
-let rolled = 0;
-function roll() { const n = $("#total"); if (!n) return; n.format = { minimumFractionDigits: 2, maximumFractionDigits: 2 }; n.locales = "en-NG"; if (n.animated != null) n.animated = !calm; const to = +n.dataset.value; if (rolled && rolled !== to) { n.update(rolled); requestAnimationFrame(() => n.update(to)); } else n.update(to); rolled = to; }
+// numbers roll from what they were to what they are
+const rolled = {};
+function roll() { const n = $("#total"); if (!n) return; const k = at + ("whole" in n.dataset), whole = "whole" in n.dataset; n.format = whole ? { maximumFractionDigits: 0 } : { minimumFractionDigits: 2, maximumFractionDigits: 2 }; n.locales = "en-NG"; if (n.animated != null) n.animated = !calm; const to = +n.dataset.value, was = rolled[k]; if (was && was !== to) { n.update(was); requestAnimationFrame(() => n.update(to)); } else n.update(to); rolled[k] = to; }
 // a badge that won't load: the one for light screens, then the club's first letter
 document.addEventListener("error", (e) => { const i = e.target; if (!i.matches?.("img.crest")) return; if (i.src.includes("500-dark")) i.src = i.src.replace("500-dark", "500"); else { const x = document.createElement("i"); x.className = `${i.className} none`; x.textContent = i.dataset.initial; i.replaceWith(x); } }, true);
 
-const key = () => (inside ? "match" : at);
-function route() {
-  if (!board) return; spots[key()] = scrollY;
-  const [, a = "today", b, c] = location.hash.split("/"), from = inside, was = at; inside = a === "match" ? [b, c] : null;
-  if (a === "slip") { tailorDoes.open(board, b, decodeURIComponent(c || "")); at = "tailor"; } else if (a !== "match") at = SCREENS.some((s) => s.id === a) ? a : "today";
-  const y = !inside && (from || at !== was) ? (from && at === was ? spots[at] || 0 : 0) : 0, go = () => { draw(); scrollTo(0, y); };
-  if (document.startViewTransition && !calm) { document.documentElement.dataset.way = inside ? "in" : from ? "out" : "flat"; document.startViewTransition(go); } else go();
+/* ---------- the address: #/today, #/match/id/bet, #/s/slip, #/u/name, #/you ---------- */
+const key = () => (inside ? inside.join("/") : at);
+let lastKey = "today";
+function route(first) {
+  if (!board) return; if (first !== true) spots[lastKey] = scrollY; if (sheet.open) shut();
+  const [, a = "today", b, c] = location.hash.split("/").map((x) => { try { return decodeURIComponent(x); } catch { return x; } }), from = inside; inside = null;
+  if (a === "slip") { if (tailorDoes.open(board, b, c || "")) at = "tailor"; }
+  else if (a === "match" || (You.PAGES[a] && (a === "you" || a === "people" || b))) inside = [a, b, c].filter((x) => x != null); else at = SCREENS.some((s) => s.id === a) ? a : "today";
+  lastKey = key(); const y = tapped ? 0 : spots[lastKey] || 0, go = () => { draw(); scrollTo(0, y); }; tapped = false;
+  if (document.startViewTransition && !calm && first !== true) { document.documentElement.dataset.way = inside && !from ? "in" : from && !inside ? "out" : "flat"; document.startViewTransition(go); } else go();
+  fill();
 }
+// a page about people asks the server, and is drawn again with what it said
+function fill() { const k = key(); page()?.load?.(inside[1]).then(() => { if (key() === k) draw(true); }).catch((e) => { if (e.status !== 401 && key() === k) toast(e.message); }); }
 
-/* ---------- getting the app ---------- */
+/* ---------- the sheet ---------- */
+function open(html, cls = "") { sheet.className = `sheet ${cls}`; sheet.innerHTML = html; if (!sheet.open) sheet.showModal(); sheet.scrollTop = 0; const f = $("input:not(.hide):not([type=checkbox]):not([type=search])", sheet) || $(".btn:not(:disabled)", sheet) || sheet; if (matchMedia("(hover: hover)").matches || f.tagName !== "INPUT") f.focus({ preventScroll: true }); else sheet.focus(); }
+const shut = () => sheet.close();
+sheet.addEventListener("click", (e) => { if (e.target !== sheet) return; const r = sheet.getBoundingClientRect(); if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) sheet.close(); });
+sheet.addEventListener("close", () => { if (!sheet.open) { You.dropped(); sheet.innerHTML = ""; } });
 function getApp() {
-  const ua = navigator.userAgent, ios = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), android = /android/i.test(ua);
-  sheet.innerHTML = `<button class="round shut" data-close aria-label="Close">${icon.shut}</button><img src="/icon.svg" alt="" width="88" height="88"><h1>Nod</h1>
-    ${ios ? `<ol><li>Tap Share</li><li>Tap Add to Home Screen</li></ol>` : `<a class="btn" href="/nod.apk" download>Download for Android</a>${install ? `<button class="btn quiet" data-install>Install without downloading</button>` : ""}${android ? "" : `<p class="quiet">On iPhone, open this page in Safari, tap Share, then Add to Home Screen.</p>`}`}`;
-  sheet.showModal();
+  const ua = navigator.userAgent, ios = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), android = /android/i.test(ua), x = `<button class="round shut" data-do="shut" aria-label="Close">${icon.shut}</button>`;
+  open(ios ? `${x}<img class="app" src="/icon.svg" alt=""><h1>Nod on your iPhone</h1><ol><li>Open this page in Safari</li><li>Tap Share</li><li>Tap Add to Home Screen</li></ol>`
+    : android ? `${x}<img class="app" src="/icon.svg" alt=""><h1>Nod for Android</h1><p class="quiet">Free, and smaller than a photo.</p><a class="btn" href="/nod.apk" download>Download</a>${install ? `<button class="btn quiet" data-do="install">Add without downloading</button>` : ""}<p class="fine">When it's down, open the file. Android may ask you to allow your browser to install apps: that's normal for an app from outside the Play Store.</p>`
+    : `${x}<img class="qr" src="/qr.svg" alt="A code for nodpicks.pages.dev"><h1>Scan with your phone</h1><p class="quiet">It opens Nod there, ready to download on Android.</p><a class="btn quiet" href="/nod.apk" download>Download the file here</a>`, "phone");
 }
-sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });
 
 /* ---------- touch ---------- */
-const recut = (field) => { $("#cut").innerHTML = slipHTML(board); roll(); $(".quick").innerHTML = quickHTML(); if (field) $("#odds").value = tailorDoes.value(); orb?.nod(); drawn = ""; };
+const recut = (put) => { $("#cut").innerHTML = slipHTML(board); roll(); $(".quick").innerHTML = quickHTML(); if (put) $("#odds").value = tailorDoes.value() || ""; orb?.nod(); drawn = ""; };
+const plan = (from) => { $("#climb-out").innerHTML = Climb.outHTML(); $("#climb-rest").innerHTML = Climb.restHTML(); $("#c-steps").innerHTML = Climb.countHTML(); $("#c-quick").innerHTML = Climb.oddsHTML(); for (const id of ["c-stake", "c-odds", "c-goal"]) if (id !== from) $(`#${id}`).value = Climb.climbDoes.shown(id); roll(); drawn = ""; };
+const again = (sel) => $(sel)?.focus({ preventScroll: true });
+const chosen = (d) => (d.key ? slips.get().find((s) => slipKey(s) === d.key) : d.id ? You.slipAt(d.id) : tailorDoes.has() ? tailorDoes.slip(board) : null);
+const DO = {
+  ...You.DOES, shut, get: getApp, install() { install?.prompt(); install = null; shut(); },
+  send(t) { const s = chosen(t.dataset); if (s) You.send(s); }, share(t) { const s = chosen(t.dataset); if (!s) return; if (!t.dataset.key && !t.dataset.id) { tailorDoes.keep(board); recut(); } You.shareSlip(s); }, forget(t) { You.forget(t.dataset.key); },
+  guide() { guide(tour); }, "guide-next"() { step(tour, 1); }, "guide-end"() { tour.close(); }, "guide-join"() { tour.close(); You.DOES["ask-join"](); },
+  "climb-odds"(t) { Climb.climbDoes.odds(+t.dataset.v); plan(); again(`#c-quick [data-v="${t.dataset.v}"]`); }, "climb-more"() { Climb.climbDoes.step(1); plan(); again("[data-do=climb-more]"); }, "climb-less"() { Climb.climbDoes.step(-1); plan(); again("[data-do=climb-less]"); },
+  "climb-start"() { Climb.climbDoes.start(); draw(); scrollTo(0, 0); }, "climb-another"() { Climb.climbDoes.another(board); draw(true); }, "climb-stake"() { Climb.climbDoes.stake(board); draw(true); scrollTo({ top: 0, behavior: smooth }); watch(); }, "climb-undo"() { Climb.climbDoes.undo(); draw(true); },
+  "climb-stop"() { open(`<button class="round shut" data-do="shut" aria-label="Close">${icon.shut}</button><h1>Stop climbing?</h1><p class="quiet">You keep what you have, and this climb goes to your earlier ones.</p><button class="btn" data-do="climb-stop-now">Stop here</button>`); }, "climb-stop-now"() { Climb.climbDoes.stop(); shut(); draw(true); scrollTo(0, 0); toast("Well stopped"); }, "climb-end"() { Climb.climbDoes.stop(); draw(); scrollTo(0, 0); }, "climb-close"() { Climb.climbDoes.close(board); draw(); scrollTo(0, 0); },
+  "climb-share"() { const s = Climb.climbDoes.slip(); if (s) You.shareSlip(s); },
+};
 document.addEventListener("click", (e) => {
-  const t = e.target.closest("[data-back],[data-close],[data-again],[data-get],[data-install],[data-odds],[data-keep],[data-share],[data-forget],[data-tab],[data-which],[data-sport],canvas,nav a"); if (!t) return;
+  const t = e.target.closest("[data-do],[data-back],[data-again],[data-odds],[data-keep],[data-tab],[data-which],[data-sport],canvas,nav a"); if (!t || t.disabled) return;
   const d = t.dataset;
-  if (t.matches("nav a[aria-current]") && !inside) { e.preventDefault(); scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); }
-  else if ("back" in d) { if (spots[at] != null) history.back(); else location.hash = "#/" + at; }
-  else if ("close" in d) sheet.close();
+  if (d.do) { buzz(); DO[d.do]?.(t); }
+  else if (t.matches("nav a[aria-current]")) { e.preventDefault(); scrollTo({ top: 0, behavior: smooth }); }
+  else if ("back" in d) { if (came) history.back(); else location.replace("#/" + at); }
   else if ("again" in d) load();
-  else if ("get" in d) getApp();
-  else if ("install" in d) { install?.prompt(); install = null; sheet.close(); }
-  else if ("odds" in d) { buzz(); tailorDoes.odds(board, +d.odds); recut(true); $(`[data-odds="${d.odds}"]`)?.focus({ preventScroll: true }); }
+  else if ("odds" in d) { buzz(); tailorDoes.odds(board, +d.odds); recut(true); again(`[data-odds="${d.odds}"]`); }
   else if ("keep" in d) { buzz(); tailorDoes.keep(board); recut(); }
-  else if ("share" in d) { tailorDoes.share(board); recut(); }
-  else if ("forget" in d) { tailorDoes.forget(+d.forget); draw(true); }
-  else if ("tab" in d) { choose.tab(d.tab); draw(true); $(`[data-tab=${d.tab}]`)?.focus({ preventScroll: true }); }
-  else if ("sport" in d) { buzz(); choose.sport(d.sport); const x = $(".sports").scrollLeft; draw(); $(".sports").scrollLeft = x; $(`[data-sport=${d.sport}]`)?.focus({ preventScroll: true }); $(`[data-sport=${d.sport}]`)?.scrollIntoView({ inline: "center", block: "nearest", behavior: calm ? "auto" : "smooth" }); }
-  else if ("which" in d) { choose.which(d.which); draw(true); $(`[data-which=${d.which}]`)?.focus({ preventScroll: true }); }
+  else if ("tab" in d) { choose.tab(d.tab); draw(true); again(`[data-tab=${d.tab}]`); }
+  else if ("sport" in d) { buzz(); choose.sport(d.sport); const x = $(".sports").scrollLeft; draw(); $(".sports").scrollLeft = x; again(`[data-sport=${d.sport}]`); $(`[data-sport=${d.sport}]`)?.scrollIntoView({ inline: "center", block: "nearest", behavior: smooth }); }
+  else if ("which" in d) { choose.which(d.which); draw(true); again(`[data-which=${d.which}]`); }
   else if (t.matches("canvas")) orb?.nod();
 });
-let typing = 0;
-document.addEventListener("input", (e) => { if (e.target.id === "odds") { clearTimeout(typing); const v = e.target.value; typing = setTimeout(() => { if (tailorDoes.odds(board, v)) recut(); }, 180); } });
-document.addEventListener("focusin", (e) => { if (e.target.id === "odds") e.target.select(); });
-document.addEventListener("focusout", (e) => { if (e.target.id === "odds") { clearTimeout(typing); if (!tailorDoes.odds(board, e.target.value)) toast("1.30 or more"); recut(true); } });
-document.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.id === "odds") e.target.blur(); if (e.key === "Escape" && inside && !sheet.open) $("#back").click(); });
-document.addEventListener("change", (e) => { if ("league" in e.target.dataset) { choose.league(e.target.value); draw(); $("[data-league]")?.focus({ preventScroll: true }); } });
-document.addEventListener("toggle", (e) => { if (e.target.dataset?.key) { choose.fold(e.target.dataset.key, e.target.open); drawn = ""; } }, true);
+let typing = 0; const slow = (f, ms = 180) => { clearTimeout(typing); typing = setTimeout(f, ms); };
+document.addEventListener("input", ({ target: t }) => {
+  if (t.id === "odds") slow(() => { if (tailorDoes.odds(board, t.value)) recut(); });
+  else if (/^c-(stake|odds|goal)$/.test(t.id)) slow(() => { if (!Climb.climbDoes.type(t.id, t.value)) plan(t.id); }, 250);
+  else if (t.id === "seek") slow(() => { choose.seek(t.value); const x = document.createElement("template"); x.innerHTML = screen().draw(board, results); $("#found").replaceChildren(...x.content.querySelector("#found").childNodes); drawn = ""; }, 120);
+  else if (t.id === "to" || t.id === "who") You.look(t.value, t.id);
+});
+document.addEventListener("focusin", (e) => { if (/^(odds|c-stake|c-odds|c-goal)$/.test(e.target.id)) e.target.select(); });
+document.addEventListener("focusout", ({ target: t }) => {
+  if (t.id === "odds") { clearTimeout(typing); if (!t.value.trim()) { if (tailorDoes.value()) recut(true); return; } if (!tailorDoes.odds(board, t.value)) toast("1.30 or more"); recut(true); }
+  else if (/^c-(stake|odds|goal)$/.test(t.id) && t.isConnected && $("#climb-out")) { clearTimeout(typing); const w = Climb.climbDoes.type(t.id, t.value); if (w) toast(w); plan(); }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Enter" && /^(odds|seek|to|who|c-)/.test(e.target.id || "")) e.target.blur(); if (e.key === "Escape" && inside && !sheet.open && !tour.open && !busy()) $("#back").click(); });
+document.addEventListener("change", ({ target: t }) => { if ("league" in t.dataset) { choose.league(t.value); draw(); again("[data-league]"); } else if (t.dataset.to) You.pick(t.dataset.to, t.checked); else if (t.id === "shown") You.setShown(t.checked); else if (t.id === "c-safe") { Climb.climbDoes.safe(t.checked); plan(); } });
+document.addEventListener("submit", (e) => { e.preventDefault(); if (e.target.dataset.form) You.submit(e.target); });
+document.addEventListener("toggle", (e) => { if (e.target.dataset?.key && e.target.matches("details")) { choose.fold(e.target.dataset.key, e.target.open); drawn = ""; } }, true);
 
-addEventListener("hashchange", route);
+You.join({ site: !inApp, draw: () => draw(true), load: fill, badge, sheet: open, shut, board: () => board, part(sel, html) { const e = $(sel); if (e) { e.innerHTML = html; drawn = ""; } } });
+let came = false; addEventListener("hashchange", () => { came = true; route(); });
+document.addEventListener("click", (e) => { if (e.target.closest("a[href^='#']")) tapped = true; }, true);      // forward by a tap starts at the top; back returns to where you were
+addEventListener("look", () => { drawn = ""; draw(true); if (tour.open) step(tour, 0); });
 addEventListener("scroll", () => document.body.classList.toggle("moved", scrollY > 8), { passive: true });
 addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); install = e; });
-document.addEventListener("visibilitychange", () => { if (document.hidden) return; if (Date.now() - seen > 3 * 60e3) load(true); else watch(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden) return; if (Date.now() - seen > 60e3) load(true); else watch(); });
 setInterval(() => { if (!document.hidden && board) load(true); }, 5 * 60e3);
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
+tour.addEventListener("close", () => { store.set("guided", 1); tour.innerHTML = ""; });
 
-$("#getapp").innerHTML = icon.get; $("#getapp").hidden = inApp; $("#back").innerHTML = icon.back;
-const first = location.hash.split("/")[1]; if (SCREENS.some((s) => s.id === first)) at = first;
-await load(); if (/^#\/(match|slip)/.test(location.hash)) route();
+setSite(!inApp); const g = $("#getapp"); if (inApp) { g.innerHTML = icon.share; g.dataset.do = "share-nod"; g.setAttribute("aria-label", "Share Nod"); } else { g.textContent = "Get app"; g.className = "pill"; g.dataset.do = "get"; } g.hidden = false; $("#back").innerHTML = icon.back; badge();
+// a link someone sent: nodpicks.pages.dev/s/… or /u/…
+const linked = location.pathname.match(/^\/([su])\/([A-Za-z0-9_]+)$/); if (linked) history.replaceState(null, "", `/#/${linked[1]}/${linked[2]}`);
+await load();
+if (!store.get("guided", 0) && !/^#\/(s|u|slip|match)\//.test(location.hash)) guide(tour);

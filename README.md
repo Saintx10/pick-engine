@@ -59,10 +59,15 @@ Plain files in `public/`, nothing to build. Installs on a phone, opens without a
 | One Fifty | one pick a day at 1.50 to 1.65, or two together when no single one will do |
 | History | the slips you saved, and every pick ever made |
 | Tailor | say the odds you want and the surest slip that comes to it is cut from what the brain stands behind, on the phone (`public/js/tailor.js`) |
+| Climb | a plan for a stake: so much, at such odds, for so many steps. It makes each step's slip, follows it, and works the next one out from what really came back (`public/js/climb.js`) |
+| You | a profile (optional): follow people, see their slips, send them yours; light or dark, six themes; the guide (`public/js/me.js`, `look.js`, `guide.js`) |
 
 Colour means one thing: how a pick stands. Green is landed or landing, red is missed or not landing, grey is void. While a match is on, the phone
 reads the score from ESPN's free pages every half minute (tennis: every few minutes, its page is heavy) and `public/js/live.js` judges every kind of bet; the brain's own marking has the last
 word. Every screen is one page with one scroll.
+People: the server is `functions/api/[[path]].js` on Cloudflare Pages, the data is in the D1 database `nod` (`people/schema.sql`). A profile is a name and a
+password, nothing else; the password is stretched on the phone and never sent. Slips are built from Nod's own card, so nobody can make up a price, and only
+those made before kick-off are shown or counted. Colours are tokens at the top of `public/app.css`: a theme may tint anything but green, red and grey.
 Icons are Phosphor's and the rolling number is NumberFlow (both MIT). Badges belong to their clubs and are shown straight from ESPN's pages, never kept here. To add a feature: one entry in the list at the bottom of `public/js/screens.js`.
 The Android app (`android/`, built as `public/nod.apk`) is a thin shell that opens the site full screen, so it is never out of date. It must be
 signed with the same key every time; the key is not in here. The site vouches for it in `public/.well-known/assetlinks.json`.
@@ -98,5 +103,8 @@ timers are only a backup: they can be hours late. `app/build.sh` must stay: Clou
     python -m pytest -q               # the brain
     node --test tests/tailor.test.mjs # Tailor, and the live colours
     python tests/walk.py              # opens the app and walks through every screen
+    tests/people.sh                   # a local copy with its own empty database, on port 8799; then, beside it:
+    node --test tests/people.test.mjs # the profile server, tried like a stranger would
+    python tests/friends.py           # two mates and a stranger, on real screens
 
 `store/people/`, `store/prices.csv` and `store/offers/` only ever grow. Never delete them.

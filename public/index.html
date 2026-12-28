@@ -6,24 +6,26 @@
 <title>Nod</title>
 <meta name="description" content="One pick for every match, every day. Football, basketball, hockey, NFL and tennis.">
 <meta name="theme-color" content="#000000">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
 <meta property="og:title" content="Nod">
 <meta property="og:description" content="One pick for every match, every day. Football, basketball, hockey, NFL and tennis.">
-<meta property="og:image" content="/icon-512.png">
+<meta property="og:image" content="https://nodpicks.pages.dev/icon-512.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="preload" href="/font/wide.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/font/text.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/js/look.js"></script>
 <link rel="stylesheet" href="/app.css">
 <script type="module" src="/js/boot.js"></script>
 <link rel="modulepreload" href="/js/app.js">
 </head>
 <body>
-<header><button class="round" id="back" data-back aria-label="Back" hidden></button><a class="name" href="#/today" aria-label="Nod, today">nod</a><p id="date"></p><button class="round" id="getapp" data-get aria-label="Get the app"></button></header>
-<main id="main" tabindex="-1"></main>
+<header><button class="round" id="back" data-back aria-label="Back" hidden></button><a class="name" href="#/today" aria-label="Nod, today">nod</a><p id="date"></p><button class="round" id="getapp" hidden></button><a class="round" id="you" href="#/you"></a></header>
+<main id="main" tabindex="-1"><div class="page" aria-hidden="true"><div class="bone" style="height:19rem"></div><div class="bone" style="height:24rem;margin-top:3.5rem"></div></div></main>
 <nav id="nav" aria-label="Sections"></nav>
-<dialog id="get" aria-label="Get the app"></dialog>
+<dialog id="sheet" class="sheet" tabindex="-1"></dialog>
+<dialog id="guide" class="guide" tabindex="-1" aria-label="A short guide to Nod"></dialog>
 <p id="toast" role="status" aria-live="polite"></p>
 <noscript><p>Nod needs JavaScript switched on.</p></noscript>
 </body>

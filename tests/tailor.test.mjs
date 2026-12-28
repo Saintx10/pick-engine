@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { cut, total, cloth, FLOOR } from "../public/js/tailor.js";
+import { ladder, stepsFor, oneIn, words, where, ask, goal } from "../public/js/climb.js";
+import { money } from "../public/js/ui.js";
 import { facts, game, judge } from "../public/js/live.js";
 
 const board = JSON.parse(fs.readFileSync(new URL("./board.sample.json", import.meta.url))), now = Date.parse(board.day + "T14:45+01:00");
@@ -61,4 +63,19 @@ test("hockey: normal time ends before overtime; tennis: sets and games", () => {
   const h = play("hockey", "hockey/nhl", [1, 1, 0, 0], [0, 1, 1, 0], { period: 4 }); assert.deepEqual(g("reg.spread.home.0.5", h), [true, true]); assert.deepEqual(g("reg.spread.home.-0.5", h), [false, true]); assert.deepEqual(g("full.win.home", h), [null, false]); assert.equal(h.clock, "OT");
   const t = play("tennis", "tennis/atp", [6, 3], [4, 1], { sets: ["home"] }); assert.deepEqual(g("sets.home.over.0.5", t), [true, true]); assert.deepEqual(g("set1.win.home", t), [true, true]); assert.deepEqual(g("games.total.over.22.5", t), [null, false]); assert.equal(t.clock, "Set 2");
   assert.deepEqual(g("full.win.home", play("hockey", "hockey/nhl", [1], [0], { name: "STATUS_POSTPONED", state: "post" })), [null, true]);
+});
+
+test("Climb: the sums", () => {
+  const p = ladder({ stake: 1000, odds: 2, steps: 10 }); assert.equal(p.top, 1024000); assert.deepEqual(p.all.slice(0, 2).map((s) => [s.put, s.back]), [[1000, 2000], [2000, 4000]]); assert.equal(stepsFor(1000, 1024000, 2), 10); assert.equal(stepsFor(1000, 1024001, 2), 11); assert.equal(stepsFor(1000, 1500, 2), 1); assert.equal(stepsFor(1, 1e12, 1.3), 20);
+  const s = ladder({ stake: 1000, odds: 1.5, steps: 4, safe: true }); assert.equal(s.out, 1000); assert.equal(s.all.find((x) => x.took).n, 2); assert.equal(s.top, 1000 + 1250 * 2.25); assert.equal(ladder({ stake: 1000, odds: 2, steps: 1, safe: true }).top, 2000);
+  assert.ok(oneIn(1024) > 1024 && oneIn(1024) < 5000 && oneIn(2) > 2); assert.equal(words(3236), "3,200"); assert.equal(words(1), "1"); assert.equal(words(2.4e6), "2.4 million");
+  for (const [t, n] of [["1000", 1000], ["1,000", 1000], ["₦2k", 2000], ["1.5m", 1.5e6], [" 50 ", 50]]) assert.equal(money(t), n); for (const t of ["", "abc", "1k2", "-5"]) assert.ok(Number.isNaN(money(t)), t);
+});
+test("Climb: the next step pays what is still missing, whatever the last one paid", () => {
+  const how = (r) => r.legs.map((l) => ({ l, p: {}, s: { tone: l.result === "won" ? "good" : l.result === "lost" ? "bad" : l.result === "void" ? "off" : "wait", over: !!l.result } })), rung = (...x) => ({ legs: x.map(([odds, result]) => ({ odds, result })) });
+  const c = { stake: 1000, odds: 2, steps: 3, rungs: [rung([1.5, "won"], [1.5, "won"])] }; let w = where(c, how); assert.equal(w.state, "next"); assert.equal(w.have, 2250); assert.ok(Math.abs(w.have * ask(c, w) ** 2 - goal(c)) < 1e-6);
+  c.rungs.push(rung([1.4, "won"], [1.5, "void"])); w = where(c, how); assert.equal(Math.round(w.have), 3150); assert.equal(w.won, 2);       // one called off: its price drops out
+  c.rungs.push(rung([2, "void"])); w = where(c, how); assert.equal(w.won, 2); assert.equal(Math.round(w.have), 3150);                          // all called off: the step is taken again
+  c.rungs.push(rung([3, "won"], [2, null])); assert.equal(where(c, how).state, "on"); c.rungs.at(-1).legs[1].result = "lost"; w = where(c, how); assert.equal(w.state, "fell"); assert.equal(w.total, 0);
+  const s = { ...c, safe: true, rungs: [rung([2, "won"]), rung([2, "lost"])] }; w = where(s, how); assert.equal(w.out, 1000); assert.equal(w.total, 1000);
 });

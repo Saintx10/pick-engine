@@ -6,7 +6,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-ROOT, SHOTS = Path(__file__).resolve().parents[1], Path(sys.argv[1]) if len(sys.argv) > 1 else None
+ROOT, SHOTS = Path(__file__).resolve().parents[1], Path(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1] != "quick" else None
 BOARD = json.loads((ROOT / "tests" / "board.sample.json").read_text())
 DAY = BOARD["day"]
 
@@ -37,7 +37,7 @@ def played(b):
 
 def awkward(b):
     b = copy.deepcopy(b); s = b["features"]["six"]; b["features"]["six"] = s[:4]
-    b["features"]["fifty"] = {"legs": s[:2], "odds": 1.77}
+    b["features"]["fifty"] = {"legs": s[:2], "odds": 1.9}
     p = next(p for p in b["picks"] if p["id"] == s[0]["id"]); p["late"] = {"at": f"{DAY}T15:15+01:00", "stands": False, "now_says": "under 3.5 goals"}
     p["home"] = "Borussia Mönchengladbach"; p["away"] = "Wolverhampton Wanderers"
     return b
@@ -70,20 +70,27 @@ def quiet_day(b):
     return {**b, "picks": [], "features": {"six": [], "fifty": None}}
 
 
+CONTRAST = """() => { const pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), rgba = (c) => { pen.clearRect(0, 0, 1, 1); pen.fillStyle = c; pen.fillRect(0, 0, 1, 1); const d = pen.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
+  const lay = (a, b) => [0, 1, 2].map((i) => a[i] * a[3] + b[i] * (1 - a[3])).concat(1), lum = (c) => { const f = c.slice(0, 3).map((v) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * f[0] + .7152 * f[1] + .0722 * f[2]; };
+  const under = (e) => { const s = []; for (let x = e; x; x = x.parentElement) { const c = rgba(getComputedStyle(x).backgroundColor); if (c[3] > 0) { s.push(c); if (c[3] > .99) break; } } return s.reverse().reduce((b, c) => lay(c, b), [0, 0, 0, 1]); }, out = [];
+  const w = document.createTreeWalker(document.body, 4); while (w.nextNode()) { const t = w.currentNode.textContent.trim(), e = w.currentNode.parentElement; if (!t || !e.checkVisibility({ opacityProperty: true }) || e.closest('.hide, #toast, dialog:not([open]), script, noscript, :disabled, number-flow')) continue; const s = getComputedStyle(e), b = under(e), c = lay(rgba(s.color), b), [x, y] = [lum(c), lum(b)].sort((p, q) => q - p), r = (x + .05) / (y + .05), big = parseFloat(s.fontSize) >= 24 || (parseFloat(s.fontSize) >= 18.6 && s.fontWeight >= 700); if (r < (big ? 3 : 4.5) - .02) out.push(`${t.slice(0, 24)} ${r.toFixed(2)}`); } return out; }"""
+
+
 def main():
     srv = ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=ROOT / "public")); threading.Thread(target=srv.serve_forever, daemon=True).start()
     url, bad = f"http://localhost:{srv.server_port}/", []
     with sync_playwright() as pw:
         chrome = pw.chromium.launch(executable_path="/usr/bin/google-chrome" if Path("/usr/bin/google-chrome").exists() else None)
 
-        def phone(board, at="14:45", size=(390, 844), **k):
+        def phone(board, at="14:45", size=(390, 844), look=None, new=False, app=False, **k):
             c = chrome.new_context(viewport={"width": size[0], "height": size[1]}, timezone_id="Africa/Lagos", permissions=["clipboard-read", "clipboard-write"], **{"service_workers": "block", **k})
-            c.add_init_script(f"const D=Date,skew=D.parse('{DAY}T{at}+01:00')-D.now();Date=class extends D{{constructor(...a){{a.length?super(...a):super(D.now()+skew)}}static now(){{return D.now()+skew}}}};delete Navigator.prototype.share;")
+            c.add_init_script(f"const D=Date,skew=D.parse('{DAY}T{at}+01:00')-D.now();Date=class extends D{{constructor(...a){{a.length?super(...a):super(D.now()+skew)}}static now(){{return D.now()+skew}}}};delete Navigator.prototype.share;" + ("" if new else "localStorage.getItem('nod.guided')||localStorage.setItem('nod.guided','1');") + (f"localStorage.getItem('nod.look')||localStorage.setItem('nod.look',JSON.stringify({json.dumps(look)}));" if look else "") + ("sessionStorage.setItem('nod.app','1');" if app else ""))
+            c.route("**/api/**", lambda r: r.fulfill(json={"me": None}) if r.request.url.endswith("/me") else r.fulfill(status=503, json={"error": "Not now"}))
             if board:
                 c.route("**/board.json", lambda r: r.fulfill(json=board)); c.route("**/results.json", lambda r: r.fulfill(json=results(board)))
                 c.route("https://site.api.espn.com/**", espn(board, int(at[:2]) * 60 + int(at[3:]) - 960)); c.route("**/claims/*.json", lambda r: r.fulfill(json={p["id"]: {"claims": {x["bet"]: "won" for x in p.get("claims") or []}} for p in board["picks"] if p["result"]}))
-            g = c.new_page(); g.on("pageerror", lambda e: bad.append(str(e))); g.on("console", lambda m: m.type == "error" and "ERR_" not in m.text and bad.append(m.text))
-            g.goto(url); g.wait_for_selector("#main > *")
+            g = c.new_page(); g.on("pageerror", lambda e: bad.append(str(e))); g.on("console", lambda m: m.type == "error" and "ERR_" not in m.text and "Failed to load resource" not in m.text and bad.append(m.text))
+            g.goto(url); g.wait_for_selector("#main > :not([aria-hidden])")
             return g
 
         def snap(g, name):
@@ -92,24 +99,25 @@ def main():
             if SHOTS: g.screenshot(path=str(SHOTS / f"{name}.png"))
 
         for name, board, at in (("day", BOARD, "14:45"), ("live", BOARD, "16:40"), ("night", played(BOARD), "23:30"), ("awkward", awkward(BOARD), "14:45"), ("empty", quiet_day(BOARD), "09:00")):
-            for size in ((390, 844), (320, 568), (844, 390), (820, 1180), (1440, 900)):
+            for size in ((390, 844), (320, 568), (844, 390), (820, 1180), (1440, 900)) if "quick" not in sys.argv else ():
                 g = phone(board, at, size); w = f"{name}-{size[0]}"; g.wait_for_timeout(1200 if SHOTS else 100); snap(g, w)
-                for tab in ("tailor", "card", "history"):
+                for tab in ("tailor", "climb", "card", "history"):
                     g.click(f"nav a[href='#/{tab}']"); g.wait_for_selector(f"nav [aria-current][href='#/{tab}']"); g.wait_for_timeout(700 if SHOTS else 280); snap(g, f"{w}-{tab}")
                     assert g.evaluate("[...document.querySelectorAll('main, main *')].every((e) => !/auto|scroll/.test(getComputedStyle(e).overflowY))"), "one page, one scroll"
                 if board["picks"]:
                     g.click("nav a[href='#/card']"); g.wait_for_timeout(300); g.click(".line >> nth=9"); g.wait_for_selector(".match"); g.wait_for_timeout(500 if SHOTS else 280); snap(g, f"{w}-match"); assert g.evaluate("scrollY") == 0
                     g.go_back(); g.wait_for_selector(".blocks"); g.wait_for_timeout(300); g.evaluate("scrollTo(0, 500)"); y = g.evaluate("scrollY"); g.evaluate("document.querySelectorAll('.line')[12].click()"); g.wait_for_selector(".match"); g.wait_for_timeout(300); g.go_back(); g.wait_for_selector(".blocks"); g.wait_for_timeout(300)
                     assert abs(g.evaluate("scrollY") - y) < 2, ("back returns to the same place", y, g.evaluate("scrollY"))
+                g.click("#you"); g.wait_for_selector(".pitch"); g.wait_for_timeout(400); snap(g, f"{w}-you")
                 g.context.close()
 
         # a finger can scroll from anywhere: the orb, the big number, a pick, a button. And a live update never moves the page.
         g = phone(BOARD, "16:40", has_touch=True); cdp = g.context.new_cdp_session(g)
-        for tab, spots in (("today", (".hero canvas", ".hero h1", ".line .what")), ("tailor", ("#odds", ".quick button", "#cut .line")), ("card", (".line .price", ".head")), ):
+        for tab, spots in (("today", (".hero canvas", ".hero h1", ".line .what")), ("climb", (".peak", ".set small", "#climb-rest .btn")), ("card", (".line .price", ".head")), ):
             for spot in spots:
                 g.goto(url + f"#/{tab}"); g.reload(); g.wait_for_selector(spot); g.wait_for_timeout(300); r = g.locator(spot).first.bounding_box(); x, y = min(r["x"] + r["width"] / 2, 380), min(r["y"] + r["height"] / 2, 700)
                 cdp.send("Input.synthesizeScrollGesture", {"x": x, "y": y, "yDistance": -300, "speed": 1500}); assert g.evaluate("scrollY") >= min(60, g.evaluate("document.documentElement.scrollHeight - innerHeight")) > 0, f"{spot} on {tab} won't scroll"
-        g.goto(url + "#/card"); g.reload(); g.wait_for_selector(".line.good"); g.evaluate("scrollTo(0, 700)"); y = g.evaluate("scrollY"); g.context.unroute("https://site.api.espn.com/**"); g.context.route("https://site.api.espn.com/**", espn(BOARD, 44)); was = g.inner_text("main")
+        g.goto(url + "#/card"); g.reload(); g.wait_for_selector(".line.good"); g.wait_for_timeout(500); g.evaluate("scrollTo(0, 700)"); y = g.evaluate("scrollY"); g.context.unroute("https://site.api.espn.com/**"); g.context.route("https://site.api.espn.com/**", espn(BOARD, 44)); was = g.inner_text("main")
         g.wait_for_selector("main .clock:has-text(\"44'\")", timeout=40000); assert g.evaluate("scrollY") == y and g.inner_text("main") != was, "a live update moved the page"
 
         # colours: a home win is green at 1-0, an away win red, an over that is already in is settled, a match called off is grey
@@ -118,17 +126,70 @@ def main():
         assert tone(four, "home") == ["good", False] and tone(four, "away") == ["bad", False] and tone(four, "cards_over25") == ["good", True] and tone(four, "h2_home") == ["wait", False] and tone(four, "goals_under05") == ["bad", True]
         v = played(BOARD); g = phone(v, "23:30"); g.click("nav a[href='#/card']"); g.wait_for_selector(".line.off .badge"); assert g.evaluate("getComputedStyle(document.querySelector('.line.off .badge')).backgroundColor") == "rgb(125, 135, 142)"
 
-        g = phone(awkward(BOARD)); assert "Only 4 today" in g.inner_text("main") and "1.77" in g.inner_text(".hero")
+        g = phone(awkward(BOARD)); assert "Only 4 today" in g.inner_text("main") and "It was 1.90" in g.inner_text(".hero") and "1.77" in g.inner_text(".hero")
+        # one pick, one price: Today, the match and the Full Card agree
+        g = phone(BOARD); x = BOARD["features"]["six"][0]; row = g.locator(f".line[href*='/{x['id']}/']").first; p = row.locator(".price").inner_text(); row.click(); g.wait_for_selector(".pickbox"); assert g.inner_text(".pickbox .big") == p
+        assert g.locator(".match .list a[href]").count() == 0, "the other picks in a match lead nowhere: you are already there"
 
         # Tailor: only the odds. Tap one, type one, save it, find it in History, share it, a friend opens it
-        g = phone(BOARD); g.click("nav a[href='#/tailor']"); g.wait_for_selector("#cut .line"); num = lambda: float(g.get_attribute("#total", "data-value")); assert g.locator("main input, main select, main textarea").count() == 1
+        g = phone(BOARD); g.click("nav a[href='#/tailor']"); g.wait_for_selector("#cut .nothing"); assert g.locator("[aria-pressed=true]").count() == 0 and g.input_value("#odds") == "", "nothing is chosen until you choose"; num = lambda: float(g.get_attribute("#total", "data-value")); assert g.locator("main input, main select, main textarea").count() == 1
         for n in (2, 10, 100, 500): g.click(f"[data-odds='{n}']"); assert n * .95 < num() < n * 1.2, (n, num())
         g.click(".ask label"); g.keyboard.type("7.5"); g.wait_for_timeout(400); assert 7.3 < num() < 9; g.keyboard.press("Enter"); g.wait_for_timeout(100); n = g.locator("#cut .line").count()
         g.click(".ask label"); g.keyboard.type("<b>"); g.keyboard.press("Enter"); assert g.input_value("#odds") == "7.5" and g.locator("#cut .line").count() == n
-        g.click("[data-keep]"); assert g.inner_text("[data-keep]") == "Saved"; g.click("[data-share]"); g.wait_for_timeout(150); text = g.evaluate("navigator.clipboard.readText()"); assert "Total" in text, text
+        g.click("[data-keep]"); assert g.inner_text("[data-keep]") == "Saved"; g.click("[data-do=share]"); g.wait_for_timeout(300); text = g.evaluate("navigator.clipboard.readText()"); assert "Total" in text, text
         g.click("nav a[href='#/history']"); g.wait_for_selector(".fold"); assert g.locator(".fold").count() == 1; g.click("summary"); assert g.locator(".fold .line").count() == n; g.click("[data-tab=nod]"); g.wait_for_selector(".tally")
         f = phone(BOARD); f.goto(text.split("\n")[-1]); f.reload(); f.wait_for_selector("#cut .line"); assert f.locator("#cut .line").count() == n and "Shared with you" in f.inner_text("main"); snap(f, "shared")
-        g.wait_for_timeout(2600); g.click("[data-get]"); g.wait_for_selector("#get[open]"); snap(g, "get")
+        g.click("[data-tab=mine]"); g.click("summary") if not g.locator(".fold[open]").count() else None; g.click("[data-do=forget]"); g.wait_for_selector("text=No slips yet"); g.click("#toast button"); g.wait_for_selector(".fold"); g.click("[data-do=forget]"); g.wait_for_selector("text=No slips yet"); g.reload(); g.wait_for_selector(".tabs"); g.click("[data-tab=mine]"); g.wait_for_selector("text=No slips yet")
+
+        # the website offers the app; the app doesn't, it shares
+        for ua, word in (("Mozilla/5.0 (Linux; Android 14) Chrome/130 Mobile", "Download"), ("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)", "Add to Home Screen"), ("Mozilla/5.0 (X11; Linux x86_64) Chrome/130", "Scan with your phone")):
+            g = phone(BOARD, user_agent=ua); g.click("#getapp"); g.wait_for_selector("#sheet[open]"); assert word in g.inner_text("#sheet"); g.wait_for_timeout(300); snap(g, f"get-{word[:4]}"); g.keyboard.press("Escape"); assert not g.locator("#sheet[open]").count(); g.click(".getbox button"); g.wait_for_selector("#sheet[open]"); g.mouse.click(195, 20); assert not g.locator("#sheet[open]").count()
+        g = phone(BOARD, app=True); assert not g.locator("a[href='/nod.apk'], .getbox").count(); g.click("#you"); assert "Get the app" not in g.inner_text("main"); g.click("#getapp"); g.wait_for_timeout(200); assert "One pick for every match" in g.evaluate("navigator.clipboard.readText()")
+
+        # the guide: once, skippable, there again when asked for; never in front of a slip someone sent
+        g = phone(BOARD, new=True); g.wait_for_selector("#guide[open]"); g.click("text=Skip"); assert not g.locator("#guide[open]").count(); g.reload(); g.wait_for_selector(".hero"); g.wait_for_timeout(300); assert not g.locator("#guide[open]").count()
+        g.click("#you"); g.click("[data-do=guide]"); [g.click("[data-do=guide-next]") for _ in range(4)]; g.click("[data-do=guide-join]"); g.wait_for_selector("#sheet[open] form")
+        for size in ((320, 568), (844, 390), (1440, 900)):
+            g = phone(BOARD, new=True, size=size)
+            for i in range(5): g.wait_for_timeout(350); snap(g, f"guide-{size[0]}-{i}"); r = g.locator("#guide .foot .btn").first.bounding_box(); assert r["y"] + r["height"] <= size[1], "the guide's button is on the screen"; i < 4 and g.click("[data-do=guide-next]")
+
+        # Climb: his own example, typed goals, silly numbers, then up two steps, a void, and down
+        won = lambda r: [{**p, "result": r, "final": "2-1", "claims": [{**c, "result": r} for c in p.get("claims") or []]} for p in BOARD["picks"]]
+        g = phone(BOARD); g.click("nav a[href='#/climb']"); g.wait_for_selector(".peak"); top = lambda: int(g.get_attribute("#total", "data-value")); assert top() == 1024000 and "512,000" in g.inner_text(".steps") and "in a row" in g.inner_text("#climb-rest")
+        def put(id, v): g.fill(f"#{id}", v); g.keyboard.press("Enter"); g.wait_for_timeout(120)
+        put("c-stake", "2k"); assert top() == 2048000 and g.input_value("#c-stake") == "2,000"; put("c-goal", "50000"); assert g.inner_text("#c-steps output") == "5" and top() == 64000; put("c-odds", "1.5"); assert g.inner_text("#c-steps output") == "5"
+        for id, v in (("c-stake", "abc"), ("c-stake", "0"), ("c-odds", "1.1"), ("c-odds", "900"), ("c-goal", "1"), ("c-goal", "9b")): put(id, v); assert "NaN" not in g.inner_text("main") and g.locator("#toast.on").count(), (id, v)
+        put("c-odds", "2"); put("c-stake", "1000"); [g.click("[data-do=climb-less]") for _ in range(25) if g.locator("[data-do=climb-less]:not(:disabled)").count()]; assert g.inner_text("#c-steps output") == "1"; [g.click("[data-do=climb-more]") for _ in range(2)]; g.click("#c-safe"); assert "back" in g.inner_text("#climb-rest"); assert top() == 5000; g.click("#c-safe"); snap(g, "climb-plan")
+        g.click("[data-do=climb-start]"); g.wait_for_selector("[data-do=climb-stake]"); assert "Step 1 of 3" in g.inner_text(".peak"); a = g.inner_text(".list"); g.click("[data-do=climb-another]"); g.wait_for_timeout(200); assert g.inner_text(".list") != a
+        def turn(result):                                              # the next day: yesterday's slip has its result
+            g.context.unroute("**/board.json"); g.context.route("**/board.json", lambda r: r.fulfill(json={**BOARD, "picks": won(result)})); g.reload(); g.wait_for_selector(".peak"); g.wait_for_timeout(250)
+        def back(): g.context.unroute("**/board.json"); g.context.route("**/board.json", lambda r: r.fulfill(json=BOARD))
+        def keep(result): g.evaluate("(r) => { const b = JSON.parse(localStorage['nod.climbs']); b.list[0].rungs.at(-1).legs.forEach((l) => { l.result = r; l.final = '2-1'; }); localStorage['nod.climbs'] = JSON.stringify(b); }", result); back(); g.reload(); g.wait_for_selector(".peak"); g.wait_for_timeout(250)
+        g.click("[data-do=climb-stake]"); g.wait_for_selector("[data-do=climb-undo]"); snap(g, "climb-on"); g.click("[data-do=climb-undo]"); g.wait_for_selector("[data-do=climb-stake]"); g.click("[data-do=climb-stake]"); turn("won"); assert "Step 2 of 3" in g.inner_text(".peak"); keep("won"); assert "Step 2 of 3" in g.inner_text(".peak"); have = g.inner_text(".peak .big"); snap(g, "climb-two")
+        g.click("[data-do=climb-stake]"); keep("void"); assert "Step 2 of 3" in g.inner_text(".peak") and g.inner_text(".peak .big") == have and "Void" in g.inner_text(".steps"); g.click("[data-do=climb-stop]"); g.wait_for_selector("#sheet[open]"); g.click("[data-do=shut]"); g.click("[data-do=climb-stake]"); keep("lost"); assert "The climb is over" in g.inner_text(".peak"); snap(g, "climb-fell"); g.click("[data-do=climb-close]"); g.wait_for_selector("[data-do=climb-start]"); assert "fell at step 2" in g.inner_text("main")
+        put("c-odds", "2"); [g.click("[data-do=climb-less]") for _ in range(25) if g.locator("[data-do=climb-less]:not(:disabled)").count()]; g.click("[data-do=climb-start]"); g.click("[data-do=climb-stake]"); keep("won"); assert "You made it to the top" in g.inner_text(".peak"); snap(g, "climb-top"); g.click("[data-do=climb-close]"); g.wait_for_selector("[data-do=climb-start]"); assert "reached the top" in g.inner_text("main")
+        g = phone(quiet_day(BOARD)); g.click("nav a[href='#/climb']"); g.click("[data-do=climb-start]"); g.wait_for_selector("text=No matches left"); g.click("[data-do=climb-end]"); g.wait_for_selector("[data-do=climb-start]")
+
+        # Full Card: find a team, with or without its accents
+        g = phone(awkward(BOARD)); g.click("nav a[href='#/card']"); g.fill("#seek", "monchen"); g.wait_for_timeout(300); assert g.locator(".line").count() == 1; g.fill("#seek", "zzzz"); g.wait_for_selector("text=Nothing found"); g.fill("#seek", ""); g.wait_for_timeout(300); assert g.locator(".line").count() == len(BOARD["picks"])
+
+        # when the people server is down, the rest goes on, and it says so in words
+        g = phone(BOARD); g.click("#you"); g.click("[data-do=ask-join]"); g.fill("#name", "tobi"); g.fill("#pass", "password"); g.click("form .btn"); assert "easy to guess" in g.inner_text(".wrong"); g.fill("#pass", "a long one here"); g.click("form .btn"); g.wait_for_function("0", timeout=1) if False else g.wait_for_selector(".wrong:has-text('Not now')", timeout=20000)
+        g.goto(url + "#/s/0123456789"); g.reload(); g.wait_for_selector("text=Not now"); g.goto(url + "#/nonsense"); g.reload(); g.wait_for_selector(".hero"); g.goto(url + "#/match/nope/x"); g.reload(); g.wait_for_selector(".hero, .page")
+
+        # every theme, light and dark: all words can be read (WCAG: 4.5 to 1, or 3 to 1 for the big ones), and what is tapped is big enough for a thumb
+        for theme in ("space", "midnight", "plum", "honey", "slate", "contrast"):
+            for mode in ("dark", "light"):
+                g = phone(BOARD, "16:40", look={"mode": mode, "theme": theme}, reduced_motion="reduce"); assert g.evaluate("document.documentElement.dataset.mode") == mode
+                for tab in ("today", "tailor", "climb", "card", "history", "you"):
+                    g.click("#you") if tab == "you" else g.click(f"nav a[href='#/{tab}']"); g.wait_for_timeout(120)
+                    if tab == "tailor": g.click("[data-odds='5']"); g.wait_for_timeout(80)
+                    if tab == "history": g.locator("summary").first.click()
+                    faint = g.evaluate(CONTRAST); faint and bad.append((theme, mode, tab, sorted(set(faint))[:6]))
+                    if theme == "space" and mode == "dark": small = g.evaluate("[...document.querySelectorAll('button, main a[href], input, select, summary, nav a')].filter((e) => { const r = (e.closest('label') || e).getBoundingClientRect(); return r.width && (r.height < 32 || r.width < 32); }).map((e) => e.outerHTML.slice(0, 90))"); small and bad.append((tab, small))
+                    if SHOTS and tab in ("today", "tailor", "climb"): g.screenshot(path=str(SHOTS / f"theme-{theme}-{mode}-{tab}.png"))
+                g.context.close()
+        g = phone(BOARD, look={"mode": "auto", "theme": "space"}, color_scheme="light"); assert g.evaluate("getComputedStyle(document.body).colorScheme + document.documentElement.dataset.mode").endswith("light"); assert "500-dark" not in g.evaluate("[...document.images].map((i) => i.src).join()"); g.emulate_media(color_scheme="dark"); g.wait_for_timeout(200); assert g.evaluate("document.documentElement.dataset.mode") == "dark"
 
         # caught in the middle of an update: the first load gets an old file, the second is whole
         c = chrome.new_context(service_workers="block"); g = c.new_page(); hits = []

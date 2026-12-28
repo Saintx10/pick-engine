@@ -1,0 +1,153 @@
+// YOU AND YOUR PEOPLE: the profile (always optional), following, sending slips, and how the app looks. The server is functions/api/.
+import { esc, icon, face, ago, badge, odds, plural, day, slipStand, share, toast, store, time, names } from "./ui.js";
+import { slips, slipKey, legsOf, stripOf, linesOf, keepSlip, nothing } from "./screens.js";
+import { book } from "./climb.js";
+
+/* ---------- asking the server ---------- */
+export async function api(path, body) {
+  let r; try { r = await fetch(`/api/${path}`, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {}); } catch { throw Object.assign(new Error("No connection"), { status: 0 }); }
+  let x; try { x = await r.json(); } catch { throw Object.assign(new Error(location.host.endsWith(".workers.dev") ? "Profiles are at nodpicks.pages.dev" : "Something went wrong. Try again."), { status: r.status }); }
+  if (!r.ok) { if (r.status === 401 && me) { me = null; store.set("me", null); app.badge(); app.draw(); } throw Object.assign(new Error(x.error || "Something went wrong. Try again."), { status: r.status }); }
+  return x;
+}
+export let me = store.get("me", null);                      // remembered, so the screen is right before the server answers
+const app = { draw() {}, load() {}, badge() {}, sheet() {}, shut() {}, board: () => null }; export const join = (x) => Object.assign(app, x);
+const wear = (x) => { me = x; store.set("me", x); app.badge(); };
+// The password is stretched on the phone, so the server (and whoever might read it) never sees it.
+async function stretch(name, password) {
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(password.normalize("NFKC")), "PBKDF2", false, ["deriveBits"]), b = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: new TextEncoder().encode(`nod.${name.toLowerCase()}`), iterations: 6e5 }, k, 256);
+  return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+
+/* ---------- keeping the phone and the profile the same ---------- */
+const bets = (s) => s.legs.map((l) => [l.id, l.bet]), fresh = (s) => s.day === app.board()?.day && s.legs.every((l) => Date.parse(l.kickoff) > Date.now()), away = new Set();
+const mark = (key, x) => { const k = slips.get(), s = k.find((z) => slipKey(z) === key); if (s) { Object.assign(s, x); slips.set(k); } return s; };
+let busy = null;
+export const sync = () => (busy ||= tidy().catch(() => {}).finally(() => { busy = null; }));
+async function tidy() {
+  if (!me) return; const a = await api("slips"), there = new Map(a.slips.map((s) => [slipKey(s), s])), k = slips.get().filter((s) => !(s.mine && a.slips.length < 200 && !there.has(slipKey(s)))), here = new Set(k.map(slipKey)), old = [];
+  for (const s of k) { const t = there.get(slipKey(s)); if (t) { s.sid = t.sid; s.mine = true; s.legs.forEach((l) => { const z = t.legs.find((y) => y.id === l.id && y.bet === l.bet); if (z?.result) { l.result ||= z.result; l.final ||= z.final; } }); } }
+  for (const [key, t] of there) if (!here.has(key) && !away.has(key)) k.push({ ...t, mine: true });
+  k.sort((x, y) => (y.made || 0) - (x.made || 0) || y.day.localeCompare(x.day)); slips.set(k);
+  for (const s of k) if (!s.mine) { if (fresh(s)) { try { const r = await api("slips", { legs: bets(s) }); mark(slipKey(s), { sid: r.slip.sid, mine: true, made: r.slip.made }); } catch (e) { if (e.status === 409) old.push(s); else throw e; } } else old.push(s); }
+  if (old.length) { const r = await api("old", { slips: old.slice(0, 60) }); old.slice(0, 60).forEach((s, i) => { if (r.sids[i]) mark(slipKey(s), { sid: r.sids[i], mine: true }); }); }
+  let c = null; try { c = JSON.parse(a.state)?.climbs; } catch { /* none yet */ }
+  const mineC = book.get(); if (c?.list && c.at > mineC.at) store.set("climbs", c); else if (mineC.list.length && mineC.at > (c?.at || 0)) await api("state", { state: { climbs: mineC } });
+  app.draw();
+}
+slips.kept = (s) => { if (me && fresh(s)) api("slips", { legs: bets(s) }).then((r) => mark(slipKey(s), { sid: r.slip.sid, mine: true, made: r.slip.made })).catch(() => {}); };
+let later; book.changed = (b) => { if (!me) return; clearTimeout(later); later = setTimeout(() => api("state", { state: { climbs: b } }).catch(() => {}), 800); };
+// the slip's own address. Made without a profile too.
+async function address(s) {
+  if (s.sid) return s.sid; const key = slipKey(s); let sid = null;
+  if (fresh(s)) sid = (await api("share", { legs: bets(s) })).slip.sid; else if (me) sid = (await api("old", { slips: [s] })).sids[0];
+  if (sid) mark(key, { sid, ...(me ? { mine: true } : {}) }); return sid;
+}
+export async function shareSlip(s) {
+  let sid = null; try { sid = await address(s); } catch { /* then the long address, which needs no server */ }
+  const words = s.legs.map((l) => `${l.say} (${odds(l.odds)})\n${l.home} v ${l.away}, ${time(l.kickoff)}`).join("\n\n");
+  return share("Nod slip", `Nod, ${day(s.day)}\n\n${words}\n\nTotal ${odds(s.odds)}`, sid ? `${location.origin}/s/${sid}` : `${location.origin}/#/slip/${s.day}/${s.legs.map((l) => `${l.id}.${l.bet}`).join(",")}`);
+}
+export function forget(key) {
+  const k = slips.get(), i = k.findIndex((s) => slipKey(s) === key); if (i < 0) return; const [s] = k.splice(i, 1); slips.set(k); away.add(key); app.draw();
+  const drop = () => { if (away.delete(key) && me && s.sid && s.mine) fetch("/api/drop", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sid: s.sid }) }).catch(() => {}); }, t = setTimeout(drop, 5200); addEventListener("pagehide", drop, { once: true });
+  toast("Removed", ["Undo", () => { clearTimeout(t); away.delete(key); const z = slips.get(); z.splice(Math.min(i, z.length), 0, s); slips.set(z); app.draw(); }]);
+}
+
+/* ---------- the sheets: a profile, sending, small questions ---------- */
+let then = null;                                            // what the person was about to do before being asked to sign in
+const shut = `<button class="round shut" data-do="shut" aria-label="Close">${icon.shut}</button>`, box = (id, name, more, note = "") => `<label class="field"><span>${name}${note ? `<small class="quiet">${note}</small>` : ""}</span><input id="${id}" name="${id}" ${more}></label>`;
+const secret = (id, name, auto, note) => `<label class="field"><span>${name}${note ? `<small class="quiet">${note}</small>` : ""}</span><span class="in"><input id="${id}" name="${id}" type="password" autocomplete="${auto}" minlength="${auto === "new-password" ? 8 : 1}" maxlength="100" required><button type="button" data-do="peek" aria-label="Show what I type">${icon.eye}</button></span></label>`;
+const NAME = `autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" minlength="3" maxlength="16" pattern="[A-Za-z0-9_]{3,16}" title="3 to 16 letters, numbers or _" required`;
+const FORMS = {
+  join: () => `<h1>Create a profile</h1><p class="quiet">Follow your mates, see their slips, send them yours. Your slips come with you to any phone.</p><form data-form="join">${box("name", "Name", NAME, "Letters, numbers, _")}${secret("pass", "Password", "new-password", "8 or more")}<p class="wrong" role="alert"></p><button class="btn">Create profile</button><p class="fine">By creating one you say you are 18 or older. People can see your name and the slips you save; you can hide them any time. No email, no phone number.</p></form><div class="links"><button class="link" data-do="ask-in">I already have one</button></div>`,
+  in: () => `<h1>Sign in</h1><p class="quiet">Your slips and your people come right back.</p><form data-form="in">${box("name", "Name", NAME)}${secret("pass", "Password", "current-password")}<p class="wrong" role="alert"></p><button class="btn">Sign in</button></form><div class="links"><button class="link" data-do="ask-join">Create a profile</button><button class="link" data-do="ask-reset">Forgot password</button></div>`,
+  reset: () => `<h1>Forgot password</h1><p class="quiet">Use the recovery code you saved. Without one the password can't be brought back, because Nod never knew it.</p><form data-form="reset">${box("name", "Name", NAME)}${box("code", "Recovery code", `autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="XXXX-XXXX-XXXX-XXXX" required`)}${secret("pass", "New password", "new-password", "8 or more")}<p class="wrong" role="alert"></p><button class="btn">Save and sign in</button></form>`,
+  password: () => `<h1>Change password</h1><form data-form="password"><input class="hide" autocomplete="username" value="${esc(me.name)}" tabindex="-1" aria-hidden="true" readonly>${secret("old", "Password now", "current-password")}${secret("pass", "New password", "new-password", "8 or more")}<p class="wrong" role="alert"></p><button class="btn">Change it</button><p class="fine">Other phones will be signed out.</p></form>`,
+  leave: () => `<h1>Delete your profile?</h1><p class="quiet">Your name, slips and followers are erased for good. This can't be undone.</p><form data-form="leave"><input class="hide" autocomplete="username" value="${esc(me.name)}" tabindex="-1" aria-hidden="true" readonly>${secret("pass", "Password", "current-password")}<p class="wrong" role="alert"></p><button class="btn">Delete for good</button></form>`,
+};
+export const dropped = () => { then = null; };              // the sheet was closed: whatever was waiting for a profile is off
+const askFor = (f) => { app.sheet(shut + FORMS[f]()); };
+const EASY = /^(.)\1+$|^(?:12345678|123456789|1234567890|password|password1|qwertyui|qwerty123|iloveyou|football)$/i;
+export async function submit(form) {
+  const f = form.dataset.form, d = Object.fromEntries(new FormData(form)), wrong = form.querySelector(".wrong"), go = form.querySelector(".btn:not([type=button])"), said = go.textContent; if (go.disabled) return; wrong.textContent = "";
+  const name = (d.name ?? me?.name ?? "").trim();
+  if (f !== "in" && f !== "leave" && d.pass.length < 8) { wrong.textContent = "The password needs 8 letters or more"; return; }
+  if (f !== "in" && f !== "leave" && (EASY.test(d.pass) || d.pass.toLowerCase() === name.toLowerCase())) { wrong.textContent = "That password is too easy to guess"; return; }
+  go.disabled = true; go.textContent = "One moment";
+  try {
+    if (f === "password") { await api("password", { old: await stretch(name, d.old), key: await stretch(name, d.pass) }); app.shut(); toast("Password changed"); return; }
+    if (f === "leave") { await api("delete", { key: await stretch(name, d.pass) }); gone(); app.shut(); location.hash = "#/today"; toast("Your profile is deleted"); return; }
+    const r = await api(f, { name, key: await stretch(name, d.pass), ...(f === "reset" ? { code: d.code } : {}) }); const t = then; then = null; wear(r.me); clear(); app.shut(); toast(f === "join" ? `Welcome, ${r.me.name}` : `Welcome back, ${r.me.name}`); sync(); app.draw(); app.load(); t?.();
+  } catch (e) { wrong.textContent = e.message; } finally { if (go.isConnected) { go.disabled = false; go.textContent = said; } }
+}
+const gone = () => { wear(null); clear(); slips.set(slips.get().filter((s) => !s.mine)); store.set("climbs", { at: 0, list: [] }); };
+const need = (f) => { if (me) return true; then = f; askFor("join"); return false; };
+
+/* ---------- sending a slip ---------- */
+const S = { slip: null, to: new Set(), q: "", found: null, circle: null };
+export function send(slip) { S.slip = slip; if (!need(() => send(slip))) return; S.to.clear(); S.q = ""; S.found = null; S.circle = null; app.sheet(`${shut}<h1>Send to</h1><p class="quiet">${plural(slip.legs.length, "match", "matches")} at ${odds(slip.odds)}. It lands in their profile.</p><label class="search">${icon.find}<span class="hide">Find someone</span><input id="to" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Find someone by name"></label><div id="people">${peopleHTML()}</div><button class="btn" data-do="send-now" style="margin-top:1rem" disabled>Pick someone</button>`); api("circle").then((c) => { S.circle = [...new Map([...c.follows, ...c.followers].map((p) => [p.name, p])).values()]; paint(); }).catch((e) => { S.circle = []; paint(e.message); }); }
+const peopleHTML = (wrong) => { if (wrong) return `<p class="quiet">${esc(wrong)}</p>`; const l = S.q ? S.found : S.circle; if (!l) return `<div class="bone" style="height:7rem"></div>`; const all = [...l, ...(S.q ? [] : [...S.to].filter((n) => !l.some((p) => p.name === n)).map((name) => ({ name })))]; return all.length ? `<ul class="panel rows">${all.map((p) => `<li><label class="row">${face(p.name)}<b class="grow">${esc(p.name)}</b><input class="switch" type="checkbox" role="switch" data-to="${esc(p.name)}"${S.to.has(p.name) ? " checked" : ""}></label></li>`).join("")}</ul>` : `<p class="quiet">${S.q ? "Nobody has that name" : "You follow no one yet. Find someone by name."}</p>`; };
+const paint = (wrong) => { const e = document.getElementById("people"); if (e) e.innerHTML = peopleHTML(wrong); };
+export function pick(name, on) { on ? S.to.add(name) : S.to.delete(name); const g = document.querySelector("[data-do=send-now]"); g.disabled = !S.to.size; g.textContent = !S.to.size ? "Pick someone" : S.to.size === 1 ? `Send to ${[...S.to][0]}` : `Send to ${S.to.size} people`; }
+let asked = 0;
+export async function look(q, where) { const n = ++asked; q = q.trim(); if (where === "to") { S.q = q; S.found = null; paint(); } else { P.q = q; } await new Promise((r) => setTimeout(r, 250)); if (n !== asked) return; if (where === "to" && !q) return; try { const r = await api(`find?q=${encodeURIComponent(q)}`); if (n !== asked) return; if (where === "to") { S.found = r.people.filter((p) => p.name !== me?.name); paint(); } else { P.people = r.people; app.part("#folk", folk()); } } catch (e) { if (where === "to") paint(e.message); else toast(e.message); } }
+
+/* ---------- pages: you, someone else, one slip ---------- */
+const P = { q: "", people: null, inbox: null, feed: null, at: 0, circle: null, tab: "friends" }, seen = new Map();       // what the server last said
+const clear = () => { Object.assign(P, { inbox: null, feed: null, at: 0, circle: null, people: null }); seen.clear(); };
+export const youTab = (t) => { P.tab = t; };
+const row = (p) => `<li><a class="row" href="#/u/${esc(p.name)}">${face(p.name)}<span class="grow"><b>${esc(p.name)}</b><small>${p.hidden ? "Hidden" : p.won + p.lost ? `${p.won} landed, ${p.lost} missed` : "No results yet"}</small></span></a>${me && p.name !== me.name ? follow(p) : ""}</li>`;
+const follow = (p) => `<button class="mini${p.following ? " on" : ""}" data-do="follow" data-name="${esc(p.name)}" aria-pressed="${!!p.following}">${p.following ? "Following" : "Follow"}</button>`;
+const folk = () => (P.people ? (P.people.length ? `<ul class="panel rows">${P.people.map(row).join("")}</ul>` : `<p class="quiet note">${P.q ? "Nobody has that name" : "You are the first one here. Send Nod to your mates."}</p>`) : `<div class="bone" style="height:7rem"></div>`);
+const card = (b, s, who, new_) => { const legs = legsOf(b, s), t = slipStand(legs.map((x) => x.s)); return `<li><a class="panel slip" href="#/s/${esc(s.sid)}"><span class="by">${who ? face(who) : badge(t)}<span><b${new_ ? ' class="fresh"' : ""}>${who ? esc(who) : plural(legs.length, "match", "matches")}</b><small>${who ? `${plural(legs.length, "match", "matches")}, ` : ""}${ago(s.made)}</small></span></span><span class="price ${t.tone}">${odds(s.odds)}</span>${stripOf(legs)}</a></li>`; };
+const section = (name, list, none) => `<h2 class="head">${name}</h2>${list ? (list.length ? `<ul class="cards">${list.join("")}</ul>` : `<p class="quiet note">${none}</p>`) : `<div class="bone" style="height:6rem"></div>`}`;
+const FACES = ["tobi", "kemi", "zee", "dayo"];
+const pitch = () => `<section class="panel pitch"><div class="faces">${FACES.map((n) => face(n)).join("")}</div><h1>Pick with your mates</h1><p>With a profile you can follow people, see how their slips turn out, and send them yours. Nod works just the same without one.</p><button class="btn" data-do="ask-join">Create a profile</button><div class="links"><button class="link" data-do="ask-in">Sign in</button></div></section>`;
+const THEMES = { space: "Space", midnight: "Midnight", plum: "Plum", honey: "Honey", slate: "Slate", contrast: "Bold" }, MODES = [["dark", "Dark", "moon"], ["light", "Light", "sun"], ["auto", "Auto", "auto"]];
+export const looks = () => { const l = window.look.now; return `<div class="panel look"><div class="tabs" role="group" aria-label="Light or dark">${MODES.map(([k, n, i]) => `<button data-do="mode" data-v="${k}" aria-pressed="${l.mode === k}">${icon[i]}${n}</button>`).join("")}</div><div class="pickers" role="group" aria-label="Theme">${Object.entries(THEMES).map(([k, n]) => `<button class="theme" data-do="theme" data-v="${k}" aria-pressed="${l.theme === k}"><i data-theme="${k}" data-mode="${document.documentElement.dataset.mode}"></i>${n}</button>`).join("")}</div></div>`; };
+const act = (i, name, does, note = "", more = icon.next) => `<li><button class="row" data-do="${does}">${icon[i]}<span class="grow"><b>${name}</b>${note ? `<small>${note}</small>` : ""}</span>${more}</button></li>`;
+const settings = () => `<h2 class="head">Look</h2>${looks()}
+    ${me ? `<h2 class="head">Profile</h2><ul class="panel rows"><li><label class="row">${icon.eye}<span class="grow"><b>Show my slips</b><small>${me.hidden ? "Only you can see them" : "Anyone on Nod can see them"}</small></span><input class="switch" type="checkbox" role="switch" id="shown"${me.hidden ? "" : " checked"}></label></li>${act("key", "Recovery code", "code", me.code ? "Made. A new one replaces it" : "The only way back if you forget your password")}${act("lock", "Change password", "ask-password")}${act("out", "Sign out", "out")}${act("bin", "Delete profile", "ask-leave")}</ul>` : ""}
+    <h2 class="head">Nod</h2><ul class="panel rows">${act("share", "Share Nod", "share-nod")}${app.site ? act("phone", "Get the app", "get", "Free, for Android") : ""}${act("help", "Show the guide again", "guide")}</ul><p class="law">18+. No pick is certain. Only stake what you can lose.${me ? "" : " Without a profile, everything you save stays on this phone."}</p>`;
+export const PAGES = {
+  you: { title: "You", async load() { if (!me) return; const n = me.unread, first = !P.at, j = [api("feed").then((r) => { P.feed = r.slips; })]; if (first || n || Date.now() - P.at > 6e4) j.push(api("inbox").then((r) => { const was = new Set((P.inbox || []).filter((s) => s.fresh).map((s) => s.sid)); P.inbox = r.slips.map((s) => ({ ...s, fresh: s.fresh || was.has(s.sid) })); }), api("me").then((r) => wear(r.me))); if (!P.people || first) j.push(api("find?q=").then((r) => { if (!P.q) P.people = r.people; })); P.at = Date.now(); await Promise.all(j); if (me?.unread) wear({ ...me, unread: 0 }); },
+    draw(b) { if (!me) return `<div class="page thin">${pitch()}${settings()}</div>`;
+      const top = `<div class="who">${face(me.name)}<div><h1>${esc(me.name)}</h1><p><a href="#/people"><b>${me.followers}</b> ${me.followers === 1 ? "follower" : "followers"}, following <b>${me.follows}</b></a></p><p><b>${me.won}</b> landed, <b>${me.lost}</b> missed</p></div></div><div class="tabs" role="group" aria-label="Your profile"><button data-do="you-tab" data-v="friends" aria-pressed="${P.tab === "friends"}">Friends</button><button data-do="you-tab" data-v="settings" aria-pressed="${P.tab === "settings"}">Settings</button></div>`;
+      if (P.tab === "settings") return `<div class="page thin">${top}${settings()}</div>`;
+      return `<div class="page thin">${top}${!me.code ? `<ul class="panel rows">${act("key", "Save a recovery code", "code", "The only way back if you forget your password")}</ul>` : ""}${section("Sent to you", P.inbox?.slice(0, 20).map((s) => card(b, s, s.from, s.fresh)), "Nothing yet. When a mate sends you a slip it lands here.")}${section("From people you follow", P.feed?.map((s) => card(b, s, s.by)), me.follows ? "They haven't saved a slip yet." : "Follow someone and their slips show up here.")}
+        <h2 class="head">Find people</h2><label class="search">${icon.find}<span class="hide">Find people by name</span><input id="who" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Find someone by name" value="${esc(P.q)}"></label><div id="folk">${folk()}</div><button class="btn quiet" data-do="share-me" style="margin-top:.75rem">Share my profile</button></div>`; } },
+  people: { title: "People", async load() { if (me) P.circle = await api("circle"); }, draw() { if (!me) return `<div class="page thin">${pitch()}</div>`; const l = (n, x, none) => `<h2 class="head">${n}</h2>${x ? (x.length ? `<ul class="panel rows">${x.map(row).join("")}</ul>` : `<p class="quiet note">${none}</p>`) : `<div class="bone" style="height:7rem"></div>`}`; return `<div class="page thin">${l("You follow", P.circle?.follows, "No one yet")}${l("Following you", P.circle?.followers, "No one yet. Share your profile with your mates.")}</div>`; } },
+  u: { title: "Profile", async load(n) { try { seen.set(`u${n}`, await api(`u/${encodeURIComponent(n)}`)); } catch (e) { seen.set(`u${n}`, { wrong: e.message }); } },
+    draw(b, n) { const x = seen.get(`u${n}`), p = x?.person; if (!x) return `<div class="page thin"><div class="bone" style="height:5rem"></div><div class="bone" style="height:12rem;margin-top:1rem"></div></div>`; if (x.wrong) return nothing(esc(x.wrong)); if (p.blocked) return `<div class="page thin"><div class="who">${face(p.name)}<div><h1>${esc(p.name)}</h1><p>You blocked them</p></div></div><button class="btn quiet" data-do="unblock" data-name="${esc(p.name)}">Unblock</button></div>`;
+      return `<div class="page thin"><div class="who">${face(p.name)}<div><h1>${esc(p.name)}</h1><p><b>${p.followers}</b> ${p.followers === 1 ? "follower" : "followers"}, following <b>${p.follows}</b>${p.back ? ". Follows you" : ""}</p>${p.hidden && !p.own ? "" : `<p><b>${p.won}</b> landed, <b>${p.lost}</b> missed</p>`}</div></div>
+        <div class="acts" style="margin:0">${p.own ? `<a class="btn" href="#/you">Your profile</a>` : `<button class="btn${p.following ? " quiet" : ""}" data-do="follow" data-name="${esc(p.name)}" aria-pressed="${p.following}">${p.following ? "Following" : "Follow"}</button>`}<button class="btn quiet" data-do="share-them" data-name="${esc(p.name)}">${icon.share}Share</button></div>
+        ${p.hidden && !p.own ? `<p class="quiet note" style="margin-top:1.5rem">${esc(p.name)} keeps their slips private.</p>` : section("Slips", x.slips.map((s) => card(b, s)), "No slips yet")}${me && !p.own ? `<div class="links"><button class="link" data-do="block" data-name="${esc(p.name)}">Block ${esc(p.name)}</button></div>` : ""}</div>`; } },
+  s: { title: "Slip", async load(id) { try { seen.set(`s${id}`, (await api(`s/${encodeURIComponent(id)}`)).slip); } catch (e) { seen.set(`s${id}`, { wrong: e.message }); } },
+    draw(b, id) { const s = seen.get(`s${id}`); if (!s) return `<div class="page thin"><div class="bone" style="height:9rem"></div><div class="bone" style="height:14rem;margin-top:1rem"></div></div>`; if (s.wrong) return nothing(esc(s.wrong), s.wrong === "That slip is gone" ? "It was removed by the person who made it" : "");
+      const legs = legsOf(b, s), t = slipStand(legs.map((x) => x.s)), kept = slips.get().some((x) => slipKey(x) === slipKey(s));
+      return `<div class="page thin"><section class="panel pickbox ${t.tone}"><p class="top" style="display:flex;justify-content:space-between;gap:1rem"><span class="state ${t.tone}${t.on && !t.over ? " on" : ""}" style="padding:0">${esc(t.word === "Waiting" ? "Not started" : t.word)}</span><span class="quiet">${esc(day(s.day))}</span></p><p class="big" style="margin-top:1.5rem">${odds(s.odds)}</p>${s.by ? `<a class="by" href="#/u/${esc(s.by)}" style="margin-top:1.25rem">${face(s.by)}<span><b>${s.mine ? "You" : esc(s.by)}</b><small>${ago(s.made)}</small></span></a>` : ""}</section>
+        <h2 class="head">${plural(legs.length, "match", "matches")}</h2><div class="panel">${linesOf(legs)}</div><div class="acts three"><button class="btn" data-do="keep-this" data-id="${esc(id)}"${kept ? " disabled" : ""}>${kept ? "Saved" : "Save"}</button><button class="btn quiet" data-do="send" data-id="${esc(id)}">${icon.send}Send</button><button class="btn quiet" data-do="share" data-id="${esc(id)}">${icon.share}Share</button></div>${me ? "" : `<p class="law">18+. No pick is certain.</p>`}</div>`; } },
+};
+export const slipAt = (id) => seen.get(`s${id}`);
+
+/* ---------- what the buttons do ---------- */
+const own = () => `${location.origin}/u/${me.name}`;
+export const DOES = {
+  "ask-join": () => askFor("join"), "ask-in": () => askFor("in"), "ask-reset": () => askFor("reset"), "ask-password": () => askFor("password"), "ask-leave": () => askFor("leave"),
+  peek(e) { const i = e.closest(".in").querySelector("input"), on = i.type === "password"; i.type = on ? "text" : "password"; e.setAttribute("aria-label", on ? "Hide what I type" : "Show what I type"); i.focus(); },
+  async out() { try { await api("out", {}); } catch (e) { if (e.status !== 401) return toast(e.message); } gone(); P.tab = "friends"; app.draw(); toast("Signed out"); },
+  async code() { try { const r = await api("code", {}); wear({ ...me, code: true }); app.sheet(`${shut}<h1>Your recovery code</h1><p class="quiet">Keep it somewhere safe. It is shown only now, and it is the only way back in if you forget your password.</p><p class="big" style="font-size:1.375rem;letter-spacing:0;text-align:center;margin:1rem 0 1.5rem;user-select:all">${r.code}</p><button class="btn" data-do="copy" data-v="${r.code}">Copy</button>`); app.draw(); } catch (e) { toast(e.message); } },
+  async copy(e) { try { await navigator.clipboard.writeText(e.dataset.v); app.shut(); toast("Copied"); } catch { toast("Can't copy here. Write it down."); } },
+  async follow(e) { const name = e.dataset.name, on = e.getAttribute("aria-pressed") !== "true"; if (!need(() => { location.hash = `#/u/${name}`; DOES.follow({ dataset: { name }, getAttribute: () => "false" }); })) return; if ("disabled" in e) e.disabled = true;
+    try { await api("follow", { name, on }); const f = (p) => p && p.name === name && (p.following = on); P.people?.forEach(f); P.circle?.follows.forEach(f); P.circle?.followers.forEach(f); const u = seen.get(`u${name}`)?.person; if (u) { u.following = on; u.followers += on ? 1 : -1; } wear({ ...me, follows: Math.max(0, me.follows + (on ? 1 : -1)) }); P.feed = (await api("feed")).slips; app.draw(); } catch (x) { toast(x.message); if ("disabled" in e) e.disabled = false; } },
+  async block(e) { const name = e.dataset.name; app.sheet(`${shut}<h1>Block ${esc(name)}?</h1><p class="quiet">They can't follow you, find you or send you slips. They aren't told.</p><button class="btn" data-do="block-now" data-name="${esc(name)}">Block</button>`); },
+  async "block-now"(e) { try { await api("block", { name: e.dataset.name, on: true }); app.shut(); P.at = 0; P.inbox = P.feed = P.people = null; await PAGES.u.load(e.dataset.name); app.draw(); toast("Blocked"); } catch (x) { toast(x.message); } },
+  async unblock(e) { try { await api("block", { name: e.dataset.name, on: false }); await PAGES.u.load(e.dataset.name); app.draw(); } catch (x) { toast(x.message); } },
+  async "send-now"(e) { e.disabled = true; try { const sid = await address(S.slip); if (!sid) throw new Error("That slip can't be sent any more"); const r = await api("send", { sid, to: [...S.to] }); app.shut(); toast(r.sent === 1 ? "Sent" : `Sent to ${r.sent} people`); app.draw(); } catch (x) { toast(x.message); e.disabled = false; } },
+  "keep-this"(e) { const s = slipAt(e.dataset.id); if (!s) return; const { by, mine, proved, state, ...x } = s; keepSlip({ ...x, sid: undefined, ...(by && !mine ? { from: by } : {}) }); app.draw(); },
+  "you-tab"(e) { P.tab = e.dataset.v; app.draw(); }, mode(e) { window.look.set({ mode: e.dataset.v }); }, theme(e) { window.look.set({ theme: e.dataset.v }); },
+  "share-nod": () => share("Nod", "One pick for every match, every day. Football, basketball, hockey, NFL and tennis.", `${location.origin}/`), "share-me": () => share("Nod", `Follow me on Nod: ${me.name}`, own()), "share-them": (e) => share("Nod", `${e.dataset.name} on Nod`, `${location.origin}/u/${e.dataset.name}`),
+};
+export async function setShown(on) { try { wear((await api("set", { hidden: !on })).me); } catch (e) { toast(e.message); } app.draw(); }
+export async function hello() { try { const r = await api("me"); if (r.me || me) { const was = me; wear(r.me); if (r.me && r.me.unread > (was?.unread || 0) && was) toast(r.me.unread === 1 ? "Someone sent you a slip" : `${r.me.unread} new slips for you`); if (r.me) await sync(); else app.draw(); } } catch { /* offline: later */ } }

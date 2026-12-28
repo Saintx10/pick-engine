@@ -1,7 +1,8 @@
 // Small pieces every screen is made of.
 import { judge } from "./live.js";
 import { icon } from "./icons.js";
-export { icon };
+import { names, brief } from "./names.js";
+export { icon, names, brief };
 
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 export const time = (iso) => iso.slice(11, 16);                                    // every time is Lagos time, as written by the brain
@@ -9,19 +10,13 @@ export const odds = (n) => (n ? (n >= 1000 ? Math.round(n).toLocaleString("en-NG
 export const plural = (n, one, many = one + "s") => `${n} ${n === 1 ? one : many}`;
 export const day = (d) => new Date(d + "T12:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
 
-// the names people use: "Man City", not "Manchester City FC". The betting site writes them that way in its addresses.
-const trim = (n) => n.replace(/\b(AFC|FC|CF|SC|MFC)\b/g, "").replace(/\s+/g, " ").trim();
 export const SPORTS = { football: "Football", basketball: "Basketball", hockey: "Hockey", gridiron: "NFL & College", tennis: "Tennis" };
-export function names(p) {
-  if (p.short_h) return [p.short_h, p.short_a];
-  const s = p.site_path?.split("/").at(-2)?.split("_vs_").map((x) => trim(x.replace(/_/g, " ")));
-  return s?.length === 2 && s[0] && s[1] ? s : [trim(p.home), trim(p.away)];
-}
+// is the screen light just now? (js/look.js decides)
+export const lit = () => document.documentElement.dataset.mode === "light";
 // a club's badge (a flag in tennis). Where there is none, its first letters.
-export const crest = (p, k, cls = "") => { const u = p[`logo_${k}`], n = names(p)[k === "h" ? 0 : 1] || "?"; return u ? `<img class="crest ${cls}" src="${esc(u)}" alt="" width="40" height="40" loading="lazy" decoding="async" data-initial="${esc(n.slice(0, 1))}">` : `<i class="crest none ${cls}">${esc(n.slice(0, 1))}</i>`; };
+export const crest = (p, k, cls = "") => { const u = lit() ? p[`logo_${k}`]?.replace("500-dark", "500") : p[`logo_${k}`], n = names(p)[k === "h" ? 0 : 1] || "?"; return u ? `<img class="crest ${cls}" src="${esc(u)}" alt="" width="40" height="40" loading="lazy" decoding="async" data-initial="${esc(n.slice(0, 1))}">` : `<i class="crest none ${cls}">${esc(n.slice(0, 1))}</i>`; };
 let today = ""; export const setDay = (d) => { today = d; };
 export const night = (p) => !!today && p.kickoff.slice(0, 10) > today;      // after midnight: tonight, by the board's day
-export const brief = (p, text) => { const [h, a] = names(p); return text.replaceAll(p.home, h).replaceAll(p.away, a); };
 
 // HOW A PICK STANDS. The only place colours come from.
 //   good: landed, or landing as it stands   bad: missed, or not landing   off: called off   wait: not started, or can't be said yet
@@ -58,8 +53,26 @@ export function line(p, c = {}, mixed = false) {
 }
 export const mixed = (picks) => new Set(picks.map((p) => p.sport)).size > 1;
 
+// another good pick in the same match: nothing to open, you are already there
+export const still = (p, x) => { const s = stand(p, x.bet, x.result ?? null); return `<li class="line still ${s.tone}">${s.over ? badge(s) : ""}<span class="what"><b>${esc(brief(p, x.say))}</b></span><span class="price">${odds(x.odds)}</span></li>`; };
+
+// money, the way it is written here, and read however it is typed: 1000, 1,000, 1k, 1.5m
+export const naira = (n) => "₦" + Math.round(n).toLocaleString("en-NG");
+export const nairaHTML = (n) => `<span class="n" aria-hidden="true">N</span><span class="hide">₦</span>${n == null ? "" : Math.round(n).toLocaleString("en-NG")}`;      // the font has no naira sign: its own N, crossed twice
+export const money = (t) => { const g = String(t).replace(/[₦,\s]/g, "").match(/^(\d*\.?\d+)([kmb]?)$/i); return g ? +g[1] * { k: 1e3, m: 1e6, b: 1e9 }[g[2].toLowerCase()] || +g[1] : NaN; };
+export const ago = (t) => { const m = (Date.now() - t) / 60e3; return m < 1 ? "now" : m < 60 ? `${m | 0} min ago` : m < 1440 ? `${(m / 60) | 0} h ago` : m < 2880 ? "yesterday" : new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
+// a face for a name: always the same dots for the same person
+export function face(name, cls = "") {
+  let h = 2166136261, on = []; const next = () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return h >>> 0; }; for (const c of name.toLowerCase()) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  for (let t = 0; t < 40 && !(on.length >= 11 && on.length <= 17); t++) { on = []; for (let y = 0; y < 5; y++) for (let x = 0; x < 3; x++) if (next() % 9 < 5) for (const i of new Set([x, 4 - x])) on.push([i, y]); }      // never empty, never full
+  return `<svg class="face ${cls}" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" class="disc"/>${on.map(([x, y]) => `<circle cx="${12 + x * 6}" cy="${12 + y * 6}" r="2.3"/>`).join("")}</svg>`;
+}
+
 let gone;
-export function toast(t) { const e = document.getElementById("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(gone); gone = setTimeout(() => e.classList.remove("on"), 2400); }
+export function toast(t, does) {                            // `does`: [what the button says, what it does]
+  const e = document.getElementById("toast"); e.textContent = t; if (does) { const k = document.createElement("button"); k.textContent = does[0]; k.onclick = () => { e.classList.remove("on"); does[1](); }; e.append(k); }
+  e.classList.add("on"); clearTimeout(gone); gone = setTimeout(() => e.classList.remove("on"), does ? 5e3 : 2600);
+}
 
 // things kept on this phone only; some browsers refuse, and the app goes on without
 export const store = {
