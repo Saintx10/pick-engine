@@ -365,8 +365,11 @@ def whole(day: str) -> list[dict]:
 
 
 def features(day: str) -> None:
-    """The Six and One Fifty, from every sport"""
+    """The Six and One Fifty, football first. Not before the night's work has made the day's football: a look in just after midnight
+    would find only the other sports, and what is chosen stays."""
     doc = page(day)
+    if (doc["made"] or "")[:10] < day:
+        return
     set_day(doc, datetime.now(TZ), whole(day))
     (PICKS / f"{day}.json").write_text(json.dumps(doc, indent=1, ensure_ascii=False))
 

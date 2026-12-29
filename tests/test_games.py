@@ -109,11 +109,39 @@ def test_games_are_found_on_the_site_even_turned_round():
     r = f("basketball", "Utah Jazz", "Denver Nuggets"); N.put_on_sale([r], shelf); assert "site_id" not in r
 
 
-def test_the_six_takes_every_sport_and_tonight():
+def test_football_first_then_the_others_and_tonight():
     from datetime import datetime
-    p = lambda i, ko, s, w: {"id": str(i), "sport": s, "kickoff": f"{ko}+01:00", "bet": "b", "firm": True, "claims": [{"bet": "b", "say": "x", "odds": 1.4, "weight": w}]}
-    picks = [p(1, "2026-12-28T02:00", "basketball", 1), p(2, "2026-12-28T20:00", "football", 5), p(3, "2026-12-29T01:30", "hockey", 2), p(4, "2026-12-28T21:00", "football", 9)]
-    doc = {"day": "2026-12-28"}; features.set_day(doc, datetime.fromisoformat("2026-12-28T00:30+01:00"), picks)
-    assert [x["id"] for x in doc["features"]["six"]] == ["3", "2", "4"]                                    # last night's small hours are over; tonight's count
-    features.set_day(doc, datetime.fromisoformat("2026-12-28T09:30+01:00"), picks + [p(5, "2026-12-28T22:00", "tennis", 0)])
-    assert [x["id"] for x in doc["features"]["six"]] == ["3", "2", "4", "5"]                               # what was chosen stays; empty places fill
+    at = lambda t: datetime.fromisoformat(f"2026-12-28T{t}+01:00")
+    p = lambda i, ko, s, w, o=1.4: {"id": str(i), "sport": s, "kickoff": f"{ko}+01:00", "bet": "b", "firm": True, "claims": [{"bet": "b", "say": "x", "odds": o, "weight": w}]}
+    picks = [p(1, "2026-12-28T02:00", "football", 1), p(2, "2026-12-28T20:00", "football", 5), p(3, "2026-12-29T01:30", "hockey", 2), p(4, "2026-12-28T21:00", "football", 9)]
+    doc = {"day": "2026-12-28"}; features.set_day(doc, at("00:30"), picks)
+    assert [x["id"] for x in doc["features"]["six"]] == ["2", "4", "3"]                                    # last night's small hours are over; football before a surer hockey pick
+    features.set_day(doc, at("09:30"), picks + [p(5, "2026-12-28T22:00", "tennis", 0)])
+    assert [x["id"] for x in doc["features"]["six"]] == ["2", "4", "3", "5"]                               # what was chosen stays; empty places fill
+    many = [p(i, "2026-12-28T20:00", "football", 50 + i) for i in range(10, 18)] + [p(i, "2026-12-28T20:00", "basketball", i) for i in range(8)]
+    six = features.set_day({"day": "2026-12-28"}, at("00:30"), many)["features"]["six"]
+    assert [x["id"] for x in six] == [str(i) for i in range(10, 16)]                                       # enough football: nothing else gets in
+
+
+def test_one_fifty_is_footballs_when_it_can_be():
+    from datetime import datetime
+    now = datetime.fromisoformat("2026-12-28T00:30+01:00")
+    p = lambda i, s, w, o: {"id": str(i), "sport": s, "kickoff": "2026-12-28T20:00+01:00", "bet": "b", "firm": True, "claims": [{"bet": "b", "say": "x", "odds": o, "weight": w}]}
+    ids = lambda *z: [x["id"] for x in (features.set_day({"day": "2026-12-28"}, now, list(z))["features"].get("fifty") or {"legs": []})["legs"]]
+    puck = p(1, "hockey", 1, 1.55)
+    assert ids(puck, p(2, "football", 90, 1.52)) == ["2"]                                                  # one football bet at the price
+    assert ids(puck, p(2, "football", 90, 1.25), p(3, "football", 80, 1.24)) == ["3", "2"]                 # or two that make it
+    assert ids(puck, p(2, "football", 90, 1.9)) == ["1"]                                                   # football has nothing there: then the others
+    assert ids(p(2, "football", 9, 3.0)) == []
+
+
+def test_nothing_is_chosen_before_the_nights_football(tmp_path, monkeypatch):
+    import json
+    from brain import run
+    day = run.datetime.now(run.TZ).date().isoformat(); ko = run.after(day) + "T01:00+01:00"
+    puck = {"id": "9", "sport": "hockey", "kickoff": ko, "bet": "b", "firm": True, "claims": [{"bet": "b", "say": "x", "odds": 1.55, "weight": 1}]}; ball = {**puck, "id": "7", "claims": [{"bet": "b", "say": "y", "odds": 1.52, "weight": 5}]}; ball.pop("sport")
+    monkeypatch.setattr(run, "PICKS", tmp_path); monkeypatch.setattr(run.tonight, "read", lambda d: {"picks": [puck] if d == day else []}); f = tmp_path / f"{day}.json"
+    run.features(day); assert not f.exists()                                                               # just after midnight, no page yet
+    f.write_text(json.dumps({"day": day, "made": "2026-01-01T00:14+01:00", "picks": []})); run.features(day); assert "features" not in json.loads(f.read_text())      # only yesterday's look at tonight's small hours
+    f.write_text(json.dumps({"day": day, "made": f"{day}T00:14+01:00", "picks": [ball]})); run.features(day); x = json.loads(f.read_text())["features"]
+    assert [z["id"] for z in x["six"]] == ["7", "9"] and x["fifty"]["legs"][0]["id"] == "7"

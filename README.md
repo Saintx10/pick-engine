@@ -17,7 +17,7 @@ Free data only. It runs by itself. It argues its way to a pick; it does not hand
 | Understand | `brain/mind.py` | four minds; each keeps a memory of every club in two parts, its lasting character and its current form |
 | Decide | `brain/choose.py` | makes claims, tries to break them, and keeps the one at 1.30 or more that is hardest to break and is really about this match |
 | Learn | `brain/learn.py` | studies all of history again every Monday, after the day's picks are out; `exam` tests it on matches it has never seen |
-| The features | `brain/features.py` | The Six and One Fifty, chosen once a day from everything the brain stands behind |
+| The features | `brain/features.py` | The Six and One Fifty, chosen once a day, football first; other sports only fill what football can't |
 | The night | `brain/run.py` | collect, grade, think, explain, publish `public/board.json` for the app |
 | The other sports | `brain/games.py`, `brain/sense.py`, `brain/tonight.py` | collect, understand and pick basketball, hockey, American football and tennis (below) |
 | The final look | `brain/run.py --late` | through the day: marks finished matches, reads the prices again, and when the line-ups are out asks if the pick still stands |
@@ -55,7 +55,7 @@ Plain files in `public/`, nothing to build. Installs on a phone, opens without a
 | Feature | What it is |
 |---|---|
 | Full Card | every match today and tonight, each with its pick, one sport at a time or all together |
-| The Six | the six picks hardest to argue against; when there are fewer it says so |
+| The Six | the six football picks hardest to argue against; other sports only when there isn't enough football; when there are fewer it says so |
 | One Fifty | one pick a day at 1.50 to 1.65, or two together when no single one will do |
 | History | the slips you saved, and every pick ever made |
 | Tailor | say the odds you want and the surest slip that comes to it is cut from what the brain stands behind, on the phone (`public/js/tailor.js`) |
