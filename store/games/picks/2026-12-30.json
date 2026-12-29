@@ -2269,7 +2269,7 @@
     "pick": "Under 3.5"
    },
    "firm": true,
-   "odds": 1.57,
+   "odds": 1.56,
    "odds_made": 1.58,
    "why": [
     "Maple Leafs average 1.9 goals, fewer than most",
@@ -2303,7 +2303,7 @@
       "total=4.5",
       "Under 4.5"
      ],
-     "odds": 1.24,
+     "odds": 1.23,
      "weight": 186
     },
     {
@@ -2315,7 +2315,7 @@
       "total=3.5",
       "Under 3.5"
      ],
-     "odds": 1.57,
+     "odds": 1.56,
      "weight": 407
     },
     {
@@ -2398,8 +2398,193 @@
    "result": null,
    "final": null,
    "made": "2026-12-29T00:01+01:00"
+  },
+  {
+   "id": "401910217",
+   "sport": "basketball",
+   "kickoff": "2026-12-30T04:00+01:00",
+   "league": "NBA",
+   "slug": "basketball/nba",
+   "home": "Portland Trail Blazers",
+   "away": "Brooklyn Nets",
+   "side_h": "NBA:22",
+   "side_a": "NBA:17",
+   "short_h": "Trail Blazers",
+   "short_a": "Nets",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
+   "bo": null,
+   "pick": "Trail Blazers to win",
+   "bet": "full.win.home",
+   "about": "win",
+   "market": {
+    "id": "219",
+    "line": "",
+    "pick": "Home"
+   },
+   "firm": true,
+   "odds": 1.44,
+   "odds_made": 1.44,
+   "why": [
+    "51 of 64 similar games went this way"
+   ],
+   "against": [
+    "Bookmakers doubt it"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:73720122",
+   "site_path": "USA/NBA/Portland_Trail_Blazers_vs_Brooklyn_Nets/sr:match:73720122",
+   "claims": [
+    {
+     "bet": "full.win.home",
+     "say": "Trail Blazers to win",
+     "about": "win",
+     "market": [
+      "219",
+      "",
+      "Home"
+     ],
+     "odds": 1.44,
+     "weight": 389
+    },
+    {
+     "bet": "full.spread.home.-1.5",
+     "say": "Trail Blazers -1.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-1.5",
+      "Home (-1.5)"
+     ],
+     "odds": 1.5,
+     "weight": 421
+    },
+    {
+     "bet": "full.spread.home.-2.5",
+     "say": "Trail Blazers -2.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-2.5",
+      "Home (-2.5)"
+     ],
+     "odds": 1.58,
+     "weight": 459
+    },
+    {
+     "bet": "h1.spread.home.-0.5",
+     "say": "Trail Blazers -0.5, first half",
+     "about": "half handicap",
+     "market": [
+      "66",
+      "hcp=-0.5",
+      "Home (-0.5)"
+     ],
+     "odds": 1.6,
+     "weight": 488
+    },
+    {
+     "bet": "full.spread.home.-3.5",
+     "say": "Trail Blazers -3.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-3.5",
+      "Home (-3.5)"
+     ],
+     "odds": 1.67,
+     "weight": 506
+    },
+    {
+     "bet": "full.spread.home.-4.5",
+     "say": "Trail Blazers -4.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-4.5",
+      "Home (-4.5)"
+     ],
+     "odds": 1.76,
+     "weight": 554
+    },
+    {
+     "bet": "h1.spread.home.-1.5",
+     "say": "Trail Blazers -1.5, first half",
+     "about": "half handicap",
+     "market": [
+      "66",
+      "hcp=-1.5",
+      "Home (-1.5)"
+     ],
+     "odds": 1.71,
+     "weight": 604
+    },
+    {
+     "bet": "full.spread.home.-5.5",
+     "say": "Trail Blazers -5.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-5.5",
+      "Home (-5.5)"
+     ],
+     "odds": 1.87,
+     "weight": 615
+    }
+   ],
+   "sides": [
+    {
+     "won": "17-15",
+     "home": "7-6",
+     "away": "10-9",
+     "last": [
+      "W",
+      "L",
+      "L",
+      "L",
+      "L"
+     ]
+    },
+    {
+     "won": "12-20",
+     "home": "5-11",
+     "away": "7-9",
+     "last": [
+      "W",
+      "W",
+      "L",
+      "W",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Damian Lillard",
+      "why": "out"
+     },
+     {
+      "name": "Vit Krejci",
+      "why": "out"
+     },
+     {
+      "name": "Shaedon Sharpe",
+      "why": "out"
+     }
+    ],
+    "a": [
+     {
+      "name": "Nolan Traore",
+      "why": "out"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-29T03:02+01:00"
   }
  ],
  "made": "2026-12-29T00:01+01:00",
- "priced": "2026-12-29T02:31+01:00"
+ "priced": "2026-12-29T03:01+01:00"
 }

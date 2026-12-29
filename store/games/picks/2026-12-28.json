@@ -258,7 +258,8 @@
       "Over 17.5"
      ],
      "odds": 1.7,
-     "weight": 457
+     "weight": 457,
+     "result": "lost"
     },
     {
      "bet": "full.away.over.19.5",
@@ -270,7 +271,8 @@
       "Over 19.5"
      ],
      "odds": 1.87,
-     "weight": 576
+     "weight": 576,
+     "result": "lost"
     },
     {
      "bet": "full.away.over.20.5",
@@ -282,7 +284,8 @@
       "Over 20.5"
      ],
      "odds": 1.94,
-     "weight": 643
+     "weight": 643,
+     "result": "lost"
     }
    ],
    "sides": [
@@ -315,8 +318,8 @@
     "h": [],
     "a": []
    },
-   "result": null,
-   "final": null,
+   "result": "lost",
+   "final": "24-14",
    "made": "2026-12-28T17:48+01:00"
   }
  ],
