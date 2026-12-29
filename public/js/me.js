@@ -3,6 +3,7 @@ import { esc, icon, face, ago, badge, odds, plural, day, slipStand, share, toast
 import { slips, slipKey, legsOf, stripOf, linesOf, keepSlip, nothing } from "./screens.js";
 import { book } from "./climb.js";
 import * as Alerts from "./alerts.js";
+import { beat } from "./pulse.js";
 
 /* ---------- asking the server ---------- */
 export async function api(path, body) {
@@ -37,6 +38,7 @@ async function tidy() {
   app.draw();
 }
 slips.kept = (s) => {
+  beat("slip");
   if (Alerts.worth()) setTimeout(() => app.sheet(Alerts.question()), 350);
   if (me && fresh(s)) api("slips", { legs: bets(s) }).then((r) => mark(slipKey(s), { sid: r.slip.sid, mine: true, made: r.slip.made })).catch(() => {}); else watch(s);
 };
@@ -120,7 +122,7 @@ export const looks = () => { const l = window.look.now; return `<div class="pane
 const act = (i, name, does, note = "", more = icon.next) => `<li><button class="row" data-do="${does}">${icon[i]}<span class="grow"><b>${name}</b>${note ? `<small>${note}</small>` : ""}</span>${more}</button></li>`;
 const settings = () => `${Alerts.box()}<h2 class="head">Look</h2>${looks()}
     ${me ? `<h2 class="head">Profile</h2><ul class="panel rows"><li><label class="row">${icon.eye}<span class="grow"><b>Show my slips</b><small>${me.hidden ? "Only you can see them" : "Anyone on Nod can see them"}</small></span><input class="switch" type="checkbox" role="switch" id="shown"${me.hidden ? "" : " checked"}></label></li>${act("key", "Recovery code", "code", me.code ? "Made. A new one replaces it" : "The only way back if you forget your password")}${act("lock", "Change password", "ask-password")}${act("out", "Sign out", "out")}${act("bin", "Delete profile", "ask-leave")}</ul>` : ""}
-    <h2 class="head">Nod</h2><ul class="panel rows">${act("share", "Share Nod", "share-nod")}${app.site ? act("phone", "Get the app", "get", "Free, for Android") : ""}${act("help", "Show the guide again", "guide")}</ul><p class="law">18+. No pick is certain. Only stake what you can lose.${me ? "" : " Without a profile, everything you save stays on this phone."}</p>`;
+    <h2 class="head">Nod</h2><ul class="panel rows">${act("share", "Share Nod", "share-nod")}${app.site ? act("phone", "Get the app", "get", "Free, for Android") : ""}${act("help", "Show the guide again", "guide")}</ul><p class="law">18+. No pick is certain. Only stake what you can lose.${me ? "" : " Without a profile, everything you save stays on this phone."} Nod counts how many phones open it, not whose.</p>`;
 export const PAGES = {
   you: { title: "You", async load() { if (!me) return; const n = me.unread, first = !P.at, j = [api("feed").then((r) => { P.feed = r.slips; })]; if (first || n || Date.now() - P.at > 6e4) j.push(api("inbox").then((r) => { const was = new Set((P.inbox || []).filter((s) => s.fresh).map((s) => s.sid)); P.inbox = r.slips.map((s) => ({ ...s, fresh: s.fresh || was.has(s.sid) })); }), api("notes").then((r) => { P.notes = r.notes; }), api("me").then((r) => wear(r.me))); if (!P.people || first) j.push(api("find?q=").then((r) => { if (!P.q) P.people = r.people; })); P.at = Date.now(); await Promise.all(j); if (me?.unread) wear({ ...me, unread: 0 }); },
     draw(b) { if (!me) return `<div class="page thin">${pitch()}${settings()}</div>`;

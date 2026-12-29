@@ -2,6 +2,7 @@
 import { toast, icon, face, day, setLive, setDay, share, store, esc } from "./ui.js";
 import { SCREENS, tailorDoes, markKept, choose, slips, slipKey, slipHTML, quickHTML, aboutHalfCorners, setSite } from "./screens.js";
 import { match } from "./match.js";
+import { beat, opened } from "./pulse.js";
 import * as You from "./me.js";
 import * as Climb from "./climb.js";
 import { guide, step } from "./guide.js";
@@ -130,24 +131,25 @@ document.addEventListener("change", ({ target: t }) => { if ("league" in t.datas
 document.addEventListener("submit", (e) => { e.preventDefault(); if (e.target.dataset.form) You.submit(e.target); });
 document.addEventListener("toggle", (e) => { if (e.target.dataset?.key && e.target.matches("details")) { choose.fold(e.target.dataset.key, e.target.open); drawn = ""; } }, true);
 
+document.addEventListener("click", (e) => { if (e.target.closest("a[download]")) beat("file"); });
 You.join({ site: !inApp, draw: () => draw(true), load: fill, badge, sheet: open, shut, board: () => board, part(sel, html) { const e = $(sel); if (e) { e.innerHTML = html; drawn = ""; } } });
 let came = false; addEventListener("hashchange", () => { came = true; route(); });
 document.addEventListener("click", (e) => { if (e.target.closest("a[href^='#']")) tapped = true; }, true);      // forward by a tap starts at the top; back returns to where you were
 addEventListener("look", () => { drawn = ""; draw(true); if (tour.open) step(tour, 0); });
 addEventListener("scroll", () => document.body.classList.toggle("moved", scrollY > 8), { passive: true });
 addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); install = e; });
-document.addEventListener("visibilitychange", () => { if (document.hidden) return; if (Date.now() - seen > 60e3) load(true); else watch(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden) return; opened(inApp); if (Date.now() - seen > 60e3) load(true); else watch(); });
 setInterval(() => { if (!document.hidden && board) load(true); }, 5 * 60e3);
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("/sw.js").catch(() => {});
   // an alert while Nod is open, or a tap on one
   navigator.serviceWorker.addEventListener("message", ({ data: d }) => { if (d.go) location.hash = new URL(d.go).hash || "#/today"; else if (d.alert) { const h = new URL(d.alert.url, location.origin).hash; toast(`${d.alert.title}. ${d.alert.body}`, ["Open", () => { location.hash = h; }]); load(true); } });
 }
-Climb.climbDoes.staked = async (r) => { You.climbing(r).then((sid) => { const c = Climb.current(); if (sid && c) Climb.book.change(c.id, (x) => { x.rungs.at(-1).sid = sid; }); }); if (worth()) setTimeout(() => open(question()), 350); };
+Climb.climbDoes.staked = async (r) => { beat("climb"); You.climbing(r).then((sid) => { const c = Climb.current(); if (sid && c) Climb.book.change(c.id, (x) => { x.rungs.at(-1).sid = sid; }); }); if (worth()) setTimeout(() => open(question()), 350); };
 tour.addEventListener("close", () => { store.set("guided", 1); tour.innerHTML = ""; });
 
 setSite(!inApp); const g = $("#getapp"); if (inApp) { g.innerHTML = icon.share; g.dataset.do = "share-nod"; g.setAttribute("aria-label", "Share Nod"); } else { g.textContent = "Get app"; g.className = "pill"; g.dataset.do = "get"; } g.hidden = false; $("#back").innerHTML = icon.back; badge();
 // a link someone sent: nodpicks.pages.dev/s/… or /u/…
 const linked = location.pathname.match(/^\/([su])\/([A-Za-z0-9_]+)$/); if (linked) history.replaceState(null, "", `/#/${linked[1]}/${linked[2]}`);
-await load();
+opened(inApp); await load();
 if (!store.get("guided", 0) && !/^#\/(s|u|slip|match)\//.test(location.hash)) guide(tour);

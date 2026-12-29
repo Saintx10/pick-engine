@@ -3,7 +3,7 @@ import { icon, store, toast } from "./ui.js";
 import { api, me } from "./me.js";
 
 export const can = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
-const apple = /iphone|ipad|ipod/i.test(navigator.userAgent), ALL = { on: false, slips: true, people: true, fifty: true, six: true }, get = () => ({ ...ALL, ...store.get("alerts", {}) }), put = (x) => { const a = { ...get(), ...x }; store.set("alerts", a); return a; };
+const apple = /iphone|ipad|ipod/i.test(navigator.userAgent), ALL = { on: false, slips: true, people: true, fifty: true, six: true, news: true }, get = () => ({ ...ALL, ...store.get("alerts", {}) }), put = (x) => { const a = { ...get(), ...x }; store.set("alerts", a); return a; };
 export const on = () => can && get().on && Notification.permission === "granted";
 const bytes = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
 const worker = () => Promise.race([navigator.serviceWorker.ready, new Promise((_, no) => setTimeout(() => no(new Error("Close Nod, open it again, then try once more")), 9000))]);
@@ -14,7 +14,7 @@ async function register() {
   const r = await worker(), { key } = await api("alertkey"), want = bytes(key); let s = await r.pushManager.getSubscription(), old = null; const has = s?.options?.applicationServerKey && new Uint8Array(s.options.applicationServerKey);
   if (s && has && !(has.length === want.length && has.every((x, i) => x === want[i]))) { old = s.endpoint; await s.unsubscribe(); s = null; }
   s ||= await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: want }); const a = get(), was = store.get("alertsAt", ""); if (was && was !== s.endpoint) old = was;
-  await api("alerts", { sub: s.toJSON(), prefs: { slips: a.slips, people: a.people, fifty: a.fifty, six: a.six }, old }); store.set("alertsAt", s.endpoint);
+  await api("alerts", { sub: s.toJSON(), prefs: { slips: a.slips, people: a.people, fifty: a.fifty, six: a.six, news: a.news }, old }); store.set("alertsAt", s.endpoint);
 }
 export async function turnOn() {
   const p = await Notification.requestPermission(); if (p !== "granted") { toast(p === "denied" ? "Alerts are blocked. Allow them for Nod in your phone's settings." : "Alerts are still off"); return false; }
@@ -34,7 +34,7 @@ export async function unfollow(sid) { try { const e = await endpoint(); if (e &&
 const flip = (k, name, note, yes) => `<li><label class="row"><span class="grow"><b>${name}</b>${note ? `<small>${note}</small>` : ""}</span><input class="switch" type="checkbox" role="switch" data-alert="${k}"${yes ? " checked" : ""}></label></li>`;
 export function box() {
   if (!can) return apple ? `<h2 class="head">Alerts</h2><div class="panel row">${icon.bell}<span class="grow"><b>One step first</b><small>Add Nod to your Home Screen, open it from there, and alerts can be turned on here.</small></span></div>` : "";
-  const a = get(), yes = on(); return `<h2 class="head">Alerts</h2><ul class="panel rows">${flip("on", "Alerts on this phone", yes ? "" : Notification.permission === "denied" ? "Blocked. Allow them for Nod in your phone's settings" : "Off", yes)}${yes ? flip("slips", "My slips", "Every match that lands, and how it ends", a.slips) + flip("fifty", "One Fifty", "When it's ready, in the morning", a.fifty) + flip("six", "The Six", "When it's ready, in the morning", a.six) + flip("people", "People", me ? "A new follower, or a slip for you" : "Needs a profile", a.people) : ""}</ul>`;
+  const a = get(), yes = on(); return `<h2 class="head">Alerts</h2><ul class="panel rows">${flip("on", "Alerts on this phone", yes ? "" : Notification.permission === "denied" ? "Blocked. Allow them for Nod in your phone's settings" : "Off", yes)}${yes ? flip("slips", "My slips", "Every match that lands, and how it ends", a.slips) + flip("fifty", "One Fifty", "When it's ready, in the morning", a.fifty) + flip("six", "The Six", "When it's ready, in the morning", a.six) + flip("people", "People", me ? "A new follower, or a slip for you" : "Needs a profile", a.people) + flip("news", "From Nod", "Something new, now and then", a.news) : ""}</ul>`;
 }
 // once, right after the first slip is saved: the moment it makes sense
 export const worth = () => can && !on() && Notification.permission === "default" && !store.get("alertsAsked", 0);

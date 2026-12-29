@@ -1,0 +1,74 @@
+// THE OWNER'S APP, its server. One owner, one password, and nothing here answers anybody else. It lives on an address of its own, apart from Nod,
+// so that nothing that could ever go wrong in Nod's pages can reach it. What it knows and does is people/desk.js.
+import { file } from "../../../people/alerts.js"; import { drain, identity, known, phone } from "../../../people/push.js";
+import { forget, health, mark, setMark, today, wayBack } from "../../../people/desk.js";
+const DAY = 864e5, now = () => Date.now(), KEY = /^[0-9a-f]{64}$/, LONG = 60 * DAY;
+class No extends Error { constructor(status, text) { super(text); this.status = status; } }
+const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join(""), random = (n) => hex(crypto.getRandomValues(new Uint8Array(n))), sha = async (s) => hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
+const same = (a, b) => { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; }, cookie = (t, age = LONG / 1e3) => `__Host-desk=${t}; Path=/; Max-Age=${age}; Secure; HttpOnly; SameSite=Strict`;
+const one = (db, q, ...x) => db.prepare(q).bind(...x).first(), all = async (db, q, ...x) => (await db.prepare(q).bind(...x).all()).results, run = (db, q, ...x) => db.prepare(q).bind(...x).run();
+async function calm(db, k, n, ms, text) { const t = now(); if ((await one(db, "SELECT count(*) n FROM tries WHERE k = ? AND at > ?", k, t - ms)).n >= n) throw new No(429, text); await run(db, "INSERT INTO tries (k, at) VALUES (?, ?)", k, t); }
+const lock = async (key) => { const salt = random(16); return { salt, hash: await sha(salt + key) }; };
+async function right(env, ip, key) { await calm(env.DB, `desk ${ip}`, 8, 15 * 6e4, "Too many tries. Wait 15 minutes."); await calm(env.DB, "desk", 200, 36e5, "Too many tries. Wait an hour."); const o = await mark(env.DB, "owner"); if (!o || !KEY.test(key || "") || !same(await sha(o.salt + key), o.hash)) throw new No(403, "Wrong password"); await run(env.DB, "DELETE FROM tries WHERE k = ?", `desk ${ip}`); }
+async function enter(env, from) { const t = random(32); await run(env.DB, "INSERT INTO desk (token, phone, made, seen) VALUES (?1, ?2, ?3, ?3)", await sha(t), String(from || "").replace(/[^\w ,]/g, "").slice(0, 40), now()); return cookie(t); }
+const find = async (db, name) => { const u = await one(db, "SELECT id, name, hidden, made FROM users WHERE key = ?", String(name || "").toLowerCase()); if (!u) throw new No(404, "Nobody has that name"); return u; };
+
+const DOOR = {
+  "GET who": async ({ env, me }) => ({ in: !!me, set: !!(await mark(env.DB, "owner")) }),
+  // the first time: a link that works once, until it is used or a week has passed. The password is chosen by the owner, on the owner's phone.
+  "POST claim": async ({ env, body, ip }) => {
+    await calm(env.DB, `claim ${ip}`, 10, 36e5, "Too many tries. Wait an hour."); const c = await mark(env.DB, "claim"); if (!c || c.until < now() || !KEY.test(body.token || "") || !same(await sha(body.token), c.h)) throw new No(403, "This link has been used or is too old");
+    if (!KEY.test(body.key || "")) throw new No(400, "Something is off with that password"); if (!(await run(env.DB, "DELETE FROM marks WHERE k = 'claim' AND v = ?", JSON.stringify(c))).meta.changes) throw new No(403, "This link has been used or is too old");
+    await setMark(env.DB, "owner", await lock(body.key)); await env.DB.batch([env.DB.prepare("DELETE FROM desk"), env.DB.prepare("DELETE FROM subs WHERE prefs = 'desk'")]); return { in: true, _cookie: await enter(env, body.phone) };
+  },
+  "POST in": async ({ env, body, ip }) => { await right(env, ip, body.key); return { in: true, _cookie: await enter(env, body.phone) }; },
+};
+const OWNER = {
+  "POST out": async ({ env, me, body }) => { if (body.endpoint) await run(env.DB, "DELETE FROM subs WHERE endpoint = ? AND prefs = 'desk'", String(body.endpoint)); if (body.all) await env.DB.batch([env.DB.prepare("DELETE FROM desk WHERE token != ?").bind(me.token), env.DB.prepare("DELETE FROM subs WHERE prefs = 'desk' AND endpoint != ?").bind(String(body.keep || ""))]); else await run(env.DB, "DELETE FROM desk WHERE token = ?", me.token); return body.all ? { ok: true } : { in: false, _cookie: cookie("", 0) }; },
+  "POST password": async ({ env, me, body, ip }) => { await right(env, ip, body.old); if (!KEY.test(body.key || "")) throw new No(400, "Something is off with that password"); await setMark(env.DB, "owner", await lock(body.key)); await run(env.DB, "DELETE FROM desk WHERE token != ?", me.token); return { ok: true }; },
+  "GET now": async ({ env, me }) => {
+    let _cookie; if (now() - me.seen > DAY / 2) { await run(env.DB, "UPDATE desk SET seen = ? WHERE token = ?", now(), me.token); _cookie = cookie(me.raw); }
+    const t = now(), day = today(t), from = Date.parse(`${day}T00:00+01:00`), [h, r] = await Promise.all([health(env, t), env.DB.batch([
+      ["SELECT day, what, n FROM counts WHERE day > ? ORDER BY day", today(t - 30 * DAY)], ["SELECT date((made + 3600000) / 1000, 'unixepoch') day, count(*) n FROM users WHERE made > ? GROUP BY 1", t - 30 * DAY],
+      ["SELECT (SELECT count(*) FROM users) people, (SELECT count(*) FROM subs WHERE prefs != 'desk') alerts, (SELECT count(*) FROM follows) follows, (SELECT count(*) FROM sent WHERE made >= ?1) sent, (SELECT count(*) FROM desk) phones", from],
+      ["SELECT legs FROM slips WHERE day = ? ORDER BY made DESC LIMIT 400", day], ["SELECT said, place, phone, n, last FROM problems ORDER BY last DESC LIMIT 30"], ["SELECT k, v FROM marks WHERE k IN ('doors', 'news', 'wake')"]].map(([q, ...x]) => env.DB.prepare(q).bind(...x)))]);
+    const [c, joined, tot, slips, problems, marks] = r.map((x) => x.results), m = Object.fromEntries(marks.map((x) => [x.k, JSON.parse(x.v)])), by = {}, back = new Map();
+    for (const x of c) (by[x.day] ||= {})[x.what] = x.n; for (const x of joined) (by[x.day] ||= {}).join = x.n;
+    for (const s of slips) for (const l of JSON.parse(s.legs)) { const k = `${l.id}.${l.bet}`, b = back.get(k) || { say: l.say, home: l.home, away: l.away, odds: l.odds, result: l.result || null, n: 0 }; b.n++; back.set(k, b); }
+    const picks = (h.past?.days || []).map((d) => ({ day: d.day, fifty: d.fifty ? { result: d.fifty.result ?? null, odds: d.fifty.odds, say: d.fifty.legs.map((l) => l.say).join(" and ") } : null, six: [...d.picks, ...(d.more || [])].filter((p, i, a) => d.six?.includes(p.id) && a.findIndex((z) => z.id === p.id) === i).map((p) => ({ say: p.say, home: p.home, away: p.away, odds: p.odds, result: p.result })), sports: Object.entries(d.picks.reduce((o, p) => { const s = o[p.sport || "football"] ||= { won: 0, lost: 0, void: 0, open: 0 }; s[p.result || "open"]++; return o; }, {})) }));
+    return { day, days: by, total: tot[0], backing: [...back.values()].sort((a, b) => b.n - a.n).slice(0, 8), slips: slips.length, health: h.lines, problems, picks, card: h.board && { day: h.board.day, picks: h.board.picks.length, priced: h.board.priced }, doors: m.doors !== "closed", news: m.news || [], wake: m.wake && t - m.wake < 10 * 6e4 ? m.wake : null, _cookie };
+  },
+  "GET people": async ({ env, q, more }) => { const w = q.replace(/[^A-Za-z0-9_]/g, "").toLowerCase().slice(0, 16).replace(/_/g, "\\_"); return { people: await all(env.DB, `SELECT u.name, u.made, (SELECT max(seen) FROM sessions s WHERE s.user = u.id) seen, (SELECT count(*) FROM slips s WHERE s.user = u.id) slips FROM users u WHERE u.key LIKE ? ESCAPE '\\' ORDER BY ${w ? "length(u.key), u.key" : "u.id DESC"} LIMIT 51 OFFSET ?`, `${w}%`, more) }; },
+  "GET person": async ({ env, arg }) => {
+    const u = await find(env.DB, arg), r = await one(env.DB, "SELECT (SELECT max(seen) FROM sessions WHERE user = ?1) seen, (SELECT count(*) FROM slips WHERE user = ?1) slips, (SELECT count(*) FROM slips WHERE user = ?1 AND proved = 1 AND state = 'won') won, (SELECT count(*) FROM slips WHERE user = ?1 AND proved = 1 AND state = 'lost') lost, (SELECT count(*) FROM follows WHERE a = ?1) follows, (SELECT count(*) FROM follows WHERE b = ?1) followers, (SELECT count(*) FROM blocks WHERE b = ?1) blocked, (SELECT count(*) FROM sent WHERE a = ?1) sent, (SELECT count(*) FROM subs WHERE user = ?1) phones", u.id); return { person: { name: u.name, made: u.made, hidden: !!u.hidden, ...r } };
+  },
+  "POST code": async ({ env, body }) => { const u = await find(env.DB, body.name); await calm(env.DB, "desk code", 60, DAY, "Enough codes for today"); const code = await wayBack(env.DB, u.id, sha); await run(env.DB, "INSERT INTO notes (user, ref, title, body, url, made) VALUES (?, 'code', 'New recovery code', ?, '/#/you', ?)", u.id, "Nod's owner made you one. If you didn't ask for it, make a new one under Settings.", now()); return { code, name: u.name }; },
+  "POST remove": async ({ env, body }) => { const u = await find(env.DB, body.name); if (body.sure !== u.name) throw new No(400, "Type the name exactly"); await forget(env.DB, u.id); return { ok: true }; },
+  "POST say": async ({ env, body, soon }) => {
+    const t = (x, n) => String(x ?? "").replace(/\s+/g, " ").trim().slice(0, n), title = t(body.title, 50), text = t(body.body, 160); if (!title || !text) throw new No(400, "It needs a title and a message");
+    const old = await mark(env.DB, "news") || []; if (old.some((x) => x.title === title && x.body === text && now() - x.at < 36e5)) throw new No(409, "You've just sent that one"); await calm(env.DB, "desk say", 5, DAY, "Five a day is plenty. Try again tomorrow.");
+    const at = now(), say = JSON.stringify({ title, body: text, url: "/#/today", tag: "news" }), [a, b] = await env.DB.batch([env.DB.prepare("INSERT INTO outbox (sub, say, made) SELECT id, ?, ? FROM subs WHERE instr(',' || prefs || ',', ',news,') > 0").bind(say, at), env.DB.prepare("INSERT INTO notes (user, ref, title, body, url, made) SELECT id, ?, ?, ?, '/#/today', ? FROM users").bind(`news-${at}`, title, text, at)]);
+    await setMark(env.DB, "news", [{ title, body: text, at, phones: a.meta.changes, people: b.meta.changes }, ...old].slice(0, 10)); soon(drain(env, 30, true)); return { phones: a.meta.changes, people: b.meta.changes };
+  },
+  "POST doors": async ({ env, body }) => { await setMark(env.DB, "doors", body.open ? "open" : "closed"); return { doors: !!body.open }; },
+  "POST wake": async ({ env }) => { const w = await mark(env.DB, "wake"); if (w && now() - w < 10 * 6e4) throw new No(409, "It's already on its way"); await setMark(env.DB, "wake", now()); return { ok: true }; },
+  "POST clear": async ({ env }) => { await run(env.DB, "DELETE FROM problems"); return { ok: true }; },
+  "GET alertkey": async ({ env }) => ({ key: (await identity(env.DB)).pub }),
+  "POST alerts": async ({ env, body, soon }) => { const { endpoint, keys } = body.sub || {}; if (!known(endpoint, env.TRY) || String(endpoint).length > 900 || !/^[\w-]{80,100}$/.test(keys?.p256dh || "") || !/^[\w-]{16,40}$/.test(keys?.auth || "")) throw new No(400, "This browser can't take alerts");
+    const id = await phone(env.DB, body.sub, null, "desk"); if (body.hello) { await run(env.DB, "INSERT INTO outbox (sub, say, made) VALUES (?, ?, ?)", id, JSON.stringify({ title: "Alerts are on", body: "You'll hear if Nod needs you, and how the day went at ten at night.", url: "/#now", tag: "hello" }), now()); soon(drain(env, 5, true)); } return { ok: true }; },
+  "POST silence": async ({ env, body }) => { await run(env.DB, "DELETE FROM subs WHERE endpoint = ? AND prefs = 'desk'", String(body.endpoint)); return { ok: true }; },
+};
+
+export async function onRequest({ request, env, params, waitUntil }) {
+  const say = (x, status = 200, c) => new Response(JSON.stringify(x), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "X-Robots-Tag": "noindex", ...(c ? { "Set-Cookie": c } : {}) } });
+  try {
+    const [what, arg] = params.path || [], name = `${request.method} ${what}`, act = Object.hasOwn(DOOR, name) ? DOOR[name] : Object.hasOwn(OWNER, name) ? OWNER[name] : null, url = new URL(request.url); if (!act) return say({ error: "There is nothing here" }, 404);
+    let body = {}; if (request.method === "POST") {
+      const o = request.headers.get("Origin"); if (!o || new URL(o).host !== url.host || !/^application\/json/.test(request.headers.get("Content-Type") || "")) return say({ error: "Not from here" }, 403);
+      const t = await request.text(); if (t.length > 1e4) return say({ error: "Too big" }, 413); try { body = JSON.parse(t) || {}; } catch { return say({ error: "That can't be read" }, 400); }
+    }
+    const raw = /(?:^|;\s*)__Host-desk=([0-9a-f]{64})/.exec(request.headers.get("Cookie") || "")?.[1], token = raw && await sha(raw), s = token && await one(env.DB, "SELECT seen FROM desk WHERE token = ? AND seen > ?", token, now() - LONG), me = s ? { token, raw, seen: s.seen } : null;
+    if (Object.hasOwn(OWNER, name) && !me) return say({ error: "Sign in first" }, 401);
+    const { _cookie, ...out } = await act({ env, me, body, soon: (p) => waitUntil(p.catch((e) => console.error(e))), arg: arg && decodeURIComponent(arg), q: url.searchParams.get("q") || "", more: Math.max(0, Math.min(1e6, parseInt(url.searchParams.get("more")) || 0)), ip: request.headers.get("CF-Connecting-IP") || "here" }); return say(out, 200, _cookie);
+  } catch (e) { if (e instanceof No) return say({ error: e.message }, e.status); console.error(e); return say({ error: "Something went wrong. Try again." }, 500); }
+}

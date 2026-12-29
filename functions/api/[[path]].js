@@ -2,7 +2,8 @@
 // Two rules: a slip is always built from Nod's own card, never from what a phone claims it was; and only slips made before kick-off count.
 import { leg } from "../../public/js/names.js";
 import { file, settle, tell, told, tick, KINDS } from "../../people/alerts.js";
-import { drain, identity, known } from "../../people/push.js";
+import { drain, identity, known, phone } from "../../people/push.js";
+import { count, COUNTED, forget, mark, problem, wayBack } from "../../people/desk.js";
 
 const NAME = /^[A-Za-z0-9_]{3,16}$/, TAKEN = new Set(["nod", "admin", "support", "help", "official", "you", "me", "everyone", "sportybet"]), KEY = /^[0-9a-f]{64}$/;
 const DAY = 864e5, now = () => Date.now();
@@ -57,11 +58,14 @@ async function mine(env, me) {
 const DO = {
   /* anyone */
   "GET tick": ({ env }) => tick(env),
+  // how many, never who: a phone says "opened today", "a slip saved". Nothing about the phone or the person comes with it.
+  "POST hello": async ({ env, body, ip }) => { const w = [...new Set(Array.isArray(body.what) ? body.what : [])].filter((x) => COUNTED.includes(x)); if (w.length) { await calm(env.DB, `hello ${ip}`, 1500, DAY, "Enough for today"); await count(env.DB, w); } return { ok: true }; },
+  "POST oops": async ({ env, body, ip }) => { const t = (x, n) => String(x ?? "").replace(/\s+/g, " ").slice(0, n), said = t(body.said, 200), place = t(body.place, 80); if (said) { await calm(env.DB, `oops ${ip}`, 40, DAY, "Enough for today"); await problem(env.DB, (await sha(said + place)).slice(0, 16), { said, place, phone: t(body.phone, 40) }); } return { ok: true }; },
   "GET alertkey": async ({ env }) => ({ key: (await identity(env.DB)).pub }),
   // this phone wants alerts, and of these kinds. With a profile they are its owner's; without one, its own slips' and the day's picks.
   "POST alerts": async ({ env, me, body, ip }) => {
     const { endpoint, keys } = body.sub || {}, prefs = KINDS.filter((k) => body.prefs?.[k] !== false).join(); if (!known(endpoint, env.TRY) || String(endpoint).length > 900 || !/^[\w-]{80,100}$/.test(keys?.p256dh || "") || !/^[\w-]{16,40}$/.test(keys?.auth || "")) throw new No(400, "This browser can't take alerts");
-    await calm(env.DB, `alerts ${ip}`, 300, DAY, "Enough for today"); await run(env.DB, "INSERT INTO subs (endpoint, p256dh, auth, user, prefs, made) VALUES (?1, ?2, ?3, ?4, ?5, ?6) ON CONFLICT (endpoint) DO UPDATE SET p256dh = ?2, auth = ?3, user = ?4, prefs = ?5", endpoint, keys.p256dh, keys.auth, me?.id ?? null, prefs, now());
+    await calm(env.DB, `alerts ${ip}`, 300, DAY, "Enough for today"); await phone(env.DB, body.sub, me?.id ?? null, prefs);
     if (body.old && body.old !== endpoint) await run(env.DB, "DELETE FROM subs WHERE endpoint = ?", String(body.old)); return { ok: true };
   },
   "POST silence": async ({ env, body }) => { const s = await one(env.DB, "SELECT id FROM subs WHERE endpoint = ?", String(body.endpoint)); if (s) await env.DB.batch(["DELETE FROM watch WHERE sub = ?", "DELETE FROM outbox WHERE sub = ?", "DELETE FROM subs WHERE id = ?"].map((q) => env.DB.prepare(q).bind(s.id))); return { ok: true }; },
@@ -72,6 +76,7 @@ const DO = {
   "POST join": async ({ env, body, ip }) => {
     const { name, key } = body; if (!NAME.test(name || "")) throw new No(400, "3 to 16 letters, numbers or _"); if (!KEY.test(key || "")) throw new No(400, "Something is off with that password");
     if (TAKEN.has(name.toLowerCase())) throw new No(409, "That name is taken");
+    if (await mark(env.DB, "doors") === "closed") throw new No(403, "New profiles are paused for now. Nod works without one.");
     await calm(env.DB, `join ${ip}`, env.TRY ? 1e6 : 120, DAY, "Too many new profiles from here today. Try again tomorrow.");
     const [salt, hash] = await lock(key), r = await run(env.DB, "INSERT INTO users (name, key, salt, hash, made) VALUES (?, ?, ?, ?, ?) ON CONFLICT DO NOTHING", name, name.toLowerCase(), salt, hash, now());
     if (!r.meta.changes) throw new No(409, "That name is taken");
@@ -95,7 +100,7 @@ const DO = {
   },
   "GET me": async ({ env, me, token }) => {
     if (!me) return { me: null };
-    let _cookie; if (now() - me.seen > 7 * DAY) { await run(env.DB, "UPDATE sessions SET seen = ? WHERE token = ?", now(), await sha(token)); _cookie = cookie(token); }
+    let _cookie; if (now() - me.seen > DAY / 2) { await run(env.DB, "UPDATE sessions SET seen = ? WHERE token = ?", now(), await sha(token)); _cookie = cookie(token); }
     return { me: await mine(env, me), _cookie };
   },
   "GET s": async ({ env, me, arg }) => {
@@ -137,7 +142,7 @@ const MINE = {
   "GET circle": async ({ env, me }) => { const q = (x, y) => all(env.DB, `SELECT u.name, u.hidden, ${TALLY}, EXISTS (SELECT 1 FROM follows z WHERE z.a = ?1 AND z.b = u.id) following FROM follows f0 JOIN users u ON u.id = f0.${y} WHERE f0.${x} = ?1 ORDER BY f0.made DESC LIMIT 200`, me.id); return { follows: (await q("a", "b")).map(person), followers: (await q("b", "a")).map(person) }; },
   "POST follow": async ({ env, me, body, soon }) => {
     const u = await find(env.DB, body.name); if (u.id === me.id) throw new No(400, "That's you"); if (await blocked(env.DB, me.id, u.id)) throw new No(404, "Nobody has that name");
-    if (body.on) { await calm(env.DB, `follow ${me.id}`, 200, DAY, "Enough for today"); const r = await run(env.DB, "INSERT INTO follows (a, b, made) VALUES (?, ?, ?) ON CONFLICT DO NOTHING", me.id, u.id, now()), ref = `follow-${me.id}`; if (r.meta.changes && !await told(env, u.id, ref, 7 * DAY)) { await tell(env, u.id, "people", { ref, title: `${me.name} follows you`, body: "See their slips, or follow them back.", url: `/#/u/${me.name}` }); soon(drain(env, 10)); } } else await run(env.DB, "DELETE FROM follows WHERE a = ? AND b = ?", me.id, u.id);
+    if (body.on) { await calm(env.DB, `follow ${me.id}`, 200, DAY, "Enough for today"); const r = await run(env.DB, "INSERT INTO follows (a, b, made) VALUES (?, ?, ?) ON CONFLICT DO NOTHING", me.id, u.id, now()), ref = `follow-${me.id}`; if (r.meta.changes && !await told(env, u.id, ref, 7 * DAY)) { await tell(env, u.id, "people", { ref, title: `${me.name} follows you`, body: "See their slips, or follow them back.", url: `/#/u/${me.name}` }); soon(drain(env, 10, true)); } } else await run(env.DB, "DELETE FROM follows WHERE a = ? AND b = ?", me.id, u.id);
     return { ok: true };
   },
   "POST block": async ({ env, me, body }) => {
@@ -150,7 +155,7 @@ const MINE = {
     const s = await one(env.DB, "SELECT s.id, s.odds, s.legs FROM slips s WHERE s.id = ?", String(body.sid)); if (!s) throw new No(404, "That slip is gone");
     const to = [...new Set((Array.isArray(body.to) ? body.to : []).map(String))].slice(0, 20); if (!to.length) throw new No(400, "Pick someone first"); await calm(env.DB, `send ${me.id}`, 60, DAY, "That's enough sending for today");
     let n = 0; for (const name of to) { const u = await find(env.DB, name); if (u.id === me.id || await blocked(env.DB, me.id, u.id)) continue; const r = await run(env.DB, "INSERT INTO sent (slip, a, b, made) VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING", s.id, me.id, u.id, now()), k = JSON.parse(s.legs).length; if (r.meta.changes) await tell(env, u.id, "people", { ref: `sent-${s.id}-${me.id}`, title: `${me.name} sent you a slip`, body: `${k} ${k === 1 ? "match" : "matches"} at ${s.odds.toFixed(2)}. Tap to see it.`, url: `/#/s/${s.id}` }); n++; }
-    soon(drain(env, 25));
+    soon(drain(env, 25, true));
     if (!n) throw new No(404, "Nobody has that name"); return { sent: n };
   },
   "POST set": async ({ env, me, body }) => { await run(env.DB, "UPDATE users SET hidden = ? WHERE id = ?", body.hidden ? 1 : 0, me.id); return { me: await mine(env, { ...me, hidden: !!body.hidden }) }; },
@@ -158,10 +163,10 @@ const MINE = {
     await calm(env.DB, `password ${me.id}`, 10, 36e5, "Too many tries. Wait an hour."); await check(env.DB, me, body.old); if (!KEY.test(body.key || "")) throw new No(400, "Something is off with that password");
     const [salt, hash] = await lock(body.key); await env.DB.batch([env.DB.prepare("UPDATE users SET salt = ?, hash = ? WHERE id = ?").bind(salt, hash, me.id), env.DB.prepare("DELETE FROM sessions WHERE user = ? AND token != ?").bind(me.id, await sha(token))]); return { ok: true };
   },
-  "POST code": async ({ env, me }) => { const A = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", c = [...crypto.getRandomValues(new Uint8Array(16))].map((x) => A[x % A.length]).join(""); await run(env.DB, "UPDATE users SET code = ? WHERE id = ?", await sha(c), me.id); return { code: c.match(/.{4}/g).join("-") }; },
+  "POST code": async ({ env, me }) => ({ code: await wayBack(env.DB, me.id, sha) }),
   "POST delete": async ({ env, me, body }) => {
     await calm(env.DB, `password ${me.id}`, 10, 36e5, "Too many tries. Wait an hour."); await check(env.DB, me, body.key);
-    await env.DB.batch(["DELETE FROM notes WHERE user = ?1 OR ref = 'follow-' || CAST(?1 AS INTEGER) OR ref LIKE 'sent-%-' || CAST(?1 AS INTEGER)", "UPDATE subs SET user = NULL WHERE user = ?1", "DELETE FROM sent WHERE a = ?1 OR b = ?1 OR slip IN (SELECT id FROM slips WHERE user = ?1)", "DELETE FROM slips WHERE user = ?1", "DELETE FROM follows WHERE a = ?1 OR b = ?1", "DELETE FROM blocks WHERE a = ?1 OR b = ?1", "DELETE FROM sessions WHERE user = ?1", "DELETE FROM users WHERE id = ?1"].map((q) => env.DB.prepare(q).bind(me.id)));
+    await forget(env.DB, me.id);
     return { me: null, _cookie: cookie("", 0) };
   },
 };

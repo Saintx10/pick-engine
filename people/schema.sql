@@ -22,3 +22,7 @@ CREATE TABLE IF NOT EXISTS notes (id INTEGER PRIMARY KEY, user INTEGER NOT NULL,
 CREATE INDEX IF NOT EXISTS notes_user ON notes (user, made);
 CREATE TABLE IF NOT EXISTS marks (k TEXT PRIMARY KEY, v TEXT NOT NULL) WITHOUT ROWID;
 CREATE INDEX IF NOT EXISTS slips_open ON slips (state, made);
+-- The owner's side (people/desk.js, desk/). Counts per day, with no names and no phones in them; what went wrong on somebody's phone; the owner's own sign-ins.
+CREATE TABLE IF NOT EXISTS counts (day TEXT NOT NULL, what TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (day, what)) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS problems (k TEXT PRIMARY KEY, said TEXT NOT NULL, place TEXT NOT NULL, phone TEXT NOT NULL, n INTEGER NOT NULL, first INTEGER NOT NULL, last INTEGER NOT NULL) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS desk (token TEXT PRIMARY KEY, phone TEXT NOT NULL, made INTEGER NOT NULL, seen INTEGER NOT NULL) WITHOUT ROWID;

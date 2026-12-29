@@ -28,17 +28,24 @@ export async function signature(id, origin, at = Date.now()) {
 }
 
 // what waits is taken out in one go (so it is never sent twice), sealed and delivered. A phone that is gone is forgotten; a hiccup is tried again.
-export async function drain(env, n = 35) {
-  const rows = (await env.DB.prepare("DELETE FROM outbox WHERE id IN (SELECT id FROM outbox ORDER BY id LIMIT ?) RETURNING sub, say, made").bind(n).all()).results; if (!rows.length) return 0;
+export async function drain(env, n = 35, newest = false) {        // `newest`: something has just happened and shouldn't stand in line
+  const rows = (await env.DB.prepare(`DELETE FROM outbox WHERE id IN (SELECT id FROM outbox ORDER BY ${newest ? "made DESC, id DESC" : "id"} LIMIT ?) RETURNING sub, say, made`).bind(n).all()).results; if (!rows.length) return 0;
   const id = await identity(env.DB), to = new Map((await env.DB.prepare(`SELECT id, endpoint, p256dh, auth FROM subs WHERE id IN (${[...new Set(rows.map((r) => r.sub))].join()})`).all()).results.map((s) => [s.id, s])), signed = {}, gone = new Set(), back = []; let sent = 0;
   await Promise.all(rows.map(async (r) => {
     const s = to.get(r.sub); if (!s) return; const origin = new URL(s.endpoint).origin;
+    let shut; try { shut = await seal(r.say, s.p256dh, s.auth); } catch { gone.add(s.id); return; }        // a lock that can't be closed never will be
     try {
       const x = JSON.parse(r.say), a = await (signed[origin] ||= signature(id, origin)), tag = String(x.tag || "").replace(/[^\w-]/g, "").slice(0, 32);
-      const q = await fetch(s.endpoint, { method: "POST", headers: { Authorization: a, "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream", TTL: "43200", Urgency: "high", ...(tag ? { Topic: tag } : {}) }, body: await seal(r.say, s.p256dh, s.auth) });
+      const q = await fetch(s.endpoint, { method: "POST", headers: { Authorization: a, "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream", TTL: "43200", Urgency: "high", ...(tag ? { Topic: tag } : {}) }, body: shut });
       if (q.ok) sent++; else if (q.status === 404 || q.status === 410) gone.add(s.id); else { console.warn("alert refused", q.status, origin, (await q.text()).slice(0, 160)); if (q.status === 429 || q.status >= 500) back.push(r); }
     } catch (e) { console.warn("alert failed", origin, e.message); back.push(r); }
   }));
   const again = back.filter((r) => Date.now() - r.made < 3 * 36e5), jobs = [...again.map((r) => env.DB.prepare("INSERT INTO outbox (sub, say, made) VALUES (?, ?, ?)").bind(r.sub, r.say, r.made)), ...[...gone].flatMap((s) => [env.DB.prepare("DELETE FROM subs WHERE id = ?").bind(s), env.DB.prepare("DELETE FROM watch WHERE sub = ?").bind(s)])];
   if (jobs.length) await env.DB.batch(jobs); return sent;
+}
+
+// a phone that wants alerts. A new one starts clean: it may have been given the place of one that left, and nothing meant for that one is its business.
+export async function phone(db, { endpoint, keys }, user, prefs) {
+  const t = Date.now(), r = await db.prepare("INSERT INTO subs (endpoint, p256dh, auth, user, prefs, made) VALUES (?1, ?2, ?3, ?4, ?5, ?6) ON CONFLICT (endpoint) DO UPDATE SET p256dh = ?2, auth = ?3, user = ?4, prefs = ?5 RETURNING id, made").bind(endpoint, keys.p256dh, keys.auth, user, prefs, t).first();
+  if (r.made === t) await db.batch(["DELETE FROM outbox WHERE sub = ? AND made < ?", "DELETE FROM watch WHERE sub = ? AND ? > 0"].map((q) => db.prepare(q).bind(r.id, t))); return r.id;
 }

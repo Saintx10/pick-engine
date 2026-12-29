@@ -1,0 +1,74 @@
+"""The owner's app on real screens: the first link, every page, every button, then signed out. python tests/desk.py [folder for pictures] (needs tests/people.sh running)"""
+import datetime, hashlib, json, random, re, secrets, sqlite3, sys, time
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+
+SHOTS, B, N = Path(sys.argv[1]) if len(sys.argv) > 1 else None, "http://localhost:8798/", "http://localhost:8799/"
+DB = next(p for p in Path(Path("/tmp/nod-try").read_text().strip(), "v3/d1/miniflare-D1DatabaseObject").glob("*.sqlite") if re.fullmatch(r"[0-9a-f]+", p.stem))
+RUNS = {"workflow_runs": [{"name": "Through the day", "status": s, "conclusion": c, "run_started_at": "2026-12-29T00:00:18Z", "updated_at": "2026-12-29T00:02:40Z"} for s, c in [("in_progress", None), ("completed", "success"), ("completed", "failure")]]}
+
+
+def sql(q, *x):
+    d = sqlite3.connect(DB, timeout=10); r = d.execute(q, x).fetchall(); d.commit(); d.close(); return r
+
+
+def main():
+    bad, t, tag = [], int(time.time() * 1000), secrets.token_hex(2); token = secrets.token_hex(32); random.seed(4)
+    for q in ("DELETE FROM marks WHERE k NOT IN ('identity')", "DELETE FROM desk", "DELETE FROM tries", "DELETE FROM problems", "DELETE FROM counts", "DELETE FROM users", "DELETE FROM sessions", "DELETE FROM slips", "DELETE FROM follows", "DELETE FROM notes"): sql(q)
+    sql("INSERT INTO marks VALUES ('claim', ?)", json.dumps({"h": hashlib.sha256(token.encode()).hexdigest(), "until": t + 10**7}, separators=(",", ":")))
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(executable_path="/usr/bin/google-chrome"); mk = lambda w=390, h=844, s="dark": b.new_context(viewport={"width": w, "height": h}, color_scheme=s, timezone_id="Africa/Lagos", device_scale_factor=2)
+        def page(c):
+            c.route("https://api.github.com/**", lambda r: r.fulfill(json=RUNS, headers={"Access-Control-Allow-Origin": "*"})); c.grant_permissions(["clipboard-read", "clipboard-write"]); g = c.new_page(); g.set_default_timeout(12000); g.on("pageerror", lambda e: bad.append(str(e))); g.on("console", lambda m: m.type == "error" and "8798" in m.location.get("url", "8798") and not re.search("INTERNET_DISCONNECTED|status of 4(00|01|03|04|09)", m.text) and bad.append(m.text)); return g
+        def snap(g, n):
+            assert g.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"{n}: wider than the screen"
+            if SHOTS: g.wait_for_timeout(250); g.screenshot(path=str(SHOTS / f"d-{n}.png"), full_page="full" in n)
+        go = lambda g, p: (g.evaluate(f"location.hash = '{p}'"), g.wait_for_timeout(350)); c = mk(); g = page(c)
+
+        # no link, not set up; then the link: too short, not the same, then in
+        g.goto(B); expect(g.locator("h1")).to_have_text("Nod desk"); expect(g.locator("main")).to_contain_text("isn't set up"); g.goto(f"{B}#claim={token}"); g.reload(); g.wait_for_selector("[name=again]"); snap(g, "claim")
+        g.fill("[name=pass]", "short"); g.fill("[name=again]", "short"); g.click(".btn"); assert not g.evaluate("document.querySelector('form').checkValidity()"); g.fill("[name=pass]", "a long password"); g.fill("[name=again]", "a long passwort"); g.click(".btn"); expect(g.locator(".wrong")).to_contain_text("aren't the same"); g.fill("[name=again]", "a long password"); g.click(".btn"); g.wait_for_selector(".globe"); assert "claim" not in g.url; snap(g, "empty-full")
+        for p in ("people", "picks", "health", "me"): go(g, p); snap(g, f"empty-{p}")
+
+        # a busy fortnight
+        for i in range(14):
+            d = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=1, days=i - 13)).date().isoformat(); n = 6 + i * 4 + random.randint(0, 9)
+            for k, v in dict(open=n, new=n // 5, app=n // 3, file=n // 7, slip=n // 2, climb=n // 9).items(): sql("INSERT INTO counts VALUES (?, ?, ?) ON CONFLICT DO UPDATE SET n = excluded.n", d, k, v) if v else None
+        for i in range(60): sql("INSERT INTO users (name, key, salt, hash, made) VALUES (?, ?, 'x', 'x', ?) ON CONFLICT DO NOTHING", *([f"{['tobi', 'kemi', 'zee', 'dayo'][i % 4]}_{tag}{i}"] * 2), t - i * 9 * 36 * 10**5)
+        sql("INSERT INTO problems VALUES ('k', ?, 'app.js:12', 'Android, Samsung', 3, ?, ?)", "<b onclick=x>Cannot read</b> properties of undefined (reading 'legs')", t, t)
+        board = g.request.get(f"{N}board.json").json(); mate = page(mk()); mate.goto(N); mate.wait_for_selector("#guide[open]")
+        for p in [p for p in board["picks"] if p.get("claims") and datetime.datetime.fromisoformat(p["kickoff"]).timestamp() * 1000 > t][:4]: mate.request.post(f"{N}api/share", data={"legs": [[p["id"], p["claims"][0]["bet"]]]})
+        go(g, "now"); g.reload(); g.wait_for_selector(".globe"); g.wait_for_timeout(300); snap(g, "now"); snap(g, "now-full"); assert g.locator(".stat").count() == 7
+        g.click("[data-k=open]"); g.wait_for_selector("#sheet .bars.tall"); g.click("#sheet .bars.tall button:nth-child(28)"); assert g.locator("#sheet [aria-pressed=true]").count() == 1; snap(g, "stat"); g.click("#sheet [data-do=shut]")
+
+        # people: search, open one, a way back in, remove one (only with the name typed right), the door
+        go(g, "people"); assert g.locator("#folk li").count() == 50; g.click("text=Show more"); expect(g.locator("#folk li")).to_have_count(sql("SELECT count(*) FROM users")[0][0]); snap(g, "people"); name = f"kemi_{tag}1"; g.fill("#q", name.upper()); expect(g.locator("#folk li").first).to_contain_text(name); assert g.evaluate("document.activeElement.id") == "q"
+        g.fill("#q", "nobody_here"); expect(g.locator("#folk")).to_contain_text("Nobody has that name"); g.fill("#q", name); expect(g.locator("#folk li").first).to_contain_text(name); g.locator("#folk a").first.click(); g.wait_for_selector("table"); snap(g, "person")
+        g.click("[data-do=code]"); g.click("[data-do=code-now]"); code = g.inner_text(".code"); assert re.fullmatch(r"(\w{4}-){3}\w{4}", code); snap(g, "code"); g.click("[data-do=copy]"); expect(g.locator("#toast")).to_have_text("Copied"); assert g.evaluate("navigator.clipboard.readText()") == code; g.click("#sheet [data-do=shut]")
+        g.click("[data-do=remove]"); g.fill("[name=sure]", "kemi"); g.click(".btn.bad"); expect(g.locator(".wrong")).to_contain_text("exactly"); snap(g, "remove"); g.fill("[name=sure]", name); g.click(".btn.bad"); g.wait_for_url("**#people"); expect(g.locator("#toast")).to_contain_text("is gone"); assert not sql("SELECT 1 FROM users WHERE name = ?", name)
+        g.click("label:has(#doors)"); expect(g.locator("#toast")).to_contain_text("paused"); expect(g.locator("label:has(#doors)")).to_contain_text("Paused"); assert "closed" in sql("SELECT v FROM marks WHERE k = 'doors'")[0][0]; g.click("label:has(#doors)"); expect(g.locator("#toast")).to_contain_text("open")
+
+        # picks, health, telling everyone, the lock
+        go(g, "picks"); g.locator("details").nth(1).locator("summary").click(); snap(g, "picks-full"); go(g, "health"); g.wait_for_selector("text=The robot's last runs"); expect(g.locator("main")).to_contain_text("Failed"); assert not g.locator("main b b").count(); snap(g, "health-full")
+        g.click("[data-do=wake]"); expect(g.locator("#toast")).to_contain_text("five minutes"); expect(g.locator("[data-do=wake]")).to_be_disabled(); g.click("[data-do=clear]"); expect(g.locator("main")).to_contain_text("None. When")
+        go(g, "now"); g.click("[data-do=say]"); g.fill("[name=title]", "Tennis is <here>"); g.fill("[name=body]", "Every match, every day."); snap(g, "say"); g.click("#sheet .btn"); expect(g.locator("#sheet")).to_contain_text("Tennis is <here>"); snap(g, "say-sure"); g.click("#sheet [data-do=say]"); assert g.input_value("[name=title]") == "Tennis is <here>"; g.click("#sheet .btn"); g.click("[data-do=say-now]"); expect(g.locator("#toast")).to_contain_text("Sent to"); go(g, "me"); expect(g.locator("main")).to_contain_text("Tennis is <here>"); snap(g, "me")
+        g.click("[data-do=install]"); expect(g.locator("#sheet")).to_contain_text("Add to Home screen"); g.click("#sheet [data-do=shut]"); g.click("[data-do=password]"); g.fill("[name=old]", "wrong one"); g.fill("[name=pass]", "another long one"); g.fill("[name=again]", "another long one"); g.click("#sheet .btn"); expect(g.locator("#sheet .wrong")).to_have_text("Wrong password"); g.fill("[name=old]", "a long password"); g.click("#sheet .btn"); expect(g.locator("#toast")).to_contain_text("Password changed")
+        g.click("[data-do=out]"); g.wait_for_selector("[data-form=in]"); snap(g, "in"); g.fill("[name=pass]", "a long password"); g.click(".btn"); expect(g.locator(".wrong")).to_have_text("Wrong password"); g.fill("[name=pass]", "another long one"); g.click(".btn"); g.wait_for_selector(".globe, table, .panel"); go(g, "now"); g.wait_for_selector(".globe")
+
+        # Nod itself: a phone is counted once a day; what breaks there arrives here; paused profiles say so
+        was = lambda k: (sql("SELECT n FROM counts WHERE what = ? ORDER BY day DESC LIMIT 1", k) or [[0]])[0][0]; o, w, s = was("open"), was("new"), was("slip"); m = page(mk()); m.context.add_init_script("window.counted = 1"); m.goto(N); m.wait_for_selector("#guide[open]"); m.wait_for_timeout(700); m.click("text=Skip"); m.reload(); m.wait_for_timeout(1200); assert (was("open"), was("new")) == (o + 1, w + 1), (o, w, was("open"), was("new"))
+        m.goto(N + "#/tailor"); m.click("[data-odds='3']"); m.click("[data-keep]"); m.wait_for_timeout(600); assert was("slip") == s + 1; boom = "import('/js/pulse.js').then(() => setTimeout(() => { const e = new Error('Made up fault'); e.stack = 'Error\\n at x (http://localhost:8799/js/tailor.js:7:1)'; throw e; }))"
+        m.evaluate(boom); m.wait_for_timeout(700); assert sql("SELECT place, n FROM problems WHERE said = 'Made up fault'") == [("tailor.js:7", 1)], sql("SELECT * FROM problems"); bad[:] = [x for x in bad if "Made up" not in x]
+
+        # every page, light and dark, small and large
+        cookies = [x for x in c.cookies() if "desk" in x["name"]]
+        for w, h, s in [(320, 640, "light"), (390, 844, "light"), (820, 1180, "dark"), (1440, 900, "light")]:
+            z = mk(w, h, s); z.add_cookies(cookies); g2 = page(z); g2.goto(B); g2.wait_for_selector(".globe")
+            for p in ("now", "people", "picks", "health", "me"): go(g2, p); snap(g2, f"{w}{s}-{p}")
+            z.close()
+        c.set_offline(True); g.reload(); expect(g.locator("h1")).to_have_text("No connection"); c.set_offline(False); g.click("#retry"); g.wait_for_selector(".globe"); b.close()
+    assert not bad, bad
+    print("the owner's app works, and nothing broke")
+
+
+main()

@@ -94,6 +94,9 @@ Good judgement is not proof of a profit: past prices have not shown one.
 Alerts: `people/alerts.js` decides what to say and to whom, `people/push.js` seals and sends it, `public/js/alerts.js` is the switches on the phone. Every five minutes
 the alarm knocks on `/api/tick`, which reads new results and sends what is waiting.
 
+The owner's app is `desk/`, a Cloudflare Pages project of its own on its own address, with one password and no way in from Nod. `people/desk.js` is what it knows:
+counts per day (never who), whether everything is running, and what may be done. Nod tells it things through `public/js/pulse.js`.
+
 Cloudflare (`alarm/index.js`, `wrangler.jsonc`) starts the night run at 00:10 and 09:10 Lagos and the final looks on time. GitHub's own
 timers are only a backup: they can be hours late. `app/build.sh` must stay: Cloudflare runs it before every deploy.
 
@@ -110,6 +113,8 @@ timers are only a backup: they can be hours late. `app/build.sh` must stay: Clou
     node --test tests/people.test.mjs # the profile server, tried like a stranger would
     python tests/friends.py           # two mates and a stranger, on real screens
     python tests/alerts.py            # the alert switches, and an alert arriving
+    node --test tests/desk.test.mjs   # the owner's app: breaking in, then using it
+    python tests/desk.py              # the owner's app on real screens
     node tests/alerts.mjs             # a real alert, sent and received through Mozilla's own service
 
 `store/people/`, `store/prices.csv` and `store/offers/` only ever grow. Never delete them.
