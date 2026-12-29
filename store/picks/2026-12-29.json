@@ -5696,7 +5696,8 @@
       "Over 0.5"
      ],
      "odds": 1.11,
-     "weight": 189
+     "weight": 189,
+     "result": "won"
     },
     {
      "bet": "goals_over15",
@@ -5708,7 +5709,8 @@
       "Over 1.5"
      ],
      "odds": 1.18,
-     "weight": 288
+     "weight": 288,
+     "result": "won"
     },
     {
      "bet": "h1_over05",
@@ -5720,7 +5722,8 @@
       "Over 0.5"
      ],
      "odds": 1.27,
-     "weight": 375
+     "weight": 375,
+     "result": "won"
     },
     {
      "bet": "sot_over75",
@@ -5732,7 +5735,8 @@
       "Over 7.5"
      ],
      "odds": 1.17,
-     "weight": 445
+     "weight": 445,
+     "result": "won"
     },
     {
      "bet": "home_either",
@@ -5744,7 +5748,8 @@
       "Yes"
      ],
      "odds": 1.33,
-     "weight": 470
+     "weight": 470,
+     "result": "won"
     },
     {
      "bet": "both",
@@ -5756,7 +5761,8 @@
       "Yes"
      ],
      "odds": 1.61,
-     "weight": 548
+     "weight": 548,
+     "result": "won"
     },
     {
      "bet": "goal_each_half",
@@ -5768,7 +5774,8 @@
       "Yes"
      ],
      "odds": 1.52,
-     "weight": 575
+     "weight": 575,
+     "result": "won"
     },
     {
      "bet": "first_home",
@@ -5780,7 +5787,8 @@
       "Home"
      ],
      "odds": 1.54,
-     "weight": 617
+     "weight": 617,
+     "result": "lost"
     },
     {
      "bet": "shots_over245",
@@ -5792,7 +5800,8 @@
       "Over 24.5"
      ],
      "odds": 1.29,
-     "weight": 662
+     "weight": 662,
+     "result": "won"
     }
    ],
    "clubs": {
@@ -5851,8 +5860,8 @@
     "h": "Vangelis Pavlidis",
     "a": "Luis Suárez"
    },
-   "result": null,
-   "final": null,
+   "result": "won",
+   "final": "3-1",
    "made": "2026-12-29T00:16+01:00",
    "late": {
     "stands": true,
