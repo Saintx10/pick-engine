@@ -66,6 +66,9 @@ def espn(board, minute):
     return answer
 
 
+QUIET = "const T=Math.floor((Date.now()+36e5)/864e5);localStorage.getItem('nod.nudge')||localStorage.setItem('nod.nudge',JSON.stringify({day:T,saved:{n:1,at:T}}));"      # already asked today, so the other tests aren't interrupted
+
+
 def quiet_day(b):
     return {**b, "picks": [], "features": {"six": [], "fifty": None}}
 
@@ -84,7 +87,7 @@ def main():
 
         def phone(board, at="14:45", size=(390, 844), look=None, new=False, app=False, **k):
             c = chrome.new_context(viewport={"width": size[0], "height": size[1]}, timezone_id="Africa/Lagos", permissions=["clipboard-read", "clipboard-write"], **{"service_workers": "block", **k})
-            c.add_init_script(f"const D=Date,skew=D.parse('{DAY}T{at}+01:00')-D.now();Date=class extends D{{constructor(...a){{a.length?super(...a):super(D.now()+skew)}}static now(){{return D.now()+skew}}}};delete Navigator.prototype.share;" + ("" if new else "localStorage.getItem('nod.guided')||localStorage.setItem('nod.guided','1');") + (f"localStorage.getItem('nod.look')||localStorage.setItem('nod.look',JSON.stringify({json.dumps(look)}));" if look else "") + ("sessionStorage.setItem('nod.app','1');" if app else ""))
+            c.add_init_script(f"const D=Date,skew=D.parse('{DAY}T{at}+01:00')-D.now();Date=class extends D{{constructor(...a){{a.length?super(...a):super(D.now()+skew)}}static now(){{return D.now()+skew}}}};delete Navigator.prototype.share;" + QUIET + ("" if new else "localStorage.getItem('nod.guided')||localStorage.setItem('nod.guided','1');") + (f"localStorage.getItem('nod.look')||localStorage.setItem('nod.look',JSON.stringify({json.dumps(look)}));" if look else "") + ("sessionStorage.setItem('nod.app','1');" if app else ""))
             c.route("**/api/**", lambda r: r.fulfill(json={"me": None}) if r.request.url.endswith("/me") else r.fulfill(status=503, json={"error": "Not now"}))
             if board:
                 c.route("**/board.json", lambda r: r.fulfill(json=board)); c.route("**/results.json", lambda r: r.fulfill(json=results(board)))
@@ -147,11 +150,22 @@ def main():
         g = phone(BOARD, app=True); assert not g.locator("a[href='/nod.apk'], .getbox").count(); g.click("#you"); assert "Get the app" not in g.inner_text("main"); g.click("#getapp"); g.wait_for_timeout(200); assert "One pick for every match" in g.evaluate("navigator.clipboard.readText()")
 
         # the guide: once, skippable, there again when asked for; never in front of a slip someone sent
-        g = phone(BOARD, new=True); g.wait_for_selector("#guide[open]"); g.click("text=Skip"); assert not g.locator("#guide[open]").count(); g.reload(); g.wait_for_selector(".hero"); g.wait_for_timeout(300); assert not g.locator("#guide[open]").count()
+        g = phone(BOARD, new=True); g.wait_for_selector("#guide[open]"); g.click("text=Skip"); assert g.locator("[data-do=guide-join]").count(), "skipping lands on the profile, once"; g.click("#guide >> text=Not now"); assert not g.locator("#guide[open]").count(); g.reload(); g.wait_for_selector(".hero"); g.wait_for_timeout(300); assert not g.locator("#guide[open]").count()
         g.click("#you"); g.click("[data-do=guide]"); [g.click("[data-do=guide-next]") for _ in range(4)]; g.click("[data-do=guide-join]"); g.wait_for_selector("#sheet[open] form")
         for size in ((320, 568), (844, 390), (1440, 900)):
             g = phone(BOARD, new=True, size=size)
             for i in range(5): g.wait_for_timeout(350); snap(g, f"guide-{size[0]}-{i}"); r = g.locator("#guide .foot .btn").first.bounding_box(); assert r["y"] + r["height"] <= size[1], "the guide's button is on the screen"; i < 4 and g.click("[data-do=guide-next]")
+
+        # the nudges. A profile: at the top, on a strip that can be put away, after a saved slip, and in a quiet moment, once a day. The app: only on the website, only on a phone, never again once downloaded
+        droid, state = "Mozilla/5.0 (Linux; Android 14) Chrome/130 Mobile", lambda g: g.evaluate("JSON.parse(localStorage['nod.nudge'] || '{}')"); ago = lambda g, **k: (g.evaluate("(x) => localStorage.setItem('nod.nudge', JSON.stringify(x))", k), g.reload(), g.wait_for_selector(".hero"))
+        g = phone(BOARD, user_agent=droid); today = g.evaluate("Math.floor((Date.now() + 36e5) / 864e5)"); assert g.inner_text("#you") == "Join" and "Make your profile" in g.inner_text(".tip"); g.click("[data-do=tip-off]"); assert "Get the Nod app" in g.inner_text(".tip"); g.click("[data-do=tip-off]"); assert not g.locator(".tip").count(); g.reload(); g.wait_for_selector(".hero"); assert not g.locator(".tip").count()
+        ago(g, joinOff=today - 3, appOff=today - 2); assert "Make your profile" in g.inner_text(".tip"); g.click("[data-do=tip-off]"); ago(g, day=today - 1, join={"n": 1, "at": today - 1}, app={"n": 0, "at": 0}); g.wait_for_timeout(30000); assert not g.locator("#sheet[open]").count(), "not in the first half minute"
+        g.wait_for_selector("#sheet[open] a[download]", timeout=25000); snap(g, "nudge-app"); assert state(g)["day"] == today; g.click("#sheet >> text=Not now"); g.wait_for_timeout(12000); assert not g.locator("#sheet[open]").count(), "once a day"
+        g.click("#getapp"); g.evaluate("document.querySelector('#sheet a[download]').addEventListener('click', (e) => e.preventDefault())"); g.click("#sheet a[download]"); g.wait_for_selector("text=Now install it"); snap(g, "nudge-steps"); g.click("text=Got it"); assert state(g)["got"] == 1; g.evaluate("(d) => { const n = JSON.parse(localStorage['nod.nudge']); n.joinOff = d; delete n.appOff; localStorage['nod.nudge'] = JSON.stringify(n); }", today); g.reload(); g.wait_for_selector(".hero"); assert not g.locator(".tip").count(), "downloaded: enough about the app"
+        n = lambda x: g.evaluate("(x) => { localStorage['nod.nudge'] = JSON.stringify(x); return import('/js/nudge.js').then((m) => { const h = m.next(); return h && (h[0].includes('ask-join') ? 'join' : 'app'); }); }", x)
+        for x, want in (({}, "join"), ({"day": today}, None), ({"join": {"n": 1, "at": today}}, "app"), ({"join": {"n": 2, "at": today - 2}, "got": 1}, None), ({"join": {"n": 2, "at": today - 3}, "got": 1}, "join"), ({"join": {"n": 3, "at": today - 6}, "got": 1}, None), ({"join": {"n": 4, "at": today - 99}, "app": {"n": 4, "at": today - 99}}, None)): assert n(x) == want, (x, want)
+        g.evaluate("localStorage.removeItem('nod.nudge')"); g.click("nav a[href='#/tailor']"); g.click("[data-odds='3']"); g.click("[data-keep]"); g.wait_for_selector("#sheet[open] [data-do=ask-join]"); assert "this phone only" in g.inner_text("#sheet"); g.click("#sheet >> text=Not now"); g.click("nav a[href='#/history']"); g.wait_for_selector(".tip [data-do=ask-join]"); snap(g, "nudge-keep"); g.click(".tip .mini"); g.wait_for_selector("#sheet[open] form")
+        g = phone(BOARD, app=True, user_agent=droid); assert g.inner_text("#you") == "Join"; g.click("[data-do=tip-off]"); assert not g.locator(".tip, a[download]").count(), "inside the app nobody is told to get it"
 
         # Climb: his own example, typed goals, silly numbers, then up two steps, a void, and down
         won = lambda r: [{**p, "result": r, "final": "2-1", "claims": [{**c, "result": r} for c in p.get("claims") or []]} for p in BOARD["picks"]]

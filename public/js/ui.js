@@ -83,6 +83,7 @@ export function toast(t, does) {                            // `does`: [what the
   e.classList.add("on"); clearTimeout(gone); gone = setTimeout(() => e.classList.remove("on"), does ? 5e3 : 2600);
 }
 
+const UA = navigator.userAgent; export const phoneOS = /iphone|ipad|ipod/i.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1) ? "ios" : /android/i.test(UA) ? "android" : "other";
 // things kept on this phone only; some browsers refuse, and the app goes on without
 export const store = {
   get(k, or) { try { return JSON.parse(localStorage.getItem("nod." + k)) ?? or; } catch { return or; } },

@@ -1,8 +1,9 @@
 // THE SCREENS. Each is a name, an icon and a function that draws it. To add a feature: write one, add it to the list at the bottom.
-import { esc, line, odds, plural, day, stand, slipStand, badge, versus, store, toast, names, brief, icon, mixed, when, SPORTS } from "./ui.js";
+import { esc, line, odds, plural, day, stand, slipStand, badge, versus, store, toast, names, brief, icon, mixed, when, SPORTS, phoneOS } from "./ui.js";
 import { cut, total } from "./tailor.js";
 import { leg } from "./names.js";
 import { climb } from "./climb.js";
+import { strip as tip, unsafe, who } from "./nudge.js";
 
 const by = (b) => (b.byId ||= new Map(b.picks.map((p) => [p.id, p])));
 // a pick on Today, at the price it has now: the same number as on every other screen. `was` is the price it was chosen at.
@@ -20,12 +21,11 @@ function today(b) {
   const top = one ? `<a class="hero ${tone}" href="#/match/${esc(fifty[0].p.id)}/${esc(fifty[0].c.bet)}"><canvas data-orb="${tone}" aria-hidden="true"></canvas><p class="label">One Fifty</p><p class="state ${tone}${one.on && !one.over ? " on" : ""}">${esc(!one.on && !one.over ? when(fifty[0].p) : one.word)}</p><h1>${esc(brief(fifty[0].p, fifty[0].c.say))}</h1><p class="quiet match-line">${versus(fifty[0].p, one)}</p>${cost}</a>`
     : s ? `<section class="hero ${tone}"><canvas data-orb="${tone}" aria-hidden="true"></canvas><p class="label">One Fifty</p><p class="state ${tone}${s.on && !s.over ? " on" : ""}">${esc(s.word)}</p><ul class="duo">${fifty.map(({ p, c }) => line(p, c, true, true)).join("")}</ul>${cost}</section>`
     : `<section class="hero off"><canvas data-orb="off" aria-hidden="true"></canvas><p class="label">One Fifty</p><h1>${making ? "Being chosen" : "None today"}</h1><p class="quiet">${making ? "Back in a few minutes" : "Nothing was good enough"}</p></section>`;
-  return `<div class="page duo-col"><div class="col stick">${top}</div><div class="col"><h2 class="head">The Six<span class="pips">${[0, 1, 2, 3, 4, 5].map((i) => `<i class="${six[i] ? how(six[i]).tone : "none"}"></i>`).join("")}</span></h2>
+  return `<div class="page duo-col"><div class="col stick">${top}${tip()}</div><div class="col"><h2 class="head">The Six<span class="pips">${[0, 1, 2, 3, 4, 5].map((i) => `<i class="${six[i] ? how(six[i]).tone : "none"}"></i>`).join("")}</span></h2>
     ${six.length < 6 ? `<p class="quiet note">${making ? "Being chosen now." : `${six.length ? `Only ${six.length} today. ` : ""}Nothing else was good enough.`}</p>` : ""}${six.length ? `<ul class="panel list">${six.map(({ p, c }) => line(p, c, mixed(six.map((x) => x.p)), true)).join("")}</ul>` : ""}${law(b)}${phone()}</div></div>`;
 }
 // on the website only: where to get the app
-let onSite = false; export const setSite = (x) => { onSite = x; };
-const phone = () => (onSite ? `<section class="panel getbox"><img src="/icon.svg" alt="" width="48" height="48"><p><b>Nod on your phone</b><small>Free, for Android</small></p><button class="mini" data-do="get">Get it</button></section>` : "");
+const phone = () => (who.site ? `<section class="panel getbox"><img src="/icon.svg" alt="" width="48" height="48"><p><b>Nod on your phone</b><small>${phoneOS === "ios" ? "On your Home Screen, in one tap" : "Free, for Android"}</small></p><button class="mini" data-do="get">Get it</button></section>` : "");
 
 /* ---------- Tailor: the odds, nothing else ---------- */
 const T = { odds: 0, slip: null, shared: false };                      // nothing is chosen until you choose
@@ -92,7 +92,7 @@ export const stripOf = (legs) => strip(legs.map((x) => x.s));
 export const linesOf = (legs) => `<ul class="list">${legs.map(({ p, l, r }) => line(p, { bet: l.bet, say: l.say, odds: l.odds, result: r }, mixed(legs.map((x) => x.p)))).join("")}</ul>`;
 function mine(b) {
   const k = slips.get(); if (!k.length) return `${nothing("No slips yet", "Tap prices on the Full Card to build one, or say the odds in Tailor")}<a class="btn" href="#/card" style="max-width:16rem;margin:-3rem auto 0">Build a slip</a>`;
-  return k.map((s) => {
+  return unsafe(k.length) + k.map((s) => {
     const legs = legsOf(b, s), t = slipStand(legs.map((x) => x.s)), key = esc(slipKey(s));
     return fold(`m${slipKey(s)}`, `<span class="when">${badge(t)}<span><b>${esc(day(s.day))}</b>${s.from ? `<small class="quiet"> from ${esc(s.from)}</small>` : ""}</span></span><span class="price ${t.tone}">${odds(s.odds)}</span>${stripOf(legs)}`, `${linesOf(legs)}<div class="acts three"><button class="btn quiet" data-do="send" data-key="${key}">${icon.send}Send</button><button class="btn quiet" data-do="share" data-key="${key}">${icon.share}Share</button><button class="btn quiet" data-do="forget" data-key="${key}">Remove</button></div>`);
   }).join("");

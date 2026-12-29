@@ -1,6 +1,6 @@
 // Nod. Reads what the brain wrote (board.json, results.json) and the live scores, draws the screen in the address, answers to touch.
-import { toast, icon, face, day, setLive, setDay, share, store, esc } from "./ui.js";
-import { SCREENS, tailorDoes, markKept, choose, slips, slipKey, keepSlip, slipHTML, aboutHalfCorners, setSite } from "./screens.js";
+import { toast, icon, face, day, setLive, setDay, share, store, esc, phoneOS } from "./ui.js";
+import { SCREENS, tailorDoes, markKept, choose, slips, slipKey, keepSlip, slipHTML, aboutHalfCorners } from "./screens.js";
 import { match } from "./match.js";
 import { beat, opened } from "./pulse.js";
 import * as You from "./me.js";
@@ -8,6 +8,7 @@ import * as Climb from "./climb.js";
 import { guide, step } from "./guide.js";
 import * as Mine from "./build.js";
 import { worth, question, unfollow } from "./alerts.js";
+import * as Nudge from "./nudge.js";
 import { pull, playing } from "./live.js";
 import { Orb } from "./orb.js";
 import "./lib/number-flow.js";
@@ -18,6 +19,7 @@ const spots = {}, buzz = () => { try { navigator.vibrate?.(5); } catch { /* not 
 // inside the app (installed, or the Android one) there is nothing to download
 const kept = (() => { try { if (document.referrer.startsWith("android-app://")) sessionStorage.setItem("nod.app", 1); return !!sessionStorage.getItem("nod.app"); } catch { return false; } })();
 const inApp = kept || matchMedia("(display-mode: standalone), (display-mode: minimal-ui), (display-mode: fullscreen)").matches || !!navigator.standalone;
+Object.assign(Nudge.who, { me: () => You.me, site: !inApp });
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
 async function get(name) { const r = await fetch(name, { cache: "no-cache" }); if (!r.ok) throw new Error(name); return r.json(); }
@@ -54,7 +56,7 @@ function draw(quiet) {
 }
 // your own slip, along the bottom, for as long as there is something on it
 function bar() { const e = $("#mine"), h = board && (inside ? inside[0] === "match" : at !== "climb") ? Mine.barHTML(board) : ""; e.hidden = !h; if (h && e.innerHTML !== h) e.innerHTML = h; document.body.classList.toggle("has-slip", !!h); }
-function badge() { const y = $("#you"), me = You.me; y.innerHTML = me ? face(me.name) : icon.you; y.dataset.name = me ? me.name : "You"; y.setAttribute("aria-label", me ? `Your profile${me.unread ? `, ${me.unread} new` : ""}` : "You: profile and settings"); y.toggleAttribute("data-new", !!me?.unread); }
+function badge() { const y = $("#you"), me = You.me; y.className = me ? "round" : "pill"; if (!inApp) $("#getapp").className = me ? "pill" : "pill ring"; y.innerHTML = me ? face(me.name) : `${icon.you}Join`; y.dataset.name = me ? me.name : ""; y.setAttribute("aria-label", me ? `Your profile${me.unread ? `, ${me.unread} new` : ""}` : "Join: your profile and settings"); y.toggleAttribute("data-new", !!me?.unread); }
 
 // numbers roll from what they were to what they are
 const rolled = {};
@@ -82,12 +84,9 @@ function open(html, cls = "") { sheet.className = `sheet ${cls}`; sheet.innerHTM
 const shut = () => sheet.close();
 sheet.addEventListener("click", (e) => { if (e.target !== sheet) return; const r = sheet.getBoundingClientRect(); if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) sheet.close(); });
 sheet.addEventListener("close", () => { if (!sheet.open) { You.dropped(); sheet.innerHTML = ""; } });
-function getApp() {
-  const ua = navigator.userAgent, ios = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), android = /android/i.test(ua), x = `<button class="round shut" data-do="shut" aria-label="Close">${icon.shut}</button>`;
-  open(ios ? `${x}<img class="app" src="/icon.svg" alt=""><h1>Nod on your iPhone</h1><ol><li>Open this page in Safari</li><li>Tap Share</li><li>Tap Add to Home Screen</li></ol>`
-    : android ? `${x}<img class="app" src="/icon.svg" alt=""><h1>Nod for Android</h1><p class="quiet">Free, and smaller than a photo.</p><a class="btn" href="/nod.apk" download>Download</a>${install ? `<button class="btn quiet" data-do="install">Add without downloading</button>` : ""}<p class="fine">When it's down, open the file. Android may ask you to allow your browser to install apps: that's normal for an app from outside the Play Store.</p>`
-    : `${x}<img class="qr" src="/qr.svg" alt="A code for nodpicks.pages.dev"><h1>Scan with your phone</h1><p class="quiet">It opens Nod there, ready to download on Android.</p><a class="btn quiet" href="/nod.apk" download>Download the file here</a>`, "phone");
-}
+const getApp = () => open(Nudge.appHTML(install), "phone");
+// asks something only if nothing else is being asked
+const ask = (html, cls) => { if (!html || sheet.open || tour.open) return; open(html, cls); sheet.focus({ preventScroll: true }); };
 
 /* ---------- touch ---------- */
 // only what changed is drawn again, and buttons stay the same buttons: one replaced under a finger loses the tap
@@ -101,7 +100,7 @@ const DO = {
   send(t) { const s = chosen(t.dataset); if (s) You.send(s); }, share(t) { const s = chosen(t.dataset); if (!s) return; if (t.dataset.mine) { keepSlip(s); Mine.clear(); shut(); draw(true); } else if (!t.dataset.key && !t.dataset.id) { tailorDoes.keep(board); recut(); } You.shareSlip(s); }, forget(t) { You.forget(t.dataset.key); },
   add(t) { const w = Mine.tap(board, t.dataset.id, t.dataset.bet); if (w) toast(w); draw(true); }, "my-slip"() { open(Mine.sheetHTML(board), "own"); }, "mine-off"(t) { Mine.off(t.dataset.id); draw(true); open(Mine.sheetHTML(board), "own"); }, "mine-clear"() { Mine.clear(); shut(); draw(true); },
   "mine-save"() { const s = Mine.slip(board); if (!s) return; if (keepSlip(s)) { Mine.clear(); toast("Saved. Nod is following it.", ["See it", () => { choose.tab("mine"); location.hash = "#/history"; }]); } shut(); draw(true); },
-  guide() { guide(tour); }, "guide-next"() { step(tour, 1); }, "guide-end"() { tour.close(); }, "guide-join"() { tour.close(); You.DOES["ask-join"](); },
+  guide() { guide(tour); }, "guide-next"() { step(tour, 1); }, "guide-end"() { tour.close(); }, "guide-skip"() { step(tour, 9); }, "tip-off"(t) { Nudge.rest(t.dataset.k); draw(true); }, "guide-join"() { tour.close(); You.DOES["ask-join"](); },
   "climb-odds"(t) { Climb.climbDoes.odds(+t.dataset.v); plan(); again(`#c-quick [data-v="${t.dataset.v}"]`); }, "climb-more"() { Climb.climbDoes.step(1); plan(); again("[data-do=climb-more]"); }, "climb-less"() { Climb.climbDoes.step(-1); plan(); again("[data-do=climb-less]"); },
   "climb-start"() { Climb.climbDoes.start(); draw(); scrollTo(0, 0); }, "climb-another"() { Climb.climbDoes.another(board); draw(true); }, "climb-stake"() { Climb.climbDoes.stake(board); draw(true); scrollTo({ top: 0, behavior: smooth }); watch(); }, "climb-undo"() { const sid = Climb.current()?.rungs.at(-1)?.sid; if (sid) unfollow(sid); Climb.climbDoes.undo(); draw(true); },
   "climb-stop"() { open(`<button class="round shut" data-do="shut" aria-label="Close">${icon.shut}</button><h1>Stop climbing?</h1><p class="quiet">You keep what you have, and this climb goes to your earlier ones.</p><button class="btn" data-do="climb-stop-now">Stop here</button>`); }, "climb-stop-now"() { Climb.climbDoes.stop(); shut(); draw(true); scrollTo(0, 0); toast("Well stopped"); }, "climb-end"() { Climb.climbDoes.stop(); draw(); scrollTo(0, 0); }, "climb-close"() { Climb.climbDoes.close(board); draw(); scrollTo(0, 0); },
@@ -142,8 +141,8 @@ document.addEventListener("change", ({ target: t }) => { if ("league" in t.datas
 document.addEventListener("submit", (e) => { e.preventDefault(); if (e.target.dataset.form) You.submit(e.target); });
 document.addEventListener("toggle", (e) => { if (e.target.dataset?.key && e.target.matches("details")) { choose.fold(e.target.dataset.key, e.target.open); drawn = ""; } }, true);
 
-document.addEventListener("click", (e) => { if (e.target.closest("a[download]")) beat("file"); });
-You.join({ site: !inApp, draw: () => draw(true), load: fill, badge, sheet: open, shut, board: () => board, part(sel, html) { const e = $(sel); if (e) { e.innerHTML = html; drawn = ""; } } });
+document.addEventListener("click", (e) => { if (!e.target.closest("a[download]")) return; beat("file"); Nudge.got(); if (phoneOS === "android") setTimeout(() => open(Nudge.steps(), "phone"), 400); });
+You.join({ site: !inApp, draw: () => draw(true), load: fill, badge, sheet: open, ask, shut, welcome: () => setTimeout(() => ask(Nudge.welcome(install), "phone"), 900), board: () => board, part(sel, html) { const e = $(sel); if (e) { e.innerHTML = html; drawn = ""; } } });
 let came = false; addEventListener("hashchange", () => { came = true; route(); });
 document.addEventListener("click", (e) => { if (e.target.closest("a[href^='#']")) tapped = true; }, true);      // forward by a tap starts at the top; back returns to where you were
 addEventListener("look", () => { drawn = ""; draw(true); if (tour.open) step(tour, 0); });
@@ -156,10 +155,16 @@ if ("serviceWorker" in navigator) {
   // an alert while Nod is open, or a tap on one
   navigator.serviceWorker.addEventListener("message", ({ data: d }) => { if (d.go) location.hash = new URL(d.go).hash || "#/today"; else if (d.alert) { const h = new URL(d.alert.url, location.origin).hash; toast(`${d.alert.title}. ${d.alert.body}`, ["Open", () => { location.hash = h; }]); load(true); } });
 }
-Climb.climbDoes.staked = async (r) => { beat("climb"); You.climbing(r).then((sid) => { const c = Climb.current(); if (sid && c) Climb.book.change(c.id, (x) => { x.rungs.at(-1).sid = sid; }); }); if (worth()) setTimeout(() => open(question()), 350); };
+// a quiet moment: most of a minute with Nod, on a page that is only being read, and no finger on the screen
+let used = 0, moved = 0; for (const e of ["pointerdown", "scroll", "keydown"]) addEventListener(e, () => { moved = Date.now(); }, { passive: true });
+setInterval(() => {
+  if (document.hidden || !board) return; used += 5; if (used < 40 || Date.now() - moved < 2500 || sheet.open || tour.open || inside || !["today", "card", "history"].includes(at) || !$("#mine").hidden || busy()) return;
+  ask(...(Nudge.next(install) || []));
+}, 5e3);
+Climb.climbDoes.staked = async (r) => { beat("climb"); You.climbing(r).then((sid) => { const c = Climb.current(); if (sid && c) Climb.book.change(c.id, (x) => { x.rungs.at(-1).sid = sid; }); }); if (worth()) setTimeout(() => ask(question()), 350); };
 tour.addEventListener("close", () => { store.set("guided", 1); tour.innerHTML = ""; });
 
-setSite(!inApp); const g = $("#getapp"); if (inApp) { g.innerHTML = icon.share; g.dataset.do = "share-nod"; g.setAttribute("aria-label", "Share Nod"); } else { g.textContent = "Get app"; g.className = "pill"; g.dataset.do = "get"; } g.hidden = false; $("#back").innerHTML = icon.back; badge();
+const g = $("#getapp"); if (inApp) { g.innerHTML = icon.share; g.dataset.do = "share-nod"; g.setAttribute("aria-label", "Share Nod"); } else { g.textContent = "Get app"; g.dataset.do = "get"; } g.hidden = false; $("#back").innerHTML = icon.back; badge();
 // a link someone sent: nodpicks.pages.dev/s/… or /u/…
 const linked = location.pathname.match(/^\/([su])\/([A-Za-z0-9_]+)$/); if (linked) history.replaceState(null, "", `/#/${linked[1]}/${linked[2]}`);
 opened(inApp); await load();
