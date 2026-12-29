@@ -374,7 +374,7 @@
    },
    "firm": true,
    "score": "0-1",
-   "odds": 1.34,
+   "odds": 1.33,
    "odds_made": 1.36,
    "why": [
     "It rates Casa Pia below the usual side in this competition (last 6 matches: won 0, drew 4, lost 2, scored 5, let in 8)",
@@ -450,7 +450,7 @@
       "",
       "Draw or Away"
      ],
-     "odds": 1.34,
+     "odds": 1.33,
      "weight": 330
     },
     {
@@ -462,7 +462,7 @@
       "",
       "Draw or Away"
      ],
-     "odds": 1.28,
+     "odds": 1.27,
      "weight": 352
     },
     {
@@ -474,7 +474,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.36,
+     "odds": 1.35,
      "weight": 375
     },
     {
@@ -486,7 +486,7 @@
       "total=5.5",
       "Under 5.5"
      ],
-     "odds": 1.47,
+     "odds": 1.5,
      "weight": 430
     },
     {
@@ -510,7 +510,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.41,
+     "odds": 1.39,
      "weight": 445
     },
     {
@@ -522,7 +522,7 @@
       "",
       "Draw or Away"
      ],
-     "odds": 1.4,
+     "odds": 1.39,
      "weight": 470
     }
    ],
@@ -643,7 +643,7 @@
    },
    "firm": true,
    "score": "0-1",
-   "odds": 1.3,
+   "odds": 1.31,
    "odds_made": 1.32,
    "why": [
     "It rates Leeds United above the usual side in this competition (last 6 matches: won 3, drew 1, lost 2, scored 8, let in 5)",
@@ -709,7 +709,7 @@
       "",
       "Draw or Away"
      ],
-     "odds": 1.19,
+     "odds": 1.18,
      "weight": 205
     },
     {
@@ -721,7 +721,7 @@
       "",
       "Draw or Away"
      ],
-     "odds": 1.22,
+     "odds": 1.2,
      "weight": 217
     },
     {
@@ -745,7 +745,7 @@
       "total=0.5",
       "Over 0.5"
      ],
-     "odds": 1.21,
+     "odds": 1.19,
      "weight": 247
     },
     {
@@ -757,7 +757,7 @@
       "total=5.5",
       "Under 5.5"
      ],
-     "odds": 1.3,
+     "odds": 1.31,
      "weight": 304
     },
     {
@@ -769,7 +769,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.27,
+     "odds": 1.28,
      "weight": 398
     },
     {
@@ -793,7 +793,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.44,
+     "odds": 1.41,
      "weight": 415
     },
     {
@@ -829,7 +829,7 @@
       "total=4.5",
       "Under 4.5"
      ],
-     "odds": 1.57,
+     "odds": 1.6,
      "weight": 521
     },
     {
@@ -865,7 +865,7 @@
       "goalnr=1",
       "Away"
      ],
-     "odds": 1.56,
+     "odds": 1.53,
      "weight": 573
     },
     {
@@ -889,7 +889,7 @@
       "",
       "Away"
      ],
-     "odds": 1.86,
+     "odds": 1.8,
      "weight": 662
     }
    ],
@@ -967,7 +967,53 @@
    },
    "result": null,
    "final": null,
-   "made": "2026-12-29T00:16+01:00"
+   "made": "2026-12-29T00:16+01:00",
+   "late": {
+    "stands": true,
+    "now_says": "Hull City under 5.5 corners",
+    "bet": "home_corners_under55",
+    "why": [
+     "It rates Leeds United above the usual side in this competition (last 6 matches: won 3, drew 1, lost 2, scored 8, let in 5)",
+     "It still rates Hull City below the usual side in this competition, whatever the recent results (last 6 matches: won 3, drew 2, lost 1, scored 10, let in 6)",
+     "It has seen many matches like this one before, and that is how they usually went"
+    ],
+    "against": [],
+    "missing": {
+     "h": [
+      {
+       "name": "Lewie Coyle",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Elliot Stroud",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Oliver McBurnie",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Nobel Mendy",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Lucas Gourna-Douath",
+       "why": "not in the squad"
+      }
+     ],
+     "a": [
+      {
+       "name": "Gabriel Gudmundsson",
+       "why": "on the bench"
+      },
+      {
+       "name": "Harry Wilson",
+       "why": "on the bench"
+      }
+     ]
+    },
+    "at": "2026-12-29T19:31+01:00"
+   }
   },
   {
    "id": "401879186",
@@ -1069,7 +1115,7 @@
       "total=3.5",
       "Over 3.5"
      ],
-     "odds": 1.34,
+     "odds": 1.35,
      "weight": 421
     },
     {
@@ -1081,7 +1127,7 @@
       "total=10.5",
       "Under 10.5"
      ],
-     "odds": 1.68,
+     "odds": 1.75,
      "weight": 521
     },
     {
@@ -1159,7 +1205,61 @@
    },
    "result": null,
    "final": null,
-   "made": "2026-12-29T00:16+01:00"
+   "made": "2026-12-29T00:16+01:00",
+   "late": {
+    "stands": true,
+    "now_says": "No draw",
+    "bet": "home_away",
+    "why": [
+     "It rates Brighton & Hove Albion above the usual side in this competition (last 6 matches: won 3, drew 3, lost 0, scored 13, let in 4)",
+     "How Brighton & Hove Albion play: they put a lot of balls into the box from wide (1st in the league for it), keep the ball (2nd in the league for it) and foul a lot (2nd in the league for it)",
+     "It has seen many matches like this one before, and that is how they usually went"
+    ],
+    "against": [
+     "It rates Tottenham Hotspur above the usual side in this competition (last 6 matches: won 2, drew 2, lost 2, scored 6, let in 6)",
+     "How Tottenham Hotspur play: they foul a lot (1st in the league for it) and tackle a lot (3rd in the league for it)",
+     "Tottenham Hotspur are at home"
+    ],
+    "missing": {
+     "h": [
+      {
+       "name": "James Maddison",
+       "why": "on the bench"
+      },
+      {
+       "name": "Sandro Tonali",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Mohammed Kudus",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Dominic Solanke",
+       "why": "on the bench"
+      },
+      {
+       "name": "Luca Williams-Barnett",
+       "why": "on the bench"
+      }
+     ],
+     "a": [
+      {
+       "name": "Olivier Boscagli",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Yasin Ayari",
+       "why": "on the bench"
+      },
+      {
+       "name": "Georginio Rutter",
+       "why": "on the bench"
+      }
+     ]
+    },
+    "at": "2026-12-29T19:31+01:00"
+   }
   },
   {
    "id": "401879676",
@@ -1853,7 +1953,7 @@
    },
    "firm": true,
    "score": "2-0",
-   "odds": 1.31,
+   "odds": 1.32,
    "odds_made": 1.3,
    "why": [
     "It rates Middlesbrough above the usual side in this competition (last 6 matches: won 3, drew 1, lost 2, scored 7, let in 5)",
@@ -1946,7 +2046,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.13,
+     "odds": 1.14,
      "weight": 152
     },
     {
@@ -1970,7 +2070,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.16,
+     "odds": 1.17,
      "weight": 189
     },
     {
@@ -1994,7 +2094,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.31,
+     "odds": 1.32,
      "weight": 267
     },
     {
@@ -2006,7 +2106,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.22,
+     "odds": 1.23,
      "weight": 272
     },
     {
@@ -2054,7 +2154,7 @@
       "goalnr=1",
       "Home"
      ],
-     "odds": 1.41,
+     "odds": 1.42,
      "weight": 366
     },
     {
@@ -2090,7 +2190,7 @@
       "",
       "Home"
      ],
-     "odds": 1.45,
+     "odds": 1.47,
      "weight": 445
     },
     {
@@ -2102,7 +2202,7 @@
       "total=5.5",
       "Over 5.5"
      ],
-     "odds": 1.41,
+     "odds": 1.42,
      "weight": 473
     },
     {
@@ -2114,7 +2214,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.42,
+     "odds": 1.43,
      "weight": 575
     },
     {
@@ -2126,7 +2226,7 @@
       "",
       "Home"
      ],
-     "odds": 1.77,
+     "odds": 1.79,
      "weight": 677
     },
     {
@@ -2138,7 +2238,7 @@
       "",
       "Home"
      ],
-     "odds": 1.86,
+     "odds": 1.88,
      "weight": 686
     }
    ],
@@ -2564,7 +2664,7 @@
    },
    "firm": true,
    "score": "2-0",
-   "odds": 1.26,
+   "odds": 1.27,
    "odds_made": 1.3,
    "why": [
     "How Charlton Athletic play: they create few shots (1st in the league for it), let the other side have the ball (2nd in the league for it) and allow a lot of shots (2nd in the league for it)",
@@ -2654,7 +2754,7 @@
       "total=2.5",
       "Under 2.5"
      ],
-     "odds": 1.26,
+     "odds": 1.27,
      "weight": 267
     },
     {
@@ -2978,7 +3078,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.68,
+     "odds": 1.63,
      "weight": 426
     },
     {
@@ -3486,7 +3586,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.13,
+     "odds": 1.12,
      "weight": 123
     },
     {
@@ -3558,7 +3658,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.23,
+     "odds": 1.22,
      "weight": 352
     },
     {
@@ -3582,7 +3682,7 @@
       "goalnr=1",
       "Home"
      ],
-     "odds": 1.39,
+     "odds": 1.38,
      "weight": 422
     },
     {
@@ -3606,7 +3706,7 @@
       "",
       "Home"
      ],
-     "odds": 1.43,
+     "odds": 1.42,
      "weight": 495
     },
     {
@@ -3872,7 +3972,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.57,
+     "odds": 1.55,
      "weight": 548
     }
    ],
@@ -4041,7 +4141,7 @@
       "total=0.5",
       "Over 0.5"
      ],
-     "odds": 1.11,
+     "odds": 1.12,
      "weight": 152
     },
     {
@@ -4077,7 +4177,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.17,
+     "odds": 1.19,
      "weight": 228
     },
     {
@@ -4173,7 +4273,7 @@
       "total=0.5",
       "Over 0.5"
      ],
-     "odds": 1.29,
+     "odds": 1.3,
      "weight": 311
     },
     {
@@ -4185,7 +4285,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.35,
+     "odds": 1.33,
      "weight": 352
     },
     {
@@ -4269,7 +4369,7 @@
       "",
       "Away"
      ],
-     "odds": 1.61,
+     "odds": 1.62,
      "weight": 604
     },
     {
@@ -4281,7 +4381,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.54,
+     "odds": 1.57,
      "weight": 604
     },
     {
@@ -4329,7 +4429,7 @@
       "total=2.5",
       "Over 2.5"
      ],
-     "odds": 1.56,
+     "odds": 1.6,
      "weight": 633
     }
    ],
@@ -4972,7 +5072,7 @@
    "made": "2026-12-29T00:16+01:00"
   }
  ],
- "priced": "2026-12-29T19:00+01:00",
+ "priced": "2026-12-29T19:30+01:00",
  "features": {
   "six": [
    {
