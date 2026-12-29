@@ -25,7 +25,7 @@
     "pick": "Under 3.5"
    },
    "firm": true,
-   "odds": 1.37,
+   "odds": 1.36,
    "odds_made": 1.37,
    "why": [
     "Canadiens let in 2.9 goals, fewer than most",
@@ -57,7 +57,7 @@
       "total=3.5",
       "Under 3.5"
      ],
-     "odds": 1.37,
+     "odds": 1.36,
      "weight": 375
     },
     {
@@ -69,7 +69,7 @@
       "total=2.5",
       "Over 2.5"
      ],
-     "odds": 1.6,
+     "odds": 1.58,
      "weight": 522
     }
    ],
@@ -153,7 +153,7 @@
     "pick": "Under 3.5"
    },
    "firm": true,
-   "odds": 1.32,
+   "odds": 1.31,
    "odds_made": 1.32,
    "why": [
     "Senators let in 2.3 goals, fewer than most",
@@ -175,7 +175,7 @@
       "total=4.5",
       "Under 4.5"
      ],
-     "odds": 1.12,
+     "odds": 1.11,
      "weight": 189
     }
    ],
@@ -271,7 +271,7 @@
     "pick": "Under 3.5"
    },
    "firm": true,
-   "odds": 1.36,
+   "odds": 1.4,
    "odds_made": 1.36,
    "why": [
     "48 of 64 similar games went this way"
@@ -422,7 +422,7 @@
       "total=6.5",
       "Under 6.5"
      ],
-     "odds": 1.65,
+     "odds": 1.67,
      "weight": 628
     }
    ],
@@ -522,7 +522,7 @@
     "pick": "Under 3.5"
    },
    "firm": true,
-   "odds": 1.35,
+   "odds": 1.37,
    "odds_made": 1.35,
    "why": [
     "Hurricanes let in 2.1 goals, fewer than most",
@@ -542,7 +542,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.12,
+     "odds": 1.11,
      "weight": 108
     },
     {
@@ -554,7 +554,7 @@
       "total=4.5",
       "Under 4.5"
      ],
-     "odds": 1.13,
+     "odds": 1.14,
      "weight": 152
     },
     {
@@ -566,7 +566,7 @@
       "total=3.5",
       "Under 3.5"
      ],
-     "odds": 1.35,
+     "odds": 1.37,
      "weight": 307
     },
     {
@@ -578,7 +578,7 @@
       "total=2.5",
       "Over 2.5"
      ],
-     "odds": 1.38,
+     "odds": 1.36,
      "weight": 375
     }
    ],
@@ -1436,7 +1436,7 @@
     "pick": "Home (+3.5)"
    },
    "firm": true,
-   "odds": 1.7,
+   "odds": 1.71,
    "odds_made": 1.7,
    "why": [
     "Mavericks won 7 of the last 10",
@@ -1504,6 +1504,137 @@
    "result": null,
    "final": null,
    "made": "2026-12-29T00:17+01:00"
+  },
+  {
+   "id": "401910215",
+   "sport": "basketball",
+   "kickoff": "2026-12-30T02:00+01:00",
+   "league": "NBA",
+   "slug": "basketball/nba",
+   "home": "Memphis Grizzlies",
+   "away": "San Antonio Spurs",
+   "side_h": "NBA:29",
+   "side_a": "NBA:24",
+   "short_h": "Grizzlies",
+   "short_a": "Spurs",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+   "bo": null,
+   "pick": "Spurs to win",
+   "bet": "full.win.away",
+   "about": "win",
+   "market": {
+    "id": "219",
+    "line": "",
+    "pick": "Away"
+   },
+   "firm": true,
+   "odds": 1.5,
+   "odds_made": 1.5,
+   "why": [
+    "Spurs won 8 of the last 10",
+    "Bookmakers agree",
+    "40 of 64 similar games went this way"
+   ],
+   "against": [
+    "Grizzlies won 6 of the last 10"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:73720118",
+   "site_path": "USA/NBA/Memphis_Grizzlies_vs_San_Antonio_Spurs/sr:match:73720118",
+   "claims": [
+    {
+     "bet": "full.win.away",
+     "say": "Spurs to win",
+     "about": "win",
+     "market": [
+      "219",
+      "",
+      "Away"
+     ],
+     "odds": 1.5,
+     "weight": 548
+    },
+    {
+     "bet": "full.spread.away.-1.5",
+     "say": "Spurs -1.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=1.5",
+      "Away (-1.5)"
+     ],
+     "odds": 1.56,
+     "weight": 633
+    }
+   ],
+   "sides": [
+    {
+     "won": "22-12",
+     "home": "9-8",
+     "away": "13-4",
+     "last": [
+      "L",
+      "W",
+      "W",
+      "W",
+      "L"
+     ]
+    },
+    {
+     "won": "28-7",
+     "home": "13-4",
+     "away": "15-3",
+     "last": [
+      "W",
+      "W",
+      "W",
+      "W",
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Quinten Post",
+      "why": "out"
+     },
+     {
+      "name": "Karim Lopez",
+      "why": "out"
+     },
+     {
+      "name": "Ty Jerome",
+      "why": "out"
+     },
+     {
+      "name": "GG Jackson",
+      "why": "out"
+     },
+     {
+      "name": "Richie Saunders",
+      "why": "out"
+     }
+    ],
+    "a": [
+     {
+      "name": "Jayden Quaintance",
+      "why": "out"
+     },
+     {
+      "name": "De'Aaron Fox",
+      "why": "out"
+     },
+     {
+      "name": "Keldon Johnson",
+      "why": "out"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-29T01:33+01:00"
   },
   {
    "id": "401910216",
@@ -1817,7 +1948,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.12,
+     "odds": 1.11,
      "weight": 170
     },
     {
@@ -1917,7 +2048,7 @@
     "pick": "Over 2.5"
    },
    "firm": true,
-   "odds": 1.57,
+   "odds": 1.58,
    "odds_made": 1.58,
    "why": [
     "Devils average 3.6 goals, more than most",
@@ -2270,5 +2401,5 @@
   }
  ],
  "made": "2026-12-29T00:01+01:00",
- "priced": "2026-12-29T01:01+01:00"
+ "priced": "2026-12-29T01:31+01:00"
 }
