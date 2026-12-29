@@ -453,7 +453,8 @@
       "Under 2.5"
      ],
      "odds": 1.09,
-     "weight": 208
+     "weight": 208,
+     "result": "won"
     },
     {
      "bet": "h2_draw_away",
@@ -465,7 +466,8 @@
       "Draw or Away"
      ],
      "odds": 1.33,
-     "weight": 330
+     "weight": 330,
+     "result": "won"
     },
     {
      "bet": "h1_draw_away",
@@ -477,7 +479,8 @@
       "Draw or Away"
      ],
      "odds": 1.27,
-     "weight": 352
+     "weight": 352,
+     "result": "won"
     },
     {
      "bet": "h1_under15",
@@ -489,7 +492,8 @@
       "Under 1.5"
      ],
      "odds": 1.35,
-     "weight": 375
+     "weight": 375,
+     "result": "lost"
     },
     {
      "bet": "home_corners_under55",
@@ -501,7 +505,8 @@
       "Under 5.5"
      ],
      "odds": 1.5,
-     "weight": 430
+     "weight": 430,
+     "result": "lost"
     },
     {
      "bet": "away_corners_over35",
@@ -513,7 +518,8 @@
       "Over 3.5"
      ],
      "odds": 1.34,
-     "weight": 439
+     "weight": 439,
+     "result": "lost"
     },
     {
      "bet": "home_under15",
@@ -525,7 +531,8 @@
       "Under 1.5"
      ],
      "odds": 1.39,
-     "weight": 445
+     "weight": 445,
+     "result": "lost"
     },
     {
      "bet": "draw_away",
@@ -537,7 +544,8 @@
       "Draw or Away"
      ],
      "odds": 1.39,
-     "weight": 470
+     "weight": 470,
+     "result": "won"
     }
    ],
    "clubs": {
@@ -592,8 +600,8 @@
     "h": "Henrique Araújo",
     "a": "Georgios Koutsias"
    },
-   "result": null,
-   "final": null,
+   "result": "won",
+   "final": "2-2",
    "made": "2026-12-29T00:16+01:00",
    "late": {
     "stands": true,
