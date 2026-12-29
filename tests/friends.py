@@ -46,7 +46,7 @@ def main():
         s = phone(); s.goto(link); s.wait_for_selector(".pickbox"); assert ADA in s.inner_text("main") and "#/s/" in s.url; s.click("[data-do=send]"); s.wait_for_selector("#sheet form"); s.click("[data-do=ask-in]"); fill(s, name=ADA, **{"pass": "not this one"}); expect(s.locator(".wrong")).to_have_text("Wrong name or password")
         fill(s, name=ADA.upper(), **{"pass": WORD}); s.wait_for_selector("#to"); s.keyboard.press("Escape"); to(s, "#/history"); s.wait_for_selector("[data-tab=mine][aria-pressed=true]"); a.wait_for_selector(".fold"); assert s.locator(".fold").count() == a.locator(".fold").count() == 1
         # a climb started on one phone is on the other
-        to(s, "#/climb"); s.click("[data-do=climb-start]"); s.wait_for_timeout(3000); a.reload(); a.wait_for_timeout(3000); to(a, "#/climb"); assert "Step 1 of 10" in a.inner_text("main")
+        to(s, "#/climb"); s.fill("#c-stake", "1000"); s.click("[data-do=climb-odds][data-v='2']"); [s.click("[data-do=climb-more]") for _ in range(10)]; s.click("[data-do=climb-start]"); s.wait_for_timeout(3000); a.reload(); a.wait_for_timeout(3000); to(a, "#/climb"); assert "Step 1 of 10" in a.inner_text("main")
         # removed on one phone, gone on the other
         to(s, "#/history"); s.click("summary"); s.click("[data-do=forget]"); s.wait_for_timeout(7500); a.reload(); a.wait_for_timeout(3000); to(a, "#/history"); a.click("[data-tab=mine]"); assert "No slips yet" in a.inner_text("main"); to(b, link.split("/", 3)[3].replace("s/", "#/s/")); b.wait_for_selector("text=That slip is gone")
 

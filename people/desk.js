@@ -16,14 +16,15 @@ export async function problem(db, k, { said, place, phone }) {
 
 /* ---------- is everything well? each line: what, how it is ("fine", "look", "wrong"), and in words ---------- */
 export async function health(env, t = now()) {
-  const [board, past, q, bad, tick] = await Promise.all([file(env, "board.json"), file(env, "results.json"), one(env.DB, "SELECT count(*) n, min(made) old FROM outbox"), one(env.DB, "SELECT count(*) n, sum(last > ?) fresh FROM problems", t - DAY), mark(env.DB, "tick")]), h = lagos(t).getUTCHours(), out = [], put = (k, name, how, say) => out.push({ k, name, how, say });
+  const [board, past, robot, q, bad, tick] = await Promise.all([file(env, "board.json"), file(env, "results.json"), file(env, "robot.json"), one(env.DB, "SELECT count(*) n, min(made) old FROM outbox"), one(env.DB, "SELECT count(*) n, sum(last > ?) fresh FROM problems", t - DAY), mark(env.DB, "tick")]), h = lagos(t).getUTCHours(), out = [], put = (k, name, how, say) => out.push({ k, name, how, say });
   if (!board) put("card", "Today's card", "wrong", "It can't be read");
   else if (board.day === today(t) && (board.made || "").slice(0, 10) >= board.day) put("card", "Today's card", board.picks.length ? "fine" : "look", board.picks.length ? `${many(board.picks.length, "pick")}, made at ${board.made.slice(11, 16)}` : "No matches today");
   else put("card", "Today's card", h < 1 ? "fine" : "wrong", h < 1 ? "Being made now" : board.day === today(t) ? "The night's work hasn't finished" : `Still showing ${board.day}`);
-  if (board) { const soon = board.picks.some((p) => { const w = Date.parse(p.kickoff) - t; return w > 0 && w < 12 * HOUR; }), old = t - Date.parse(board.priced || board.made || 0); put("prices", "Prices", soon && old > 2 * HOUR ? "wrong" : "fine", soon || old < 2 * HOUR ? `Read ${ago(old)} ago` : "Nothing left to price today"); }
+  if (board) { const soon = board.picks.some((p) => { const w = Date.parse(p.kickoff) - t; return w > 0 && w < 12 * HOUR; }), old = t - Date.parse(board.priced || board.made || 0); put("prices", "Prices", soon && old > 3 * HOUR ? "wrong" : "fine", soon || old < 3 * HOUR ? `Read ${ago(old)} ago` : "Nothing left to price today"); }
   const late = (past?.days || []).flatMap((d) => d.picks).filter((p) => !p.result && t - Date.parse(p.kickoff) > 8 * HOUR); put("results", "Results", !past ? "wrong" : late.length ? "look" : "fine", !past ? "They can't be read" : late.length ? `${many(late.length, "match", "matches")} without a result, first ${late[0].home} v ${late[0].away}` : "Every finished match is marked");
   const gone = t - (+tick || 0), stuck = q.n && t - q.old > 25 * MIN; put("alerts", "Alerts", gone > 16 * MIN || stuck ? "wrong" : "fine", gone > 16 * MIN ? tick ? `The five-minute check last ran ${ago(gone)} ago` : "The five-minute check hasn't run yet" : stuck ? `${q.n} waiting, the oldest for ${ago(t - q.old)}` : q.n ? `${q.n} on their way` : "Nothing waiting");
-  put("phones", "On people's phones", bad.fresh ? "look" : "fine", bad.fresh ? `${many(bad.fresh, "problem")} in the last day` : "No problems in the last day"); return { lines: out, board, past };
+  const used = robot?.months?.[new Date(t).toISOString().slice(0, 7)] || 0; if (robot) put("robot", "Robot time", used > 1850 ? "wrong" : used > 1500 && new Date(t).getUTCDate() < 22 ? "look" : "fine", `${used.toLocaleString("en")} of 2,000 free minutes used this month`);
+  put("phones", "On people's phones", bad.fresh ? "look" : "fine", bad.fresh ? `${many(bad.fresh, "problem")} in the last day` : "No problems in the last day"); return { lines: out, board, past, robot };
 }
 
 // one line to every phone the owner's app is on

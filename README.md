@@ -94,6 +94,11 @@ Good judgement is not proof of a profit: past prices have not shown one.
 Alerts: `people/alerts.js` decides what to say and to whom, `people/push.js` seals and sends it, `public/js/alerts.js` is the switches on the phone. Every five minutes
 the alarm knocks on `/api/tick`, which reads new results and sends what is waiting.
 
+Your own slip is `public/js/build.js`: tap a price anywhere. The worlds (themes) are at the top of `public/app.css`, their globes in `public/js/orb.js`.
+
+What goes out to phones is squeezed by `build.mjs` (Cloudflare runs it before each release); `public/board.json` carries only what the app shows. This project is private: GitHub allows it
+2,000 robot minutes a month, `brain/clock.py` counts them and the owner's app shows them.
+
 The owner's app is `desk/`, a Cloudflare Pages project of its own on its own address, with one password and no way in from Nod. `people/desk.js` is what it knows:
 counts per day (never who), whether everything is running, and what may be done. Nod tells it things through `public/js/pulse.js`.
 

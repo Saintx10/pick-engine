@@ -81,7 +81,7 @@ test("alerts: a follower, a slip, once each, signed, and only what was asked for
   f.srv.close();
 });
 test("alerts: a slip as it goes, how it ends, with a profile and without one", async () => {
-  const found = fs.readdirSync("public/claims").sort().slice(-5).map((x) => [x.slice(0, 10), Object.entries(JSON.parse(fs.readFileSync(`public/claims/${x}`)))]).filter(([d, x]) => x.length > 3 && Date.now() - Date.parse(`${d}T20:00Z`) < 40 * 36e5).at(-1); if (!found) return console.log("no recent results to try with");
+  const found = fs.readdirSync("public/claims").sort().slice(-5).map((x) => [x.slice(0, 10), Object.entries(JSON.parse(fs.readFileSync(`public/claims/${x}`)))]).filter(([d, x]) => x.length > 3 && Date.now() - Date.parse(`${d}T20:00Z`) < 64 * 36e5 && Date.parse(`${d}T20:00Z`) < Date.now()).at(-1); if (!found) return console.log("no recent results to try with");
   const [d, m] = found, w = m.filter(([, x]) => Object.values(x.claims).includes("won")).slice(0, 3), l = m.find(([, x]) => Object.values(x.claims).includes("lost")), ko = `${d}T21:00+01:00`, later = new Date(Date.now() + 36e5).toISOString();
   const leg = ([id, x], r, say, k = ko) => ({ id, bet: Object.entries(x.claims).find(([, v]) => v === r)[0], say, odds: 1.5, home: "Lions", away: "Bears", kickoff: k }), f = await new Phone().on(), z = new P("Zed"); await z.post("join", { name: z.n, key: key(1) }); await z.post("alerts", { sub: f.sub() });
   await z.post("old", { slips: [{ day: d, legs: [leg(w[0], "won", "First"), leg(w[1], "won", "Second", later)] }] }); await z.get("slips"); await z.get("tick"); let a = await f.hears(1); assert.equal(a.title, "1 of 2 landed"); assert.equal(a.body, "First is in. 1 to go at 2.25."); await z.get("slips"); await wait(300); await f.hears(1);

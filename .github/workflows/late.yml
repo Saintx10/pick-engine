@@ -1,23 +1,25 @@
 name: Through the day
 # Results, fresh prices, and the final look at matches whose line-ups are out. Started by the alarm on Cloudflare; the timer is a backup.
+# This project is private, and GitHub gives a private project 2,000 minutes a month, every run rounded up: a run like this has to stay under one.
+# So everything it needs is kept ready made (the "env" cache) instead of being installed each time.
 on:
-  schedule: [{cron: "7,27,47 * * * *"}]
+  schedule: [{cron: "41 */4 * * *"}]
   workflow_dispatch: {}
 permissions: {contents: write}
 concurrency: {group: brain, cancel-in-progress: false}
 jobs:
   look:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 15
     steps:
+      - run: echo "START=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
         with: {ref: "${{ github.ref_name }}"}
       - id: due
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "now=yes" >> "$GITHUB_OUTPUT"; else echo "now=$(python3 -m brain.due)" >> "$GITHUB_OUTPUT"; fi
       - if: steps.due.outputs.now == 'yes'
-        uses: actions/setup-python@v5
-        with: {python-version: "3.12", cache: pip, cache-dependency-path: brain/requirements.txt}
+        uses: ./.github/ready
       - if: steps.due.outputs.now == 'yes'
         uses: actions/cache/restore@v4
         with:
@@ -26,12 +28,12 @@ jobs:
           restore-keys: table-
       - if: steps.due.outputs.now == 'yes'
         run: |
-          pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q -r brain/requirements.txt
           [ -f store/matches.csv.gz ] || python -m brain.collect
           python -W ignore -m brain.run --late
       - if: always() && steps.due.outputs.now == 'yes'      # whatever was finished is saved, even if a later part broke
         timeout-minutes: 8
         run: |
+          python3 -m brain.clock "Through the day" "$START"
           git config user.name "the-brain"; git config user.email "the-brain@users.noreply.github.com"
           git add store/picks store/games store/badges.json public
           git diff --cached --quiet && exit 0

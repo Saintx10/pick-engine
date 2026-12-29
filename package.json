@@ -1,0 +1,7 @@
+{
+  "name": "nod",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs public dist", "desk": "node build.mjs desk/public desk/dist" },
+  "devDependencies": { "esbuild": "0.25.0" }
+}

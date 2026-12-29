@@ -5,7 +5,6 @@ from playwright.sync_api import sync_playwright, expect
 
 SHOTS, B, N = Path(sys.argv[1]) if len(sys.argv) > 1 else None, "http://localhost:8798/", "http://localhost:8799/"
 DB = next(p for p in Path(Path("/tmp/nod-try").read_text().strip(), "v3/d1/miniflare-D1DatabaseObject").glob("*.sqlite") if re.fullmatch(r"[0-9a-f]+", p.stem))
-RUNS = {"workflow_runs": [{"name": "Through the day", "status": s, "conclusion": c, "run_started_at": "2026-12-29T00:00:18Z", "updated_at": "2026-12-29T00:02:40Z"} for s, c in [("in_progress", None), ("completed", "success"), ("completed", "failure")]]}
 
 
 def sql(q, *x):
@@ -19,7 +18,7 @@ def main():
     with sync_playwright() as pw:
         b = pw.chromium.launch(executable_path="/usr/bin/google-chrome"); mk = lambda w=390, h=844, s="dark": b.new_context(viewport={"width": w, "height": h}, color_scheme=s, timezone_id="Africa/Lagos", device_scale_factor=2)
         def page(c):
-            c.route("https://api.github.com/**", lambda r: r.fulfill(json=RUNS, headers={"Access-Control-Allow-Origin": "*"})); c.grant_permissions(["clipboard-read", "clipboard-write"]); g = c.new_page(); g.set_default_timeout(12000); g.on("pageerror", lambda e: bad.append(str(e))); g.on("console", lambda m: m.type == "error" and "8798" in m.location.get("url", "8798") and not re.search("INTERNET_DISCONNECTED|status of 4(00|01|03|04|09)", m.text) and bad.append(m.text)); return g
+            c.grant_permissions(["clipboard-read", "clipboard-write"]); g = c.new_page(); g.set_default_timeout(12000); g.on("pageerror", lambda e: bad.append(str(e))); g.on("console", lambda m: m.type == "error" and "8798" in m.location.get("url", "8798") and not re.search("INTERNET_DISCONNECTED|status of 4(00|01|03|04|09)", m.text) and bad.append(m.text)); return g
         def snap(g, n):
             assert g.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"{n}: wider than the screen"
             if SHOTS: g.wait_for_timeout(250); g.screenshot(path=str(SHOTS / f"d-{n}.png"), full_page="full" in n)
@@ -49,7 +48,7 @@ def main():
         g.click("label:has(#doors)"); expect(g.locator("#toast")).to_contain_text("paused"); expect(g.locator("label:has(#doors)")).to_contain_text("Paused"); assert "closed" in sql("SELECT v FROM marks WHERE k = 'doors'")[0][0]; g.click("label:has(#doors)"); expect(g.locator("#toast")).to_contain_text("open")
 
         # picks, health, telling everyone, the lock
-        go(g, "picks"); g.locator("details").nth(1).locator("summary").click(); snap(g, "picks-full"); go(g, "health"); g.wait_for_selector("text=The robot's last runs"); expect(g.locator("main")).to_contain_text("Failed"); assert not g.locator("main b b").count(); snap(g, "health-full")
+        go(g, "picks"); g.locator("details").nth(1).locator("summary").click(); snap(g, "picks-full"); go(g, "health"); g.wait_for_selector("text=The robot's last runs"); expect(g.locator("main")).to_contain_text("free minutes used this month"); expect(g.locator("main")).to_contain_text("Through the day"); assert not g.locator("main b b").count(); snap(g, "health-full")
         g.click("[data-do=wake]"); expect(g.locator("#toast")).to_contain_text("five minutes"); expect(g.locator("[data-do=wake]")).to_be_disabled(); g.click("[data-do=clear]"); expect(g.locator("main")).to_contain_text("None. When")
         go(g, "now"); g.click("[data-do=say]"); g.fill("[name=title]", "Tennis is <here>"); g.fill("[name=body]", "Every match, every day."); snap(g, "say"); g.click("#sheet .btn"); expect(g.locator("#sheet")).to_contain_text("Tennis is <here>"); snap(g, "say-sure"); g.click("#sheet [data-do=say]"); assert g.input_value("[name=title]") == "Tennis is <here>"; g.click("#sheet .btn"); g.click("[data-do=say-now]"); expect(g.locator("#toast")).to_contain_text("Sent to"); go(g, "me"); expect(g.locator("main")).to_contain_text("Tennis is <here>"); snap(g, "me")
         g.click("[data-do=install]"); expect(g.locator("#sheet")).to_contain_text("Add to Home screen"); g.click("#sheet [data-do=shut]"); g.click("[data-do=password]"); g.fill("[name=old]", "wrong one"); g.fill("[name=pass]", "another long one"); g.fill("[name=again]", "another long one"); g.click("#sheet .btn"); expect(g.locator("#sheet .wrong")).to_have_text("Wrong password"); g.fill("[name=old]", "a long password"); g.click("#sheet .btn"); expect(g.locator("#toast")).to_contain_text("Password changed")

@@ -48,15 +48,22 @@ export const versus = (p, s) => { const [h, a] = names(p); return `<span class="
 // in a list each side has its own line, its score beside it
 const pair = (p, s) => { const n = names(p), g = s.score ? s.score.split("-") : []; return `<span class="pair">${["h", "a"].map((k, i) => `<span>${crest(p, k)}${esc(n[i])}</span><b>${esc(g[i] ?? "")}</b>`).join("")}</span>`; };
 
+// a price you can tap: it puts the pick on your own slip (js/build.js), or takes it off
+let on = new Set(); export const setOn = (l) => { on = new Set(l); };
+export const tapped = (p, bet) => on.has(`${p.id}.${bet}`);
+const put = (p, bet, say, n) => { const y = tapped(p, bet); return `<button class="price add" data-do="add" data-id="${esc(p.id)}" data-v="${esc(`${p.id}.${bet}`)}" data-bet="${esc(bet)}" aria-pressed="${y}" aria-label="${esc(brief(p, say))}, ${odds(n)}: ${y ? "on your slip" : "put it on your slip"}">${odds(n)}</button>`; };
+export const canAdd = (p, s) => p.link !== false && s.tone === "wait" && !s.on && !s.over;
+
 // a pick in a list. The same line everywhere: how it stands, the pick, the match, the price in its colour. `mixed`: more than one sport in this list.
-export function line(p, c = {}, mixed = false) {
-  const bet = c.bet || p.bet, s = stand(p, bet, c.result !== undefined ? c.result : p.result), changed = !c.say && p.late && !p.late.stands && !s.over;
-  return `<li><a class="line ${s.tone}" ${p.link === false ? "" : `href="#/match/${esc(p.id)}/${esc(bet)}"`}>${badge(s, mixed ? p.sport : "", night(p) && day(p.kickoff.slice(0, 10)).slice(0, 3))}<span class="what"><b>${esc(brief(p, c.say ?? p.pick))}</b><small>${changed ? `Line-ups say ${esc(brief(p, p.late.now_says))}` : pair(p, s)}</small></span><span class="price">${odds(c.odds ?? p.odds)}</span></a></li>`;
+// `add`: the price can be tapped.
+export function line(p, c = {}, mixed = false, add = false) {
+  const bet = c.bet || p.bet, s = stand(p, bet, c.result !== undefined ? c.result : p.result), n = c.odds ?? p.odds, tap = add && canAdd(p, s), changed = !c.say && p.late && !p.late.stands && !s.over;
+  return `<li><a class="line ${s.tone}" ${p.link === false ? "" : `href="#/match/${esc(p.id)}/${esc(bet)}"`}>${badge(s, mixed ? p.sport : "", night(p) && day(p.kickoff.slice(0, 10)).slice(0, 3))}<span class="what"><b>${esc(brief(p, c.say ?? p.pick))}</b><small>${changed ? `Line-ups say ${esc(brief(p, p.late.now_says))}` : pair(p, s)}</small></span><span class="price"${tap ? ' aria-hidden="true"' : ""}>${odds(n)}</span></a>${tap ? put(p, bet, c.say ?? p.pick, n) : ""}</li>`;
 }
 export const mixed = (picks) => new Set(picks.map((p) => p.sport)).size > 1;
 
 // another good pick in the same match: nothing to open, you are already there
-export const still = (p, x) => { const s = stand(p, x.bet, x.result ?? null); return `<li class="line still ${s.tone}">${s.over ? badge(s) : ""}<span class="what"><b>${esc(brief(p, x.say))}</b></span><span class="price">${odds(x.odds)}</span></li>`; };
+export const still = (p, x) => { const s = stand(p, x.bet, x.result ?? null); return `<li class="line still ${s.tone}">${s.over ? badge(s) : ""}<span class="what"><b>${esc(brief(p, x.say))}</b></span>${canAdd(p, s) ? put(p, x.bet, x.say, x.odds) : `<span class="price">${odds(x.odds)}</span>`}</li>`; };
 
 // money, the way it is written here, and read however it is typed: 1000, 1,000, 1k, 1.5m
 export const naira = (n) => "₦" + Math.round(n).toLocaleString("en-NG");

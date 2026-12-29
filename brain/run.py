@@ -398,6 +398,17 @@ def small(url: str | None, dark: dict) -> str | None:
     return at(night if dark[path] else path)
 
 
+def shown(r: dict) -> dict:
+    """Only what the app puts on the screen. The rest of what the brain thinks of a match stays here: board.json can be read by anyone."""
+    r = {k: v for k, v in r.items() if k not in ("about", "changes_if", "site_id", "odds_made", "made", "firm", "watch", "score")}
+    r["market"] = {"id": r["market"]["id"]}
+    if r.get("clubs"):
+        r["clubs"] = {k: c and {"now": c.get("now"), "manager": c.get("manager"), "how_they_fare": {z: (c.get("how_they_fare") or {}).get(z) for z in ("at_home", "away")}} for k, c in r["clubs"].items()}
+    if r.get("claims"):
+        r["claims"] = [{**{k: v for k, v in c.items() if k != "about"}, "market": c["market"][:1]} for c in r["claims"]]
+    return r
+
+
 def publish(day: str) -> None:
     """What the app reads. board.json: today and tonight. results.json: every pick ever made, landed or not."""
     PUBLIC.mkdir(exist_ok=True)
@@ -411,7 +422,7 @@ def publish(day: str) -> None:
     other = {p.stem.split("_")[0]: json.loads(p.read_text())["markets"] for p in sorted(tonight.G.HOLD.glob("*_markets.json"))}
     write("board.json", {"day": day, "markets": {i: names[i]["name"] for i in sorted(used, key=int) if i in names} | {f"{s}:{i}": other[s][i]["name"] for s, i in sorted(said) if i in other.get(s, {})},
                          "made": doc["made"], "priced": max([x for x in (doc.get("priced"), doc["made"], tonight.read(day).get("priced"), tonight.read(after(day)).get("priced")) if x], default=None), "features": doc.get("features") or {},
-                         "picks": [{**{k: v for k, v in r.items() if k not in hide}, "logo_h": small(r.get("logo_h"), dark), "logo_a": small(r.get("logo_a"), dark)} for r in picks]})
+                         "picks": [{**shown({k: v for k, v in r.items() if k not in hide}), "logo_h": small(r.get("logo_h"), dark), "logo_a": small(r.get("logo_a"), dark)} for r in picks]})
     days, brief = [], lambda r: {"id": r["id"], "sport": r["sport"], "kickoff": r["kickoff"], "home": r["home"], "away": r["away"], "logo_h": small(r.get("logo_h"), dark), "logo_a": small(r.get("logo_a"), dark), "league": r["league"], "bet": r["bet"], "say": r["pick"], "odds": r.get("odds_made") or r["odds"], "final": r["final"], "result": r["result"]}
     held = sorted({p.stem for f in (PICKS, tonight.PICKS) for p in f.glob("20*.json")}, reverse=True)
     today = [x for x in held if x <= day]

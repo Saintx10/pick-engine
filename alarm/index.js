@@ -1,7 +1,7 @@
 // THE ALARM: GitHub's own timers can be hours late, so Cloudflare wakes the brain on the minute. It does nothing else.
-// 00:10 and 09:10 Lagos: the brain's run (Mondays at 00:10 it studies everything again first).
-// Every 15 minutes: a match about to start gets its final look. Every half hour while there is anything left to play or to mark:
-// fresh prices and results.
+// 00:10 and 09:10 Lagos: the brain's run (at 00:10 on the first and third Monday of a month it studies everything again afterwards).
+// Every 15 minutes: a match about to start gets its final look. Every half hour while a match has just ended or is about to begin:
+// results and fresh prices. In the quiet hours, prices every two hours. (The robot has 2,000 minutes a month.)
 // Every 5 minutes: a knock on the profile server (functions/api, "tick"), which marks slips and sends the alerts. If the owner asked
 // for prices and results to be read now (the owner's app, desk/), the answer says so.
 // Needs the secret GH_TOKEN (allowed to start this project's Actions), already set on this worker.
@@ -24,16 +24,18 @@ export function due(board, now) {
 }
 
 export function open(board, now) {
+  const quiet = new Date(now).getUTCHours() % 2 === 0 && new Date(now).getUTCMinutes() === 0;
   return (board.picks || []).some((p) => {
     const since = now - Date.parse(p.kickoff);
-    return since < 0 ? since > -14 * 3600e3 : !p.result && since > 105 * 60e3 && since < 12 * 3600e3;
+    return since < 0 ? since > -(quiet ? 14 : 1.5) * 3600e3 : !p.result && since > 100 * 60e3 && (since < 6 * 3600e3 || (quiet && since < 24 * 3600e3));
   });
 }
+export const study = (t) => { const d = new Date(t + 3600e3); return d.getUTCDay() === 1 && [0, 2].includes(((d.getUTCDate() - 1) / 7) | 0); };
 
 export default {
   fetch: (request, env) => env.ASSETS.fetch(request),
   async scheduled(event, env) {
-    if (event.cron === "10 23 * * *") return start(env, "brain.yml", { study: new Date(event.scheduledTime + 3600e3).getUTCDay() === 1 ? "yes" : "no" });
+    if (event.cron === "10 23 * * *") return start(env, "brain.yml", { study: study(event.scheduledTime) ? "yes" : "no" });
     if (event.cron === "10 8 * * *") return start(env, "brain.yml");
     if (event.cron === "*/5 * * * *") {
       let wake = false;

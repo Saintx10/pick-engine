@@ -1,5 +1,5 @@
 // One match: the score, the pick, why, the two sides, what else is good in it.
-import { esc, time, odds, stand, still, names, brief, icon, live, crest, when, SPORTS } from "./ui.js";
+import { esc, time, odds, stand, still, names, brief, icon, live, crest, when, canAdd, tapped } from "./ui.js";
 
 const SITE = "https://www.sportybet.com/ng/sport/", WAY = { football: "football", basketball: "basketball", hockey: "iceHockey", gridiron: "americanFootball", tennis: "tennis" }, won = (t) => t?.match(/won (\d+), drew (\d+), lost (\d+)/)?.slice(1).join("-") || "";
 
@@ -32,7 +32,8 @@ export function match(p, bet, board) {
   return `<div class="page match"><div class="col"><p class="quiet where">${icon[p.sport || "football"]}${esc(p.league)}, ${when(p)}</p>
       <div class="score"><h2>${crest(p, "h", "large")}${esc(H)}</h2><b>${s.score ? esc(s.score) : "v"}</b><h2>${crest(p, "a", "large")}${esc(A)}</h2></div>
       <section class="panel pickbox ${s.tone}"><p class="state ${s.tone}${s.on && !s.over ? " on" : ""}">${esc(s.word === time(p.kickoff) ? "Not started" : s.word)}</p><h1 tabindex="-1">${esc(brief(p, c?.say ?? p.pick))}</h1><p class="big">${odds(c?.odds ?? p.odds)}</p></section>
-      ${!s.over && !s.on && p.site_path ? `<a class="btn" href="${SITE}${WAY[p.sport || "football"]}/${esc(encodeURI(p.site_path))}" target="_blank" rel="noopener">Open on SportyBet</a>${where ? `<p class="quiet where">Market: ${esc(where)}</p>` : ""}` : ""}
+      ${canAdd(p, s) ? `<button class="btn" data-do="add" data-id="${esc(p.id)}" data-bet="${esc(b)}" data-v="${esc(`${p.id}.${b}`)}" aria-pressed="${tapped(p, b)}">${tapped(p, b) ? "On your slip" : "Add to my slip"}</button>` : ""}
+      ${!s.over && !s.on && p.site_path ? `<a class="btn quiet" href="${SITE}${WAY[p.sport || "football"]}/${esc(encodeURI(p.site_path))}" target="_blank" rel="noopener">Open on SportyBet</a>${where ? `<p class="quiet where">Market: ${esc(where)}</p>` : ""}` : ""}
       ${now.length ? `<h3>${f.state === "in" ? "Now" : "The match"}</h3>${table(now)}` : ""}</div>
     <div class="col">${why ? `<h3>Why</h3><ul class="why">${why}</ul>` : ""}${about.length ? `<h3>The sides</h3>${table(about)}` : ""}
       ${others.length ? `<h3>Also good here</h3><ul class="panel list">${others.map((x) => still(p, x)).join("")}</ul>` : ""}</div></div>`;

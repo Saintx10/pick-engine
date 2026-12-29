@@ -1,7 +1,7 @@
 name: The brain, every night
 # Started on time by the alarm on Cloudflare (alarm/index.js); the timers below are only a backup, because GitHub's can be hours late.
 # 00:10 Lagos: collect, grade, pick the day. 09:10 Lagos: the same again, for late prices and matches (picks already made never change).
-# Mondays: when the day's picks are out, it studies everything again from the start, with the week's new matches in it.
+# The first and third Monday of a month: when the day's picks are out, it studies everything again from the start, with the new matches in it.
 on:
   schedule:
     - cron: "10 23 * * *"
@@ -17,17 +17,15 @@ jobs:
     timeout-minutes: 60
     concurrency: {group: brain, cancel-in-progress: false}
     steps:
+      - run: echo "START=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
         with: {ref: "${{ github.ref_name }}"}
-      - uses: actions/setup-python@v5
-        with: {python-version: "3.12", cache: pip, cache-dependency-path: brain/requirements.txt}
+      - uses: ./.github/ready
       - uses: actions/cache@v4
         with:
           path: store/raw
           key: raw-${{ github.run_id }}
           restore-keys: raw-
-      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install -r brain/requirements.txt
-      - run: python -m pytest -q
       - run: python -W ignore -m brain.run ${{ inputs.day && format('--day {0}', inputs.day) || '' }}
       - uses: actions/cache/save@v4                # the finished table, for the final looks later in the day
         with:
@@ -37,6 +35,7 @@ jobs:
         timeout-minutes: 8
         run: |
           git config user.name "the-brain"; git config user.email "the-brain@users.noreply.github.com"
+          python3 -m brain.clock "The night" "$START"
           git add store public
           git diff --cached --quiet && exit 0
           git commit -qm "Brain: $(TZ=Africa/Lagos date +'%F %H:%M')"
@@ -52,16 +51,15 @@ jobs:
     timeout-minutes: 330
     concurrency: {group: study, cancel-in-progress: false}
     steps:
+      - run: echo "START=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
         with: {ref: "${{ github.ref_name }}"}
-      - uses: actions/setup-python@v5
-        with: {python-version: "3.12", cache: pip, cache-dependency-path: brain/requirements.txt}
+      - uses: ./.github/ready
       - uses: actions/cache/restore@v4
         with:
           path: store/raw
           key: raw-${{ github.run_id }}
           restore-keys: raw-
-      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install -r brain/requirements.txt
       - run: python -m brain.collect && python -m brain.people && python -W ignore -m brain.learn full
       - run: python -W ignore -m brain.sense full
       - name: Save
@@ -69,7 +67,8 @@ jobs:
         timeout-minutes: 8
         run: |
           git config user.name "the-brain"; git config user.email "the-brain@users.noreply.github.com"
-          git add store/minds store/games/minds
+          python3 -m brain.clock "Studying" "$START"
+          git add store/minds store/games/minds public/robot.json
           git diff --cached --quiet && exit 0
           git commit -qm "Studied everything again: $(TZ=Africa/Lagos date +'%F %H:%M')"
           git checkout -q -- . ; git clean -fdq store public

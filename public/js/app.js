@@ -1,11 +1,12 @@
 // Nod. Reads what the brain wrote (board.json, results.json) and the live scores, draws the screen in the address, answers to touch.
 import { toast, icon, face, day, setLive, setDay, share, store, esc } from "./ui.js";
-import { SCREENS, tailorDoes, markKept, choose, slips, slipKey, slipHTML, quickHTML, aboutHalfCorners, setSite } from "./screens.js";
+import { SCREENS, tailorDoes, markKept, choose, slips, slipKey, keepSlip, slipHTML, aboutHalfCorners, setSite } from "./screens.js";
 import { match } from "./match.js";
 import { beat, opened } from "./pulse.js";
 import * as You from "./me.js";
 import * as Climb from "./climb.js";
 import { guide, step } from "./guide.js";
+import * as Mine from "./build.js";
 import { worth, question, unfollow } from "./alerts.js";
 import { pull, playing } from "./live.js";
 import { Orb } from "./orb.js";
@@ -43,7 +44,7 @@ const screen = () => SCREENS.find((s) => s.id === at) || SCREENS[0], page = () =
 const busy = () => { const e = document.activeElement; return e && main.contains(e) && /^(INPUT|SELECT)$/.test(e.tagName) && e.type !== "checkbox"; };      // never pull the page from under someone who is typing
 function draw(quiet) {
   if (!board) return; const p = inside?.[0] === "match" && board.picks.find((x) => x.id === inside[1]), g = page(); if (inside && !p && !g) { inside = null; if (!quiet) toast("That match is no longer on the card"); }
-  if (quiet && busy()) return;
+  bar(); if (quiet && busy()) return;
   const html = p ? match(p, inside[2], board) : g ? g.draw(board, inside[1]) : screen().draw(board, results); if (quiet && html === drawn) return;
   const y = scrollY, on = quiet && main.contains(document.activeElement) && document.activeElement.dataset.do ? `[data-do="${document.activeElement.dataset.do}"]${document.activeElement.dataset.v ? `[data-v="${document.activeElement.dataset.v}"]` : ""}` : "", side = $(".sports")?.scrollLeft; drawn = html; main.innerHTML = html; if (quiet) { scrollTo(0, y); if (side) $(".sports")?.scrollTo(side, 0); if (on) $(on, main)?.focus({ preventScroll: true }); }
   document.title = at === "today" && !inside ? "Nod" : `${p ? "Match" : g ? g.title : screen().name} | Nod`; $("#back").hidden = !inside; $(".name").hidden = !!inside;
@@ -51,6 +52,8 @@ function draw(quiet) {
   roll();
   const c = $("canvas", main); if (c) { const t = c.dataset.orb; orb = Orb(c, quiet ? orb?.last || t : "wait", calm); orb.last = t; orb.tone(t); } else orb = null;
 }
+// your own slip, along the bottom, for as long as there is something on it
+function bar() { const e = $("#mine"), h = board && (inside ? inside[0] === "match" : at !== "climb") ? Mine.barHTML(board) : ""; e.hidden = !h; if (h && e.innerHTML !== h) e.innerHTML = h; document.body.classList.toggle("has-slip", !!h); }
 function badge() { const y = $("#you"), me = You.me; y.innerHTML = me ? face(me.name) : icon.you; y.dataset.name = me ? me.name : "You"; y.setAttribute("aria-label", me ? `Your profile${me.unread ? `, ${me.unread} new` : ""}` : "You: profile and settings"); y.toggleAttribute("data-new", !!me?.unread); }
 
 // numbers roll from what they were to what they are
@@ -87,21 +90,29 @@ function getApp() {
 }
 
 /* ---------- touch ---------- */
-const recut = (put) => { $("#cut").innerHTML = slipHTML(board); roll(); $(".quick").innerHTML = quickHTML(); if (put) $("#odds").value = tailorDoes.value() || ""; orb?.nod(); drawn = ""; };
-const plan = (from) => { $("#climb-out").innerHTML = Climb.outHTML(); $("#climb-rest").innerHTML = Climb.restHTML(); $("#c-steps").innerHTML = Climb.countHTML(); $("#c-quick").innerHTML = Climb.oddsHTML(); for (const id of ["c-stake", "c-odds", "c-goal"]) if (id !== from) $(`#${id}`).value = Climb.climbDoes.shown(id); roll(); drawn = ""; };
+// only what changed is drawn again, and buttons stay the same buttons: one replaced under a finger loses the tap
+const put = (e, html) => { if (e && e.innerHTML !== html) { const x = document.createElement("template"); x.innerHTML = html; if (e.innerHTML !== x.innerHTML) e.innerHTML = html; } }, press = (sel, on) => document.querySelectorAll(sel).forEach((b) => b.setAttribute("aria-pressed", on(b)));
+const recut = (full) => { put($("#cut"), slipHTML(board)); roll(); press("[data-odds]", (b) => +b.dataset.odds === tailorDoes.value()); if (full) $("#odds").value = tailorDoes.value() || ""; orb?.nod(); drawn = ""; };
+const plan = (from) => { put($("#climb-out"), Climb.outHTML()); put($("#climb-rest"), Climb.restHTML()); const n = Climb.climbDoes.steps(), [less, more] = $("#c-steps").querySelectorAll("button"); $("#c-steps output").textContent = n || "–"; less.disabled = n <= 1; more.disabled = n >= Climb.MOST; press("[data-do=climb-odds]", (b) => +b.dataset.v === Climb.climbDoes.each()); for (const id of ["c-stake", "c-odds", "c-goal"]) if (id !== from) $(`#${id}`).value = Climb.climbDoes.shown(id); roll(); drawn = ""; };
 const again = (sel) => $(sel)?.focus({ preventScroll: true });
-const chosen = (d) => (d.key ? slips.get().find((s) => slipKey(s) === d.key) : d.id ? You.slipAt(d.id) : tailorDoes.has() ? tailorDoes.slip(board) : null);
+const chosen = (d) => (d.mine ? Mine.slip(board) : d.key ? slips.get().find((s) => slipKey(s) === d.key) : d.id ? You.slipAt(d.id) : tailorDoes.has() ? tailorDoes.slip(board) : null);
 const DO = {
   ...You.DOES, shut, get: getApp, install() { install?.prompt(); install = null; shut(); },
-  send(t) { const s = chosen(t.dataset); if (s) You.send(s); }, share(t) { const s = chosen(t.dataset); if (!s) return; if (!t.dataset.key && !t.dataset.id) { tailorDoes.keep(board); recut(); } You.shareSlip(s); }, forget(t) { You.forget(t.dataset.key); },
+  send(t) { const s = chosen(t.dataset); if (s) You.send(s); }, share(t) { const s = chosen(t.dataset); if (!s) return; if (t.dataset.mine) { keepSlip(s); Mine.clear(); shut(); draw(true); } else if (!t.dataset.key && !t.dataset.id) { tailorDoes.keep(board); recut(); } You.shareSlip(s); }, forget(t) { You.forget(t.dataset.key); },
+  add(t) { const w = Mine.tap(board, t.dataset.id, t.dataset.bet); if (w) toast(w); draw(true); }, "my-slip"() { open(Mine.sheetHTML(board), "own"); }, "mine-off"(t) { Mine.off(t.dataset.id); draw(true); open(Mine.sheetHTML(board), "own"); }, "mine-clear"() { Mine.clear(); shut(); draw(true); },
+  "mine-save"() { const s = Mine.slip(board); if (!s) return; if (keepSlip(s)) { Mine.clear(); toast("Saved. Nod is following it.", ["See it", () => { choose.tab("mine"); location.hash = "#/history"; }]); } shut(); draw(true); },
   guide() { guide(tour); }, "guide-next"() { step(tour, 1); }, "guide-end"() { tour.close(); }, "guide-join"() { tour.close(); You.DOES["ask-join"](); },
   "climb-odds"(t) { Climb.climbDoes.odds(+t.dataset.v); plan(); again(`#c-quick [data-v="${t.dataset.v}"]`); }, "climb-more"() { Climb.climbDoes.step(1); plan(); again("[data-do=climb-more]"); }, "climb-less"() { Climb.climbDoes.step(-1); plan(); again("[data-do=climb-less]"); },
   "climb-start"() { Climb.climbDoes.start(); draw(); scrollTo(0, 0); }, "climb-another"() { Climb.climbDoes.another(board); draw(true); }, "climb-stake"() { Climb.climbDoes.stake(board); draw(true); scrollTo({ top: 0, behavior: smooth }); watch(); }, "climb-undo"() { const sid = Climb.current()?.rungs.at(-1)?.sid; if (sid) unfollow(sid); Climb.climbDoes.undo(); draw(true); },
   "climb-stop"() { open(`<button class="round shut" data-do="shut" aria-label="Close">${icon.shut}</button><h1>Stop climbing?</h1><p class="quiet">You keep what you have, and this climb goes to your earlier ones.</p><button class="btn" data-do="climb-stop-now">Stop here</button>`); }, "climb-stop-now"() { Climb.climbDoes.stop(); shut(); draw(true); scrollTo(0, 0); toast("Well stopped"); }, "climb-end"() { Climb.climbDoes.stop(); draw(); scrollTo(0, 0); }, "climb-close"() { Climb.climbDoes.close(board); draw(); scrollTo(0, 0); },
   "climb-share"() { const s = Climb.climbDoes.slip(); if (s) You.shareSlip(s); },
 };
+// a tap on a button while a number is still being typed: the number is finished only once the tap has landed, or the page would move from under the finger
+const half = () => { const f = document.activeElement; return f && /^(odds|c-stake|c-odds|c-goal)$/.test(f.id) ? f : null; };
+document.addEventListener("mousedown", (e) => { if (half() && e.target.closest("button")) e.preventDefault(); });
 document.addEventListener("click", (e) => {
   const t = e.target.closest("[data-do],[data-back],[data-again],[data-odds],[data-keep],[data-tab],[data-which],[data-sport],canvas,nav a"); if (!t || t.disabled) return;
+  if (t.matches("button")) half()?.blur();
   const d = t.dataset;
   if (d.do) { buzz(); DO[d.do]?.(t); }
   else if (t.matches("nav a[aria-current]")) { e.preventDefault(); scrollTo({ top: 0, behavior: smooth }); }
@@ -124,7 +135,7 @@ document.addEventListener("input", ({ target: t }) => {
 document.addEventListener("focusin", (e) => { if (/^(odds|c-stake|c-odds|c-goal)$/.test(e.target.id)) e.target.select(); });
 document.addEventListener("focusout", ({ target: t }) => {
   if (t.id === "odds") { clearTimeout(typing); if (!t.value.trim()) { if (tailorDoes.value()) recut(true); return; } if (!tailorDoes.odds(board, t.value)) toast("1.30 or more"); recut(true); }
-  else if (/^c-(stake|odds|goal)$/.test(t.id) && t.isConnected && $("#climb-out")) { clearTimeout(typing); const w = Climb.climbDoes.type(t.id, t.value); if (w) toast(w); plan(); }
+  else if (/^c-(stake|odds|goal)$/.test(t.id) && t.isConnected && $("#climb-out")) { clearTimeout(typing); if (t.value.trim()) { const w = Climb.climbDoes.type(t.id, t.value); if (w) toast(w); } plan(); }
 });
 document.addEventListener("keydown", (e) => { if (e.key === "Enter" && /^(odds|seek|to|who|c-)/.test(e.target.id || "")) e.target.blur(); if (e.key === "Escape" && inside && !sheet.open && !tour.open && !busy()) $("#back").click(); });
 document.addEventListener("change", ({ target: t }) => { if ("league" in t.dataset) { choose.league(t.value); draw(); again("[data-league]"); } else if (t.dataset.alert) You.alert(t.dataset.alert, t.checked); else if (t.dataset.to) You.pick(t.dataset.to, t.checked); else if (t.id === "shown") You.setShown(t.checked); else if (t.id === "c-safe") { Climb.climbDoes.safe(t.checked); plan(); } });

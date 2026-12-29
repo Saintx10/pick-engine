@@ -47,28 +47,32 @@ export function stairs(n, at, tone = "", label = "") {
 }
 
 /* ---------- making a plan ---------- */
-const F = { stake: 1000, odds: 2, steps: 10, safe: false }, ODDS = [1.5, 2, 3, 5];
+const BLANK = { stake: 0, odds: 0, steps: 0, safe: false }, F = { ...BLANK }, ODDS = [1.5, 2, 3, 5];       // nothing is chosen until you choose
+export const ready = () => !!(F.stake && F.odds && F.steps);
 export const planned = () => ladder(F);
 export const outHTML = () => {
+  if (!ready()) { const no = [["stake", "a stake"], ["odds", "the odds"], ["steps", "the steps"]].filter(([k]) => !F[k]).map((x) => x[1]); return `<section class="peak blank">${stairs(F.steps || 8, 0, "", "An empty staircase")}<h1>Plan your climb</h1><p class="quiet">${no.length === 3 ? "Choose a stake, the odds and how many steps." : `Now choose ${no.join(" and ")}.`}</p></section>`; }
   const p = ladder(F), times = F.odds ** F.steps;
   return `<section class="peak"><p class="top"><span>${plural(F.steps, "step")} at ${F.odds.toFixed(2)}</span><span>Start with ${nairaHTML(F.stake)}</span></p>${stairs(F.steps, 0, "", `A staircase of ${F.steps} steps`)}<p class="big">${nairaHTML(null)}<number-flow id="total" data-whole data-value="${Math.round(p.top)}"></number-flow></p><p class="quiet">if every step lands</p></section>`;
 };
 export const restHTML = () => {
+  if (!ready()) return "";
   const p = ladder(F), first = p.all.find((s) => s.took);
   return `<p class="truth"><b>${F.steps === 1 ? "It" : `All ${F.steps}`} must land${F.steps === 1 ? "" : " in a row"}.</b> One miss ends the climb${first ? `. After step ${first.n} you have your ${nairaHTML(F.stake)} back, so only winnings are at risk` : ` and your ${nairaHTML(F.stake)} is gone`}. About 1 climb in ${words(oneIn(F.odds ** F.steps))} like this gets to the top.</p>
     <button class="btn" data-do="climb-start">Start climbing</button>
     <h2 class="head">The steps</h2><ol class="panel steps">${p.all.map((s) => `<li><span>Step ${s.n}</span><em>${nairaHTML(s.put)}</em><b>${nairaHTML(s.back)}</b>${s.took ? `<small>Take ${nairaHTML(s.took)} out, climb on with ${nairaHTML(s.back - s.took)}</small>` : ""}</li>`).join("")}</ol>`;
 };
-export const countHTML = () => `<button type="button" data-do="climb-less" aria-label="One step fewer"${F.steps <= 1 ? " disabled" : ""}>${icon.less}</button><output aria-live="polite">${F.steps}</output><button type="button" data-do="climb-more" aria-label="One more step"${F.steps >= MOST ? " disabled" : ""}>${icon.plus}</button>`;
+export const countHTML = () => `<button type="button" data-do="climb-less" aria-label="One step fewer"${F.steps <= 1 ? " disabled" : ""}>${icon.less}</button><output aria-live="polite">${F.steps || "–"}</output><button type="button" data-do="climb-more" aria-label="One more step"${F.steps >= MOST ? " disabled" : ""}>${icon.plus}</button>`;
 export const oddsHTML = () => ODDS.map((n) => `<button data-do="climb-odds" data-v="${n}" aria-pressed="${F.odds === n}">${n.toFixed(2)}</button>`).join("");
-const field = (id, name, note, v, sign) => `<label><span class="name_">${name}${note ? `<small>${note}</small>` : ""}</span><span class="type">${sign ? nairaHTML(null) : ""}<input id="${id}" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="16" value="${v}"></span></label>`;
+const field = (id, name, note, v, sign) => `<label><span class="name_">${name}${note ? `<small>${note}</small>` : ""}</span><span class="type">${sign ? nairaHTML(null) : ""}<input id="${id}" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="16" placeholder="${id === "c-odds" ? "0.00" : "0"}" value="${v}"></span></label>`;
 const n0 = (n) => Math.round(n).toLocaleString("en-NG");
+const shown = (id) => (id === "c-stake" ? F.stake && n0(F.stake) : id === "c-odds" ? F.odds && F.odds.toFixed(2) : ready() && n0(planned().top)) || "";
 const make = () => `<div class="page duo-col"><div class="col stick" id="climb-out">${outHTML()}</div><div class="col"><div class="panel set">
-    ${field("c-stake", "Stake", "", n0(F.stake), true)}
-    ${field("c-odds", "Odds each step", "", F.odds.toFixed(2))}
+    ${field("c-stake", "Stake", "", shown("c-stake"), true)}
+    ${field("c-odds", "Odds each step", "", shown("c-odds"))}
     <div class="quick" id="c-quick" role="group" aria-label="Odds each step">${oddsHTML()}</div>
     <div><span class="name_">Steps</span><span class="count" id="c-steps">${countHTML()}</span></div>
-    ${field("c-goal", "Goal", "Or start from here", n0(planned().top), true)}
+    ${field("c-goal", "Goal", "Nod counts the steps to it", shown("c-goal"), true)}
     <label><span class="name_">Take my stake out early<small>Then climb on with the winnings only</small></span><input class="switch" type="checkbox" role="switch" id="c-safe"${F.safe ? " checked" : ""}></label></div>
     <div id="climb-rest">${restHTML()}</div>${before()}<p class="law">18+. Only stake what you can lose.</p></div></div>`;
 export const climbDoes = {
@@ -77,12 +81,12 @@ export const climbDoes = {
     const x = money(v);
     if (id === "c-stake") { if (!(x >= 10 && x <= 1e8)) return "Between ₦10 and ₦100,000,000"; F.stake = Math.round(x); }
     else if (id === "c-odds") { if (!(x >= FLOOR && x <= 50)) return "Between 1.30 and 50"; F.odds = Math.round(x * 100) / 100; }
-    else if (id === "c-goal") { if (!(x > F.stake)) return "The goal has to be more than the stake"; const s = stepsFor(F.stake, x, F.odds); F.steps = s; if (planned().top < x - 1) { if (F.safe && s < MOST) { F.steps = s + 1; return ""; } return `${MOST} steps at ${F.odds.toFixed(2)} don't reach that. Try bigger odds.`; } }
+    else if (id === "c-goal") { if (!F.stake || !F.odds) return `Choose ${!F.stake && !F.odds ? "a stake and the odds" : F.stake ? "the odds" : "a stake"} first`; if (!(x > F.stake)) return "The goal has to be more than the stake"; const s = stepsFor(F.stake, x, F.odds); F.steps = s; if (planned().top < x - 1) { if (F.safe && s < MOST) { F.steps = s + 1; return ""; } return `${MOST} steps at ${F.odds.toFixed(2)} don't reach that. Try bigger odds.`; } }
     return "";
   },
-  odds(n) { F.odds = n; }, step(d) { F.steps = Math.min(MOST, Math.max(1, F.steps + d)); }, safe(on) { F.safe = on; },
-  shown: (id) => (id === "c-stake" ? n0(F.stake) : id === "c-odds" ? F.odds.toFixed(2) : n0(planned().top)),
-  start() { book.set([{ id: Date.now().toString(36), ...F, made: Date.now(), rungs: [] }, ...book.get().list]); skipped.clear(); },
+  steps: () => F.steps, each: () => F.odds, odds(n) { F.odds = n; }, step(d) { F.steps = Math.min(MOST, Math.max(1, F.steps + d)); }, safe(on) { F.safe = on; },
+  shown,
+  start() { if (!ready()) return; book.set([{ id: Date.now().toString(36), ...F, made: Date.now(), rungs: [] }, ...book.get().list]); Object.assign(F, BLANK); skipped.clear(); },
   another(b) { const s = step.slip; s?.legs.forEach((l) => skipped.add(l.m.id)); step.key = ""; if (!cut(b.picks.filter((p) => !skipped.has(p.id)), step.want || 2).legs.length) { skipped.clear(); toast("That was the last one. Back to the first."); } },
   stake(b) { const c = current(), s = step.slip; if (!c || !s?.legs.length) return; if (s.legs.some((l) => Date.parse(l.m.kickoff) <= Date.now())) { step.key = ""; toast("One of those has started. Here is a new slip."); return; } book.change(c.id, (x) => { x.rungs.push({ day: b.day, made: Date.now(), legs: s.legs.map((l) => leg(l.m, l.c.bet)) }); }); skipped.clear(); step.key = ""; toast("Good luck"); climbDoes.staked?.(current().rungs.at(-1)); },
   undo() { const c = current(); if (c) book.change(c.id, (x) => { x.rungs.pop(); }); },

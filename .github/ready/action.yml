@@ -1,0 +1,16 @@
+name: Ready
+description: Python with everything the brain needs, made once and kept
+runs:
+  using: composite
+  steps:
+    - id: py
+      uses: actions/setup-python@v5
+      with: {python-version: "3.12"}
+    - uses: actions/cache@v4
+      with:
+        path: ~/brain-env
+        key: env-${{ steps.py.outputs.python-version }}-${{ hashFiles('brain/requirements.txt') }}
+    - shell: bash
+      run: |
+        [ -x ~/brain-env/bin/python ] || { python -m venv ~/brain-env && ~/brain-env/bin/pip install -q torch --index-url https://download.pytorch.org/whl/cpu && ~/brain-env/bin/pip install -q -r brain/requirements.txt; }
+        echo "$HOME/brain-env/bin" >> "$GITHUB_PATH"
