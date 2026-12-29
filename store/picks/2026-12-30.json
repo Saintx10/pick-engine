@@ -1,0 +1,4423 @@
+{
+ "day": "2026-12-30",
+ "made": "2026-12-30T00:12+01:00",
+ "picks": [
+  {
+   "id": "401878730",
+   "kickoff": "2026-12-30T20:30+01:00",
+   "league": "Premier League",
+   "slug": "eng.1",
+   "home": "Coventry City",
+   "away": "Brentford",
+   "club_h": "Coventry",
+   "club_a": "Brentford",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
+   "pick": "Coventry City under 5.5 corners",
+   "bet": "home_corners_under55",
+   "about": "corners",
+   "market": {
+    "id": "900300",
+    "line": "total=5.5",
+    "pick": "Under 5.5"
+   },
+   "firm": true,
+   "score": "1-2",
+   "odds": 1.38,
+   "odds_made": 1.38,
+   "why": [
+    "It rates Brentford above the usual side in this competition (last 6 matches: won 2, drew 3, lost 1, scored 9, let in 6)",
+    "It has seen many matches like this one before, and that is how they usually went"
+   ],
+   "against": [
+    "Coventry City are at home",
+    "The table: Coventry City are 16th of 20 after 17 matches, 16 points; Brentford are 7th of 20 after 17 matches, 26 points",
+    "How Brentford play: they score late goals (1st in the league for it)"
+   ],
+   "changes_if": [],
+   "standing": [
+    "home_away",
+    "draw_away",
+    "goals_over15",
+    "goals_under35",
+    "goals_under45",
+    "home_over05",
+    "home_under15",
+    "home_under25",
+    "away_over05",
+    "away_under25",
+    "h1_home_draw",
+    "h1_draw_away",
+    "h1_over05",
+    "h1_under15",
+    "h2_draw_away",
+    "h2_over05",
+    "away_either",
+    "corners_over75",
+    "corners_over85",
+    "corners_over95",
+    "corners_under105",
+    "corners_under115",
+    "home_corners_over35",
+    "home_corners_under55",
+    "away_corners_over35",
+    "away_corners_over45",
+    "away_corners_under55",
+    "corners_away",
+    "cards_over25",
+    "cards_under45",
+    "cards_under55",
+    "home_cards_over15",
+    "home_cards_under25",
+    "away_cards_over15",
+    "away_cards_under25",
+    "shots_over225",
+    "sot_over75",
+    "fouls_under235",
+    "fouls_under255",
+    "first_away",
+    "h1_corners_over35",
+    "h1_corners_under55",
+    "h1_cards_over05",
+    "h1_cards_under15",
+    "h1_cards_under25"
+   ],
+   "site_id": "sr:match:72221538",
+   "site_path": "England/Premier_League/Coventry_City_vs_Brentford/sr:match:72221538",
+   "claims": [
+    {
+     "bet": "home_under25",
+     "say": "Coventry City under 2.5 goals",
+     "about": "goals",
+     "market": [
+      "19",
+      "total=2.5",
+      "Under 2.5"
+     ],
+     "odds": 1.1,
+     "weight": 152
+    },
+    {
+     "bet": "away_over05",
+     "say": "Brentford over 0.5 goals",
+     "about": "goals",
+     "market": [
+      "20",
+      "total=0.5",
+      "Over 0.5"
+     ],
+     "odds": 1.13,
+     "weight": 247
+    },
+    {
+     "bet": "draw_away",
+     "say": "Brentford or draw",
+     "about": "result",
+     "market": [
+      "10",
+      "",
+      "Draw or Away"
+     ],
+     "odds": 1.23,
+     "weight": 309
+    },
+    {
+     "bet": "h2_draw_away",
+     "say": "Brentford not to lose the second half",
+     "about": "halves",
+     "market": [
+      "85",
+      "",
+      "Draw or Away"
+     ],
+     "odds": 1.24,
+     "weight": 330
+    },
+    {
+     "bet": "h1_draw_away",
+     "say": "Brentford not to lose the first half",
+     "about": "halves",
+     "market": [
+      "63",
+      "",
+      "Draw or Away"
+     ],
+     "odds": 1.21,
+     "weight": 375
+    },
+    {
+     "bet": "away_corners_over35",
+     "say": "Brentford over 3.5 corners",
+     "about": "corners",
+     "market": [
+      "900301",
+      "total=3.5",
+      "Over 3.5"
+     ],
+     "odds": 1.21,
+     "weight": 375
+    },
+    {
+     "bet": "home_corners_under55",
+     "say": "Coventry City under 5.5 corners",
+     "about": "corners",
+     "market": [
+      "900300",
+      "total=5.5",
+      "Under 5.5"
+     ],
+     "odds": 1.38,
+     "weight": 398
+    },
+    {
+     "bet": "away_cards_under25",
+     "say": "Brentford under 2.5 bookings",
+     "about": "cards",
+     "market": [
+      "900305",
+      "total=2.5",
+      "Under 2.5"
+     ],
+     "odds": 1.33,
+     "weight": 483
+    },
+    {
+     "bet": "home_under15",
+     "say": "Coventry City under 1.5 goals",
+     "about": "goals",
+     "market": [
+      "19",
+      "total=1.5",
+      "Under 1.5"
+     ],
+     "odds": 1.42,
+     "weight": 548
+    },
+    {
+     "bet": "home_cards_over15",
+     "say": "Coventry City over 1.5 bookings",
+     "about": "cards",
+     "market": [
+      "900304",
+      "total=1.5",
+      "Over 1.5"
+     ],
+     "odds": 1.57,
+     "weight": 575
+    },
+    {
+     "bet": "away_corners_over45",
+     "say": "Brentford over 4.5 corners",
+     "about": "corners",
+     "market": [
+      "900301",
+      "total=4.5",
+      "Over 4.5"
+     ],
+     "odds": 1.48,
+     "weight": 604
+    },
+    {
+     "bet": "away_either",
+     "say": "Brentford to win either half",
+     "about": "halves",
+     "market": [
+      "51",
+      "",
+      "Yes"
+     ],
+     "odds": 1.38,
+     "weight": 633
+    },
+    {
+     "bet": "corners_away",
+     "say": "Brentford to have more corners",
+     "about": "corners",
+     "market": [
+      "162",
+      "",
+      "Away"
+     ],
+     "odds": 1.66,
+     "weight": 662
+    },
+    {
+     "bet": "first_away",
+     "say": "Brentford to score first",
+     "about": "timing",
+     "market": [
+      "8",
+      "goalnr=1",
+      "Away"
+     ],
+     "odds": 1.53,
+     "weight": 677
+    }
+   ],
+   "clubs": {
+    "h": {
+     "now": "16th of 20 after 17 matches, 16 points",
+     "manager": "Frank Lampard",
+     "in_charge_since": "2024-11-28",
+     "how_they_play": [
+      "allow a lot of shots (1st in the league for it)",
+      "are rarely booked (1st in the league for it)",
+      "let the other side have the ball (2nd in the league for it)",
+      "go long early (2nd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 4, drew 0, lost 5",
+      "away": "won 1, drew 1, lost 6",
+      "against_the_top_half": "won 1, drew 0, lost 7",
+      "against_the_bottom_half": "won 4, drew 1, lost 4",
+      "after_scoring_first": "won 5, drew 0, lost 1",
+      "after_going_behind": "won 0, drew 1, lost 10",
+      "from_matches": 17
+     }
+    },
+    "a": {
+     "now": "7th of 20 after 17 matches, 26 points",
+     "manager": "Keith Andrews",
+     "in_charge_since": "2025-06-27",
+     "how_they_play": [
+      "score late goals (1st in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 7, drew 9, lost 4",
+      "away": "won 6, drew 8, lost 4",
+      "against_the_top_half": "won 3, drew 8, lost 6",
+      "against_the_bottom_half": "won 10, drew 9, lost 2",
+      "after_scoring_first": "won 12, drew 6, lost 2",
+      "after_going_behind": "won 1, drew 6, lost 6",
+      "from_matches": 38
+     }
+    }
+   },
+   "missing": {
+    "h": [
+     {
+      "name": "Caleb Yirenkyi",
+      "why": "Suspended until 2 Jan"
+     },
+     {
+      "name": "Taiwo Awoniyi",
+      "why": "Ankle injury - Unknown return date"
+     }
+    ],
+    "a": []
+   },
+   "watch": {
+    "h": "Jack Rudoni",
+    "a": "Jaidon Anthony"
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-30T00:14+01:00"
+  },
+  {
+   "id": "401879193",
+   "kickoff": "2026-12-30T20:30+01:00",
+   "league": "Premier League",
+   "slug": "eng.1",
+   "home": "Crystal Palace",
+   "away": "AFC Bournemouth",
+   "club_h": "Crystal Palace",
+   "club_a": "Bournemouth",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+   "pick": "Crystal Palace under 5.5 corners",
+   "bet": "home_corners_under55",
+   "about": "corners",
+   "market": {
+    "id": "900300",
+    "line": "total=5.5",
+    "pick": "Under 5.5"
+   },
+   "firm": true,
+   "score": "1-1",
+   "odds": 1.34,
+   "odds_made": 1.34,
+   "why": [
+    "It still rates AFC Bournemouth above the usual side in this competition, whatever the recent results (last 6 matches: won 0, drew 1, lost 5, scored 6, let in 15)",
+    "How Crystal Palace play: they tackle a lot (1st in the league for it), rarely cross (3rd in the league for it) and create few shots (3rd in the league for it)",
+    "It has seen many matches like this one before, and that is how they usually went"
+   ],
+   "against": [
+    "The bookmakers are less convinced"
+   ],
+   "changes_if": [],
+   "standing": [
+    "home_away",
+    "draw_away",
+    "goals_over15",
+    "goals_under35",
+    "goals_under45",
+    "home_over05",
+    "home_under15",
+    "home_under25",
+    "away_over05",
+    "away_under25",
+    "h1_draw_away",
+    "h1_over05",
+    "h1_under15",
+    "h2_draw_away",
+    "h2_over05",
+    "goal_each_half",
+    "away_either",
+    "corners_over75",
+    "corners_over85",
+    "corners_under105",
+    "corners_under115",
+    "home_corners_under45",
+    "home_corners_under55",
+    "away_corners_over35",
+    "away_corners_over45",
+    "corners_away",
+    "cards_over25",
+    "cards_under45",
+    "cards_under55",
+    "home_cards_over15",
+    "home_cards_under25",
+    "away_cards_under25",
+    "shots_over225",
+    "sot_over75",
+    "sot_under95",
+    "fouls_under255",
+    "first_away",
+    "h1_corners_over35",
+    "h1_corners_under55",
+    "h1_cards_over05",
+    "h1_cards_under15",
+    "h1_cards_under25"
+   ],
+   "site_id": "sr:match:72221540",
+   "site_path": "England/Premier_League/Crystal_Palace_vs_Bournemouth/sr:match:72221540",
+   "claims": [
+    {
+     "bet": "home_under25",
+     "say": "Crystal Palace under 2.5 goals",
+     "about": "goals",
+     "market": [
+      "19",
+      "total=2.5",
+      "Under 2.5"
+     ],
+     "odds": 1.12,
+     "weight": 116
+    },
+    {
+     "bet": "h1_draw_away",
+     "say": "AFC Bournemouth not to lose the first half",
+     "about": "halves",
+     "market": [
+      "63",
+      "",
+      "Draw or Away"
+     ],
+     "odds": 1.25,
+     "weight": 239
+    },
+    {
+     "bet": "away_corners_over35",
+     "say": "AFC Bournemouth over 3.5 corners",
+     "about": "corners",
+     "market": [
+      "900301",
+      "total=3.5",
+      "Over 3.5"
+     ],
+     "odds": 1.21,
+     "weight": 252
+    },
+    {
+     "bet": "draw_away",
+     "say": "AFC Bournemouth or draw",
+     "about": "result",
+     "market": [
+      "10",
+      "",
+      "Draw or Away"
+     ],
+     "odds": 1.29,
+     "weight": 267
+    },
+    {
+     "bet": "h2_draw_away",
+     "say": "AFC Bournemouth not to lose the second half",
+     "about": "halves",
+     "market": [
+      "85",
+      "",
+      "Draw or Away"
+     ],
+     "odds": 1.29,
+     "weight": 288
+    },
+    {
+     "bet": "away_over05",
+     "say": "AFC Bournemouth over 0.5 goals",
+     "about": "goals",
+     "market": [
+      "20",
+      "total=0.5",
+      "Over 0.5"
+     ],
+     "odds": 1.17,
+     "weight": 309
+    },
+    {
+     "bet": "home_corners_under55",
+     "say": "Crystal Palace under 5.5 corners",
+     "about": "corners",
+     "market": [
+      "900300",
+      "total=5.5",
+      "Under 5.5"
+     ],
+     "odds": 1.34,
+     "weight": 315
+    },
+    {
+     "bet": "home_under15",
+     "say": "Crystal Palace under 1.5 goals",
+     "about": "goals",
+     "market": [
+      "19",
+      "total=1.5",
+      "Under 1.5"
+     ],
+     "odds": 1.48,
+     "weight": 375
+    },
+    {
+     "bet": "away_either",
+     "say": "AFC Bournemouth to win either half",
+     "about": "halves",
+     "market": [
+      "51",
+      "",
+      "Yes"
+     ],
+     "odds": 1.48,
+     "weight": 495
+    },
+    {
+     "bet": "away_cards_under25",
+     "say": "AFC Bournemouth under 2.5 bookings",
+     "about": "cards",
+     "market": [
+      "900305",
+      "total=2.5",
+      "Under 2.5"
+     ],
+     "odds": 1.5,
+     "weight": 538
+    },
+    {
+     "bet": "away_corners_over45",
+     "say": "AFC Bournemouth over 4.5 corners",
+     "about": "corners",
+     "market": [
+      "900301",
+      "total=4.5",
+      "Over 4.5"
+     ],
+     "odds": 1.46,
+     "weight": 548
+    },
+    {
+     "bet": "home_corners_under45",
+     "say": "Crystal Palace under 4.5 corners",
+     "about": "corners",
+     "market": [
+      "900300",
+      "total=4.5",
+      "Under 4.5"
+     ],
+     "odds": 1.65,
+     "weight": 548
+    },
+    {
+     "bet": "corners_away",
+     "say": "AFC Bournemouth to have more corners",
+     "about": "corners",
+     "market": [
+      "162",
+      "",
+      "Away"
+     ],
+     "odds": 1.57,
+     "weight": 575
+    },
+    {
+     "bet": "first_away",
+     "say": "AFC Bournemouth to score first",
+     "about": "timing",
+     "market": [
+      "8",
+      "goalnr=1",
+      "Away"
+     ],
+     "odds": 1.63,
+     "weight": 580
+    }
+   ],
+   "clubs": {
+    "h": {
+     "now": "19th of 20 after 17 matches, 13 points",
+     "manager": "Thomas Frank",
+     "in_charge_since": "2026-11-16",
+     "how_they_play": [
+      "tackle a lot (1st in the league for it)",
+      "rarely cross (3rd in the league for it)",
+      "create few shots (3rd in the league for it)",
+      "win few corners (3rd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 4, drew 6, lost 9",
+      "away": "won 3, drew 5, lost 11",
+      "against_the_top_half": "won 2, drew 6, lost 11",
+      "against_the_bottom_half": "won 5, drew 5, lost 9",
+      "after_scoring_first": "won 3, drew 4, lost 5",
+      "after_going_behind": "won 4, drew 3, lost 15",
+      "from_matches": 38
+     }
+    },
+    "a": {
+     "now": "12th of 20 after 17 matches, 23 points",
+     "manager": "Marco Rose",
+     "in_charge_since": "2026-06-01",
+     "how_they_play": [],
+     "how_they_fare": {
+      "at_home": "won 6, drew 10, lost 3",
+      "away": "won 8, drew 6, lost 5",
+      "against_the_top_half": "won 4, drew 9, lost 7",
+      "against_the_bottom_half": "won 10, drew 7, lost 1",
+      "after_scoring_first": "won 12, drew 7, lost 2",
+      "after_going_behind": "won 2, drew 5, lost 6",
+      "from_matches": 38
+     }
+    }
+   },
+   "missing": {
+    "h": [
+     {
+      "name": "Jean-Philippe Mateta",
+      "why": "Hamstring injury - Unknown return date"
+     },
+     {
+      "name": "Quinten Timber",
+      "why": "Ankle injury - Expected back 2 Jan"
+     }
+    ],
+    "a": [
+     {
+      "name": "Adrien Truffert",
+      "why": "Suspended until 2 Jan"
+     }
+    ]
+   },
+   "watch": {
+    "h": "Yéremy Pino",
+    "a": "Evanilson"
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-30T00:14+01:00"
+  },
+  {
+   "id": "401879191",
+   "kickoff": "2026-12-30T20:30+01:00",
+   "league": "Premier League",
+   "slug": "eng.1",
+   "home": "Fulham",
+   "away": "Arsenal",
+   "club_h": "Fulham",
+   "club_a": "Arsenal",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
+   "pick": "Under 11.5 corners",
+   "bet": "corners_under115",
+   "about": "corners",
+   "market": {
+    "id": "166",
+    "line": "total=11.5",
+    "pick": "Under 11.5"
+   },
+   "firm": true,
+   "score": "0-1",
+   "odds": 1.37,
+   "odds_made": 1.37,
+   "why": [
+    "It has seen many matches like this one before, and that is how they usually went"
+   ],
+   "against": [],
+   "changes_if": [],
+   "standing": [
+    "away",
+    "home_away",
+    "draw_away",
+    "goals_over15",
+    "goals_under35",
+    "goals_under45",
+    "home_over05",
+    "home_under15",
+    "home_under25",
+    "away_over05",
+    "away_over15",
+    "away_under25",
+    "h1_draw_away",
+    "h1_over05",
+    "h1_under15",
+    "h2_draw_away",
+    "h2_over05",
+    "goal_each_half",
+    "away_either",
+    "corners_over75",
+    "corners_over85",
+    "corners_under95",
+    "corners_under105",
+    "corners_under115",
+    "home_corners_under45",
+    "home_corners_under55",
+    "away_corners_over35",
+    "away_corners_over45",
+    "corners_away",
+    "cards_over25",
+    "cards_under55",
+    "home_cards_over15",
+    "away_cards_under25",
+    "shots_over225",
+    "shots_under265",
+    "sot_over75",
+    "sot_under95",
+    "fouls_under235",
+    "fouls_under255",
+    "first_away",
+    "h1_corners_over35",
+    "h1_corners_under45",
+    "h1_corners_under55",
+    "h1_cards_over05",
+    "h1_cards_under25"
+   ],
+   "site_id": "sr:match:72221544",
+   "site_path": "England/Premier_League/Fulham_vs_Arsenal/sr:match:72221544",
+   "claims": [
+    {
+     "bet": "away_over05",
+     "say": "Arsenal over 0.5 goals",
+     "about": "goals",
+     "market": [
+      "20",
+      "total=0.5",
+      "Over 0.5"
+     ],
+     "odds": 1.13,
+     "weight": 165
+    },
+    {
+     "bet": "draw_away",
+     "say": "Arsenal or draw",
+     "about": "result",
+     "market": [
+      "10",
+      "",
+      "Draw or Away"
+     ],
+     "odds": 1.13,
+     "weight": 170
+    },
+    {
+     "bet": "h2_draw_away",
+     "say": "Arsenal not to lose the second half",
+     "about": "halves",
+     "market": [
+      "85",
+      "",
+      "Draw or Away"
+     ],
+     "odds": 1.16,
+     "weight": 227
+    },
+    {
+     "bet": "h1_draw_away",
+     "say": "Arsenal not to lose the first half",
+     "about": "halves",
+     "market": [
+      "63",
+      "",
+      "Draw or Away"
+     ],
+     "odds": 1.14,
+     "weight": 247
+    },
+    {
+     "bet": "h2_over05",
+     "say": "Over 0.5 goals in the second half",
+     "about": "halves",
+     "market": [
+      "90",
+      "total=0.5",
+      "Over 0.5"
+     ],
+     "odds": 1.24,
+     "weight": 252
+    },
+    {
+     "bet": "away_corners_over35",
+     "say": "Arsenal over 3.5 corners",
+     "about": "corners",
+     "market": [
+      "900301",
+      "total=3.5",
+      "Over 3.5"
+     ],
+     "odds": 1.19,
+     "weight": 267
+    },
+    {
+     "bet": "home_away",
+     "say": "No draw",
+     "about": "result",
+     "market": [
+      "10",
+      "",
+      "Home or Away"
+     ],
+     "odds": 1.21,
+     "weight": 288
+    },
+    {
+     "bet": "home_under15",
+     "say": "Fulham under 1.5 goals",
+     "about": "goals",
+     "market": [
+      "19",
+      "total=1.5",
+      "Under 1.5"
+     ],
+     "odds": 1.21,
+     "weight": 309
+    },
+    {
+     "bet": "away_either",
+     "say": "Arsenal to win either half",
+     "about": "halves",
+     "market": [
+      "51",
+      "",
+      "Yes"
+     ],
+     "odds": 1.27,
+     "weight": 315
+    },
+    {
+     "bet": "corners_under115",
+     "say": "Under 11.5 corners",
+     "about": "corners",
+     "market": [
+      "166",
+      "total=11.5",
+      "Under 11.5"
+     ],
+     "odds": 1.37,
+     "weight": 326
+    },
+    {
+     "bet": "home_corners_under55",
+     "say": "Fulham under 5.5 corners",
+     "about": "corners",
+     "market": [
+      "900300",
+      "total=5.5",
+      "Under 5.5"
+     ],
+     "odds": 1.29,
+     "weight": 330
+    },
+    {
+     "bet": "away_cards_under25",
+     "say": "Arsenal under 2.5 bookings",
+     "about": "cards",
+     "market": [
+      "900305",
+      "total=2.5",
+      "Under 2.5"
+     ],
+     "odds": 1.18,
+     "weight": 341
+    },
+    {
+     "bet": "h1_corners_under55",
+     "say": "Under 5.5 corners in the first half",
+     "about": "timing",
+     "market": [
+      "177",
+      "total=5.5",
+      "Under 5.5"
+     ],
+     "odds": 1.41,
+     "weight": 372
+    },
+    {
+     "bet": "home_cards_over15",
+     "say": "Fulham over 1.5 bookings",
+     "about": "cards",
+     "market": [
+      "900304",
+      "total=1.5",
+      "Over 1.5"
+     ],
+     "odds": 1.42,
+     "weight": 375
+    },
+    {
+     "bet": "first_away",
+     "say": "Arsenal to score first",
+     "about": "timing",
+     "market": [
+      "8",
+      "goalnr=1",
+      "Away"
+     ],
+     "odds": 1.38,
+     "weight": 436
+    },
+    {
+     "bet": "corners_away",
+     "say": "Arsenal to have more corners",
+     "about": "corners",
+     "market": [
+      "162",
+      "",
+      "Away"
+     ],
+     "odds": 1.51,
+     "weight": 461
+    },
+    {
+     "bet": "away",
+     "say": "Arsenal to win",
+     "about": "result",
+     "market": [
+      "1",
+      "",
+      "Away"
+     ],
+     "odds": 1.52,
+     "weight": 470
+    },
+    {
+     "bet": "home_corners_under45",
+     "say": "Fulham under 4.5 corners",
+     "about": "corners",
+     "market": [
+      "900300",
+      "total=4.5",
+      "Under 4.5"
+     ],
+     "odds": 1.56,
+     "weight": 470
+    },
+    {
+     "bet": "corners_under105",
+     "say": "Under 10.5 corners",
+     "about": "corners",
+     "market": [
+      "166",
+      "total=10.5",
+      "Under 10.5"
+     ],
+     "odds": 1.59,
+     "weight": 478
+    },
+    {
+     "bet": "away_corners_over45",
+     "say": "Arsenal over 4.5 corners",
+     "about": "corners",
+     "market": [
+      "900301",
+      "total=4.5",
+      "Over 4.5"
+     ],
+     "odds": 1.43,
+     "weight": 521
+    },
+    {
+     "bet": "away_over15",
+     "say": "Arsenal over 1.5 goals",
+     "about": "goals",
+     "market": [
+      "20",
+      "total=1.5",
+      "Over 1.5"
+     ],
+     "odds": 1.62,
+     "weight": 591
+    },
+    {
+     "bet": "h1_corners_under45",
+     "say": "Under 4.5 corners in the first half",
+     "about": "timing",
+     "market": [
+      "177",
+      "total=4.5",
+      "Under 4.5"
+     ],
+     "odds": 1.81,
+     "weight": 626
+    },
+    {
+     "bet": "shots_under265",
+     "say": "Under 26.5 shots",
+     "about": "shots",
+     "market": [
+      "900394",
+      "total=26.5",
+      "Under 26.5"
+     ],
+     "odds": 1.86,
+     "weight": 633
+    },
+    {
+     "bet": "corners_under95",
+     "say": "Under 9.5 corners",
+     "about": "corners",
+     "market": [
+      "166",
+      "total=9.5",
+      "Under 9.5"
+     ],
+     "odds": 1.93,
+     "weight": 684
+    }
+   ],
+   "clubs": {
+    "h": {
+     "now": "18th of 20 after 17 matches, 13 points",
+     "manager": "Álvaro Arbeloa",
+     "in_charge_since": "2026-07-07",
+     "how_they_play": [
+      "build with short passes (3rd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 7, drew 3, lost 8",
+      "away": "won 3, drew 9, lost 8",
+      "against_the_top_half": "won 5, drew 6, lost 8",
+      "against_the_bottom_half": "won 5, drew 6, lost 8",
+      "after_scoring_first": "won 8, drew 4, lost 3",
+      "after_going_behind": "won 2, drew 5, lost 13",
+      "from_matches": 38
+     }
+    },
+    "a": {
+     "now": "1st of 20 after 17 matches, 38 points",
+     "manager": "Mikel Arteta",
+     "in_charge_since": "2019-12-20",
+     "how_they_play": [
+      "allow very few shots (2nd in the league for it)",
+      "are rarely booked (2nd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 15, drew 2, lost 2",
+      "away": "won 10, drew 7, lost 2",
+      "against_the_top_half": "won 11, drew 5, lost 2",
+      "against_the_bottom_half": "won 14, drew 4, lost 2",
+      "after_scoring_first": "won 22, drew 5, lost 1",
+      "after_going_behind": "won 3, drew 2, lost 3",
+      "from_matches": 38
+     }
+    }
+   },
+   "missing": {
+    "h": [
+     {
+      "name": "Josh King",
+      "why": "Ankle injury - Expected back 16 Jan"
+     },
+     {
+      "name": "Oscar Bobb",
+      "why": "Groin injury - Expected back 16 Jan"
+     },
+     {
+      "name": "Ryan Sessegnon",
+      "why": "Thigh injury - Unknown return date"
+     }
+    ],
+    "a": []
+   },
+   "watch": {
+    "h": "Rodrigo Muniz",
+    "a": "Noni Madueke"
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-30T00:14+01:00"
+  },
+  {
+   "id": "401879188",
+   "kickoff": "2026-12-30T20:30+01:00",
+   "league": "Premier League",
+   "slug": "eng.1",
+   "home": "Manchester United",
+   "away": "Sunderland",
+   "club_h": "Man United",
+   "club_a": "Sunderland",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
+   "pick": "Sunderland under 1.5 goals",
+   "bet": "away_under15",
+   "about": "goals",
+   "market": {
+    "id": "20",
+    "line": "total=1.5",
+    "pick": "Under 1.5"
+   },
+   "firm": true,
+   "score": "2-0",
+   "odds": 1.3,
+   "odds_made": 1.3,
+   "why": [
+    "It still rates Manchester United above the usual side in this competition, whatever the recent results (last 6 matches: won 2, drew 1, lost 3, scored 10, let in 9)",
+    "Manchester United are at home",
+    "How Sunderland play: they win few corners (2nd in the league for it) and go long early (3rd in the league for it)",
+    "It has seen many matches like this one before, and that is how they usually went"
+   ],
+   "against": [
+    "The bookmakers are less convinced"
+   ],
+   "changes_if": [],
+   "standing": [
+    "home",
+    "home_draw",
+    "home_away",
+    "goals_over15",
+    "goals_under35",
+    "goals_under45",
+    "home_over05",
+    "home_over15",
+    "home_under25",
+    "away_under15",
+    "away_under25",
+    "h1_home_draw",
+    "h1_over05",
+    "h1_under15",
+    "h2_home_draw",
+    "h2_over05",
+    "goal_each_half",
+    "home_either",
+    "corners_over75",
+    "corners_over85",
+    "corners_over95",
+    "corners_under105",
+    "corners_under115",
+    "home_corners_over35",
+    "home_corners_over45",
+    "home_corners_over55",
+    "away_corners_under45",
+    "away_corners_under55",
+    "corners_home",
+    "cards_over25",
+    "cards_over35",
+    "cards_under55",
+    "home_cards_under25",
+    "away_cards_over15",
+    "shots_over225",
+    "shots_over245",
+    "sot_over75",
+    "sot_over85",
+    "sot_under95",
+    "fouls_over215",
+    "fouls_under255",
+    "first_home",
+    "h1_corners_over35",
+    "h1_corners_under55",
+    "h1_cards_over05",
+    "h1_cards_under15",
+    "h1_cards_under25"
+   ],
+   "site_id": "sr:match:72221550",
+   "site_path": "England/Premier_League/Man_Utd_vs_Sunderland_AFC/sr:match:72221550",
+   "claims": [
+    {
+     "bet": "away_under25",
+     "say": "Sunderland under 2.5 goals",
+     "about": "goals",
+     "market": [
+      "20",
+      "total=2.5",
+      "Under 2.5"
+     ],
+     "odds": 1.06,
+     "weight": 77
+    },
+    {
+     "bet": "home_corners_over35",
+     "say": "Manchester United over 3.5 corners",
+     "about": "corners",
+     "market": [
+      "900300",
+      "total=3.5",
+      "Over 3.5"
+     ],
+     "odds": 1.15,
+     "weight": 163
+    },
+    {
+     "bet": "h1_home_draw",
+     "say": "Manchester United not to lose the first half",
+     "about": "halves",
+     "market": [
+      "63",
+      "",
+      "Home or Draw"
+     ],
+     "odds": 1.17,
+     "weight": 189
+    },
+    {
+     "bet": "h2_over05",
+     "say": "Over 0.5 goals in the second half",
+     "about": "halves",
+     "market": [
+      "90",
+      "total=0.5",
+      "Over 0.5"
+     ],
+     "odds": 1.21,
+     "weight": 221
+    },
+    {
+     "bet": "home_over05",
+     "say": "Manchester United over 0.5 goals",
+     "about": "goals",
+     "market": [
+      "19",
+      "total=0.5",
+      "Over 0.5"
+     ],
+     "odds": 1.13,
+     "weight": 247
+    },
+    {
+     "bet": "away_corners_under55",
+     "say": "Sunderland under 5.5 corners",
+     "about": "corners",
+     "market": [
+      "900301",
+      "total=5.5",
+      "Under 5.5"
+     ],
+     "odds": 1.14,
+     "weight": 251
+    },
+    {
+     "bet": "home_away",
+     "say": "No draw",
+     "about": "result",
+     "market": [
+      "10",
+      "",
+      "Home or Away"
+     ],
+     "odds": 1.23,
+     "weight": 260
+    },
+    {
+     "bet": "home_draw",
+     "say": "Manchester United or draw",
+     "about": "result",
+     "market": [
+      "10",
+      "",
+      "Home or Draw"
+     ],
+     "odds": 1.17,
+     "weight": 267
+    },
+    {
+     "bet": "away_under15",
+     "say": "Sunderland under 1.5 goals",
+     "about": "goals",
+     "market": [
+      "20",
+      "total=1.5",
+      "Under 1.5"
+     ],
+     "odds": 1.3,
+     "weight": 288
+    },
+    {
+     "bet": "corners_home",
+     "say": "Manchester United to have more corners",
+     "about": "corners",
+     "market": [
+      "162",
+      "",
+      "Home"
+     ],
+     "odds": 1.35,
+     "weight": 344
+    },
+    {
+     "bet": "home_corners_over45",
+     "say": "Manchester United over 4.5 corners",
+     "about": "corners",
+     "market": [
+      "900300",
+      "total=4.5",
+      "Over 4.5"
+     ],
+     "odds": 1.33,
+     "weight": 352
+    },
+    {
+     "bet": "home_either",
+     "say": "Manchester United to win either half",
+     "about": "halves",
+     "market": [
+      "50",
+      "",
+      "Yes"
+     ],
+     "odds": 1.31,
+     "weight": 375
+    },
+    {
+     "bet": "away_corners_under45",
+     "say": "Sunderland under 4.5 corners",
+     "about": "corners",
+     "market": [
+      "900301",
+      "total=4.5",
+      "Under 4.5"
+     ],
+     "odds": 1.32,
+     "weight": 423
+    },
+    {
+     "bet": "first_home",
+     "say": "Manchester United to score first",
+     "about": "timing",
+     "market": [
+      "8",
+      "goalnr=1",
+      "Home"
+     ],
+     "odds": 1.44,
+     "weight": 480
+    },
+    {
+     "bet": "home_corners_over55",
+     "say": "Manchester United over 5.5 corners",
+     "about": "corners",
+     "market": [
+      "900300",
+      "total=5.5",
+      "Over 5.5"
+     ],
+     "odds": 1.65,
+     "weight": 548
+    },
+    {
+     "bet": "goal_each_half",
+     "say": "A goal in each half",
+     "about": "halves",
+     "market": [
+      "900984",
+      "",
+      "Yes"
+     ],
+     "odds": 1.54,
+     "weight": 548
+    },
+    {
+     "bet": "home",
+     "say": "Manchester United to win",
+     "about": "result",
+     "market": [
+      "1",
+      "",
+      "Home"
+     ],
+     "odds": 1.62,
+     "weight": 575
+    },
+    {
+     "bet": "home_over15",
+     "say": "Manchester United over 1.5 goals",
+     "about": "goals",
+     "market": [
+      "19",
+      "total=1.5",
+      "Over 1.5"
+     ],
+     "odds": 1.61,
+     "weight": 633
+    },
+    {
+     "bet": "sot_over85",
+     "say": "Over 8.5 shots on target",
+     "about": "shots",
+     "market": [
+      "900393",
+      "total=8.5",
+      "Over 8.5"
+     ],
+     "odds": 1.63,
+     "weight": 647
+    }
+   ],
+   "clubs": {
+    "h": {
+     "now": "17th of 20 after 17 matches, 14 points",
+     "manager": "Mauricio Pochettino",
+     "in_charge_since": "2026-11-18",
+     "how_they_play": [
+      "shoot a lot (1st in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 12, drew 3, lost 4",
+      "away": "won 4, drew 8, lost 7",
+      "against_the_top_half": "won 8, drew 3, lost 9",
+      "against_the_bottom_half": "won 8, drew 8, lost 2",
+      "after_scoring_first": "won 13, drew 5, lost 0",
+      "after_going_behind": "won 3, drew 5, lost 11",
+      "from_matches": 38
+     }
+    },
+    "a": {
+     "now": "15th of 20 after 17 matches, 17 points",
+     "manager": "Régis Le Bris",
+     "in_charge_since": "2024-06-22",
+     "how_they_play": [
+      "win few corners (2nd in the league for it)",
+      "go long early (3rd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 6, drew 6, lost 7",
+      "away": "won 5, drew 5, lost 9",
+      "against_the_top_half": "won 5, drew 5, lost 9",
+      "against_the_bottom_half": "won 6, drew 6, lost 7",
+      "after_scoring_first": "won 8, drew 4, lost 0",
+      "after_going_behind": "won 3, drew 3, lost 16",
+      "from_matches": 38
+     }
+    }
+   },
+   "missing": {
+    "h": [
+     {
+      "name": "Leny Yoro",
+      "why": "Hamstring injury - Unknown return date"
+     },
+     {
+      "name": "Lisandro Martínez",
+      "why": "out of the squad lately"
+     },
+     {
+      "name": "Matthijs de Ligt",
+      "why": "out of the squad lately"
+     }
+    ],
+    "a": [
+     {
+      "name": "Chemsdine Talbi",
+      "why": "Hamstring injury - Expected back 16 Jan"
+     },
+     {
+      "name": "Nilson Angulo",
+      "why": "Suspended until 2 Jan"
+     },
+     {
+      "name": "Chris Rigg",
+      "why": "out of the squad lately"
+     }
+    ]
+   },
+   "watch": {
+    "h": "Bruno Fernandes",
+    "a": "Trai Hume"
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-30T00:14+01:00"
+  },
+  {
+   "id": "401879187",
+   "kickoff": "2026-12-30T20:30+01:00",
+   "league": "Premier League",
+   "slug": "eng.1",
+   "home": "Newcastle United",
+   "away": "Nottingham Forest",
+   "club_h": "Newcastle",
+   "club_a": "Nott'm Forest",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
+   "pick": "Newcastle United or draw",
+   "bet": "home_draw",
+   "about": "result",
+   "market": {
+    "id": "10",
+    "line": "",
+    "pick": "Home or Draw"
+   },
+   "firm": true,
+   "score": "1-1",
+   "odds": 1.32,
+   "odds_made": 1.32,
+   "why": [
+    "It rates Newcastle United above the usual side in this competition (last 6 matches: won 4, drew 0, lost 2, scored 11, let in 5)",
+    "Newcastle United are at home",
+    "The table: Newcastle United are 9th of 20 after 17 matches, 25 points; Nottingham Forest are 14th of 20 after 17 matches, 18 points",
+    "It has seen many matches like this one before, and that is how they usually went"
+   ],
+   "against": [
+    "It rates Nottingham Forest above the usual side in this competition (last 6 matches: won 2, drew 3, lost 1, scored 8, let in 8)"
+   ],
+   "changes_if": [],
+   "standing": [
+    "home_draw",
+    "home_away",
+    "both",
+    "goals_over15",
+    "goals_under35",
+    "goals_under45",
+    "home_over05",
+    "home_under25",
+    "away_over05",
+    "away_under15",
+    "away_under25",
+    "h1_home_draw",
+    "h1_draw_away",
+    "h1_over05",
+    "h1_under15",
+    "h2_home_draw",
+    "h2_draw_away",
+    "h2_over05",
+    "goal_each_half",
+    "home_either",
+    "corners_over75",
+    "corners_over85",
+    "corners_over95",
+    "corners_under105",
+    "corners_under115",
+    "home_corners_over35",
+    "home_corners_over45",
+    "away_corners_over35",
+    "away_corners_under45",
+    "away_corners_under55",
+    "corners_home",
+    "cards_over25",
+    "cards_over35",
+    "cards_under55",
+    "home_cards_over15",
+    "home_cards_under25",
+    "away_cards_over15",
+    "shots_over225",
+    "shots_over245",
+    "sot_over75",
+    "fouls_over215",
+    "fouls_under255",
+    "first_home",
+    "h1_corners_over35",
+    "h1_corners_under55",
+    "h1_cards_over05",
+    "h1_cards_under15",
+    "h1_cards_under25"
+   ],
+   "site_id": "sr:match:72221552",
+   "site_path": "England/Premier_League/Newcastle_vs_Nottingham_Forest/sr:match:72221552",
+   "claims": [
+    {
+     "bet": "cards_over25",
+     "say": "Over 2.5 bookings",
+     "about": "cards",
+     "market": [
+      "139",
+      "total=2.5",
+      "Over 2.5"
+     ],
+     "odds": 1.11,
+     "weight": 227
+    },
+    {
+     "bet": "home_over05",
+     "say": "Newcastle United over 0.5 goals",
+     "about": "goals",
+     "market": [
+      "19",
+      "total=0.5",
+      "Over 0.5"
+     ],
+     "odds": 1.21,
+     "weight": 242
+    },
+    {
+     "bet": "h2_over05",
+     "say": "Over 0.5 goals in the second half",
+     "about": "halves",
+     "market": [
+      "90",
+      "total=0.5",
+      "Over 0.5"
+     ],
+     "odds": 1.23,
+     "weight": 255
+    },
+    {
+     "bet": "home_corners_over35",
+     "say": "Newcastle United over 3.5 corners",
+     "about": "corners",
+     "market": [
+      "900300",
+      "total=3.5",
+      "Over 3.5"
+     ],
+     "odds": 1.22,
+     "weight": 285
+    },
+    {
+     "bet": "home_draw",
+     "say": "Newcastle United or draw",
+     "about": "result",
+     "market": [
+      "10",
+      "",
+      "Home or Draw"
+     ],
+     "odds": 1.32,
+     "weight": 330
+    },
+    {
+     "bet": "home_away",
+     "say": "No draw",
+     "about": "result",
+     "market": [
+      "10",
+      "",
+      "Home or Away"
+     ],
+     "odds": 1.31,
+     "weight": 335
+    },
+    {
+     "bet": "fouls_over215",
+     "say": "Over 21.5 fouls",
+     "about": "shots",
+     "market": [
+      "900342",
+      "total=21.5",
+      "Over 21.5"
+     ],
+     "odds": 1.3,
+     "weight": 495
+    },
+    {
+     "bet": "home_either",
+     "say": "Newcastle United to win either half",
+     "about": "halves",
+     "market": [
+      "50",
+      "",
+      "Yes"
+     ],
+     "odds": 1.55,
+     "weight": 507
+    },
+    {
+     "bet": "home_corners_over45",
+     "say": "Newcastle United over 4.5 corners",
+     "about": "corners",
+     "market": [
+      "900300",
+      "total=4.5",
+      "Over 4.5"
+     ],
+     "odds": 1.48,
+     "weight": 548
+    },
+    {
+     "bet": "corners_home",
+     "say": "Newcastle United to have more corners",
+     "about": "corners",
+     "market": [
+      "162",
+      "",
+      "Home"
+     ],
+     "odds": 1.58,
+     "weight": 604
+    },
+    {
+     "bet": "first_home",
+     "say": "Newcastle United to score first",
+     "about": "timing",
+     "market": [
+      "8",
+      "goalnr=1",
+      "Home"
+     ],
+     "odds": 1.69,
+     "weight": 625
+    }
+   ],
+   "clubs": {
+    "h": {
+     "now": "9th of 20 after 17 matches, 25 points",
+     "manager": "Matthias Jaissle",
+     "in_charge_since": "2026-08-05",
+     "how_they_play": [
+      "put a lot of balls into the box from wide (2nd in the league for it)",
+      "collect many bookings (3rd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 7, drew 3, lost 9",
+      "away": "won 8, drew 3, lost 8",
+      "against_the_top_half": "won 6, drew 2, lost 8",
+      "against_the_bottom_half": "won 9, drew 4, lost 9",
+      "after_scoring_first": "won 13, drew 3, lost 4",
+      "after_going_behind": "won 2, drew 2, lost 13",
+      "from_matches": 38
+     }
+    },
+    "a": {
+     "now": "14th of 20 after 17 matches, 18 points",
+     "manager": "Oliver Glasner",
+     "in_charge_since": "2026-07-06",
+     "how_they_play": [
+      "let the other side have the ball (3rd in the league for it)",
+      "foul a lot (3rd in the league for it)",
+      "are rarely booked (3rd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 4, drew 9, lost 6",
+      "away": "won 6, drew 5, lost 8",
+      "against_the_top_half": "won 5, drew 7, lost 8",
+      "against_the_bottom_half": "won 5, drew 7, lost 6",
+      "after_scoring_first": "won 8, drew 5, lost 1",
+      "after_going_behind": "won 2, drew 4, lost 13",
+      "from_matches": 38
+     }
+    }
+   },
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "watch": {
+    "h": "Harvey Barnes",
+    "a": "Morgan Gibbs-White"
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-30T00:14+01:00"
+  },
+  {
+   "id": "401878296",
+   "kickoff": "2026-12-30T20:45+01:00",
+   "league": "Scottish Premiership",
+   "slug": "sco.1",
+   "home": "Aberdeen",
+   "away": "Motherwell",
+   "club_h": "Aberdeen",
+   "club_a": "Motherwell",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/soccer/500/263.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/soccer/500/266.png",
+   "pick": "Under 3.5 goals",
+   "bet": "goals_under35",
+   "about": "goals",
+   "market": {
+    "id": "18",
+    "line": "total=3.5",
+    "pick": "Under 3.5"
+   },
+   "firm": true,
+   "score": "1-1",
+   "odds": 1.46,
+   "odds_made": 1.46,
+   "why": [
+    "The table: Aberdeen are 9th of 12 after 20 matches, 21 points; Motherwell are 7th of 12 after 20 matches, 21 points",
+    "It has seen many matches like this one before, and that is how they usually went"
+   ],
+   "against": [
+    "The bookmakers are less convinced"
+   ],
+   "changes_if": [],
+   "standing": [
+    "home_draw",
+    "home_away",
+    "draw_away",
+    "goals_over15",
+    "goals_under35",
+    "goals_under45",
+    "home_over05",
+    "home_under15",
+    "home_under25",
+    "away_over05",
+    "away_under15",
+    "away_under25",
+    "h1_home_draw",
+    "h1_draw_away",
+    "h1_over05",
+    "h1_under15",
+    "h2_home_draw",
+    "h2_draw_away",
+    "h2_over05",
+    "home_either",
+    "corners_over75",
+    "corners_over85",
+    "corners_under115",
+    "home_corners_over35",
+    "home_corners_over45",
+    "away_corners_over35",
+    "away_corners_under55",
+    "cards_over25",
+    "cards_over35",
+    "cards_under45",
+    "cards_under55",
+    "home_cards_under25",
+    "away_cards_over15",
+    "away_cards_under25",
+    "sot_over75",
+    "sot_under95",
+    "fouls_over215",
+    "fouls_under255",
+    "h1_corners_over35",
+    "h1_cards_over05",
+    "h1_cards_under15",
+    "h1_cards_under25"
+   ],
+   "site_id": "sr:match:72201802",
+   "site_path": "Scotland/Premiership/Aberdeen_vs_Motherwell_FC/sr:match:72201802",
+   "claims": [
+    {
+     "bet": "goals_under45",
+     "say": "Under 4.5 goals",
+     "about": "goals",
+     "market": [
+      "18",
+      "total=4.5",
+      "Under 4.5"
+     ],
+     "odds": 1.18,
+     "weight": 208
+    },
+    {
+     "bet": "home_under25",
+     "say": "Aberdeen under 2.5 goals",
+     "about": "goals",
+     "market": [
+      "19",
+      "total=2.5",
+      "Under 2.5"
+     ],
+     "odds": 1.22,
+     "weight": 230
+    },
+    {
+     "bet": "goals_under35",
+     "say": "Under 3.5 goals",
+     "about": "goals",
+     "market": [
+      "18",
+      "total=3.5",
+      "Under 3.5"
+     ],
+     "odds": 1.46,
+     "weight": 391
+    },
+    {
+     "bet": "h1_draw_away",
+     "say": "Motherwell not to lose the first half",
+     "about": "halves",
+     "market": [
+      "63",
+      "",
+      "Draw or Away"
+     ],
+     "odds": 1.42,
+     "weight": 423
+    },
+    {
+     "bet": "h2_draw_away",
+     "say": "Motherwell not to lose the second half",
+     "about": "halves",
+     "market": [
+      "85",
+      "",
+      "Draw or Away"
+     ],
+     "odds": 1.48,
+     "weight": 447
+    },
+    {
+     "bet": "h1_under15",
+     "say": "Under 1.5 goals in the first half",
+     "about": "halves",
+     "market": [
+      "68",
+      "total=1.5",
+      "Under 1.5"
+     ],
+     "odds": 1.52,
+     "weight": 449
+    },
+    {
+     "bet": "draw_away",
+     "say": "Motherwell or draw",
+     "about": "result",
+     "market": [
+      "10",
+      "",
+      "Draw or Away"
+     ],
+     "odds": 1.62,
+     "weight": 604
+    },
+    {
+     "bet": "home_under15",
+     "say": "Aberdeen under 1.5 goals",
+     "about": "goals",
+     "market": [
+      "19",
+      "total=1.5",
+      "Under 1.5"
+     ],
+     "odds": 1.78,
+     "weight": 634
+    }
+   ],
+   "clubs": {
+    "h": {
+     "now": "9th of 12 after 20 matches, 21 points",
+     "manager": "Mario Frick",
+     "in_charge_since": "2026-11-15",
+     "how_they_play": [
+      "foul a lot (2nd in the league for it)",
+      "create few shots (2nd in the league for it)",
+      "collect many bookings (2nd in the league for it)",
+      "let the other side have the ball (3rd in the league for it)",
+      "allow a lot of shots (3rd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 7, drew 2, lost 10",
+      "away": "won 3, drew 4, lost 12",
+      "against_the_top_half": "won 3, drew 3, lost 16",
+      "against_the_bottom_half": "won 7, drew 3, lost 6",
+      "after_scoring_first": "won 9, drew 3, lost 3",
+      "after_going_behind": "won 1, drew 0, lost 18",
+      "from_matches": 38
+     }
+    },
+    "a": {
+     "now": "7th of 12 after 20 matches, 21 points",
+     "manager": "Alfred Johansson",
+     "in_charge_since": "2026-06-18",
+     "how_they_play": [
+      "keep the ball (3rd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 8, drew 4, lost 7",
+      "away": "won 5, drew 6, lost 8",
+      "against_the_top_half": "won 4, drew 6, lost 12",
+      "against_the_bottom_half": "won 9, drew 4, lost 3",
+      "after_scoring_first": "won 13, drew 6, lost 3",
+      "after_going_behind": "won 0, drew 2, lost 12",
+      "from_matches": 38
+     }
+    }
+   },
+   "missing": {
+    "h": [
+     {
+      "name": "Brad Lyons",
+      "why": "out of the squad lately"
+     }
+    ],
+    "a": []
+   },
+   "watch": {
+    "h": "Kevin Nisbet",
+    "a": "Lukas Fadinger"
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-30T00:14+01:00"
+  },
+  {
+   "id": "401878295",
+   "kickoff": "2026-12-30T20:45+01:00",
+   "league": "Scottish Premiership",
+   "slug": "sco.1",
+   "home": "Dundee United",
+   "away": "Celtic",
+   "club_h": "Dundee United",
+   "club_a": "Celtic",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/soccer/500/264.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/soccer/500/256.png",
+   "pick": "Dundee United under 5.5 corners",
+   "bet": "home_corners_under55",
+   "about": "corners",
+   "market": {
+    "id": "900300",
+    "line": "total=5.5",
+    "pick": "Under 5.5"
+   },
+   "firm": true,
+   "score": "1-2",
+   "odds": 1.33,
+   "odds_made": 1.33,
+   "why": [
+    "It rates Celtic above the usual side in this competition (last 6 matches: won 4, drew 1, lost 1, scored 16, let in 8)",
+    "It rates Dundee United below the usual side in this competition (last 6 matches: won 3, drew 0, lost 3, scored 6, let in 13)",
+    "It has seen many matches like this one before, and that is how they usually went"
+   ],
+   "against": [
+    "How Dundee United play: they allow a lot of shots (2nd in the league for it), win a lot of corners (3rd in the league for it) and play clean (3rd in the league for it)"
+   ],
+   "changes_if": [],
+   "standing": [
+    "away",
+    "home_away",
+    "draw_away",
+    "goals_over15",
+    "goals_over25",
+    "goals_under45",
+    "home_over05",
+    "home_under15",
+    "home_under25",
+    "away_over05",
+    "away_over15",
+    "away_under25",
+    "h1_draw_away",
+    "h1_over05",
+    "h2_draw_away",
+    "h2_over05",
+    "goal_each_half",
+    "away_either",
+    "corners_over75",
+    "corners_over85",
+    "corners_over95",
+    "corners_over105",
+    "home_corners_under45",
+    "home_corners_under55",
+    "away_corners_over35",
+    "away_corners_over45",
+    "away_corners_over55",
+    "corners_away",
+    "cards_over25",
+    "cards_under45",
+    "cards_under55",
+    "home_cards_over15",
+    "home_cards_under25",
+    "away_cards_under25",
+    "shots_over225",
+    "shots_over245",
+    "sot_over75",
+    "sot_over85",
+    "sot_over95",
+    "fouls_under235",
+    "fouls_under255",
+    "first_away",
+    "h1_corners_over35",
+    "h1_corners_over45",
+    "h1_cards_over05",
+    "h1_cards_under15",
+    "h1_cards_under25"
+   ],
+   "site_id": "sr:match:72201804",
+   "site_path": "Scotland/Premiership/Dundee_United_vs_Celtic/sr:match:72201804",
+   "claims": [
+    {
+     "bet": "home_under25",
+     "say": "Dundee United under 2.5 goals",
+     "about": "goals",
+     "market": [
+      "19",
+      "total=2.5",
+      "Under 2.5"
+     ],
+     "odds": 1.09,
+     "weight": 134
+    },
+    {
+     "bet": "away_over05",
+     "say": "Celtic over 0.5 goals",
+     "about": "goals",
+     "market": [
+      "20",
+      "total=0.5",
+      "Over 0.5"
+     ],
+     "odds": 1.06,
+     "weight": 170
+    },
+    {
+     "bet": "draw_away",
+     "say": "Celtic or draw",
+     "about": "result",
+     "market": [
+      "10",
+      "",
+      "Draw or Away"
+     ],
+     "odds": 1.16,
+     "weight": 195
+    },
+    {
+     "bet": "goals_over15",
+     "say": "Over 1.5 goals",
+     "about": "goals",
+     "market": [
+      "18",
+      "total=1.5",
+      "Over 1.5"
+     ],
+     "odds": 1.11,
+     "weight": 208
+    },
+    {
+     "bet": "h2_draw_away",
+     "say": "Celtic not to lose the second half",
+     "about": "halves",
+     "market": [
+      "85",
+      "",
+      "Draw or Away"
+     ],
+     "odds": 1.19,
+     "weight": 210
+    },
+    {
+     "bet": "h1_draw_away",
+     "say": "Celtic not to lose the first half",
+     "about": "halves",
+     "market": [
+      "63",
+      "",
+      "Draw or Away"
+     ],
+     "odds": 1.17,
+     "weight": 227
+    },
+    {
+     "bet": "away_either",
+     "say": "Celtic to win either half",
+     "about": "halves",
+     "market": [
+      "51",
+      "",
+      "Yes"
+     ],
+     "odds": 1.24,
+     "weight": 352
+    },
+    {
+     "bet": "sot_over75",
+     "say": "Over 7.5 shots on target",
+     "about": "shots",
+     "market": [
+      "900393",
+      "total=7.5",
+      "Over 7.5"
+     ],
+     "odds": 1.09,
+     "weight": 352
+    },
+    {
+     "bet": "home_corners_under55",
+     "say": "Dundee United under 5.5 corners",
+     "about": "corners",
+     "market": [
+      "900300",
+      "total=5.5",
+      "Under 5.5"
+     ],
+     "odds": 1.33,
+     "weight": 398
+    },
+    {
+     "bet": "goals_over25",
+     "say": "Over 2.5 goals",
+     "about": "goals",
+     "market": [
+      "18",
+      "total=2.5",
+      "Over 2.5"
+     ],
+     "odds": 1.38,
+     "weight": 430
+    },
+    {
+     "bet": "away_over15",
+     "say": "Celtic over 1.5 goals",
+     "about": "goals",
+     "market": [
+      "20",
+      "total=1.5",
+      "Over 1.5"
+     ],
+     "odds": 1.36,
+     "weight": 445
+    },
+    {
+     "bet": "home_under15",
+     "say": "Dundee United under 1.5 goals",
+     "about": "goals",
+     "market": [
+      "19",
+      "total=1.5",
+      "Under 1.5"
+     ],
+     "odds": 1.42,
+     "weight": 445
+    },
+    {
+     "bet": "away_corners_over55",
+     "say": "Celtic over 5.5 corners",
+     "about": "corners",
+     "market": [
+      "900301",
+      "total=5.5",
+      "Over 5.5"
+     ],
+     "odds": 1.41,
+     "weight": 494
+    },
+    {
+     "bet": "away",
+     "say": "Celtic to win",
+     "about": "result",
+     "market": [
+      "1",
+      "",
+      "Away"
+     ],
+     "odds": 1.5,
+     "weight": 495
+    },
+    {
+     "bet": "sot_over85",
+     "say": "Over 8.5 shots on target",
+     "about": "shots",
+     "market": [
+      "900393",
+      "total=8.5",
+      "Over 8.5"
+     ],
+     "odds": 1.18,
+     "weight": 495
+    },
+    {
+     "bet": "sot_over95",
+     "say": "Over 9.5 shots on target",
+     "about": "shots",
+     "market": [
+      "900393",
+      "total=9.5",
+      "Over 9.5"
+     ],
+     "odds": 1.33,
+     "weight": 604
+    },
+    {
+     "bet": "home_corners_under45",
+     "say": "Dundee United under 4.5 corners",
+     "about": "corners",
+     "market": [
+      "900300",
+      "total=4.5",
+      "Under 4.5"
+     ],
+     "odds": 1.63,
+     "weight": 615
+    },
+    {
+     "bet": "first_away",
+     "say": "Celtic to score first",
+     "about": "timing",
+     "market": [
+      "8",
+      "goalnr=1",
+      "Away"
+     ],
+     "odds": 1.46,
+     "weight": 644
+    }
+   ],
+   "clubs": {
+    "h": {
+     "now": "4th of 12 after 19 matches, 29 points",
+     "manager": "Jim Goodwin",
+     "in_charge_since": "2023-03-01",
+     "how_they_play": [
+      "allow a lot of shots (2nd in the league for it)",
+      "win a lot of corners (3rd in the league for it)",
+      "play clean (3rd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 7, drew 6, lost 5",
+      "away": "won 7, drew 4, lost 9",
+      "against_the_top_half": "won 4, drew 4, lost 7",
+      "against_the_bottom_half": "won 10, drew 6, lost 7",
+      "after_scoring_first": "won 12, drew 4, lost 1",
+      "after_going_behind": "won 2, drew 4, lost 13",
+      "from_matches": 38
+     }
+    },
+    "a": {
+     "now": "2nd of 12 after 19 matches, 44 points",
+     "manager": "Martin O'Neill",
+     "in_charge_since": "2026-01-05",
+     "how_they_play": [
+      "keep the ball (1st in the league for it)",
+      "win a lot of corners (1st in the league for it)",
+      "shoot a lot (2nd in the league for it)",
+      "allow very few shots (2nd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 15, drew 2, lost 3",
+      "away": "won 13, drew 2, lost 3",
+      "against_the_top_half": "won 11, drew 3, lost 5",
+      "against_the_bottom_half": "won 17, drew 1, lost 1",
+      "after_scoring_first": "won 19, drew 2, lost 2",
+      "after_going_behind": "won 8, drew 2, lost 4",
+      "from_matches": 38
+     }
+    }
+   },
+   "missing": {
+    "h": [
+     {
+      "name": "Lyall Cameron",
+      "why": "out of the squad lately"
+     }
+    ],
+    "a": [
+     {
+      "name": "Callum McGregor",
+      "why": "out of the squad lately"
+     }
+    ]
+   },
+   "watch": {
+    "h": "Zachary Sapsford",
+    "a": "Camilo Durán"
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-30T00:14+01:00"
+  },
+  {
+   "id": "401878294",
+   "kickoff": "2026-12-30T20:45+01:00",
+   "league": "Scottish Premiership",
+   "slug": "sco.1",
+   "home": "Hibernian",
+   "away": "St Mirren",
+   "club_h": "Hibernian",
+   "club_a": "St Mirren",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/soccer/500/258.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/soccer/500/250.png",
+   "pick": "Under 3.5 goals",
+   "bet": "goals_under35",
+   "about": "goals",
+   "market": {
+    "id": "18",
+    "line": "total=3.5",
+    "pick": "Under 3.5"
+   },
+   "firm": true,
+   "score": "1-0",
+   "odds": 1.47,
+   "odds_made": 1.47,
+   "why": [
+    "The table: Hibernian are 11th of 12 after 19 matches, 18 points; St Mirren are 10th of 12 after 20 matches, 21 points",
+    "It has seen many matches like this one before, and that is how they usually went"
+   ],
+   "against": [
+    "The bookmakers are less convinced"
+   ],
+   "changes_if": [],
+   "standing": [
+    "home_draw",
+    "home_away",
+    "goals_over15",
+    "goals_under35",
+    "goals_under45",
+    "home_over05",
+    "home_under25",
+    "away_over05",
+    "away_under15",
+    "away_under25",
+    "h1_home_draw",
+    "h1_draw_away",
+    "h1_over05",
+    "h1_under15",
+    "h2_home_draw",
+    "h2_draw_away",
+    "h2_over05",
+    "h2_under15",
+    "home_either",
+    "corners_over75",
+    "corners_over85",
+    "corners_under115",
+    "home_corners_over35",
+    "home_corners_over45",
+    "away_corners_over35",
+    "away_corners_under55",
+    "corners_home",
+    "cards_over25",
+    "cards_over35",
+    "cards_under45",
+    "cards_under55",
+    "home_cards_under25",
+    "away_cards_over15",
+    "away_cards_under25",
+    "sot_over75",
+    "sot_under95",
+    "fouls_over215",
+    "h1_corners_over35",
+    "h1_corners_under55",
+    "h1_cards_over05",
+    "h1_cards_under15",
+    "h1_cards_under25"
+   ],
+   "site_id": "sr:match:72201806",
+   "site_path": "Scotland/Premiership/Hibernian_FC_vs_St_Mirren_FC/sr:match:72201806",
+   "claims": [
+    {
+     "bet": "goals_under45",
+     "say": "Under 4.5 goals",
+     "about": "goals",
+     "market": [
+      "18",
+      "total=4.5",
+      "Under 4.5"
+     ],
+     "odds": 1.18,
+     "weight": 170
+    },
+    {
+     "bet": "h1_home_draw",
+     "say": "Hibernian not to lose the first half",
+     "about": "halves",
+     "market": [
+      "63",
+      "",
+      "Home or Draw"
+     ],
+     "odds": 1.19,
+     "weight": 309
+    },
+    {
+     "bet": "goals_under35",
+     "say": "Under 3.5 goals",
+     "about": "goals",
+     "market": [
+      "18",
+      "total=3.5",
+      "Under 3.5"
+     ],
+     "odds": 1.47,
+     "weight": 363
+    },
+    {
+     "bet": "home_draw",
+     "say": "Hibernian or draw",
+     "about": "result",
+     "market": [
+      "10",
+      "",
+      "Home or Draw"
+     ],
+     "odds": 1.21,
+     "weight": 375
+    },
+    {
+     "bet": "away_under15",
+     "say": "St Mirren under 1.5 goals",
+     "about": "goals",
+     "market": [
+      "20",
+      "total=1.5",
+      "Under 1.5"
+     ],
+     "odds": 1.34,
+     "weight": 398
+    },
+    {
+     "bet": "away_corners_under55",
+     "say": "St Mirren under 5.5 corners",
+     "about": "corners",
+     "market": [
+      "900301",
+      "total=5.5",
+      "Under 5.5"
+     ],
+     "odds": 1.3,
+     "weight": 443
+    },
+    {
+     "bet": "h2_under15",
+     "say": "Under 1.5 goals in the second half",
+     "about": "halves",
+     "market": [
+      "90",
+      "total=1.5",
+      "Under 1.5"
+     ],
+     "odds": 1.84,
+     "weight": 622
+    }
+   ],
+   "clubs": {
+    "h": {
+     "now": "11th of 12 after 19 matches, 18 points",
+     "manager": "Marink Reedijk",
+     "in_charge_since": "2026-09-24",
+     "how_they_play": [
+      "collect many bookings (2nd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 5, drew 5, lost 10",
+      "away": "won 8, drew 3, lost 7",
+      "against_the_top_half": "won 7, drew 2, lost 11",
+      "against_the_bottom_half": "won 6, drew 6, lost 6",
+      "after_scoring_first": "won 13, drew 3, lost 2",
+      "after_going_behind": "won 0, drew 2, lost 15",
+      "from_matches": 38
+     }
+    },
+    "a": {
+     "now": "10th of 12 after 20 matches, 21 points",
+     "manager": "Craig McLeish",
+     "in_charge_since": "2026-03-12",
+     "how_they_play": [
+      "tackle a lot (1st in the league for it)",
+      "foul a lot (1st in the league for it)",
+      "collect many bookings (1st in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 4, drew 5, lost 9",
+      "away": "won 6, drew 2, lost 12",
+      "against_the_top_half": "won 5, drew 3, lost 13",
+      "against_the_bottom_half": "won 5, drew 4, lost 8",
+      "after_scoring_first": "won 9, drew 2, lost 3",
+      "after_going_behind": "won 1, drew 4, lost 18",
+      "from_matches": 38
+     }
+    }
+   },
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "watch": {
+    "h": "Owen Elding",
+    "a": "Eseosa Sule"
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-30T00:14+01:00"
+  },
+  {
+   "id": "401878293",
+   "kickoff": "2026-12-30T20:45+01:00",
+   "league": "Scottish Premiership",
+   "slug": "sco.1",
+   "home": "Kilmarnock",
+   "away": "Falkirk",
+   "club_h": "Kilmarnock",
+   "club_a": "Falkirk",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/soccer/500/260.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/soccer/500/254.png",
+   "pick": "Under 3.5 goals",
+   "bet": "goals_under35",
+   "about": "goals",
+   "market": {
+    "id": "18",
+    "line": "total=3.5",
+    "pick": "Under 3.5"
+   },
+   "firm": true,
+   "score": "1-1",
+   "odds": 1.5,
+   "odds_made": 1.5,
+   "why": [
+    "The table: Kilmarnock are 12th of 12 after 20 matches, 18 points; Falkirk are 5th of 12 after 20 matches, 27 points",
+    "It rates Falkirk below the usual side in this competition (last 6 matches: won 0, drew 3, lost 3, scored 4, let in 7)",
+    "It has seen many matches like this one before, and that is how they usually went"
+   ],
+   "against": [
+    "The bookmakers are less convinced"
+   ],
+   "changes_if": [],
+   "standing": [
+    "home_draw",
+    "home_away",
+    "draw_away",
+    "goals_over15",
+    "goals_under35",
+    "goals_under45",
+    "home_over05",
+    "home_under15",
+    "home_under25",
+    "away_over05",
+    "away_under15",
+    "away_under25",
+    "h1_home_draw",
+    "h1_draw_away",
+    "h1_over05",
+    "h1_under15",
+    "h2_home_draw",
+    "h2_draw_away",
+    "h2_over05",
+    "corners_over75",
+    "corners_over85",
+    "corners_under115",
+    "home_corners_over35",
+    "home_corners_over45",
+    "away_corners_over35",
+    "away_corners_under55",
+    "cards_over25",
+    "cards_over35",
+    "cards_under45",
+    "cards_under55",
+    "home_cards_over15",
+    "home_cards_under25",
+    "away_cards_over15",
+    "away_cards_under25",
+    "shots_over225",
+    "sot_under95",
+    "fouls_over215",
+    "fouls_under255",
+    "h1_corners_over35",
+    "h1_corners_under55",
+    "h1_cards_over05",
+    "h1_cards_under15",
+    "h1_cards_under25"
+   ],
+   "site_id": "sr:match:72201808",
+   "site_path": "Scotland/Premiership/Kilmarnock_FC_vs_Falkirk_FC/sr:match:72201808",
+   "claims": [
+    {
+     "bet": "goals_under45",
+     "say": "Under 4.5 goals",
+     "about": "goals",
+     "market": [
+      "18",
+      "total=4.5",
+      "Under 4.5"
+     ],
+     "odds": 1.19,
+     "weight": 186
+    },
+    {
+     "bet": "home_under25",
+     "say": "Kilmarnock under 2.5 goals",
+     "about": "goals",
+     "market": [
+      "19",
+      "total=2.5",
+      "Under 2.5"
+     ],
+     "odds": 1.25,
+     "weight": 239
+    },
+    {
+     "bet": "goals_under35",
+     "say": "Under 3.5 goals",
+     "about": "goals",
+     "market": [
+      "18",
+      "total=3.5",
+      "Under 3.5"
+     ],
+     "odds": 1.5,
+     "weight": 400
+    },
+    {
+     "bet": "h2_draw_away",
+     "say": "Falkirk not to lose the second half",
+     "about": "halves",
+     "market": [
+      "85",
+      "",
+      "Draw or Away"
+     ],
+     "odds": 1.51,
+     "weight": 465
+    },
+    {
+     "bet": "h1_draw_away",
+     "say": "Falkirk not to lose the first half",
+     "about": "halves",
+     "market": [
+      "63",
+      "",
+      "Draw or Away"
+     ],
+     "odds": 1.44,
+     "weight": 470
+    },
+    {
+     "bet": "draw_away",
+     "say": "Falkirk or draw",
+     "about": "result",
+     "market": [
+      "10",
+      "",
+      "Draw or Away"
+     ],
+     "odds": 1.66,
+     "weight": 589
+    },
+    {
+     "bet": "home_under15",
+     "say": "Kilmarnock under 1.5 goals",
+     "about": "goals",
+     "market": [
+      "19",
+      "total=1.5",
+      "Under 1.5"
+     ],
+     "odds": 1.86,
+     "weight": 656
+    }
+   ],
+   "clubs": {
+    "h": {
+     "now": "12th of 12 after 20 matches, 18 points",
+     "manager": "David Gray",
+     "in_charge_since": "2026-12-07",
+     "how_they_play": [
+      "let the other side have the ball (1st in the league for it)",
+      "foul a lot (3rd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 8, drew 3, lost 8",
+      "away": "won 5, drew 3, lost 11",
+      "against_the_top_half": "won 4, drew 3, lost 11",
+      "against_the_bottom_half": "won 9, drew 3, lost 8",
+      "after_scoring_first": "won 10, drew 3, lost 1",
+      "after_going_behind": "won 3, drew 2, lost 18",
+      "from_matches": 38
+     }
+    },
+    "a": {
+     "now": "5th of 12 after 20 matches, 27 points",
+     "manager": "John McGlynn",
+     "in_charge_since": "2025-07-01",
+     "how_they_play": [
+      "create few shots (1st in the league for it)",
+      "tackle a lot (3rd in the league for it)",
+      "win few corners (3rd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 8, drew 2, lost 10",
+      "away": "won 6, drew 5, lost 7",
+      "against_the_top_half": "won 4, drew 1, lost 14",
+      "against_the_bottom_half": "won 10, drew 6, lost 3",
+      "after_scoring_first": "won 14, drew 2, lost 5",
+      "after_going_behind": "won 0, drew 3, lost 12",
+      "from_matches": 38
+     }
+    }
+   },
+   "missing": {
+    "h": [],
+    "a": [
+     {
+      "name": "Finley Barbrook",
+      "why": "out of the squad lately"
+     },
+     {
+      "name": "Liam Henderson",
+      "why": "out of the squad lately"
+     }
+    ]
+   },
+   "watch": {
+    "h": "Greg Kiltie",
+    "a": "Jacob Murrell"
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-30T00:14+01:00"
+  },
+  {
+   "id": "401878292",
+   "kickoff": "2026-12-30T20:45+01:00",
+   "league": "Scottish Premiership",
+   "slug": "sco.1",
+   "home": "Rangers",
+   "away": "Dundee",
+   "club_h": "Rangers",
+   "club_a": "Dundee",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/soccer/500/257.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/soccer/500/261.png",
+   "pick": "Rangers to win the first half",
+   "bet": "h1_home",
+   "about": "halves",
+   "market": {
+    "id": "60",
+    "line": "",
+    "pick": "Home"
+   },
+   "firm": true,
+   "score": "3-0",
+   "odds": 1.44,
+   "odds_made": 1.44,
+   "why": [
+    "It rates Rangers above the usual side in this competition (last 6 matches: won 6, drew 0, lost 0, scored 18, let in 6)",
+    "The bookmakers see it the same way",
+    "It rates Dundee below the usual side in this competition (last 6 matches: won 2, drew 0, lost 4, scored 6, let in 12)",
+    "Rangers are at home",
+    "It has seen many matches like this one before, and that is how they usually went"
+   ],
+   "against": [],
+   "changes_if": [],
+   "standing": [
+    "home",
+    "home_draw",
+    "home_away",
+    "not_both",
+    "goals_over15",
+    "goals_over25",
+    "goals_under45",
+    "home_over05",
+    "home_over15",
+    "away_under05",
+    "away_under15",
+    "away_under25",
+    "h1_home",
+    "h1_home_draw",
+    "h1_over05",
+    "h2_home",
+    "h2_home_draw",
+    "h2_over05",
+    "goal_each_half",
+    "home_either",
+    "home_both_halves",
+    "corners_over75",
+    "corners_over85",
+    "corners_over95",
+    "home_corners_over35",
+    "home_corners_over45",
+    "home_corners_over55",
+    "away_corners_under35",
+    "away_corners_under45",
+    "away_corners_under55",
+    "corners_home",
+    "cards_under35",
+    "cards_under45",
+    "cards_under55",
+    "home_cards_under15",
+    "home_cards_under25",
+    "away_cards_under25",
+    "shots_over225",
+    "shots_over245",
+    "sot_over75",
+    "sot_over85",
+    "fouls_under215",
+    "fouls_under235",
+    "fouls_under255",
+    "first_home",
+    "h1_corners_over35",
+    "h1_corners_over45",
+    "h1_cards_over05",
+    "h1_cards_under15",
+    "h1_cards_under25"
+   ],
+   "site_id": "sr:match:72201810",
+   "site_path": "Scotland/Premiership/Rangers_vs_Dundee_FC/sr:match:72201810",
+   "claims": [
+    {
+     "bet": "h1_home_draw",
+     "say": "Rangers not to lose the first half",
+     "about": "halves",
+     "market": [
+      "63",
+      "",
+      "Home or Draw"
+     ],
+     "odds": 1.06,
+     "weight": 98
+    },
+    {
+     "bet": "home_either",
+     "say": "Rangers to win either half",
+     "about": "halves",
+     "market": [
+      "50",
+      "",
+      "Yes"
+     ],
+     "odds": 1.07,
+     "weight": 130
+    },
+    {
+     "bet": "home_away",
+     "say": "No draw",
+     "about": "result",
+     "market": [
+      "10",
+      "",
+      "Home or Away"
+     ],
+     "odds": 1.07,
+     "weight": 134
+    },
+    {
+     "bet": "away_under15",
+     "say": "Dundee under 1.5 goals",
+     "about": "goals",
+     "market": [
+      "20",
+      "total=1.5",
+      "Under 1.5"
+     ],
+     "odds": 1.13,
+     "weight": 170
+    },
+    {
+     "bet": "goals_over15",
+     "say": "Over 1.5 goals",
+     "about": "goals",
+     "market": [
+      "18",
+      "total=1.5",
+      "Over 1.5"
+     ],
+     "odds": 1.1,
+     "weight": 172
+    },
+    {
+     "bet": "h2_home_draw",
+     "say": "Rangers not to lose the second half",
+     "about": "halves",
+     "market": [
+      "85",
+      "",
+      "Home or Draw"
+     ],
+     "odds": 1.07,
+     "weight": 189
+    },
+    {
+     "bet": "home",
+     "say": "Rangers to win",
+     "about": "result",
+     "market": [
+      "1",
+      "",
+      "Home"
+     ],
+     "odds": 1.15,
+     "weight": 201
+    },
+    {
+     "bet": "first_home",
+     "say": "Rangers to score first",
+     "about": "timing",
+     "market": [
+      "8",
+      "goalnr=1",
+      "Home"
+     ],
+     "odds": 1.2,
+     "weight": 234
+    },
+    {
+     "bet": "away_corners_under45",
+     "say": "Dundee under 4.5 corners",
+     "about": "corners",
+     "market": [
+      "900301",
+      "total=4.5",
+      "Under 4.5"
+     ],
+     "odds": 1.1,
+     "weight": 285
+    },
+    {
+     "bet": "sot_over75",
+     "say": "Over 7.5 shots on target",
+     "about": "shots",
+     "market": [
+      "900393",
+      "total=7.5",
+      "Over 7.5"
+     ],
+     "odds": 1.14,
+     "weight": 288
+    },
+    {
+     "bet": "home_over15",
+     "say": "Rangers over 1.5 goals",
+     "about": "goals",
+     "market": [
+      "19",
+      "total=1.5",
+      "Over 1.5"
+     ],
+     "odds": 1.18,
+     "weight": 330
+    },
+    {
+     "bet": "h1_home",
+     "say": "Rangers to win the first half",
+     "about": "halves",
+     "market": [
+      "60",
+      "",
+      "Home"
+     ],
+     "odds": 1.44,
+     "weight": 479
+    },
+    {
+     "bet": "away_corners_under35",
+     "say": "Dundee under 3.5 corners",
+     "about": "corners",
+     "market": [
+      "900301",
+      "total=3.5",
+      "Under 3.5"
+     ],
+     "odds": 1.28,
+     "weight": 495
+    },
+    {
+     "bet": "h2_home",
+     "say": "Rangers to win the second half",
+     "about": "halves",
+     "market": [
+      "83",
+      "",
+      "Home"
+     ],
+     "odds": 1.38,
+     "weight": 521
+    },
+    {
+     "bet": "sot_over85",
+     "say": "Over 8.5 shots on target",
+     "about": "shots",
+     "market": [
+      "900393",
+      "total=8.5",
+      "Over 8.5"
+     ],
+     "odds": 1.27,
+     "weight": 548
+    },
+    {
+     "bet": "not_both",
+     "say": "Not both teams to score",
+     "about": "goals",
+     "market": [
+      "29",
+      "",
+      "No"
+     ],
+     "odds": 1.76,
+     "weight": 566
+    },
+    {
+     "bet": "away_under05",
+     "say": "Dundee under 0.5 goals",
+     "about": "goals",
+     "market": [
+      "20",
+      "total=0.5",
+      "Under 0.5"
+     ],
+     "odds": 1.83,
+     "weight": 617
+    },
+    {
+     "bet": "home_both_halves",
+     "say": "Rangers to score in both halves",
+     "about": "halves",
+     "market": [
+      "56",
+      "",
+      "Yes"
+     ],
+     "odds": 1.52,
+     "weight": 662
+    }
+   ],
+   "clubs": {
+    "h": {
+     "now": "1st of 12 after 19 matches, 48 points",
+     "manager": "Derek McInnes",
+     "in_charge_since": "2026-06-17",
+     "how_they_play": [
+      "shoot a lot (1st in the league for it)",
+      "allow very few shots (1st in the league for it)",
+      "keep the ball (2nd in the league for it)",
+      "win a lot of corners (2nd in the league for it)",
+      "score late goals (2nd in the league for it)",
+      "are rarely booked (3rd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 14, drew 1, lost 3",
+      "away": "won 12, drew 6, lost 2",
+      "against_the_top_half": "won 11, drew 4, lost 2",
+      "against_the_bottom_half": "won 15, drew 3, lost 3",
+      "after_scoring_first": "won 21, drew 3, lost 2",
+      "after_going_behind": "won 5, drew 3, lost 3",
+      "from_matches": 38
+     }
+    },
+    "a": {
+     "now": "6th of 12 after 20 matches, 23 points",
+     "manager": "David Longwell",
+     "in_charge_since": "2026-07-01",
+     "how_they_play": [
+      "allow a lot of shots (1st in the league for it)",
+      "play clean (1st in the league for it)",
+      "are rarely booked (1st in the league for it)",
+      "let the other side have the ball (2nd in the league for it)",
+      "win few corners (2nd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 9, drew 5, lost 5",
+      "away": "won 4, drew 2, lost 13",
+      "against_the_top_half": "won 4, drew 2, lost 10",
+      "against_the_bottom_half": "won 9, drew 5, lost 8",
+      "after_scoring_first": "won 10, drew 3, lost 3",
+      "after_going_behind": "won 3, drew 3, lost 15",
+      "from_matches": 38
+     }
+    }
+   },
+   "missing": {
+    "h": [
+     {
+      "name": "Daniel Neil",
+      "why": "out of the squad lately"
+     }
+    ],
+    "a": [
+     {
+      "name": "Owen Bevan",
+      "why": "out of the squad lately"
+     }
+    ]
+   },
+   "watch": {
+    "h": "Ryan Naderi",
+    "a": "Ethan Hamilton"
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-30T00:14+01:00"
+  },
+  {
+   "id": "401878291",
+   "kickoff": "2026-12-30T20:45+01:00",
+   "league": "Scottish Premiership",
+   "slug": "sco.1",
+   "home": "St Johnstone",
+   "away": "Heart of Midlothian",
+   "club_h": "St Johnstone",
+   "club_a": "Hearts",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/soccer/500/267.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/soccer/500/262.png",
+   "pick": "St Johnstone under 1.5 goals",
+   "bet": "home_under15",
+   "about": "goals",
+   "market": {
+    "id": "19",
+    "line": "total=1.5",
+    "pick": "Under 1.5"
+   },
+   "firm": true,
+   "score": "1-2",
+   "odds": 1.36,
+   "odds_made": 1.36,
+   "why": [
+    "It rates Heart of Midlothian above the usual side in this competition (last 6 matches: won 5, drew 0, lost 1, scored 13, let in 4)",
+    "It rates St Johnstone below the usual side in this competition (last 6 matches: won 1, drew 1, lost 4, scored 14, let in 18)",
+    "It has seen many matches like this one before, and that is how they usually went"
+   ],
+   "against": [
+    "The bookmakers are less convinced"
+   ],
+   "changes_if": [],
+   "standing": [
+    "home_away",
+    "draw_away",
+    "goals_over15",
+    "goals_under35",
+    "goals_under45",
+    "home_over05",
+    "home_under15",
+    "home_under25",
+    "away_over05",
+    "away_under25",
+    "h1_home_draw",
+    "h1_draw_away",
+    "h1_over05",
+    "h1_under15",
+    "h2_draw_away",
+    "h2_over05",
+    "goal_each_half",
+    "away_either",
+    "corners_over75",
+    "corners_over85",
+    "corners_under115",
+    "home_corners_over35",
+    "home_corners_under55",
+    "away_corners_over35",
+    "away_corners_over45",
+    "away_corners_over55",
+    "cards_over25",
+    "cards_over35",
+    "cards_under55",
+    "home_cards_over15",
+    "away_cards_over15",
+    "shots_over225",
+    "sot_over75",
+    "sot_over85",
+    "fouls_over215",
+    "fouls_over235",
+    "first_away",
+    "h1_corners_over35",
+    "h1_corners_under55",
+    "h1_cards_over05",
+    "h1_cards_under25"
+   ],
+   "site_id": "sr:match:72201812",
+   "site_path": "Scotland/Premiership/St._Johnstone_FC_vs_Heart_of_Midlothian_FC/sr:match:72201812",
+   "claims": [
+    {
+     "bet": "home_under25",
+     "say": "St Johnstone under 2.5 goals",
+     "about": "goals",
+     "market": [
+      "19",
+      "total=2.5",
+      "Under 2.5"
+     ],
+     "odds": 1.07,
+     "weight": 134
+    },
+    {
+     "bet": "away_over05",
+     "say": "Heart of Midlothian over 0.5 goals",
+     "about": "goals",
+     "market": [
+      "20",
+      "total=0.5",
+      "Over 0.5"
+     ],
+     "odds": 1.1,
+     "weight": 288
+    },
+    {
+     "bet": "h2_draw_away",
+     "say": "Heart of Midlothian not to lose the second half",
+     "about": "halves",
+     "market": [
+      "85",
+      "",
+      "Draw or Away"
+     ],
+     "odds": 1.2,
+     "weight": 352
+    },
+    {
+     "bet": "h1_draw_away",
+     "say": "Heart of Midlothian not to lose the first half",
+     "about": "halves",
+     "market": [
+      "63",
+      "",
+      "Draw or Away"
+     ],
+     "odds": 1.18,
+     "weight": 352
+    },
+    {
+     "bet": "draw_away",
+     "say": "Heart of Midlothian or draw",
+     "about": "result",
+     "market": [
+      "10",
+      "",
+      "Draw or Away"
+     ],
+     "odds": 1.18,
+     "weight": 398
+    },
+    {
+     "bet": "away_corners_over45",
+     "say": "Heart of Midlothian over 4.5 corners",
+     "about": "corners",
+     "market": [
+      "900301",
+      "total=4.5",
+      "Over 4.5"
+     ],
+     "odds": 1.28,
+     "weight": 421
+    },
+    {
+     "bet": "home_under15",
+     "say": "St Johnstone under 1.5 goals",
+     "about": "goals",
+     "market": [
+      "19",
+      "total=1.5",
+      "Under 1.5"
+     ],
+     "odds": 1.36,
+     "weight": 470
+    },
+    {
+     "bet": "home_corners_under55",
+     "say": "St Johnstone under 5.5 corners",
+     "about": "corners",
+     "market": [
+      "900300",
+      "total=5.5",
+      "Under 5.5"
+     ],
+     "odds": 1.41,
+     "weight": 521
+    },
+    {
+     "bet": "away_either",
+     "say": "Heart of Midlothian to win either half",
+     "about": "halves",
+     "market": [
+      "51",
+      "",
+      "Yes"
+     ],
+     "odds": 1.3,
+     "weight": 575
+    },
+    {
+     "bet": "first_away",
+     "say": "Heart of Midlothian to score first",
+     "about": "timing",
+     "market": [
+      "8",
+      "goalnr=1",
+      "Away"
+     ],
+     "odds": 1.5,
+     "weight": 604
+    },
+    {
+     "bet": "away_corners_over55",
+     "say": "Heart of Midlothian over 5.5 corners",
+     "about": "corners",
+     "market": [
+      "900301",
+      "total=5.5",
+      "Over 5.5"
+     ],
+     "odds": 1.55,
+     "weight": 662
+    }
+   ],
+   "clubs": {
+    "h": {
+     "now": "8th of 12 after 19 matches, 21 points",
+     "manager": "Simo Valakari",
+     "in_charge_since": "2024-10-01",
+     "how_they_play": [
+      "win few corners (1st in the league for it)",
+      "play clean (2nd in the league for it)",
+      "are rarely booked (2nd in the league for it)",
+      "create few shots (2nd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 3, drew 3, lost 3",
+      "away": "won 2, drew 3, lost 5",
+      "against_the_top_half": "won 2, drew 3, lost 5",
+      "against_the_bottom_half": "won 3, drew 3, lost 3",
+      "after_scoring_first": "won 4, drew 2, lost 0",
+      "after_going_behind": "won 1, drew 4, lost 8",
+      "from_matches": 19
+     }
+    },
+    "a": {
+     "now": "3rd of 12 after 19 matches, 38 points",
+     "manager": "Wouter Vrancken",
+     "in_charge_since": "2026-06-25",
+     "how_they_play": [
+      "score late goals (1st in the league for it)",
+      "tackle a lot (2nd in the league for it)",
+      "shoot a lot (3rd in the league for it)",
+      "allow very few shots (3rd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 17, drew 2, lost 1",
+      "away": "won 7, drew 3, lost 8",
+      "against_the_top_half": "won 10, drew 2, lost 6",
+      "against_the_bottom_half": "won 14, drew 3, lost 3",
+      "after_scoring_first": "won 19, drew 0, lost 3",
+      "after_going_behind": "won 5, drew 5, lost 6",
+      "from_matches": 38
+     }
+    }
+   },
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "watch": {
+    "h": "Josh Campbell",
+    "a": "Cláudio Braga"
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-30T00:14+01:00"
+  },
+  {
+   "id": "401879194",
+   "kickoff": "2026-12-30T21:15+01:00",
+   "league": "Premier League",
+   "slug": "eng.1",
+   "home": "Aston Villa",
+   "away": "Liverpool",
+   "club_h": "Aston Villa",
+   "club_a": "Liverpool",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+   "pick": "Liverpool over 1.5 bookings",
+   "bet": "away_cards_over15",
+   "about": "cards",
+   "market": {
+    "id": "900305",
+    "line": "total=1.5",
+    "pick": "Over 1.5"
+   },
+   "firm": true,
+   "score": "1-1",
+   "odds": 1.46,
+   "odds_made": 1.46,
+   "why": [
+    "It rates Aston Villa above the usual side in this competition (last 6 matches: won 4, drew 2, lost 0, scored 16, let in 5)",
+    "How Aston Villa play: they score late goals (1st in the league for it) and rarely cross (2nd in the league for it)",
+    "The table: Aston Villa are 6th of 20 after 17 matches, 28 points; Liverpool are 5th of 20 after 17 matches, 30 points",
+    "Aston Villa are at home",
+    "It has seen many matches like this one before, and that is how they usually went"
+   ],
+   "against": [],
+   "changes_if": [],
+   "standing": [
+    "home_draw",
+    "home_away",
+    "draw_away",
+    "both",
+    "goals_over15",
+    "goals_over25",
+    "goals_under35",
+    "goals_under45",
+    "home_over05",
+    "home_under25",
+    "away_over05",
+    "away_under25",
+    "h1_home_draw",
+    "h1_draw_away",
+    "h1_over05",
+    "h1_under15",
+    "h2_home_draw",
+    "h2_draw_away",
+    "h2_over05",
+    "goal_each_half",
+    "corners_over75",
+    "corners_over85",
+    "corners_under115",
+    "home_corners_over35",
+    "home_corners_under55",
+    "away_corners_over35",
+    "cards_over25",
+    "cards_over35",
+    "cards_over45",
+    "cards_under55",
+    "home_cards_over15",
+    "home_cards_under25",
+    "away_cards_over15",
+    "shots_over225",
+    "shots_over245",
+    "sot_over75",
+    "sot_over85",
+    "fouls_over215",
+    "fouls_over235",
+    "h1_corners_over35",
+    "h1_corners_under55",
+    "h1_cards_over05",
+    "h1_cards_under25"
+   ],
+   "site_id": "sr:match:72221536",
+   "site_path": "England/Premier_League/Aston_Villa_vs_Liverpool/sr:match:72221536",
+   "claims": [
+    {
+     "bet": "cards_over25",
+     "say": "Over 2.5 bookings",
+     "about": "cards",
+     "market": [
+      "139",
+      "total=2.5",
+      "Over 2.5"
+     ],
+     "odds": 1.15,
+     "weight": 210
+    },
+    {
+     "bet": "h2_over05",
+     "say": "Over 0.5 goals in the second half",
+     "about": "halves",
+     "market": [
+      "90",
+      "total=0.5",
+      "Over 0.5"
+     ],
+     "odds": 1.15,
+     "weight": 227
+    },
+    {
+     "bet": "h1_over05",
+     "say": "Over 0.5 goals in the first half",
+     "about": "halves",
+     "market": [
+      "68",
+      "total=0.5",
+      "Over 0.5"
+     ],
+     "odds": 1.26,
+     "weight": 302
+    },
+    {
+     "bet": "away_cards_over15",
+     "say": "Liverpool over 1.5 bookings",
+     "about": "cards",
+     "market": [
+      "900305",
+      "total=1.5",
+      "Over 1.5"
+     ],
+     "odds": 1.46,
+     "weight": 314
+    },
+    {
+     "bet": "home_away",
+     "say": "No draw",
+     "about": "result",
+     "market": [
+      "10",
+      "",
+      "Home or Away"
+     ],
+     "odds": 1.28,
+     "weight": 352
+    },
+    {
+     "bet": "h1_draw_away",
+     "say": "Liverpool not to lose the first half",
+     "about": "halves",
+     "market": [
+      "63",
+      "",
+      "Draw or Away"
+     ],
+     "odds": 1.39,
+     "weight": 398
+    },
+    {
+     "bet": "sot_over75",
+     "say": "Over 7.5 shots on target",
+     "about": "shots",
+     "market": [
+      "900393",
+      "total=7.5",
+      "Over 7.5"
+     ],
+     "odds": 1.23,
+     "weight": 398
+    },
+    {
+     "bet": "cards_over35",
+     "say": "Over 3.5 bookings",
+     "about": "cards",
+     "market": [
+      "139",
+      "total=3.5",
+      "Over 3.5"
+     ],
+     "odds": 1.41,
+     "weight": 421
+    },
+    {
+     "bet": "fouls_over215",
+     "say": "Over 21.5 fouls",
+     "about": "shots",
+     "market": [
+      "900342",
+      "total=21.5",
+      "Over 21.5"
+     ],
+     "odds": 1.32,
+     "weight": 434
+    },
+    {
+     "bet": "goal_each_half",
+     "say": "A goal in each half",
+     "about": "halves",
+     "market": [
+      "900984",
+      "",
+      "Yes"
+     ],
+     "odds": 1.44,
+     "weight": 521
+    },
+    {
+     "bet": "home_cards_over15",
+     "say": "Aston Villa over 1.5 bookings",
+     "about": "cards",
+     "market": [
+      "900304",
+      "total=1.5",
+      "Over 1.5"
+     ],
+     "odds": 1.53,
+     "weight": 524
+    },
+    {
+     "bet": "sot_over85",
+     "say": "Over 8.5 shots on target",
+     "about": "shots",
+     "market": [
+      "900393",
+      "total=8.5",
+      "Over 8.5"
+     ],
+     "odds": 1.42,
+     "weight": 530
+    },
+    {
+     "bet": "both",
+     "say": "Both teams to score",
+     "about": "goals",
+     "market": [
+      "29",
+      "",
+      "Yes"
+     ],
+     "odds": 1.42,
+     "weight": 548
+    },
+    {
+     "bet": "goals_over25",
+     "say": "Over 2.5 goals",
+     "about": "goals",
+     "market": [
+      "18",
+      "total=2.5",
+      "Over 2.5"
+     ],
+     "odds": 1.45,
+     "weight": 548
+    },
+    {
+     "bet": "cards_over45",
+     "say": "Over 4.5 bookings",
+     "about": "cards",
+     "market": [
+      "139",
+      "total=4.5",
+      "Over 4.5"
+     ],
+     "odds": 1.91,
+     "weight": 671
+    },
+    {
+     "bet": "fouls_over235",
+     "say": "Over 23.5 fouls",
+     "about": "shots",
+     "market": [
+      "900342",
+      "total=23.5",
+      "Over 23.5"
+     ],
+     "odds": 1.6,
+     "weight": 680
+    }
+   ],
+   "clubs": {
+    "h": {
+     "now": "6th of 20 after 17 matches, 28 points",
+     "manager": "Unai Emery",
+     "in_charge_since": "2022-11-01",
+     "how_they_play": [
+      "score late goals (1st in the league for it)",
+      "rarely cross (2nd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 8, drew 5, lost 6",
+      "away": "won 7, drew 7, lost 5",
+      "against_the_top_half": "won 9, drew 3, lost 5",
+      "against_the_bottom_half": "won 6, drew 9, lost 6",
+      "after_scoring_first": "won 12, drew 5, lost 1",
+      "after_going_behind": "won 3, drew 4, lost 10",
+      "from_matches": 38
+     }
+    },
+    "a": {
+     "now": "5th of 20 after 17 matches, 30 points",
+     "manager": "Andoni Iraola",
+     "in_charge_since": "2026-06-04",
+     "how_they_play": [
+      "win a lot of corners (1st in the league for it)",
+      "shoot a lot (2nd in the league for it)",
+      "keep the ball (3rd in the league for it)",
+      "put a lot of balls into the box from wide (3rd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 9, drew 8, lost 3",
+      "away": "won 7, drew 5, lost 6",
+      "against_the_top_half": "won 3, drew 7, lost 6",
+      "against_the_bottom_half": "won 13, drew 6, lost 3",
+      "after_scoring_first": "won 14, drew 6, lost 1",
+      "after_going_behind": "won 2, drew 3, lost 8",
+      "from_matches": 38
+     }
+    }
+   },
+   "missing": {
+    "h": [
+     {
+      "name": "Victor Lindelöf",
+      "why": "out of the squad lately"
+     },
+     {
+      "name": "João Gomes",
+      "why": "Suspended until 2 Jan"
+     },
+     {
+      "name": "Leon Goretzka",
+      "why": "Unspecified injury - Expected back 16 Jan"
+     }
+    ],
+    "a": [
+     {
+      "name": "Milos Kerkez",
+      "why": "Suspended until 2 Jan"
+     },
+     {
+      "name": "Virgil van Dijk",
+      "why": "out of the squad lately"
+     }
+    ]
+   },
+   "watch": {
+    "h": "Johan Manzambi",
+    "a": "Florian Wirtz"
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-30T00:14+01:00"
+  },
+  {
+   "id": "401885356",
+   "kickoff": "2026-12-30T21:15+01:00",
+   "league": "Primeira Liga",
+   "slug": "por.1",
+   "home": "Estoril",
+   "away": "Alverca",
+   "club_h": "Estoril",
+   "club_a": "Alverca",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/soccer/500/12216.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/soccer/500/21613.png",
+   "pick": "Alverca not to lose the second half",
+   "bet": "h2_draw_away",
+   "about": "halves",
+   "market": {
+    "id": "85",
+    "line": "",
+    "pick": "Draw or Away"
+   },
+   "firm": true,
+   "score": "1-1",
+   "odds": 1.41,
+   "odds_made": 1.41,
+   "why": [
+    "It rates Estoril below the usual side in this competition (last 6 matches: won 1, drew 1, lost 4, scored 5, let in 14)",
+    "It has seen many matches like this one before, and that is how they usually went"
+   ],
+   "against": [
+    "The bookmakers are less convinced",
+    "Estoril are at home"
+   ],
+   "changes_if": [],
+   "standing": [
+    "home_away",
+    "draw_away",
+    "both",
+    "goals_over15",
+    "goals_under35",
+    "goals_under45",
+    "home_over05",
+    "home_under15",
+    "home_under25",
+    "away_over05",
+    "away_under15",
+    "away_under25",
+    "h1_home_draw",
+    "h1_draw_away",
+    "h1_over05",
+    "h1_under15",
+    "h2_home_draw",
+    "h2_draw_away",
+    "h2_over05",
+    "h2_under15",
+    "goal_each_half",
+    "corners_over75",
+    "corners_over85",
+    "corners_under105",
+    "corners_under115",
+    "home_corners_over35",
+    "home_corners_under55",
+    "away_corners_over35",
+    "away_corners_under55",
+    "cards_over25",
+    "cards_over35",
+    "home_cards_over15",
+    "away_cards_over15",
+    "shots_over225",
+    "shots_under265",
+    "sot_over75",
+    "sot_under95",
+    "fouls_over215",
+    "fouls_over235",
+    "fouls_over255",
+    "h1_corners_over35",
+    "h1_corners_under55",
+    "h1_cards_over05",
+    "h1_cards_under25"
+   ],
+   "site_id": "sr:match:72531092",
+   "site_path": "Portugal/Liga_Portugal/Estoril_Praia_vs_Alverca_Futebol/sr:match:72531092",
+   "claims": [
+    {
+     "bet": "home_under25",
+     "say": "Estoril under 2.5 goals",
+     "about": "goals",
+     "market": [
+      "19",
+      "total=2.5",
+      "Under 2.5"
+     ],
+     "odds": 1.16,
+     "weight": 189
+    },
+    {
+     "bet": "h2_draw_away",
+     "say": "Alverca not to lose the second half",
+     "about": "halves",
+     "market": [
+      "85",
+      "",
+      "Draw or Away"
+     ],
+     "odds": 1.41,
+     "weight": 398
+    },
+    {
+     "bet": "draw_away",
+     "say": "Alverca or draw",
+     "about": "result",
+     "market": [
+      "10",
+      "",
+      "Draw or Away"
+     ],
+     "odds": 1.49,
+     "weight": 470
+    },
+    {
+     "bet": "home_under15",
+     "say": "Estoril under 1.5 goals",
+     "about": "goals",
+     "market": [
+      "19",
+      "total=1.5",
+      "Under 1.5"
+     ],
+     "odds": 1.61,
+     "weight": 521
+    },
+    {
+     "bet": "h2_under15",
+     "say": "Under 1.5 goals in the second half",
+     "about": "halves",
+     "market": [
+      "90",
+      "total=1.5",
+      "Under 1.5"
+     ],
+     "odds": 1.75,
+     "weight": 601
+    }
+   ],
+   "clubs": {
+    "h": {
+     "now": "18th of 18 after 14 matches, 6 points",
+     "manager": "João Gião",
+     "in_charge_since": "2026-10-17",
+     "how_they_play": [
+      "rarely cross (3rd in the league for it)",
+      "play clean (3rd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 5, drew 6, lost 7",
+      "away": "won 3, drew 2, lost 14",
+      "against_the_top_half": "won 5, drew 3, lost 12",
+      "against_the_bottom_half": "won 3, drew 5, lost 9",
+      "after_scoring_first": "won 6, drew 0, lost 4",
+      "after_going_behind": "won 2, drew 5, lost 17",
+      "from_matches": 37
+     }
+    },
+    "a": {
+     "now": "9th of 18 after 15 matches, 18 points",
+     "manager": "Sérgio Ferreira",
+     "in_charge_since": "2026-06-29",
+     "how_they_play": [
+      "let the other side have the ball (2nd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 7, drew 7, lost 5",
+      "away": "won 5, drew 3, lost 11",
+      "against_the_top_half": "won 2, drew 3, lost 12",
+      "against_the_bottom_half": "won 10, drew 7, lost 4",
+      "after_scoring_first": "won 11, drew 4, lost 1",
+      "after_going_behind": "won 1, drew 5, lost 15",
+      "from_matches": 38
+     }
+    }
+   },
+   "missing": {
+    "h": [
+     {
+      "name": "André Lacximicant",
+      "why": "out of the squad lately"
+     },
+     {
+      "name": "Roko Jurišic",
+      "why": "out of the squad lately"
+     }
+    ],
+    "a": []
+   },
+   "watch": {
+    "h": "Yanis Begraoui",
+    "a": "Chiquinho"
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-30T00:14+01:00"
+  },
+  {
+   "id": "401879189",
+   "kickoff": "2026-12-30T21:15+01:00",
+   "league": "Premier League",
+   "slug": "eng.1",
+   "home": "Ipswich Town",
+   "away": "Chelsea",
+   "club_h": "Ipswich",
+   "club_a": "Chelsea",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
+   "pick": "Over 0.5 goals in the first half",
+   "bet": "h1_over05",
+   "about": "halves",
+   "market": {
+    "id": "68",
+    "line": "total=0.5",
+    "pick": "Over 0.5"
+   },
+   "firm": true,
+   "score": "1-2",
+   "odds": 1.3,
+   "odds_made": 1.3,
+   "why": [
+    "It rates Chelsea above the usual side in this competition (last 6 matches: won 3, drew 1, lost 2, scored 13, let in 10)",
+    "It has seen many matches like this one before, and that is how they usually went"
+   ],
+   "against": [],
+   "changes_if": [],
+   "standing": [
+    "home_away",
+    "draw_away",
+    "goals_over15",
+    "goals_under35",
+    "goals_under45",
+    "home_over05",
+    "home_under15",
+    "home_under25",
+    "away_over05",
+    "away_over15",
+    "away_under25",
+    "h1_draw_away",
+    "h1_over05",
+    "h1_under15",
+    "h2_draw_away",
+    "h2_over05",
+    "goal_each_half",
+    "away_either",
+    "corners_over75",
+    "corners_over85",
+    "corners_under105",
+    "corners_under115",
+    "home_corners_under45",
+    "home_corners_under55",
+    "away_corners_over35",
+    "away_corners_over45",
+    "cards_over25",
+    "cards_over35",
+    "cards_under45",
+    "cards_under55",
+    "home_cards_over15",
+    "home_cards_under25",
+    "away_cards_over15",
+    "away_cards_under25",
+    "shots_over225",
+    "shots_over245",
+    "sot_over75",
+    "sot_over85",
+    "fouls_over215",
+    "fouls_under235",
+    "fouls_under255",
+    "first_away",
+    "h1_corners_over35",
+    "h1_corners_under45",
+    "h1_corners_under55",
+    "h1_cards_over05",
+    "h1_cards_under15",
+    "h1_cards_under25"
+   ],
+   "site_id": "sr:match:72221548",
+   "site_path": "England/Premier_League/Ipswich_Town_vs_Chelsea/sr:match:72221548",
+   "claims": [
+    {
+     "bet": "home_under25",
+     "say": "Ipswich Town under 2.5 goals",
+     "about": "goals",
+     "market": [
+      "19",
+      "total=2.5",
+      "Under 2.5"
+     ],
+     "odds": 1.08,
+     "weight": 98
+    },
+    {
+     "bet": "draw_away",
+     "say": "Chelsea or draw",
+     "about": "result",
+     "market": [
+      "10",
+      "",
+      "Draw or Away"
+     ],
+     "odds": 1.2,
+     "weight": 227
+    },
+    {
+     "bet": "goals_over15",
+     "say": "Over 1.5 goals",
+     "about": "goals",
+     "market": [
+      "18",
+      "total=1.5",
+      "Over 1.5"
+     ],
+     "odds": 1.19,
+     "weight": 231
+    },
+    {
+     "bet": "away_over05",
+     "say": "Chelsea over 0.5 goals",
+     "about": "goals",
+     "market": [
+      "20",
+      "total=0.5",
+      "Over 0.5"
+     ],
+     "odds": 1.13,
+     "weight": 247
+    },
+    {
+     "bet": "h1_draw_away",
+     "say": "Chelsea not to lose the first half",
+     "about": "halves",
+     "market": [
+      "63",
+      "",
+      "Draw or Away"
+     ],
+     "odds": 1.19,
+     "weight": 247
+    },
+    {
+     "bet": "h2_over05",
+     "say": "Over 0.5 goals in the second half",
+     "about": "halves",
+     "market": [
+      "90",
+      "total=0.5",
+      "Over 0.5"
+     ],
+     "odds": 1.19,
+     "weight": 247
+    },
+    {
+     "bet": "away_corners_over35",
+     "say": "Chelsea over 3.5 corners",
+     "about": "corners",
+     "market": [
+      "900301",
+      "total=3.5",
+      "Over 3.5"
+     ],
+     "odds": 1.2,
+     "weight": 267
+    },
+    {
+     "bet": "h1_over05",
+     "say": "Over 0.5 goals in the first half",
+     "about": "halves",
+     "market": [
+      "68",
+      "total=0.5",
+      "Over 0.5"
+     ],
+     "odds": 1.3,
+     "weight": 311
+    },
+    {
+     "bet": "home_corners_under55",
+     "say": "Ipswich Town under 5.5 corners",
+     "about": "corners",
+     "market": [
+      "900300",
+      "total=5.5",
+      "Under 5.5"
+     ],
+     "odds": 1.32,
+     "weight": 330
+    },
+    {
+     "bet": "h1_corners_under55",
+     "say": "Under 5.5 corners in the first half",
+     "about": "timing",
+     "market": [
+      "177",
+      "total=5.5",
+      "Under 5.5"
+     ],
+     "odds": 1.42,
+     "weight": 367
+    },
+    {
+     "bet": "home_away",
+     "say": "No draw",
+     "about": "result",
+     "market": [
+      "10",
+      "",
+      "Home or Away"
+     ],
+     "odds": 1.24,
+     "weight": 375
+    },
+    {
+     "bet": "h2_draw_away",
+     "say": "Chelsea not to lose the second half",
+     "about": "halves",
+     "market": [
+      "85",
+      "",
+      "Draw or Away"
+     ],
+     "odds": 1.22,
+     "weight": 375
+    },
+    {
+     "bet": "away_cards_under25",
+     "say": "Chelsea under 2.5 bookings",
+     "about": "cards",
+     "market": [
+      "900305",
+      "total=2.5",
+      "Under 2.5"
+     ],
+     "odds": 1.53,
+     "weight": 388
+    },
+    {
+     "bet": "away_either",
+     "say": "Chelsea to win either half",
+     "about": "halves",
+     "market": [
+      "51",
+      "",
+      "Yes"
+     ],
+     "odds": 1.34,
+     "weight": 398
+    },
+    {
+     "bet": "sot_over75",
+     "say": "Over 7.5 shots on target",
+     "about": "shots",
+     "market": [
+      "900393",
+      "total=7.5",
+      "Over 7.5"
+     ],
+     "odds": 1.3,
+     "weight": 416
+    },
+    {
+     "bet": "home_under15",
+     "say": "Ipswich Town under 1.5 goals",
+     "about": "goals",
+     "market": [
+      "19",
+      "total=1.5",
+      "Under 1.5"
+     ],
+     "odds": 1.37,
+     "weight": 421
+    },
+    {
+     "bet": "home_cards_over15",
+     "say": "Ipswich Town over 1.5 bookings",
+     "about": "cards",
+     "market": [
+      "900304",
+      "total=1.5",
+      "Over 1.5"
+     ],
+     "odds": 1.37,
+     "weight": 436
+    },
+    {
+     "bet": "first_away",
+     "say": "Chelsea to score first",
+     "about": "timing",
+     "market": [
+      "8",
+      "goalnr=1",
+      "Away"
+     ],
+     "odds": 1.48,
+     "weight": 532
+    },
+    {
+     "bet": "goal_each_half",
+     "say": "A goal in each half",
+     "about": "halves",
+     "market": [
+      "900984",
+      "",
+      "Yes"
+     ],
+     "odds": 1.52,
+     "weight": 548
+    },
+    {
+     "bet": "home_corners_under45",
+     "say": "Ipswich Town under 4.5 corners",
+     "about": "corners",
+     "market": [
+      "900300",
+      "total=4.5",
+      "Under 4.5"
+     ],
+     "odds": 1.63,
+     "weight": 604
+    },
+    {
+     "bet": "sot_over85",
+     "say": "Over 8.5 shots on target",
+     "about": "shots",
+     "market": [
+      "900393",
+      "total=8.5",
+      "Over 8.5"
+     ],
+     "odds": 1.53,
+     "weight": 624
+    },
+    {
+     "bet": "h1_corners_under45",
+     "say": "Under 4.5 corners in the first half",
+     "about": "timing",
+     "market": [
+      "177",
+      "total=4.5",
+      "Under 4.5"
+     ],
+     "odds": 1.82,
+     "weight": 632
+    },
+    {
+     "bet": "away_over15",
+     "say": "Chelsea over 1.5 goals",
+     "about": "goals",
+     "market": [
+      "20",
+      "total=1.5",
+      "Over 1.5"
+     ],
+     "odds": 1.61,
+     "weight": 662
+    },
+    {
+     "bet": "away_corners_over45",
+     "say": "Chelsea over 4.5 corners",
+     "about": "corners",
+     "market": [
+      "900301",
+      "total=4.5",
+      "Over 4.5"
+     ],
+     "odds": 1.44,
+     "weight": 662
+    }
+   ],
+   "clubs": {
+    "h": {
+     "now": "20th of 20 after 17 matches, 13 points",
+     "manager": "Sone Aluko",
+     "in_charge_since": "2026-12-20",
+     "how_they_play": [
+      "rarely cross (1st in the league for it)",
+      "win few corners (1st in the league for it)",
+      "create few shots (2nd in the league for it)",
+      "allow a lot of shots (2nd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 2, drew 3, lost 3",
+      "away": "won 1, drew 1, lost 7",
+      "against_the_top_half": "won 0, drew 3, lost 5",
+      "against_the_bottom_half": "won 3, drew 1, lost 5",
+      "after_scoring_first": "won 1, drew 1, lost 1",
+      "after_going_behind": "won 2, drew 2, lost 9",
+      "from_matches": 17
+     }
+    },
+    "a": {
+     "now": "8th of 20 after 17 matches, 26 points",
+     "manager": "Xabi Alonso",
+     "in_charge_since": "2026-07-01",
+     "how_they_play": [
+      "build with short passes (2nd in the league for it)",
+      "play clean (2nd in the league for it)",
+      "collect many bookings (2nd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 8, drew 4, lost 8",
+      "away": "won 6, drew 3, lost 9",
+      "against_the_top_half": "won 4, drew 5, lost 9",
+      "against_the_bottom_half": "won 10, drew 2, lost 8",
+      "after_scoring_first": "won 11, drew 4, lost 3",
+      "after_going_behind": "won 3, drew 3, lost 14",
+      "from_matches": 38
+     }
+    }
+   },
+   "missing": {
+    "h": [
+     {
+      "name": "Exequiel Palacios",
+      "why": "Hamstring injury - Unknown return date"
+     }
+    ],
+    "a": [
+     {
+      "name": "Marco Palestra",
+      "why": "Unspecified injury - Unknown return date"
+     },
+     {
+      "name": "Emmanuel Emegha",
+      "why": "Hamstring injury - Unknown return date"
+     }
+    ]
+   },
+   "watch": {
+    "h": "Julio Enciso",
+    "a": "Pedro Neto"
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-30T00:14+01:00"
+  }
+ ],
+ "features": {
+  "six": [
+   {
+    "id": "401879188",
+    "bet": "away_under15",
+    "say": "Sunderland under 1.5 goals",
+    "odds": 1.3
+   },
+   {
+    "id": "401879189",
+    "bet": "h1_over05",
+    "say": "Over 0.5 goals in the first half",
+    "odds": 1.3
+   },
+   {
+    "id": "401879194",
+    "bet": "away_cards_over15",
+    "say": "Liverpool over 1.5 bookings",
+    "odds": 1.46
+   },
+   {
+    "id": "401879193",
+    "bet": "home_corners_under55",
+    "say": "Crystal Palace under 5.5 corners",
+    "odds": 1.34
+   },
+   {
+    "id": "401879191",
+    "bet": "corners_under115",
+    "say": "Under 11.5 corners",
+    "odds": 1.37
+   },
+   {
+    "id": "401879187",
+    "bet": "home_draw",
+    "say": "Newcastle United or draw",
+    "odds": 1.32
+   }
+  ],
+  "fifty": {
+   "legs": [
+    {
+     "id": "401879189",
+     "bet": "away_cards_under25",
+     "say": "Chelsea under 2.5 bookings",
+     "odds": 1.53
+    }
+   ],
+   "odds": 1.53
+  }
+ }
+}
