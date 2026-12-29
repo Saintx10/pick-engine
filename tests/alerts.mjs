@@ -1,0 +1,17 @@
+// A real alert, the whole way: a phone registered with Mozilla's own delivery service, against a running copy of Nod (or the real one).
+// npm i ws http_ece https-proxy-agent (anywhere on NODE_PATH's way); node tests/alerts.mjs [address]. The profiles it makes, it deletes.
+import crypto from "node:crypto"; import assert from "node:assert/strict"; import { createRequire } from "node:module";
+const need = createRequire(process.env.MODULES || import.meta.url), WebSocket = need("ws"), ece = need("http_ece"), { HttpsProxyAgent } = need("https-proxy-agent"), B = (process.argv[2] || "http://localhost:8799").replace(/\/$/, ""), tag = Date.now().toString(36).slice(-5), key = "ab".repeat(32);
+class P { constructor(n) { this.n = `${n}_${tag}`; } async ask(path, body) { const r = await fetch(`${B}/api/${path}`, { method: body ? "POST" : "GET", headers: { ...(body ? { "Content-Type": "application/json" } : {}), ...(this.c ? { Cookie: this.c } : {}) }, body: body && JSON.stringify(body) }), s = r.headers.get("set-cookie"); if (s) this.c = s.split(";")[0]; const x = await r.json(); assert.ok(r.ok, `${path}: ${r.status} ${x.error}`); return x; } }
+async function phone(pub) {
+  const dh = crypto.createECDH("prime256v1"), p = dh.generateKeys(), auth = crypto.randomBytes(16), got = [], ws = new WebSocket("wss://push.services.mozilla.com/", process.env.HTTPS_PROXY ? { agent: new HttpsProxyAgent(process.env.HTTPS_PROXY) } : {});
+  const sub = await new Promise((yes, no) => { ws.on("error", no); ws.on("open", () => ws.send(JSON.stringify({ messageType: "hello", use_webpush: true, uaid: "", broadcasts: {} }))); ws.on("message", (m) => { const x = JSON.parse(m); if (x.messageType === "hello") ws.send(JSON.stringify({ messageType: "register", channelID: crypto.randomUUID(), key: pub })); else if (x.messageType === "register") yes({ endpoint: x.pushEndpoint, keys: { p256dh: p.toString("base64url"), auth: auth.toString("base64url") } }); else if (x.messageType === "notification") { ws.send(JSON.stringify({ messageType: "ack", updates: [{ channelID: x.channelID, version: x.version, code: 100 }] })); got.push(JSON.parse(ece.decrypt(Buffer.from(x.data, "base64url"), { version: "aes128gcm", privateKey: dh, authSecret: auth.toString("base64url") }))); } }); });
+  return { sub, got, hears: async (n) => { for (let i = 0; i < 120 && got.length < n; i++) await new Promise((r) => setTimeout(r, 250)); assert.equal(got.length, n, JSON.stringify(got)); return got.at(-1); } };
+}
+const ann = new P("ann"), bob = new P("bob"), f = await phone((await ann.ask("alertkey")).key), board = await (await fetch(`${B}/board.json`)).json(), legs = board.picks.filter((p) => Date.parse(p.kickoff) > Date.now() + 6e5 && p.claims?.length).slice(0, 2).map((p) => [p.id, p.claims[0].bet]);
+try {
+  for (const p of [ann, bob]) await p.ask("join", { name: p.n, key }); await ann.ask("alerts", { sub: f.sub });
+  let t = Date.now(); await bob.ask("follow", { name: ann.n, on: true }); console.log(await f.hears(1), `${Date.now() - t} ms`); assert.equal(f.got[0].title, `${bob.n} follows you`);
+  t = Date.now(); await bob.ask("send", { sid: (await bob.ask("slips", { legs })).slip.sid, to: [ann.n] }); console.log(await f.hears(2), `${Date.now() - t} ms`); assert.match(f.got[1].title, /sent you a slip/); console.log(await ann.ask("tick")); console.log("alerts arrive");
+} finally { await ann.ask("silence", { endpoint: f.sub.endpoint }).catch(() => {}); for (const p of [ann, bob]) await p.ask("delete", { key }).catch((e) => console.log(e.message)); }
+process.exit();

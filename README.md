@@ -91,6 +91,9 @@ The One Fifty: 460 landed, 271 missed. Prices in the exam are worked out, becaus
 Good judgement is not proof of a profit: past prices have not shown one.
 
 ## What wakes it
+Alerts: `people/alerts.js` decides what to say and to whom, `people/push.js` seals and sends it, `public/js/alerts.js` is the switches on the phone. Every five minutes
+the alarm knocks on `/api/tick`, which reads new results and sends what is waiting.
+
 Cloudflare (`alarm/index.js`, `wrangler.jsonc`) starts the night run at 00:10 and 09:10 Lagos and the final looks on time. GitHub's own
 timers are only a backup: they can be hours late. `app/build.sh` must stay: Cloudflare runs it before every deploy.
 
@@ -106,5 +109,7 @@ timers are only a backup: they can be hours late. `app/build.sh` must stay: Clou
     tests/people.sh                   # a local copy with its own empty database, on port 8799; then, beside it:
     node --test tests/people.test.mjs # the profile server, tried like a stranger would
     python tests/friends.py           # two mates and a stranger, on real screens
+    python tests/alerts.py            # the alert switches, and an alert arriving
+    node tests/alerts.mjs             # a real alert, sent and received through Mozilla's own service
 
 `store/people/`, `store/prices.csv` and `store/offers/` only ever grow. Never delete them.

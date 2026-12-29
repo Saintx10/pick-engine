@@ -2,6 +2,7 @@
 // 00:10 and 09:10 Lagos: the brain's run (Mondays at 00:10 it studies everything again first).
 // Every 15 minutes: a match about to start gets its final look. Every half hour while there is anything left to play or to mark:
 // fresh prices and results.
+// Every 5 minutes: a knock on the profile server (functions/api, "tick"), which marks slips and sends the alerts.
 // Needs the secret GH_TOKEN (allowed to start this project's Actions), already set on this worker.
 const REPO = "Saintx10/pick-engine";
 
@@ -33,6 +34,7 @@ export default {
   async scheduled(event, env) {
     if (event.cron === "10 23 * * *") return start(env, "brain.yml", { study: new Date(event.scheduledTime + 3600e3).getUTCDay() === 1 ? "yes" : "no" });
     if (event.cron === "10 8 * * *") return start(env, "brain.yml");
+    if (event.cron === "*/5 * * * *") { const r = await fetch("https://nodpicks.pages.dev/api/tick"); if (!r.ok) throw new Error(`tick: ${r.status}`); return; }
     const board = await (await env.ASSETS.fetch("https://alarm/board.json")).json();
     const half = new Date(event.scheduledTime).getUTCMinutes() % 30 === 0;
     if (due(board, event.scheduledTime) || (half && open(board, event.scheduledTime))) return start(env, "late.yml");

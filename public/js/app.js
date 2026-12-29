@@ -5,6 +5,7 @@ import { match } from "./match.js";
 import * as You from "./me.js";
 import * as Climb from "./climb.js";
 import { guide, step } from "./guide.js";
+import { worth, question, unfollow } from "./alerts.js";
 import { pull, playing } from "./live.js";
 import { Orb } from "./orb.js";
 import "./lib/number-flow.js";
@@ -94,7 +95,7 @@ const DO = {
   send(t) { const s = chosen(t.dataset); if (s) You.send(s); }, share(t) { const s = chosen(t.dataset); if (!s) return; if (!t.dataset.key && !t.dataset.id) { tailorDoes.keep(board); recut(); } You.shareSlip(s); }, forget(t) { You.forget(t.dataset.key); },
   guide() { guide(tour); }, "guide-next"() { step(tour, 1); }, "guide-end"() { tour.close(); }, "guide-join"() { tour.close(); You.DOES["ask-join"](); },
   "climb-odds"(t) { Climb.climbDoes.odds(+t.dataset.v); plan(); again(`#c-quick [data-v="${t.dataset.v}"]`); }, "climb-more"() { Climb.climbDoes.step(1); plan(); again("[data-do=climb-more]"); }, "climb-less"() { Climb.climbDoes.step(-1); plan(); again("[data-do=climb-less]"); },
-  "climb-start"() { Climb.climbDoes.start(); draw(); scrollTo(0, 0); }, "climb-another"() { Climb.climbDoes.another(board); draw(true); }, "climb-stake"() { Climb.climbDoes.stake(board); draw(true); scrollTo({ top: 0, behavior: smooth }); watch(); }, "climb-undo"() { Climb.climbDoes.undo(); draw(true); },
+  "climb-start"() { Climb.climbDoes.start(); draw(); scrollTo(0, 0); }, "climb-another"() { Climb.climbDoes.another(board); draw(true); }, "climb-stake"() { Climb.climbDoes.stake(board); draw(true); scrollTo({ top: 0, behavior: smooth }); watch(); }, "climb-undo"() { const sid = Climb.current()?.rungs.at(-1)?.sid; if (sid) unfollow(sid); Climb.climbDoes.undo(); draw(true); },
   "climb-stop"() { open(`<button class="round shut" data-do="shut" aria-label="Close">${icon.shut}</button><h1>Stop climbing?</h1><p class="quiet">You keep what you have, and this climb goes to your earlier ones.</p><button class="btn" data-do="climb-stop-now">Stop here</button>`); }, "climb-stop-now"() { Climb.climbDoes.stop(); shut(); draw(true); scrollTo(0, 0); toast("Well stopped"); }, "climb-end"() { Climb.climbDoes.stop(); draw(); scrollTo(0, 0); }, "climb-close"() { Climb.climbDoes.close(board); draw(); scrollTo(0, 0); },
   "climb-share"() { const s = Climb.climbDoes.slip(); if (s) You.shareSlip(s); },
 };
@@ -125,7 +126,7 @@ document.addEventListener("focusout", ({ target: t }) => {
   else if (/^c-(stake|odds|goal)$/.test(t.id) && t.isConnected && $("#climb-out")) { clearTimeout(typing); const w = Climb.climbDoes.type(t.id, t.value); if (w) toast(w); plan(); }
 });
 document.addEventListener("keydown", (e) => { if (e.key === "Enter" && /^(odds|seek|to|who|c-)/.test(e.target.id || "")) e.target.blur(); if (e.key === "Escape" && inside && !sheet.open && !tour.open && !busy()) $("#back").click(); });
-document.addEventListener("change", ({ target: t }) => { if ("league" in t.dataset) { choose.league(t.value); draw(); again("[data-league]"); } else if (t.dataset.to) You.pick(t.dataset.to, t.checked); else if (t.id === "shown") You.setShown(t.checked); else if (t.id === "c-safe") { Climb.climbDoes.safe(t.checked); plan(); } });
+document.addEventListener("change", ({ target: t }) => { if ("league" in t.dataset) { choose.league(t.value); draw(); again("[data-league]"); } else if (t.dataset.alert) You.alert(t.dataset.alert, t.checked); else if (t.dataset.to) You.pick(t.dataset.to, t.checked); else if (t.id === "shown") You.setShown(t.checked); else if (t.id === "c-safe") { Climb.climbDoes.safe(t.checked); plan(); } });
 document.addEventListener("submit", (e) => { e.preventDefault(); if (e.target.dataset.form) You.submit(e.target); });
 document.addEventListener("toggle", (e) => { if (e.target.dataset?.key && e.target.matches("details")) { choose.fold(e.target.dataset.key, e.target.open); drawn = ""; } }, true);
 
@@ -137,7 +138,12 @@ addEventListener("scroll", () => document.body.classList.toggle("moved", scrollY
 addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); install = e; });
 document.addEventListener("visibilitychange", () => { if (document.hidden) return; if (Date.now() - seen > 60e3) load(true); else watch(); });
 setInterval(() => { if (!document.hidden && board) load(true); }, 5 * 60e3);
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/sw.js").catch(() => {});
+  // an alert while Nod is open, or a tap on one
+  navigator.serviceWorker.addEventListener("message", ({ data: d }) => { if (d.go) location.hash = new URL(d.go).hash || "#/today"; else if (d.alert) { const h = new URL(d.alert.url, location.origin).hash; toast(`${d.alert.title}. ${d.alert.body}`, ["Open", () => { location.hash = h; }]); load(true); } });
+}
+Climb.climbDoes.staked = async (r) => { You.climbing(r).then((sid) => { const c = Climb.current(); if (sid && c) Climb.book.change(c.id, (x) => { x.rungs.at(-1).sid = sid; }); }); if (worth()) setTimeout(() => open(question()), 350); };
 tour.addEventListener("close", () => { store.set("guided", 1); tour.innerHTML = ""; });
 
 setSite(!inApp); const g = $("#getapp"); if (inApp) { g.innerHTML = icon.share; g.dataset.do = "share-nod"; g.setAttribute("aria-label", "Share Nod"); } else { g.textContent = "Get app"; g.className = "pill"; g.dataset.do = "get"; } g.hidden = false; $("#back").innerHTML = icon.back; badge();

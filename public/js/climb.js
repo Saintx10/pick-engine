@@ -84,7 +84,7 @@ export const climbDoes = {
   shown: (id) => (id === "c-stake" ? n0(F.stake) : id === "c-odds" ? F.odds.toFixed(2) : n0(planned().top)),
   start() { book.set([{ id: Date.now().toString(36), ...F, made: Date.now(), rungs: [] }, ...book.get().list]); skipped.clear(); },
   another(b) { const s = step.slip; s?.legs.forEach((l) => skipped.add(l.m.id)); step.key = ""; if (!cut(b.picks.filter((p) => !skipped.has(p.id)), step.want || 2).legs.length) { skipped.clear(); toast("That was the last one. Back to the first."); } },
-  stake(b) { const c = current(), s = step.slip; if (!c || !s?.legs.length) return; if (s.legs.some((l) => Date.parse(l.m.kickoff) <= Date.now())) { step.key = ""; toast("One of those has started. Here is a new slip."); return; } book.change(c.id, (x) => { x.rungs.push({ day: b.day, made: Date.now(), legs: s.legs.map((l) => leg(l.m, l.c.bet)) }); }); skipped.clear(); step.key = ""; toast("Good luck"); },
+  stake(b) { const c = current(), s = step.slip; if (!c || !s?.legs.length) return; if (s.legs.some((l) => Date.parse(l.m.kickoff) <= Date.now())) { step.key = ""; toast("One of those has started. Here is a new slip."); return; } book.change(c.id, (x) => { x.rungs.push({ day: b.day, made: Date.now(), legs: s.legs.map((l) => leg(l.m, l.c.bet)) }); }); skipped.clear(); step.key = ""; toast("Good luck"); climbDoes.staked?.(current().rungs.at(-1)); },
   undo() { const c = current(); if (c) book.change(c.id, (x) => { x.rungs.pop(); }); },
   stop() { const c = current(); if (c) book.change(c.id, (x) => { x.end = "stopped"; }); },
   close(b) { const c = current(); if (c) { const w = where(c, how(b)); book.change(c.id, (x) => { x.end = w.state === "top" ? "top" : w.state === "fell" ? "fell" : "stopped"; }); } },

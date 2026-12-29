@@ -1,0 +1,41 @@
+// ALERTS on this phone: turned on by the person, never by the app. The sending is people/push.js and people/alerts.js.
+import { icon, store, toast } from "./ui.js";
+import { api, me } from "./me.js";
+
+export const can = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+const apple = /iphone|ipad|ipod/i.test(navigator.userAgent), ALL = { on: false, slips: true, people: true, fifty: true, six: true }, get = () => ({ ...ALL, ...store.get("alerts", {}) }), put = (x) => { const a = { ...get(), ...x }; store.set("alerts", a); return a; };
+export const on = () => can && get().on && Notification.permission === "granted";
+const bytes = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+const worker = () => Promise.race([navigator.serviceWorker.ready, new Promise((_, no) => setTimeout(() => no(new Error("Close Nod, open it again, then try once more")), 9000))]);
+const mine = async () => (await worker()).pushManager.getSubscription();
+
+// ask the browser for an address for this phone, and tell the server what it wants
+async function register() {
+  const r = await worker(), { key } = await api("alertkey"), want = bytes(key); let s = await r.pushManager.getSubscription(), old = null; const has = s?.options?.applicationServerKey && new Uint8Array(s.options.applicationServerKey);
+  if (s && has && !(has.length === want.length && has.every((x, i) => x === want[i]))) { old = s.endpoint; await s.unsubscribe(); s = null; }
+  s ||= await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: want }); const a = get(), was = store.get("alertsAt", ""); if (was && was !== s.endpoint) old = was;
+  await api("alerts", { sub: s.toJSON(), prefs: { slips: a.slips, people: a.people, fifty: a.fifty, six: a.six }, old }); store.set("alertsAt", s.endpoint);
+}
+export async function turnOn() {
+  const p = await Notification.requestPermission(); if (p !== "granted") { toast(p === "denied" ? "Alerts are blocked. Allow them for Nod in your phone's settings." : "Alerts are still off"); return false; }
+  toast("Turning alerts on");
+  try { await register(); put({ on: true }); toast("Alerts are on"); return true; } catch (e) { toast(/permission|push service|registration failed/i.test(e.message) ? "This browser wouldn't allow it. Try again later." : e.message); return false; }
+}
+export async function turnOff() { put({ on: false }); try { const s = await mine(); if (s) { await api("silence", { endpoint: s.endpoint }).catch(() => {}); await s.unsubscribe(); } } catch { /* off here all the same */ } store.set("alertsAt", ""); toast("Alerts are off"); }
+export async function choose(kind, yes) { put({ [kind]: yes }); if (on()) try { await register(); } catch (e) { put({ [kind]: !yes }); toast(e.message); } }
+// after signing in or out, and now and then: the server knows whose phone this is
+let who; export const renew = async () => { if (!on() || who === (me?.name || "")) return; try { await register(); who = me?.name || ""; } catch { /* next time */ } };
+export const endpoint = async () => (on() ? (await mine().catch(() => null))?.endpoint : undefined);
+// a slip that belongs to no profile (or a step of a climb) is followed by this phone itself
+export async function follow(sid, label = "") { try { const e = await endpoint(); if (e && sid) await api("watch", { sid, endpoint: e, label }); } catch { /* then without alerts for this one */ } }
+export async function unfollow(sid) { try { const e = await endpoint(); if (e && sid) await api("watch", { sid, endpoint: e, off: true }); } catch { /* nothing lost */ } }
+
+/* ---------- on screen ---------- */
+const flip = (k, name, note, yes) => `<li><label class="row"><span class="grow"><b>${name}</b>${note ? `<small>${note}</small>` : ""}</span><input class="switch" type="checkbox" role="switch" data-alert="${k}"${yes ? " checked" : ""}></label></li>`;
+export function box() {
+  if (!can) return apple ? `<h2 class="head">Alerts</h2><div class="panel row">${icon.bell}<span class="grow"><b>One step first</b><small>Add Nod to your Home Screen, open it from there, and alerts can be turned on here.</small></span></div>` : "";
+  const a = get(), yes = on(); return `<h2 class="head">Alerts</h2><ul class="panel rows">${flip("on", "Alerts on this phone", yes ? "" : Notification.permission === "denied" ? "Blocked. Allow them for Nod in your phone's settings" : "Off", yes)}${yes ? flip("slips", "My slips", "Every match that lands, and how it ends", a.slips) + flip("fifty", "One Fifty", "When it's ready, in the morning", a.fifty) + flip("six", "The Six", "When it's ready, in the morning", a.six) + flip("people", "People", me ? "A new follower, or a slip for you" : "Needs a profile", a.people) : ""}</ul>`;
+}
+// once, right after the first slip is saved: the moment it makes sense
+export const worth = () => can && !on() && Notification.permission === "default" && !store.get("alertsAsked", 0);
+export const question = () => { store.set("alertsAsked", 1); return `<button class="round shut" data-do="shut" aria-label="Close">${icon.shut}</button><h1>Want to know when it lands?</h1><p class="quiet">Nod can tell you as each match comes in, how the slip ends, and when the day's picks are ready. Choose what you hear under You.</p><button class="btn" data-do="alerts-on">Turn on alerts</button><div class="links"><button class="link" data-do="shut">Not now</button></div>`; };

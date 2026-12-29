@@ -4,6 +4,6 @@
   "main": "alarm/index.js",
   "compatibility_date": "2026-11-01",
   "keep_vars": true,
-  "triggers": { "crons": ["10 23 * * *", "10 8 * * *", "*/15 * * * *"] },
+  "triggers": { "crons": ["10 23 * * *", "10 8 * * *", "*/15 * * * *", "*/5 * * * *"] },
   "assets": { "directory": "./public", "binding": "ASSETS" }
 }
