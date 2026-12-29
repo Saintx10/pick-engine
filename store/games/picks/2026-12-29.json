@@ -799,7 +799,8 @@
       "Home (+4.5)"
      ],
      "odds": 1.15,
-     "weight": 189
+     "weight": 189,
+     "result": "won"
     },
     {
      "bet": "full.spread.home.3.5",
@@ -811,7 +812,8 @@
       "Home (+3.5)"
      ],
      "odds": 1.17,
-     "weight": 208
+     "weight": 208,
+     "result": "won"
     },
     {
      "bet": "full.spread.home.2.5",
@@ -823,7 +825,8 @@
       "Home (+2.5)"
      ],
      "odds": 1.2,
-     "weight": 288
+     "weight": 288,
+     "result": "won"
     },
     {
      "bet": "full.win.home",
@@ -835,7 +838,8 @@
       "Home"
      ],
      "odds": 1.27,
-     "weight": 330
+     "weight": 330,
+     "result": "won"
     },
     {
      "bet": "full.spread.home.1.5",
@@ -847,7 +851,8 @@
       "Home (+1.5)"
      ],
      "odds": 1.23,
-     "weight": 330
+     "weight": 330,
+     "result": "won"
     },
     {
      "bet": "full.spread.home.-2.5",
@@ -859,7 +864,8 @@
       "Home (-2.5)"
      ],
      "odds": 1.34,
-     "weight": 352
+     "weight": 352,
+     "result": "won"
     },
     {
      "bet": "h1.spread.home.-1.5",
@@ -871,7 +877,8 @@
       "Home (-1.5)"
      ],
      "odds": 1.52,
-     "weight": 575
+     "weight": 575,
+     "result": "won"
     }
    ],
    "sides": [
@@ -913,8 +920,8 @@
      }
     ]
    },
-   "result": null,
-   "final": null,
+   "result": "won",
+   "final": "134-120",
    "made": "2026-12-28T17:47+01:00"
   },
   {
@@ -1838,5 +1845,5 @@
   }
  ],
  "made": "2026-12-28T17:46+01:00",
- "priced": "2026-12-29T04:31+01:00"
+ "priced": "2026-12-29T05:01+01:00"
 }
