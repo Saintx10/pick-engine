@@ -1,6 +1,6 @@
 // THE SCREENS. Each is a name, an icon and a function that draws it. To add a feature: write one, add it to the list at the bottom.
 import { esc, line, odds, plural, day, stand, slipStand, badge, versus, store, toast, names, brief, icon, mixed, when, SPORTS, phoneOS } from "./ui.js";
-import { cut, total } from "./tailor.js";
+import { cut, total, sorts, only, kindHTML, none } from "./tailor.js";
 import { leg } from "./names.js";
 import { climb } from "./climb.js";
 import { strip as tip, unsafe, who } from "./nudge.js";
@@ -27,16 +27,16 @@ function today(b) {
 // on the website only: where to get the app
 const phone = () => (who.site ? `<section class="panel getbox"><img src="/icon.svg" alt="" width="48" height="48"><p><b>Nod on your phone</b><small>${phoneOS === "ios" ? "On your Home Screen, in one tap" : "Free, for Android"}</small></p><button class="mini" data-do="get">Get it</button></section>` : "");
 
-/* ---------- Tailor: the odds, nothing else ---------- */
+/* ---------- Tailor: the odds, and which sport ---------- */
 const T = { odds: 0, slip: null, shared: false };                      // nothing is chosen until you choose
 const QUICK = [2, 3, 5, 10, 20, 50, 100, 500];
-const ready = (b) => { if (!T.slip && T.odds) T.slip = cut(b.picks, T.odds); };
+const made = (b) => (T.odds && sorts.get() ? cut(only(b.picks, sorts.get()), T.odds) : null), ready = (b) => { if (!T.slip) T.slip = made(b); };
 export const slipKey = (s) => `${s.day}|${s.legs.map((l) => `${l.id}.${l.bet}`).sort().join()}`;
 const same = (a, b) => slipKey(a) === slipKey(b);
 const asSlip = (b) => ({ day: b.day, odds: T.slip.odds, legs: T.slip.legs.map(({ m, c }) => leg(m, c.bet)) });
 export function slipHTML(b) {
-  const s = T.slip; if (!s) return `<div class="nothing"><h1>Pick your odds</h1><p>Tap a number or type your own, and Nod makes the slip.</p></div>`;
-  if (!s.legs.length) return nothing("All played", "New matches at midnight");
+  const s = T.slip; if (!s) return T.odds ? nothing("Which sport?", "Choose one, or a mix of them all, and Nod makes the slip.") : nothing("Pick your odds", "Tap a number or type your own, and Nod makes the slip.");
+  if (!s.legs.length) return nothing(...(b.picks.some((p) => Date.parse(p.kickoff) > Date.now() + 5 * 60e3) ? none() : ["All played", "New matches at midnight"]));
   const kept = store.get("slips", []).some((x) => same(x, asSlip(b)));
   return `<h2 class="head">${T.shared ? "Shared with you" : s.far ? "The closest it gets" : plural(s.legs.length, "match", "matches")}<b><number-flow id="total" data-value="${s.odds}"></number-flow></b></h2><ul class="panel list">${s.legs.map(({ m, c }) => line(m, { ...c, result: c.result ?? null }, mixed(s.legs.map((l) => l.m)))).join("")}</ul>
     <div class="acts three"><button class="btn" data-keep${kept ? " disabled" : ""}>${kept ? "Saved" : "Save"}</button><button class="btn quiet" data-do="send">${icon.send}Send</button><button class="btn quiet" data-do="share">${icon.share}Share</button></div>`;
@@ -45,10 +45,11 @@ export const quickHTML = () => QUICK.map((n) => `<button data-odds="${n}" aria-p
 function tailor(b) {
   ready(b);
   return `<div class="page duo-col"><div class="col stick"><div class="ask"><canvas data-orb="wait" aria-hidden="true"></canvas><label><span class="hide">The odds you want</span><input id="odds" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="7" placeholder="0.00" value="${T.shared ? odds(T.slip.odds) : T.odds || ""}"></label></div>
-    <div class="quick" role="group" aria-label="Quick odds">${quickHTML()}</div></div><div class="col" id="cut" aria-live="polite">${slipHTML(b)}</div></div>`;
+    <div class="quick" role="group" aria-label="Quick odds">${quickHTML()}</div>${kindHTML()}</div><div class="col" id="cut" aria-live="polite">${slipHTML(b)}</div></div>`;
 }
 export const tailorDoes = {
-  odds(b, v) { const n = typeof v === "number" ? v : parseFloat(String(v).replace(/,/g, ".").replace(/[^\d.]/g, "")); if (!(n >= 1.3)) return false; T.odds = Math.min(n, 1e5); T.shared = false; T.slip = cut(b.picks, T.odds); return true; },
+  odds(b, v) { const n = typeof v === "number" ? v : parseFloat(String(v).replace(/,/g, ".").replace(/[^\d.]/g, "")); if (!(n >= 1.3)) return false; T.odds = Math.min(n, 1e5); T.shared = false; T.slip = made(b); return true; },
+  kind(b, k) { sorts.set(k); if (!T.shared) T.slip = made(b); },           // a slip someone sent stays as it was sent
   value: () => T.odds, fresh() { if (!T.shared) T.slip = null; },
   has: () => !!T.slip?.legs.length, slip: (b) => asSlip(b),
   keep(b) { return keepSlip(asSlip(b)); },

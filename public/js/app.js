@@ -6,6 +6,7 @@ import { beat, opened } from "./pulse.js";
 import * as You from "./me.js";
 import * as Climb from "./climb.js";
 import { guide, step } from "./guide.js";
+import { sorts } from "./tailor.js";
 import * as Mine from "./build.js";
 import { worth, question, unfollow } from "./alerts.js";
 import * as Nudge from "./nudge.js";
@@ -91,13 +92,14 @@ const ask = (html, cls) => { if (!html || sheet.open || tour.open) return; open(
 /* ---------- touch ---------- */
 // only what changed is drawn again, and buttons stay the same buttons: one replaced under a finger loses the tap
 const put = (e, html) => { if (e && e.innerHTML !== html) { const x = document.createElement("template"); x.innerHTML = html; if (e.innerHTML !== x.innerHTML) e.innerHTML = html; } }, press = (sel, on) => document.querySelectorAll(sel).forEach((b) => b.setAttribute("aria-pressed", on(b)));
-const recut = (full) => { put($("#cut"), slipHTML(board)); roll(); press("[data-odds]", (b) => +b.dataset.odds === tailorDoes.value()); if (full) $("#odds").value = tailorDoes.value() || ""; orb?.nod(); drawn = ""; };
+const recut = (full) => { put($("#cut"), slipHTML(board)); roll(); press("[data-odds]", (b) => +b.dataset.odds === tailorDoes.value()); press("[data-do=kind]", (b) => b.dataset.v === sorts.get()); if (full) $("#odds").value = tailorDoes.value() || ""; orb?.nod(); drawn = ""; };
 const plan = (from) => { put($("#climb-out"), Climb.outHTML()); put($("#climb-rest"), Climb.restHTML()); const n = Climb.climbDoes.steps(), [less, more] = $("#c-steps").querySelectorAll("button"); $("#c-steps output").textContent = n || "–"; less.disabled = n <= 1; more.disabled = n >= Climb.MOST; press("[data-do=climb-odds]", (b) => +b.dataset.v === Climb.climbDoes.each()); for (const id of ["c-stake", "c-odds", "c-goal"]) if (id !== from) $(`#${id}`).value = Climb.climbDoes.shown(id); roll(); drawn = ""; };
 const again = (sel) => $(sel)?.focus({ preventScroll: true });
 const chosen = (d) => (d.mine ? Mine.slip(board) : d.key ? slips.get().find((s) => slipKey(s) === d.key) : d.id ? You.slipAt(d.id) : tailorDoes.has() ? tailorDoes.slip(board) : null);
 const DO = {
   ...You.DOES, shut, get: getApp, install() { install?.prompt(); install = null; shut(); },
   send(t) { const s = chosen(t.dataset); if (s) You.send(s); }, share(t) { const s = chosen(t.dataset); if (!s) return; if (t.dataset.mine) { keepSlip(s); Mine.clear(); shut(); draw(true); } else if (!t.dataset.key && !t.dataset.id) { tailorDoes.keep(board); recut(); } You.shareSlip(s); }, forget(t) { You.forget(t.dataset.key); },
+  kind(t) { if (at === "tailor") { tailorDoes.kind(board, t.dataset.v); recut(); } else { sorts.set(t.dataset.v); draw(true); } again(`[data-do=kind][data-v=${t.dataset.v}]`); },
   add(t) { const w = Mine.tap(board, t.dataset.id, t.dataset.bet); if (w) toast(w); draw(true); }, "my-slip"() { open(Mine.sheetHTML(board), "own"); }, "mine-off"(t) { Mine.off(t.dataset.id); draw(true); open(Mine.sheetHTML(board), "own"); }, "mine-clear"() { Mine.clear(); shut(); draw(true); },
   "mine-save"() { const s = Mine.slip(board); if (!s) return; if (keepSlip(s)) { Mine.clear(); toast("Saved. Nod is following it.", ["See it", () => { choose.tab("mine"); location.hash = "#/history"; }]); } shut(); draw(true); },
   guide() { guide(tour); }, "guide-next"() { step(tour, 1); }, "guide-end"() { tour.close(); }, "guide-skip"() { step(tour, 9); }, "tip-off"(t) { Nudge.rest(t.dataset.k); draw(true); }, "guide-join"() { tour.close(); You.DOES["ask-join"](); },

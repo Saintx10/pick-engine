@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { cut, total, cloth, FLOOR } from "../public/js/tailor.js";
+import { cut, total, cloth, FLOOR, only } from "../public/js/tailor.js";
 import { ladder, stepsFor, oneIn, words, where, ask, goal } from "../public/js/climb.js";
 import { money } from "../public/js/ui.js";
 import { facts, game, judge } from "../public/js/live.js";
@@ -21,6 +21,11 @@ test("no other single claim swap is surer at the same odds", () => {
 });
 test("out of reach: the closest, and it says so; nothing left: an empty slip", () => {
   assert.ok(cut(board.picks, 1e6, now).far); assert.equal(cut(board.picks, 5, now + 864e5).legs.length, 0); assert.equal(total([]), 1);
+});
+
+test("one sport, or a mix: the slip keeps to it", () => {
+  for (const sport of new Set(board.picks.map((p) => p.sport))) { const l = cut(only(board.picks, sport), 2, now).legs; assert.ok(l.every((x) => x.m.sport === sport), sport); if (cloth(only(board.picks, sport), now).length) assert.ok(l.length, sport); }
+  assert.equal(only(board.picks, "mix").length, board.picks.length); assert.ok(only(board.picks, "football").length < board.picks.length);
 });
 
 // a match being played, made by hand

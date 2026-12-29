@@ -1,5 +1,15 @@
 // TAILOR: say the odds you want, get the surest slip that comes to it, cut from what the brain stands behind.
+import { store, icon, SPORTS } from "./ui.js";
 export const FLOOR = 1.3;
+
+// WHICH SPORT a slip is made of: one of them, or a mix of them all. Asked the first time, kept on this phone, changed any time.
+export const KINDS = { ...SPORTS, mix: "Mix" };
+let picked = store.get("kind", "");
+export const sorts = { get: () => (Object.hasOwn(KINDS, picked) ? picked : ""), set(k) { if (Object.hasOwn(KINDS, k)) { picked = k; store.set("kind", k); } } };
+export const only = (matches, k) => (SPORTS[k] ? matches.filter((m) => m.sport === k) : matches);
+export const kindHTML = () => `<div class="kinds" role="group" aria-label="Which sport">${Object.entries(KINDS).map(([k, n]) => `<button data-do="kind" data-v="${k}" aria-pressed="${k === sorts.get()}">${icon[k === "mix" ? "all" : k]}<span>${n}</span></button>`).join("")}</div>`;
+// nothing left of that sport today: what to say, and what to try
+export const none = () => (SPORTS[sorts.get()] ? [`No ${{ football: "football", basketball: "basketball", hockey: "hockey", gridiron: "NFL or college games", tennis: "tennis" }[sorts.get()] || SPORTS[sorts.get()]} left today`, "Try another sport or a mix"] : ["All played", "New matches at midnight"]);
 
 // every claim still open to play, one match at a time: at most one from each may be used
 export const cloth = (matches, now) => matches.filter((m) => Date.parse(m.kickoff) > now + 5 * 60e3).map((m) => ({ m, fit: (m.claims || []).filter((c) => c.odds >= FLOOR && !c.result) })).filter((u) => u.fit.length);

@@ -58,7 +58,7 @@ Plain files in `public/`, nothing to build. Installs on a phone, opens without a
 | The Six | the six football picks hardest to argue against; other sports only when there isn't enough football; when there are fewer it says so |
 | One Fifty | one pick a day at 1.50 to 1.65, or two together when no single one will do |
 | History | the slips you saved, and every pick ever made |
-| Tailor | say the odds you want and the surest slip that comes to it is cut from what the brain stands behind, on the phone (`public/js/tailor.js`) |
+| Tailor | say the odds you want, and one sport or a mix of them all (Climb asks too), and the surest slip that comes to it is cut from what the brain stands behind, on the phone (`public/js/tailor.js`) |
 | Climb | a plan for a stake: so much, at such odds, for so many steps. It makes each step's slip, follows it, and works the next one out from what really came back (`public/js/climb.js`) |
 | You | a profile (optional): follow people, see their slips, send them yours; light or dark, six themes; the guide (`public/js/me.js`, `look.js`, `guide.js`) |
 

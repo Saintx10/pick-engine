@@ -1,6 +1,6 @@
 // CLIMB: stake, win, stake it all again, step by step to a goal. It makes the plan, cuts each step's slip from Nod's own card, and follows it.
 import { esc, icon, line, mixed, naira, nairaHTML, money, odds, plural, store, stand, slipStand, toast, day } from "./ui.js";
-import { cut, total, FLOOR } from "./tailor.js";
+import { cut, total, FLOOR, sorts, only, kindHTML, none } from "./tailor.js";
 import { leg } from "./names.js";
 import { legsOf } from "./screens.js";
 
@@ -87,7 +87,7 @@ export const climbDoes = {
   steps: () => F.steps, each: () => F.odds, odds(n) { F.odds = n; }, step(d) { F.steps = Math.min(MOST, Math.max(1, F.steps + d)); }, safe(on) { F.safe = on; },
   shown,
   start() { if (!ready()) return; book.set([{ id: Date.now().toString(36), ...F, made: Date.now(), rungs: [] }, ...book.get().list]); Object.assign(F, BLANK); skipped.clear(); },
-  another(b) { const s = step.slip; s?.legs.forEach((l) => skipped.add(l.m.id)); step.key = ""; if (!cut(b.picks.filter((p) => !skipped.has(p.id)), step.want || 2).legs.length) { skipped.clear(); toast("That was the last one. Back to the first."); } },
+  another(b) { const s = step.slip; s?.legs.forEach((l) => skipped.add(l.m.id)); step.key = ""; if (!cut(only(b.picks, sorts.get()).filter((p) => !skipped.has(p.id)), step.want || 2).legs.length) { skipped.clear(); toast("That was the last one. Back to the first."); } },
   stake(b) { const c = current(), s = step.slip; if (!c || !s?.legs.length) return; if (s.legs.some((l) => Date.parse(l.m.kickoff) <= Date.now())) { step.key = ""; toast("One of those has started. Here is a new slip."); return; } book.change(c.id, (x) => { x.rungs.push({ day: b.day, made: Date.now(), legs: s.legs.map((l) => leg(l.m, l.c.bet)) }); }); skipped.clear(); step.key = ""; toast("Good luck"); climbDoes.staked?.(current().rungs.at(-1)); },
   undo() { const c = current(); if (c) book.change(c.id, (x) => { x.rungs.pop(); }); },
   stop() { const c = current(); if (c) book.change(c.id, (x) => { x.end = "stopped"; }); },
@@ -98,7 +98,7 @@ export const climbDoes = {
 /* ---------- on the way ---------- */
 const how = (b) => (r) => legsOf(b, r), skipped = new Set(), step = { key: "", slip: null, want: 0 };
 function next(b, want) {
-  const open = b.picks.filter((p) => !skipped.has(p.id)), key = `${b.day}${b.priced}${want.toFixed(3)}${[...skipped]}`;
+  const open = only(b.picks, sorts.get()).filter((p) => !skipped.has(p.id)), key = `${sorts.get()}${b.day}${b.priced}${want.toFixed(3)}${[...skipped]}`;
   if (step.key !== key || step.slip?.legs.some((l) => Date.parse(l.m.kickoff) <= Date.now())) { step.key = key; step.want = want; step.slip = cut(open, want); }
   return step.slip;
 }
@@ -113,10 +113,10 @@ function climbing(b, c) {
     <p class="quiet">${w.state === "on" ? `riding, to come back as ${nairaHTML(last.back)}` : w.state === "next" ? `to stake now${w.out ? `. ${nairaHTML(w.out)} already back with you` : ""}` : w.state === "top" ? `from ${nairaHTML(c.stake)}` : w.out ? "back with you, as planned" : `Your ${nairaHTML(c.stake)} is gone`}</p></section>`;
   let now = "";
   if (w.state === "next") {
-    const want = ask(c, w), s = next(b, want), back = w.have * s.odds;
-    now = s.legs.length ? `<h2 class="head">${s.far ? "The closest it gets today" : `Step ${w.won + 1}'s slip`}<b>${odds(s.odds)}</b></h2><ul class="panel list">${s.legs.map(({ m, c: x }) => line(m, { ...x, result: null }, mixed(s.legs.map((l) => l.m)))).join("")}</ul>
+    const want = ask(c, w), s = sorts.get() ? next(b, want) : { legs: [], odds: 0 }, back = w.have * s.odds, left = b.picks.some((p) => Date.parse(p.kickoff) > Date.now() + 5 * 60e3), [big, small] = none();
+    now = kindHTML() + (s.legs.length ? `<h2 class="head">${s.far ? "The closest it gets today" : `Step ${w.won + 1}'s slip`}<b>${odds(s.odds)}</b></h2><ul class="panel list">${s.legs.map(({ m, c: x }) => line(m, { ...x, result: null }, mixed(s.legs.map((l) => l.m)))).join("")}</ul>
         <p class="truth">${nairaHTML(w.have)} on this comes back as <b>${nairaHTML(back)}</b>. Place it on SportyBet yourself, then tell Nod.</p><button class="btn" data-do="climb-stake">I've staked it</button><div class="acts"><button class="btn quiet" data-do="climb-another">Another slip</button>${w.won ? `<button class="btn quiet" data-do="climb-stop">Stop with ${nairaHTML(w.total)}</button>` : `<button class="btn quiet" data-do="climb-end">Drop this plan</button>`}</div>`
-      : `<p class="truth">No matches left to stake on today. New ones come at midnight, and your ${nairaHTML(w.have)} waits.</p><div class="acts" style="grid-template-columns:1fr"><button class="btn quiet" data-do="${w.won ? "climb-stop" : "climb-end"}">${w.won ? `Stop with ${nairaHTML(w.total)}` : "Drop this plan"}</button></div>`;
+      : `<p class="truth">${!sorts.get() ? "Which sport? Choose one, or a mix of them all, and Nod makes this step's slip." : left && sorts.get() !== "mix" ? `${big}. ${small}, or wait for midnight.` : `No matches left to stake on today. New ones come at midnight, and your ${nairaHTML(w.have)} waits.`}</p><div class="acts" style="grid-template-columns:1fr"><button class="btn quiet" data-do="${w.won ? "climb-stop" : "climb-end"}">${w.won ? `Stop with ${nairaHTML(w.total)}` : "Drop this plan"}</button></div>`);
   } else if (w.state === "on") now = `<h2 class="head">Playing now<b>${odds(last.price)}</b></h2><ul class="panel list">${last.legs.map(({ p, l, r }) => line(p, { bet: l.bet, say: l.say, odds: l.odds, result: r }, mixed(last.legs.map((x) => x.p)))).join("")}</ul><div class="acts"><button class="btn quiet" data-do="climb-share">${icon.share}Share</button><button class="btn quiet" data-do="climb-undo"${last.legs.some((x) => x.s.on || x.s.over) ? " disabled" : ""}>I didn't stake it</button></div>`;
   else now = `<div class="acts" style="grid-template-columns:1fr"><button class="btn" data-do="climb-close">${w.state === "top" ? "Finish" : "Start again"}</button></div>`;
   return `<div class="page duo-col"><div class="col stick">${peak}</div><div class="col">${now}${steps(c, w)}${before()}<p class="law">18+. Only stake what you can lose.</p></div></div>`;

@@ -66,6 +66,7 @@ def espn(board, minute):
     return answer
 
 
+MIX = "localStorage.getItem('nod.kind')||localStorage.setItem('nod.kind','\"mix\"');"      # which sport has been answered, except where a test asks
 QUIET = "const T=Math.floor((Date.now()+36e5)/864e5);localStorage.getItem('nod.nudge')||localStorage.setItem('nod.nudge',JSON.stringify({day:T,saved:{n:1,at:T}}));"      # already asked today, so the other tests aren't interrupted
 
 
@@ -85,9 +86,9 @@ def main():
     with sync_playwright() as pw:
         chrome = pw.chromium.launch(executable_path="/usr/bin/google-chrome" if Path("/usr/bin/google-chrome").exists() else None)
 
-        def phone(board, at="14:45", size=(390, 844), look=None, new=False, app=False, **k):
+        def phone(board, at="14:45", size=(390, 844), look=None, new=False, app=False, mix=True, **k):
             c = chrome.new_context(viewport={"width": size[0], "height": size[1]}, timezone_id="Africa/Lagos", permissions=["clipboard-read", "clipboard-write"], **{"service_workers": "block", **k})
-            c.add_init_script(f"const D=Date,skew=D.parse('{DAY}T{at}+01:00')-D.now();Date=class extends D{{constructor(...a){{a.length?super(...a):super(D.now()+skew)}}static now(){{return D.now()+skew}}}};delete Navigator.prototype.share;" + QUIET + ("" if new else "localStorage.getItem('nod.guided')||localStorage.setItem('nod.guided','1');") + (f"localStorage.getItem('nod.look')||localStorage.setItem('nod.look',JSON.stringify({json.dumps(look)}));" if look else "") + ("sessionStorage.setItem('nod.app','1');" if app else ""))
+            c.add_init_script(f"const D=Date,skew=D.parse('{DAY}T{at}+01:00')-D.now();Date=class extends D{{constructor(...a){{a.length?super(...a):super(D.now()+skew)}}static now(){{return D.now()+skew}}}};delete Navigator.prototype.share;" + QUIET + (MIX if mix else "") + ("" if new else "localStorage.getItem('nod.guided')||localStorage.setItem('nod.guided','1');") + (f"localStorage.getItem('nod.look')||localStorage.setItem('nod.look',JSON.stringify({json.dumps(look)}));" if look else "") + ("sessionStorage.setItem('nod.app','1');" if app else ""))
             c.route("**/api/**", lambda r: r.fulfill(json={"me": None}) if r.request.url.endswith("/me") else r.fulfill(status=503, json={"error": "Not now"}))
             if board:
                 c.route("**/board.json", lambda r: r.fulfill(json=board)); c.route("**/results.json", lambda r: r.fulfill(json=results(board)))
@@ -135,7 +136,7 @@ def main():
         assert g.locator(".match .list a[href]").count() == 0, "the other picks in a match lead nowhere: you are already there"
 
         # Tailor: only the odds. Tap one, type one, save it, find it in History, share it, a friend opens it
-        g = phone(BOARD); g.click("nav a[href='#/tailor']"); g.wait_for_selector("#cut .nothing"); assert g.locator("[aria-pressed=true]").count() == 0 and g.input_value("#odds") == "", "nothing is chosen until you choose"; num = lambda: float(g.get_attribute("#total", "data-value")); assert g.locator("main input, main select, main textarea").count() == 1
+        g = phone(BOARD); g.click("nav a[href='#/tailor']"); g.wait_for_selector("#cut .nothing"); assert g.locator(".quick [aria-pressed=true]").count() == 0 and g.input_value("#odds") == "", "nothing is chosen until you choose"; num = lambda: float(g.get_attribute("#total", "data-value")); assert g.locator("main input, main select, main textarea").count() == 1
         for n in (2, 10, 100, 500): g.click(f"[data-odds='{n}']"); assert n * .95 < num() < n * 1.2, (n, num())
         g.click(".ask label"); g.keyboard.type("7.5"); g.wait_for_timeout(400); assert 7.3 < num() < 9; g.keyboard.press("Enter"); g.wait_for_timeout(100); n = g.locator("#cut .line").count()
         g.click(".ask label"); g.keyboard.type("<b>"); g.keyboard.press("Enter"); assert g.input_value("#odds") == "7.5" and g.locator("#cut .line").count() == n
@@ -143,6 +144,15 @@ def main():
         g.click("nav a[href='#/history']"); g.wait_for_selector(".fold"); assert g.locator(".fold").count() == 1; g.click("summary"); assert g.locator(".fold .line").count() == n; g.click("[data-tab=nod]"); g.wait_for_selector(".tally")
         f = phone(BOARD); f.goto(text.split("\n")[-1]); f.reload(); f.wait_for_selector("#cut .line"); assert f.locator("#cut .line").count() == n and "Shared with you" in f.inner_text("main"); snap(f, "shared")
         g.click("[data-tab=mine]"); g.click("summary") if not g.locator(".fold[open]").count() else None; g.click("[data-do=forget]"); g.wait_for_selector("text=No slips yet"); g.click("#toast button"); g.wait_for_selector(".fold"); g.click("[data-do=forget]"); g.wait_for_selector("text=No slips yet"); g.reload(); g.wait_for_selector(".tabs"); g.click("[data-tab=mine]"); g.wait_for_selector("text=No slips yet")
+
+        # which sport: asked the first time, kept to, remembered, and the same answer serves Climb
+        g = phone(BOARD, mix=False); g.click("nav a[href='#/tailor']"); g.click("[data-odds='5']"); assert "Which sport?" in g.inner_text("#cut") and not g.locator("#cut .line, .kinds [aria-pressed=true]").count(); snap(g, "sports-ask"); sport = {p["id"]: p["sport"] for p in BOARD["picks"]}
+        ids = lambda s: {sport[h.split("/")[2]] for h in g.eval_on_selector_all(s, "(l) => l.map((a) => a.getAttribute('href'))")}
+        g.click("[data-do=kind][data-v=football]"); g.wait_for_selector("#cut .line"); assert ids("#cut a.line") == {"football"}; g.wait_for_timeout(900); snap(g, "sports-football"); g.click("[data-do=kind][data-v=basketball]"); assert ids("#cut a.line") == {"basketball"}; g.wait_for_timeout(900); snap(g, "sports-basketball"); g.click("[data-odds='10']"); assert ids("#cut a.line") == {"basketball"}
+        g.reload(); g.wait_for_selector(".kinds"); assert g.get_attribute("[data-do=kind][data-v=basketball]", "aria-pressed") == "true"
+        g.click("nav a[href='#/climb']"); g.fill("#c-stake", "1000"); g.click("[data-do=climb-odds][data-v='2']"); g.click("[data-do=climb-more]"); g.click("[data-do=climb-start]"); g.wait_for_selector("[data-do=climb-stake]"); assert ids(".list a.line") == {"basketball"}; g.click("[data-do=kind][data-v=football]"); assert ids(".list a.line") == {"football"}; g.click("[data-do=climb-another]"); assert ids(".list a.line") == {"football"}; g.wait_for_timeout(600); snap(g, "sports-climb")
+        one = {**BOARD, "picks": [p for p in BOARD["picks"] if p["sport"] != "football"], "features": {"six": [], "fifty": None}}; g = phone(one, mix=False); g.click("nav a[href='#/tailor']"); g.click("[data-do=kind][data-v=football]"); g.click("[data-odds='5']"); assert "No football left today" in g.inner_text("#cut"); g.click("[data-do=kind][data-v=mix]"); g.wait_for_selector("#cut .line")
+        g = phone(BOARD, mix=False, size=(320, 568)); g.click("nav a[href='#/tailor']"); g.click("[data-odds='5']"); snap(g, "sports-small"); assert g.evaluate("[...document.querySelectorAll('.kinds button')].every((b) => b.scrollWidth <= b.clientWidth)"), "the names fit"
 
         # the website offers the app; the app doesn't, it shares
         for ua, word in (("Mozilla/5.0 (Linux; Android 14) Chrome/130 Mobile", "Download"), ("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)", "Add to Home Screen"), ("Mozilla/5.0 (X11; Linux x86_64) Chrome/130", "Scan with your phone")):
