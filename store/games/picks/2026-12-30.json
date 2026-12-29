@@ -2746,8 +2746,205 @@
    "result": null,
    "final": null,
    "made": "2026-12-29T04:32+01:00"
+  },
+  {
+   "id": "401910219",
+   "sport": "basketball",
+   "kickoff": "2026-12-30T04:30+01:00",
+   "league": "NBA",
+   "slug": "basketball/nba",
+   "home": "Los Angeles Lakers",
+   "away": "Houston Rockets",
+   "side_h": "NBA:13",
+   "side_a": "NBA:10",
+   "short_h": "Lakers",
+   "short_a": "Rockets",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png",
+   "bo": null,
+   "pick": "Rockets +7.5",
+   "bet": "full.spread.away.7.5",
+   "about": "handicap",
+   "market": {
+    "id": "223",
+    "line": "hcp=-7.5",
+    "pick": "Away (+7.5)"
+   },
+   "firm": true,
+   "odds": 1.31,
+   "odds_made": 1.31,
+   "why": [
+    "Rockets won 6 of the last 10",
+    "49 of 64 similar games went this way"
+   ],
+   "against": [
+    "Lakers won 7 of the last 10"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:73720126",
+   "site_path": "USA/NBA/Los_Angeles_Lakers_vs_Houston_Rockets/sr:match:73720126",
+   "claims": [
+    {
+     "bet": "full.spread.away.11.5",
+     "say": "Rockets +11.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-11.5",
+      "Away (+11.5)"
+     ],
+     "odds": 1.19,
+     "weight": 168
+    },
+    {
+     "bet": "full.spread.away.10.5",
+     "say": "Rockets +10.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-10.5",
+      "Away (+10.5)"
+     ],
+     "odds": 1.21,
+     "weight": 190
+    },
+    {
+     "bet": "full.spread.away.9.5",
+     "say": "Rockets +9.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-9.5",
+      "Away (+9.5)"
+     ],
+     "odds": 1.24,
+     "weight": 215
+    },
+    {
+     "bet": "full.spread.away.8.5",
+     "say": "Rockets +8.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-8.5",
+      "Away (+8.5)"
+     ],
+     "odds": 1.28,
+     "weight": 247
+    },
+    {
+     "bet": "full.spread.away.7.5",
+     "say": "Rockets +7.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-7.5",
+      "Away (+7.5)"
+     ],
+     "odds": 1.31,
+     "weight": 309
+    },
+    {
+     "bet": "full.spread.away.6.5",
+     "say": "Rockets +6.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-6.5",
+      "Away (+6.5)"
+     ],
+     "odds": 1.36,
+     "weight": 313
+    },
+    {
+     "bet": "h1.spread.away.2.5",
+     "say": "Rockets +2.5, first half",
+     "about": "half handicap",
+     "market": [
+      "66",
+      "hcp=-2.5",
+      "Away (+2.5)"
+     ],
+     "odds": 1.55,
+     "weight": 548
+    },
+    {
+     "bet": "h1.spread.away.1.5",
+     "say": "Rockets +1.5, first half",
+     "about": "half handicap",
+     "market": [
+      "66",
+      "hcp=-1.5",
+      "Away (+1.5)"
+     ],
+     "odds": 1.63,
+     "weight": 604
+    },
+    {
+     "bet": "h1.spread.away.-0.5",
+     "say": "Rockets -0.5, first half",
+     "about": "half handicap",
+     "market": [
+      "66",
+      "hcp=0.5",
+      "Away (-0.5)"
+     ],
+     "odds": 1.85,
+     "weight": 662
+    },
+    {
+     "bet": "h1.spread.away.0.5",
+     "say": "Rockets +0.5, first half",
+     "about": "half handicap",
+     "market": [
+      "66",
+      "hcp=-0.5",
+      "Away (+0.5)"
+     ],
+     "odds": 1.73,
+     "weight": 662
+    }
+   ],
+   "sides": [
+    {
+     "won": "24-8",
+     "home": "11-5",
+     "away": "13-3",
+     "last": [
+      "W",
+      "W",
+      "L",
+      "L",
+      "W"
+     ]
+    },
+    {
+     "won": "22-9",
+     "home": "14-3",
+     "away": "8-6",
+     "last": [
+      "W",
+      "W",
+      "L",
+      "W",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Cameron Carr",
+      "why": "out"
+     }
+    ],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-29T06:09+01:00"
   }
  ],
  "made": "2026-12-29T00:01+01:00",
- "priced": "2026-12-29T06:01+01:00"
+ "priced": "2026-12-29T06:08+01:00"
 }
