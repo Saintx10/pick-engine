@@ -31,12 +31,12 @@ const OWNER = {
     const t = now(), day = today(t), from = Date.parse(`${day}T00:00+01:00`), [h, r] = await Promise.all([health(env, t), env.DB.batch([
       ["SELECT day, what, n FROM counts WHERE day > ? ORDER BY day", today(t - 30 * DAY)], ["SELECT date((made + 3600000) / 1000, 'unixepoch') day, count(*) n FROM users WHERE made > ? GROUP BY 1", t - 30 * DAY],
       ["SELECT (SELECT count(*) FROM users) people, (SELECT count(*) FROM subs WHERE prefs != 'desk') alerts, (SELECT count(*) FROM follows) follows, (SELECT count(*) FROM sent WHERE made >= ?1) sent, (SELECT count(*) FROM desk) phones", from],
-      ["SELECT legs FROM slips WHERE day = ? ORDER BY made DESC LIMIT 400", day], ["SELECT said, place, phone, n, last FROM problems ORDER BY last DESC LIMIT 30"], ["SELECT k, v FROM marks WHERE k IN ('doors', 'news', 'wake')"]].map(([q, ...x]) => env.DB.prepare(q).bind(...x)))]);
+      ["SELECT legs FROM slips WHERE day = ? ORDER BY made DESC LIMIT 400", day], ["SELECT said, place, phone, n, last FROM problems ORDER BY last DESC LIMIT 30"], ["SELECT k, v FROM marks WHERE k IN ('doors', 'news', 'wake', 'contact')"]].map(([q, ...x]) => env.DB.prepare(q).bind(...x)))]);
     const [c, joined, tot, slips, problems, marks] = r.map((x) => x.results), m = Object.fromEntries(marks.map((x) => [x.k, JSON.parse(x.v)])), by = {}, back = new Map();
     for (const x of c) (by[x.day] ||= {})[x.what] = x.n; for (const x of joined) (by[x.day] ||= {}).join = x.n;
     for (const s of slips) for (const l of JSON.parse(s.legs)) { const k = `${l.id}.${l.bet}`, b = back.get(k) || { say: l.say, home: l.home, away: l.away, odds: l.odds, result: l.result || null, n: 0 }; b.n++; back.set(k, b); }
     const picks = (h.past?.days || []).map((d) => ({ day: d.day, fifty: d.fifty ? { result: d.fifty.result ?? null, odds: d.fifty.odds, say: d.fifty.legs.map((l) => l.say).join(" and ") } : null, six: [...d.picks, ...(d.more || [])].filter((p, i, a) => d.six?.includes(p.id) && a.findIndex((z) => z.id === p.id) === i).map((p) => ({ say: p.say, home: p.home, away: p.away, odds: p.odds, result: p.result })), sports: Object.entries(d.picks.reduce((o, p) => { const s = o[p.sport || "football"] ||= { won: 0, lost: 0, void: 0, open: 0 }; s[p.result || "open"]++; return o; }, {})) }));
-    return { day, days: by, total: tot[0], backing: [...back.values()].sort((a, b) => b.n - a.n).slice(0, 8), slips: slips.length, health: h.lines, runs: h.robot?.runs || [], problems, picks, card: h.board && { day: h.board.day, picks: h.board.picks.length, priced: h.board.priced }, doors: m.doors !== "closed", news: m.news || [], wake: m.wake && t - m.wake < 10 * 6e4 ? m.wake : null, _cookie };
+    return { day, days: by, total: tot[0], backing: [...back.values()].sort((a, b) => b.n - a.n).slice(0, 8), slips: slips.length, health: h.lines, runs: h.robot?.runs || [], problems, picks, card: h.board && { day: h.board.day, picks: h.board.picks.length, priced: h.board.priced }, doors: m.doors !== "closed", news: m.news || [], contact: { email: "", phone: "", ...m.contact }, wake: m.wake && t - m.wake < 10 * 6e4 ? m.wake : null, _cookie };
   },
   "GET people": async ({ env, q, more }) => { const w = q.replace(/[^A-Za-z0-9_]/g, "").toLowerCase().slice(0, 16).replace(/_/g, "\\_"); return { people: await all(env.DB, `SELECT u.name, u.made, (SELECT max(seen) FROM sessions s WHERE s.user = u.id) seen, (SELECT count(*) FROM slips s WHERE s.user = u.id) slips FROM users u WHERE u.key LIKE ? ESCAPE '\\' ORDER BY ${w ? "length(u.key), u.key" : "u.id DESC"} LIMIT 51 OFFSET ?`, `${w}%`, more) }; },
   "GET person": async ({ env, arg }) => {
@@ -51,6 +51,10 @@ const OWNER = {
     await setMark(env.DB, "news", [{ title, body: text, at, phones: a.meta.changes, people: b.meta.changes }, ...old].slice(0, 10)); soon(drain(env, 30, true)); return { phones: a.meta.changes, people: b.meta.changes };
   },
   "POST doors": async ({ env, body }) => { await setMark(env.DB, "doors", body.open ? "open" : "closed"); return { doors: !!body.open }; },
+  "POST contact": async ({ env, body }) => {
+    const [email, phone] = [body.email, body.phone].map((x) => String(x ?? "").trim()), n = phone.replace(/\D/g, "").length; if (email && (email.length > 100 || !/^[\w.+-]+@[\w-]+(\.[\w-]+)+$/.test(email))) throw new No(400, "That email doesn't look right"); if (phone && (!/^\+?[\d ]{7,20}$/.test(phone) || n < 7 || n > 15)) throw new No(400, "That number doesn't look right");
+    await setMark(env.DB, "contact", { email, phone }); return { contact: { email, phone } };
+  },
   "POST wake": async ({ env }) => { const w = await mark(env.DB, "wake"); if (w && now() - w < 10 * 6e4) throw new No(409, "It's already on its way"); await setMark(env.DB, "wake", now()); return { ok: true }; },
   "POST clear": async ({ env }) => { await run(env.DB, "DELETE FROM problems"); return { ok: true }; },
   "GET alertkey": async ({ env }) => ({ key: (await identity(env.DB)).pub }),

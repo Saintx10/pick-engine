@@ -1,5 +1,5 @@
 // Opens without a connection (then it says so), and shows the owner's alerts. Numbers are never kept here.
-const V = "desk-2", SHELL = ["/", "/desk.css", "/desk.js", "/icons.js", "/icon.svg", "/font/wide.woff2", "/font/text.woff2", "/font/text-ext.woff2"];
+const V = "desk-3", SHELL = ["/", "/desk.css", "/desk.js", "/icons.js", "/icon.svg", "/font/wide.woff2", "/font/text.woff2", "/font/text-ext.woff2"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== V).map((x) => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", (e) => { const u = new URL(e.request.url); if (e.request.method !== "GET" || u.origin !== location.origin || u.pathname.startsWith("/api/")) return; e.respondWith((async () => { const c = await caches.open(V), key = e.request.mode === "navigate" ? "/" : u.pathname; try { const r = await fetch(e.request); if (r.ok) c.put(key, r.clone()); return r; } catch { return (await c.match(key)) || Response.error(); } })()); });
