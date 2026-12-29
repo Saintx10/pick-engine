@@ -14,13 +14,14 @@ export const nothing = (big, small = "") => `<div class="nothing"><h1>${big}</h1
 /* ---------- Today: One Fifty and The Six ---------- */
 export const daily = (b) => ({ fifty: (b.features.fifty?.legs || []).map((l) => claim(b, l)).filter(Boolean), six: (b.features.six || []).map((l) => claim(b, l)).filter(Boolean).sort((x, y) => x.p.kickoff.localeCompare(y.p.kickoff)) });
 function today(b) {
-  if (!b.picks.length) return nothing("Nothing on today", "Back at midnight");
+  const making = (b.made || "").slice(0, 10) < b.day;                  // the first minutes after midnight: the day's football isn't done yet
+  if (!b.picks.length) return making ? nothing("Choosing today's picks", "Back in a few minutes") : nothing("Nothing on today", "Back at midnight");
   const { fifty, six } = daily(b), s = fifty.length ? slipStand(fifty.map(how)) : null, one = fifty.length === 1 ? how(fifty[0]) : null, tone = (one || s)?.tone || "off", price = total(fifty), was = b.features.fifty?.odds, cost = `<p class="big">${odds(price)}</p>${was && Math.abs(price - was) >= .03 ? `<p class="was">It was ${odds(was)} when Nod chose it</p>` : ""}`;
   const top = one ? `<a class="hero ${tone}" href="#/match/${esc(fifty[0].p.id)}/${esc(fifty[0].c.bet)}"><canvas data-orb="${tone}" aria-hidden="true"></canvas><p class="label">One Fifty</p><p class="state ${tone}${one.on && !one.over ? " on" : ""}">${esc(!one.on && !one.over ? when(fifty[0].p) : one.word)}</p><h1>${esc(brief(fifty[0].p, fifty[0].c.say))}</h1><p class="quiet match-line">${versus(fifty[0].p, one)}</p>${cost}</a>`
     : s ? `<section class="hero ${tone}"><canvas data-orb="${tone}" aria-hidden="true"></canvas><p class="label">One Fifty</p><p class="state ${tone}${s.on && !s.over ? " on" : ""}">${esc(s.word)}</p><ul class="duo">${fifty.map(({ p, c }) => line(p, c, true)).join("")}</ul>${cost}</section>`
-    : `<section class="hero off"><canvas data-orb="off" aria-hidden="true"></canvas><p class="label">One Fifty</p><h1>None today</h1><p class="quiet">Nothing was good enough</p></section>`;
+    : `<section class="hero off"><canvas data-orb="off" aria-hidden="true"></canvas><p class="label">One Fifty</p><h1>${making ? "Being chosen" : "None today"}</h1><p class="quiet">${making ? "Back in a few minutes" : "Nothing was good enough"}</p></section>`;
   return `<div class="page duo-col"><div class="col stick">${top}</div><div class="col"><h2 class="head">The Six<span class="pips">${[0, 1, 2, 3, 4, 5].map((i) => `<i class="${six[i] ? how(six[i]).tone : "none"}"></i>`).join("")}</span></h2>
-    ${six.length < 6 ? `<p class="quiet note">${six.length ? `Only ${six.length} today. ` : ""}Nothing else was good enough.</p>` : ""}${six.length ? `<ul class="panel list">${six.map(({ p, c }) => line(p, c, mixed(six.map((x) => x.p)))).join("")}</ul>` : ""}${law(b)}${phone()}</div></div>`;
+    ${six.length < 6 ? `<p class="quiet note">${making ? "Being chosen now." : `${six.length ? `Only ${six.length} today. ` : ""}Nothing else was good enough.`}</p>` : ""}${six.length ? `<ul class="panel list">${six.map(({ p, c }) => line(p, c, mixed(six.map((x) => x.p)))).join("")}</ul>` : ""}${law(b)}${phone()}</div></div>`;
 }
 // on the website only: where to get the app
 let onSite = false; export const setSite = (x) => { onSite = x; };
@@ -66,7 +67,8 @@ export function keepSlip(x) { const s = { ...x, made: Date.now() }; const k = sl
 let sport = "all", league = "", seek = "";
 const plain = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 function card(b) {
-  if (!b.picks.length) return nothing("Nothing on today", "Back at midnight");
+  const making = (b.made || "").slice(0, 10) < b.day;                  // the first minutes after midnight: the day's football isn't done yet
+  if (!b.picks.length) return making ? nothing("Choosing today's picks", "Back in a few minutes") : nothing("Nothing on today", "Back at midnight");
   const have = Object.keys(SPORTS).filter((k) => b.picks.some((p) => p.sport === k)); if (sport !== "all" && !have.includes(sport)) sport = "all";
   const mine = b.picks.filter((p) => sport === "all" || p.sport === sport), all = [...new Set(mine.map((p) => p.league))].sort(); if (league && !all.includes(league)) league = "";
   const q = plain(seek), d = mine.filter((p) => (!league || p.league === league) && (!q || plain(`${p.home} ${p.away} ${names(p).join(" ")} ${p.league}`).includes(q))).map((p) => ({ p, s: stand(p) })), on = d.filter((x) => x.s.on), next = d.filter((x) => !x.s.on && !x.s.over), done = d.filter((x) => !x.s.on && x.s.over).reverse(), hours = [...new Set(next.map((x) => x.p.kickoff.slice(0, 16)))], many = sport === "all" && have.length > 1;
