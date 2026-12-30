@@ -32,3 +32,17 @@ def test_tonight_waits_for_last_night(monkeypatch):
 def test_a_night_is_one_day():
     assert T.night(L("2026-12-31 01:00")) == T.night(L("2026-12-30 20:00")) == T.night(L("2026-12-31 04:30")) == pd.Timestamp("2026-12-30")
     assert (T.night(L("2026-12-31 01:00")) - T.night(L("2026-12-30 04:30"))).days == 1                                            # played last night
+
+
+def test_thinking_again_keeps_what_people_saved(monkeypatch, tmp_path):
+    monkeypatch.setattr(T, "PICKS", tmp_path)
+    claim = lambda b, **k: {"bet": b, "say": b, "odds": 1.5, "about": "x", "market": ["1", "", "Home"], "weight": 1, **k}
+    row = lambda bet, claims: {"id": "7", "sport": "hockey", "slug": "hockey/nhl", "kickoff": "2026-12-31T01:00+01:00", "home": "A", "away": "B", "side_h": "1", "side_a": "2", "pick": bet, "bet": bet, "odds": 1.5, "claims": claims, "result": None, "final": None}
+    T.write({"day": "2026-12-31", "picks": [row("old", [claim("old"), claim("both")])]})
+    fx = [{"id": "7", "sport": "hockey", "ko": L("2026-12-31 01:00"), "prices": {1: 1}}]
+    for name, f in {"fixtures": lambda s, *a: fx if s == "hockey" else [], "shelf": lambda s: [], "put_on_sale": lambda *a: None, "think": lambda *a: [row("new", [claim("both"), claim("new")])], "injured": lambda *a: None}.items():
+        monkeypatch.setattr(T, name, f)
+    monkeypatch.setattr(T.G, "load", lambda *a, **k: (None, {}))
+    assert T.again("2026-12-30") == [("A v B", "old", "new")]
+    p = T.read("2026-12-31")["picks"][0]
+    assert p["bet"] == "new" and [c["bet"] for c in p["before"]] == ["old"]

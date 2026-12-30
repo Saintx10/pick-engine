@@ -28,62 +28,37 @@
    "odds": 1.43,
    "odds_made": 1.43,
    "why": [
-    "Panthers average 3.7 goals, more than most",
-    "42 of 64 similar games went this way"
+    "Panthers average 3.8 goals, more than most",
+    "40 of 64 similar games went this way"
    ],
    "against": [],
    "changes_if": [],
    "site_id": "sr:match:72910116",
    "site_path": "USA/NHL/Florida_Panthers_vs_Buffalo_Sabres/sr:match:72910116",
-   "claims": [
-    {
-     "bet": "reg.home.over.1.5",
-     "say": "Panthers over 1.5 goals in normal time",
-     "about": "side total",
-     "market": [
-      "19",
-      "total=1.5",
-      "Over 1.5"
-     ],
-     "odds": 1.14,
-     "weight": 189
-    },
-    {
-     "bet": "reg.home.over.2.5",
-     "say": "Panthers over 2.5 goals in normal time",
-     "about": "side total",
-     "market": [
-      "19",
-      "total=2.5",
-      "Over 2.5"
-     ],
-     "odds": 1.43,
-     "weight": 470
-    }
-   ],
+   "claims": [],
    "sides": [
     {
-     "won": "22-16",
-     "home": "11-5",
+     "won": "23-16",
+     "home": "12-5",
      "away": "11-11",
      "last": [
       "L",
-      "L",
       "W",
       "L",
+      "W",
       "W"
      ]
     },
     {
-     "won": "20-18",
-     "home": "10-8",
+     "won": "20-19",
+     "home": "10-9",
      "away": "10-10",
      "last": [
       "W",
       "W",
       "W",
       "W",
-      "W"
+      "L"
      ]
     }
    ],
@@ -119,7 +94,20 @@
    },
    "result": null,
    "final": null,
-   "made": "2026-12-30T00:01+01:00"
+   "made": "2026-12-30T14:10+01:00",
+   "before": [
+    {
+     "bet": "reg.home.over.1.5",
+     "say": "Panthers over 1.5 goals in normal time",
+     "odds": 1.14
+    },
+    {
+     "bet": "reg.home.over.2.5",
+     "say": "Panthers over 2.5 goals in normal time",
+     "odds": 1.43
+    }
+   ],
+   "picked_before": "Panthers over 2.5 goals in normal time"
   },
   {
    "id": "401910220",
@@ -146,10 +134,10 @@
    },
    "firm": true,
    "odds": 1.31,
-   "odds_made": 1.3,
+   "odds_made": 1.31,
    "why": [
     "Pelicans won 1 of the last 10",
-    "50 of 64 similar games went this way"
+    "48 of 64 similar games went this way"
    ],
    "against": [],
    "changes_if": [],
@@ -166,7 +154,7 @@
       "Home (+4.5)"
      ],
      "odds": 1.15,
-     "weight": 201
+     "weight": 227
     },
     {
      "bet": "full.spread.home.3.5",
@@ -178,7 +166,7 @@
       "Home (+3.5)"
      ],
      "odds": 1.18,
-     "weight": 222
+     "weight": 267
     },
     {
      "bet": "full.spread.home.2.5",
@@ -190,19 +178,7 @@
       "Home (+2.5)"
      ],
      "odds": 1.2,
-     "weight": 246
-    },
-    {
-     "bet": "full.spread.home.1.5",
-     "say": "Pistons +1.5",
-     "about": "handicap",
-     "market": [
-      "223",
-      "hcp=1.5",
-      "Home (+1.5)"
-     ],
-     "odds": 1.24,
-     "weight": 269
+     "weight": 288
     },
     {
      "bet": "full.win.home",
@@ -214,7 +190,19 @@
       "Home"
      ],
      "odds": 1.28,
-     "weight": 289
+     "weight": 330
+    },
+    {
+     "bet": "full.spread.home.1.5",
+     "say": "Pistons +1.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=1.5",
+      "Home (+1.5)"
+     ],
+     "odds": 1.24,
+     "weight": 330
     },
     {
      "bet": "full.spread.home.-1.5",
@@ -226,7 +214,7 @@
       "Home (-1.5)"
      ],
      "odds": 1.31,
-     "weight": 315
+     "weight": 352
     },
     {
      "bet": "h1.spread.home.-1.5",
@@ -238,7 +226,7 @@
       "Home (-1.5)"
      ],
      "odds": 1.53,
-     "weight": 495
+     "weight": 548
     },
     {
      "bet": "h1.spread.home.-2.5",
@@ -250,19 +238,7 @@
       "Home (-2.5)"
      ],
      "odds": 1.62,
-     "weight": 575
-    },
-    {
-     "bet": "h1.spread.home.-3.5",
-     "say": "Pistons -3.5, first half",
-     "about": "half handicap",
-     "market": [
-      "66",
-      "hcp=-3.5",
-      "Home (-3.5)"
-     ],
-     "odds": 1.72,
-     "weight": 662
+     "weight": 633
     }
    ],
    "sides": [
@@ -279,9 +255,9 @@
      ]
     },
     {
-     "won": "8-25",
+     "won": "8-26",
      "home": "4-15",
-     "away": "4-10",
+     "away": "4-11",
      "last": [
       "L",
       "L",
@@ -314,7 +290,15 @@
    },
    "result": null,
    "final": null,
-   "made": "2026-12-30T01:01+01:00"
+   "made": "2026-12-30T14:10+01:00",
+   "before": [
+    {
+     "bet": "h1.spread.home.-3.5",
+     "say": "Pistons -3.5, first half",
+     "odds": 1.72
+    }
+   ],
+   "picked_before": "Pistons -1.5"
   },
   {
    "id": "401874299",
@@ -386,7 +370,15 @@
    },
    "result": null,
    "final": null,
-   "made": "2026-12-30T00:01+01:00"
+   "made": "2026-12-30T14:11+01:00",
+   "before": [
+    {
+     "bet": "full.spread.home.3.5",
+     "say": "Utah +3.5",
+     "odds": 1.58
+    }
+   ],
+   "picked_before": "Utah +3.5"
   },
   {
    "id": "401893032",
@@ -413,42 +405,16 @@
    },
    "firm": true,
    "odds": 1.56,
-   "odds_made": 1.55,
+   "odds_made": 1.56,
    "why": [
     "Bruins let in 3.5 goals, more than most",
-    "Oilers average 3.3 goals, more than most",
-    "43 of 64 similar games went this way"
+    "37 of 64 similar games went this way"
    ],
    "against": [],
    "changes_if": [],
    "site_id": "sr:match:72910118",
    "site_path": "USA/NHL/Boston_Bruins_vs_Edmonton_Oilers/sr:match:72910118",
-   "claims": [
-    {
-     "bet": "reg.away.over.1.5",
-     "say": "Oilers over 1.5 goals in normal time",
-     "about": "side total",
-     "market": [
-      "20",
-      "total=1.5",
-      "Over 1.5"
-     ],
-     "odds": 1.18,
-     "weight": 180
-    },
-    {
-     "bet": "reg.away.over.2.5",
-     "say": "Oilers over 2.5 goals in normal time",
-     "about": "side total",
-     "market": [
-      "20",
-      "total=2.5",
-      "Over 2.5"
-     ],
-     "odds": 1.56,
-     "weight": 461
-    }
-   ],
+   "claims": [],
    "sides": [
     {
      "won": "21-18",
@@ -463,15 +429,15 @@
      ]
     },
     {
-     "won": "28-12",
+     "won": "28-13",
      "home": "12-7",
-     "away": "16-5",
+     "away": "16-6",
      "last": [
-      "L",
       "W",
       "W",
       "W",
-      "W"
+      "W",
+      "L"
      ]
     }
    ],
@@ -515,7 +481,20 @@
    },
    "result": null,
    "final": null,
-   "made": "2026-12-30T00:01+01:00"
+   "made": "2026-12-30T14:10+01:00",
+   "before": [
+    {
+     "bet": "reg.away.over.1.5",
+     "say": "Oilers over 1.5 goals in normal time",
+     "odds": 1.18
+    },
+    {
+     "bet": "reg.away.over.2.5",
+     "say": "Oilers over 2.5 goals in normal time",
+     "odds": 1.56
+    }
+   ],
+   "picked_before": "Oilers over 2.5 goals in normal time"
   },
   {
    "id": "401910221",
@@ -532,24 +511,22 @@
    "logo_h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
    "logo_a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
    "bo": null,
-   "pick": "Raptors to win",
-   "bet": "full.win.home",
-   "about": "win",
+   "pick": "Raptors +1.5",
+   "bet": "full.spread.home.1.5",
+   "about": "handicap",
    "market": {
-    "id": "219",
-    "line": "",
-    "pick": "Home"
+    "id": "223",
+    "line": "hcp=1.5",
+    "pick": "Home (+1.5)"
    },
    "firm": true,
-   "odds": 1.34,
-   "odds_made": 1.3,
+   "odds": 1.31,
+   "odds_made": 1.31,
    "why": [
     "Wizards won 4 of the last 10",
-    "46 of 64 similar games went this way"
+    "51 of 64 similar games went this way"
    ],
-   "against": [
-    "Raptors won 4 of the last 10"
-   ],
+   "against": [],
    "changes_if": [],
    "site_id": "sr:match:73720130",
    "site_path": "USA/NBA/Toronto_Raptors_vs_Washington_Wizards/sr:match:73720130",
@@ -564,7 +541,7 @@
       "Home (+6.5)"
      ],
      "odds": 1.11,
-     "weight": 189
+     "weight": 174
     },
     {
      "bet": "full.spread.home.5.5",
@@ -576,7 +553,7 @@
       "Home (+5.5)"
      ],
      "odds": 1.17,
-     "weight": 227
+     "weight": 195
     },
     {
      "bet": "full.spread.home.4.5",
@@ -588,7 +565,7 @@
       "Home (+4.5)"
      ],
      "odds": 1.2,
-     "weight": 267
+     "weight": 219
     },
     {
      "bet": "full.spread.home.3.5",
@@ -600,7 +577,7 @@
       "Home (+3.5)"
      ],
      "odds": 1.23,
-     "weight": 330
+     "weight": 241
     },
     {
      "bet": "full.spread.home.2.5",
@@ -612,7 +589,7 @@
       "Home (+2.5)"
      ],
      "odds": 1.26,
-     "weight": 352
+     "weight": 266
     },
     {
      "bet": "full.spread.home.1.5",
@@ -624,7 +601,19 @@
       "Home (+1.5)"
      ],
      "odds": 1.31,
-     "weight": 398
+     "weight": 291
+    },
+    {
+     "bet": "h1.spread.home.-0.5",
+     "say": "Raptors -0.5, first half",
+     "about": "half handicap",
+     "market": [
+      "66",
+      "hcp=-0.5",
+      "Home (-0.5)"
+     ],
+     "odds": 1.52,
+     "weight": 575
     },
     {
      "bet": "h1.spread.home.-1.5",
@@ -636,20 +625,20 @@
       "Home (-1.5)"
      ],
      "odds": 1.6,
-     "weight": 633
+     "weight": 662
     }
    ],
    "sides": [
     {
-     "won": "12-19",
-     "home": "7-8",
+     "won": "13-19",
+     "home": "8-8",
      "away": "5-11",
      "last": [
       "W",
-      "W",
       "L",
       "L",
-      "L"
+      "L",
+      "W"
      ]
     },
     {
@@ -705,7 +694,15 @@
    },
    "result": null,
    "final": null,
-   "made": "2026-12-30T04:01+01:00"
+   "made": "2026-12-30T14:10+01:00",
+   "before": [
+    {
+     "bet": "full.win.home",
+     "say": "Raptors to win",
+     "odds": 1.34
+    }
+   ],
+   "picked_before": "Raptors to win"
   },
   {
    "id": "401910222",
@@ -722,24 +719,23 @@
    "logo_h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png",
    "logo_a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
    "bo": null,
-   "pick": "Bulls +19.5",
-   "bet": "full.spread.home.19.5",
-   "about": "handicap",
+   "pick": "Celtics -2.5, first half",
+   "bet": "h1.spread.away.-2.5",
+   "about": "half handicap",
    "market": {
-    "id": "223",
-    "line": "hcp=19.5",
-    "pick": "Home (+19.5)"
+    "id": "66",
+    "line": "hcp=2.5",
+    "pick": "Away (-2.5)"
    },
    "firm": true,
-   "odds": 1.35,
-   "odds_made": 1.31,
+   "odds": 1.49,
+   "odds_made": 1.49,
    "why": [
-    "54 of 64 similar games went this way"
-   ],
-   "against": [
     "Celtics won all of the last 10",
-    "Bookmakers doubt it"
+    "Bookmakers agree",
+    "40 of 64 similar games went this way"
    ],
+   "against": [],
    "changes_if": [],
    "site_id": "sr:match:73720132",
    "site_path": "USA/NBA/Chicago_Bulls_vs_Boston_Celtics/sr:match:73720132",
@@ -754,7 +750,7 @@
       "Away (+2.5)"
      ],
      "odds": 1.13,
-     "weight": 495
+     "weight": 398
     },
     {
      "bet": "full.spread.away.1.5",
@@ -766,7 +762,7 @@
       "Away (+1.5)"
      ],
      "odds": 1.16,
-     "weight": 575
+     "weight": 445
     },
     {
      "bet": "full.win.away",
@@ -777,8 +773,8 @@
       "",
       "Away"
      ],
-     "odds": 1.18,
-     "weight": 575
+     "odds": 1.19,
+     "weight": 470
     },
     {
      "bet": "full.spread.away.-1.5",
@@ -790,7 +786,7 @@
       "Away (-1.5)"
      ],
      "odds": 1.21,
-     "weight": 633
+     "weight": 495
     },
     {
      "bet": "full.spread.away.-3.5",
@@ -801,8 +797,8 @@
       "hcp=3.5",
       "Away (-3.5)"
      ],
-     "odds": 1.28,
-     "weight": 662
+     "odds": 1.27,
+     "weight": 521
     },
     {
      "bet": "full.spread.away.-2.5",
@@ -814,25 +810,61 @@
       "Away (-2.5)"
      ],
      "odds": 1.24,
+     "weight": 521
+    },
+    {
+     "bet": "h1.spread.away.-2.5",
+     "say": "Celtics -2.5, first half",
+     "about": "half handicap",
+     "market": [
+      "66",
+      "hcp=2.5",
+      "Away (-2.5)"
+     ],
+     "odds": 1.49,
+     "weight": 575
+    },
+    {
+     "bet": "h1.spread.away.-3.5",
+     "say": "Celtics -3.5, first half",
+     "about": "half handicap",
+     "market": [
+      "66",
+      "hcp=3.5",
+      "Away (-3.5)"
+     ],
+     "odds": 1.57,
      "weight": 662
+    },
+    {
+     "bet": "h1.spread.away.-4.5",
+     "say": "Celtics -4.5, first half",
+     "about": "half handicap",
+     "market": [
+      "66",
+      "hcp=4.5",
+      "Away (-4.5)"
+     ],
+     "odds": 1.65,
+     "weight": 691
     }
    ],
    "sides": [
     {
-     "won": "13-18",
+     "won": "13-19",
      "home": "6-10",
-     "away": "7-8",
+     "away": "7-9",
      "last": [
-      "W",
       "L",
       "L",
       "W",
+      "L",
       "L"
      ]
     },
     {
-     "won": "24-8",
-     "home": "14-2",
+     "won": "25-8",
+     "home": "15-2",
      "away": "10-6",
      "last": [
       "W",
@@ -854,7 +886,15 @@
    },
    "result": null,
    "final": null,
-   "made": "2026-12-30T03:32+01:00"
+   "made": "2026-12-30T14:10+01:00",
+   "before": [
+    {
+     "bet": "full.spread.home.19.5",
+     "say": "Bulls +19.5",
+     "odds": 1.35
+    }
+   ],
+   "picked_before": "Bulls +19.5"
   },
   {
    "id": "401910223",
@@ -881,13 +921,13 @@
    },
    "firm": true,
    "odds": 1.35,
-   "odds_made": 1.3,
+   "odds_made": 1.35,
    "why": [
-    "52 of 64 similar games went this way"
+    "55 of 64 similar games went this way"
    ],
    "against": [
-    "76ers won 4 of the last 10",
-    "Bookmakers doubt it"
+    "Bookmakers doubt it",
+    "76ers played last night"
    ],
    "changes_if": [],
    "site_id": "sr:match:73720134",
@@ -903,7 +943,7 @@
       "Away (+17.5)"
      ],
      "odds": 1.23,
-     "weight": 155
+     "weight": 153
     },
     {
      "bet": "full.spread.away.16.5",
@@ -915,7 +955,7 @@
       "Away (+16.5)"
      ],
      "odds": 1.26,
-     "weight": 174
+     "weight": 171
     },
     {
      "bet": "full.spread.away.15.5",
@@ -930,18 +970,6 @@
      "weight": 208
     },
     {
-     "bet": "full.spread.home.9.5",
-     "say": "Suns +9.5",
-     "about": "handicap",
-     "market": [
-      "223",
-      "hcp=9.5",
-      "Home (+9.5)"
-     ],
-     "odds": 1.23,
-     "weight": 247
-    },
-    {
      "bet": "full.spread.away.13.5",
      "say": "76ers +13.5",
      "about": "handicap",
@@ -954,18 +982,6 @@
      "weight": 247
     },
     {
-     "bet": "full.spread.home.8.5",
-     "say": "Suns +8.5",
-     "about": "handicap",
-     "market": [
-      "223",
-      "hcp=8.5",
-      "Home (+8.5)"
-     ],
-     "odds": 1.26,
-     "weight": 267
-    },
-    {
      "bet": "full.spread.away.12.5",
      "say": "76ers +12.5",
      "about": "handicap",
@@ -975,19 +991,7 @@
       "Away (+12.5)"
      ],
      "odds": 1.38,
-     "weight": 275
-    },
-    {
-     "bet": "full.spread.home.7.5",
-     "say": "Suns +7.5",
-     "about": "handicap",
-     "market": [
-      "223",
-      "hcp=7.5",
-      "Home (+7.5)"
-     ],
-     "odds": 1.28,
-     "weight": 297
+     "weight": 271
     },
     {
      "bet": "full.spread.away.11.5",
@@ -999,54 +1003,30 @@
       "Away (+11.5)"
      ],
      "odds": 1.43,
-     "weight": 309
-    },
-    {
-     "bet": "h1.spread.home.0.5",
-     "say": "Suns +0.5, first half",
-     "about": "half handicap",
-     "market": [
-      "66",
-      "hcp=0.5",
-      "Home (+0.5)"
-     ],
-     "odds": 1.65,
-     "weight": 604
-    },
-    {
-     "bet": "h1.spread.home.-0.5",
-     "say": "Suns -0.5, first half",
-     "about": "half handicap",
-     "market": [
-      "66",
-      "hcp=-0.5",
-      "Home (-0.5)"
-     ],
-     "odds": 1.73,
-     "weight": 662
+     "weight": 303
     }
    ],
    "sides": [
     {
-     "won": "15-16",
-     "home": "7-9",
+     "won": "16-16",
+     "home": "8-9",
      "away": "8-7",
      "last": [
       "W",
       "W",
-      "W",
       "L",
-      "L"
+      "L",
+      "W"
      ]
     },
     {
-     "won": "21-11",
+     "won": "22-11",
      "home": "11-6",
-     "away": "10-5",
+     "away": "11-5",
      "last": [
+      "L",
+      "L",
       "W",
-      "L",
-      "L",
       "W",
       "W"
      ]
@@ -1069,10 +1049,6 @@
     ],
     "a": [
      {
-      "name": "Jaylen Brown",
-      "why": "out"
-     },
-     {
       "name": "Ariel Hukporti",
       "why": "out"
      }
@@ -1080,7 +1056,35 @@
    },
    "result": null,
    "final": null,
-   "made": "2026-12-30T06:31+01:00"
+   "made": "2026-12-30T14:10+01:00",
+   "before": [
+    {
+     "bet": "full.spread.home.9.5",
+     "say": "Suns +9.5",
+     "odds": 1.23
+    },
+    {
+     "bet": "full.spread.home.8.5",
+     "say": "Suns +8.5",
+     "odds": 1.26
+    },
+    {
+     "bet": "full.spread.home.7.5",
+     "say": "Suns +7.5",
+     "odds": 1.28
+    },
+    {
+     "bet": "h1.spread.home.0.5",
+     "say": "Suns +0.5, first half",
+     "odds": 1.65
+    },
+    {
+     "bet": "h1.spread.home.-0.5",
+     "say": "Suns -0.5, first half",
+     "odds": 1.73
+    }
+   ],
+   "picked_before": "76ers +13.5"
   },
   {
    "id": "401910224",
@@ -1097,20 +1101,21 @@
    "logo_h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png",
    "logo_a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
    "bo": null,
-   "pick": "Knicks to win",
-   "bet": "full.win.away",
-   "about": "win",
+   "pick": "Knicks +3.5",
+   "bet": "full.spread.away.3.5",
+   "about": "handicap",
    "market": {
-    "id": "219",
-    "line": "",
-    "pick": "Away"
+    "id": "223",
+    "line": "hcp=-3.5",
+    "pick": "Away (+3.5)"
    },
    "firm": true,
-   "odds": 1.47,
-   "odds_made": 1.53,
+   "odds": 1.32,
+   "odds_made": 1.32,
    "why": [
     "Jazz won 4 of the last 10",
-    "44 of 64 similar games went this way"
+    "Bookmakers agree",
+    "48 of 64 similar games went this way"
    ],
    "against": [],
    "changes_if": [],
@@ -1118,63 +1123,111 @@
    "site_path": "USA/NBA/Utah_Jazz_vs_New_York_Knicks/sr:match:73720136",
    "claims": [
     {
-     "bet": "full.spread.away.-1.5",
-     "say": "Knicks -1.5",
+     "bet": "full.spread.away.9.5",
+     "say": "Knicks +9.5",
      "about": "handicap",
      "market": [
       "223",
+      "hcp=-9.5",
+      "Away (+9.5)"
+     ],
+     "odds": 1.15,
+     "weight": 186
+    },
+    {
+     "bet": "full.spread.away.8.5",
+     "say": "Knicks +8.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-8.5",
+      "Away (+8.5)"
+     ],
+     "odds": 1.14,
+     "weight": 211
+    },
+    {
+     "bet": "full.spread.away.7.5",
+     "say": "Knicks +7.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-7.5",
+      "Away (+7.5)"
+     ],
+     "odds": 1.17,
+     "weight": 239
+    },
+    {
+     "bet": "full.spread.away.6.5",
+     "say": "Knicks +6.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-6.5",
+      "Away (+6.5)"
+     ],
+     "odds": 1.2,
+     "weight": 270
+    },
+    {
+     "bet": "full.spread.away.5.5",
+     "say": "Knicks +5.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-5.5",
+      "Away (+5.5)"
+     ],
+     "odds": 1.23,
+     "weight": 301
+    },
+    {
+     "bet": "full.spread.away.4.5",
+     "say": "Knicks +4.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-4.5",
+      "Away (+4.5)"
+     ],
+     "odds": 1.28,
+     "weight": 352
+    },
+    {
+     "bet": "h1.spread.away.0.5",
+     "say": "Knicks +0.5, first half",
+     "about": "half handicap",
+     "market": [
+      "66",
+      "hcp=-0.5",
+      "Away (+0.5)"
+     ],
+     "odds": 1.54,
+     "weight": 548
+    },
+    {
+     "bet": "h1.spread.away.-1.5",
+     "say": "Knicks -1.5, first half",
+     "about": "half handicap",
+     "market": [
+      "66",
       "hcp=1.5",
       "Away (-1.5)"
      ],
-     "odds": 1.53,
-     "weight": 521
+     "odds": 1.74,
+     "weight": 662
     },
     {
-     "bet": "full.win.away",
-     "say": "Knicks to win",
-     "about": "win",
+     "bet": "h1.spread.away.-0.5",
+     "say": "Knicks -0.5, first half",
+     "about": "half handicap",
      "market": [
-      "219",
-      "",
-      "Away"
+      "66",
+      "hcp=0.5",
+      "Away (-0.5)"
      ],
-     "odds": 1.47,
-     "weight": 521
-    },
-    {
-     "bet": "full.spread.away.-2.5",
-     "say": "Knicks -2.5",
-     "about": "handicap",
-     "market": [
-      "223",
-      "hcp=2.5",
-      "Away (-2.5)"
-     ],
-     "odds": 1.62,
-     "weight": 604
-    },
-    {
-     "bet": "full.spread.away.-3.5",
-     "say": "Knicks -3.5",
-     "about": "handicap",
-     "market": [
-      "223",
-      "hcp=3.5",
-      "Away (-3.5)"
-     ],
-     "odds": 1.72,
-     "weight": 633
-    },
-    {
-     "bet": "full.spread.away.-4.5",
-     "say": "Knicks -4.5",
-     "about": "handicap",
-     "market": [
-      "223",
-      "hcp=4.5",
-      "Away (-4.5)"
-     ],
-     "odds": 1.81,
+     "odds": 1.63,
      "weight": 662
     }
    ],
@@ -1232,7 +1285,35 @@
    },
    "result": null,
    "final": null,
-   "made": "2026-12-30T02:32+01:00"
+   "made": "2026-12-30T14:10+01:00",
+   "before": [
+    {
+     "bet": "full.spread.away.-1.5",
+     "say": "Knicks -1.5",
+     "odds": 1.53
+    },
+    {
+     "bet": "full.win.away",
+     "say": "Knicks to win",
+     "odds": 1.47
+    },
+    {
+     "bet": "full.spread.away.-2.5",
+     "say": "Knicks -2.5",
+     "odds": 1.62
+    },
+    {
+     "bet": "full.spread.away.-3.5",
+     "say": "Knicks -3.5",
+     "odds": 1.72
+    },
+    {
+     "bet": "full.spread.away.-4.5",
+     "say": "Knicks -4.5",
+     "odds": 1.81
+    }
+   ],
+   "picked_before": "Knicks to win"
   },
   {
    "id": "401893033",
@@ -1249,20 +1330,20 @@
    "logo_h": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/van.png",
    "logo_a": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/sea.png",
    "bo": null,
-   "pick": "Kraken over 2.5 goals in normal time",
-   "bet": "reg.away.over.2.5",
-   "about": "side total",
+   "pick": "Over 5.5 goals",
+   "bet": "full.total.over.5.5",
+   "about": "total",
    "market": {
-    "id": "20",
-    "line": "total=2.5",
-    "pick": "Over 2.5"
+    "id": "412",
+    "line": "total=5.5",
+    "pick": "Over 5.5"
    },
    "firm": true,
-   "odds": 1.56,
-   "odds_made": 1.57,
+   "odds": 1.53,
+   "odds_made": 1.53,
    "why": [
-    "Canucks let in 3.6 goals, more than most",
-    "37 of 64 similar games went this way"
+    "Kraken games average 7.7 goals, more than most",
+    "39 of 64 similar games went this way"
    ],
    "against": [
     "Bookmakers doubt it"
@@ -1270,30 +1351,43 @@
    "changes_if": [],
    "site_id": "sr:match:72910120",
    "site_path": "USA/NHL/Vancouver_Canucks_vs_Seattle_Kraken/sr:match:72910120",
-   "claims": [],
+   "claims": [
+    {
+     "bet": "reg.home.over.1.5",
+     "say": "Canucks over 1.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "19",
+      "total=1.5",
+      "Over 1.5"
+     ],
+     "odds": 1.19,
+     "weight": 200
+    }
+   ],
    "sides": [
     {
-     "won": "8-32",
-     "home": "3-15",
+     "won": "8-33",
+     "home": "3-16",
      "away": "5-17",
      "last": [
       "L",
       "L",
-      "L",
       "W",
+      "L",
       "L"
      ]
     },
     {
-     "won": "15-21",
-     "home": "9-10",
+     "won": "16-21",
+     "home": "10-10",
      "away": "6-11",
      "last": [
-      "W",
       "L",
       "L",
       "L",
-      "L"
+      "L",
+      "W"
      ]
     }
    ],
@@ -1337,7 +1431,15 @@
    },
    "result": null,
    "final": null,
-   "made": "2026-12-30T00:01+01:00"
+   "made": "2026-12-30T14:10+01:00",
+   "before": [
+    {
+     "bet": "reg.away.over.2.5",
+     "say": "Kraken over 2.5 goals in normal time",
+     "odds": 1.56
+    }
+   ],
+   "picked_before": "Kraken over 2.5 goals in normal time"
   },
   {
    "id": "401893034",
@@ -1363,10 +1465,11 @@
     "pick": "Under 3.5"
    },
    "firm": true,
-   "odds": 1.38,
-   "odds_made": 1.33,
+   "odds": 1.37,
+   "odds_made": 1.37,
    "why": [
-    "Maple Leafs average 1.9 goals, fewer than most",
+    "Maple Leafs average 2.1 goals, fewer than most",
+    "Maple Leafs played last night",
     "52 of 64 similar games went this way"
    ],
    "against": [
@@ -1377,6 +1480,18 @@
    "site_path": "USA/NHL/Los_Angeles_Kings_vs_Toronto_Maple_Leafs/sr:match:72910122",
    "claims": [
     {
+     "bet": "reg.home.over.1.5",
+     "say": "Kings over 1.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "19",
+      "total=1.5",
+      "Over 1.5"
+     ],
+     "odds": 1.15,
+     "weight": 135
+    },
+    {
      "bet": "reg.away.under.4.5",
      "say": "Maple Leafs under 4.5 goals in normal time",
      "about": "side total",
@@ -1386,19 +1501,7 @@
       "Under 4.5"
      ],
      "odds": 1.14,
-     "weight": 149
-    },
-    {
-     "bet": "reg.home.over.1.5",
-     "say": "Kings over 1.5 goals in normal time",
-     "about": "side total",
-     "market": [
-      "19",
-      "total=1.5",
-      "Over 1.5"
-     ],
-     "odds": 1.14,
-     "weight": 152
+     "weight": 135
     },
     {
      "bet": "reg.away.under.3.5",
@@ -1409,33 +1512,45 @@
       "total=3.5",
       "Under 3.5"
      ],
-     "odds": 1.38,
-     "weight": 342
+     "odds": 1.37,
+     "weight": 330
+    },
+    {
+     "bet": "reg.home.over.2.5",
+     "say": "Kings over 2.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "19",
+      "total=2.5",
+      "Over 2.5"
+     ],
+     "odds": 1.45,
+     "weight": 421
     }
    ],
    "sides": [
     {
-     "won": "16-20",
+     "won": "17-20",
      "home": "7-10",
-     "away": "9-10",
+     "away": "10-10",
      "last": [
+      "L",
+      "L",
       "W",
-      "L",
-      "L",
       "W",
       "W"
      ]
     },
     {
-     "won": "12-28",
+     "won": "13-28",
      "home": "6-16",
-     "away": "6-12",
+     "away": "7-12",
      "last": [
       "L",
       "L",
       "L",
       "L",
-      "L"
+      "W"
      ]
     }
    ],
@@ -1475,7 +1590,9 @@
    },
    "result": null,
    "final": null,
-   "made": "2026-12-30T00:01+01:00"
+   "made": "2026-12-30T14:10+01:00",
+   "before": [],
+   "picked_before": "Maple Leafs under 3.5 goals in normal time"
   },
   {
    "id": "401910225",
@@ -1501,15 +1618,16 @@
     "pick": "Away (+1.5)"
    },
    "firm": true,
-   "odds": 1.31,
-   "odds_made": 1.33,
+   "odds": 1.32,
+   "odds_made": 1.32,
    "why": [
-    "Rockets won 6 of the last 10",
-    "Warriors won 4 of the last 10",
+    "Warriors won 3 of the last 10",
     "Bookmakers agree",
-    "46 of 64 similar games went this way"
+    "40 of 64 similar games went this way"
    ],
-   "against": [],
+   "against": [
+    "Rockets played last night"
+   ],
    "changes_if": [],
    "site_id": "sr:match:73720138",
    "site_path": "USA/NBA/Golden_State_Warriors_vs_Houston_Rockets/sr:match:73720138",
@@ -1524,7 +1642,7 @@
       "Away (+7.5)"
      ],
      "odds": 1.11,
-     "weight": 208
+     "weight": 375
     },
     {
      "bet": "full.spread.away.6.5",
@@ -1535,8 +1653,8 @@
       "hcp=-6.5",
       "Away (+6.5)"
      ],
-     "odds": 1.13,
-     "weight": 227
+     "odds": 1.14,
+     "weight": 398
     },
     {
      "bet": "full.spread.away.5.5",
@@ -1547,20 +1665,8 @@
       "hcp=-5.5",
       "Away (+5.5)"
      ],
-     "odds": 1.16,
-     "weight": 247
-    },
-    {
-     "bet": "full.spread.away.4.5",
-     "say": "Rockets +4.5",
-     "about": "handicap",
-     "market": [
-      "223",
-      "hcp=-4.5",
-      "Away (+4.5)"
-     ],
-     "odds": 1.19,
-     "weight": 276
+     "odds": 1.17,
+     "weight": 445
     },
     {
      "bet": "full.spread.away.3.5",
@@ -1571,8 +1677,20 @@
       "hcp=-3.5",
       "Away (+3.5)"
      ],
-     "odds": 1.23,
-     "weight": 302
+     "odds": 1.24,
+     "weight": 548
+    },
+    {
+     "bet": "full.spread.away.4.5",
+     "say": "Rockets +4.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-4.5",
+      "Away (+4.5)"
+     ],
+     "odds": 1.2,
+     "weight": 548
     },
     {
      "bet": "full.spread.away.2.5",
@@ -1583,80 +1701,32 @@
       "hcp=-2.5",
       "Away (+2.5)"
      ],
-     "odds": 1.26,
-     "weight": 333
-    },
-    {
-     "bet": "h1.spread.away.-0.5",
-     "say": "Rockets -0.5, first half",
-     "about": "half handicap",
-     "market": [
-      "66",
-      "hcp=0.5",
-      "Away (-0.5)"
-     ],
-     "odds": 1.53,
-     "weight": 495
-    },
-    {
-     "bet": "h1.spread.away.-1.5",
-     "say": "Rockets -1.5, first half",
-     "about": "half handicap",
-     "market": [
-      "66",
-      "hcp=1.5",
-      "Away (-1.5)"
-     ],
-     "odds": 1.63,
-     "weight": 551
-    },
-    {
-     "bet": "h1.spread.away.-2.5",
-     "say": "Rockets -2.5, first half",
-     "about": "half handicap",
-     "market": [
-      "66",
-      "hcp=2.5",
-      "Away (-2.5)"
-     ],
-     "odds": 1.74,
-     "weight": 614
-    },
-    {
-     "bet": "h1.spread.away.-3.5",
-     "say": "Rockets -3.5, first half",
-     "about": "half handicap",
-     "market": [
-      "66",
-      "hcp=3.5",
-      "Away (-3.5)"
-     ],
-     "odds": 1.87,
-     "weight": 684
+     "odds": 1.27,
+     "weight": 548
     }
    ],
    "sides": [
     {
-     "won": "16-16",
+     "won": "16-17",
      "home": "11-4",
-     "away": "5-12",
+     "away": "5-13",
      "last": [
+      "L",
+      "L",
+      "L",
       "W",
-      "L",
-      "L",
-      "L",
-      "W"
+      "L"
      ]
     },
     {
-     "won": "22-9",
+     "won": "22-10",
      "home": "14-3",
-     "away": "8-6",
+     "away": "8-7",
      "last": [
-      "W",
       "W",
       "L",
       "W",
+      "L",
       "L"
      ]
     }
@@ -1680,16 +1750,39 @@
       "why": "out"
      }
     ],
-    "a": [
-     {
-      "name": "Tari Eason",
-      "why": "out"
-     }
-    ]
+    "a": []
    },
    "result": null,
    "final": null,
-   "made": "2026-12-30T06:31+01:00"
+   "made": "2026-12-30T14:10+01:00",
+   "before": [
+    {
+     "bet": "h1.spread.away.-0.5",
+     "say": "Rockets -0.5, first half",
+     "odds": 1.53
+    },
+    {
+     "bet": "h1.spread.away.-1.5",
+     "say": "Rockets -1.5, first half",
+     "odds": 1.63
+    },
+    {
+     "bet": "h1.spread.away.-2.5",
+     "say": "Rockets -2.5, first half",
+     "odds": 1.74
+    },
+    {
+     "bet": "h1.spread.away.-3.5",
+     "say": "Rockets -3.5, first half",
+     "odds": 1.87
+    },
+    {
+     "bet": "full.spread.away.1.5",
+     "say": "Rockets +1.5",
+     "odds": 1.31
+    }
+   ],
+   "picked_before": "Rockets +1.5"
   }
  ],
  "made": "2026-12-30T00:00+01:00",

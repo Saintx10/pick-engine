@@ -2,7 +2,8 @@
 
 A game is picked once it is on sale and last night's games are over: what a team did last night, and whether it played at all, matters.
 Games up to eight in the morning belong to the night before: that is when America plays.
-Every pick is kept in store/games/picks/<day>.json and never changed.
+Every pick is kept in store/games/picks/<day>.json and never changed, unless a mistake of ours is found before the game (`again`): then what stood
+before is kept with it, and slips that carry it are still marked.
 """
 from __future__ import annotations
 
@@ -323,6 +324,30 @@ def pick(day: str, fresh: bool = True, only: list | None = None) -> int:
     return n
 
 
+def again(day: str) -> list[tuple]:
+    """Only by hand, after a mistake in the thinking was found and put right: think again about every game that hasn't started.
+    -> (the game, what was picked, what is picked now)"""
+    now = pd.Timestamp.now(tz=TZ); end = pd.Timestamp(day, tz=TZ) + pd.Timedelta(days=1, hours=DAWN)
+    docs, out = {d: read(d) for d in (day, (pd.Timestamp(day) + pd.Timedelta(days=1)).date().isoformat())}, []
+    held = {r["id"]: (d, i) for d, doc in docs.items() for i, r in enumerate(doc["picks"])}
+    for sport in G.SPORTS:
+        fx = [r for r in fixtures(sport, now + pd.Timedelta(minutes=20), end) if r["id"] in held]
+        if not fx:
+            continue
+        put_on_sale(fx, shelf(sport))
+        new = think(sport, fx, G.load(sport, fresh=True)[0]) if (fx := [r for r in fx if r.get("prices")]) else []
+        injured(sport, new)
+        for r in new:
+            d, i = held[r["id"]]; old = docs[d]["picks"][i]; mine = {c["bet"] for c in r["claims"]}
+            was = [*old["claims"], *([] if any(c["bet"] == old["bet"] for c in old["claims"]) else [{"bet": old["bet"], "say": old["pick"], "odds": old["odds"]}]), *old.get("before", [])]
+            r["before"], r["picked_before"] = [{"bet": c["bet"], "say": c["say"], "odds": c["odds"]} for c in was if c["bet"] not in mine], old["pick"]
+            docs[d]["picks"][i] = r; out.append((f"{r['home']} v {r['away']}", old["pick"], r["pick"]))
+    for doc in docs.values():
+        if doc["picks"]:
+            write(doc)
+    return out
+
+
 def settle(day: str) -> int:
     """What has finished: every claim, not only the picks."""
     doc, now, n = read(day), pd.Timestamp.now(tz=TZ), 0
@@ -345,7 +370,7 @@ def settle(day: str) -> int:
             continue
         dead = re.search("CANCEL|POSTPON|WALKOVER|FORFEIT|SUSPEND|ABANDON", str(x["status"])) or x.get("quit")
         if dead:                                                             # called off, or a player gave up: the stake comes back
-            for z in (r, *r["claims"]):
+            for z in (r, *r["claims"], *r.get("before", [])):
                 z["result"] = "void"
             r["final"] = None; n += 1
             continue
@@ -358,7 +383,7 @@ def settle(day: str) -> int:
         tell = lambda k: None if (v := w.get(k)) is None or v != v else "won" if v else "lost"
         r["final"] = f"{int(x['hs'])}-{int(x['as'])}"
         r["result"] = tell(r["bet"]) or "void"
-        for c in r["claims"]:
+        for c in (*r["claims"], *r.get("before", [])):
             c["result"] = tell(c["bet"]) or "void"
         n += 1
     if n:

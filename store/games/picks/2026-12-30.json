@@ -3037,28 +3037,41 @@
    "logo_h": "https://a.espncdn.com/i/teamlogos/ncaa/500/2.png",
    "logo_a": "https://a.espncdn.com/i/teamlogos/ncaa/500/97.png",
    "bo": null,
-   "pick": "Louisville over 16.5 points",
-   "bet": "full.away.over.16.5",
-   "about": "side total",
+   "pick": "Louisville +16.5",
+   "bet": "full.spread.away.16.5",
+   "about": "handicap",
    "market": {
-    "id": "228",
-    "line": "total=16.5",
-    "pick": "Over 16.5"
+    "id": "223",
+    "line": "hcp=-16.5",
+    "pick": "Away (+16.5)"
    },
    "firm": true,
-   "odds": 1.72,
-   "odds_made": 1.72,
+   "odds": 1.75,
+   "odds_made": 1.75,
    "why": [
-    "Louisville average 35 points, more than most",
-    "55 of 64 similar games went this way"
+    "Louisville won 7 of the last 10",
+    "56 of 64 similar games went this way"
    ],
    "against": [
-    "Bookmakers doubt it"
+    "Bookmakers doubt it",
+    "Auburn won 6 of the last 10"
    ],
    "changes_if": [],
    "site_id": "sr:match:76881374",
    "site_path": "USA/NCAA_Division_I,_FBS_Post_Season/Auburn_Tigers_vs_Louisville_Cardinals/sr:match:76881374",
    "claims": [
+    {
+     "bet": "full.spread.away.16.5",
+     "say": "Louisville +16.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-16.5",
+      "Away (+16.5)"
+     ],
+     "odds": 1.75,
+     "weight": 402
+    },
     {
      "bet": "full.away.over.16.5",
      "say": "Louisville over 16.5 points",
@@ -3068,8 +3081,20 @@
       "total=16.5",
       "Over 16.5"
      ],
-     "odds": 1.72,
-     "weight": 370
+     "odds": 1.76,
+     "weight": 418
+    },
+    {
+     "bet": "full.spread.away.15.5",
+     "say": "Louisville +15.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-15.5",
+      "Away (+15.5)"
+     ],
+     "odds": 1.8,
+     "weight": 424
     },
     {
      "bet": "full.spread.away.14.5",
@@ -3080,8 +3105,8 @@
       "hcp=-14.5",
       "Away (+14.5)"
      ],
-     "odds": 1.83,
-     "weight": 375
+     "odds": 1.84,
+     "weight": 449
     },
     {
      "bet": "h1.spread.away.7.5",
@@ -3092,8 +3117,8 @@
       "hcp=-7.5",
       "Away (+7.5)"
      ],
-     "odds": 1.84,
-     "weight": 417
+     "odds": 1.87,
+     "weight": 473
     },
     {
      "bet": "full.away.over.17.5",
@@ -3104,44 +3129,8 @@
       "total=17.5",
       "Over 17.5"
      ],
-     "odds": 2.0,
-     "weight": 425
-    },
-    {
-     "bet": "full.spread.away.13.5",
-     "say": "Louisville +13.5",
-     "about": "handicap",
-     "market": [
-      "223",
-      "hcp=-13.5",
-      "Away (+13.5)"
-     ],
-     "odds": 1.97,
-     "weight": 425
-    },
-    {
-     "bet": "full.spread.away.12.5",
-     "say": "Louisville +12.5",
-     "about": "handicap",
-     "market": [
-      "223",
-      "hcp=-12.5",
-      "Away (+12.5)"
-     ],
-     "odds": 2.05,
-     "weight": 455
-    },
-    {
-     "bet": "full.spread.away.11.5",
-     "say": "Louisville +11.5",
-     "about": "handicap",
-     "market": [
-      "223",
-      "hcp=-11.5",
-      "Away (+11.5)"
-     ],
-     "odds": 1.86,
-     "weight": 476
+     "odds": 1.92,
+     "weight": 478
     },
     {
      "bet": "full.away.over.18.5",
@@ -3153,79 +3142,7 @@
       "Over 18.5"
      ],
      "odds": 1.85,
-     "weight": 477
-    },
-    {
-     "bet": "full.spread.away.10.5",
-     "say": "Louisville +10.5",
-     "about": "handicap",
-     "market": [
-      "223",
-      "hcp=-10.5",
-      "Away (+10.5)"
-     ],
-     "odds": 1.94,
-     "weight": 508
-    },
-    {
-     "bet": "full.away.over.19.5",
-     "say": "Louisville over 19.5 points",
-     "about": "side total",
-     "market": [
-      "228",
-      "total=19.5",
-      "Over 19.5"
-     ],
-     "odds": 1.85,
-     "weight": 540
-    },
-    {
-     "bet": "h1.spread.away.6.5",
-     "say": "Louisville +6.5, first half",
-     "about": "half handicap",
-     "market": [
-      "66",
-      "hcp=-6.5",
-      "Away (+6.5)"
-     ],
-     "odds": 2.0,
-     "weight": 545
-    },
-    {
-     "bet": "full.home.under.31.5",
-     "say": "Auburn under 31.5 points",
-     "about": "side total",
-     "market": [
-      "227",
-      "total=31.5",
-      "Under 31.5"
-     ],
-     "odds": 1.78,
-     "weight": 545
-    },
-    {
-     "bet": "full.spread.away.9.5",
-     "say": "Louisville +9.5",
-     "about": "handicap",
-     "market": [
-      "223",
-      "hcp=-9.5",
-      "Away (+9.5)"
-     ],
-     "odds": 2.0,
-     "weight": 562
-    },
-    {
-     "bet": "h1.spread.away.5.5",
-     "say": "Louisville +5.5, first half",
-     "about": "half handicap",
-     "market": [
-      "66",
-      "hcp=-5.5",
-      "Away (+5.5)"
-     ],
-     "odds": 1.87,
-     "weight": 596
+     "weight": 534
     },
     {
      "bet": "full.away.over.20.5",
@@ -3237,43 +3154,7 @@
       "Over 20.5"
      ],
      "odds": 1.95,
-     "weight": 604
-    },
-    {
-     "bet": "full.home.under.30.5",
-     "say": "Auburn under 30.5 points",
-     "about": "side total",
-     "market": [
-      "227",
-      "total=30.5",
-      "Under 30.5"
-     ],
-     "odds": 1.93,
-     "weight": 612
-    },
-    {
-     "bet": "h1.spread.away.4.5",
-     "say": "Louisville +4.5, first half",
-     "about": "half handicap",
-     "market": [
-      "66",
-      "hcp=-4.5",
-      "Away (+4.5)"
-     ],
-     "odds": 1.84,
-     "weight": 622
-    },
-    {
-     "bet": "full.home.under.29.5",
-     "say": "Auburn under 29.5 points",
-     "about": "side total",
-     "market": [
-      "227",
-      "total=29.5",
-      "Under 29.5"
-     ],
-     "odds": 1.9,
-     "weight": 676
+     "weight": 672
     }
    ],
    "sides": [
@@ -3308,7 +3189,70 @@
    },
    "result": null,
    "final": null,
-   "made": "2026-12-30T00:01+01:00"
+   "made": "2026-12-30T14:11+01:00",
+   "before": [
+    {
+     "bet": "full.spread.away.13.5",
+     "say": "Louisville +13.5",
+     "odds": 1.97
+    },
+    {
+     "bet": "full.spread.away.12.5",
+     "say": "Louisville +12.5",
+     "odds": 2.05
+    },
+    {
+     "bet": "full.spread.away.11.5",
+     "say": "Louisville +11.5",
+     "odds": 1.86
+    },
+    {
+     "bet": "full.spread.away.10.5",
+     "say": "Louisville +10.5",
+     "odds": 1.94
+    },
+    {
+     "bet": "full.away.over.19.5",
+     "say": "Louisville over 19.5 points",
+     "odds": 1.85
+    },
+    {
+     "bet": "h1.spread.away.6.5",
+     "say": "Louisville +6.5, first half",
+     "odds": 2.0
+    },
+    {
+     "bet": "full.home.under.31.5",
+     "say": "Auburn under 31.5 points",
+     "odds": 1.78
+    },
+    {
+     "bet": "full.spread.away.9.5",
+     "say": "Louisville +9.5",
+     "odds": 2.0
+    },
+    {
+     "bet": "h1.spread.away.5.5",
+     "say": "Louisville +5.5, first half",
+     "odds": 1.87
+    },
+    {
+     "bet": "full.home.under.30.5",
+     "say": "Auburn under 30.5 points",
+     "odds": 1.93
+    },
+    {
+     "bet": "h1.spread.away.4.5",
+     "say": "Louisville +4.5, first half",
+     "odds": 1.84
+    },
+    {
+     "bet": "full.home.under.29.5",
+     "say": "Auburn under 29.5 points",
+     "odds": 1.9
+    }
+   ],
+   "picked_before": "Louisville over 16.5 points"
   },
   {
    "id": "401874428",
@@ -3358,7 +3302,7 @@
       "Over 19.5"
      ],
      "odds": 1.76,
-     "weight": 482
+     "weight": 468
     },
     {
      "bet": "h1.spread.away.3.5",
@@ -3371,6 +3315,18 @@
      ],
      "odds": 1.77,
      "weight": 495
+    },
+    {
+     "bet": "full.spread.away.5.5",
+     "say": "Penn State +5.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-5.5",
+      "Away (+5.5)"
+     ],
+     "odds": 1.76,
+     "weight": 521
     },
     {
      "bet": "full.spread.away.3.5",
@@ -3397,18 +3353,6 @@
      "weight": 521
     },
     {
-     "bet": "full.spread.away.5.5",
-     "say": "Penn State +5.5",
-     "about": "handicap",
-     "market": [
-      "223",
-      "hcp=-5.5",
-      "Away (+5.5)"
-     ],
-     "odds": 1.76,
-     "weight": 521
-    },
-    {
      "bet": "full.away.over.20.5",
      "say": "Penn State over 20.5 points",
      "about": "side total",
@@ -3418,7 +3362,7 @@
       "Over 20.5"
      ],
      "odds": 1.81,
-     "weight": 548
+     "weight": 533
     },
     {
      "bet": "full.spread.away.2.5",
@@ -3457,15 +3401,15 @@
      "weight": 633
     },
     {
-     "bet": "full.spread.away.1.5",
-     "say": "Penn State +1.5",
-     "about": "handicap",
+     "bet": "h1.spread.away.1.5",
+     "say": "Penn State +1.5, first half",
+     "about": "half handicap",
      "market": [
-      "223",
+      "66",
       "hcp=-1.5",
       "Away (+1.5)"
      ],
-     "odds": 1.87,
+     "odds": 1.84,
      "weight": 662
     },
     {
@@ -3481,15 +3425,15 @@
      "weight": 662
     },
     {
-     "bet": "h1.spread.away.1.5",
-     "say": "Penn State +1.5, first half",
-     "about": "half handicap",
+     "bet": "full.spread.away.1.5",
+     "say": "Penn State +1.5",
+     "about": "handicap",
      "market": [
-      "66",
+      "223",
       "hcp=-1.5",
       "Away (+1.5)"
      ],
-     "odds": 1.84,
+     "odds": 1.87,
      "weight": 662
     }
    ],
@@ -3525,7 +3469,9 @@
    },
    "result": null,
    "final": null,
-   "made": "2026-12-30T00:01+01:00"
+   "made": "2026-12-30T14:11+01:00",
+   "before": [],
+   "picked_before": "Penn State over 19.5 points"
   },
   {
    "id": "401893030",
@@ -3552,12 +3498,12 @@
    },
    "firm": true,
    "odds": 1.39,
-   "odds_made": 1.4,
+   "odds_made": 1.39,
    "why": [
+    "Capitals let in 2.4 goals, fewer than most",
     "Islanders average 2.7 goals, fewer than most",
     "Bookmakers agree",
-    "Capitals let in 2.6 goals, fewer than most",
-    "42 of 64 similar games went this way"
+    "43 of 64 similar games went this way"
    ],
    "against": [],
    "changes_if": [],
@@ -3575,6 +3521,18 @@
      ],
      "odds": 1.15,
      "weight": 208
+    },
+    {
+     "bet": "reg.home.under.3.5",
+     "say": "Islanders under 3.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "19",
+      "total=3.5",
+      "Under 3.5"
+     ],
+     "odds": 1.39,
+     "weight": 445
     }
    ],
    "sides": [
@@ -3591,13 +3549,13 @@
      ]
     },
     {
-     "won": "20-15",
-     "home": "10-9",
+     "won": "21-15",
+     "home": "11-9",
      "away": "10-6",
      "last": [
+      "L",
+      "L",
       "W",
-      "L",
-      "L",
       "W",
       "W"
      ]
@@ -3635,7 +3593,9 @@
    },
    "result": null,
    "final": null,
-   "made": "2026-12-30T00:01+01:00"
+   "made": "2026-12-30T14:10+01:00",
+   "before": [],
+   "picked_before": "Islanders under 3.5 goals in normal time"
   }
  ],
  "made": "2026-12-29T00:01+01:00",

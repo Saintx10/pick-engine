@@ -415,7 +415,7 @@ def publish(day: str) -> None:
     write = lambda name, x: (PUBLIC / name).write_text(json.dumps(x, ensure_ascii=False, separators=(",", ":")))
     doc, picks = page(day), whole(day)
     dark = json.loads(BADGES.read_text()) if BADGES.exists() else {}
-    hide = ("club_h", "club_a", "standing", "usual", "chance", "chances", "learned", "agree", "own_eyes", "side_h", "side_a")
+    hide = ("club_h", "club_a", "standing", "usual", "chance", "chances", "learned", "agree", "own_eyes", "side_h", "side_a", "before", "picked_before")
     names = json.loads(K.CATALOGUE.read_text())["markets"]
     used = {c["market"][0] for r in picks if r["sport"] == "football" for c in r.get("claims") or []} | {r["market"]["id"] for r in picks if r["sport"] == "football"}
     said = {(r["sport"], z) for r in picks for z in [r["market"]["id"], *(c["market"][0] for c in r.get("claims") or [])]}
@@ -438,7 +438,7 @@ def publish(day: str) -> None:
                                "result": "lost" if "lost" in got else None if None in got else "void" if set(got) == {"void"} else "won"} if fifty else None})
     (PUBLIC / "claims").mkdir(exist_ok=True)                          # how every claim turned out, to mark the slips people kept
     for x in today[:30]:
-        write(f"claims/{x}.json", {r["id"]: {"final": r["final"], "claims": {c["bet"]: c["result"] for c in r.get("claims") or [] if c.get("result")}} for r in everything(x) if r["final"] or r["result"] == "void"})
+        write(f"claims/{x}.json", {r["id"]: {"final": r["final"], "claims": {c["bet"]: c["result"] for c in [{"bet": r["bet"], "result": r["result"]}, *(r.get("before") or []), *(r.get("claims") or [])] if c.get("result")}} for r in everything(x) if r["final"] or r["result"] == "void"})
     write("results.json", {"days": [d for d in days if d["picks"]]})
     BADGES.write_text(json.dumps(dict(sorted(dark.items())), indent=0))
 
