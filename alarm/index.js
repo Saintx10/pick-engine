@@ -1,5 +1,5 @@
 // THE ALARM: GitHub's own timers can be hours late, so Cloudflare wakes the brain on the minute. It does nothing else.
-// 00:10 and 09:10 Lagos: the brain's run (at 00:10 on the first and third Monday of a month it studies everything again afterwards).
+// 00:10 and 07:45 Lagos: the brain's run (at 00:10 on the first and third Monday of a month it studies everything again afterwards).
 // Every 15 minutes: a match about to start gets its final look. Every half hour while a match has just ended or is about to begin:
 // results and fresh prices. In the quiet hours, prices every two hours. (The robot has 2,000 minutes a month.)
 // Every 5 minutes: a knock on the profile server (functions/api, "tick"), which marks slips and sends the alerts. If the owner asked
@@ -36,7 +36,7 @@ export default {
   fetch: (request, env) => env.ASSETS.fetch(request),
   async scheduled(event, env) {
     if (event.cron === "10 23 * * *") return start(env, "brain.yml", { study: study(event.scheduledTime) ? "yes" : "no" });
-    if (event.cron === "10 8 * * *") return start(env, "brain.yml");
+    if (event.cron === "45 6 * * *") return start(env, "brain.yml");
     if (event.cron === "*/5 * * * *") {
       let wake = false;
       for (let i = 0, sent = 99; i < 10 && sent >= 30; i++) {           // a morning with many phones takes more than one knock

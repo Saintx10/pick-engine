@@ -102,7 +102,7 @@ What goes out to phones is squeezed by `build.mjs` (Cloudflare runs it before ea
 The owner's app is `desk/`, a Cloudflare Pages project of its own on its own address, with one password and no way in from Nod. `people/desk.js` is what it knows:
 counts per day (never who), whether everything is running, and what may be done. Nod tells it things through `public/js/pulse.js`.
 
-Cloudflare (`alarm/index.js`, `wrangler.jsonc`) starts the night run at 00:10 and 09:10 Lagos and the final looks on time. GitHub's own
+Cloudflare (`alarm/index.js`, `wrangler.jsonc`) starts the night run at 00:10 and 07:45 Lagos and the final looks on time. GitHub's own
 timers are only a backup: they can be hours late. `app/build.sh` must stay: Cloudflare runs it before every deploy.
 
 ## Run

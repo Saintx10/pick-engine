@@ -1,6 +1,7 @@
 """THE OTHER SPORTS, every day: find the games, think, price, pick, mark. What brain/run.py does for football.
 
-A game is picked as soon as it is on sale. Games up to eight in the morning belong to the night before: that is when America plays.
+A game is picked once it is on sale and last night's games are over: what a team did last night, and whether it played at all, matters.
+Games up to eight in the morning belong to the night before: that is when America plays.
 Every pick is kept in store/games/picks/<day>.json and never changed.
 """
 from __future__ import annotations
@@ -28,17 +29,19 @@ DAWN = 8
 
 # ------------------------------------------------------------------ what is on, and what it costs
 def fixtures(sport: str, now: pd.Timestamp, until: pd.Timestamp) -> list[dict]:
-    """Every game that starts between now and then, from the same pages its history came from"""
-    out = {}
+    """Every game that starts between now and then, from the same pages its history came from. While last night's games are still
+    going, only those of the night itself: the next ones wait until everything before them is known."""
+    out, going, dawn = {}, False, until - pd.Timedelta(days=1)
     days = pd.date_range((now - pd.Timedelta(hours=14)).date(), until.date())
     for lg, (slug, extra, *_) in G.SPORTS[sport]["leagues"].items():
         for d in ([days[0]] if sport == "tennis" else days):                  # a tennis page holds the whole tournament
             rows, who = G.rows(get(f"{G.ESPN}/{slug}/scoreboard?dates={d:%Y%m%d}&limit=400{extra}"), sport, lg)
             for r in rows:
                 ko = pd.Timestamp(r["ko"]).tz_convert(TZ)
+                going |= sport != "tennis" and ko < dawn and (r["state"] == "in" or r["state"] == "pre" and r["status"] == "STATUS_SCHEDULED" and now - ko < pd.Timedelta(hours=3))
                 if r["state"] == "pre" and r["status"] == "STATUS_SCHEDULED" and r["timed"] and now < ko < until:
                     out[r["id"]] = {**r, "ko": ko, "sport": sport, "h": who[r["home"]], "a": who[r["away"]]}
-    return list(out.values())
+    return [r for r in out.values() if not going or r["ko"] < dawn]
 
 
 def shelf(sport: str) -> list[dict]:
@@ -126,9 +129,14 @@ def catalogue(sport: str, games: list[dict]) -> dict:
 
 
 # ------------------------------------------------------------------ thinking
+def night(ko: pd.Timestamp) -> pd.Timestamp:
+    """The day a game belongs to, counted exactly as in the history (games.load): a night's games are one day, wherever they are played"""
+    return (ko.tz_convert("UTC").tz_localize(None) - pd.Timedelta(hours=9)).normalize()
+
+
 def think(sport: str, fx: list[dict], d: pd.DataFrame) -> list[dict]:
     """Every game through every mind, then one pick each, with the case for and against it"""
-    today = min(r["ko"] for r in fx).tz_convert("UTC").tz_localize(None).normalize()
+    today = night(min(r["ko"] for r in fx))
     f = pd.DataFrame([{**{k: r.get(k) for k in ("id", "comp", "season", "post", "neutral", "home", "away", "bo")}, **heard(r)} for r in fx])
     net, comps = S.minds(sport)
     d = d[d.day < today - pd.Timedelta(days=0)] if sport != "tennis" else d
@@ -248,7 +256,7 @@ def argue(sport, r, q, name, push, past, H, W, kin, b) -> dict:
                 return None, None                                            # says nothing either way
             return f"{show} won {'all' if n == len(x) else n or 'none'} of the last {len(x)}", (n * 2 > len(x)) == ((k == "home") == (q["up"] if q["var"] in "mh" else not q["up"]))
         if k == "rest":
-            z = [(pd.Timestamp(r["ko"].tz_convert("UTC").date()) - lately(H, s, 1).day.iloc[-1]).days if len(lately(H, s, 1)) else None for s in (r["home"], r["away"])]
+            z = [(night(r["ko"]) - lately(H, s, 1).day.iloc[-1]).days if len(lately(H, s, 1)) else None for s in (r["home"], r["away"])]
             if None in z or z[0] == z[1]:
                 return None, None
             t = [n for n, s in zip((name["h"], name["a"]), z) if s <= 1]
@@ -302,7 +310,7 @@ def pick(day: str, fresh: bool = True, only: list | None = None) -> int:
             fx = [r for r in fx if r.get("prices")]
             if fresh and fx:
                 catalogue(sport, sorted(fx, key=lambda r: -len(r["prices"]))[:2])      # a market never seen before joins the list
-            new = think(sport, fx, G.load(sport, fresh=fresh)[0]) if fx else []
+            new = think(sport, fx, G.load(sport, fresh=True)[0]) if fx else []
             injured(sport, new)
             for r in new:
                 doc(r["kickoff"][:10])["picks"].append(r)

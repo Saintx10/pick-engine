@@ -276,7 +276,7 @@ def load(sport: str, fresh: bool = False) -> tuple[pd.DataFrame, dict]:
         new["ko"] = pd.to_datetime(new.ko, utc=True)
     if fresh:
         held = max(last, new.ko.max()) if len(new) else last
-        got, w = lately(sport, max(held.date() - timedelta(days=3), datetime.now(timezone.utc).date() - timedelta(days=10)))
+        got, w = lately(sport, max(held.date() - timedelta(days=3), datetime.now(timezone.utc).date() - timedelta(days=60)))
         who |= w
         new = pd.concat([new, got]) if len(new) else got
         new = new[~new.id.isin(d.id)].drop_duplicates("id", keep="last").sort_values(["ko", "id"])

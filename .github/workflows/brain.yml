@@ -1,11 +1,11 @@
 name: The brain, every night
 # Started on time by the alarm on Cloudflare (alarm/index.js); the timers below are only a backup, because GitHub's can be hours late.
-# 00:10 Lagos: collect, grade, pick the day. 09:10 Lagos: the same again, for late prices and matches (picks already made never change).
+# 00:10 Lagos: collect, grade, pick the day. 07:45 Lagos: the same again, now that the American night is over (picks already made never change).
 # The first and third Monday of a month: when the day's picks are out, it studies everything again from the start, with the new matches in it.
 on:
   schedule:
     - cron: "10 23 * * *"
-    - cron: "10 8 * * *"
+    - cron: "45 6 * * *"
   workflow_dispatch:
     inputs:
       study: {description: "study everything again afterwards (yes/no)", default: "no"}
