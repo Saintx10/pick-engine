@@ -1930,8 +1930,8 @@
     "h": [],
     "a": []
    },
-   "result": null,
-   "final": null,
+   "result": "won",
+   "final": "38-16",
    "made": "2026-12-29T00:02+01:00"
   },
   {
@@ -2342,7 +2342,8 @@
       "Over 1.5"
      ],
      "odds": 1.19,
-     "weight": 170
+     "weight": 170,
+     "result": "won"
     },
     {
      "bet": "reg.away.under.4.5",
@@ -2354,7 +2355,8 @@
       "Under 4.5"
      ],
      "odds": 1.27,
-     "weight": 186
+     "weight": 186,
+     "result": "lost"
     },
     {
      "bet": "reg.away.under.3.5",
@@ -2366,7 +2368,8 @@
       "Under 3.5"
      ],
      "odds": 1.64,
-     "weight": 407
+     "weight": 407,
+     "result": "lost"
     },
     {
      "bet": "reg.home.over.2.5",
@@ -2378,7 +2381,8 @@
       "Over 2.5"
      ],
      "odds": 1.6,
-     "weight": 421
+     "weight": 421,
+     "result": "lost"
     }
    ],
    "sides": [
@@ -2445,8 +2449,8 @@
      }
     ]
    },
-   "result": null,
-   "final": null,
+   "result": "lost",
+   "final": "2-5",
    "made": "2026-12-29T00:01+01:00"
   },
   {
@@ -3625,5 +3629,5 @@
   }
  ],
  "made": "2026-12-29T00:01+01:00",
- "priced": "2026-12-30T06:30+01:00"
+ "priced": "2026-12-30T07:00+01:00"
 }
