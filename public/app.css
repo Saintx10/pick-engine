@@ -4,7 +4,7 @@
 
 /* THE LOOK. Green, red and grey mean one thing everywhere: how a pick stands. A world only changes what is around them:
    its colours, its sky (--sky, behind everything) and the shape of its globe (--globe, drawn by js/orb.js). js/look.js puts the world and the mode on <html>. */
-:root { --pad: 1rem; --bar: 5rem; --sky: none; --globe: globe;
+:root { --mark: nod; --pad: 1rem; --bar: 5rem; --sky: none; --globe: globe;
   color-scheme: dark; --good: #2ee58f; --bad: #ff5862; --off: #7d878e; --shade: rgb(0 0 0 / .72);
   --bg: #000; --panel: #0f1214; --lift: #171b1e; --raise: #262d31; --edge: #1e2427; --mute: #465057; --calm: #5d686f; --ink: #f2f6f8; --soft: #929ca3; --act: #f2f6f8; --on: #000; --orb: #eef4f8; --orb2: var(--orb); }
 [data-theme=eclipse] { --globe: eclipse; --bg: #0b0604; --panel: #1b110b; --lift: #251810; --raise: #402817; --edge: #352116; --mute: #7a5b48; --calm: #b5652f; --ink: #fdf3ea; --soft: #c6ab99; --act: #ffb970; --on: #1d0e04; --orb: #ffd9a3; --orb2: #ff7a33; --off: #a3968d; --bad: #ff6b70;

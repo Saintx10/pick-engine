@@ -18,6 +18,7 @@ import * as Sound from "./sound.js";
 import { Orb } from "./orb.js";
 import "./lib/number-flow.js";
 
+export const MARK = "nod";                    // build.mjs puts the release's own mark here and in app.css
 const $ = (s, e = document) => e.querySelector(s), main = $("#main"), sheet = $("#sheet"), tour = $("#guide"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches, smooth = calm ? "auto" : "smooth";
 const SCREENS = [...BASE, ...Folk.SCREENS];
 // the five places. Two of them hold more than one screen: those get a switch at the top, and remember which side you were on
