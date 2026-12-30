@@ -1,5 +1,5 @@
 // The profile server, tried like a stranger would try it. Needs a local copy running: tests/people.sh
-import test from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs"; import http from "node:http"; import crypto from "node:crypto"; import { DatabaseSync } from "node:sqlite"; import { daily, morning, news } from "../people/alerts.js";
+import test from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs"; import http from "node:http"; import crypto from "node:crypto"; import { DatabaseSync } from "node:sqlite"; import { daily, morning, news } from "../people/alerts.js"; import { fair, rating } from "../people/folk.js"; import { heard } from "../people/desk.js";
 const B = process.env.NOD || "http://localhost:8799", board = JSON.parse(fs.readFileSync(process.env.BOARD || "public/board.json"));
 const key = (n) => n.toString(16).padStart(64, "0"), tag = Date.now().toString(36).slice(-5);
 class P { constructor(n) { this.n = `${n}_${tag}`; } async ask(m, path, body, h = {}) { const r = await fetch(`${B}/api/${path}`, { method: m, headers: { ...(body ? { "Content-Type": "application/json" } : {}), ...(this.c ? { Cookie: this.c } : {}), ...h }, body: body && JSON.stringify(body) }); const s = r.headers.get("set-cookie"); if (s) { this.set = s; this.c = s.split(";")[0]; } return { s: r.status, ...(await r.json()) }; } get(p) { return this.ask("GET", p); } post(p, b = {}) { return this.ask("POST", p, b); } }
@@ -105,4 +105,52 @@ test("alerts: the morning, once, at eight, to those who want it", async () => {
 test("alerts go only to the browsers' own services", async () => {
   const { known } = await import("../people/push.js"); for (const u of ["https://fcm.googleapis.com/fcm/send/x", "https://jmt17.google.com/fcm/send/x", "https://updates.push.services.mozilla.com/wpush/v2/x", "https://web.push.apple.com/x", "https://db5p.notify.windows.com/w/?token=x"]) assert.ok(known(u), u);
   for (const u of ["http://fcm.googleapis.com/x", "https://evil.example/fcm.googleapis.com", "https://fcm.googleapis.com.evil.example/x", "https://drive.google.com/x", "https://127.0.0.1/x", "nope"]) assert.ok(!known(u), u);
+});
+
+const file = () => { const dir = `${fs.readFileSync("/tmp/nod-try", "utf8").trim()}/v3/d1/miniflare-D1DatabaseObject`, db = new DatabaseSync(`${dir}/${fs.readdirSync(dir).find((f) => /^[0-9a-f]+\.sqlite$/.test(f))}`); db.exec("PRAGMA busy_timeout = 5000"); return db; };
+test("the rating: what the odds expected is 6, and it takes a lot to leave it", () => {
+  const run = (l) => rating(l.reduce((a, [o, w]) => { const p = fair(o, 1); a[w ? "won" : "lost"]++; a.e += p; a.v += p * (1 - p); return a; }, { won: 0, lost: 0, e: 0, v: 0 })), of = (n, o, w) => [...Array(n)].map((_, i) => [o, i < w]);
+  assert.equal(run(of(2, 2, 2)), null); assert.ok(Math.abs(run(of(100, 2, 47)) - 6) < .2); assert.ok(run(of(3, 1.3, 3)) < 7.5, "three safe ones aren't greatness"); assert.ok(run(of(5, 100, 0)) > 5, "missing long shots costs little"); assert.ok(run(of(5, 1.3, 0)) < 3); assert.ok(run(of(40, 2, 28)) > run(of(8, 2, 6))); assert.ok(run(of(200, 1.5, 200)) <= 10 && run(of(200, 1.5, 0)) >= 1);
+});
+test("everybody's slips, who picks best, and nobody throws their misses away", async () => {
+  const db = file(), g = new P("Gia"), h = new P("Hugo"), z = new P("z"); for (const p of [g, h]) await p.post("join", { name: p.n, key: key(1) }); const a = (await g.post("slips", { legs: legs(2) })).slip;
+  let l = (await h.get("latest")).slips.find((s) => s.sid === a.sid); assert.equal(l.by, g.n); assert.equal(l.nods, 0); assert.equal(l.user, undefined); assert.equal((await g.get("latest")).slips.some((s) => s.sid === a.sid), false, "your own aren't news to you"); assert.ok((await z.get("latest")).slips.some((s) => s.sid === a.sid), "a stranger may look");
+  // three finished ones: a rating. One is thrown away: gone from sight, still in the rating
+  const id = db.prepare("SELECT id FROM users WHERE name = ?").get(g.n).id, old = (i, st, o) => { const sid = crypto.randomBytes(5).toString("hex"); db.prepare("INSERT INTO slips (id, user, day, made, odds, legs, bets, proved, state, fair) VALUES (?, ?, '2026-12-20', ?, ?, ?, ?, 1, ?, ?)").run(sid, id, Date.now() - 6 * 864e5 - i, o, JSON.stringify([{ id: `${i}`, bet: "x", say: "x", odds: o, home: "A", away: "B", kickoff: "2026-12-20T15:00+01:00", result: st }]), `t${i}${tag}`, st, fair(o, 1)); return sid; };
+  const bad = old(1, "lost", 1.5); old(2, "won", 3); assert.equal((await h.get(`u/${g.n}`)).person.rating, null); assert.equal((await h.get(`u/${g.n}`)).person.toRate, 1); old(3, "lost", 2); const r = (await h.get(`u/${g.n}`)).person; assert.ok(r.rating > 1 && r.rating < 10); assert.equal((await g.get("me")).me.rating, r.rating); assert.equal((await h.get("best")).people.find((p) => p.name === g.n).rating, r.rating);
+  assert.equal((await g.post("drop", { sid: bad })).counts, true); assert.equal((await g.get(`s/${bad}`)).s, 404); assert.ok(!(await g.get("slips")).slips.some((s) => s.sid === bad)); assert.equal((await h.get(`u/${g.n}`)).person.rating, r.rating); assert.equal((await h.get(`u/${g.n}`)).person.lost, 2);
+  await g.post("set", { hidden: true }); assert.ok(!(await h.get("latest")).slips.some((s) => s.by === g.n)); assert.ok(!(await h.get("best")).people.some((p) => p.name === g.n)); assert.equal((await h.get(`u/${g.n}`)).person.rating, null); await g.post("set", { hidden: false });
+  // a nod: once each, never your own, and taken back
+  assert.equal((await z.post("nod", { sid: a.sid, on: true })).s, 401); assert.equal((await g.post("nod", { sid: a.sid, on: true })).s, 400); assert.equal((await h.post("nod", { sid: a.sid, on: true })).nods, 1); assert.equal((await h.post("nod", { sid: a.sid, on: true })).nods, 1); l = (await h.get(`s/${a.sid}`)).slip; assert.equal(l.nodded, true); assert.match((await g.get("notes")).notes[0].title, /gave you a nod/); assert.equal((await h.post("nod", { sid: a.sid, on: false })).nods, 0); assert.equal((await h.post("nod", { sid: "0000000000", on: true })).s, 404);
+  assert.equal((await g.post("drop", { sid: a.sid })).counts, false); db.close();
+});
+test("messages: only to people you follow or who follow you, and nobody can be pestered", async () => {
+  const [i, j, k] = ["Ina", "Jude", "Kay"].map((n) => new P(n)); for (const p of [i, j, k]) await p.post("join", { name: p.n, key: key(1) }); const say = (a, b, text) => a.post("write", { to: b.n, text });
+  assert.equal((await new P("z").get("chats")).s, 401); assert.equal((await say(i, j, "hi")).s, 403); assert.equal((await i.get(`chat/${j.n}`)).why, "follow"); await i.post("follow", { name: j.n, on: true });
+  assert.equal((await say(i, j, "  <b>hi</b>\n\n\n\nthere ")).s, 200); assert.equal((await say(i, j, " ")).s, 400); assert.equal((await say(i, j, "x".repeat(501))).s, 400); assert.equal((await say(i, i, "me")).s, 400); assert.equal((await say(i, { n: "nobody_xx" }, "hi")).s, 404);
+  await say(i, j, "two"); await say(i, j, "three"); const no = await say(i, j, "four"); assert.equal(no.s, 403); assert.match(no.error, /answer/);
+  assert.equal((await j.get("me")).me.mail, 3); let c = (await j.get("chats")).chats; assert.equal(c[0].with, i.n); assert.equal(c[0].fresh, 3); assert.equal((await i.get(`chat/${j.n}`)).said.at(-1).seen, false); const t = await j.get(`chat/${i.n}`); assert.equal(t.said[0].text, "<b>hi</b>\n\nthere"); assert.equal(t.said[0].mine, false); assert.equal((await j.get("me")).me.mail, 0); assert.equal((await i.get(`chat/${j.n}`)).said.at(-1).seen, true);
+  assert.equal((await say(j, i, "hello")).s, 200); assert.equal((await say(i, j, "four")).s, 200);
+  assert.deepEqual((await k.get(`chat/${i.n}`)).said, [], "nobody reads another's"); assert.equal((await k.get("chats")).chats.length, 0);
+  // a slip sent is in the conversation; one that was removed says so
+  const s = (await i.post("slips", { legs: legs(1, 1) })).slip; await i.post("send", { sid: s.sid, to: [j.n] }); let last = (await j.get(`chat/${i.n}`)).said.at(-1); assert.equal(last.slip, s.sid); assert.equal(last.legs, 1); await i.post("drop", { sid: s.sid }); last = (await j.get(`chat/${i.n}`)).said.at(-1); assert.equal(last.legs, null);
+  // messages switched off: only those already talking go on
+  await j.post("set", { dm: false }); assert.equal((await j.get("me")).me.dm, false); assert.equal((await j.get("me")).me.hidden, false); await k.post("follow", { name: j.n, on: true }); assert.equal((await say(k, j, "hey")).s, 403); assert.equal((await say(i, j, "still here")).s, 200);
+  // reported: the owner gets what they wrote, and only that. Blocked: silence both ways
+  assert.equal((await j.post("report", { name: i.n, why: "Asking for money" })).s, 200); const db = file(), r = db.prepare("SELECT * FROM reports ORDER BY made DESC LIMIT 1").get(); assert.equal(r.why, "Asking for money"); assert.ok(r.said.includes("still here") && !r.said.includes("hello")); db.close();
+  await j.post("block", { name: i.n, on: true }); assert.equal((await say(i, j, "hey")).s, 404); assert.equal((await say(j, i, "hey")).s, 404); assert.equal((await i.get("chats")).chats.length, 0); assert.equal((await i.get(`chat/${j.n}`)).s, 404);
+  await i.post("delete", { key: key(1) }); const e = file(); assert.equal(e.prepare("SELECT count(*) n FROM msgs WHERE a NOT IN (SELECT id FROM users) OR b NOT IN (SELECT id FROM users)").get().n, 0); e.close();
+});
+test("alerts: a message, and a new slip from somebody you follow, but not every slip", async () => {
+  const m = new P("Mo"), n = new P("Nia"), ph = await new Phone().on(); for (const p of [m, n]) await p.post("join", { name: p.n, key: key(1) }); await n.get("tick"); await wait(300); await n.post("alerts", { sub: ph.sub(), prefs: { fifty: false, six: false } }); await n.post("follow", { name: m.n, on: true });
+  await m.post("slips", { legs: legs(2) }); let a = await ph.hears(1); assert.equal(a.title, `${m.n} has a new slip`); assert.match(a.url, /#\/s\//); await m.post("slips", { legs: legs(1, 1) }); await wait(500); assert.equal(ph.got.length, 1);
+  await m.post("write", { to: n.n, text: "Take the under" }); a = await ph.hears(2); assert.equal(a.title, m.n); assert.equal(a.body, "Take the under"); assert.equal(a.url, `/#/chat/${m.n}`); assert.ok(!(await n.get("notes")).notes.some((x) => x.body === "Take the under")); ph.srv.close();
+});
+test("a slip brought along with every result on it gets its verdict", async () => {
+  const o = new P("Ola"); await o.post("join", { name: o.n, key: key(1) }); const l = (id, result) => ({ id, bet: "x", say: "x", odds: 2, home: "A", away: "B", kickoff: "2026-12-26T15:00+01:00", sport: "football", result }); await o.post("old", { slips: [{ day: "2026-12-26", legs: [l("1", "won"), l("2", "won")] }, { day: "2026-12-26", legs: [l("1", "won"), l("3", "lost")] }] });
+  assert.deepEqual((await o.get("slips")).slips.map((s) => s.state).sort(), ["lost", "won"]);
+});
+test("what is counted about a phone: known things only, cleaned, never tied together", () => {
+  const w = heard({ what: ["open", "zzz"], screen: "card", phone: { make: "Samsung<script>", model: "SM-A155F", system: "Android 14", browser: "Chrome", from: "evil" } }, { country: "NG", region: "Lagos", city: "Ikeja" }); assert.ok(w.includes("place:NG|Lagos|Ikeja") && w.includes("make:Samsungscript") && w.includes("model:SM-A155F") && w.includes("screen:card") && w.includes("land:NG")); assert.ok(!w.some((x) => /zzz|evil|</.test(x)));
+  assert.deepEqual(heard({ what: ["slip"], phone: { make: "x" } }, { country: "NG" }), ["slip"], "a place is counted once a day, with the first opening"); assert.deepEqual(heard({ screen: "nowhere" }), []); assert.deepEqual(heard({}), []);
 });

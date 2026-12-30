@@ -1,6 +1,6 @@
 // THE SCREENS. Each is a name, an icon and a function that draws it. To add a feature: write one, add it to the list at the bottom.
 import { esc, line, odds, plural, day, stand, slipStand, badge, versus, store, toast, names, brief, icon, mixed, when, SPORTS, phoneOS } from "./ui.js";
-import { cut, total, sorts, only, kindHTML, none } from "./tailor.js";
+import { blend, total, sorts, kindHTML, none } from "./tailor.js";
 import { leg } from "./names.js";
 import { climb } from "./climb.js";
 import { strip as tip, unsafe, who } from "./nudge.js";
@@ -21,8 +21,13 @@ function today(b) {
   const top = one ? `<a class="hero ${tone}" href="#/match/${esc(fifty[0].p.id)}/${esc(fifty[0].c.bet)}"><canvas data-orb="${tone}" aria-hidden="true"></canvas><p class="label">One Fifty</p><p class="state ${tone}${one.on && !one.over ? " on" : ""}">${esc(!one.on && !one.over ? when(fifty[0].p) : one.word)}</p><h1>${esc(brief(fifty[0].p, fifty[0].c.say))}</h1><p class="quiet match-line">${versus(fifty[0].p, one)}</p>${cost}</a>`
     : s ? `<section class="hero ${tone}"><canvas data-orb="${tone}" aria-hidden="true"></canvas><p class="label">One Fifty</p><p class="state ${tone}${s.on && !s.over ? " on" : ""}">${esc(s.word)}</p><ul class="duo">${fifty.map(({ p, c }) => line(p, c, true, true)).join("")}</ul>${cost}</section>`
     : `<section class="hero off"><canvas data-orb="off" aria-hidden="true"></canvas><p class="label">One Fifty</p><h1>${making ? "Being chosen" : "None today"}</h1><p class="quiet">${making ? "Back in a few minutes" : "Nothing was good enough"}</p></section>`;
-  return `<div class="page duo-col"><div class="col stick">${top}${tip()}</div><div class="col"><h2 class="head">The Six<span class="pips">${[0, 1, 2, 3, 4, 5].map((i) => `<i class="${six[i] ? how(six[i]).tone : "none"}"></i>`).join("")}</span></h2>
+  return `<div class="page duo-col"><div class="col stick">${top}${riding(b)}${tip()}</div><div class="col"><h2 class="head">The Six<span class="pips">${[0, 1, 2, 3, 4, 5].map((i) => `<i class="${six[i] ? how(six[i]).tone : "none"}"></i>`).join("")}</span></h2>
     ${six.length < 6 ? `<p class="quiet note">${making ? "Being chosen now." : `${six.length ? `Only ${six.length} today. ` : ""}Nothing else was good enough.`}</p>` : ""}${six.length ? `<ul class="panel list">${six.map(({ p, c }) => line(p, c, mixed(six.map((x) => x.p)), true)).join("")}</ul>` : ""}${law(b)}${phone()}</div></div>`;
+}
+// your own slips that are still in play, the nearest to its end first
+function riding(b) {
+  const l = slips.get().filter((s) => s.day <= b.day).slice(0, 20).map((s) => { const legs = legsOf(b, s); return { s, legs, t: slipStand(legs.map((x) => x.s)) }; }).filter((x) => !x.t.over && x.legs.some((z) => !z.s.over)).sort((x, y) => y.t.on - x.t.on).slice(0, 3);
+  return l.length ? `<h2 class="head">Your slips</h2><ul class="panel rows">${l.map(({ s, legs, t }) => { const done = legs.filter((x) => x.s.over && x.s.tone === "good").length, next = legs.filter((x) => !x.s.over && !x.s.on)[0]; return `<li><a class="row ride" href="${s.sid ? `#/s/${esc(s.sid)}` : "#/history"}"><span class="grow"><b class="${t.on ? t.tone : ""}">${t.on ? `${done} of ${legs.length} landed` : plural(legs.length, "match", "matches")}</b><small>${legs.some((x) => x.s.on && !x.s.over) ? "Playing now" : next ? `Next at ${when(next.p)}` : "Waiting for the result"}</small></span><span class="price ${t.on ? t.tone : ""}">${odds(s.odds)}</span>${stripOf(legs)}</a></li>`; }).join("")}</ul>` : "";
 }
 // on the website only: where to get the app
 const phone = () => (who.site ? `<section class="panel getbox"><img src="/icon.svg" alt="" width="48" height="48"><p><b>Nod on your phone</b><small>${phoneOS === "ios" ? "On your Home Screen, in one tap" : "Free, for Android"}</small></p><button class="mini" data-do="get">Get it</button></section>` : "");
@@ -30,12 +35,12 @@ const phone = () => (who.site ? `<section class="panel getbox"><img src="/icon.s
 /* ---------- Tailor: the odds, and which sport ---------- */
 const T = { odds: 0, slip: null, shared: false };                      // nothing is chosen until you choose
 const QUICK = [2, 3, 5, 10, 20, 50, 100, 500];
-const made = (b) => (T.odds && sorts.get() ? cut(only(b.picks, sorts.get()), T.odds) : null), ready = (b) => { if (!T.slip) T.slip = made(b); };
+const made = (b) => (T.odds && sorts.any() ? blend(b.picks, sorts.get(), T.odds) : null), ready = (b) => { if (!T.slip) T.slip = made(b); };
 export const slipKey = (s) => `${s.day}|${s.legs.map((l) => `${l.id}.${l.bet}`).sort().join()}`;
 const same = (a, b) => slipKey(a) === slipKey(b);
 const asSlip = (b) => ({ day: b.day, odds: T.slip.odds, legs: T.slip.legs.map(({ m, c }) => leg(m, c.bet)) });
 export function slipHTML(b) {
-  const s = T.slip; if (!s) return T.odds ? nothing("Which sport?", "Choose one, or a mix of them all, and Nod makes the slip.") : nothing("Pick your odds", "Tap a number or type your own, and Nod makes the slip.");
+  const s = T.slip; if (!s) return T.odds ? nothing("Which sport?", "Tap one or more, and Nod makes the slip.") : nothing("Pick your odds", "Tap a number or type your own, and Nod makes the slip.");
   if (!s.legs.length) return nothing(...(b.picks.some((p) => Date.parse(p.kickoff) > Date.now() + 5 * 60e3) ? none() : ["All played", "New matches at midnight"]));
   const kept = store.get("slips", []).some((x) => same(x, asSlip(b)));
   return `<h2 class="head">${T.shared ? "Shared with you" : s.far ? "The closest it gets" : plural(s.legs.length, "match", "matches")}<b><number-flow id="total" data-value="${s.odds}"></number-flow></b></h2><ul class="panel list">${s.legs.map(({ m, c }) => line(m, { ...c, result: c.result ?? null }, mixed(s.legs.map((l) => l.m)))).join("")}</ul>
@@ -49,7 +54,7 @@ function tailor(b) {
 }
 export const tailorDoes = {
   odds(b, v) { const n = typeof v === "number" ? v : parseFloat(String(v).replace(/,/g, ".").replace(/[^\d.]/g, "")); if (!(n >= 1.3)) return false; T.odds = Math.min(n, 1e5); T.shared = false; T.slip = made(b); return true; },
-  kind(b, k) { sorts.set(k); if (!T.shared) T.slip = made(b); },           // a slip someone sent stays as it was sent
+  kind(b, k) { sorts.flip(k); if (!T.shared) T.slip = made(b); },           // a slip someone sent stays as it was sent
   value: () => T.odds, fresh() { if (!T.shared) T.slip = null; },
   has: () => !!T.slip?.legs.length, slip: (b) => asSlip(b),
   keep(b) { return keepSlip(asSlip(b)); },

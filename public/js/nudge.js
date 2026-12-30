@@ -14,7 +14,7 @@ export const rest = (k) => put({ [`${k}Off`]: today() });                       
 /* ---------- the words ---------- */
 const shut = `<button class="round shut" data-do="shut" aria-label="Close">${icon.shut}</button>`, later = `<div class="links"><button class="link" data-do="shut">Not now</button></div>`;
 const why = (l) => `<ul class="why">${l.map(([i, b, s]) => `<li>${icon[i]}<span><b>${b}</b><small>${s}</small></span></li>`).join("")}</ul>`;
-const KEEP = ["history", "Keep your slips", "New phone or lost phone, sign in and they're all there"], REASONS = [KEEP, ["people", "See what your mates are on", "Follow them, and send them yours in one tap"], ["good", "Build your record", "What landed and what missed, next to your name"]];
+const KEEP = ["history", "Keep your slips", "New phone or lost phone, sign in and they're all there"], REASONS = [KEEP, ["people", "See what others are on", "Follow them, message them, send them yours"], ["star", "Get your rating", "Out of 10, from the slips you land and miss"]];
 const join = (saved) => `${shut}<h1>${saved ? "Saved on this phone only" : "Make your profile"}</h1><p class="quiet">${saved ? "Clear your browser or lose the phone, and it's gone. A profile keeps it for you." : "Nod is better with your name on it."}</p>${why(saved ? REASONS.slice(1) : REASONS)}<button class="btn" data-do="ask-join">Create my profile</button><p class="fine">Free. Just a name and a password. No email, no phone number.</p>${later}`;
 export function appHTML(install, asking) {
   const no = asking ? later : "", x = `${shut}<img class="app" src="/icon.svg" alt="">`;
@@ -39,6 +39,6 @@ export function welcome(install) { if (!wants.app() || times("app").at === today
 const tip = (k, pic, name, say, go, does) => `<section class="panel tip">${pic}<p><b>${name}</b><small>${say}</small></p><button class="mini" data-do="${does}">${go}</button><button class="put" data-do="tip-off" data-k="${k}" aria-label="Not now">${icon.shut}</button></section>`;
 export function strip() {
   const k = ["join", "app"].find((x) => wants[x]() && today() - (get()[`${x}Off`] || 0) >= REST); if (!k) return "";
-  return k === "join" ? tip(k, `<span class="faces">${["tobi", "kemi"].map((n) => face(n)).join("")}</span>`, "Make your profile", "Keep your slips, follow your mates", "Join", "ask-join") : tip(k, `<img src="/icon.svg" alt="" width="40" height="40">`, "Get the Nod app", phoneOS === "ios" ? "On your Home Screen, in one tap" : "Free, and smaller than a photo", "Get it", "get");
+  return k === "join" ? tip(k, `<span class="faces">${["tobi", "kemi"].map((n) => face(n)).join("")}</span>`, "Make your profile", "Get a rating, follow people, ask for tips", "Join", "ask-join") : tip(k, `<img src="/icon.svg" alt="" width="40" height="40">`, "Get the Nod app", phoneOS === "ios" ? "On your Home Screen, in one tap" : "Free, and smaller than a photo", "Get it", "get");
 }
 export const unsafe = (n) => (n && !who.me() ? `<section class="panel tip"><p><b>${n === 1 ? "This slip is" : `These ${plural(n, "slip")} are`} on this phone only</b><small>A profile keeps ${n === 1 ? "it" : "them"} safe</small></p><button class="mini" data-do="ask-join">Keep ${n === 1 ? "it" : "them"}</button></section>` : "");

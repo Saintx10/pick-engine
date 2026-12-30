@@ -2,14 +2,16 @@
 import { store, icon, SPORTS } from "./ui.js";
 export const FLOOR = 1.3;
 
-// WHICH SPORT a slip is made of: one of them, or a mix of them all. Asked the first time, kept on this phone, changed any time.
-export const KINDS = { ...SPORTS, mix: "Mix" };
-let picked = store.get("kind", "");
-export const sorts = { get: () => (Object.hasOwn(KINDS, picked) ? picked : ""), set(k) { if (Object.hasOwn(KINDS, k)) { picked = k; store.set("kind", k); } } };
-export const only = (matches, k) => (SPORTS[k] ? matches.filter((m) => m.sport === k) : matches);
-export const kindHTML = () => `<div class="kinds" role="group" aria-label="Which sport">${Object.entries(KINDS).map(([k, n]) => `<button data-do="kind" data-v="${k}" aria-pressed="${k === sorts.get()}">${icon[k === "mix" ? "all" : k]}<span>${n}</span></button>`).join("")}</div>`;
-// nothing left of that sport today: what to say, and what to try
-export const none = () => (SPORTS[sorts.get()] ? [`No ${{ football: "football", basketball: "basketball", hockey: "hockey", gridiron: "NFL or college games", tennis: "tennis" }[sorts.get()] || SPORTS[sorts.get()]} left today`, "Try another sport or a mix"] : ["All played", "New matches at midnight"]);
+// WHICH SPORTS a slip is made of: any of them, one or several together. Asked the first time, kept on this phone, changed any time.
+const ALL = Object.keys(SPORTS), was = store.get("kind", "");
+let picked = store.get("kinds", was === "mix" ? ALL : [was]).filter((k) => ALL.includes(k));
+export const sorts = { get: () => picked, any: () => !!picked.length, has: (k) => picked.includes(k), flip(k) { if (!ALL.includes(k)) return; picked = ALL.filter((x) => (x === k ? !picked.includes(k) : picked.includes(x))); store.set("kinds", picked); } };
+export const only = (matches, kinds) => matches.filter((m) => kinds.includes(m.sport));
+const SHORT = { ...SPORTS, gridiron: "NFL" };
+export const kindHTML = () => `<div class="kinds" role="group" aria-label="Which sports, one or more">${ALL.map((k) => `<button data-do="kind" data-v="${k}" aria-pressed="${sorts.has(k)}">${icon[k]}<span>${SHORT[k]}</span></button>`).join("")}</div>`;
+// nothing left of those sports today: what to say, and what to try
+const SAY = { football: "football", basketball: "basketball", hockey: "hockey", gridiron: "NFL or college games", tennis: "tennis" };
+export const none = () => (picked.length < ALL.length ? [`No ${picked.map((k) => SAY[k]).join(", ").replace(/, ([^,]*)$/, " or $1")} left today`, "Tap another sport to add it"] : ["All played", "New matches at midnight"]);
 
 // every claim still open to play, one match at a time: at most one from each may be used
 export const cloth = (matches, now) => matches.filter((m) => Date.parse(m.kickoff) > now + 5 * 60e3).map((m) => ({ m, fit: (m.claims || []).filter((c) => c.odds >= FLOOR && !c.result) })).filter((u) => u.fit.length);
@@ -61,3 +63,17 @@ export function cut(matches, odds, now = Date.now()) {
 }
 
 export const total = (legs) => legs.reduce((a, l) => a * l.c.odds, 1);
+
+// Several sports chosen: something from each of them, wherever the odds leave room for it. One: simply the surest slip.
+export function blend(matches, kinds, odds, now = Date.now()) {
+  const mine = only(matches, kinds), whole = cut(mine, odds, now), left_ = (k) => cloth(only(matches, [k]), now), here = kinds.filter((k) => left_(k).length);
+  if (whole.far || here.length < 2 || here.every((k) => whole.legs.some((l) => l.m.sport === k))) return whole;
+  const order = [...here].sort((a, b) => left_(a).length - left_(b).length), last = order.pop(), legs = []; let left = odds;      // the sport with the most to choose from fills what is left
+  order.forEach((k, i) => {
+    const most = left / FLOOR ** (order.length - i), best = left_(k).flatMap(({ m, fit }) => fit.filter((c) => c.odds <= most).map((c) => ({ m, c }))).sort((a, b) => a.c.weight - b.c.weight)[0];
+    if (best) { legs.push(best); left /= best.c.odds; }
+  });
+  if (!legs.length || left < FLOOR) return whole;
+  const used = new Set(legs.map((l) => l.m.id)); let rest = cut(only(matches, [last]), left, now); if (rest.far) rest = cut(mine.filter((m) => !used.has(m.id)), left, now); if (rest.far || !rest.legs.length) return whole;
+  const all = [...legs, ...rest.legs].sort((a, b) => Date.parse(a.m.kickoff) - Date.parse(b.m.kickoff)); return all.length > 15 ? whole : { legs: all, odds: total(all), far: false };
+}

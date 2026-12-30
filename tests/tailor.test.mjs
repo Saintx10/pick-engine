@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { cut, total, cloth, FLOOR, only } from "../public/js/tailor.js";
+import { blend, cut, total, cloth, FLOOR, only } from "../public/js/tailor.js";
 import { ladder, stepsFor, oneIn, words, where, ask, goal } from "../public/js/climb.js";
 import { money } from "../public/js/ui.js";
 import { facts, game, judge } from "../public/js/live.js";
@@ -23,9 +23,14 @@ test("out of reach: the closest, and it says so; nothing left: an empty slip", (
   assert.ok(cut(board.picks, 1e6, now).far); assert.equal(cut(board.picks, 5, now + 864e5).legs.length, 0); assert.equal(total([]), 1);
 });
 
-test("one sport, or a mix: the slip keeps to it", () => {
-  for (const sport of new Set(board.picks.map((p) => p.sport))) { const l = cut(only(board.picks, sport), 2, now).legs; assert.ok(l.every((x) => x.m.sport === sport), sport); if (cloth(only(board.picks, sport), now).length) assert.ok(l.length, sport); }
-  assert.equal(only(board.picks, "mix").length, board.picks.length); assert.ok(only(board.picks, "football").length < board.picks.length);
+test("one sport: the slip keeps to it", () => {
+  for (const sport of new Set(board.picks.map((p) => p.sport))) { const l = cut(only(board.picks, [sport]), 2, now).legs; assert.ok(l.every((x) => x.m.sport === sport), sport); if (cloth(only(board.picks, [sport]), now).length) assert.ok(l.length, sport); }
+  assert.equal(only(board.picks, ["football", "basketball", "hockey", "gridiron", "tennis"]).length, board.picks.length); assert.equal(only(board.picks, []).length, 0); assert.ok(only(board.picks, ["football"]).length < board.picks.length);
+});
+test("several sports: nothing else on it, something from each where the odds have room, and still the odds asked for", () => {
+  const have = [...new Set(cloth(board.picks, now).map((u) => u.m.sport))], sets = have.flatMap((a, i) => have.slice(i + 1).map((b) => [a, b])).concat([have]); assert.ok(have.length > 2);
+  for (const kinds of sets) for (const want of [1.5, 2, 3, 5, 10, 50]) { const s = blend(board.picks, kinds, want, now), on = new Set(s.legs.map((l) => l.m.sport)); assert.ok(s.legs.length && s.legs.length <= 15); assert.ok(s.legs.every((l) => kinds.includes(l.m.sport) && l.c.odds >= FLOOR), kinds.join()); assert.equal(new Set(s.legs.map((l) => l.m.id)).size, s.legs.length); if (!s.far) assert.ok(s.odds >= want * .95 && s.odds <= want * 1.25, `${kinds} ${want}: ${s.odds}`); if (want >= 10 && kinds.length === 2 && !s.far) assert.equal(on.size, 2, `${kinds} at ${want}: ${[...on]}`); }
+  assert.deepEqual(blend(board.picks, ["football"], 5, now).legs.map((l) => l.m.id), cut(only(board.picks, ["football"]), 5, now).legs.map((l) => l.m.id)); assert.equal(blend(board.picks, [], 5, now).legs.length, 0);
 });
 
 // a match being played, made by hand

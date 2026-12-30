@@ -14,6 +14,13 @@ export async function tell(env, user, kind, { ref, title, body, url }) {
   const say = JSON.stringify({ title, body, url, tag: ref });
   await env.DB.batch([env.DB.prepare("INSERT INTO notes (user, ref, title, body, url, made) VALUES (?, ?, ?, ?, ?, ?)").bind(user, ref, title, body, url, now()), env.DB.prepare(`INSERT INTO outbox (sub, say, made) SELECT s.id, ?, ? FROM subs s WHERE s.user = ? AND ${wants}`).bind(say, now(), user, kind)]);
 }
+// the same to everybody who follows somebody
+export async function tellAll(env, who, { ref, title, body, url }) {
+  const say = JSON.stringify({ title, body, url, tag: ref });
+  await env.DB.batch([env.DB.prepare("INSERT INTO notes (user, ref, title, body, url, made) SELECT a, ?, ?, ?, ?, ? FROM follows WHERE b = ?").bind(ref, title, body, url, now(), who), env.DB.prepare(`INSERT INTO outbox (sub, say, made) SELECT s.id, ?, ? FROM follows f JOIN subs s ON s.user = f.a WHERE f.b = ? AND ${wants}`).bind(say, now(), who, "people")]);
+}
+// only an alert on their phones: a message is already waiting in the app
+export const ping = (env, user, say) => env.DB.prepare(`INSERT INTO outbox (sub, say, made) SELECT s.id, ?, ? FROM subs s WHERE s.user = ? AND ${wants}`).bind(JSON.stringify(say), now(), user, "people").run();
 export const told = async (env, user, ref, ms) => !!(await env.DB.prepare("SELECT 1 x FROM notes WHERE user = ? AND ref = ? AND made > ?").bind(user, ref, now() - ms).first());
 
 // how a slip stands, in a line or two. `climb`: it is a step of a climb.
@@ -25,22 +32,29 @@ export function news(slip, fresh, climb = false) {
   const l = fresh.at(-1); return { title: `${won} of ${n} landed`, body: `${l.say} is ${l.result === "void" ? "called off" : "in"}. ${left} to go at ${price}.` };
 }
 
+const verdict = (legs) => { const res = legs.map((l) => l.result); return res.includes("lost") ? "lost" : res.some((x) => !x) ? "open" : res.includes("won") ? "won" : "void"; };
 // results for slips whose matches are over, whoever asks first. The one who writes them down is the one who says so.
 export async function settle(env, rows) {
-  const t = now(), open = rows.map((r) => ({ r, legs: JSON.parse(r.legs) })).filter((x) => x.legs.some((l) => !l.result && t - Date.parse(l.kickoff) > 90 * 60e3)); if (!open.length) return rows;
+  const t = now(), read = rows.map((r) => ({ r, legs: JSON.parse(r.legs) })), open = read.filter((x) => x.legs.some((l) => !l.result && t - Date.parse(l.kickoff) > 90 * 60e3));
+  // a slip that came from a phone with every result already on it only needs its verdict
+  const known = read.filter((x) => x.r.state === "open" && x.legs.every((l) => l.result)); if (known.length) { for (const { r, legs } of known) r.state = verdict(legs); await env.DB.batch(known.map(({ r }) => env.DB.prepare("UPDATE slips SET state = ? WHERE id = ? AND state = 'open'").bind(r.state, r.id))); }
+  if (!open.length) return rows;
   const days = new Set(open.flatMap(({ legs }) => legs.filter((l) => !l.result && t - Date.parse(l.kickoff) > 90 * 60e3).map((l) => l.kickoff.slice(0, 10)))), files = Object.fromEntries(await Promise.all([...days].sort().slice(-6).map(async (d) => [d, await file(env, `claims/${d}.json`)]))), done = [];
   for (const { r, legs } of open) {
     const fresh = []; for (const l of legs) if (!l.result) {
       const f = files[l.kickoff.slice(0, 10)]?.[l.id], got = f?.claims?.[l.bet] || (t - Date.parse(l.kickoff) > 9 * DAY ? "void" : null); if (got) { l.result = got; if (f?.final) l.final = f.final; fresh.push(l); }
     }
-    if (!fresh.length) continue; const was = r.state, old = r.legs, res = legs.map((l) => l.result); r.legs = JSON.stringify(legs);
-    r.state = res.includes("lost") ? "lost" : res.some((x) => !x) ? "open" : res.includes("won") ? "won" : "void"; done.push({ r, legs, fresh, was, old });
+    if (!fresh.length) continue; const was = r.state, old = r.legs; r.legs = JSON.stringify(legs);
+    r.state = verdict(legs); done.push({ r, legs, fresh, was, old });
   }
   if (!done.length) return rows;
   const wrote = await env.DB.batch(done.map(({ r, old }) => env.DB.prepare("UPDATE slips SET legs = ?, state = ? WHERE id = ? AND legs = ?").bind(r.legs, r.state, r.id, old)));
   for (const [i, { r, legs, fresh, was }] of done.entries()) {
     if (!wrote[i].meta.changes || was !== "open" || t - Date.parse(legs.at(-1).kickoff) > 2 * DAY) continue; const s = { ...r, legs }, url = `/#/s/${r.id}`, ref = `slip-${r.id}`;
-    if (r.user != null) await tell(env, r.user, "slips", { ref, url, ...news(s, fresh) });
+    if (r.user != null) {
+      await tell(env, r.user, "slips", { ref, url, ...news(s, fresh) }); const u = r.state === "won" && r.proved && await env.DB.prepare("SELECT name FROM users WHERE id = ? AND hidden = 0").bind(r.user).first();
+      if (u) await tellAll(env, r.user, { ref: `landed-${r.id}`, url, title: `${u.name}'s slip landed`, body: `${legs.length === 1 ? legs[0].say : `${legs.length} matches`} at ${odds(r.odds)}. Give them a nod.` });
+    }
     const w = (await env.DB.prepare(`SELECT w.sub, w.label FROM watch w JOIN subs s ON s.id = w.sub WHERE w.slip = ? AND ${wants}`).bind(r.id, "slips").all()).results;
     if (w.length) await env.DB.batch(w.map((x) => env.DB.prepare("INSERT INTO outbox (sub, say, made) VALUES (?, ?, ?)").bind(x.sub, JSON.stringify({ tag: ref, url: x.label === "climb" ? "/#/climb" : url, ...news(s, fresh, x.label === "climb") }), now())));
   }
@@ -67,6 +81,6 @@ export async function daily(env, t = now()) {
 export async function tick(env) {
   const t = now(), w = await env.DB.prepare("SELECT v FROM marks WHERE k = 'wake'").first(), wake = !!w && t - w.v < 5.4 * 6e4, go = await env.DB.prepare("INSERT INTO marks (k, v) VALUES ('tick', ?1) ON CONFLICT (k) DO UPDATE SET v = excluded.v WHERE CAST(marks.v AS INTEGER) < ?2").bind(String(t), t - (env.TRY ? 0 : 55e3)).run(); if (!go.meta.changes) return { busy: true, wake, sent: await drain(env) };
   await settle(env, (await env.DB.prepare("SELECT id, user, day, made, odds, legs, proved, state FROM slips WHERE state = 'open' ORDER BY made DESC LIMIT 300").all()).results); await daily(env); await watchman(env).catch((e) => console.error(e)); const sent = await drain(env);
-  if (lagos(t).getUTCMinutes() < 5) await env.DB.batch(["DELETE FROM notes WHERE made < ?1", "DELETE FROM watch WHERE slip IN (SELECT id FROM slips WHERE state != 'open' AND made < ?1 + 1728000000)", "DELETE FROM slips WHERE user IS NULL AND made < ?1 - 2592000000", "DELETE FROM problems WHERE last < ?1"].map((q) => env.DB.prepare(q).bind(t - 30 * DAY)));
+  if (lagos(t).getUTCMinutes() < 5) await env.DB.batch(["DELETE FROM notes WHERE made < ?1", "DELETE FROM watch WHERE slip IN (SELECT id FROM slips WHERE state != 'open' AND made < ?1 + 1728000000)", "DELETE FROM slips WHERE user IS NULL AND made < ?1 - 2592000000", "DELETE FROM msgs WHERE made < ?1 - 12960000000", "DELETE FROM nods WHERE slip NOT IN (SELECT id FROM slips) AND made < ?1", "DELETE FROM problems WHERE last < ?1"].map((q) => env.DB.prepare(q).bind(t - 30 * DAY)));
   return { sent, wake };
 }

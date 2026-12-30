@@ -8,8 +8,21 @@ export const setMark = (db, k, v) => run(db, "INSERT INTO marks (k, v) VALUES (?
 const many = (n, a, b = `${a}s`) => `${n} ${n === 1 ? a : b}`, ago = (ms) => (ms < 90 * MIN ? many(Math.max(1, Math.round(ms / MIN)), "minute") : many(Math.round(ms / HOUR), "hour"));
 
 /* ---------- counting: how many, never who ---------- */
-export const COUNTED = ["open", "new", "app", "file", "slip", "climb"];           // phones that opened Nod today, for the first time ever, as an app; downloads; slips saved; climb steps staked
-export const count = (db, what) => db.batch(what.map((w) => db.prepare("INSERT INTO counts (day, what, n) VALUES (?, ?, 1) ON CONFLICT (day, what) DO UPDATE SET n = n + 1").bind(today(), w)));
+// Phones that opened Nod today, for the first time ever, as an app, and again the day (or the week) after their first; downloads; slips saved; climb steps staked.
+const COUNTED = ["open", "new", "app", "next", "week", "file", "slip", "climb"], SCREENS = ["today", "tailor", "climb", "card", "people", "history", "you", "chat"], FROM = ["whatsapp", "instagram", "x", "facebook", "tiktok", "telegram", "snapchat", "search", "nod", "other"];
+const clean = (x, n = 40) => String(x ?? "").normalize("NFC").replace(/[^\p{L}\p{N} .,'()+/-]/gu, "").replace(/\s+/g, " ").trim().slice(0, n);
+// What a phone said, as names of totals to add one to. The first time a phone opens Nod each day it is also added to its town (as far as the network
+// shows: Cloudflare's guess, never the phone's own position), its make and its system. Each is a total for that day: nothing ties a town to a phone or a name.
+export function heard(body, cf = {}) {
+  const w = (Array.isArray(body.what) ? body.what : []).filter((x) => COUNTED.includes(x)), p = body.phone || {}, out = [...w];
+  if (w.includes("open")) {
+    const land = clean(cf.country, 2); if (land) out.push(`land:${land}`, `place:${land}|${clean(cf.region)}|${clean(cf.city)}`);
+    for (const k of ["make", "model", "system", "browser"]) if (clean(p[k])) out.push(`${k}:${clean(p[k])}`); if (FROM.includes(p.from)) out.push(`from:${p.from}`); out.push(`hour:${String(lagos().getUTCHours()).padStart(2, "0")}`);
+  }
+  if (SCREENS.includes(body.screen)) out.push(`screen:${body.screen}`); return [...new Set(out)];
+}
+// no more than 600 different totals a day: somebody inventing towns and phones can't fill the book
+export const count = (db, what) => db.batch(what.map((w) => db.prepare("INSERT INTO counts (day, what, n) SELECT ?1, ?2, 1 WHERE (SELECT count(*) FROM counts WHERE day = ?1) < 600 OR EXISTS (SELECT 1 FROM counts WHERE day = ?1 AND what = ?2) ON CONFLICT (day, what) DO UPDATE SET n = n + 1").bind(today(), w)));
 export async function problem(db, k, { said, place, phone }) {
   const t = now(); await run(db, "INSERT INTO problems (k, said, place, phone, n, first, last) SELECT ?1, ?2, ?3, ?4, 1, ?5, ?5 WHERE (SELECT count(*) FROM problems) < 200 OR EXISTS (SELECT 1 FROM problems WHERE k = ?1) ON CONFLICT (k) DO UPDATE SET n = n + 1, last = ?5, phone = ?4", k, said, place, phone, t);
 }
@@ -23,12 +36,12 @@ export async function health(env, t = now()) {
   if (board) { const soon = board.picks.some((p) => { const w = Date.parse(p.kickoff) - t; return w > 0 && w < 12 * HOUR; }), old = t - Date.parse(board.priced || board.made || 0); put("prices", "Prices", soon && old > 3 * HOUR ? "wrong" : "fine", soon || old < 3 * HOUR ? `Read ${ago(old)} ago` : "Nothing left to price today"); }
   const late = (past?.days || []).flatMap((d) => d.picks).filter((p) => !p.result && t - Date.parse(p.kickoff) > 8 * HOUR); put("results", "Results", !past ? "wrong" : late.length ? "look" : "fine", !past ? "They can't be read" : late.length ? `${many(late.length, "match", "matches")} without a result, first ${late[0].home} v ${late[0].away}` : "Every finished match is marked");
   const gone = t - (+tick || 0), stuck = q.n && t - q.old > 25 * MIN; put("alerts", "Alerts", gone > 16 * MIN || stuck ? "wrong" : "fine", gone > 16 * MIN ? tick ? `The five-minute check last ran ${ago(gone)} ago` : "The five-minute check hasn't run yet" : stuck ? `${q.n} waiting, the oldest for ${ago(t - q.old)}` : q.n ? `${q.n} on their way` : "Nothing waiting");
-  const used = robot?.months?.[new Date(t).toISOString().slice(0, 7)] || 0; if (robot) put("robot", "Robot time", used > 1850 ? "wrong" : used > 1500 && new Date(t).getUTCDate() < 22 ? "look" : "fine", `${used.toLocaleString("en")} of 2,000 free minutes used this month`);
+  const used = robot?.months?.[new Date(t).toISOString().slice(0, 7)] || 0; if (robot) put("robot", "Robot time", "fine", `${used.toLocaleString("en")} minutes this month. No limit while the project is public`);
   put("phones", "On people's phones", bad.fresh ? "look" : "fine", bad.fresh ? `${many(bad.fresh, "problem")} in the last day` : "No problems in the last day"); return { lines: out, board, past, robot };
 }
 
 // one line to every phone the owner's app is on
-const buzz = (env, say) => run(env.DB, "INSERT INTO outbox (sub, say, made) SELECT id, ?, ? FROM subs WHERE prefs = 'desk'", JSON.stringify(say), now());
+export const buzz = (env, say) => run(env.DB, "INSERT INTO outbox (sub, say, made) SELECT id, ?, ? FROM subs WHERE prefs = 'desk'", JSON.stringify(say), now());
 // from the knock: new trouble at once (looked at twice an hour), and the day in one line at ten at night
 export async function watchman(env, t = now()) {
   if (!env.TRY && lagos(t).getUTCMinutes() % 30 >= 5) return; if (!await one(env.DB, "SELECT 1 x FROM subs WHERE prefs = 'desk'")) return;
@@ -40,6 +53,6 @@ export async function watchman(env, t = now()) {
 }
 
 /* ---------- a person, gone for good: their profile, slips, follows, everything ---------- */
-export const forget = (db, id) => db.batch(["DELETE FROM notes WHERE user = ?1 OR ref = 'follow-' || CAST(?1 AS INTEGER) OR ref LIKE 'sent-%-' || CAST(?1 AS INTEGER)", "UPDATE subs SET user = NULL WHERE user = ?1", "DELETE FROM sent WHERE a = ?1 OR b = ?1 OR slip IN (SELECT id FROM slips WHERE user = ?1)", "DELETE FROM slips WHERE user = ?1", "DELETE FROM follows WHERE a = ?1 OR b = ?1", "DELETE FROM blocks WHERE a = ?1 OR b = ?1", "DELETE FROM sessions WHERE user = ?1", "DELETE FROM users WHERE id = ?1"].map((q) => db.prepare(q).bind(id)));
+export const forget = (db, id) => db.batch(["DELETE FROM notes WHERE user = ?1 OR ref = 'follow-' || CAST(?1 AS INTEGER) OR ref LIKE 'sent-%-' || CAST(?1 AS INTEGER) OR ref LIKE 'nod-%-' || CAST(?1 AS INTEGER) OR ref = 'saved-' || CAST(?1 AS INTEGER)", "DELETE FROM msgs WHERE a = ?1 OR b = ?1", "DELETE FROM nods WHERE user = ?1 OR slip IN (SELECT id FROM slips WHERE user = ?1)", "DELETE FROM reports WHERE a = ?1 OR b = ?1", "UPDATE subs SET user = NULL WHERE user = ?1", "DELETE FROM sent WHERE a = ?1 OR b = ?1 OR slip IN (SELECT id FROM slips WHERE user = ?1)", "DELETE FROM slips WHERE user = ?1", "DELETE FROM follows WHERE a = ?1 OR b = ?1", "DELETE FROM blocks WHERE a = ?1 OR b = ?1", "DELETE FROM sessions WHERE user = ?1", "DELETE FROM users WHERE id = ?1"].map((q) => db.prepare(q).bind(id)));
 // a way back in for someone who forgot the password: shown once, works once
 export async function wayBack(db, id, sha) { const A = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", c = [...crypto.getRandomValues(new Uint8Array(16))].map((x) => A[x % A.length]).join(""); await run(db, "UPDATE users SET code = ? WHERE id = ?", await sha(c), id); return c.match(/.{4}/g).join("-"); }

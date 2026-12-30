@@ -5,7 +5,7 @@ db.exec("PRAGMA busy_timeout = 5000");
 class P { constructor(base = B) { this.b = base; } async ask(m, path, body, h = {}) { const r = await fetch(`${this.b}/api/${path}`, { method: m, headers: { ...(body ? { "Content-Type": "application/json", Origin: this.b } : {}), ...(this.c ? { Cookie: this.c } : {}), ...h }, body: body && JSON.stringify(body) }), s = r.headers.get("set-cookie"); if (s) { this.set = s; this.c = s.split(";")[0]; } return { s: r.status, ...(await r.json()) }; } get(p) { return this.ask("GET", p); } post(p, b = {}, h) { return this.ask("POST", p, b, h); } }
 const me = new P(), thief = new P(), token = crypto.randomBytes(32).toString("hex"), link = (until = Date.now() + 1e6, t = token) => db.prepare("INSERT OR REPLACE INTO marks (k, v) VALUES ('claim', ?)").run(JSON.stringify({ h: sha(t), until })), mark = (k) => JSON.parse(db.prepare("SELECT v FROM marks WHERE k = ?").get(k)?.v ?? "null");
 db.exec("DELETE FROM marks WHERE k IN ('owner', 'claim', 'news', 'doors', 'wake', 'trouble', 'wrap'); DELETE FROM desk; DELETE FROM tries; DELETE FROM problems; DELETE FROM counts; DELETE FROM notes");
-const ALL = [["GET", "now"], ["GET", "people"], ["GET", "person/x"], ["GET", "alertkey"], ...["code", "remove", "say", "doors", "wake", "contact", "clear", "alerts", "silence", "out", "password"].map((x) => ["POST", x])];
+const ALL = [["GET", "now"], ["GET", "people"], ["GET", "person/x"], ["GET", "alertkey"], ["GET", "crowd"], ["GET", "reports"], ...["settled", "code", "remove", "say", "doors", "wake", "contact", "clear", "alerts", "silence", "out", "password"].map((x) => ["POST", x])];
 
 test("nobody gets in: not a stranger, not someone signed in to Nod, not with a made-up cookie", async () => {
   const kemi = new P(N); assert.equal((await kemi.post("join", { name: `kemi_${tag}`, key: key(1) })).s, 200);
@@ -25,6 +25,8 @@ test("only this app may change things; wrong passwords run out", async () => {
 });
 test("the numbers: counted, never who", async () => {
   const x = new P(N); await x.post("hello", { what: ["open", "new", "open"] }); await x.post("hello", { what: ["open", "app"] }); await x.post("hello", { what: ["slip", "hack", { a: 1 }] }); await x.post("hello", { what: "open" }); const n = await me.get("now"), d = n.days[n.day]; assert.equal(d.open, 2); assert.equal(d.new, 1); assert.equal(d.app, 1); assert.equal(d.slip, 1); assert.ok(d.join >= 1); assert.equal(d.hack, undefined);
+  await x.post("hello", { what: ["open"], phone: { make: "Tecno", model: "TECNO KG5", system: "Android 13", browser: "Chrome", from: "whatsapp" }, screen: "people" }); const c = (await me.get("crowd?q=1")).crowd; assert.deepEqual(c.make, [["Tecno", 1]]); assert.deepEqual(c.from, [["whatsapp", 1]]); assert.equal(c.hour.length, 1); assert.deepEqual(c.screen, [["people", 1]]); assert.equal(c.all.open, 3); assert.ok(!Object.keys((await me.get("now")).days[n.day]).some((k) => k.includes(":")));
+  for (let i = 0; i < 12; i++) await Promise.all([...Array(60)].map((_, j) => x.post("hello", { what: ["open"], phone: { model: `Made up ${i} ${j}` } }))); assert.ok(db.prepare("SELECT count(*) n FROM counts").get().n <= 640, "nobody fills the book with inventions");
   assert.deepEqual(db.prepare("PRAGMA table_info(counts)").all().map((c) => c.name), ["day", "what", "n"]); assert.equal(n.health.length, 6); assert.ok(n.picks.length); assert.ok(n.picks[0].six.length <= 6);
 });
 test("a problem on somebody's phone arrives, cut short, once each", async () => {
@@ -61,6 +63,10 @@ test("how people reach the owner: his to write, everyone's to read, nothing odd 
   const any = new P(N); for (const bad of [{ email: "x" }, { email: 'a@b.c"><b>' }, { phone: "javascript:1" }, { phone: "12" }]) assert.equal((await me.post("contact", bad)).s, 400, JSON.stringify(bad));
   assert.equal((await me.post("contact", { email: " dev@example.com ", phone: "0800 000 0000" })).s, 200); let r = await any.get("contact"); assert.deepEqual([r.email, r.phone], ["dev@example.com", "0800 000 0000"]); assert.equal((await me.get("now")).contact.email, "dev@example.com"); assert.equal((await any.post("contact", { email: "a@b.co" })).s, 404);
   await me.post("contact", {}); r = await any.get("contact"); assert.deepEqual([r.email, r.phone], ["", ""]);
+});
+test("a report: who, why and what was written, until it is dealt with", async () => {
+  const [a, b] = ["rep", "bad"].map((n) => Object.assign(new P(N), { n: `${n}_${tag}` })); for (const p of [a, b]) await p.post("join", { name: p.n, key: key(1) }); await b.post("follow", { name: a.n, on: true }); await b.post("write", { to: a.n, text: "send me 5k" }); await a.post("report", { name: b.n, why: "Asking for money" });
+  assert.ok((await me.get("now")).total.reports >= 1); const r = (await me.get("reports")).reports.find((x) => x.whom === b.n); assert.equal(r.who, a.n); assert.equal(r.said[0].text, "send me 5k"); assert.equal((await me.get(`person/${b.n}`)).person.reported, 1); await me.post("settled", { a: r.a, b: r.b }); assert.ok(!(await me.get("reports")).reports.some((x) => x.whom === b.n));
 });
 test("with Mozilla's own delivery service: an alert reaches the owner's phone", { skip: !process.env.MODULES }, async () => {
   const need = (await import("node:module")).createRequire(process.env.MODULES), WebSocket = need("ws"), ece = need("http_ece"), { HttpsProxyAgent } = need("https-proxy-agent"), dh = crypto.createECDH("prime256v1"), p = dh.generateKeys(), auth = crypto.randomBytes(16), ws = new WebSocket("wss://push.services.mozilla.com/", process.env.HTTPS_PROXY ? { agent: new HttpsProxyAgent(process.env.HTTPS_PROXY) } : {}), pub = (await me.get("alertkey")).key;

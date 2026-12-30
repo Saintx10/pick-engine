@@ -1,6 +1,6 @@
 // CLIMB: stake, win, stake it all again, step by step to a goal. It makes the plan, cuts each step's slip from Nod's own card, and follows it.
 import { esc, icon, line, mixed, naira, nairaHTML, money, odds, plural, store, stand, slipStand, toast, day } from "./ui.js";
-import { cut, total, FLOOR, sorts, only, kindHTML, none } from "./tailor.js";
+import { blend, FLOOR, sorts, kindHTML, none } from "./tailor.js";
 import { leg } from "./names.js";
 import { legsOf } from "./screens.js";
 
@@ -20,7 +20,11 @@ export function words(n) { const p = 10 ** Math.max(0, Math.floor(Math.log10(n))
 
 /* ---------- climbs kept on this phone (and with the profile, if there is one) ---------- */
 export const book = { get: () => store.get("climbs", { at: 0, list: [] }), set(list) { const b = { at: Date.now(), list: list.slice(0, 30) }; store.set("climbs", b); book.changed?.(b); }, change(id, f) { const l = book.get().list, c = l.find((x) => x.id === id); if (c) { f(c); book.set(l); } } };
-export const current = () => book.get().list.find((c) => !c.end);
+// several can be on at once. `look`: the one on screen, or "new" while another is being planned.
+export const TOGETHER = 10; let look = null;
+export const active = () => book.get().list.filter((c) => !c.end);
+export const current = () => (look === "new" ? null : active().find((c) => c.id === look) || active()[0] || null);
+export const show = (id) => { look = id; step.key = ""; skipped.clear(); };
 
 // where a climb stands. Money is worked out from what really happened, never from the plan.
 export function where(c, how) {
@@ -86,20 +90,21 @@ export const climbDoes = {
   },
   steps: () => F.steps, each: () => F.odds, odds(n) { F.odds = n; }, step(d) { F.steps = Math.min(MOST, Math.max(1, F.steps + d)); }, safe(on) { F.safe = on; },
   shown,
-  start() { if (!ready()) return; book.set([{ id: Date.now().toString(36), ...F, made: Date.now(), rungs: [] }, ...book.get().list]); Object.assign(F, BLANK); skipped.clear(); },
-  another(b) { const s = step.slip; s?.legs.forEach((l) => skipped.add(l.m.id)); step.key = ""; if (!cut(only(b.picks, sorts.get()).filter((p) => !skipped.has(p.id)), step.want || 2).legs.length) { skipped.clear(); toast("That was the last one. Back to the first."); } },
-  stake(b) { const c = current(), s = step.slip; if (!c || !s?.legs.length) return; if (s.legs.some((l) => Date.parse(l.m.kickoff) <= Date.now())) { step.key = ""; toast("One of those has started. Here is a new slip."); return; } book.change(c.id, (x) => { x.rungs.push({ day: b.day, made: Date.now(), legs: s.legs.map((l) => leg(l.m, l.c.bet)) }); }); skipped.clear(); step.key = ""; toast("Good luck"); climbDoes.staked?.(current().rungs.at(-1)); },
+  start() { if (!ready()) return; const id = Date.now().toString(36); book.set([{ id, ...F, made: Date.now(), rungs: [] }, ...book.get().list]); show(id); Object.assign(F, BLANK); skipped.clear(); },
+  another(b) { const s = step.slip; s?.legs.forEach((l) => skipped.add(l.m.id)); step.key = ""; if (!blend(b.picks.filter((p) => !skipped.has(p.id)), sorts.get(), step.want || 2).legs.length) { skipped.clear(); toast("That was the last one. Back to the first."); } },
+  stake(b) { const c = current(), s = step.slip; if (!c || !s?.legs.length) return; if (s.legs.some((l) => Date.parse(l.m.kickoff) <= Date.now())) { step.key = ""; toast("One of those has started. Here is a new slip."); return; } book.change(c.id, (x) => { x.rungs.push({ day: b.day, made: Date.now(), legs: s.legs.map((l) => leg(l.m, l.c.bet)) }); }); skipped.clear(); step.key = ""; toast("Good luck"); climbDoes.staked?.(current().rungs.at(-1), c.id); },
   undo() { const c = current(); if (c) book.change(c.id, (x) => { x.rungs.pop(); }); },
-  stop() { const c = current(); if (c) book.change(c.id, (x) => { x.end = "stopped"; }); },
-  close(b) { const c = current(); if (c) { const w = where(c, how(b)); book.change(c.id, (x) => { x.end = w.state === "top" ? "top" : w.state === "fell" ? "fell" : "stopped"; }); } },
+  stop() { const c = current(); if (c) { book.change(c.id, (x) => { x.end = "stopped"; }); show(null); } },
+  close(b) { const c = current(); if (c) { const w = where(c, how(b)); book.change(c.id, (x) => { x.end = w.state === "top" ? "top" : w.state === "fell" ? "fell" : "stopped"; }); show(null); } },
   slip: () => { const c = current(), r = c?.rungs.at(-1); return r && { day: r.day, legs: r.legs, odds: r.legs.reduce((a, l) => a * l.odds, 1) }; },
 };
 
 /* ---------- on the way ---------- */
 const how = (b) => (r) => legsOf(b, r), skipped = new Set(), step = { key: "", slip: null, want: 0 };
 function next(b, want) {
-  const open = only(b.picks, sorts.get()).filter((p) => !skipped.has(p.id)), key = `${sorts.get()}${b.day}${b.priced}${want.toFixed(3)}${[...skipped]}`;
-  if (step.key !== key || step.slip?.legs.some((l) => Date.parse(l.m.kickoff) <= Date.now())) { step.key = key; step.want = want; step.slip = cut(open, want); }
+  // a match another climb is riding on is left out, if there is enough without it: one miss shouldn't end them all
+  const id = current()?.id, riding = new Set(active().filter((c) => c.id !== id).flatMap((c) => (c.rungs.at(-1)?.legs || []).filter((l) => !l.result).map((l) => l.id))), open = b.picks.filter((p) => !skipped.has(p.id)), key = `${sorts.get()}${b.day}${b.priced}${want.toFixed(3)}${[...skipped]}${[...riding]}`;
+  if (step.key !== key || step.slip?.legs.some((l) => Date.parse(l.m.kickoff) <= Date.now())) { step.key = key; step.want = want; const apart = blend(open.filter((p) => !riding.has(p.id)), sorts.get(), want); step.slip = riding.size && (apart.far || !apart.legs.length) ? blend(open, sorts.get(), want) : apart; }
   return step.slip;
 }
 const steps = (c, w) => { const p = []; let have = w.have; const left = c.steps - w.won, each = w.state === "next" || w.state === "on" ? ask(c, w.state === "on" ? { ...w, have: w.rungs.at(-1).put } : w) : 0;
@@ -113,13 +118,15 @@ function climbing(b, c) {
     <p class="quiet">${w.state === "on" ? `riding, to come back as ${nairaHTML(last.back)}` : w.state === "next" ? `to stake now${w.out ? `. ${nairaHTML(w.out)} already back with you` : ""}` : w.state === "top" ? `from ${nairaHTML(c.stake)}` : w.out ? "back with you, as planned" : `Your ${nairaHTML(c.stake)} is gone`}</p></section>`;
   let now = "";
   if (w.state === "next") {
-    const want = ask(c, w), s = sorts.get() ? next(b, want) : { legs: [], odds: 0 }, back = w.have * s.odds, left = b.picks.some((p) => Date.parse(p.kickoff) > Date.now() + 5 * 60e3), [big, small] = none();
+    const want = ask(c, w), s = sorts.any() ? next(b, want) : { legs: [], odds: 0 }, back = w.have * s.odds, left = b.picks.some((p) => Date.parse(p.kickoff) > Date.now() + 5 * 60e3), [big, small] = none();
     now = kindHTML() + (s.legs.length ? `<h2 class="head">${s.far ? "The closest it gets today" : `Step ${w.won + 1}'s slip`}<b>${odds(s.odds)}</b></h2><ul class="panel list">${s.legs.map(({ m, c: x }) => line(m, { ...x, result: null }, mixed(s.legs.map((l) => l.m)))).join("")}</ul>
         <p class="truth">${nairaHTML(w.have)} on this comes back as <b>${nairaHTML(back)}</b>. Place it on SportyBet yourself, then tell Nod.</p><button class="btn" data-do="climb-stake">I've staked it</button><div class="acts"><button class="btn quiet" data-do="climb-another">Another slip</button>${w.won ? `<button class="btn quiet" data-do="climb-stop">Stop with ${nairaHTML(w.total)}</button>` : `<button class="btn quiet" data-do="climb-end">Drop this plan</button>`}</div>`
-      : `<p class="truth">${!sorts.get() ? "Which sport? Choose one, or a mix of them all, and Nod makes this step's slip." : left && sorts.get() !== "mix" ? `${big}. ${small}, or wait for midnight.` : `No matches left to stake on today. New ones come at midnight, and your ${nairaHTML(w.have)} waits.`}</p><div class="acts" style="grid-template-columns:1fr"><button class="btn quiet" data-do="${w.won ? "climb-stop" : "climb-end"}">${w.won ? `Stop with ${nairaHTML(w.total)}` : "Drop this plan"}</button></div>`);
+      : `<p class="truth">${!sorts.any() ? "Which sport? Tap one or more, and Nod makes this step's slip." : left && sorts.get().length < 5 ? `${big}. ${small}, or wait for midnight.` : `No matches left to stake on today. New ones come at midnight, and your ${nairaHTML(w.have)} waits.`}</p><div class="acts" style="grid-template-columns:1fr"><button class="btn quiet" data-do="${w.won ? "climb-stop" : "climb-end"}">${w.won ? `Stop with ${nairaHTML(w.total)}` : "Drop this plan"}</button></div>`);
   } else if (w.state === "on") now = `<h2 class="head">Playing now<b>${odds(last.price)}</b></h2><ul class="panel list">${last.legs.map(({ p, l, r }) => line(p, { bet: l.bet, say: l.say, odds: l.odds, result: r }, mixed(last.legs.map((x) => x.p)))).join("")}</ul><div class="acts"><button class="btn quiet" data-do="climb-share">${icon.share}Share</button><button class="btn quiet" data-do="climb-undo"${last.legs.some((x) => x.s.on || x.s.over) ? " disabled" : ""}>I didn't stake it</button></div>`;
   else now = `<div class="acts" style="grid-template-columns:1fr"><button class="btn" data-do="climb-close">${w.state === "top" ? "Finish" : "Start again"}</button></div>`;
   return `<div class="page duo-col"><div class="col stick">${peak}</div><div class="col">${now}${steps(c, w)}${before()}<p class="law">18+. Only stake what you can lose.</p></div></div>`;
 }
 const before = () => { const old = book.get().list.filter((c) => c.end); return old.length ? `<h2 class="head">Earlier climbs</h2><ul class="panel rows">${old.slice(0, 10).map((c) => { const w = where(c, (r) => r.legs.map((l) => ({ l, s: l.result === "won" ? { tone: "good", over: true } : l.result === "lost" ? { tone: "bad", over: true } : { tone: "off", over: true } }))); return `<li><div class="row"><span class="grow"><b>${nairaHTML(c.stake)}, ${plural(c.steps, "step")} at ${c.odds.toFixed(2)}</b><small>${new Date(c.made).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}, ${c.end === "fell" ? `fell at step ${w.won + 1}` : c.end === "top" ? "reached the top" : `stopped after ${plural(w.won, "step")}`}</small></span><span class="price ${c.end === "fell" ? "bad" : w.won ? "good" : "off"}">${nairaHTML(c.end === "fell" ? w.out : w.total)}</span></div></li>`; }).join("")}</ul>` : ""; };
-export function climb(b) { const c = current(); return c ? climbing(b, c) : `${make()}`; }
+// every climb you are on, side by side, and room for another
+const row = (b) => { const all = active(), now = current(); return all.length ? `<div class="climbs" role="group" aria-label="Your climbs">${all.map((c) => { const w = where(c, how(b)), t = w.state === "fell" ? "bad" : w.state === "top" ? "good" : w.state === "on" ? w.rungs.at(-1).t.tone : ""; return `<button data-do="climb-show" data-v="${esc(c.id)}" aria-pressed="${now?.id === c.id}"><b>${nairaHTML(c.stake)}</b><small${/good|bad/.test(t) ? ` class="${t}"` : ""}>${{ fell: "It's over", top: "At the top", on: `Step ${w.won + 1} of ${c.steps}, playing`, next: `Step ${w.won + 1} of ${c.steps}` }[w.state]}</small></button>`; }).join("")}${all.length < TOGETHER ? `<button class="new_" data-do="climb-show" data-v="new" aria-pressed="${!now}">${icon.plus}<b>New climb</b></button>` : ""}</div>` : ""; };
+export function climb(b) { const c = current(); return row(b) + (c ? climbing(b, c) : make()); }

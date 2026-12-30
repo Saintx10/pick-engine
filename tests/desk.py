@@ -48,7 +48,7 @@ def main():
         g.click("label:has(#doors)"); expect(g.locator("#toast")).to_contain_text("paused"); expect(g.locator("label:has(#doors)")).to_contain_text("Paused"); assert "closed" in sql("SELECT v FROM marks WHERE k = 'doors'")[0][0]; g.click("label:has(#doors)"); expect(g.locator("#toast")).to_contain_text("open")
 
         # picks, health, telling everyone, the lock
-        go(g, "picks"); g.locator("details").nth(1).locator("summary").click(); snap(g, "picks-full"); go(g, "health"); g.wait_for_selector("text=The robot's last runs"); expect(g.locator("main")).to_contain_text("free minutes used this month"); expect(g.locator("main")).to_contain_text("Through the day"); assert not g.locator("main b b").count(); snap(g, "health-full")
+        go(g, "picks"); g.locator("details").nth(1).locator("summary").click(); snap(g, "picks-full"); go(g, "health"); g.wait_for_selector("text=The robot's last runs"); expect(g.locator("main")).to_contain_text("No limit while the project is public"); expect(g.locator("main")).to_contain_text("Through the day"); assert not g.locator("main b b").count(); snap(g, "health-full")
         g.click("[data-do=wake]"); expect(g.locator("#toast")).to_contain_text("five minutes"); expect(g.locator("[data-do=wake]")).to_be_disabled(); g.click("[data-do=clear]"); expect(g.locator("main")).to_contain_text("None. When")
         go(g, "now"); g.click("[data-do=say]"); g.fill("[name=title]", "Tennis is <here>"); g.fill("[name=body]", "Every match, every day."); snap(g, "say"); g.click("#sheet .btn"); expect(g.locator("#sheet")).to_contain_text("Tennis is <here>"); snap(g, "say-sure"); g.click("#sheet [data-do=say]"); assert g.input_value("[name=title]") == "Tennis is <here>"; g.click("#sheet .btn"); g.click("[data-do=say-now]"); expect(g.locator("#toast")).to_contain_text("Sent to"); go(g, "me"); expect(g.locator("main")).to_contain_text("Tennis is <here>"); snap(g, "me")
         g.click("[data-do=contact]"); g.fill("[name=phone]", "08000000000"); g.fill("[name=email]", "dev@example.com"); snap(g, "contact"); g.click("#sheet .btn"); expect(g.locator("#toast")).to_contain_text("Saved"); expect(g.locator("main")).to_contain_text("08000000000, dev@example.com")
@@ -61,16 +61,22 @@ def main():
 
         # Nod itself: a phone is counted once a day; what breaks there arrives here; paused profiles say so
         was = lambda k: (sql("SELECT n FROM counts WHERE what = ? ORDER BY day DESC LIMIT 1", k) or [[0]])[0][0]; o, w, s = was("open"), was("new"), was("slip"); m = page(mk()); m.context.add_init_script("window.counted = 1"); m.goto(N); m.wait_for_selector("#guide[open]"); m.wait_for_timeout(700); m.click("text=Skip"); m.click("#guide >> text=Not now"); m.reload(); m.wait_for_timeout(1200); assert (was("open"), was("new")) == (o + 1, w + 1), (o, w, was("open"), was("new"))
-        m.goto(N + "#/tailor"); m.click("[data-odds='3']"); m.click("[data-keep]"); m.wait_for_timeout(600); assert was("slip") == s + 1; boom = "import('/js/pulse.js').then(() => setTimeout(() => { const e = new Error('Made up fault'); e.stack = 'Error\\n at x (http://localhost:8799/js/tailor.js:7:1)'; throw e; }))"
+        m.goto(N + "#/tailor"); m.click("[data-odds='3']"); m.click("[data-v=football]") if not m.locator(".kinds [aria-pressed=true]").count() else None; m.click("[data-keep]"); m.wait_for_timeout(600); assert was("slip") == s + 1; boom = "import('/js/pulse.js').then(() => setTimeout(() => { const e = new Error('Made up fault'); e.stack = 'Error\\n at x (http://localhost:8799/js/tailor.js:7:1)'; throw e; }))"
         m.evaluate(boom); m.wait_for_timeout(700); assert sql("SELECT place, n FROM problems WHERE said = 'Made up fault'") == [("tailor.js:7", 1)], sql("SELECT * FROM problems"); bad[:] = [x for x in bad if "Made up" not in x]
+
+        # the audience: totals by place, phone, hour; three spans. A report waits on People until it is dealt with
+        day = sql("SELECT max(day) FROM counts")[0][0]; rows = [("place:NG|Lagos|Ikeja", 41), ("place:NG|Lagos|Lagos", 30), ("place:NG|Rivers State|Port Harcourt", 12), ("place:GB|England|London", 3), ("land:NG", 83), ("land:GB", 3), ("make:Tecno", 30), ("make:Samsung", 22), ("make:Infinix", 19), ("make:Apple", 9), ("model:TECNO KG5", 8), ("model:SM-A155F", 6), ("system:Android 13", 40), ("system:iOS 18", 9), ("browser:Chrome", 60), ("from:whatsapp", 44), ("from:other", 20), ("screen:today", 80), ("screen:people", 33)] + [(f"hour:{h:02d}", 1 + (h * 7) % 13) for h in range(6, 24)]
+        for k, n in rows: sql("INSERT OR REPLACE INTO counts (day, what, n) VALUES (?, ?, ?)", day, k, n)
+        go(g, "crowd"); expect(g.locator("main")).to_contain_text("Port Harcourt"); expect(g.locator("main")).to_contain_text("United Kingdom"); g.click("[data-do=span][data-n='1']"); expect(g.locator("[data-n='1']")).to_have_attribute("aria-pressed", "true"); expect(g.locator("main")).to_contain_text("Tecno"); g.click("text=Exact models"); expect(g.locator("main")).to_contain_text("SM-A155F"); snap(g, "crowd")
+        ids = [r[0] for r in sql("SELECT id FROM users ORDER BY id LIMIT 2")]; sql("INSERT OR REPLACE INTO reports (a, b, why, said, made) VALUES (?, ?, 'Asking for money', '[{\"text\":\"<b>send 5k</b>\",\"made\":1}]', ?)", ids[0], ids[1], int(time.time() * 1000)); g.reload(); g.wait_for_selector(".spans"); go(g, "people"); expect(g.locator("main")).to_contain_text("Reported"); g.click("summary:has-text('Asking for money')"); expect(g.locator(".said")).to_have_text("<b>send 5k</b>"); snap(g, "reported"); n = g.locator("[data-do=settled]").count(); g.click("[data-do=settled] >> nth=0"); expect(g.locator("[data-do=settled]")).to_have_count(n - 1)
 
         # every page, light and dark, small and large
         cookies = [x for x in c.cookies() if "desk" in x["name"]]
         for w, h, s in [(320, 640, "light"), (390, 844, "light"), (820, 1180, "dark"), (1440, 900, "light")]:
             z = mk(w, h, s); z.add_cookies(cookies); g2 = page(z); g2.goto(B); g2.wait_for_selector(".globe")
-            for p in ("now", "people", "picks", "health", "me"): go(g2, p); snap(g2, f"{w}{s}-{p}")
+            for p in ("now", "crowd", "people", "picks", "health", "me"): go(g2, p); snap(g2, f"{w}{s}-{p}")
             z.close()
-        c.set_offline(True); g.reload(); expect(g.locator("h1")).to_have_text("No connection"); c.set_offline(False); g.click("#retry"); g.wait_for_selector(".globe"); b.close()
+        go(g, "now"); c.set_offline(True); g.reload(); expect(g.locator("h1")).to_have_text("No connection"); c.set_offline(False); g.click("#retry"); g.wait_for_selector(".globe"); b.close()
     assert not bad, bad
     print("the owner's app works, and nothing broke")
 

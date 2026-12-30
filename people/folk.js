@@ -1,0 +1,40 @@
+// PEOPLE TOGETHER: what somebody's rating is, and messages between two people.
+const DAY = 864e5, HOUR = 36e5, now = () => Date.now();
+const one = (db, q, ...x) => db.prepare(q).bind(...x).first(), all = async (db, q, ...x) => (await db.prepare(q).bind(...x).all()).results, run = (db, q, ...x) => db.prepare(q).bind(...x).run();
+
+/* ---------- the rating: out of 10, from finished slips only ---------- */
+// The odds say how often a slip like yours should land. 6.0 is landing exactly that often; more goes up, less goes down. So one safe slip after
+// another earns little, a long shot that misses costs little, and luck alone doesn't get far: it takes many slips to move a lot.
+// `fair`: how often a slip at this price really lands. Every match on it leaves the bookmaker his share (about 6 kobo in the naira).
+export const fair = (odds, legs) => Math.min(.95, .94 ** legs / Math.max(1.01, odds));
+export const NEED = 3;
+export function rating({ won, lost, e, v }) { if ((won || 0) + (lost || 0) < NEED) return null; const z = (won - e) / Math.sqrt(v + .75); return Math.round(Math.min(10, Math.max(1, 6 + 1.6 * z)) * 10) / 10; }
+// for a query about users "u": what a rating is worked out from. A slip its owner removed after it started still counts.
+const sum = (what) => `(SELECT ${what} FROM slips x WHERE x.user = u.id AND x.proved = 1 AND x.state IN ('won', 'lost'))`;
+export const TALLY = `${sum("total(x.state = 'won')")} won, ${sum("total(x.state = 'lost')")} lost, ${sum("total(x.fair)")} e, ${sum("total(x.fair * (1 - x.fair))")} v, (SELECT count(*) FROM follows f WHERE f.b = u.id) followers`;
+
+/* ---------- messages ---------- */
+export const LONG = 500, FIRST = 3;                          // a message this long at most; and this many to somebody who hasn't answered yet
+const pair = "((m.a = ?1 AND m.b = ?2) OR (m.a = ?2 AND m.b = ?1))";
+const shape = (r, me) => ({ id: r.id, mine: r.a === me, text: r.text, at: r.made, seen: !!r.seen, ...(r.slip ? { slip: r.slip, odds: r.odds, legs: r.n, state: r.state } : {}) });
+const SAID = "m.id, m.a, m.b, m.text, m.slip, m.made, m.seen, s.odds, s.state, json_array_length(s.legs) n FROM msgs m LEFT JOIN slips s ON s.id = m.slip";
+// may this person write to that one? You follow them, or they wrote to you or follow you. Says what is in the way, if anything.
+export async function may(db, me, u) {
+  const r = await one(db, `SELECT (SELECT dm FROM users WHERE id = ?2) dm, EXISTS (SELECT 1 FROM follows WHERE a = ?1 AND b = ?2) mine, EXISTS (SELECT 1 FROM follows WHERE a = ?2 AND b = ?1) back, EXISTS (SELECT 1 FROM msgs WHERE a = ?2 AND b = ?1) wrote, (SELECT count(*) FROM msgs WHERE a = ?1 AND b = ?2) sent`, me, u);
+  if (r.wrote) return ""; if (!r.dm) return "off"; if (!r.mine && !r.back) return "follow"; return !r.back && r.sent >= FIRST ? "wait" : "";
+}
+export const NO = { off: "They aren't taking new messages", follow: "Follow them first, then you can write", wait: "Wait for them to answer first" };
+export async function chats(db, me) {
+  const rows = await all(db, `SELECT ${SAID.replace(" FROM", ", u.name, (SELECT count(*) FROM msgs z WHERE z.a = u.id AND z.b = ?1 AND z.seen = 0) fresh FROM")} JOIN users u ON u.id = CASE WHEN m.a = ?1 THEN m.b ELSE m.a END
+    WHERE m.id IN (SELECT max(id) FROM msgs WHERE a = ?1 OR b = ?1 GROUP BY CASE WHEN a = ?1 THEN b ELSE a END) AND NOT EXISTS (SELECT 1 FROM blocks k WHERE (k.a = ?1 AND k.b = u.id) OR (k.a = u.id AND k.b = ?1)) ORDER BY m.id DESC LIMIT 100`, me);
+  return rows.map((r) => ({ with: r.name, fresh: r.fresh, last: shape(r, me) }));
+}
+export async function talk(db, me, u) {
+  const rows = await all(db, `SELECT ${SAID} WHERE ${pair} ORDER BY m.id DESC LIMIT 200`, me, u); if (rows.some((r) => r.b === me && !r.seen)) await run(db, "UPDATE msgs SET seen = 1 WHERE a = ? AND b = ? AND seen = 0", u, me); return rows.reverse().map((r) => shape(r, me));
+}
+export const write = async (db, me, u, text, slip = null) => (await run(db, "INSERT INTO msgs (a, b, text, slip, made) VALUES (?, ?, ?, ?, ?)", me, u, text, slip, now())).meta.last_row_id;
+// what the owner sees when somebody is reported: who, why, and the last things that person wrote to whoever reported them. Nothing else, ever.
+export async function report(db, me, u, why) {
+  const said = (await all(db, "SELECT text, made FROM msgs WHERE a = ? AND b = ? AND text != '' ORDER BY id DESC LIMIT 15", u, me)).reverse();
+  await run(db, "INSERT INTO reports (a, b, why, said, made) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT (a, b) DO UPDATE SET why = ?3, said = ?4, made = ?5, done = 0", me, u, why, JSON.stringify(said), now());
+}
