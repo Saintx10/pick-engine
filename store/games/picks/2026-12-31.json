@@ -518,6 +518,155 @@
    "made": "2026-12-30T00:01+01:00"
   },
   {
+   "id": "401910222",
+   "sport": "basketball",
+   "kickoff": "2026-12-31T02:00+01:00",
+   "league": "NBA",
+   "slug": "basketball/nba",
+   "home": "Chicago Bulls",
+   "away": "Boston Celtics",
+   "side_h": "NBA:4",
+   "side_a": "NBA:2",
+   "short_h": "Bulls",
+   "short_a": "Celtics",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
+   "bo": null,
+   "pick": "Bulls +19.5",
+   "bet": "full.spread.home.19.5",
+   "about": "handicap",
+   "market": {
+    "id": "223",
+    "line": "hcp=19.5",
+    "pick": "Home (+19.5)"
+   },
+   "firm": true,
+   "odds": 1.31,
+   "odds_made": 1.31,
+   "why": [
+    "54 of 64 similar games went this way"
+   ],
+   "against": [
+    "Celtics won all of the last 10",
+    "Bookmakers doubt it"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:73720132",
+   "site_path": "USA/NBA/Chicago_Bulls_vs_Boston_Celtics/sr:match:73720132",
+   "claims": [
+    {
+     "bet": "full.spread.away.2.5",
+     "say": "Celtics +2.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-2.5",
+      "Away (+2.5)"
+     ],
+     "odds": 1.12,
+     "weight": 495
+    },
+    {
+     "bet": "full.spread.away.1.5",
+     "say": "Celtics +1.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-1.5",
+      "Away (+1.5)"
+     ],
+     "odds": 1.14,
+     "weight": 575
+    },
+    {
+     "bet": "full.win.away",
+     "say": "Celtics to win",
+     "about": "win",
+     "market": [
+      "219",
+      "",
+      "Away"
+     ],
+     "odds": 1.17,
+     "weight": 575
+    },
+    {
+     "bet": "full.spread.away.-1.5",
+     "say": "Celtics -1.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=1.5",
+      "Away (-1.5)"
+     ],
+     "odds": 1.19,
+     "weight": 633
+    },
+    {
+     "bet": "full.spread.away.-3.5",
+     "say": "Celtics -3.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=3.5",
+      "Away (-3.5)"
+     ],
+     "odds": 1.26,
+     "weight": 662
+    },
+    {
+     "bet": "full.spread.away.-2.5",
+     "say": "Celtics -2.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=2.5",
+      "Away (-2.5)"
+     ],
+     "odds": 1.23,
+     "weight": 662
+    }
+   ],
+   "sides": [
+    {
+     "won": "13-18",
+     "home": "6-10",
+     "away": "7-8",
+     "last": [
+      "W",
+      "L",
+      "L",
+      "W",
+      "L"
+     ]
+    },
+    {
+     "won": "24-8",
+     "home": "14-2",
+     "away": "10-6",
+     "last": [
+      "W",
+      "W",
+      "W",
+      "W",
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Jalen Smith",
+      "why": "out"
+     }
+    ],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-30T03:32+01:00"
+  },
+  {
    "id": "401910224",
    "sport": "basketball",
    "kickoff": "2026-12-31T03:00+01:00",
@@ -914,5 +1063,5 @@
   }
  ],
  "made": "2026-12-30T00:00+01:00",
- "priced": "2026-12-30T03:00+01:00"
+ "priced": "2026-12-30T03:30+01:00"
 }
