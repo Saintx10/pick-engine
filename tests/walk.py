@@ -67,7 +67,7 @@ def espn(board, minute):
 
 
 MIX = "localStorage.getItem('nod.kinds')||localStorage.setItem('nod.kind','\"mix\"');"      # which sport has been answered, except where a test asks
-QUIET = "const T=Math.floor((Date.now()+36e5)/864e5);localStorage.getItem('nod.nudge')||localStorage.setItem('nod.nudge',JSON.stringify({day:T,saved:{n:1,at:T}}));"      # already asked today, so the other tests aren't interrupted
+QUIET = "const T=Math.floor((Date.now()+36e5)/864e5);localStorage.getItem('nod.nudge')||localStorage.setItem('nod.nudge',JSON.stringify({day:T,saved:{n:1,at:T}}));localStorage.getItem('nod.news')||localStorage.setItem('nod.news','1');"      # already asked today, so the other tests aren't interrupted
 
 
 def quiet_day(b):
@@ -168,6 +168,9 @@ def main():
         for size in ((320, 568), (844, 390), (1440, 900)):
             g = phone(BOARD, new=True, size=size)
             for i in range(5): g.wait_for_timeout(350); snap(g, f"guide-{size[0]}-{i}"); r = g.locator("#guide .foot .btn").first.bounding_box(); assert r["y"] + r["height"] <= size[1], "the guide's button is on the screen"; i < 4 and g.click("[data-do=guide-next]")
+
+        # what is new: once, to those who knew Nod before, never on top of the guide
+        g = phone(BOARD); g.evaluate("localStorage.setItem('nod.news', '0')"); g.add_init_script("window.old = 1"); g.reload(); g.wait_for_selector("#sheet[open] >> text=New in Nod"); snap(g, "news"); g.click("#sheet .btn"); g.wait_for_selector(".tabs.three"); assert not g.locator("#sheet[open]").count(); g.reload(); g.wait_for_timeout(1800); assert not g.locator("#sheet[open]").count()
 
         # the nudges. A profile: at the top, on a strip that can be put away, after a saved slip, and in a quiet moment, once a day. The app: only on the website, only on a phone, never again once downloaded
         droid, state = "Mozilla/5.0 (Linux; Android 14) Chrome/130 Mobile", lambda g: g.evaluate("JSON.parse(localStorage['nod.nudge'] || '{}')"); ago = lambda g, **k: (g.evaluate("(x) => localStorage.setItem('nod.nudge', JSON.stringify(x))", k), g.reload(), g.wait_for_selector(".hero"))

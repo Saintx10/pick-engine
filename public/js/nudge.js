@@ -25,6 +25,13 @@ export function appHTML(install, asking) {
 // the part where people get lost: the file is there, and now what
 export const steps = () => `${shut}<img class="app" src="/icon.svg" alt=""><h1>Now install it</h1><ol><li>Open Nod.apk when it's down, from your notifications or Downloads</li><li>If your phone asks, allow your browser to install apps</li><li>Tap Install, then Open</li></ol><p class="fine">Your phone may ask if you're sure. It does that for any app from outside the Play Store. Nothing downloading? Open nodpicks.pages.dev in Chrome and try there.</p><button class="btn quiet" data-do="shut">Got it</button>`;
 
+// what is new, said once to whoever knew Nod before it. Change NEWS and the words, and it is said again.
+const NEWS = 1; export const known = () => store.set("news", NEWS);
+export function news() {
+  if (store.get("news", 0) >= NEWS) return ""; known(); put({ day: today() });
+  return `${shut}<h1>New in Nod</h1>${why([["people", "People", "See everyone's slips, follow them, and ask for tips"], ["star", "Ratings", "Everyone out of 10, from the slips they land and miss"], ["tailor", "Tailor", "Tap one sport or several"], ["climb", "Climb", "Run more than one at once"]])}<a class="btn" href="#/people">See who's here</a><p class="fine">${who.me() ? "Your slips and rating show here too. You can hide them under Settings." : "No profile yet? Make one to be on it."}</p>${later.replace("Not now", "Close")}`;
+}
+
 /* ---------- when ---------- */
 // a quiet moment: the one asked least goes first
 export function next(install) {

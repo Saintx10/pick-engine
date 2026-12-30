@@ -183,4 +183,4 @@ const g = $("#getapp"); if (inApp) { g.innerHTML = icon.share; g.dataset.do = "s
 // a link someone sent: nodpicks.pages.dev/s/… or /u/…
 const linked = location.pathname.match(/^\/([su])\/([A-Za-z0-9_]+)$/); if (linked) history.replaceState(null, "", `/#/${linked[1]}/${linked[2]}`);
 opened(inApp); await load();
-if (!store.get("guided", 0) && !/^#\/(s|u|slip|match)\//.test(location.hash)) guide(tour);
+if (!store.get("guided", 0) && !/^#\/(s|u|slip|match)\//.test(location.hash)) { Nudge.known(); guide(tour); } else if (store.get("guided", 0)) setTimeout(() => ask(Nudge.news()), 1200);
