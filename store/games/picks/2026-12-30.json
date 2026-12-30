@@ -2862,7 +2862,8 @@
       "Away (+11.5)"
      ],
      "odds": 1.24,
-     "weight": 168
+     "weight": 168,
+     "result": "lost"
     },
     {
      "bet": "full.spread.away.10.5",
@@ -2874,7 +2875,8 @@
       "Away (+10.5)"
      ],
      "odds": 1.26,
-     "weight": 190
+     "weight": 190,
+     "result": "lost"
     },
     {
      "bet": "full.spread.away.9.5",
@@ -2886,7 +2888,8 @@
       "Away (+9.5)"
      ],
      "odds": 1.29,
-     "weight": 215
+     "weight": 215,
+     "result": "lost"
     },
     {
      "bet": "full.spread.away.8.5",
@@ -2898,7 +2901,8 @@
       "Away (+8.5)"
      ],
      "odds": 1.34,
-     "weight": 247
+     "weight": 247,
+     "result": "lost"
     },
     {
      "bet": "full.spread.away.7.5",
@@ -2910,7 +2914,8 @@
       "Away (+7.5)"
      ],
      "odds": 1.38,
-     "weight": 309
+     "weight": 309,
+     "result": "lost"
     },
     {
      "bet": "full.spread.away.6.5",
@@ -2922,7 +2927,8 @@
       "Away (+6.5)"
      ],
      "odds": 1.43,
-     "weight": 313
+     "weight": 313,
+     "result": "lost"
     },
     {
      "bet": "h1.spread.away.2.5",
@@ -2934,7 +2940,8 @@
       "Away (+2.5)"
      ],
      "odds": 1.62,
-     "weight": 548
+     "weight": 548,
+     "result": "won"
     },
     {
      "bet": "h1.spread.away.1.5",
@@ -2946,7 +2953,8 @@
       "Away (+1.5)"
      ],
      "odds": 1.71,
-     "weight": 604
+     "weight": 604,
+     "result": "won"
     },
     {
      "bet": "h1.spread.away.-0.5",
@@ -2958,7 +2966,8 @@
       "Away (-0.5)"
      ],
      "odds": 1.96,
-     "weight": 662
+     "weight": 662,
+     "result": "lost"
     },
     {
      "bet": "h1.spread.away.0.5",
@@ -2970,7 +2979,8 @@
       "Away (+0.5)"
      ],
      "odds": 1.83,
-     "weight": 662
+     "weight": 662,
+     "result": "lost"
     }
    ],
    "sides": [
@@ -3008,8 +3018,8 @@
     ],
     "a": []
    },
-   "result": null,
-   "final": null,
+   "result": "lost",
+   "final": "131-113",
    "made": "2026-12-29T06:09+01:00"
   },
   {
@@ -3541,7 +3551,7 @@
     "pick": "Under 3.5"
    },
    "firm": true,
-   "odds": 1.4,
+   "odds": 1.39,
    "odds_made": 1.4,
    "why": [
     "Islanders average 2.7 goals, fewer than most",
@@ -3629,5 +3639,5 @@
   }
  ],
  "made": "2026-12-29T00:01+01:00",
- "priced": "2026-12-30T07:00+01:00"
+ "priced": "2026-12-30T07:30+01:00"
 }
