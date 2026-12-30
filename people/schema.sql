@@ -38,3 +38,5 @@ CREATE TABLE IF NOT EXISTS seats (room TEXT NOT NULL, user INTEGER NOT NULL, mad
 CREATE INDEX IF NOT EXISTS seats_user ON seats (user);
 CREATE TABLE IF NOT EXISTS lines (id INTEGER PRIMARY KEY, room TEXT NOT NULL, a INTEGER NOT NULL, text TEXT NOT NULL, slip TEXT, kind TEXT NOT NULL DEFAULT '', made INTEGER NOT NULL);
 CREATE INDEX IF NOT EXISTS lines_room ON lines (room, id);
+-- A chat somebody deleted for themselves: nothing up to this message is shown to them again. The other person keeps theirs.
+CREATE TABLE IF NOT EXISTS wipes (user INTEGER NOT NULL, other INTEGER NOT NULL, upto INTEGER NOT NULL, PRIMARY KEY (user, other)) WITHOUT ROWID;

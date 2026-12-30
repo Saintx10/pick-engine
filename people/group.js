@@ -36,6 +36,8 @@ export async function ring(env, g, me, body) {
     env.DB.prepare(`UPDATE seats SET told = (SELECT max(id) FROM lines WHERE room = ?1), toldat = ?4 WHERE ${to}`).bind(g.id, me.id, t - 6e5, t)]);
 }
 
+// taken back by whoever said it, or taken down by whoever runs the group
+export const unsay = async (db, g, me, id) => (await run(db, "DELETE FROM lines WHERE id = ?1 AND room = ?2 AND kind = '' AND (a = ?3 OR ?3 = ?4)", id, g.id, me, g.owner)).meta.changes > 0;
 export async function start(db, me, name) { const id = random(5); await run(db, "INSERT INTO rooms (id, name, owner, link, made) VALUES (?, ?, ?, ?, ?)", id, name, me, random(8), now()); await sit(db, id, me); await line(db, id, me, "", { kind: "made" }); return seat(db, id, me); }
 // people who follow you, haven't blocked you, take new messages, and didn't walk out of this group before. Returns who was added.
 export async function add(db, g, me, names) {

@@ -5,7 +5,7 @@ import { file, ping, settle, tell, tellAll, told, tick, KINDS } from "../../peop
 import { drain, identity, known, phone } from "../../people/push.js";
 import { buzz, count, forget, heard, mark, problem, wayBack } from "../../people/desk.js";
 import * as G from "../../people/group.js";
-import { chats, fair, LONG, may, NEED, NO, rating, report, talk, TALLY, write } from "../../people/folk.js";
+import { chats, fair, LONG, may, NEED, NO, rating, report, talk, TALLY, unsay, wipe, write } from "../../people/folk.js";
 
 const NAME = /^[A-Za-z0-9_]{3,16}$/, TAKEN = new Set(["nod", "admin", "support", "help", "official", "you", "me", "everyone", "sportybet"]), KEY = /^[0-9a-f]{64}$/;
 const DAY = 864e5, now = () => Date.now();
@@ -212,6 +212,13 @@ const MINE = {
     const no = await may(env.DB, me.id, u.id); if (no) throw new No(403, NO[no]); await spoke(env, me);
     await write(env.DB, me.id, u.id, text); await ping(env, u.id, { title: me.name, body: text.length > 120 ? `${text.slice(0, 117)}...` : text, url: `/#/chat/${me.name}`, tag: `chat-${me.id}` }); soon(drain(env, 10, true)); return { said: await talk(env.DB, me.id, u.id) };
   },
+  // a message taken back, here or in a group; and a whole chat, only for whoever deletes it
+  "POST unsay": async ({ env, me, body }) => {
+    const id = Math.trunc(+body.msg) || 0, gone = new No(404, "That message can't be deleted");
+    if (body.id) { const g = await inside(env, me, body.id); if (!await G.unsay(env.DB, g, me.id, id)) throw gone; return { group: await G.talk(env.DB, g, me.id) }; }
+    const u = await find(env.DB, body.with); if (!await unsay(env.DB, me.id, id)) throw gone; return { said: await talk(env.DB, me.id, u.id) };
+  },
+  "POST wipe": async ({ env, me, body }) => { await wipe(env.DB, me.id, (await find(env.DB, body.name)).id); return { ok: true }; },
   "POST report": async ({ env, me, body, soon }) => { const u = await find(env.DB, body.name); if (u.id === me.id) throw new No(400, "That's you"); await calm(env.DB, `report ${me.id}`, 10, DAY, "Enough for today"); await report(env.DB, me.id, u.id, String(body.why ?? "").replace(/\s+/g, " ").trim().slice(0, 200)); await buzz(env, { title: "Somebody was reported", body: `${me.name} reported ${u.name}.`, url: "/#people", tag: "report" }); soon(drain(env, 5, true)); return { ok: true }; },
   "POST block": async ({ env, me, body }) => {
     const u = await find(env.DB, body.name); if (u.id === me.id) throw new No(400, "That's you");

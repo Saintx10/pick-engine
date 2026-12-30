@@ -26,13 +26,17 @@ export async function may(db, me, u) {
 export const NO = { off: "They aren't taking new messages", follow: "Follow them first, then you can write", wait: "Wait for them to answer first" };
 export async function chats(db, me) {
   const rows = await all(db, `SELECT ${SAID.replace(" FROM", ", u.name, (SELECT count(*) FROM msgs z WHERE z.a = u.id AND z.b = ?1 AND z.seen = 0) fresh FROM")} JOIN users u ON u.id = CASE WHEN m.a = ?1 THEN m.b ELSE m.a END
-    WHERE m.id IN (SELECT max(id) FROM msgs WHERE a = ?1 OR b = ?1 GROUP BY CASE WHEN a = ?1 THEN b ELSE a END) AND NOT EXISTS (SELECT 1 FROM blocks k WHERE (k.a = ?1 AND k.b = u.id) OR (k.a = u.id AND k.b = ?1)) ORDER BY m.id DESC LIMIT 100`, me);
+    WHERE m.id IN (SELECT max(id) FROM msgs WHERE (a = ?1 OR b = ?1) AND id > coalesce((SELECT upto FROM wipes w WHERE w.user = ?1 AND w.other = CASE WHEN msgs.a = ?1 THEN msgs.b ELSE msgs.a END), 0) GROUP BY CASE WHEN a = ?1 THEN b ELSE a END) AND NOT EXISTS (SELECT 1 FROM blocks k WHERE (k.a = ?1 AND k.b = u.id) OR (k.a = u.id AND k.b = ?1)) ORDER BY m.id DESC LIMIT 100`, me);
   return rows.map((r) => ({ with: r.name, fresh: r.fresh, last: shape(r, me) }));
 }
 export async function talk(db, me, u) {
-  const rows = await all(db, `SELECT ${SAID} WHERE ${pair} ORDER BY m.id DESC LIMIT 200`, me, u); if (rows.some((r) => r.b === me && !r.seen)) await run(db, "UPDATE msgs SET seen = 1 WHERE a = ? AND b = ? AND seen = 0", u, me); return rows.reverse().map((r) => shape(r, me));
+  const rows = await all(db, `SELECT ${SAID} WHERE ${pair} AND m.id > coalesce((SELECT upto FROM wipes WHERE user = ?1 AND other = ?2), 0) ORDER BY m.id DESC LIMIT 200`, me, u); if (rows.some((r) => r.b === me && !r.seen)) await run(db, "UPDATE msgs SET seen = 1 WHERE a = ? AND b = ? AND seen = 0", u, me); return rows.reverse().map((r) => shape(r, me));
 }
 export const write = async (db, me, u, text, slip = null) => (await run(db, "INSERT INTO msgs (a, b, text, slip, made) VALUES (?, ?, ?, ?, ?)", me, u, text, slip, now())).meta.last_row_id;
+// taken back: gone for both, and so is the slip it sent
+export async function unsay(db, me, id) { const m = await one(db, "SELECT id, b, slip FROM msgs WHERE id = ? AND a = ?", id, me); if (!m) return false; await db.batch([db.prepare("DELETE FROM msgs WHERE id = ?").bind(m.id), ...(m.slip ? [db.prepare("DELETE FROM sent WHERE slip = ? AND a = ? AND b = ?").bind(m.slip, me, m.b)] : [])]); return true; }
+// the whole chat, for one of the two
+export const wipe = (db, me, u) => db.batch([db.prepare("INSERT INTO wipes (user, other, upto) VALUES (?1, ?2, (SELECT coalesce(max(id), 0) FROM msgs WHERE (a = ?1 AND b = ?2) OR (a = ?2 AND b = ?1))) ON CONFLICT (user, other) DO UPDATE SET upto = excluded.upto").bind(me, u), db.prepare("UPDATE msgs SET seen = 1 WHERE a = ?2 AND b = ?1").bind(me, u)]);
 // what the owner sees when somebody is reported: who, why, and the last things that person wrote to whoever reported them. Nothing else, ever.
 export async function report(db, me, u, why) {
   const said = (await all(db, "SELECT text, made FROM (SELECT text, made FROM msgs WHERE a = ?1 AND b = ?2 AND text != '' UNION ALL SELECT l.text, l.made FROM lines l JOIN seats t ON t.room = l.room AND t.user = ?2 AND l.made >= t.made WHERE l.a = ?1 AND l.kind = '' AND l.text != '') ORDER BY made DESC LIMIT 15", u, me)).reverse();
