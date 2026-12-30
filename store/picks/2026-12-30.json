@@ -4094,7 +4094,8 @@
       "Over 2.5"
      ],
      "odds": 1.19,
-     "weight": 210
+     "weight": 210,
+     "result": "won"
     },
     {
      "bet": "h2_over05",
@@ -4106,7 +4107,8 @@
       "Over 0.5"
      ],
      "odds": 1.15,
-     "weight": 227
+     "weight": 227,
+     "result": "won"
     },
     {
      "bet": "h1_over05",
@@ -4118,7 +4120,8 @@
       "Over 0.5"
      ],
      "odds": 1.25,
-     "weight": 302
+     "weight": 302,
+     "result": "won"
     },
     {
      "bet": "away_cards_over15",
@@ -4130,7 +4133,8 @@
       "Over 1.5"
      ],
      "odds": 1.42,
-     "weight": 314
+     "weight": 314,
+     "result": "won"
     },
     {
      "bet": "home_away",
@@ -4142,7 +4146,8 @@
       "Home or Away"
      ],
      "odds": 1.28,
-     "weight": 352
+     "weight": 352,
+     "result": "won"
     },
     {
      "bet": "h1_draw_away",
@@ -4154,7 +4159,8 @@
       "Draw or Away"
      ],
      "odds": 1.39,
-     "weight": 398
+     "weight": 398,
+     "result": "lost"
     },
     {
      "bet": "sot_over75",
@@ -4166,7 +4172,8 @@
       "Over 7.5"
      ],
      "odds": 1.21,
-     "weight": 398
+     "weight": 398,
+     "result": "won"
     },
     {
      "bet": "cards_over35",
@@ -4178,7 +4185,8 @@
       "Over 3.5"
      ],
      "odds": 1.49,
-     "weight": 421
+     "weight": 421,
+     "result": "won"
     },
     {
      "bet": "fouls_over215",
@@ -4190,7 +4198,8 @@
       "Over 21.5"
      ],
      "odds": 1.32,
-     "weight": 434
+     "weight": 434,
+     "result": "lost"
     },
     {
      "bet": "goal_each_half",
@@ -4202,7 +4211,8 @@
       "Yes"
      ],
      "odds": 1.42,
-     "weight": 521
+     "weight": 521,
+     "result": "won"
     },
     {
      "bet": "home_cards_over15",
@@ -4214,7 +4224,8 @@
       "Over 1.5"
      ],
      "odds": 1.57,
-     "weight": 524
+     "weight": 524,
+     "result": "won"
     },
     {
      "bet": "sot_over85",
@@ -4226,7 +4237,8 @@
       "Over 8.5"
      ],
      "odds": 1.38,
-     "weight": 530
+     "weight": 530,
+     "result": "won"
     },
     {
      "bet": "both",
@@ -4238,7 +4250,8 @@
       "Yes"
      ],
      "odds": 1.41,
-     "weight": 548
+     "weight": 548,
+     "result": "won"
     },
     {
      "bet": "goals_over25",
@@ -4250,7 +4263,8 @@
       "Over 2.5"
      ],
      "odds": 1.44,
-     "weight": 548
+     "weight": 548,
+     "result": "won"
     },
     {
      "bet": "cards_over45",
@@ -4262,7 +4276,8 @@
       "Over 4.5"
      ],
      "odds": 2.05,
-     "weight": 671
+     "weight": 671,
+     "result": "won"
     },
     {
      "bet": "fouls_over235",
@@ -4274,7 +4289,8 @@
       "Over 23.5"
      ],
      "odds": 1.56,
-     "weight": 680
+     "weight": 680,
+     "result": "lost"
     }
    ],
    "clubs": {
@@ -4347,8 +4363,8 @@
     "h": "Johan Manzambi",
     "a": "Florian Wirtz"
    },
-   "result": null,
-   "final": null,
+   "result": "won",
+   "final": "2-5",
    "made": "2026-12-30T00:14+01:00",
    "late": {
     "stands": true,
@@ -4490,7 +4506,8 @@
       "Under 2.5"
      ],
      "odds": 1.14,
-     "weight": 189
+     "weight": 189,
+     "result": "won"
     },
     {
      "bet": "h2_draw_away",
@@ -4502,7 +4519,8 @@
       "Draw or Away"
      ],
      "odds": 1.37,
-     "weight": 398
+     "weight": 398,
+     "result": "won"
     },
     {
      "bet": "draw_away",
@@ -4514,7 +4532,8 @@
       "Draw or Away"
      ],
      "odds": 1.43,
-     "weight": 470
+     "weight": 470,
+     "result": "won"
     },
     {
      "bet": "home_under15",
@@ -4526,7 +4545,8 @@
       "Under 1.5"
      ],
      "odds": 1.56,
-     "weight": 521
+     "weight": 521,
+     "result": "won"
     },
     {
      "bet": "h2_under15",
@@ -4538,7 +4558,8 @@
       "Under 1.5"
      ],
      "odds": 1.75,
-     "weight": 601
+     "weight": 601,
+     "result": "won"
     }
    ],
    "clubs": {
@@ -4595,8 +4616,8 @@
     "h": "Yanis Begraoui",
     "a": "Chiquinho"
    },
-   "result": null,
-   "final": null,
+   "result": "won",
+   "final": "1-1",
    "made": "2026-12-30T00:14+01:00",
    "late": {
     "stands": true,
@@ -4732,7 +4753,8 @@
       "Under 2.5"
      ],
      "odds": 1.06,
-     "weight": 98
+     "weight": 98,
+     "result": "won"
     },
     {
      "bet": "draw_away",
@@ -4744,7 +4766,8 @@
       "Draw or Away"
      ],
      "odds": 1.2,
-     "weight": 227
+     "weight": 227,
+     "result": "won"
     },
     {
      "bet": "goals_over15",
@@ -4756,7 +4779,8 @@
       "Over 1.5"
      ],
      "odds": 1.25,
-     "weight": 231
+     "weight": 231,
+     "result": "won"
     },
     {
      "bet": "away_over05",
@@ -4768,7 +4792,8 @@
       "Over 0.5"
      ],
      "odds": 1.16,
-     "weight": 247
+     "weight": 247,
+     "result": "won"
     },
     {
      "bet": "h1_draw_away",
@@ -4780,7 +4805,8 @@
       "Draw or Away"
      ],
      "odds": 1.18,
-     "weight": 247
+     "weight": 247,
+     "result": "won"
     },
     {
      "bet": "h2_over05",
@@ -4792,7 +4818,8 @@
       "Over 0.5"
      ],
      "odds": 1.24,
-     "weight": 247
+     "weight": 247,
+     "result": "won"
     },
     {
      "bet": "away_corners_over35",
@@ -4804,7 +4831,8 @@
       "Over 3.5"
      ],
      "odds": 1.2,
-     "weight": 267
+     "weight": 267,
+     "result": "won"
     },
     {
      "bet": "h1_over05",
@@ -4816,7 +4844,8 @@
       "Over 0.5"
      ],
      "odds": 1.37,
-     "weight": 311
+     "weight": 311,
+     "result": "won"
     },
     {
      "bet": "home_corners_under55",
@@ -4828,7 +4857,8 @@
       "Under 5.5"
      ],
      "odds": 1.26,
-     "weight": 330
+     "weight": 330,
+     "result": "won"
     },
     {
      "bet": "h1_corners_under55",
@@ -4840,7 +4870,8 @@
       "Under 5.5"
      ],
      "odds": 1.41,
-     "weight": 367
+     "weight": 367,
+     "result": "won"
     },
     {
      "bet": "home_away",
@@ -4852,7 +4883,8 @@
       "Home or Away"
      ],
      "odds": 1.26,
-     "weight": 375
+     "weight": 375,
+     "result": "won"
     },
     {
      "bet": "h2_draw_away",
@@ -4864,7 +4896,8 @@
       "Draw or Away"
      ],
      "odds": 1.21,
-     "weight": 375
+     "weight": 375,
+     "result": "won"
     },
     {
      "bet": "away_cards_under25",
@@ -4876,7 +4909,8 @@
       "Under 2.5"
      ],
      "odds": 1.55,
-     "weight": 388
+     "weight": 388,
+     "result": "won"
     },
     {
      "bet": "away_either",
@@ -4888,7 +4922,8 @@
       "Yes"
      ],
      "odds": 1.37,
-     "weight": 398
+     "weight": 398,
+     "result": "won"
     },
     {
      "bet": "sot_over75",
@@ -4900,7 +4935,8 @@
       "Over 7.5"
      ],
      "odds": 1.3,
-     "weight": 416
+     "weight": 416,
+     "result": "won"
     },
     {
      "bet": "home_under15",
@@ -4912,7 +4948,8 @@
       "Under 1.5"
      ],
      "odds": 1.3,
-     "weight": 421
+     "weight": 421,
+     "result": "won"
     },
     {
      "bet": "home_cards_over15",
@@ -4924,7 +4961,8 @@
       "Over 1.5"
      ],
      "odds": 1.35,
-     "weight": 436
+     "weight": 436,
+     "result": "won"
     },
     {
      "bet": "first_away",
@@ -4936,7 +4974,8 @@
       "Away"
      ],
      "odds": 1.5,
-     "weight": 532
+     "weight": 532,
+     "result": "won"
     },
     {
      "bet": "goal_each_half",
@@ -4948,7 +4987,8 @@
       "Yes"
      ],
      "odds": 1.65,
-     "weight": 548
+     "weight": 548,
+     "result": "won"
     },
     {
      "bet": "home_corners_under45",
@@ -4960,7 +5000,8 @@
       "Under 4.5"
      ],
      "odds": 1.51,
-     "weight": 604
+     "weight": 604,
+     "result": "won"
     },
     {
      "bet": "sot_over85",
@@ -4972,7 +5013,8 @@
       "Over 8.5"
      ],
      "odds": 1.53,
-     "weight": 624
+     "weight": 624,
+     "result": "won"
     },
     {
      "bet": "h1_corners_under45",
@@ -4984,7 +5026,8 @@
       "Under 4.5"
      ],
      "odds": 1.8,
-     "weight": 632
+     "weight": 632,
+     "result": "won"
     },
     {
      "bet": "away_over15",
@@ -4996,7 +5039,8 @@
       "Over 1.5"
      ],
      "odds": 1.76,
-     "weight": 662
+     "weight": 662,
+     "result": "won"
     },
     {
      "bet": "away_corners_over45",
@@ -5008,7 +5052,8 @@
       "Over 4.5"
      ],
      "odds": 1.45,
-     "weight": 662
+     "weight": 662,
+     "result": "won"
     }
    ],
    "clubs": {
@@ -5074,8 +5119,8 @@
     "h": "Julio Enciso",
     "a": "Pedro Neto"
    },
-   "result": null,
-   "final": null,
+   "result": "won",
+   "final": "0-4",
    "made": "2026-12-30T00:14+01:00",
    "late": {
     "stands": true,
