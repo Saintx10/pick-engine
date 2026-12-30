@@ -857,6 +857,232 @@
    "made": "2026-12-30T03:32+01:00"
   },
   {
+   "id": "401910223",
+   "sport": "basketball",
+   "kickoff": "2026-12-31T03:00+01:00",
+   "league": "NBA",
+   "slug": "basketball/nba",
+   "home": "Phoenix Suns",
+   "away": "Philadelphia 76ers",
+   "side_h": "NBA:21",
+   "side_a": "NBA:20",
+   "short_h": "Suns",
+   "short_a": "76ers",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
+   "bo": null,
+   "pick": "76ers +13.5",
+   "bet": "full.spread.away.13.5",
+   "about": "handicap",
+   "market": {
+    "id": "223",
+    "line": "hcp=-13.5",
+    "pick": "Away (+13.5)"
+   },
+   "firm": true,
+   "odds": 1.3,
+   "odds_made": 1.3,
+   "why": [
+    "52 of 64 similar games went this way"
+   ],
+   "against": [
+    "76ers won 4 of the last 10",
+    "Bookmakers doubt it"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:73720134",
+   "site_path": "USA/NBA/Phoenix_Suns_vs_Philadelphia_76ers/sr:match:73720134",
+   "claims": [
+    {
+     "bet": "full.spread.away.17.5",
+     "say": "76ers +17.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-17.5",
+      "Away (+17.5)"
+     ],
+     "odds": 1.19,
+     "weight": 155
+    },
+    {
+     "bet": "full.spread.away.16.5",
+     "say": "76ers +16.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-16.5",
+      "Away (+16.5)"
+     ],
+     "odds": 1.21,
+     "weight": 174
+    },
+    {
+     "bet": "full.spread.away.15.5",
+     "say": "76ers +15.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-15.5",
+      "Away (+15.5)"
+     ],
+     "odds": 1.24,
+     "weight": 208
+    },
+    {
+     "bet": "full.spread.home.9.5",
+     "say": "Suns +9.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=9.5",
+      "Home (+9.5)"
+     ],
+     "odds": 1.2,
+     "weight": 247
+    },
+    {
+     "bet": "full.spread.away.13.5",
+     "say": "76ers +13.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-13.5",
+      "Away (+13.5)"
+     ],
+     "odds": 1.3,
+     "weight": 247
+    },
+    {
+     "bet": "full.spread.home.8.5",
+     "say": "Suns +8.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=8.5",
+      "Home (+8.5)"
+     ],
+     "odds": 1.23,
+     "weight": 267
+    },
+    {
+     "bet": "full.spread.away.12.5",
+     "say": "76ers +12.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-12.5",
+      "Away (+12.5)"
+     ],
+     "odds": 1.34,
+     "weight": 275
+    },
+    {
+     "bet": "full.spread.home.7.5",
+     "say": "Suns +7.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=7.5",
+      "Home (+7.5)"
+     ],
+     "odds": 1.26,
+     "weight": 297
+    },
+    {
+     "bet": "full.spread.away.11.5",
+     "say": "76ers +11.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-11.5",
+      "Away (+11.5)"
+     ],
+     "odds": 1.38,
+     "weight": 309
+    },
+    {
+     "bet": "h1.spread.home.0.5",
+     "say": "Suns +0.5, first half",
+     "about": "half handicap",
+     "market": [
+      "66",
+      "hcp=0.5",
+      "Home (+0.5)"
+     ],
+     "odds": 1.63,
+     "weight": 604
+    },
+    {
+     "bet": "h1.spread.home.-0.5",
+     "say": "Suns -0.5, first half",
+     "about": "half handicap",
+     "market": [
+      "66",
+      "hcp=-0.5",
+      "Home (-0.5)"
+     ],
+     "odds": 1.73,
+     "weight": 662
+    }
+   ],
+   "sides": [
+    {
+     "won": "15-16",
+     "home": "7-9",
+     "away": "8-7",
+     "last": [
+      "W",
+      "W",
+      "W",
+      "L",
+      "L"
+     ]
+    },
+    {
+     "won": "21-11",
+     "home": "11-6",
+     "away": "10-5",
+     "last": [
+      "W",
+      "L",
+      "L",
+      "W",
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Dillon Brooks",
+      "why": "out"
+     },
+     {
+      "name": "Koa Peat",
+      "why": "out"
+     },
+     {
+      "name": "Mark Williams",
+      "why": "out"
+     }
+    ],
+    "a": [
+     {
+      "name": "Jaylen Brown",
+      "why": "out"
+     },
+     {
+      "name": "Ariel Hukporti",
+      "why": "out"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-30T06:31+01:00"
+  },
+  {
    "id": "401910224",
    "sport": "basketball",
    "kickoff": "2026-12-31T03:00+01:00",
@@ -1032,7 +1258,7 @@
     "pick": "Over 2.5"
    },
    "firm": true,
-   "odds": 1.55,
+   "odds": 1.56,
    "odds_made": 1.57,
    "why": [
     "Canucks let in 3.6 goals, more than most",
@@ -1171,7 +1397,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.15,
+     "odds": 1.14,
      "weight": 152
     },
     {
@@ -1250,8 +1476,222 @@
    "result": null,
    "final": null,
    "made": "2026-12-30T00:01+01:00"
+  },
+  {
+   "id": "401910225",
+   "sport": "basketball",
+   "kickoff": "2026-12-31T04:00+01:00",
+   "league": "NBA",
+   "slug": "basketball/nba",
+   "home": "Golden State Warriors",
+   "away": "Houston Rockets",
+   "side_h": "NBA:9",
+   "side_a": "NBA:10",
+   "short_h": "Warriors",
+   "short_a": "Rockets",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png",
+   "bo": null,
+   "pick": "Rockets +1.5",
+   "bet": "full.spread.away.1.5",
+   "about": "handicap",
+   "market": {
+    "id": "223",
+    "line": "hcp=-1.5",
+    "pick": "Away (+1.5)"
+   },
+   "firm": true,
+   "odds": 1.33,
+   "odds_made": 1.33,
+   "why": [
+    "Rockets won 6 of the last 10",
+    "Warriors won 4 of the last 10",
+    "Bookmakers agree",
+    "46 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:73720138",
+   "site_path": "USA/NBA/Golden_State_Warriors_vs_Houston_Rockets/sr:match:73720138",
+   "claims": [
+    {
+     "bet": "full.spread.away.7.5",
+     "say": "Rockets +7.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-7.5",
+      "Away (+7.5)"
+     ],
+     "odds": 1.12,
+     "weight": 208
+    },
+    {
+     "bet": "full.spread.away.6.5",
+     "say": "Rockets +6.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-6.5",
+      "Away (+6.5)"
+     ],
+     "odds": 1.14,
+     "weight": 227
+    },
+    {
+     "bet": "full.spread.away.5.5",
+     "say": "Rockets +5.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-5.5",
+      "Away (+5.5)"
+     ],
+     "odds": 1.17,
+     "weight": 247
+    },
+    {
+     "bet": "full.spread.away.4.5",
+     "say": "Rockets +4.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-4.5",
+      "Away (+4.5)"
+     ],
+     "odds": 1.2,
+     "weight": 276
+    },
+    {
+     "bet": "full.spread.away.3.5",
+     "say": "Rockets +3.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-3.5",
+      "Away (+3.5)"
+     ],
+     "odds": 1.24,
+     "weight": 302
+    },
+    {
+     "bet": "full.spread.away.2.5",
+     "say": "Rockets +2.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-2.5",
+      "Away (+2.5)"
+     ],
+     "odds": 1.28,
+     "weight": 333
+    },
+    {
+     "bet": "h1.spread.away.-0.5",
+     "say": "Rockets -0.5, first half",
+     "about": "half handicap",
+     "market": [
+      "66",
+      "hcp=0.5",
+      "Away (-0.5)"
+     ],
+     "odds": 1.55,
+     "weight": 495
+    },
+    {
+     "bet": "h1.spread.away.-1.5",
+     "say": "Rockets -1.5, first half",
+     "about": "half handicap",
+     "market": [
+      "66",
+      "hcp=1.5",
+      "Away (-1.5)"
+     ],
+     "odds": 1.65,
+     "weight": 551
+    },
+    {
+     "bet": "h1.spread.away.-2.5",
+     "say": "Rockets -2.5, first half",
+     "about": "half handicap",
+     "market": [
+      "66",
+      "hcp=2.5",
+      "Away (-2.5)"
+     ],
+     "odds": 1.76,
+     "weight": 614
+    },
+    {
+     "bet": "h1.spread.away.-3.5",
+     "say": "Rockets -3.5, first half",
+     "about": "half handicap",
+     "market": [
+      "66",
+      "hcp=3.5",
+      "Away (-3.5)"
+     ],
+     "odds": 1.9,
+     "weight": 684
+    }
+   ],
+   "sides": [
+    {
+     "won": "16-16",
+     "home": "11-4",
+     "away": "5-12",
+     "last": [
+      "W",
+      "L",
+      "L",
+      "L",
+      "W"
+     ]
+    },
+    {
+     "won": "22-9",
+     "home": "14-3",
+     "away": "8-6",
+     "last": [
+      "W",
+      "W",
+      "L",
+      "W",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "De'Anthony Melton",
+      "why": "out"
+     },
+     {
+      "name": "Stephen Curry",
+      "why": "out"
+     },
+     {
+      "name": "Anthony Davis",
+      "why": "out"
+     },
+     {
+      "name": "Jimmy Butler III",
+      "why": "out"
+     }
+    ],
+    "a": [
+     {
+      "name": "Tari Eason",
+      "why": "out"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-30T06:31+01:00"
   }
  ],
  "made": "2026-12-30T00:00+01:00",
- "priced": "2026-12-30T06:01+01:00"
+ "priced": "2026-12-30T06:30+01:00"
 }
