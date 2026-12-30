@@ -1,6 +1,6 @@
 """LEARN: teach the minds.
 
-    python -m brain.learn full     study everything up to today (what the nightly run uses)
+    python -m brain.learn full     study everything up to today (what brain/study.py does every night)
     python -m brain.learn exam     study only up to EXAM_FROM, then face every match since, unseen; writes store/exam.json
 
 Several minds study the same history from different starting points, like witnesses who never spoke to each other.

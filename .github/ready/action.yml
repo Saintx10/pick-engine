@@ -10,6 +10,32 @@ runs:
       with:
         path: ~/brain-env
         key: env-${{ steps.py.outputs.python-version }}-${{ hashFiles('brain/requirements.txt') }}
+    # the minds as they were after last night's study. If a mind itself is rebuilt (its file changes), the ones in the project count
+    - uses: actions/cache/restore@v4
+      with:
+        path: store/minds
+        key: mind-football-${{ hashFiles('brain/mind.py') }}-none
+        restore-keys: "mind-football-${{ hashFiles('brain/mind.py') }}-"
+    - uses: actions/cache/restore@v4
+      with:
+        path: store/games/minds/basketball.pt
+        key: mind-basketball-${{ hashFiles('brain/sense.py') }}-none
+        restore-keys: "mind-basketball-${{ hashFiles('brain/sense.py') }}-"
+    - uses: actions/cache/restore@v4
+      with:
+        path: store/games/minds/hockey.pt
+        key: mind-hockey-${{ hashFiles('brain/sense.py') }}-none
+        restore-keys: "mind-hockey-${{ hashFiles('brain/sense.py') }}-"
+    - uses: actions/cache/restore@v4
+      with:
+        path: store/games/minds/gridiron.pt
+        key: mind-gridiron-${{ hashFiles('brain/sense.py') }}-none
+        restore-keys: "mind-gridiron-${{ hashFiles('brain/sense.py') }}-"
+    - uses: actions/cache/restore@v4
+      with:
+        path: store/games/minds/tennis.pt
+        key: mind-tennis-${{ hashFiles('brain/sense.py') }}-none
+        restore-keys: "mind-tennis-${{ hashFiles('brain/sense.py') }}-"
     - shell: bash
       run: |
         [ -x ~/brain-env/bin/python ] || { python -m venv ~/brain-env && ~/brain-env/bin/pip install -q torch --index-url https://download.pytorch.org/whl/cpu && ~/brain-env/bin/pip install -q -r brain/requirements.txt; }

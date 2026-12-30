@@ -16,7 +16,7 @@ Free data only. It runs by itself. It argues its way to a pick; it does not hand
 | Know the clubs | `brain/clubs.py`, `brain/portrait.py` | managers and every change, founding, ground, official champions, neighbours, the table; and a portrait of each club in words (`store/clubs/portraits.json`) |
 | Understand | `brain/mind.py` | four minds; each keeps a memory of every club in two parts, its lasting character and its current form |
 | Decide | `brain/choose.py` | makes claims, tries to break them, and keeps the one at 1.30 or more that is hardest to break and is really about this match |
-| Learn | `brain/learn.py` | studies all of history again every Monday, after the day's picks are out; `exam` tests it on matches it has never seen |
+| Learn | `brain/study.py`, `brain/learn.py` | every night, once a sport's day has been played, its minds study all of history again with that day in it, before the next picks; new minds take over only if they read recent matches no worse. `exam` tests them on matches they have never seen |
 | The features | `brain/features.py` | The Six and One Fifty, chosen once a day, football first; other sports only fill what football can't |
 | The night | `brain/run.py` | collect, grade, think, explain, publish `public/board.json` for the app |
 | The other sports | `brain/games.py`, `brain/sense.py`, `brain/tonight.py` | collect, understand and pick basketball, hockey, American football and tennis (below) |

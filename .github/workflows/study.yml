@@ -1,0 +1,77 @@
+name: Learning
+# Every night, once a sport's day has been played, its minds study everything again with that day in it (brain/study.py), before the next picks are made.
+# Football and tennis at 23:30 Lagos; basketball, hockey and American football at 07:30, when the American night is over. Started by the alarm on Cloudflare.
+# The night's own run (brain.yml) waits for this one: they share the "learning" line.
+on:
+  workflow_dispatch:
+    inputs:
+      sports: {description: "which, as a list", default: '["football","tennis","basketball","hockey","gridiron"]'}
+permissions: {contents: write}
+concurrency: {group: learning, cancel-in-progress: false}
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false                             # one sport in trouble never stops the others
+      matrix: {sport: "${{ fromJSON(inputs.sports) }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ github.ref_name }}"}
+      - uses: ./.github/ready
+      - if: matrix.sport == 'football'
+        uses: actions/cache/restore@v4
+        with:
+          path: store/raw
+          key: raw-none
+          restore-keys: raw-
+      - if: matrix.sport == 'football'
+        run: python -m brain.collect && python -m brain.people
+      - run: python -W ignore -m brain.study ${{ matrix.sport }}
+      - if: matrix.sport == 'football'             # kept here and not in the project: new ones every night would make it huge
+        uses: actions/cache/save@v4
+        with:
+          path: store/minds
+          key: mind-football-${{ hashFiles('brain/mind.py') }}-${{ github.run_id }}
+      - if: matrix.sport != 'football'
+        uses: actions/cache/save@v4
+        with:
+          path: store/games/minds/${{ matrix.sport }}.pt
+          key: mind-${{ matrix.sport }}-${{ hashFiles('brain/sense.py') }}-${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: study-${{ matrix.sport }}
+          path: |
+            study
+            store/minds
+            store/games/minds
+          retention-days: 3
+
+  note:                                            # for the owner's app; and on Mondays the minds themselves go into the project, in case the cache is ever lost
+    needs: study
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: echo "START=$(date +%s)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        with: {ref: "${{ github.ref_name }}"}
+      - uses: actions/download-artifact@v4
+        with: {pattern: study-*, path: /tmp/study}
+      - run: |
+          python3 -m brain.clock --learned /tmp/study
+          git config user.name "the-brain"; git config user.email "the-brain@users.noreply.github.com"
+          if [ "$(TZ=Africa/Lagos date +%u)" = 1 ]; then
+            for d in /tmp/study/study-*; do
+              s="${d##*study-}"
+              if [ "$s" = football ]; then cp "$d"/store/minds/*.pt store/minds/; else cp "$d/store/games/minds/$s.pt" store/games/minds/; fi
+            done
+            git add store/minds store/games/minds
+          fi
+          git add public/learned.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "Learned: $(TZ=Africa/Lagos date +'%F %H:%M')"
+          for i in 1 2 3 4 5; do
+            git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep 15; git fetch -q --depth=20 origin "$GITHUB_REF_NAME" && git rebase -X theirs FETCH_HEAD
+          done; exit 1

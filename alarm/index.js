@@ -1,7 +1,8 @@
 // THE ALARM: GitHub's own timers can be hours late, so Cloudflare wakes the brain on the minute. It does nothing else.
-// 00:10 and 07:45 Lagos: the brain's run (at 00:10 on the first and third Monday of a month it studies everything again afterwards).
+// 23:30 Lagos: football and tennis have been played, so they study. 07:30: the same for America's sports. 00:10 and 07:45: the brain's run,
+// which picks with what has just been learned (and waits for it if it must).
 // Every 15 minutes: a match about to start gets its final look. Every half hour while a match has just ended or is about to begin:
-// results and fresh prices. In the quiet hours, prices every two hours. (The robot has 2,000 minutes a month.)
+// results and fresh prices. In the quiet hours, prices every two hours.
 // Every 5 minutes: a knock on the profile server (functions/api, "tick"), which marks slips and sends the alerts. If the owner asked
 // for prices and results to be read now (the owner's app, desk/), the answer says so.
 // Needs the secret GH_TOKEN (allowed to start this project's Actions), already set on this worker.
@@ -30,12 +31,13 @@ export function open(board, now) {
     return since < 0 ? since > -(quiet ? 14 : 1.5) * 3600e3 : !p.result && since > 100 * 60e3 && (since < 6 * 3600e3 || (quiet && since < 24 * 3600e3));
   });
 }
-export const study = (t) => { const d = new Date(t + 3600e3); return d.getUTCDay() === 1 && [0, 2].includes(((d.getUTCDate() - 1) / 7) | 0); };
+// whose day is over at this quarter of an hour (UTC), so that they can learn from it
+export const learns = (t) => ({ "22:30": ["football", "tennis"], "06:30": ["basketball", "hockey", "gridiron"] })[new Date(t).toISOString().slice(11, 16)];
 
 export default {
   fetch: (request, env) => env.ASSETS.fetch(request),
   async scheduled(event, env) {
-    if (event.cron === "10 23 * * *") return start(env, "brain.yml", { study: study(event.scheduledTime) ? "yes" : "no" });
+    if (event.cron === "10 23 * * *") return start(env, "brain.yml");
     if (event.cron === "45 6 * * *") return start(env, "brain.yml");
     if (event.cron === "*/5 * * * *") {
       let wake = false;
@@ -45,6 +47,7 @@ export default {
       }
       return wake ? start(env, "late.yml") : undefined;
     }
+    const who = learns(event.scheduledTime); if (who) await start(env, "study.yml", { sports: JSON.stringify(who) });
     const board = await (await env.ASSETS.fetch("https://alarm/board.json")).json();
     const half = new Date(event.scheduledTime).getUTCMinutes() % 30 === 0;
     if (due(board, event.scheduledTime) || (half && open(board, event.scheduledTime))) return start(env, "late.yml");

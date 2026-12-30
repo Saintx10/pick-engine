@@ -1,7 +1,6 @@
 name: Through the day
 # Results, fresh prices, and the final look at matches whose line-ups are out. Started by the alarm on Cloudflare; the timer is a backup.
-# This project is private, and GitHub gives a private project 2,000 minutes a month, every run rounded up: a run like this has to stay under one.
-# So everything it needs is kept ready made (the "env" cache) instead of being installed each time.
+# Everything it needs is kept ready made (the "env" cache), so it takes about a minute.
 on:
   schedule: [{cron: "41 */4 * * *"}]
   workflow_dispatch: {}
@@ -35,7 +34,7 @@ jobs:
         run: |
           python3 -m brain.clock "Through the day" "$START"
           git config user.name "the-brain"; git config user.email "the-brain@users.noreply.github.com"
-          git add store/picks store/games store/badges.json public
+          git add store/picks store/games store/badges.json public ':!store/games/minds'
           git diff --cached --quiet && exit 0
           git commit -qm "Final look: $(TZ=Africa/Lagos date +'%F %H:%M')"
           for i in 1 2 3; do
