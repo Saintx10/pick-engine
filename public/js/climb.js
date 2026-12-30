@@ -76,7 +76,7 @@ const make = () => `<div class="page duo-col"><div class="col stick" id="climb-o
     ${field("c-odds", "Odds each step", "", shown("c-odds"))}
     <div class="quick" id="c-quick" role="group" aria-label="Odds each step">${oddsHTML()}</div>
     <div><span class="name_">Steps</span><span class="count" id="c-steps">${countHTML()}</span></div>
-    ${field("c-goal", "Goal", "Nod counts the steps to it", shown("c-goal"), true)}
+    ${field("c-goal", "Goal", "Sets the steps", shown("c-goal"), true)}
     <label><span class="name_">Take my stake out early<small>Then climb on with the winnings only</small></span><input class="switch" type="checkbox" role="switch" id="c-safe"${F.safe ? " checked" : ""}></label></div>
     <div id="climb-rest">${restHTML()}</div>${before()}<p class="law">18+. Only stake what you can lose.</p></div></div>`;
 export const climbDoes = {

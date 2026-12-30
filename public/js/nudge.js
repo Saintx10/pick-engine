@@ -26,10 +26,11 @@ export function appHTML(install, asking) {
 export const steps = () => `${shut}<img class="app" src="/icon.svg" alt=""><h1>Now install it</h1><ol><li>Open Nod.apk when it's down, from your notifications or Downloads</li><li>If your phone asks, allow your browser to install apps</li><li>Tap Install, then Open</li></ol><p class="fine">Your phone may ask if you're sure. It does that for any app from outside the Play Store. Nothing downloading? Open nodpicks.pages.dev in Chrome and try there.</p><button class="btn quiet" data-do="shut">Got it</button>`;
 
 // what is new, said once to whoever knew Nod before it. Change NEWS and the words, and it is said again.
-const NEWS = 2; export const known = () => store.set("news", NEWS);
+const NEWS = 3; export const known = () => store.set("news", NEWS);
 export function news() {
   if (store.get("news", 0) >= NEWS) return ""; known(); put({ day: today() });
-  return `${shut}<h1>New in Nod</h1>${why([["people", "Groups", "Put your friends in one place"], ["send", "Slips and booking codes", "Tap + in any chat to share one. Codes copy in one tap"], ["share", "One link", "Send it, and they come straight in"]])}<button class="btn" data-do="new-group">Start a group</button><p class="fine">${who.me() ? "Only people in a group can read it." : "No profile yet? Make one to be on it."}</p>${later.replace("Not now", "Close")}`;
+  store.set("marks", ["build", "people", "slips"]);
+  return `${shut}<h1>Nod has changed</h1><p class="quiet">Same picks. Easier to get around.</p>${why([["tailor", "Build", "Tailor and Climb, together in one place"], ["people", "People", "The feed, your chats and groups, and who picks best"], ["slips", "Slips", "What used to be History"], ["sound", "A little music", "Very quiet. The button at the top turns it off"]])}<button class="btn" data-do="shut">Show me</button>`;
 }
 
 /* ---------- when ---------- */

@@ -21,7 +21,7 @@ function today(b) {
   const top = one ? `<a class="hero ${tone}" href="#/match/${esc(fifty[0].p.id)}/${esc(fifty[0].c.bet)}"><canvas data-orb="${tone}" aria-hidden="true"></canvas><p class="label">One Fifty</p><p class="state ${tone}${one.on && !one.over ? " on" : ""}">${esc(!one.on && !one.over ? when(fifty[0].p) : one.word)}</p><h1>${esc(brief(fifty[0].p, fifty[0].c.say))}</h1><p class="quiet match-line">${versus(fifty[0].p, one)}</p>${cost}</a>`
     : s ? `<section class="hero ${tone}"><canvas data-orb="${tone}" aria-hidden="true"></canvas><p class="label">One Fifty</p><p class="state ${tone}${s.on && !s.over ? " on" : ""}">${esc(s.word)}</p><ul class="duo">${fifty.map(({ p, c }) => line(p, c, true, true)).join("")}</ul>${cost}</section>`
     : `<section class="hero off"><canvas data-orb="off" aria-hidden="true"></canvas><p class="label">One Fifty</p><h1>${making ? "Being chosen" : "None today"}</h1><p class="quiet">${making ? "Back in a few minutes" : "Nothing was good enough"}</p></section>`;
-  return `<div class="page duo-col"><div class="col stick">${top}${riding(b)}${tip()}</div><div class="col"><h2 class="head">The Six<span class="pips">${[0, 1, 2, 3, 4, 5].map((i) => `<i class="${six[i] ? how(six[i]).tone : "none"}"></i>`).join("")}</span></h2>
+  return `<div class="page duo-col"><div class="col stick"><p class="hello"><b>${esc(day(b.day))}</b><span>${plural(b.picks.length, "match", "matches")}</span></p>${top}${riding(b)}${tip()}</div><div class="col"><h2 class="head">The Six<span class="pips">${[0, 1, 2, 3, 4, 5].map((i) => `<i class="${six[i] ? how(six[i]).tone : "none"}"></i>`).join("")}</span></h2>
     ${six.length < 6 ? `<p class="quiet note">${making ? "Being chosen now." : `${six.length ? `Only ${six.length} today. ` : ""}Nothing else was good enough.`}</p>` : ""}${six.length ? `<ul class="panel list">${six.map(({ p, c }) => line(p, c, mixed(six.map((x) => x.p)), true)).join("")}</ul>` : ""}${law(b)}${phone()}</div></div>`;
 }
 // your own slips that are still in play, the nearest to its end first
@@ -67,7 +67,7 @@ export const tailorDoes = {
 
 // slips are kept on this phone, and with the profile when there is one (js/me.js listens)
 export const slips = { get: () => store.get("slips", []), set: (k) => store.set("slips", k.slice(0, 200)) };
-export function keepSlip(x) { const s = { ...x, made: Date.now() }; const k = slips.get(), was = k.find((x) => same(x, s)); if (was) return was; if (!slips.set([s, ...k])) { toast("This browser won't let the app save"); return null; } toast("Saved to History"); slips.kept?.(s); return s; }
+export function keepSlip(x) { const s = { ...x, made: Date.now() }; const k = slips.get(), was = k.find((x) => same(x, s)); if (was) return was; if (!slips.set([s, ...k])) { toast("This browser won't let the app save"); return null; } toast("Saved to Slips"); slips.kept?.(s); return s; }
 
 /* ---------- Full Card: every match of every sport, what is on first ---------- */
 let sport = "all", league = "", seek = "";
@@ -78,12 +78,12 @@ function card(b) {
   const have = Object.keys(SPORTS).filter((k) => b.picks.some((p) => p.sport === k)); if (sport !== "all" && !have.includes(sport)) sport = "all";
   const mine = b.picks.filter((p) => sport === "all" || p.sport === sport), all = [...new Set(mine.map((p) => p.league))].sort(); if (league && !all.includes(league)) league = "";
   const q = plain(seek), d = mine.filter((p) => (!league || p.league === league) && (!q || plain(`${p.home} ${p.away} ${names(p).join(" ")} ${p.league}`).includes(q))).map((p) => ({ p, s: stand(p) })), on = d.filter((x) => x.s.on), next = d.filter((x) => !x.s.on && !x.s.over), done = d.filter((x) => !x.s.on && x.s.over).reverse(), hours = [...new Set(next.map((x) => x.p.kickoff.slice(0, 16)))], many = sport === "all" && have.length > 1;
-  const block = (name, x) => (x.length ? `<section><h2 class="head">${name}</h2><ul class="panel list">${x.map(({ p }) => line(p, {}, many, true)).join("")}</ul></section>` : ""), chip = (k, n) => `<button data-sport="${k}" aria-pressed="${k === sport}">${icon[k]}<span>${n}</span></button>`;
+  const block = (name, x, timed) => (x.length ? `<section${timed ? ` class="timed${many ? "" : " one_"}"` : ""}><h2 class="head">${name}</h2><ul class="panel list">${x.map(({ p }) => line(p, {}, many, true)).join("")}</ul></section>` : ""), chip = (k, n) => `<button data-sport="${k}" aria-pressed="${k === sport}">${icon[k]}<span>${n}</span></button>`;
   return `<div class="page">${have.length > 1 ? `<div class="sports" role="group" aria-label="Sport">${chip("all", "All")}${have.map((k) => chip(k, SPORTS[k])).join("")}</div>` : ""}
-    ${b.picks.length > 8 ? `<label class="search">${icon.find}<span class="hide">Find a team</span><input id="seek" type="search" enterkeyhint="search" autocomplete="off" placeholder="Find a team or league" value="${esc(seek)}"></label>` : ""}
+    ${b.picks.length > 8 ? `<label class="search">${icon.find}<span class="hide">Find a team</span><input id="seek" type="search" enterkeyhint="search" autocomplete="off" placeholder="Find in ${plural(b.picks.length, "match", "matches")}" value="${esc(seek)}"></label>` : ""}
     <div id="found">${found()}</div>${law(b)}</div>`;
-  function found() { return `<div class="tools">${sport !== "all" && all.length > 1 || have.length === 1 && all.length > 1 ? `<select data-league aria-label="League"><option value="">Every league</option>${all.map((l) => `<option${l === league ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>` : `<span></span>`}<span class="quiet">${plural(d.length, "match", "matches")}</span></div>
-    <div class="blocks">${block("Live", on)}${hours.map((h) => block(when({ kickoff: h }), next.filter((x) => x.p.kickoff.slice(0, 16) === h))).join("")}${block("Finished", done)}</div>${d.length ? "" : nothing("Nothing found", "Try another name")}`; }
+  function found() { const pick = sport !== "all" && all.length > 1 || have.length === 1 && all.length > 1; return `${pick || q ? `<div class="tools">${pick ? `<select data-league aria-label="League"><option value="">Every league</option>${all.map((l) => `<option${l === league ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>` : `<span></span>`}<span class="quiet">${plural(d.length, "match", "matches")}</span></div>` : ""}
+    <div class="blocks">${block("Live", on)}${hours.map((h) => block(when({ kickoff: h }), next.filter((x) => x.p.kickoff.slice(0, 16) === h), true)).join("")}${block("Finished", done)}</div>${d.length ? "" : nothing("Nothing found", "Try another name")}`; }
 }
 
 /* ---------- History: your slips, and everything Nod ever said ---------- */
@@ -97,10 +97,10 @@ export const legsOf = (b, s) => s.legs.map((l) => { const p = now(b, l, s.day), 
 export const stripOf = (legs) => strip(legs.map((x) => x.s));
 export const linesOf = (legs) => `<ul class="list">${legs.map(({ p, l, r }) => line(p, { bet: l.bet, say: l.say, odds: l.odds, result: r }, mixed(legs.map((x) => x.p)))).join("")}</ul>`;
 function mine(b) {
-  const k = slips.get(); if (!k.length) return `${nothing("No slips yet", "Tap prices on the Full Card to build one, or say the odds in Tailor")}<a class="btn" href="#/card" style="max-width:16rem;margin:-3rem auto 0">Build a slip</a>`;
+  const k = slips.get(); if (!k.length) return `${nothing("No slips yet", "Tap prices under Matches to build one, or say the odds under Build")}<a class="btn" href="#/card" style="max-width:16rem;margin:-3rem auto 0">Build a slip</a>`;
   return unsafe(k.length) + k.map((s) => {
     const legs = legsOf(b, s), t = slipStand(legs.map((x) => x.s)), key = esc(slipKey(s));
-    return fold(`m${slipKey(s)}`, `<span class="when">${badge(t)}<span><b>${esc(day(s.day))}</b>${s.from ? `<small class="quiet"> from ${esc(s.from)}</small>` : ""}</span></span><span class="price ${t.tone}">${odds(s.odds)}</span>${stripOf(legs)}`, `${linesOf(legs)}<div class="acts three"><button class="btn quiet" data-do="send" data-key="${key}">${icon.send}Send</button><button class="btn quiet" data-do="share" data-key="${key}">${icon.share}Share</button><button class="btn quiet" data-do="forget" data-key="${key}">Remove</button></div>`);
+    return fold(`m${slipKey(s)}`, `<span class="when">${t.on || t.over ? badge(t) : ""}<span class="grow"><b class="cut">${esc(legs[0].l.say)}</b><small class="quiet">${legs.length > 1 ? `and ${legs.length - 1} more, ` : ""}${esc(day(s.day))}${s.from ? `, from ${esc(s.from)}` : ""}</small></span></span><span class="price ${t.tone}">${odds(s.odds)}</span>${stripOf(legs)}`, `${linesOf(legs)}<div class="acts three"><button class="btn quiet" data-do="send" data-key="${key}">${icon.send}Send</button><button class="btn quiet" data-do="share" data-key="${key}">${icon.share}Share</button><button class="btn quiet" data-do="forget" data-key="${key}">Remove</button></div>`);
   }).join("");
 }
 const tell = (s) => { const done = s.filter((x) => x.over && x.tone !== "off").length; return done ? `${s.filter((x) => x.over && x.tone === "good").length} of ${done} landed` : s.every((x) => x.over) ? "All void" : `${s.length} to play`; };
@@ -111,7 +111,7 @@ function nods(b, r) {
 }
 function history(b, r) {
   const on = tab ?? (slips.get().length ? "mine" : "nod");
-  return `<div class="page thin"><div class="tabs" role="group" aria-label="Whose history">${[["mine", "My slips"], ["nod", "Nod's picks"]].map(([k, s]) => `<button data-tab="${k}" aria-pressed="${k === on}">${s}</button>`).join("")}</div>${on === "mine" ? mine(b) : nods(b, r)}</div>`;
+  return `<div class="page thin"><div class="sides_" role="group" aria-label="Whose slips">${[["mine", "My slips"], ["nod", "Nod's picks"]].map(([k, s]) => `<button data-tab="${k}" aria-pressed="${k === on}">${s}</button>`).join("")}</div>${on === "mine" ? mine(b) : nods(b, r)}</div>`;
 }
 export const choose = { seek: (t) => { seek = t; }, league: (l) => { league = l; }, sport: (x) => { sport = x; league = ""; }, tab: (t) => { tab = t; }, which: (w) => { kind = w; }, fold: (k, on) => { on ? opened.add(k) : opened.delete(k); } };
 
@@ -125,4 +125,4 @@ export async function markKept() {
 // is anything on screen about corners before the break?
 export const aboutHalfCorners = (p) => p.sport === "football" && /^h1_corners/.test(p.bet) || (p.sport === "football" && (p.claims || []).some((c) => /^h1_corners/.test(c.bet)));
 
-export const SCREENS = [{ id: "today", name: "Today", draw: today }, { id: "tailor", name: "Tailor", draw: tailor }, { id: "climb", name: "Climb", draw: (b) => climb(b) }, { id: "card", name: "Full Card", draw: card }, { id: "history", name: "History", draw: history }];
+export const SCREENS = [{ id: "today", name: "Today", draw: today }, { id: "tailor", name: "Tailor", draw: tailor }, { id: "climb", name: "Climb", draw: (b) => climb(b) }, { id: "card", name: "Matches", draw: card }, { id: "history", name: "Slips", draw: history }];

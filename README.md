@@ -62,6 +62,7 @@ Plain files in `public/`, nothing to build. Installs on a phone, opens without a
 | Climb | a plan for a stake: so much, at such odds, for so many steps. It makes each step's slip, follows it, and works the next one out from what really came back (`public/js/climb.js`) |
 | People | everybody's slips, who picks best, following, nods, ratings out of 10, messages (`public/js/people.js`; the server's side is `people/folk.js`) |
 | Groups | friends in one conversation, sharing slips and booking codes. Only people who follow you can be added; anyone else comes in by the link (`public/js/group.js`; the server's side is `people/group.js`) |
+| Sound | a very quiet piece of music and small sounds under the finger, made on the phone from sums, off with one button (`public/js/sound.js`) |
 | You | a profile (optional): your rating, what happened while you were away, alerts; light or dark, six themes; the guide (`public/js/me.js`, `look.js`, `guide.js`) |
 
 Colour means one thing: how a pick stands. Green is landed or landing, red is missed or not landing, grey is void. While a match is on, the phone
@@ -119,6 +120,7 @@ timers are only a backup: they can be hours late. `app/build.sh` must stay: Clou
     tests/people.sh                   # a local copy with its own empty database, on port 8799; then, beside it:
     node --test tests/people.test.mjs # the profile server, tried like a stranger would
     node --test tests/groups.test.mjs # groups; and python tests/groups.py for the screens
+    python tests/sound.py             # the music: how loud, how quick to make, off when told
     python tests/friends.py           # two mates and a stranger, on real screens
     python tests/alerts.py            # the alert switches, and an alert arriving
     node --test tests/desk.test.mjs   # the owner's app: breaking in, then using it

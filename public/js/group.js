@@ -6,7 +6,7 @@ import { api, me, need, address, pitch, wear } from "./me.js";
 import { T, app, bone, compose, said, down, open, show } from "./people.js";
 
 const shut = `<button class="round shut" data-do="shut" aria-label="Close">${icon.shut}</button>`, asked = new Map();       // asked: what the server said about an invite
-export const pair = (names) => `<span class="pair">${(names.length ? names : ["nod"]).slice(0, 2).map((n) => face(n)).join("")}</span>`;
+export const pair = (names) => `<span class="duo_">${(names.length ? names : ["nod"]).slice(0, 2).map((n) => face(n)).join("")}</span>`;
 export const row = (g, line) => `<li><a class="row" href="#/group/${g.id}">${pair(g.faces)}<span class="grow"><b${g.fresh && !g.quiet ? ' class="fresh"' : ""}>${esc(g.name)}</b><small class="cut">${g.last ? line(g.last) : plural(g.people, "person", "people")}</small></span><small class="quiet">${ago(g.at)}</small></a></li>`;
 const link = (g) => `${location.origin}/g/${g.link}`, wrong = (x) => nothing(esc(x), x === "You're not in that group" ? "Ask somebody in it for the link" : "");
 const get = async (id) => { try { T.talks.set(`#${id}`, (await api(`group/${encodeURIComponent(id)}`)).group); } catch (e) { T.talks.set(`#${id}`, { wrong: e.message }); } }, held = (id) => T.talks.get(`#${id}`);

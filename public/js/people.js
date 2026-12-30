@@ -3,6 +3,7 @@ import { esc, icon, face, ago, badge, odds, plural, slipStand, toast, brief, nam
 import { legsOf, stripOf, nothing } from "./screens.js";
 import { api, me, need, follow, pitch, wear } from "./me.js";
 import * as Group from "./group.js";
+import { play } from "./sound.js";
 
 export const T = { tab: "latest", q: "", latest: null, feed: null, best: null, found: null, chats: null, talks: new Map(), at: {} };
 export const app = { draw() {}, part() {}, sheet() {}, shut() {}, here: () => "" }; export const join = (x) => Object.assign(app, x);
@@ -23,26 +24,21 @@ export const bone = (h) => `<div class="bone" style="height:${h}rem"></div>`, no
 const cards = (b, l, none) => (l ? (l.length ? `<ul class="cards">${l.map((s) => card(b, s, s.by)).join("")}</ul>` : none) : bone(9) + bone(9));
 const folk = (l, none) => (l ? (l.length ? `<ul class="panel rows">${l.map(person).join("")}</ul>` : none) : bone(14));
 
-/* ---------- the screen ---------- */
-// groups live under Messages; from here you get to them, or start the first
-const start = () => `<button class="panel tip" data-do="${me ? "to-groups" : "new-group"}"><span class="faces">${["kemi", "tobi", "zee"].map((n) => face(n)).join("")}</span><p><b>Groups</b><small>Share slips and codes with your friends</small></p>${icon.next}</button>`;
-const TABS = [["latest", "Everyone"], ["feed", "Following"], ["best", "Top rated"]];
-const list = (b) => (T.q ? folk(T.found, note("Nobody has that name"))
-  : T.tab === "best" ? `<p class="quiet note">Out of 10, from finished slips. ${me?.toRate ? `${plural(me.toRate, "more finished slip")} and you get yours.` : ""} <button class="link in" data-do="rating">How it works</button></p>${folk(T.best, note("Nobody yet"))}`
-  : T.tab === "feed" ? (me ? cards(b, T.feed, `<div class="nothing small"><h1>${me.follows ? "Quiet so far" : "Follow someone"}</h1><p>${me.follows ? "Their next slip shows up here, and you get an alert." : "Their slips show up here, and you get an alert when they save one."}</p></div>${me.follows ? "" : `<button class="btn quiet" data-do="people-tab" data-v="best">See who picks best</button>`}`) : pitch())
+/* ---------- the screens: everybody's slips, and who picks best. Messages, further down, is the third ---------- */
+const WHO = [["latest", "Everyone"], ["feed", "People I follow"]];
+const slipsOf = (b) => (T.q ? folk(T.found, note("Nobody has that name"))
+  : T.tab === "feed" ? (me ? cards(b, T.feed, `<div class="nothing small"><h1>${me.follows ? "Quiet so far" : "Follow someone"}</h1><p>${me.follows ? "Their next slip shows up here, and you get an alert." : "Their slips show up here, and you get an alert when they save one."}</p></div>${me.follows ? "" : `<a class="btn quiet" href="#/best">See who picks best</a>`}`) : pitch())
   : cards(b, T.latest, `<div class="nothing small"><h1>Be the first</h1><p>Save a slip and it shows up here for everyone.</p></div><a class="btn" href="#/tailor">Make a slip</a>`));
-export const screen = {
-  id: "people", name: "People",
-  draw: (b) => `<div class="page thin"><label class="search">${icon.find}<span class="hide">Find someone by name</span><input id="who" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Find someone by name" value="${esc(T.q)}"></label>
-    <div class="tabs three" role="group" aria-label="Whose slips"${T.q ? " hidden" : ""}>${TABS.map(([k, n]) => `<button data-do="people-tab" data-v="${k}" aria-pressed="${k === T.tab}">${n}</button>`).join("")}</div>${T.q ? "" : start()}<div id="folk">${list(b)}</div></div>`,
-  async load() {
-    const k = T.tab; if (k === "feed" && !me) return; if (T[k] && Date.now() - (T.at[k] || 0) < 2e4) return; T.at[k] = Date.now();
-    try { const r = await api({ latest: "latest", feed: "feed", best: "best" }[k]); T[k] = r.slips || r.people; } catch (e) { T.at[k] = 0; T[k] ||= []; throw e; }
-  },
-};
+const bestOf = () => (T.q ? folk(T.found, note("Nobody has that name")) : `<p class="quiet note">Out of 10, from finished slips. ${me?.toRate ? `${plural(me.toRate, "more finished slip")} and you get yours.` : ""} <button class="link in" data-do="rating">How it works</button></p>${folk(T.best, note("Nobody yet"))}`);
+const seekBox = () => `<label class="search">${icon.find}<span class="hide">Find someone by name</span><input id="who" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Find someone by name" value="${esc(T.q)}"></label>`;
+const list = (b) => (app.here() === "best" ? bestOf() : slipsOf(b));
+const fetchList = async (k) => { if (k === "feed" && !me) return; if (T[k] && Date.now() - (T.at[k] || 0) < 2e4) return; T.at[k] = Date.now(); try { const r = await api(k); T[k] = r.slips || r.people; } catch (e) { T.at[k] = 0; T[k] ||= []; throw e; } };
+export const screen = { id: "people", name: "Feed", load: () => fetchList(T.tab),
+  draw: (b) => `<div class="page thin">${seekBox()}<div class="chips" role="group" aria-label="Whose slips"${T.q ? " hidden" : ""}>${WHO.map(([k, n]) => `<button data-do="people-tab" data-v="${k}" aria-pressed="${k === T.tab}">${n}</button>`).join("")}</div><div id="folk">${slipsOf(b)}</div></div>` };
+const best = { id: "best", name: "Top rated", load: () => fetchList("best"), draw: () => `<div class="page thin">${seekBox()}<div id="folk">${bestOf()}</div></div>` };
 let asked = 0;
 export async function look(q, b) {
-  const n = ++asked; T.q = q.trim(); T.found = null; document.querySelector(".tabs.three").hidden = !!T.q; document.querySelector(".page > .tip")?.toggleAttribute("hidden", !!T.q); app.part("#folk", list(b)); if (!T.q) return;
+  const n = ++asked; T.q = q.trim(); T.found = null; document.querySelector(".chips")?.toggleAttribute("hidden", !!T.q); app.part("#folk", list(b)); if (!T.q) return;
   await new Promise((r) => setTimeout(r, 220)); if (n !== asked) return; try { const r = await api(`find?q=${encodeURIComponent(T.q)}`); if (n === asked) { T.found = r.people; app.part("#folk", list(b)); } } catch (e) { toast(e.message); }
 }
 // one change, everywhere it shows
@@ -68,7 +64,7 @@ export const compose = (to) => `<form class="compose" data-form="write" ${to}><b
 const chat = (c) => `<li><a class="row" href="#/chat/${esc(c.with)}">${face(c.with)}<span class="grow"><b${c.fresh ? ' class="fresh"' : ""}>${esc(c.with)}</b><small class="cut">${line(c.last)}</small></span><small class="quiet">${ago(c.last.at)}</small></a></li>`;
 export const PAGES = {
   ...Group.PAGES,
-  chats: { title: "Messages", async load() { if (me) { const r = await api("chats"); T.chats = [...r.chats.map((c) => ({ ...c, at: c.last.at })), ...r.groups].sort((a, c) => c.at - a.at); const n = T.chats.reduce((a, c) => a + (c.quiet ? 0 : c.fresh), 0); if (me && n !== me.mail) wear({ ...me, mail: n }); } }, draw: () => (me ? `<div class="page thin"><div class="title two"><h1>Messages</h1><button class="mini" data-do="new-group">New group</button></div>${T.chats ? (T.chats.length ? `<ul class="panel rows">${T.chats.map((c) => (c.with ? chat(c) : Group.row(c, line))).join("")}</ul>` : `<div class="nothing small"><h1>No messages yet</h1><p>Start a group with your friends, or follow someone and ask them for a tip.</p></div><button class="btn" data-do="new-group">Start a group</button><a class="btn quiet" href="#/people" style="margin-top:.5rem">Find people</a>`) : bone(14)}</div>` : `<div class="page thin">${pitch()}</div>`) },
+  chats: { title: "Messages", async load() { if (me) { const r = await api("chats"); T.chats = [...r.chats.map((c) => ({ ...c, at: c.last.at })), ...r.groups].sort((a, c) => c.at - a.at); const n = T.chats.reduce((a, c) => a + (c.quiet ? 0 : c.fresh), 0); if (me && n !== me.mail) wear({ ...me, mail: n }); } }, draw: () => (me ? `<div class="page thin">${T.chats?.length ? `<button class="panel tip" data-do="new-group"><span class="plus_">${icon.plus}</span><p><b>New group</b><small>Share slips and codes with your friends</small></p></button>` : ""}${T.chats ? (T.chats.length ? `<ul class="panel rows">${T.chats.map((c) => (c.with ? chat(c) : Group.row(c, line))).join("")}</ul>` : `<div class="nothing small"><h1>No messages yet</h1><p>Start a group with your friends, or follow someone and ask them for a tip.</p></div><button class="btn" data-do="new-group">Start a group</button><a class="btn quiet" href="#/people" style="margin-top:.5rem">Find people</a>`) : bone(14)}</div>` : `<div class="page thin">${pitch()}</div>`) },
   chat: { title: "Messages", async load(n) { if (!me) return; try { T.talks.set(n, await api(`chat/${encodeURIComponent(n)}`)); } catch (e) { T.talks.set(n, { wrong: e.message }); } if (me.mail) api("me").then((r) => r.me && wear(r.me)).catch(() => {}); setTimeout(down); },
     draw(b, n) {
       if (!me) return `<div class="page thin">${pitch()}</div>`; const t = T.talks.get(n); if (!t) return `<div class="page thin chat">${bone(5)}${bone(12)}</div>`; if (t.wrong) return nothing(esc(t.wrong));
@@ -76,6 +72,7 @@ export const PAGES = {
         ${t.no ? `<div class="compose off_"><p>${esc(t.no)}</p>${t.why === "follow" ? `<button class="mini" data-do="follow" data-name="${esc(t.with)}" aria-pressed="false">Follow</button>` : ""}</div>` : compose(`data-to="${esc(t.with)}"`)}</div>`;
     } },
 };
+export const SCREENS = [screen, { ...PAGES.chats, id: "chats", name: "Chats" }, best];
 export const down = () => { if (/^(chat|group)\//.test(app.here())) scrollTo(0, document.documentElement.scrollHeight); };
 const grow = (e) => { e.style.height = "auto"; e.style.height = `${Math.min(e.scrollHeight, 140)}px`; };
 document.addEventListener("input", (e) => { if (e.target.id === "text") grow(e.target); });
@@ -89,13 +86,13 @@ export const open = () => { const [, kind, n] = /^(chat|group)\/(.+)$/.exec(app.
 export function show(kind, n, r) { const t = T.talks.get(kind === "group" ? `#${n}` : n); if (!t) return; Object.assign(t, r); T.chats = null; if (app.here() === `${kind}/${n}`) { app.part("#said", said(t)); down(); } }
 export async function write(form) {
   const e = form.querySelector("textarea"), text = e.value.trim(), { to, room } = form.dataset; if (!text || sending) return; sending = true; const t = T.talks.get(room ? `#${room}` : to);
-  t.said.push({ id: 0, mine: true, text, at: Date.now(), ...(room ? { by: me.name } : {}) }); app.part("#said", said(t)); e.value = ""; grow(e); down();                    // shown at once, sent while it shows
+  t.said.push({ id: 0, mine: true, text, at: Date.now(), ...(room ? { by: me.name } : {}) }); app.part("#said", said(t)); e.value = ""; grow(e); down(); play("sent");                    // shown at once, sent while it shows
   try { t.said = (room ? (await api("say", { id: room, text })).group : await api("write", { to, text })).said; T.chats = null; app.part("#said", said(t)); } catch (x) { t.said = t.said.filter((m) => m.id); app.part("#said", said(t)); if (!e.value) { e.value = text; grow(e); } toast(x.message); if (x.status === 403 || (room && x.status === 404)) shutOut(room ? "group" : "chat", room || to); } finally { sending = false; }
 }
 // while a conversation is open, look for an answer every few seconds
 setInterval(async () => {
   const { kind, n, t } = open(); if (!t?.said || document.hidden || sending || !me) return;
-  try { const x = await api(`${kind}/${encodeURIComponent(n)}`), r = x.group || x, low = innerHeight + scrollY > document.documentElement.scrollHeight - 120; if (sending || app.here() !== `${kind}/${n}`) return; const ids = (x) => x.said.map((m) => m.id).join(), news = ids(r) !== ids(t), seen = r.said.at(-1)?.seen !== t.said.at(-1)?.seen, other = r.no !== t.no || r.name !== t.name || r.people?.length !== t.people?.length; Object.assign(t, r); if (news || seen) app.part("#said", said(t)); if (news && low) down(); if (other) app.draw(true); } catch (e) { if (e.status === 404) shutOut(kind, n); }
+  try { const x = await api(`${kind}/${encodeURIComponent(n)}`), r = x.group || x, low = innerHeight + scrollY > document.documentElement.scrollHeight - 120; if (sending || app.here() !== `${kind}/${n}`) return; const ids = (x) => x.said.map((m) => m.id).join(), news = ids(r) !== ids(t), seen = r.said.at(-1)?.seen !== t.said.at(-1)?.seen, other = r.no !== t.no || r.name !== t.name || r.people?.length !== t.people?.length; Object.assign(t, r); if (news || seen) app.part("#said", said(t)); if (news && !r.said.at(-1)?.mine && r.said.length > 0) play("got"); if (news && low) down(); if (other) app.draw(true); } catch (e) { if (e.status === 404) shutOut(kind, n); }
 }, 5e3);
 
 // one message: a tap (or a long press, where a tap already does something) says what can be done with it
@@ -114,7 +111,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.
 /* ---------- what the buttons do ---------- */
 const shut = `<button class="round shut" data-do="shut" aria-label="Close">${icon.shut}</button>`, WHY = ["Asking for money", "Rude or threatening", "Pretending to be someone else", "Something else"];
 export const DOES = {
-  ...Group.DOES, "to-groups"() { location.hash = "#/chats"; },
+  ...Group.DOES,
   "people-tab"(e) { T.tab = e.dataset.v; app.draw(true); screen.load().then(() => app.draw(true)).catch((x) => { app.draw(true); if (x.status !== 401) toast(x.message); }); },
   async nod(e) {
     const sid = e.dataset.sid, on = e.getAttribute("aria-pressed") !== "true"; if (!need(() => DOES.nod({ dataset: { sid }, getAttribute: () => "false" }))) return;

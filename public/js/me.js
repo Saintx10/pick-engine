@@ -8,6 +8,7 @@ import { saved } from "./nudge.js";
 import * as Folk from "./people.js";
 import { card, rate, record } from "./people.js";
 import { pair } from "./group.js";
+import { sound } from "./sound.js";
 
 /* ---------- asking the server ---------- */
 export async function api(path, body) {
@@ -127,7 +128,7 @@ const act = (i, name, does, note = "", more = icon.next) => `<li><button class="
 let contact = store.get("contact", {}); const reach = () => api("contact").then((r) => { contact = r; store.set("contact", r); }).catch(() => { /* then the last one known */ });
 const way = (i, name, to, href) => (to ? `<li><a class="row" href="${esc(href)}" target="_blank" rel="noopener">${icon[i]}<span class="grow"><b>${name}</b><small>${esc(to)}</small></span>${icon.next}</a></li>` : ""), wa = (n) => n.replace(/\D/g, "").replace(/^0/, "234");
 const contacts = () => (contact.email || contact.phone ? `<h2 class="head">Contact the dev</h2><ul class="panel rows">${way("whatsapp", "WhatsApp", contact.phone, `https://wa.me/${wa(contact.phone || "")}?text=${encodeURIComponent("Hi, about Nod: ")}`)}${way("mail", "Email", contact.email, `mailto:${contact.email}?subject=Nod`)}</ul><p class="quiet note" style="margin-top:.625rem">Ideas, updates or complaints. Say it as it is.</p>` : "");
-const settings = () => `${Alerts.box()}<h2 class="head">Look</h2>${looks()}
+const settings = () => `${Alerts.box()}<h2 class="head">Look</h2>${looks()}<h2 class="head">Sound</h2><ul class="panel rows">${[["music", "Music", "Very quiet, while Nod is open"], ["taps", "Taps", "A small sound under your finger"]].map(([k, n, s]) => `<li><label class="row">${icon[k === "taps" ? "touch" : k]}<span class="grow"><b>${n}</b><small>${s}</small></span><input class="switch" type="checkbox" role="switch" id="s-${k}"${sound()[k] ? " checked" : ""}></label></li>`).join("")}</ul>
     ${me ? `<h2 class="head">Profile</h2><ul class="panel rows"><li><label class="row">${icon.eye}<span class="grow"><b>Show my slips</b><small>${me.hidden ? "Only you can see them" : "Anyone on Nod can see them"}</small></span><input class="switch" type="checkbox" role="switch" id="shown"${me.hidden ? "" : " checked"}></label></li><li><label class="row">${icon.chat}<span class="grow"><b>Take new messages</b><small>${me.dm === false ? "Only people you wrote to can answer" : "From people you follow, or who follow you"}</small></span><input class="switch" type="checkbox" role="switch" id="dms"${me.dm === false ? "" : " checked"}></label></li>${act("key", "Recovery code", "code", me.code ? "Made. A new one replaces it" : "The only way back if you forget your password")}${act("lock", "Change password", "ask-password")}${act("out", "Sign out", "out")}${act("bin", "Delete profile", "ask-leave")}</ul>` : ""}
     ${contacts()}<h2 class="head">Nod</h2><ul class="panel rows">${act("share", "Share Nod", "share-nod")}${app.site ? act("phone", "Get the app", "get", "Free, for Android") : ""}${act("help", "Show the guide again", "guide")}</ul><p class="law">18+. No pick is certain. Only stake what you can lose.${me ? "" : " Without a profile, everything you save stays on this phone."} Nod counts how many phones open it, from which towns and on which makes of phone, never whose. Messages are kept on Nod's server and are read by nobody else, unless one of you reports the other.</p>`;
 export const PAGES = {

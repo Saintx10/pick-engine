@@ -19,7 +19,7 @@ export function tap(b, id, bet) {
 export const off = (id) => { S = S.filter((x) => x[0] !== id); keep(); }, clear = () => { S = []; keep(); };
 export const barHTML = (b) => { const s = slip(b); return s ? `<span>${plural(s.legs.length, "pick")} on your slip</span><b>${odds(s.odds)}</b>${icon.next}` : ""; };
 export function sheetHTML(b) {
-  const s = slip(b), shut = `<button class="round shut" data-do="shut" aria-label="Close">${icon.shut}</button>`; if (!s) return `${shut}<h1>Your slip is empty</h1><p class="quiet">Tap a price on Today or Full Card to put that pick here.</p>`;
+  const s = slip(b), shut = `<button class="round shut" data-do="shut" aria-label="Close">${icon.shut}</button>`; if (!s) return `${shut}<h1>Your slip is empty</h1><p class="quiet">Tap a price on Today or under Matches to put that pick here.</p>`;
   return `${shut}<h1>Your slip</h1><p class="big">${odds(s.odds)}</p><ul class="panel mine">${legs(b).map(({ p, l }) => `<li><span class="what"><b>${esc(l.say)}</b><small>${crest(p, "h")}${esc(names(p)[0])} v ${crest(p, "a")}${esc(names(p)[1])}, ${when(p)}</small></span><span class="price">${odds(l.odds)}</span><button class="round" data-do="mine-off" data-id="${esc(l.id)}" aria-label="Take off ${esc(brief(p, l.say))}">${icon.shut}</button></li>`).join("")}</ul>
     <div class="acts three"><button class="btn" data-do="mine-save">Save</button><button class="btn quiet" data-do="send" data-mine="1">${icon.send}Send</button><button class="btn quiet" data-do="share" data-mine="1">${icon.share}Share</button></div><p class="links"><button class="link" data-do="mine-clear">Clear it</button></p><p class="fine">Save it and Nod follows it for you, match by match, in History.</p>`;
 }
