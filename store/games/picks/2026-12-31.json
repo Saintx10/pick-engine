@@ -45,7 +45,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.13,
+     "odds": 1.14,
      "weight": 189
     },
     {
@@ -120,6 +120,201 @@
    "result": null,
    "final": null,
    "made": "2026-12-30T00:01+01:00"
+  },
+  {
+   "id": "401910220",
+   "sport": "basketball",
+   "kickoff": "2026-12-31T01:00+01:00",
+   "league": "NBA",
+   "slug": "basketball/nba",
+   "home": "Detroit Pistons",
+   "away": "New Orleans Pelicans",
+   "side_h": "NBA:8",
+   "side_a": "NBA:3",
+   "short_h": "Pistons",
+   "short_a": "Pelicans",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
+   "bo": null,
+   "pick": "Pistons -1.5",
+   "bet": "full.spread.home.-1.5",
+   "about": "handicap",
+   "market": {
+    "id": "223",
+    "line": "hcp=-1.5",
+    "pick": "Home (-1.5)"
+   },
+   "firm": true,
+   "odds": 1.3,
+   "odds_made": 1.3,
+   "why": [
+    "Pelicans won 1 of the last 10",
+    "50 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:73720128",
+   "site_path": "USA/NBA/Detroit_Pistons_vs_New_Orleans_Pelicans/sr:match:73720128",
+   "claims": [
+    {
+     "bet": "full.spread.home.4.5",
+     "say": "Pistons +4.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=4.5",
+      "Home (+4.5)"
+     ],
+     "odds": 1.14,
+     "weight": 201
+    },
+    {
+     "bet": "full.spread.home.3.5",
+     "say": "Pistons +3.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=3.5",
+      "Home (+3.5)"
+     ],
+     "odds": 1.17,
+     "weight": 222
+    },
+    {
+     "bet": "full.spread.home.2.5",
+     "say": "Pistons +2.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=2.5",
+      "Home (+2.5)"
+     ],
+     "odds": 1.19,
+     "weight": 246
+    },
+    {
+     "bet": "full.spread.home.1.5",
+     "say": "Pistons +1.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=1.5",
+      "Home (+1.5)"
+     ],
+     "odds": 1.23,
+     "weight": 269
+    },
+    {
+     "bet": "full.win.home",
+     "say": "Pistons to win",
+     "about": "win",
+     "market": [
+      "219",
+      "",
+      "Home"
+     ],
+     "odds": 1.26,
+     "weight": 289
+    },
+    {
+     "bet": "full.spread.home.-1.5",
+     "say": "Pistons -1.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-1.5",
+      "Home (-1.5)"
+     ],
+     "odds": 1.3,
+     "weight": 315
+    },
+    {
+     "bet": "h1.spread.home.-1.5",
+     "say": "Pistons -1.5, first half",
+     "about": "half handicap",
+     "market": [
+      "66",
+      "hcp=-1.5",
+      "Home (-1.5)"
+     ],
+     "odds": 1.53,
+     "weight": 495
+    },
+    {
+     "bet": "h1.spread.home.-2.5",
+     "say": "Pistons -2.5, first half",
+     "about": "half handicap",
+     "market": [
+      "66",
+      "hcp=-2.5",
+      "Home (-2.5)"
+     ],
+     "odds": 1.62,
+     "weight": 575
+    },
+    {
+     "bet": "h1.spread.home.-3.5",
+     "say": "Pistons -3.5, first half",
+     "about": "half handicap",
+     "market": [
+      "66",
+      "hcp=-3.5",
+      "Home (-3.5)"
+     ],
+     "odds": 1.72,
+     "weight": 662
+    }
+   ],
+   "sides": [
+    {
+     "won": "19-13",
+     "home": "8-7",
+     "away": "11-6",
+     "last": [
+      "L",
+      "W",
+      "L",
+      "W",
+      "W"
+     ]
+    },
+    {
+     "won": "8-25",
+     "home": "4-15",
+     "away": "4-10",
+     "last": [
+      "L",
+      "L",
+      "L",
+      "L",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Jalen Duren",
+      "why": "out"
+     },
+     {
+      "name": "John Collins",
+      "why": "out"
+     },
+     {
+      "name": "Taurean Prince",
+      "why": "out"
+     },
+     {
+      "name": "Cade Cunningham",
+      "why": "out"
+     }
+    ],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-30T01:01+01:00"
   },
   {
    "id": "401874299",
@@ -451,7 +646,7 @@
     "pick": "Under 3.5"
    },
    "firm": true,
-   "odds": 1.33,
+   "odds": 1.34,
    "odds_made": 1.33,
    "why": [
     "Maple Leafs average 1.9 goals, fewer than most",
@@ -473,7 +668,7 @@
       "total=4.5",
       "Under 4.5"
      ],
-     "odds": 1.12,
+     "odds": 1.13,
      "weight": 149
     },
     {
@@ -497,7 +692,7 @@
       "total=3.5",
       "Under 3.5"
      ],
-     "odds": 1.33,
+     "odds": 1.34,
      "weight": 342
     }
    ],
@@ -567,5 +762,5 @@
   }
  ],
  "made": "2026-12-30T00:00+01:00",
- "priced": "2026-12-30T00:30+01:00"
+ "priced": "2026-12-30T01:00+01:00"
 }
