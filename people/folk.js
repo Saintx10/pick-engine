@@ -35,6 +35,6 @@ export async function talk(db, me, u) {
 export const write = async (db, me, u, text, slip = null) => (await run(db, "INSERT INTO msgs (a, b, text, slip, made) VALUES (?, ?, ?, ?, ?)", me, u, text, slip, now())).meta.last_row_id;
 // what the owner sees when somebody is reported: who, why, and the last things that person wrote to whoever reported them. Nothing else, ever.
 export async function report(db, me, u, why) {
-  const said = (await all(db, "SELECT text, made FROM msgs WHERE a = ? AND b = ? AND text != '' ORDER BY id DESC LIMIT 15", u, me)).reverse();
+  const said = (await all(db, "SELECT text, made FROM (SELECT text, made FROM msgs WHERE a = ?1 AND b = ?2 AND text != '' UNION ALL SELECT l.text, l.made FROM lines l JOIN seats t ON t.room = l.room AND t.user = ?2 AND l.made >= t.made WHERE l.a = ?1 AND l.kind = '' AND l.text != '') ORDER BY made DESC LIMIT 15", u, me)).reverse();
   await run(db, "INSERT INTO reports (a, b, why, said, made) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT (a, b) DO UPDATE SET why = ?3, said = ?4, made = ?5, done = 0", me, u, why, JSON.stringify(said), now());
 }

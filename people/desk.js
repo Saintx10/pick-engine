@@ -1,6 +1,7 @@
 // WHAT THE OWNER SEES, and what the owner may do. The owner's app (desk/) shows it; the alarm's knock (alerts.js, "tick") looks at it too,
 // so that trouble reaches the owner's phone without anybody looking.
 import { file } from "./alerts.js";
+import { FORGET } from "./group.js";
 const DAY = 864e5, HOUR = 36e5, MIN = 6e4, now = () => Date.now(); export const lagos = (t = now()) => new Date(t + HOUR), today = (t) => lagos(t).toISOString().slice(0, 10);
 const all = async (db, q, ...x) => (await db.prepare(q).bind(...x).all()).results, one = (db, q, ...x) => db.prepare(q).bind(...x).first(), run = (db, q, ...x) => db.prepare(q).bind(...x).run();
 export const mark = async (db, k) => { const r = await one(db, "SELECT v FROM marks WHERE k = ?", k); try { return r && JSON.parse(r.v); } catch { return r.v; } };
@@ -9,7 +10,7 @@ const many = (n, a, b = `${a}s`) => `${n} ${n === 1 ? a : b}`, ago = (ms) => (ms
 
 /* ---------- counting: how many, never who ---------- */
 // Phones that opened Nod today, for the first time ever, as an app, and again the day (or the week) after their first; downloads; slips saved; climb steps staked.
-const COUNTED = ["open", "new", "app", "next", "week", "file", "slip", "climb"], SCREENS = ["today", "tailor", "climb", "card", "people", "history", "you", "chat"], FROM = ["whatsapp", "instagram", "x", "facebook", "tiktok", "telegram", "snapchat", "search", "nod", "other"];
+const COUNTED = ["open", "new", "app", "next", "week", "file", "slip", "climb"], SCREENS = ["today", "tailor", "climb", "card", "people", "history", "you", "chat", "group"], FROM = ["whatsapp", "instagram", "x", "facebook", "tiktok", "telegram", "snapchat", "search", "nod", "other"];
 const clean = (x, n = 40) => String(x ?? "").normalize("NFC").replace(/[^\p{L}\p{N} .,'()+/-]/gu, "").replace(/\s+/g, " ").trim().slice(0, n);
 // What a phone said, as names of totals to add one to. The first time a phone opens Nod each day it is also added to its town (as far as the network
 // shows: Cloudflare's guess, never the phone's own position), its make and its system. Each is a total for that day: nothing ties a town to a phone or a name.
@@ -56,6 +57,6 @@ export async function watchman(env, t = now()) {
 }
 
 /* ---------- a person, gone for good: their profile, slips, follows, everything ---------- */
-export const forget = (db, id) => db.batch(["DELETE FROM notes WHERE user = ?1 OR ref = 'follow-' || CAST(?1 AS INTEGER) OR ref LIKE 'sent-%-' || CAST(?1 AS INTEGER) OR ref LIKE 'nod-%-' || CAST(?1 AS INTEGER) OR ref = 'saved-' || CAST(?1 AS INTEGER)", "DELETE FROM msgs WHERE a = ?1 OR b = ?1", "DELETE FROM nods WHERE user = ?1 OR slip IN (SELECT id FROM slips WHERE user = ?1)", "DELETE FROM reports WHERE a = ?1 OR b = ?1", "UPDATE subs SET user = NULL WHERE user = ?1", "DELETE FROM sent WHERE a = ?1 OR b = ?1 OR slip IN (SELECT id FROM slips WHERE user = ?1)", "DELETE FROM slips WHERE user = ?1", "DELETE FROM follows WHERE a = ?1 OR b = ?1", "DELETE FROM blocks WHERE a = ?1 OR b = ?1", "DELETE FROM sessions WHERE user = ?1", "DELETE FROM users WHERE id = ?1"].map((q) => db.prepare(q).bind(id)));
+export const forget = (db, id) => db.batch([...FORGET, "DELETE FROM notes WHERE user = ?1 OR ref = 'follow-' || CAST(?1 AS INTEGER) OR ref LIKE 'sent-%-' || CAST(?1 AS INTEGER) OR ref LIKE 'nod-%-' || CAST(?1 AS INTEGER) OR ref = 'saved-' || CAST(?1 AS INTEGER)", "DELETE FROM msgs WHERE a = ?1 OR b = ?1", "DELETE FROM nods WHERE user = ?1 OR slip IN (SELECT id FROM slips WHERE user = ?1)", "DELETE FROM reports WHERE a = ?1 OR b = ?1", "UPDATE subs SET user = NULL WHERE user = ?1", "DELETE FROM sent WHERE a = ?1 OR b = ?1 OR slip IN (SELECT id FROM slips WHERE user = ?1)", "DELETE FROM slips WHERE user = ?1", "DELETE FROM follows WHERE a = ?1 OR b = ?1", "DELETE FROM blocks WHERE a = ?1 OR b = ?1", "DELETE FROM sessions WHERE user = ?1", "DELETE FROM users WHERE id = ?1"].map((q) => db.prepare(q).bind(id)));
 // a way back in for someone who forgot the password: shown once, works once
 export async function wayBack(db, id, sha) { const A = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", c = [...crypto.getRandomValues(new Uint8Array(16))].map((x) => A[x % A.length]).join(""); await run(db, "UPDATE users SET code = ? WHERE id = ?", await sha(c), id); return c.match(/.{4}/g).join("-"); }

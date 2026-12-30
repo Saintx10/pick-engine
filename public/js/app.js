@@ -5,6 +5,7 @@ import { match } from "./match.js";
 import { beat, opened, visited } from "./pulse.js";
 import * as You from "./me.js";
 import * as Folk from "./people.js";
+import * as Group from "./group.js";
 import * as Climb from "./climb.js";
 import { guide, step } from "./guide.js";
 import { sorts } from "./tailor.js";
@@ -56,7 +57,7 @@ function draw(quiet) {
   bar(); if (quiet && busy()) return;
   const html = p ? match(p, inside[2], board) : g ? g.draw(board, inside[1]) : screen().draw(board, results); if (quiet && html === drawn) return;
   const y = scrollY, on = quiet && main.contains(document.activeElement) && document.activeElement.dataset.do ? `[data-do="${document.activeElement.dataset.do}"]${document.activeElement.dataset.v ? `[data-v="${document.activeElement.dataset.v}"]` : ""}` : "", side = $(".sports")?.scrollLeft; drawn = html; main.innerHTML = html; if (quiet) { scrollTo(0, y); if (side) $(".sports")?.scrollTo(side, 0); if (on) $(on, main)?.focus({ preventScroll: true }); }
-  document.title = at === "today" && !inside ? "Nod" : `${p ? "Match" : g ? g.title : screen().name} | Nod`; $("#back").hidden = !inside; document.body.classList.toggle("chatting", inside?.[0] === "chat"); $(".name").hidden = !!inside;
+  document.title = at === "today" && !inside ? "Nod" : `${p ? "Match" : g ? g.title : screen().name} | Nod`; $("#back").hidden = !inside; document.body.classList.toggle("chatting", ["chat", "group"].includes(inside?.[0])); $(".name").hidden = !!inside;
   $("#nav").innerHTML = SCREENS.map((x) => `<a href="#/${x.id}"${x.id === at && !inside ? ' aria-current="page"' : ""}>${icon[x.id + (x.id === at && !inside ? "On" : "")]}<span>${x.name}</span></a>`).join("");
   roll();
   const c = $("canvas", main); if (c) { const t = c.dataset.orb; orb = Orb(c, quiet ? orb?.last || t : "wait", calm); orb.last = t; orb.tone(t); } else orb = null;
@@ -81,7 +82,7 @@ function route(first) {
   else if (a === "match" || (You.PAGES[a] && (["you", "circle", "chats"].includes(a) || b))) inside = [a, b, c].filter((x) => x != null); else at = SCREENS.some((s) => s.id === a) ? a : "today";
   lastKey = key(); const y = tapped ? 0 : spots[lastKey] || 0, go = () => { draw(); scrollTo(0, y); }; tapped = false;
   if (document.startViewTransition && !calm && first !== true) { document.documentElement.dataset.way = inside && !from ? "in" : from && !inside ? "out" : "flat"; document.startViewTransition(go); } else go();
-  fill(); visited(inside ? (inside[0] === "chats" ? "chat" : inside[0]) : at);
+  fill(); visited(inside ? { chats: "chat", about: "group", join: "group" }[inside[0]] || inside[0] : at);
 }
 // a page about people asks the server, and is drawn again with what it said
 function fill() { const k = key(); (inside ? page() : screen())?.load?.(inside?.[1]).then(() => { if (key() === k) draw(true); }).catch((e) => { if (e.status !== 401 && key() === k) toast(e.message); }); }
@@ -152,8 +153,8 @@ document.addEventListener("focusout", ({ target: t }) => {
   else if (/^c-(stake|odds|goal)$/.test(t.id) && t.isConnected && $("#climb-out")) { clearTimeout(typing); if (t.value.trim()) { const w = Climb.climbDoes.type(t.id, t.value); if (w) toast(w); } plan(); }
 });
 document.addEventListener("keydown", (e) => { if (e.key === "Enter" && /^(odds|seek|to|who|c-)/.test(e.target.id || "")) e.target.blur(); if (e.key === "Escape" && inside && !sheet.open && !tour.open && !busy()) $("#back").click(); });
-document.addEventListener("change", ({ target: t }) => { if ("league" in t.dataset) { choose.league(t.value); draw(); again("[data-league]"); } else if (t.dataset.alert) You.alert(t.dataset.alert, t.checked); else if (t.dataset.to) You.pick(t.dataset.to, t.checked); else if (t.id === "shown") You.setShown(t.checked); else if (t.id === "dms") You.setDms(t.checked); else if (t.id === "c-safe") { Climb.climbDoes.safe(t.checked); plan(); } });
-document.addEventListener("submit", (e) => { e.preventDefault(); if (e.target.dataset.form === "write") Folk.write(e.target); else if (e.target.dataset.form) You.submit(e.target); });
+document.addEventListener("change", ({ target: t }) => { if ("league" in t.dataset) { choose.league(t.value); draw(); again("[data-league]"); } else if (t.dataset.alert) You.alert(t.dataset.alert, t.checked); else if (t.dataset.to) You.pick(t.dataset.to, t.checked); else if (t.dataset.quiet) Group.quiet(t.dataset.quiet, !t.checked); else if (t.id === "shown") You.setShown(t.checked); else if (t.id === "dms") You.setDms(t.checked); else if (t.id === "c-safe") { Climb.climbDoes.safe(t.checked); plan(); } });
+document.addEventListener("submit", (e) => { e.preventDefault(); if (e.target.dataset.form === "write") Folk.write(e.target); else if (/^(new-group|rename|bring|code)$/.test(e.target.dataset.form)) Group.submit(e.target); else if (e.target.dataset.form) You.submit(e.target); });
 document.addEventListener("toggle", (e) => { if (e.target.dataset?.key && e.target.matches("details")) { choose.fold(e.target.dataset.key, e.target.open); drawn = ""; } }, true);
 
 document.addEventListener("click", (e) => { if (!e.target.closest("a[download]")) return; beat("file"); Nudge.got(); if (phoneOS === "android") setTimeout(() => open(Nudge.steps(), "phone"), 400); });
@@ -168,7 +169,7 @@ setInterval(() => { if (!document.hidden && board) load(true); }, 5 * 60e3);
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("/sw.js").catch(() => {});
   // an alert while Nod is open, or a tap on one
-  navigator.serviceWorker.addEventListener("message", ({ data: d }) => { if (d.go) location.hash = new URL(d.go).hash || "#/today"; else if (d.alert) { const h = new URL(d.alert.url, location.origin).hash; if (h === location.hash && /^#\/chat\//.test(h)) return; toast(`${d.alert.title}. ${d.alert.body}`, ["Open", () => { location.hash = h; }]); load(true); } });
+  navigator.serviceWorker.addEventListener("message", ({ data: d }) => { if (d.go) location.hash = new URL(d.go).hash || "#/today"; else if (d.alert) { const h = new URL(d.alert.url, location.origin).hash; if (h === location.hash && /^#\/(chat|group)\//.test(h)) return; toast(`${d.alert.title}. ${d.alert.body}`, ["Open", () => { location.hash = h; }]); load(true); } });
 }
 // a quiet moment: most of a minute with Nod, on a page that is only being read, and no finger on the screen
 let used = 0, moved = 0; for (const e of ["pointerdown", "scroll", "keydown"]) addEventListener(e, () => { moved = Date.now(); }, { passive: true });
@@ -180,7 +181,7 @@ Climb.climbDoes.staked = async (r, id) => { beat("climb"); You.climbing(r).then(
 tour.addEventListener("close", () => { store.set("guided", 1); tour.innerHTML = ""; });
 
 const g = $("#getapp"); if (inApp) { g.innerHTML = icon.share; g.dataset.do = "share-nod"; g.setAttribute("aria-label", "Share Nod"); } else { g.textContent = "Get app"; g.dataset.do = "get"; } g.hidden = false; $("#back").innerHTML = icon.back; badge();
-// a link someone sent: nodpicks.pages.dev/s/… or /u/…
-const linked = location.pathname.match(/^\/([su])\/([A-Za-z0-9_]+)$/); if (linked) history.replaceState(null, "", `/#/${linked[1]}/${linked[2]}`);
+// a link someone sent: nodpicks.pages.dev/s/…, /u/… or, to a group, /g/…
+const linked = location.pathname.match(/^\/([sug])\/([A-Za-z0-9_]+)$/); if (linked) history.replaceState(null, "", `/#/${linked[1] === "g" ? "join" : linked[1]}/${linked[2]}`);
 opened(inApp); await load();
-if (!store.get("guided", 0) && !/^#\/(s|u|slip|match)\//.test(location.hash)) { Nudge.known(); guide(tour); } else if (store.get("guided", 0)) setTimeout(() => ask(Nudge.news()), 1200);
+if (!store.get("guided", 0) && !/^#\/(s|u|slip|match|join|group)\//.test(location.hash)) { Nudge.known(); guide(tour); } else if (store.get("guided", 0)) setTimeout(() => ask(Nudge.news()), 1200);

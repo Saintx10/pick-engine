@@ -4,6 +4,7 @@ import { leg } from "../../public/js/names.js";
 import { file, ping, settle, tell, tellAll, told, tick, KINDS } from "../../people/alerts.js";
 import { drain, identity, known, phone } from "../../people/push.js";
 import { buzz, count, forget, heard, mark, problem, wayBack } from "../../people/desk.js";
+import * as G from "../../people/group.js";
 import { chats, fair, LONG, may, NEED, NO, rating, report, talk, TALLY, write } from "../../people/folk.js";
 
 const NAME = /^[A-Za-z0-9_]{3,16}$/, TAKEN = new Set(["nod", "admin", "support", "help", "official", "you", "me", "everyone", "sportybet"]), KEY = /^[0-9a-f]{64}$/;
@@ -52,8 +53,8 @@ async function enter(env, user) { const t = random(32); await run(env.DB, "INSER
 const lock = async (key) => { const salt = random(16); return [salt, await sha(salt + key)]; };
 async function check(db, me, key) { const u = await one(db, "SELECT salt, hash FROM users WHERE id = ?", me.id); if (!KEY.test(key || "") || !same(await sha(u.salt + key), u.hash)) throw new No(403, "That's not your password"); }
 async function mine(env, me) {
-  const [n, f, g, w, code, mail] = await env.DB.batch(["SELECT count(*) n, (SELECT title FROM notes WHERE user = ?1 AND seen = 0 ORDER BY id DESC LIMIT 1) last FROM notes WHERE user = ?1 AND seen = 0", "SELECT count(*) n FROM follows WHERE a = ?", "SELECT count(*) n FROM follows WHERE b = ?", `SELECT u.dm, ${TALLY} FROM users u WHERE u.id = ?`, "SELECT code IS NOT NULL n FROM users WHERE id = ?", "SELECT count(*) n FROM msgs m WHERE b = ?1 AND seen = 0 AND NOT EXISTS (SELECT 1 FROM blocks k WHERE k.a = ?1 AND k.b = m.a)"].map((q) => env.DB.prepare(q).bind(me.id)));
-  return { name: me.name, hidden: !!me.hidden, unread: n.results[0].n, last: n.results[0].last, follows: f.results[0].n, followers: g.results[0].n, ...score(w.results[0]), dm: !!w.results[0].dm, mail: mail.results[0].n, code: !!code.results[0].n };
+  const [n, f, g, w, code, mail, room] = await env.DB.batch(["SELECT count(*) n, (SELECT title FROM notes WHERE user = ?1 AND seen = 0 ORDER BY id DESC LIMIT 1) last FROM notes WHERE user = ?1 AND seen = 0", "SELECT count(*) n FROM follows WHERE a = ?", "SELECT count(*) n FROM follows WHERE b = ?", `SELECT u.dm, ${TALLY} FROM users u WHERE u.id = ?`, "SELECT code IS NOT NULL n FROM users WHERE id = ?", "SELECT count(*) n FROM msgs m WHERE b = ?1 AND seen = 0 AND NOT EXISTS (SELECT 1 FROM blocks k WHERE k.a = ?1 AND k.b = m.a)", G.FRESH].map((q) => env.DB.prepare(q).bind(me.id)));
+  return { name: me.name, hidden: !!me.hidden, unread: n.results[0].n, last: n.results[0].last, follows: f.results[0].n, followers: g.results[0].n, ...score(w.results[0]), dm: !!w.results[0].dm, mail: mail.results[0].n + room.results[0].n, code: !!code.results[0].n };
 }
 
 const DO = {
@@ -128,8 +129,43 @@ const DO = {
     return { people: p.sort((a, b) => (b.rating || 0) - (a.rating || 0) || b.won + b.lost - a.won - a.lost || b.followers - a.followers).slice(0, 50) };
   },
 };
+DO["GET invite"] = async ({ env, me, arg }) => { const g = await G.byLink(env.DB, arg); if (!g) throw new No(404, "That invite no longer works"); return { group: { name: g.name, people: g.people, by: g.host, ...(me && await G.seat(env.DB, g.id, me.id) ? { id: g.id } : {}) } }; };
+// words somebody wrote, tidied: for a person or a group
+const words = (x) => { const t = String(x ?? "").replace(/\r/g, "").replace(/\n{3,}/g, "\n\n").trim(); if (!t) throw new No(400, "Write something first"); if (t.length > LONG) throw new No(400, `${LONG} letters at most`); return t; };
+const inside = async (env, me, id) => { const g = await G.seat(env.DB, String(id ?? ""), me.id); if (!g) throw new No(404, "You're not in that group"); return g; };
+const spoke = (env, me) => calm(env.DB, `write ${me.id}`, 240, 36e5, "That's a lot of messages. Take a short break.");
+const added = async (env, me, g, names) => { const l = await G.add(env.DB, g, me.id, names); for (const u of l) await tell(env, u.id, "people", { ref: `group-${g.id}`, title: `${me.name} added you to ${g.name}`, body: "Share slips and codes, or just talk.", url: `/#/group/${g.id}` }); return l.length; };
 // only with a profile
 const MINE = {
+  /* groups */
+  "GET group": async ({ env, me, arg }) => ({ group: await G.talk(env.DB, await inside(env, me, arg), me.id) }),
+  "POST group": async ({ env, me, body, soon }) => {
+    const name = G.named(body.name); if (name.length < 2) throw new No(400, "Give it a name"); if ((await one(env.DB, "SELECT count(*) n FROM seats WHERE user = ? AND gone = 0", me.id)).n >= G.MINE) throw new No(400, `${G.MINE} groups at most. Leave one first.`);
+    await calm(env.DB, `group ${me.id}`, 10, DAY, "Enough new groups for today"); const g = await G.start(env.DB, me.id, name); await added(env, me, g, body.people); soon(drain(env, 25, true)); return { group: await G.talk(env.DB, g, me.id) };
+  },
+  // something said: words, a slip, or a booking code
+  "POST say": async ({ env, me, body, soon }) => {
+    const g = await inside(env, me, body.id); let text = "", slip = null, tells;
+    if (body.sid) { const s = await one(env.DB, "SELECT id, odds, legs FROM slips WHERE id = ? AND gone = 0", String(body.sid)); if (!s) throw new No(404, "That slip is gone"); const k = JSON.parse(s.legs).length; slip = s.id; tells = `a slip at ${s.odds.toFixed(2)}, ${k} ${k === 1 ? "match" : "matches"}`; }
+    else if ("code" in body) { const c = String(body.code ?? "").toUpperCase().replace(/[\s-]/g, ""); if (!G.CODE.test(c)) throw new No(400, "A booking code has 4 to 12 letters and numbers"); text = `Code ${c}`; tells = `booking code ${c}`; }
+    else tells = text = words(body.text);
+    await spoke(env, me); await G.line(env.DB, g.id, me.id, text, { slip }); await G.ring(env, g, me, tells); soon(drain(env, 25, true)); return { group: await G.talk(env.DB, g, me.id) };
+  },
+  "POST enter": async ({ env, me, body }) => {
+    const g = await G.byLink(env.DB, body.link); if (!g || (g.owner != null && await blocked(env.DB, me.id, g.owner))) throw new No(404, "That invite no longer works"); await calm(env.DB, `enter ${me.id}`, 40, DAY, "Enough for today");
+    if (!await G.seat(env.DB, g.id, me.id)) { if (g.people >= G.MOST) throw new No(400, "That group is full"); if ((await one(env.DB, "SELECT count(*) n FROM seats WHERE user = ? AND gone = 0", me.id)).n >= G.MINE) throw new No(400, `${G.MINE} groups at most. Leave one first.`); } await G.enter(env.DB, g, me.id); return { id: g.id };
+  },
+  "POST bring": async ({ env, me, body, soon }) => { const g = await inside(env, me, body.id); await calm(env.DB, `bring ${me.id}`, 60, DAY, "Enough for today"); const n = await added(env, me, g, body.people); if (!n) throw new No(400, "They can't be added. Send them the link."); soon(drain(env, 25, true)); return { added: n, group: await G.talk(env.DB, g, me.id) }; },
+  "POST quiet": async ({ env, me, body }) => { const g = await inside(env, me, body.id); await run(env.DB, "UPDATE seats SET quiet = ? WHERE room = ? AND user = ?", body.on ? 1 : 0, g.id, me.id); return { ok: true }; },
+  "POST leave": async ({ env, me, body }) => { await G.leave(env.DB, await inside(env, me, body.id), me.id); return { ok: true }; },
+  // only whoever runs it: its name, who is out (and then the old link is dead), and the end of it
+  "POST manage": async ({ env, me, body }) => {
+    const g = await inside(env, me, body.id); if (g.owner !== me.id) throw new No(403, "Only whoever runs the group can do that");
+    if (body.end) { await G.end(env.DB, g.id); return { ok: true }; }
+    if (body.out) { const u = await find(env.DB, body.out); if (u.id === me.id || !await G.seat(env.DB, g.id, u.id)) throw new No(404, "They're not in the group"); await G.leave(env.DB, g, u.id); await G.relink(env.DB, g.id); }
+    if ("name" in body) { const n = G.named(body.name); if (n.length < 2) throw new No(400, "Give it a name"); await calm(env.DB, `name ${g.id}`, 20, DAY, "Enough for today"); await run(env.DB, "UPDATE rooms SET name = ? WHERE id = ?", n, g.id); await G.line(env.DB, g.id, me.id, n, { kind: "name" }); }
+    if (body.relink) await G.relink(env.DB, g.id); return { group: await G.talk(env.DB, await inside(env, me, g.id), me.id) };
+  },
   "POST out": async ({ env, me, token, body }) => { if (body.endpoint) await run(env.DB, "UPDATE subs SET user = NULL WHERE endpoint = ? AND user = ?", String(body.endpoint), me.id); await run(env.DB, "DELETE FROM sessions WHERE token = ?", await sha(token)); return { me: null, _cookie: cookie("", 0) }; },
   "GET slips": async ({ env, me }) => ({ slips: (await settle(env, await all(env.DB, `SELECT ${COLS} FROM slips s WHERE s.user = ? AND s.gone = 0 ORDER BY s.made DESC LIMIT 200`, me.id))).map(shape), state: (await one(env.DB, "SELECT state FROM users WHERE id = ?", me.id)).state }),
   "POST slips": async ({ env, me, body, soon }) => {
@@ -169,11 +205,11 @@ const MINE = {
     else await run(env.DB, "DELETE FROM nods WHERE slip = ? AND user = ?", s.id, me.id); return { nods: (await one(env.DB, "SELECT count(*) n FROM nods WHERE slip = ?", s.id)).n };
   },
   /* messages */
-  "GET chats": async ({ env, me }) => ({ chats: await chats(env.DB, me.id) }),
+  "GET chats": async ({ env, me }) => ({ chats: await chats(env.DB, me.id), groups: await G.groups(env.DB, me.id) }),
   "GET chat": async ({ env, me, arg }) => { const u = await find(env.DB, arg); if (u.id === me.id || await blocked(env.DB, me.id, u.id)) throw new No(404, "Nobody has that name"); const no = await may(env.DB, me.id, u.id); return { with: u.name, said: await talk(env.DB, me.id, u.id), no: NO[no] || "", why: no }; },
   "POST write": async ({ env, me, body, soon }) => {
-    const u = await find(env.DB, body.to), text = String(body.text ?? "").replace(/\r/g, "").replace(/\n{3,}/g, "\n\n").trim(); if (u.id === me.id) throw new No(400, "That's you"); if (await blocked(env.DB, me.id, u.id)) throw new No(404, "Nobody has that name"); if (!text) throw new No(400, "Write something first"); if (text.length > LONG) throw new No(400, `${LONG} letters at most`);
-    const no = await may(env.DB, me.id, u.id); if (no) throw new No(403, NO[no]); await calm(env.DB, `write ${me.id}`, 120, 36e5, "That's a lot of messages. Take a short break.");
+    const u = await find(env.DB, body.to); if (u.id === me.id) throw new No(400, "That's you"); if (await blocked(env.DB, me.id, u.id)) throw new No(404, "Nobody has that name"); const text = words(body.text);
+    const no = await may(env.DB, me.id, u.id); if (no) throw new No(403, NO[no]); await spoke(env, me);
     await write(env.DB, me.id, u.id, text); await ping(env, u.id, { title: me.name, body: text.length > 120 ? `${text.slice(0, 117)}...` : text, url: `/#/chat/${me.name}`, tag: `chat-${me.id}` }); soon(drain(env, 10, true)); return { said: await talk(env.DB, me.id, u.id) };
   },
   "POST report": async ({ env, me, body, soon }) => { const u = await find(env.DB, body.name); if (u.id === me.id) throw new No(400, "That's you"); await calm(env.DB, `report ${me.id}`, 10, DAY, "Enough for today"); await report(env.DB, me.id, u.id, String(body.why ?? "").replace(/\s+/g, " ").trim().slice(0, 200)); await buzz(env, { title: "Somebody was reported", body: `${me.name} reported ${u.name}.`, url: "/#people", tag: "report" }); soon(drain(env, 5, true)); return { ok: true }; },

@@ -61,7 +61,7 @@ const PAGES = {
     <h2 class="head">What they use</h2>${table(l("screen").map(([k, n]) => [SCREEN[k] || k, n]))}
     <h2 class="head">Where they came from</h2>${table(l("from").map(([k, n]) => [CAME[k] || k, n]))}
     <h2 class="head">Do they stay?</h2>${table([["Came for the first time", a.new || 0], ["Made a profile", c.joined], ["People who saved a slip", c.savers], ["Back the next day", a.next || 0], ["Back a week later", a.week || 0]].map(([n, v]) => [n, v || 0]))}
-    <h2 class="head">Between people</h2>${table([["Messages", c.msgs], ["Follows", c.follows], ["Nods on slips", c.nods]])}
+    <h2 class="head">Between people</h2>${table([["Messages", c.msgs], ["Follows", c.follows], ["Nods on slips", c.nods], ["Messages in groups", c.lines], ["Groups there are now", c.rooms]])}
     <p class="soft" style="margin:1.25rem .25rem 0"><small>These are totals. Nod never keeps which person is in which town or on which phone.${c.since ? ` Counting places and phones since ${day(c.since, { day: "numeric", month: "short" })}.` : ""}</small></p>`;
   },
   now() {
