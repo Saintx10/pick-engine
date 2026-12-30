@@ -518,6 +518,158 @@
    "made": "2026-12-30T00:01+01:00"
   },
   {
+   "id": "401910224",
+   "sport": "basketball",
+   "kickoff": "2026-12-31T03:00+01:00",
+   "league": "NBA",
+   "slug": "basketball/nba",
+   "home": "Utah Jazz",
+   "away": "New York Knicks",
+   "side_h": "NBA:26",
+   "side_a": "NBA:18",
+   "short_h": "Jazz",
+   "short_a": "Knicks",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+   "bo": null,
+   "pick": "Knicks to win",
+   "bet": "full.win.away",
+   "about": "win",
+   "market": {
+    "id": "219",
+    "line": "",
+    "pick": "Away"
+   },
+   "firm": true,
+   "odds": 1.53,
+   "odds_made": 1.53,
+   "why": [
+    "Jazz won 4 of the last 10",
+    "44 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:73720136",
+   "site_path": "USA/NBA/Utah_Jazz_vs_New_York_Knicks/sr:match:73720136",
+   "claims": [
+    {
+     "bet": "full.spread.away.-1.5",
+     "say": "Knicks -1.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=1.5",
+      "Away (-1.5)"
+     ],
+     "odds": 1.6,
+     "weight": 521
+    },
+    {
+     "bet": "full.win.away",
+     "say": "Knicks to win",
+     "about": "win",
+     "market": [
+      "219",
+      "",
+      "Away"
+     ],
+     "odds": 1.53,
+     "weight": 521
+    },
+    {
+     "bet": "full.spread.away.-2.5",
+     "say": "Knicks -2.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=2.5",
+      "Away (-2.5)"
+     ],
+     "odds": 1.7,
+     "weight": 604
+    },
+    {
+     "bet": "full.spread.away.-3.5",
+     "say": "Knicks -3.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=3.5",
+      "Away (-3.5)"
+     ],
+     "odds": 1.8,
+     "weight": 633
+    },
+    {
+     "bet": "full.spread.away.-4.5",
+     "say": "Knicks -4.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=4.5",
+      "Away (-4.5)"
+     ],
+     "odds": 1.9,
+     "weight": 662
+    }
+   ],
+   "sides": [
+    {
+     "won": "9-24",
+     "home": "3-13",
+     "away": "6-11",
+     "last": [
+      "L",
+      "L",
+      "W",
+      "L",
+      "W"
+     ]
+    },
+    {
+     "won": "16-16",
+     "home": "8-8",
+     "away": "8-8",
+     "last": [
+      "L",
+      "L",
+      "L",
+      "L",
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Jusuf Nurkic",
+      "why": "out"
+     },
+     {
+      "name": "Josh Green",
+      "why": "out"
+     },
+     {
+      "name": "Darryn Peterson",
+      "why": "out"
+     }
+    ],
+    "a": [
+     {
+      "name": "Miles McBride",
+      "why": "out"
+     },
+     {
+      "name": "Mohamed Diawara",
+      "why": "out"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-30T02:32+01:00"
+  },
+  {
    "id": "401893033",
    "sport": "hockey",
    "kickoff": "2026-12-31T03:30+01:00",
@@ -762,5 +914,5 @@
   }
  ],
  "made": "2026-12-30T00:00+01:00",
- "priced": "2026-12-30T02:00+01:00"
+ "priced": "2026-12-30T02:30+01:00"
 }
