@@ -11,7 +11,7 @@ def main():
     with sync_playwright() as pw:
         px = {"proxy": {"server": os.environ["HTTPS_PROXY"], "bypass": "localhost,127.0.0.1"}} if os.environ.get("HTTPS_PROXY") else {}
         c = pw.chromium.launch_persistent_context(tempfile.mkdtemp(), executable_path="/usr/bin/google-chrome", headless=True, viewport={"width": 390, "height": 844}, ignore_https_errors=True, timezone_id="Africa/Lagos", args=["--unlimited-storage"], **px)
-        c.add_init_script("if (location.protocol === 'about:') throw 0; let P = sessionStorage.perm || 'default'; Object.defineProperty(Notification, 'permission', { get: () => P }); Notification.requestPermission = async () => (P = sessionStorage.perm = window.answer || 'granted');")
+        c.add_init_script("if (location.protocol === 'about:') throw 0; localStorage.setItem('nod.year','\"off\"'); let P = sessionStorage.perm || 'default'; Object.defineProperty(Notification, 'permission', { get: () => P }); Notification.requestPermission = async () => (P = sessionStorage.perm = window.answer || 'granted');")
         c.grant_permissions(["notifications"], origin="http://localhost:8799"); g = c.pages[0]; g.set_default_timeout(20000); g.on("pageerror", lambda e: str(e) != "0" and bad.append(str(e)))
         snap = lambda n: SHOTS and (g.wait_for_timeout(400), g.screenshot(path=str(SHOTS / f"a-{n}.png")))
         g.goto(URL); g.wait_for_selector("#guide[open]"); g.click("text=Skip"); g.evaluate("navigator.serviceWorker.ready")

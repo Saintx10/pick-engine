@@ -62,6 +62,7 @@ Plain files in `public/`, nothing to build. Installs on a phone and opens from t
 | History | the slips you saved, and every pick ever made |
 | A match | the score Nod sees, why in sentences (`public/js/story.js`), the two sides next to each other, the players, every market; and one tap to ask a friend about it (`public/js/match.js`) |
 | You against Nod | five scores to call every day, football first. Nod's own is shown after yours; points and a table from Monday to Sunday (`public/js/calls.js`, `people/calls.js`) |
+| New year | on 1 and 2 January the dots write the old year, go up as fireworks and land as the new one, once a day (`public/js/newyear.js`). It comes back every year by itself |
 | A word | 249 lines to live by, dealt to the end before any comes back (`public/js/words.js`) |
 | Tailor | say the odds you want, and one sport or a mix of them all (Climb asks too), and the surest slip that comes to it is cut from what the brain stands behind, on the phone. If you want a say in it: exactly so many matches, about these odds from each one, or both ("10 x 1.30" can be typed), the only way a match under 1.30 gets on (`public/js/tailor.js`) |
 | Climb | a plan for a stake: so much, at such odds, for so many steps. It makes each step's slip, follows it, and works the next one out from what really came back (`public/js/climb.js`) |

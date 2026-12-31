@@ -18,6 +18,7 @@ import * as Mine from "./build.js";
 import { worth, could, question, unfollow, turnOn } from "./alerts.js";
 import * as Nudge from "./nudge.js";
 import * as Party from "./party.js";
+import * as Year from "./newyear.js";
 import { pull, playing } from "./live.js";
 import * as Sound from "./sound.js";
 import { Orb } from "./orb.js";
@@ -34,7 +35,7 @@ const spots = {}, buzz = () => { try { navigator.vibrate?.(5); } catch { /* not 
 const kept = (() => { try { if (document.referrer.startsWith("android-app://")) sessionStorage.setItem("nod.app", 1); return !!sessionStorage.getItem("nod.app"); } catch { return false; } })();
 const inApp = kept || matchMedia("(display-mode: standalone), (display-mode: minimal-ui), (display-mode: fullscreen)").matches || !!navigator.standalone;
 Object.assign(Nudge.who, { me: () => You.me, site: !inApp, bell: could, ask: question });
-around.on = Folk.onIt; Calls.join({ draw: () => draw(true), here: () => key() }); Object.assign(more, { calls: Calls.strip, word: remark, today: (b) => Folk.around(b), climbs: Climb.riding, asks: Rope.invites, me: () => You.me?.name }); BASE.find((s) => s.id === "today").load = () => Promise.all([Folk.newest(), Calls.load().catch(() => {})]);
+around.on = Folk.onIt; Calls.join({ draw: () => draw(true), here: () => key() }); Object.assign(more, { calls: Calls.strip, word: remark, year: Year.season, today: (b) => Folk.around(b), climbs: Climb.riding, asks: Rope.invites, me: () => You.me?.name }); BASE.find((s) => s.id === "today").load = () => Promise.all([Folk.newest(), Calls.load().catch(() => {})]);
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
 async function get(name) { const r = await fetch(name, { cache: "no-cache" }); if (!r.ok) throw new Error(name); return r.json(); }
@@ -152,6 +153,7 @@ const DO = {
   kind(t) { if (at === "tailor") { tailorDoes.kind(board, t.dataset.v); recut(); } else { sorts.flip(t.dataset.v); draw(true); } again(`[data-do=kind][data-v=${t.dataset.v}]`); },
   "add-shut"(t) { shut(); DO.add(t); }, add(t) { const w = Mine.tap(board, t.dataset.id, t.dataset.bet); if (w) toast(w); draw(true); }, "my-slip"() { open(Mine.sheetHTML(board), "own"); }, "mine-off"(t) { Mine.off(t.dataset.id); draw(true); open(Mine.sheetHTML(board), "own"); }, "mine-clear"() { Mine.clear(); shut(); draw(true); },
   "mine-save"() { const s = Mine.slip(board); if (!s) return; if (keepSlip(s)) { Mine.clear(); toast("Saved. Nod is following it.", ["See it", () => { choose.tab("mine"); location.hash = "#/history"; }]); } shut(); draw(true); },
+  year() { Year.show(() => You.me?.name, undefined, calm); }, wish() { Year.wish(); },
   guide() { if (sheet.open) shut(); guide(tour, () => { location.hash = "#/today"; }); }, "guide-next"() { step(1); }, "guide-back"() { step(-1); }, "guide-end"() { tour.close(); }, "guide-alerts"() { tour.close(); turnOn(); },
   "fine-legs"(t) { tailorDoes.fine(board, "legs", +t.dataset.v); recut(true); again(`[data-do=fine-legs][data-v="${t.dataset.v}"]`); }, "fine-each"(t) { tailorDoes.fine(board, "each", +t.dataset.v); recut(true); again(`[data-do=fine-each][data-v="${t.dataset.v}"]`); },
   "quick-slip"(t) { tailorDoes.odds(board, +t.dataset.v); last.build = "tailor"; tapped = true; location.hash = "#/tailor"; },
@@ -210,7 +212,7 @@ document.addEventListener("click", (e) => { if (e.target.closest("a[href^='#']")
 addEventListener("look", () => { drawn = ""; draw(true); });
 addEventListener("scroll", () => document.body.classList.toggle("moved", scrollY > 8), { passive: true });
 addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); install = e; });
-document.addEventListener("visibilitychange", () => { if (document.hidden) return; opened(inApp); if (Date.now() - seen > 60e3) load(true); else watch(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden) return; opened(inApp); if (Year.due() && at === "today" && !sheet.open && !tour.open && !inside) Year.show(() => You.me?.name, undefined, calm); if (Date.now() - seen > 60e3) load(true); else watch(); });
 setInterval(() => { if (!document.hidden && board) load(true); }, 5 * 60e3);
 if ("serviceWorker" in navigator) {
   // a new version arrived in the background: it is put on while nobody is looking, or at once if this was only just opened and nothing has been touched
@@ -254,5 +256,8 @@ tour.addEventListener("close", () => { store.set("guided", 1); tour.innerHTML = 
 const g = $("#getapp"); if (inApp) { g.innerHTML = icon.share; g.dataset.do = "share-nod"; g.setAttribute("aria-label", "Share Nod"); } else { g.textContent = "Get app"; g.dataset.do = "get"; } g.hidden = false; $("#sound").hidden = false; $("#sound").dataset.do = "sound"; Sound.begin(() => setTimeout(() => toast("Quiet music is on", ["Change it", () => DO.sound()]), 1500)); $("#back").innerHTML = icon.back; badge();
 // a link someone sent: nodpicks.pages.dev/s/…, /u/… or, to a group, /g/…
 const linked = location.pathname.match(/^\/([sugc])\/([A-Za-z0-9_]+)$/); if (linked) history.replaceState(null, "", `/#/${linked[1] === "g" ? "join" : linked[1]}/${linked[2]}`);
-opened(inApp); await load();
+opened(inApp);
+// the first thing seen on new year's day, while the picks load behind it. Not in the way of somebody who came for one slip or one message
+const come = Year.due() && /^(#\/(today)?)?$/.test(location.hash) ? new Promise((r) => Year.show(() => You.me?.name, r, calm)) : null;
+await load(); await come;
 if (!store.get("guided", 0) && !/^#\/(s|u|c|slip|match|join|group)\//.test(location.hash)) { Nudge.known(); DO.guide(); } else if (store.get("guided", 0)) { setTimeout(() => { ask(Nudge.news()); places(); }, 1200); setTimeout(hail, 2200); }

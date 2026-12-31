@@ -68,7 +68,7 @@ def espn(board, minute):
 
 
 MIX = "localStorage.getItem('nod.kinds')||localStorage.setItem('nod.kind','\"mix\"');"      # which sport has been answered, except where a test asks
-QUIET = "const T=Math.floor((Date.now()+36e5)/864e5);localStorage.getItem('nod.nudge')||localStorage.setItem('nod.nudge',JSON.stringify({day:T,saved:{n:1,at:T}}));localStorage.getItem('nod.news')||localStorage.setItem('nod.news','99');localStorage.setItem('nod.heard','1');localStorage.getItem('nod.sound')||localStorage.setItem('nod.sound','{\"music\":false,\"taps\":true}');"      # already asked today, so the other tests aren't interrupted
+QUIET = "localStorage.setItem('nod.year','\"off\"');const T=Math.floor((Date.now()+36e5)/864e5);localStorage.getItem('nod.nudge')||localStorage.setItem('nod.nudge',JSON.stringify({day:T,saved:{n:1,at:T}}));localStorage.getItem('nod.news')||localStorage.setItem('nod.news','99');localStorage.setItem('nod.heard','1');localStorage.getItem('nod.sound')||localStorage.setItem('nod.sound','{\"music\":false,\"taps\":true}');"      # already asked today, so the other tests aren't interrupted
 
 
 def quiet_day(b):

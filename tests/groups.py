@@ -15,7 +15,7 @@ def main():
 
         def phone(size=(390, 844), look="dark"):
             c = chrome.new_context(viewport={"width": size[0], "height": size[1]}, device_scale_factor=2, timezone_id="Africa/Lagos", permissions=["clipboard-read", "clipboard-write"], service_workers="block")
-            c.add_init_script("localStorage.getItem('nod.kind')||localStorage.setItem('nod.kind','\"mix\"');delete Navigator.prototype.share;localStorage.setItem('nod.news','99');localStorage.setItem('nod.heard','1');localStorage.setItem('nod.nudge',JSON.stringify({day:99999,saved:{n:9,at:99999},joinOff:99999,appOff:99999}));localStorage.setItem('nod.guided','1');localStorage.setItem('nod.look',JSON.stringify({mode:'%s',theme:'space'}))" % look)
+            c.add_init_script("localStorage.getItem('nod.kind')||localStorage.setItem('nod.kind','\"mix\"');delete Navigator.prototype.share;localStorage.setItem('nod.year','\"off\"');localStorage.setItem('nod.news','99');localStorage.setItem('nod.heard','1');localStorage.setItem('nod.nudge',JSON.stringify({day:99999,saved:{n:9,at:99999},joinOff:99999,appOff:99999}));localStorage.setItem('nod.guided','1');localStorage.setItem('nod.look',JSON.stringify({mode:'%s',theme:'space'}))" % look)
             c.route("https://a.espncdn.com/**", lambda r: r.fulfill(status=404, body="")); c.route("https://site.api.espn.com/**", lambda r: r.fulfill(json={"events": []}))
             g = c.new_page(); g.set_default_timeout(12000); g.on("pageerror", lambda e: bad.append(str(e))); g.on("console", lambda m: m.type == "error" and "Failed to load" not in m.text and bad.append(m.text)); return g
 

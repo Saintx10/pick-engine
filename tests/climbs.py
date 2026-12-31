@@ -8,7 +8,7 @@ with sync_playwright() as w:
     b = w.chromium.launch(executable_path="/usr/bin/google-chrome")
     def phone():
         g = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, service_workers="block", timezone_id="Africa/Lagos").new_page(); g.on("pageerror", lambda e: wrong.append(str(e)))
-        g.add_init_script("for (const [k, v] of Object.entries({ guided: '1', news: '99', heard: '1', alertsAsked: '1', hailed: String(Date.now() + 1e9) })) localStorage.setItem('nod.' + k, v); const d = Math.floor((Date.now() + 36e5) / 864e5), x = { n: 9, at: d }; localStorage.setItem('nod.nudge', JSON.stringify({ day: d, two: d, bell: x, app: x, join: x, saved: x }))"); return g
+        g.add_init_script("for (const [k, v] of Object.entries({ guided: '1', year: '\"off\"', news: '99', heard: '1', alertsAsked: '1', hailed: String(Date.now() + 1e9) })) localStorage.setItem('nod.' + k, v); const d = Math.floor((Date.now() + 36e5) / 864e5), x = { n: 9, at: d }; localStorage.setItem('nod.nudge', JSON.stringify({ day: d, two: d, bell: x, app: x, join: x, saved: x }))"); return g
     def join(g, n): g.fill("#name", n); g.fill("#pass", "plantain & 2 eggs"); g.click("#sheet form .btn"); g.wait_for_selector("#sheet form", state="detached", timeout=20000); g.wait_for_timeout(1500); quiet(g)
     def quiet(g): g.evaluate("() => { const s = document.querySelector('#sheet'); if (s.open) s.close(); }"); g.wait_for_timeout(200)
     def to(g, h): g.evaluate("(h) => { location.hash = h; }", h); g.wait_for_timeout(900)
