@@ -2,6 +2,141 @@
  "day": "2027-01-01",
  "picks": [
   {
+   "id": "401891812",
+   "sport": "hockey",
+   "kickoff": "2027-01-01T00:00+01:00",
+   "league": "NHL",
+   "slug": "hockey/nhl",
+   "home": "Utah Mammoth",
+   "away": "Colorado Avalanche",
+   "side_h": "NHL:129764",
+   "side_a": "NHL:17",
+   "short_h": "Mammoth",
+   "short_a": "Avalanche",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/uta.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/col.png",
+   "bo": null,
+   "pick": "Mammoth under 3.5 goals in normal time",
+   "bet": "reg.home.under.3.5",
+   "about": "side total",
+   "market": {
+    "id": "19",
+    "line": "total=3.5",
+    "pick": "Under 3.5"
+   },
+   "firm": true,
+   "odds": 1.47,
+   "odds_made": 1.47,
+   "why": [
+    "46 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:72910140",
+   "site_path": "USA/NHL/Utah_Mammoth_vs_Colorado_Avalanche/sr:match:72910140",
+   "claims": [
+    {
+     "bet": "reg.away.over.1.5",
+     "say": "Avalanche over 1.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "20",
+      "total=1.5",
+      "Over 1.5"
+     ],
+     "odds": 1.19,
+     "weight": 174
+    },
+    {
+     "bet": "reg.home.under.4.5",
+     "say": "Mammoth under 4.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "19",
+      "total=4.5",
+      "Under 4.5"
+     ],
+     "odds": 1.19,
+     "weight": 205
+    },
+    {
+     "bet": "reg.home.under.3.5",
+     "say": "Mammoth under 3.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "19",
+      "total=3.5",
+      "Under 3.5"
+     ],
+     "odds": 1.47,
+     "weight": 445
+    },
+    {
+     "bet": "reg.away.over.2.5",
+     "say": "Avalanche over 2.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "20",
+      "total=2.5",
+      "Over 2.5"
+     ],
+     "odds": 1.58,
+     "weight": 448
+    }
+   ],
+   "sides": [
+    {
+     "won": "21-20",
+     "home": "11-6",
+     "away": "10-14",
+     "last": [
+      "W",
+      "L",
+      "L",
+      "L",
+      "W"
+     ]
+    },
+    {
+     "won": "23-15",
+     "home": "13-6",
+     "away": "10-9",
+     "last": [
+      "W",
+      "L",
+      "W",
+      "L",
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Michael Carcone",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Maveric Lamoureux",
+      "why": "injured reserve"
+     }
+    ],
+    "a": [
+     {
+      "name": "Mackenzie Blackwood",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Trent Miner",
+      "why": "out"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-31T07:01+01:00"
+  },
+  {
    "id": "401910231",
    "sport": "basketball",
    "kickoff": "2027-01-01T00:00+01:00",
@@ -301,6 +436,98 @@
    "made": "2026-12-31T05:31+01:00"
   },
   {
+   "id": "401893040",
+   "sport": "hockey",
+   "kickoff": "2027-01-01T02:00+01:00",
+   "league": "NHL",
+   "slug": "hockey/nhl",
+   "home": "Calgary Flames",
+   "away": "Winnipeg Jets",
+   "side_h": "NHL:3",
+   "side_a": "NHL:28",
+   "short_h": "Flames",
+   "short_a": "Jets",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/cgy.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/wpg.png",
+   "bo": null,
+   "pick": "Flames under 3.5 goals in normal time",
+   "bet": "reg.home.under.3.5",
+   "about": "side total",
+   "market": {
+    "id": "19",
+    "line": "total=3.5",
+    "pick": "Under 3.5"
+   },
+   "firm": true,
+   "odds": 1.44,
+   "odds_made": 1.44,
+   "why": [
+    "Flames average 2.8 goals, fewer than most",
+    "46 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:72910126",
+   "site_path": "USA/NHL/Calgary_Flames_vs_Winnipeg_Jets/sr:match:72910126",
+   "claims": [
+    {
+     "bet": "reg.home.under.3.5",
+     "say": "Flames under 3.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "19",
+      "total=3.5",
+      "Under 3.5"
+     ],
+     "odds": 1.44,
+     "weight": 421
+    }
+   ],
+   "sides": [
+    {
+     "won": "16-24",
+     "home": "9-9",
+     "away": "7-15",
+     "last": [
+      "L",
+      "L",
+      "L",
+      "W",
+      "W"
+     ]
+    },
+    {
+     "won": "20-21",
+     "home": "10-10",
+     "away": "10-11",
+     "last": [
+      "W",
+      "L",
+      "W",
+      "W",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Kevin Bahl",
+      "why": "injured reserve"
+     }
+    ],
+    "a": [
+     {
+      "name": "Gabriel Vilardi",
+      "why": "injured reserve"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-31T07:01+01:00"
+  },
+  {
    "id": "401910232",
    "sport": "basketball",
    "kickoff": "2027-01-01T02:00+01:00",
@@ -539,7 +766,7 @@
       "hcp=1.5",
       "Home (+1.5)"
      ],
-     "odds": 1.63,
+     "odds": 1.68,
      "weight": 493
     },
     {
@@ -551,7 +778,7 @@
       "hcp=0.5",
       "Home (+0.5)"
      ],
-     "odds": 1.72,
+     "odds": 1.78,
      "weight": 548
     },
     {
@@ -563,7 +790,7 @@
       "hcp=-0.5",
       "Home (-0.5)"
      ],
-     "odds": 1.84,
+     "odds": 1.91,
      "weight": 607
     },
     {
@@ -575,7 +802,7 @@
       "hcp=-1.5",
       "Home (-1.5)"
      ],
-     "odds": 1.96,
+     "odds": 2.05,
      "weight": 673
     }
    ],
@@ -769,6 +996,161 @@
    "made": "2026-12-31T05:31+01:00"
   },
   {
+   "id": "401893041",
+   "sport": "hockey",
+   "kickoff": "2027-01-01T03:00+01:00",
+   "league": "NHL",
+   "slug": "hockey/nhl",
+   "home": "Dallas Stars",
+   "away": "New York Rangers",
+   "side_h": "NHL:9",
+   "side_a": "NHL:13",
+   "short_h": "Stars",
+   "short_a": "Rangers",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/dal.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nyr.png",
+   "bo": null,
+   "pick": "Rangers under 3.5 goals in normal time",
+   "bet": "reg.away.under.3.5",
+   "about": "side total",
+   "market": {
+    "id": "20",
+    "line": "total=3.5",
+    "pick": "Under 3.5"
+   },
+   "firm": true,
+   "odds": 1.33,
+   "odds_made": 1.33,
+   "why": [
+    "Rangers average 2.8 goals, fewer than most",
+    "Stars let in 3.1 goals, fewer than most",
+    "50 of 64 similar games went this way"
+   ],
+   "against": [
+    "Bookmakers doubt it"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:72910128",
+   "site_path": "USA/NHL/Dallas_Stars_vs_New_York_Rangers/sr:match:72910128",
+   "claims": [
+    {
+     "bet": "reg.away.under.4.5",
+     "say": "Rangers under 4.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "20",
+      "total=4.5",
+      "Under 4.5"
+     ],
+     "odds": 1.12,
+     "weight": 152
+    },
+    {
+     "bet": "reg.away.under.3.5",
+     "say": "Rangers under 3.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "20",
+      "total=3.5",
+      "Under 3.5"
+     ],
+     "odds": 1.33,
+     "weight": 300
+    },
+    {
+     "bet": "full.total.under.6.5",
+     "say": "Under 6.5 goals",
+     "about": "total",
+     "market": [
+      "412",
+      "total=6.5",
+      "Under 6.5"
+     ],
+     "odds": 1.61,
+     "weight": 634
+    },
+    {
+     "bet": "reg.away.under.2.5",
+     "say": "Rangers under 2.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "20",
+      "total=2.5",
+      "Under 2.5"
+     ],
+     "odds": 1.83,
+     "weight": 662
+    }
+   ],
+   "sides": [
+    {
+     "won": "22-16",
+     "home": "13-7",
+     "away": "9-9",
+     "last": [
+      "L",
+      "W",
+      "W",
+      "L",
+      "L"
+     ]
+    },
+    {
+     "won": "21-19",
+     "home": "14-7",
+     "away": "7-12",
+     "last": [
+      "L",
+      "L",
+      "W",
+      "W",
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Jason Robertson",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Tyler Seguin",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Mikko Rantanen",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Radek Faksa",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Matt Duchene",
+      "why": "injured reserve"
+     }
+    ],
+    "a": [
+     {
+      "name": "Eeli Tolvanen",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Alberts Smits",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Aidan Thompson",
+      "why": "injured reserve"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-31T07:01+01:00"
+  },
+  {
    "id": "401910234",
    "sport": "basketball",
    "kickoff": "2027-01-01T03:00+01:00",
@@ -934,5 +1316,5 @@
   }
  ],
  "made": "2026-12-31T05:30+01:00",
- "priced": "2026-12-31T06:30+01:00"
+ "priced": "2026-12-31T07:01+01:00"
 }

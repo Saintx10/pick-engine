@@ -1549,7 +1549,8 @@
       "Over 1.5"
      ],
      "odds": 1.16,
-     "weight": 135
+     "weight": 135,
+     "result": "won"
     },
     {
      "bet": "reg.away.under.4.5",
@@ -1561,7 +1562,8 @@
       "Under 4.5"
      ],
      "odds": 1.16,
-     "weight": 135
+     "weight": 135,
+     "result": "won"
     },
     {
      "bet": "reg.away.under.3.5",
@@ -1573,7 +1575,8 @@
       "Under 3.5"
      ],
      "odds": 1.41,
-     "weight": 330
+     "weight": 330,
+     "result": "won"
     },
     {
      "bet": "reg.home.over.2.5",
@@ -1585,7 +1588,8 @@
       "Over 2.5"
      ],
      "odds": 1.49,
-     "weight": 421
+     "weight": 421,
+     "result": "won"
     }
    ],
    "sides": [
@@ -1648,8 +1652,8 @@
      }
     ]
    },
-   "result": null,
-   "final": null,
+   "result": "won",
+   "final": "3-2",
    "made": "2026-12-30T14:10+01:00",
    "before": [],
    "picked_before": "Maple Leafs under 3.5 goals in normal time"
@@ -2031,7 +2035,7 @@
       "",
       "Away"
      ],
-     "odds": 1.27,
+     "odds": 1.28,
      "weight": 464
     },
     {
@@ -2309,6 +2313,655 @@
    "made": "2026-12-31T05:31+01:00"
   },
   {
+   "id": "401893035",
+   "sport": "hockey",
+   "kickoff": "2026-12-31T20:00+01:00",
+   "league": "NHL",
+   "slug": "hockey/nhl",
+   "home": "Ottawa Senators",
+   "away": "Pittsburgh Penguins",
+   "side_h": "NHL:14",
+   "side_a": "NHL:16",
+   "short_h": "Senators",
+   "short_a": "Penguins",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/ott.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/pit.png",
+   "bo": null,
+   "pick": "Penguins under 3.5 goals in normal time",
+   "bet": "reg.away.under.3.5",
+   "about": "side total",
+   "market": {
+    "id": "20",
+    "line": "total=3.5",
+    "pick": "Under 3.5"
+   },
+   "firm": true,
+   "odds": 1.32,
+   "odds_made": 1.32,
+   "why": [
+    "Senators let in 2.0 goals, fewer than most",
+    "45 of 64 similar games went this way"
+   ],
+   "against": [
+    "Bookmakers doubt it"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:72910130",
+   "site_path": "USA/NHL/Ottawa_Senators_vs_Pittsburgh_Penguins/sr:match:72910130",
+   "claims": [
+    {
+     "bet": "reg.away.under.4.5",
+     "say": "Penguins under 4.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "20",
+      "total=4.5",
+      "Under 4.5"
+     ],
+     "odds": 1.12,
+     "weight": 152
+    },
+    {
+     "bet": "reg.home.over.1.5",
+     "say": "Senators over 1.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "19",
+      "total=1.5",
+      "Over 1.5"
+     ],
+     "odds": 1.13,
+     "weight": 189
+    },
+    {
+     "bet": "reg.away.under.3.5",
+     "say": "Penguins under 3.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "20",
+      "total=3.5",
+      "Under 3.5"
+     ],
+     "odds": 1.32,
+     "weight": 398
+    }
+   ],
+   "sides": [
+    {
+     "won": "24-16",
+     "home": "13-8",
+     "away": "11-8",
+     "last": [
+      "L",
+      "L",
+      "W",
+      "L",
+      "W"
+     ]
+    },
+    {
+     "won": "15-24",
+     "home": "9-12",
+     "away": "6-12",
+     "last": [
+      "L",
+      "W",
+      "L",
+      "L",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "William Eklund",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Warren Foegele",
+      "why": "injured reserve"
+     }
+    ],
+    "a": [
+     {
+      "name": "Samuel Girard",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Rickard Rakell",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Blake Lizotte",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Owen Pickering",
+      "why": "out"
+     },
+     {
+      "name": "Egor Chinakhov",
+      "why": "injured reserve"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-31T07:01+01:00"
+  },
+  {
+   "id": "401893036",
+   "sport": "hockey",
+   "kickoff": "2026-12-31T20:00+01:00",
+   "league": "NHL",
+   "slug": "hockey/nhl",
+   "home": "Detroit Red Wings",
+   "away": "Carolina Hurricanes",
+   "side_h": "NHL:5",
+   "side_a": "NHL:7",
+   "short_h": "Red Wings",
+   "short_a": "Hurricanes",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/det.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/car.png",
+   "bo": null,
+   "pick": "Hurricanes over 2.5 goals in normal time",
+   "bet": "reg.away.over.2.5",
+   "about": "side total",
+   "market": {
+    "id": "20",
+    "line": "total=2.5",
+    "pick": "Over 2.5"
+   },
+   "firm": true,
+   "odds": 1.36,
+   "odds_made": 1.36,
+   "why": [
+    "Hurricanes average 4.7 goals, more than most",
+    "44 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:72910132",
+   "site_path": "USA/NHL/Detroit_Red_Wings_vs_Carolina_Hurricanes/sr:match:72910132",
+   "claims": [
+    {
+     "bet": "reg.home.under.4.5",
+     "say": "Red Wings under 4.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "19",
+      "total=4.5",
+      "Under 4.5"
+     ],
+     "odds": 1.09,
+     "weight": 127
+    },
+    {
+     "bet": "reg.away.over.1.5",
+     "say": "Hurricanes over 1.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "20",
+      "total=1.5",
+      "Over 1.5"
+     ],
+     "odds": 1.11,
+     "weight": 152
+    },
+    {
+     "bet": "reg.home.under.3.5",
+     "say": "Red Wings under 3.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "19",
+      "total=3.5",
+      "Under 3.5"
+     ],
+     "odds": 1.26,
+     "weight": 330
+    },
+    {
+     "bet": "reg.away.over.2.5",
+     "say": "Hurricanes over 2.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "20",
+      "total=2.5",
+      "Over 2.5"
+     ],
+     "odds": 1.36,
+     "weight": 445
+    }
+   ],
+   "sides": [
+    {
+     "won": "15-25",
+     "home": "8-13",
+     "away": "7-12",
+     "last": [
+      "W",
+      "W",
+      "L",
+      "W",
+      "L"
+     ]
+    },
+    {
+     "won": "30-9",
+     "home": "15-4",
+     "away": "15-5",
+     "last": [
+      "W",
+      "L",
+      "W",
+      "W",
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Viktor Arvidsson",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Sam Montembeault",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Mason Appleton",
+      "why": "injured reserve"
+     }
+    ],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-31T07:01+01:00"
+  },
+  {
+   "id": "401893037",
+   "sport": "hockey",
+   "kickoff": "2026-12-31T20:00+01:00",
+   "league": "NHL",
+   "slug": "hockey/nhl",
+   "home": "Tampa Bay Lightning",
+   "away": "Montreal Canadiens",
+   "side_h": "NHL:20",
+   "side_a": "NHL:10",
+   "short_h": "Lightning",
+   "short_a": "Canadiens",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/tb.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/mtl.png",
+   "bo": null,
+   "pick": "Canadiens under 3.5 goals in normal time",
+   "bet": "reg.away.under.3.5",
+   "about": "side total",
+   "market": {
+    "id": "20",
+    "line": "total=3.5",
+    "pick": "Under 3.5"
+   },
+   "firm": true,
+   "odds": 1.4,
+   "odds_made": 1.4,
+   "why": [
+    "48 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:72910134",
+   "site_path": "USA/NHL/Tampa_Bay_Lightning_vs_Montreal_Canadiens/sr:match:72910134",
+   "claims": [
+    {
+     "bet": "reg.away.under.4.5",
+     "say": "Canadiens under 4.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "20",
+      "total=4.5",
+      "Under 4.5"
+     ],
+     "odds": 1.15,
+     "weight": 176
+    },
+    {
+     "bet": "reg.home.under.4.5",
+     "say": "Lightning under 4.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "19",
+      "total=4.5",
+      "Under 4.5"
+     ],
+     "odds": 1.15,
+     "weight": 207
+    },
+    {
+     "bet": "reg.away.under.3.5",
+     "say": "Canadiens under 3.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "20",
+      "total=3.5",
+      "Under 3.5"
+     ],
+     "odds": 1.4,
+     "weight": 397
+    },
+    {
+     "bet": "reg.home.under.3.5",
+     "say": "Lightning under 3.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "19",
+      "total=3.5",
+      "Under 3.5"
+     ],
+     "odds": 1.39,
+     "weight": 438
+    },
+    {
+     "bet": "full.total.under.6.5",
+     "say": "Under 6.5 goals",
+     "about": "total",
+     "market": [
+      "412",
+      "total=6.5",
+      "Under 6.5"
+     ],
+     "odds": 1.53,
+     "weight": 581
+    }
+   ],
+   "sides": [
+    {
+     "won": "20-20",
+     "home": "11-9",
+     "away": "9-11",
+     "last": [
+      "L",
+      "L",
+      "L",
+      "L",
+      "L"
+     ]
+    },
+    {
+     "won": "20-21",
+     "home": "9-13",
+     "away": "11-8",
+     "last": [
+      "W",
+      "L",
+      "W",
+      "W",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Sam O'Reilly",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Yanni Gourde",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Emil Lilleberg",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Pontus Holmberg",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Conor Geekie",
+      "why": "injured reserve"
+     }
+    ],
+    "a": [
+     {
+      "name": "Ivan Demidov",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Dylan Larkin",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Juraj Slafkovsky",
+      "why": "out"
+     },
+     {
+      "name": "Kaiden Guhle",
+      "why": "injured reserve"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-31T07:01+01:00"
+  },
+  {
+   "id": "401893038",
+   "sport": "hockey",
+   "kickoff": "2026-12-31T20:00+01:00",
+   "league": "NHL",
+   "slug": "hockey/nhl",
+   "home": "Columbus Blue Jackets",
+   "away": "Washington Capitals",
+   "side_h": "NHL:29",
+   "side_a": "NHL:23",
+   "short_h": "Blue Jackets",
+   "short_a": "Capitals",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/cbj.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/wsh.png",
+   "bo": null,
+   "pick": "Capitals over 2.5 goals in normal time",
+   "bet": "reg.away.over.2.5",
+   "about": "side total",
+   "market": {
+    "id": "20",
+    "line": "total=2.5",
+    "pick": "Over 2.5"
+   },
+   "firm": true,
+   "odds": 1.55,
+   "odds_made": 1.55,
+   "why": [
+    "Capitals average 3.5 goals, more than most",
+    "Blue Jackets let in 4.2 goals, more than most",
+    "38 of 64 similar games went this way"
+   ],
+   "against": [
+    "Capitals played last night",
+    "Bookmakers doubt it"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:72910136",
+   "site_path": "USA/NHL/Columbus_Blue_Jackets_vs_Washington_Capitals/sr:match:72910136",
+   "claims": [
+    {
+     "bet": "reg.away.over.1.5",
+     "say": "Capitals over 1.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "20",
+      "total=1.5",
+      "Over 1.5"
+     ],
+     "odds": 1.18,
+     "weight": 189
+    },
+    {
+     "bet": "reg.home.under.4.5",
+     "say": "Blue Jackets under 4.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "19",
+      "total=4.5",
+      "Under 4.5"
+     ],
+     "odds": 1.25,
+     "weight": 211
+    }
+   ],
+   "sides": [
+    {
+     "won": "19-20",
+     "home": "10-11",
+     "away": "9-9",
+     "last": [
+      "W",
+      "W",
+      "L",
+      "L",
+      "W"
+     ]
+    },
+    {
+     "won": "22-15",
+     "home": "11-9",
+     "away": "11-6",
+     "last": [
+      "L",
+      "W",
+      "W",
+      "W",
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Dmitri Voronkov",
+      "why": "out"
+     }
+    ],
+    "a": [
+     {
+      "name": "Boone Jenner",
+      "why": "injured reserve"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-31T07:01+01:00"
+  },
+  {
+   "id": "401893039",
+   "sport": "hockey",
+   "kickoff": "2026-12-31T21:00+01:00",
+   "league": "NHL",
+   "slug": "hockey/nhl",
+   "home": "Vegas Golden Knights",
+   "away": "St. Louis Blues",
+   "side_h": "NHL:37",
+   "side_a": "NHL:19",
+   "short_h": "Golden Knights",
+   "short_a": "Blues",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/vgk.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/stl.png",
+   "bo": null,
+   "pick": "Blues under 3.5 goals in normal time",
+   "bet": "reg.away.under.3.5",
+   "about": "side total",
+   "market": {
+    "id": "20",
+    "line": "total=3.5",
+    "pick": "Under 3.5"
+   },
+   "firm": true,
+   "odds": 1.43,
+   "odds_made": 1.43,
+   "why": [
+    "47 of 64 similar games went this way"
+   ],
+   "against": [
+    "Bookmakers doubt it"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:72910138",
+   "site_path": "USA/NHL/Vegas_Golden_Knights_vs_St._Louis_Blues/sr:match:72910138",
+   "claims": [
+    {
+     "bet": "reg.away.under.4.5",
+     "say": "Blues under 4.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "20",
+      "total=4.5",
+      "Under 4.5"
+     ],
+     "odds": 1.17,
+     "weight": 189
+    },
+    {
+     "bet": "reg.away.under.3.5",
+     "say": "Blues under 3.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "20",
+      "total=3.5",
+      "Under 3.5"
+     ],
+     "odds": 1.43,
+     "weight": 390
+    }
+   ],
+   "sides": [
+    {
+     "won": "21-20",
+     "home": "11-9",
+     "away": "10-11",
+     "last": [
+      "W",
+      "L",
+      "L",
+      "L",
+      "W"
+     ]
+    },
+    {
+     "won": "21-20",
+     "home": "12-9",
+     "away": "9-11",
+     "last": [
+      "W",
+      "W",
+      "W",
+      "L",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Brett Howden",
+      "why": "injured reserve"
+     }
+    ],
+    "a": [
+     {
+      "name": "Dillon Dube",
+      "why": "injured reserve"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-31T07:01+01:00"
+  },
+  {
    "id": "401910227",
    "sport": "basketball",
    "kickoff": "2026-12-31T21:00+01:00",
@@ -2332,7 +2985,7 @@
     "pick": "Home (-2.5)"
    },
    "firm": true,
-   "odds": 1.33,
+   "odds": 1.32,
    "odds_made": 1.33,
    "why": [
     "Bucks won none of the last 10",
@@ -2426,7 +3079,7 @@
       "hcp=-2.5",
       "Home (-2.5)"
      ],
-     "odds": 1.6,
+     "odds": 1.58,
      "weight": 548
     },
     {
@@ -3076,7 +3729,7 @@
       "hcp=-8.5",
       "Away (+8.5)"
      ],
-     "odds": 1.26,
+     "odds": 1.27,
      "weight": 364
     },
     {
@@ -3100,7 +3753,7 @@
       "hcp=-2.5",
       "Away (+2.5)"
      ],
-     "odds": 1.54,
+     "odds": 1.58,
      "weight": 580
     }
    ],
@@ -3182,5 +3835,5 @@
   }
  ],
  "made": "2026-12-30T00:00+01:00",
- "priced": "2026-12-31T06:30+01:00"
+ "priced": "2026-12-31T07:01+01:00"
 }
