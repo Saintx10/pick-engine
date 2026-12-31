@@ -1,0 +1,248 @@
+{
+ "day": "2027-01-01",
+ "picks": [
+  {
+   "id": "401874431",
+   "sport": "gridiron",
+   "kickoff": "2027-01-01T01:30+01:00",
+   "league": "College Football",
+   "slug": "football/college-football",
+   "home": "Missouri Tigers",
+   "away": "Baylor Bears",
+   "side_h": "College Football:142",
+   "side_a": "College Football:239",
+   "short_h": "Missouri",
+   "short_a": "Baylor",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/ncaa/500/142.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/ncaa/500/239.png",
+   "bo": null,
+   "pick": "Baylor over 19.5 points",
+   "bet": "full.away.over.19.5",
+   "about": "side total",
+   "market": {
+    "id": "228",
+    "line": "total=19.5",
+    "pick": "Over 19.5"
+   },
+   "firm": true,
+   "odds": 1.75,
+   "odds_made": 1.75,
+   "why": [
+    "Baylor average 27 points, more than most",
+    "43 of 64 similar games went this way"
+   ],
+   "against": [
+    "Missouri let in 24 points, fewer than most"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:76881384",
+   "site_path": "USA/NCAA_Division_I,_FBS_Post_Season/Missouri_Tigers_vs_Baylor_Bears/sr:match:76881384",
+   "claims": [
+    {
+     "bet": "full.away.over.19.5",
+     "say": "Baylor over 19.5 points",
+     "about": "side total",
+     "market": [
+      "228",
+      "total=19.5",
+      "Over 19.5"
+     ],
+     "odds": 1.75,
+     "weight": 574
+    },
+    {
+     "bet": "full.spread.away.7.5",
+     "say": "Baylor +7.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-7.5",
+      "Away (+7.5)"
+     ],
+     "odds": 1.75,
+     "weight": 633
+    },
+    {
+     "bet": "full.away.over.20.5",
+     "say": "Baylor over 20.5 points",
+     "about": "side total",
+     "market": [
+      "228",
+      "total=20.5",
+      "Over 20.5"
+     ],
+     "odds": 1.94,
+     "weight": 645
+    }
+   ],
+   "sides": [
+    {
+     "won": "7-5",
+     "home": "5-2",
+     "away": "2-3",
+     "last": [
+      "W",
+      "L",
+      "L",
+      "W",
+      "L"
+     ]
+    },
+    {
+     "won": "6-6",
+     "home": "4-2",
+     "away": "2-4",
+     "last": [
+      "W",
+      "W",
+      "L",
+      "L",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-31T05:31+01:00"
+  },
+  {
+   "id": "401873156",
+   "sport": "gridiron",
+   "kickoff": "2027-01-01T02:15+01:00",
+   "league": "NFL",
+   "slug": "football/nfl",
+   "home": "Cincinnati Bengals",
+   "away": "Baltimore Ravens",
+   "side_h": "NFL:4",
+   "side_a": "NFL:33",
+   "short_h": "Bengals",
+   "short_a": "Ravens",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/cin.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/bal.png",
+   "bo": null,
+   "pick": "Ravens +10.5",
+   "bet": "full.spread.away.10.5",
+   "about": "handicap",
+   "market": {
+    "id": "223",
+    "line": "hcp=-10.5",
+    "pick": "Away (+10.5)"
+   },
+   "firm": true,
+   "odds": 1.95,
+   "odds_made": 1.95,
+   "why": [
+    "52 of 64 similar games went this way"
+   ],
+   "against": [
+    "Bookmakers doubt it",
+    "Bengals won 7 of the last 10"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:71516206",
+   "site_path": "USA/NFL/Cincinnati_Bengals_vs_Baltimore_Ravens/sr:match:71516206",
+   "claims": [
+    {
+     "bet": "full.win.home",
+     "say": "Bengals to win",
+     "about": "win",
+     "market": [
+      "219",
+      "",
+      "Home"
+     ],
+     "odds": 1.14,
+     "weight": 604
+    }
+   ],
+   "sides": [
+    {
+     "won": "10-5",
+     "home": "5-1",
+     "away": "5-4",
+     "last": [
+      "W",
+      "L",
+      "W",
+      "L",
+      "W"
+     ]
+    },
+    {
+     "won": "5-10",
+     "home": "2-5",
+     "away": "3-5",
+     "last": [
+      "L",
+      "L",
+      "L",
+      "L",
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Dalton Risner",
+      "why": "out"
+     },
+     {
+      "name": "Cedric Johnson",
+      "why": "out"
+     },
+     {
+      "name": "Shemar Stewart",
+      "why": "out"
+     },
+     {
+      "name": "Swayze Bozeman",
+      "why": "out"
+     },
+     {
+      "name": "Dax Hill",
+      "why": "out"
+     },
+     {
+      "name": "Cashius Howell",
+      "why": "injured reserve"
+     }
+    ],
+    "a": [
+     {
+      "name": "Chidobe Awuzie",
+      "why": "out"
+     },
+     {
+      "name": "Ronnie Stanley",
+      "why": "out"
+     },
+     {
+      "name": "Kyle Hamilton",
+      "why": "out"
+     },
+     {
+      "name": "Marlon Humphrey",
+      "why": "out"
+     },
+     {
+      "name": "Mike Green",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Jaylinn Hawkins",
+      "why": "injured reserve"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-31T05:31+01:00"
+  }
+ ],
+ "made": "2026-12-31T05:30+01:00"
+}
