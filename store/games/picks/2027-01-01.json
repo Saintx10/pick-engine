@@ -328,6 +328,417 @@
    "made": "2026-12-31T06:31+01:00"
   },
   {
+   "id": "188948",
+   "sport": "tennis",
+   "kickoff": "2027-01-01T01:00+01:00",
+   "league": "Brisbane International presented by ANZ",
+   "slug": "tennis/wta",
+   "home": "Aliaksandra Sasnovich",
+   "away": "Maddison Inglis",
+   "side_h": "WTA:1809",
+   "side_a": "WTA:2584",
+   "short_h": "Sasnovich",
+   "short_a": "Inglis",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/blr.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/aus.png",
+   "bo": 3,
+   "pick": "Sasnovich to win the first set",
+   "bet": "set1.win.home",
+   "about": "first set",
+   "market": {
+    "id": "202",
+    "line": "setnr=1",
+    "pick": "Home"
+   },
+   "firm": true,
+   "odds": 1.36,
+   "odds_made": 1.36,
+   "why": [
+    "Sasnovich won 7 of the last 10",
+    "37 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:78324936",
+   "site_path": "WTA/WTA_Brisbane,_Australia_Women_Singles/Sasnovich,_Aliaksandra_vs_Inglis,_Maddison/sr:match:78324936",
+   "claims": [
+    {
+     "bet": "sets.spread.home.1.5",
+     "say": "Sasnovich +1.5 sets",
+     "about": "sets",
+     "market": [
+      "188",
+      "hcp=1.5",
+      "Home (+1.5)"
+     ],
+     "odds": 1.11,
+     "weight": 309
+    },
+    {
+     "bet": "sets.home.over.0.5",
+     "say": "Sasnovich to win a set",
+     "about": "sets",
+     "market": [
+      "192",
+      "",
+      "Yes"
+     ],
+     "odds": 1.11,
+     "weight": 309
+    },
+    {
+     "bet": "sets.win.home",
+     "say": "Sasnovich to win",
+     "about": "win",
+     "market": [
+      "186",
+      "",
+      "Home"
+     ],
+     "odds": 1.27,
+     "weight": 521
+    },
+    {
+     "bet": "set1.win.home",
+     "say": "Sasnovich to win the first set",
+     "about": "first set",
+     "market": [
+      "202",
+      "setnr=1",
+      "Home"
+     ],
+     "odds": 1.36,
+     "weight": 604
+    }
+   ],
+   "sides": [
+    {
+     "won": "40-27",
+     "home": "25-11",
+     "away": "15-16",
+     "last": [
+      "W",
+      "W",
+      "W",
+      "W",
+      "L"
+     ]
+    },
+    {
+     "won": "15-15",
+     "home": "8-5",
+     "away": "7-10",
+     "last": [
+      "L",
+      "W",
+      "L",
+      "L",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-31T15:01+01:00"
+  },
+  {
+   "id": "188949",
+   "sport": "tennis",
+   "kickoff": "2027-01-01T01:00+01:00",
+   "league": "Brisbane International presented by ANZ",
+   "slug": "tennis/wta",
+   "home": "Lizette Cabrera",
+   "away": "Kristina Liutova",
+   "side_h": "WTA:440",
+   "side_a": "WTA:18772",
+   "short_h": "Cabrera",
+   "short_a": "Liutova",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/aus.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/rus.png",
+   "bo": 3,
+   "pick": "Cabrera +1.5 sets",
+   "bet": "sets.spread.home.1.5",
+   "about": "sets",
+   "market": {
+    "id": "188",
+    "line": "hcp=1.5",
+    "pick": "Home (+1.5)"
+   },
+   "firm": false,
+   "odds": 3.5,
+   "odds_made": 3.5,
+   "why": [],
+   "against": [
+    "Liutova won 8 of the last 9",
+    "Cabrera won 3 of the last 10",
+    "31 of 64 similar games went this way"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:78324934",
+   "site_path": "WTA/WTA_Brisbane,_Australia_Women_Singles/Cabrera,_Lizette_vs_Liutova,_Kristina/sr:match:78324934",
+   "claims": [
+    {
+     "bet": "sets.win.away",
+     "say": "Liutova to win",
+     "about": "win",
+     "market": [
+      "186",
+      "",
+      "Away"
+     ],
+     "odds": 1.07,
+     "weight": 377
+    },
+    {
+     "bet": "sets.total.under.2.5",
+     "say": "Under 2.5 sets",
+     "about": "sets",
+     "market": [
+      "314",
+      "total=2.5",
+      "Under 2.5"
+     ],
+     "odds": 1.21,
+     "weight": 398
+    },
+    {
+     "bet": "set1.win.away",
+     "say": "Liutova to win the first set",
+     "about": "first set",
+     "market": [
+      "202",
+      "setnr=1",
+      "Away"
+     ],
+     "odds": 1.14,
+     "weight": 495
+    }
+   ],
+   "sides": [
+    {
+     "won": "4-9",
+     "home": "3-3",
+     "away": "1-6",
+     "last": [
+      "L",
+      "L",
+      "L",
+      "L",
+      "L"
+     ]
+    },
+    {
+     "won": "8-1",
+     "home": "2-0",
+     "away": "6-1",
+     "last": [
+      "W",
+      "W",
+      "W",
+      "W",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-31T15:01+01:00"
+  },
+  {
+   "id": "188952",
+   "sport": "tennis",
+   "kickoff": "2027-01-01T01:00+01:00",
+   "league": "Brisbane International presented by ANZ",
+   "slug": "tennis/wta",
+   "home": "Anastasia Zakharova",
+   "away": "Irina-Camelia Begu-Crivoi",
+   "side_h": "WTA:5775",
+   "side_a": "WTA:906",
+   "short_h": "Zakharova",
+   "short_a": "Begu-Crivoi",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/rus.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/rom.png",
+   "bo": 3,
+   "pick": "Begu-Crivoi +1.5 sets",
+   "bet": "sets.spread.away.1.5",
+   "about": "sets",
+   "market": {
+    "id": "188",
+    "line": "hcp=-1.5",
+    "pick": "Away (+1.5)"
+   },
+   "firm": true,
+   "odds": 2.0,
+   "odds_made": 2.0,
+   "why": [
+    "46 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:78324928",
+   "site_path": "WTA/WTA_Brisbane,_Australia_Women_Singles/Zakharova,_Anastasia_vs_Begu,_Irina-Camelia/sr:match:78324928",
+   "claims": [],
+   "sides": [
+    {
+     "won": "34-33",
+     "home": "21-13",
+     "away": "13-20",
+     "last": [
+      "L",
+      "L",
+      "W",
+      "W",
+      "L"
+     ]
+    },
+    {
+     "won": "4-5",
+     "home": "0-2",
+     "away": "4-3",
+     "last": [
+      "W",
+      "W",
+      "W",
+      "L",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-31T15:01+01:00"
+  },
+  {
+   "id": "188953",
+   "sport": "tennis",
+   "kickoff": "2027-01-01T01:00+01:00",
+   "league": "Brisbane International presented by ANZ",
+   "slug": "tennis/wta",
+   "home": "Jodie Burrage",
+   "away": "Kayla Day",
+   "side_h": "WTA:2747",
+   "side_a": "WTA:2974",
+   "short_h": "Burrage",
+   "short_a": "Day",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/gbr.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+   "bo": 3,
+   "pick": "Day to win",
+   "bet": "sets.win.away",
+   "about": "win",
+   "market": {
+    "id": "186",
+    "line": "",
+    "pick": "Away"
+   },
+   "firm": true,
+   "odds": 1.63,
+   "odds_made": 1.63,
+   "why": [
+    "Burrage won 2 of the last 10",
+    "43 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:78324926",
+   "site_path": "WTA/WTA_Brisbane,_Australia_Women_Singles/Burrage,_Jodie_vs_Day,_Kayla/sr:match:78324926",
+   "claims": [
+    {
+     "bet": "sets.away.over.0.5",
+     "say": "Day to win a set",
+     "about": "sets",
+     "market": [
+      "193",
+      "",
+      "Yes"
+     ],
+     "odds": 1.27,
+     "weight": 267
+    },
+    {
+     "bet": "sets.spread.away.1.5",
+     "say": "Day +1.5 sets",
+     "about": "sets",
+     "market": [
+      "188",
+      "hcp=-1.5",
+      "Away (+1.5)"
+     ],
+     "odds": 1.27,
+     "weight": 267
+    },
+    {
+     "bet": "sets.win.away",
+     "say": "Day to win",
+     "about": "win",
+     "market": [
+      "186",
+      "",
+      "Away"
+     ],
+     "odds": 1.63,
+     "weight": 476
+    },
+    {
+     "bet": "set1.win.away",
+     "say": "Day to win the first set",
+     "about": "first set",
+     "market": [
+      "202",
+      "setnr=1",
+      "Away"
+     ],
+     "odds": 1.68,
+     "weight": 575
+    }
+   ],
+   "sides": [
+    {
+     "won": "1-5",
+     "home": "1-3",
+     "away": "0-2",
+     "last": [
+      "L",
+      "L",
+      "W",
+      "L",
+      "L"
+     ]
+    },
+    {
+     "won": "18-16",
+     "home": "10-6",
+     "away": "8-10",
+     "last": [
+      "L",
+      "W",
+      "L",
+      "W",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-31T15:01+01:00"
+  },
+  {
    "id": "401874431",
    "sport": "gridiron",
    "kickoff": "2027-01-01T01:30+01:00",
@@ -598,7 +1009,7 @@
       "",
       "Away"
      ],
-     "odds": 1.15,
+     "odds": 1.16,
      "weight": 548
     },
     {
@@ -996,6 +1407,402 @@
    "made": "2026-12-31T05:31+01:00"
   },
   {
+   "id": "188950",
+   "sport": "tennis",
+   "kickoff": "2027-01-01T02:30+01:00",
+   "league": "Brisbane International presented by ANZ",
+   "slug": "tennis/wta",
+   "home": "Polina Kudermetova",
+   "away": "Rebecca Sramkova",
+   "side_h": "WTA:6413",
+   "side_a": "WTA:2738",
+   "short_h": "Kudermetova",
+   "short_a": "Sramkova",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/uzb.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/svk.png",
+   "bo": 3,
+   "pick": "Sramkova to win a set",
+   "bet": "sets.away.over.0.5",
+   "about": "sets",
+   "market": {
+    "id": "193",
+    "line": "",
+    "pick": "Yes"
+   },
+   "firm": true,
+   "odds": 1.41,
+   "odds_made": 1.41,
+   "why": [
+    "46 of 64 similar games went this way"
+   ],
+   "against": [
+    "Kudermetova won 6 of the last 10"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:78324940",
+   "site_path": "WTA/WTA_Brisbane,_Australia_Women_Singles/Kudermetova,_Polina_vs_Sramkova,_Rebecca/sr:match:78324940",
+   "claims": [],
+   "sides": [
+    {
+     "won": "42-23",
+     "home": "22-13",
+     "away": "20-10",
+     "last": [
+      "W",
+      "L",
+      "W",
+      "W",
+      "L"
+     ]
+    },
+    {
+     "won": "24-22",
+     "home": "10-8",
+     "away": "14-14",
+     "last": [
+      "W",
+      "W",
+      "W",
+      "W",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-31T15:01+01:00"
+  },
+  {
+   "id": "188951",
+   "sport": "tennis",
+   "kickoff": "2027-01-01T02:30+01:00",
+   "league": "Brisbane International presented by ANZ",
+   "slug": "tennis/wta",
+   "home": "Tahlia Kokkinis",
+   "away": "Lucia Bronzetti",
+   "side_h": "WTA:14171",
+   "side_a": "WTA:4666",
+   "short_h": "Kokkinis",
+   "short_a": "Bronzetti",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/aus.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/ita.png",
+   "bo": 3,
+   "pick": "Bronzetti to win",
+   "bet": "sets.win.away",
+   "about": "win",
+   "market": {
+    "id": "186",
+    "line": "",
+    "pick": "Away"
+   },
+   "firm": true,
+   "odds": 1.38,
+   "odds_made": 1.38,
+   "why": [
+    "Kokkinis won none of the last 5",
+    "52 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:78324938",
+   "site_path": "WTA/WTA_Brisbane,_Australia_Women_Singles/Kokkinis,_Tahlia_vs_Bronzetti,_Lucia/sr:match:78324938",
+   "claims": [
+    {
+     "bet": "sets.spread.away.1.5",
+     "say": "Bronzetti +1.5 sets",
+     "about": "sets",
+     "market": [
+      "188",
+      "hcp=-1.5",
+      "Away (+1.5)"
+     ],
+     "odds": 1.16,
+     "weight": 173
+    },
+    {
+     "bet": "sets.away.over.0.5",
+     "say": "Bronzetti to win a set",
+     "about": "sets",
+     "market": [
+      "193",
+      "",
+      "Yes"
+     ],
+     "odds": 1.16,
+     "weight": 173
+    },
+    {
+     "bet": "sets.win.away",
+     "say": "Bronzetti to win",
+     "about": "win",
+     "market": [
+      "186",
+      "",
+      "Away"
+     ],
+     "odds": 1.38,
+     "weight": 296
+    },
+    {
+     "bet": "set1.win.away",
+     "say": "Bronzetti to win the first set",
+     "about": "first set",
+     "market": [
+      "202",
+      "setnr=1",
+      "Away"
+     ],
+     "odds": 1.46,
+     "weight": 352
+    },
+    {
+     "bet": "sets.total.under.2.5",
+     "say": "Under 2.5 sets",
+     "about": "sets",
+     "market": [
+      "314",
+      "total=2.5",
+      "Under 2.5"
+     ],
+     "odds": 1.44,
+     "weight": 352
+    },
+    {
+     "bet": "sets.spread.away.-1.5",
+     "say": "Bronzetti -1.5 sets",
+     "about": "sets",
+     "market": [
+      "188",
+      "hcp=1.5",
+      "Away (-1.5)"
+     ],
+     "odds": 1.91,
+     "weight": 575
+    }
+   ],
+   "sides": [
+    {
+     "won": "0-3",
+     "home": "0-1",
+     "away": "0-2",
+     "last": [
+      "L",
+      "L",
+      "L"
+     ]
+    },
+    {
+     "won": "32-28",
+     "home": "16-17",
+     "away": "16-11",
+     "last": [
+      "W",
+      "W",
+      "W",
+      "L",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-31T15:01+01:00"
+  },
+  {
+   "id": "188956",
+   "sport": "tennis",
+   "kickoff": "2027-01-01T02:30+01:00",
+   "league": "Brisbane International presented by ANZ",
+   "slug": "tennis/wta",
+   "home": "Anastasiia Sobolieva",
+   "away": "Noma Noha Akugue",
+   "side_h": "WTA:7150",
+   "side_a": "WTA:7849",
+   "short_h": "Sobolieva",
+   "short_a": "Noha Akugue",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/ukr.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/ger.png",
+   "bo": 3,
+   "pick": "Noha Akugue to win",
+   "bet": "sets.win.away",
+   "about": "win",
+   "market": {
+    "id": "186",
+    "line": "",
+    "pick": "Away"
+   },
+   "firm": true,
+   "odds": 1.36,
+   "odds_made": 1.36,
+   "why": [
+    "Noha Akugue won 7 of the last 10",
+    "46 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:78324942",
+   "site_path": "WTA/WTA_Brisbane,_Australia_Women_Singles/Sobolieva,_Anastasiia_vs_Noha_Akugue,_Noma/sr:match:78324942",
+   "claims": [
+    {
+     "bet": "sets.spread.away.1.5",
+     "say": "Noha Akugue +1.5 sets",
+     "about": "sets",
+     "market": [
+      "188",
+      "hcp=-1.5",
+      "Away (+1.5)"
+     ],
+     "odds": 1.15,
+     "weight": 214
+    },
+    {
+     "bet": "sets.away.over.0.5",
+     "say": "Noha Akugue to win a set",
+     "about": "sets",
+     "market": [
+      "193",
+      "",
+      "Yes"
+     ],
+     "odds": 1.15,
+     "weight": 214
+    },
+    {
+     "bet": "sets.win.away",
+     "say": "Noha Akugue to win",
+     "about": "win",
+     "market": [
+      "186",
+      "",
+      "Away"
+     ],
+     "odds": 1.36,
+     "weight": 445
+    },
+    {
+     "bet": "set1.win.away",
+     "say": "Noha Akugue to win the first set",
+     "about": "first set",
+     "market": [
+      "202",
+      "setnr=1",
+      "Away"
+     ],
+     "odds": 1.45,
+     "weight": 470
+    }
+   ],
+   "sides": [
+    {
+     "won": "8-8",
+     "home": "4-4",
+     "away": "4-4",
+     "last": [
+      "W",
+      "W",
+      "L",
+      "L",
+      "L"
+     ]
+    },
+    {
+     "won": "27-22",
+     "home": "17-12",
+     "away": "10-10",
+     "last": [
+      "L",
+      "W",
+      "W",
+      "W",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-31T15:01+01:00"
+  },
+  {
+   "id": "188958",
+   "sport": "tennis",
+   "kickoff": "2027-01-01T02:30+01:00",
+   "league": "Brisbane International presented by ANZ",
+   "slug": "tennis/wta",
+   "home": "Oleksandra Oliynykova",
+   "away": "Olivia Gadecki",
+   "side_h": "WTA:5705",
+   "side_a": "WTA:8104",
+   "short_h": "Oliynykova",
+   "short_a": "Gadecki",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/ukr.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/aus.png",
+   "bo": 3,
+   "pick": "Oliynykova +1.5 sets",
+   "bet": "sets.spread.home.1.5",
+   "about": "sets",
+   "market": {
+    "id": "188",
+    "line": "hcp=1.5",
+    "pick": "Home (+1.5)"
+   },
+   "firm": true,
+   "odds": 1.83,
+   "odds_made": 1.83,
+   "why": [
+    "43 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:78324944",
+   "site_path": "WTA/WTA_Brisbane,_Australia_Women_Singles/Oliynykova,_Oleksandra_vs_Gadecki,_Olivia/sr:match:78324944",
+   "claims": [],
+   "sides": [
+    {
+     "won": "25-22",
+     "home": "16-13",
+     "away": "9-9",
+     "last": [
+      "L",
+      "W",
+      "L",
+      "L",
+      "L"
+     ]
+    },
+    {
+     "won": "4-2",
+     "home": "1-1",
+     "away": "3-1",
+     "last": [
+      "W",
+      "W",
+      "L",
+      "W",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-31T15:01+01:00"
+  },
+  {
    "id": "401893041",
    "sport": "hockey",
    "kickoff": "2027-01-01T03:00+01:00",
@@ -1019,7 +1826,7 @@
     "pick": "Under 3.5"
    },
    "firm": true,
-   "odds": 1.34,
+   "odds": 1.35,
    "odds_made": 1.33,
    "why": [
     "Rangers average 2.8 goals, fewer than most",
@@ -1054,7 +1861,7 @@
       "total=3.5",
       "Under 3.5"
      ],
-     "odds": 1.34,
+     "odds": 1.35,
      "weight": 300
     },
     {
@@ -1078,7 +1885,7 @@
       "total=2.5",
       "Under 2.5"
      ],
-     "odds": 1.86,
+     "odds": 1.87,
      "weight": 662
     }
    ],
@@ -1206,7 +2013,7 @@
       "hcp=-10.5",
       "Away (+10.5)"
      ],
-     "odds": 1.22,
+     "odds": 1.21,
      "weight": 267
     },
     {
@@ -1218,7 +2025,7 @@
       "hcp=-9.5",
       "Away (+9.5)"
      ],
-     "odds": 1.25,
+     "odds": 1.24,
      "weight": 288
     },
     {
@@ -1230,7 +2037,7 @@
       "hcp=-8.5",
       "Away (+8.5)"
      ],
-     "odds": 1.28,
+     "odds": 1.27,
      "weight": 318
     },
     {
@@ -1254,7 +2061,7 @@
       "hcp=-6.5",
       "Away (+6.5)"
      ],
-     "odds": 1.36,
+     "odds": 1.35,
      "weight": 421
     }
    ],
@@ -1313,8 +2120,459 @@
    "result": null,
    "final": null,
    "made": "2026-12-31T06:31+01:00"
+  },
+  {
+   "id": "188954",
+   "sport": "tennis",
+   "kickoff": "2027-01-01T04:00+01:00",
+   "league": "Brisbane International presented by ANZ",
+   "slug": "tennis/wta",
+   "home": "Zhang Shuai",
+   "away": "Storm Hunter",
+   "side_h": "WTA:707",
+   "side_a": "WTA:2140",
+   "short_h": "Shuai",
+   "short_a": "Hunter",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/chn.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/aus.png",
+   "bo": 3,
+   "pick": "Shuai to win the first set",
+   "bet": "set1.win.home",
+   "about": "first set",
+   "market": {
+    "id": "202",
+    "line": "setnr=1",
+    "pick": "Home"
+   },
+   "firm": true,
+   "odds": 1.59,
+   "odds_made": 1.59,
+   "why": [
+    "Shuai won 7 of the last 10",
+    "44 of 64 similar games went this way"
+   ],
+   "against": [
+    "Hunter won 6 of the last 10"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:78324932",
+   "site_path": "WTA/WTA_Brisbane,_Australia_Women_Singles/Zhang,_Shuai_vs_Hunter,_Storm/sr:match:78324932",
+   "claims": [
+    {
+     "bet": "sets.spread.home.1.5",
+     "say": "Shuai +1.5 sets",
+     "about": "sets",
+     "market": [
+      "188",
+      "hcp=1.5",
+      "Home (+1.5)"
+     ],
+     "odds": 1.22,
+     "weight": 306
+    },
+    {
+     "bet": "sets.home.over.0.5",
+     "say": "Shuai to win a set",
+     "about": "sets",
+     "market": [
+      "192",
+      "",
+      "Yes"
+     ],
+     "odds": 1.22,
+     "weight": 306
+    },
+    {
+     "bet": "set1.win.home",
+     "say": "Shuai to win the first set",
+     "about": "first set",
+     "market": [
+      "202",
+      "setnr=1",
+      "Home"
+     ],
+     "odds": 1.59,
+     "weight": 581
+    },
+    {
+     "bet": "sets.win.home",
+     "say": "Shuai to win",
+     "about": "win",
+     "market": [
+      "186",
+      "",
+      "Home"
+     ],
+     "odds": 1.53,
+     "weight": 604
+    }
+   ],
+   "sides": [
+    {
+     "won": "24-28",
+     "home": "6-15",
+     "away": "18-13",
+     "last": [
+      "L",
+      "W",
+      "W",
+      "W",
+      "L"
+     ]
+    },
+    {
+     "won": "19-15",
+     "home": "8-7",
+     "away": "11-8",
+     "last": [
+      "L",
+      "W",
+      "W",
+      "W",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-31T15:01+01:00"
+  },
+  {
+   "id": "188955",
+   "sport": "tennis",
+   "kickoff": "2027-01-01T04:00+01:00",
+   "league": "Brisbane International presented by ANZ",
+   "slug": "tennis/wta",
+   "home": "Mia Wan",
+   "away": "Elizara Yaneva",
+   "side_h": "WTA:19666",
+   "side_a": "WTA:9442",
+   "short_h": "Wan",
+   "short_a": "Yaneva",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/aus.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/bul.png",
+   "bo": 3,
+   "pick": "Under 2.5 sets",
+   "bet": "sets.total.under.2.5",
+   "about": "sets",
+   "market": {
+    "id": "314",
+    "line": "total=2.5",
+    "pick": "Under 2.5"
+   },
+   "firm": true,
+   "odds": 1.39,
+   "odds_made": 1.39,
+   "why": [
+    "51 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:78324930",
+   "site_path": "WTA/WTA_Brisbane,_Australia_Women_Singles/Wan,_Mia_vs_Yaneva,_Elizara/sr:match:78324930",
+   "claims": [
+    {
+     "bet": "sets.away.over.0.5",
+     "say": "Yaneva to win a set",
+     "about": "sets",
+     "market": [
+      "193",
+      "",
+      "Yes"
+     ],
+     "odds": 1.11,
+     "weight": 247
+    },
+    {
+     "bet": "sets.spread.away.1.5",
+     "say": "Yaneva +1.5 sets",
+     "about": "sets",
+     "market": [
+      "188",
+      "hcp=-1.5",
+      "Away (+1.5)"
+     ],
+     "odds": 1.11,
+     "weight": 247
+    },
+    {
+     "bet": "sets.total.under.2.5",
+     "say": "Under 2.5 sets",
+     "about": "sets",
+     "market": [
+      "314",
+      "total=2.5",
+      "Under 2.5"
+     ],
+     "odds": 1.39,
+     "weight": 362
+    },
+    {
+     "bet": "sets.win.away",
+     "say": "Yaneva to win",
+     "about": "win",
+     "market": [
+      "186",
+      "",
+      "Away"
+     ],
+     "odds": 1.28,
+     "weight": 375
+    },
+    {
+     "bet": "set1.win.away",
+     "say": "Yaneva to win the first set",
+     "about": "first set",
+     "market": [
+      "202",
+      "setnr=1",
+      "Away"
+     ],
+     "odds": 1.37,
+     "weight": 421
+    },
+    {
+     "bet": "sets.spread.away.-1.5",
+     "say": "Yaneva -1.5 sets",
+     "about": "sets",
+     "market": [
+      "188",
+      "hcp=1.5",
+      "Away (-1.5)"
+     ],
+     "odds": 1.71,
+     "weight": 688
+    }
+   ],
+   "sides": [
+    {},
+    {
+     "won": "16-13",
+     "home": "4-10",
+     "away": "12-3",
+     "last": [
+      "W",
+      "L",
+      "W",
+      "W",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-31T15:01+01:00"
+  },
+  {
+   "id": "188957",
+   "sport": "tennis",
+   "kickoff": "2027-01-01T04:00+01:00",
+   "league": "Brisbane International presented by ANZ",
+   "slug": "tennis/wta",
+   "home": "Jil Teichmann",
+   "away": "Katarzyna Kawa",
+   "side_h": "WTA:2617",
+   "side_a": "WTA:3889",
+   "short_h": "Teichmann",
+   "short_a": "Kawa",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/sui.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/pol.png",
+   "bo": 3,
+   "pick": "Kawa +1.5 sets",
+   "bet": "sets.spread.away.1.5",
+   "about": "sets",
+   "market": {
+    "id": "188",
+    "line": "hcp=-1.5",
+    "pick": "Away (+1.5)"
+   },
+   "firm": true,
+   "odds": 1.58,
+   "odds_made": 1.58,
+   "why": [
+    "41 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:78324946",
+   "site_path": "WTA/WTA_Brisbane,_Australia_Women_Singles/Teichmann,_Jil_vs_Kawa,_Katarzyna/sr:match:78324946",
+   "claims": [
+    {
+     "bet": "sets.home.over.0.5",
+     "say": "Teichmann to win a set",
+     "about": "sets",
+     "market": [
+      "192",
+      "",
+      "Yes"
+     ],
+     "odds": 1.25,
+     "weight": 375
+    },
+    {
+     "bet": "sets.spread.home.1.5",
+     "say": "Teichmann +1.5 sets",
+     "about": "sets",
+     "market": [
+      "188",
+      "hcp=1.5",
+      "Home (+1.5)"
+     ],
+     "odds": 1.25,
+     "weight": 375
+    }
+   ],
+   "sides": [
+    {
+     "won": "16-12",
+     "home": "9-6",
+     "away": "7-6",
+     "last": [
+      "W",
+      "W",
+      "L",
+      "L",
+      "L"
+     ]
+    },
+    {
+     "won": "27-23",
+     "home": "13-13",
+     "away": "14-10",
+     "last": [
+      "L",
+      "W",
+      "W",
+      "L",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-31T15:01+01:00"
+  },
+  {
+   "id": "188959",
+   "sport": "tennis",
+   "kickoff": "2027-01-01T04:00+01:00",
+   "league": "Brisbane International presented by ANZ",
+   "slug": "tennis/wta",
+   "home": "Maria Timofeeva",
+   "away": "Teodora Kostovic",
+   "side_h": "WTA:10501",
+   "side_a": "WTA:16002",
+   "short_h": "Timofeeva",
+   "short_a": "Kostovic",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/uzb.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/ser.png",
+   "bo": 3,
+   "pick": "Timofeeva to win",
+   "bet": "sets.win.home",
+   "about": "win",
+   "market": {
+    "id": "186",
+    "line": "",
+    "pick": "Home"
+   },
+   "firm": true,
+   "odds": 1.38,
+   "odds_made": 1.38,
+   "why": [
+    "Timofeeva won 6 of the last 10",
+    "39 of 64 similar games went this way"
+   ],
+   "against": [
+    "Kostovic won 6 of the last 10"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:78324948",
+   "site_path": "WTA/WTA_Brisbane,_Australia_Women_Singles/Timofeeva,_Maria_vs_Kostovic,_Teodora/sr:match:78324948",
+   "claims": [
+    {
+     "bet": "sets.spread.home.1.5",
+     "say": "Timofeeva +1.5 sets",
+     "about": "sets",
+     "market": [
+      "188",
+      "hcp=1.5",
+      "Home (+1.5)"
+     ],
+     "odds": 1.16,
+     "weight": 375
+    },
+    {
+     "bet": "sets.home.over.0.5",
+     "say": "Timofeeva to win a set",
+     "about": "sets",
+     "market": [
+      "192",
+      "",
+      "Yes"
+     ],
+     "odds": 1.16,
+     "weight": 375
+    },
+    {
+     "bet": "sets.win.home",
+     "say": "Timofeeva to win",
+     "about": "win",
+     "market": [
+      "186",
+      "",
+      "Home"
+     ],
+     "odds": 1.38,
+     "weight": 604
+    }
+   ],
+   "sides": [
+    {
+     "won": "33-15",
+     "home": "19-6",
+     "away": "14-9",
+     "last": [
+      "W",
+      "L",
+      "L",
+      "W",
+      "L"
+     ]
+    },
+    {
+     "won": "26-21",
+     "home": "14-10",
+     "away": "12-11",
+     "last": [
+      "L",
+      "W",
+      "W",
+      "W",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-31T15:01+01:00"
   }
  ],
  "made": "2026-12-31T05:30+01:00",
- "priced": "2026-12-31T13:00+01:00"
+ "priced": "2026-12-31T15:00+01:00"
 }
