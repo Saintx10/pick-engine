@@ -30,7 +30,7 @@ def main():
         to(b, f"#/u/{ZINO}"); b.click(".acts [data-do=follow]"); expect(b.locator(".acts [data-do=follow]")).to_have_text("Following")
 
         # Zino starts one from People, with Femi in it
-        to(a, "#/people"); snap(a, "people"); a.click(".sides_ a[href='#/chats']"); a.wait_for_selector(".row:has-text('nod')"); snap(a, "none"); a.click("#main [data-do=new-group]"); a.wait_for_selector("#whom .row"); a.fill("#title", "Saturday people"); a.click(f"#whom .row:has-text('{FEMI}')"); snap(a, "new"); a.click("#sheet form .btn")
+        to(a, "#/people"); snap(a, "people"); a.click(".orbit_ a[href='#/chats']"); a.wait_for_selector(".row:has-text('nod')"); snap(a, "none"); a.click("#main [data-do=new-group]"); a.wait_for_selector("#whom .row"); a.fill("#title", "Saturday people"); a.click(f"#whom .row:has-text('{FEMI}')"); snap(a, "new"); a.click("#sheet form .btn")
         a.wait_for_selector(".compose"); expect(a.locator(".chat-top")).to_contain_text("2 people"); snap(a, "empty"); say(a, "who's on tonight?")
         # Femi finds it in Messages, answers, shares a booking code; it is copied with one tap
         to(b, "#/chats"); b.click(".row:has-text('Saturday people')"); expect(b.locator("#said")).to_contain_text("who's on tonight?"); say(b, "me. sending my code"); b.click("[data-do=attach]"); snap(b, "plus"); b.fill("#ticket", "bc7k2f"); b.click("[data-form=code] .btn"); b.wait_for_selector(".code-say"); snap(b, "code"); b.click(".code-say [data-do=copy]"); assert b.evaluate("navigator.clipboard.readText()") == "BC7K2F"

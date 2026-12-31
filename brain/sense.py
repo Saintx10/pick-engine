@@ -85,7 +85,8 @@ def _claims() -> dict[str, list[dict]]:
     one(s, "full.spread.home.-0.5", "full", "m", .5, True, ("1", "", "Home"), "{h} to win", "win"); one(s, "full.spread.away.-0.5", "full", "m", -.5, False, ("1", "", "Away"), "{a} to win", "win")
     one(s, "full.spread.home.0.5", "full", "m", -.5, True, ("10", "", "Home or Draw"), "{h} not to lose", "win"); one(s, "full.spread.away.0.5", "full", "m", .5, False, ("10", "", "Draw or Away"), "{a} not to lose", "win")
     one(s, "full.win.home", "full", "m", 0, True, ("11", "", "Home"), "{h}, draw no bet", "win"); one(s, "full.win.away", "full", "m", 0, False, ("11", "", "Away"), "{a}, draw no bet", "win")
-    add(s, "full", "m", [L for L in span(-40, 40) if abs(L) > .5], ("16", ""), hcp(""), "handicap")
+    add(s, "full", "m", [L for L in span(-40, 40) if abs(L) > .5], ("16", ""), hcp(""), "handicap"); add(s, "full", "t", span(20, 80), ("18", ""), ou("points"), "total")
+    add(s, "full", "h", span(5, 50), ("19", ""), ou("points", who="{h}"), "side total"); add(s, "full", "a", span(5, 50), ("20", ""), ou("points", who="{a}"), "side total")
     s = "hockey"
     one(s, "full.win.home", "full", "m", 0, True, ("406", "", "Home"), "{h} to win", "win"); one(s, "full.win.away", "full", "m", 0, False, ("406", "", "Away"), "{a} to win", "win")
     add(s, "full", "m", span(-4, 4), ("410", ""), hcp(" goals"), "handicap"); add(s, "full", "t", span(3, 9), ("412", ""), ou("goals"), "total")
@@ -420,8 +421,8 @@ def said(net: Sense, pic, v) -> np.ndarray:
     return np.stack([np.concatenate([chances(one(pic, i), net.sport), v[i].numpy()], 1) for i in range(net.k)])
 
 
-def live(net: Sense, H: Past, opt=None, sch=None, stop=None, learn_until=None, out=None, looks=(0, 1)):
-    """Walk through the days in order: judge each game before seeing it, then remember it. As in brain/mind.py."""
+def live(net: Sense, H: Past, opt=None, sch=None, stop=None, learn_until=None, out=None, looks=(0, 1), late=0):
+    """Walk through the days in order: judge each game before seeing it, then remember it. As in brain/mind.py. `late`: what it says after hearing the bookmakers is only kept from there on."""
     n = len(H.sides)
     S, met = torch.zeros(net.k, n, net.size), np.zeros(n, bool)
     P = [[], []] if out is not None else None
@@ -435,7 +436,7 @@ def live(net: Sense, H: Past, opt=None, sch=None, stop=None, learn_until=None, o
         ht, at = torch.from_numpy(h), torch.from_numpy(a); mh, ma = S[:, ht], S[:, at]
         near, facts, normal, price = H.t_near[idx], H.t_facts[idx], H.t_norm[idx], H.t_price[idx]
         if out is not None and idx[0] >= out:
-            for i in looks:
+            for i in (z for z in looks if not z or idx[0] >= late):
                 P[i].append(said(net, *net.judge(mh, ma, c, near, facts, normal, price * i)).astype("float32"))
         elif opt and (learn_until is None or H.day[idx[0]] < learn_until):
             for i in (0, 1):
@@ -488,6 +489,26 @@ def usual(W: np.ndarray, kin: np.ndarray, day: np.ndarray, k: str, before: int) 
     return np.where(n >= 80, np.nansum(x, 0) / np.maximum(n, 1), np.nan)
 
 
+def heal(sport: str, now: np.ndarray, then: np.ndarray, W: np.ndarray) -> np.ndarray:
+    """A mind can lean without knowing it: tennis matches a little too long, home sides a little too strong. What it said of a league's last twelve months is laid
+    beside what happened, and for each part of the game it is shifted by exactly as much as it leaned: over and under together, home and away together.
+    now [voices, games, claims], then [voices, past games, claims], W [past games, claims]"""
+    if then.shape[1] < 80:
+        return now
+    out, C = np.clip(now, 1e-5, 1 - 1e-5).astype(float), CLAIMS[sport]; lo = np.log(out / (1 - out))
+    for g in dict.fromkeys((c["part"], c["var"]) for c in C):
+        up, down = (np.array([j for j, c in enumerate(C) if (c["part"], c["var"]) == g and c["up"] is u], int) for u in (True, False))
+        w = W[:, up]; ok = ~np.isnan(w)
+        if not ok.sum():
+            continue
+        for v in range(len(now)):
+            p = np.clip(then[v][:, up], 1e-4, 1 - 1e-4); x, y, d = np.log(p / (1 - p))[ok], w[ok], 0.
+            for _ in range(8):                                                # until it says as many as came true
+                s = 1 / (1 + np.exp(-x - d)); d -= (s - y).sum() / (s * (1 - s)).sum()
+            lo[v][:, up] += d; lo[v][:, down] -= d
+    return (1 / (1 + np.exp(-lo))).astype("float32")
+
+
 def jury(sport: str, now: np.ndarray, then: np.ndarray, W: np.ndarray, kin_now: np.ndarray, kin_then: np.ndarray) -> np.ndarray:
     """The past games of the same league that felt most like this one, and how each claim went in them"""
     out = np.full((len(now), W.shape[1]), .5, "float32")
@@ -520,7 +541,8 @@ def exam(sport: str) -> dict:
     U, month = np.zeros((len(w), n)), (day - day.min()) // 30
     for q in np.unique(month):
         for k in np.unique(kin[month == q]):
-            at = (month == q) & (kin == k); U[at] = usual(W, H.kin, H.day, k, int(day[at].min()))
+            at = (month == q) & (kin == k); d0 = int(day[at].min()); U[at] = usual(W, H.kin, H.day, k, d0)
+            was = np.flatnonzero((H.kin[lib:] == k) & (H.day[lib:] < d0) & (H.day[lib:] >= d0 - 365)); said[:, at] = heal(sport, said[:, at], np.concatenate([z[:, was, :n] for z in r]), W[lib:][was])
     told = said[net.k:].mean(0)                                              # after hearing the bookmakers, where there are any
     price = 1 / (told * (1 + CUT)); at = np.arange(len(w)); sale = (price >= 1.30) & (price < 15)
     def sit(may):

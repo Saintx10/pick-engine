@@ -23,6 +23,7 @@ export function facts(e) {
 // a bet -> { done, good }. done: nothing can change it any more. good: true, false, or null when it can't be said.
 export function judge(bet, f) {
   if (!f || f.off) return { done: !!f, good: null };
+  if (/^([xp]\d+|s)$/.test(bet)) return { done: f.state === "post", good: null };                  // one of the other markets: the robot marks it
   if (f.sport) return judgeGame(bet, f);
   const over = f.state === "post", half = /^h1_/.test(bet) ? 1 : /^h2_/.test(bet) ? 2 : 0, b = bet.replace(/^h[12]_/, ""), later = half === 2 && f.half === 1;
   const h2 = f.h1 && [f.goals[0] - f.h1[0], f.goals[1] - f.h1[1]], G = half === 1 ? f.h1 : half === 2 ? h2 : f.goals, ended = over || (half === 1 && f.half === 2);

@@ -33,6 +33,16 @@ export function stand(p, bet = p.bet, result = p.result, now = Date.now()) {
   const j = judge(bet, f), tone = j.good == null ? "wait" : j.good ? "good" : "bad";
   return j.done ? { tone, word: j.good == null ? "Marking" : j.good ? "Landed" : "Missed", over: j.good != null, on: f.state === "in", score } : { tone, word: f.clock || "Live", over: false, on: true, score };
 }
+// THE SWITCH between the pages of one place: the words hang over an orbit, and a planet rolls along it to where you are. `items`: { name, on, href or does, badge }
+const seat = {}; export function orbit(items, label) {
+  const i = Math.max(0, items.findIndex((x) => x.on)), n = items.length;
+  return `<div class="orbit_" role="group" aria-label="${label}" data-orbit="${label}" style="--n:${n};--i:${i}"><svg viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M-4 19Q50 -9 104 19"/></svg><i class="planet"></i>${items.map((x) => (x.href ? `<a href="${x.href}"${x.on ? ' aria-current="true"' : ""}>${x.name}${x.badge ? `<b>${x.badge}</b>` : ""}</a>` : `<button ${x.does} aria-pressed="${!!x.on}">${x.name}</button>`)).join("")}</div>`;
+}
+const height = (x) => { const t = (x + 4) / 108; return (1 - t) ** 2 * 19 + 2 * t * (1 - t) * -9 + t * t * 19; };           // where the orbit is at x, both out of a hundred across and twenty down
+export function roll_(calm) {
+  for (const e of document.querySelectorAll(".orbit_")) { const k = e.dataset.orbit, n = +e.style.getPropertyValue("--n"), i = +e.style.getPropertyValue("--i"), p = e.querySelector(".planet"), at = (j) => { const x = (j + .5) * 100 / n; return { left: `${x}%`, top: `calc(100% - 1.25rem + ${(height(x) / 20 * 1.25).toFixed(3)}rem)` }; }, was = seat[k]; Object.assign(p.style, at(i)); seat[k] = i; if (was != null && was !== i && !calm) p.animate([0, .25, .5, .75, 1].map((t) => at(was + (i - was) * t)), { duration: 420, easing: "cubic-bezier(.3, 1.2, .4, 1)" }); }
+}
+
 // a slip is lost with its first miss, landed with its last hit, and until then as good as its worst match
 export function slipStand(all) {
   const real = all.filter((s) => s.tone !== "off" || !s.over); if (!real.length) return { tone: "off", word: "Void", over: true };

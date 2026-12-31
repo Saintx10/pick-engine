@@ -1,4 +1,5 @@
 """Opens the real app in a real browser and walks through it, the easy days and the awkward ones. python tests/walk.py [folder for pictures]"""
+import re
 import os, copy, json, sys, threading
 from datetime import datetime
 from functools import partial
@@ -99,7 +100,7 @@ def main():
 
         def snap(g, name):
             assert g.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"{name} spills sideways"
-            assert "%" not in g.inner_text("body") and "undefined" not in g.inner_text("body") and "null" not in g.inner_text("body"), name
+            wrong = re.search(r".{0,60}(%|undefined|null).{0,60}", g.inner_text("body")); assert not wrong, (name, wrong)
             if SHOTS: g.screenshot(path=str(SHOTS / f"{name}.png"))
 
         for name, board, at in (("day", BOARD, "14:45"), ("live", BOARD, "16:40"), ("night", played(BOARD), "23:30"), ("awkward", awkward(BOARD), "14:45"), ("empty", quiet_day(BOARD), "09:00")):
@@ -175,7 +176,7 @@ def main():
             assert len(names) >= 12 and len(set(names)) == len(names), names; g.click("[data-do=guide-join]"); g.wait_for_selector("#sheet[open] form")
 
         # what is new: once, to those who knew Nod before, never on top of the guide
-        g = phone(BOARD); g.evaluate("localStorage.setItem('nod.news', '0')"); g.add_init_script("window.old = 1"); g.reload(); g.wait_for_selector("#sheet[open] >> text=New in Nod"); snap(g, "news"); g.click("#sheet .btn"); assert not g.locator("#sheet[open]").count(); g.wait_for_timeout(200); assert g.locator("nav a[data-new]").count() == 1; g.click("nav a[data-place='2']"); g.wait_for_timeout(300); assert not g.locator("nav a[data-new]").count(); g.reload(); g.wait_for_timeout(1800); assert not g.locator("#sheet[open]").count()
+        g = phone(BOARD); g.evaluate("localStorage.setItem('nod.news', '0')"); g.add_init_script("window.old = 1"); g.reload(); g.wait_for_selector("#sheet[open] >> text=New in Nod"); snap(g, "news"); g.click("#sheet .btn"); assert not g.locator("#sheet[open]").count(); g.wait_for_timeout(200); assert g.locator("nav a[data-new]").count() == 2; g.click("nav a[data-place='1']"); g.wait_for_timeout(300); g.click("nav a[data-place='2']"); g.wait_for_timeout(300); assert not g.locator("nav a[data-new]").count(); g.reload(); g.wait_for_timeout(1800); assert not g.locator("#sheet[open]").count()
 
         # the nudges. A profile: at the top, on a strip that can be put away, after a saved slip, and in a quiet moment, once a day. The app: only on the website, only on a phone, never again once downloaded
         droid, state = "Mozilla/5.0 (Linux; Android 14) Chrome/130 Mobile", lambda g: g.evaluate("JSON.parse(localStorage['nod.nudge'] || '{}')"); ago = lambda g, **k: (g.evaluate("(x) => localStorage.setItem('nod.nudge', JSON.stringify(x))", k), g.reload(), g.wait_for_selector(".hero"))

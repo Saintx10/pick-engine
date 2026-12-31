@@ -6,6 +6,7 @@ import { drain, identity, known, phone } from "../../people/push.js";
 import { buzz, count, forget, heard, mark, problem, wayBack } from "../../people/desk.js";
 import * as G from "../../people/group.js";
 import * as C from "../../people/climbs.js";
+import * as Calls from "../../people/calls.js";
 import { far } from "../../public/js/ladder.js";
 import { greet, NOD } from "../../people/nod.js";
 import { chats, fair, FEEL, feel, LONG, may, NEED, NO, ours, rating, report, talk, TALLY, unsay, wipe, write } from "../../people/folk.js";
@@ -36,8 +37,9 @@ const shape = (r) => ({ sid: r.id, day: r.day, made: r.made, odds: r.odds, legs:
 async function build(env, picks) {
   if (!Array.isArray(picks) || !picks.length || picks.length > 15) throw new No(400, "That slip can't be read");
   const board = await file(env, "board.json"); if (!board) throw new No(503, "Nod's card can't be read right now");
-  const by = new Map(board.picks.map((p) => [p.id, p])), seen = new Set(), legs = [];
-  for (const x of picks) { const p = by.get(String(x?.[0])), l = p && leg(p, String(x[1])); if (!l || seen.has(p.id)) throw new No(409, "The card has changed. Make the slip again."); seen.add(p.id); legs.push(l); }
+  const by = new Map(board.picks.map((p) => [p.id, p])), seen = new Set(), legs = [], files = {};
+  for (const x of picks) { const p = /^([xp]\d+|s)$/.test(String(x?.[1])) && by.get(String(x[0])), d = p && p.kickoff.slice(0, 10); if (d && !(d in files)) files[d] = await file(env, `more/${d}.json`); }
+  for (const x of picks) { const p = by.get(String(x?.[0])), l = p && leg(p, String(x[1]), files[p.kickoff.slice(0, 10)]?.[p.id]); if (!l || seen.has(p.id)) throw new No(409, "The card has changed. Make the slip again."); seen.add(p.id); legs.push(l); }
   legs.sort((a, b) => a.kickoff.localeCompare(b.kickoff) || a.id.localeCompare(b.id));
   return { day: board.day, legs, odds: legs.reduce((a, l) => a * l.odds, 1), proved: legs.every((l) => Date.parse(l.kickoff) > now()) };
 }
@@ -158,7 +160,7 @@ const legsOf = (s) => { const text = (x, n) => String(x ?? "").slice(0, n), logo
 /* climbs together */
 const on = async (env, me, id) => { const c = await C.seat(env.DB, String(id ?? ""), me.id); if (!c || !["in", "asked"].includes(c.state)) throw new No(404, "You're not on that climb"); return c; };
 async function invite(env, me, c, names) {
-  const l = [...new Set((Array.isArray(names) ? names : []).map(String))].slice(0, C.MOST); if (!l.length) return 0; await calm(env.DB, `climb ${me.id}`, 60, DAY, "That's a lot of invites for one day. Try again tomorrow."); let n = 0, why = "";
+  const l = [...new Set((Array.isArray(names) ? names : []).map(String))].slice(0, 50); if (!l.length) return 0; await calm(env.DB, `climb ${me.id}`, 200, DAY, "That's a lot of invites for one day. Try again tomorrow."); let n = 0, why = "";
   for (const name of l) {
     const u = await find(env.DB, name).catch(() => null); if (!u || u.id === me.id || u.name.toLowerCase() === "nod" || await blocked(env.DB, me.id, u.id)) { why = "Nobody has that name"; continue; } if (await may(env.DB, me.id, u.id) === "off") { why = `${u.name} isn't taking anything from new people`; continue; }
     const s = await one(env.DB, "SELECT state FROM mates WHERE climb = ? AND user = ?", c.id, u.id); if (s) { why = s.state === "no" ? `${u.name} said no to this one` : s.state === "out" ? `${u.name} left. Send them the link.` : `${u.name} already has it`; continue; }
@@ -167,8 +169,13 @@ async function invite(env, me, c, names) {
   if (!n) throw new No(400, why || "Pick someone first"); return n;
 }
 DO["GET rope"] = async ({ env, me, arg }) => { const r = await C.byLink(env.DB, arg); if (!r) throw new No(404, "That climb is over"); const s = me && await C.seat(env.DB, r.id, me.id); return { climb: { ...await C.look(env, r), ...(s?.state === "in" ? { id: r.id } : {}) } }; };
+// call the score: the day's five, how the last ones ended, and the week's table
+DO["GET calls"] = async ({ env, me }) => Calls.page(env, me?.id);
+// an alert was tapped: which one, never by whom
+DO["POST tap"] = async ({ env, body, ip }) => { await calm(env.DB, `tap ${ip}`, 200, DAY, "Enough for today"); await run(env.DB, "UPDATE told SET taps = taps + 1 WHERE id = ?", String(body.id || "").slice(0, 40)); return { ok: true }; };
 // only with a profile
 const MINE = {
+  "POST call": async ({ env, me, body }) => { await calm(env.DB, `call ${me.id}`, 200, DAY, "Enough for today"); const no = await Calls.call(env, me.id, String(body.game), body.h, body.a); if (no) throw new No(409, no); return Calls.page(env, me.id); },
   "GET climbs": async ({ env, me }) => C.mine(env, me.id),
   // a climb on this phone becomes one that several people are on
   "POST climb": async ({ env, me, body, soon }) => {
@@ -205,7 +212,7 @@ const MINE = {
   // something said: words, a slip, or a booking code
   "POST say": async ({ env, me, body, soon }) => {
     const g = await inside(env, me, body.id); let text = "", slip = null, tells;
-    if (body.sid) { const s = await one(env.DB, "SELECT id, odds, legs FROM slips WHERE id = ? AND gone = 0", String(body.sid)); if (!s) throw new No(404, "That slip is gone"); const k = JSON.parse(s.legs).length; slip = s.id; tells = `a slip at ${s.odds.toFixed(2)}, ${k} ${k === 1 ? "match" : "matches"}`; }
+    if (body.sid) { const s = await one(env.DB, "SELECT id, odds, legs FROM slips WHERE id = ? AND gone = 0", String(body.sid)); if (!s) throw new No(404, "That slip is gone"); const k = JSON.parse(s.legs).length; slip = s.id; if (body.text) text = words(body.text); const f = JSON.parse(s.legs)[0]; tells = text ? `${text.slice(0, 80)} ${k === 1 ? `${f.say} at ${f.odds.toFixed(2)}` : `${k} matches at ${s.odds.toFixed(2)}`}` : `a slip at ${s.odds.toFixed(2)}, ${k} ${k === 1 ? "match" : "matches"}`; }
     else if ("code" in body) { const c = String(body.code ?? "").toUpperCase().replace(/[\s-]/g, ""); if (!G.CODE.test(c)) throw new No(400, "A booking code has 4 to 12 letters and numbers"); text = `Code ${c}`; tells = `booking code ${c}`; }
     else tells = text = words(body.text);
     await spoke(env, me); await G.line(env.DB, g.id, me.id, text, { slip, re: body.re && await G.heard(env.DB, g, me.id, body.re) ? Math.trunc(+body.re) : null }); await G.ring(env, g, me, tells, (await face(env.DB, me)).icon); soon(drain(env, 25, true)); return { group: await G.talk(env.DB, g, me.id) };
@@ -267,9 +274,9 @@ const MINE = {
   "GET chats": async ({ env, me }) => ({ chats: await chats(env.DB, me.id), groups: await G.groups(env.DB, me.id) }),
   "GET chat": async ({ env, me, arg }) => { const u = await find(env.DB, arg); if (u.id === me.id || await blocked(env.DB, me.id, u.id)) throw new No(404, "Nobody has that name"); const no = await may(env.DB, me.id, u.id); return { with: u.name, said: await talk(env.DB, me.id, u.id), no: NO[no] || "", why: no }; },
   "POST write": async ({ env, me, body, soon }) => {
-    const u = await find(env.DB, body.to); if (u.id === me.id) throw new No(400, "That's you"); if (await blocked(env.DB, me.id, u.id)) throw new No(404, "Nobody has that name"); const text = words(body.text);
+    const u = await find(env.DB, body.to); if (u.id === me.id) throw new No(400, "That's you"); if (await blocked(env.DB, me.id, u.id)) throw new No(404, "Nobody has that name"); const text = words(body.text), slip = body.sid ? await one(env.DB, "SELECT id, odds, legs FROM slips WHERE id = ? AND gone = 0", String(body.sid)) : null; if (body.sid && !slip) throw new No(404, "That slip is gone");
     const no = await may(env.DB, me.id, u.id); if (no) throw new No(403, NO[no]); await spoke(env, me); if (!await one(env.DB, "SELECT 1 x FROM msgs WHERE (a = ?1 AND b = ?2) OR (a = ?2 AND b = ?1) LIMIT 1", me.id, u.id)) await calm(env.DB, `new ${me.id}`, 40, DAY, "That's a lot of new people for one day. Try again tomorrow.");
-    await write(env.DB, me.id, u.id, text, null, body.re && await ours(env.DB, me.id, u.id, body.re) ? Math.trunc(+body.re) : null); await ping(env, u.id, { title: me.name, body: text.length > 120 ? `${text.slice(0, 117)}...` : text, url: `/#/chat/${me.name}`, tag: `chat-${me.id}`, from: me.name, ...await face(env.DB, me) }); if (u.name.toLowerCase() === NOD) await buzz(env, { title: `${me.name} wrote to Nod`, body: text.slice(0, 120), url: "/#mail", tag: `mail-${me.id}` }); soon(drain(env, 10, true)); return { said: await talk(env.DB, me.id, u.id) };
+    await write(env.DB, me.id, u.id, text, slip?.id || null, body.re && await ours(env.DB, me.id, u.id, body.re) ? Math.trunc(+body.re) : null); const about = slip && JSON.parse(slip.legs); await ping(env, u.id, { title: me.name, body: about ? `${text.slice(0, 80)} ${about.length === 1 ? `${about[0].say} at ${about[0].odds.toFixed(2)}` : `${about.length} matches at ${slip.odds.toFixed(2)}`}` : text.length > 120 ? `${text.slice(0, 117)}...` : text, url: `/#/chat/${me.name}`, tag: `chat-${me.id}`, from: me.name, ...await face(env.DB, me) }); if (u.name.toLowerCase() === NOD) await buzz(env, { title: `${me.name} wrote to Nod`, body: text.slice(0, 120), url: "/#mail", tag: `mail-${me.id}` }); soon(drain(env, 10, true)); return { said: await talk(env.DB, me.id, u.id) };
   },
   // a message taken back, here or in a group; and a whole chat, only for whoever deletes it
   "POST unsay": async ({ env, me, body }) => {

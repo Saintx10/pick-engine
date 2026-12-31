@@ -3,18 +3,19 @@ import { store, names, odds, esc, icon, crest, when, plural, brief, setOn } from
 import { leg } from "./names.js";
 export const MOST = 15;                                      // as many as a slip can hold anywhere in Nod
 let S = store.get("build", []); if (!Array.isArray(S)) S = [];
-const keep = () => { store.set("build", S); setOn(S.map((x) => x.join("."))); };
+const keep = () => { store.set("build", S); setOn(S.map((x) => `${x[0]}.${x[1]}`)); };
 const at = (b, id) => b.picks.find((p) => p.id === id), open = (p) => p && Date.parse(p.kickoff) > Date.now() + 6e4;
 
 // what is on it now, at the prices of now. A match that has started, or a pick that is no longer offered, has left it.
-export function legs(b) { const l = S.map(([id, bet]) => { const p = at(b, id), x = open(p) && leg(p, bet); return x && { p, l: x }; }).filter(Boolean); if (l.length !== S.length) { S = l.map((x) => [x.l.id, x.l.bet]); keep(); } return l.sort((x, y) => x.l.kickoff.localeCompare(y.l.kickoff)); }
+export function legs(b) { const l = S.map(([id, bet, kept]) => { const p = at(b, id), x = open(p) && (leg(p, bet) || (kept && leg(p, p.bet) && { ...leg(p, p.bet), bet, ...kept })); return x && { p, l: x }; }).filter(Boolean); if (l.length !== S.length) { S = S.filter((s) => l.some((x) => x.l.id === s[0])); keep(); } return l.sort((x, y) => x.l.kickoff.localeCompare(y.l.kickoff)); }
 export const slip = (b) => { const l = legs(b); return l.length ? { day: b.day, odds: l.reduce((a, x) => a * x.l.odds, 1), legs: l.map((x) => x.l) } : null; };
 // puts a pick on, takes it off, or swaps it for the other one from the same match. Says what is worth saying.
 export function tap(b, id, bet) {
   const p = at(b, id), was = S.find((x) => x[0] === id); if (!open(p) || !leg(p, bet)) return "That one has started";
   if (was?.[1] === bet) { S = S.filter((x) => x !== was); keep(); return ""; }
   if (!was && S.length >= MOST) return `${MOST} is the most a slip can hold`;
-  S = [...S.filter((x) => x !== was), [id, bet]]; keep(); return was ? "Swapped. One pick from each match." : "";
+  const side = /^([xp]\d+|s)$/.test(bet) && leg(p, bet); S = [...S.filter((x) => x !== was), side ? [id, bet, { say: side.say, odds: side.odds }] : [id, bet]]; keep();      // one of the other markets isn't on the card itself, so its words come along
+  return was ? "Swapped. One pick from each match." : "";
 }
 export const off = (id) => { S = S.filter((x) => x[0] !== id); keep(); }, clear = () => { S = []; keep(); };
 export const barHTML = (b) => { const s = slip(b); return s ? `<span>${plural(s.legs.length, "pick")} on your slip</span><b>${odds(s.odds)}</b>${icon.next}` : ""; };

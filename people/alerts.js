@@ -5,6 +5,7 @@ import { drain } from "./push.js";
 import { watchman } from "./desk.js";
 import { OLD } from "./group.js";
 import * as Climbs from "./climbs.js";
+import * as Calls from "./calls.js";
 import { far, verdict } from "../public/js/ladder.js";
 
 const DAY = 864e5, HOUR = 36e5, now = () => Date.now(), lagos = (t = now()) => new Date(t + HOUR), odds = (n) => (n >= 1000 ? Math.round(n).toLocaleString("en-NG") : n.toFixed(2));
@@ -69,11 +70,12 @@ export function morning(b) {
   const one = f?.legs?.length ? `${f.legs.map(line).join(" and ")} at ${odds(f.odds)}` : "", many = six ? (six === 6 ? "The Six" : `${six} for The Six`) : "";
   return { fifty: one && { title: "One Fifty is ready", body: `${one}.` }, six: many && { title: "The Six is ready", body: six === 6 ? "Six picks for today. Tap to see them." : `Only ${six} good enough today.` }, both: one && many ? { title: "Today's picks are ready", body: `One Fifty: ${one}. ${six === 6 ? "The Six is in too." : `The Six has ${six} today.`}` } : null };
 }
-// THE DAY'S RHYTHM: up to eight moments, each once a day, never two within fifty minutes and never between ten at night and eight in the morning.
-//   daily: the picks are ready   look: somebody's slip   idea: something to do   soon: the first of The Six is about to start   crowd: what several people are on
+// THE DAY'S RHYTHM: up to nine moments, each once a day, never two within fifty minutes and never between ten at night and eight in the morning.
+//   daily: the picks are ready   look: somebody's slip   call: five scores to call   idea: something to do   soon: the first of The Six is about to start   crowd: what several people are on
 //   night: what is still to play   done: how The Six ended   mine: a word for one person only (a step that waits, messages not read, days away)
 const once = async (env, k, day) => !!(await env.DB.prepare("INSERT INTO marks (k, v) VALUES (?, ?) ON CONFLICT (k) DO UPDATE SET v = excluded.v WHERE marks.v != excluded.v").bind(k, day).run()).meta.changes;
-const F = "instr(s.prefs, 'fifty') > 0", S = "instr(s.prefs, 'six') > 0", N = "instr(s.prefs, 'news') > 0", put = (env, say, where) => env.DB.prepare(`INSERT INTO outbox (sub, say, made) SELECT s.id, ?, ? FROM subs s WHERE ${where}`).bind(JSON.stringify({ tag: "today", url: "/#/today", ...say }), now());
+const F = "instr(s.prefs, 'fifty') > 0", S = "instr(s.prefs, 'six') > 0", N = "instr(s.prefs, 'news') > 0", putting = (env, say, where) => env.DB.prepare(`INSERT INTO outbox (sub, say, made) SELECT s.id, ?, ? FROM subs s WHERE ${where}`).bind(JSON.stringify({ tag: "today", url: "/#/today", ...say }), now());
+export const noted = (env, id, x, phones, at = now(), kind = "day") => env.DB.prepare("INSERT INTO told (id, title, body, kind, at, phones) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET phones = phones + excluded.phones").bind(id, x.title, x.body, kind, at, phones);
 // how a finished day of The Six went, said as it is
 export function ended(r, day) {
   const d = r?.days?.find((x) => x.day === day), by = new Map([...(d?.picks || []), ...(d?.more || [])].map((p) => [p.id, p])), res = (d?.six || []).map((id) => by.get(id)?.result); if (!res.length || res.some((x) => !x)) return null;
@@ -90,11 +92,12 @@ const IDEAS = [
 const by2 = (b, l) => l.map((x) => ({ l: x, p: b.picks.find((p) => p.id === x.id) })).filter((x) => x.p).sort((x, y) => Date.parse(x.p.kickoff) - Date.parse(y.p.kickoff)), many = (n, a, z = `${a}s`) => `${n} ${n === 1 ? a : z}`;
 const SHOWN = "FROM slips s JOIN users u ON u.id = s.user WHERE u.hidden = 0 AND s.gone = 0 AND s.proved = 1";
 export async function daily(env, t = now()) {
-  const at = lagos(t), h = at.getUTCHours(), day = at.toISOString().slice(0, 10), was = lagos(t - DAY).toISOString().slice(0, 10); if (h < 8 || h >= 22) return; const m = Object.fromEntries((await env.DB.prepare("SELECT k, v FROM marks WHERE k IN ('daily', 'look', 'idea', 'soon', 'crowd', 'night', 'done', 'mine', 'spoke')").all()).results.map((x) => [x.k, x.v]));
+  const at = lagos(t), h = at.getUTCHours(), day = at.toISOString().slice(0, 10), was = lagos(t - DAY).toISOString().slice(0, 10); if (h < 8 || h >= 22) return; const m = Object.fromEntries((await env.DB.prepare("SELECT k, v FROM marks WHERE k IN ('daily', 'look', 'call', 'idea', 'soon', 'crowd', 'night', 'done', 'mine', 'spoke')").all()).results.map((x) => [x.k, x.v]));
   if (h >= 12 && h < 21 && m.mine !== day && await once(env, "mine", day)) await yours(env, t);
-  if (["daily", "look", "idea", "soon", "crowd", "night", "done"].every((k) => m[k] === day) || t - (+m.spoke || 0) < 50 * 6e4) return;
+  if (["daily", "look", "call", "idea", "soon", "crowd", "night", "done"].every((k) => m[k] === day) || t - (+m.spoke || 0) < 50 * 6e4) return;
   const b = await file(env, "board.json"), here = b?.day === day, on = here && b.features && (b.features.fifty || b.features.six?.length); let last = null; if (m.done !== day) last = await file(env, "results.json");
-  const say = async (...l) => { await env.DB.batch([...l, env.DB.prepare("INSERT INTO marks (k, v) VALUES ('spoke', ?) ON CONFLICT (k) DO UPDATE SET v = excluded.v").bind(String(t))]); };
+  // each is written down with how many phones it went to; a tap on it is counted (sw.js, "POST tap"): the owner sees which words bring people back
+  const put = (_, x, where) => [x, where], say = async (...l) => { const id = `${l[0][0].tag || "picks"}-${day}`, r = await env.DB.batch(l.map(([x, w]) => putting(env, { ...x, i: id }, w))); await env.DB.batch([noted(env, id, l[0][0], r.reduce((a, x) => a + (x?.meta?.changes || 0), 0), t), env.DB.prepare("INSERT INTO marks (k, v) VALUES ('spoke', ?) ON CONFLICT (k) DO UPDATE SET v = excluded.v").bind(String(t))]); };
   if (on && m.daily !== day) {
     if (!await once(env, "daily", day)) return; const x = morning(b), y = (!m.done || m.done < was) && ended(last, was); if (y) { await once(env, "done", was); for (const k of ["both", "six"]) if (x[k]) x[k].body = `Yesterday ${y.won} of ${y.real} landed. ${x[k].body}`; }
     return say(...(x.both ? [put(env, x.both, `${F} AND ${S}`), put(env, x.fifty, `${F} AND NOT ${S}`), put(env, x.six, `${S} AND NOT ${F}`)] : x.fifty ? [put(env, x.fifty, F)] : [put(env, x.six, S)]));
@@ -108,6 +111,10 @@ export async function daily(env, t = now()) {
   if (m.look !== day && h >= 10 && h < 13) {
     const l = (await env.DB.prepare(`SELECT s.id, s.odds, s.legs, s.user, u.name, (SELECT count(*) FROM nods n WHERE n.slip = s.id) n ${SHOWN} AND s.state = 'open' AND s.made > ? ORDER BY n DESC, s.made DESC LIMIT 30`).bind(t - DAY).all()).results.find((s) => JSON.parse(s.legs).every((x) => Date.parse(x.kickoff) > t + 30 * 6e4));
     if (l && await once(env, "look", day)) { const n = JSON.parse(l.legs); return say(put(env, { tag: "look", title: `Look at what ${l.name} is on`, body: `${n.length === 1 ? n[0].say : many(n.length, "match", "matches")} at ${odds(l.odds)}. Not started yet.`, url: `/#/s/${l.id}` }, `${N} AND coalesce(s.user, 0) != ${+l.user}`)); }
+  }
+  // five scores to call: before the first of them begins
+  if (m.call !== day && h >= 11 && h < 19 && here) {
+    const g = (await Calls.five(env, day)).filter((x) => Date.parse(x.ko) > t + 25 * 6e4); if (g.length >= 2 && await once(env, "call", day)) return say(put(env, { tag: "call", title: "You against Nod", body: `Call the score of ${g[0].home} v ${g[0].away} and ${many(g.length - 1, "more")}. Nod has called them too.`, url: "/#/calls" }, N));
   }
   // something to do, another one each day; every third day whoever has no profile is asked to make one instead
   if (m.idea !== day && h >= 13 && h < 16 && here && b.picks.length) {
@@ -130,12 +137,12 @@ export async function daily(env, t = now()) {
 async function yours(env, t) {
   const l = (await env.DB.prepare(`SELECT DISTINCT u.id, u.name, u.state, (SELECT max(seen) FROM sessions x WHERE x.user = u.id) seen, (SELECT count(*) FROM msgs m WHERE m.b = u.id AND m.seen = 0 AND m.made < ?1 - 7200000) mail FROM users u JOIN subs s ON s.user = u.id WHERE ${N} LIMIT 2000`).bind(t).all()).results; if (!l.length) return;
   const on = new Map(); for (const r of (await env.DB.prepare("SELECT m.user, m.state, c.id, c.data, u.name FROM mates m JOIN climbs c ON c.id = m.climb JOIN users u ON u.id = c.lead WHERE m.shut = 0 AND m.state IN ('in', 'asked')").all()).results) { const d = JSON.parse(r.data); if (!d.end && far(d).state === "next") (on.get(r.user) || on.set(r.user, []).get(r.user)).push({ ...r, d, step: far(d).won + 1 }); }
-  const out = []; for (const u of l) {
+  const out = [], said = []; for (const u of l) {
     const c = on.get(u.id) || [], asked = c.find((x) => x.state === "asked"), next = c.find((x) => x.state === "in" && x.step > 1); let own = 0; try { own = JSON.parse(u.state)?.climbs?.list?.map((x) => (x.end ? null : far(x))).find((x) => x?.state === "next" && x.won)?.won || 0; } catch { /* none */ }
     const away = Math.floor((t - (u.seen || t)) / DAY), x = asked ? { title: `${asked.name} is waiting for you`, body: "They want to climb with you. Yes or no?", url: `/#/climb/${asked.id}` } : next ? { title: `Step ${next.step} is waiting`, body: "The last one landed. Pick the next slip together.", url: `/#/climb/${next.id}` } : own ? { title: `Step ${own + 1} is waiting`, body: "The last one landed. Your next slip is ready.", url: "/#/climb" } : u.mail ? { title: `${many(u.mail, "message")} waiting`, body: "Somebody wrote to you on Nod.", url: "/#/chats" } : away >= 2 && away % 2 === 0 ? { title: `Still here, ${u.name}?`, body: "New picks came in while you were away. Have a look at today's.", url: "/#/today" } : null;
-    if (x) out.push(env.DB.prepare(`INSERT INTO outbox (sub, say, made) SELECT s.id, ?, ? FROM subs s WHERE s.user = ? AND ${N}`).bind(JSON.stringify({ tag: "mine", ...x }), t, u.id));
+    if (x) said.push(x); if (x) out.push(env.DB.prepare(`INSERT INTO outbox (sub, say, made) SELECT s.id, ?, ? FROM subs s WHERE s.user = ? AND ${N}`).bind(JSON.stringify({ tag: "mine", i: `mine-${lagos(t).toISOString().slice(0, 10)}`, ...x }), t, u.id));
   }
-  for (let i = 0; i < out.length; i += 50) await env.DB.batch(out.slice(i, i + 50));
+  for (let i = 0; i < out.length; i += 50) await env.DB.batch(out.slice(i, i + 50)); if (out.length) await noted(env, `mine-${lagos(t).toISOString().slice(0, 10)}`, { title: "A word for one person", body: `Such as: ${said[0].title}` }, out.length, t).run();
 }
 
 // Cloudflare's alarm knocks every five minutes (alarm/index.js). Anyone may knock; results are read at most once a minute; what is waiting
@@ -143,7 +150,7 @@ async function yours(env, t) {
 // The answer can ask the alarm for one thing: `wake`, the owner wants prices and results read now.
 export async function tick(env) {
   const t = now(), w = await env.DB.prepare("SELECT v FROM marks WHERE k = 'wake'").first(), wake = !!w && t - w.v < 5.4 * 6e4, go = await env.DB.prepare("INSERT INTO marks (k, v) VALUES ('tick', ?1) ON CONFLICT (k) DO UPDATE SET v = excluded.v WHERE CAST(marks.v AS INTEGER) < ?2").bind(String(t), t - (env.TRY ? 0 : 55e3)).run(); if (!go.meta.changes) return { busy: true, wake, sent: await drain(env) };
-  await settle(env, (await env.DB.prepare("SELECT id, user, day, made, odds, legs, proved, state FROM slips WHERE state = 'open' ORDER BY made DESC LIMIT 300").all()).results); await Climbs.settleClimbs(env, await Climbs.open(env.DB)).catch((e) => console.error(e)); await daily(env); await watchman(env).catch((e) => console.error(e)); const sent = await drain(env);
-  if (lagos(t).getUTCMinutes() < 5) await env.DB.batch(["DELETE FROM notes WHERE made < ?1", "DELETE FROM watch WHERE slip IN (SELECT id FROM slips WHERE state != 'open' AND made < ?1 + 1728000000)", "DELETE FROM slips WHERE user IS NULL AND made < ?1 - 2592000000", "DELETE FROM msgs WHERE made < ?1 - 12960000000", OLD, ...Climbs.OLD, "DELETE FROM feels WHERE (k = 'm' AND msg NOT IN (SELECT id FROM msgs)) OR (k = 'l' AND msg NOT IN (SELECT id FROM lines)) OR ?1 < 0", "DELETE FROM olds WHERE made < ?1 - 2592000000", "DELETE FROM nods WHERE slip NOT IN (SELECT id FROM slips) AND made < ?1", "DELETE FROM problems WHERE last < ?1"].map((q) => env.DB.prepare(q).bind(t - 30 * DAY)));
+  await settle(env, (await env.DB.prepare("SELECT id, user, day, made, odds, legs, proved, state FROM slips WHERE state = 'open' ORDER BY made DESC LIMIT 300").all()).results); await Climbs.settleClimbs(env, await Climbs.open(env.DB)).catch((e) => console.error(e)); await Calls.settleCalls(env).catch((e) => console.error(e)); await daily(env); await watchman(env).catch((e) => console.error(e)); const sent = await drain(env);
+  if (lagos(t).getUTCMinutes() < 5) await env.DB.batch(["DELETE FROM notes WHERE made < ?1", "DELETE FROM watch WHERE slip IN (SELECT id FROM slips WHERE state != 'open' AND made < ?1 + 1728000000)", "DELETE FROM slips WHERE user IS NULL AND made < ?1 - 2592000000", "DELETE FROM msgs WHERE made < ?1 - 12960000000", OLD, ...Climbs.OLD, ...Calls.OLD, "DELETE FROM told WHERE at < ?1 - 2592000000", "DELETE FROM feels WHERE (k = 'm' AND msg NOT IN (SELECT id FROM msgs)) OR (k = 'l' AND msg NOT IN (SELECT id FROM lines)) OR ?1 < 0", "DELETE FROM olds WHERE made < ?1 - 2592000000", "DELETE FROM nods WHERE slip NOT IN (SELECT id FROM slips) AND made < ?1", "DELETE FROM problems WHERE last < ?1"].map((q) => env.DB.prepare(q).bind(t - 30 * DAY)));
   return { sent, wake };
 }

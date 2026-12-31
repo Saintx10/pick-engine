@@ -20,6 +20,8 @@ Free data only. It runs by itself. It argues its way to a pick; it does not hand
 | The features | `brain/features.py` | The Six and One Fifty, chosen once a day, football first; other sports only fill what football can't |
 | The night | `brain/run.py` | collect, grade, think, explain, publish `public/board.json` for the app |
 | The other sports | `brain/games.py`, `brain/sense.py`, `brain/tonight.py` | collect, understand and pick basketball, hockey, American football, tennis and rugby (below) |
+| Every market | `brain/every.py` | the score of each match, always one in which its pick lands, and the brain's answer in every other market that agrees with that score. Kept apart from the picks, because only a pick has passed an exam (`public/more/<day>.json`, a month of them; one match at a time is handed over by `functions/more/`) |
+| The players | `brain/players.py` | points, shots, yards, goals: what each player is about to do, learned from every game of his since 2023 (`store/players/`), and what the sites sell on him |
 | The final look | `brain/run.py --late` | through the day: marks finished matches, reads the prices again, and when the line-ups are out asks if the pick still stands |
 
 ## How it thinks
@@ -34,7 +36,7 @@ The same way of thinking, a brain for each. `games.py` keeps every game since 20
 prices of the day; `sense.py` gives every team or player a character and a form, pictures the score of the whole game and of its first
 parts, and argues: four minds, twice each, then the jury of the 64 most similar games; `tonight.py` finds the games, reads the prices,
 picks and marks. All their markets on the site are in `store/games/<sport>_markets.json`; `worked_out` says which it can judge.
-What it measures against moves with the times: how much is scored these days, and how far scores swing. A sport's subjects speak only
+A leaning of its own over a whole year is taken out before it speaks (`heal`). What it measures against moves with the times: how much is scored these days, and how far scores swing. A sport's subjects speak only
 once they have passed the exam (`store/games/<sport>_exam.json`). A day runs until eight the next morning: that is when America plays.
 To add a sport: its leagues in `games.py`, its picture and claims in `sense.py`, its name and icon in `public/js/ui.js` and `icons.js`.
 
@@ -58,9 +60,12 @@ Plain files in `public/`, nothing to build. Installs on a phone and opens from t
 | The Six | the six football picks hardest to argue against; other sports only when there isn't enough football; when there are fewer it says so |
 | One Fifty | one pick a day at 1.50 to 1.65, or two together when no single one will do |
 | History | the slips you saved, and every pick ever made |
-| Tailor | say the odds you want, and one sport or a mix of them all (Climb asks too), and the surest slip that comes to it is cut from what the brain stands behind, on the phone. If you want a say in it: exactly so many matches, or about these odds from each one, the only way a match under 1.30 gets on (`public/js/tailor.js`) |
+| A match | the score Nod sees, why in sentences (`public/js/story.js`), the two sides next to each other, the players, every market; and one tap to ask a friend about it (`public/js/match.js`) |
+| You against Nod | five scores to call every day, football first. Nod's own is shown after yours; points and a table from Monday to Sunday (`public/js/calls.js`, `people/calls.js`) |
+| A word | 249 lines to live by, dealt to the end before any comes back (`public/js/words.js`) |
+| Tailor | say the odds you want, and one sport or a mix of them all (Climb asks too), and the surest slip that comes to it is cut from what the brain stands behind, on the phone. If you want a say in it: exactly so many matches, about these odds from each one, or both ("10 x 1.30" can be typed), the only way a match under 1.30 gets on (`public/js/tailor.js`) |
 | Climb | a plan for a stake: so much, at such odds, for so many steps. It makes each step's slip, follows it, and works the next one out from what really came back (`public/js/climb.js`) |
-| Climb together | up to ten people on one climb, also one that is already on its way: they are asked, say yes or no (or come in by a link), see every step, and any of them can stake the next one (`public/js/rope.js`; the server's side is `people/climbs.js`; the sums both use are `public/js/ladder.js`) |
+| Climb together | any number of people on one climb, also one that is already on its way: they are asked, say yes or no (or come in by a link), see every step, and any of them can stake the next one (`public/js/rope.js`; the server's side is `people/climbs.js`; the sums both use are `public/js/ladder.js`) |
 | People | everybody's slips, who picks best, following, nods, ratings out of 10, messages to anybody, answered one by one and with a reaction (`public/js/people.js`; the server's side is `people/folk.js`) |
 | Groups | friends in one conversation, sharing slips and booking codes. Only people who follow you can be added; anyone else comes in by the link (`public/js/group.js`; the server's side is `people/group.js`) |
 | Sound | very quiet music that changes by itself (4,096 pieces, each written on the phone from its own number: `public/js/tunes.js`) and small sounds under the finger, made on the phone from sums, off with one button (`public/js/sound.js`) |
@@ -96,15 +101,15 @@ The One Fifty: 460 landed, 271 missed. Prices in the exam are worked out, becaus
 Good judgement is not proof of a profit: past prices have not shown one.
 
 ## What wakes it
-Nod itself can be written to: `people/nod.js` greets every new profile from the name `nod`; what people answer is read, and answered, in the owner's app.
+Nod itself can be written to: `people/nod.js` greets every new profile from the name `nod`; what people answer is read, and answered, in the owner's app. What goes out to phones, and how many tapped it, is in `told`.
 
-Alerts: `people/alerts.js` decides what to say and to whom (what happens to you; up to seven moments a day for everybody, never two within fifty minutes; and one word a day for you alone, such as a step that waits; never between ten at night and eight), `people/push.js` seals and sends it, `public/js/alerts.js` is the switches on the phone. Every five minutes
+Alerts: `people/alerts.js` decides what to say and to whom (what happens to you; up to nine moments a day for everybody, never two within fifty minutes; and one word a day for you alone, such as a step that waits; never between ten at night and eight), `people/push.js` seals and sends it, `public/js/alerts.js` is the switches on the phone. Every five minutes
 the alarm knocks on `/api/tick`, which reads new results and sends what is waiting.
 
 Your own slip is `public/js/build.js`: tap a price anywhere. The worlds (themes) are at the top of `public/app.css`, their globes in `public/js/orb.js`.
 
-What goes out to phones is squeezed by `build.mjs` (Cloudflare runs it before each release); `public/board.json` carries only what the app shows. This project is private: GitHub allows it
-2,000 robot minutes a month, `brain/clock.py` counts them and the owner's app shows them.
+What goes out to phones is squeezed by `build.mjs` (Cloudflare runs it before each release); `public/board.json` carries only what the app shows. This project is public, so its robot is free; were it private, GitHub would allow
+2,000 minutes a month; `brain/clock.py` counts them and the owner's app shows them.
 
 The owner's app is `desk/`, a Cloudflare Pages project of its own on its own address, with one password and no way in from Nod. `people/desk.js` is what it knows:
 counts per day (never who), whether everything is running, and what may be done. Nod tells it things through `public/js/pulse.js`.
@@ -129,6 +134,7 @@ timers are only a backup: they can be hours late. `app/build.sh` must stay: Clou
     python tests/friends.py           # two mates and a stranger, on real screens
     python tests/alerts.py            # the alert switches, and an alert arriving
     node --test tests/desk.test.mjs   # the owner's app: breaking in, then using it
+    node --test tests/calls.test.mjs  # You against Nod; and python tests/extras.py for the match page, asking a friend, the dials
     python tests/desk.py              # the owner's app on real screens
     node tests/alerts.mjs             # a real alert, sent and received through Mozilla's own service
 

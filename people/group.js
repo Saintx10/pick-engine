@@ -1,7 +1,7 @@
 // GROUPS: a few friends in one conversation, sharing slips, booking codes and words. A group is a room, who is in it has a seat, what was said is a line.
 // Nobody can be pulled into a group by a stranger: you can only add people who follow you; anyone else comes in by the link, if they want to.
 
-import { answers, felt } from "./folk.js";
+import { answers, felt, sent } from "./folk.js";
 const now = () => Date.now(), LAST = 200;
 const one = (db, q, ...x) => db.prepare(q).bind(...x).first(), all = async (db, q, ...x) => (await db.prepare(q).bind(...x).all()).results, run = (db, q, ...x) => db.prepare(q).bind(...x).run();
 export const MOST = 50, MINE = 30, CODE = /^[A-Z0-9]{4,12}$/;                 // people in a group; groups a person; what a booking code looks like
@@ -14,8 +14,8 @@ export const seats = async (db, id) => (await one(db, "SELECT count(*) n FROM se
 export const line = (db, room, a, text, { slip = null, kind = "", re = null } = {}) => run(db, "INSERT INTO lines (room, a, text, slip, kind, made, re) VALUES (?, ?, ?, ?, ?, ?, ?)", room, a, text, slip, kind, now(), re);
 const sit = (db, room, user) => run(db, "INSERT INTO seats (room, user, made, seen) VALUES (?1, ?2, ?3, (SELECT coalesce(max(id), 0) FROM lines WHERE room = ?1)) ON CONFLICT (room, user) DO UPDATE SET gone = 0, made = excluded.made, seen = excluded.seen", room, user, now());
 
-const said = (r, me) => ({ id: r.id, by: r.name, mine: r.a === me, text: r.text, at: r.made, ...answers(r, me), ...(r.kind ? { kind: r.kind } : {}), ...(r.slip ? { slip: r.slip, odds: r.odds, legs: r.n, state: r.state } : {}) });
-const LINE = "l.id, l.a, l.text, l.slip, l.kind, l.made, u.name, s.odds, s.state, json_array_length(s.legs) n, l.re, q.a qa, q.text qtext, q.slip qslip, q.made qmade, qu.name qn FROM lines l JOIN users u ON u.id = l.a LEFT JOIN slips s ON s.id = l.slip LEFT JOIN lines q ON q.id = l.re AND q.room = l.room LEFT JOIN users qu ON qu.id = q.a";
+const said = (r, me) => ({ id: r.id, by: r.name, mine: r.a === me, text: r.text, at: r.made, ...answers(r, me), ...(r.kind ? { kind: r.kind } : {}), ...sent(r) });
+const LINE = "l.id, l.a, l.text, l.slip, l.kind, l.made, u.name, s.odds, s.state, json_array_length(s.legs) n, CASE WHEN json_array_length(s.legs) = 1 THEN s.legs END one, l.re, q.a qa, q.text qtext, q.slip qslip, q.made qmade, qu.name qn FROM lines l JOIN users u ON u.id = l.a LEFT JOIN slips s ON s.id = l.slip LEFT JOIN lines q ON q.id = l.re AND q.room = l.room LEFT JOIN users qu ON qu.id = q.a";
 // what is new for somebody, over all their groups; a quiet group waits without a mark
 export const FRESH = `SELECT count(*) n FROM seats t JOIN lines l ON l.room = t.room AND l.id > t.seen AND l.kind = '' AND l.a != t.user WHERE t.user = ?1 AND t.gone = 0 AND t.quiet = 0 AND ${apart("t.user", "l.a")}`;
 export async function groups(db, me) {

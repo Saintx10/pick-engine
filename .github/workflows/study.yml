@@ -38,6 +38,10 @@ jobs:
         with:
           path: store/games/minds/${{ matrix.sport }}.pt
           key: mind-${{ matrix.sport }}-${{ hashFiles('brain/sense.py') }}-${{ github.run_id }}
+      - if: contains('basketball hockey gridiron', matrix.sport)      # on Mondays its players' games are gathered again too: new names, last week's numbers
+        continue-on-error: true
+        timeout-minutes: 25
+        run: if [ "$(TZ=Africa/Lagos date +%u)" = 1 ]; then python -W ignore -m brain.players base ${{ matrix.sport }}; fi
       - uses: actions/upload-artifact@v4
         with:
           name: study-${{ matrix.sport }}
@@ -45,6 +49,7 @@ jobs:
             study
             store/minds
             store/games/minds
+            store/players/${{ matrix.sport }}*
           retention-days: 3
 
   note:                                            # for the owner's app; and on Mondays the minds themselves go into the project, in case the cache is ever lost
@@ -65,8 +70,9 @@ jobs:
             for d in /tmp/study/study-*; do
               s="${d##*study-}"
               if [ "$s" = football ]; then cp "$d"/store/minds/*.pt store/minds/; else cp "$d/store/games/minds/$s.pt" store/games/minds/; fi
+              if [ -d "$d/store/players" ]; then cp "$d"/store/players/* store/players/; fi
             done
-            git add store/minds store/games/minds
+            git add store/minds store/games/minds store/players
           fi
           git add public/learned.json
           git diff --cached --quiet && exit 0

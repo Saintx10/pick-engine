@@ -1,8 +1,9 @@
 // THE SCREENS. Each is a name, an icon and a function that draws it. To add a feature: write one, add it to the list at the bottom.
-import { esc, line, crest, odds, plural, day, stand, slipStand, badge, versus, store, toast, names, brief, icon, mixed, when, SPORTS, phoneOS } from "./ui.js";
-import { blend, total, sorts, kindHTML, none, about, cloth, only } from "./tailor.js";
+import { orbit, esc, line, crest, odds, plural, day, stand, slipStand, badge, versus, store, toast, names, brief, icon, mixed, when, SPORTS, phoneOS } from "./ui.js";
+import { tailor as sew, total, sorts, kindHTML, none, about } from "./tailor.js";
 import { leg } from "./names.js";
 import { climb } from "./climb.js";
+import { word } from "./words.js";
 import { strip as tip, unsafe, who } from "./nudge.js";
 
 const by = (b) => (b.byId ||= new Map(b.picks.map((p) => [p.id, p])));
@@ -21,8 +22,8 @@ function today(b, r) {
   const top = one ? `<a class="hero ${tone}" href="#/match/${esc(fifty[0].p.id)}/${esc(fifty[0].c.bet)}"><canvas data-orb="${tone}" aria-hidden="true"></canvas><p class="label">One Fifty</p><p class="state ${tone}${one.on && !one.over ? " on" : ""}">${esc(!one.on && !one.over ? `${when(fifty[0].p)}${until(fifty[0].p)}` : one.word)}</p><h1>${esc(brief(fifty[0].p, fifty[0].c.say))}</h1><p class="quiet match-line">${versus(fifty[0].p, one)}</p>${cost}</a>`
     : s ? `<section class="hero ${tone}"><canvas data-orb="${tone}" aria-hidden="true"></canvas><p class="label">One Fifty</p><p class="state ${tone}${s.on && !s.over ? " on" : ""}">${esc(s.word)}</p><ul class="duo">${fifty.map(({ p, c }) => line(p, c, true, true)).join("")}</ul>${cost}</section>`
     : `<section class="hero off"><canvas data-orb="off" aria-hidden="true"></canvas><p class="label">One Fifty</p><h1>${making ? "Being chosen" : "None today"}</h1><p class="quiet">${making ? "Back in a few minutes" : "Nothing was good enough"}</p></section>`;
-  return `<div class="page duo-col"><div class="col stick"><div class="hello"><h1>${greet()}</h1><p><span>${pulse(b)}</span></p></div>${more.asks()}${top}${yours(b)}${tip()}</div><div class="col"><h2 class="head">The Six<span class="pips">${[0, 1, 2, 3, 4, 5].map((i) => `<i class="${six[i] ? how(six[i]).tone : "none"}"></i>`).join("")}</span></h2>
-    ${six.length < 6 ? `<p class="quiet note">${making ? "Being chosen now." : `${six.length ? `Only ${six.length} today. ` : ""}Nothing else was good enough.`}</p>` : ""}${six.length ? `<ul class="panel list">${six.map(({ p, c }) => line(p, c, mixed(six.map((x) => x.p)), true)).join("")}</ul>` : ""}${quick(b)}${more.today(b)}${week(b, r)}${law(b)}${phone()}</div></div>`;
+  return `<div class="page duo-col"><div class="col stick"><div class="hello"><h1>${greet()}</h1><p><span>${pulse(b)}</span></p><button class="word_" data-do="word" aria-label="Another one"><span>${esc(more.word())}</span></button></div>${more.asks()}${top}${yours(b)}${tip()}</div><div class="col"><h2 class="head">The Six<span class="pips">${[0, 1, 2, 3, 4, 5].map((i) => `<i class="${six[i] ? how(six[i]).tone : "none"}"></i>`).join("")}</span></h2>
+    ${six.length < 6 ? `<p class="quiet note">${making ? "Being chosen now." : `${six.length ? `Only ${six.length} today. ` : ""}Nothing else was good enough.`}</p>` : ""}${six.length ? `<ul class="panel list">${six.map(({ p, c }) => line(p, c, mixed(six.map((x) => x.p)), true)).join("")}</ul>` : ""}${more.calls()}${quick(b)}${more.today(b)}${week(b, r)}${law(b)}${phone()}</div></div>`;
 }
 // what the day is doing: playing now, or when it starts
 const pulse = (b) => { const on = b.picks.filter((p) => stand(p).on).length, next = b.picks.filter((p) => stand(p).tone === "wait" && !stand(p).on && Date.parse(p.kickoff) > Date.now()).sort((x, y) => Date.parse(x.kickoff) - Date.parse(y.kickoff))[0], n = plural(b.picks.length, "match", "matches"); return on ? `<i class="live_"></i>${on} playing now` : next ? `${n}, next at ${esc(when(next))}` : n; };
@@ -37,7 +38,7 @@ function week(b, r) {
   const l = (r?.days || []).filter((d) => d.day < b.day).slice(0, 7).reverse().map((d) => { const by = new Map([...(d.picks || []), ...(d.more || [])].map((p) => [p.id, p])); return { d: d.day, x: (d.six || []).map((id) => by.get(id)?.result) }; }).filter((d) => d.x.length), all = l.flatMap((d) => d.x), n = (k) => all.filter((x) => x === k).length; if (l.length < 2 || !n("won")) return "";
   return `<h2 class="head">The Six lately<span class="quiet">${n("won")} landed, ${n("lost")} missed</span></h2><a class="panel week_" href="#/history" data-tab="nod" aria-label="See every past pick">${l.map((d) => `<span>${d.x.map((x) => `<i class="${{ won: "good", lost: "bad", void: "off" }[x] || "none"}"></i>`).join("")}<small>${esc(day(d.d).slice(0, 3))}</small></span>`).join("")}</a>`;
 }
-export const more = { today: () => "", climbs: () => [], asks: () => "", me: () => "" };                         // what people have on, your climbs, who asks you on theirs: filled in by app.js
+export const more = { calls: () => "", word: () => "", today: () => "", climbs: () => [], asks: () => "", me: () => "" };                         // what people have on, your climbs, who asks you on theirs: filled in by app.js
 // your own slips that are still in play, the nearest to its end first
 function riding(b) {
   const l = slips.get().filter((s) => s.day <= b.day).slice(0, 20).map((s) => { const legs = legsOf(b, s); return { s, legs, t: slipStand(legs.map((x) => x.s)) }; }).filter((x) => !x.t.over && x.legs.some((z) => !z.s.over)).sort((x, y) => y.t.on - x.t.on).slice(0, 3);
@@ -48,10 +49,10 @@ const yours = (b) => { const c = more.climbs(b), s = riding(b); return c.length 
 const phone = () => (who.site ? `<section class="panel getbox"><img src="/icon.svg" alt="" width="48" height="48"><p><b>Nod on your phone</b><small>${phoneOS === "ios" ? "On your Home Screen, in one tap" : "Free, for Android"}</small></p><button class="mini" data-do="get">Get it</button></section>` : "");
 
 /* ---------- Tailor: the odds, and which sport ---------- */
-const T = { odds: 0, slip: null, shared: false, by: "", legs: 5, each: 1.5 };                      // nothing is chosen until you choose
-const asked = () => (T.by === "legs" ? { legs: T.legs } : T.by === "each" ? { each: T.each } : {}), EACH = [1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.8, 2];
+const T = { odds: 0, slip: null, shared: false, legs: 0, each: 0 };                      // nothing is chosen until you choose. legs, each: 0 is "Nod decides"
+const asked = () => ({ ...(T.legs ? { legs: T.legs } : {}), ...(T.each ? { each: T.each } : {}) });
 const QUICK = [2, 3, 5, 10, 20, 50, 100, 500];
-const made = (b) => (T.odds && sorts.any() ? blend(b.picks, sorts.get(), T.odds, Date.now(), asked()) : null), ready = (b) => { if (!T.slip) T.slip = made(b); };
+const made = (b) => (T.odds && sorts.any() ? sew(b.picks, sorts.get(), T.odds, Date.now(), asked()) : null), ready = (b) => { if (!T.slip) T.slip = made(b); };
 export const slipKey = (s) => `${s.day}|${s.legs.map((l) => `${l.id}.${l.bet}`).sort().join()}`;
 const same = (a, b) => slipKey(a) === slipKey(b);
 const asSlip = (b) => ({ day: b.day, odds: T.slip.odds, legs: T.slip.legs.map(({ m, c }) => leg(m, c.bet)) });
@@ -64,25 +65,28 @@ export function slipHTML(b) {
 }
 // what the choice of matches means, said when it matters
 function truth(b, s) {
-  const n = s.legs.length, near = T.by === "each" && s.far ? cloth(only(b.picks, sorts.get()), Date.now(), asked()).length : 0;
-  return T.by === "each" && s.far ? `<p class="quiet note">${near === 1 ? "Only 1 match has" : `Only ${near} matches have`} a pick near ${T.each.toFixed(2)} left today. Add a sport, or allow bigger odds each.</p>` : T.by === "legs" && s.far && n < T.legs ? `<p class="quiet note">Only ${plural(n, "match", "matches")} left to use. Add a sport for more.</p>` : n > 8 ? `<p class="quiet note">All ${n} have to land. More matches doesn't make the same odds safer.</p>` : "";
+  const n = s.legs.length, only_ = `Only ${plural(n, "match", "matches")}`;
+  return T.legs && n < T.legs ? `<p class="quiet note">${only_}${T.each ? ` near ${T.each.toFixed(2)}` : ""} left today. Add a sport, or ${T.each ? "let each one pay a bit more" : "ask for fewer"}.</p>` : T.each && s.far ? `<p class="quiet note">${only_} near ${T.each.toFixed(2)} left today, so it stops short. Add a sport, or let each one pay a bit more.</p>` : n > 8 ? `<p class="quiet note">All ${n} have to land. More matches doesn't make the same odds safer.</p>` : "";
 }
-// a say in how it's cut. Closed until wanted: without it Nod decides
+// a say in how it's cut: how many matches, how much each one pays, or both. Said back in one sentence, so nobody has to do the sum
+const say = () => { const n = plural(T.legs, "match", "matches"), e = T.each.toFixed(2);
+  return T.legs && T.each ? `${n}, each ${e} or a little more. Together about ${odds(T.each ** T.legs)}.` : T.legs ? (T.odds ? `${n}, about ${(T.odds ** (1 / T.legs)).toFixed(2)} each.` : `${n}. Now your odds, or what each one should pay.`) : T.each ? (T.odds ? `About ${plural(about(T.odds, T.each), "match", "matches")}, each ${e} or a little more.` : `Each ${e} or a little more. Now your odds, or how many matches.`) : "Leave these and Nod chooses, or set one. Or both."; };
 export function fineHTML() {
-  const tabs = [["", "Nod decides"], ["legs", "How many"], ["each", "Odds each"]], now = T.by === "legs" ? plural(T.legs, "match", "matches") : T.by === "each" ? `${T.each.toFixed(2)} a match` : "Nod decides";
-  return `<summary><b>Matches on it</b><span class="quiet">${now}</span></summary><div class="fine_"><div class="tabs three" role="group" aria-label="Who decides the matches">${tabs.map(([k, n]) => `<button data-do="fine" data-v="${k}" aria-pressed="${T.by === k}">${n}</button>`).join("")}</div>
-    ${T.by === "legs" ? `<div class="many_"><span>Exactly</span><span class="count"><button data-do="fine-n" data-v="-1" aria-label="One match fewer"${T.legs <= 1 ? " disabled" : ""}>${icon.less}</button><output>${T.legs}</output><button data-do="fine-n" data-v="1" aria-label="One more match"${T.legs >= 30 ? " disabled" : ""}>${icon.plus}</button></span></div>`
-    : T.by === "each" ? `<div class="quick">${EACH.map((n) => `<button data-do="fine-each" data-v="${n}" aria-pressed="${T.each === n}">${n.toFixed(2)}</button>`).join("")}</div>${T.odds ? `<p class="quiet">${T.odds} from ${T.each.toFixed(2)} a match is about ${plural(about(T.odds, T.each), "match", "matches")}.</p>` : ""}` : `<p class="quiet">The surest slip that comes to your odds, however many matches that takes.</p>`}</div>`;
+  const dial = (k, name, v, none, less, more) => `<div class="dial_${v ? " on" : ""}"><span>${name}</span><div><button data-do="fine-${k}" data-v="-1" aria-label="Less"${less ? "" : " disabled"}>${icon.less}</button><output>${v || none}</output><button data-do="fine-${k}" data-v="1" aria-label="More"${more ? "" : " disabled"}>${icon.plus}</button></div>${v ? `<button class="any_" data-do="fine-${k}" data-v="0">Let Nod choose</button>` : `<small>Nod chooses</small>`}</div>`;
+  return `${dial("legs", "Matches", T.legs || "", "Any", T.legs > 0, T.legs < 30)}${dial("each", "Each one pays", T.each ? T.each.toFixed(2) : "", "Any", T.each > 0, T.each < 5)}<p>${say()}</p>`;
 }
 export const quickHTML = () => QUICK.map((n) => `<button data-odds="${n}" aria-pressed="${T.odds === n}">${n}</button>`).join("");
 function tailor(b) {
   ready(b);
   return `<div class="page duo-col"><div class="col stick"><div class="ask"><canvas data-orb="wait" aria-hidden="true"></canvas><label><span class="hide">The odds you want</span><input id="odds" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="7" placeholder="7.5" value="${T.shared ? odds(T.slip.odds) : T.odds || ""}"><span class="pen_">${icon.pen}Type any odds</span></label></div>
-    <div class="quick" role="group" aria-label="Quick odds">${quickHTML()}</div>${kindHTML()}<details class="panel fold" id="fine" data-key="fine"${opened.has("fine") ? " open" : ""}>${fineHTML()}</details></div><div class="col" id="cut" aria-live="polite">${slipHTML(b)}</div></div>`;
+    <div class="quick" role="group" aria-label="Quick odds">${quickHTML()}</div>${kindHTML()}<section class="panel shape_" id="fine" aria-label="How many matches, and what each one pays">${fineHTML()}</section></div><div class="col" id="cut" aria-live="polite">${slipHTML(b)}</div></div>`;
 }
 export const tailorDoes = {
-  odds(b, v) { const n = typeof v === "number" ? v : parseFloat(String(v).replace(/,/g, ".").replace(/[^\d.]/g, "")); if (!(n >= 1.3)) return false; T.odds = Math.min(n, 1e5); T.shared = false; T.slip = made(b); return true; },
-  fine(b, by, d) { if (by === "legs" && d) T.legs = Math.min(30, Math.max(1, T.legs + d)); else if (by === "each" && d) T.each = d; T.by = by; T.shared = false; if (T.odds) T.slip = made(b); },
+  // a number, or a whole wish: "10 x 1.30", "10 games 1.30", "10 at 1.3"
+  odds(b, v) { const w = typeof v === "string" && /^\s*(\d{1,2})\s*(?:x|\u00d7|\*|@|at|of|games?|match(?:es)?|picks?|legs?)+\s*(?:x|@|at|of|each)?\s*(\d+(?:[.,]\d+)?)/i.exec(v); if (w && +w[1] && parseFloat(w[2].replace(",", ".")) >= 1.05) { T.legs = Math.min(30, +w[1]); T.each = Math.min(5, parseFloat(w[2].replace(",", "."))); T.odds = Math.round(T.each ** T.legs * 100) / 100; T.shared = false; T.slip = made(b); return true; }
+    const n = typeof v === "number" ? v : parseFloat(String(v).replace(/,/g, ".").replace(/[^\d.]/g, "")); if (!(n >= 1.3)) return false; T.odds = Math.min(n, 1e5); if (T.legs && T.each) T.legs = 0; T.shared = false; T.slip = made(b); return true; },         // new odds: as many matches as they take, each still paying what was asked
+  // both set: the odds follow from them. 0 hands one back to Nod
+  fine(b, k, d) { if (k === "legs") T.legs = d ? Math.min(30, Math.max(0, (T.legs || (d > 0 ? 2 : 1)) + d)) : 0; else T.each = d ? (T.each ? Math.round((T.each + d * (T.each + d * .01 > 2 ? .1 : .05)) * 100) / 100 : 1.3) : 0; if (T.each && (T.each < 1.1 || T.each > 5)) T.each = T.each > 5 ? 5 : 0; if (T.legs && T.each) T.odds = Math.round(T.each ** T.legs * 100) / 100; T.shared = false; T.slip = T.odds ? made(b) : null; },
   kind(b, k) { sorts.flip(k); if (!T.shared) T.slip = made(b); },           // a slip someone sent stays as it was sent
   value: () => T.odds, fresh() { if (!T.shared) T.slip = null; },
   has: () => !!T.slip?.legs.length, slip: (b) => asSlip(b),
@@ -96,7 +100,7 @@ export const tailorDoes = {
 
 // slips are kept on this phone, and with the profile when there is one (js/me.js listens)
 export const slips = { get: () => store.get("slips", []), set: (k) => store.set("slips", k.slice(0, 200)) };
-export function keepSlip(x) { const s = { ...x, made: Date.now() }; const k = slips.get(), was = k.find((x) => same(x, s)); if (was) return was; if (!slips.set([s, ...k])) { toast("This browser won't let the app save"); return null; } toast("Saved to Slips"); slips.kept?.(s); return s; }
+export function keepSlip(x) { const s = { ...x, made: Date.now() }; const k = slips.get(), was = k.find((x) => same(x, s)); if (was) return was; if (!slips.set([s, ...k])) { toast("This browser won't let the app save"); return null; } toast(`Saved. ${word("kept")}`); slips.kept?.(s); return s; }
 
 /* ---------- Full Card: every match of every sport, what is on first ---------- */
 let sport = "all", league = "", seek = "";
@@ -150,7 +154,7 @@ function nods(b, r) {
 }
 function history(b, r) {
   const on = tab ?? (slips.get().length ? "mine" : "nod");
-  return `<div class="page thin"><div class="sides_" role="group" aria-label="Whose slips">${[["mine", "My slips"], ["nod", "Nod's picks"]].map(([k, s]) => `<button data-tab="${k}" aria-pressed="${k === on}">${s}</button>`).join("")}</div>${on === "mine" ? mine(b) : nods(b, r)}</div>`;
+  return `${orbit([["mine", "My slips"], ["nod", "Nod's picks"]].map(([k, s]) => ({ name: s, on: k === on, does: `data-tab="${k}"` })), "Whose slips")}<div class="page thin">${on === "mine" ? mine(b) : nods(b, r)}</div>`;
 }
 export const choose = { seek: (t) => { seek = t; }, league: (l) => { league = l; }, sport: (x) => { sport = x; league = ""; }, tab: (t) => { tab = t; }, which: (w) => { kind = w; }, fold: (k, on) => { on ? opened.add(k) : opened.delete(k); } };
 

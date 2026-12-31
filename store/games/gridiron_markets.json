@@ -1,6 +1,6 @@
 {
 "count": 41,
-"worked_out": 10,
+"worked_out": 36,
 "markets": {
 "1": {
 "name": "1X2",
@@ -15,7 +15,7 @@
 "Draw",
 "Away"
 ],
-"worked_out": false
+"worked_out": true
 },
 "47": {
 "name": "Halftime/fulltime",
@@ -36,7 +36,7 @@
 "Away/Draw",
 "Away/Away"
 ],
-"worked_out": false
+"worked_out": true
 },
 "60": {
 "name": "1st half - 1x2",
@@ -51,7 +51,7 @@
 "Draw",
 "Away"
 ],
-"worked_out": false
+"worked_out": true
 },
 "64": {
 "name": "1st half - draw no bet",
@@ -80,7 +80,9 @@
 "hcp=-3.5",
 "hcp=-7.5",
 "hcp=-0.5",
-"hcp=-4.5"
+"hcp=-4.5",
+"hcp=4.5",
+"hcp=0.5"
 ],
 "picks": [
 "Home (+2.5)",
@@ -110,7 +112,10 @@
 "total=25.5",
 "total=24.5",
 "total=23.5",
-"total=26.5"
+"total=26.5",
+"total=22.5",
+"total=20.5",
+"total=19.5"
 ],
 "picks": [
 "Over 21.5",
@@ -122,7 +127,9 @@
 "Over 23.5",
 "Under 23.5",
 "Over 26.5",
-"Under 26.5"
+"Under 26.5",
+"Over 22.5",
+"Under 22.5"
 ],
 "worked_out": true
 },
@@ -138,7 +145,7 @@
 "Odd",
 "Even"
 ],
-"worked_out": false
+"worked_out": true
 },
 "83": {
 "name": "2nd Half - 1X2",
@@ -153,7 +160,7 @@
 "Draw",
 "Away"
 ],
-"worked_out": false
+"worked_out": true
 },
 "219": {
 "name": "Winner (incl. overtime)",
@@ -213,7 +220,8 @@
 "hcp=-1.5",
 "hcp=-2.5",
 "hcp=-3.5",
-"hcp=6.5"
+"hcp=6.5",
+"hcp=7.5"
 ],
 "picks": [
 "Home (+1.5)",
@@ -253,7 +261,10 @@
 "total=55.5",
 "total=56.5",
 "total=46.5",
-"total=47.5"
+"total=47.5",
+"total=40.5",
+"total=38.5",
+"total=39.5"
 ],
 "picks": [
 "Over 41.5",
@@ -283,7 +294,8 @@
 "total=30.5",
 "total=28.5",
 "total=26.5",
-"total=18.5"
+"total=18.5",
+"total=16.5"
 ],
 "picks": [
 "Over 19.5",
@@ -295,7 +307,9 @@
 "Over 26.5",
 "Under 26.5",
 "Over 18.5",
-"Under 18.5"
+"Under 18.5",
+"Over 16.5",
+"Under 16.5"
 ],
 "worked_out": true
 },
@@ -310,7 +324,8 @@
 "total=23.5",
 "total=19.5",
 "total=20.5",
-"total=15.5"
+"total=15.5",
+"total=26.5"
 ],
 "picks": [
 "Over 23.5",
@@ -320,7 +335,9 @@
 "Over 20.5",
 "Under 20.5",
 "Over 15.5",
-"Under 15.5"
+"Under 15.5",
+"Over 26.5",
+"Under 26.5"
 ],
 "worked_out": true
 },
@@ -336,7 +353,7 @@
 "Odd",
 "Even"
 ],
-"worked_out": false
+"worked_out": true
 },
 "230": {
 "name": "Race to x points (incl. OT)",
@@ -371,7 +388,7 @@
 "Draw",
 "Away"
 ],
-"worked_out": false
+"worked_out": true
 },
 "236": {
 "name": "xth quarter - total",
@@ -381,11 +398,14 @@
 "Football.com"
 ],
 "lines": [
-"total=9.5|quarternr=1"
+"total=9.5|quarternr=1",
+"total=10.5|quarternr=1"
 ],
 "picks": [
 "Over 9.5",
-"Under 9.5"
+"Under 9.5",
+"Over 10.5",
+"Under 10.5"
 ],
 "worked_out": true
 },
@@ -403,7 +423,7 @@
 "Home",
 "Away"
 ],
-"worked_out": false
+"worked_out": true
 },
 "303": {
 "name": "xth quarter - handicap",
@@ -414,13 +434,16 @@
 ],
 "lines": [
 "hcp=-0.5|quarternr=1",
-"hcp=-1.5|quarternr=1"
+"hcp=-1.5|quarternr=1",
+"hcp=-3.5|quarternr=1"
 ],
 "picks": [
 "Home (-0.5)",
 "Away (+0.5)",
 "Home (-1.5)",
-"Away (+1.5)"
+"Away (+1.5)",
+"Home (-3.5)",
+"Away (+3.5)"
 ],
 "worked_out": true
 },
@@ -436,7 +459,7 @@
 "Odd",
 "Even"
 ],
-"worked_out": false
+"worked_out": true
 },
 "617": {
 "name": "Competitor2 odd/even (incl. OT)",
@@ -450,7 +473,7 @@
 "Odd",
 "Even"
 ],
-"worked_out": false
+"worked_out": true
 },
 "618": {
 "name": "1st half - competitor1 odd/even",
@@ -464,7 +487,7 @@
 "Odd",
 "Even"
 ],
-"worked_out": false
+"worked_out": true
 },
 "619": {
 "name": "1st half - competitor2 odd/even",
@@ -478,7 +501,7 @@
 "Odd",
 "Even"
 ],
-"worked_out": false
+"worked_out": true
 },
 "914": {
 "name": "Player total passing yards",
@@ -489,7 +512,7 @@
 ],
 "lines": [],
 "picks": [],
-"worked_out": false
+"worked_out": true
 },
 "915": {
 "name": "Player total pass completions",
@@ -500,7 +523,7 @@
 ],
 "lines": [],
 "picks": [],
-"worked_out": false
+"worked_out": true
 },
 "916": {
 "name": "Player total passing touchdowns",
@@ -511,7 +534,7 @@
 ],
 "lines": [],
 "picks": [],
-"worked_out": false
+"worked_out": true
 },
 "917": {
 "name": "Player total carries",
@@ -522,7 +545,7 @@
 ],
 "lines": [],
 "picks": [],
-"worked_out": false
+"worked_out": true
 },
 "918": {
 "name": "Player total rushing yards",
@@ -533,7 +556,7 @@
 ],
 "lines": [],
 "picks": [],
-"worked_out": false
+"worked_out": true
 },
 "919": {
 "name": "Player total receiving yards",
@@ -544,7 +567,7 @@
 ],
 "lines": [],
 "picks": [],
-"worked_out": false
+"worked_out": true
 },
 "920": {
 "name": "Player total receptions",
@@ -555,7 +578,7 @@
 ],
 "lines": [],
 "picks": [],
-"worked_out": false
+"worked_out": true
 },
 "931": {
 "name": "Total touchdowns (incl. OT)",
@@ -597,15 +620,27 @@
 "Football.com"
 ],
 "lines": [
-"total=50.5"
+"total=50.5",
+"total=51.5",
+"total=43.5",
+"total=41.5",
+"total=39.5"
 ],
 "picks": [
 "Home & over 50.5",
 "Away & over 50.5",
 "Home & under 50.5",
-"Away & under 50.5"
+"Away & under 50.5",
+"Home & over 51.5",
+"Away & over 51.5",
+"Home & under 51.5",
+"Away & under 51.5",
+"Home & over 43.5",
+"Away & over 43.5",
+"Home & under 43.5",
+"Away & under 43.5"
 ],
-"worked_out": false
+"worked_out": true
 },
 "1174": {
 "name": "HC & Total (including OT)",
@@ -615,15 +650,27 @@
 "Football.com"
 ],
 "lines": [
-"total=50.5|hcp=-6.5"
+"total=50.5|hcp=-6.5",
+"total=51.5|hcp=-11.5",
+"total=43.5|hcp=7.5",
+"total=41.5|hcp=-6.5",
+"total=39.5|hcp=2.5"
 ],
 "picks": [
 "Home (-6.5) & over 50.5",
 "Home (-6.5) & under 50.5",
 "Away (+6.5) & over 50.5",
-"Away (+6.5) & under 50.5"
+"Away (+6.5) & under 50.5",
+"Home (-11.5) & over 51.5",
+"Home (-11.5) & under 51.5",
+"Away (+11.5) & over 51.5",
+"Away (+11.5) & under 51.5",
+"Home (+7.5) & over 43.5",
+"Home (+7.5) & under 43.5",
+"Away (-7.5) & over 43.5",
+"Away (-7.5) & under 43.5"
 ],
-"worked_out": false
+"worked_out": true
 },
 "1175": {
 "name": "1st Q 1x2 & 1st Q Total",
@@ -633,7 +680,9 @@
 "Football.com"
 ],
 "lines": [
-"total=9.5"
+"total=9.5",
+"total=10.5",
+"total=7.5"
 ],
 "picks": [
 "Home & Under 9.5",
@@ -641,9 +690,15 @@
 "Draw & Under 9.5",
 "Draw & Over 9.5",
 "Away & Under 9.5",
-"Away & Over 9.5"
+"Away & Over 9.5",
+"Home & Under 10.5",
+"Home & Over 10.5",
+"Draw & Under 10.5",
+"Draw & Over 10.5",
+"Away & Under 10.5",
+"Away & Over 10.5"
 ],
-"worked_out": false
+"worked_out": true
 },
 "1176": {
 "name": "1st Q HC & 1st Q Total",
@@ -654,7 +709,11 @@
 ],
 "lines": [
 "total=9.5|hcp=-0.5",
-"total=9.5|hcp=-1.5"
+"total=9.5|hcp=-1.5",
+"total=10.5|hcp=-3.5",
+"total=7.5|hcp=2.5",
+"total=7.5|hcp=-0.5",
+"total=7.5|hcp=0.5"
 ],
 "picks": [
 "Home (-0.5) & over 9.5",
@@ -664,9 +723,13 @@
 "Home (-1.5) & over 9.5",
 "Home (-1.5) & under 9.5",
 "Away (+1.5) & over 9.5",
-"Away (+1.5) & under 9.5"
+"Away (+1.5) & under 9.5",
+"Home (-3.5) & over 10.5",
+"Home (-3.5) & under 10.5",
+"Away (+3.5) & over 10.5",
+"Away (+3.5) & under 10.5"
 ],
-"worked_out": false
+"worked_out": true
 },
 "1177": {
 "name": "1st Half 1x2 & Total",
@@ -676,7 +739,11 @@
 "Football.com"
 ],
 "lines": [
-"total=24.5"
+"total=24.5",
+"total=26.5",
+"total=22.5",
+"total=20.5",
+"total=19.5"
 ],
 "picks": [
 "Home & Under 24.5",
@@ -684,9 +751,15 @@
 "Draw & Under 24.5",
 "Draw & Over 24.5",
 "Away & Under 24.5",
-"Away & Over 24.5"
+"Away & Over 24.5",
+"Home & Under 26.5",
+"Home & Over 26.5",
+"Draw & Under 26.5",
+"Draw & Over 26.5",
+"Away & Under 26.5",
+"Away & Over 26.5"
 ],
-"worked_out": false
+"worked_out": true
 },
 "1178": {
 "name": "1st Half HC & Total",
@@ -697,7 +770,11 @@
 ],
 "lines": [
 "total=24.5|hcp=-3.5",
-"total=24.5|hcp=-4.5"
+"total=24.5|hcp=-4.5",
+"total=26.5|hcp=-7.5",
+"total=22.5|hcp=4.5",
+"total=20.5|hcp=-3.5",
+"total=19.5|hcp=0.5"
 ],
 "picks": [
 "Home (-3.5) & over 24.5",
@@ -707,9 +784,13 @@
 "Home (-4.5) & over 24.5",
 "Home (-4.5) & under 24.5",
 "Away (+4.5) & over 24.5",
-"Away (+4.5) & under 24.5"
+"Away (+4.5) & under 24.5",
+"Home (-7.5) & over 26.5",
+"Home (-7.5) & under 26.5",
+"Away (+7.5) & over 26.5",
+"Away (+7.5) & under 26.5"
 ],
-"worked_out": false
+"worked_out": true
 },
 "1234": {
 "name": "Player - 1st Touchd (incl. OT)",
@@ -731,7 +812,7 @@
 ],
 "lines": [],
 "picks": [],
-"worked_out": false
+"worked_out": true
 }
 }
 }

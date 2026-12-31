@@ -1,9 +1,9 @@
-// CLIMBS TOGETHER: one climb, up to ten people, each of them seeing every step. Whoever started it leads; anyone who is in may stake the next step.
+// CLIMBS TOGETHER: one climb, any number of people, each of them seeing every step. Whoever started it leads; anyone who is in may stake the next step.
 // Nobody is in until they say yes. A step is always built from Nod's own card; steps taken before it was shared come from the phone, and their results are read again here.
 import { far, goal, naira_, verdict } from "../public/js/ladder.js";
 import { file, news, tell } from "./alerts.js";
 const DAY = 864e5, now = () => Date.now(), one = (db, q, ...x) => db.prepare(q).bind(...x).first(), all = async (db, q, ...x) => (await db.prepare(q).bind(...x).all()).results, run = (db, q, ...x) => db.prepare(q).bind(...x).run();
-export const MOST = 10, HAVE = 20;                          // people on a climb; climbs a person can be on at once
+export const MOST = 5000, HAVE = 100;                       // as many people as want to; climbs a person can be on at once
 const hex = (n) => [...crypto.getRandomValues(new Uint8Array(n))].map((x) => x.toString(16).padStart(2, "0")).join("");
 
 // a climb as a phone keeps it, tidied. Nothing in it is taken on trust that can be looked up.

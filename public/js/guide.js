@@ -10,15 +10,16 @@ const STOPS = [
   ["today", [".hero"], "One Fifty", "The surest slip near 1.50, made fresh every day. Green is landing, red is not."],
   ["today", [".head:has(.pips)", ".list"], "The Six", "The six best picks of the day. The dots fill in as each one ends."],
   ["today", ["button.add"], "Tap a price", "It goes on your own slip at the bottom. Add more from any match, then save it."],
-  ["card", [".sports", ".search", ".list"], "Every match, one pick each", "Football, basketball, hockey, NFL, tennis and rugby. Tap a match to see why, and its other good picks."],
+  ["today", [".five_"], "You against Nod", "Five matches a day. Call the score, and see if you beat Nod's. There's a table every week."],
+  ["card", [".sports", ".search", ".list"], "Every match, one pick each", "Tap one for the score Nod sees, why, the players and every other market. Hold one to ask a friend about it."],
   ["tailor", [".ask"], "Say your odds", "Tap the globe and type any number: 3, 7.5, 120. Nod makes a slip that comes to it."],
-  ["tailor", [".kinds"], "Choose the sports", "One, or several together."],
-  ["tailor", ["#fine"], "Want more say?", "Set how many matches, or the odds of each one. Leave it alone and Nod decides."],
-  ["climb", [".plans", ".peak"], "Climb", "One stake, step by step: win, stake it all again. Alone, or with a friend who sees every step. A miss ends it, so go easy."],
+  ["tailor", [".kinds"], "Choose the sports", "One, several, or Mix for all of them."],
+  ["tailor", ["#fine"], "Want more say?", "How many matches, and what each one pays. Set one, both or none. Or just type 10 x 1.30 in the globe."],
+  ["climb", [".plans", ".peak"], "Climb", "One stake, step by step: win, stake it all again. Alone, or with as many friends as you like. A miss ends it, so go easy."],
   ["people", [".rings", ".chips"], "Who's on what", "Everyone with a slip today. The ring around a face lights up as their matches land."],
-  ["chats", [".sides_"], "Chats", "Write to anyone, or start a group. Pull a message to the right to answer it, hold it for more."],
+  ["chats", [".orbit_"], "Chats", "Write to anyone, or start a group. Pull a message to the right to answer it, hold it for more."],
   ["best", [".podium", "#folk"], "Ratings", "Everyone is marked out of 10 from finished slips. Follow the good ones and hear when they save one."],
-  ["history", [".sides_"], "Your slips", "Everything you save, marked by itself. Nod's own picks are here too, every past day of them."],
+  ["history", [".orbit_"], "Your slips", "Everything you save, marked by itself. Nod's own picks are here too, every past day of them."],
   ["today", ["#sound"], "Music", "Thousands of quiet pieces that change by themselves. Skip, love one, or turn it off."],
   ["today", ["#you"], "You", "Your picture, your name, alerts, and six looks in light and dark."],
 ];
@@ -39,7 +40,7 @@ function last() {
 let turn = 0;
 export async function step(n) {
   const mine = ++turn; at += n; if (at < 0) at = 0; if (at >= list.length) return last(); const [to, spot, name, say] = list[at], here = location.hash.slice(2) || "today";
-  if (here !== to) location.hash = `#/${to}`; let e = null; for (let i = 0; i < 24 && !(e = shown(spot)); i++) await wait(60); await wait(here !== to ? 120 : 0); if (mine !== turn || !d.open) return; e = shown(spot);
+  if (here !== to) location.hash = `#/${to}`; let e = null; for (let i = 0; i < (here === to ? 6 : 24) && !(e = shown(spot)); i++) await wait(60); await wait(here !== to ? 120 : 0); if (mine !== turn || !d.open) return; e = shown(spot);
   if (!e) return step(n < 0 ? -1 : 1);                                    // not there today: on to the next
   const top = e.closest("header, nav"); if (!top) { const r = e.getBoundingClientRect(); scrollTo({ top: Math.max(0, scrollY + r.top - Math.max(76, (innerHeight - Math.min(r.height, innerHeight * .5)) * .3)), behavior: "instant" }); await wait(30); if (mine !== turn) return; }
   if (!d.classList.contains("walk")) { d.className = "guide walk"; d.innerHTML = `<i class="spot"></i><section class="card_" aria-live="polite"></section>`; }

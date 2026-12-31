@@ -5,17 +5,18 @@ export const FLOOR = 1.3;
 // WHICH SPORTS a slip is made of: any of them, one or several together. Asked the first time, kept on this phone, changed any time.
 const ALL = Object.keys(SPORTS), was = store.get("kind", "");
 let picked = store.get("kinds", was === "mix" ? ALL : [was]).filter((k) => ALL.includes(k));
-export const sorts = { get: () => picked, any: () => !!picked.length, has: (k) => picked.includes(k), flip(k) { if (!ALL.includes(k)) return; picked = ALL.filter((x) => (x === k ? !picked.includes(k) : picked.includes(x))); store.set("kinds", picked); } };
+export const sorts = { get: () => picked, any: () => !!picked.length, has: (k) => picked.includes(k), all: () => picked.length === ALL.length, flip(k) { if (k === "mix") { picked = picked.length === ALL.length ? [] : [...ALL]; store.set("kinds", picked); return; } if (!ALL.includes(k)) return; picked = ALL.filter((x) => (x === k ? !picked.includes(k) : picked.includes(x))); store.set("kinds", picked); } };
 export const only = (matches, kinds) => matches.filter((m) => kinds.includes(m.sport));
 const SHORT = { ...SPORTS, gridiron: "NFL" };
-export const kindHTML = () => `<div class="kinds" role="group" aria-label="Which sports, one or more">${ALL.map((k) => `<button data-do="kind" data-v="${k}" aria-pressed="${sorts.has(k)}">${icon[k]}<span>${SHORT[k]}</span></button>`).join("")}</div>`;
+export const kindHTML = () => `<div class="kinds" role="group" aria-label="Which sports, one or more"><button class="mix_" data-do="kind" data-v="mix" aria-pressed="${sorts.all()}">${icon.all}<span>Mix</span></button>${ALL.map((k) => `<button data-do="kind" data-v="${k}" aria-pressed="${sorts.has(k)}">${icon[k]}<span>${SHORT[k]}</span></button>`).join("")}</div>`;
 // nothing left of those sports today: what to say, and what to try
 const SAY = { football: "football", basketball: "basketball", hockey: "hockey", gridiron: "NFL or college games", tennis: "tennis", rugby: "rugby" };
 export const none = () => (picked.length < ALL.length ? [`No ${picked.map((k) => SAY[k]).join(", ").replace(/, ([^,]*)$/, " or $1")} left today`, "Tap another sport to add it"] : ["All played", "New matches at midnight"]);
 
-// HOW IT IS CUT, if you want a say in it: exactly so many matches (legs), or about these odds from each match (each). Left alone, Nod decides.
+// HOW IT IS CUT, if you want a say in it: exactly so many matches (legs), about these odds from each match (each), or both. Left alone, Nod decides.
+// "Each at 1.30" means 1.30 or a little more, never a lot more; only if there aren't enough such matches does it look a little wider (loose).
 // Only when you ask for it may a match pay less than 1.30.
-const range = ({ legs, each } = {}, odds = 0) => (each ? [Math.max(1.05, each / 1.055), each * 1.055] : [legs ? Math.min(FLOOR, Math.max(1.05, odds ** (1 / legs) * .9)) : FLOOR, 1e9]);
+const range = ({ legs, each, loose = 0 } = {}, odds = 0) => (each ? [Math.max(1.05, each * (.985 - .025 * loose)), each * (1.1 + .09 * loose)] : [legs ? Math.min(FLOOR, Math.max(1.05, odds ** (1 / legs) * .9)) : FLOOR, 1e9]);
 export const MOST = 40, about = (odds, each) => Math.max(1, Math.round(Math.log(odds) / Math.log(each)));
 // every claim still open to play, one match at a time: at most one from each may be used
 export const cloth = (matches, now, how, odds) => matches.filter((m) => Date.parse(m.kickoff) > now + 5 * 60e3).map((m) => ({ m, fit: (m.claims || []).filter((c) => c.odds >= range(how, odds)[0] && c.odds <= range(how, odds)[1] && !c.result) })).filter((u) => u.fit.length);
@@ -65,6 +66,12 @@ export function cut(matches, odds, now = Date.now(), how = {}) {
 }
 
 export const total = (legs) => legs.reduce((a, l) => a * l.c.odds, 1);
+
+// the odds of each match are the wish that is kept longest: first exactly as asked, then a little wider, and only then with fewer matches
+export function tailor(matches, kinds, odds, now = Date.now(), how = {}) {
+  let best = null; for (const loose of how.each ? [0, 1, 2] : [0]) { const s = blend(matches, kinds, odds, now, { ...how, loose }); if (!best || (best.far && (!s.far || s.legs.length > best.legs.length))) best = s; if (!best.far) break; }
+  return best;
+}
 
 // Several sports chosen: something from each of them, wherever the odds leave room for it. One: simply the surest slip.
 export function blend(matches, kinds, odds, now = Date.now(), how = {}) {

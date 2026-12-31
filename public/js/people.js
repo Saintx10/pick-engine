@@ -30,6 +30,7 @@ function rings(b) {
 // on Today: whoever has a slip, and what several of them have on
 export const around = (b) => { const r = rings(b); return (T.latest || []).some((s) => s.day === b.day) ? `<h2 class="head">On Nod today<a class="quiet" href="#/people">See all</a></h2>${r}${hot(b)}` : hot(b); };
 // what several people have on today
+export const onIt = (id) => [...new Set([...(T.latest || []), ...(T.feed || [])].filter((s) => s.by && s.legs.some((l) => l.id === id)).map((s) => s.by))];
 export const hot = (b) => { const l = (T.hot || []).map((h) => ({ h, p: b.picks.find((p) => p.id === h.id) })).filter((x) => x.p && x.p.kickoff && stand(x.p).tone === "wait"); return l.length ? `<h2 class="head">On most slips</h2><ul class="panel rows">${l.map(({ h, p }) => `<li><a class="row" href="#/match/${esc(h.id)}/${esc(h.bet)}">${crest(p, "h", "big_")}<span class="grow"><b>${esc(brief(p, h.say))}</b><small>${esc(names(p).join(" v "))}</small></span><span class="crowd">${icon.people}${h.n}</span></a></li>`).join("")}</ul>` : ""; };
 export const bone = (h) => `<div class="bone" style="height:${h}rem"></div>`, note = (t) => `<p class="quiet note">${t}</p>`;
 const cards = (b, l, none) => (l ? (l.length ? `<ul class="cards">${l.map((s) => card(b, s, s.by)).join("")}</ul>` : none) : bone(9) + bone(9));
@@ -62,12 +63,14 @@ export const without = () => { T.latest = T.feed = T.best = T.found = T.chats = 
 const TIME = (t) => new Date(t).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }), DATE = (t) => new Date(t).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
 const WORD = { won: "Landed", lost: "Missed", void: "Void" }, TONE = { won: "good", lost: "bad", void: "off" };
 const SAYS = { made: "made the group", in: "joined", out: "left" }, event = (m) => (m.kind === "name" ? `${m.mine ? "You" : esc(m.by)} named it ${esc(m.text)}` : `${m.mine ? "You" : esc(m.by)} ${SAYS[m.kind]}`);
-const line = (m) => (m.kind ? event(m) : m.by && !m.mine ? `${esc(m.by)}: ${m.slip ? `a slip at ${odds(m.odds)}` : esc(m.text)}` : m.slip ? `${m.mine ? "You sent" : "Sent you"} a slip at ${odds(m.odds)}` : `${m.mine ? "You: " : ""}${esc(m.text)}`);
+const line = (m) => (m.kind ? event(m) : m.by && !m.mine ? `${esc(m.by)}: ${m.slip ? `a slip at ${odds(m.odds)}` : esc(m.text)}` : m.slip ? (m.one ? `${m.mine ? "You asked about" : "Asks about"} ${esc(m.one.say)}` : `${m.mine ? "You sent" : "Sent you"} a slip at ${odds(m.odds)}`) : `${m.mine ? "You: " : ""}${esc(m.text)}`);
 // the message this one answers
 let other = ""; const quoted = (m) => (m.re ? `<span class="re"${m.re.gone ? "" : ` data-re="${m.re.id}"`}><b>${m.re.gone ? "" : m.re.mine ? "You" : esc(m.re.by || other)}</b><span>${m.re.gone ? "That message was deleted" : esc(m.re.text)}</span></span>` : "");
 const felt = (m) => (m.felt?.length ? `<span class="felt${m.mine ? " mine_" : ""}">${m.felt.map(([e, n]) => `<button data-do="feel" data-m="${m.id}" data-v="${e}" aria-pressed="${m.my === e}" aria-label="${e}, ${n}">${e}${n > 1 ? `<b>${n}</b>` : ""}</button>`).join("")}</span>` : "");
 const tag = (m) => (m.id ? ` data-m="${m.id}" tabindex="0"` : "");
-const bubble = (m) => (m.slip ? (m.legs ? `<a class="say slip-say${m.mine ? " mine_" : ""}"${tag(m)} href="#/s/${esc(m.slip)}"><b>${odds(m.odds)}</b><span>${plural(m.legs, "match", "matches")}${WORD[m.state] ? `<em class="${TONE[m.state]}">${WORD[m.state]}</em>` : ""}</span></a>` : `<p class="say${m.mine ? " mine_" : ""}"${tag(m)}><em>A slip that was removed</em></p>`) : words(m));
+// one pick somebody sent to ask about: the match, the pick, the price, and two quick answers
+const pickSay = (m) => { const l = m.one, b = app.board?.(), p = b?.picks.find((x) => x.id === l.id), t = l.result || WORD[m.state] ? m.state : ""; return `<div class="say ask-say${m.mine ? " mine_" : ""}"${tag(m)}>${m.text ? `<p>${esc(m.text)}</p>` : ""}<a href="${p ? `#/match/${esc(l.id)}/${esc(l.bet)}` : `#/s/${esc(m.slip)}`}"><small>${crest(l, "h")}${esc(l.home)} v ${crest(l, "a")}${esc(l.away)}</small><b>${esc(l.say)}</b><span><strong>${odds(l.odds)}</strong>${WORD[t] ? `<em class="${TONE[t]}">${WORD[t]}</em>` : `<small>${esc(l.kickoff.slice(11, 16))}</small>`}</span></a>${!m.mine && Date.parse(l.kickoff) > Date.now() ? `<div><button data-do="verdict" data-m="${m.id}" data-v="I'm in">I'm in</button><button data-do="verdict" data-m="${m.id}" data-v="Not for me">Not for me</button></div>` : ""}</div>`; };
+const bubble = (m) => (m.one ? pickSay(m) : m.slip ? (m.legs ? `<a class="say slip-say${m.mine ? " mine_" : ""}"${tag(m)} href="#/s/${esc(m.slip)}"><b>${odds(m.odds)}</b><span>${plural(m.legs, "match", "matches")}${WORD[m.state] ? `<em class="${TONE[m.state]}">${WORD[m.state]}</em>` : ""}</span></a>` : `<p class="say${m.mine ? " mine_" : ""}"${tag(m)}><em>A slip that was removed</em></p>`) : words(m));
 // a booking code on its own is something to copy, wherever it is said; a link to something in Nod opens it here
 const CODE = /^(?:Code )?([A-Z0-9]{4,12})$/, code = (t) => { const x = CODE.exec(t)?.[1]; return x && (t.startsWith("Code ") || (/\d/.test(x) && /[A-Z]/.test(x))) ? x : ""; };
 const words = (m) => { const c = code(m.text), here = location.origin.replace(/[.\\/]/g, "\\$&"); return c ? `<div class="say code-say${m.mine ? " mine_" : ""}"${tag(m)}><small>Booking code</small><b>${c}</b><button data-do="copy" data-v="${c}">Copy</button></div>` : `<p class="say${m.mine ? " mine_" : ""}"${tag(m)}>${quoted(m)}${esc(m.text).replace(new RegExp(`${here}/([sugc])/([A-Za-z0-9_]{3,16})`, "g"), (all, k, id) => `<a href="#/${k === "g" ? "join" : k}/${id}">${all}</a>`)}</p>`; };
@@ -96,16 +99,17 @@ const grow = (e) => { e.style.height = "auto"; e.style.height = `${Math.min(e.sc
 document.addEventListener("input", (e) => { if (e.target.id === "text") grow(e.target); });
 document.addEventListener("keydown", (e) => { if (e.target.id === "text" && e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); e.target.form.requestSubmit(); } });
 document.addEventListener("mousedown", (e) => { if (e.target.closest(".compose button")) e.preventDefault(); });          // the keyboard stays up
-let sending = false;
+let sending = 0, turn = Promise.resolve();            // several can be on their way: they go one after the other
 // no longer welcome here: the box you were typing in goes, and the page says why
 const shutOut = (kind, n) => PAGES[kind].load(n).then(() => { if (app.here() !== `${kind}/${n}`) return; document.activeElement?.blur(); app.draw(true); }).catch(() => {});
 // the conversation on the screen, with one person or a group, and what it says now
 export const open = () => { const [, kind, n] = /^(chat|group)\/(.+)$/.exec(app.here()) || []; return { kind, n, t: kind && T.talks.get(kind === "group" ? `#${n}` : n) }; };
 export function show(kind, n, r) { const t = T.talks.get(kind === "group" ? `#${n}` : n); if (!t) return; Object.assign(t, r); T.chats = null; if (app.here() === `${kind}/${n}`) { app.part("#said", said(t)); down(); } }
 export async function write(form) {
-  const e = form.querySelector("textarea"), text = e.value.trim(), { to, room } = form.dataset; if (!text || sending) return; sending = true; const t = T.talks.get(room ? `#${room}` : to), k = app.here(), re = T.re.get(k); answer(null);
-  t.said.push({ id: 0, mine: true, text, at: Date.now(), ...(re ? { re: { id: re.id, mine: re.mine, by: re.by, text: re.slip ? "A slip" : re.text.slice(0, 90) } } : {}), ...(room ? { by: me.name } : {}) }); app.part("#said", said(t)); e.value = ""; grow(e); down(); play("sent");                    // shown at once, sent while it shows
-  try { t.said = (room ? (await api("say", { id: room, text, re: re?.id })).group : await api("write", { to, text, re: re?.id })).said; T.chats = null; app.part("#said", said(t)); } catch (x) { t.said = t.said.filter((m) => m.id); app.part("#said", said(t)); if (!e.value) { e.value = text; grow(e); if (re && app.here() === k) answer(re); } toast(x.message); if (x.status === 403 || (room && x.status === 404)) shutOut(room ? "group" : "chat", room || to); } finally { sending = false; }
+  const e = form.querySelector("textarea"), text = e.value.trim(), { to, room } = form.dataset; if (!text) return; sending++; const t = T.talks.get(room ? `#${room}` : to), k = app.here(), re = T.re.get(k); answer(null);
+  const m = { id: 0, mine: true, text, at: Date.now(), ...(re ? { re: { id: re.id, mine: re.mine, by: re.by, text: re.slip ? "A slip" : re.text.slice(0, 90) } } : {}), ...(room ? { by: me.name } : {}) }; t.said.push(m); app.part("#said", said(t)); e.value = ""; grow(e); down(); play("sent");                    // shown at once, sent while it shows
+  const go = turn.then(() => (room ? api("say", { id: room, text, re: re?.id }).then((r) => r.group) : api("write", { to, text, re: re?.id }))); turn = go.catch(() => {}); const others = () => t.said.filter((x) => !x.id && x !== m);
+  try { const r = await go; t.said = [...r.said, ...others()]; T.chats = null; app.part("#said", said(t)); } catch (x) { t.said = t.said.filter((x) => x !== m); app.part("#said", said(t)); if (!e.value) { e.value = text; grow(e); if (re && app.here() === k) answer(re); } toast(x.message); if (x.status === 403 || (room && x.status === 404)) shutOut(room ? "group" : "chat", room || to); } finally { sending--; }
 }
 // while a conversation is open, look for an answer every few seconds
 setInterval(async () => {
@@ -135,6 +139,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.
 const shut = `<button class="round shut" data-do="shut" aria-label="Close">${icon.shut}</button>`, WHY = ["Asking for money", "Rude or threatening", "Pretending to be someone else", "Something else"];
 export const DOES = {
   ...Group.DOES,
+  async verdict(e) { const { kind, n, t } = open(); if (!t) return; e.disabled = true; try { const r = await api(kind === "group" ? "say" : "write", { ...(kind === "group" ? { id: n } : { to: n }), text: e.dataset.v, re: +e.dataset.m }); Object.assign(t, r.group || r); T.chats = null; app.part("#said", said(t)); down(); play("sent"); } catch (x) { toast(x.message); e.disabled = false; } },
   reply(e) { const m = byId(e.dataset.m); app.shut(); if (m) setTimeout(() => answer(m)); }, "un-reply": () => answer(null),
   "seek-who"() { T.find = !(T.find || T.q); if (!T.find) { T.q = ""; T.found = null; } app.draw(); if (T.find) document.getElementById("who")?.focus(); },
   async feel(e) { const { kind, n, t } = open(), id = +e.dataset.m, m = byId(id); if (!m) return; const v = m.my === e.dataset.v ? null : e.dataset.v; app.shut(); try { const r = await api("feel", { msg: id, e: v, ...(kind === "group" ? { id: n } : { with: n }) }), y = scrollY; Object.assign(t, r.group || r); if (app.here() === `${kind}/${n}`) { app.part("#said", said(t)); scrollTo(0, y); } } catch (x) { toast(x.message); } },

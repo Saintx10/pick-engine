@@ -1,6 +1,6 @@
 {
 "count": 24,
-"worked_out": 10,
+"worked_out": 24,
 "markets": {
 "1": {
 "name": "3 Way",
@@ -32,7 +32,7 @@
 "None",
 "Away"
 ],
-"worked_out": false
+"worked_out": true
 },
 "10": {
 "name": "Double Chance",
@@ -59,7 +59,9 @@
 "lines": [
 "hcp=0:1",
 "hcp=0:2",
-"hcp=1:0"
+"hcp=1:0",
+"hcp=2:0",
+"hcp=3:0"
 ],
 "picks": [
 "Home (0:1)",
@@ -70,9 +72,12 @@
 "Away (0:2)",
 "Home (1:0)",
 "Draw (1:0)",
-"Away (1:0)"
+"Away (1:0)",
+"Home (2:0)",
+"Draw (2:0)",
+"Away (2:0)"
 ],
-"worked_out": false
+"worked_out": true
 },
 "16": {
 "name": "Handicap 3 way",
@@ -85,7 +90,9 @@
 "hcp=-0.5",
 "hcp=-1.5",
 "hcp=0.5",
-"hcp=-2.5"
+"hcp=-2.5",
+"hcp=1.5",
+"hcp=2.5"
 ],
 "picks": [
 "Home (-0.5)",
@@ -95,7 +102,11 @@
 "Home (+0.5)",
 "Away (-0.5)",
 "Home (-2.5)",
-"Away (+2.5)"
+"Away (+2.5)",
+"Home (+1.5)",
+"Away (-1.5)",
+"Home (+2.5)",
+"Away (-2.5)"
 ],
 "worked_out": true
 },
@@ -111,7 +122,8 @@
 "total=5.5",
 "total=6",
 "total=6.5",
-"total=7.5"
+"total=7.5",
+"total=7"
 ],
 "picks": [
 "Over 4.5",
@@ -123,7 +135,9 @@
 "Over 6.5",
 "Under 6.5",
 "Over 7.5",
-"Under 7.5"
+"Under 7.5",
+"Over 7",
+"Under 7"
 ],
 "worked_out": true
 },
@@ -139,7 +153,8 @@
 "total=2.5",
 "total=3.5",
 "total=4.5",
-"total=5.5"
+"total=5.5",
+"total=0.5"
 ],
 "picks": [
 "Over 1.5",
@@ -151,7 +166,9 @@
 "Over 4.5",
 "Under 4.5",
 "Over 5.5",
-"Under 5.5"
+"Under 5.5",
+"Over 0.5",
+"Under 0.5"
 ],
 "worked_out": true
 },
@@ -167,7 +184,8 @@
 "total=1.5",
 "total=2.5",
 "total=3.5",
-"total=4.5"
+"total=4.5",
+"total=5.5"
 ],
 "picks": [
 "Over 0.5",
@@ -179,7 +197,9 @@
 "Over 3.5",
 "Under 3.5",
 "Over 4.5",
-"Under 4.5"
+"Under 4.5",
+"Over 5.5",
+"Under 5.5"
 ],
 "worked_out": true
 },
@@ -195,7 +215,7 @@
 "Odd",
 "Even"
 ],
-"worked_out": false
+"worked_out": true
 },
 "29": {
 "name": "Both teams to score",
@@ -209,7 +229,7 @@
 "Yes",
 "No"
 ],
-"worked_out": false
+"worked_out": true
 },
 "37": {
 "name": "1x2 & total",
@@ -229,7 +249,7 @@
 "Away & Under 5.5",
 "Away & Over 5.5"
 ],
-"worked_out": false
+"worked_out": true
 },
 "199": {
 "name": "Correct score",
@@ -255,7 +275,7 @@
 "1:2",
 "1:3"
 ],
-"worked_out": false
+"worked_out": true
 },
 "406": {
 "name": "Winner (incl. OT and pen.)",
@@ -281,7 +301,10 @@
 "lines": [
 "hcp=-1.5",
 "hcp=-2.5",
-"hcp=-3.5"
+"hcp=-3.5",
+"hcp=1.5",
+"hcp=2.5",
+"hcp=3.5"
 ],
 "picks": [
 "Home (-1.5)",
@@ -289,7 +312,13 @@
 "Home (-2.5)",
 "Away (+2.5)",
 "Home (-3.5)",
-"Away (+3.5)"
+"Away (+3.5)",
+"Home (+1.5)",
+"Away (-1.5)",
+"Home (+2.5)",
+"Away (-2.5)",
+"Home (+3.5)",
+"Away (-3.5)"
 ],
 "worked_out": true
 },
@@ -339,7 +368,7 @@
 "Draw",
 "Away"
 ],
-"worked_out": false
+"worked_out": true
 },
 "444": {
 "name": "Xth period - Xth goal",
@@ -356,7 +385,7 @@
 "None",
 "Away"
 ],
-"worked_out": false
+"worked_out": true
 },
 "446": {
 "name": "Xth period - total",
@@ -388,7 +417,7 @@
 "Odd",
 "Even"
 ],
-"worked_out": false
+"worked_out": true
 },
 "719": {
 "name": "Player Saves (incl. OT)",
@@ -399,7 +428,7 @@
 ],
 "lines": [],
 "picks": [],
-"worked_out": false
+"worked_out": true
 },
 "768": {
 "name": "Player Points (incl. Overtime)",
@@ -410,7 +439,7 @@
 ],
 "lines": [],
 "picks": [],
-"worked_out": false
+"worked_out": true
 },
 "770": {
 "name": "Player Assists (incl. Overtime)",
@@ -421,7 +450,7 @@
 ],
 "lines": [],
 "picks": [],
-"worked_out": false
+"worked_out": true
 },
 "775": {
 "name": "Player Goals (incl. Overtime)",
@@ -432,7 +461,7 @@
 ],
 "lines": [],
 "picks": [],
-"worked_out": false
+"worked_out": true
 },
 "777": {
 "name": "Player Shots On Goal (incl. OT)",
@@ -443,7 +472,7 @@
 ],
 "lines": [],
 "picks": [],
-"worked_out": false
+"worked_out": true
 }
 }
 }

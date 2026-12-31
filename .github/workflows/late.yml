@@ -9,7 +9,7 @@ concurrency: {group: brain, cancel-in-progress: false}
 jobs:
   look:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - run: echo "START=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
@@ -26,6 +26,7 @@ jobs:
           key: table-none
           restore-keys: table-
       - if: steps.due.outputs.now == 'yes'
+        timeout-minutes: 20
         run: |
           [ -f store/matches.csv.gz ] || python -m brain.collect
           python -W ignore -m brain.run --late

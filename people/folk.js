@@ -26,8 +26,10 @@ export async function felt(db, k, list, me) {
   return list;
 }
 export const feel = (db, k, id, me, e) => (e ? run(db, "INSERT INTO feels (k, msg, user, e) VALUES (?, ?, ?, ?) ON CONFLICT (k, msg, user) DO UPDATE SET e = excluded.e", k, id, me, e) : run(db, "DELETE FROM feels WHERE k = ? AND msg = ? AND user = ?", k, id, me));
-const shape = (r, me) => ({ id: r.id, mine: r.a === me, text: r.text, at: r.made, seen: !!r.seen, ...answers(r, me), ...(r.slip ? { slip: r.slip, odds: r.odds, legs: r.n, state: r.state } : {}) });
-const SAID = "m.id, m.a, m.b, m.text, m.slip, m.made, m.seen, m.re, q.a qa, q.text qtext, q.slip qslip, s.odds, s.state, json_array_length(s.legs) n FROM msgs m LEFT JOIN slips s ON s.id = m.slip LEFT JOIN msgs q ON q.id = m.re";
+// a slip in a message; one match on it is shown as the pick it is
+export const sent = (r) => (r.slip ? { slip: r.slip, odds: r.odds, legs: r.n, state: r.state, ...(r.one ? { one: JSON.parse(r.one)[0] } : {}) } : {});
+const shape = (r, me) => ({ id: r.id, mine: r.a === me, text: r.text, at: r.made, seen: !!r.seen, ...answers(r, me), ...sent(r) });
+const SAID = "m.id, m.a, m.b, m.text, m.slip, m.made, m.seen, m.re, q.a qa, q.text qtext, q.slip qslip, s.odds, s.state, json_array_length(s.legs) n, CASE WHEN json_array_length(s.legs) = 1 THEN s.legs END one FROM msgs m LEFT JOIN slips s ON s.id = m.slip LEFT JOIN msgs q ON q.id = m.re";
 // may this person write to that one? Anybody may, unless they take no new messages; and ten to somebody who hasn't answered is enough. Says what is in the way.
 export async function may(db, me, u) {
   const r = await one(db, `SELECT (SELECT dm FROM users WHERE id = ?2) dm, EXISTS (SELECT 1 FROM follows WHERE a = ?2 AND b = ?1) back, EXISTS (SELECT 1 FROM msgs WHERE a = ?2 AND b = ?1) wrote, (SELECT count(*) FROM msgs WHERE a = ?1 AND b = ?2) sent`, me, u);

@@ -28,11 +28,11 @@ export function appHTML(install, asking) {
 export const steps = () => `${shut}<img class="app" src="/icon.svg" alt=""><h1>Now install it</h1><ol><li>Open Nod.apk when it's down, from your notifications or Downloads</li><li>If your phone asks, allow your browser to install apps</li><li>Tap Install, then Open</li></ol><p class="fine">Your phone may ask if you're sure. It does that for any app from outside the Play Store. Nothing downloading? Open nodpicks.pages.dev in Chrome and try there.</p><button class="btn quiet" data-do="shut">Got it</button>`;
 
 // what is new, said once to whoever knew Nod before it. Change NEWS and the words, and it is said again.
-const NEWS = 6; export const known = () => store.set("news", NEWS);
+const NEWS = 7; export const known = () => store.set("news", NEWS);
 export function news() {
   if (store.get("news", 0) >= NEWS) return ""; known(); spoke();
-  store.set("marks", ["build"]);
-  return `${shut}<h1>New in Nod</h1>${why([["people", "Climb with a friend", "Share a climb you're on. They accept, and you both see every step"], ["today", "Opens at once", "Nod lives on your phone now, not on the internet"], ["history", "A new Today", "Your climbs, your slips and how The Six has been doing"], ["bell", "More to hear", "What people are on, steps that wait, what's on tonight"]])}<button class="btn" data-do="shut">Let me see</button><div class="links"><button class="link" data-do="guide">Show me round</button></div>`;
+  store.set("marks", ["build", "card"]);
+  return `${shut}<h1>New in Nod</h1>${why([["today", "You against Nod", "Call five scores a day. Beat it and tell everybody"], ["card", "Open any match", "The score Nod sees, why, the players and every market"], ["people", "Ask a friend", "Hold any pick and send it: what do you think about this?"], ["tailor", "Mix, and your own cut", "All sports at once. Or type 10 x 1.30 in the globe"]])}<button class="btn" data-do="shut">Let me see</button><div class="links"><button class="link" data-do="guide">Show me round</button></div>`;
 }
 
 /* ---------- when ---------- */

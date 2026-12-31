@@ -50,3 +50,10 @@ CREATE TABLE IF NOT EXISTS climbs (id TEXT PRIMARY KEY, lead INTEGER NOT NULL, l
 CREATE INDEX IF NOT EXISTS climbs_changed ON climbs (changed);
 CREATE TABLE IF NOT EXISTS mates (climb TEXT NOT NULL, user INTEGER NOT NULL, state TEXT NOT NULL, made INTEGER NOT NULL, shut INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (climb, user)) WITHOUT ROWID;
 CREATE INDEX IF NOT EXISTS mates_user ON mates (user);
+-- Call the score (people/calls.js): the day's five matches with Nod's own score and how they ended; what people said, and the points it brought.
+CREATE TABLE IF NOT EXISTS fives (day TEXT PRIMARY KEY, games TEXT NOT NULL) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS calls (user INTEGER NOT NULL, day TEXT NOT NULL, game TEXT NOT NULL, h INTEGER NOT NULL, a INTEGER NOT NULL, made INTEGER NOT NULL, pts INTEGER, PRIMARY KEY (user, day, game)) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS calls_day ON calls (day, game);
+-- What Nod told phones, how many it went to and how many tapped it: which words bring people back.
+CREATE TABLE IF NOT EXISTS told (id TEXT PRIMARY KEY, title TEXT NOT NULL, body TEXT NOT NULL, kind TEXT NOT NULL, at INTEGER NOT NULL, phones INTEGER NOT NULL DEFAULT 0, taps INTEGER NOT NULL DEFAULT 0) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS told_at ON told (at);

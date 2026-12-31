@@ -296,6 +296,7 @@ def offers(fx: list[dict]) -> None:
             continue
         r["site_id"], r["site"], r["site_path"] = near[0][2]["id"], {}, near[0][2]["path"]
         ms = event(near[0][2]["id"])
+        r["rows"] = ms
         learn_names(cat, ms, "Football.com")                    # a market we have never seen joins the catalogue
         for m in ms:
             for o in m.get("outcomes") or []:

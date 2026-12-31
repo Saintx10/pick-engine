@@ -1,6 +1,6 @@
 {
 "count": 89,
-"worked_out": 17,
+"worked_out": 54,
 "markets": {
 "1": {
 "name": "1X2",
@@ -15,7 +15,7 @@
 "Draw",
 "Away"
 ],
-"worked_out": false
+"worked_out": true
 },
 "11": {
 "name": "DNB",
@@ -29,7 +29,7 @@
 "Home",
 "Away"
 ],
-"worked_out": false
+"worked_out": true
 },
 "14": {
 "name": "Handicap (3 way)",
@@ -43,7 +43,10 @@
 "hcp=0:4",
 "hcp=0:5",
 "hcp=0:10",
-"hcp=1:0"
+"hcp=1:0",
+"hcp=0:11",
+"hcp=0:1",
+"hcp=0:12"
 ],
 "picks": [
 "Home (0:9)",
@@ -59,7 +62,7 @@
 "Draw (0:10)",
 "Away (0:10)"
 ],
-"worked_out": false
+"worked_out": true
 },
 "18": {
 "name": "Over/Under",
@@ -70,15 +73,21 @@
 ],
 "lines": [
 "total=220.5",
-"total=230.5"
+"total=230.5",
+"total=225.5",
+"total=215.5"
 ],
 "picks": [
 "Over 220.5",
 "Under 220.5",
 "Over 230.5",
-"Under 230.5"
+"Under 230.5",
+"Over 225.5",
+"Under 225.5",
+"Over 215.5",
+"Under 215.5"
 ],
-"worked_out": false
+"worked_out": true
 },
 "37": {
 "name": "1x2 & Total",
@@ -91,7 +100,10 @@
 "total=218.5",
 "total=222.5",
 "total=229.5",
-"total=221.5"
+"total=221.5",
+"total=227.5",
+"total=216.5",
+"total=228.5"
 ],
 "picks": [
 "Home & Under 218.5",
@@ -107,7 +119,7 @@
 "Away & Under 222.5",
 "Away & Over 222.5"
 ],
-"worked_out": false
+"worked_out": true
 },
 "47": {
 "name": "Halftime/fulltime",
@@ -128,7 +140,7 @@
 "Away/Draw",
 "Away/Away"
 ],
-"worked_out": false
+"worked_out": true
 },
 "48": {
 "name": "Home To Win Both Halves",
@@ -142,7 +154,7 @@
 "Yes",
 "No"
 ],
-"worked_out": false
+"worked_out": true
 },
 "49": {
 "name": "Away To Win Both Halves",
@@ -156,7 +168,7 @@
 "Yes",
 "No"
 ],
-"worked_out": false
+"worked_out": true
 },
 "52": {
 "name": "Highest Scoring Half",
@@ -171,7 +183,7 @@
 "2nd half",
 "Equal"
 ],
-"worked_out": false
+"worked_out": true
 },
 "60": {
 "name": "1st half - 1x2",
@@ -186,7 +198,7 @@
 "Draw",
 "Away"
 ],
-"worked_out": false
+"worked_out": true
 },
 "64": {
 "name": "1st half - draw no bet",
@@ -223,7 +235,9 @@
 "hcp=0.5",
 "hcp=1.5",
 "hcp=2.5",
-"hcp=3.5"
+"hcp=3.5",
+"hcp=4.5",
+"hcp=-10.5"
 ],
 "picks": [
 "Home (-1.5)",
@@ -366,7 +380,7 @@
 "Odd",
 "Even"
 ],
-"worked_out": false
+"worked_out": true
 },
 "83": {
 "name": "2nd half - 1x2",
@@ -381,7 +395,7 @@
 "Draw",
 "Away"
 ],
-"worked_out": false
+"worked_out": true
 },
 "86": {
 "name": "2nd half - draw no bet",
@@ -418,7 +432,11 @@
 "hcp=0.5",
 "hcp=1.5",
 "hcp=2.5",
-"hcp=3.5"
+"hcp=3.5",
+"hcp=4.5",
+"hcp=5.5",
+"hcp=6.5",
+"hcp=-10.5"
 ],
 "picks": [
 "Home (-0.5)",
@@ -464,7 +482,10 @@
 "total=119.5",
 "total=120.5",
 "total=121.5",
-"total=122.5"
+"total=122.5",
+"total=100.5",
+"total=101.5",
+"total=99.5"
 ],
 "picks": [
 "Over 106.5",
@@ -494,7 +515,7 @@
 "Odd",
 "Even"
 ],
-"worked_out": false
+"worked_out": true
 },
 "219": {
 "name": "Winner (incl. overtime)",
@@ -563,7 +584,13 @@
 "hcp=7.5",
 "hcp=8.5",
 "hcp=9.5",
-"hcp=-23.5"
+"hcp=-23.5",
+"hcp=10.5",
+"hcp=11.5",
+"hcp=12.5",
+"hcp=13.5",
+"hcp=14.5",
+"hcp=-24.5"
 ],
 "picks": [
 "Home (-1.5)",
@@ -626,7 +653,9 @@
 "total=240.5",
 "total=241.5",
 "total=242.5",
-"total=243.5"
+"total=243.5",
+"total=204.5",
+"total=205.5"
 ],
 "picks": [
 "Over 206.5",
@@ -660,7 +689,12 @@
 "total=115.5",
 "total=117.5",
 "total=119.5",
-"total=118.5"
+"total=118.5",
+"total=121.5",
+"total=107.5",
+"total=109.5",
+"total=120.5",
+"total=122.5"
 ],
 "picks": [
 "Over 112.5",
@@ -699,7 +733,10 @@
 "total=105.5",
 "total=113.5",
 "total=115.5",
-"total=117.5"
+"total=117.5",
+"total=108.5",
+"total=116.5",
+"total=118.5"
 ],
 "picks": [
 "Over 102.5",
@@ -729,7 +766,7 @@
 "Odd",
 "Even"
 ],
-"worked_out": false
+"worked_out": true
 },
 "230": {
 "name": "Race to x points (incl. OT)",
@@ -785,7 +822,7 @@
 "Draw",
 "Away"
 ],
-"worked_out": false
+"worked_out": true
 },
 "236": {
 "name": "xth quarter - total",
@@ -807,7 +844,21 @@
 "total=54.5|quarternr=1",
 "total=57.5|quarternr=3",
 "total=55.5|quarternr=4",
-"total=53.5|quarternr=4"
+"total=53.5|quarternr=4",
+"total=54.5|quarternr=2",
+"total=55.5|quarternr=1",
+"total=56.5|quarternr=2",
+"total=57.5|quarternr=4",
+"total=58.5|quarternr=3",
+"total=59.5|quarternr=3",
+"total=61.5|quarternr=3",
+"total=58.5|quarternr=1",
+"total=62.5|quarternr=3",
+"total=51.5|quarternr=3",
+"total=52.5|quarternr=3",
+"total=52.5|quarternr=4",
+"total=53.5|quarternr=3",
+"total=55.5|quarternr=3"
 ],
 "picks": [
 "Over 53.5",
@@ -851,7 +902,7 @@
 "Home by 16-20",
 "Home by 21-25"
 ],
-"worked_out": false
+"worked_out": true
 },
 "292": {
 "name": "Winner & total (incl. overtime)",
@@ -864,7 +915,10 @@
 "total=219.5",
 "total=223.5",
 "total=230.5",
-"total=222.5"
+"total=222.5",
+"total=228.5",
+"total=217.5",
+"total=229.5"
 ],
 "picks": [
 "Home & over 219.5",
@@ -880,7 +934,7 @@
 "Home & under 230.5",
 "Away & under 230.5"
 ],
-"worked_out": false
+"worked_out": true
 },
 "297": {
 "name": "Total (over-exact-under)",
@@ -895,7 +949,9 @@
 "total=230",
 "total=222",
 "total=219",
-"total=229"
+"total=229",
+"total=228",
+"total=216"
 ],
 "picks": [
 "Under 218",
@@ -937,7 +993,7 @@
 "241-250",
 "250.5+"
 ],
-"worked_out": false
+"worked_out": true
 },
 "301": {
 "name": "xth quarter - winning margin",
@@ -957,7 +1013,7 @@
 "Away by 3+",
 "Other"
 ],
-"worked_out": false
+"worked_out": true
 },
 "302": {
 "name": "xth quarter - draw no bet",
@@ -976,7 +1032,7 @@
 "Home",
 "Away"
 ],
-"worked_out": false
+"worked_out": true
 },
 "303": {
 "name": "xth quarter - handicap",
@@ -1053,7 +1109,7 @@
 "Odd",
 "Even"
 ],
-"worked_out": false
+"worked_out": true
 },
 "756": {
 "name": "xth quarter - competitor1 total",
@@ -1068,7 +1124,8 @@
 "total=28.5|quarternr=1",
 "total=29.5|quarternr=1",
 "total=30.5|quarternr=1",
-"total=31.5|quarternr=1"
+"total=31.5|quarternr=1",
+"total=25.5|quarternr=1"
 ],
 "picks": [
 "Over 26.5",
@@ -1128,7 +1185,7 @@
 ],
 "lines": [],
 "picks": [],
-"worked_out": false
+"worked_out": true
 },
 "770": {
 "name": "Player assists",
@@ -1139,7 +1196,7 @@
 ],
 "lines": [],
 "picks": [],
-"worked_out": false
+"worked_out": true
 },
 "772": {
 "name": "Player rebounds",
@@ -1150,7 +1207,7 @@
 ],
 "lines": [],
 "picks": [],
-"worked_out": false
+"worked_out": true
 },
 "774": {
 "name": "Player 3-point field goals",
@@ -1161,7 +1218,7 @@
 ],
 "lines": [],
 "picks": [],
-"worked_out": false
+"worked_out": true
 },
 "849": {
 "name": "Any team win marg (incl. OT)",
@@ -1182,7 +1239,7 @@
 "26-30",
 "31+"
 ],
-"worked_out": false
+"worked_out": true
 },
 "921": {
 "name": "Player total points",
@@ -1193,7 +1250,7 @@
 ],
 "lines": [],
 "picks": [],
-"worked_out": false
+"worked_out": true
 },
 "922": {
 "name": "Player total assists",
@@ -1204,7 +1261,7 @@
 ],
 "lines": [],
 "picks": [],
-"worked_out": false
+"worked_out": true
 },
 "923": {
 "name": "Player total rebounds",
@@ -1215,7 +1272,7 @@
 ],
 "lines": [],
 "picks": [],
-"worked_out": false
+"worked_out": true
 },
 "924": {
 "name": "Player total 3-point field goals",
@@ -1226,7 +1283,7 @@
 ],
 "lines": [],
 "picks": [],
-"worked_out": false
+"worked_out": true
 },
 "960": {
 "name": "xth quarter - last point",
@@ -1307,11 +1364,14 @@
 "Football.com"
 ],
 "lines": [
-"total=10.5"
+"total=10.5",
+"total=11.5"
 ],
 "picks": [
 "Over 10.5",
-"Under 10.5"
+"Under 10.5",
+"Over 11.5",
+"Under 11.5"
 ],
 "worked_out": false
 },
@@ -1381,7 +1441,10 @@
 "total=223.5|hcp=-4.5",
 "total=230.5|hcp=-5.5",
 "total=222.5|hcp=-10.5",
-"total=230.5|hcp=1.5"
+"total=230.5|hcp=1.5",
+"total=228.5|hcp=-10.5",
+"total=217.5|hcp=-2.5",
+"total=229.5|hcp=-11.5"
 ],
 "picks": [
 "Home (-9.5) & over 219.5",
@@ -1397,7 +1460,7 @@
 "Away (+5.5) & over 230.5",
 "Away (+5.5) & under 230.5"
 ],
-"worked_out": false
+"worked_out": true
 },
 "1175": {
 "name": "1st Quarter (1x2 & Total)",
@@ -1410,7 +1473,8 @@
 "total=53.5",
 "total=57.5",
 "total=56.5",
-"total=54.5"
+"total=54.5",
+"total=55.5"
 ],
 "picks": [
 "Home & Under 53.5",
@@ -1426,7 +1490,7 @@
 "Away & Under 57.5",
 "Away & Over 57.5"
 ],
-"worked_out": false
+"worked_out": true
 },
 "1176": {
 "name": "1st Quarter (Handicap & Total)",
@@ -1440,7 +1504,11 @@
 "total=57.5|hcp=-1.5",
 "total=56.5|hcp=-1.5",
 "total=54.5|hcp=-3.5",
-"total=57.5|hcp=0.5"
+"total=57.5|hcp=0.5",
+"total=55.5|hcp=-3.5",
+"total=56.5|hcp=0.5",
+"total=55.5|hcp=-0.5",
+"total=56.5|hcp=-3.5"
 ],
 "picks": [
 "Home (-3.5) & over 53.5",
@@ -1456,7 +1524,7 @@
 "Away (+1.5) & over 56.5",
 "Away (+1.5) & under 56.5"
 ],
-"worked_out": false
+"worked_out": true
 },
 "1177": {
 "name": "1st Half (1x2 & Total)",
@@ -1471,7 +1539,9 @@
 "total=111.5",
 "total=108.5",
 "total=107.5",
-"total=115.5"
+"total=115.5",
+"total=110.5",
+"total=112.5"
 ],
 "picks": [
 "Home & Under 106.5",
@@ -1487,7 +1557,7 @@
 "Away & Under 114.5",
 "Away & Over 114.5"
 ],
-"worked_out": false
+"worked_out": true
 },
 "1178": {
 "name": "1st Half (Handicap & Total)",
@@ -1502,7 +1572,11 @@
 "total=111.5|hcp=-2.5",
 "total=108.5|hcp=-5.5",
 "total=107.5|hcp=-5.5",
-"total=115.5|hcp=0.5"
+"total=115.5|hcp=0.5",
+"total=110.5|hcp=-5.5",
+"total=112.5|hcp=0.5",
+"total=111.5|hcp=0.5",
+"total=111.5|hcp=-6.5"
 ],
 "picks": [
 "Home (-5.5) & over 106.5",
@@ -1518,7 +1592,7 @@
 "Away (+2.5) & over 111.5",
 "Away (+2.5) & under 111.5"
 ],
-"worked_out": false
+"worked_out": true
 },
 "1193": {
 "name": "Highest Scoring Quarter - Total",
@@ -1531,7 +1605,8 @@
 "total=63.5",
 "total=64.5",
 "total=66.5",
-"total=65.5"
+"total=65.5",
+"total=62.5"
 ],
 "picks": [
 "Over 63.5",
@@ -1541,7 +1616,9 @@
 "Over 66.5",
 "Under 66.5",
 "Over 65.5",
-"Under 65.5"
+"Under 65.5",
+"Over 62.5",
+"Under 62.5"
 ],
 "worked_out": false
 },
@@ -1555,7 +1632,8 @@
 "lines": [
 "total=46.5",
 "total=47.5",
-"total=48.5"
+"total=48.5",
+"total=45.5"
 ],
 "picks": [
 "Over 46.5",
@@ -1563,7 +1641,9 @@
 "Over 47.5",
 "Under 47.5",
 "Over 48.5",
-"Under 48.5"
+"Under 48.5",
+"Over 45.5",
+"Under 45.5"
 ],
 "worked_out": false
 },
@@ -1579,7 +1659,7 @@
 "Yes",
 "No"
 ],
-"worked_out": false
+"worked_out": true
 },
 "1199": {
 "name": "Any Team To Win All Quarters",
@@ -1608,7 +1688,7 @@
 "None",
 "Away"
 ],
-"worked_out": false
+"worked_out": true
 },
 "1203": {
 "name": "Team To Win All Quarters",
@@ -1775,7 +1855,9 @@
 "percentsnr=62|periodsnr=HT|linesnr=149.5|total=240.5",
 "percentsnr=62|periodsnr=HT|linesnr=149.5|total=241.5",
 "percentsnr=62|periodsnr=HT|linesnr=150.5|total=242.5",
-"percentsnr=62|periodsnr=HT|linesnr=151.5|total=243.5"
+"percentsnr=62|periodsnr=HT|linesnr=151.5|total=243.5",
+"percentsnr=62|periodsnr=HT|linesnr=126.5|total=204.5",
+"percentsnr=62|periodsnr=HT|linesnr=127.5|total=205.5"
 ],
 "picks": [
 "Over 206.5",
@@ -1849,7 +1931,8 @@
 "total=51.5",
 "total=50.5",
 "total=53.5",
-"total=54.5"
+"total=54.5",
+"total=56.5"
 ],
 "picks": [
 "Over 51.5",
@@ -1859,7 +1942,9 @@
 "Over 53.5",
 "Under 53.5",
 "Over 54.5",
-"Under 54.5"
+"Under 54.5",
+"Over 56.5",
+"Under 56.5"
 ],
 "worked_out": false
 },
@@ -1874,7 +1959,8 @@
 "total=86.5",
 "total=87.5",
 "total=89.5",
-"total=88.5"
+"total=88.5",
+"total=85.5"
 ],
 "picks": [
 "Over 86.5",
@@ -1884,7 +1970,9 @@
 "Over 89.5",
 "Under 89.5",
 "Over 88.5",
-"Under 88.5"
+"Under 88.5",
+"Over 85.5",
+"Under 85.5"
 ],
 "worked_out": false
 },
@@ -1900,7 +1988,10 @@
 "total=26.5",
 "total=22.5",
 "total=23.5",
-"total=31.5"
+"total=31.5",
+"total=28.5",
+"total=29.5",
+"total=27.5"
 ],
 "picks": [
 "Over 25.5",
@@ -1912,7 +2003,9 @@
 "Over 23.5",
 "Under 23.5",
 "Over 31.5",
-"Under 31.5"
+"Under 31.5",
+"Over 28.5",
+"Under 28.5"
 ],
 "worked_out": false
 },
@@ -1927,7 +2020,9 @@
 "total=12.5",
 "total=13.5",
 "total=11.5",
-"total=17.5"
+"total=17.5",
+"total=14.5",
+"total=15.5"
 ],
 "picks": [
 "Over 12.5",
@@ -1937,7 +2032,11 @@
 "Over 11.5",
 "Under 11.5",
 "Over 17.5",
-"Under 17.5"
+"Under 17.5",
+"Over 14.5",
+"Under 14.5",
+"Over 15.5",
+"Under 15.5"
 ],
 "worked_out": false
 },
@@ -1952,7 +2051,8 @@
 "total=12.5",
 "total=13.5",
 "total=10.5",
-"total=9.5"
+"total=9.5",
+"total=14.5"
 ],
 "picks": [
 "Over 12.5",
@@ -1962,7 +2062,9 @@
 "Over 10.5",
 "Under 10.5",
 "Over 9.5",
-"Under 9.5"
+"Under 9.5",
+"Over 14.5",
+"Under 14.5"
 ],
 "worked_out": false
 },
@@ -2002,7 +2104,10 @@
 "total=53.5",
 "total=55.5",
 "total=58.5",
-"total=49.5"
+"total=49.5",
+"total=54.5",
+"total=57.5",
+"total=52.5"
 ],
 "picks": [
 "Over 53.5",
@@ -2012,7 +2117,11 @@
 "Over 58.5",
 "Under 58.5",
 "Over 49.5",
-"Under 49.5"
+"Under 49.5",
+"Over 54.5",
+"Under 54.5",
+"Over 57.5",
+"Under 57.5"
 ],
 "worked_out": false
 },
@@ -2028,7 +2137,8 @@
 "total=27.5",
 "total=29.5",
 "total=30.5",
-"total=24.5"
+"total=24.5",
+"total=26.5"
 ],
 "picks": [
 "Over 28.5",
@@ -2040,7 +2150,9 @@
 "Over 30.5",
 "Under 30.5",
 "Over 24.5",
-"Under 24.5"
+"Under 24.5",
+"Over 26.5",
+"Under 26.5"
 ],
 "worked_out": false
 },

@@ -1,6 +1,6 @@
 {
 "count": 24,
-"worked_out": 12,
+"worked_out": 21,
 "markets": {
 "186": {
 "name": "Winner",
@@ -33,7 +33,13 @@
 "hcp=-4.5",
 "hcp=-5.5",
 "hcp=-0.5",
-"hcp=0.5"
+"hcp=0.5",
+"hcp=4.5",
+"hcp=5.5",
+"hcp=6.5",
+"hcp=7.5",
+"hcp=8.5",
+"hcp=9.5"
 ],
 "picks": [
 "Home (-1.5)",
@@ -83,7 +89,12 @@
 "total=25.5",
 "total=20.5",
 "total=21.5",
-"total=22.5"
+"total=22.5",
+"total=19.5",
+"total=18.5",
+"total=15.5",
+"total=16.5",
+"total=17.5"
 ],
 "picks": [
 "Over 23.5",
@@ -111,7 +122,11 @@
 "lines": [
 "total=11.5",
 "total=12.5",
-"total=13.5"
+"total=13.5",
+"total=10.5",
+"total=5.5",
+"total=6.5",
+"total=7.5"
 ],
 "picks": [
 "Over 11.5",
@@ -119,7 +134,13 @@
 "Over 12.5",
 "Under 12.5",
 "Over 13.5",
-"Under 13.5"
+"Under 13.5",
+"Over 10.5",
+"Under 10.5",
+"Over 5.5",
+"Under 5.5",
+"Over 6.5",
+"Under 6.5"
 ],
 "worked_out": true
 },
@@ -210,7 +231,7 @@
 "2",
 "3"
 ],
-"worked_out": false
+"worked_out": true
 },
 "198": {
 "name": "Odd/even games",
@@ -224,7 +245,7 @@
 "Odd",
 "Even"
 ],
-"worked_out": false
+"worked_out": true
 },
 "199": {
 "name": "Correct score",
@@ -242,7 +263,7 @@
 "1:2",
 "0:2"
 ],
-"worked_out": false
+"worked_out": true
 },
 "201": {
 "name": "Double result (1st set/match)",
@@ -288,7 +309,10 @@
 "setnr=1|hcp=-1.5",
 "setnr=1|hcp=1.5",
 "setnr=1|hcp=-2.5",
-"setnr=1|hcp=-0.5"
+"setnr=1|hcp=-0.5",
+"setnr=1|hcp=2.5",
+"setnr=1|hcp=3.5",
+"setnr=1|hcp=4.5"
 ],
 "picks": [
 "Home (-1.5)",
@@ -298,7 +322,11 @@
 "Home (-2.5)",
 "Away (+2.5)",
 "Home (-0.5)",
-"Away (+0.5)"
+"Away (+0.5)",
+"Home (+2.5)",
+"Away (-2.5)",
+"Home (+3.5)",
+"Away (-3.5)"
 ],
 "worked_out": true
 },
@@ -357,7 +385,7 @@
 "3:6",
 "4:6"
 ],
-"worked_out": false
+"worked_out": true
 },
 "314": {
 "name": "Total sets",
@@ -387,7 +415,7 @@
 "Yes",
 "No"
 ],
-"worked_out": false
+"worked_out": true
 },
 "851": {
 "name": "Competitor2 to win exactly 1 set",
@@ -401,7 +429,7 @@
 "Yes",
 "No"
 ],
-"worked_out": false
+"worked_out": true
 },
 "1055": {
 "name": "Winner & total",
@@ -413,7 +441,9 @@
 "lines": [
 "total=24.5",
 "total=21.5",
-"total=23.5"
+"total=23.5",
+"total=22.5",
+"total=18.5"
 ],
 "picks": [
 "Home & over 24.5",
@@ -440,7 +470,8 @@
 ],
 "lines": [
 "setnr=1|total=10.5",
-"setnr=1|total=9.5"
+"setnr=1|total=9.5",
+"setnr=1|total=8.5"
 ],
 "picks": [
 "Home & over 10.5",
@@ -450,9 +481,13 @@
 "Home & over 9.5",
 "Away & over 9.5",
 "Home & under 9.5",
-"Away & under 9.5"
+"Away & under 9.5",
+"Home & over 8.5",
+"Away & over 8.5",
+"Home & under 8.5",
+"Away & under 8.5"
 ],
-"worked_out": false
+"worked_out": true
 },
 "1209": {
 "name": "1st Set - Exact Score Group",
@@ -472,7 +507,7 @@
 "Away 6-3, 6-4",
 "Away 7-5, 7-6"
 ],
-"worked_out": false
+"worked_out": true
 },
 "1211": {
 "name": "Match to end x:y",
@@ -489,7 +524,7 @@
 "Yes",
 "No"
 ],
-"worked_out": false
+"worked_out": true
 }
 }
 }
