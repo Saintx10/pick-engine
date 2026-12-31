@@ -65,20 +65,21 @@ export function game(c, p, status) {
     const min = half ? 40 : parseInt(s.displayClock) || (at > 1 ? 40 : 0); return { ...f, goals: two.map((x) => +x.score || 0), parts: { full: two.map((x) => +x.score || 0) }, ends: { full: false }, gone: Math.min(1, min / 80), clock: f.state !== "in" ? "" : half ? "HT" : `${min}'` };
   }
   const [m, q] = String(s.displayClock || "0:00").split(":"), left = q === undefined ? +m / 60 : +m + +q / 60, gone = half ? .5 : Math.min(1, Math.max(0, (at - left / LONG[p.slug]) / n)), full = two.map((x) => +x.score || 0), k = p.sport === "hockey" ? "P" : "Q";
-  return { ...f, goals: full, parts: { full, reg: per.map((x) => sum(x, 3)), h1: per.map((x) => sum(x, 2)), q1: per.map((x) => x[0] || 0), p1: per.map((x) => x[0] || 0) }, ends: { full: false, reg: at > 3, h1: half || at > 2, q1: at > 1, p1: at > 1 },
+  return { ...f, goals: full, parts: { full, reg: per.map((x) => sum(x, 3)), h1: per.map((x) => sum(x, 2)), h2: per.map((x) => sum(x, 4) - sum(x, 2)), q1: per.map((x) => x[0] || 0), p1: per.map((x) => x[0] || 0) }, ends: { full: false, reg: at > 3, h1: half || at > 2, h2: at > 4, q1: at > 1, p1: at > 1 },
     gone, clock: f.state !== "in" ? "" : half ? "Half" : at > n ? "OT" : `${k}${at}` };
 }
 
-const SHARE = { full: 1, reg: 1, h1: .5, q1: .25, p1: 1 / 3 };
+const SHARE = { full: 1, reg: 1, h1: .5, h2: .5, q1: .25, p1: 1 / 3 };
 function judgeGame(bet, f) {
   const [, part, what, side, num] = bet.match(/^(\w+)\.(win|spread|total|home|away)\.(home|away|over|under)(?:\.(-?[\d.]+))?$/) || [], s = f.parts[part], over = f.state === "post"; if (!s) return { done: over, good: null };
   const ended = over || f.ends[part], as = (good, sure = false) => ({ done: !!(ended || sure), good: good == null ? null : !!good }), best = Math.ceil(f.bo / 2);
+  if (part === "h2" && !over && f.at < 3) return { done: false, good: null };
   if (what === "win" || what === "spread") { const d = (side === "home" ? 1 : -1) * (s[0] - s[1]) + (what === "spread" ? +num : 0); if (part === "sets" && what === "win" && !d && !over) { const g = f.parts.games, e = (side === "home" ? 1 : -1) * (g[0] - g[1]); return as(e ? e > 0 : null); } return d ? as(d > 0) : { done: ended, good: null }; }
   const line = +num, have = what === "total" ? s[0] + s[1] : what === "home" ? s[0] : s[1], up = side === "over";
   if (have > line) return as(up, true); if (ended) return as(!up);
   if (part === "sets" && what === "total") { const can = Math.max(...s) >= best; return can ? as(!up, true) : { done: false, good: null }; }
   if (f.gone == null) return { done: false, good: null };
-  const g = Math.min(1, f.gone / SHARE[part]); if (f.sport === "hockey") return as(up ? have >= Math.floor(Math.ceil(line) * g) : true);
+  const g = part === "h2" ? Math.max(0, f.gone * 2 - 1) : Math.min(1, f.gone / SHARE[part]); if (f.sport === "hockey") return as(up ? have >= Math.floor(Math.ceil(line) * g) : true);
   if (g < .08) return { done: false, good: null }; const pace = have / g; return as(up ? pace > line : pace < line);      // big scores: where it is heading
 }
 

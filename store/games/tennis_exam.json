@@ -2,53 +2,65 @@
  "studied_until": "2024-07-01",
  "exam_to": "2026-12-20",
  "firm": {
-  "landed": 16389,
-  "missed": 6884
+  "landed": 16425,
+  "missed": 6848
  },
  "open": {
   "landed": 0,
   "missed": 0
  },
- "believed": 16134,
- "back_for_1000": 949,
+ "believed": 16052,
+ "back_for_1000": 956,
  "by_league": {
   "ATP3": {
-   "landed": 5449,
-   "missed": 2318
+   "landed": 5426,
+   "missed": 2341
   },
   "ATP5": {
    "landed": 871,
    "missed": 333
   },
   "WTA3": {
-   "landed": 10069,
-   "missed": 4233
+   "landed": 10128,
+   "missed": 4174
   }
  },
  "chosen_from": {
-  "handicap": {
-   "landed": 5888,
-   "missed": 2350
+  "side total under": {
+   "landed": 1156,
+   "missed": 481
   },
-  "sets": {
-   "landed": 1059,
-   "missed": 437
+  "total under": {
+   "landed": 1101,
+   "missed": 405
+  },
+  "first set under": {
+   "landed": 116,
+   "missed": 44
+  },
+  "handicap": {
+   "landed": 8966,
+   "missed": 3758
   },
   "first set": {
-   "landed": 3248,
-   "missed": 1359
+   "landed": 2986,
+   "missed": 1296
   },
-  "side total": {
-   "landed": 2725,
-   "missed": 1079
+  "sets under": {
+   "landed": 301,
+   "missed": 127
   },
   "win": {
-   "landed": 343,
-   "missed": 155
+   "landed": 423,
+   "missed": 183
   },
-  "total": {
-   "landed": 3126,
-   "missed": 1504
+  "sets": {
+   "landed": 1163,
+   "missed": 468
+  },
+  "sets over": {
+   "landed": 213,
+   "missed": 86
   }
  },
  "subjects": {
@@ -59,9 +71,21 @@
    "earned": true
   },
   "sets": {
-   "landed": 15212,
-   "missed": 8061,
-   "claimed": 14972,
+   "landed": 14122,
+   "missed": 9151,
+   "claimed": 14084,
+   "earned": true
+  },
+  "sets over": {
+   "landed": 12778,
+   "missed": 10495,
+   "claimed": 13199,
+   "earned": true
+  },
+  "sets under": {
+   "landed": 14741,
+   "missed": 8532,
+   "claimed": 14518,
    "earned": true
   },
   "handicap": {
@@ -70,22 +94,46 @@
    "claimed": 15937,
    "earned": true
   },
-  "total": {
-   "landed": 15248,
-   "missed": 8025,
-   "claimed": 15579,
+  "total over": {
+   "landed": 14842,
+   "missed": 8431,
+   "claimed": 15535,
+   "earned": false
+  },
+  "total under": {
+   "landed": 14900,
+   "missed": 8373,
+   "claimed": 14474,
    "earned": true
   },
-  "side total": {
-   "landed": 15816,
-   "missed": 7457,
-   "claimed": 15603,
+  "side total over": {
+   "landed": 15323,
+   "missed": 7950,
+   "claimed": 15901,
+   "earned": false
+  },
+  "side total under": {
+   "landed": 15397,
+   "missed": 7876,
+   "claimed": 14915,
    "earned": true
   },
   "first set": {
-   "landed": 15612,
-   "missed": 7661,
-   "claimed": 15379,
+   "landed": 15454,
+   "missed": 7819,
+   "claimed": 15148,
+   "earned": true
+  },
+  "first set over": {
+   "landed": 13875,
+   "missed": 9398,
+   "claimed": 14506,
+   "earned": false
+  },
+  "first set under": {
+   "landed": 14056,
+   "missed": 9217,
+   "claimed": 13629,
    "earned": true
   }
  }

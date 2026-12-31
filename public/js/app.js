@@ -7,6 +7,7 @@ import * as You from "./me.js";
 import * as Folk from "./people.js";
 import * as Group from "./group.js";
 import * as Climb from "./climb.js";
+import * as Rope from "./rope.js";
 import { guide, step, over } from "./guide.js";
 import * as Island from "./island.js";
 import { sorts } from "./tailor.js";
@@ -30,15 +31,19 @@ const spots = {}, buzz = () => { try { navigator.vibrate?.(5); } catch { /* not 
 const kept = (() => { try { if (document.referrer.startsWith("android-app://")) sessionStorage.setItem("nod.app", 1); return !!sessionStorage.getItem("nod.app"); } catch { return false; } })();
 const inApp = kept || matchMedia("(display-mode: standalone), (display-mode: minimal-ui), (display-mode: fullscreen)").matches || !!navigator.standalone;
 Object.assign(Nudge.who, { me: () => You.me, site: !inApp, bell: could, ask: question });
-more.today = Folk.hot; BASE.find((s) => s.id === "today").load = () => Folk.newest();
+Object.assign(more, { today: (b) => Folk.around(b), climbs: Climb.riding, asks: Rope.invites, me: () => You.me?.name }); BASE.find((s) => s.id === "today").load = () => Folk.newest();
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
 async function get(name) { const r = await fetch(name, { cache: "no-cache" }); if (!r.ok) throw new Error(name); return r.json(); }
+// what this phone knew last, shown at once while the newest is on its way. Only today's: yesterday's picks would mislead
+const kept_ = async (name) => { try { return await (await caches.match(name, { cacheName: "nod-days" }))?.json(); } catch { return null; } };
+async function early() { const [b, r] = await Promise.all([kept_("/board.json"), kept_("/results.json")]); if (board || !b || !r || b.day !== new Date(Date.now() + 36e5).toISOString().slice(0, 10)) return; board = b; results = r; setDay(b.day); board.features ||= {}; route(true); You.hello(); }
 async function load(quiet) {
+  if (!board) await early();
   try {
     const [b, r] = await Promise.all([get("/board.json"), get("/results.json")]); if (board && board.day !== b.day) tailorDoes.fresh();
     const first = !board; board = b; results = r; setDay(b.day); board.features ||= {}; seen = Date.now();
-    if (first) route(true); else draw(true); await markKept(); draw(true); watch(); cheer(); You.hello();
+    if (first) route(true); else draw(true); await markKept(); draw(true); watch(); cheer(); You.hello().then(() => Rope.load()).then(() => draw(true)).catch(() => {});
   } catch (e) {
     if (!board) main.innerHTML = `<div class="nothing"><h1>No connection</h1><p><button class="btn" data-again>Try again</button></p></div>`; else if (!quiet) toast("No connection"); if (!(e instanceof TypeError) && !/json/.test(e.message)) console.error(e);
   }
@@ -56,7 +61,7 @@ async function watch() {
 function cheer() { const s = !sheet.open && !tour.open && !document.hidden && Party.landed(board); if (s) { ask(Party.html(board, s), "party"); Party.burst($("#party"), calm); Sound.play("win"); } }
 
 /* ---------- drawing ---------- */
-const screen = () => SCREENS.find((s) => s.id === at) || SCREENS[0], page = () => inside && You.PAGES[inside[0]];
+const screen = () => SCREENS.find((s) => s.id === at) || SCREENS[0], PAGES = { ...You.PAGES, ...Rope.PAGES }, page = () => inside && PAGES[inside[0]];
 const busy = () => { const e = document.activeElement; return e && main.contains(e) && /^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName) && e.type !== "checkbox"; };      // never pull the page from under someone who is typing
 function draw(quiet) {
   if (!board) return; const p = inside?.[0] === "match" && board.picks.find((x) => x.id === inside[1]), g = page(); if (inside && !p && !g) { inside = null; if (!quiet) toast("That match is no longer on the card"); }
@@ -71,7 +76,7 @@ function draw(quiet) {
 // the bar: five places, and a light that slides to where you are. A mark: a message is waiting, or something there is new since you last looked
 const news = () => store.get("marks", []), ICON = { build: "tailor" };
 function places() {
-  const n = place(), e = $("#nav"), html = PLACES.map((x, i) => { const on = i === n, k = ICON[x.id] || x.id, new_ = (x.id === "people" && You.me?.mail) || news().includes(x.id); return `<a href="#/${last[x.id] || x.has?.[0] || x.id}" data-place="${i}"${on && !inside ? ' aria-current="page"' : ""}${on ? ' class="here"' : ""}${new_ ? " data-new" : ""}>${icon[k + (on ? "On" : "")]}<span>${x.name}</span></a>`; }).join("");
+  const n = place(), e = $("#nav"), html = PLACES.map((x, i) => { const on = i === n, k = ICON[x.id] || x.id, new_ = (x.id === "people" && You.me?.mail) || (x.id === "build" && Rope.asked().length) || news().includes(x.id); return `<a href="#/${last[x.id] || x.has?.[0] || x.id}" data-place="${i}"${on && !inside ? ' aria-current="page"' : ""}${on ? ' class="here"' : ""}${new_ ? " data-new" : ""}>${icon[k + (on ? "On" : "")]}<span>${x.name}</span></a>`; }).join("");
   e.style.setProperty("--at", n); if (e.innerHTML !== html) e.innerHTML = html;
 }
 // the switch at the top of a place that holds more than one screen
@@ -93,8 +98,9 @@ let lastKey = "today";
 function route(first) {
   if (!board) return; if (first !== true) spots[lastKey] = scrollY; if (sheet.open) shut();
   const [, a = "today", b, c] = location.hash.split("/").map((x) => { try { return decodeURIComponent(x); } catch { return x; } }), from = inside; inside = null;
+  if (a === "climb" && b) Climb.show(b); if (a === "u" && String(b).toLowerCase() === "nod") return location.replace("#/chat/nod");
   if (a === "slip") { if (tailorDoes.open(board, b, c || "")) at = "tailor"; }
-  else if (a === "match" || (You.PAGES[a] && (["you", "circle"].includes(a) || b))) inside = [a, b, c].filter((x) => x != null); else at = SCREENS.some((s) => s.id === a) ? a : "today";
+  else if (a === "match" || (PAGES[a] && (["you", "circle"].includes(a) || b))) inside = [a, b, c].filter((x) => x != null); else at = SCREENS.some((s) => s.id === a) ? a : "today";
   const p = PLACES[place()]; if (!inside) { if (p.has) last[p.id] = at; if (news().includes(p.id)) store.set("marks", news().filter((k) => k !== p.id)); }
   lastKey = key(); const y = tapped ? 0 : spots[lastKey] || 0, go = () => { draw(); scrollTo(0, y); }, flat = !!inside === !!from; tapped = false;
   if (flat && first !== true) { go(); main.classList.remove("enter"); void main.offsetWidth; main.classList.add("enter"); }
@@ -109,7 +115,7 @@ function open(html, cls = "") { sheet.className = `sheet ${cls}`; sheet.innerHTM
 const shut = () => sheet.close();
 sheet.addEventListener("click", (e) => { if (e.target !== sheet) return; const r = sheet.getBoundingClientRect(); if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) sheet.close(); });
 sheet.addEventListener("close", () => { if (!sheet.open) { You.dropped(); sheet.innerHTML = ""; } });
-const getApp = () => open(Nudge.appHTML(install), "phone");
+const getApp = () => open(Nudge.appHTML(install), "phone"); addEventListener("appinstalled", () => { beat("file"); Nudge.got(); install = null; if (sheet.open) shut(); draw(true); });
 // asks something only if nothing else is being asked
 const ask = (html, cls) => { if (!html || sheet.open || tour.open) return; open(html, cls); sheet.focus({ preventScroll: true }); };
 
@@ -130,21 +136,22 @@ const chosen = (d) => (d.mine ? Mine.slip(board) : d.key ? slips.get().find((s) 
 const heard = () => { for (const e of document.querySelectorAll(".sounds")) { const x = document.createElement("template"); x.innerHTML = You.soundHTML(); e.innerHTML = x.content.firstElementChild.innerHTML; } drawn = ""; };
 addEventListener("tune", () => { heard(); if (document.querySelector("#sheet[open] .sounds")) setTimeout(() => Sound.ready(), 1500); });
 const DO = {
-  ...You.DOES, shut, sound() { open(`<button class="round shut" data-do="shut" aria-label="Close">${icon.shut}</button><h1>Sound</h1>${You.soundHTML()}`); Sound.ready(); }, skip() { Sound.next().then(hush); }, love() { Sound.love(); again("[data-do=love]"); }, mood(t) { Sound.mood(t.dataset.v).then(hush); heard(); for (const e of document.querySelectorAll(".tune_ small")) e.textContent = "Another one is coming"; again(`[data-do=mood][data-v=${t.dataset.v}]`); }, get: getApp, install() { install?.prompt(); install = null; shut(); },
+  ...You.DOES, ...Rope.DOES, shut, sound() { open(`<button class="round shut" data-do="shut" aria-label="Close">${icon.shut}</button><h1>Sound</h1>${You.soundHTML()}`); Sound.ready(); }, skip() { Sound.next().then(hush); }, love() { Sound.love(); again("[data-do=love]"); }, mood(t) { Sound.mood(t.dataset.v).then(hush); heard(); for (const e of document.querySelectorAll(".tune_ small")) e.textContent = "Another one is coming"; again(`[data-do=mood][data-v=${t.dataset.v}]`); }, get: getApp, install() { install?.prompt(); install = null; shut(); },
   send(t) { const s = chosen(t.dataset); if (s) You.send(s); }, share(t) { const s = chosen(t.dataset); if (!s) return; if (t.dataset.mine) { keepSlip(s); Mine.clear(); shut(); draw(true); } else if (!t.dataset.key && !t.dataset.id) { tailorDoes.keep(board); recut(); } You.shareSlip(s); }, forget(t) { You.forget(t.dataset.key); },
   kind(t) { if (at === "tailor") { tailorDoes.kind(board, t.dataset.v); recut(); } else { sorts.flip(t.dataset.v); draw(true); } again(`[data-do=kind][data-v=${t.dataset.v}]`); },
   add(t) { const w = Mine.tap(board, t.dataset.id, t.dataset.bet); if (w) toast(w); draw(true); }, "my-slip"() { open(Mine.sheetHTML(board), "own"); }, "mine-off"(t) { Mine.off(t.dataset.id); draw(true); open(Mine.sheetHTML(board), "own"); }, "mine-clear"() { Mine.clear(); shut(); draw(true); },
   "mine-save"() { const s = Mine.slip(board); if (!s) return; if (keepSlip(s)) { Mine.clear(); toast("Saved. Nod is following it.", ["See it", () => { choose.tab("mine"); location.hash = "#/history"; }]); } shut(); draw(true); },
   guide() { if (sheet.open) shut(); guide(tour, () => { location.hash = "#/today"; }); }, "guide-next"() { step(1); }, "guide-back"() { step(-1); }, "guide-end"() { tour.close(); }, "guide-alerts"() { tour.close(); turnOn(); },
   fine(t) { tailorDoes.fine(board, t.dataset.v); recut(); again(`[data-do=fine][data-v="${t.dataset.v}"]`); }, "fine-n"(t) { tailorDoes.fine(board, "legs", +t.dataset.v); recut(); again(`[data-do=fine-n][data-v="${t.dataset.v}"]`); }, "fine-each"(t) { tailorDoes.fine(board, "each", +t.dataset.v); recut(); again(`[data-do=fine-each][data-v="${t.dataset.v}"]`); },
+  "quick-slip"(t) { tailorDoes.odds(board, +t.dataset.v); last.build = "tailor"; tapped = true; location.hash = "#/tailor"; },
   jump(t) { const e = document.getElementById(t.dataset.v); if (e) scrollTo({ top: e.getBoundingClientRect().top + scrollY - 118, behavior: smooth }); }, "climb-plan"(t) { Climb.climbDoes.plan(t.dataset.v); plan(); again(`[data-do=climb-plan][data-v="${t.dataset.v}"]`); if (!Climb.climbDoes.shown("c-stake")) $("#c-stake")?.focus({ preventScroll: true }); }, "tip-off"(t) { Nudge.rest(t.dataset.k); draw(true); }, "guide-join"() { tour.close(); You.DOES["ask-join"](); },
   "climb-odds"(t) { Climb.climbDoes.odds(+t.dataset.v); plan(); again(`#c-quick [data-v="${t.dataset.v}"]`); }, "climb-more"() { Climb.climbDoes.step(1); plan(); again("[data-do=climb-more]"); }, "climb-less"() { Climb.climbDoes.step(-1); plan(); again("[data-do=climb-less]"); },
-  "climb-show"(t) { Climb.show(t.dataset.v); draw(true); again(`[data-do=climb-show][data-v="${t.dataset.v}"]`); }, "climb-start"() { Climb.climbDoes.start(); draw(); scrollTo(0, 0); }, "climb-another"() { Climb.climbDoes.another(board); draw(true); }, "climb-stake"() { Climb.climbDoes.stake(board); draw(true); scrollTo({ top: 0, behavior: smooth }); watch(); }, "climb-undo"() { const sid = Climb.current()?.rungs.at(-1)?.sid; if (sid) unfollow(sid); Climb.climbDoes.undo(); draw(true); },
-  "climb-stop"() { open(`<button class="round shut" data-do="shut" aria-label="Close">${icon.shut}</button><h1>Stop climbing?</h1><p class="quiet">You keep what you have, and this climb goes to your earlier ones.</p><button class="btn" data-do="climb-stop-now">Stop here</button>`); }, "climb-stop-now"() { Climb.climbDoes.stop(); shut(); draw(true); scrollTo(0, 0); toast("Well stopped"); }, "climb-end"() { Climb.climbDoes.stop(); draw(); scrollTo(0, 0); }, "climb-close"() { Climb.climbDoes.close(board); draw(); scrollTo(0, 0); },
+  "climb-show"(t) { Climb.show(t.dataset.v); draw(true); again(`[data-do=climb-show][data-v="${t.dataset.v}"]`); }, "climb-start"() { Climb.climbDoes.start(); draw(); scrollTo(0, 0); }, "climb-another"() { Climb.climbDoes.another(board); draw(true); }, "climb-stake"() { Climb.climbDoes.stake(board); draw(true); scrollTo({ top: 0, behavior: smooth }); watch(); }, "climb-undo"() { const sid = Climb.current()?.rungs.at(-1)?.sid; if (sid) unfollow(sid); Climb.climbDoes.undo(); draw(true); }, "climb-ask-leave"() { open(`<button class="round shut" data-do="shut" aria-label="Close">${icon.shut}</button><h1>Leave this climb?</h1><p class="quiet">The others climb on. You can come back by their link.</p><button class="btn" data-do="climb-leave">Leave</button>`); },
+  "climb-stop"() { open(`<button class="round shut" data-do="shut" aria-label="Close">${icon.shut}</button><h1>Stop climbing?</h1><p class="quiet">You keep what you have, and this climb goes to your earlier ones.${Climb.current()?.shared ? " It stops for everybody on it." : ""}</p><button class="btn" data-do="climb-stop-now">Stop here</button>`); }, "climb-stop-now"() { Climb.climbDoes.stop(); shut(); draw(true); scrollTo(0, 0); toast("Well stopped"); }, "climb-end"() { Climb.climbDoes.stop(); draw(); scrollTo(0, 0); }, "climb-close"() { Climb.climbDoes.close(board); draw(); scrollTo(0, 0); },
   "climb-share"() { const s = Climb.climbDoes.slip(); if (s) You.shareSlip(s); },
 };
 // what is under the finger has a small sound of its own
-const GOOD = /^(mine-save|keep-this|climb-start|climb-stake|send-now|attach-slip|enter)$/;
+const GOOD = /^(mine-save|keep-this|climb-start|climb-stake|send-now|attach-slip|enter|climb-yes|climb-come)$/;
 document.addEventListener("click", (e) => {
   const t = e.target.closest("a[href^='#'],button,summary,input[type=checkbox],select"); if (!t || t.disabled) return; const d = t.dataset;
   if (d.do === "sound") return; if (t.dataset.place) Sound.play("move", +d.place); else if ("back" in d || d.do === "shut") Sound.play("back"); else if (t.type === "checkbox" || d.do === "add" || d.do === "kind") Sound.play((t.type === "checkbox" ? t.checked : t.getAttribute("aria-pressed") !== "true") ? "on" : "off"); else if ("keep" in d || GOOD.test(d.do)) Sound.play("good"); else if (t.tagName === "A" && !t.closest(".sides_")) Sound.play("open"); else if (!t.closest(".compose")) Sound.play("tap");
@@ -185,7 +192,8 @@ document.addEventListener("submit", (e) => { e.preventDefault(); if (e.target.da
 document.addEventListener("toggle", (e) => { if (e.target.dataset?.key && e.target.matches("details")) { choose.fold(e.target.dataset.key, e.target.open); drawn = ""; } }, true);
 
 document.addEventListener("click", (e) => { if (!e.target.closest("a[download]")) return; beat("file"); Nudge.got(); if (phoneOS === "android") setTimeout(() => open(Nudge.steps(), "phone"), 400); });
-You.join({ site: !inApp, draw: () => draw(true), load: fill, badge, sheet: open, ask, shut, welcome: () => setTimeout(() => ask(Nudge.welcome(install), "phone"), 900), board: () => board, here: () => key(), part(sel, html) { const e = $(sel); if (e) { e.innerHTML = html; drawn = ""; } } });
+Climb.rope.me = () => You.me?.name; BASE.find((s) => s.id === "climb").load = () => Rope.load(); Rope.join({ draw: () => draw(true), here: () => key(), shut, badge, ask });
+You.join({ site: !inApp, draw: () => draw(true), load() { fill(); Rope.load().then(() => draw(true)).catch(() => {}); }, badge, sheet: open, ask, shut, welcome: () => setTimeout(() => ask(Nudge.welcome(install), "phone"), 900), board: () => board, here: () => key(), part(sel, html) { const e = $(sel); if (e) { e.innerHTML = html; drawn = ""; } } });
 let came = false; addEventListener("hashchange", () => { came = true; route(); });
 document.addEventListener("click", (e) => { if (e.target.closest("a[href^='#']")) tapped = true; }, true);      // forward by a tap starts at the top; back returns to where you were
 addEventListener("look", () => { drawn = ""; draw(true); });
@@ -194,7 +202,10 @@ addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); install = e
 document.addEventListener("visibilitychange", () => { if (document.hidden) return; opened(inApp); if (Date.now() - seen > 60e3) load(true); else watch(); });
 setInterval(() => { if (!document.hidden && board) load(true); }, 5 * 60e3);
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("/sw.js").catch(() => {});
+  // a new version arrived in the background: it is put on while nobody is looking, or at once if this was only just opened and nothing has been touched
+  let touched = false, ready = false; const had = !!navigator.serviceWorker.controller, born = Date.now(), typing_ = () => [...document.querySelectorAll("textarea, #sheet input")].some((x) => x.value && x.type !== "checkbox" && x.type !== "range"); addEventListener("pointerdown", () => { touched = true; }, { once: true, capture: true });
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (!had) return; ready = true; if (!touched && Date.now() - born < 8e3) location.reload(); }); document.addEventListener("visibilitychange", () => { if (document.hidden && ready && !typing_()) location.reload(); });
+  let looked = Date.now(); navigator.serviceWorker.register("/sw.js").then((r) => document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - looked > 18e5) { looked = Date.now(); r.update().catch(() => {}); } })).catch(() => {});
   // an alert while Nod is open, or a tap on one
   navigator.serviceWorker.addEventListener("message", ({ data: d }) => { if (d.go) location.hash = new URL(d.go).hash || "#/today"; else if (d.alert) { const h = new URL(d.alert.url, location.origin).hash; if (h === location.hash && /^#\/(chat|group)\//.test(h)) return; if (d.alert.from) peek(true); else Island.drop({ ...d.alert, key: `${d.alert.title}${d.alert.body}`, url: h || "#/today" }); load(true); } });
 }
@@ -231,6 +242,6 @@ tour.addEventListener("close", () => { store.set("guided", 1); tour.innerHTML = 
 
 const g = $("#getapp"); if (inApp) { g.innerHTML = icon.share; g.dataset.do = "share-nod"; g.setAttribute("aria-label", "Share Nod"); } else { g.textContent = "Get app"; g.dataset.do = "get"; } g.hidden = false; $("#sound").hidden = false; $("#sound").dataset.do = "sound"; Sound.begin(() => setTimeout(() => toast("Quiet music is on", ["Change it", () => DO.sound()]), 1500)); $("#back").innerHTML = icon.back; badge();
 // a link someone sent: nodpicks.pages.dev/s/…, /u/… or, to a group, /g/…
-const linked = location.pathname.match(/^\/([sug])\/([A-Za-z0-9_]+)$/); if (linked) history.replaceState(null, "", `/#/${linked[1] === "g" ? "join" : linked[1]}/${linked[2]}`);
+const linked = location.pathname.match(/^\/([sugc])\/([A-Za-z0-9_]+)$/); if (linked) history.replaceState(null, "", `/#/${linked[1] === "g" ? "join" : linked[1]}/${linked[2]}`);
 opened(inApp); await load();
-if (!store.get("guided", 0) && !/^#\/(s|u|slip|match|join|group)\//.test(location.hash)) { Nudge.known(); DO.guide(); } else if (store.get("guided", 0)) { setTimeout(() => { ask(Nudge.news()); places(); }, 1200); setTimeout(hail, 2200); }
+if (!store.get("guided", 0) && !/^#\/(s|u|c|slip|match|join|group)\//.test(location.hash)) { Nudge.known(); DO.guide(); } else if (store.get("guided", 0)) { setTimeout(() => { ask(Nudge.news()); places(); }, 1200); setTimeout(hail, 2200); }

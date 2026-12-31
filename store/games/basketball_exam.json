@@ -1,88 +1,166 @@
 {
  "studied_until": "2024-07-01",
- "exam_to": "2026-12-27",
+ "exam_to": "2026-12-30",
  "firm": {
-  "landed": 2721,
-  "missed": 1215
+  "landed": 2769,
+  "missed": 1180
  },
  "open": {
   "landed": 0,
   "missed": 0
  },
- "believed": 2739,
- "back_for_1000": 920,
+ "believed": 2798,
+ "back_for_1000": 930,
  "by_league": {
   "NBA": {
-   "landed": 2181,
-   "missed": 933
+   "landed": 2193,
+   "missed": 935
   },
   "WNBA": {
-   "landed": 540,
-   "missed": 282
+   "landed": 576,
+   "missed": 245
   }
  },
  "chosen_from": {
-  "handicap": {
-   "landed": 1503,
-   "missed": 692
+  "second half": {
+   "landed": 596,
+   "missed": 228
+  },
+  "half side total under": {
+   "landed": 390,
+   "missed": 166
+  },
+  "quarter under": {
+   "landed": 677,
+   "missed": 288
+  },
+  "quarter over": {
+   "landed": 134,
+   "missed": 70
+  },
+  "total over": {
+   "landed": 6,
+   "missed": 9
   },
   "half handicap": {
-   "landed": 1158,
-   "missed": 500
+   "landed": 340,
+   "missed": 146
   },
-  "win": {
-   "landed": 60,
-   "missed": 23
+  "quarter": {
+   "landed": 316,
+   "missed": 139
+  },
+  "half total over": {
+   "landed": 23,
+   "missed": 8
+  },
+  "total under": {
+   "landed": 287,
+   "missed": 126
   }
  },
  "subjects": {
   "win": {
-   "landed": 1730,
-   "missed": 2208,
-   "claimed": 1796,
-   "earned": true
-  },
-  "handicap": {
-   "landed": 2731,
-   "missed": 1207,
-   "claimed": 2746,
-   "earned": true
-  },
-  "total": {
-   "landed": 2447,
-   "missed": 1491,
-   "claimed": 2566,
+   "landed": 1739,
+   "missed": 2218,
+   "claimed": 1806,
    "earned": false
   },
-  "side total": {
-   "landed": 2640,
-   "missed": 1298,
-   "claimed": 2707,
+  "handicap": {
+   "landed": 2734,
+   "missed": 1223,
+   "claimed": 2753,
+   "earned": false
+  },
+  "total over": {
+   "landed": 2730,
+   "missed": 1227,
+   "claimed": 2757,
+   "earned": true
+  },
+  "total under": {
+   "landed": 2443,
+   "missed": 1514,
+   "claimed": 2516,
+   "earned": true
+  },
+  "side total over": {
+   "landed": 2706,
+   "missed": 1251,
+   "claimed": 2772,
+   "earned": false
+  },
+  "side total under": {
+   "landed": 2618,
+   "missed": 1339,
+   "claimed": 2644,
    "earned": false
   },
   "half handicap": {
-   "landed": 2632,
-   "missed": 1299,
-   "claimed": 2693,
+   "landed": 2650,
+   "missed": 1293,
+   "claimed": 2697,
    "earned": true
   },
-  "half total": {
-   "landed": 2519,
-   "missed": 1412,
-   "claimed": 2619,
+  "half total over": {
+   "landed": 2692,
+   "missed": 1258,
+   "claimed": 2751,
+   "earned": true
+  },
+  "half total under": {
+   "landed": 2492,
+   "missed": 1458,
+   "claimed": 2538,
    "earned": false
   },
-  "half side total": {
-   "landed": 2654,
-   "missed": 1277,
-   "claimed": 2702,
+  "half side total over": {
+   "landed": 2620,
+   "missed": 1330,
+   "claimed": 2729,
+   "earned": false
+  },
+  "half side total under": {
+   "landed": 2614,
+   "missed": 1336,
+   "claimed": 2611,
+   "earned": true
+  },
+  "second half": {
+   "landed": 2740,
+   "missed": 1206,
+   "claimed": 2694,
+   "earned": true
+  },
+  "second half total over": {
+   "landed": 2656,
+   "missed": 1294,
+   "claimed": 2763,
+   "earned": false
+  },
+  "second half total under": {
+   "landed": 2427,
+   "missed": 1523,
+   "claimed": 2508,
    "earned": false
   },
   "quarter": {
-   "landed": 2678,
-   "missed": 1253,
-   "claimed": 2748,
-   "earned": false
+   "landed": 2630,
+   "missed": 1320,
+   "claimed": 2689,
+   "earned": true
+  },
+  "quarter over": {
+   "landed": 2687,
+   "missed": 1263,
+   "claimed": 2710,
+   "earned": true
+  },
+  "quarter under": {
+   "landed": 2619,
+   "missed": 1331,
+   "claimed": 2639,
+   "earned": true
   }
  }
 }

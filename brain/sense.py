@@ -34,7 +34,7 @@ torch.set_num_threads(2)
 # A picture of a part of the game. "sum": big scores, drawn as a margin and a total. "grid": small scores, every one its own cell.
 #   part: (kind, most a side can have, how much the lesson counts)
 PARTS = {
-    "basketball": {"full": ("sum", (70, 340), 1.), "h1": ("sum", (50, 190), .5), "q1": ("sum", (32, 100), .3)},
+    "basketball": {"full": ("sum", (70, 340), 1.), "h1": ("sum", (50, 190), .5), "h2": ("sum", (50, 190), .3), "q1": ("sum", (32, 100), .3)},
     "gridiron": {"full": ("sum", (75, 140), 1.), "h1": ("sum", (56, 84), .5), "q1": ("sum", (35, 49), .3)},
     "hockey": {"full": ("grid", 11, 1.), "reg": ("grid", 11, .7), "p1": ("grid", 7, .4)},
     "rugby": {"full": ("sum", (80, 140), 1.)},
@@ -74,6 +74,10 @@ def _claims() -> dict[str, list[dict]]:
         t = ", first half"
         add(sport, "h1", "m", span(*h1[0]), ("66", ""), hcp("", t), "half handicap"); add(sport, "h1", "t", span(*h1[1]), ("68", ""), ou("points", t), "half total")
         add(sport, "h1", "h", span(*h1[2]), ("69", ""), ou("points", t, "{h}"), "half side total"); add(sport, "h1", "a", span(*h1[2]), ("70", ""), ou("points", t, "{a}"), "half side total")
+        one(sport, "h1.win.home", "h1", "m", 0, True, ("64", "", "Home"), "{h} to win the first half, draw no bet", "half handicap"); one(sport, "h1.win.away", "h1", "m", 0, False, ("64", "", "Away"), "{a} to win the first half, draw no bet", "half handicap")
+        if sport == "basketball":                                         # without extra time, as on the site; American football has no such market there
+            t = ", second half"; one(sport, "h2.win.home", "h2", "m", 0, True, ("86", "", "Home"), "{h} to win the second half, draw no bet", "second half"); one(sport, "h2.win.away", "h2", "m", 0, False, ("86", "", "Away"), "{a} to win the second half, draw no bet", "second half")
+            add(sport, "h2", "m", span(*h1[0]), ("88", ""), hcp("", t), "second half"); add(sport, "h2", "t", span(*h1[1]), ("90", ""), ou("points", t), "second half total")
         t = ", first quarter"
         add(sport, "q1", "m", span(*q1[0]), ("303", "quarternr=1"), hcp("", t), "quarter"); add(sport, "q1", "t", span(*q1[1]), ("236", "quarternr=1"), ou("points", t), "quarter")
         add(sport, "q1", "h", span(*q1[2]), ("756", "quarternr=1"), ou("points", t, "{h}"), "quarter"); add(sport, "q1", "a", span(*q1[2]), ("757", "quarternr=1"), ou("points", t, "{a}"), "quarter")
@@ -88,6 +92,7 @@ def _claims() -> dict[str, list[dict]]:
     n = " in normal time"
     one(s, "reg.spread.home.-0.5", "reg", "m", .5, True, ("1", "", "Home"), "{h} to win" + n, "normal time"); one(s, "reg.spread.away.-0.5", "reg", "m", -.5, False, ("1", "", "Away"), "{a} to win" + n, "normal time")
     one(s, "reg.spread.home.0.5", "reg", "m", -.5, True, ("10", "", "Home or Draw"), "{h} not to lose" + n, "normal time"); one(s, "reg.spread.away.0.5", "reg", "m", .5, False, ("10", "", "Draw or Away"), "{a} not to lose" + n, "normal time")
+    add(s, "reg", "m", [L for L in span(-4, 4) if abs(L) > .5], ("16", ""), hcp(" goals", n), "normal time"); add(s, "reg", "t", span(3, 9), ("18", ""), ou("goals" + n), "normal time total")
     add(s, "reg", "h", span(0, 6), ("19", ""), ou("goals" + n, who="{h}"), "side total"); add(s, "reg", "a", span(0, 6), ("20", ""), ou("goals" + n, who="{a}"), "side total")
     add(s, "p1", "t", span(0, 4), ("446", "periodnr=1"), ou("goals", ", first period"), "period")
     s = "tennis"
@@ -117,7 +122,7 @@ def scores(d: pd.DataFrame, sport: str) -> dict[str, np.ndarray]:
         return {"full": two(col("hs"), col("as")), "reg": two(*[p(1, s) + p(2, s) + p(3, s) for s in "ha"]), "p1": two(p(1, "h"), p(1, "a"))}
     if sport == "rugby":
         return {"full": two(col("hs"), col("as"))}
-    return {"full": two(col("hs"), col("as")), "h1": two(*[p(1, s) + p(2, s) for s in "ha"]), "q1": two(p(1, "h"), p(1, "a"))}
+    return {"full": two(col("hs"), col("as")), "h1": two(*[p(1, s) + p(2, s) for s in "ha"]), "h2": two(*[p(3, s) + p(4, s) for s in "ha"]), "q1": two(p(1, "h"), p(1, "a"))}
 
 
 def won(x: dict[str, np.ndarray], sport: str) -> np.ndarray:
@@ -496,11 +501,16 @@ def jury(sport: str, now: np.ndarray, then: np.ndarray, W: np.ndarray, kin_now: 
 CUT = .07                                                                   # what a bookmaker keeps, when a price has to be worked out
 
 
+def subject(c: dict) -> str:
+    """What a claim is about. Over and under are two subjects: each has to keep its word by itself, or a liking for one of them could hide behind the other."""
+    return c["family"] if c["var"] == "m" else f"{c['family']} {'over' if c['up'] else 'under'}"
+
+
 def exam(sport: str) -> dict:
     """Face every game since EXAM_FROM as if it were that morning, and count what landed."""
     net, comps = minds(sport, "exam")
     H = Past(load(sport)[0], sport, comps=comps, sd=net.sd.numpy()); W = won(H.x, sport)
-    n, fam = len(CLAIMS[sport]), np.array([c["family"] for c in CLAIMS[sport]])
+    n, fam = len(CLAIMS[sport]), np.array([subject(c) for c in CLAIMS[sport]])
     lib, start = int((H.day < num(LIBRARY)).sum()), int((H.day < num(EXAM_FROM)).sum())
     with torch.no_grad():
         r = live(net, H, out=lib)[1]                                          # [minds, games, claims + impression], twice
@@ -539,7 +549,7 @@ def exam(sport: str) -> dict:
 
 def earned(sport: str) -> np.ndarray:
     s = json.loads((HOLD / f"{sport}_exam.json").read_text())["subjects"]
-    return np.array([s.get(c["family"], {}).get("earned", False) for c in CLAIMS[sport]])
+    return np.array([s.get(subject(c), {}).get("earned", False) for c in CLAIMS[sport]])
 
 
 if __name__ == "__main__":

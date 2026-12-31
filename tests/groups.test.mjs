@@ -5,7 +5,7 @@ class P { constructor(n) { this.n = `${n}_${tag}`; } async ask(m, path, body) { 
 const [ann, bob, cat, dan, eve] = ["ann", "bob", "cat", "dan", "eve"].map((n) => new P(n)), open = board.picks.filter((p) => Date.parse(p.kickoff) > Date.now() && p.claims?.length); let g;
 
 test("a group: only people who follow you are added, nobody else", async () => {
-  for (const p of [ann, bob, cat, dan, eve]) assert.equal((await p.post("join", { name: p.n, key })).s, 200);
+  for (const p of [ann, bob, cat, dan, eve]) { assert.equal((await p.post("join", { name: p.n, key })).s, 200); await p.get("chat/nod"); }
   await bob.post("follow", { name: ann.n, on: true }); await cat.post("follow", { name: ann.n, on: true }); await cat.post("set", { dm: false });
   assert.equal((await new P("x").post("group", { name: "No profile" })).s, 401); assert.equal((await ann.post("group", { name: " " })).s, 400);
   const r = await ann.post("group", { name: "  Saturday \u202e people <b>  ", people: [bob.n, cat.n, dan.n, "nobody"] }); assert.equal(r.s, 200); g = r.group; assert.equal(g.name, "Saturday people <b>"); assert.equal(g.own, true);
@@ -36,7 +36,7 @@ test("taken back: your own, or anybody's if you run the group; a chat only for y
   const last = async (p) => (await p.get(`group/${g.id}`)).group.said.at(-1); await cat.post("say", { id: g.id, text: "wrong group" }); const m = await last(cat); assert.equal((await dan.post("unsay", { id: g.id, msg: m.id })).s, 404); assert.equal((await eve.post("unsay", { id: g.id, msg: m.id })).s, 404); assert.ok(!(await cat.post("unsay", { id: g.id, msg: m.id })).group.said.some((x) => x.id === m.id)); assert.notEqual((await last(ann)).id, m.id);
   await dan.post("say", { id: g.id, text: "buy my tips" }); const n = await last(ann); assert.equal(n.text, "buy my tips"); assert.equal((await ann.post("unsay", { id: g.id, msg: n.id })).s, 200); assert.notEqual((await last(dan)).id, n.id); const sys = (await ann.get(`group/${g.id}`)).group.said.find((x) => x.kind); assert.equal((await ann.post("unsay", { id: g.id, msg: sys.id })).s, 404);
   await bob.post("write", { to: ann.n, text: "one" }); const w = (await bob.post("write", { to: ann.n, text: "two" })).said; assert.equal((await ann.post("unsay", { with: bob.n, msg: w[1].id })).s, 404); assert.deepEqual((await bob.post("unsay", { with: ann.n, msg: w[1].id })).said.map((x) => x.text), ["one"]); assert.equal((await ann.get(`chat/${bob.n}`)).said.length, 1);
-  await bob.post("write", { to: ann.n, text: "three" }); assert.equal((await ann.get("me")).me.mail, 1); await ann.post("wipe", { name: bob.n }); assert.equal((await ann.get("me")).me.mail, 0); assert.equal((await ann.get("chats")).chats.length, 0); assert.equal((await ann.get(`chat/${bob.n}`)).said.length, 0); assert.equal((await bob.get(`chat/${ann.n}`)).said.length, 2);
+  await bob.post("write", { to: ann.n, text: "three" }); assert.equal((await ann.get("me")).me.mail, 1); await ann.post("wipe", { name: bob.n }); assert.equal((await ann.get("me")).me.mail, 0); assert.equal((await ann.get("chats")).chats.filter((c) => c.with !== "nod").length, 0); assert.equal((await ann.get(`chat/${bob.n}`)).said.length, 0); assert.equal((await bob.get(`chat/${ann.n}`)).said.length, 2);
   await bob.post("write", { to: ann.n, text: "four" }); assert.deepEqual((await ann.get(`chat/${bob.n}`)).said.map((x) => x.text), ["four"]);
 });
 test("put out, and the old link is dead; leaving hands the group on; the last one out ends it", async () => {

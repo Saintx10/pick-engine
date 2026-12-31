@@ -23,14 +23,14 @@ def main():
         def snap(g, name):
             assert g.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"{name} spills sideways"; t = g.inner_text("body"); assert "undefined" not in t and "null" not in t and "NaN" not in t and "%" not in t, (name, t[:300])
             if SHOTS: g.wait_for_timeout(350); g.screenshot(path=str(SHOTS / f"g-{name}.png"))
-        def join(g, n): to(g, "#/you"); g.click("[data-do=ask-join]"); g.fill("#name", n); g.fill("#pass", "plantain & 2 eggs"); g.click("#sheet form .btn"); g.wait_for_selector(".who h1"); g.wait_for_timeout(400)
+        def join(g, n): to(g, "#/you"); g.click("[data-do=ask-join]"); g.fill("#name", n); g.fill("#pass", "plantain & 2 eggs"); g.click("#sheet form .btn"); g.wait_for_selector(".who h1"); g.wait_for_timeout(400); g.evaluate("() => fetch('/api/chat/nod').then((r) => r.text())")
         def say(g, t): g.fill("#text", t); g.click(".compose [aria-label=Send]"); expect(g.locator("#said")).to_contain_text(t)
 
         a, b, c = phone(), phone((320, 568), "light"), phone((1280, 800)); join(a, ZINO); join(b, FEMI)
         to(b, f"#/u/{ZINO}"); b.click(".acts [data-do=follow]"); expect(b.locator(".acts [data-do=follow]")).to_have_text("Following")
 
         # Zino starts one from People, with Femi in it
-        to(a, "#/people"); snap(a, "people"); a.click(".sides_ a[href='#/chats']"); a.wait_for_selector("text=No messages yet"); snap(a, "none"); a.click("#main [data-do=new-group]"); a.wait_for_selector("#whom .row"); a.fill("#title", "Saturday people"); a.click(f"#whom .row:has-text('{FEMI}')"); snap(a, "new"); a.click("#sheet form .btn")
+        to(a, "#/people"); snap(a, "people"); a.click(".sides_ a[href='#/chats']"); a.wait_for_selector(".row:has-text('nod')"); snap(a, "none"); a.click("#main [data-do=new-group]"); a.wait_for_selector("#whom .row"); a.fill("#title", "Saturday people"); a.click(f"#whom .row:has-text('{FEMI}')"); snap(a, "new"); a.click("#sheet form .btn")
         a.wait_for_selector(".compose"); expect(a.locator(".chat-top")).to_contain_text("2 people"); snap(a, "empty"); say(a, "who's on tonight?")
         # Femi finds it in Messages, answers, shares a booking code; it is copied with one tap
         to(b, "#/chats"); b.click(".row:has-text('Saturday people')"); expect(b.locator("#said")).to_contain_text("who's on tonight?"); say(b, "me. sending my code"); b.click("[data-do=attach]"); snap(b, "plus"); b.fill("#ticket", "bc7k2f"); b.click("[data-form=code] .btn"); b.wait_for_selector(".code-say"); snap(b, "code"); b.click(".code-say [data-do=copy]"); assert b.evaluate("navigator.clipboard.readText()") == "BC7K2F"
@@ -46,7 +46,7 @@ def main():
         # who is in it; a new name; one put out; quiet; leaving
         a.wait_for_timeout(5500); expect(a.locator(".chat-top")).to_contain_text("3 people"); snap(a, "three"); a.click(".chat-top a"); a.wait_for_selector("[data-do=rename]"); snap(a, "about"); a.click("[data-do=rename]"); a.fill("#title", "Sunday people"); a.click("#sheet form .btn"); expect(a.locator(".who h1")).to_have_text("Sunday people"); c.fill("#text", "am i still"); a.click(f"[data-do=put-out][data-name='{LAT}']"); a.click("[data-do=put-out-now]"); expect(a.locator(".who")).to_contain_text("2 people"); a.click("[data-quiet]", force=True); a.wait_for_timeout(500); expect(a.locator("main")).to_contain_text("It waits here quietly")
         expect(c.locator("main")).to_contain_text("You're not in that group", timeout=9000); snap(c, "out")
-        to(a, "#/chats"); snap(a, "list"); to(b, "#/chats"); snap(b, "list-small"); b.click(".row:has-text('Sunday people')"); b.click(".chat-top a"); b.click("[data-do=ask-out]"); b.click("[data-do=out-now]"); expect(b.locator("#toast")).to_contain_text("You left"); a.go_back(); a.wait_for_selector("[data-do=ask-end]"); a.click("[data-do=ask-end]"); a.click("[data-do=end-now]"); expect(a.locator("main")).to_contain_text("No messages yet")
+        to(a, "#/chats"); snap(a, "list"); to(b, "#/chats"); snap(b, "list-small"); b.click(".row:has-text('Sunday people')"); b.click(".chat-top a"); b.click("[data-do=ask-out]"); b.click("[data-do=out-now]"); expect(b.locator("#toast")).to_contain_text("You left"); a.go_back(); a.wait_for_selector("[data-do=ask-end]"); a.click("[data-do=ask-end]"); a.click("[data-do=end-now]"); expect(a.locator("main")).not_to_contain_text("Sunday people")
         # a chat between two has the plus as well
         to(b, f"#/chat/{ZINO}"); b.click("[data-do=attach]"); b.fill("#ticket", "XY12 99"); b.click("[data-form=code] .btn"); expect(b.locator("#said")).to_contain_text("XY1299"); snap(b, "two"); b.click("[data-do=chat-more]"); b.wait_for_selector("[data-do=wipe]"); snap(b, "more"); b.click("[data-do=wipe]"); expect(b.locator("#toast")).to_have_text("Chat deleted"); expect(b.locator("main")).not_to_contain_text(ZINO)
         chrome.close()

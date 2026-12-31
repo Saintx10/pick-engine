@@ -1,7 +1,7 @@
 // THE OWNER'S APP, its server. One owner, one password, and nothing here answers anybody else. It lives on an address of its own, apart from Nod,
 // so that nothing that could ever go wrong in Nod's pages can reach it. What it knows and does is people/desk.js.
-import { file } from "../../../people/alerts.js"; import { drain, identity, known, phone } from "../../../people/push.js";
-import { rating } from "../../../people/folk.js"; import { forget, health, mark, setMark, today, wayBack } from "../../../people/desk.js";
+import { file, ping } from "../../../people/alerts.js"; import { drain, identity, known, phone } from "../../../people/push.js";
+import { rating, talk, write } from "../../../people/folk.js"; import { everyone, mail, self } from "../../../people/nod.js"; import { forget, health, mark, setMark, today, wayBack } from "../../../people/desk.js";
 const DAY = 864e5, now = () => Date.now(), KEY = /^[0-9a-f]{64}$/, LONG = 60 * DAY;
 class No extends Error { constructor(status, text) { super(text); this.status = status; } }
 const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join(""), random = (n) => hex(crypto.getRandomValues(new Uint8Array(n))), sha = async (s) => hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
@@ -11,7 +11,7 @@ async function calm(db, k, n, ms, text) { const t = now(); if ((await one(db, "S
 const lock = async (key) => { const salt = random(16); return { salt, hash: await sha(salt + key) }; };
 async function right(env, ip, key) { await calm(env.DB, `desk ${ip}`, 8, 15 * 6e4, "Too many tries. Wait 15 minutes."); await calm(env.DB, "desk", 200, 36e5, "Too many tries. Wait an hour."); const o = await mark(env.DB, "owner"); if (!o || !KEY.test(key || "") || !same(await sha(o.salt + key), o.hash)) throw new No(403, "Wrong password"); await run(env.DB, "DELETE FROM tries WHERE k = ?", `desk ${ip}`); }
 async function enter(env, from) { const t = random(32); await run(env.DB, "INSERT INTO desk (token, phone, made, seen) VALUES (?1, ?2, ?3, ?3)", await sha(t), String(from || "").replace(/[^\w ,]/g, "").slice(0, 40), now()); return cookie(t); }
-const find = async (db, name) => { const u = await one(db, "SELECT id, name, hidden, made FROM users WHERE key = ?", String(name || "").toLowerCase()); if (!u) throw new No(404, "Nobody has that name"); return u; };
+const find = async (db, name) => { const k = String(name || "").toLowerCase(), u = k !== "nod" && await one(db, "SELECT id, name, hidden, made FROM users WHERE key = ?", k); if (!u) throw new No(404, "Nobody has that name"); return u; };
 
 const DOOR = {
   "GET who": async ({ env, me }) => ({ in: !!me, set: !!(await mark(env.DB, "owner")) }),
@@ -29,8 +29,8 @@ const OWNER = {
   "GET now": async ({ env, me }) => {
     let _cookie; if (now() - me.seen > DAY / 2) { await run(env.DB, "UPDATE desk SET seen = ? WHERE token = ?", now(), me.token); _cookie = cookie(me.raw); }
     const t = now(), day = today(t), from = Date.parse(`${day}T00:00+01:00`), [h, r] = await Promise.all([health(env, t), env.DB.batch([
-      ["SELECT day, what, n FROM counts WHERE day > ? AND instr(what, ':') = 0 ORDER BY day", today(t - 30 * DAY)], ["SELECT date((made + 3600000) / 1000, 'unixepoch') day, count(*) n FROM users WHERE made > ? GROUP BY 1", t - 30 * DAY],
-      ["SELECT (SELECT count(*) FROM users) people, (SELECT count(*) FROM subs WHERE prefs != 'desk') alerts, (SELECT count(*) FROM follows) follows, (SELECT count(*) FROM sent WHERE made >= ?1) sent, (SELECT count(*) FROM desk) phones, (SELECT count(*) FROM msgs WHERE made >= ?1) msgs, (SELECT count(*) FROM reports WHERE done = 0) reports", from],
+      ["SELECT day, what, n FROM counts WHERE day > ? AND instr(what, ':') = 0 ORDER BY day", today(t - 30 * DAY)], ["SELECT date((made + 3600000) / 1000, 'unixepoch') day, count(*) n FROM users WHERE made > ? AND key != 'nod' GROUP BY 1", t - 30 * DAY],
+      ["SELECT (SELECT count(*) FROM users WHERE key != 'nod') people, (SELECT count(*) FROM msgs m JOIN users z ON z.id = m.b AND z.key = 'nod' WHERE m.seen = 0) mail, (SELECT count(*) FROM subs WHERE prefs != 'desk') alerts, (SELECT count(*) FROM follows) follows, (SELECT count(*) FROM sent WHERE made >= ?1) sent, (SELECT count(*) FROM desk) phones, (SELECT count(*) FROM msgs WHERE made >= ?1) msgs, (SELECT count(*) FROM reports WHERE done = 0) reports", from],
       ["SELECT legs FROM slips WHERE day = ? ORDER BY made DESC LIMIT 400", day], ["SELECT said, place, phone, n, last FROM problems ORDER BY last DESC LIMIT 30"], ["SELECT k, v FROM marks WHERE k IN ('doors', 'news', 'wake', 'contact')"]].map(([q, ...x]) => env.DB.prepare(q).bind(...x)))]);
     const [c, joined, tot, slips, problems, marks] = r.map((x) => x.results), m = Object.fromEntries(marks.map((x) => [x.k, JSON.parse(x.v)])), by = {}, back = new Map();
     for (const x of c) (by[x.day] ||= {})[x.what] = x.n; for (const x of joined) (by[x.day] ||= {}).join = x.n;
@@ -42,11 +42,11 @@ const OWNER = {
   "GET crowd": async ({ env, q }) => {
     const n = { 1: 1, 7: 7, 30: 30 }[q] || 7, from = today(now() - (n - 1) * DAY), rows = await all(env.DB, "SELECT what, sum(n) n FROM counts WHERE day >= ? GROUP BY what ORDER BY n DESC, what LIMIT 3000", from), first = await one(env.DB, "SELECT min(day) d FROM counts WHERE instr(what, 'place:') = 1"), out = { all: {} };
     for (const r of rows) { const i = r.what.indexOf(":"); if (i < 0) out.all[r.what] = r.n; else (out[r.what.slice(0, i)] ||= []).push([r.what.slice(i + 1), r.n]); }
-    const t = await one(env.DB, "SELECT (SELECT count(*) FROM users WHERE made >= ?1) joined, (SELECT count(DISTINCT user) FROM slips WHERE made >= ?1 AND user IS NOT NULL) savers, (SELECT count(*) FROM msgs WHERE made >= ?1) msgs, (SELECT count(*) FROM follows WHERE made >= ?1) follows, (SELECT count(*) FROM nods WHERE made >= ?1) nods, (SELECT count(*) FROM rooms) rooms, (SELECT count(*) FROM lines WHERE made >= ?1 AND kind = '') lines", Date.parse(`${from}T00:00+01:00`)); return { crowd: { days: n, since: first?.d || null, ...out, ...t } };
+    const t = await one(env.DB, "SELECT (SELECT count(*) FROM users WHERE made >= ?1 AND key != 'nod') joined, (SELECT count(DISTINCT user) FROM slips WHERE made >= ?1 AND user IS NOT NULL) savers, (SELECT count(*) FROM msgs WHERE made >= ?1) msgs, (SELECT count(*) FROM follows WHERE made >= ?1) follows, (SELECT count(*) FROM nods WHERE made >= ?1) nods, (SELECT count(*) FROM rooms) rooms, (SELECT count(*) FROM lines WHERE made >= ?1 AND kind = '') lines", Date.parse(`${from}T00:00+01:00`)); return { crowd: { days: n, since: first?.d || null, ...out, ...t } };
   },
   "GET reports": async ({ env }) => ({ reports: (await all(env.DB, "SELECT r.a, r.b, r.why, r.said, r.made, x.name who, y.name whom, (SELECT count(DISTINCT a) FROM reports z WHERE z.b = r.b) times FROM reports r JOIN users x ON x.id = r.a JOIN users y ON y.id = r.b WHERE r.done = 0 ORDER BY r.made DESC LIMIT 50")).map((r) => ({ ...r, said: JSON.parse(r.said) })) }),
   "POST settled": async ({ env, body }) => { await run(env.DB, "UPDATE reports SET done = 1, said = '[]' WHERE a = ? AND b = ?", +body.a || 0, +body.b || 0); return { ok: true }; },
-  "GET people": async ({ env, q, more }) => { const w = q.replace(/[^A-Za-z0-9_]/g, "").toLowerCase().slice(0, 16).replace(/_/g, "\\_"); return { people: await all(env.DB, `SELECT u.name, u.made, (SELECT max(seen) FROM sessions s WHERE s.user = u.id) seen, (SELECT count(*) FROM slips s WHERE s.user = u.id) slips FROM users u WHERE u.key LIKE ? ESCAPE '\\' ORDER BY ${w ? "length(u.key), u.key" : "u.id DESC"} LIMIT 51 OFFSET ?`, `${w}%`, more) }; },
+  "GET people": async ({ env, q, more }) => { const w = q.replace(/[^A-Za-z0-9_]/g, "").toLowerCase().slice(0, 16).replace(/_/g, "\\_"); return { people: await all(env.DB, `SELECT u.name, u.made, (SELECT max(seen) FROM sessions s WHERE s.user = u.id) seen, (SELECT count(*) FROM slips s WHERE s.user = u.id) slips FROM users u WHERE u.key != 'nod' AND u.key LIKE ? ESCAPE '\\' ORDER BY ${w ? "length(u.key), u.key" : "u.id DESC"} LIMIT 51 OFFSET ?`, `${w}%`, more) }; },
   "GET person": async ({ env, arg }) => {
     const u = await find(env.DB, arg), r = await one(env.DB, "SELECT (SELECT max(seen) FROM sessions WHERE user = ?1) seen, (SELECT data FROM pics WHERE user = ?1) pic, (SELECT count(*) FROM slips WHERE user = ?1) slips, (SELECT count(*) FROM slips WHERE user = ?1 AND proved = 1 AND state = 'won') won, (SELECT count(*) FROM slips WHERE user = ?1 AND proved = 1 AND state = 'lost') lost, (SELECT count(*) FROM follows WHERE a = ?1) follows, (SELECT count(*) FROM follows WHERE b = ?1) followers, (SELECT count(*) FROM blocks WHERE b = ?1) blocked, (SELECT count(*) FROM sent WHERE a = ?1) sent, (SELECT count(*) FROM msgs WHERE a = ?1) msgs, (SELECT count(DISTINCT a) FROM reports WHERE b = ?1) reported, (SELECT total(fair) FROM slips WHERE user = ?1 AND proved = 1 AND state IN ('won', 'lost')) e, (SELECT total(fair * (1 - fair)) FROM slips WHERE user = ?1 AND proved = 1 AND state IN ('won', 'lost')) v, (SELECT count(*) FROM subs WHERE user = ?1) phones", u.id); return { person: { name: u.name, made: u.made, hidden: !!u.hidden, ...r, rating: rating(r) } };
   },
@@ -56,8 +56,19 @@ const OWNER = {
   "POST say": async ({ env, body, soon }) => {
     const t = (x, n) => String(x ?? "").replace(/\s+/g, " ").trim().slice(0, n), title = t(body.title, 50), text = t(body.body, 160); if (!title || !text) throw new No(400, "It needs a title and a message");
     const old = await mark(env.DB, "news") || []; if (old.some((x) => x.title === title && x.body === text && now() - x.at < 36e5)) throw new No(409, "You've just sent that one"); await calm(env.DB, "desk say", 5, DAY, "Five a day is plenty. Try again tomorrow.");
-    const at = now(), say = JSON.stringify({ title, body: text, url: "/#/today", tag: "news" }), [a, b] = await env.DB.batch([env.DB.prepare("INSERT INTO outbox (sub, say, made) SELECT id, ?, ? FROM subs WHERE instr(',' || prefs || ',', ',news,') > 0").bind(say, at), env.DB.prepare("INSERT INTO notes (user, ref, title, body, url, made) SELECT id, ?, ?, ?, '/#/today', ? FROM users").bind(`news-${at}`, title, text, at)]);
+    const at = now(), say = JSON.stringify({ title, body: text, url: "/#/today", tag: "news" }), [a, b] = await env.DB.batch([env.DB.prepare("INSERT INTO outbox (sub, say, made) SELECT id, ?, ? FROM subs WHERE instr(',' || prefs || ',', ',news,') > 0").bind(say, at), env.DB.prepare("INSERT INTO notes (user, ref, title, body, url, made) SELECT id, ?, ?, ?, '/#/today', ? FROM users WHERE key != 'nod'").bind(`news-${at}`, title, text, at)]);
     await setMark(env.DB, "news", [{ title, body: text, at, phones: a.meta.changes, people: b.meta.changes }, ...old].slice(0, 10)); soon(drain(env, 30, true)); return { phones: a.meta.changes, people: b.meta.changes };
+  },
+  // what people wrote to Nod, and answering as Nod. A message from Nod to everybody lands in each one's messages, with an alert
+  "GET mail": async ({ env }) => ({ mail: await mail(env.DB) }),
+  "GET talk": async ({ env, arg }) => { const u = await find(env.DB, arg); return { with: u.name, said: await talk(env.DB, await self(env.DB), u.id) }; },
+  "POST answer": async ({ env, body, soon }) => {
+    const u = await find(env.DB, body.name), text = String(body.text ?? "").trim().slice(0, 500), id = await self(env.DB); if (!text) throw new No(400, "Write something first");
+    await write(env.DB, id, u.id, text); await ping(env, u.id, { title: "nod", body: text.length > 120 ? `${text.slice(0, 117)}...` : text, url: "/#/chat/nod", tag: "chat-nod", from: "nod" }); soon(drain(env, 10, true)); return { said: await talk(env.DB, id, u.id) };
+  },
+  "POST everyone": async ({ env, body, soon }) => {
+    const text = String(body.text ?? "").replace(/\r/g, "").trim().slice(0, 500), at = now(); if (text.length < 2) throw new No(400, "Write something first"); await calm(env.DB, "desk everyone", 3, DAY, "Three a day is plenty. Try again tomorrow.");
+    const people = await everyone(env.DB, text), say = JSON.stringify({ title: "A message from Nod", body: text.replaceAll("{name}", "you").replace(/\s+/g, " ").slice(0, 120), url: "/#/chat/nod", tag: "chat-nod", from: "nod" }), r = await run(env.DB, "INSERT INTO outbox (sub, say, made) SELECT id, ?, ? FROM subs WHERE user IS NOT NULL AND instr(',' || prefs || ',', ',people,') > 0", say, at); soon(drain(env, 30, true)); return { people, phones: r.meta.changes };
   },
   "POST doors": async ({ env, body }) => { await setMark(env.DB, "doors", body.open ? "open" : "closed"); return { doors: !!body.open }; },
   "POST contact": async ({ env, body }) => {

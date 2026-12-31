@@ -50,7 +50,7 @@ To add a sport: its leagues in `games.py`, its picture and claims in `sense.py`,
 - A pick is never changed once made. The final look is written beside it. Every pick is graded.
 
 ## The app
-Plain files in `public/`, nothing to build. Installs on a phone, opens without a connection.
+Plain files in `public/`, nothing to build. Installs on a phone and opens from the phone, not from the internet: `public/sw.js` keeps the whole app there (every release fetched whole, in the background), and the last card known is on screen while the newest one is on its way.
 
 | Feature | What it is |
 |---|---|
@@ -60,6 +60,7 @@ Plain files in `public/`, nothing to build. Installs on a phone, opens without a
 | History | the slips you saved, and every pick ever made |
 | Tailor | say the odds you want, and one sport or a mix of them all (Climb asks too), and the surest slip that comes to it is cut from what the brain stands behind, on the phone. If you want a say in it: exactly so many matches, or about these odds from each one, the only way a match under 1.30 gets on (`public/js/tailor.js`) |
 | Climb | a plan for a stake: so much, at such odds, for so many steps. It makes each step's slip, follows it, and works the next one out from what really came back (`public/js/climb.js`) |
+| Climb together | up to ten people on one climb, also one that is already on its way: they are asked, say yes or no (or come in by a link), see every step, and any of them can stake the next one (`public/js/rope.js`; the server's side is `people/climbs.js`; the sums both use are `public/js/ladder.js`) |
 | People | everybody's slips, who picks best, following, nods, ratings out of 10, messages to anybody, answered one by one and with a reaction (`public/js/people.js`; the server's side is `people/folk.js`) |
 | Groups | friends in one conversation, sharing slips and booking codes. Only people who follow you can be added; anyone else comes in by the link (`public/js/group.js`; the server's side is `people/group.js`) |
 | Sound | very quiet music that changes by itself (4,096 pieces, each written on the phone from its own number: `public/js/tunes.js`) and small sounds under the finger, made on the phone from sums, off with one button (`public/js/sound.js`) |
@@ -95,7 +96,9 @@ The One Fifty: 460 landed, 271 missed. Prices in the exam are worked out, becaus
 Good judgement is not proof of a profit: past prices have not shown one.
 
 ## What wakes it
-Alerts: `people/alerts.js` decides what to say and to whom (what happens to you, and four moments a day at most: the picks, the first kick-off of The Six, the evening, how it ended; never between ten at night and eight), `people/push.js` seals and sends it, `public/js/alerts.js` is the switches on the phone. Every five minutes
+Nod itself can be written to: `people/nod.js` greets every new profile from the name `nod`; what people answer is read, and answered, in the owner's app.
+
+Alerts: `people/alerts.js` decides what to say and to whom (what happens to you; up to seven moments a day for everybody, never two within fifty minutes; and one word a day for you alone, such as a step that waits; never between ten at night and eight), `people/push.js` seals and sends it, `public/js/alerts.js` is the switches on the phone. Every five minutes
 the alarm knocks on `/api/tick`, which reads new results and sends what is waiting.
 
 Your own slip is `public/js/build.js`: tap a price anywhere. The worlds (themes) are at the top of `public/app.css`, their globes in `public/js/orb.js`.
@@ -121,6 +124,7 @@ timers are only a backup: they can be hours late. `app/build.sh` must stay: Clou
     tests/people.sh                   # a local copy with its own empty database, on port 8799; then, beside it:
     node --test tests/people.test.mjs # the profile server, tried like a stranger would
     node --test tests/groups.test.mjs # groups; and python tests/groups.py for the screens
+    node --test tests/climbs.test.mjs # climbing together; and python tests/climbs.py for the screens
     python tests/sound.py             # the music: how loud, how quick to make, off when told
     python tests/friends.py           # two mates and a stranger, on real screens
     python tests/alerts.py            # the alert switches, and an alert arriving

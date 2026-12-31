@@ -1,14 +1,15 @@
-// Opens instantly and works without a connection: the app from the phone, the picks from the network when there is one.
-const V = "nod-24", SHELL = ["/", "/app.css", "/js/boot.js", "/js/app.js", "/js/ui.js", "/js/screens.js", "/js/match.js", "/js/orb.js", "/js/live.js", "/js/icons.js", "/js/names.js", "/js/look.js", "/js/me.js", "/js/alerts.js", "/js/build.js", "/js/pulse.js", "/js/climb.js", "/js/nudge.js", "/js/people.js", "/js/group.js", "/js/sound.js", "/js/tunes.js", "/js/island.js", "/js/party.js", "/js/guide.js", "/js/lib/number-flow.js", "/js/tailor.js", "/font/wide.woff2", "/font/text.woff2", "/font/text-ext.woff2", "/icon.svg", "/manifest.webmanifest"];
-self.addEventListener("install", (e) => e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())));
-self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== V).map((x) => caches.delete(x)))).then(() => self.clients.claim())));
+// OPENS FROM THE PHONE, never from the internet: the whole app is kept here and shown at once. The picks come from the network when there is one, and the last
+// ones known are shown until they do (app.js, load). A new version is fetched in the background, whole or not at all, and is there the next time.
+const V = "nod-dev", SHELL = ["/", "/app.css", "/icon.svg", "/manifest.webmanifest"];                     // build.mjs writes the release's own mark here, and every file of the app
+const whole = async () => { const c = await caches.open(V); await c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" }))); if (V === "nod-dev") return; const m = V.slice(4); for (const u of ["/js/app.js", "/app.css"]) if (!(await (await c.match(u)).text()).includes(m)) { await caches.delete(V); throw new Error("half of it is still the old one"); } };
+self.addEventListener("install", (e) => e.waitUntil(whole().then(() => self.skipWaiting())));
+self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== V && x !== "nod-days").map((x) => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", (e) => {
-  const u = new URL(e.request.url);
-  if (e.request.method !== "GET" || u.origin !== location.origin || u.pathname.endsWith(".apk") || u.pathname.startsWith("/api/")) return;
+  const u = new URL(e.request.url), page = e.request.mode === "navigate"; if (e.request.method !== "GET" || u.origin !== location.origin || u.pathname.endsWith(".apk") || u.pathname.startsWith("/api/")) return;
+  const key = page ? "/" : u.pathname, day = u.pathname.endsWith(".json");
   e.respondWith((async () => {
-    const c = await caches.open(V), key = e.request.mode === "navigate" ? "/" : u.pathname;
-    try { const r = await fetch(e.request); if (r.ok && (e.request.mode !== "navigate" || u.pathname === "/")) c.put(key, r.clone()); return r; }      // newest first, so a fix reaches everyone at once
-    catch { return (await c.match(key)) || Response.error(); }
+    const c = await caches.open(day ? "nod-days" : V); if (!day && V !== "nod-dev") { const kept = await c.match(key); if (kept) return kept; }
+    try { const r = await fetch(e.request); if (r.ok && (!page || u.pathname === "/")) c.put(key, r.clone()); return r; } catch { return (await c.match(key)) || Response.error(); }
   })());
 });
 

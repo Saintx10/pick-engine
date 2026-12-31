@@ -2,16 +2,11 @@
 import { esc, icon, line, mixed, naira, nairaHTML, money, odds, plural, store, stand, slipStand, toast, day } from "./ui.js";
 import { blend, FLOOR, sorts, kindHTML, none } from "./tailor.js";
 import { leg } from "./names.js";
+import { goal, ladder } from "./ladder.js"; export { goal, ladder };
 import { legsOf } from "./screens.js";
 
 /* ---------- the arithmetic ---------- */
 export const MOST = 20;
-// every step of a plan. `safe`: the first time it can, it hands your own stake back and climbs on with the winnings.
-export function ladder({ stake, odds, steps, safe }) {
-  let have = stake, out = 0; const all = [];
-  for (let n = 1; n <= steps; n++) { const put = have, back = put * odds; have = back; let took = 0; if (safe && !out && n < steps && have >= 2 * stake - .5) { took = out = stake; have -= stake; } all.push({ n, put, back, took }); }
-  return { all, top: have + out, out };
-}
 export const stepsFor = (stake, goal, odds) => Math.min(MOST, Math.max(1, Math.ceil(Math.log(goal / stake) / Math.log(odds) - 1e-9)));
 // About one climb in how many gets there. A price of 2.00 is not one in two: every match on a slip leaves the bookmaker his share
 // (about 6 kobo in the naira), and a price is usually made of matches at about 1.45.
@@ -22,7 +17,9 @@ export function words(n) { const p = 10 ** Math.max(0, Math.floor(Math.log10(n))
 export const book = { get: () => store.get("climbs", { at: 0, list: [] }), set(list) { const b = { at: Date.now(), list: list.slice(0, 30) }; store.set("climbs", b); book.changed?.(b); }, change(id, f) { const l = book.get().list, c = l.find((x) => x.id === id); if (c) { f(c); book.set(l); } } };
 // several can be on at once. `look`: the one on screen, or "new" while another is being planned.
 export const TOGETHER = 10; let look = null;
-export const active = () => book.get().list.filter((c) => !c.end);
+// climbs shared with others live on the server; rope.js fills these in
+export const rope = { list: () => [], strip: () => "", crew: () => "", invites: () => "", stake() {}, undo() {}, end() {} };
+export const active = () => [...rope.list(), ...book.get().list].filter((c) => !c.end);
 export const current = () => (look === "new" ? null : active().find((c) => c.id === look) || active()[0] || null);
 export const show = (id) => { look = id; step.key = ""; skipped.clear(); };
 
@@ -39,15 +36,16 @@ export function where(c, how) {
   if (c.end === "stopped") state = "stopped";
   return { rungs, have, out, won, state, total: have + out };
 }
-export const goal = (c) => ladder(c).top;
 // what the next step has to pay so that the goal is still met on the last one
 export const ask = (c, w) => Math.min(50, Math.max(FLOOR, ((goal(c) - w.out) / w.have) ** (1 / (c.steps - w.won))));
 
 /* ---------- the staircase ---------- */
-export function stairs(n, at, tone = "", label = "") {
+// `crew`: the faces of those who climb together stand on the step in place of the ball
+export function stairs(n, at, tone = "", label = "", crew = "") {
   const W = 320, H = 132, sx = W / (n + .6), sy = (H - 26) / n, x = (i) => i * sx + 2, y = (i) => H - 4 - i * sy, road = (a, b) => { let d = `M${x(a)} ${y(a)}`; for (let i = a; i < b; i++) d += `H${x(i + 1)}V${y(i + 1)}`; return d; };
   const cx = x(at) + sx * .5, r = Math.min(9, sx * .42), cy = y(at) - r - 2;
-  return `<svg class="stairs ${tone}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label || `Step ${at} of ${n}`)}">${at < n ? `<path class="way" d="${road(at, n)}H${W - 1}"/>` : ""}${at > 0 ? `<path class="done" d="${road(0, at)}${at === n ? `H${W - 1}` : ""}"/>` : ""}<circle class="halo" cx="${cx}" cy="${cy}" r="${r * 2.1}"/><circle class="ball" cx="${cx}" cy="${cy}" r="${r}"/></svg>`;
+  const svg = `<svg class="stairs ${tone}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label || `Step ${at} of ${n}`)}">${at < n ? `<path class="way" d="${road(at, n)}H${W - 1}"/>` : ""}${at > 0 ? `<path class="done" d="${road(0, at)}${at === n ? `H${W - 1}` : ""}"/>` : ""}${crew ? "" : `<circle class="halo" cx="${cx}" cy="${cy}" r="${r * 2.1}"/><circle class="ball" cx="${cx}" cy="${cy}" r="${r}"/>`}</svg>`;
+  return crew ? `<div class="trail_">${svg}<span class="crew_" style="left:${(100 * cx / W).toFixed(1)}%;top:${(100 * (y(at) - 2) / H).toFixed(1)}%">${crew}</span></div>` : svg;
 }
 
 /* ---------- making a plan ---------- */
@@ -96,10 +94,10 @@ export const climbDoes = {
   shown,
   start() { if (!ready()) return; const id = Date.now().toString(36); book.set([{ id, ...F, made: Date.now(), rungs: [] }, ...book.get().list]); show(id); Object.assign(F, BLANK); skipped.clear(); },
   another(b) { const s = step.slip; s?.legs.forEach((l) => skipped.add(l.m.id)); step.key = ""; if (!blend(b.picks.filter((p) => !skipped.has(p.id)), sorts.get(), step.want || 2).legs.length) { skipped.clear(); toast("That was the last one. Back to the first."); } },
-  stake(b) { const c = current(), s = step.slip; if (!c || !s?.legs.length) return; if (s.legs.some((l) => Date.parse(l.m.kickoff) <= Date.now())) { step.key = ""; toast("One of those has started. Here is a new slip."); return; } book.change(c.id, (x) => { x.rungs.push({ day: b.day, made: Date.now(), legs: s.legs.map((l) => leg(l.m, l.c.bet)) }); }); skipped.clear(); step.key = ""; toast("Good luck"); climbDoes.staked?.(current().rungs.at(-1), c.id); },
-  undo() { const c = current(); if (c) book.change(c.id, (x) => { x.rungs.pop(); }); },
-  stop() { const c = current(); if (c) { book.change(c.id, (x) => { x.end = "stopped"; }); show(null); } },
-  close(b) { const c = current(); if (c) { const w = where(c, how(b)); book.change(c.id, (x) => { x.end = w.state === "top" ? "top" : w.state === "fell" ? "fell" : "stopped"; }); show(null); } },
+  stake(b) { const c = current(), s = step.slip; if (!c || !s?.legs.length) return; if (s.legs.some((l) => Date.parse(l.m.kickoff) <= Date.now())) { step.key = ""; toast("One of those has started. Here is a new slip."); return; } if (c.shared) { skipped.clear(); step.key = ""; return rope.stake(c, s.legs.map((l) => [l.m.id, l.c.bet])); } book.change(c.id, (x) => { x.rungs.push({ day: b.day, made: Date.now(), legs: s.legs.map((l) => leg(l.m, l.c.bet)) }); }); skipped.clear(); step.key = ""; toast("Good luck"); climbDoes.staked?.(current().rungs.at(-1), c.id); },
+  undo() { const c = current(); if (c?.shared) return rope.undo(c); if (c) book.change(c.id, (x) => { x.rungs.pop(); }); },
+  stop() { const c = current(); if (c?.shared) { show(null); return rope.end(c); } if (c) { book.change(c.id, (x) => { x.end = "stopped"; }); show(null); } },
+  close(b) { const c = current(); if (c?.shared) { show(null); return rope.end(c); } if (c) { const w = where(c, how(b)); book.change(c.id, (x) => { x.end = w.state === "top" ? "top" : w.state === "fell" ? "fell" : "stopped"; }); show(null); } },
   slip: () => { const c = current(), r = c?.rungs.at(-1); return r && { day: r.day, legs: r.legs, odds: r.legs.reduce((a, l) => a * l.odds, 1) }; },
 };
 
@@ -112,25 +110,27 @@ function next(b, want) {
   return step.slip;
 }
 const steps = (c, w) => { const p = []; let have = w.have; const left = c.steps - w.won, each = w.state === "next" || w.state === "on" ? ask(c, w.state === "on" ? { ...w, have: w.rungs.at(-1).put } : w) : 0;
-  let n = 0; for (const z of w.rungs) { const off = z.t.over && z.t.tone === "off"; if (!off) n++; p.push(`<li class="${z.t.over ? z.t.tone : "at"}"><span>Step ${off ? n + 1 : n}</span><em>${nairaHTML(z.put)}</em><b>${z.t.over ? (z.t.tone === "bad" ? "Missed" : off ? "Void" : nairaHTML(z.back)) : nairaHTML(z.back)}</b>${z.took ? `<small>${nairaHTML(z.took)} taken out</small>` : ""}</li>`); }
+  let n = 0; for (const z of w.rungs) { const off = z.t.over && z.t.tone === "off"; if (!off) n++; p.push(`<li class="${z.t.over ? z.t.tone : "at"}"><span>Step ${off ? n + 1 : n}${c.shared && z.r.by ? `<small class="by__">${esc(z.r.by)}</small>` : ""}</span><em>${nairaHTML(z.put)}</em><b>${z.t.over ? (z.t.tone === "bad" ? "Missed" : off ? "Void" : nairaHTML(z.back)) : nairaHTML(z.back)}</b>${z.took ? `<small>${nairaHTML(z.took)} taken out</small>` : ""}</li>`); }
   if (w.state === "next" || w.state === "on") { have = w.state === "on" ? w.rungs.at(-1).back : w.have; let out = w.out; for (let i = n + 1; i <= c.steps; i++) { const back = have * each; p.push(`<li${i === n + 1 && w.state === "next" ? ' class="at"' : ""}><span>Step ${i}</span><em>${nairaHTML(have)}</em><em>${nairaHTML(back)}</em></li>`); have = back; if (c.safe && !out && i < c.steps && have >= 2 * c.stake - .5) { out = c.stake; have -= out; } } }
   return `<h2 class="head">The steps<span class="quiet">${left && w.state !== "fell" ? `${left} to go` : ""}</span></h2><ol class="panel steps">${p.join("")}</ol>`; };
 function climbing(b, c) {
   const w = where(c, how(b)), last = w.rungs.at(-1), tone = w.state === "fell" ? "bad" : w.state === "top" ? "good" : w.state === "on" ? last.t.tone : w.won ? "good" : "wait", top = goal(c);
   const name = { next: `Step ${w.won + 1} of ${c.steps}`, on: `Step ${w.won + 1} of ${c.steps}`, fell: "The climb is over", top: "You made it to the top" }[w.state];
-  const peak = `<section class="peak ${tone}"><p class="top"><span>${name}</span><span>Goal ${nairaHTML(top)}</span></p>${stairs(c.steps, w.won, w.state === "fell" ? "bad" : w.state === "top" ? "good" : "", `${w.won} of ${c.steps} steps climbed`)}<p class="big">${w.state === "fell" ? nairaHTML(w.out) : nairaHTML(w.state === "on" ? last.put : w.state === "top" ? w.total : w.have)}</p>
+  const peak = `<section class="peak ${tone}"><p class="top"><span>${name}</span><span>Goal ${nairaHTML(top)}</span></p>${stairs(c.steps, w.won, w.state === "fell" ? "bad" : w.state === "top" ? "good" : "", `${w.won} of ${c.steps} steps climbed`, c.shared ? rope.crew(c) : "")}<p class="big">${w.state === "fell" ? nairaHTML(w.out) : nairaHTML(w.state === "on" ? last.put : w.state === "top" ? w.total : w.have)}</p>
     <p class="quiet">${w.state === "on" ? `riding, to come back as ${nairaHTML(last.back)}` : w.state === "next" ? `to stake now${w.out ? `. ${nairaHTML(w.out)} already back with you` : ""}` : w.state === "top" ? `from ${nairaHTML(c.stake)}` : w.out ? "back with you, as planned" : `Your ${nairaHTML(c.stake)} is gone`}</p></section>`;
-  let now = "";
+  const mine = !c.shared || c.own, quit = `<button class="btn quiet" data-do="climb-ask-leave">Leave the climb</button>`; let now = "";
   if (w.state === "next") {
     const want = ask(c, w), s = sorts.any() ? next(b, want) : { legs: [], odds: 0 }, back = w.have * s.odds, left = b.picks.some((p) => Date.parse(p.kickoff) > Date.now() + 5 * 60e3), [big, small] = none();
     now = kindHTML() + (s.legs.length ? `<h2 class="head">${s.far ? "The closest it gets today" : `Step ${w.won + 1}'s slip`}<b>${odds(s.odds)}</b></h2><ul class="panel list">${s.legs.map(({ m, c: x }) => line(m, { ...x, result: null }, mixed(s.legs.map((l) => l.m)))).join("")}</ul>
-        <p class="truth">${nairaHTML(w.have)} on this comes back as <b>${nairaHTML(back)}</b>. Place it on SportyBet yourself, then tell Nod.</p><button class="btn" data-do="climb-stake">I've staked it</button><div class="acts"><button class="btn quiet" data-do="climb-another">Another slip</button>${w.won ? `<button class="btn quiet" data-do="climb-stop">Stop with ${nairaHTML(w.total)}</button>` : `<button class="btn quiet" data-do="climb-end">Drop this plan</button>`}</div>`
-      : `<p class="truth">${!sorts.any() ? "Which sport? Tap one or more, and Nod makes this step's slip." : left && sorts.get().length < 5 ? `${big}. ${small}, or wait for midnight.` : `No matches left to stake on today. New ones come at midnight, and your ${nairaHTML(w.have)} waits.`}</p><div class="acts" style="grid-template-columns:1fr"><button class="btn quiet" data-do="${w.won ? "climb-stop" : "climb-end"}">${w.won ? `Stop with ${nairaHTML(w.total)}` : "Drop this plan"}</button></div>`);
-  } else if (w.state === "on") now = `<h2 class="head">Playing now<b>${odds(last.price)}</b></h2><ul class="panel list">${last.legs.map(({ p, l, r }) => line(p, { bet: l.bet, say: l.say, odds: l.odds, result: r }, mixed(last.legs.map((x) => x.p)))).join("")}</ul><div class="acts"><button class="btn quiet" data-do="climb-share">${icon.share}Share</button><button class="btn quiet" data-do="climb-undo"${last.legs.some((x) => x.s.on || x.s.over) ? " disabled" : ""}>I didn't stake it</button></div>`;
+        <p class="truth">${nairaHTML(w.have)} on this comes back as <b>${nairaHTML(back)}</b>. Place it on SportyBet yourself, then tell Nod.</p><button class="btn" data-do="climb-stake">I've staked it</button><div class="acts"><button class="btn quiet" data-do="climb-another">Another slip</button>${!mine ? quit : w.won ? `<button class="btn quiet" data-do="climb-stop">Stop with ${nairaHTML(w.total)}</button>` : `<button class="btn quiet" data-do="climb-end">Drop this plan</button>`}</div>`
+      : `<p class="truth">${!sorts.any() ? "Which sport? Tap one or more, and Nod makes this step's slip." : left && sorts.get().length < 5 ? `${big}. ${small}, or wait for midnight.` : `No matches left to stake on today. New ones come at midnight, and your ${nairaHTML(w.have)} waits.`}</p><div class="acts" style="grid-template-columns:1fr">${!mine ? quit : `<button class="btn quiet" data-do="${w.won ? "climb-stop" : "climb-end"}">${w.won ? `Stop with ${nairaHTML(w.total)}` : "Drop this plan"}</button>`}</div>`);
+  } else if (w.state === "on") now = `<h2 class="head">${c.shared && last.r.by ? `Staked by ${esc(last.r.by)}` : "Playing now"}<b>${odds(last.price)}</b></h2><ul class="panel list">${last.legs.map(({ p, l, r }) => line(p, { bet: l.bet, say: l.say, odds: l.odds, result: r }, mixed(last.legs.map((x) => x.p)))).join("")}</ul><div class="acts"><button class="btn quiet" data-do="climb-share">${icon.share}Share</button>${c.shared && !c.own && last.r.by !== rope.me?.() ? quit : `<button class="btn quiet" data-do="climb-undo"${last.legs.some((x) => x.s.on || x.s.over) ? " disabled" : ""}>I didn't stake it</button>`}</div>`;
   else now = `<div class="acts" style="grid-template-columns:1fr"><button class="btn" data-do="climb-close">${w.state === "top" ? "Finish" : "Start again"}</button></div>`;
-  return `<div class="page duo-col"><div class="col stick">${peak}</div><div class="col">${now}${steps(c, w)}${before()}<p class="law">18+. Only stake what you can lose.</p></div></div>`;
+  return `<div class="page duo-col"><div class="col stick">${peak}${/fell|top/.test(w.state) && !c.shared ? "" : rope.strip(c)}</div><div class="col">${now}${steps(c, w)}${before()}<p class="law">18+. Only stake what you can lose.</p></div></div>`;
 }
-const before = () => { const old = book.get().list.filter((c) => c.end); return old.length ? `<h2 class="head">Earlier climbs</h2><ul class="panel rows">${old.slice(0, 10).map((c) => { const w = where(c, (r) => r.legs.map((l) => ({ l, s: l.result === "won" ? { tone: "good", over: true } : l.result === "lost" ? { tone: "bad", over: true } : { tone: "off", over: true } }))); return `<li><div class="row"><span class="grow"><b>${nairaHTML(c.stake)}, ${plural(c.steps, "step")} at ${c.odds.toFixed(2)}</b><small>${new Date(c.made).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}, ${c.end === "fell" ? `fell at step ${w.won + 1}` : c.end === "top" ? "reached the top" : `stopped after ${plural(w.won, "step")}`}</small></span><span class="price ${c.end === "fell" ? "bad" : w.won ? "good" : "off"}">${nairaHTML(c.end === "fell" ? w.out : w.total)}</span></div></li>`; }).join("")}</ul>` : ""; };
+const before = () => { const old = [...rope.list(), ...book.get().list].filter((c) => c.end).sort((x, y) => y.made - x.made); return old.length ? `<h2 class="head">Earlier climbs</h2><ul class="panel rows">${old.slice(0, 10).map((c) => { const w = where(c, (r) => r.legs.map((l) => ({ l, s: l.result === "won" ? { tone: "good", over: true } : l.result === "lost" ? { tone: "bad", over: true } : { tone: "off", over: true } }))); return `<li><div class="row"><span class="grow"><b>${nairaHTML(c.stake)}, ${plural(c.steps, "step")} at ${c.odds.toFixed(2)}</b><small>${c.shared && c.people.length > 1 ? `With ${c.people.map((p) => p.name).filter((n) => n !== rope.me?.()).map(esc).join(", ")}. ` : ""}${new Date(c.made).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}, ${c.end === "fell" ? `fell at step ${w.won + 1}` : c.end === "top" ? "reached the top" : `stopped after ${plural(w.won, "step")}`}</small></span><span class="price ${c.end === "fell" ? "bad" : w.won ? "good" : "off"}">${nairaHTML(c.end === "fell" ? w.out : w.total)}</span></div></li>`; }).join("")}</ul>` : ""; };
 // every climb you are on, side by side, and room for another
-const row = (b) => { const all = active(), now = current(); return all.length ? `<div class="climbs" role="group" aria-label="Your climbs">${all.map((c) => { const w = where(c, how(b)), t = w.state === "fell" ? "bad" : w.state === "top" ? "good" : w.state === "on" ? w.rungs.at(-1).t.tone : ""; return `<button data-do="climb-show" data-v="${esc(c.id)}" aria-pressed="${now?.id === c.id}"><b>${nairaHTML(c.stake)}</b><small${/good|bad/.test(t) ? ` class="${t}"` : ""}>${{ fell: "It's over", top: "At the top", on: `Step ${w.won + 1} of ${c.steps}, playing`, next: `Step ${w.won + 1} of ${c.steps}` }[w.state]}</small></button>`; }).join("")}${all.length < TOGETHER ? `<button class="new_" data-do="climb-show" data-v="new" aria-pressed="${!now}">${icon.plus}<b>New climb</b></button>` : ""}</div>` : ""; };
-export function climb(b) { const c = current(); return row(b) + (c ? climbing(b, c) : make()); }
+const row = (b) => { const all = active(), now = current(); return all.length ? `<div class="climbs" role="group" aria-label="Your climbs">${all.map((c) => { const w = where(c, how(b)), t = w.state === "fell" ? "bad" : w.state === "top" ? "good" : w.state === "on" ? w.rungs.at(-1).t.tone : ""; return `<button data-do="climb-show" data-v="${esc(c.id)}" aria-pressed="${now?.id === c.id}"><b>${nairaHTML(c.stake)}${c.shared && c.people.length > 1 ? icon.people : ""}</b><small${/good|bad/.test(t) ? ` class="${t}"` : ""}>${{ fell: "It's over", top: "At the top", on: `Step ${w.won + 1} of ${c.steps}, ${w.rungs.at(-1)?.legs.some((x) => x.s.on || x.s.over) ? "playing" : "staked"}`, next: `Step ${w.won + 1} of ${c.steps}` }[w.state]}</small></button>`; }).join("")}${all.length < TOGETHER ? `<button class="new_" data-do="climb-show" data-v="new" aria-pressed="${!now}">${icon.plus}<b>New climb</b></button>` : ""}</div>` : ""; };
+// for Today: the climbs you are on, small
+export const riding = (b) => active().map((c) => { const w = where(c, how(b)), l = w.rungs.at(-1), tone = w.state === "fell" ? "bad" : w.state === "top" ? "good" : w.state === "on" ? l.t.tone : ""; return `<a class="${tone}" href="#/climb/${esc(c.id)}">${stairs(Math.min(c.steps, 12), Math.min(12, w.won), tone, "Your climb", c.shared ? rope.crew(c) : "")}<b>${nairaHTML(w.state === "on" ? l.back : w.state === "fell" ? w.out : w.total)}</b><small>${{ next: w.won ? `Step ${w.won + 1} is ready` : "Start climbing", on: `Step ${w.won + 1} of ${c.steps}, ${l?.legs.some((x) => x.s.on && !x.s.over) ? "playing" : "waiting"}`, fell: "The climb is over", top: "You made it" }[w.state]}</small></a>`; });
+export function climb(b) { const c = current(); return (rope.invites() ? `<div class="page asks_">${rope.invites()}</div>` : "") + row(b) + (c ? climbing(b, c) : make()); }

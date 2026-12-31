@@ -14,7 +14,7 @@ const STOPS = [
   ["tailor", [".ask"], "Say your odds", "Tap the globe and type any number: 3, 7.5, 120. Nod makes a slip that comes to it."],
   ["tailor", [".kinds"], "Choose the sports", "One, or several together."],
   ["tailor", ["#fine"], "Want more say?", "Set how many matches, or the odds of each one. Leave it alone and Nod decides."],
-  ["climb", [".plans", ".peak"], "Climb", "A plan for one stake: win, stake it all again, step by step. A miss ends it, so go easy."],
+  ["climb", [".plans", ".peak"], "Climb", "One stake, step by step: win, stake it all again. Alone, or with a friend who sees every step. A miss ends it, so go easy."],
   ["people", [".rings", ".chips"], "Who's on what", "Everyone with a slip today. The ring around a face lights up as their matches land."],
   ["chats", [".sides_"], "Chats", "Write to anyone, or start a group. Pull a message to the right to answer it, hold it for more."],
   ["best", [".podium", "#folk"], "Ratings", "Everyone is marked out of 10 from finished slips. Follow the good ones and hear when they save one."],
