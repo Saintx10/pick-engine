@@ -58,12 +58,13 @@ Plain files in `public/`, nothing to build. Installs on a phone, opens without a
 | The Six | the six football picks hardest to argue against; other sports only when there isn't enough football; when there are fewer it says so |
 | One Fifty | one pick a day at 1.50 to 1.65, or two together when no single one will do |
 | History | the slips you saved, and every pick ever made |
-| Tailor | say the odds you want, and one sport or a mix of them all (Climb asks too), and the surest slip that comes to it is cut from what the brain stands behind, on the phone (`public/js/tailor.js`) |
+| Tailor | say the odds you want, and one sport or a mix of them all (Climb asks too), and the surest slip that comes to it is cut from what the brain stands behind, on the phone. If you want a say in it: exactly so many matches, or about these odds from each one, the only way a match under 1.30 gets on (`public/js/tailor.js`) |
 | Climb | a plan for a stake: so much, at such odds, for so many steps. It makes each step's slip, follows it, and works the next one out from what really came back (`public/js/climb.js`) |
-| People | everybody's slips, who picks best, following, nods, ratings out of 10, messages (`public/js/people.js`; the server's side is `people/folk.js`) |
+| People | everybody's slips, who picks best, following, nods, ratings out of 10, messages to anybody, answered one by one and with a reaction (`public/js/people.js`; the server's side is `people/folk.js`) |
 | Groups | friends in one conversation, sharing slips and booking codes. Only people who follow you can be added; anyone else comes in by the link (`public/js/group.js`; the server's side is `people/group.js`) |
-| Sound | a very quiet piece of music and small sounds under the finger, made on the phone from sums, off with one button (`public/js/sound.js`) |
-| You | a profile (optional): your rating, what happened while you were away, alerts; light or dark, six themes; the guide (`public/js/me.js`, `look.js`, `guide.js`) |
+| Sound | seven very quiet pieces of music to choose from and small sounds under the finger, made on the phone from sums, off with one button (`public/js/sound.js`) |
+| You | a profile (optional): your rating, what happened while you were away, alerts; light or dark, six themes; your picture (made small on the phone, kept in `pics`) and your name (once a week; the old one stays yours for sixty days, in `olds`); the tour of the real app (`public/js/me.js`, `look.js`, `guide.js`) |
+| What just happened | while Nod is open, a message or a result drops from the top and can be answered there (`public/js/island.js`) |
 
 Colour means one thing: how a pick stands. Green is landed or landing, red is missed or not landing, grey is void. While a match is on, the phone
 reads the score from ESPN's free pages every half minute (tennis: every few minutes, its page is heavy) and `public/js/live.js` judges every kind of bet; the brain's own marking has the last
@@ -94,7 +95,7 @@ The One Fifty: 460 landed, 271 missed. Prices in the exam are worked out, becaus
 Good judgement is not proof of a profit: past prices have not shown one.
 
 ## What wakes it
-Alerts: `people/alerts.js` decides what to say and to whom, `people/push.js` seals and sends it, `public/js/alerts.js` is the switches on the phone. Every five minutes
+Alerts: `people/alerts.js` decides what to say and to whom (what happens to you, and four moments a day at most: the picks, the first kick-off of The Six, the evening, how it ended; never between ten at night and eight), `people/push.js` seals and sends it, `public/js/alerts.js` is the switches on the phone. Every five minutes
 the alarm knocks on `/api/tick`, which reads new results and sends what is waiting.
 
 Your own slip is `public/js/build.js`: tap a price anywhere. The worlds (themes) are at the top of `public/app.css`, their globes in `public/js/orb.js`.

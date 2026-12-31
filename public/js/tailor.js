@@ -13,16 +13,18 @@ export const kindHTML = () => `<div class="kinds" role="group" aria-label="Which
 const SAY = { football: "football", basketball: "basketball", hockey: "hockey", gridiron: "NFL or college games", tennis: "tennis" };
 export const none = () => (picked.length < ALL.length ? [`No ${picked.map((k) => SAY[k]).join(", ").replace(/, ([^,]*)$/, " or $1")} left today`, "Tap another sport to add it"] : ["All played", "New matches at midnight"]);
 
+// HOW IT IS CUT, if you want a say in it: exactly so many matches (legs), or about these odds from each match (each). Left alone, Nod decides.
+// Only when you ask for it may a match pay less than 1.30.
+const range = ({ legs, each } = {}, odds = 0) => (each ? [Math.max(1.05, each / 1.055), each * 1.055] : [legs ? Math.min(FLOOR, Math.max(1.05, odds ** (1 / legs) * .9)) : FLOOR, 1e9]);
+export const MOST = 40, about = (odds, each) => Math.max(1, Math.round(Math.log(odds) / Math.log(each)));
 // every claim still open to play, one match at a time: at most one from each may be used
-export const cloth = (matches, now) => matches.filter((m) => Date.parse(m.kickoff) > now + 5 * 60e3).map((m) => ({ m, fit: (m.claims || []).filter((c) => c.odds >= FLOOR && !c.result) })).filter((u) => u.fit.length);
-
-const STEP = 0.005;
+export const cloth = (matches, now, how, odds) => matches.filter((m) => Date.parse(m.kickoff) > now + 5 * 60e3).map((m) => ({ m, fit: (m.claims || []).filter((c) => c.odds >= range(how, odds)[0] && c.odds <= range(how, odds)[1] && !c.result) })).filter((u) => u.fit.length);
 
 // The surest slip that comes to the odds asked for. Every way of combining the matches is weighed, not just a few.
-export function cut(matches, odds, now = Date.now()) {
-  let use = cloth(matches, now);
+export function cut(matches, odds, now = Date.now(), how = {}) {
+  let use = cloth(matches, now, how, odds);
   if (!use.length) return { legs: [], odds: 0, far: false };
-  const lo = 1, hi = Math.min(use.length, 15), target = Math.log(Math.max(odds, FLOOR)), top = target + Math.log(1.25);
+  const many = how.legs || (how.each ? MOST : 15), hi = Math.min(use.length, many), lo = how.legs ? hi : 1, STEP = hi > 15 ? .0025 : .005, wider = .005 / STEP, target = Math.log(Math.max(odds, FLOOR)), top = target + Math.log(1.25);
   if (use.length > 60) use = use.sort((a, b) => Math.min(...a.fit.map((c) => c.weight)) - Math.min(...b.fit.map((c) => c.weight))).slice(0, 60);
   const bins = Math.ceil(top / STEP) + 1, wide = bins, cost = new Float64Array((hi + 1) * wide).fill(Infinity), back = use.map(() => null);
   cost[0] = 0;
@@ -40,7 +42,7 @@ export function cut(matches, odds, now = Date.now()) {
   let best = null;
   const at = Math.round(target / STEP);
   for (const [a, z] of [[0, 16], [-8, 28], [-24, 44]]) {      // as close as it can: first just above what was asked, then a little wider
-    for (let k = lo; k <= hi; k++) for (let b = Math.max(0, at + a); b <= Math.min(bins - 1, at + z); b++) {
+    for (let k = lo; k <= hi; k++) for (let b = Math.max(0, at + a * wider); b <= Math.min(bins - 1, at + z * wider); b++) {
       const v = cost[k * wide + b]; if (v < Infinity && (!best || v < best.v)) best = { v, k, b };
     }
     if (best) break;
@@ -59,21 +61,21 @@ export function cut(matches, odds, now = Date.now()) {
     if (j >= 0) { const c = use[i].fit[j]; legs.push({ m: use[i].m, c }); k--; b -= Math.round(Math.log(c.odds) / STEP); }
   }
   legs.sort((a, b) => Date.parse(a.m.kickoff) - Date.parse(b.m.kickoff));
-  return { legs, odds: total(legs), far: !!best.far };
+  return { legs, odds: total(legs), far: !!best.far || (!!how.legs && hi < how.legs) };
 }
 
 export const total = (legs) => legs.reduce((a, l) => a * l.c.odds, 1);
 
 // Several sports chosen: something from each of them, wherever the odds leave room for it. One: simply the surest slip.
-export function blend(matches, kinds, odds, now = Date.now()) {
-  const mine = only(matches, kinds), whole = cut(mine, odds, now), left_ = (k) => cloth(only(matches, [k]), now), here = kinds.filter((k) => left_(k).length);
-  if (whole.far || here.length < 2 || here.every((k) => whole.legs.some((l) => l.m.sport === k))) return whole;
+export function blend(matches, kinds, odds, now = Date.now(), how = {}) {
+  const mine = only(matches, kinds), whole = cut(mine, odds, now, how), left_ = (k) => cloth(only(matches, [k]), now, how, odds), least = range(how, odds)[0], here = kinds.filter((k) => left_(k).length);
+  if (whole.far || here.length < 2 || (how.legs && how.legs < here.length) || here.every((k) => whole.legs.some((l) => l.m.sport === k))) return whole;
   const order = [...here].sort((a, b) => left_(a).length - left_(b).length), last = order.pop(), legs = []; let left = odds;      // the sport with the most to choose from fills what is left
   order.forEach((k, i) => {
-    const most = left / FLOOR ** (order.length - i), best = left_(k).flatMap(({ m, fit }) => fit.filter((c) => c.odds <= most).map((c) => ({ m, c }))).sort((a, b) => a.c.weight - b.c.weight)[0];
+    const most = left / least ** (order.length - i), best = left_(k).flatMap(({ m, fit }) => fit.filter((c) => c.odds <= most).map((c) => ({ m, c }))).sort((a, b) => a.c.weight - b.c.weight)[0];
     if (best) { legs.push(best); left /= best.c.odds; }
   });
-  if (!legs.length || left < FLOOR) return whole;
-  const used = new Set(legs.map((l) => l.m.id)); let rest = cut(only(matches, [last]), left, now); if (rest.far) rest = cut(mine.filter((m) => !used.has(m.id)), left, now); if (rest.far || !rest.legs.length) return whole;
-  const all = [...legs, ...rest.legs].sort((a, b) => Date.parse(a.m.kickoff) - Date.parse(b.m.kickoff)); return all.length > 15 ? whole : { legs: all, odds: total(all), far: false };
+  if (!legs.length || left < least) return whole; const more = { ...how, ...(how.legs ? { legs: how.legs - legs.length } : {}) };
+  const used = new Set(legs.map((l) => l.m.id)); let rest = cut(only(matches, [last]), left, now, more); if (rest.far) rest = cut(mine.filter((m) => !used.has(m.id)), left, now, more); if (rest.far || !rest.legs.length) return whole;
+  const all = [...legs, ...rest.legs].sort((a, b) => Date.parse(a.m.kickoff) - Date.parse(b.m.kickoff)); return all.length > (how.legs || (how.each ? MOST : 15)) ? whole : { legs: all, odds: total(all), far: false };
 }

@@ -89,3 +89,10 @@ test("Climb: the next step pays what is still missing, whatever the last one pai
   c.rungs.push(rung([3, "won"], [2, null])); assert.equal(where(c, how).state, "on"); c.rungs.at(-1).legs[1].result = "lost"; w = where(c, how); assert.equal(w.state, "fell"); assert.equal(w.total, 0);
   const s = { ...c, safe: true, rungs: [rung([2, "won"]), rung([2, "lost"])] }; w = where(s, how); assert.equal(w.out, 1000); assert.equal(w.total, 1000);
 });
+
+test("a say in how it's cut: exactly so many matches, or about these odds from each; under 1.30 only when asked", () => {
+  const at = (h) => new Date(Date.UTC(2027, 0, 1, h)).toISOString(), now = Date.UTC(2027, 0, 1, 0), many = Array.from({ length: 40 }, (_, i) => ({ id: `m${i}`, sport: i % 2 ? "football" : "hockey", kickoff: at(12), claims: [1.1, 1.2, 1.3, 1.5, 1.8, 2.4].map((o, j) => ({ bet: `b${j}`, odds: o + (i % 5) / 100, weight: 40 + j * 90 + i })) })), sports = ["football", "hockey"];
+  for (const l of [2, 3, 6, 10]) { const s = blend(many, sports, 10, now, { legs: l }); assert.equal(s.legs.length, l); assert.ok(l === 2 || Math.abs(s.odds / 10 - 1) < .2, `${l}: ${s.odds}`); }
+  for (const e of [1.1, 1.2, 1.5]) { const s = blend(many, sports, 10, now, { each: e }); assert.ok(!s.far && Math.abs(s.odds / 10 - 1) < .15, `${e}: ${s.odds}`); for (const l of s.legs) assert.ok(Math.abs(l.c.odds / e - 1) < .06); assert.equal(new Set(s.legs.map((l) => l.m.id)).size, s.legs.length); }
+  assert.ok(blend(many, sports, 10, now).legs.every((l) => l.c.odds >= 1.3)); assert.equal(blend(many.slice(0, 3), sports, 10, now, { legs: 8 }).far, true);
+});

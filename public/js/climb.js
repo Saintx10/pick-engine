@@ -55,7 +55,7 @@ const BLANK = { stake: 0, odds: 0, steps: 0, safe: false }, F = { ...BLANK }, OD
 export const ready = () => !!(F.stake && F.odds && F.steps);
 export const planned = () => ladder(F);
 export const outHTML = () => {
-  if (!ready()) { const no = [["stake", "a stake"], ["odds", "the odds"], ["steps", "the steps"]].filter(([k]) => !F[k]).map((x) => x[1]); return `<section class="peak blank">${stairs(F.steps || 8, 0, "", "An empty staircase")}<h1>Plan your climb</h1><p class="quiet">${no.length === 3 ? "Choose a stake, the odds and how many steps." : `Now choose ${no.join(" and ")}.`}</p></section>`; }
+  if (!ready()) { const no = [["stake", "a stake"], ["odds", "the odds"], ["steps", "the steps"]].filter(([k]) => !F[k]).map((x) => x[1]); return `<section class="peak blank">${stairs(F.steps || 8, 0, "", "An empty staircase")}<h1>Plan your climb</h1><p class="quiet">${no.length === 3 ? "Tap a plan or make your own: a stake, the odds, how many steps." : `Now choose ${no.join(" and ")}.`}</p></section>`; }
   const p = ladder(F), times = F.odds ** F.steps;
   return `<section class="peak"><p class="top"><span>${plural(F.steps, "step")} at ${F.odds.toFixed(2)}</span><span>Start with ${nairaHTML(F.stake)}</span></p>${stairs(F.steps, 0, "", `A staircase of ${F.steps} steps`)}<p class="big">${nairaHTML(null)}<number-flow id="total" data-whole data-value="${Math.round(p.top)}"></number-flow></p><p class="quiet">if every step lands</p></section>`;
 };
@@ -71,7 +71,11 @@ export const oddsHTML = () => ODDS.map((n) => `<button data-do="climb-odds" data
 const field = (id, name, note, v, sign) => `<label><span class="name_">${name}${note ? `<small>${note}</small>` : ""}</span><span class="type">${sign ? nairaHTML(null) : ""}<input id="${id}" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="16" placeholder="${id === "c-odds" ? "0.00" : "0"}" value="${v}"></span></label>`;
 const n0 = (n) => Math.round(n).toLocaleString("en-NG");
 const shown = (id) => (id === "c-stake" ? F.stake && n0(F.stake) : id === "c-odds" ? F.odds && F.odds.toFixed(2) : ready() && n0(planned().top)) || "";
-const make = () => `<div class="page duo-col"><div class="col stick" id="climb-out">${outHTML()}</div><div class="col"><div class="panel set">
+// plans to start from: tap one, then change what you like
+const PLANS = [["Warm up", 1.5, 3], ["Steady", 1.5, 5], ["Steep", 2, 5], ["Long haul", 1.5, 10], ["Everest", 2, 10]], tiny = (n) => { const w = 60 / n, h = 26 / n; let d = "M1 29"; for (let i = 0; i < n; i++) d += `h${w.toFixed(2)}v-${h.toFixed(2)}`; return `<svg viewBox="0 0 62 32" aria-hidden="true"><path d="${d}"/></svg>`; };
+const times = (x) => (x >= 100 ? Math.round(x).toLocaleString("en-NG") : +x.toFixed(1));
+export const plansHTML = () => PLANS.map(([n, o, s]) => `<button data-do="climb-plan" data-v="${o}x${s}" aria-pressed="${F.odds === o && F.steps === s}">${tiny(s)}<b>${n}</b><small>${s} steps at ${o.toFixed(2)}</small><small>Pays ${times(o ** s)} times</small></button>`).join("");
+const make = () => `<div class="page duo-col"><div class="col stick" id="climb-out">${outHTML()}</div><div class="col"><div class="plans" id="c-plans" role="group" aria-label="Ready-made plans">${plansHTML()}</div><div class="panel set">
     ${field("c-stake", "Stake", "", shown("c-stake"), true)}
     ${field("c-odds", "Odds each step", "", shown("c-odds"))}
     <div class="quick" id="c-quick" role="group" aria-label="Odds each step">${oddsHTML()}</div>
@@ -88,7 +92,7 @@ export const climbDoes = {
     else if (id === "c-goal") { if (!F.stake || !F.odds) return `Choose ${!F.stake && !F.odds ? "a stake and the odds" : F.stake ? "the odds" : "a stake"} first`; if (!(x > F.stake)) return "The goal has to be more than the stake"; const s = stepsFor(F.stake, x, F.odds); F.steps = s; if (planned().top < x - 1) { if (F.safe && s < MOST) { F.steps = s + 1; return ""; } return `${MOST} steps at ${F.odds.toFixed(2)} don't reach that. Try bigger odds.`; } }
     return "";
   },
-  steps: () => F.steps, each: () => F.odds, odds(n) { F.odds = n; }, step(d) { F.steps = Math.min(MOST, Math.max(1, F.steps + d)); }, safe(on) { F.safe = on; },
+  steps: () => F.steps, each: () => F.odds, plan(v) { const [o, s] = v.split("x").map(Number); F.odds = o; F.steps = s; }, odds(n) { F.odds = n; }, step(d) { F.steps = Math.min(MOST, Math.max(1, F.steps + d)); }, safe(on) { F.safe = on; },
   shown,
   start() { if (!ready()) return; const id = Date.now().toString(36); book.set([{ id, ...F, made: Date.now(), rungs: [] }, ...book.get().list]); show(id); Object.assign(F, BLANK); skipped.clear(); },
   another(b) { const s = step.slip; s?.legs.forEach((l) => skipped.add(l.m.id)); step.key = ""; if (!blend(b.picks.filter((p) => !skipped.has(p.id)), sorts.get(), step.want || 2).legs.length) { skipped.clear(); toast("That was the last one. Back to the first."); } },

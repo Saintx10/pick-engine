@@ -70,8 +70,10 @@ export const naira = (n) => "₦" + Math.round(n).toLocaleString("en-NG");
 export const nairaHTML = (n) => `<span class="n" aria-hidden="true">N</span><span class="hide">₦</span>${n == null ? "" : Math.round(n).toLocaleString("en-NG")}`;      // the font has no naira sign: its own N, crossed twice
 export const money = (t) => { const g = String(t).replace(/[₦,\s]/g, "").match(/^(\d*\.?\d+)([kmb]?)$/i); return g ? +g[1] * { k: 1e3, m: 1e6, b: 1e9 }[g[2].toLowerCase()] || +g[1] : NaN; };
 export const ago = (t) => { const m = (Date.now() - t) / 60e3; return m < 1 ? "now" : m < 60 ? `${m | 0} min ago` : m < 1440 ? `${(m / 60) | 0} h ago` : m < 2880 ? "yesterday" : new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
-// a face for a name: always the same dots for the same person
-export function face(name, cls = "") {
+// a face for a name: their picture if they have one (which name, and since when, comes from the server), or dots, always the same for the same person
+let pics = {}; export const setPics = (x) => { pics = x; store.set("pics", x); }, pic = (name) => pics[String(name).toLowerCase()] || 0, newestPic = () => Math.max(0, ...Object.values(pics));
+export const face = (name, cls = "") => (pic(name) ? `<img class="face ${cls}" src="/api/pic/${encodeURIComponent(name)}?v=${pic(name)}" alt="" width="48" height="48" decoding="async" data-face="${esc(name)}">` : dots(name, cls));
+export function dots(name, cls = "") {
   let h = 2166136261, on = []; const next = () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return h >>> 0; }; for (const c of name.toLowerCase()) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
   for (let t = 0; t < 40 && !(on.length >= 11 && on.length <= 17); t++) { on = []; for (let y = 0; y < 5; y++) for (let x = 0; x < 3; x++) if (next() % 9 < 5) for (const i of new Set([x, 4 - x])) on.push([i, y]); }      // never empty, never full
   return `<svg class="face ${cls}" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" class="disc"/>${on.map(([x, y]) => `<circle cx="${12 + x * 6}" cy="${12 + y * 6}" r="2.3"/>`).join("")}</svg>`;
@@ -89,6 +91,7 @@ export const store = {
   get(k, or) { try { return JSON.parse(localStorage.getItem("nod." + k)) ?? or; } catch { return or; } },
   set(k, v) { try { localStorage.setItem("nod." + k, JSON.stringify(v)); return true; } catch { return false; } },
 };
+pics = store.get("pics", {});
 export async function share(title, text, url) {
   if (navigator.share) { try { await navigator.share({ title, text, url }); return; } catch (e) { if (e.name === "AbortError") return; } }
   try { await navigator.clipboard.writeText(`${text}\n${url}`); toast("Copied"); } catch { toast("Can't copy here. Take a screenshot."); }

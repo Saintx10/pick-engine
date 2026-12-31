@@ -14,7 +14,7 @@ def main():
         c.add_init_script("if (location.protocol === 'about:') throw 0; let P = sessionStorage.perm || 'default'; Object.defineProperty(Notification, 'permission', { get: () => P }); Notification.requestPermission = async () => (P = sessionStorage.perm = window.answer || 'granted');")
         c.grant_permissions(["notifications"], origin="http://localhost:8799"); g = c.pages[0]; g.set_default_timeout(20000); g.on("pageerror", lambda e: str(e) != "0" and bad.append(str(e)))
         snap = lambda n: SHOTS and (g.wait_for_timeout(400), g.screenshot(path=str(SHOTS / f"a-{n}.png")))
-        g.goto(URL); g.wait_for_selector("#guide[open]"); g.click("text=Skip"); g.click("#guide >> text=Not now"); g.evaluate("navigator.serviceWorker.ready")
+        g.goto(URL); g.wait_for_selector("#guide[open]"); g.click("text=Skip"); g.evaluate("navigator.serviceWorker.ready")
 
         # the first slip saved: a profile. The second: alerts, once. "Not now" is respected; the next slip doesn't ask
         g.goto(URL + "#/tailor"); [g.click(f"[data-do=kind][data-v={k}]") for k in ("football", "basketball", "hockey", "gridiron")]; g.click("[data-odds='3']"); g.click("[data-keep]"); g.wait_for_selector("#sheet[open] [data-do=ask-join]"); g.click("#sheet >> text=Not now"); g.click("[data-odds='5']"); g.click("[data-keep]"); g.wait_for_selector("#sheet[open] [data-do=alerts-on]"); snap("ask"); g.click("#sheet >> text=Not now"); g.click("[data-odds='10']"); g.click("[data-keep]"); g.wait_for_timeout(700); assert not g.locator("#sheet[open]").count()
@@ -30,7 +30,7 @@ def main():
         push = lambda **k: cdp.send("ServiceWorker.deliverPushMessage", {"origin": "http://localhost:8799", "registrationId": rid, "data": json.dumps(k)}); shown = lambda: g.evaluate("navigator.serviceWorker.ready.then((r) => r.getNotifications()).then((n) => n.map((x) => ({ t: x.title, b: x.body, u: x.data.url, i: x.icon, g: x.badge, tag: x.tag, s: x.silent })))")
         push(title="Your slip landed", body="All 4 at 5.02. Well picked.", url="/#/history", tag="slip-1"); g.wait_for_timeout(800); n = shown()
         if n: assert n[0]["t"] == "Your slip landed" and n[0]["i"].endswith("/icon-192.png") and n[0]["g"].endswith("/badge.png"); way = "outside"
-        else: expect(g.locator("#toast")).to_contain_text("Your slip landed"); snap("inside"); g.click("#toast button"); g.wait_for_timeout(500); assert g.url.endswith("#/history"); way = "inside"
+        else: expect(g.locator("#island.on")).to_contain_text("Your slip landed"); g.wait_for_timeout(500); snap("inside"); g.click("#island a"); g.wait_for_timeout(500); assert g.url.endswith("#/history"); way = "inside"
         g.goto("about:blank"); g.wait_for_timeout(300); push(title="2 of 4 landed", body="Raptors +4.5 is in. 2 to go at 5.02.", url="/#/s/abc", tag="slip-2"); push(title="3 of 4 landed", body="Lions to win is in. 1 to go at 5.02.", url="/#/s/abc", tag="slip-2"); time.sleep(1); g.goto(URL + "#/today"); g.wait_for_selector(".hero"); n = [x for x in shown() if x["tag"] == "slip-2"]; assert [x["t"] for x in n] == ["3 of 4 landed"], n          # the newer replaces the older
         # off means off
         g.click("#you"); g.wait_for_selector("[data-alert=on]"); g.click("label:has([data-alert=on])"); expect(g.locator("#toast")).to_contain_text("Alerts are off"); assert g.evaluate("navigator.serviceWorker.ready.then((r) => r.pushManager.getSubscription())") is None; c.close()

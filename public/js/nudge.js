@@ -3,11 +3,11 @@
 // After a no it waits longer each time, and after four it stops asking. Doing the thing ends it at once.
 import { icon, face, store, phoneOS, plural } from "./ui.js";
 
-export const who = { me: () => null, site: false };                                       // filled in by app.js: is there a profile, and is this the website rather than the app
+export const who = { me: () => null, site: false, bell: () => false, ask: () => "" };                                       // filled in by app.js: is there a profile, and is this the website rather than the app
 const WAIT = [0, 1, 3, 7], REST = 3, today = () => Math.floor((Date.now() + 36e5) / 864e5), get = () => store.get("nudge", {}), put = (x) => store.set("nudge", { ...get(), ...x });
 const times = (k) => get()[k] || { n: 0, at: 0 }, due = (k) => times(k).n < WAIT.length && today() - times(k).at >= WAIT[times(k).n];
 export const asked = (k) => { if (times(k).at !== today()) put({ [k]: { n: times(k).n + 1, at: today() } }); };
-const wants = { join: () => !who.me(), app: () => who.site && phoneOS !== "other" && !get().got };
+const wants = { bell: () => who.bell(), join: () => !who.me(), app: () => who.site && phoneOS !== "other" && !get().got };
 export const got = () => put({ got: 1 });                                                  // downloaded: enough about the app
 export const rest = (k) => put({ [`${k}Off`]: today() });                                  // the strip was put away
 
@@ -26,18 +26,18 @@ export function appHTML(install, asking) {
 export const steps = () => `${shut}<img class="app" src="/icon.svg" alt=""><h1>Now install it</h1><ol><li>Open Nod.apk when it's down, from your notifications or Downloads</li><li>If your phone asks, allow your browser to install apps</li><li>Tap Install, then Open</li></ol><p class="fine">Your phone may ask if you're sure. It does that for any app from outside the Play Store. Nothing downloading? Open nodpicks.pages.dev in Chrome and try there.</p><button class="btn quiet" data-do="shut">Got it</button>`;
 
 // what is new, said once to whoever knew Nod before it. Change NEWS and the words, and it is said again.
-const NEWS = 3; export const known = () => store.set("news", NEWS);
+const NEWS = 4; export const known = () => store.set("news", NEWS);
 export function news() {
   if (store.get("news", 0) >= NEWS) return ""; known(); put({ day: today() });
   store.set("marks", ["build", "people", "slips"]);
-  return `${shut}<h1>Nod has changed</h1><p class="quiet">Same picks. Easier to get around.</p>${why([["tailor", "Build", "Tailor and Climb, together in one place"], ["people", "People", "The feed, your chats and groups, and who picks best"], ["slips", "Slips", "What used to be History"], ["sound", "A little music", "Very quiet. The button at the top turns it off"]])}<button class="btn" data-do="shut">Show me</button>`;
+  return `${shut}<h1>New in Nod</h1><p class="quiet">You asked, it's here.</p>${why([["reply", "Answer a message", "Pull it to the right. Hold it to react"], ["chat", "Write to anyone", "No need to follow them first"], ["camera", "Your picture and name", "Change both under You"], ["tailor", "More say in Tailor", "How many matches, or the odds of each"], ["music", "Seven pieces of music", "The button at the top"]])}<button class="btn" data-do="shut">Let me see</button><div class="links"><button class="link" data-do="guide">Show me round</button></div>`;
 }
 
 /* ---------- when ---------- */
 // a quiet moment: the one asked least goes first
 export function next(install) {
-  if (get().day === today()) return null; const k = ["join", "app"].filter((x) => wants[x]() && due(x)).sort((a, b) => times(a).n - times(b).n)[0]; if (!k) return null;
-  put({ day: today() }); asked(k); return k === "join" ? [join()] : [appHTML(install, true), "phone"];
+  if (get().day === today()) return null; const k = ["bell", "join", "app"].filter((x) => wants[x]() && due(x)).sort((a, b) => times(a).n - times(b).n)[0]; if (!k) return null;
+  put({ day: today() }); asked(k); return k === "bell" ? [who.ask()] : k === "join" ? [join()] : [appHTML(install, true), "phone"];
 }
 // right after a slip is saved without a profile: the best reason there is. The first time, and again a few days on.
 export function saved() { if (!wants.join() || !due("saved")) return null; put({ day: today() }); asked("saved"); return join(true); }

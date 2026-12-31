@@ -162,15 +162,20 @@ def main():
             g = phone(BOARD, user_agent=ua); g.click("#getapp"); g.wait_for_selector("#sheet[open]"); assert word in g.inner_text("#sheet"); g.wait_for_timeout(300); snap(g, f"get-{word[:4]}"); g.keyboard.press("Escape"); assert not g.locator("#sheet[open]").count(); g.click(".getbox button"); g.wait_for_selector("#sheet[open]"); g.mouse.click(195, 20); assert not g.locator("#sheet[open]").count()
         g = phone(BOARD, app=True); assert not g.locator("a[href='/nod.apk'], .getbox").count(); g.click("#you"); assert "Get the app" not in g.inner_text("main"); g.click("#getapp"); g.wait_for_timeout(200); assert "One pick for every match" in g.evaluate("navigator.clipboard.readText()")
 
-        # the guide: once, skippable, there again when asked for; never in front of a slip someone sent
-        g = phone(BOARD, new=True); g.wait_for_selector("#guide[open]"); g.click("text=Skip"); assert g.locator("[data-do=guide-join]").count(), "skipping lands on the profile, once"; g.click("#guide >> text=Not now"); assert not g.locator("#guide[open]").count(); g.reload(); g.wait_for_selector(".hero"); g.wait_for_timeout(300); assert not g.locator("#guide[open]").count()
-        g.click("#you"); g.click("[data-do=guide]"); [g.click("[data-do=guide-next]") for _ in range(4)]; g.click("[data-do=guide-join]"); g.wait_for_selector("#sheet[open] form")
-        for size in ((320, 568), (844, 390), (1440, 900)):
-            g = phone(BOARD, new=True, size=size)
-            for i in range(5): g.wait_for_timeout(350); snap(g, f"guide-{size[0]}-{i}"); r = g.locator("#guide .foot .btn").first.bounding_box(); assert r["y"] + r["height"] <= size[1], "the guide's button is on the screen"; i < 4 and g.click("[data-do=guide-next]")
+        # the tour: offered once, skipped with one tap anywhere, there again when asked for; never in front of a slip someone sent. It lights up the real thing each time
+        g = phone(BOARD, new=True); g.wait_for_selector("#guide[open] >> text=Welcome to Nod"); g.click("#guide >> text=Skip"); assert not g.locator("#guide[open]").count(); g.reload(); g.wait_for_selector(".hero"); g.wait_for_timeout(300); assert not g.locator("#guide[open]").count()
+        g.click("#you"); g.click("[data-do=guide]"); g.click("[data-do=guide-next]"); g.wait_for_selector(".card_"); [g.click("[data-do=guide-next]") or g.wait_for_timeout(500) for _ in range(2)]; g.click("[data-do=guide-back]"); g.wait_for_timeout(400); assert g.inner_text(".far_ span").startswith("2 of"); g.click(".card_ [data-do=guide-end]"); assert not g.locator("#guide[open]").count(); g.wait_for_timeout(300); assert g.url.endswith("#/today")
+        for size in ((390, 844), (320, 568), (844, 390), (1440, 900)):
+            g = phone(BOARD, new=True, size=size); g.wait_for_selector("#guide[open]"); snap(g, f"tour-{size[0]}-0"); names = []
+            for i in range(20):
+                b = g.locator("[data-do=guide-next]"); 
+                if not b.count(): break
+                b.click(); g.wait_for_timeout(900); r = g.locator("#guide .foot .btn").last.bounding_box(); assert r["y"] >= 0 and r["y"] + r["height"] <= size[1] + 1, ("the button is on the screen", size, i, r); snap(g, f"tour-{size[0]}-{i + 1}")
+                if g.locator(".spot").count(): z, c = g.locator(".spot").bounding_box(), g.locator(".card_").bounding_box(); names.append(g.inner_text(".card_ h1")); assert z["height"] > 8 and z["y"] < size[1] and z["x"] >= 0 and z["x"] + z["width"] <= size[0] + 1, (names[-1], size, z)
+            assert len(names) >= 12 and len(set(names)) == len(names), names; g.click("[data-do=guide-join]"); g.wait_for_selector("#sheet[open] form")
 
         # what is new: once, to those who knew Nod before, never on top of the guide
-        g = phone(BOARD); g.evaluate("localStorage.setItem('nod.news', '0')"); g.add_init_script("window.old = 1"); g.reload(); g.wait_for_selector("#sheet[open] >> text=Nod has changed"); snap(g, "news"); g.click("#sheet .btn"); assert not g.locator("#sheet[open]").count(); g.wait_for_timeout(200); assert g.locator("nav a[data-new]").count() == 3; g.click("nav a[data-place='3']"); g.wait_for_timeout(300); assert g.locator("nav a[data-new]").count() == 2; g.reload(); g.wait_for_timeout(1800); assert not g.locator("#sheet[open]").count()
+        g = phone(BOARD); g.evaluate("localStorage.setItem('nod.news', '0')"); g.add_init_script("window.old = 1"); g.reload(); g.wait_for_selector("#sheet[open] >> text=New in Nod"); snap(g, "news"); g.click("#sheet .btn"); assert not g.locator("#sheet[open]").count(); g.wait_for_timeout(200); assert g.locator("nav a[data-new]").count() == 3; g.click("nav a[data-place='3']"); g.wait_for_timeout(300); assert g.locator("nav a[data-new]").count() == 2; g.reload(); g.wait_for_timeout(1800); assert not g.locator("#sheet[open]").count()
 
         # the nudges. A profile: at the top, on a strip that can be put away, after a saved slip, and in a quiet moment, once a day. The app: only on the website, only on a phone, never again once downloaded
         droid, state = "Mozilla/5.0 (Linux; Android 14) Chrome/130 Mobile", lambda g: g.evaluate("JSON.parse(localStorage['nod.nudge'] || '{}')"); ago = lambda g, **k: (g.evaluate("(x) => localStorage.setItem('nod.nudge', JSON.stringify(x))", k), g.reload(), g.wait_for_selector(".hero"))

@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS tries (k TEXT NOT NULL, at INTEGER NOT NULL);
 CREATE INDEX IF NOT EXISTS tries_k ON tries (k, at);
 -- A nod: "I like this slip". Messages between two people (people/folk.js). And what somebody reported to the owner.
 CREATE TABLE IF NOT EXISTS nods (slip TEXT NOT NULL, user INTEGER NOT NULL, made INTEGER NOT NULL, PRIMARY KEY (slip, user)) WITHOUT ROWID;
-CREATE TABLE IF NOT EXISTS msgs (id INTEGER PRIMARY KEY, a INTEGER NOT NULL, b INTEGER NOT NULL, text TEXT NOT NULL, slip TEXT, made INTEGER NOT NULL, seen INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS msgs (id INTEGER PRIMARY KEY, a INTEGER NOT NULL, b INTEGER NOT NULL, text TEXT NOT NULL, slip TEXT, made INTEGER NOT NULL, seen INTEGER NOT NULL DEFAULT 0, re INTEGER);
 CREATE INDEX IF NOT EXISTS msgs_ab ON msgs (a, b, id);
 CREATE INDEX IF NOT EXISTS msgs_b ON msgs (b, seen);
 CREATE TABLE IF NOT EXISTS reports (a INTEGER NOT NULL, b INTEGER NOT NULL, why TEXT NOT NULL, said TEXT NOT NULL, made INTEGER NOT NULL, done INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (a, b)) WITHOUT ROWID;
@@ -36,7 +36,12 @@ CREATE TABLE IF NOT EXISTS desk (token TEXT PRIMARY KEY, phone TEXT NOT NULL, ma
 CREATE TABLE IF NOT EXISTS rooms (id TEXT PRIMARY KEY, name TEXT NOT NULL, owner INTEGER, link TEXT NOT NULL UNIQUE, made INTEGER NOT NULL) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS seats (room TEXT NOT NULL, user INTEGER NOT NULL, made INTEGER NOT NULL, seen INTEGER NOT NULL DEFAULT 0, told INTEGER NOT NULL DEFAULT 0, toldat INTEGER NOT NULL DEFAULT 0, quiet INTEGER NOT NULL DEFAULT 0, gone INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (room, user)) WITHOUT ROWID;
 CREATE INDEX IF NOT EXISTS seats_user ON seats (user);
-CREATE TABLE IF NOT EXISTS lines (id INTEGER PRIMARY KEY, room TEXT NOT NULL, a INTEGER NOT NULL, text TEXT NOT NULL, slip TEXT, kind TEXT NOT NULL DEFAULT '', made INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS lines (id INTEGER PRIMARY KEY, room TEXT NOT NULL, a INTEGER NOT NULL, text TEXT NOT NULL, slip TEXT, kind TEXT NOT NULL DEFAULT '', made INTEGER NOT NULL, re INTEGER);
 CREATE INDEX IF NOT EXISTS lines_room ON lines (room, id);
 -- A chat somebody deleted for themselves: nothing up to this message is shown to them again. The other person keeps theirs.
 CREATE TABLE IF NOT EXISTS wipes (user INTEGER NOT NULL, other INTEGER NOT NULL, upto INTEGER NOT NULL, PRIMARY KEY (user, other)) WITHOUT ROWID;
+-- `re` on a message or a line: the one it answers. What people feel about one (k: m for a message, l for a line in a group).
+CREATE TABLE IF NOT EXISTS feels (k TEXT NOT NULL, msg INTEGER NOT NULL, user INTEGER NOT NULL, e TEXT NOT NULL, PRIMARY KEY (k, msg, user)) WITHOUT ROWID;
+-- A picture instead of the dots: small, made on the phone. And the names people had before: for sixty days nobody else can take one, and it still leads to them.
+CREATE TABLE IF NOT EXISTS pics (user INTEGER PRIMARY KEY, data TEXT NOT NULL, made INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS olds (key TEXT PRIMARY KEY, user INTEGER NOT NULL, made INTEGER NOT NULL) WITHOUT ROWID;

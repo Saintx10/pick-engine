@@ -68,12 +68,34 @@ export function morning(b) {
   const one = f?.legs?.length ? `${f.legs.map(line).join(" and ")} at ${odds(f.odds)}` : "", many = six ? (six === 6 ? "The Six" : `${six} for The Six`) : "";
   return { fifty: one && { title: "One Fifty is ready", body: `${one}.` }, six: many && { title: "The Six is ready", body: six === 6 ? "Six picks for today. Tap to see them." : `Only ${six} good enough today.` }, both: one && many ? { title: "Today's picks are ready", body: `One Fifty: ${one}. ${six === 6 ? "The Six is in too." : `The Six has ${six} today.`}` } : null };
 }
+// THE DAY'S RHYTHM: up to four moments, each once a day and never between ten at night and eight in the morning.
+//   picks: they are ready   soon: the first of The Six is about to start   night: what is still to play, and what people saved   done: how The Six ended
+const once = async (env, k, day) => !!(await env.DB.prepare("INSERT INTO marks (k, v) VALUES (?, ?) ON CONFLICT (k) DO UPDATE SET v = excluded.v WHERE marks.v != excluded.v").bind(k, day).run()).meta.changes;
+const F = "instr(s.prefs, 'fifty') > 0", S = "instr(s.prefs, 'six') > 0", N = "instr(s.prefs, 'news') > 0", put = (env, say, where) => env.DB.prepare(`INSERT INTO outbox (sub, say, made) SELECT s.id, ?, ? FROM subs s WHERE ${where}`).bind(JSON.stringify({ tag: "today", url: "/#/today", ...say }), now());
+// how a finished day of The Six went, said as it is
+export function ended(r, day) {
+  const d = r?.days?.find((x) => x.day === day), by = new Map([...(d?.picks || []), ...(d?.more || [])].map((p) => [p.id, p])), res = (d?.six || []).map((id) => by.get(id)?.result); if (!res.length || res.some((x) => !x)) return null;
+  const real = res.filter((x) => x !== "void").length, won = res.filter((x) => x === "won").length; if (!real) return null;
+  return { won, real, title: won === real ? `The Six: all ${real} landed` : `The Six: ${won} of ${real} landed`, body: won === real ? "A clean sheet. See how each one went." : "All finished. See how each one went." };
+}
 export async function daily(env, t = now()) {
-  const at = lagos(t), day = at.toISOString().slice(0, 10); if (at.getUTCHours() < 8 || at.getUTCHours() >= 22) return; const m = await env.DB.prepare("SELECT v FROM marks WHERE k = 'daily'").first(); if (m?.v === day) return;
-  const b = await file(env, "board.json"); if (b?.day !== day || !b.features || (!b.features.fifty && !b.features.six?.length)) return;
-  const w = await env.DB.prepare("INSERT INTO marks (k, v) VALUES ('daily', ?) ON CONFLICT (k) DO UPDATE SET v = excluded.v WHERE marks.v != excluded.v").bind(day).run(); if (!w.meta.changes) return;
-  const x = morning(b), F = "instr(s.prefs, 'fifty') > 0", S = "instr(s.prefs, 'six') > 0", put = (say, where) => env.DB.prepare(`INSERT INTO outbox (sub, say, made) SELECT s.id, ?, ? FROM subs s WHERE ${where}`).bind(JSON.stringify({ ...say, tag: "today", url: "/#/today" }), now());
-  const jobs = x.both ? [put(x.both, `${F} AND ${S}`), put(x.fifty, `${F} AND NOT ${S}`), put(x.six, `${S} AND NOT ${F}`)] : x.fifty ? [put(x.fifty, F)] : [put(x.six, S)]; await env.DB.batch(jobs);
+  const at = lagos(t), h = at.getUTCHours(), day = at.toISOString().slice(0, 10), was = lagos(t - DAY).toISOString().slice(0, 10); if (h < 8 || h >= 22) return; const m = Object.fromEntries((await env.DB.prepare("SELECT k, v FROM marks WHERE k IN ('daily', 'soon', 'night', 'done')").all()).results.map((x) => [x.k, x.v]));
+  if (m.daily === day && m.soon === day && m.night === day && m.done === day) return;
+  const b = await file(env, "board.json"), on = b?.day === day && b.features && (b.features.fifty || b.features.six?.length); let last = null; if (m.done !== day) last = await file(env, "results.json");
+  if (on && m.daily !== day) {
+    if (!await once(env, "daily", day)) return; const x = morning(b), y = (!m.done || m.done < was) && ended(last, was); if (y) { await once(env, "done", was); for (const k of ["both", "six"]) if (x[k]) x[k].body = `Yesterday ${y.won} of ${y.real} landed. ${x[k].body}`; }
+    return void await env.DB.batch(x.both ? [put(env, x.both, `${F} AND ${S}`), put(env, x.fifty, `${F} AND NOT ${S}`), put(env, x.six, `${S} AND NOT ${F}`)] : x.fifty ? [put(env, x.fifty, F)] : [put(env, x.six, S)]);
+  }
+  // an hour or less before the first of The Six, unless the day's picks were only just announced
+  const by = new Map((b?.picks || []).map((p) => [p.id, p])), six = on ? (b.features.six || []).map((l) => ({ l, p: by.get(l.id) })).filter((x) => x.p).sort((x, y) => Date.parse(x.p.kickoff) - Date.parse(y.p.kickoff)) : [], left = six[0] ? (Date.parse(six[0].p.kickoff) - t) / 6e4 : 0;
+  if (m.soon !== day && left > 10 && left <= 60 && h >= 9 && await once(env, "soon", day)) return void await put(env, { title: `First of The Six at ${six[0].p.kickoff.slice(11, 16)}`, body: `${brief(six[0].p, six[0].l.say)} (${names(six[0].p).join(" v ")}). ${six.length > 1 ? "Last look before it starts." : ""}`.trim() }, S).run();
+  // the evening: what is still to come tonight, and what people are on
+  if (m.night !== day && h >= 18 && h < 21 && await once(env, "night", day)) {
+    const play = (b?.day === day ? b.picks : []).filter((p) => Date.parse(p.kickoff) > t + 20 * 6e4).length, slips = (await env.DB.prepare("SELECT count(*) n, count(DISTINCT s.user) u FROM slips s JOIN users u ON u.id = s.user WHERE u.hidden = 0 AND s.day = ? AND s.proved = 1").bind(day).first()) || {};
+    if (play >= 3) return void await put(env, { tag: "night", title: `${play} matches still to play tonight`, body: slips.u > 1 ? `${slips.u} people have saved slips today. See what they're on, or say your odds and get one.` : "Say your odds and Nod makes you a slip.", url: slips.u > 1 ? "/#/people" : "/#/tailor" }, N).run();
+  }
+  // how it ended: as soon as it is known, today's or last night's
+  if (h >= 9) for (const d of [day, was]) if (!m.done || m.done < d) { const x = ended(last, d); if (x && await once(env, "done", d)) return void await put(env, { tag: "done", title: x.title, body: x.body, url: "/#/today" }, S).run(); }
 }
 
 // Cloudflare's alarm knocks every five minutes (alarm/index.js). Anyone may knock; results are read at most once a minute; what is waiting
@@ -82,6 +104,6 @@ export async function daily(env, t = now()) {
 export async function tick(env) {
   const t = now(), w = await env.DB.prepare("SELECT v FROM marks WHERE k = 'wake'").first(), wake = !!w && t - w.v < 5.4 * 6e4, go = await env.DB.prepare("INSERT INTO marks (k, v) VALUES ('tick', ?1) ON CONFLICT (k) DO UPDATE SET v = excluded.v WHERE CAST(marks.v AS INTEGER) < ?2").bind(String(t), t - (env.TRY ? 0 : 55e3)).run(); if (!go.meta.changes) return { busy: true, wake, sent: await drain(env) };
   await settle(env, (await env.DB.prepare("SELECT id, user, day, made, odds, legs, proved, state FROM slips WHERE state = 'open' ORDER BY made DESC LIMIT 300").all()).results); await daily(env); await watchman(env).catch((e) => console.error(e)); const sent = await drain(env);
-  if (lagos(t).getUTCMinutes() < 5) await env.DB.batch(["DELETE FROM notes WHERE made < ?1", "DELETE FROM watch WHERE slip IN (SELECT id FROM slips WHERE state != 'open' AND made < ?1 + 1728000000)", "DELETE FROM slips WHERE user IS NULL AND made < ?1 - 2592000000", "DELETE FROM msgs WHERE made < ?1 - 12960000000", OLD, "DELETE FROM nods WHERE slip NOT IN (SELECT id FROM slips) AND made < ?1", "DELETE FROM problems WHERE last < ?1"].map((q) => env.DB.prepare(q).bind(t - 30 * DAY)));
+  if (lagos(t).getUTCMinutes() < 5) await env.DB.batch(["DELETE FROM notes WHERE made < ?1", "DELETE FROM watch WHERE slip IN (SELECT id FROM slips WHERE state != 'open' AND made < ?1 + 1728000000)", "DELETE FROM slips WHERE user IS NULL AND made < ?1 - 2592000000", "DELETE FROM msgs WHERE made < ?1 - 12960000000", OLD, "DELETE FROM feels WHERE (k = 'm' AND msg NOT IN (SELECT id FROM msgs)) OR (k = 'l' AND msg NOT IN (SELECT id FROM lines)) OR ?1 < 0", "DELETE FROM olds WHERE made < ?1 - 2592000000", "DELETE FROM nods WHERE slip NOT IN (SELECT id FROM slips) AND made < ?1", "DELETE FROM problems WHERE last < ?1"].map((q) => env.DB.prepare(q).bind(t - 30 * DAY)));
   return { sent, wake };
 }
