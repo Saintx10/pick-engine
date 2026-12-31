@@ -154,7 +154,8 @@
       "Home (+4.5)"
      ],
      "odds": 1.15,
-     "weight": 227
+     "weight": 227,
+     "result": "won"
     },
     {
      "bet": "full.spread.home.3.5",
@@ -166,7 +167,8 @@
       "Home (+3.5)"
      ],
      "odds": 1.15,
-     "weight": 267
+     "weight": 267,
+     "result": "won"
     },
     {
      "bet": "full.spread.home.2.5",
@@ -178,7 +180,8 @@
       "Home (+2.5)"
      ],
      "odds": 1.17,
-     "weight": 288
+     "weight": 288,
+     "result": "won"
     },
     {
      "bet": "full.win.home",
@@ -190,7 +193,8 @@
       "Home"
      ],
      "odds": 1.24,
-     "weight": 330
+     "weight": 330,
+     "result": "won"
     },
     {
      "bet": "full.spread.home.1.5",
@@ -202,7 +206,8 @@
       "Home (+1.5)"
      ],
      "odds": 1.21,
-     "weight": 330
+     "weight": 330,
+     "result": "won"
     },
     {
      "bet": "full.spread.home.-1.5",
@@ -214,7 +219,8 @@
       "Home (-1.5)"
      ],
      "odds": 1.26,
-     "weight": 352
+     "weight": 352,
+     "result": "won"
     },
     {
      "bet": "h1.spread.home.-1.5",
@@ -226,7 +232,8 @@
       "Home (-1.5)"
      ],
      "odds": 1.49,
-     "weight": 548
+     "weight": 548,
+     "result": "lost"
     },
     {
      "bet": "h1.spread.home.-2.5",
@@ -238,7 +245,8 @@
       "Home (-2.5)"
      ],
      "odds": 1.56,
-     "weight": 633
+     "weight": 633,
+     "result": "lost"
     }
    ],
    "sides": [
@@ -288,14 +296,15 @@
     ],
     "a": []
    },
-   "result": null,
-   "final": null,
+   "result": "won",
+   "final": "115-97",
    "made": "2026-12-30T14:10+01:00",
    "before": [
     {
      "bet": "h1.spread.home.-3.5",
      "say": "Pistons -3.5, first half",
-     "odds": 1.72
+     "odds": 1.72,
+     "result": "lost"
     }
    ],
    "picked_before": "Pistons -1.5"
