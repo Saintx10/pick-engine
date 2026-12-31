@@ -976,7 +976,8 @@
       "Away (+17.5)"
      ],
      "odds": 1.18,
-     "weight": 153
+     "weight": 153,
+     "result": "won"
     },
     {
      "bet": "full.spread.away.16.5",
@@ -988,7 +989,8 @@
       "Away (+16.5)"
      ],
      "odds": 1.21,
-     "weight": 171
+     "weight": 171,
+     "result": "won"
     },
     {
      "bet": "full.spread.away.15.5",
@@ -1000,7 +1002,8 @@
       "Away (+15.5)"
      ],
      "odds": 1.24,
-     "weight": 208
+     "weight": 208,
+     "result": "won"
     },
     {
      "bet": "full.spread.away.13.5",
@@ -1012,7 +1015,8 @@
       "Away (+13.5)"
      ],
      "odds": 1.3,
-     "weight": 247
+     "weight": 247,
+     "result": "won"
     },
     {
      "bet": "full.spread.away.12.5",
@@ -1024,7 +1028,8 @@
       "Away (+12.5)"
      ],
      "odds": 1.33,
-     "weight": 271
+     "weight": 271,
+     "result": "won"
     },
     {
      "bet": "full.spread.away.11.5",
@@ -1036,7 +1041,8 @@
       "Away (+11.5)"
      ],
      "odds": 1.38,
-     "weight": 303
+     "weight": 303,
+     "result": "won"
     }
    ],
    "sides": [
@@ -1087,34 +1093,39 @@
      }
     ]
    },
-   "result": null,
-   "final": null,
+   "result": "won",
+   "final": "123-117",
    "made": "2026-12-30T14:10+01:00",
    "before": [
     {
      "bet": "full.spread.home.9.5",
      "say": "Suns +9.5",
-     "odds": 1.23
+     "odds": 1.23,
+     "result": "won"
     },
     {
      "bet": "full.spread.home.8.5",
      "say": "Suns +8.5",
-     "odds": 1.26
+     "odds": 1.26,
+     "result": "won"
     },
     {
      "bet": "full.spread.home.7.5",
      "say": "Suns +7.5",
-     "odds": 1.28
+     "odds": 1.28,
+     "result": "won"
     },
     {
      "bet": "h1.spread.home.0.5",
      "say": "Suns +0.5, first half",
-     "odds": 1.65
+     "odds": 1.65,
+     "result": "lost"
     },
     {
      "bet": "h1.spread.home.-0.5",
      "say": "Suns -0.5, first half",
-     "odds": 1.73
+     "odds": 1.73,
+     "result": "lost"
     }
    ],
    "picked_before": "76ers +13.5"
@@ -1165,7 +1176,8 @@
       "Away (+9.5)"
      ],
      "odds": 1.13,
-     "weight": 186
+     "weight": 186,
+     "result": "won"
     },
     {
      "bet": "full.spread.away.8.5",
@@ -1177,7 +1189,8 @@
       "Away (+8.5)"
      ],
      "odds": 1.14,
-     "weight": 211
+     "weight": 211,
+     "result": "won"
     },
     {
      "bet": "full.spread.away.7.5",
@@ -1189,7 +1202,8 @@
       "Away (+7.5)"
      ],
      "odds": 1.16,
-     "weight": 239
+     "weight": 239,
+     "result": "won"
     },
     {
      "bet": "full.spread.away.6.5",
@@ -1201,7 +1215,8 @@
       "Away (+6.5)"
      ],
      "odds": 1.19,
-     "weight": 270
+     "weight": 270,
+     "result": "won"
     },
     {
      "bet": "full.spread.away.5.5",
@@ -1213,7 +1228,8 @@
       "Away (+5.5)"
      ],
      "odds": 1.23,
-     "weight": 301
+     "weight": 301,
+     "result": "won"
     },
     {
      "bet": "full.spread.away.4.5",
@@ -1225,7 +1241,8 @@
       "Away (+4.5)"
      ],
      "odds": 1.27,
-     "weight": 352
+     "weight": 352,
+     "result": "won"
     },
     {
      "bet": "h1.spread.away.0.5",
@@ -1237,7 +1254,8 @@
       "Away (+0.5)"
      ],
      "odds": 1.53,
-     "weight": 548
+     "weight": 548,
+     "result": "won"
     },
     {
      "bet": "h1.spread.away.-1.5",
@@ -1249,7 +1267,8 @@
       "Away (-1.5)"
      ],
      "odds": 1.73,
-     "weight": 662
+     "weight": 662,
+     "result": "won"
     },
     {
      "bet": "h1.spread.away.-0.5",
@@ -1261,7 +1280,8 @@
       "Away (-0.5)"
      ],
      "odds": 1.62,
-     "weight": 662
+     "weight": 662,
+     "result": "won"
     }
    ],
    "sides": [
@@ -1316,34 +1336,39 @@
      }
     ]
    },
-   "result": null,
-   "final": null,
+   "result": "won",
+   "final": "111-115",
    "made": "2026-12-30T14:10+01:00",
    "before": [
     {
      "bet": "full.spread.away.-1.5",
      "say": "Knicks -1.5",
-     "odds": 1.53
+     "odds": 1.53,
+     "result": "won"
     },
     {
      "bet": "full.win.away",
      "say": "Knicks to win",
-     "odds": 1.47
+     "odds": 1.47,
+     "result": "won"
     },
     {
      "bet": "full.spread.away.-2.5",
      "say": "Knicks -2.5",
-     "odds": 1.62
+     "odds": 1.62,
+     "result": "won"
     },
     {
      "bet": "full.spread.away.-3.5",
      "say": "Knicks -3.5",
-     "odds": 1.72
+     "odds": 1.72,
+     "result": "won"
     },
     {
      "bet": "full.spread.away.-4.5",
      "say": "Knicks -4.5",
-     "odds": 1.81
+     "odds": 1.81,
+     "result": "lost"
     }
    ],
    "picked_before": "Knicks to win"
@@ -1912,7 +1937,7 @@
     "pick": "Away (+9.5)"
    },
    "firm": true,
-   "odds": 1.82,
+   "odds": 1.85,
    "odds_made": 1.82,
    "why": [
     "46 of 64 similar games went this way"
@@ -1935,7 +1960,7 @@
       "hcp=-9.5",
       "Away (+9.5)"
      ],
-     "odds": 1.82,
+     "odds": 1.85,
      "weight": 469
     },
     {
@@ -1947,7 +1972,7 @@
       "hcp=-8.5",
       "Away (+8.5)"
      ],
-     "odds": 1.87,
+     "odds": 1.9,
      "weight": 489
     },
     {
@@ -1959,7 +1984,7 @@
       "hcp=-5.5",
       "Away (+5.5)"
      ],
-     "odds": 1.86,
+     "odds": 1.87,
      "weight": 520
     },
     {
@@ -1983,7 +2008,7 @@
       "total=19.5",
       "Over 19.5"
      ],
-     "odds": 1.8,
+     "odds": 1.82,
      "weight": 541
     },
     {
@@ -2007,7 +2032,7 @@
       "total=29.5",
       "Under 29.5"
      ],
-     "odds": 1.84,
+     "odds": 1.87,
      "weight": 604
     },
     {
@@ -2193,5 +2218,5 @@
   }
  ],
  "made": "2026-12-30T00:00+01:00",
- "priced": "2026-12-31T03:30+01:00"
+ "priced": "2026-12-31T06:00+01:00"
 }
