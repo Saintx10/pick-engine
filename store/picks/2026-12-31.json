@@ -21,7 +21,36 @@
     "bet": "full.spread.away.4.5",
     "say": "USC +4.5",
     "odds": 1.74
+   },
+   {
+    "id": "401910233",
+    "bet": "full.spread.home.7.5",
+    "say": "Thunder +7.5",
+    "odds": 1.31
+   },
+   {
+    "id": "401910229",
+    "bet": "full.spread.away.11.5",
+    "say": "Magic +11.5",
+    "odds": 1.32
+   },
+   {
+    "id": "401910234",
+    "bet": "full.spread.away.7.5",
+    "say": "Knicks +7.5",
+    "odds": 1.31
    }
-  ]
+  ],
+  "fifty": {
+   "legs": [
+    {
+     "id": "401910233",
+     "bet": "h1.spread.home.1.5",
+     "say": "Thunder +1.5, first half",
+     "odds": 1.63
+    }
+   ],
+   "odds": 1.63
+  }
  }
 }

@@ -1420,7 +1420,8 @@
       "Over 1.5"
      ],
      "odds": 1.2,
-     "weight": 200
+     "weight": 200,
+     "result": "won"
     }
    ],
    "sides": [
@@ -1487,14 +1488,15 @@
      }
     ]
    },
-   "result": null,
-   "final": null,
+   "result": "lost",
+   "final": "3-1",
    "made": "2026-12-30T14:10+01:00",
    "before": [
     {
      "bet": "reg.away.over.2.5",
      "say": "Kraken over 2.5 goals in normal time",
-     "odds": 1.56
+     "odds": 1.56,
+     "result": "lost"
     }
    ],
    "picked_before": "Kraken over 2.5 goals in normal time"
@@ -1700,7 +1702,8 @@
       "Away (+7.5)"
      ],
      "odds": 1.22,
-     "weight": 375
+     "weight": 375,
+     "result": "won"
     },
     {
      "bet": "full.spread.away.6.5",
@@ -1712,7 +1715,8 @@
       "Away (+6.5)"
      ],
      "odds": 1.25,
-     "weight": 398
+     "weight": 398,
+     "result": "won"
     },
     {
      "bet": "full.spread.away.5.5",
@@ -1724,7 +1728,8 @@
       "Away (+5.5)"
      ],
      "odds": 1.29,
-     "weight": 445
+     "weight": 445,
+     "result": "won"
     },
     {
      "bet": "full.spread.away.3.5",
@@ -1736,7 +1741,8 @@
       "Away (+3.5)"
      ],
      "odds": 1.39,
-     "weight": 548
+     "weight": 548,
+     "result": "won"
     },
     {
      "bet": "full.spread.away.4.5",
@@ -1748,7 +1754,8 @@
       "Away (+4.5)"
      ],
      "odds": 1.34,
-     "weight": 548
+     "weight": 548,
+     "result": "won"
     },
     {
      "bet": "full.spread.away.2.5",
@@ -1760,7 +1767,8 @@
       "Away (+2.5)"
      ],
      "odds": 1.44,
-     "weight": 548
+     "weight": 548,
+     "result": "won"
     }
    ],
    "sides": [
@@ -1810,34 +1818,39 @@
     ],
     "a": []
    },
-   "result": null,
-   "final": null,
+   "result": "won",
+   "final": "106-105",
    "made": "2026-12-30T14:10+01:00",
    "before": [
     {
      "bet": "h1.spread.away.-0.5",
      "say": "Rockets -0.5, first half",
-     "odds": 1.53
+     "odds": 1.53,
+     "result": "lost"
     },
     {
      "bet": "h1.spread.away.-1.5",
      "say": "Rockets -1.5, first half",
-     "odds": 1.63
+     "odds": 1.63,
+     "result": "lost"
     },
     {
      "bet": "h1.spread.away.-2.5",
      "say": "Rockets -2.5, first half",
-     "odds": 1.74
+     "odds": 1.74,
+     "result": "lost"
     },
     {
      "bet": "h1.spread.away.-3.5",
      "say": "Rockets -3.5, first half",
-     "odds": 1.87
+     "odds": 1.87,
+     "result": "lost"
     },
     {
      "bet": "full.spread.away.1.5",
      "say": "Rockets +1.5",
-     "odds": 1.31
+     "odds": 1.31,
+     "result": "won"
     }
    ],
    "picked_before": "Rockets +1.5"
@@ -1912,6 +1925,183 @@
    "result": null,
    "final": null,
    "made": "2026-12-31T05:31+01:00"
+  },
+  {
+   "id": "401910226",
+   "sport": "basketball",
+   "kickoff": "2026-12-31T19:00+01:00",
+   "league": "NBA",
+   "slug": "basketball/nba",
+   "home": "Charlotte Hornets",
+   "away": "San Antonio Spurs",
+   "side_h": "NBA:30",
+   "side_a": "NBA:24",
+   "short_h": "Hornets",
+   "short_a": "Spurs",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+   "bo": null,
+   "pick": "Spurs -1.5",
+   "bet": "full.spread.away.-1.5",
+   "about": "handicap",
+   "market": {
+    "id": "223",
+    "line": "hcp=1.5",
+    "pick": "Away (-1.5)"
+   },
+   "firm": true,
+   "odds": 1.31,
+   "odds_made": 1.31,
+   "why": [
+    "Spurs won 9 of the last 10",
+    "Bookmakers agree",
+    "40 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:73720140",
+   "site_path": "USA/NBA/Charlotte_Hornets_vs_San_Antonio_Spurs/sr:match:73720140",
+   "claims": [
+    {
+     "bet": "full.spread.away.5.5",
+     "say": "Spurs +5.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-5.5",
+      "Away (+5.5)"
+     ],
+     "odds": 1.13,
+     "weight": 330
+    },
+    {
+     "bet": "full.spread.away.4.5",
+     "say": "Spurs +4.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-4.5",
+      "Away (+4.5)"
+     ],
+     "odds": 1.15,
+     "weight": 334
+    },
+    {
+     "bet": "full.spread.away.3.5",
+     "say": "Spurs +3.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-3.5",
+      "Away (+3.5)"
+     ],
+     "odds": 1.18,
+     "weight": 365
+    },
+    {
+     "bet": "full.spread.away.2.5",
+     "say": "Spurs +2.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-2.5",
+      "Away (+2.5)"
+     ],
+     "odds": 1.2,
+     "weight": 421
+    },
+    {
+     "bet": "full.spread.away.1.5",
+     "say": "Spurs +1.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-1.5",
+      "Away (+1.5)"
+     ],
+     "odds": 1.24,
+     "weight": 434
+    },
+    {
+     "bet": "full.win.away",
+     "say": "Spurs to win",
+     "about": "win",
+     "market": [
+      "219",
+      "",
+      "Away"
+     ],
+     "odds": 1.27,
+     "weight": 464
+    },
+    {
+     "bet": "h1.spread.away.-1.5",
+     "say": "Spurs -1.5, first half",
+     "about": "half handicap",
+     "market": [
+      "66",
+      "hcp=1.5",
+      "Away (-1.5)"
+     ],
+     "odds": 1.53,
+     "weight": 662
+    }
+   ],
+   "sides": [
+    {
+     "won": "14-18",
+     "home": "9-9",
+     "away": "5-9",
+     "last": [
+      "W",
+      "W",
+      "W",
+      "W",
+      "W"
+     ]
+    },
+    {
+     "won": "29-7",
+     "home": "13-4",
+     "away": "16-3",
+     "last": [
+      "W",
+      "W",
+      "W",
+      "W",
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Kon Knueppel",
+      "why": "out"
+     },
+     {
+      "name": "Coby White",
+      "why": "out"
+     }
+    ],
+    "a": [
+     {
+      "name": "Jayden Quaintance",
+      "why": "out"
+     },
+     {
+      "name": "Keldon Johnson",
+      "why": "out"
+     },
+     {
+      "name": "De'Aaron Fox",
+      "why": "out"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-31T06:31+01:00"
   },
   {
    "id": "401874396",
@@ -2119,6 +2309,583 @@
    "made": "2026-12-31T05:31+01:00"
   },
   {
+   "id": "401910227",
+   "sport": "basketball",
+   "kickoff": "2026-12-31T21:00+01:00",
+   "league": "NBA",
+   "slug": "basketball/nba",
+   "home": "Atlanta Hawks",
+   "away": "Milwaukee Bucks",
+   "side_h": "NBA:1",
+   "side_a": "NBA:15",
+   "short_h": "Hawks",
+   "short_a": "Bucks",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
+   "bo": null,
+   "pick": "Hawks -2.5",
+   "bet": "full.spread.home.-2.5",
+   "about": "handicap",
+   "market": {
+    "id": "223",
+    "line": "hcp=-2.5",
+    "pick": "Home (-2.5)"
+   },
+   "firm": true,
+   "odds": 1.33,
+   "odds_made": 1.33,
+   "why": [
+    "Bucks won none of the last 10",
+    "48 of 64 similar games went this way"
+   ],
+   "against": [
+    "Bookmakers doubt it"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:73720142",
+   "site_path": "USA/NBA/Atlanta_Hawks_vs_Milwaukee_Bucks/sr:match:73720142",
+   "claims": [
+    {
+     "bet": "full.spread.home.4.5",
+     "say": "Hawks +4.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=4.5",
+      "Home (+4.5)"
+     ],
+     "odds": 1.14,
+     "weight": 177
+    },
+    {
+     "bet": "full.spread.home.3.5",
+     "say": "Hawks +3.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=3.5",
+      "Home (+3.5)"
+     ],
+     "odds": 1.16,
+     "weight": 195
+    },
+    {
+     "bet": "full.spread.home.2.5",
+     "say": "Hawks +2.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=2.5",
+      "Home (+2.5)"
+     ],
+     "odds": 1.18,
+     "weight": 216
+    },
+    {
+     "bet": "full.spread.home.1.5",
+     "say": "Hawks +1.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=1.5",
+      "Home (+1.5)"
+     ],
+     "odds": 1.22,
+     "weight": 236
+    },
+    {
+     "bet": "full.win.home",
+     "say": "Hawks to win",
+     "about": "win",
+     "market": [
+      "219",
+      "",
+      "Home"
+     ],
+     "odds": 1.25,
+     "weight": 288
+    },
+    {
+     "bet": "full.spread.home.-1.5",
+     "say": "Hawks -1.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-1.5",
+      "Home (-1.5)"
+     ],
+     "odds": 1.28,
+     "weight": 352
+    },
+    {
+     "bet": "h1.spread.home.-2.5",
+     "say": "Hawks -2.5, first half",
+     "about": "half handicap",
+     "market": [
+      "66",
+      "hcp=-2.5",
+      "Home (-2.5)"
+     ],
+     "odds": 1.6,
+     "weight": 548
+    },
+    {
+     "bet": "h1.spread.home.-3.5",
+     "say": "Hawks -3.5, first half",
+     "about": "half handicap",
+     "market": [
+      "66",
+      "hcp=-3.5",
+      "Home (-3.5)"
+     ],
+     "odds": 1.68,
+     "weight": 662
+    }
+   ],
+   "sides": [
+    {
+     "won": "19-13",
+     "home": "9-7",
+     "away": "10-6",
+     "last": [
+      "L",
+      "W",
+      "L",
+      "L",
+      "W"
+     ]
+    },
+    {
+     "won": "5-29",
+     "home": "4-13",
+     "away": "1-16",
+     "last": [
+      "L",
+      "L",
+      "L",
+      "L",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Mouhamed Gueye",
+      "why": "out"
+     },
+     {
+      "name": "Aaron Wiggins",
+      "why": "out"
+     },
+     {
+      "name": "Jalen Johnson",
+      "why": "out"
+     },
+     {
+      "name": "Asa Newell",
+      "why": "out"
+     },
+     {
+      "name": "Henri Veesaar",
+      "why": "out"
+     }
+    ],
+    "a": [
+     {
+      "name": "Ryan Rollins",
+      "why": "out"
+     },
+     {
+      "name": "Kyle Kuzma",
+      "why": "out"
+     },
+     {
+      "name": "Jaime Jaquez Jr.",
+      "why": "out"
+     },
+     {
+      "name": "Myles Turner",
+      "why": "out"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-31T06:31+01:00"
+  },
+  {
+   "id": "401910228",
+   "sport": "basketball",
+   "kickoff": "2026-12-31T21:00+01:00",
+   "league": "NBA",
+   "slug": "basketball/nba",
+   "home": "Cleveland Cavaliers",
+   "away": "LA Clippers",
+   "side_h": "NBA:5",
+   "side_a": "NBA:12",
+   "short_h": "Cavaliers",
+   "short_a": "Clippers",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
+   "bo": null,
+   "pick": "Cavaliers -4.5",
+   "bet": "full.spread.home.-4.5",
+   "about": "handicap",
+   "market": {
+    "id": "223",
+    "line": "hcp=-4.5",
+    "pick": "Home (-4.5)"
+   },
+   "firm": true,
+   "odds": 1.32,
+   "odds_made": 1.32,
+   "why": [
+    "Clippers won 1 of the last 10",
+    "Bookmakers agree",
+    "38 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:73720144",
+   "site_path": "USA/NBA/Cleveland_Cavaliers_vs_LA_Clippers/sr:match:73720144",
+   "claims": [
+    {
+     "bet": "full.spread.home.2.5",
+     "say": "Cavaliers +2.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=2.5",
+      "Home (+2.5)"
+     ],
+     "odds": 1.13,
+     "weight": 330
+    },
+    {
+     "bet": "full.spread.home.1.5",
+     "say": "Cavaliers +1.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=1.5",
+      "Home (+1.5)"
+     ],
+     "odds": 1.16,
+     "weight": 352
+    },
+    {
+     "bet": "full.win.home",
+     "say": "Cavaliers to win",
+     "about": "win",
+     "market": [
+      "219",
+      "",
+      "Home"
+     ],
+     "odds": 1.18,
+     "weight": 375
+    },
+    {
+     "bet": "full.spread.home.-1.5",
+     "say": "Cavaliers -1.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-1.5",
+      "Home (-1.5)"
+     ],
+     "odds": 1.21,
+     "weight": 421
+    },
+    {
+     "bet": "full.spread.home.-2.5",
+     "say": "Cavaliers -2.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-2.5",
+      "Home (-2.5)"
+     ],
+     "odds": 1.25,
+     "weight": 470
+    },
+    {
+     "bet": "full.spread.home.-3.5",
+     "say": "Cavaliers -3.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-3.5",
+      "Home (-3.5)"
+     ],
+     "odds": 1.28,
+     "weight": 495
+    },
+    {
+     "bet": "h1.spread.home.-3.5",
+     "say": "Cavaliers -3.5, first half",
+     "about": "half handicap",
+     "market": [
+      "66",
+      "hcp=-3.5",
+      "Home (-3.5)"
+     ],
+     "odds": 1.58,
+     "weight": 612
+    }
+   ],
+   "sides": [
+    {
+     "won": "15-18",
+     "home": "10-8",
+     "away": "5-10",
+     "last": [
+      "W",
+      "W",
+      "W",
+      "W",
+      "L"
+     ]
+    },
+    {
+     "won": "6-26",
+     "home": "5-11",
+     "away": "1-15",
+     "last": [
+      "L",
+      "W",
+      "L",
+      "L",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Jaylon Tyson",
+      "why": "out"
+     },
+     {
+      "name": "Nae'Qwan Tomlin",
+      "why": "out"
+     }
+    ],
+    "a": [
+     {
+      "name": "Darius Garland",
+      "why": "out"
+     },
+     {
+      "name": "Bradley Beal",
+      "why": "out"
+     },
+     {
+      "name": "Jordan Miller",
+      "why": "out"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-31T06:31+01:00"
+  },
+  {
+   "id": "401910229",
+   "sport": "basketball",
+   "kickoff": "2026-12-31T21:00+01:00",
+   "league": "NBA",
+   "slug": "basketball/nba",
+   "home": "Indiana Pacers",
+   "away": "Orlando Magic",
+   "side_h": "NBA:11",
+   "side_a": "NBA:19",
+   "short_h": "Pacers",
+   "short_a": "Magic",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png",
+   "bo": null,
+   "pick": "Magic +11.5",
+   "bet": "full.spread.away.11.5",
+   "about": "handicap",
+   "market": {
+    "id": "223",
+    "line": "hcp=-11.5",
+    "pick": "Away (+11.5)"
+   },
+   "firm": true,
+   "odds": 1.32,
+   "odds_made": 1.32,
+   "why": [
+    "Magic won 6 of the last 10",
+    "49 of 64 similar games went this way"
+   ],
+   "against": [
+    "Bookmakers doubt it"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:73720146",
+   "site_path": "USA/NBA/Indiana_Pacers_vs_Orlando_Magic/sr:match:73720146",
+   "claims": [
+    {
+     "bet": "full.spread.away.15.5",
+     "say": "Magic +15.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-15.5",
+      "Away (+15.5)"
+     ],
+     "odds": 1.2,
+     "weight": 170
+    },
+    {
+     "bet": "full.spread.away.14.5",
+     "say": "Magic +14.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-14.5",
+      "Away (+14.5)"
+     ],
+     "odds": 1.23,
+     "weight": 189
+    },
+    {
+     "bet": "full.spread.home.11.5",
+     "say": "Pacers +11.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=11.5",
+      "Home (+11.5)"
+     ],
+     "odds": 1.17,
+     "weight": 227
+    },
+    {
+     "bet": "full.spread.away.13.5",
+     "say": "Magic +13.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-13.5",
+      "Away (+13.5)"
+     ],
+     "odds": 1.25,
+     "weight": 247
+    },
+    {
+     "bet": "full.spread.away.12.5",
+     "say": "Magic +12.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-12.5",
+      "Away (+12.5)"
+     ],
+     "odds": 1.29,
+     "weight": 247
+    },
+    {
+     "bet": "full.spread.away.11.5",
+     "say": "Magic +11.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-11.5",
+      "Away (+11.5)"
+     ],
+     "odds": 1.32,
+     "weight": 309
+    },
+    {
+     "bet": "full.spread.away.10.5",
+     "say": "Magic +10.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-10.5",
+      "Away (+10.5)"
+     ],
+     "odds": 1.36,
+     "weight": 352
+    }
+   ],
+   "sides": [
+    {
+     "won": "15-18",
+     "home": "7-8",
+     "away": "8-10",
+     "last": [
+      "L",
+      "W",
+      "W",
+      "L",
+      "W"
+     ]
+    },
+    {
+     "won": "17-15",
+     "home": "5-9",
+     "away": "12-6",
+     "last": [
+      "W",
+      "L",
+      "W",
+      "W",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Tyrese Haliburton",
+      "why": "out"
+     },
+     {
+      "name": "Quenton Jackson",
+      "why": "out"
+     },
+     {
+      "name": "Ben Sheppard",
+      "why": "out"
+     }
+    ],
+    "a": [
+     {
+      "name": "Franz Wagner",
+      "why": "out"
+     },
+     {
+      "name": "Noah Penda",
+      "why": "out"
+     },
+     {
+      "name": "Jonathan Isaac",
+      "why": "out"
+     },
+     {
+      "name": "Paolo Banchero",
+      "why": "out"
+     },
+     {
+      "name": "Goga Bitadze",
+      "why": "out"
+     },
+     {
+      "name": "Izaiyah Nelson",
+      "why": "out"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-31T06:31+01:00"
+  },
+  {
    "id": "401874430",
    "sport": "gridiron",
    "kickoff": "2026-12-31T21:45+01:00",
@@ -2215,8 +2982,205 @@
    "result": null,
    "final": null,
    "made": "2026-12-31T05:31+01:00"
+  },
+  {
+   "id": "401910230",
+   "sport": "basketball",
+   "kickoff": "2026-12-31T22:00+01:00",
+   "league": "NBA",
+   "slug": "basketball/nba",
+   "home": "Minnesota Timberwolves",
+   "away": "Denver Nuggets",
+   "side_h": "NBA:16",
+   "side_a": "NBA:7",
+   "short_h": "Timberwolves",
+   "short_a": "Nuggets",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
+   "bo": null,
+   "pick": "Nuggets +7.5",
+   "bet": "full.spread.away.7.5",
+   "about": "handicap",
+   "market": {
+    "id": "223",
+    "line": "hcp=-7.5",
+    "pick": "Away (+7.5)"
+   },
+   "firm": true,
+   "odds": 1.3,
+   "odds_made": 1.3,
+   "why": [
+    "Nuggets won 6 of the last 10",
+    "Bookmakers agree",
+    "46 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:73720148",
+   "site_path": "USA/NBA/Minnesota_Timberwolves_vs_Denver_Nuggets/sr:match:73720148",
+   "claims": [
+    {
+     "bet": "full.spread.away.12.5",
+     "say": "Nuggets +12.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-12.5",
+      "Away (+12.5)"
+     ],
+     "odds": 1.19,
+     "weight": 227
+    },
+    {
+     "bet": "full.spread.away.11.5",
+     "say": "Nuggets +11.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-11.5",
+      "Away (+11.5)"
+     ],
+     "odds": 1.18,
+     "weight": 255
+    },
+    {
+     "bet": "full.spread.away.10.5",
+     "say": "Nuggets +10.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-10.5",
+      "Away (+10.5)"
+     ],
+     "odds": 1.2,
+     "weight": 288
+    },
+    {
+     "bet": "full.spread.away.9.5",
+     "say": "Nuggets +9.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-9.5",
+      "Away (+9.5)"
+     ],
+     "odds": 1.23,
+     "weight": 323
+    },
+    {
+     "bet": "full.spread.away.8.5",
+     "say": "Nuggets +8.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-8.5",
+      "Away (+8.5)"
+     ],
+     "odds": 1.26,
+     "weight": 364
+    },
+    {
+     "bet": "full.spread.away.7.5",
+     "say": "Nuggets +7.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-7.5",
+      "Away (+7.5)"
+     ],
+     "odds": 1.3,
+     "weight": 409
+    },
+    {
+     "bet": "h1.spread.away.2.5",
+     "say": "Nuggets +2.5, first half",
+     "about": "half handicap",
+     "market": [
+      "66",
+      "hcp=-2.5",
+      "Away (+2.5)"
+     ],
+     "odds": 1.54,
+     "weight": 580
+    }
+   ],
+   "sides": [
+    {
+     "won": "22-12",
+     "home": "10-8",
+     "away": "12-4",
+     "last": [
+      "L",
+      "W",
+      "L",
+      "L",
+      "W"
+     ]
+    },
+    {
+     "won": "18-13",
+     "home": "6-7",
+     "away": "12-6",
+     "last": [
+      "W",
+      "W",
+      "W",
+      "W",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Jaylen Clark",
+      "why": "out"
+     },
+     {
+      "name": "Bones Hyland",
+      "why": "out"
+     },
+     {
+      "name": "Jonathan Kuminga",
+      "why": "out"
+     },
+     {
+      "name": "Joan Beringer",
+      "why": "out"
+     },
+     {
+      "name": "Terrence Shannon Jr.",
+      "why": "out"
+     },
+     {
+      "name": "Anthony Edwards",
+      "why": "out"
+     }
+    ],
+    "a": [
+     {
+      "name": "Rui Hachimura",
+      "why": "out"
+     },
+     {
+      "name": "Derrick Jones Jr.",
+      "why": "out"
+     },
+     {
+      "name": "Trevon Brazile",
+      "why": "out"
+     },
+     {
+      "name": "Spencer Jones",
+      "why": "out"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2026-12-31T06:31+01:00"
   }
  ],
  "made": "2026-12-30T00:00+01:00",
- "priced": "2026-12-31T06:00+01:00"
+ "priced": "2026-12-31T06:30+01:00"
 }
