@@ -59,6 +59,8 @@ def log(sport: str, who: tuple, season: int | None = None) -> list[dict]:
     """One player's season: every game that counted"""
     slug, want = SPORTS[sport]
     b = get(f"{WEB}/{slug}/athletes/{who[0]}/gamelog" + (f"?season={season}" if season else ""))
+    if not b:                                                                # new to the league: no games, no page
+        return []
     try:
         d, out = json.loads(b), []
         names = {n: i for i, n in enumerate(d.get("names") or [])}
@@ -189,13 +191,21 @@ def learn(X: np.ndarray, y: np.ndarray, seed: int = 0) -> Mind:
     return net.eval()
 
 
+def reach(line: np.ndarray, n: np.ndarray, p: np.ndarray) -> np.ndarray:
+    """The share of a negative binomial at `line` or above: one minus everything under it"""
+    line = np.asarray(line, int); out = np.ones(len(line)); g = torch.lgamma
+    for a in range(0, len(line), 20000):
+        l, r, q = (torch.from_numpy(np.asarray(z[a:a + 20000], float))[:, None] for z in (line, n, p)); k = torch.arange(max(1, int(l.max())), dtype=torch.float64)[None]
+        under = (torch.exp(g(k + r) - g(k + 1) - g(r) + r * torch.log(q) + k * torch.log1p(-q)) * (k < l)).sum(1); out[a:a + 20000] = (1 - under).clamp(0, 1).numpy()
+    return out
+
+
 def least(net: Mind, X: np.ndarray, col: np.ndarray, line: np.ndarray) -> np.ndarray:
     """The chance that he gets `line` or more of count `col`"""
-    from scipy.stats import nbinom
     with torch.no_grad():
         m, r, z = (v.numpy().astype(float)[np.arange(len(X)), col] for v in net(torch.from_numpy(X)))
     q, mu = np.exp(r), np.exp(m)
-    return np.where(line <= 0, 1., (1 - 1 / (1 + np.exp(-z))) * nbinom.sf(line - 1, q, q / (q + mu)))
+    return np.where(line <= 0, 1., (1 - 1 / (1 + np.exp(-z))) * reach(line, q, q / (q + mu)))
 
 
 def middle(net: Mind, X: np.ndarray) -> np.ndarray:

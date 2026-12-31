@@ -43,3 +43,10 @@ def test_names_a_person_would_use(name, want):
 def test_players_are_kept_whole():
     for s in ("basketball", "hockey", "gridiron"):
         d, names = P.load(s); assert names and len(d) > 10000 and set(P.SPORTS[s][1]) <= set(d.columns)
+
+
+def test_the_chance_of_reaching_a_line():
+    """Checked against the sum itself, written the slow way"""
+    from math import comb
+    n, p = 3, .2; slow = lambda line: 1 - sum(comb(k + n - 1, k) * p ** n * (1 - p) ** k for k in range(line))
+    got = P.reach(np.array([0, 1, 7, 30]), np.full(4, 3.), np.full(4, p)); assert np.allclose(got, [slow(x) for x in (0, 1, 7, 30)])
