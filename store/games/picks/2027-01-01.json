@@ -610,7 +610,7 @@
     "pick": "Away (+1.5)"
    },
    "firm": true,
-   "odds": 1.89,
+   "odds": 1.92,
    "odds_made": 2.0,
    "why": [
     "46 of 64 similar games went this way"
@@ -1737,7 +1737,7 @@
     "pick": "Away"
    },
    "firm": true,
-   "odds": 1.4,
+   "odds": 1.39,
    "odds_made": 1.36,
    "why": [
     "Noha Akugue won 7 of the last 10",
@@ -1757,7 +1757,7 @@
       "hcp=-1.5",
       "Away (+1.5)"
      ],
-     "odds": 1.17,
+     "odds": 1.16,
      "weight": 214
     },
     {
@@ -1769,7 +1769,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.17,
+     "odds": 1.16,
      "weight": 214
     },
     {
@@ -1781,7 +1781,7 @@
       "",
       "Away"
      ],
-     "odds": 1.4,
+     "odds": 1.39,
      "weight": 445
     },
     {
@@ -1793,7 +1793,7 @@
       "setnr=1",
       "Away"
      ],
-     "odds": 1.49,
+     "odds": 1.48,
      "weight": 470
     }
    ],
@@ -1867,7 +1867,7 @@
     "pick": "Home (+1.5)"
    },
    "firm": true,
-   "odds": 1.77,
+   "odds": 1.79,
    "odds_made": 1.83,
    "why": [
     "43 of 64 similar games went this way"
@@ -1970,7 +1970,7 @@
       "total=4.5",
       "Under 4.5"
      ],
-     "odds": 1.16,
+     "odds": 1.17,
      "weight": 152
     },
     {
@@ -1994,7 +1994,7 @@
       "total=6.5",
       "Under 6.5"
      ],
-     "odds": 1.72,
+     "odds": 1.73,
      "weight": 634
     },
     {
@@ -2746,8 +2746,320 @@
      2
     ]
    ]
+  },
+  {
+   "id": "604654",
+   "sport": "rugby",
+   "kickoff": "2027-01-01T20:45+01:00",
+   "league": "Premiership",
+   "slug": "rugby/267979",
+   "home": "Gloucester Rugby",
+   "away": "Bristol Rugby",
+   "side_h": "RU:25900",
+   "side_a": "RU:25899",
+   "short_h": "Gloucester Rugby",
+   "short_a": "Bristol Rugby",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/rugby/teams/500/25900.png",
+   "logo_a": null,
+   "bo": null,
+   "pick": "Bristol Rugby +16.5",
+   "bet": "full.spread.away.16.5",
+   "about": "handicap",
+   "market": {
+    "id": "16",
+    "line": "hcp=-16.5",
+    "pick": "Away (+16.5)"
+   },
+   "firm": true,
+   "odds": 1.33,
+   "odds_made": 1.33,
+   "why": [
+    "52 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:73241080",
+   "site_path": "Rugby_Union/English_Premiership/Gloucester_Rugby_vs_Bristol_Bears/sr:match:73241080",
+   "claims": [
+    {
+     "bet": "full.spread.home.8.5",
+     "say": "Gloucester Rugby +8.5",
+     "about": "handicap",
+     "market": [
+      "16",
+      "hcp=8.5",
+      "Home (+8.5)"
+     ],
+     "odds": 1.14,
+     "weight": 143
+    },
+    {
+     "bet": "full.total.under.70.5",
+     "say": "Under 70.5 points",
+     "about": "total",
+     "market": [
+      "18",
+      "total=70.5",
+      "Under 70.5"
+     ],
+     "odds": 1.23,
+     "weight": 158
+    },
+    {
+     "bet": "full.spread.home.7.5",
+     "say": "Gloucester Rugby +7.5",
+     "about": "handicap",
+     "market": [
+      "16",
+      "hcp=7.5",
+      "Home (+7.5)"
+     ],
+     "odds": 1.15,
+     "weight": 160
+    },
+    {
+     "bet": "full.spread.home.6.5",
+     "say": "Gloucester Rugby +6.5",
+     "about": "handicap",
+     "market": [
+      "16",
+      "hcp=6.5",
+      "Home (+6.5)"
+     ],
+     "odds": 1.15,
+     "weight": 188
+    },
+    {
+     "bet": "full.spread.away.18.5",
+     "say": "Bristol Rugby +18.5",
+     "about": "handicap",
+     "market": [
+      "16",
+      "hcp=-18.5",
+      "Away (+18.5)"
+     ],
+     "odds": 1.18,
+     "weight": 208
+    },
+    {
+     "bet": "full.spread.home.5.5",
+     "say": "Gloucester Rugby +5.5",
+     "about": "handicap",
+     "market": [
+      "16",
+      "hcp=5.5",
+      "Home (+5.5)"
+     ],
+     "odds": 1.14,
+     "weight": 218
+    },
+    {
+     "bet": "full.spread.away.17.5",
+     "say": "Bristol Rugby +17.5",
+     "about": "handicap",
+     "market": [
+      "16",
+      "hcp=-17.5",
+      "Away (+17.5)"
+     ],
+     "odds": 1.17,
+     "weight": 267
+    },
+    {
+     "bet": "full.spread.away.16.5",
+     "say": "Bristol Rugby +16.5",
+     "about": "handicap",
+     "market": [
+      "16",
+      "hcp=-16.5",
+      "Away (+16.5)"
+     ],
+     "odds": 1.33,
+     "weight": 288
+    },
+    {
+     "bet": "full.total.under.64.5",
+     "say": "Under 64.5 points",
+     "about": "total",
+     "market": [
+      "18",
+      "total=64.5",
+      "Under 64.5"
+     ],
+     "odds": 1.45,
+     "weight": 290
+    },
+    {
+     "bet": "full.spread.home.2.5",
+     "say": "Gloucester Rugby +2.5",
+     "about": "handicap",
+     "market": [
+      "16",
+      "hcp=2.5",
+      "Home (+2.5)"
+     ],
+     "odds": 1.36,
+     "weight": 332
+    },
+    {
+     "bet": "full.total.under.62.5",
+     "say": "Under 62.5 points",
+     "about": "total",
+     "market": [
+      "18",
+      "total=62.5",
+      "Under 62.5"
+     ],
+     "odds": 1.56,
+     "weight": 351
+    },
+    {
+     "bet": "full.spread.home.1.5",
+     "say": "Gloucester Rugby +1.5",
+     "about": "handicap",
+     "market": [
+      "16",
+      "hcp=1.5",
+      "Home (+1.5)"
+     ],
+     "odds": 1.35,
+     "weight": 372
+    },
+    {
+     "bet": "full.spread.away.11.5",
+     "say": "Bristol Rugby +11.5",
+     "about": "handicap",
+     "market": [
+      "16",
+      "hcp=-11.5",
+      "Away (+11.5)"
+     ],
+     "odds": 1.52,
+     "weight": 421
+    },
+    {
+     "bet": "full.total.under.60.5",
+     "say": "Under 60.5 points",
+     "about": "total",
+     "market": [
+      "18",
+      "total=60.5",
+      "Under 60.5"
+     ],
+     "odds": 1.68,
+     "weight": 422
+    },
+    {
+     "bet": "full.home.under.33.5",
+     "say": "Gloucester Rugby under 33.5 points",
+     "about": "side total",
+     "market": [
+      "19",
+      "total=33.5",
+      "Under 33.5"
+     ],
+     "odds": 1.83,
+     "weight": 425
+    },
+    {
+     "bet": "full.home.under.32.5",
+     "say": "Gloucester Rugby under 32.5 points",
+     "about": "side total",
+     "market": [
+      "19",
+      "total=32.5",
+      "Under 32.5"
+     ],
+     "odds": 1.87,
+     "weight": 483
+    },
+    {
+     "bet": "full.total.under.58.5",
+     "say": "Under 58.5 points",
+     "about": "total",
+     "market": [
+      "18",
+      "total=58.5",
+      "Under 58.5"
+     ],
+     "odds": 1.84,
+     "weight": 501
+    },
+    {
+     "bet": "full.total.under.57.5",
+     "say": "Under 57.5 points",
+     "about": "total",
+     "market": [
+      "18",
+      "total=57.5",
+      "Under 57.5"
+     ],
+     "odds": 1.93,
+     "weight": 539
+    },
+    {
+     "bet": "full.away.under.25.5",
+     "say": "Bristol Rugby under 25.5 points",
+     "about": "side total",
+     "market": [
+      "20",
+      "total=25.5",
+      "Under 25.5"
+     ],
+     "odds": 1.91,
+     "weight": 611
+    },
+    {
+     "bet": "full.away.under.24.5",
+     "say": "Bristol Rugby under 24.5 points",
+     "about": "side total",
+     "market": [
+      "20",
+      "total=24.5",
+      "Under 24.5"
+     ],
+     "odds": 1.9,
+     "weight": 689
+    }
+   ],
+   "score": "27-26",
+   "half": null,
+   "sets": null,
+   "sides": [
+    {
+     "won": "5-4",
+     "home": "3-2",
+     "away": "2-2",
+     "last": [
+      "W",
+      "W",
+      "L",
+      "L",
+      "W"
+     ]
+    },
+    {
+     "won": "6-4",
+     "home": "4-2",
+     "away": "2-2",
+     "last": [
+      "L",
+      "W",
+      "L",
+      "W",
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T00:01+01:00"
   }
  ],
  "made": "2026-12-31T05:30+01:00",
- "priced": "2026-12-31T23:31+01:00"
+ "priced": "2027-01-01T00:00+01:00"
 }

@@ -2949,7 +2949,8 @@
       "Under 4.5"
      ],
      "odds": 1.18,
-     "weight": 189
+     "weight": 189,
+     "result": "won"
     },
     {
      "bet": "reg.away.under.3.5",
@@ -2961,7 +2962,8 @@
       "Under 3.5"
      ],
      "odds": 1.45,
-     "weight": 390
+     "weight": 390,
+     "result": "lost"
     }
    ],
    "sides": [
@@ -3004,8 +3006,8 @@
      }
     ]
    },
-   "result": null,
-   "final": null,
+   "result": "lost",
+   "final": "2-4",
    "made": "2026-12-31T07:01+01:00",
    "score": "5-2",
    "half": null,
