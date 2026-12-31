@@ -1,0 +1,3915 @@
+{
+ "day": "2027-01-01",
+ "made": "2027-01-01T00:12+01:00",
+ "picks": [
+  {
+   "id": "401879660",
+   "kickoff": "2027-01-01T13:30+01:00",
+   "league": "Championship",
+   "slug": "eng.2",
+   "home": "Millwall",
+   "away": "Wolverhampton Wanderers",
+   "club_h": "Millwall",
+   "club_a": "Wolves",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/soccer/500/391.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/soccer/500/380.png",
+   "pick": "Wolverhampton Wanderers not to lose the second half",
+   "bet": "h2_draw_away",
+   "about": "halves",
+   "market": {
+    "id": "85",
+    "line": "",
+    "pick": "Draw or Away"
+   },
+   "firm": true,
+   "score": "0-1",
+   "half": [
+    "half-time",
+    0,
+    0
+   ],
+   "odds": 1.3,
+   "odds_made": 1.3,
+   "why": [
+    "It rates Wolverhampton Wanderers above the usual side in this competition (last 6 matches: won 2, drew 3, lost 1, scored 9, let in 7)",
+    "It has seen many matches like this one before, and that is how they usually went"
+   ],
+   "against": [
+    "The bookmakers are less convinced",
+    "Millwall are at home"
+   ],
+   "changes_if": [],
+   "standing": [
+    "home_away",
+    "draw_away",
+    "goals_over15",
+    "goals_under35",
+    "goals_under45",
+    "home_over05",
+    "home_under15",
+    "home_under25",
+    "away_over05",
+    "away_under25",
+    "h1_draw_away",
+    "h1_over05",
+    "h1_under15",
+    "h2_draw_away",
+    "h2_over05",
+    "h2_under15",
+    "away_either",
+    "corners_over75",
+    "corners_over85",
+    "corners_under115",
+    "home_corners_over35",
+    "home_corners_under55",
+    "away_corners_over35",
+    "away_corners_over45",
+    "cards_over25",
+    "cards_over35",
+    "cards_under45",
+    "cards_under55",
+    "home_cards_over15",
+    "home_cards_under25",
+    "away_cards_over15",
+    "away_cards_under25",
+    "shots_over225",
+    "sot_under95",
+    "fouls_under255",
+    "h1_corners_over35",
+    "h1_corners_under55",
+    "h1_cards_over05",
+    "h1_cards_under25"
+   ],
+   "site_id": "sr:match:72340258",
+   "site_path": "England/Championship/Millwall_FC_vs_Wolves/sr:match:72340258",
+   "claims": [
+    {
+     "bet": "home_under25",
+     "say": "Millwall under 2.5 goals",
+     "about": "goals",
+     "market": [
+      "19",
+      "total=2.5",
+      "Under 2.5"
+     ],
+     "odds": 1.1,
+     "weight": 103
+    },
+    {
+     "bet": "cards_over25",
+     "say": "Over 2.5 bookings",
+     "about": "cards",
+     "market": [
+      "139",
+      "total=2.5",
+      "Over 2.5"
+     ],
+     "odds": 1.12,
+     "weight": 288
+    },
+    {
+     "bet": "h2_draw_away",
+     "say": "Wolverhampton Wanderers not to lose the second half",
+     "about": "halves",
+     "market": [
+      "85",
+      "",
+      "Draw or Away"
+     ],
+     "odds": 1.3,
+     "weight": 330
+    },
+    {
+     "bet": "away_corners_over35",
+     "say": "Wolverhampton Wanderers over 3.5 corners",
+     "about": "corners",
+     "market": [
+      "900301",
+      "total=3.5",
+      "Over 3.5"
+     ],
+     "odds": 1.18,
+     "weight": 352
+    },
+    {
+     "bet": "home_under15",
+     "say": "Millwall under 1.5 goals",
+     "about": "goals",
+     "market": [
+      "19",
+      "total=1.5",
+      "Under 1.5"
+     ],
+     "odds": 1.43,
+     "weight": 421
+    },
+    {
+     "bet": "draw_away",
+     "say": "Wolverhampton Wanderers or draw",
+     "about": "result",
+     "market": [
+      "10",
+      "",
+      "Draw or Away"
+     ],
+     "odds": 1.33,
+     "weight": 421
+    },
+    {
+     "bet": "h1_under15",
+     "say": "Under 1.5 goals in the first half",
+     "about": "halves",
+     "market": [
+      "68",
+      "total=1.5",
+      "Under 1.5"
+     ],
+     "odds": 1.46,
+     "weight": 445
+    },
+    {
+     "bet": "home_cards_over15",
+     "say": "Millwall over 1.5 bookings",
+     "about": "cards",
+     "market": [
+      "900304",
+      "total=1.5",
+      "Over 1.5"
+     ],
+     "odds": 1.33,
+     "weight": 470
+    },
+    {
+     "bet": "away_corners_over45",
+     "say": "Wolverhampton Wanderers over 4.5 corners",
+     "about": "corners",
+     "market": [
+      "900301",
+      "total=4.5",
+      "Over 4.5"
+     ],
+     "odds": 1.41,
+     "weight": 516
+    },
+    {
+     "bet": "cards_over35",
+     "say": "Over 3.5 bookings",
+     "about": "cards",
+     "market": [
+      "139",
+      "total=3.5",
+      "Over 3.5"
+     ],
+     "odds": 1.35,
+     "weight": 521
+    },
+    {
+     "bet": "home_corners_under55",
+     "say": "Millwall under 5.5 corners",
+     "about": "corners",
+     "market": [
+      "900300",
+      "total=5.5",
+      "Under 5.5"
+     ],
+     "odds": 1.37,
+     "weight": 604
+    },
+    {
+     "bet": "away_either",
+     "say": "Wolverhampton Wanderers to win either half",
+     "about": "halves",
+     "market": [
+      "51",
+      "",
+      "Yes"
+     ],
+     "odds": 1.57,
+     "weight": 662
+    }
+   ],
+   "clubs": {
+    "h": {
+     "now": "16th of 24 after 24 matches, 30 points",
+     "manager": "Alex Neil",
+     "in_charge_since": "2024-12-30",
+     "how_they_play": [
+      "put a lot of balls into the box from wide (1st in the league for it)",
+      "score late goals (3rd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 8, drew 4, lost 7",
+      "away": "won 8, drew 5, lost 6",
+      "against_the_top_half": "won 5, drew 5, lost 8",
+      "against_the_bottom_half": "won 11, drew 4, lost 5",
+      "after_scoring_first": "won 13, drew 3, lost 4",
+      "after_going_behind": "won 3, drew 5, lost 9",
+      "from_matches": 38
+     }
+    },
+    "a": {
+     "now": "3rd of 24 after 24 matches, 44 points",
+     "manager": "César Peixoto",
+     "in_charge_since": "2026-06-15",
+     "how_they_play": [
+      "allow very few shots (1st in the league for it)",
+      "win a lot of corners (1st in the league for it)",
+      "shoot a lot (2nd in the league for it)",
+      "foul a lot (2nd in the league for it)",
+      "put a lot of balls into the box from wide (2nd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 7, drew 4, lost 1",
+      "away": "won 5, drew 4, lost 3",
+      "against_the_top_half": "won 5, drew 3, lost 3",
+      "against_the_bottom_half": "won 7, drew 5, lost 1",
+      "after_scoring_first": "won 9, drew 6, lost 1",
+      "after_going_behind": "won 3, drew 0, lost 3",
+      "from_matches": 24
+     }
+    }
+   },
+   "missing": {
+    "h": [
+     {
+      "name": "Caleb Taylor",
+      "why": "out of the squad lately"
+     },
+     {
+      "name": "Zak Sturge",
+      "why": "out of the squad lately"
+     },
+     {
+      "name": "Josh Coburn",
+      "why": "out of the squad lately"
+     },
+     {
+      "name": "Daniel Kelly",
+      "why": "out of the squad lately"
+     }
+    ],
+    "a": [
+     {
+      "name": "Adam Armstrong",
+      "why": "sent off last time"
+     },
+     {
+      "name": "Ladislav Krejcí",
+      "why": "out of the squad lately"
+     },
+     {
+      "name": "Nasser Djiga",
+      "why": "out of the squad lately"
+     }
+    ]
+   },
+   "watch": {
+    "h": "Jake Cooper",
+    "a": "Mateus Mané"
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T00:15+01:00"
+  },
+  {
+   "id": "401879665",
+   "kickoff": "2027-01-01T16:00+01:00",
+   "league": "Championship",
+   "slug": "eng.2",
+   "home": "Birmingham City",
+   "away": "Portsmouth",
+   "club_h": "Birmingham",
+   "club_a": "Portsmouth",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/soccer/500/392.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/soccer/500/385.png",
+   "pick": "Birmingham City to win either half",
+   "bet": "home_either",
+   "about": "halves",
+   "market": {
+    "id": "50",
+    "line": "",
+    "pick": "Yes"
+   },
+   "firm": true,
+   "score": "1-0",
+   "half": [
+    "half-time",
+    0,
+    0
+   ],
+   "odds": 1.42,
+   "odds_made": 1.42,
+   "why": [
+    "It rates Portsmouth below the usual side in this competition (last 6 matches: won 1, drew 1, lost 4, scored 7, let in 12)",
+    "Birmingham City are at home",
+    "It has seen many matches like this one before, and that is how they usually went"
+   ],
+   "against": [],
+   "changes_if": [],
+   "standing": [
+    "home_draw",
+    "home_away",
+    "goals_over15",
+    "goals_under35",
+    "goals_under45",
+    "home_over05",
+    "home_under25",
+    "away_under15",
+    "away_under25",
+    "h1_home_draw",
+    "h1_draw_away",
+    "h1_over05",
+    "h1_under15",
+    "h2_home_draw",
+    "h2_draw_away",
+    "h2_over05",
+    "home_either",
+    "corners_over75",
+    "corners_over85",
+    "corners_under105",
+    "corners_under115",
+    "home_corners_over35",
+    "home_corners_over45",
+    "away_corners_over35",
+    "away_corners_under45",
+    "away_corners_under55",
+    "corners_home",
+    "cards_over25",
+    "cards_over35",
+    "cards_under55",
+    "home_cards_under25",
+    "away_cards_over15",
+    "shots_over225",
+    "sot_over75",
+    "sot_under95",
+    "h1_corners_over35",
+    "h1_corners_under55",
+    "h1_cards_over05",
+    "h1_cards_under15",
+    "h1_cards_under25"
+   ],
+   "site_id": "sr:match:72340248",
+   "site_path": "England/Championship/Birmingham_City_vs_Portsmouth_FC/sr:match:72340248",
+   "claims": [
+    {
+     "bet": "h2_home_draw",
+     "say": "Birmingham City not to lose the second half",
+     "about": "halves",
+     "market": [
+      "85",
+      "",
+      "Home or Draw"
+     ],
+     "odds": 1.22,
+     "weight": 247
+    },
+    {
+     "bet": "home_corners_over35",
+     "say": "Birmingham City over 3.5 corners",
+     "about": "corners",
+     "market": [
+      "900300",
+      "total=3.5",
+      "Over 3.5"
+     ],
+     "odds": 1.19,
+     "weight": 267
+    },
+    {
+     "bet": "home_draw",
+     "say": "Birmingham City or draw",
+     "about": "result",
+     "market": [
+      "10",
+      "",
+      "Home or Draw"
+     ],
+     "odds": 1.21,
+     "weight": 309
+    },
+    {
+     "bet": "away_under15",
+     "say": "Portsmouth under 1.5 goals",
+     "about": "goals",
+     "market": [
+      "20",
+      "total=1.5",
+      "Under 1.5"
+     ],
+     "odds": 1.27,
+     "weight": 352
+    }
+   ],
+   "clubs": {
+    "h": {
+     "now": "5th of 24 after 24 matches, 39 points",
+     "manager": "Chris Davies",
+     "in_charge_since": "2025-07-01",
+     "how_they_play": [],
+     "how_they_fare": {
+      "at_home": "won 8, drew 6, lost 5",
+      "away": "won 8, drew 3, lost 8",
+      "against_the_top_half": "won 7, drew 5, lost 4",
+      "against_the_bottom_half": "won 9, drew 4, lost 9",
+      "after_scoring_first": "won 15, drew 2, lost 3",
+      "after_going_behind": "won 1, drew 6, lost 10",
+      "from_matches": 38
+     }
+    },
+    "a": {
+     "now": "17th of 24 after 24 matches, 30 points",
+     "manager": "John Mousinho",
+     "in_charge_since": "2024-07-01",
+     "how_they_play": [],
+     "how_they_fare": {
+      "at_home": "won 7, drew 4, lost 8",
+      "away": "won 5, drew 6, lost 8",
+      "against_the_top_half": "won 6, drew 3, lost 10",
+      "against_the_bottom_half": "won 6, drew 7, lost 6",
+      "after_scoring_first": "won 11, drew 6, lost 3",
+      "after_going_behind": "won 1, drew 2, lost 13",
+      "from_matches": 38
+     }
+    }
+   },
+   "missing": {
+    "h": [
+     {
+      "name": "Ethan Laird",
+      "why": "out of the squad lately"
+     }
+    ],
+    "a": [
+     {
+      "name": "Josh Murphy",
+      "why": "out of the squad lately"
+     }
+    ]
+   },
+   "watch": {
+    "h": "Jay Stansfield",
+    "a": "Terry Devlin"
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T00:15+01:00"
+  },
+  {
+   "id": "401879664",
+   "kickoff": "2027-01-01T16:00+01:00",
+   "league": "Championship",
+   "slug": "eng.2",
+   "home": "Bristol City",
+   "away": "West Ham United",
+   "club_h": "Bristol City",
+   "club_a": "West Ham",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/soccer/500/333.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/soccer/500/371.png",
+   "pick": "Bristol City under 5.5 corners",
+   "bet": "home_corners_under55",
+   "about": "corners",
+   "market": {
+    "id": "900300",
+    "line": "total=5.5",
+    "pick": "Under 5.5"
+   },
+   "firm": true,
+   "score": "0-1",
+   "half": [
+    "half-time",
+    0,
+    0
+   ],
+   "odds": 1.33,
+   "odds_made": 1.33,
+   "why": [
+    "It rates West Ham United above the usual side in this competition (last 6 matches: won 3, drew 2, lost 1, scored 9, let in 4)",
+    "It rates Bristol City below the usual side in this competition (last 6 matches: won 0, drew 1, lost 5, scored 4, let in 17)",
+    "It has seen many matches like this one before, and that is how they usually went"
+   ],
+   "against": [
+    "Bristol City are at home"
+   ],
+   "changes_if": [],
+   "standing": [
+    "home_away",
+    "draw_away",
+    "both",
+    "goals_over15",
+    "goals_over25",
+    "goals_under35",
+    "goals_under45",
+    "home_over05",
+    "home_under15",
+    "home_under25",
+    "away_over05",
+    "away_over15",
+    "away_under25",
+    "h1_home_draw",
+    "h1_draw_away",
+    "h1_over05",
+    "h1_under15",
+    "h2_draw_away",
+    "h2_over05",
+    "goal_each_half",
+    "away_either",
+    "corners_over75",
+    "corners_over85",
+    "corners_under115",
+    "home_corners_under45",
+    "home_corners_under55",
+    "away_corners_over35",
+    "away_corners_over45",
+    "corners_away",
+    "cards_over25",
+    "cards_under55",
+    "home_cards_under25",
+    "away_cards_over15",
+    "shots_over225",
+    "sot_over75",
+    "sot_under95",
+    "fouls_under235",
+    "fouls_under255",
+    "first_away",
+    "h1_corners_over35",
+    "h1_corners_under55",
+    "h1_cards_over05",
+    "h1_cards_under15",
+    "h1_cards_under25"
+   ],
+   "site_id": "sr:match:72340250",
+   "site_path": "England/Championship/Bristol_City_vs_West_Ham/sr:match:72340250",
+   "claims": [
+    {
+     "bet": "h2_over05",
+     "say": "Over 0.5 goals in the second half",
+     "about": "halves",
+     "market": [
+      "90",
+      "total=0.5",
+      "Over 0.5"
+     ],
+     "odds": 1.24,
+     "weight": 227
+    },
+    {
+     "bet": "away_over05",
+     "say": "West Ham United over 0.5 goals",
+     "about": "goals",
+     "market": [
+      "20",
+      "total=0.5",
+      "Over 0.5"
+     ],
+     "odds": 1.16,
+     "weight": 227
+    },
+    {
+     "bet": "h1_draw_away",
+     "say": "West Ham United not to lose the first half",
+     "about": "halves",
+     "market": [
+      "63",
+      "",
+      "Draw or Away"
+     ],
+     "odds": 1.17,
+     "weight": 247
+    },
+    {
+     "bet": "h2_draw_away",
+     "say": "West Ham United not to lose the second half",
+     "about": "halves",
+     "market": [
+      "85",
+      "",
+      "Draw or Away"
+     ],
+     "odds": 1.2,
+     "weight": 267
+    },
+    {
+     "bet": "draw_away",
+     "say": "West Ham United or draw",
+     "about": "result",
+     "market": [
+      "10",
+      "",
+      "Draw or Away"
+     ],
+     "odds": 1.18,
+     "weight": 288
+    },
+    {
+     "bet": "home_corners_under55",
+     "say": "Bristol City under 5.5 corners",
+     "about": "corners",
+     "market": [
+      "900300",
+      "total=5.5",
+      "Under 5.5"
+     ],
+     "odds": 1.33,
+     "weight": 398
+    },
+    {
+     "bet": "h1_corners_over35",
+     "say": "Over 3.5 corners in the first half",
+     "about": "timing",
+     "market": [
+      "177",
+      "total=3.5",
+      "Over 3.5"
+     ],
+     "odds": 1.33,
+     "weight": 415
+    },
+    {
+     "bet": "away_either",
+     "say": "West Ham United to win either half",
+     "about": "halves",
+     "market": [
+      "51",
+      "",
+      "Yes"
+     ],
+     "odds": 1.36,
+     "weight": 445
+    },
+    {
+     "bet": "away_corners_over45",
+     "say": "West Ham United over 4.5 corners",
+     "about": "corners",
+     "market": [
+      "900301",
+      "total=4.5",
+      "Over 4.5"
+     ],
+     "odds": 1.31,
+     "weight": 470
+    },
+    {
+     "bet": "home_under15",
+     "say": "Bristol City under 1.5 goals",
+     "about": "goals",
+     "market": [
+      "19",
+      "total=1.5",
+      "Under 1.5"
+     ],
+     "odds": 1.26,
+     "weight": 470
+    },
+    {
+     "bet": "corners_away",
+     "say": "West Ham United to have more corners",
+     "about": "corners",
+     "market": [
+      "162",
+      "",
+      "Away"
+     ],
+     "odds": 1.46,
+     "weight": 516
+    },
+    {
+     "bet": "first_away",
+     "say": "West Ham United to score first",
+     "about": "timing",
+     "market": [
+      "8",
+      "goalnr=1",
+      "Away"
+     ],
+     "odds": 1.54,
+     "weight": 631
+    },
+    {
+     "bet": "goals_over25",
+     "say": "Over 2.5 goals",
+     "about": "goals",
+     "market": [
+      "18",
+      "total=2.5",
+      "Over 2.5"
+     ],
+     "odds": 1.88,
+     "weight": 633
+    },
+    {
+     "bet": "away_over15",
+     "say": "West Ham United over 1.5 goals",
+     "about": "goals",
+     "market": [
+      "20",
+      "total=1.5",
+      "Over 1.5"
+     ],
+     "odds": 1.77,
+     "weight": 662
+    },
+    {
+     "bet": "home_corners_under45",
+     "say": "Bristol City under 4.5 corners",
+     "about": "corners",
+     "market": [
+      "900300",
+      "total=4.5",
+      "Under 4.5"
+     ],
+     "odds": 1.63,
+     "weight": 662
+    }
+   ],
+   "clubs": {
+    "h": {
+     "now": "23rd of 24 after 24 matches, 20 points",
+     "manager": "Louis Carey",
+     "in_charge_since": "2026-12-10",
+     "how_they_play": [
+      "play clean (2nd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 4, drew 1, lost 13",
+      "away": "won 5, drew 7, lost 8",
+      "against_the_top_half": "won 2, drew 7, lost 13",
+      "against_the_bottom_half": "won 7, drew 1, lost 8",
+      "after_scoring_first": "won 7, drew 2, lost 2",
+      "after_going_behind": "won 2, drew 4, lost 19",
+      "from_matches": 38
+     }
+    },
+    "a": {
+     "now": "7th of 24 after 24 matches, 38 points",
+     "manager": "Scott Parker",
+     "in_charge_since": "2026-11-04",
+     "how_they_play": [
+      "score late goals (1st in the league for it)",
+      "win a lot of corners (2nd in the league for it)",
+      "put a lot of balls into the box from wide (2nd in the league for it)",
+      "keep the ball (3rd in the league for it)",
+      "build with short passes (3rd in the league for it)",
+      "shoot a lot (3rd in the league for it)",
+      "allow very few shots (3rd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 5, drew 3, lost 4",
+      "away": "won 5, drew 5, lost 2",
+      "against_the_top_half": "won 6, drew 3, lost 3",
+      "against_the_bottom_half": "won 4, drew 5, lost 3",
+      "after_scoring_first": "won 10, drew 2, lost 0",
+      "after_going_behind": "won 0, drew 6, lost 6",
+      "from_matches": 24
+     }
+    }
+   },
+   "missing": {
+    "h": [
+     {
+      "name": "Scott Twine",
+      "why": "out of the squad lately"
+     }
+    ],
+    "a": [
+     {
+      "name": "Edvin Austbø",
+      "why": "out of the squad lately"
+     },
+     {
+      "name": "Edson Álvarez",
+      "why": "out of the squad lately"
+     },
+     {
+      "name": "Manor Solomon",
+      "why": "out of the squad lately"
+     }
+    ]
+   },
+   "watch": {
+    "h": "Dominic Ballard",
+    "a": "Divine Mukasa"
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T00:15+01:00"
+  },
+  {
+   "id": "401879662",
+   "kickoff": "2027-01-01T16:00+01:00",
+   "league": "Championship",
+   "slug": "eng.2",
+   "home": "Derby County",
+   "away": "Blackburn Rovers",
+   "club_h": "Derby",
+   "club_a": "Blackburn",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/soccer/500/374.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/soccer/500/365.png",
+   "pick": "Under 3.5 goals",
+   "bet": "goals_under35",
+   "about": "goals",
+   "market": {
+    "id": "18",
+    "line": "total=3.5",
+    "pick": "Under 3.5"
+   },
+   "firm": true,
+   "score": "1-0",
+   "half": [
+    "half-time",
+    0,
+    0
+   ],
+   "odds": 1.37,
+   "odds_made": 1.37,
+   "why": [
+    "The table: Derby County are 21st of 24 after 24 matches, 21 points; Blackburn Rovers are 14th of 24 after 24 matches, 32 points",
+    "It has seen many matches like this one before, and that is how they usually went"
+   ],
+   "against": [
+    "The bookmakers are less convinced"
+   ],
+   "changes_if": [],
+   "standing": [
+    "home_draw",
+    "home_away",
+    "draw_away",
+    "goals_over15",
+    "goals_under35",
+    "goals_under45",
+    "home_over05",
+    "home_under15",
+    "home_under25",
+    "away_over05",
+    "away_under15",
+    "away_under25",
+    "h1_home_draw",
+    "h1_draw_away",
+    "h1_over05",
+    "h1_under15",
+    "h2_home_draw",
+    "h2_draw_away",
+    "h2_over05",
+    "h2_under15",
+    "home_either",
+    "corners_over75",
+    "corners_over85",
+    "corners_under115",
+    "home_corners_over35",
+    "home_corners_over45",
+    "away_corners_over35",
+    "away_corners_under55",
+    "cards_over25",
+    "cards_under55",
+    "home_cards_over15",
+    "home_cards_under25",
+    "away_cards_over15",
+    "away_cards_under25",
+    "shots_over225",
+    "sot_over75",
+    "sot_under95",
+    "fouls_under255",
+    "h1_corners_over35",
+    "h1_corners_under55",
+    "h1_cards_over05",
+    "h1_cards_under15",
+    "h1_cards_under25"
+   ],
+   "site_id": "sr:match:72340254",
+   "site_path": "England/Championship/Derby_County_vs_Blackburn_Rovers/sr:match:72340254",
+   "claims": [
+    {
+     "bet": "home_under25",
+     "say": "Derby County under 2.5 goals",
+     "about": "goals",
+     "market": [
+      "19",
+      "total=2.5",
+      "Under 2.5"
+     ],
+     "odds": 1.18,
+     "weight": 190
+    },
+    {
+     "bet": "home_corners_over35",
+     "say": "Derby County over 3.5 corners",
+     "about": "corners",
+     "market": [
+      "900300",
+      "total=3.5",
+      "Over 3.5"
+     ],
+     "odds": 1.27,
+     "weight": 261
+    },
+    {
+     "bet": "goals_under35",
+     "say": "Under 3.5 goals",
+     "about": "goals",
+     "market": [
+      "18",
+      "total=3.5",
+      "Under 3.5"
+     ],
+     "odds": 1.37,
+     "weight": 338
+    },
+    {
+     "bet": "h1_under15",
+     "say": "Under 1.5 goals in the first half",
+     "about": "halves",
+     "market": [
+      "68",
+      "total=1.5",
+      "Under 1.5"
+     ],
+     "odds": 1.45,
+     "weight": 409
+    },
+    {
+     "bet": "home_cards_over15",
+     "say": "Derby County over 1.5 bookings",
+     "about": "cards",
+     "market": [
+      "900304",
+      "total=1.5",
+      "Over 1.5"
+     ],
+     "odds": 1.63,
+     "weight": 532
+    }
+   ],
+   "clubs": {
+    "h": {
+     "now": "21st of 24 after 24 matches, 21 points",
+     "manager": "John Eustace",
+     "in_charge_since": "2025-02-13",
+     "how_they_play": [
+      "tackle a lot (3rd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 7, drew 5, lost 6",
+      "away": "won 4, drew 4, lost 12",
+      "against_the_top_half": "won 3, drew 4, lost 12",
+      "against_the_bottom_half": "won 8, drew 5, lost 6",
+      "after_scoring_first": "won 8, drew 5, lost 4",
+      "after_going_behind": "won 3, drew 3, lost 14",
+      "from_matches": 38
+     }
+    },
+    "a": {
+     "now": "14th of 24 after 24 matches, 32 points",
+     "manager": "Mike Dodds & Damien Johnson",
+     "in_charge_since": "2026-11-17",
+     "how_they_play": [
+      "tackle a lot (2nd in the league for it)",
+      "collect many bookings (2nd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 7, drew 5, lost 7",
+      "away": "won 6, drew 5, lost 8",
+      "against_the_top_half": "won 6, drew 5, lost 8",
+      "against_the_bottom_half": "won 7, drew 5, lost 7",
+      "after_scoring_first": "won 11, drew 2, lost 6",
+      "after_going_behind": "won 2, drew 5, lost 9",
+      "from_matches": 38
+     }
+    }
+   },
+   "missing": {
+    "h": [
+     {
+      "name": "Matthew Clarke",
+      "why": "out of the squad lately"
+     },
+     {
+      "name": "David Ozoh",
+      "why": "out of the squad lately"
+     }
+    ],
+    "a": [
+     {
+      "name": "Ryoya Morishita",
+      "why": "out of the squad lately"
+     }
+    ]
+   },
+   "watch": {
+    "h": "Sammie Szmodics",
+    "a": "Andri Gudjohnsen"
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T00:15+01:00"
+  },
+  {
+   "id": "401879661",
+   "kickoff": "2027-01-01T16:00+01:00",
+   "league": "Championship",
+   "slug": "eng.2",
+   "home": "Middlesbrough",
+   "away": "Preston North End",
+   "club_h": "Middlesbrough",
+   "club_a": "Preston",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/soccer/500/369.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/soccer/500/394.png",
+   "pick": "Over 8.5 corners",
+   "bet": "corners_over85",
+   "about": "corners",
+   "market": {
+    "id": "166",
+    "line": "total=8.5",
+    "pick": "Over 8.5"
+   },
+   "firm": true,
+   "score": "2-0",
+   "half": [
+    "half-time",
+    1,
+    0
+   ],
+   "odds": 1.31,
+   "odds_made": 1.31,
+   "why": [
+    "It has seen many matches like this one before, and that is how they usually went"
+   ],
+   "against": [],
+   "changes_if": [],
+   "standing": [
+    "home",
+    "home_draw",
+    "home_away",
+    "goals_over15",
+    "goals_over25",
+    "goals_under35",
+    "goals_under45",
+    "home_over05",
+    "home_over15",
+    "home_under25",
+    "away_under15",
+    "away_under25",
+    "h1_home_draw",
+    "h1_over05",
+    "h1_under15",
+    "h2_home",
+    "h2_home_draw",
+    "h2_over05",
+    "goal_each_half",
+    "home_either",
+    "corners_over75",
+    "corners_over85",
+    "corners_over95",
+    "corners_under115",
+    "home_corners_over35",
+    "home_corners_over45",
+    "home_corners_over55",
+    "away_corners_under35",
+    "away_corners_under45",
+    "away_corners_under55",
+    "corners_home",
+    "cards_over25",
+    "cards_under45",
+    "cards_under55",
+    "home_cards_under25",
+    "away_cards_over15",
+    "away_cards_under25",
+    "shots_over225",
+    "shots_over245",
+    "sot_over75",
+    "sot_over85",
+    "fouls_under235",
+    "fouls_under255",
+    "first_home",
+    "h1_corners_over35",
+    "h1_corners_under55",
+    "h1_cards_over05",
+    "h1_cards_under15",
+    "h1_cards_under25"
+   ],
+   "site_id": "sr:match:72340256",
+   "site_path": "England/Championship/Middlesbrough_FC_vs_Preston_North_End/sr:match:72340256",
+   "claims": [
+    {
+     "bet": "home_draw",
+     "say": "Middlesbrough or draw",
+     "about": "result",
+     "market": [
+      "10",
+      "",
+      "Home or Draw"
+     ],
+     "odds": 1.09,
+     "weight": 116
+    },
+    {
+     "bet": "home_over05",
+     "say": "Middlesbrough over 0.5 goals",
+     "about": "goals",
+     "market": [
+      "19",
+      "total=0.5",
+      "Over 0.5"
+     ],
+     "odds": 1.07,
+     "weight": 134
+    },
+    {
+     "bet": "h2_home_draw",
+     "say": "Middlesbrough not to lose the second half",
+     "about": "halves",
+     "market": [
+      "85",
+      "",
+      "Home or Draw"
+     ],
+     "odds": 1.12,
+     "weight": 170
+    },
+    {
+     "bet": "h1_home_draw",
+     "say": "Middlesbrough not to lose the first half",
+     "about": "halves",
+     "market": [
+      "63",
+      "",
+      "Home or Draw"
+     ],
+     "odds": 1.11,
+     "weight": 208
+    },
+    {
+     "bet": "goals_over15",
+     "say": "Over 1.5 goals",
+     "about": "goals",
+     "market": [
+      "18",
+      "total=1.5",
+      "Over 1.5"
+     ],
+     "odds": 1.17,
+     "weight": 208
+    },
+    {
+     "bet": "h2_over05",
+     "say": "Over 0.5 goals in the second half",
+     "about": "halves",
+     "market": [
+      "90",
+      "total=0.5",
+      "Over 0.5"
+     ],
+     "odds": 1.17,
+     "weight": 208
+    },
+    {
+     "bet": "corners_home",
+     "say": "Middlesbrough to have more corners",
+     "about": "corners",
+     "market": [
+      "162",
+      "",
+      "Home"
+     ],
+     "odds": 1.18,
+     "weight": 208
+    },
+    {
+     "bet": "cards_under55",
+     "say": "Under 5.5 bookings",
+     "about": "cards",
+     "market": [
+      "139",
+      "total=5.5",
+      "Under 5.5"
+     ],
+     "odds": 1.08,
+     "weight": 247
+    },
+    {
+     "bet": "home_either",
+     "say": "Middlesbrough to win either half",
+     "about": "halves",
+     "market": [
+      "50",
+      "",
+      "Yes"
+     ],
+     "odds": 1.16,
+     "weight": 267
+    },
+    {
+     "bet": "home_away",
+     "say": "No draw",
+     "about": "result",
+     "market": [
+      "10",
+      "",
+      "Home or Away"
+     ],
+     "odds": 1.14,
+     "weight": 267
+    },
+    {
+     "bet": "away_under15",
+     "say": "Preston North End under 1.5 goals",
+     "about": "goals",
+     "market": [
+      "20",
+      "total=1.5",
+      "Under 1.5"
+     ],
+     "odds": 1.2,
+     "weight": 288
+    },
+    {
+     "bet": "home_cards_under25",
+     "say": "Middlesbrough under 2.5 bookings",
+     "about": "cards",
+     "market": [
+      "900304",
+      "total=2.5",
+      "Under 2.5"
+     ],
+     "odds": 1.13,
+     "weight": 288
+    },
+    {
+     "bet": "corners_over85",
+     "say": "Over 8.5 corners",
+     "about": "corners",
+     "market": [
+      "166",
+      "total=8.5",
+      "Over 8.5"
+     ],
+     "odds": 1.31,
+     "weight": 309
+    },
+    {
+     "bet": "away_corners_under55",
+     "say": "Preston North End under 5.5 corners",
+     "about": "corners",
+     "market": [
+      "900301",
+      "total=5.5",
+      "Under 5.5"
+     ],
+     "odds": 1.17,
+     "weight": 309
+    },
+    {
+     "bet": "h1_over05",
+     "say": "Over 0.5 goals in the first half",
+     "about": "halves",
+     "market": [
+      "68",
+      "total=0.5",
+      "Over 0.5"
+     ],
+     "odds": 1.25,
+     "weight": 309
+    },
+    {
+     "bet": "h1_corners_over35",
+     "say": "Over 3.5 corners in the first half",
+     "about": "timing",
+     "market": [
+      "177",
+      "total=3.5",
+      "Over 3.5"
+     ],
+     "odds": 1.31,
+     "weight": 345
+    },
+    {
+     "bet": "home",
+     "say": "Middlesbrough to win",
+     "about": "result",
+     "market": [
+      "1",
+      "",
+      "Home"
+     ],
+     "odds": 1.32,
+     "weight": 421
+    },
+    {
+     "bet": "home_corners_over55",
+     "say": "Middlesbrough over 5.5 corners",
+     "about": "corners",
+     "market": [
+      "900300",
+      "total=5.5",
+      "Over 5.5"
+     ],
+     "odds": 1.32,
+     "weight": 421
+    },
+    {
+     "bet": "away_corners_under45",
+     "say": "Preston North End under 4.5 corners",
+     "about": "corners",
+     "market": [
+      "900301",
+      "total=4.5",
+      "Under 4.5"
+     ],
+     "odds": 1.36,
+     "weight": 445
+    },
+    {
+     "bet": "sot_over75",
+     "say": "Over 7.5 shots on target",
+     "about": "shots",
+     "market": [
+      "900393",
+      "total=7.5",
+      "Over 7.5"
+     ],
+     "odds": 1.22,
+     "weight": 445
+    },
+    {
+     "bet": "first_home",
+     "say": "Middlesbrough to score first",
+     "about": "timing",
+     "market": [
+      "8",
+      "goalnr=1",
+      "Home"
+     ],
+     "odds": 1.32,
+     "weight": 447
+    },
+    {
+     "bet": "goal_each_half",
+     "say": "A goal in each half",
+     "about": "halves",
+     "market": [
+      "900984",
+      "",
+      "Yes"
+     ],
+     "odds": 1.46,
+     "weight": 495
+    },
+    {
+     "bet": "home_over15",
+     "say": "Middlesbrough over 1.5 goals",
+     "about": "goals",
+     "market": [
+      "19",
+      "total=1.5",
+      "Over 1.5"
+     ],
+     "odds": 1.37,
+     "weight": 521
+    },
+    {
+     "bet": "h2_home",
+     "say": "Middlesbrough to win the second half",
+     "about": "halves",
+     "market": [
+      "83",
+      "",
+      "Home"
+     ],
+     "odds": 1.63,
+     "weight": 575
+    },
+    {
+     "bet": "sot_over85",
+     "say": "Over 8.5 shots on target",
+     "about": "shots",
+     "market": [
+      "900393",
+      "total=8.5",
+      "Over 8.5"
+     ],
+     "odds": 1.41,
+     "weight": 604
+    },
+    {
+     "bet": "goals_over25",
+     "say": "Over 2.5 goals",
+     "about": "goals",
+     "market": [
+      "18",
+      "total=2.5",
+      "Over 2.5"
+     ],
+     "odds": 1.52,
+     "weight": 604
+    },
+    {
+     "bet": "away_corners_under35",
+     "say": "Preston North End under 3.5 corners",
+     "about": "corners",
+     "market": [
+      "900301",
+      "total=3.5",
+      "Under 3.5"
+     ],
+     "odds": 1.76,
+     "weight": 604
+    }
+   ],
+   "clubs": {
+    "h": {
+     "now": "1st of 24 after 24 matches, 48 points",
+     "manager": "Kim Hellberg",
+     "in_charge_since": "2025-11-24",
+     "how_they_play": [
+      "keep the ball (1st in the league for it)",
+      "build with short passes (1st in the league for it)",
+      "shoot a lot (1st in the league for it)",
+      "are rarely booked (2nd in the league for it)",
+      "win a lot of corners (3rd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 11, drew 6, lost 3",
+      "away": "won 7, drew 7, lost 4",
+      "against_the_top_half": "won 9, drew 3, lost 3",
+      "against_the_bottom_half": "won 9, drew 10, lost 4",
+      "after_scoring_first": "won 16, drew 6, lost 2",
+      "after_going_behind": "won 2, drew 4, lost 5",
+      "from_matches": 38
+     }
+    },
+    "a": {
+     "now": "24th of 24 after 24 matches, 19 points",
+     "manager": "Graham Alexander",
+     "in_charge_since": "2026-09-28",
+     "how_they_play": [
+      "allow a lot of shots (1st in the league for it)",
+      "let the other side have the ball (2nd in the league for it)",
+      "go long early (2nd in the league for it)",
+      "create few shots (3rd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 3, drew 4, lost 11",
+      "away": "won 4, drew 6, lost 10",
+      "against_the_top_half": "won 4, drew 7, lost 10",
+      "against_the_bottom_half": "won 3, drew 3, lost 11",
+      "after_scoring_first": "won 5, drew 6, lost 2",
+      "after_going_behind": "won 2, drew 4, lost 19",
+      "from_matches": 38
+     }
+    }
+   },
+   "missing": {
+    "h": [
+     {
+      "name": "David Strelec",
+      "why": "out of the squad lately"
+     },
+     {
+      "name": "Will Lankshear",
+      "why": "out of the squad lately"
+     }
+    ],
+    "a": [
+     {
+      "name": "Andrija Vukcevic",
+      "why": "out of the squad lately"
+     }
+    ]
+   },
+   "watch": {
+    "h": "Amario Cozier-Duberry",
+    "a": "Alfie Devine"
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T00:15+01:00"
+  },
+  {
+   "id": "401879659",
+   "kickoff": "2027-01-01T16:00+01:00",
+   "league": "Championship",
+   "slug": "eng.2",
+   "home": "Norwich City",
+   "away": "Lincoln City",
+   "club_h": "Norwich",
+   "club_a": "Lincoln",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/soccer/500/381.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/soccer/500/314.png",
+   "pick": "Lincoln City under 1.5 goals",
+   "bet": "away_under15",
+   "about": "goals",
+   "market": {
+    "id": "20",
+    "line": "total=1.5",
+    "pick": "Under 1.5"
+   },
+   "firm": true,
+   "score": "1-0",
+   "half": [
+    "half-time",
+    0,
+    0
+   ],
+   "odds": 1.3,
+   "odds_made": 1.3,
+   "why": [
+    "Norwich City are at home",
+    "It rates Lincoln City below the usual side in this competition (last 6 matches: won 1, drew 3, lost 2, scored 7, let in 7)",
+    "How Lincoln City play: they let the other side have the ball (1st in the league for it), go long early (1st in the league for it) and win few corners (1st in the league for it)",
+    "It rates Norwich City above the usual side in this competition (last 6 matches: won 2, drew 4, lost 0, scored 10, let in 7)",
+    "It has seen many matches like this one before, and that is how they usually went"
+   ],
+   "against": [
+    "Jon Dahl Tomasson has only been in charge of Norwich City since 2026-12-24; Alan Sheehan has only been in charge of Lincoln City since 2026-12-06",
+    "The bookmakers are less convinced"
+   ],
+   "changes_if": [],
+   "standing": [
+    "home_draw",
+    "home_away",
+    "goals_over15",
+    "goals_under35",
+    "goals_under45",
+    "home_over05",
+    "home_under25",
+    "away_over05",
+    "away_under15",
+    "away_under25",
+    "h1_home_draw",
+    "h1_draw_away",
+    "h1_over05",
+    "h1_under15",
+    "h2_home_draw",
+    "h2_over05",
+    "h2_under15",
+    "home_either",
+    "corners_over75",
+    "corners_over85",
+    "corners_over95",
+    "corners_under115",
+    "home_corners_over35",
+    "home_corners_over45",
+    "away_corners_over35",
+    "away_corners_under55",
+    "corners_home",
+    "cards_over25",
+    "cards_under45",
+    "cards_under55",
+    "home_cards_under25",
+    "away_cards_over15",
+    "sot_under95",
+    "fouls_under235",
+    "fouls_under255",
+    "first_home",
+    "h1_corners_over35",
+    "h1_corners_under55",
+    "h1_cards_over05",
+    "h1_cards_under15",
+    "h1_cards_under25"
+   ],
+   "site_id": "sr:match:72340260",
+   "site_path": "England/Championship/Norwich_vs_Lincoln_City/sr:match:72340260",
+   "claims": [
+    {
+     "bet": "away_under25",
+     "say": "Lincoln City under 2.5 goals",
+     "about": "goals",
+     "market": [
+      "20",
+      "total=2.5",
+      "Under 2.5"
+     ],
+     "odds": 1.06,
+     "weight": 98
+    },
+    {
+     "bet": "h2_home_draw",
+     "say": "Norwich City not to lose the second half",
+     "about": "halves",
+     "market": [
+      "85",
+      "",
+      "Home or Draw"
+     ],
+     "odds": 1.2,
+     "weight": 267
+    },
+    {
+     "bet": "away_under15",
+     "say": "Lincoln City under 1.5 goals",
+     "about": "goals",
+     "market": [
+      "20",
+      "total=1.5",
+      "Under 1.5"
+     ],
+     "odds": 1.3,
+     "weight": 285
+    },
+    {
+     "bet": "h1_home_draw",
+     "say": "Norwich City not to lose the first half",
+     "about": "halves",
+     "market": [
+      "63",
+      "",
+      "Home or Draw"
+     ],
+     "odds": 1.18,
+     "weight": 288
+    },
+    {
+     "bet": "home_draw",
+     "say": "Norwich City or draw",
+     "about": "result",
+     "market": [
+      "10",
+      "",
+      "Home or Draw"
+     ],
+     "odds": 1.19,
+     "weight": 352
+    },
+    {
+     "bet": "h1_corners_over35",
+     "say": "Over 3.5 corners in the first half",
+     "about": "timing",
+     "market": [
+      "177",
+      "total=3.5",
+      "Over 3.5"
+     ],
+     "odds": 1.41,
+     "weight": 415
+    },
+    {
+     "bet": "home_corners_over45",
+     "say": "Norwich City over 4.5 corners",
+     "about": "corners",
+     "market": [
+      "900300",
+      "total=4.5",
+      "Over 4.5"
+     ],
+     "odds": 1.34,
+     "weight": 421
+    },
+    {
+     "bet": "home_either",
+     "say": "Norwich City to win either half",
+     "about": "halves",
+     "market": [
+      "50",
+      "",
+      "Yes"
+     ],
+     "odds": 1.34,
+     "weight": 445
+    },
+    {
+     "bet": "first_home",
+     "say": "Norwich City to score first",
+     "about": "timing",
+     "market": [
+      "8",
+      "goalnr=1",
+      "Home"
+     ],
+     "odds": 1.53,
+     "weight": 588
+    }
+   ],
+   "clubs": {
+    "h": {
+     "now": "9th of 24 after 24 matches, 36 points",
+     "manager": "Jon Dahl Tomasson",
+     "in_charge_since": "2026-12-24",
+     "how_they_play": [],
+     "how_they_fare": {
+      "at_home": "won 10, drew 4, lost 6",
+      "away": "won 8, drew 4, lost 6",
+      "against_the_top_half": "won 4, drew 4, lost 7",
+      "against_the_bottom_half": "won 14, drew 4, lost 5",
+      "after_scoring_first": "won 11, drew 3, lost 4",
+      "after_going_behind": "won 7, drew 5, lost 8",
+      "from_matches": 38
+     }
+    },
+    "a": {
+     "now": "20th of 24 after 24 matches, 22 points",
+     "manager": "Alan Sheehan",
+     "in_charge_since": "2026-12-06",
+     "how_they_play": [
+      "let the other side have the ball (1st in the league for it)",
+      "go long early (1st in the league for it)",
+      "win few corners (1st in the league for it)",
+      "foul a lot (1st in the league for it)",
+      "allow a lot of shots (3rd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 2, drew 5, lost 5",
+      "away": "won 3, drew 2, lost 7",
+      "against_the_top_half": "won 1, drew 4, lost 7",
+      "against_the_bottom_half": "won 4, drew 3, lost 5",
+      "after_scoring_first": "won 4, drew 2, lost 2",
+      "after_going_behind": "won 1, drew 2, lost 10",
+      "from_matches": 24
+     }
+    }
+   },
+   "missing": {
+    "h": [
+     {
+      "name": "Kenny McLean",
+      "why": "out of the squad lately"
+     }
+    ],
+    "a": [
+     {
+      "name": "Ayodeji Elerewe",
+      "why": "out of the squad lately"
+     }
+    ]
+   },
+   "watch": {
+    "h": "Anthony Musaba",
+    "a": "Recco Hackett-Fairchild"
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T00:15+01:00"
+  },
+  {
+   "id": "401879658",
+   "kickoff": "2027-01-01T16:00+01:00",
+   "league": "Championship",
+   "slug": "eng.2",
+   "home": "Southampton",
+   "away": "Cardiff City",
+   "club_h": "Southampton",
+   "club_a": "Cardiff",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/soccer/500/376.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/soccer/500/347.png",
+   "pick": "Southampton not to lose the second half",
+   "bet": "h2_home_draw",
+   "about": "halves",
+   "market": {
+    "id": "85",
+    "line": "",
+    "pick": "Home or Draw"
+   },
+   "firm": true,
+   "score": "2-1",
+   "half": [
+    "half-time",
+    1,
+    0
+   ],
+   "odds": 1.33,
+   "odds_made": 1.33,
+   "why": [
+    "It still rates Southampton above the usual side in this competition, whatever the recent results (last 6 matches: won 1, drew 1, lost 4, scored 7, let in 16)",
+    "Southampton are at home",
+    "It has seen many matches like this one before, and that is how they usually went"
+   ],
+   "against": [
+    "The bookmakers are less convinced",
+    "How Cardiff City play: they keep the ball (2nd in the league for it)"
+   ],
+   "changes_if": [],
+   "standing": [
+    "home_draw",
+    "home_away",
+    "both",
+    "goals_over15",
+    "goals_under45",
+    "home_over05",
+    "home_under25",
+    "away_over05",
+    "away_under25",
+    "h1_home_draw",
+    "h1_draw_away",
+    "h1_over05",
+    "h2_home_draw",
+    "h2_over05",
+    "goal_each_half",
+    "home_either",
+    "corners_over75",
+    "corners_over85",
+    "corners_over95",
+    "home_corners_over35",
+    "home_corners_over45",
+    "away_corners_over35",
+    "away_corners_under55",
+    "cards_over25",
+    "cards_over35",
+    "cards_under55",
+    "home_cards_under25",
+    "away_cards_over15",
+    "shots_over225",
+    "shots_over245",
+    "shots_over265",
+    "sot_over75",
+    "sot_over85",
+    "h1_corners_over35",
+    "h1_corners_over45",
+    "h1_corners_under55",
+    "h1_cards_over05",
+    "h1_cards_under25"
+   ],
+   "site_id": "sr:match:72340262",
+   "site_path": "England/Championship/Southampton_vs_Cardiff_City/sr:match:72340262",
+   "claims": [
+    {
+     "bet": "home_over05",
+     "say": "Southampton over 0.5 goals",
+     "about": "goals",
+     "market": [
+      "19",
+      "total=0.5",
+      "Over 0.5"
+     ],
+     "odds": 1.1,
+     "weight": 208
+    },
+    {
+     "bet": "sot_over75",
+     "say": "Over 7.5 shots on target",
+     "about": "shots",
+     "market": [
+      "900393",
+      "total=7.5",
+      "Over 7.5"
+     ],
+     "odds": 1.12,
+     "weight": 309
+    },
+    {
+     "bet": "h2_home_draw",
+     "say": "Southampton not to lose the second half",
+     "about": "halves",
+     "market": [
+      "85",
+      "",
+      "Home or Draw"
+     ],
+     "odds": 1.33,
+     "weight": 359
+    },
+    {
+     "bet": "home_draw",
+     "say": "Southampton or draw",
+     "about": "result",
+     "market": [
+      "10",
+      "",
+      "Home or Draw"
+     ],
+     "odds": 1.33,
+     "weight": 375
+    },
+    {
+     "bet": "corners_over85",
+     "say": "Over 8.5 corners",
+     "about": "corners",
+     "market": [
+      "166",
+      "total=8.5",
+      "Over 8.5"
+     ],
+     "odds": 1.29,
+     "weight": 398
+    },
+    {
+     "bet": "corners_over95",
+     "say": "Over 9.5 corners",
+     "about": "corners",
+     "market": [
+      "166",
+      "total=9.5",
+      "Over 9.5"
+     ],
+     "odds": 1.49,
+     "weight": 470
+    },
+    {
+     "bet": "sot_over85",
+     "say": "Over 8.5 shots on target",
+     "about": "shots",
+     "market": [
+      "900393",
+      "total=8.5",
+      "Over 8.5"
+     ],
+     "odds": 1.24,
+     "weight": 495
+    },
+    {
+     "bet": "home_either",
+     "say": "Southampton to win either half",
+     "about": "halves",
+     "market": [
+      "50",
+      "",
+      "Yes"
+     ],
+     "odds": 1.45,
+     "weight": 548
+    },
+    {
+     "bet": "goal_each_half",
+     "say": "A goal in each half",
+     "about": "halves",
+     "market": [
+      "900984",
+      "",
+      "Yes"
+     ],
+     "odds": 1.32,
+     "weight": 575
+    },
+    {
+     "bet": "h1_corners_over45",
+     "say": "Over 4.5 corners in the first half",
+     "about": "timing",
+     "market": [
+      "177",
+      "total=4.5",
+      "Over 4.5"
+     ],
+     "odds": 1.63,
+     "weight": 601
+    }
+   ],
+   "clubs": {
+    "h": {
+     "now": "6th of 24 after 24 matches, 39 points",
+     "manager": "Tonda Eckert",
+     "in_charge_since": "2025-11-02",
+     "how_they_play": [
+      "play clean (1st in the league for it)",
+      "build with short passes (2nd in the league for it)",
+      "score late goals (2nd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 14, drew 5, lost 1",
+      "away": "won 7, drew 5, lost 6",
+      "against_the_top_half": "won 10, drew 4, lost 3",
+      "against_the_bottom_half": "won 11, drew 6, lost 4",
+      "after_scoring_first": "won 17, drew 5, lost 0",
+      "after_going_behind": "won 4, drew 4, lost 7",
+      "from_matches": 38
+     }
+    },
+    "a": {
+     "now": "15th of 24 after 24 matches, 31 points",
+     "manager": "Brian Barry-Murphy",
+     "in_charge_since": "2026-07-01",
+     "how_they_play": [
+      "keep the ball (2nd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 6, drew 4, lost 2",
+      "away": "won 2, drew 3, lost 7",
+      "against_the_top_half": "won 3, drew 6, lost 4",
+      "against_the_bottom_half": "won 5, drew 1, lost 5",
+      "after_scoring_first": "won 7, drew 4, lost 1",
+      "after_going_behind": "won 1, drew 3, lost 8",
+      "from_matches": 24
+     }
+    }
+   },
+   "missing": {
+    "h": [
+     {
+      "name": "Welington",
+      "why": "out of the squad lately"
+     },
+     {
+      "name": "James Bree",
+      "why": "out of the squad lately"
+     }
+    ],
+    "a": [
+     {
+      "name": "Yousef Salech",
+      "why": "sent off last time"
+     },
+     {
+      "name": "William Fish",
+      "why": "out of the squad lately"
+     }
+    ]
+   },
+   "watch": {
+    "h": "Finn Azaz",
+    "a": "Jack Moylan"
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T00:15+01:00"
+  },
+  {
+   "id": "401879657",
+   "kickoff": "2027-01-01T16:00+01:00",
+   "league": "Championship",
+   "slug": "eng.2",
+   "home": "Swansea City",
+   "away": "Charlton Athletic",
+   "club_h": "Swansea",
+   "club_a": "Charlton",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/soccer/500/318.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/soccer/500/372.png",
+   "pick": "Swansea City to have more corners",
+   "bet": "corners_home",
+   "about": "corners",
+   "market": {
+    "id": "162",
+    "line": "",
+    "pick": "Home"
+   },
+   "firm": true,
+   "score": "2-0",
+   "half": [
+    "half-time",
+    1,
+    0
+   ],
+   "odds": 1.33,
+   "odds_made": 1.33,
+   "why": [
+    "It rates Charlton Athletic below the usual side in this competition (last 6 matches: won 2, drew 2, lost 2, scored 6, let in 7)",
+    "How Charlton Athletic play: they create few shots (1st in the league for it), allow a lot of shots (2nd in the league for it) and win few corners (2nd in the league for it)",
+    "Swansea City are at home",
+    "It has seen many matches like this one before, and that is how they usually went"
+   ],
+   "against": [],
+   "changes_if": [],
+   "standing": [
+    "home",
+    "home_draw",
+    "home_away",
+    "goals_over15",
+    "goals_under35",
+    "goals_under45",
+    "home_over05",
+    "home_under25",
+    "away_over05",
+    "away_under15",
+    "away_under25",
+    "h1_home_draw",
+    "h1_over05",
+    "h1_under15",
+    "h2_home_draw",
+    "h2_over05",
+    "home_either",
+    "corners_over75",
+    "corners_over85",
+    "corners_over95",
+    "corners_under115",
+    "home_corners_over35",
+    "home_corners_over45",
+    "home_corners_over55",
+    "away_corners_under45",
+    "away_corners_under55",
+    "corners_home",
+    "cards_over25",
+    "cards_under45",
+    "cards_under55",
+    "home_cards_under25",
+    "away_cards_over15",
+    "away_cards_under25",
+    "shots_over225",
+    "sot_under95",
+    "fouls_under235",
+    "fouls_under255",
+    "first_home",
+    "h1_corners_over35",
+    "h1_corners_under55",
+    "h1_cards_over05",
+    "h1_cards_under15",
+    "h1_cards_under25"
+   ],
+   "site_id": "sr:match:72340264",
+   "site_path": "England/Championship/Swansea_City_vs_Charlton_Athletic/sr:match:72340264",
+   "claims": [
+    {
+     "bet": "h1_home_draw",
+     "say": "Swansea City not to lose the first half",
+     "about": "halves",
+     "market": [
+      "63",
+      "",
+      "Home or Draw"
+     ],
+     "odds": 1.16,
+     "weight": 208
+    },
+    {
+     "bet": "home_cards_under25",
+     "say": "Swansea City under 2.5 bookings",
+     "about": "cards",
+     "market": [
+      "900304",
+      "total=2.5",
+      "Under 2.5"
+     ],
+     "odds": 1.13,
+     "weight": 235
+    },
+    {
+     "bet": "h2_home_draw",
+     "say": "Swansea City not to lose the second half",
+     "about": "halves",
+     "market": [
+      "85",
+      "",
+      "Home or Draw"
+     ],
+     "odds": 1.19,
+     "weight": 247
+    },
+    {
+     "bet": "home_draw",
+     "say": "Swansea City or draw",
+     "about": "result",
+     "market": [
+      "10",
+      "",
+      "Home or Draw"
+     ],
+     "odds": 1.16,
+     "weight": 247
+    },
+    {
+     "bet": "away_corners_under55",
+     "say": "Charlton Athletic under 5.5 corners",
+     "about": "corners",
+     "market": [
+      "900301",
+      "total=5.5",
+      "Under 5.5"
+     ],
+     "odds": 1.19,
+     "weight": 275
+    },
+    {
+     "bet": "away_under15",
+     "say": "Charlton Athletic under 1.5 goals",
+     "about": "goals",
+     "market": [
+      "20",
+      "total=1.5",
+      "Under 1.5"
+     ],
+     "odds": 1.29,
+     "weight": 309
+    },
+    {
+     "bet": "corners_home",
+     "say": "Swansea City to have more corners",
+     "about": "corners",
+     "market": [
+      "162",
+      "",
+      "Home"
+     ],
+     "odds": 1.33,
+     "weight": 314
+    },
+    {
+     "bet": "corners_over85",
+     "say": "Over 8.5 corners",
+     "about": "corners",
+     "market": [
+      "166",
+      "total=8.5",
+      "Over 8.5"
+     ],
+     "odds": 1.35,
+     "weight": 336
+    },
+    {
+     "bet": "h1_corners_over35",
+     "say": "Over 3.5 corners in the first half",
+     "about": "timing",
+     "market": [
+      "177",
+      "total=3.5",
+      "Over 3.5"
+     ],
+     "odds": 1.34,
+     "weight": 368
+    },
+    {
+     "bet": "home_corners_over45",
+     "say": "Swansea City over 4.5 corners",
+     "about": "corners",
+     "market": [
+      "900300",
+      "total=4.5",
+      "Over 4.5"
+     ],
+     "odds": 1.26,
+     "weight": 382
+    },
+    {
+     "bet": "home_corners_over55",
+     "say": "Swansea City over 5.5 corners",
+     "about": "corners",
+     "market": [
+      "900300",
+      "total=5.5",
+      "Over 5.5"
+     ],
+     "odds": 1.5,
+     "weight": 480
+    },
+    {
+     "bet": "away_corners_under45",
+     "say": "Charlton Athletic under 4.5 corners",
+     "about": "corners",
+     "market": [
+      "900301",
+      "total=4.5",
+      "Under 4.5"
+     ],
+     "odds": 1.4,
+     "weight": 480
+    },
+    {
+     "bet": "home_either",
+     "say": "Swansea City to win either half",
+     "about": "halves",
+     "market": [
+      "50",
+      "",
+      "Yes"
+     ],
+     "odds": 1.3,
+     "weight": 521
+    },
+    {
+     "bet": "corners_over95",
+     "say": "Over 9.5 corners",
+     "about": "corners",
+     "market": [
+      "166",
+      "total=9.5",
+      "Over 9.5"
+     ],
+     "odds": 1.58,
+     "weight": 521
+    },
+    {
+     "bet": "first_home",
+     "say": "Swansea City to score first",
+     "about": "timing",
+     "market": [
+      "8",
+      "goalnr=1",
+      "Home"
+     ],
+     "odds": 1.48,
+     "weight": 645
+    },
+    {
+     "bet": "home",
+     "say": "Swansea City to win",
+     "about": "result",
+     "market": [
+      "1",
+      "",
+      "Home"
+     ],
+     "odds": 1.58,
+     "weight": 662
+    }
+   ],
+   "clubs": {
+    "h": {
+     "now": "8th of 24 after 24 matches, 37 points",
+     "manager": "Freyr Alexandersson",
+     "in_charge_since": "2026-12-01",
+     "how_they_play": [
+      "tackle a lot (1st in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 8, drew 7, lost 4",
+      "away": "won 8, drew 4, lost 7",
+      "against_the_top_half": "won 4, drew 8, lost 7",
+      "against_the_bottom_half": "won 12, drew 3, lost 4",
+      "after_scoring_first": "won 13, drew 2, lost 1",
+      "after_going_behind": "won 3, drew 7, lost 10",
+      "from_matches": 38
+     }
+    },
+    "a": {
+     "now": "18th of 24 after 24 matches, 28 points",
+     "manager": "Nathan Jones",
+     "in_charge_since": "2025-07-01",
+     "how_they_play": [
+      "create few shots (1st in the league for it)",
+      "allow a lot of shots (2nd in the league for it)",
+      "win few corners (2nd in the league for it)",
+      "let the other side have the ball (3rd in the league for it)",
+      "go long early (3rd in the league for it)",
+      "rarely cross (3rd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 8, drew 4, lost 7",
+      "away": "won 2, drew 8, lost 9",
+      "against_the_top_half": "won 6, drew 5, lost 9",
+      "against_the_bottom_half": "won 4, drew 7, lost 7",
+      "after_scoring_first": "won 8, drew 5, lost 3",
+      "after_going_behind": "won 2, drew 5, lost 13",
+      "from_matches": 38
+     }
+    }
+   },
+   "missing": {
+    "h": [
+     {
+      "name": "Jay Fulton",
+      "why": "out of the squad lately"
+     },
+     {
+      "name": "Marko Stamenic",
+      "why": "out of the squad lately"
+     }
+    ],
+    "a": []
+   },
+   "watch": {
+    "h": "Eom Ji-Sung",
+    "a": "Matthew Godden"
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T00:15+01:00"
+  },
+  {
+   "id": "401880562",
+   "kickoff": "2027-01-01T16:00+01:00",
+   "league": "Championship",
+   "slug": "eng.2",
+   "home": "Watford",
+   "away": "Queens Park Rangers",
+   "club_h": "Watford",
+   "club_a": "QPR",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/soccer/500/395.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/soccer/500/334.png",
+   "pick": "Under 3.5 goals",
+   "bet": "goals_under35",
+   "about": "goals",
+   "market": {
+    "id": "18",
+    "line": "total=3.5",
+    "pick": "Under 3.5"
+   },
+   "firm": true,
+   "score": "0-1",
+   "half": [
+    "half-time",
+    0,
+    0
+   ],
+   "odds": 1.4,
+   "odds_made": 1.4,
+   "why": [
+    "They are neighbours: a local derby",
+    "The table: Watford are 19th of 24 after 24 matches, 22 points; Queens Park Rangers are 12th of 24 after 24 matches, 34 points",
+    "It has seen many matches like this one before, and that is how they usually went"
+   ],
+   "against": [
+    "The bookmakers are less convinced"
+   ],
+   "changes_if": [],
+   "standing": [
+    "home_draw",
+    "home_away",
+    "draw_away",
+    "goals_over15",
+    "goals_under35",
+    "goals_under45",
+    "home_over05",
+    "home_under15",
+    "home_under25",
+    "away_over05",
+    "away_under15",
+    "away_under25",
+    "h1_home_draw",
+    "h1_draw_away",
+    "h1_over05",
+    "h1_under15",
+    "h2_home_draw",
+    "h2_draw_away",
+    "h2_over05",
+    "h2_under15",
+    "corners_over75",
+    "corners_over85",
+    "corners_under105",
+    "corners_under115",
+    "home_corners_over35",
+    "home_corners_under55",
+    "away_corners_over35",
+    "away_corners_under55",
+    "cards_over25",
+    "cards_over35",
+    "cards_under45",
+    "cards_under55",
+    "home_cards_over15",
+    "home_cards_under25",
+    "away_cards_under25",
+    "shots_over225",
+    "sot_under95",
+    "fouls_under255",
+    "h1_corners_over35",
+    "h1_corners_under55",
+    "h1_cards_over05",
+    "h1_cards_under15",
+    "h1_cards_under25"
+   ],
+   "site_id": "sr:match:72340266",
+   "site_path": "England/Championship/Watford_vs_Queens_Park_Rangers/sr:match:72340266",
+   "claims": [
+    {
+     "bet": "home_under25",
+     "say": "Watford under 2.5 goals",
+     "about": "goals",
+     "market": [
+      "19",
+      "total=2.5",
+      "Under 2.5"
+     ],
+     "odds": 1.14,
+     "weight": 152
+    },
+    {
+     "bet": "goals_under35",
+     "say": "Under 3.5 goals",
+     "about": "goals",
+     "market": [
+      "18",
+      "total=3.5",
+      "Under 3.5"
+     ],
+     "odds": 1.4,
+     "weight": 347
+    },
+    {
+     "bet": "away_corners_over35",
+     "say": "Queens Park Rangers over 3.5 corners",
+     "about": "corners",
+     "market": [
+      "900301",
+      "total=3.5",
+      "Over 3.5"
+     ],
+     "odds": 1.25,
+     "weight": 392
+    },
+    {
+     "bet": "h1_draw_away",
+     "say": "Queens Park Rangers not to lose the first half",
+     "about": "halves",
+     "market": [
+      "63",
+      "",
+      "Draw or Away"
+     ],
+     "odds": 1.31,
+     "weight": 398
+    },
+    {
+     "bet": "home_under15",
+     "say": "Watford under 1.5 goals",
+     "about": "goals",
+     "market": [
+      "19",
+      "total=1.5",
+      "Under 1.5"
+     ],
+     "odds": 1.55,
+     "weight": 475
+    },
+    {
+     "bet": "home_cards_over15",
+     "say": "Watford over 1.5 bookings",
+     "about": "cards",
+     "market": [
+      "900304",
+      "total=1.5",
+      "Over 1.5"
+     ],
+     "odds": 1.74,
+     "weight": 548
+    },
+    {
+     "bet": "home_corners_under55",
+     "say": "Watford under 5.5 corners",
+     "about": "corners",
+     "market": [
+      "900300",
+      "total=5.5",
+      "Under 5.5"
+     ],
+     "odds": 1.43,
+     "weight": 618
+    }
+   ],
+   "clubs": {
+    "h": {
+     "now": "19th of 24 after 24 matches, 22 points",
+     "manager": "Edward Iordănescu",
+     "in_charge_since": "2026-11-25",
+     "how_they_play": [
+      "collect many bookings (1st in the league for it)",
+      "rarely cross (2nd in the league for it)",
+      "win few corners (3rd in the league for it)",
+      "foul a lot (3rd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 7, drew 5, lost 7",
+      "away": "won 1, drew 5, lost 13",
+      "against_the_top_half": "won 2, drew 5, lost 12",
+      "against_the_bottom_half": "won 6, drew 5, lost 8",
+      "after_scoring_first": "won 7, drew 2, lost 2",
+      "after_going_behind": "won 1, drew 4, lost 18",
+      "from_matches": 38
+     }
+    },
+    "a": {
+     "now": "12th of 24 after 24 matches, 34 points",
+     "manager": "Julien Stéphan",
+     "in_charge_since": "2025-06-25",
+     "how_they_play": [],
+     "how_they_fare": {
+      "at_home": "won 7, drew 6, lost 6",
+      "away": "won 5, drew 6, lost 8",
+      "against_the_top_half": "won 1, drew 5, lost 11",
+      "against_the_bottom_half": "won 11, drew 7, lost 3",
+      "after_scoring_first": "won 9, drew 5, lost 1",
+      "after_going_behind": "won 3, drew 4, lost 13",
+      "from_matches": 38
+     }
+    }
+   },
+   "missing": {
+    "h": [
+     {
+      "name": "Jordan Zemura",
+      "why": "out of the squad lately"
+     },
+     {
+      "name": "Kwadwo Baah",
+      "why": "out of the squad lately"
+     }
+    ],
+    "a": [
+     {
+      "name": "Kwame Poku",
+      "why": "out of the squad lately"
+     },
+     {
+      "name": "Jake Clark-Salter",
+      "why": "out of the squad lately"
+     },
+     {
+      "name": "Dennis Cirkin",
+      "why": "out of the squad lately"
+     }
+    ]
+   },
+   "watch": {
+    "h": "Iker Bravo",
+    "a": "Ilias Chair"
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T00:15+01:00"
+  },
+  {
+   "id": "401880563",
+   "kickoff": "2027-01-01T16:00+01:00",
+   "league": "Championship",
+   "slug": "eng.2",
+   "home": "West Bromwich Albion",
+   "away": "Stoke City",
+   "club_h": "West Brom",
+   "club_a": "Stoke",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/soccer/500/383.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/soccer/500/336.png",
+   "pick": "West Bromwich Albion not to lose the second half",
+   "bet": "h2_home_draw",
+   "about": "halves",
+   "market": {
+    "id": "85",
+    "line": "",
+    "pick": "Home or Draw"
+   },
+   "firm": true,
+   "score": "1-0",
+   "half": [
+    "half-time",
+    0,
+    0
+   ],
+   "odds": 1.31,
+   "odds_made": 1.31,
+   "why": [
+    "West Bromwich Albion are at home",
+    "It rates West Bromwich Albion above the usual side in this competition (last 6 matches: won 2, drew 2, lost 2, scored 5, let in 8)",
+    "How West Bromwich Albion play: they allow very few shots (2nd in the league for it)",
+    "It has seen many matches like this one before, and that is how they usually went"
+   ],
+   "against": [
+    "The bookmakers are less convinced"
+   ],
+   "changes_if": [],
+   "standing": [
+    "home_draw",
+    "home_away",
+    "goals_over15",
+    "goals_under35",
+    "goals_under45",
+    "home_over05",
+    "home_under25",
+    "away_over05",
+    "away_under15",
+    "away_under25",
+    "h1_home_draw",
+    "h1_draw_away",
+    "h1_over05",
+    "h1_under15",
+    "h2_home_draw",
+    "h2_draw_away",
+    "h2_over05",
+    "h2_under15",
+    "home_either",
+    "corners_over75",
+    "corners_over85",
+    "corners_under105",
+    "corners_under115",
+    "home_corners_over35",
+    "home_corners_over45",
+    "away_corners_under45",
+    "away_corners_under55",
+    "corners_home",
+    "cards_over25",
+    "cards_over35",
+    "cards_under55",
+    "home_cards_under25",
+    "away_cards_over15",
+    "sot_under85",
+    "sot_under95",
+    "fouls_under255",
+    "first_home",
+    "h1_corners_over35",
+    "h1_corners_under55",
+    "h1_cards_over05",
+    "h1_cards_under15",
+    "h1_cards_under25"
+   ],
+   "site_id": "sr:match:72340268",
+   "site_path": "England/Championship/West_Bromwich_Albion_vs_Stoke_City/sr:match:72340268",
+   "claims": [
+    {
+     "bet": "away_under25",
+     "say": "Stoke City under 2.5 goals",
+     "about": "goals",
+     "market": [
+      "20",
+      "total=2.5",
+      "Under 2.5"
+     ],
+     "odds": 1.09,
+     "weight": 109
+    },
+    {
+     "bet": "cards_over25",
+     "say": "Over 2.5 bookings",
+     "about": "cards",
+     "market": [
+      "139",
+      "total=2.5",
+      "Over 2.5"
+     ],
+     "odds": 1.26,
+     "weight": 230
+    },
+    {
+     "bet": "home_corners_over35",
+     "say": "West Bromwich Albion over 3.5 corners",
+     "about": "corners",
+     "market": [
+      "900300",
+      "total=3.5",
+      "Over 3.5"
+     ],
+     "odds": 1.21,
+     "weight": 247
+    },
+    {
+     "bet": "h1_home_draw",
+     "say": "West Bromwich Albion not to lose the first half",
+     "about": "halves",
+     "market": [
+      "63",
+      "",
+      "Home or Draw"
+     ],
+     "odds": 1.26,
+     "weight": 281
+    },
+    {
+     "bet": "h2_home_draw",
+     "say": "West Bromwich Albion not to lose the second half",
+     "about": "halves",
+     "market": [
+      "85",
+      "",
+      "Home or Draw"
+     ],
+     "odds": 1.31,
+     "weight": 305
+    },
+    {
+     "bet": "goals_under35",
+     "say": "Under 3.5 goals",
+     "about": "goals",
+     "market": [
+      "18",
+      "total=3.5",
+      "Under 3.5"
+     ],
+     "odds": 1.29,
+     "weight": 316
+    },
+    {
+     "bet": "home_draw",
+     "say": "West Bromwich Albion or draw",
+     "about": "result",
+     "market": [
+      "10",
+      "",
+      "Home or Draw"
+     ],
+     "odds": 1.35,
+     "weight": 334
+    },
+    {
+     "bet": "away_corners_under55",
+     "say": "Stoke City under 5.5 corners",
+     "about": "corners",
+     "market": [
+      "900301",
+      "total=5.5",
+      "Under 5.5"
+     ],
+     "odds": 1.27,
+     "weight": 350
+    },
+    {
+     "bet": "away_cards_over15",
+     "say": "Stoke City over 1.5 bookings",
+     "about": "cards",
+     "market": [
+      "900305",
+      "total=1.5",
+      "Over 1.5"
+     ],
+     "odds": 1.45,
+     "weight": 352
+    },
+    {
+     "bet": "away_under15",
+     "say": "Stoke City under 1.5 goals",
+     "about": "goals",
+     "market": [
+      "20",
+      "total=1.5",
+      "Under 1.5"
+     ],
+     "odds": 1.39,
+     "weight": 376
+    },
+    {
+     "bet": "corners_home",
+     "say": "West Bromwich Albion to have more corners",
+     "about": "corners",
+     "market": [
+      "162",
+      "",
+      "Home"
+     ],
+     "odds": 1.53,
+     "weight": 527
+    },
+    {
+     "bet": "home_either",
+     "say": "West Bromwich Albion to win either half",
+     "about": "halves",
+     "market": [
+      "50",
+      "",
+      "Yes"
+     ],
+     "odds": 1.66,
+     "weight": 552
+    },
+    {
+     "bet": "h2_under15",
+     "say": "Under 1.5 goals in the second half",
+     "about": "halves",
+     "market": [
+      "90",
+      "total=1.5",
+      "Under 1.5"
+     ],
+     "odds": 1.63,
+     "weight": 576
+    },
+    {
+     "bet": "away_corners_under45",
+     "say": "Stoke City under 4.5 corners",
+     "about": "corners",
+     "market": [
+      "900301",
+      "total=4.5",
+      "Under 4.5"
+     ],
+     "odds": 1.55,
+     "weight": 576
+    },
+    {
+     "bet": "corners_under105",
+     "say": "Under 10.5 corners",
+     "about": "corners",
+     "market": [
+      "166",
+      "total=10.5",
+      "Under 10.5"
+     ],
+     "odds": 1.64,
+     "weight": 615
+    },
+    {
+     "bet": "sot_under85",
+     "say": "Under 8.5 shots on target",
+     "about": "shots",
+     "market": [
+      "900393",
+      "total=8.5",
+      "Under 8.5"
+     ],
+     "odds": 1.42,
+     "weight": 621
+    }
+   ],
+   "clubs": {
+    "h": {
+     "now": "4th of 24 after 24 matches, 43 points",
+     "manager": "James Morrison",
+     "in_charge_since": "2026-02-24",
+     "how_they_play": [
+      "allow very few shots (2nd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 8, drew 9, lost 3",
+      "away": "won 8, drew 5, lost 5",
+      "against_the_top_half": "won 4, drew 6, lost 4",
+      "against_the_bottom_half": "won 12, drew 8, lost 4",
+      "after_scoring_first": "won 13, drew 7, lost 0",
+      "after_going_behind": "won 3, drew 3, lost 8",
+      "from_matches": 38
+     }
+    },
+    "a": {
+     "now": "2nd of 24 after 24 matches, 45 points",
+     "manager": "Mark Robins",
+     "in_charge_since": "2025-01-01",
+     "how_they_play": [],
+     "how_they_fare": {
+      "at_home": "won 11, drew 4, lost 5",
+      "away": "won 6, drew 2, lost 10",
+      "against_the_top_half": "won 5, drew 0, lost 8",
+      "against_the_bottom_half": "won 12, drew 6, lost 7",
+      "after_scoring_first": "won 15, drew 4, lost 3",
+      "after_going_behind": "won 2, drew 1, lost 12",
+      "from_matches": 38
+     }
+    }
+   },
+   "missing": {
+    "h": [
+     {
+      "name": "Brayann Pereira",
+      "why": "out of the squad lately"
+     }
+    ],
+    "a": []
+   },
+   "watch": {
+    "h": "Jimmy Morgan",
+    "a": "Jack McGlynn"
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T00:15+01:00"
+  },
+  {
+   "id": "401880564",
+   "kickoff": "2027-01-01T16:00+01:00",
+   "league": "Championship",
+   "slug": "eng.2",
+   "home": "Wrexham",
+   "away": "Bolton Wanderers",
+   "club_h": "Wrexham",
+   "club_a": "Bolton",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/soccer/500/352.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/soccer/500/358.png",
+   "pick": "Under 3.5 goals",
+   "bet": "goals_under35",
+   "about": "goals",
+   "market": {
+    "id": "18",
+    "line": "total=3.5",
+    "pick": "Under 3.5"
+   },
+   "firm": true,
+   "score": "1-0",
+   "half": [
+    "half-time",
+    0,
+    0
+   ],
+   "odds": 1.32,
+   "odds_made": 1.32,
+   "why": [
+    "How Wrexham play: they are rarely booked (1st in the league for it) and create few shots (2nd in the league for it)",
+    "It has seen many matches like this one before, and that is how they usually went"
+   ],
+   "against": [
+    "The bookmakers are less convinced"
+   ],
+   "changes_if": [],
+   "standing": [
+    "home_draw",
+    "home_away",
+    "goals_over15",
+    "goals_under25",
+    "goals_under35",
+    "goals_under45",
+    "home_over05",
+    "home_under15",
+    "home_under25",
+    "away_over05",
+    "away_under15",
+    "away_under25",
+    "h1_home_draw",
+    "h1_draw_away",
+    "h1_over05",
+    "h1_under15",
+    "h2_home_draw",
+    "h2_draw_away",
+    "h2_over05",
+    "h2_under15",
+    "corners_over75",
+    "corners_over85",
+    "corners_under115",
+    "home_corners_over35",
+    "home_corners_over45",
+    "away_corners_over35",
+    "away_corners_under45",
+    "away_corners_under55",
+    "corners_home",
+    "cards_over25",
+    "cards_under45",
+    "cards_under55",
+    "home_cards_over15",
+    "home_cards_under25",
+    "away_cards_over15",
+    "away_cards_under25",
+    "shots_under265",
+    "sot_under85",
+    "sot_under95",
+    "fouls_under235",
+    "fouls_under255",
+    "h1_corners_over35",
+    "h1_corners_under55",
+    "h1_cards_over05",
+    "h1_cards_under15",
+    "h1_cards_under25"
+   ],
+   "site_id": "sr:match:72340270",
+   "site_path": "England/Championship/Wrexham_AFC_vs_Bolton_Wanderers/sr:match:72340270",
+   "claims": [
+    {
+     "bet": "away_under25",
+     "say": "Bolton Wanderers under 2.5 goals",
+     "about": "goals",
+     "market": [
+      "20",
+      "total=2.5",
+      "Under 2.5"
+     ],
+     "odds": 1.07,
+     "weight": 97
+    },
+    {
+     "bet": "h1_home_draw",
+     "say": "Wrexham not to lose the first half",
+     "about": "halves",
+     "market": [
+      "63",
+      "",
+      "Home or Draw"
+     ],
+     "odds": 1.22,
+     "weight": 256
+    },
+    {
+     "bet": "goals_under35",
+     "say": "Under 3.5 goals",
+     "about": "goals",
+     "market": [
+      "18",
+      "total=3.5",
+      "Under 3.5"
+     ],
+     "odds": 1.32,
+     "weight": 288
+    },
+    {
+     "bet": "h1_under15",
+     "say": "Under 1.5 goals in the first half",
+     "about": "halves",
+     "market": [
+      "68",
+      "total=1.5",
+      "Under 1.5"
+     ],
+     "odds": 1.42,
+     "weight": 371
+    },
+    {
+     "bet": "sot_under95",
+     "say": "Under 9.5 shots on target",
+     "about": "shots",
+     "market": [
+      "900393",
+      "total=9.5",
+      "Under 9.5"
+     ],
+     "odds": 1.26,
+     "weight": 395
+    },
+    {
+     "bet": "away_cards_under25",
+     "say": "Bolton Wanderers under 2.5 bookings",
+     "about": "cards",
+     "market": [
+      "900305",
+      "total=2.5",
+      "Under 2.5"
+     ],
+     "odds": 1.26,
+     "weight": 438
+    },
+    {
+     "bet": "cards_under45",
+     "say": "Under 4.5 bookings",
+     "about": "cards",
+     "market": [
+      "139",
+      "total=4.5",
+      "Under 4.5"
+     ],
+     "odds": 1.12,
+     "weight": 458
+    },
+    {
+     "bet": "sot_under85",
+     "say": "Under 8.5 shots on target",
+     "about": "shots",
+     "market": [
+      "900393",
+      "total=8.5",
+      "Under 8.5"
+     ],
+     "odds": 1.47,
+     "weight": 585
+    },
+    {
+     "bet": "shots_under265",
+     "say": "Under 26.5 shots",
+     "about": "shots",
+     "market": [
+      "900394",
+      "total=26.5",
+      "Under 26.5"
+     ],
+     "odds": 1.43,
+     "weight": 625
+    },
+    {
+     "bet": "goals_under25",
+     "say": "Under 2.5 goals",
+     "about": "goals",
+     "market": [
+      "18",
+      "total=2.5",
+      "Under 2.5"
+     ],
+     "odds": 1.84,
+     "weight": 647
+    }
+   ],
+   "clubs": {
+    "h": {
+     "now": "11th of 24 after 24 matches, 35 points",
+     "manager": "Phil Parkinson",
+     "in_charge_since": null,
+     "how_they_play": [
+      "are rarely booked (1st in the league for it)",
+      "create few shots (2nd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 10, drew 4, lost 5",
+      "away": "won 6, drew 6, lost 7",
+      "against_the_top_half": "won 7, drew 5, lost 6",
+      "against_the_bottom_half": "won 9, drew 5, lost 6",
+      "after_scoring_first": "won 15, drew 3, lost 1",
+      "after_going_behind": "won 1, drew 6, lost 11",
+      "from_matches": 38
+     }
+    },
+    "a": {
+     "now": "13th of 24 after 24 matches, 33 points",
+     "manager": "Steven Schumacher",
+     "in_charge_since": "2026-07-01",
+     "how_they_play": [
+      "play clean (3rd in the league for it)",
+      "are rarely booked (3rd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 5, drew 1, lost 6",
+      "away": "won 5, drew 2, lost 5",
+      "against_the_top_half": "won 5, drew 2, lost 6",
+      "against_the_bottom_half": "won 5, drew 1, lost 5",
+      "after_scoring_first": "won 8, drew 0, lost 2",
+      "after_going_behind": "won 2, drew 1, lost 9",
+      "from_matches": 24
+     }
+    }
+   },
+   "missing": {
+    "h": [
+     {
+      "name": "Oliver Rathbone",
+      "why": "out of the squad lately"
+     },
+     {
+      "name": "Nathan Broadhead",
+      "why": "sent off last time"
+     }
+    ],
+    "a": [
+     {
+      "name": "Akin Famewo",
+      "why": "out of the squad lately"
+     }
+    ]
+   },
+   "watch": {
+    "h": "Kieffer Moore",
+    "a": "Ruben Rodrigues"
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T00:15+01:00"
+  },
+  {
+   "id": "401879663",
+   "kickoff": "2027-01-01T18:30+01:00",
+   "league": "Championship",
+   "slug": "eng.2",
+   "home": "Burnley",
+   "away": "Sheffield United",
+   "club_h": "Burnley",
+   "club_a": "Sheffield United",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/soccer/500/379.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/soccer/500/398.png",
+   "pick": "Sheffield United not to lose the second half",
+   "bet": "h2_draw_away",
+   "about": "halves",
+   "market": {
+    "id": "85",
+    "line": "",
+    "pick": "Draw or Away"
+   },
+   "firm": true,
+   "score": "0-1",
+   "half": [
+    "half-time",
+    0,
+    0
+   ],
+   "odds": 1.33,
+   "odds_made": 1.33,
+   "why": [
+    "It rates Burnley below the usual side in this competition (last 6 matches: won 1, drew 3, lost 2, scored 7, let in 10)",
+    "It has seen many matches like this one before, and that is how they usually went"
+   ],
+   "against": [
+    "Burnley are at home"
+   ],
+   "changes_if": [],
+   "standing": [
+    "home_draw",
+    "home_away",
+    "draw_away",
+    "both",
+    "goals_over15",
+    "goals_under35",
+    "goals_under45",
+    "home_over05",
+    "home_under15",
+    "home_under25",
+    "away_over05",
+    "away_under15",
+    "away_under25",
+    "h1_home_draw",
+    "h1_draw_away",
+    "h1_over05",
+    "h1_under15",
+    "h2_home_draw",
+    "h2_draw_away",
+    "h2_over05",
+    "h2_under15",
+    "corners_over75",
+    "corners_over85",
+    "corners_over95",
+    "corners_under105",
+    "corners_under115",
+    "home_corners_over35",
+    "home_corners_under55",
+    "away_corners_over35",
+    "away_corners_over45",
+    "away_corners_under55",
+    "cards_over25",
+    "cards_over35",
+    "cards_under45",
+    "cards_under55",
+    "home_cards_over15",
+    "home_cards_under25",
+    "away_cards_over15",
+    "away_cards_under25",
+    "shots_over225",
+    "sot_over75",
+    "sot_under95",
+    "fouls_under255",
+    "h1_corners_over35",
+    "h1_corners_under45",
+    "h1_corners_under55",
+    "h1_cards_over05",
+    "h1_cards_under15",
+    "h1_cards_under25"
+   ],
+   "site_id": "sr:match:72340252",
+   "site_path": "England/Championship/Burnley_vs_Sheffield_United/sr:match:72340252",
+   "claims": [
+    {
+     "bet": "home_under25",
+     "say": "Burnley under 2.5 goals",
+     "about": "goals",
+     "market": [
+      "19",
+      "total=2.5",
+      "Under 2.5"
+     ],
+     "odds": 1.11,
+     "weight": 189
+    },
+    {
+     "bet": "away_over05",
+     "say": "Sheffield United over 0.5 goals",
+     "about": "goals",
+     "market": [
+      "20",
+      "total=0.5",
+      "Over 0.5"
+     ],
+     "odds": 1.26,
+     "weight": 309
+    },
+    {
+     "bet": "h1_draw_away",
+     "say": "Sheffield United not to lose the first half",
+     "about": "halves",
+     "market": [
+      "63",
+      "",
+      "Draw or Away"
+     ],
+     "odds": 1.28,
+     "weight": 375
+    },
+    {
+     "bet": "h2_draw_away",
+     "say": "Sheffield United not to lose the second half",
+     "about": "halves",
+     "market": [
+      "85",
+      "",
+      "Draw or Away"
+     ],
+     "odds": 1.33,
+     "weight": 375
+    },
+    {
+     "bet": "draw_away",
+     "say": "Sheffield United or draw",
+     "about": "result",
+     "market": [
+      "10",
+      "",
+      "Draw or Away"
+     ],
+     "odds": 1.37,
+     "weight": 398
+    },
+    {
+     "bet": "h1_corners_under55",
+     "say": "Under 5.5 corners in the first half",
+     "about": "timing",
+     "market": [
+      "177",
+      "total=5.5",
+      "Under 5.5"
+     ],
+     "odds": 1.47,
+     "weight": 402
+    },
+    {
+     "bet": "away_cards_under25",
+     "say": "Sheffield United under 2.5 bookings",
+     "about": "cards",
+     "market": [
+      "900305",
+      "total=2.5",
+      "Under 2.5"
+     ],
+     "odds": 1.53,
+     "weight": 414
+    },
+    {
+     "bet": "away_corners_over35",
+     "say": "Sheffield United over 3.5 corners",
+     "about": "corners",
+     "market": [
+      "900301",
+      "total=3.5",
+      "Over 3.5"
+     ],
+     "odds": 1.32,
+     "weight": 445
+    },
+    {
+     "bet": "home_cards_over15",
+     "say": "Burnley over 1.5 bookings",
+     "about": "cards",
+     "market": [
+      "900304",
+      "total=1.5",
+      "Over 1.5"
+     ],
+     "odds": 1.45,
+     "weight": 514
+    },
+    {
+     "bet": "home_under15",
+     "say": "Burnley under 1.5 goals",
+     "about": "goals",
+     "market": [
+      "19",
+      "total=1.5",
+      "Under 1.5"
+     ],
+     "odds": 1.47,
+     "weight": 548
+    },
+    {
+     "bet": "home_corners_under55",
+     "say": "Burnley under 5.5 corners",
+     "about": "corners",
+     "market": [
+      "900300",
+      "total=5.5",
+      "Under 5.5"
+     ],
+     "odds": 1.53,
+     "weight": 582
+    },
+    {
+     "bet": "away_corners_over45",
+     "say": "Sheffield United over 4.5 corners",
+     "about": "corners",
+     "market": [
+      "900301",
+      "total=4.5",
+      "Over 4.5"
+     ],
+     "odds": 1.69,
+     "weight": 662
+    },
+    {
+     "bet": "h1_corners_under45",
+     "say": "Under 4.5 corners in the first half",
+     "about": "timing",
+     "market": [
+      "177",
+      "total=4.5",
+      "Under 4.5"
+     ],
+     "odds": 1.91,
+     "weight": 685
+    }
+   ],
+   "clubs": {
+    "h": {
+     "now": "22nd of 24 after 24 matches, 20 points",
+     "manager": "Fabio Celestini",
+     "in_charge_since": "2026-10-28",
+     "how_they_play": [
+      "rarely cross (1st in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 1, drew 8, lost 3",
+      "away": "won 2, drew 3, lost 7",
+      "against_the_top_half": "won 0, drew 6, lost 6",
+      "against_the_bottom_half": "won 3, drew 5, lost 4",
+      "after_scoring_first": "won 3, drew 6, lost 5",
+      "after_going_behind": "won 0, drew 4, lost 5",
+      "from_matches": 24
+     }
+    },
+    "a": {
+     "now": "10th of 24 after 24 matches, 36 points",
+     "manager": "Chris Wilder",
+     "in_charge_since": "2025-09-15",
+     "how_they_play": [
+      "collect many bookings (3rd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 8, drew 6, lost 6",
+      "away": "won 6, drew 6, lost 6",
+      "against_the_top_half": "won 3, drew 8, lost 6",
+      "against_the_bottom_half": "won 11, drew 4, lost 6",
+      "after_scoring_first": "won 9, drew 4, lost 4",
+      "after_going_behind": "won 5, drew 6, lost 8",
+      "from_matches": 38
+     }
+    }
+   },
+   "missing": {
+    "h": [
+     {
+      "name": "Josh Cullen",
+      "why": "sent off last time"
+     },
+     {
+      "name": "Lucas Pires",
+      "why": "out of the squad lately"
+     },
+     {
+      "name": "Reo Hatate",
+      "why": "out of the squad lately"
+     },
+     {
+      "name": "Kyle Walker",
+      "why": "out of the squad lately"
+     },
+     {
+      "name": "Hjalmar Ekdal",
+      "why": "out of the squad lately"
+     },
+     {
+      "name": "Bashir Humphreys",
+      "why": "out of the squad lately"
+     }
+    ],
+    "a": [
+     {
+      "name": "Michael Cooper",
+      "why": "out of the squad lately"
+     },
+     {
+      "name": "Kalvin Phillips",
+      "why": "out of the squad lately"
+     }
+    ]
+   },
+   "watch": {
+    "h": "Largie Ramazani",
+    "a": "Ben Brereton Díaz"
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T00:15+01:00"
+  },
+  {
+   "id": "401879182",
+   "kickoff": "2027-01-01T21:00+01:00",
+   "league": "Premier League",
+   "slug": "eng.1",
+   "home": "Leeds United",
+   "away": "Everton",
+   "club_h": "Leeds",
+   "club_a": "Everton",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
+   "pick": "No draw",
+   "bet": "home_away",
+   "about": "result",
+   "market": {
+    "id": "10",
+    "line": "",
+    "pick": "Home or Away"
+   },
+   "firm": true,
+   "score": "1-0",
+   "half": [
+    "half-time",
+    0,
+    0
+   ],
+   "odds": 1.3,
+   "odds_made": 1.3,
+   "why": [
+    "It rates Leeds United above the usual side in this competition (last 6 matches: won 3, drew 1, lost 2, scored 10, let in 5)",
+    "It has seen many matches like this one before, and that is how they usually went"
+   ],
+   "against": [
+    "It still rates Everton above the usual side in this competition, whatever the recent results (last 6 matches: won 1, drew 2, lost 3, scored 8, let in 8)"
+   ],
+   "changes_if": [],
+   "standing": [
+    "home",
+    "home_draw",
+    "home_away",
+    "goals_over15",
+    "goals_under35",
+    "goals_under45",
+    "home_over05",
+    "home_under25",
+    "away_over05",
+    "away_under15",
+    "away_under25",
+    "h1_home_draw",
+    "h1_draw_away",
+    "h1_over05",
+    "h1_under15",
+    "h2_home_draw",
+    "h2_draw_away",
+    "h2_over05",
+    "home_either",
+    "corners_over75",
+    "corners_over85",
+    "corners_under115",
+    "home_corners_over35",
+    "home_corners_over45",
+    "home_corners_over55",
+    "away_corners_under45",
+    "away_corners_under55",
+    "corners_home",
+    "cards_over25",
+    "cards_over35",
+    "cards_under45",
+    "cards_under55",
+    "home_cards_under25",
+    "away_cards_over15",
+    "away_cards_under25",
+    "shots_over225",
+    "shots_under265",
+    "sot_under85",
+    "sot_under95",
+    "fouls_under235",
+    "fouls_under255",
+    "first_home",
+    "h1_corners_over35",
+    "h1_corners_under55",
+    "h1_cards_over05",
+    "h1_cards_under15",
+    "h1_cards_under25"
+   ],
+   "site_id": "sr:match:72221566",
+   "site_path": "England/Premier_League/Leeds_United_vs_Everton/sr:match:72221566",
+   "claims": [
+    {
+     "bet": "home_corners_over35",
+     "say": "Leeds United over 3.5 corners",
+     "about": "corners",
+     "market": [
+      "900300",
+      "total=3.5",
+      "Over 3.5"
+     ],
+     "odds": 1.2,
+     "weight": 227
+    },
+    {
+     "bet": "h1_home_draw",
+     "say": "Leeds United not to lose the first half",
+     "about": "halves",
+     "market": [
+      "63",
+      "",
+      "Home or Draw"
+     ],
+     "odds": 1.18,
+     "weight": 247
+    },
+    {
+     "bet": "home_away",
+     "say": "No draw",
+     "about": "result",
+     "market": [
+      "10",
+      "",
+      "Home or Away"
+     ],
+     "odds": 1.3,
+     "weight": 318
+    },
+    {
+     "bet": "home_draw",
+     "say": "Leeds United or draw",
+     "about": "result",
+     "market": [
+      "10",
+      "",
+      "Home or Draw"
+     ],
+     "odds": 1.21,
+     "weight": 330
+    },
+    {
+     "bet": "cards_under55",
+     "say": "Under 5.5 bookings",
+     "about": "cards",
+     "market": [
+      "139",
+      "total=5.5",
+      "Under 5.5"
+     ],
+     "odds": 1.22,
+     "weight": 330
+    },
+    {
+     "bet": "away_corners_under55",
+     "say": "Everton under 5.5 corners",
+     "about": "corners",
+     "market": [
+      "900301",
+      "total=5.5",
+      "Under 5.5"
+     ],
+     "odds": 1.27,
+     "weight": 352
+    },
+    {
+     "bet": "away_under15",
+     "say": "Everton under 1.5 goals",
+     "about": "goals",
+     "market": [
+      "20",
+      "total=1.5",
+      "Under 1.5"
+     ],
+     "odds": 1.26,
+     "weight": 375
+    },
+    {
+     "bet": "home_corners_over45",
+     "say": "Leeds United over 4.5 corners",
+     "about": "corners",
+     "market": [
+      "900300",
+      "total=4.5",
+      "Over 4.5"
+     ],
+     "odds": 1.43,
+     "weight": 415
+    },
+    {
+     "bet": "home_either",
+     "say": "Leeds United to win either half",
+     "about": "halves",
+     "market": [
+      "50",
+      "",
+      "Yes"
+     ],
+     "odds": 1.44,
+     "weight": 445
+    },
+    {
+     "bet": "corners_home",
+     "say": "Leeds United to have more corners",
+     "about": "corners",
+     "market": [
+      "162",
+      "",
+      "Home"
+     ],
+     "odds": 1.52,
+     "weight": 495
+    },
+    {
+     "bet": "away_corners_under45",
+     "say": "Everton under 4.5 corners",
+     "about": "corners",
+     "market": [
+      "900301",
+      "total=4.5",
+      "Under 4.5"
+     ],
+     "odds": 1.55,
+     "weight": 548
+    },
+    {
+     "bet": "home",
+     "say": "Leeds United to win",
+     "about": "result",
+     "market": [
+      "1",
+      "",
+      "Home"
+     ],
+     "odds": 1.86,
+     "weight": 641
+    },
+    {
+     "bet": "first_home",
+     "say": "Leeds United to score first",
+     "about": "timing",
+     "market": [
+      "8",
+      "goalnr=1",
+      "Home"
+     ],
+     "odds": 1.56,
+     "weight": 647
+    },
+    {
+     "bet": "home_corners_over55",
+     "say": "Leeds United over 5.5 corners",
+     "about": "corners",
+     "market": [
+      "900300",
+      "total=5.5",
+      "Over 5.5"
+     ],
+     "odds": 1.81,
+     "weight": 669
+    }
+   ],
+   "clubs": {
+    "h": {
+     "now": "5th of 20 after 18 matches, 30 points",
+     "manager": "Daniel Farke",
+     "in_charge_since": "2023-07-04",
+     "how_they_play": [],
+     "how_they_fare": {
+      "at_home": "won 10, drew 5, lost 3",
+      "away": "won 4, drew 10, lost 6",
+      "against_the_top_half": "won 3, drew 8, lost 7",
+      "against_the_bottom_half": "won 11, drew 7, lost 2",
+      "after_scoring_first": "won 13, drew 4, lost 2",
+      "after_going_behind": "won 1, drew 5, lost 7",
+      "from_matches": 38
+     }
+    },
+    "a": {
+     "now": "14th of 20 after 18 matches, 19 points",
+     "manager": "David Moyes",
+     "in_charge_since": "2025-01-11",
+     "how_they_play": [
+      "play clean (2nd in the league for it)"
+     ],
+     "how_they_fare": {
+      "at_home": "won 5, drew 7, lost 7",
+      "away": "won 5, drew 6, lost 8",
+      "against_the_top_half": "won 4, drew 7, lost 9",
+      "against_the_bottom_half": "won 6, drew 6, lost 6",
+      "after_scoring_first": "won 8, drew 3, lost 3",
+      "after_going_behind": "won 2, drew 8, lost 12",
+      "from_matches": 38
+     }
+    }
+   },
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "watch": {
+    "h": "Dominic Calvert-Lewin",
+    "a": "Thierno Barry"
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T00:15+01:00"
+  }
+ ],
+ "features": {
+  "six": [
+   {
+    "id": "401879659",
+    "bet": "away_under15",
+    "say": "Lincoln City under 1.5 goals",
+    "odds": 1.3
+   },
+   {
+    "id": "401880564",
+    "bet": "goals_under35",
+    "say": "Under 3.5 goals",
+    "odds": 1.32
+   },
+   {
+    "id": "401880563",
+    "bet": "h2_home_draw",
+    "say": "West Bromwich Albion not to lose the second half",
+    "odds": 1.31
+   },
+   {
+    "id": "401879661",
+    "bet": "corners_over85",
+    "say": "Over 8.5 corners",
+    "odds": 1.31
+   },
+   {
+    "id": "401879657",
+    "bet": "corners_home",
+    "say": "Swansea City to have more corners",
+    "odds": 1.33
+   },
+   {
+    "id": "401879182",
+    "bet": "home_away",
+    "say": "No draw",
+    "odds": 1.3
+   }
+  ],
+  "fifty": {
+   "legs": [
+    {
+     "id": "401879663",
+     "bet": "away_cards_under25",
+     "say": "Sheffield United under 2.5 bookings",
+     "odds": 1.53
+    }
+   ],
+   "odds": 1.53
+  }
+ }
+}
