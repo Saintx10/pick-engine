@@ -77,6 +77,9 @@ def words(t: str) -> set:
 
 def same(sport: str, a: str, b: str) -> float:
     """Are these two names one side? ("Prizmic, Dino" and "Dino Prizmic"; "LA Clippers" and "Los Angeles Clippers")"""
+    if sport == "rugby":                                                    # "Stade Toulousain" is Toulouse, "Aviron Bayonnais" is Bayonne
+        x, y = ({w[:5] for w in words(z) if len(w) > 2 and w not in ("rugby", "stade", "club", "union", "sport", "the", "asm", "usa", "olympique")} for z in (a, b))
+        return len(x & y) / max(min(len(x), len(y)), 1)
     x, y = words(a), words(b)
     return len(x & y) / max(min(len(x), len(y)), 1)
 
@@ -90,6 +93,8 @@ def put_on_sale(fx: list[dict], stall: list[dict]) -> None:
             if abs(e["ms"] - ms) <= slack:
                 straight = min(same(r["sport"], r["h"]["name"], e["home"]), same(r["sport"], r["a"]["name"], e["away"]))
                 turned = min(same(r["sport"], r["h"]["name"], e["away"]), same(r["sport"], r["a"]["name"], e["home"]))
+                if r["sport"] == "rugby" and max(straight, turned) < .5 and abs(e["ms"] - ms) < 6e5:      # one side known for certain at the same minute: nobody plays two games at once
+                    straight = .5 * (max(same("rugby", r["h"]["name"], e["home"]), same("rugby", r["a"]["name"], e["away"])) == 1)
                 best.append((max(straight, turned), turned > straight, -abs(e["ms"] - ms), e))
         best = sorted((z for z in best if z[0] >= .5), key=lambda z: (-z[0], -z[2]))
         if not best or (len(best) > 1 and best[1][0] == best[0][0] and best[1][3]["id"] != best[0][3]["id"] and r["sport"] != "tennis"):
@@ -97,7 +102,11 @@ def put_on_sale(fx: list[dict], stall: list[dict]) -> None:
         _, turn, _, e = best[0]
         if turn:
             r["home"], r["away"], r["h"], r["a"] = r["away"], r["home"], r["a"], r["h"]
-        r |= {"site_id": e["id"], "site_names": (e["home"], e["away"]), "site_path": e["path"], "prices": e["prices"], "turned": turn}
+        r |= {"site_id": e["id"], "site_names": (e["home"], e["away"]), "site_path": e["path"], "prices": e["prices"], "turned": turn, "off": abs(e["ms"] - ms)}
+    seen = {}                                                                # a page now and then lists a game twice, once with a side nobody knows: the nearer one is the game
+    for r in sorted((r for r in fx if r.get("site_id")), key=lambda r: (r["turned"], r["off"])):
+        if seen.setdefault(r["site_id"], r) is not r:
+            r.pop("prices")
 
 
 def heard(r: dict) -> dict:
@@ -144,7 +153,7 @@ def think(sport: str, fx: list[dict], d: pd.DataFrame) -> list[dict]:
     H = S.Past(d, sport, sides=sorted(set(d.home) | set(d.away) | set(f.home) | set(f.away)), comps=comps, sd=net.sd.numpy())
     W, claims = S.won(H.x, sport), S.CLAIMS[sport]
     si = {c: i for i, c in enumerate(H.sides)}
-    kin = np.array([(c[:3] + str(int(b or 3))) if sport == "tennis" else c for c, b in zip(f.comp, f.bo)])
+    kin = np.array([S.kind(sport, c, b) for c, b in zip(f.comp, f.bo)])
     nor = np.stack([H.normal_now.get(k, H.normal[-1]) for k in kin])
     f["bo"] = pd.to_numeric(f.bo, errors="coerce")
     h, a, dn = f.home.map(si).to_numpy(), f.away.map(si).to_numpy(), (today - pd.Timestamp("2000-01-01")).days
@@ -193,7 +202,7 @@ def think(sport: str, fx: list[dict], d: pd.DataFrame) -> list[dict]:
 
 def H_last(H, comp: str, sport: str, dn: int) -> np.ndarray:
     """The sides playing in this league these days: together, the everyday side of it"""
-    k = (H.day > dn - 60) & ((H.kin == comp) if sport != "tennis" else np.array([x[:3] == comp[:3] for x in H.kin]))
+    k = (H.day > dn - 60) & ((H.kin == S.kind(sport, comp)) if sport != "tennis" else np.array([x[:3] == comp[:3] for x in H.kin]))
     out = np.zeros(len(H.sides), bool); out[np.r_[H.h[k], H.a[k]]] = True
     return out
 
@@ -238,7 +247,7 @@ def record(H, side: str, comp: str) -> dict:
 
 def argue(sport, r, q, name, push, past, H, W, kin, b) -> dict:
     good, bad = [], []
-    unit = {"basketball": "points", "gridiron": "points", "hockey": "goals", "tennis": "games"}[sport]
+    unit = {"basketball": "points", "gridiron": "points", "hockey": "goals", "tennis": "games", "rugby": "points"}[sport]
     usual_ = H.normal_now.get(kin, H.normal[-1])[0]
     def word(k):
         """The fact, and whether it speaks for the pick (None: a fact cannot say)"""
@@ -357,7 +366,7 @@ def settle(day: str) -> int:
     pages = {}
     for r in wait.values():
         t = pd.Timestamp(r["kickoff"])
-        for d in {(t.tz_convert("America/New_York") - pd.Timedelta(days=z)).strftime("%Y%m%d") for z in ((0,) if r["sport"] != "tennis" else (0, 1))}:
+        for d in {(t.tz_convert("America/New_York") - pd.Timedelta(days=z)).strftime("%Y%m%d") for z in ((0,) if r["sport"] not in ("tennis", "rugby") else (0, 1))}:
             pages.setdefault((r["sport"], r["slug"], d), None)
     got = {}
     for (sport, slug, d) in pages:

@@ -5,7 +5,7 @@ Live at https://nodpicks.pages.dev (Cloudflare Pages: `public/`, with `functions
 The app (`public/`) and the brain behind it (`brain/`). The brain picks; the app only shows and arranges what the brain said.
 
 Football: one pick for every match in the top 11 leagues, MLS, Argentina, Brazil, Mexico, the European cups and the national teams.
-And, thought about the same way: basketball (NBA, WNBA), hockey (NHL), American football (NFL, college) and tennis (ATP, WTA).
+And, thought about the same way: basketball (NBA, WNBA), hockey (NHL), American football (NFL, college), tennis (ATP, WTA) and rugby (URC, Premiership, Top 14, Super Rugby, the cups, Six Nations and tests).
 Free data only. It runs by itself. It argues its way to a pick; it does not hand out percentages.
 
 | Step | File | What it does |
@@ -19,7 +19,7 @@ Free data only. It runs by itself. It argues its way to a pick; it does not hand
 | Learn | `brain/study.py`, `brain/learn.py` | every night, once a sport's day has been played, its minds study all of history again with that day in it, before the next picks; new minds take over only if they read recent matches no worse. `exam` tests them on matches they have never seen |
 | The features | `brain/features.py` | The Six and One Fifty, chosen once a day, football first; other sports only fill what football can't |
 | The night | `brain/run.py` | collect, grade, think, explain, publish `public/board.json` for the app |
-| The other sports | `brain/games.py`, `brain/sense.py`, `brain/tonight.py` | collect, understand and pick basketball, hockey, American football and tennis (below) |
+| The other sports | `brain/games.py`, `brain/sense.py`, `brain/tonight.py` | collect, understand and pick basketball, hockey, American football, tennis and rugby (below) |
 | The final look | `brain/run.py --late` | through the day: marks finished matches, reads the prices again, and when the line-ups are out asks if the pick still stands |
 
 ## How it thinks
@@ -62,7 +62,7 @@ Plain files in `public/`, nothing to build. Installs on a phone, opens without a
 | Climb | a plan for a stake: so much, at such odds, for so many steps. It makes each step's slip, follows it, and works the next one out from what really came back (`public/js/climb.js`) |
 | People | everybody's slips, who picks best, following, nods, ratings out of 10, messages to anybody, answered one by one and with a reaction (`public/js/people.js`; the server's side is `people/folk.js`) |
 | Groups | friends in one conversation, sharing slips and booking codes. Only people who follow you can be added; anyone else comes in by the link (`public/js/group.js`; the server's side is `people/group.js`) |
-| Sound | seven very quiet pieces of music to choose from and small sounds under the finger, made on the phone from sums, off with one button (`public/js/sound.js`) |
+| Sound | very quiet music that changes by itself (4,096 pieces, each written on the phone from its own number: `public/js/tunes.js`) and small sounds under the finger, made on the phone from sums, off with one button (`public/js/sound.js`) |
 | You | a profile (optional): your rating, what happened while you were away, alerts; light or dark, six themes; your picture (made small on the phone, kept in `pics`) and your name (once a week; the old one stays yours for sixty days, in `olds`); the tour of the real app (`public/js/me.js`, `look.js`, `guide.js`) |
 | What just happened | while Nod is open, a message or a result drops from the top and can be answered there (`public/js/island.js`) |
 

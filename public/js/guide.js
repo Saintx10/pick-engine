@@ -10,7 +10,7 @@ const STOPS = [
   ["today", [".hero"], "One Fifty", "The surest slip near 1.50, made fresh every day. Green is landing, red is not."],
   ["today", [".head:has(.pips)", ".list"], "The Six", "The six best picks of the day. The dots fill in as each one ends."],
   ["today", ["button.add"], "Tap a price", "It goes on your own slip at the bottom. Add more from any match, then save it."],
-  ["card", [".sports", ".search", ".list"], "Every match, one pick each", "Football, basketball, hockey, NFL and tennis. Tap a match to see why, and its other good picks."],
+  ["card", [".sports", ".search", ".list"], "Every match, one pick each", "Football, basketball, hockey, NFL, tennis and rugby. Tap a match to see why, and its other good picks."],
   ["tailor", [".ask"], "Say your odds", "Tap the globe and type any number: 3, 7.5, 120. Nod makes a slip that comes to it."],
   ["tailor", [".kinds"], "Choose the sports", "One, or several together."],
   ["tailor", ["#fine"], "Want more say?", "Set how many matches, or the odds of each one. Leave it alone and Nod decides."],
@@ -19,7 +19,7 @@ const STOPS = [
   ["chats", [".sides_"], "Chats", "Write to anyone, or start a group. Pull a message to the right to answer it, hold it for more."],
   ["best", [".podium", "#folk"], "Ratings", "Everyone is marked out of 10 from finished slips. Follow the good ones and hear when they save one."],
   ["history", [".sides_"], "Your slips", "Everything you save, marked by itself. Nod's own picks are here too, every past day of them."],
-  ["today", ["#sound"], "Music", "Seven quiet pieces to choose from, or silence."],
+  ["today", ["#sound"], "Music", "Thousands of quiet pieces that change by themselves. Skip, love one, or turn it off."],
   ["today", ["#you"], "You", "Your picture, your name, alerts, and six looks in light and dark."],
 ];
 let d = null, at = -1, list = [], leave = () => {};

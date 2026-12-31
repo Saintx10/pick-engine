@@ -37,10 +37,11 @@ PARTS = {
     "basketball": {"full": ("sum", (70, 340), 1.), "h1": ("sum", (50, 190), .5), "q1": ("sum", (32, 100), .3)},
     "gridiron": {"full": ("sum", (75, 140), 1.), "h1": ("sum", (56, 84), .5), "q1": ("sum", (35, 49), .3)},
     "hockey": {"full": ("grid", 11, 1.), "reg": ("grid", 11, .7), "p1": ("grid", 7, .4)},
+    "rugby": {"full": ("sum", (80, 140), 1.)},
     "tennis": {"sets": ("grid", 4, 1.), "games": ("grid", 40, 1.), "set1": ("grid", 8, .7)},
 }
 # How many times it goes through the past. Too few and it hasn't understood; too many and it has learned the luck by heart.
-EPOCHS = {"basketball": 3, "hockey": 3, "gridiron": 4, "tennis": 5}
+EPOCHS = {"basketball": 3, "hockey": 3, "gridiron": 4, "tennis": 5, "rugby": 5}
 
 
 # ------------------------------------------------------------------ the claims: everything it may say, and where that is on the site
@@ -76,6 +77,11 @@ def _claims() -> dict[str, list[dict]]:
         t = ", first quarter"
         add(sport, "q1", "m", span(*q1[0]), ("303", "quarternr=1"), hcp("", t), "quarter"); add(sport, "q1", "t", span(*q1[1]), ("236", "quarternr=1"), ou("points", t), "quarter")
         add(sport, "q1", "h", span(*q1[2]), ("756", "quarternr=1"), ou("points", t, "{h}"), "quarter"); add(sport, "q1", "a", span(*q1[2]), ("757", "quarternr=1"), ou("points", t, "{a}"), "quarter")
+    s = "rugby"                                                           # a draw happens: "to win" loses with it, "draw no bet" gives the stake back. Halves are left alone: the free pages often say 0-0 when it wasn't
+    one(s, "full.spread.home.-0.5", "full", "m", .5, True, ("1", "", "Home"), "{h} to win", "win"); one(s, "full.spread.away.-0.5", "full", "m", -.5, False, ("1", "", "Away"), "{a} to win", "win")
+    one(s, "full.spread.home.0.5", "full", "m", -.5, True, ("10", "", "Home or Draw"), "{h} not to lose", "win"); one(s, "full.spread.away.0.5", "full", "m", .5, False, ("10", "", "Draw or Away"), "{a} not to lose", "win")
+    one(s, "full.win.home", "full", "m", 0, True, ("11", "", "Home"), "{h}, draw no bet", "win"); one(s, "full.win.away", "full", "m", 0, False, ("11", "", "Away"), "{a}, draw no bet", "win")
+    add(s, "full", "m", [L for L in span(-40, 40) if abs(L) > .5], ("16", ""), hcp(""), "handicap")
     s = "hockey"
     one(s, "full.win.home", "full", "m", 0, True, ("406", "", "Home"), "{h} to win", "win"); one(s, "full.win.away", "full", "m", 0, False, ("406", "", "Away"), "{a} to win", "win")
     add(s, "full", "m", span(-4, 4), ("410", ""), hcp(" goals"), "handicap"); add(s, "full", "t", span(3, 9), ("412", ""), ou("goals"), "total")
@@ -109,6 +115,8 @@ def scores(d: pd.DataFrame, sport: str) -> dict[str, np.ndarray]:
         return {"sets": two(col("hs"), col("as")), "games": two(*[np.where(np.isnan(p(1, "h")), np.nan, x) for x in g]), "set1": two(p(1, "h"), p(1, "a"))}
     if sport == "hockey":
         return {"full": two(col("hs"), col("as")), "reg": two(*[p(1, s) + p(2, s) + p(3, s) for s in "ha"]), "p1": two(p(1, "h"), p(1, "a"))}
+    if sport == "rugby":
+        return {"full": two(col("hs"), col("as"))}
     return {"full": two(col("hs"), col("as")), "h1": two(*[p(1, s) + p(2, s) for s in "ha"]), "q1": two(p(1, "h"), p(1, "a"))}
 
 
@@ -126,6 +134,13 @@ def won(x: dict[str, np.ndarray], sport: str) -> np.ndarray:
 STATS = list(SAW.values())
 
 
+def kind(sport: str, comp: str, bo=3) -> str:
+    """The company a game keeps: what is normal in it, and which past games may speak for it. A cup or a national side plays too few games to have a normal of its own."""
+    if sport == "tennis":
+        return comp[:3] + str(int(bo if bo == bo and bo else 3))
+    return comp if sport != "rugby" or comp in ("URC", "Premiership", "Top 14", "Super Rugby") else "Cups and tests"
+
+
 class Past:
     """A sport's table, numbered and lined up in days."""
 
@@ -141,7 +156,7 @@ class Past:
         self.comps = comps or sorted(set(d.comp))
         si, ci = {c: i for i, c in enumerate(self.sides)}, {c: i for i, c in enumerate(self.comps)}
         self.h, self.a, self.c = d.home.map(si).to_numpy(), d.away.map(si).to_numpy(), d.comp.map(ci).fillna(0).astype(int).to_numpy()
-        self.kin = (d.comp.str[:3] + d.bo.fillna(3).astype(int).astype(str)).to_numpy() if sport == "tennis" else d.comp.to_numpy()
+        self.kin = np.array([kind(sport, c, b) for c, b in zip(d.comp, d.bo)])
         self.day = ((d.day - pd.Timestamp("2000-01-01")).dt.days).to_numpy()
         self.x = scores(d, sport)
         self.parts = list(PARTS[sport])
@@ -465,7 +480,7 @@ def usual(W: np.ndarray, kin: np.ndarray, day: np.ndarray, k: str, before: int) 
     """How often each claim comes true in this league: its own last twelve months. Too few games: nothing to say."""
     here = (kin == k) & (day < before) & (day >= before - 365)
     x = W[here]; n = (~np.isnan(x)).sum(0)
-    return np.where(n >= 100, np.nansum(x, 0) / np.maximum(n, 1), np.nan)
+    return np.where(n >= 80, np.nansum(x, 0) / np.maximum(n, 1), np.nan)
 
 
 def jury(sport: str, now: np.ndarray, then: np.ndarray, W: np.ndarray, kin_now: np.ndarray, kin_then: np.ndarray) -> np.ndarray:

@@ -145,3 +145,19 @@ def test_nothing_is_chosen_before_the_nights_football(tmp_path, monkeypatch):
     f.write_text(json.dumps({"day": day, "made": "2026-01-01T00:14+01:00", "picks": []})); run.features(day); assert "features" not in json.loads(f.read_text())      # only yesterday's look at tonight's small hours
     f.write_text(json.dumps({"day": day, "made": f"{day}T00:14+01:00", "picks": [ball]})); run.features(day); x = json.loads(f.read_text())["features"]
     assert [z["id"] for z in x["six"]] == ["7", "9"] and x["fifty"]["legs"][0]["id"] == "7"
+
+
+def test_rugby_clubs_are_known_by_their_french_names_and_a_ghost_is_let_go():
+    ko = pd.Timestamp("2027-01-02 16:35", tz=N.TZ); ms = ko.timestamp() * 1000; e = lambda i, h, a, m=ms: {"id": i, "home": h, "away": a, "ms": m, "path": "", "prices": {1: 1}}
+    f = lambda h, a, t=ko: {"sport": "rugby", "ko": t, "home": "H", "away": "A", "h": {"name": h}, "a": {"name": a}}
+    shelf = [e("s1", "Union Bordeaux Begles", "USA Perpignan"), e("s2", "Bayonne", "Stade Toulousain"), e("s3", "Stade Rochelais", "Section Paloise"), e("s4", "Stade Francais Paris", "Castres Olympique")]
+    ghost, real, b, c, d = f("Bordeaux", "Perpignan", ko - pd.Timedelta(minutes=5)), f("Bordeaux Begles", "Perpignan"), f("Bayonne", "Toulouse"), f("La Rochelle", "Pau"), f("Stade Francais Paris", "Castres Olympique")
+    N.put_on_sale([ghost, real, b, c, d], shelf)
+    assert real["site_id"] == "s1" and real["prices"] and not ghost.get("prices"); assert b["site_id"] == "s2" and d["site_id"] == "s4" and not any(r["turned"] for r in (real, b, d))
+    assert c.get("site_id") in (None, "s3")
+
+
+def test_a_cup_keeps_company_with_cups_and_a_draw_loses_a_win():
+    assert S.kind("rugby", "Six Nations") == S.kind("rugby", "Champions Cup") != S.kind("rugby", "URC") == "URC" and S.kind("tennis", "ATP 9", 5) == "ATP5" and S.kind("hockey", "NHL") == "NHL"
+    w = dict(zip([c["key"] for c in S.CLAIMS["rugby"]], S.won({"full": np.array([[20., 20.]])}, "rugby")[0]))
+    assert w["full.spread.home.-0.5"] == 0 and w["full.spread.away.0.5"] == 1 and np.isnan(w["full.win.home"]) and w["full.spread.home.7.5"] == 1

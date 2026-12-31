@@ -36,6 +36,11 @@ runs:
         path: store/games/minds/tennis.pt
         key: mind-tennis-${{ hashFiles('brain/sense.py') }}-none
         restore-keys: "mind-tennis-${{ hashFiles('brain/sense.py') }}-"
+    - uses: actions/cache/restore@v4
+      with:
+        path: store/games/minds/rugby.pt
+        key: mind-rugby-${{ hashFiles('brain/sense.py') }}-none
+        restore-keys: "mind-rugby-${{ hashFiles('brain/sense.py') }}-"
     - shell: bash
       run: |
         [ -x ~/brain-env/bin/python ] || { python -m venv ~/brain-env && ~/brain-env/bin/pip install -q torch --index-url https://download.pytorch.org/whl/cpu && ~/brain-env/bin/pip install -q -r brain/requirements.txt; }

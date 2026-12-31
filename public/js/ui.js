@@ -10,7 +10,7 @@ export const odds = (n) => (n ? (n >= 1000 ? Math.round(n).toLocaleString("en-NG
 export const plural = (n, one, many = one + "s") => `${n} ${n === 1 ? one : many}`;
 export const day = (d) => new Date(d + "T12:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
 
-export const SPORTS = { football: "Football", basketball: "Basketball", hockey: "Hockey", gridiron: "NFL & College", tennis: "Tennis" };
+export const SPORTS = { football: "Football", basketball: "Basketball", hockey: "Hockey", gridiron: "NFL & College", tennis: "Tennis", rugby: "Rugby" };
 // is the screen light just now? (js/look.js decides)
 export const lit = () => document.documentElement.dataset.mode === "light";
 // a club's badge (a flag in tennis). Where there is none, its first letters.

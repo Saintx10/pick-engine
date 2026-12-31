@@ -61,6 +61,9 @@ export function game(c, p, status) {
     const sets = two.map((x) => (x.linescores || []).filter((l) => l.winner).length), games = per.map((x) => sum(x, 5));
     return { ...f, goals: sets, parts: { sets, games, set1: per.map((x) => x[0] || 0) }, ends: { sets: false, games: false, set1: Math.max(...per.map((x) => x.length)) > 1 }, gone: null, clock: f.state === "in" ? `Set ${Math.max(1, ...per.map((x) => x.length))}` : "" };
   }
+  if (p.sport === "rugby") {                                               // the clock counts up to 80; the page's half-time scores can't be trusted, so they aren't used
+    const min = half ? 40 : parseInt(s.displayClock) || (at > 1 ? 40 : 0); return { ...f, goals: two.map((x) => +x.score || 0), parts: { full: two.map((x) => +x.score || 0) }, ends: { full: false }, gone: Math.min(1, min / 80), clock: f.state !== "in" ? "" : half ? "HT" : `${min}'` };
+  }
   const [m, q] = String(s.displayClock || "0:00").split(":"), left = q === undefined ? +m / 60 : +m + +q / 60, gone = half ? .5 : Math.min(1, Math.max(0, (at - left / LONG[p.slug]) / n)), full = two.map((x) => +x.score || 0), k = p.sport === "hockey" ? "P" : "Q";
   return { ...f, goals: full, parts: { full, reg: per.map((x) => sum(x, 3)), h1: per.map((x) => sum(x, 2)), q1: per.map((x) => x[0] || 0), p1: per.map((x) => x[0] || 0) }, ends: { full: false, reg: at > 3, h1: half || at > 2, q1: at > 1, p1: at > 1 },
     gone, clock: f.state !== "in" ? "" : half ? "Half" : at > n ? "OT" : `${k}${at}` };

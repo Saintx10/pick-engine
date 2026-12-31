@@ -10,7 +10,7 @@ export const only = (matches, kinds) => matches.filter((m) => kinds.includes(m.s
 const SHORT = { ...SPORTS, gridiron: "NFL" };
 export const kindHTML = () => `<div class="kinds" role="group" aria-label="Which sports, one or more">${ALL.map((k) => `<button data-do="kind" data-v="${k}" aria-pressed="${sorts.has(k)}">${icon[k]}<span>${SHORT[k]}</span></button>`).join("")}</div>`;
 // nothing left of those sports today: what to say, and what to try
-const SAY = { football: "football", basketball: "basketball", hockey: "hockey", gridiron: "NFL or college games", tennis: "tennis" };
+const SAY = { football: "football", basketball: "basketball", hockey: "hockey", gridiron: "NFL or college games", tennis: "tennis", rugby: "rugby" };
 export const none = () => (picked.length < ALL.length ? [`No ${picked.map((k) => SAY[k]).join(", ").replace(/, ([^,]*)$/, " or $1")} left today`, "Tap another sport to add it"] : ["All played", "New matches at midnight"]);
 
 // HOW IT IS CUT, if you want a say in it: exactly so many matches (legs), or about these odds from each match (each). Left alone, Nod decides.

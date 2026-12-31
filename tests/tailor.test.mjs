@@ -96,3 +96,8 @@ test("a say in how it's cut: exactly so many matches, or about these odds from e
   for (const e of [1.1, 1.2, 1.5]) { const s = blend(many, sports, 10, now, { each: e }); assert.ok(!s.far && Math.abs(s.odds / 10 - 1) < .15, `${e}: ${s.odds}`); for (const l of s.legs) assert.ok(Math.abs(l.c.odds / e - 1) < .06); assert.equal(new Set(s.legs.map((l) => l.m.id)).size, s.legs.length); }
   assert.ok(blend(many, sports, 10, now).legs.every((l) => l.c.odds >= 1.3)); assert.equal(blend(many.slice(0, 3), sports, 10, now, { legs: 8 }).far, true);
 });
+
+test("rugby on the phone: the clock counts up, a draw loses a win, a lead is as good as it stands", () => {
+  const p = { id: "1", sport: "rugby", slug: "rugby/270557", side_h: "RU:home", kickoff: new Date().toISOString() }, at = (h, a, clock, name = "STATUS_IN_PROGRESS", state = "in") => game({ competitors: [["home", h], ["away", a]].map(([homeAway, score]) => ({ homeAway, team: { id: homeAway }, score: `${score}`, linescores: [{ displayValue: "0" }, { displayValue: `${score}` }] })), status: { type: { state, name }, period: 2, displayClock: clock } }, p);
+  const f = at(17, 12, "61'"); assert.equal(f.clock, "61'"); assert.deepEqual(judge("full.spread.home.-0.5", f), { done: false, good: true }); assert.deepEqual(judge("full.spread.home.-7.5", f), { done: false, good: false }); assert.deepEqual(judge("full.spread.away.-0.5", at(20, 20, "80'", "STATUS_FULL_TIME", "post")), { done: true, good: false }); assert.deepEqual(judge("full.win.home", at(20, 20, "80'", "STATUS_FULL_TIME", "post")), { done: true, good: null }); assert.equal(at(3, 0, "40'", "STATUS_HALFTIME").clock, "HT");
+});

@@ -26,11 +26,11 @@ export function appHTML(install, asking) {
 export const steps = () => `${shut}<img class="app" src="/icon.svg" alt=""><h1>Now install it</h1><ol><li>Open Nod.apk when it's down, from your notifications or Downloads</li><li>If your phone asks, allow your browser to install apps</li><li>Tap Install, then Open</li></ol><p class="fine">Your phone may ask if you're sure. It does that for any app from outside the Play Store. Nothing downloading? Open nodpicks.pages.dev in Chrome and try there.</p><button class="btn quiet" data-do="shut">Got it</button>`;
 
 // what is new, said once to whoever knew Nod before it. Change NEWS and the words, and it is said again.
-const NEWS = 4; export const known = () => store.set("news", NEWS);
+const NEWS = 5; export const known = () => store.set("news", NEWS);
 export function news() {
   if (store.get("news", 0) >= NEWS) return ""; known(); put({ day: today() });
   store.set("marks", ["build", "people", "slips"]);
-  return `${shut}<h1>New in Nod</h1><p class="quiet">You asked, it's here.</p>${why([["reply", "Answer a message", "Pull it to the right. Hold it to react"], ["chat", "Write to anyone", "No need to follow them first"], ["camera", "Your picture and name", "Change both under You"], ["tailor", "More say in Tailor", "How many matches, or the odds of each"], ["music", "Seven pieces of music", "The button at the top"]])}<button class="btn" data-do="shut">Let me see</button><div class="links"><button class="link" data-do="guide">Show me round</button></div>`;
+  return `${shut}<h1>New in Nod</h1>${why([["rugby", "Rugby is here", "URC, Top 14, Premiership, Six Nations"], ["music", "Thousands of pieces of music", "They change by themselves. Skip or love one"], ["reply", "Answer a message", "Pull it to the right. Hold it to react"], ["camera", "Your picture and name", "Change both under You"], ["tailor", "More say in Tailor", "How many matches, or the odds of each"]])}<button class="btn" data-do="shut">Let me see</button><div class="links"><button class="link" data-do="guide">Show me round</button></div>`;
 }
 
 /* ---------- when ---------- */

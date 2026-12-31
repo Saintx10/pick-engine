@@ -1,11 +1,11 @@
 name: Learning
 # Every night, once a sport's day has been played, its minds study everything again with that day in it (brain/study.py), before the next picks are made.
-# Football and tennis at 23:30 Lagos; basketball, hockey and American football at 07:30, when the American night is over. Started by the alarm on Cloudflare.
+# Football, tennis and rugby at 23:30 Lagos; basketball, hockey and American football at 07:30, when the American night is over. Started by the alarm on Cloudflare.
 # The night's own run (brain.yml) waits for this one: they share the "learning" line.
 on:
   workflow_dispatch:
     inputs:
-      sports: {description: "which, as a list", default: '["football","tennis","basketball","hockey","gridiron"]'}
+      sports: {description: "which, as a list", default: '["football","tennis","basketball","hockey","gridiron","rugby"]'}
 permissions: {contents: write}
 concurrency: {group: learning, cancel-in-progress: false}
 jobs:

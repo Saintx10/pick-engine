@@ -1,7 +1,7 @@
 // One match: the score, the pick, why, the two sides, what else is good in it.
 import { esc, time, odds, stand, still, names, brief, icon, live, crest, when, canAdd, tapped } from "./ui.js";
 
-const SITE = "https://www.sportybet.com/ng/sport/", WAY = { football: "football", basketball: "basketball", hockey: "iceHockey", gridiron: "americanFootball", tennis: "tennis" }, won = (t) => t?.match(/won (\d+), drew (\d+), lost (\d+)/)?.slice(1).join("-") || "";
+const SITE = "https://www.sportybet.com/ng/sport/", WAY = { football: "football", basketball: "basketball", hockey: "iceHockey", gridiron: "americanFootball", tennis: "tennis", rugby: "rugby" }, won = (t) => t?.match(/won (\d+), drew (\d+), lost (\d+)/)?.slice(1).join("-") || "";
 
 // the brain's reasons, in as few words as they can bear. What it doesn't know how to shorten it leaves whole.
 export function short(p, t) {
@@ -24,7 +24,7 @@ export function match(p, bet, board) {
   const out = (k) => (p.missing?.[k] || []).filter((m) => !/on the bench/.test(m.why)).slice(0, 4).map((m) => m.name.split(" ").at(-1)).join(", "), place = (x) => x?.now?.match(/^\d+\w\w/)?.[0] || "";
   const now = f && f.state !== "pre" && f.cards ? [["Corners", f.corners], ["Bookings", f.cards], ["On target", f.sot]].filter((r) => r[1]).map(([n, x]) => [n, x[0], x[1]]) : [];
   const other = p.sport && p.sport !== "football", [x, y] = p.sides || [], five = (z) => (z?.last?.length ? { html: `<span class="five" role="img" aria-label="${z.last.map((w) => (w === "W" ? "won" : "lost")).join(", ")}">${z.last.map((w) => `<i${w === "W" ? "" : ' class="lost"'}></i>`).join("")}</span>` } : "");
-  if (other && f && f.state !== "pre") f.per[0].forEach((v, i) => now.push([p.sport === "tennis" ? `Set ${i + 1}` : i >= (p.sport === "hockey" ? 3 : 4) ? "Overtime" : `${p.sport === "hockey" ? "Period" : "Quarter"} ${i + 1}`, v, f.per[1][i]]));
+  if (other && p.sport !== "rugby" && f && f.state !== "pre") f.per[0].forEach((v, i) => now.push([p.sport === "tennis" ? `Set ${i + 1}` : i >= (p.sport === "hockey" ? 3 : 4) ? "Overtime" : `${p.sport === "hockey" ? "Period" : "Quarter"} ${i + 1}`, v, f.per[1][i]]));
   const about = other ? [["This season", x?.won, y?.won], ...(p.sport === "tennis" ? [] : [["Home and away", x?.home, y?.away]]), ["Last five", five(x), five(y)], ["Out", out("h"), out("a")]].filter((r) => r[1] || r[2]) : [["Place", place(h), place(a)], ["Home and away", won(h?.how_they_fare?.at_home), won(a?.how_they_fare?.away)], ["Manager", h?.manager, a?.manager], ["Out", out("h"), out("a")]].filter((r) => r[1] || r[2]);
   const cell = (v) => (v?.html ? v.html : esc(v === "" || v == null ? "–" : v));
   const table = (rows) => `<dl class="sides">${rows.map(([n, x, y]) => `<div><dd>${cell(x)}</dd><dt>${n}</dt><dd>${cell(y)}</dd></div>`).join("")}</dl>`;
