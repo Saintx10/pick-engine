@@ -17,7 +17,7 @@ const STOPS = [
   ["tailor", ["#fine"], "Want more say?", "How many matches, and what each one pays. Set one, both or none. Or just type 10 x 1.30 in the globe."],
   ["climb", [".plans", ".peak"], "Climb", "One stake, step by step: win, stake it all again. Alone, or with as many friends as you like. A miss ends it, so go easy."],
   ["people", [".rings", ".chips"], "Who's on what", "Everyone with a slip today. The ring around a face lights up as their matches land."],
-  ["chats", [".orbit_"], "Chats", "Write to anyone, or start a group. Pull a message to the right to answer it, hold it for more."],
+  ["chats", [".orbit_"], "Chats", "Write, talk or send a photo to anyone, or start a group. Pull a message to the right to answer it, hold it for more."],
   ["best", [".podium", "#folk"], "Ratings", "Everyone is marked out of 10 from finished slips. Follow the good ones and hear when they save one."],
   ["history", [".orbit_"], "Your slips", "Everything you save, marked by itself. Nod's own picks are here too, every past day of them."],
   ["today", ["#sound"], "Music", "Thousands of quiet pieces that change by themselves. Skip, love one, or turn it off."],
@@ -33,7 +33,7 @@ export function guide(dialog, end) {
 }
 // the last card: the two things that make Nod worth coming back to
 function last() {
-  const bell = Alerts.can && !Alerts.on() && Notification.permission === "default"; if (!me) asked("join"); d.className = "guide";
+  const bell = Alerts.could(); if (!me) asked("join"); d.className = "guide";
   d.innerHTML = `<div class="bar"><span></span><button class="link" data-do="guide-end">Close</button></div><div class="show"><div class="faces" style="display:flex" aria-hidden="true">${["tobi", "kemi", "zee", "dayo"].map((n) => face(n)).join("")}</div><h1>That's all of it</h1><p>${me ? "You can take the walk again from Settings." : "A profile keeps your slips and gives you a rating. Just a name and a password."}</p></div><div class="foot">${me ? "" : `<button class="btn" data-do="guide-join">Create my profile</button>`}${bell ? `<button class="btn${me ? "" : " quiet"}" data-do="guide-alerts">${icon.bell}Turn on alerts</button>` : ""}<button class="btn quiet" data-do="guide-end">Start</button></div>`;
   d.focus({ preventScroll: true });
 }
