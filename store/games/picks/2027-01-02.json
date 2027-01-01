@@ -384,7 +384,7 @@
     "pick": "Under 9.5"
    },
    "firm": true,
-   "odds": 1.42,
+   "odds": 1.43,
    "odds_made": 1.42,
    "why": [
     "41 of 64 similar games went this way"
@@ -427,7 +427,7 @@
       "setnr=1|total=9.5",
       "Under 9.5"
      ],
-     "odds": 1.42,
+     "odds": 1.43,
      "weight": 538
     }
    ],
@@ -468,6 +468,299 @@
    "result": null,
    "final": null,
    "made": "2027-01-01T11:01+01:00"
+  },
+  {
+   "id": "189006",
+   "sport": "tennis",
+   "kickoff": "2027-01-02T01:00+01:00",
+   "league": "Brisbane International presented by ANZ",
+   "slug": "tennis/atp",
+   "home": "Toby Samuel",
+   "away": "Stefano Travaglia",
+   "side_h": "ATP:10645",
+   "side_a": "ATP:2682",
+   "short_h": "Samuel",
+   "short_a": "Travaglia",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/gbr.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/ita.png",
+   "bo": 3,
+   "pick": "Samuel to win",
+   "bet": "sets.win.home",
+   "about": "win",
+   "market": {
+    "id": "186",
+    "line": "",
+    "pick": "Home"
+   },
+   "firm": true,
+   "odds": 1.35,
+   "odds_made": 1.35,
+   "why": [
+    "Travaglia won 4 of the last 10",
+    "38 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:78354792",
+   "site_path": "ATP/ATP_Brisbane,_Australia_Men_Singles/Samuel,_Toby_vs_Travaglia,_Stefano/sr:match:78354792",
+   "claims": [
+    {
+     "bet": "sets.spread.home.1.5",
+     "say": "Samuel +1.5 sets",
+     "about": "sets",
+     "market": [
+      "188",
+      "hcp=1.5",
+      "Home (+1.5)"
+     ],
+     "odds": 1.13,
+     "weight": 309
+    },
+    {
+     "bet": "sets.home.over.0.5",
+     "say": "Samuel to win a set",
+     "about": "sets",
+     "market": [
+      "192",
+      "",
+      "Yes"
+     ],
+     "odds": 1.13,
+     "weight": 309
+    },
+    {
+     "bet": "sets.win.home",
+     "say": "Samuel to win",
+     "about": "win",
+     "market": [
+      "186",
+      "",
+      "Home"
+     ],
+     "odds": 1.35,
+     "weight": 575
+    },
+    {
+     "bet": "set1.win.home",
+     "say": "Samuel to win the first set",
+     "about": "first set",
+     "market": [
+      "202",
+      "setnr=1",
+      "Home"
+     ],
+     "odds": 1.45,
+     "weight": 585
+    }
+   ],
+   "score": "2-0",
+   "half": null,
+   "sets": [
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     1
+    ]
+   ],
+   "sides": [
+    {
+     "won": "12-8",
+     "home": "7-5",
+     "away": "5-3",
+     "last": [
+      "L",
+      "W",
+      "W",
+      "W",
+      "L"
+     ]
+    },
+    {
+     "won": "6-9",
+     "home": "3-6",
+     "away": "3-3",
+     "last": [
+      "L",
+      "W",
+      "W",
+      "L",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T12:02+01:00"
+  },
+  {
+   "id": "189009",
+   "sport": "tennis",
+   "kickoff": "2027-01-02T01:00+01:00",
+   "league": "Brisbane International presented by ANZ",
+   "slug": "tennis/atp",
+   "home": "Marco Trungelliti",
+   "away": "Max Purcell",
+   "side_h": "ATP:2278",
+   "side_a": "ATP:2645",
+   "short_h": "Trungelliti",
+   "short_a": "Purcell",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/arg.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/aus.png",
+   "bo": 3,
+   "pick": "Trungelliti +1.5 sets",
+   "bet": "sets.spread.home.1.5",
+   "about": "sets",
+   "market": {
+    "id": "188",
+    "line": "hcp=1.5",
+    "pick": "Home (+1.5)"
+   },
+   "firm": true,
+   "odds": 1.79,
+   "odds_made": 1.79,
+   "why": [
+    "Purcell won 4 of the last 10",
+    "44 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:78354784",
+   "site_path": "ATP/ATP_Brisbane,_Australia_Men_Singles/Trungelliti,_Marco_vs_Purcell,_Max/sr:match:78354784",
+   "claims": [],
+   "score": "2-0",
+   "half": null,
+   "sets": [
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     5
+    ]
+   ],
+   "sides": [
+    {
+     "won": "19-21",
+     "home": "8-13",
+     "away": "11-8",
+     "last": [
+      "W",
+      "L",
+      "W",
+      "L",
+      "L"
+     ]
+    },
+    {
+     "won": "18-20",
+     "home": "13-7",
+     "away": "5-13",
+     "last": [
+      "L",
+      "L",
+      "W",
+      "L",
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T12:02+01:00"
+  },
+  {
+   "id": "189010",
+   "sport": "tennis",
+   "kickoff": "2027-01-02T01:00+01:00",
+   "league": "Brisbane International presented by ANZ",
+   "slug": "tennis/atp",
+   "home": "SoonWoo Kwon",
+   "away": "Henrique Rocha",
+   "side_h": "ATP:2872",
+   "side_a": "ATP:10248",
+   "short_h": "Kwon",
+   "short_a": "Rocha",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/kor.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/por.png",
+   "bo": 3,
+   "pick": "Rocha +1.5 sets",
+   "bet": "sets.spread.away.1.5",
+   "about": "sets",
+   "market": {
+    "id": "188",
+    "line": "hcp=-1.5",
+    "pick": "Away (+1.5)"
+   },
+   "firm": true,
+   "odds": 1.47,
+   "odds_made": 1.47,
+   "why": [
+    "45 of 64 similar games went this way"
+   ],
+   "against": [
+    "Rocha won 3 of the last 10"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:78354782",
+   "site_path": "ATP/ATP_Brisbane,_Australia_Men_Singles/Kwon,_Soonwoo_vs_Rocha,_Henrique/sr:match:78354782",
+   "claims": [],
+   "score": "0-2",
+   "half": null,
+   "sets": [
+    [
+     4,
+     6
+    ],
+    [
+     2,
+     6
+    ]
+   ],
+   "sides": [
+    {
+     "won": "5-3",
+     "home": "4-2",
+     "away": "1-1",
+     "last": [
+      "L",
+      "W",
+      "W",
+      "L",
+      "L"
+     ]
+    },
+    {
+     "won": "8-12",
+     "home": "6-2",
+     "away": "2-10",
+     "last": [
+      "L",
+      "W",
+      "L",
+      "W",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T12:02+01:00"
   },
   {
    "id": "401910236",
@@ -1716,6 +2009,399 @@
    "made": "2027-01-01T11:01+01:00"
   },
   {
+   "id": "189002",
+   "sport": "tennis",
+   "kickoff": "2027-01-02T02:30+01:00",
+   "league": "Brisbane International presented by ANZ",
+   "slug": "tennis/atp",
+   "home": "Jacob Fearnley",
+   "away": "Alexandre Muller",
+   "side_h": "ATP:11685",
+   "side_a": "ATP:3308",
+   "short_h": "Fearnley",
+   "short_a": "Muller",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/gbr.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
+   "bo": 3,
+   "pick": "Muller +1.5 sets",
+   "bet": "sets.spread.away.1.5",
+   "about": "sets",
+   "market": {
+    "id": "188",
+    "line": "hcp=-1.5",
+    "pick": "Away (+1.5)"
+   },
+   "firm": true,
+   "odds": 2.35,
+   "odds_made": 2.35,
+   "why": [
+    "42 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:78354788",
+   "site_path": "ATP/ATP_Brisbane,_Australia_Men_Singles/Fearnley,_Jacob_vs_Muller,_Alexandre/sr:match:78354788",
+   "claims": [
+    {
+     "bet": "sets.spread.home.1.5",
+     "say": "Fearnley +1.5 sets",
+     "about": "sets",
+     "market": [
+      "188",
+      "hcp=1.5",
+      "Home (+1.5)"
+     ],
+     "odds": 1.06,
+     "weight": 309
+    },
+    {
+     "bet": "sets.home.over.0.5",
+     "say": "Fearnley to win a set",
+     "about": "sets",
+     "market": [
+      "192",
+      "",
+      "Yes"
+     ],
+     "odds": 1.06,
+     "weight": 309
+    },
+    {
+     "bet": "sets.win.home",
+     "say": "Fearnley to win",
+     "about": "win",
+     "market": [
+      "186",
+      "",
+      "Home"
+     ],
+     "odds": 1.17,
+     "weight": 521
+    },
+    {
+     "bet": "set1.win.home",
+     "say": "Fearnley to win the first set",
+     "about": "first set",
+     "market": [
+      "202",
+      "setnr=1",
+      "Home"
+     ],
+     "odds": 1.27,
+     "weight": 575
+    }
+   ],
+   "score": "2-1",
+   "half": null,
+   "sets": [
+    [
+     6,
+     3
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     6,
+     0
+    ]
+   ],
+   "sides": [
+    {
+     "won": "14-14",
+     "home": "9-5",
+     "away": "5-9",
+     "last": [
+      "L",
+      "W",
+      "W",
+      "W",
+      "L"
+     ]
+    },
+    {
+     "won": "13-15",
+     "home": "5-8",
+     "away": "8-7",
+     "last": [
+      "W",
+      "W",
+      "L",
+      "W",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T12:02+01:00"
+  },
+  {
+   "id": "189004",
+   "sport": "tennis",
+   "kickoff": "2027-01-02T02:30+01:00",
+   "league": "Brisbane International presented by ANZ",
+   "slug": "tennis/atp",
+   "home": "Zachary Svajda",
+   "away": "Grigor Dimitrov",
+   "side_h": "ATP:3953",
+   "side_a": "ATP:1287",
+   "short_h": "Svajda",
+   "short_a": "Dimitrov",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/bul.png",
+   "bo": 3,
+   "pick": "Dimitrov to win the first set",
+   "bet": "set1.win.away",
+   "about": "first set",
+   "market": {
+    "id": "202",
+    "line": "setnr=1",
+    "pick": "Away"
+   },
+   "firm": true,
+   "odds": 1.76,
+   "odds_made": 1.76,
+   "why": [
+    "Svajda won 2 of the last 10",
+    "42 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:78354800",
+   "site_path": "ATP/ATP_Brisbane,_Australia_Men_Singles/Svajda,_Zachary_vs_Dimitrov,_Grigor/sr:match:78354800",
+   "claims": [
+    {
+     "bet": "sets.spread.away.1.5",
+     "say": "Dimitrov +1.5 sets",
+     "about": "sets",
+     "market": [
+      "188",
+      "hcp=-1.5",
+      "Away (+1.5)"
+     ],
+     "odds": 1.28,
+     "weight": 267
+    },
+    {
+     "bet": "sets.away.over.0.5",
+     "say": "Dimitrov to win a set",
+     "about": "sets",
+     "market": [
+      "193",
+      "",
+      "Yes"
+     ],
+     "odds": 1.28,
+     "weight": 267
+    },
+    {
+     "bet": "set1.win.away",
+     "say": "Dimitrov to win the first set",
+     "about": "first set",
+     "market": [
+      "202",
+      "setnr=1",
+      "Away"
+     ],
+     "odds": 1.76,
+     "weight": 495
+    },
+    {
+     "bet": "sets.win.away",
+     "say": "Dimitrov to win",
+     "about": "win",
+     "market": [
+      "186",
+      "",
+      "Away"
+     ],
+     "odds": 1.73,
+     "weight": 633
+    }
+   ],
+   "score": "0-2",
+   "half": null,
+   "sets": [
+    [
+     4,
+     6
+    ],
+    [
+     1,
+     6
+    ]
+   ],
+   "sides": [
+    {
+     "won": "23-22",
+     "home": "3-11",
+     "away": "20-11",
+     "last": [
+      "L",
+      "W",
+      "L",
+      "L",
+      "L"
+     ]
+    },
+    {
+     "won": "10-16",
+     "home": "4-10",
+     "away": "6-6",
+     "last": [
+      "W",
+      "W",
+      "L",
+      "L",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T12:02+01:00"
+  },
+  {
+   "id": "189007",
+   "sport": "tennis",
+   "kickoff": "2027-01-02T02:30+01:00",
+   "league": "Brisbane International presented by ANZ",
+   "slug": "tennis/atp",
+   "home": "Cruz Hewitt",
+   "away": "Bu Yunchaokete",
+   "side_h": "ATP:15548",
+   "side_a": "ATP:11382",
+   "short_h": "Hewitt",
+   "short_a": "Yunchaokete",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/aus.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/chn.png",
+   "bo": 3,
+   "pick": "Yunchaokete to win",
+   "bet": "sets.win.away",
+   "about": "win",
+   "market": {
+    "id": "186",
+    "line": "",
+    "pick": "Away"
+   },
+   "firm": true,
+   "odds": 1.34,
+   "odds_made": 1.34,
+   "why": [
+    "Hewitt won 2 of the last 8",
+    "49 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:78354790",
+   "site_path": "ATP/ATP_Brisbane,_Australia_Men_Singles/Hewitt,_Cruz_vs_Bu,_Yunchaokete/sr:match:78354790",
+   "claims": [
+    {
+     "bet": "sets.spread.away.1.5",
+     "say": "Yunchaokete +1.5 sets",
+     "about": "sets",
+     "market": [
+      "188",
+      "hcp=-1.5",
+      "Away (+1.5)"
+     ],
+     "odds": 1.13,
+     "weight": 174
+    },
+    {
+     "bet": "sets.away.over.0.5",
+     "say": "Yunchaokete to win a set",
+     "about": "sets",
+     "market": [
+      "193",
+      "",
+      "Yes"
+     ],
+     "odds": 1.13,
+     "weight": 182
+    },
+    {
+     "bet": "sets.win.away",
+     "say": "Yunchaokete to win",
+     "about": "win",
+     "market": [
+      "186",
+      "",
+      "Away"
+     ],
+     "odds": 1.34,
+     "weight": 375
+    },
+    {
+     "bet": "set1.win.away",
+     "say": "Yunchaokete to win the first set",
+     "about": "first set",
+     "market": [
+      "202",
+      "setnr=1",
+      "Away"
+     ],
+     "odds": 1.44,
+     "weight": 445
+    }
+   ],
+   "score": "0-2",
+   "half": null,
+   "sets": [
+    [
+     3,
+     6
+    ],
+    [
+     2,
+     6
+    ]
+   ],
+   "sides": [
+    {
+     "won": "2-5",
+     "home": "1-3",
+     "away": "1-2",
+     "last": [
+      "W",
+      "L",
+      "W",
+      "L",
+      "L"
+     ]
+    },
+    {
+     "won": "10-11",
+     "home": "3-7",
+     "away": "7-4",
+     "last": [
+      "L",
+      "W",
+      "L",
+      "W",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T12:02+01:00"
+  },
+  {
    "id": "401910239",
    "sport": "basketball",
    "kickoff": "2027-01-02T02:30+01:00",
@@ -2284,7 +2970,7 @@
     "pick": "Over 8.5"
    },
    "firm": true,
-   "odds": 1.41,
+   "odds": 1.45,
    "odds_made": 1.41,
    "why": [
     "46 of 64 similar games went this way"
@@ -2303,7 +2989,7 @@
       "setnr=1|total=7.5",
       "Over 7.5"
      ],
-     "odds": 1.14,
+     "odds": 1.15,
      "weight": 170
     },
     {
@@ -2339,7 +3025,7 @@
       "total=11.5",
       "Over 11.5"
      ],
-     "odds": 1.29,
+     "odds": 1.3,
      "weight": 375
     },
     {
@@ -2351,7 +3037,7 @@
       "setnr=1|total=8.5",
       "Over 8.5"
      ],
-     "odds": 1.41,
+     "odds": 1.45,
      "weight": 421
     },
     {
@@ -2399,7 +3085,7 @@
       "hcp=-2.5",
       "Home (-2.5)"
      ],
-     "odds": 1.73,
+     "odds": 1.72,
      "weight": 640
     },
     {
@@ -2411,7 +3097,7 @@
       "setnr=1|hcp=-1.5",
       "Home (-1.5)"
      ],
-     "odds": 1.76,
+     "odds": 1.74,
      "weight": 667
     }
    ],
@@ -2612,8 +3298,760 @@
    "result": null,
    "final": null,
    "made": "2027-01-01T11:01+01:00"
+  },
+  {
+   "id": "189005",
+   "sport": "tennis",
+   "kickoff": "2027-01-02T04:00+01:00",
+   "league": "Brisbane International presented by ANZ",
+   "slug": "tennis/atp",
+   "home": "Dane Sweeny",
+   "away": "Lloyd Harris",
+   "side_h": "ATP:4030",
+   "side_a": "ATP:2863",
+   "short_h": "Sweeny",
+   "short_a": "Harris",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/aus.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/rsa.png",
+   "bo": 3,
+   "pick": "Under 2.5 sets",
+   "bet": "sets.total.under.2.5",
+   "about": "sets",
+   "market": {
+    "id": "314",
+    "line": "total=2.5",
+    "pick": "Under 2.5"
+   },
+   "firm": true,
+   "odds": 1.5,
+   "odds_made": 1.5,
+   "why": [
+    "43 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:78354798",
+   "site_path": "ATP/ATP_Brisbane,_Australia_Men_Singles/Sweeny,_Dane_vs_Harris,_Lloyd/sr:match:78354798",
+   "claims": [
+    {
+     "bet": "sets.away.over.0.5",
+     "say": "Harris to win a set",
+     "about": "sets",
+     "market": [
+      "193",
+      "",
+      "Yes"
+     ],
+     "odds": 1.13,
+     "weight": 267
+    },
+    {
+     "bet": "sets.spread.away.1.5",
+     "say": "Harris +1.5 sets",
+     "about": "sets",
+     "market": [
+      "188",
+      "hcp=-1.5",
+      "Away (+1.5)"
+     ],
+     "odds": 1.13,
+     "weight": 267
+    },
+    {
+     "bet": "sets.total.under.2.5",
+     "say": "Under 2.5 sets",
+     "about": "sets",
+     "market": [
+      "314",
+      "total=2.5",
+      "Under 2.5"
+     ],
+     "odds": 1.5,
+     "weight": 445
+    },
+    {
+     "bet": "sets.win.away",
+     "say": "Harris to win",
+     "about": "win",
+     "market": [
+      "186",
+      "",
+      "Away"
+     ],
+     "odds": 1.35,
+     "weight": 495
+    },
+    {
+     "bet": "set1.win.away",
+     "say": "Harris to win the first set",
+     "about": "first set",
+     "market": [
+      "202",
+      "setnr=1",
+      "Away"
+     ],
+     "odds": 1.45,
+     "weight": 521
+    }
+   ],
+   "score": "0-2",
+   "half": null,
+   "sets": [
+    [
+     4,
+     6
+    ],
+    [
+     1,
+     6
+    ]
+   ],
+   "sides": [
+    {
+     "won": "10-11",
+     "home": "5-4",
+     "away": "5-7",
+     "last": [
+      "W",
+      "L",
+      "L",
+      "W",
+      "L"
+     ]
+    },
+    {
+     "won": "12-6",
+     "home": "9-3",
+     "away": "3-3",
+     "last": [
+      "W",
+      "W",
+      "L",
+      "W",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T12:02+01:00"
+  },
+  {
+   "id": "189011",
+   "sport": "tennis",
+   "kickoff": "2027-01-02T04:00+01:00",
+   "league": "Brisbane International presented by ANZ",
+   "slug": "tennis/atp",
+   "home": "Aidan Mayo",
+   "away": "Benjamin Bonzi",
+   "side_h": "ATP:10384",
+   "side_a": "ATP:2355",
+   "short_h": "Mayo",
+   "short_a": "Bonzi",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
+   "bo": 3,
+   "pick": "Bonzi to win",
+   "bet": "sets.win.away",
+   "about": "win",
+   "market": {
+    "id": "186",
+    "line": "",
+    "pick": "Away"
+   },
+   "firm": true,
+   "odds": 1.48,
+   "odds_made": 1.48,
+   "why": [
+    "Mayo won 3 of the last 10",
+    "Bonzi won 6 of the last 10",
+    "48 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:78354786",
+   "site_path": "ATP/ATP_Brisbane,_Australia_Men_Singles/Mayo,_Aidan_vs_Bonzi,_Benjamin/sr:match:78354786",
+   "claims": [
+    {
+     "bet": "sets.away.over.0.5",
+     "say": "Bonzi to win a set",
+     "about": "sets",
+     "market": [
+      "193",
+      "",
+      "Yes"
+     ],
+     "odds": 1.19,
+     "weight": 189
+    },
+    {
+     "bet": "sets.spread.away.1.5",
+     "say": "Bonzi +1.5 sets",
+     "about": "sets",
+     "market": [
+      "188",
+      "hcp=-1.5",
+      "Away (+1.5)"
+     ],
+     "odds": 1.19,
+     "weight": 189
+    },
+    {
+     "bet": "sets.win.away",
+     "say": "Bonzi to win",
+     "about": "win",
+     "market": [
+      "186",
+      "",
+      "Away"
+     ],
+     "odds": 1.48,
+     "weight": 375
+    },
+    {
+     "bet": "set1.win.away",
+     "say": "Bonzi to win the first set",
+     "about": "first set",
+     "market": [
+      "202",
+      "setnr=1",
+      "Away"
+     ],
+     "odds": 1.57,
+     "weight": 470
+    }
+   ],
+   "score": "0-2",
+   "half": null,
+   "sets": [
+    [
+     3,
+     6
+    ],
+    [
+     2,
+     6
+    ]
+   ],
+   "sides": [
+    {
+     "won": "2-1",
+     "home": "1-0",
+     "away": "1-1",
+     "last": [
+      "W",
+      "W",
+      "L"
+     ]
+    },
+    {
+     "won": "21-17",
+     "home": "12-9",
+     "away": "9-8",
+     "last": [
+      "W",
+      "L",
+      "W",
+      "W",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T12:02+01:00"
+  },
+  {
+   "id": "189000",
+   "sport": "tennis",
+   "kickoff": "2027-01-02T05:30+01:00",
+   "league": "Brisbane International presented by ANZ",
+   "slug": "tennis/atp",
+   "home": "Borna Gojo",
+   "away": "Otto Virtanen",
+   "side_h": "ATP:3449",
+   "side_a": "ATP:4099",
+   "short_h": "Gojo",
+   "short_a": "Virtanen",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/cro.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/fin.png",
+   "bo": 3,
+   "pick": "Gojo to win the first set",
+   "bet": "set1.win.home",
+   "about": "first set",
+   "market": {
+    "id": "202",
+    "line": "setnr=1",
+    "pick": "Home"
+   },
+   "firm": true,
+   "odds": 2.45,
+   "odds_made": 2.45,
+   "why": [
+    "34 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:78354802",
+   "site_path": "ATP/ATP_Brisbane,_Australia_Men_Singles/Gojo,_Borna_vs_Virtanen,_Otto/sr:match:78354802",
+   "claims": [
+    {
+     "bet": "set1.win.home",
+     "say": "Gojo to win the first set",
+     "about": "first set",
+     "market": [
+      "202",
+      "setnr=1",
+      "Home"
+     ],
+     "odds": 2.45,
+     "weight": 662
+    }
+   ],
+   "score": "2-0",
+   "half": null,
+   "sets": [
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     5
+    ]
+   ],
+   "sides": [
+    {
+     "won": "10-6",
+     "home": "4-3",
+     "away": "6-3",
+     "last": [
+      "L",
+      "W",
+      "W",
+      "W",
+      "L"
+     ]
+    },
+    {
+     "won": "10-14",
+     "home": "5-9",
+     "away": "5-5",
+     "last": [
+      "L",
+      "W",
+      "W",
+      "L",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T12:02+01:00"
+  },
+  {
+   "id": "189001",
+   "sport": "tennis",
+   "kickoff": "2027-01-02T05:30+01:00",
+   "league": "Brisbane International presented by ANZ",
+   "slug": "tennis/atp",
+   "home": "Sho Shimabukuro",
+   "away": "Nishesh Basavareddy",
+   "side_h": "ATP:3935",
+   "side_a": "ATP:11083",
+   "short_h": "Shimabukuro",
+   "short_a": "Basavareddy",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/jpn.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+   "bo": 3,
+   "pick": "Basavareddy to win the first set",
+   "bet": "set1.win.away",
+   "about": "first set",
+   "market": {
+    "id": "202",
+    "line": "setnr=1",
+    "pick": "Away"
+   },
+   "firm": true,
+   "odds": 1.41,
+   "odds_made": 1.41,
+   "why": [
+    "Shimabukuro won 2 of the last 10",
+    "38 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:78354794",
+   "site_path": "ATP/ATP_Brisbane,_Australia_Men_Singles/Shimabukuro,_Sho_vs_Basavareddy,_Nishesh/sr:match:78354794",
+   "claims": [
+    {
+     "bet": "sets.away.over.0.5",
+     "say": "Basavareddy to win a set",
+     "about": "sets",
+     "market": [
+      "193",
+      "",
+      "Yes"
+     ],
+     "odds": 1.12,
+     "weight": 352
+    },
+    {
+     "bet": "sets.spread.away.1.5",
+     "say": "Basavareddy +1.5 sets",
+     "about": "sets",
+     "market": [
+      "188",
+      "hcp=-1.5",
+      "Away (+1.5)"
+     ],
+     "odds": 1.12,
+     "weight": 352
+    },
+    {
+     "bet": "set1.win.away",
+     "say": "Basavareddy to win the first set",
+     "about": "first set",
+     "market": [
+      "202",
+      "setnr=1",
+      "Away"
+     ],
+     "odds": 1.41,
+     "weight": 581
+    },
+    {
+     "bet": "sets.win.away",
+     "say": "Basavareddy to win",
+     "about": "win",
+     "market": [
+      "186",
+      "",
+      "Away"
+     ],
+     "odds": 1.31,
+     "weight": 604
+    }
+   ],
+   "score": "0-2",
+   "half": null,
+   "sets": [
+    [
+     4,
+     6
+    ],
+    [
+     1,
+     6
+    ]
+   ],
+   "sides": [
+    {
+     "won": "17-20",
+     "home": "8-12",
+     "away": "9-8",
+     "last": [
+      "L",
+      "L",
+      "L",
+      "W",
+      "L"
+     ]
+    },
+    {
+     "won": "14-9",
+     "home": "5-6",
+     "away": "9-3",
+     "last": [
+      "L",
+      "L",
+      "W",
+      "W",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T12:02+01:00"
+  },
+  {
+   "id": "189003",
+   "sport": "tennis",
+   "kickoff": "2027-01-02T05:30+01:00",
+   "league": "Brisbane International presented by ANZ",
+   "slug": "tennis/atp",
+   "home": "Ethan Quinn",
+   "away": "Casey Hoole",
+   "side_h": "ATP:11383",
+   "side_a": "ATP:14140",
+   "short_h": "Quinn",
+   "short_a": "Hoole",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/aus.png",
+   "bo": 3,
+   "pick": "Under 2.5 sets",
+   "bet": "sets.total.under.2.5",
+   "about": "sets",
+   "market": {
+    "id": "314",
+    "line": "total=2.5",
+    "pick": "Under 2.5"
+   },
+   "firm": true,
+   "odds": 1.37,
+   "odds_made": 1.37,
+   "why": [
+    "46 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:78354804",
+   "site_path": "ATP/ATP_Brisbane,_Australia_Men_Singles/Quinn,_Ethan_vs_Hoole,_Casey/sr:match:78354804",
+   "claims": [
+    {
+     "bet": "sets.spread.home.1.5",
+     "say": "Quinn +1.5 sets",
+     "about": "sets",
+     "market": [
+      "188",
+      "hcp=1.5",
+      "Home (+1.5)"
+     ],
+     "odds": 1.06,
+     "weight": 309
+    },
+    {
+     "bet": "sets.home.over.0.5",
+     "say": "Quinn to win a set",
+     "about": "sets",
+     "market": [
+      "192",
+      "",
+      "Yes"
+     ],
+     "odds": 1.06,
+     "weight": 309
+    },
+    {
+     "bet": "sets.total.under.2.5",
+     "say": "Under 2.5 sets",
+     "about": "sets",
+     "market": [
+      "314",
+      "total=2.5",
+      "Under 2.5"
+     ],
+     "odds": 1.37,
+     "weight": 425
+    },
+    {
+     "bet": "set1.win.home",
+     "say": "Quinn to win the first set",
+     "about": "first set",
+     "market": [
+      "202",
+      "setnr=1",
+      "Home"
+     ],
+     "odds": 1.27,
+     "weight": 495
+    },
+    {
+     "bet": "sets.win.home",
+     "say": "Quinn to win",
+     "about": "win",
+     "market": [
+      "186",
+      "",
+      "Home"
+     ],
+     "odds": 1.17,
+     "weight": 548
+    }
+   ],
+   "score": "2-0",
+   "half": null,
+   "sets": [
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     2
+    ]
+   ],
+   "sides": [
+    {
+     "won": "16-17",
+     "home": "7-15",
+     "away": "9-2",
+     "last": [
+      "W",
+      "W",
+      "L",
+      "W",
+      "L"
+     ]
+    },
+    {}
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T12:02+01:00"
+  },
+  {
+   "id": "189008",
+   "sport": "tennis",
+   "kickoff": "2027-01-02T05:30+01:00",
+   "league": "Brisbane International presented by ANZ",
+   "slug": "tennis/atp",
+   "home": "Titouan Droguet",
+   "away": "Philip Sekulic",
+   "side_h": "ATP:8136",
+   "side_a": "ATP:10162",
+   "short_h": "Droguet",
+   "short_a": "Sekulic",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/aus.png",
+   "bo": 3,
+   "pick": "Droguet to win",
+   "bet": "sets.win.home",
+   "about": "win",
+   "market": {
+    "id": "186",
+    "line": "",
+    "pick": "Home"
+   },
+   "firm": true,
+   "odds": 1.39,
+   "odds_made": 1.39,
+   "why": [
+    "Sekulic won 3 of the last 10",
+    "43 of 64 similar games went this way"
+   ],
+   "against": [
+    "Droguet won 4 of the last 10"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:78354796",
+   "site_path": "ATP/ATP_Brisbane,_Australia_Men_Singles/Droguet,_Titouan_vs_Sekulic,_Philip/sr:match:78354796",
+   "claims": [
+    {
+     "bet": "sets.spread.home.1.5",
+     "say": "Droguet +1.5 sets",
+     "about": "sets",
+     "market": [
+      "188",
+      "hcp=1.5",
+      "Home (+1.5)"
+     ],
+     "odds": 1.15,
+     "weight": 216
+    },
+    {
+     "bet": "sets.home.over.0.5",
+     "say": "Droguet to win a set",
+     "about": "sets",
+     "market": [
+      "192",
+      "",
+      "Yes"
+     ],
+     "odds": 1.15,
+     "weight": 217
+    },
+    {
+     "bet": "sets.win.home",
+     "say": "Droguet to win",
+     "about": "win",
+     "market": [
+      "186",
+      "",
+      "Home"
+     ],
+     "odds": 1.39,
+     "weight": 421
+    },
+    {
+     "bet": "set1.win.home",
+     "say": "Droguet to win the first set",
+     "about": "first set",
+     "market": [
+      "202",
+      "setnr=1",
+      "Home"
+     ],
+     "odds": 1.49,
+     "weight": 575
+    }
+   ],
+   "score": "2-0",
+   "half": null,
+   "sets": [
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     1
+    ]
+   ],
+   "sides": [
+    {
+     "won": "20-14",
+     "home": "11-7",
+     "away": "9-7",
+     "last": [
+      "L",
+      "L",
+      "W",
+      "L",
+      "L"
+     ]
+    },
+    {
+     "won": "0-2",
+     "home": "0-1",
+     "away": "0-1",
+     "last": [
+      "L",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T12:02+01:00"
   }
  ],
  "made": "2027-01-01T06:00+01:00",
- "priced": "2027-01-01T11:00+01:00"
+ "priced": "2027-01-01T12:00+01:00"
 }
