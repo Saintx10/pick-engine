@@ -309,7 +309,79 @@
    },
    "result": null,
    "final": null,
-   "made": "2027-01-01T00:15+01:00"
+   "made": "2027-01-01T00:15+01:00",
+   "late": {
+    "stands": true,
+    "now_says": "Wolverhampton Wanderers not to lose the second half",
+    "bet": "h2_draw_away",
+    "why": [
+     "It rates Wolverhampton Wanderers above the usual side in this competition (last 6 matches: won 2, drew 3, lost 1, scored 9, let in 7)",
+     "It has seen many matches like this one before, and that is how they usually went"
+    ],
+    "against": [
+     "The bookmakers are less convinced",
+     "Millwall are at home"
+    ],
+    "missing": {
+     "h": [
+      {
+       "name": "Caleb Taylor",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Zak Sturge",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Jordi Osei-Tutu",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Luke Cundle",
+       "why": "on the bench"
+      },
+      {
+       "name": "Mark Sykes",
+       "why": "on the bench"
+      },
+      {
+       "name": "Taïryk Arconte",
+       "why": "on the bench"
+      },
+      {
+       "name": "Casper de Norre",
+       "why": "on the bench"
+      }
+     ],
+     "a": [
+      {
+       "name": "Nasser Djiga",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Fernando López",
+       "why": "on the bench"
+      },
+      {
+       "name": "André",
+       "why": "on the bench"
+      },
+      {
+       "name": "Adam Armstrong",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Hugo Bueno",
+       "why": "on the bench"
+      },
+      {
+       "name": "Tommy Doyle",
+       "why": "on the bench"
+      }
+     ]
+    },
+    "at": "2027-01-01T12:46+01:00"
+   }
   },
   {
    "id": "401879665",
@@ -926,7 +998,7 @@
       "total=2.5",
       "Under 2.5"
      ],
-     "odds": 1.16,
+     "odds": 1.15,
      "weight": 190
     },
     {
@@ -3112,7 +3184,7 @@
       "total=2.5",
       "Under 2.5"
      ],
-     "odds": 1.25,
+     "odds": 1.24,
      "weight": 438
     },
     {
@@ -3912,5 +3984,5 @@
    "odds": 1.53
   }
  },
- "priced": "2027-01-01T12:30+01:00"
+ "priced": "2027-01-01T12:45+01:00"
 }
