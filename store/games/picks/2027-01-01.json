@@ -45,7 +45,8 @@
       "Over 1.5"
      ],
      "odds": 1.16,
-     "weight": 174
+     "weight": 174,
+     "result": "lost"
     },
     {
      "bet": "reg.home.under.4.5",
@@ -57,7 +58,8 @@
       "Under 4.5"
      ],
      "odds": 1.22,
-     "weight": 205
+     "weight": 205,
+     "result": "won"
     },
     {
      "bet": "reg.home.under.3.5",
@@ -69,7 +71,8 @@
       "Under 3.5"
      ],
      "odds": 1.53,
-     "weight": 445
+     "weight": 445,
+     "result": "won"
     },
     {
      "bet": "reg.away.over.2.5",
@@ -81,7 +84,8 @@
       "Over 2.5"
      ],
      "odds": 1.5,
-     "weight": 448
+     "weight": 448,
+     "result": "lost"
     }
    ],
    "sides": [
@@ -132,8 +136,8 @@
      }
     ]
    },
-   "result": null,
-   "final": null,
+   "result": "won",
+   "final": "2-1",
    "made": "2026-12-31T07:01+01:00",
    "score": "2-4",
    "half": null,
@@ -2287,7 +2291,7 @@
     "pick": "Home"
    },
    "firm": true,
-   "odds": 1.58,
+   "odds": 1.57,
    "odds_made": 1.59,
    "why": [
     "Shuai won 7 of the last 10",
@@ -2333,7 +2337,7 @@
       "setnr=1",
       "Home"
      ],
-     "odds": 1.58,
+     "odds": 1.57,
      "weight": 581
     },
     {
@@ -2345,7 +2349,7 @@
       "",
       "Home"
      ],
-     "odds": 1.52,
+     "odds": 1.51,
      "weight": 604
     }
    ],
@@ -3076,5 +3080,5 @@
   }
  ],
  "made": "2026-12-31T05:30+01:00",
- "priced": "2027-01-01T03:00+01:00"
+ "priced": "2027-01-01T03:30+01:00"
 }
