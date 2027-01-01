@@ -1430,7 +1430,8 @@
       "Home"
      ],
      "odds": 1.14,
-     "weight": 604
+     "weight": 604,
+     "result": "won"
     }
    ],
    "sides": [
@@ -1513,8 +1514,8 @@
      }
     ]
    },
-   "result": null,
-   "final": null,
+   "result": "won",
+   "final": "37-30",
    "made": "2026-12-31T05:31+01:00",
    "score": "26-25",
    "half": null,
@@ -2022,7 +2023,8 @@
       "Under 4.5"
      ],
      "odds": 1.17,
-     "weight": 152
+     "weight": 152,
+     "result": "lost"
     },
     {
      "bet": "reg.away.under.3.5",
@@ -2034,7 +2036,8 @@
       "Under 3.5"
      ],
      "odds": 1.43,
-     "weight": 300
+     "weight": 300,
+     "result": "lost"
     },
     {
      "bet": "full.total.under.6.5",
@@ -2046,7 +2049,8 @@
       "Under 6.5"
      ],
      "odds": 1.73,
-     "weight": 634
+     "weight": 634,
+     "result": "lost"
     },
     {
      "bet": "reg.away.under.2.5",
@@ -2058,7 +2062,8 @@
       "Under 2.5"
      ],
      "odds": 2.05,
-     "weight": 662
+     "weight": 662,
+     "result": "lost"
     }
    ],
    "sides": [
@@ -2125,8 +2130,8 @@
      }
     ]
    },
-   "result": null,
-   "final": null,
+   "result": "lost",
+   "final": "4-5",
    "made": "2026-12-31T07:01+01:00",
    "score": "5-2",
    "half": null,
@@ -2177,7 +2182,8 @@
       "Away (+11.5)"
      ],
      "odds": 1.22,
-     "weight": 247
+     "weight": 247,
+     "result": "lost"
     },
     {
      "bet": "full.spread.away.10.5",
@@ -2189,7 +2195,8 @@
       "Away (+10.5)"
      ],
      "odds": 1.24,
-     "weight": 267
+     "weight": 267,
+     "result": "lost"
     },
     {
      "bet": "full.spread.away.9.5",
@@ -2201,7 +2208,8 @@
       "Away (+9.5)"
      ],
      "odds": 1.27,
-     "weight": 288
+     "weight": 288,
+     "result": "lost"
     },
     {
      "bet": "full.spread.away.8.5",
@@ -2213,7 +2221,8 @@
       "Away (+8.5)"
      ],
      "odds": 1.31,
-     "weight": 318
+     "weight": 318,
+     "result": "lost"
     },
     {
      "bet": "full.spread.away.7.5",
@@ -2225,7 +2234,8 @@
       "Away (+7.5)"
      ],
      "odds": 1.35,
-     "weight": 375
+     "weight": 375,
+     "result": "lost"
     },
     {
      "bet": "full.spread.away.6.5",
@@ -2237,7 +2247,8 @@
       "Away (+6.5)"
      ],
      "odds": 1.4,
-     "weight": 421
+     "weight": 421,
+     "result": "lost"
     }
    ],
    "sides": [
@@ -2292,8 +2303,8 @@
      }
     ]
    },
-   "result": null,
-   "final": null,
+   "result": "lost",
+   "final": "121-102",
    "made": "2026-12-31T06:31+01:00",
    "score": "102-110",
    "half": null,
@@ -2803,6 +2814,202 @@
    ]
   },
   {
+   "id": "401874320",
+   "sport": "gridiron",
+   "kickoff": "2027-01-01T18:00+01:00",
+   "league": "College Football",
+   "slug": "football/college-football",
+   "home": "Notre Dame Fighting Irish",
+   "away": "Iowa Hawkeyes",
+   "side_h": "College Football:87",
+   "side_a": "College Football:2294",
+   "short_h": "Notre Dame",
+   "short_a": "Iowa",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/ncaa/500/87.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/ncaa/500/2294.png",
+   "bo": null,
+   "pick": "Notre Dame to win the first half, draw no bet",
+   "bet": "h1.win.home",
+   "about": "half handicap",
+   "market": {
+    "id": "64",
+    "line": "",
+    "pick": "Home"
+   },
+   "firm": true,
+   "odds": 1.3,
+   "odds_made": 1.3,
+   "why": [
+    "Notre Dame won 9 of the last 10",
+    "38 of 64 similar games went this way"
+   ],
+   "against": [
+    "Iowa won 8 of the last 10"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:76733624",
+   "site_path": "USA/NCAA_Division_I,_FBS_Post_Season/Notre_Dame_Fighting_Irish_vs_Iowa_Hawkeyes/sr:match:76733624",
+   "claims": [
+    {
+     "bet": "full.win.home",
+     "say": "Notre Dame to win",
+     "about": "win",
+     "market": [
+      "219",
+      "",
+      "Home"
+     ],
+     "odds": 1.22,
+     "weight": 421
+    }
+   ],
+   "score": "27-18",
+   "half": [
+    "half-time",
+    17,
+    7
+   ],
+   "sets": null,
+   "sides": [
+    {
+     "won": "11-1",
+     "home": "7-0",
+     "away": "4-1",
+     "last": [
+      "W",
+      "W",
+      "W",
+      "W",
+      "W"
+     ]
+    },
+    {
+     "won": "11-2",
+     "home": "6-1",
+     "away": "5-1",
+     "last": [
+      "W",
+      "W",
+      "W",
+      "W",
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T06:02+01:00"
+  },
+  {
+   "id": "401893042",
+   "sport": "hockey",
+   "kickoff": "2027-01-01T20:00+01:00",
+   "league": "NHL",
+   "slug": "hockey/nhl",
+   "home": "Nashville Predators",
+   "away": "Florida Panthers",
+   "side_h": "NHL:27",
+   "side_a": "NHL:26",
+   "short_h": "Predators",
+   "short_a": "Panthers",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nsh.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/fla.png",
+   "bo": null,
+   "pick": "Predators under 3.5 goals in normal time",
+   "bet": "reg.home.under.3.5",
+   "about": "side total",
+   "market": {
+    "id": "19",
+    "line": "total=3.5",
+    "pick": "Under 3.5"
+   },
+   "firm": true,
+   "odds": 1.46,
+   "odds_made": 1.46,
+   "why": [
+    "Panthers let in 2.9 goals, fewer than most",
+    "50 of 64 similar games went this way"
+   ],
+   "against": [
+    "Predators average 3.5 goals, more than most",
+    "Bookmakers doubt it"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:72910142",
+   "site_path": "USA/NHL/Nashville_Predators_vs_Florida_Panthers/sr:match:72910142",
+   "claims": [
+    {
+     "bet": "reg.home.under.4.5",
+     "say": "Predators under 4.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "19",
+      "total=4.5",
+      "Under 4.5"
+     ],
+     "odds": 1.18,
+     "weight": 220
+    },
+    {
+     "bet": "reg.home.under.3.5",
+     "say": "Predators under 3.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "19",
+      "total=3.5",
+      "Under 3.5"
+     ],
+     "odds": 1.46,
+     "weight": 451
+    }
+   ],
+   "score": "2-4",
+   "half": null,
+   "sets": null,
+   "sides": [
+    {
+     "won": "21-19",
+     "home": "9-10",
+     "away": "12-9",
+     "last": [
+      "W",
+      "L",
+      "W",
+      "L",
+      "W"
+     ]
+    },
+    {
+     "won": "24-16",
+     "home": "13-5",
+     "away": "11-11",
+     "last": [
+      "W",
+      "L",
+      "W",
+      "W",
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": [
+     {
+      "name": "Jonah Gadjovich",
+      "why": "injured reserve"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T06:01+01:00"
+  },
+  {
    "id": "604654",
    "sport": "rugby",
    "kickoff": "2027-01-01T20:45+01:00",
@@ -3113,8 +3320,717 @@
    "result": null,
    "final": null,
    "made": "2027-01-01T00:01+01:00"
+  },
+  {
+   "id": "401893043",
+   "sport": "hockey",
+   "kickoff": "2027-01-01T21:00+01:00",
+   "league": "NHL",
+   "slug": "hockey/nhl",
+   "home": "Chicago Blackhawks",
+   "away": "Boston Bruins",
+   "side_h": "NHL:4",
+   "side_a": "NHL:1",
+   "short_h": "Blackhawks",
+   "short_a": "Bruins",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/chi.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/bos.png",
+   "bo": null,
+   "pick": "Blackhawks under 3.5 goals in normal time",
+   "bet": "reg.home.under.3.5",
+   "about": "side total",
+   "market": {
+    "id": "19",
+    "line": "total=3.5",
+    "pick": "Under 3.5"
+   },
+   "firm": true,
+   "odds": 1.41,
+   "odds_made": 1.41,
+   "why": [
+    "Blackhawks average 2.0 goals, fewer than most",
+    "45 of 64 similar games went this way"
+   ],
+   "against": [
+    "Bruins let in 3.8 goals, more than most"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:72910144",
+   "site_path": "USA/NHL/Chicago_Blackhawks_vs_Boston_Bruins/sr:match:72910144",
+   "claims": [
+    {
+     "bet": "reg.home.under.4.5",
+     "say": "Blackhawks under 4.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "19",
+      "total=4.5",
+      "Under 4.5"
+     ],
+     "odds": 1.16,
+     "weight": 208
+    },
+    {
+     "bet": "reg.home.under.3.5",
+     "say": "Blackhawks under 3.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "19",
+      "total=3.5",
+      "Under 3.5"
+     ],
+     "odds": 1.41,
+     "weight": 404
+    }
+   ],
+   "score": "2-4",
+   "half": null,
+   "sets": null,
+   "sides": [
+    {
+     "won": "14-24",
+     "home": "9-11",
+     "away": "5-13",
+     "last": [
+      "L",
+      "W",
+      "L",
+      "W",
+      "L"
+     ]
+    },
+    {
+     "won": "21-19",
+     "home": "13-11",
+     "away": "8-8",
+     "last": [
+      "L",
+      "L",
+      "W",
+      "W",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Bowen Byram",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Connor Bedard",
+      "why": "injured reserve"
+     }
+    ],
+    "a": [
+     {
+      "name": "Will Borgen",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Hampus Lindholm",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Nikita Zadorov",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Elias Lindholm",
+      "why": "injured reserve"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T06:01+01:00"
+  },
+  {
+   "id": "401874342",
+   "sport": "gridiron",
+   "kickoff": "2027-01-01T22:00+01:00",
+   "league": "College Football",
+   "slug": "football/college-football",
+   "home": "Georgia Bulldogs",
+   "away": "BYU Cougars",
+   "side_h": "College Football:61",
+   "side_a": "College Football:252",
+   "short_h": "Georgia",
+   "short_a": "BYU",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/ncaa/500/61.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/ncaa/500/252.png",
+   "bo": null,
+   "pick": "Over 48.5 points",
+   "bet": "full.total.over.48.5",
+   "about": "total",
+   "market": {
+    "id": "225",
+    "line": "total=48.5",
+    "pick": "Over 48.5"
+   },
+   "firm": true,
+   "odds": 1.76,
+   "odds_made": 1.76,
+   "why": [
+    "43 of 64 similar games went this way"
+   ],
+   "against": [
+    "BYU games average 48 points, fewer than most",
+    "Georgia rested 27 days, BYU 14"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:76733622",
+   "site_path": "USA/NCAA_Division_I,_FBS_Post_Season/Georgia_Bulldogs_vs_BYU_Cougars/sr:match:76733622",
+   "claims": [
+    {
+     "bet": "full.win.home",
+     "say": "Georgia to win",
+     "about": "win",
+     "market": [
+      "219",
+      "",
+      "Home"
+     ],
+     "odds": 1.09,
+     "weight": 330
+    },
+    {
+     "bet": "h1.win.home",
+     "say": "Georgia to win the first half, draw no bet",
+     "about": "half handicap",
+     "market": [
+      "64",
+      "",
+      "Home"
+     ],
+     "odds": 1.14,
+     "weight": 414
+    }
+   ],
+   "score": "39-22",
+   "half": null,
+   "sets": null,
+   "sides": [
+    {
+     "won": "12-1",
+     "home": "8-1",
+     "away": "4-0",
+     "last": [
+      "W",
+      "W",
+      "W",
+      "W",
+      "W"
+     ]
+    },
+    {
+     "won": "11-2",
+     "home": "8-0",
+     "away": "3-2",
+     "last": [
+      "L",
+      "W",
+      "W",
+      "W",
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T06:02+01:00"
+  },
+  {
+   "id": "401893044",
+   "sport": "hockey",
+   "kickoff": "2027-01-01T22:00+01:00",
+   "league": "NHL",
+   "slug": "hockey/nhl",
+   "home": "Anaheim Ducks",
+   "away": "New Jersey Devils",
+   "side_h": "NHL:25",
+   "side_a": "NHL:11",
+   "short_h": "Ducks",
+   "short_a": "Devils",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/ana.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nj.png",
+   "bo": null,
+   "pick": "Ducks under 3.5 goals in normal time",
+   "bet": "reg.home.under.3.5",
+   "about": "side total",
+   "market": {
+    "id": "19",
+    "line": "total=3.5",
+    "pick": "Under 3.5"
+   },
+   "firm": true,
+   "odds": 1.53,
+   "odds_made": 1.53,
+   "why": [
+    "Devils let in 3.0 goals, fewer than most",
+    "44 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:72918734",
+   "site_path": "USA/NHL/Anaheim_Ducks_vs_New_Jersey_Devils/sr:match:72918734",
+   "claims": [
+    {
+     "bet": "reg.home.under.5.5",
+     "say": "Ducks under 5.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "19",
+      "total=5.5",
+      "Under 5.5"
+     ],
+     "odds": 1.1,
+     "weight": 91
+    },
+    {
+     "bet": "reg.home.under.4.5",
+     "say": "Ducks under 4.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "19",
+      "total=4.5",
+      "Under 4.5"
+     ],
+     "odds": 1.22,
+     "weight": 210
+    },
+    {
+     "bet": "reg.home.under.3.5",
+     "say": "Ducks under 3.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "19",
+      "total=3.5",
+      "Under 3.5"
+     ],
+     "odds": 1.53,
+     "weight": 445
+    },
+    {
+     "bet": "reg.away.over.2.5",
+     "say": "Devils over 2.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "20",
+      "total=2.5",
+      "Over 2.5"
+     ],
+     "odds": 1.43,
+     "weight": 548
+    }
+   ],
+   "score": "2-4",
+   "half": null,
+   "sets": null,
+   "sides": [
+    {
+     "won": "19-22",
+     "home": "10-10",
+     "away": "9-12",
+     "last": [
+      "L",
+      "L",
+      "W",
+      "W",
+      "L"
+     ]
+    },
+    {
+     "won": "27-14",
+     "home": "16-6",
+     "away": "11-8",
+     "last": [
+      "L",
+      "L",
+      "L",
+      "L",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Ville Husso",
+      "why": "out"
+     },
+     {
+      "name": "Troy Terry",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Jeff Malott",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Tim Washe",
+      "why": "injured reserve"
+     }
+    ],
+    "a": [
+     {
+      "name": "Anton Silaev",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Brett Pesce",
+      "why": "injured reserve"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T06:01+01:00"
+  },
+  {
+   "id": "401893045",
+   "sport": "hockey",
+   "kickoff": "2027-01-01T22:00+01:00",
+   "league": "NHL",
+   "slug": "hockey/nhl",
+   "home": "San Jose Sharks",
+   "away": "Philadelphia Flyers",
+   "side_h": "NHL:18",
+   "side_a": "NHL:15",
+   "short_h": "Sharks",
+   "short_a": "Flyers",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/sj.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/phi.png",
+   "bo": null,
+   "pick": "Flyers over 2.5 goals in normal time",
+   "bet": "reg.away.over.2.5",
+   "about": "side total",
+   "market": {
+    "id": "20",
+    "line": "total=2.5",
+    "pick": "Over 2.5"
+   },
+   "firm": true,
+   "odds": 1.68,
+   "odds_made": 1.68,
+   "why": [
+    "37 of 64 similar games went this way"
+   ],
+   "against": [
+    "Flyers average 3.0 goals, fewer than most",
+    "Bookmakers doubt it"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:72910150",
+   "site_path": "USA/NHL/San_Jose_Sharks_vs_Philadelphia_Flyers/sr:match:72910150",
+   "claims": [
+    {
+     "bet": "reg.away.over.1.5",
+     "say": "Flyers over 1.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "20",
+      "total=1.5",
+      "Over 1.5"
+     ],
+     "odds": 1.22,
+     "weight": 208
+    }
+   ],
+   "score": "2-4",
+   "half": null,
+   "sets": null,
+   "sides": [
+    {
+     "won": "21-22",
+     "home": "11-8",
+     "away": "10-14",
+     "last": [
+      "W",
+      "W",
+      "W",
+      "W",
+      "L"
+     ]
+    },
+    {
+     "won": "15-26",
+     "home": "9-11",
+     "away": "6-15",
+     "last": [
+      "W",
+      "W",
+      "L",
+      "L",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Yaroslav Askarov",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Zack Ostapchuk",
+      "why": "injured reserve"
+     }
+    ],
+    "a": [
+     {
+      "name": "Owen Tippett",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Nikita Grebenkin",
+      "why": "injured reserve"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T06:02+01:00"
+  },
+  {
+   "id": "401910235",
+   "sport": "basketball",
+   "kickoff": "2027-01-01T23:00+01:00",
+   "league": "NBA",
+   "slug": "basketball/nba",
+   "home": "Washington Wizards",
+   "away": "San Antonio Spurs",
+   "side_h": "NBA:27",
+   "side_a": "NBA:24",
+   "short_h": "Wizards",
+   "short_a": "Spurs",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+   "bo": null,
+   "pick": "Spurs -6.5",
+   "bet": "full.spread.away.-6.5",
+   "about": "handicap",
+   "market": {
+    "id": "223",
+    "line": "hcp=6.5",
+    "pick": "Away (-6.5)"
+   },
+   "firm": true,
+   "odds": 1.35,
+   "odds_made": 1.35,
+   "why": [
+    "Wizards won 3 of the last 10",
+    "Spurs won 9 of the last 10",
+    "Bookmakers agree",
+    "45 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:73720158",
+   "site_path": "USA/NBA/Washington_Wizards_vs_San_Antonio_Spurs/sr:match:73720158",
+   "claims": [
+    {
+     "bet": "full.spread.away.1.5",
+     "say": "Spurs +1.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-1.5",
+      "Away (+1.5)"
+     ],
+     "odds": 1.1,
+     "weight": 229
+    },
+    {
+     "bet": "full.spread.away.-1.5",
+     "say": "Spurs -1.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=1.5",
+      "Away (-1.5)"
+     ],
+     "odds": 1.14,
+     "weight": 269
+    },
+    {
+     "bet": "full.spread.away.-2.5",
+     "say": "Spurs -2.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=2.5",
+      "Away (-2.5)"
+     ],
+     "odds": 1.17,
+     "weight": 296
+    },
+    {
+     "bet": "full.spread.away.-3.5",
+     "say": "Spurs -3.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=3.5",
+      "Away (-3.5)"
+     ],
+     "odds": 1.2,
+     "weight": 330
+    },
+    {
+     "bet": "full.spread.away.-4.5",
+     "say": "Spurs -4.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=4.5",
+      "Away (-4.5)"
+     ],
+     "odds": 1.24,
+     "weight": 365
+    },
+    {
+     "bet": "full.spread.away.-5.5",
+     "say": "Spurs -5.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=5.5",
+      "Away (-5.5)"
+     ],
+     "odds": 1.29,
+     "weight": 410
+    },
+    {
+     "bet": "h1.home.under.54.5",
+     "say": "Wizards under 54.5 points, first half",
+     "about": "half side total",
+     "market": [
+      "69",
+      "total=54.5",
+      "Under 54.5"
+     ],
+     "odds": 1.58,
+     "weight": 473
+    },
+    {
+     "bet": "h1.home.under.53.5",
+     "say": "Wizards under 53.5 points, first half",
+     "about": "half side total",
+     "market": [
+      "69",
+      "total=53.5",
+      "Under 53.5"
+     ],
+     "odds": 1.72,
+     "weight": 556
+    },
+    {
+     "bet": "h2.win.away",
+     "say": "Spurs to win the second half, draw no bet",
+     "about": "second half",
+     "market": [
+      "86",
+      "",
+      "Away"
+     ],
+     "odds": 1.3,
+     "weight": 612
+    },
+    {
+     "bet": "h1.home.under.52.5",
+     "say": "Wizards under 52.5 points, first half",
+     "about": "half side total",
+     "market": [
+      "69",
+      "total=52.5",
+      "Under 52.5"
+     ],
+     "odds": 1.87,
+     "weight": 650
+    }
+   ],
+   "score": "99-119",
+   "half": null,
+   "sets": null,
+   "sides": [
+    {
+     "won": "12-22",
+     "home": "7-9",
+     "away": "5-13",
+     "last": [
+      "W",
+      "L",
+      "W",
+      "L",
+      "L"
+     ]
+    },
+    {
+     "won": "30-7",
+     "home": "13-4",
+     "away": "17-3",
+     "last": [
+      "W",
+      "W",
+      "W",
+      "W",
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Draymond Green",
+      "why": "out"
+     },
+     {
+      "name": "Tristan Vukcevic",
+      "why": "out"
+     },
+     {
+      "name": "Kristaps Porzingis",
+      "why": "out"
+     },
+     {
+      "name": "Kyshawn George",
+      "why": "out"
+     },
+     {
+      "name": "Moses Moody",
+      "why": "out"
+     },
+     {
+      "name": "Justin Champagnie",
+      "why": "out"
+     }
+    ],
+    "a": [
+     {
+      "name": "Jayden Quaintance",
+      "why": "out"
+     },
+     {
+      "name": "Keldon Johnson",
+      "why": "out"
+     },
+     {
+      "name": "De'Aaron Fox",
+      "why": "out"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T06:01+01:00"
   }
  ],
  "made": "2026-12-31T05:30+01:00",
- "priced": "2027-01-01T05:30+01:00"
+ "priced": "2027-01-01T06:00+01:00"
 }

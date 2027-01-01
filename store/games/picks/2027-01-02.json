@@ -1,0 +1,1741 @@
+{
+ "day": "2027-01-02",
+ "picks": [
+  {
+   "id": "401893046",
+   "sport": "hockey",
+   "kickoff": "2027-01-02T00:00+01:00",
+   "league": "NHL",
+   "slug": "hockey/nhl",
+   "home": "Pittsburgh Penguins",
+   "away": "Minnesota Wild",
+   "side_h": "NHL:16",
+   "side_a": "NHL:30",
+   "short_h": "Penguins",
+   "short_a": "Wild",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/pit.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/min.png",
+   "bo": null,
+   "pick": "Penguins under 3.5 goals in normal time",
+   "bet": "reg.home.under.3.5",
+   "about": "side total",
+   "market": {
+    "id": "19",
+    "line": "total=3.5",
+    "pick": "Under 3.5"
+   },
+   "firm": true,
+   "odds": 1.38,
+   "odds_made": 1.38,
+   "why": [
+    "Penguins played last night",
+    "45 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:72910152",
+   "site_path": "USA/NHL/Pittsburgh_Penguins_vs_Minnesota_Wild/sr:match:72910152",
+   "claims": [
+    {
+     "bet": "reg.home.under.4.5",
+     "say": "Penguins under 4.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "19",
+      "total=4.5",
+      "Under 4.5"
+     ],
+     "odds": 1.15,
+     "weight": 145
+    },
+    {
+     "bet": "reg.away.over.1.5",
+     "say": "Wild over 1.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "20",
+      "total=1.5",
+      "Over 1.5"
+     ],
+     "odds": 1.12,
+     "weight": 170
+    },
+    {
+     "bet": "reg.total.over.4.5",
+     "say": "Over 4.5 goals in normal time",
+     "about": "normal time total",
+     "market": [
+      "18",
+      "total=4.5",
+      "Over 4.5"
+     ],
+     "odds": 1.29,
+     "weight": 267
+    },
+    {
+     "bet": "reg.home.under.3.5",
+     "say": "Penguins under 3.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "19",
+      "total=3.5",
+      "Under 3.5"
+     ],
+     "odds": 1.38,
+     "weight": 375
+    },
+    {
+     "bet": "reg.away.over.2.5",
+     "say": "Wild over 2.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "20",
+      "total=2.5",
+      "Over 2.5"
+     ],
+     "odds": 1.4,
+     "weight": 398
+    },
+    {
+     "bet": "full.total.over.5.5",
+     "say": "Over 5.5 goals",
+     "about": "total",
+     "market": [
+      "412",
+      "total=5.5",
+      "Over 5.5"
+     ],
+     "odds": 1.56,
+     "weight": 521
+    },
+    {
+     "bet": "reg.total.over.5.5",
+     "say": "Over 5.5 goals in normal time",
+     "about": "normal time total",
+     "market": [
+      "18",
+      "total=5.5",
+      "Over 5.5"
+     ],
+     "odds": 1.56,
+     "weight": 521
+    }
+   ],
+   "score": "2-5",
+   "half": null,
+   "sets": null,
+   "sides": [
+    {
+     "won": "15-25",
+     "home": "9-12",
+     "away": "6-13",
+     "last": [
+      "W",
+      "L",
+      "L",
+      "L",
+      "L"
+     ]
+    },
+    {
+     "won": "25-16",
+     "home": "11-8",
+     "away": "14-8",
+     "last": [
+      "W",
+      "L",
+      "L",
+      "L",
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Rickard Rakell",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Blake Lizotte",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Owen Pickering",
+      "why": "out"
+     },
+     {
+      "name": "Egor Chinakhov",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Ryan Graves",
+      "why": "injured reserve"
+     }
+    ],
+    "a": [
+     {
+      "name": "Zach Bogosian",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Yakov Trenin",
+      "why": "injured reserve"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T06:02+01:00"
+  },
+  {
+   "id": "401910236",
+   "sport": "basketball",
+   "kickoff": "2027-01-02T01:30+01:00",
+   "league": "NBA",
+   "slug": "basketball/nba",
+   "home": "Detroit Pistons",
+   "away": "Orlando Magic",
+   "side_h": "NBA:8",
+   "side_a": "NBA:19",
+   "short_h": "Pistons",
+   "short_a": "Magic",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png",
+   "bo": null,
+   "pick": "Pistons under 57.5 points, first half",
+   "bet": "h1.home.under.57.5",
+   "about": "half side total",
+   "market": {
+    "id": "69",
+    "line": "total=57.5",
+    "pick": "Under 57.5"
+   },
+   "firm": true,
+   "odds": 1.63,
+   "odds_made": 1.63,
+   "why": [
+    "Magic let in 105 points, fewer than most",
+    "Pistons average 112 points, fewer than most",
+    "44 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:73720160",
+   "site_path": "USA/NBA/Detroit_Pistons_vs_Orlando_Magic/sr:match:73720160",
+   "claims": [
+    {
+     "bet": "full.spread.home.7.5",
+     "say": "Pistons +7.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=7.5",
+      "Home (+7.5)"
+     ],
+     "odds": 1.15,
+     "weight": 247
+    },
+    {
+     "bet": "full.spread.home.6.5",
+     "say": "Pistons +6.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=6.5",
+      "Home (+6.5)"
+     ],
+     "odds": 1.18,
+     "weight": 280
+    },
+    {
+     "bet": "full.spread.home.5.5",
+     "say": "Pistons +5.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=5.5",
+      "Home (+5.5)"
+     ],
+     "odds": 1.21,
+     "weight": 313
+    },
+    {
+     "bet": "full.spread.home.4.5",
+     "say": "Pistons +4.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=4.5",
+      "Home (+4.5)"
+     ],
+     "odds": 1.24,
+     "weight": 398
+    },
+    {
+     "bet": "h1.home.under.57.5",
+     "say": "Pistons under 57.5 points, first half",
+     "about": "half side total",
+     "market": [
+      "69",
+      "total=57.5",
+      "Under 57.5"
+     ],
+     "odds": 1.63,
+     "weight": 398
+    },
+    {
+     "bet": "h2.spread.home.2.5",
+     "say": "Pistons +2.5, second half",
+     "about": "second half",
+     "market": [
+      "88",
+      "hcp=2.5",
+      "Home (+2.5)"
+     ],
+     "odds": 1.37,
+     "weight": 445
+    },
+    {
+     "bet": "full.spread.home.3.5",
+     "say": "Pistons +3.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=3.5",
+      "Home (+3.5)"
+     ],
+     "odds": 1.28,
+     "weight": 445
+    },
+    {
+     "bet": "full.spread.home.2.5",
+     "say": "Pistons +2.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=2.5",
+      "Home (+2.5)"
+     ],
+     "odds": 1.31,
+     "weight": 470
+    },
+    {
+     "bet": "h2.spread.home.1.5",
+     "say": "Pistons +1.5, second half",
+     "about": "second half",
+     "market": [
+      "88",
+      "hcp=1.5",
+      "Home (+1.5)"
+     ],
+     "odds": 1.45,
+     "weight": 495
+    },
+    {
+     "bet": "h1.away.under.53.5",
+     "say": "Magic under 53.5 points, first half",
+     "about": "half side total",
+     "market": [
+      "70",
+      "total=53.5",
+      "Under 53.5"
+     ],
+     "odds": 1.65,
+     "weight": 534
+    },
+    {
+     "bet": "h2.spread.home.0.5",
+     "say": "Pistons +0.5, second half",
+     "about": "second half",
+     "market": [
+      "88",
+      "hcp=0.5",
+      "Home (+0.5)"
+     ],
+     "odds": 1.53,
+     "weight": 548
+    },
+    {
+     "bet": "h1.home.under.56.5",
+     "say": "Pistons under 56.5 points, first half",
+     "about": "half side total",
+     "market": [
+      "69",
+      "total=56.5",
+      "Under 56.5"
+     ],
+     "odds": 1.77,
+     "weight": 548
+    },
+    {
+     "bet": "full.home.under.110.5",
+     "say": "Pistons under 110.5 points",
+     "about": "side total",
+     "market": [
+      "227",
+      "total=110.5",
+      "Under 110.5"
+     ],
+     "odds": 1.71,
+     "weight": 548
+    },
+    {
+     "bet": "q1.spread.home.0.5",
+     "say": "Pistons +0.5, first quarter",
+     "about": "quarter",
+     "market": [
+      "303",
+      "hcp=0.5|quarternr=1",
+      "Home (+0.5)"
+     ],
+     "odds": 1.51,
+     "weight": 575
+    },
+    {
+     "bet": "full.home.under.109.5",
+     "say": "Pistons under 109.5 points",
+     "about": "side total",
+     "market": [
+      "227",
+      "total=109.5",
+      "Under 109.5"
+     ],
+     "odds": 1.71,
+     "weight": 581
+    },
+    {
+     "bet": "q1.spread.home.-0.5",
+     "say": "Pistons -0.5, first quarter",
+     "about": "quarter",
+     "market": [
+      "303",
+      "hcp=-0.5|quarternr=1",
+      "Home (-0.5)"
+     ],
+     "odds": 1.64,
+     "weight": 604
+    },
+    {
+     "bet": "h1.home.under.55.5",
+     "say": "Pistons under 55.5 points, first half",
+     "about": "half side total",
+     "market": [
+      "69",
+      "total=55.5",
+      "Under 55.5"
+     ],
+     "odds": 1.94,
+     "weight": 604
+    },
+    {
+     "bet": "h1.away.under.52.5",
+     "say": "Magic under 52.5 points, first half",
+     "about": "half side total",
+     "market": [
+      "70",
+      "total=52.5",
+      "Under 52.5"
+     ],
+     "odds": 1.8,
+     "weight": 633
+    },
+    {
+     "bet": "full.home.under.108.5",
+     "say": "Pistons under 108.5 points",
+     "about": "side total",
+     "market": [
+      "227",
+      "total=108.5",
+      "Under 108.5"
+     ],
+     "odds": 1.92,
+     "weight": 649
+    }
+   ],
+   "score": "107-101",
+   "half": [
+    "half-time",
+    50,
+    51
+   ],
+   "sets": null,
+   "sides": [
+    {
+     "won": "20-13",
+     "home": "9-7",
+     "away": "11-6",
+     "last": [
+      "W",
+      "L",
+      "W",
+      "W",
+      "W"
+     ]
+    },
+    {
+     "won": "18-15",
+     "home": "5-9",
+     "away": "13-6",
+     "last": [
+      "L",
+      "W",
+      "W",
+      "L",
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "John Collins",
+      "why": "out"
+     },
+     {
+      "name": "Taurean Prince",
+      "why": "out"
+     },
+     {
+      "name": "Cade Cunningham",
+      "why": "out"
+     }
+    ],
+    "a": [
+     {
+      "name": "Franz Wagner",
+      "why": "out"
+     },
+     {
+      "name": "Noah Penda",
+      "why": "out"
+     },
+     {
+      "name": "Jonathan Isaac",
+      "why": "out"
+     },
+     {
+      "name": "Paolo Banchero",
+      "why": "out"
+     },
+     {
+      "name": "Goga Bitadze",
+      "why": "out"
+     },
+     {
+      "name": "Izaiyah Nelson",
+      "why": "out"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T06:01+01:00"
+  },
+  {
+   "id": "401910237",
+   "sport": "basketball",
+   "kickoff": "2027-01-02T01:30+01:00",
+   "league": "NBA",
+   "slug": "basketball/nba",
+   "home": "Toronto Raptors",
+   "away": "LA Clippers",
+   "side_h": "NBA:28",
+   "side_a": "NBA:12",
+   "short_h": "Raptors",
+   "short_a": "Clippers",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
+   "bo": null,
+   "pick": "Raptors -1.5",
+   "bet": "full.spread.home.-1.5",
+   "about": "handicap",
+   "market": {
+    "id": "223",
+    "line": "hcp=-1.5",
+    "pick": "Home (-1.5)"
+   },
+   "firm": true,
+   "odds": 1.34,
+   "odds_made": 1.34,
+   "why": [
+    "Clippers won 1 of the last 10",
+    "Clippers played last night",
+    "48 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:73720162",
+   "site_path": "USA/NBA/Toronto_Raptors_vs_LA_Clippers/sr:match:73720162",
+   "claims": [
+    {
+     "bet": "full.spread.home.5.5",
+     "say": "Raptors +5.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=5.5",
+      "Home (+5.5)"
+     ],
+     "odds": 1.14,
+     "weight": 186
+    },
+    {
+     "bet": "full.spread.home.4.5",
+     "say": "Raptors +4.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=4.5",
+      "Home (+4.5)"
+     ],
+     "odds": 1.17,
+     "weight": 210
+    },
+    {
+     "bet": "full.spread.home.3.5",
+     "say": "Raptors +3.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=3.5",
+      "Home (+3.5)"
+     ],
+     "odds": 1.19,
+     "weight": 232
+    },
+    {
+     "bet": "full.spread.home.2.5",
+     "say": "Raptors +2.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=2.5",
+      "Home (+2.5)"
+     ],
+     "odds": 1.22,
+     "weight": 257
+    },
+    {
+     "bet": "full.spread.home.1.5",
+     "say": "Raptors +1.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=1.5",
+      "Home (+1.5)"
+     ],
+     "odds": 1.26,
+     "weight": 288
+    },
+    {
+     "bet": "full.spread.home.-1.5",
+     "say": "Raptors -1.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-1.5",
+      "Home (-1.5)"
+     ],
+     "odds": 1.34,
+     "weight": 331
+    },
+    {
+     "bet": "h2.spread.home.1.5",
+     "say": "Raptors +1.5, second half",
+     "about": "second half",
+     "market": [
+      "88",
+      "hcp=1.5",
+      "Home (+1.5)"
+     ],
+     "odds": 1.39,
+     "weight": 470
+    },
+    {
+     "bet": "h2.spread.home.0.5",
+     "say": "Raptors +0.5, second half",
+     "about": "second half",
+     "market": [
+      "88",
+      "hcp=0.5",
+      "Home (+0.5)"
+     ],
+     "odds": 1.46,
+     "weight": 521
+    },
+    {
+     "bet": "h2.win.home",
+     "say": "Raptors to win the second half, draw no bet",
+     "about": "second half",
+     "market": [
+      "86",
+      "",
+      "Home"
+     ],
+     "odds": 1.49,
+     "weight": 544
+    },
+    {
+     "bet": "q1.spread.home.-0.5",
+     "say": "Raptors -0.5, first quarter",
+     "about": "quarter",
+     "market": [
+      "303",
+      "hcp=-0.5|quarternr=1",
+      "Home (-0.5)"
+     ],
+     "odds": 1.56,
+     "weight": 548
+    },
+    {
+     "bet": "h2.spread.home.-0.5",
+     "say": "Raptors -0.5, second half",
+     "about": "second half",
+     "market": [
+      "88",
+      "hcp=-0.5",
+      "Home (-0.5)"
+     ],
+     "odds": 1.55,
+     "weight": 575
+    },
+    {
+     "bet": "h2.spread.home.-1.5",
+     "say": "Raptors -1.5, second half",
+     "about": "second half",
+     "market": [
+      "88",
+      "hcp=-1.5",
+      "Home (-1.5)"
+     ],
+     "odds": 1.64,
+     "weight": 604
+    },
+    {
+     "bet": "q1.spread.home.-1.5",
+     "say": "Raptors -1.5, first quarter",
+     "about": "quarter",
+     "market": [
+      "303",
+      "hcp=-1.5|quarternr=1",
+      "Home (-1.5)"
+     ],
+     "odds": 1.7,
+     "weight": 604
+    },
+    {
+     "bet": "full.away.under.106.5",
+     "say": "Clippers under 106.5 points",
+     "about": "side total",
+     "market": [
+      "228",
+      "total=106.5",
+      "Under 106.5"
+     ],
+     "odds": 1.7,
+     "weight": 621
+    },
+    {
+     "bet": "h2.spread.home.-2.5",
+     "say": "Raptors -2.5, second half",
+     "about": "second half",
+     "market": [
+      "88",
+      "hcp=-2.5",
+      "Home (-2.5)"
+     ],
+     "odds": 1.75,
+     "weight": 633
+    },
+    {
+     "bet": "q1.spread.home.-2.5",
+     "say": "Raptors -2.5, first quarter",
+     "about": "quarter",
+     "market": [
+      "303",
+      "hcp=-2.5|quarternr=1",
+      "Home (-2.5)"
+     ],
+     "odds": 1.85,
+     "weight": 662
+    }
+   ],
+   "score": "116-101",
+   "half": null,
+   "sets": null,
+   "sides": [
+    {
+     "won": "14-19",
+     "home": "9-8",
+     "away": "5-11",
+     "last": [
+      "L",
+      "L",
+      "L",
+      "W",
+      "W"
+     ]
+    },
+    {
+     "won": "6-27",
+     "home": "5-11",
+     "away": "1-16",
+     "last": [
+      "W",
+      "L",
+      "L",
+      "L",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Scottie Barnes",
+      "why": "out"
+     },
+     {
+      "name": "Trayce Jackson-Davis",
+      "why": "out"
+     },
+     {
+      "name": "Kawhi Leonard",
+      "why": "out"
+     }
+    ],
+    "a": [
+     {
+      "name": "Bradley Beal",
+      "why": "out"
+     },
+     {
+      "name": "Jordan Miller",
+      "why": "out"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T06:01+01:00"
+  },
+  {
+   "id": "401874321",
+   "sport": "gridiron",
+   "kickoff": "2027-01-02T02:00+01:00",
+   "league": "College Football",
+   "slug": "football/college-football",
+   "home": "Wake Forest Demon Deacons",
+   "away": "Texas Longhorns",
+   "side_h": "College Football:154",
+   "side_a": "College Football:251",
+   "short_h": "Wake Forest",
+   "short_a": "Texas",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/ncaa/500/154.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/ncaa/500/251.png",
+   "bo": null,
+   "pick": "Wake Forest +4.5",
+   "bet": "full.spread.home.4.5",
+   "about": "handicap",
+   "market": {
+    "id": "223",
+    "line": "hcp=4.5",
+    "pick": "Home (+4.5)"
+   },
+   "firm": true,
+   "odds": 1.68,
+   "odds_made": 1.68,
+   "why": [
+    "Wake Forest won all of the last 10",
+    "44 of 64 similar games went this way"
+   ],
+   "against": [
+    "Texas won 7 of the last 10",
+    "Bookmakers doubt it"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:76733620",
+   "site_path": "USA/NCAA_Division_I,_FBS_Post_Season/Wake_Forest_Demon_Deacons_vs_Texas_Longhorns/sr:match:76733620",
+   "claims": [],
+   "score": "28-20",
+   "half": null,
+   "sets": null,
+   "sides": [
+    {
+     "won": "12-1",
+     "home": "5-1",
+     "away": "7-0",
+     "last": [
+      "W",
+      "W",
+      "W",
+      "W",
+      "W"
+     ]
+    },
+    {
+     "won": "11-3",
+     "home": "7-1",
+     "away": "4-2",
+     "last": [
+      "W",
+      "W",
+      "W",
+      "L",
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T06:02+01:00"
+  },
+  {
+   "id": "401910238",
+   "sport": "basketball",
+   "kickoff": "2027-01-02T02:00+01:00",
+   "league": "NBA",
+   "slug": "basketball/nba",
+   "home": "Milwaukee Bucks",
+   "away": "Philadelphia 76ers",
+   "side_h": "NBA:15",
+   "side_a": "NBA:20",
+   "short_h": "Bucks",
+   "short_a": "76ers",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
+   "bo": null,
+   "pick": "76ers -4.5",
+   "bet": "full.spread.away.-4.5",
+   "about": "handicap",
+   "market": {
+    "id": "223",
+    "line": "hcp=4.5",
+    "pick": "Away (-4.5)"
+   },
+   "firm": true,
+   "odds": 1.31,
+   "odds_made": 1.31,
+   "why": [
+    "Bucks won none of the last 10",
+    "Bookmakers agree",
+    "45 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:73720164",
+   "site_path": "USA/NBA/Milwaukee_Bucks_vs_Philadelphia_76ers/sr:match:73720164",
+   "claims": [
+    {
+     "bet": "full.spread.away.3.5",
+     "say": "76ers +3.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-3.5",
+      "Away (+3.5)"
+     ],
+     "odds": 1.1,
+     "weight": 247
+    },
+    {
+     "bet": "full.spread.away.2.5",
+     "say": "76ers +2.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-2.5",
+      "Away (+2.5)"
+     ],
+     "odds": 1.11,
+     "weight": 309
+    },
+    {
+     "bet": "full.spread.away.-1.5",
+     "say": "76ers -1.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=1.5",
+      "Away (-1.5)"
+     ],
+     "odds": 1.19,
+     "weight": 352
+    },
+    {
+     "bet": "full.spread.away.1.5",
+     "say": "76ers +1.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-1.5",
+      "Away (+1.5)"
+     ],
+     "odds": 1.14,
+     "weight": 352
+    },
+    {
+     "bet": "full.spread.away.-2.5",
+     "say": "76ers -2.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=2.5",
+      "Away (-2.5)"
+     ],
+     "odds": 1.23,
+     "weight": 375
+    },
+    {
+     "bet": "full.spread.away.-3.5",
+     "say": "76ers -3.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=3.5",
+      "Away (-3.5)"
+     ],
+     "odds": 1.27,
+     "weight": 375
+    },
+    {
+     "bet": "h2.spread.away.0.5",
+     "say": "76ers +0.5, second half",
+     "about": "second half",
+     "market": [
+      "88",
+      "hcp=-0.5",
+      "Away (+0.5)"
+     ],
+     "odds": 1.34,
+     "weight": 433
+    },
+    {
+     "bet": "h1.home.under.56.5",
+     "say": "Bucks under 56.5 points, first half",
+     "about": "half side total",
+     "market": [
+      "69",
+      "total=56.5",
+      "Under 56.5"
+     ],
+     "odds": 1.65,
+     "weight": 447
+    },
+    {
+     "bet": "h2.win.away",
+     "say": "76ers to win the second half, draw no bet",
+     "about": "second half",
+     "market": [
+      "86",
+      "",
+      "Away"
+     ],
+     "odds": 1.36,
+     "weight": 453
+    },
+    {
+     "bet": "h2.spread.away.-0.5",
+     "say": "76ers -0.5, second half",
+     "about": "second half",
+     "market": [
+      "88",
+      "hcp=0.5",
+      "Away (-0.5)"
+     ],
+     "odds": 1.41,
+     "weight": 489
+    },
+    {
+     "bet": "h1.home.under.55.5",
+     "say": "Bucks under 55.5 points, first half",
+     "about": "half side total",
+     "market": [
+      "69",
+      "total=55.5",
+      "Under 55.5"
+     ],
+     "odds": 1.8,
+     "weight": 525
+    },
+    {
+     "bet": "h2.spread.away.-1.5",
+     "say": "76ers -1.5, second half",
+     "about": "second half",
+     "market": [
+      "88",
+      "hcp=1.5",
+      "Away (-1.5)"
+     ],
+     "odds": 1.49,
+     "weight": 575
+    },
+    {
+     "bet": "q1.spread.away.-1.5",
+     "say": "76ers -1.5, first quarter",
+     "about": "quarter",
+     "market": [
+      "303",
+      "hcp=1.5|quarternr=1",
+      "Away (-1.5)"
+     ],
+     "odds": 1.56,
+     "weight": 604
+    },
+    {
+     "bet": "full.home.under.109.5",
+     "say": "Bucks under 109.5 points",
+     "about": "side total",
+     "market": [
+      "227",
+      "total=109.5",
+      "Under 109.5"
+     ],
+     "odds": 1.68,
+     "weight": 607
+    },
+    {
+     "bet": "h1.home.under.54.5",
+     "say": "Bucks under 54.5 points, first half",
+     "about": "half side total",
+     "market": [
+      "69",
+      "total=54.5",
+      "Under 54.5"
+     ],
+     "odds": 1.97,
+     "weight": 614
+    },
+    {
+     "bet": "h2.spread.away.-2.5",
+     "say": "76ers -2.5, second half",
+     "about": "second half",
+     "market": [
+      "88",
+      "hcp=2.5",
+      "Away (-2.5)"
+     ],
+     "odds": 1.58,
+     "weight": 662
+    },
+    {
+     "bet": "full.home.under.108.5",
+     "say": "Bucks under 108.5 points",
+     "about": "side total",
+     "market": [
+      "227",
+      "total=108.5",
+      "Under 108.5"
+     ],
+     "odds": 1.74,
+     "weight": 677
+    }
+   ],
+   "score": "104-122",
+   "half": null,
+   "sets": null,
+   "sides": [
+    {
+     "won": "5-30",
+     "home": "4-13",
+     "away": "1-17",
+     "last": [
+      "L",
+      "L",
+      "L",
+      "L",
+      "L"
+     ]
+    },
+    {
+     "won": "22-12",
+     "home": "11-6",
+     "away": "11-6",
+     "last": [
+      "L",
+      "W",
+      "W",
+      "W",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Kyle Kuzma",
+      "why": "out"
+     },
+     {
+      "name": "Jaime Jaquez Jr.",
+      "why": "out"
+     },
+     {
+      "name": "Myles Turner",
+      "why": "out"
+     }
+    ],
+    "a": [
+     {
+      "name": "Ariel Hukporti",
+      "why": "out"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T06:01+01:00"
+  },
+  {
+   "id": "401910239",
+   "sport": "basketball",
+   "kickoff": "2027-01-02T02:30+01:00",
+   "league": "NBA",
+   "slug": "basketball/nba",
+   "home": "Houston Rockets",
+   "away": "Dallas Mavericks",
+   "side_h": "NBA:10",
+   "side_a": "NBA:6",
+   "short_h": "Rockets",
+   "short_a": "Mavericks",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
+   "bo": null,
+   "pick": "Rockets -1.5, second half",
+   "bet": "h2.spread.home.-1.5",
+   "about": "second half",
+   "market": {
+    "id": "88",
+    "line": "hcp=-1.5",
+    "pick": "Home (-1.5)"
+   },
+   "firm": true,
+   "odds": 1.38,
+   "odds_made": 1.38,
+   "why": [
+    "Bookmakers agree",
+    "40 of 64 similar games went this way"
+   ],
+   "against": [
+    "Mavericks won 8 of the last 10"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:73720166",
+   "site_path": "USA/NBA/Houston_Rockets_vs_Dallas_Mavericks/sr:match:73720166",
+   "claims": [
+    {
+     "bet": "full.spread.home.-2.5",
+     "say": "Rockets -2.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-2.5",
+      "Home (-2.5)"
+     ],
+     "odds": 1.14,
+     "weight": 521
+    },
+    {
+     "bet": "h2.win.home",
+     "say": "Rockets to win the second half, draw no bet",
+     "about": "second half",
+     "market": [
+      "86",
+      "",
+      "Home"
+     ],
+     "odds": 1.28,
+     "weight": 556
+    },
+    {
+     "bet": "full.spread.home.-3.5",
+     "say": "Rockets -3.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-3.5",
+      "Home (-3.5)"
+     ],
+     "odds": 1.17,
+     "weight": 604
+    },
+    {
+     "bet": "h2.spread.home.-1.5",
+     "say": "Rockets -1.5, second half",
+     "about": "second half",
+     "market": [
+      "88",
+      "hcp=-1.5",
+      "Home (-1.5)"
+     ],
+     "odds": 1.38,
+     "weight": 613
+    },
+    {
+     "bet": "full.spread.home.-4.5",
+     "say": "Rockets -4.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-4.5",
+      "Home (-4.5)"
+     ],
+     "odds": 1.19,
+     "weight": 633
+    },
+    {
+     "bet": "full.spread.home.-5.5",
+     "say": "Rockets -5.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-5.5",
+      "Home (-5.5)"
+     ],
+     "odds": 1.23,
+     "weight": 664
+    },
+    {
+     "bet": "h1.away.under.54.5",
+     "say": "Mavericks under 54.5 points, first half",
+     "about": "half side total",
+     "market": [
+      "70",
+      "total=54.5",
+      "Under 54.5"
+     ],
+     "odds": 1.58,
+     "weight": 673
+    },
+    {
+     "bet": "h2.spread.home.-2.5",
+     "say": "Rockets -2.5, second half",
+     "about": "second half",
+     "market": [
+      "88",
+      "hcp=-2.5",
+      "Home (-2.5)"
+     ],
+     "odds": 1.45,
+     "weight": 683
+    }
+   ],
+   "score": "119-101",
+   "half": [
+    "half-time",
+    59,
+    52
+   ],
+   "sets": null,
+   "sides": [
+    {
+     "won": "22-11",
+     "home": "14-3",
+     "away": "8-8",
+     "last": [
+      "L",
+      "W",
+      "L",
+      "L",
+      "L"
+     ]
+    },
+    {
+     "won": "20-11",
+     "home": "12-5",
+     "away": "8-6",
+     "last": [
+      "W",
+      "W",
+      "W",
+      "W",
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": [
+     {
+      "name": "Tobi Lawal",
+      "why": "out"
+     },
+     {
+      "name": "Kyrie Irving",
+      "why": "out"
+     },
+     {
+      "name": "Dereck Lively II",
+      "why": "out"
+     },
+     {
+      "name": "P.J. Washington",
+      "why": "out"
+     },
+     {
+      "name": "Jett Howard",
+      "why": "out"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T06:01+01:00"
+  },
+  {
+   "id": "401910240",
+   "sport": "basketball",
+   "kickoff": "2027-01-02T03:30+01:00",
+   "league": "NBA",
+   "slug": "basketball/nba",
+   "home": "Utah Jazz",
+   "away": "Boston Celtics",
+   "side_h": "NBA:26",
+   "side_a": "NBA:2",
+   "short_h": "Jazz",
+   "short_a": "Celtics",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
+   "bo": null,
+   "pick": "Celtics -1.5",
+   "bet": "full.spread.away.-1.5",
+   "about": "handicap",
+   "market": {
+    "id": "223",
+    "line": "hcp=1.5",
+    "pick": "Away (-1.5)"
+   },
+   "firm": true,
+   "odds": 1.38,
+   "odds_made": 1.38,
+   "why": [
+    "Celtics won all of the last 10",
+    "Jazz won 3 of the last 10",
+    "48 of 64 similar games went this way"
+   ],
+   "against": [
+    "Bookmakers doubt it"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:73720168",
+   "site_path": "USA/NBA/Utah_Jazz_vs_Boston_Celtics/sr:match:73720168",
+   "claims": [
+    {
+     "bet": "full.spread.away.6.5",
+     "say": "Celtics +6.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-6.5",
+      "Away (+6.5)"
+     ],
+     "odds": 1.13,
+     "weight": 165
+    },
+    {
+     "bet": "full.spread.away.5.5",
+     "say": "Celtics +5.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-5.5",
+      "Away (+5.5)"
+     ],
+     "odds": 1.15,
+     "weight": 185
+    },
+    {
+     "bet": "full.spread.away.4.5",
+     "say": "Celtics +4.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-4.5",
+      "Away (+4.5)"
+     ],
+     "odds": 1.18,
+     "weight": 208
+    },
+    {
+     "bet": "full.spread.away.3.5",
+     "say": "Celtics +3.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-3.5",
+      "Away (+3.5)"
+     ],
+     "odds": 1.21,
+     "weight": 267
+    },
+    {
+     "bet": "full.spread.away.2.5",
+     "say": "Celtics +2.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-2.5",
+      "Away (+2.5)"
+     ],
+     "odds": 1.25,
+     "weight": 267
+    },
+    {
+     "bet": "full.spread.away.1.5",
+     "say": "Celtics +1.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-1.5",
+      "Away (+1.5)"
+     ],
+     "odds": 1.29,
+     "weight": 288
+    },
+    {
+     "bet": "h2.spread.away.1.5",
+     "say": "Celtics +1.5, second half",
+     "about": "second half",
+     "market": [
+      "88",
+      "hcp=-1.5",
+      "Away (+1.5)"
+     ],
+     "odds": 1.4,
+     "weight": 396
+    },
+    {
+     "bet": "h1.home.under.57.5",
+     "say": "Jazz under 57.5 points, first half",
+     "about": "half side total",
+     "market": [
+      "69",
+      "total=57.5",
+      "Under 57.5"
+     ],
+     "odds": 1.62,
+     "weight": 422
+    },
+    {
+     "bet": "h2.spread.away.0.5",
+     "say": "Celtics +0.5, second half",
+     "about": "second half",
+     "market": [
+      "88",
+      "hcp=-0.5",
+      "Away (+0.5)"
+     ],
+     "odds": 1.48,
+     "weight": 447
+    },
+    {
+     "bet": "h2.win.away",
+     "say": "Celtics to win the second half, draw no bet",
+     "about": "second half",
+     "market": [
+      "86",
+      "",
+      "Away"
+     ],
+     "odds": 1.51,
+     "weight": 467
+    },
+    {
+     "bet": "q1.spread.away.-0.5",
+     "say": "Celtics -0.5, first quarter",
+     "about": "quarter",
+     "market": [
+      "303",
+      "hcp=0.5|quarternr=1",
+      "Away (-0.5)"
+     ],
+     "odds": 1.6,
+     "weight": 496
+    },
+    {
+     "bet": "h1.home.under.56.5",
+     "say": "Jazz under 56.5 points, first half",
+     "about": "half side total",
+     "market": [
+      "69",
+      "total=56.5",
+      "Under 56.5"
+     ],
+     "odds": 1.76,
+     "weight": 498
+    },
+    {
+     "bet": "h2.spread.away.-0.5",
+     "say": "Celtics -0.5, second half",
+     "about": "second half",
+     "market": [
+      "88",
+      "hcp=0.5",
+      "Away (-0.5)"
+     ],
+     "odds": 1.57,
+     "weight": 504
+    },
+    {
+     "bet": "full.home.under.111.5",
+     "say": "Jazz under 111.5 points",
+     "about": "side total",
+     "market": [
+      "227",
+      "total=111.5",
+      "Under 111.5"
+     ],
+     "odds": 1.67,
+     "weight": 554
+    },
+    {
+     "bet": "h2.spread.away.-1.5",
+     "say": "Celtics -1.5, second half",
+     "about": "second half",
+     "market": [
+      "88",
+      "hcp=1.5",
+      "Away (-1.5)"
+     ],
+     "odds": 1.68,
+     "weight": 565
+    },
+    {
+     "bet": "h1.home.under.55.5",
+     "say": "Jazz under 55.5 points, first half",
+     "about": "half side total",
+     "market": [
+      "69",
+      "total=55.5",
+      "Under 55.5"
+     ],
+     "odds": 1.93,
+     "weight": 584
+    },
+    {
+     "bet": "full.home.under.110.5",
+     "say": "Jazz under 110.5 points",
+     "about": "side total",
+     "market": [
+      "227",
+      "total=110.5",
+      "Under 110.5"
+     ],
+     "odds": 1.67,
+     "weight": 619
+    },
+    {
+     "bet": "q1.spread.away.-1.5",
+     "say": "Celtics -1.5, first quarter",
+     "about": "quarter",
+     "market": [
+      "303",
+      "hcp=1.5|quarternr=1",
+      "Away (-1.5)"
+     ],
+     "odds": 1.74,
+     "weight": 633
+    },
+    {
+     "bet": "h2.spread.away.-2.5",
+     "say": "Celtics -2.5, second half",
+     "about": "second half",
+     "market": [
+      "88",
+      "hcp=2.5",
+      "Away (-2.5)"
+     ],
+     "odds": 1.8,
+     "weight": 634
+    },
+    {
+     "bet": "h1.home.under.54.5",
+     "say": "Jazz under 54.5 points, first half",
+     "about": "half side total",
+     "market": [
+      "69",
+      "total=54.5",
+      "Under 54.5"
+     ],
+     "odds": 2.15,
+     "weight": 679
+    },
+    {
+     "bet": "full.home.under.109.5",
+     "say": "Jazz under 109.5 points",
+     "about": "side total",
+     "market": [
+      "227",
+      "total=109.5",
+      "Under 109.5"
+     ],
+     "odds": 1.86,
+     "weight": 688
+    }
+   ],
+   "score": "105-120",
+   "half": null,
+   "sets": null,
+   "sides": [
+    {
+     "won": "9-25",
+     "home": "3-14",
+     "away": "6-11",
+     "last": [
+      "L",
+      "W",
+      "L",
+      "W",
+      "L"
+     ]
+    },
+    {
+     "won": "26-8",
+     "home": "15-2",
+     "away": "11-6",
+     "last": [
+      "W",
+      "W",
+      "W",
+      "W",
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Josh Green",
+      "why": "out"
+     },
+     {
+      "name": "Ace Bailey",
+      "why": "out"
+     },
+     {
+      "name": "Jaxson Hayes",
+      "why": "out"
+     },
+     {
+      "name": "Jusuf Nurkic",
+      "why": "out"
+     },
+     {
+      "name": "Darryn Peterson",
+      "why": "out"
+     }
+    ],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T06:01+01:00"
+  }
+ ],
+ "made": "2027-01-01T06:00+01:00"
+}
