@@ -3670,7 +3670,8 @@
       "Away (+4.5)"
      ],
      "odds": 1.96,
-     "weight": 625
+     "weight": 625,
+     "result": "lost"
     },
     {
      "bet": "full.spread.away.3.5",
@@ -3682,7 +3683,8 @@
       "Away (+3.5)"
      ],
      "odds": 1.87,
-     "weight": 667
+     "weight": 667,
+     "result": "lost"
     }
    ],
    "sides": [
@@ -3715,8 +3717,8 @@
     "h": [],
     "a": []
    },
-   "result": null,
-   "final": null,
+   "result": "lost",
+   "final": "35-24",
    "made": "2026-12-31T05:31+01:00",
    "score": "28-37",
    "half": null,
