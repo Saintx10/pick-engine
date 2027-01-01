@@ -93,7 +93,7 @@
       "total=2.5",
       "Over 2.5"
      ],
-     "odds": 1.38,
+     "odds": 1.37,
      "weight": 398
     },
     {
@@ -189,6 +189,660 @@
    "made": "2027-01-01T06:02+01:00"
   },
   {
+   "id": "188983",
+   "sport": "tennis",
+   "kickoff": "2027-01-02T00:30+01:00",
+   "league": "ASB Classic",
+   "slug": "tennis/wta",
+   "home": "Elizabeth Mandlik",
+   "away": "Veronika Erjavec",
+   "side_h": "WTA:1955",
+   "side_a": "WTA:5878",
+   "short_h": "Mandlik",
+   "short_a": "Erjavec",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/slo.png",
+   "bo": 3,
+   "pick": "Erjavec +5.5 games",
+   "bet": "games.spread.away.5.5",
+   "about": "handicap",
+   "market": {
+    "id": "187",
+    "line": "hcp=-5.5",
+    "pick": "Away (+5.5)"
+   },
+   "firm": true,
+   "odds": 1.31,
+   "odds_made": 1.31,
+   "why": [
+    "54 of 64 similar games went this way"
+   ],
+   "against": [
+    "Mandlik won 6 of the last 10"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:78348628",
+   "site_path": "WTA/WTA_Auckland,_New_Zealand_Women_Singles/Mandlik,_Elizabeth_vs_Erjavec,_Veronika/sr:match:78348628",
+   "claims": [
+    {
+     "bet": "games.spread.away.5.5",
+     "say": "Erjavec +5.5 games",
+     "about": "handicap",
+     "market": [
+      "187",
+      "hcp=-5.5",
+      "Away (+5.5)"
+     ],
+     "odds": 1.31,
+     "weight": 247
+    },
+    {
+     "bet": "games.total.over.17.5",
+     "say": "Over 17.5 games",
+     "about": "total",
+     "market": [
+      "189",
+      "total=17.5",
+      "Over 17.5"
+     ],
+     "odds": 1.27,
+     "weight": 267
+    },
+    {
+     "bet": "set1.spread.away.2.5",
+     "say": "Erjavec +2.5 games, first set",
+     "about": "first set",
+     "market": [
+      "203",
+      "setnr=1|hcp=-2.5",
+      "Away (+2.5)"
+     ],
+     "odds": 1.38,
+     "weight": 330
+    },
+    {
+     "bet": "games.total.over.18.5",
+     "say": "Over 18.5 games",
+     "about": "total",
+     "market": [
+      "189",
+      "total=18.5",
+      "Over 18.5"
+     ],
+     "odds": 1.42,
+     "weight": 421
+    },
+    {
+     "bet": "games.total.over.19.5",
+     "say": "Over 19.5 games",
+     "about": "total",
+     "market": [
+      "189",
+      "total=19.5",
+      "Over 19.5"
+     ],
+     "odds": 1.61,
+     "weight": 515
+    },
+    {
+     "bet": "games.total.over.20.5",
+     "say": "Over 20.5 games",
+     "about": "total",
+     "market": [
+      "189",
+      "total=20.5",
+      "Over 20.5"
+     ],
+     "odds": 1.81,
+     "weight": 652
+    }
+   ],
+   "score": "0-2",
+   "half": null,
+   "sets": [
+    [
+     4,
+     6
+    ],
+    [
+     1,
+     6
+    ]
+   ],
+   "sides": [
+    {
+     "won": "12-17",
+     "home": "7-8",
+     "away": "5-9",
+     "last": [
+      "W",
+      "W",
+      "W",
+      "W",
+      "L"
+     ]
+    },
+    {
+     "won": "23-23",
+     "home": "11-11",
+     "away": "12-12",
+     "last": [
+      "W",
+      "L",
+      "W",
+      "W",
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T14:32+01:00"
+  },
+  {
+   "id": "188985",
+   "sport": "tennis",
+   "kickoff": "2027-01-02T00:30+01:00",
+   "league": "ASB Classic",
+   "slug": "tennis/wta",
+   "home": "Julia Grabher",
+   "away": "Yeonwoo Ku",
+   "side_h": "WTA:2599",
+   "side_a": "WTA:5737",
+   "short_h": "Grabher",
+   "short_a": "Ku",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/aut.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/kor.png",
+   "bo": 3,
+   "pick": "Grabher +5.5 games",
+   "bet": "games.spread.home.5.5",
+   "about": "handicap",
+   "market": {
+    "id": "187",
+    "line": "hcp=5.5",
+    "pick": "Home (+5.5)"
+   },
+   "firm": true,
+   "odds": 1.34,
+   "odds_made": 1.34,
+   "why": [
+    "Grabher won 6 of the last 10",
+    "58 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:78348630",
+   "site_path": "WTA/WTA_Auckland,_New_Zealand_Women_Singles/Grabher,_Julia_vs_Ku,_Yeon_Woo/sr:match:78348630",
+   "claims": [
+    {
+     "bet": "games.spread.home.5.5",
+     "say": "Grabher +5.5 games",
+     "about": "handicap",
+     "market": [
+      "187",
+      "hcp=5.5",
+      "Home (+5.5)"
+     ],
+     "odds": 1.34,
+     "weight": 134
+    },
+    {
+     "bet": "set1.total.over.7.5",
+     "say": "Over 7.5 games, first set",
+     "about": "first set",
+     "market": [
+      "204",
+      "setnr=1|total=7.5",
+      "Over 7.5"
+     ],
+     "odds": 1.13,
+     "weight": 189
+    },
+    {
+     "bet": "games.spread.home.4.5",
+     "say": "Grabher +4.5 games",
+     "about": "handicap",
+     "market": [
+      "187",
+      "hcp=4.5",
+      "Home (+4.5)"
+     ],
+     "odds": 1.53,
+     "weight": 200
+    },
+    {
+     "bet": "sets.spread.home.1.5",
+     "say": "Grabher +1.5 sets",
+     "about": "sets",
+     "market": [
+      "188",
+      "hcp=1.5",
+      "Home (+1.5)"
+     ],
+     "odds": 1.56,
+     "weight": 243
+    },
+    {
+     "bet": "sets.home.over.0.5",
+     "say": "Grabher to win a set",
+     "about": "sets",
+     "market": [
+      "192",
+      "",
+      "Yes"
+     ],
+     "odds": 1.56,
+     "weight": 244
+    },
+    {
+     "bet": "games.home.over.10.5",
+     "say": "Grabher over 10.5 games",
+     "about": "side total",
+     "market": [
+      "190",
+      "total=10.5",
+      "Over 10.5"
+     ],
+     "odds": 1.63,
+     "weight": 265
+    },
+    {
+     "bet": "games.spread.home.3.5",
+     "say": "Grabher +3.5 games",
+     "about": "handicap",
+     "market": [
+      "187",
+      "hcp=3.5",
+      "Home (+3.5)"
+     ],
+     "odds": 1.77,
+     "weight": 278
+    },
+    {
+     "bet": "set1.spread.home.2.5",
+     "say": "Grabher +2.5 games, first set",
+     "about": "first set",
+     "market": [
+      "203",
+      "setnr=1|hcp=2.5",
+      "Home (+2.5)"
+     ],
+     "odds": 1.41,
+     "weight": 288
+    },
+    {
+     "bet": "games.home.over.11.5",
+     "say": "Grabher over 11.5 games",
+     "about": "side total",
+     "market": [
+      "190",
+      "total=11.5",
+      "Over 11.5"
+     ],
+     "odds": 1.73,
+     "weight": 296
+    },
+    {
+     "bet": "games.spread.home.2.5",
+     "say": "Grabher +2.5 games",
+     "about": "handicap",
+     "market": [
+      "187",
+      "hcp=2.5",
+      "Home (+2.5)"
+     ],
+     "odds": 1.98,
+     "weight": 352
+    },
+    {
+     "bet": "games.total.over.18.5",
+     "say": "Over 18.5 games",
+     "about": "total",
+     "market": [
+      "189",
+      "total=18.5",
+      "Over 18.5"
+     ],
+     "odds": 1.41,
+     "weight": 388
+    },
+    {
+     "bet": "games.spread.home.1.5",
+     "say": "Grabher +1.5 games",
+     "about": "handicap",
+     "market": [
+      "187",
+      "hcp=1.5",
+      "Home (+1.5)"
+     ],
+     "odds": 2.15,
+     "weight": 445
+    },
+    {
+     "bet": "set1.spread.home.1.5",
+     "say": "Grabher +1.5 games, first set",
+     "about": "first set",
+     "market": [
+      "203",
+      "setnr=1|hcp=1.5",
+      "Home (+1.5)"
+     ],
+     "odds": 1.92,
+     "weight": 445
+    },
+    {
+     "bet": "games.spread.home.0.5",
+     "say": "Grabher +0.5 games",
+     "about": "handicap",
+     "market": [
+      "187",
+      "hcp=0.5",
+      "Home (+0.5)"
+     ],
+     "odds": 2.3,
+     "weight": 495
+    },
+    {
+     "bet": "sets.win.home",
+     "say": "Grabher to win",
+     "about": "win",
+     "market": [
+      "186",
+      "",
+      "Home"
+     ],
+     "odds": 2.4,
+     "weight": 521
+    },
+    {
+     "bet": "set1.win.home",
+     "say": "Grabher to win the first set",
+     "about": "first set",
+     "market": [
+      "202",
+      "setnr=1",
+      "Home"
+     ],
+     "odds": 2.25,
+     "weight": 575
+    },
+    {
+     "bet": "games.total.over.19.5",
+     "say": "Over 19.5 games",
+     "about": "total",
+     "market": [
+      "189",
+      "total=19.5",
+      "Over 19.5"
+     ],
+     "odds": 1.59,
+     "weight": 575
+    }
+   ],
+   "score": "2-0",
+   "half": null,
+   "sets": [
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     2
+    ]
+   ],
+   "sides": [
+    {
+     "won": "28-24",
+     "home": "12-9",
+     "away": "16-15",
+     "last": [
+      "L",
+      "W",
+      "L",
+      "W",
+      "L"
+     ]
+    },
+    {
+     "won": "6-8",
+     "home": "4-2",
+     "away": "2-6",
+     "last": [
+      "L",
+      "W",
+      "L",
+      "W",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T14:32+01:00"
+  },
+  {
+   "id": "188986",
+   "sport": "tennis",
+   "kickoff": "2027-01-02T00:30+01:00",
+   "league": "ASB Classic",
+   "slug": "tennis/wta",
+   "home": "Irene Burillo",
+   "away": "Mai Hontama",
+   "side_h": "WTA:4546",
+   "side_a": "WTA:3153",
+   "short_h": "Burillo",
+   "short_a": "Hontama",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/esp.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/jpn.png",
+   "bo": 3,
+   "pick": "Burillo +6.5 games",
+   "bet": "games.spread.home.6.5",
+   "about": "handicap",
+   "market": {
+    "id": "187",
+    "line": "hcp=6.5",
+    "pick": "Home (+6.5)"
+   },
+   "firm": true,
+   "odds": 1.37,
+   "odds_made": 1.37,
+   "why": [
+    "56 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:78348616",
+   "site_path": "WTA/WTA_Auckland,_New_Zealand_Women_Singles/Burillo_Escorihuela,_Irene_vs_Hontama,_Mai/sr:match:78348616",
+   "claims": [
+    {
+     "bet": "games.spread.home.7.5",
+     "say": "Burillo +7.5 games",
+     "about": "handicap",
+     "market": [
+      "187",
+      "hcp=7.5",
+      "Home (+7.5)"
+     ],
+     "odds": 1.19,
+     "weight": 98
+    },
+    {
+     "bet": "set1.total.over.7.5",
+     "say": "Over 7.5 games, first set",
+     "about": "first set",
+     "market": [
+      "204",
+      "setnr=1|total=7.5",
+      "Over 7.5"
+     ],
+     "odds": 1.18,
+     "weight": 159
+    },
+    {
+     "bet": "set1.spread.home.3.5",
+     "say": "Burillo +3.5 games, first set",
+     "about": "first set",
+     "market": [
+      "203",
+      "setnr=1|hcp=3.5",
+      "Home (+3.5)"
+     ],
+     "odds": 1.33,
+     "weight": 189
+    },
+    {
+     "bet": "games.spread.home.6.5",
+     "say": "Burillo +6.5 games",
+     "about": "handicap",
+     "market": [
+      "187",
+      "hcp=6.5",
+      "Home (+6.5)"
+     ],
+     "odds": 1.37,
+     "weight": 189
+    },
+    {
+     "bet": "games.total.over.17.5",
+     "say": "Over 17.5 games",
+     "about": "total",
+     "market": [
+      "189",
+      "total=17.5",
+      "Over 17.5"
+     ],
+     "odds": 1.37,
+     "weight": 267
+    },
+    {
+     "bet": "games.spread.home.4.5",
+     "say": "Burillo +4.5 games",
+     "about": "handicap",
+     "market": [
+      "187",
+      "hcp=4.5",
+      "Home (+4.5)"
+     ],
+     "odds": 1.95,
+     "weight": 379
+    },
+    {
+     "bet": "games.total.over.18.5",
+     "say": "Over 18.5 games",
+     "about": "total",
+     "market": [
+      "189",
+      "total=18.5",
+      "Over 18.5"
+     ],
+     "odds": 1.56,
+     "weight": 386
+    },
+    {
+     "bet": "sets.spread.away.1.5",
+     "say": "Hontama +1.5 sets",
+     "about": "sets",
+     "market": [
+      "188",
+      "hcp=-1.5",
+      "Away (+1.5)"
+     ],
+     "odds": 1.14,
+     "weight": 397
+    },
+    {
+     "bet": "sets.away.over.0.5",
+     "say": "Hontama to win a set",
+     "about": "sets",
+     "market": [
+      "193",
+      "",
+      "Yes"
+     ],
+     "odds": 1.14,
+     "weight": 400
+    },
+    {
+     "bet": "games.total.over.19.5",
+     "say": "Over 19.5 games",
+     "about": "total",
+     "market": [
+      "189",
+      "total=19.5",
+      "Over 19.5"
+     ],
+     "odds": 1.79,
+     "weight": 519
+    },
+    {
+     "bet": "games.total.over.20.5",
+     "say": "Over 20.5 games",
+     "about": "total",
+     "market": [
+      "189",
+      "total=20.5",
+      "Over 20.5"
+     ],
+     "odds": 2.05,
+     "weight": 656
+    }
+   ],
+   "score": "2-0",
+   "half": null,
+   "sets": [
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     2
+    ]
+   ],
+   "sides": [
+    {
+     "won": "17-14",
+     "home": "10-6",
+     "away": "7-8",
+     "last": [
+      "W",
+      "W",
+      "L",
+      "W",
+      "L"
+     ]
+    },
+    {
+     "won": "20-19",
+     "home": "9-12",
+     "away": "11-7",
+     "last": [
+      "W",
+      "L",
+      "W",
+      "W",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T14:32+01:00"
+  },
+  {
    "id": "188961",
    "sport": "tennis",
    "kickoff": "2027-01-02T01:00+01:00",
@@ -212,7 +866,7 @@
     "pick": "Away (+4.5)"
    },
    "firm": true,
-   "odds": 1.53,
+   "odds": 1.55,
    "odds_made": 1.53,
    "why": [
     "Noha Akugue won 8 of the last 10",
@@ -234,7 +888,7 @@
       "hcp=-4.5",
       "Away (+4.5)"
      ],
-     "odds": 1.53,
+     "odds": 1.55,
      "weight": 313
     },
     {
@@ -258,7 +912,7 @@
       "hcp=-3.5",
       "Away (+3.5)"
      ],
-     "odds": 1.77,
+     "odds": 1.8,
      "weight": 445
     },
     {
@@ -270,7 +924,7 @@
       "hcp=-2.5",
       "Away (+2.5)"
      ],
-     "odds": 1.99,
+     "odds": 2.05,
      "weight": 548
     },
     {
@@ -306,7 +960,7 @@
       "hcp=-1.5",
       "Away (+1.5)"
      ],
-     "odds": 2.1,
+     "odds": 2.2,
      "weight": 604
     },
     {
@@ -549,7 +1203,7 @@
       "setnr=1",
       "Home"
      ],
-     "odds": 1.45,
+     "odds": 1.44,
      "weight": 585
     }
    ],
@@ -623,7 +1277,7 @@
     "pick": "Home (+1.5)"
    },
    "firm": true,
-   "odds": 1.79,
+   "odds": 1.81,
    "odds_made": 1.79,
    "why": [
     "Purcell won 4 of the last 10",
@@ -704,7 +1358,7 @@
     "pick": "Away (+1.5)"
    },
    "firm": true,
-   "odds": 1.63,
+   "odds": 1.65,
    "odds_made": 1.47,
    "why": [
     "45 of 64 similar games went this way"
@@ -1130,7 +1784,7 @@
     "pick": "Home (-1.5)"
    },
    "firm": true,
-   "odds": 1.35,
+   "odds": 1.33,
    "odds_made": 1.34,
    "why": [
     "Clippers won 1 of the last 10",
@@ -1151,7 +1805,7 @@
       "hcp=5.5",
       "Home (+5.5)"
      ],
-     "odds": 1.15,
+     "odds": 1.14,
      "weight": 186
     },
     {
@@ -1163,7 +1817,7 @@
       "hcp=4.5",
       "Home (+4.5)"
      ],
-     "odds": 1.17,
+     "odds": 1.16,
      "weight": 210
     },
     {
@@ -1175,7 +1829,7 @@
       "hcp=3.5",
       "Home (+3.5)"
      ],
-     "odds": 1.2,
+     "odds": 1.19,
      "weight": 232
     },
     {
@@ -1187,7 +1841,7 @@
       "hcp=2.5",
       "Home (+2.5)"
      ],
-     "odds": 1.23,
+     "odds": 1.22,
      "weight": 257
     },
     {
@@ -1199,7 +1853,7 @@
       "hcp=1.5",
       "Home (+1.5)"
      ],
-     "odds": 1.27,
+     "odds": 1.26,
      "weight": 288
     },
     {
@@ -1211,7 +1865,7 @@
       "hcp=-1.5",
       "Home (-1.5)"
      ],
-     "odds": 1.35,
+     "odds": 1.33,
      "weight": 331
     },
     {
@@ -1223,7 +1877,7 @@
       "hcp=1.5",
       "Home (+1.5)"
      ],
-     "odds": 1.45,
+     "odds": 1.43,
      "weight": 470
     },
     {
@@ -1235,7 +1889,7 @@
       "hcp=0.5",
       "Home (+0.5)"
      ],
-     "odds": 1.52,
+     "odds": 1.51,
      "weight": 521
     },
     {
@@ -1247,7 +1901,7 @@
       "",
       "Home"
      ],
-     "odds": 1.56,
+     "odds": 1.54,
      "weight": 544
     },
     {
@@ -1271,7 +1925,7 @@
       "hcp=-0.5",
       "Home (-0.5)"
      ],
-     "odds": 1.61,
+     "odds": 1.6,
      "weight": 575
     },
     {
@@ -1283,7 +1937,7 @@
       "hcp=-1.5",
       "Home (-1.5)"
      ],
-     "odds": 1.72,
+     "odds": 1.7,
      "weight": 604
     },
     {
@@ -1295,7 +1949,7 @@
       "hcp=-1.5|quarternr=1",
       "Home (-1.5)"
      ],
-     "odds": 1.65,
+     "odds": 1.64,
      "weight": 604
     },
     {
@@ -1307,7 +1961,7 @@
       "total=106.5",
       "Under 106.5"
      ],
-     "odds": 1.7,
+     "odds": 1.71,
      "weight": 621
     },
     {
@@ -1319,7 +1973,7 @@
       "hcp=-2.5",
       "Home (-2.5)"
      ],
-     "odds": 1.84,
+     "odds": 1.81,
      "weight": 633
     },
     {
@@ -1331,7 +1985,7 @@
       "hcp=-2.5|quarternr=1",
       "Home (-2.5)"
      ],
-     "odds": 1.8,
+     "odds": 1.78,
      "weight": 662
     }
    ],
@@ -1393,6 +2047,514 @@
    "result": null,
    "final": null,
    "made": "2027-01-01T06:01+01:00"
+  },
+  {
+   "id": "188988",
+   "sport": "tennis",
+   "kickoff": "2027-01-02T02:00+01:00",
+   "league": "ASB Classic",
+   "slug": "tennis/wta",
+   "home": "Robin Montgomery",
+   "away": "Nadia Podoroska",
+   "side_h": "WTA:6723",
+   "side_a": "WTA:3256",
+   "short_h": "Montgomery",
+   "short_a": "Podoroska",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/arg.png",
+   "bo": 3,
+   "pick": "Over 8.5 games, first set",
+   "bet": "set1.total.over.8.5",
+   "about": "first set",
+   "market": {
+    "id": "204",
+    "line": "setnr=1|total=8.5",
+    "pick": "Over 8.5"
+   },
+   "firm": true,
+   "odds": 1.43,
+   "odds_made": 1.43,
+   "why": [
+    "46 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:78348614",
+   "site_path": "WTA/WTA_Auckland,_New_Zealand_Women_Singles/Montgomery,_Robin_vs_Podoroska,_Nadia/sr:match:78348614",
+   "claims": [
+    {
+     "bet": "set1.total.over.7.5",
+     "say": "Over 7.5 games, first set",
+     "about": "first set",
+     "market": [
+      "204",
+      "setnr=1|total=7.5",
+      "Over 7.5"
+     ],
+     "odds": 1.14,
+     "weight": 152
+    },
+    {
+     "bet": "games.total.over.17.5",
+     "say": "Over 17.5 games",
+     "about": "total",
+     "market": [
+      "189",
+      "total=17.5",
+      "Over 17.5"
+     ],
+     "odds": 1.28,
+     "weight": 288
+    },
+    {
+     "bet": "set1.total.over.8.5",
+     "say": "Over 8.5 games, first set",
+     "about": "first set",
+     "market": [
+      "204",
+      "setnr=1|total=8.5",
+      "Over 8.5"
+     ],
+     "odds": 1.43,
+     "weight": 359
+    },
+    {
+     "bet": "sets.spread.home.1.5",
+     "say": "Montgomery +1.5 sets",
+     "about": "sets",
+     "market": [
+      "188",
+      "hcp=1.5",
+      "Home (+1.5)"
+     ],
+     "odds": 1.19,
+     "weight": 375
+    },
+    {
+     "bet": "sets.home.over.0.5",
+     "say": "Montgomery to win a set",
+     "about": "sets",
+     "market": [
+      "192",
+      "",
+      "Yes"
+     ],
+     "odds": 1.19,
+     "weight": 375
+    },
+    {
+     "bet": "games.total.over.18.5",
+     "say": "Over 18.5 games",
+     "about": "total",
+     "market": [
+      "189",
+      "total=18.5",
+      "Over 18.5"
+     ],
+     "odds": 1.44,
+     "weight": 421
+    },
+    {
+     "bet": "set1.spread.home.1.5",
+     "say": "Montgomery +1.5 games, first set",
+     "about": "first set",
+     "market": [
+      "203",
+      "setnr=1|hcp=1.5",
+      "Home (+1.5)"
+     ],
+     "odds": 1.4,
+     "weight": 497
+    },
+    {
+     "bet": "games.total.over.19.5",
+     "say": "Over 19.5 games",
+     "about": "total",
+     "market": [
+      "189",
+      "total=19.5",
+      "Over 19.5"
+     ],
+     "odds": 1.64,
+     "weight": 521
+    },
+    {
+     "bet": "sets.win.home",
+     "say": "Montgomery to win",
+     "about": "win",
+     "market": [
+      "186",
+      "",
+      "Home"
+     ],
+     "odds": 1.45,
+     "weight": 604
+    },
+    {
+     "bet": "games.spread.home.-0.5",
+     "say": "Montgomery -0.5 games",
+     "about": "handicap",
+     "market": [
+      "187",
+      "hcp=-0.5",
+      "Home (-0.5)"
+     ],
+     "odds": 1.46,
+     "weight": 620
+    },
+    {
+     "bet": "set1.win.home",
+     "say": "Montgomery to win the first set",
+     "about": "first set",
+     "market": [
+      "202",
+      "setnr=1",
+      "Home"
+     ],
+     "odds": 1.53,
+     "weight": 662
+    }
+   ],
+   "score": "2-0",
+   "half": null,
+   "sets": [
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     2
+    ]
+   ],
+   "sides": [
+    {
+     "won": "22-13",
+     "home": "12-6",
+     "away": "10-7",
+     "last": [
+      "L",
+      "W",
+      "W",
+      "W",
+      "L"
+     ]
+    },
+    {
+     "won": "11-10",
+     "home": "3-4",
+     "away": "8-6",
+     "last": [
+      "L",
+      "W",
+      "L",
+      "W",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T14:32+01:00"
+  },
+  {
+   "id": "188991",
+   "sport": "tennis",
+   "kickoff": "2027-01-02T02:00+01:00",
+   "league": "ASB Classic",
+   "slug": "tennis/wta",
+   "home": "Oksana Selekhmeteva",
+   "away": "Monique Barry",
+   "side_h": "WTA:6571",
+   "side_a": "WTA:14138",
+   "short_h": "Selekhmeteva",
+   "short_a": "Barry",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/esp.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/nzl.png",
+   "bo": 3,
+   "pick": "Barry +1.5 sets",
+   "bet": "sets.spread.away.1.5",
+   "about": "sets",
+   "market": {
+    "id": "188",
+    "line": "hcp=-1.5",
+    "pick": "Away (+1.5)"
+   },
+   "firm": false,
+   "odds": 5.25,
+   "odds_made": 5.25,
+   "why": [],
+   "against": [
+    "It hardly knows Barry yet",
+    "30 of 64 similar games went this way"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:78348626",
+   "site_path": "WTA/WTA_Auckland,_New_Zealand_Women_Singles/Selekhmeteva,_Oksana_vs_Barry,_Monique/sr:match:78348626",
+   "claims": [
+    {
+     "bet": "set1.win.home",
+     "say": "Selekhmeteva to win the first set",
+     "about": "first set",
+     "market": [
+      "202",
+      "setnr=1",
+      "Home"
+     ],
+     "odds": 1.09,
+     "weight": 470
+    }
+   ],
+   "score": "2-1",
+   "half": null,
+   "sets": [
+    [
+     6,
+     3
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     6,
+     0
+    ]
+   ],
+   "sides": [
+    {
+     "won": "25-30",
+     "home": "16-12",
+     "away": "9-18",
+     "last": [
+      "L",
+      "W",
+      "L",
+      "W",
+      "L"
+     ]
+    },
+    {
+     "won": "0-1",
+     "home": "0-0",
+     "away": "0-1",
+     "last": [
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T14:32+01:00"
+  },
+  {
+   "id": "188992",
+   "sport": "tennis",
+   "kickoff": "2027-01-02T02:00+01:00",
+   "league": "ASB Classic",
+   "slug": "tennis/wta",
+   "home": "Caroline Dolehide",
+   "away": "Ayla Aksu Kahraman",
+   "side_h": "WTA:3436",
+   "side_a": "WTA:3185",
+   "short_h": "Dolehide",
+   "short_a": "Aksu Kahraman",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/tur.png",
+   "bo": 3,
+   "pick": "Over 18.5 games",
+   "bet": "games.total.over.18.5",
+   "about": "total",
+   "market": {
+    "id": "189",
+    "line": "total=18.5",
+    "pick": "Over 18.5"
+   },
+   "firm": true,
+   "odds": 1.43,
+   "odds_made": 1.43,
+   "why": [
+    "46 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:78348624",
+   "site_path": "WTA/WTA_Auckland,_New_Zealand_Women_Singles/Dolehide,_Caroline_vs_Aksu,_Ayla/sr:match:78348624",
+   "claims": [
+    {
+     "bet": "games.total.over.17.5",
+     "say": "Over 17.5 games",
+     "about": "total",
+     "market": [
+      "189",
+      "total=17.5",
+      "Over 17.5"
+     ],
+     "odds": 1.27,
+     "weight": 288
+    },
+    {
+     "bet": "sets.spread.home.1.5",
+     "say": "Dolehide +1.5 sets",
+     "about": "sets",
+     "market": [
+      "188",
+      "hcp=1.5",
+      "Home (+1.5)"
+     ],
+     "odds": 1.14,
+     "weight": 333
+    },
+    {
+     "bet": "sets.home.over.0.5",
+     "say": "Dolehide to win a set",
+     "about": "sets",
+     "market": [
+      "192",
+      "",
+      "Yes"
+     ],
+     "odds": 1.14,
+     "weight": 334
+    },
+    {
+     "bet": "games.total.over.18.5",
+     "say": "Over 18.5 games",
+     "about": "total",
+     "market": [
+      "189",
+      "total=18.5",
+      "Over 18.5"
+     ],
+     "odds": 1.43,
+     "weight": 398
+    },
+    {
+     "bet": "games.home.over.11.5",
+     "say": "Dolehide over 11.5 games",
+     "about": "side total",
+     "market": [
+      "190",
+      "total=11.5",
+      "Over 11.5"
+     ],
+     "odds": 1.17,
+     "weight": 411
+    },
+    {
+     "bet": "set1.total.over.8.5",
+     "say": "Over 8.5 games, first set",
+     "about": "first set",
+     "market": [
+      "204",
+      "setnr=1|total=8.5",
+      "Over 8.5"
+     ],
+     "odds": 1.39,
+     "weight": 421
+    },
+    {
+     "bet": "set1.spread.home.1.5",
+     "say": "Dolehide +1.5 games, first set",
+     "about": "first set",
+     "market": [
+      "203",
+      "setnr=1|hcp=1.5",
+      "Home (+1.5)"
+     ],
+     "odds": 1.32,
+     "weight": 521
+    },
+    {
+     "bet": "games.total.over.19.5",
+     "say": "Over 19.5 games",
+     "about": "total",
+     "market": [
+      "189",
+      "total=19.5",
+      "Over 19.5"
+     ],
+     "odds": 1.64,
+     "weight": 575
+    },
+    {
+     "bet": "sets.win.home",
+     "say": "Dolehide to win",
+     "about": "win",
+     "market": [
+      "186",
+      "",
+      "Home"
+     ],
+     "odds": 1.34,
+     "weight": 611
+    },
+    {
+     "bet": "set1.win.home",
+     "say": "Dolehide to win the first set",
+     "about": "first set",
+     "market": [
+      "202",
+      "setnr=1",
+      "Home"
+     ],
+     "odds": 1.43,
+     "weight": 631
+    }
+   ],
+   "score": "2-0",
+   "half": null,
+   "sets": [
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ]
+   ],
+   "sides": [
+    {
+     "won": "6-10",
+     "home": "4-3",
+     "away": "2-7",
+     "last": [
+      "L",
+      "W",
+      "W",
+      "W",
+      "L"
+     ]
+    },
+    {
+     "won": "15-12",
+     "home": "9-5",
+     "away": "6-7",
+     "last": [
+      "W",
+      "W",
+      "W",
+      "W",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T14:32+01:00"
   },
   {
    "id": "401874321",
@@ -1526,7 +2688,7 @@
       "hcp=-2.5",
       "Away (+2.5)"
      ],
-     "odds": 1.11,
+     "odds": 1.12,
      "weight": 309
     },
     {
@@ -1538,7 +2700,7 @@
       "hcp=1.5",
       "Away (-1.5)"
      ],
-     "odds": 1.19,
+     "odds": 1.2,
      "weight": 352
     },
     {
@@ -1550,7 +2712,7 @@
       "hcp=-1.5",
       "Away (+1.5)"
      ],
-     "odds": 1.14,
+     "odds": 1.15,
      "weight": 352
     },
     {
@@ -1610,7 +2772,7 @@
       "",
       "Away"
      ],
-     "odds": 1.36,
+     "odds": 1.37,
      "weight": 453
     },
     {
@@ -1622,7 +2784,7 @@
       "hcp=0.5",
       "Away (-0.5)"
      ],
-     "odds": 1.41,
+     "odds": 1.42,
      "weight": 489
     },
     {
@@ -1646,7 +2808,7 @@
       "hcp=1.5",
       "Away (-1.5)"
      ],
-     "odds": 1.49,
+     "odds": 1.5,
      "weight": 575
     },
     {
@@ -1670,7 +2832,7 @@
       "total=109.5",
       "Under 109.5"
      ],
-     "odds": 1.7,
+     "odds": 1.74,
      "weight": 607
     },
     {
@@ -1706,7 +2868,7 @@
       "total=108.5",
       "Under 108.5"
      ],
-     "odds": 1.74,
+     "odds": 1.86,
      "weight": 677
     }
    ],
@@ -1881,7 +3043,7 @@
       "hcp=-1.5",
       "Home (-1.5)"
      ],
-     "odds": 1.66,
+     "odds": 1.67,
      "weight": 633
     }
    ],
@@ -2032,7 +3194,7 @@
     "pick": "Away (+1.5)"
    },
    "firm": true,
-   "odds": 2.2,
+   "odds": 2.05,
    "odds_made": 2.35,
    "why": [
     "42 of 64 similar games went this way"
@@ -2051,7 +3213,7 @@
       "hcp=1.5",
       "Home (+1.5)"
      ],
-     "odds": 1.07,
+     "odds": 1.1,
      "weight": 309
     },
     {
@@ -2063,7 +3225,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.07,
+     "odds": 1.1,
      "weight": 309
     },
     {
@@ -2075,7 +3237,7 @@
       "",
       "Home"
      ],
-     "odds": 1.2,
+     "odds": 1.26,
      "weight": 521
     },
     {
@@ -2087,7 +3249,7 @@
       "setnr=1",
       "Home"
      ],
-     "odds": 1.3,
+     "odds": 1.35,
      "weight": 575
     }
    ],
@@ -2295,7 +3457,7 @@
     "pick": "Away"
    },
    "firm": true,
-   "odds": 1.34,
+   "odds": 1.38,
    "odds_made": 1.34,
    "why": [
     "Hewitt won 2 of the last 8",
@@ -2315,7 +3477,7 @@
       "hcp=-1.5",
       "Away (+1.5)"
      ],
-     "odds": 1.13,
+     "odds": 1.15,
      "weight": 174
     },
     {
@@ -2327,7 +3489,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.13,
+     "odds": 1.15,
      "weight": 182
     },
     {
@@ -2339,7 +3501,7 @@
       "",
       "Away"
      ],
-     "odds": 1.34,
+     "odds": 1.38,
      "weight": 375
     },
     {
@@ -2351,7 +3513,7 @@
       "setnr=1",
       "Away"
      ],
-     "odds": 1.44,
+     "odds": 1.48,
      "weight": 445
     }
    ],
@@ -2598,6 +3760,462 @@
    "made": "2027-01-01T06:01+01:00"
   },
   {
+   "id": "188982",
+   "sport": "tennis",
+   "kickoff": "2027-01-02T03:30+01:00",
+   "league": "ASB Classic",
+   "slug": "tennis/wta",
+   "home": "Lisa Pigato",
+   "away": "Sara Sorribes Tormo",
+   "side_h": "WTA:8411",
+   "side_a": "WTA:2929",
+   "short_h": "Pigato",
+   "short_a": "Sorribes Tormo",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/ita.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/esp.png",
+   "bo": 3,
+   "pick": "Over 18.5 games",
+   "bet": "games.total.over.18.5",
+   "about": "total",
+   "market": {
+    "id": "189",
+    "line": "total=18.5",
+    "pick": "Over 18.5"
+   },
+   "firm": true,
+   "odds": 1.39,
+   "odds_made": 1.39,
+   "why": [
+    "46 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:78348634",
+   "site_path": "WTA/WTA_Auckland,_New_Zealand_Women_Singles/Pigato,_Lisa_vs_Sorribes_Tormo,_Sara/sr:match:78348634",
+   "claims": [
+    {
+     "bet": "set1.total.over.7.5",
+     "say": "Over 7.5 games, first set",
+     "about": "first set",
+     "market": [
+      "204",
+      "setnr=1|total=7.5",
+      "Over 7.5"
+     ],
+     "odds": 1.13,
+     "weight": 170
+    },
+    {
+     "bet": "set1.total.over.8.5",
+     "say": "Over 8.5 games, first set",
+     "about": "first set",
+     "market": [
+      "204",
+      "setnr=1|total=8.5",
+      "Over 8.5"
+     ],
+     "odds": 1.39,
+     "weight": 398
+    },
+    {
+     "bet": "games.total.over.18.5",
+     "say": "Over 18.5 games",
+     "about": "total",
+     "market": [
+      "189",
+      "total=18.5",
+      "Over 18.5"
+     ],
+     "odds": 1.39,
+     "weight": 398
+    },
+    {
+     "bet": "games.total.over.19.5",
+     "say": "Over 19.5 games",
+     "about": "total",
+     "market": [
+      "189",
+      "total=19.5",
+      "Over 19.5"
+     ],
+     "odds": 1.57,
+     "weight": 502
+    },
+    {
+     "bet": "games.total.over.20.5",
+     "say": "Over 20.5 games",
+     "about": "total",
+     "market": [
+      "189",
+      "total=20.5",
+      "Over 20.5"
+     ],
+     "odds": 1.77,
+     "weight": 637
+    }
+   ],
+   "score": "0-2",
+   "half": null,
+   "sets": [
+    [
+     4,
+     6
+    ],
+    [
+     3,
+     6
+    ]
+   ],
+   "sides": [
+    {
+     "won": "21-15",
+     "home": "9-8",
+     "away": "12-7",
+     "last": [
+      "W",
+      "L",
+      "W",
+      "W",
+      "L"
+     ]
+    },
+    {
+     "won": "19-18",
+     "home": "9-9",
+     "away": "10-9",
+     "last": [
+      "L",
+      "L",
+      "L",
+      "W",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T14:32+01:00"
+  },
+  {
+   "id": "188984",
+   "sport": "tennis",
+   "kickoff": "2027-01-02T03:30+01:00",
+   "league": "ASB Classic",
+   "slug": "tennis/wta",
+   "home": "Aishi Das",
+   "away": "Gabriela Knutson",
+   "side_h": "WTA:17656",
+   "side_a": "WTA:13314",
+   "short_h": "Das",
+   "short_a": "Knutson",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/nzl.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/cze.png",
+   "bo": 3,
+   "pick": "Knutson -1.5 sets",
+   "bet": "sets.spread.away.-1.5",
+   "about": "sets",
+   "market": {
+    "id": "188",
+    "line": "hcp=1.5",
+    "pick": "Away (-1.5)"
+   },
+   "firm": true,
+   "odds": 1.42,
+   "odds_made": 1.42,
+   "why": [
+    "Knutson won 7 of the last 10",
+    "43 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:78348632",
+   "site_path": "WTA/WTA_Auckland,_New_Zealand_Women_Singles/Das,_Aishi_vs_Knutson,_Gabriela/sr:match:78348632",
+   "claims": [
+    {
+     "bet": "games.away.over.11.5",
+     "say": "Knutson over 11.5 games",
+     "about": "side total",
+     "market": [
+      "191",
+      "total=11.5",
+      "Over 11.5"
+     ],
+     "odds": 1.06,
+     "weight": 149
+    },
+    {
+     "bet": "sets.win.away",
+     "say": "Knutson to win",
+     "about": "win",
+     "market": [
+      "186",
+      "",
+      "Away"
+     ],
+     "odds": 1.14,
+     "weight": 213
+    },
+    {
+     "bet": "set1.win.away",
+     "say": "Knutson to win the first set",
+     "about": "first set",
+     "market": [
+      "202",
+      "setnr=1",
+      "Away"
+     ],
+     "odds": 1.22,
+     "weight": 276
+    },
+    {
+     "bet": "games.spread.away.-2.5",
+     "say": "Knutson -2.5 games",
+     "about": "handicap",
+     "market": [
+      "187",
+      "hcp=2.5",
+      "Away (-2.5)"
+     ],
+     "odds": 1.2,
+     "weight": 309
+    },
+    {
+     "bet": "sets.total.under.2.5",
+     "say": "Under 2.5 sets",
+     "about": "sets",
+     "market": [
+      "314",
+      "total=2.5",
+      "Under 2.5"
+     ],
+     "odds": 1.28,
+     "weight": 352
+    },
+    {
+     "bet": "set1.spread.away.-1.5",
+     "say": "Knutson -1.5 games, first set",
+     "about": "first set",
+     "market": [
+      "203",
+      "setnr=1|hcp=1.5",
+      "Away (-1.5)"
+     ],
+     "odds": 1.29,
+     "weight": 398
+    },
+    {
+     "bet": "games.spread.away.-3.5",
+     "say": "Knutson -3.5 games",
+     "about": "handicap",
+     "market": [
+      "187",
+      "hcp=3.5",
+      "Away (-3.5)"
+     ],
+     "odds": 1.27,
+     "weight": 421
+    },
+    {
+     "bet": "sets.spread.away.-1.5",
+     "say": "Knutson -1.5 sets",
+     "about": "sets",
+     "market": [
+      "188",
+      "hcp=1.5",
+      "Away (-1.5)"
+     ],
+     "odds": 1.42,
+     "weight": 470
+    },
+    {
+     "bet": "games.spread.away.-4.5",
+     "say": "Knutson -4.5 games",
+     "about": "handicap",
+     "market": [
+      "187",
+      "hcp=4.5",
+      "Away (-4.5)"
+     ],
+     "odds": 1.43,
+     "weight": 497
+    },
+    {
+     "bet": "games.total.under.21.5",
+     "say": "Under 21.5 games",
+     "about": "total",
+     "market": [
+      "189",
+      "total=21.5",
+      "Under 21.5"
+     ],
+     "odds": 1.44,
+     "weight": 521
+    },
+    {
+     "bet": "games.total.under.20.5",
+     "say": "Under 20.5 games",
+     "about": "total",
+     "market": [
+      "189",
+      "total=20.5",
+      "Under 20.5"
+     ],
+     "odds": 1.54,
+     "weight": 575
+    },
+    {
+     "bet": "games.total.under.19.5",
+     "say": "Under 19.5 games",
+     "about": "total",
+     "market": [
+      "189",
+      "total=19.5",
+      "Under 19.5"
+     ],
+     "odds": 1.71,
+     "weight": 633
+    }
+   ],
+   "score": "0-2",
+   "half": null,
+   "sets": [
+    [
+     3,
+     6
+    ],
+    [
+     2,
+     6
+    ]
+   ],
+   "sides": [
+    {
+     "won": "0-1",
+     "home": "0-0",
+     "away": "0-1",
+     "last": [
+      "L"
+     ]
+    },
+    {
+     "won": "26-16",
+     "home": "11-7",
+     "away": "15-9",
+     "last": [
+      "L",
+      "W",
+      "W",
+      "W",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T14:32+01:00"
+  },
+  {
+   "id": "188987",
+   "sport": "tennis",
+   "kickoff": "2027-01-02T03:30+01:00",
+   "league": "ASB Classic",
+   "slug": "tennis/wta",
+   "home": "Justina Mikulskyte",
+   "away": "Emiliana Arango",
+   "side_h": "WTA:2441",
+   "side_a": "WTA:3184",
+   "short_h": "Mikulskyte",
+   "short_a": "Arango",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/ltu.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/col.png",
+   "bo": 3,
+   "pick": "Over 17.5 games",
+   "bet": "games.total.over.17.5",
+   "about": "total",
+   "market": {
+    "id": "189",
+    "line": "total=17.5",
+    "pick": "Over 17.5"
+   },
+   "firm": true,
+   "odds": 1.43,
+   "odds_made": 1.43,
+   "why": [
+    "47 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:78348612",
+   "site_path": "WTA/WTA_Auckland,_New_Zealand_Women_Singles/Mikulskyte,_Justina_vs_Arango,_Emiliana/sr:match:78348612",
+   "claims": [
+    {
+     "bet": "sets.spread.away.1.5",
+     "say": "Arango +1.5 sets",
+     "about": "sets",
+     "market": [
+      "188",
+      "hcp=-1.5",
+      "Away (+1.5)"
+     ],
+     "odds": 1.1,
+     "weight": 414
+    }
+   ],
+   "score": "0-2",
+   "half": null,
+   "sets": [
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     6
+    ]
+   ],
+   "sides": [
+    {
+     "won": "7-7",
+     "home": "5-6",
+     "away": "2-1",
+     "last": [
+      "L",
+      "L",
+      "W",
+      "W",
+      "L"
+     ]
+    },
+    {
+     "won": "14-28",
+     "home": "5-18",
+     "away": "9-10",
+     "last": [
+      "L",
+      "L",
+      "L",
+      "L",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-01T14:32+01:00"
+  },
+  {
    "id": "401910240",
    "sport": "basketball",
    "kickoff": "2027-01-02T03:30+01:00",
@@ -2692,7 +4310,7 @@
       "hcp=-2.5",
       "Away (+2.5)"
      ],
-     "odds": 1.22,
+     "odds": 1.21,
      "weight": 267
     },
     {
@@ -2704,7 +4322,7 @@
       "hcp=-1.5",
       "Away (+1.5)"
      ],
-     "odds": 1.26,
+     "odds": 1.25,
      "weight": 288
     },
     {
@@ -2788,7 +4406,7 @@
       "hcp=0.5",
       "Away (-0.5)"
      ],
-     "odds": 1.54,
+     "odds": 1.53,
      "weight": 504
     },
     {
@@ -2836,7 +4454,7 @@
       "total=110.5",
       "Under 110.5"
      ],
-     "odds": 1.68,
+     "odds": 1.7,
      "weight": 619
     },
     {
@@ -3485,7 +5103,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.19,
+     "odds": 1.18,
      "weight": 189
     },
     {
@@ -3497,7 +5115,7 @@
       "hcp=-1.5",
       "Away (+1.5)"
      ],
-     "odds": 1.19,
+     "odds": 1.18,
      "weight": 189
     },
     {
@@ -3593,7 +5211,7 @@
     "pick": "Home"
    },
    "firm": true,
-   "odds": 2.45,
+   "odds": 2.4,
    "odds_made": 2.45,
    "why": [
     "34 of 64 similar games went this way"
@@ -3612,7 +5230,7 @@
       "setnr=1",
       "Home"
      ],
-     "odds": 2.45,
+     "odds": 2.4,
      "weight": 662
     }
    ],
@@ -3816,7 +5434,7 @@
     "pick": "Under 2.5"
    },
    "firm": true,
-   "odds": 1.42,
+   "odds": 1.43,
    "odds_made": 1.37,
    "why": [
     "46 of 64 similar games went this way"
@@ -3835,7 +5453,7 @@
       "hcp=1.5",
       "Home (+1.5)"
      ],
-     "odds": 1.08,
+     "odds": 1.09,
      "weight": 309
     },
     {
@@ -3847,7 +5465,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.08,
+     "odds": 1.09,
      "weight": 309
     },
     {
@@ -3859,7 +5477,7 @@
       "total=2.5",
       "Under 2.5"
      ],
-     "odds": 1.42,
+     "odds": 1.43,
      "weight": 425
     },
     {
@@ -3871,7 +5489,7 @@
       "setnr=1",
       "Home"
      ],
-     "odds": 1.32,
+     "odds": 1.34,
      "weight": 495
     },
     {
@@ -3883,7 +5501,7 @@
       "",
       "Home"
      ],
-     "odds": 1.22,
+     "odds": 1.24,
      "weight": 548
     }
    ],
@@ -3946,7 +5564,7 @@
     "pick": "Home"
    },
    "firm": true,
-   "odds": 1.39,
+   "odds": 1.38,
    "odds_made": 1.39,
    "why": [
     "Sekulic won 3 of the last 10",
@@ -3992,7 +5610,7 @@
       "",
       "Home"
      ],
-     "odds": 1.39,
+     "odds": 1.38,
      "weight": 421
     },
     {
@@ -4004,7 +5622,7 @@
       "setnr=1",
       "Home"
      ],
-     "odds": 1.49,
+     "odds": 1.48,
      "weight": 575
     }
    ],
@@ -4053,5 +5671,5 @@
   }
  ],
  "made": "2027-01-01T06:00+01:00",
- "priced": "2027-01-01T13:00+01:00"
+ "priced": "2027-01-01T14:30+01:00"
 }
