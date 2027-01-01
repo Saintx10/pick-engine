@@ -2638,7 +2638,8 @@
       "Yes"
      ],
      "odds": 1.22,
-     "weight": 375
+     "weight": 375,
+     "result": "won"
     },
     {
      "bet": "sets.spread.home.1.5",
@@ -2650,7 +2651,8 @@
       "Home (+1.5)"
      ],
      "odds": 1.22,
-     "weight": 375
+     "weight": 375,
+     "result": "won"
     }
    ],
    "sides": [
@@ -2683,8 +2685,8 @@
     "h": [],
     "a": []
    },
-   "result": null,
-   "final": null,
+   "result": "lost",
+   "final": "2-0",
    "made": "2026-12-31T15:01+01:00",
    "score": "0-2",
    "half": null,
@@ -2934,7 +2936,7 @@
     "pick": "Under 3.5"
    },
    "firm": true,
-   "odds": 1.46,
+   "odds": 1.45,
    "odds_made": 1.46,
    "why": [
     "Panthers let in 2.9 goals, fewer than most",
@@ -2969,7 +2971,7 @@
       "total=3.5",
       "Under 3.5"
      ],
-     "odds": 1.46,
+     "odds": 1.45,
      "weight": 451
     }
    ],
@@ -3722,7 +3724,7 @@
     "pick": "Over 2.5"
    },
    "firm": true,
-   "odds": 1.65,
+   "odds": 1.67,
    "odds_made": 1.68,
    "why": [
     "37 of 64 similar games went this way"
@@ -3744,7 +3746,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.21,
+     "odds": 1.22,
      "weight": 208
     }
    ],
@@ -4038,5 +4040,5 @@
   }
  ],
  "made": "2026-12-31T05:30+01:00",
- "priced": "2027-01-01T07:00+01:00"
+ "priced": "2027-01-01T07:30+01:00"
 }
