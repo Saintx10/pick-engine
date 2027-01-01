@@ -9,6 +9,9 @@ import { beat, opened, visited } from "./pulse.js";
 import * as You from "./me.js";
 import * as Folk from "./people.js";
 import * as Group from "./group.js";
+import * as Chat from "./chat.js";
+import * as Phone from "./phone.js";
+import * as Move from "./move.js";
 import * as Climb from "./climb.js";
 import * as Rope from "./rope.js";
 import { guide, step, over } from "./guide.js";
@@ -33,7 +36,7 @@ let board = null, results = null, at = "today", inside = null, seen = 0, install
 const spots = {}, buzz = () => { try { navigator.vibrate?.(5); } catch { /* not every phone may */ } };
 // inside the app (installed, or the Android one) there is nothing to download
 const kept = (() => { try { if (document.referrer.startsWith("android-app://")) sessionStorage.setItem("nod.app", 1); return !!sessionStorage.getItem("nod.app"); } catch { return false; } })();
-const inApp = kept || matchMedia("(display-mode: standalone), (display-mode: minimal-ui), (display-mode: fullscreen)").matches || !!navigator.standalone;
+const inApp = Phone.app || kept || matchMedia("(display-mode: standalone), (display-mode: minimal-ui), (display-mode: fullscreen)").matches || !!navigator.standalone;
 Object.assign(Nudge.who, { me: () => You.me, site: !inApp, bell: could, ask: question });
 around.on = Folk.onIt; Calls.join({ draw: () => draw(true), here: () => key() }); Object.assign(more, { calls: Calls.strip, word: remark, year: Year.season, today: (b) => Folk.around(b), climbs: Climb.riding, asks: Rope.invites, me: () => You.me?.name }); BASE.find((s) => s.id === "today").load = () => Promise.all([Folk.newest(), Calls.load().catch(() => {})]);
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -65,7 +68,7 @@ async function watch() {
 function cheer() { const s = !sheet.open && !tour.open && !document.hidden && Party.landed(board); if (s) { ask(Party.html(board, s), "party"); Party.burst($("#party"), calm); Sound.play("win"); } }
 
 /* ---------- drawing ---------- */
-const screen = () => SCREENS.find((s) => s.id === at) || SCREENS[0], PAGES = { ...You.PAGES, ...Rope.PAGES, ...Calls.PAGES }, page = () => inside && PAGES[inside[0]];
+const screen = () => SCREENS.find((s) => s.id === at) || SCREENS[0], PAGES = { ...You.PAGES, ...Rope.PAGES, ...Calls.PAGES, ...Move.PAGES }, page = () => inside && PAGES[inside[0]];
 const busy = () => { const e = document.activeElement; return e && main.contains(e) && /^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName) && e.type !== "checkbox"; };      // never pull the page from under someone who is typing
 function draw(quiet) {
   if (!board) return; const p = inside?.[0] === "match" && board.picks.find((x) => x.id === inside[1]), g = page(); if (inside && !p && !g) { inside = null; if (!quiet) toast("That match is no longer on the card"); }
@@ -103,12 +106,12 @@ function route(first) {
   const [, a = "today", b, c] = location.hash.split("/").map((x) => { try { return decodeURIComponent(x); } catch { return x; } }), from = inside; inside = null;
   if (a === "climb" && b) Climb.show(b); if (a === "u" && String(b).toLowerCase() === "nod") return location.replace("#/chat/nod");
   if (a === "slip") { if (tailorDoes.open(board, b, c || "")) at = "tailor"; }
-  else if (a === "match" || (PAGES[a] && (["you", "circle", "calls"].includes(a) || b))) inside = [a, b, c].filter((x) => x != null); else at = SCREENS.some((s) => s.id === a) ? a : "today";
+  else if (a === "match" || (PAGES[a] && (["you", "circle", "calls", "saved", "move"].includes(a) || b))) { inside = [a, b, c].filter((x) => x != null); if (/^(chat|group|with|about|saved|join)$/.test(a)) at = "chats"; } else at = SCREENS.some((s) => s.id === a) ? a : "today";
   const p = PLACES[place()]; if (!inside) { if (p.has) last[p.id] = at; if (news().includes(p.id)) store.set("marks", news().filter((k) => k !== p.id)); }
   lastKey = key(); const y = tapped ? 0 : spots[lastKey] || 0, go = () => { draw(); scrollTo(0, y); }, flat = !!inside === !!from; tapped = false;
   if (flat && first !== true) { go(); main.classList.remove("enter"); void main.offsetWidth; main.classList.add("enter"); }
-  else if (document.startViewTransition && !calm && first !== true) { document.documentElement.dataset.way = inside ? "in" : "out"; document.startViewTransition(go); } else go();
-  Island.about(location.hash); fill(); visited(inside ? { about: "group", join: "group" }[inside[0]] || inside[0] : { chats: "chat", best: "people" }[at] || at);
+  else if (document.startViewTransition && !calm && first !== true) { document.documentElement.dataset.way = inside ? "in" : "out"; document.startViewTransition(go).ready.catch(() => { /* a quicker tap than the slide */ }); } else go();
+  Island.about(location.hash); fill(); visited(inside ? { about: "group", join: "group", with: "chat", saved: "chat" }[inside[0]] || inside[0] : { chats: "chat", best: "people" }[at] || at);
 }
 // a page about people asks the server, and is drawn again with what it said
 function fill() { const k = key(); if (inside?.[0] === "match") { open_.reset(); beside(board?.picks.find((x) => x.id === inside[1])).then(() => { if (key() === k) draw(true); }); Folk.newest().then(() => { if (key() === k) draw(true); }); return; } (inside ? page() : screen())?.load?.(inside?.[1]).then(() => { if (key() === k) draw(true); }).catch((e) => { if (e.status !== 401 && key() === k) toast(e.message); }); }
@@ -131,7 +134,7 @@ const ask = (html, cls) => { if (!html || sheet.open || tour.open) return; open(
 
 /* ---------- touch ---------- */
 // from side to side: the next page of the same place. Not where something else is already moving that way
-{ let x0 = 0, y0 = 0, on = false; const HELD = ".rings, .chips, .plans, .mounts, .sports, .rail, .cast, .climbs, .five_, .crop, input, textarea, canvas, #said, .n5";
+{ let x0 = 0, y0 = 0, on = false; const HELD = ".mail__, .rings, .chips, .plans, .mounts, .sports, .rail, .cast, .climbs, .five_, .crop, input, textarea, canvas, #said, .n5";
   main.addEventListener("touchstart", (e) => { on = !inside && e.touches.length === 1 && !e.target.closest(HELD); x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
   main.addEventListener("touchend", (e) => { if (!on) return; on = false; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (Math.abs(dx) < 70 || Math.abs(dx) < 2.2 * Math.abs(dy)) return; const l = [...document.querySelectorAll(".orbit_ a, .orbit_ button")], i = l.findIndex((x) => x.matches("[aria-current], [aria-pressed=true]")), to = l[i + (dx < 0 ? 1 : -1)]; if (to) { tapped = true; to.click(); } }, { passive: true }); }
 // a pick held down, anywhere: what can be done with it
@@ -148,7 +151,7 @@ const chosen = (d) => (d.mine ? Mine.slip(board) : d.key ? slips.get().find((s) 
 const heard = () => { for (const e of document.querySelectorAll(".sounds")) { const x = document.createElement("template"); x.innerHTML = You.soundHTML(); e.innerHTML = x.content.firstElementChild.innerHTML; } drawn = ""; };
 addEventListener("tune", () => { heard(); if (document.querySelector("#sheet[open] .sounds")) setTimeout(() => Sound.ready(), 1500); });
 const DO = {
-  ...You.DOES, ...Rope.DOES, ...Calls.DOES, shut, shelf(t) { open_.group(t.dataset.v); draw(true); again(`[data-do=shelf][data-v="${t.dataset.v}"]`); }, "shelf-more"() { open_.more(); draw(true); }, word() { const e = $(".word_ span"); remark(true); drawn = ""; if (e) { e.textContent = remark(); e.classList.remove("in_"); void e.offsetWidth; e.classList.add("in_"); } }, sound() { open(`<button class="round shut" data-do="shut" aria-label="Close">${icon.shut}</button><h1>Sound</h1>${You.soundHTML()}`); Sound.ready(); }, skip() { Sound.next().then(hush); }, love() { Sound.love(); again("[data-do=love]"); }, mood(t) { Sound.mood(t.dataset.v).then(hush); heard(); for (const e of document.querySelectorAll(".tune_ small")) e.textContent = "Another one is coming"; again(`[data-do=mood][data-v=${t.dataset.v}]`); }, get: getApp, install() { install?.prompt(); install = null; shut(); },
+  ...You.DOES, ...Rope.DOES, ...Calls.DOES, ...Move.DOES, shut, shelf(t) { open_.group(t.dataset.v); draw(true); again(`[data-do=shelf][data-v="${t.dataset.v}"]`); }, "shelf-more"() { open_.more(); draw(true); }, word() { const e = $(".word_ span"); remark(true); drawn = ""; if (e) { e.textContent = remark(); e.classList.remove("in_"); void e.offsetWidth; e.classList.add("in_"); } }, sound() { open(`<button class="round shut" data-do="shut" aria-label="Close">${icon.shut}</button><h1>Sound</h1>${You.soundHTML()}`); Sound.ready(); }, skip() { Sound.next().then(hush); }, love() { Sound.love(); again("[data-do=love]"); }, mood(t) { Sound.mood(t.dataset.v).then(hush); heard(); for (const e of document.querySelectorAll(".tune_ small")) e.textContent = "Another one is coming"; again(`[data-do=mood][data-v=${t.dataset.v}]`); }, get: getApp, install() { install?.prompt(); install = null; shut(); },
   send(t) { const s = chosen(t.dataset); if (s) You.send(s); }, share(t) { const s = chosen(t.dataset); if (!s) return; if (t.dataset.mine) { keepSlip(s); Mine.clear(); shut(); draw(true); } else if (!t.dataset.key && !t.dataset.id) { tailorDoes.keep(board); recut(); } You.shareSlip(s); }, forget(t) { You.forget(t.dataset.key); },
   kind(t) { if (at === "tailor") { tailorDoes.kind(board, t.dataset.v); recut(); } else { sorts.flip(t.dataset.v); draw(true); } again(`[data-do=kind][data-v=${t.dataset.v}]`); },
   "add-shut"(t) { shut(); DO.add(t); }, add(t) { const w = Mine.tap(board, t.dataset.id, t.dataset.bet); if (w) toast(w); draw(true); }, "my-slip"() { open(Mine.sheetHTML(board), "own"); }, "mine-off"(t) { Mine.off(t.dataset.id); draw(true); open(Mine.sheetHTML(board), "own"); }, "mine-clear"() { Mine.clear(); shut(); draw(true); },
@@ -200,11 +203,11 @@ document.addEventListener("focusout", ({ target: t }) => {
   else if (/^c-(stake|odds|goal)$/.test(t.id) && t.isConnected && $("#climb-out")) { clearTimeout(typing); if (t.value.trim()) { const w = Climb.climbDoes.type(t.id, t.value); if (w) toast(w); } plan(); }
 });
 document.addEventListener("keydown", (e) => { if (e.key === "Enter" && /^(odds|seek|to|who|c-)/.test(e.target.id || "")) e.target.blur(); if (e.key === "Escape" && inside && !sheet.open && !tour.open && !busy()) $("#back").click(); });
-document.addEventListener("change", ({ target: t }) => { if ("league" in t.dataset) { choose.league(t.value); draw(); again("[data-league]"); } else if (t.dataset.alert) You.alert(t.dataset.alert, t.checked); else if (t.dataset.to) You.pick(t.dataset.to, t.checked); else if (t.dataset.quiet) Group.quiet(t.dataset.quiet, !t.checked); else if (t.id === "shown") You.setShown(t.checked); else if (t.id === "dms") You.setDms(t.checked); else if (t.id === "c-safe") { Climb.climbDoes.safe(t.checked); plan(); } else if (t.dataset.sound) { Sound.set({ [t.dataset.sound]: t.checked }).then(hush); heard(); } else if (t.id === "photo") You.photo(t.files[0]); });
-document.addEventListener("submit", (e) => { e.preventDefault(); if (e.target.dataset.form === "write") Folk.write(e.target); else if (/^(new-group|rename|bring|code)$/.test(e.target.dataset.form)) Group.submit(e.target); else if (e.target.dataset.form) You.submit(e.target); });
+document.addEventListener("change", ({ target: t }) => { if ("league" in t.dataset) { choose.league(t.value); draw(); again("[data-league]"); } else if (t.dataset.alert) You.alert(t.dataset.alert, t.checked); else if (t.dataset.to) You.pick(t.dataset.to, t.checked); else if (t.dataset.hush) Group.hush(t.dataset.hush, t.checked); else if (t.id === "shy") You.setShy(t.checked); else if (t.id === "shoot" || t.id === "wall") Chat.picked(t.id, t.files[0]); else if (t.id === "gphoto") Group.choose(t.dataset.id, t.files[0]); else if (t.id === "shown") You.setShown(t.checked); else if (t.id === "dms") You.setDms(t.checked); else if (t.id === "c-safe") { Climb.climbDoes.safe(t.checked); plan(); } else if (t.dataset.sound) { Sound.set({ [t.dataset.sound]: t.checked }).then(hush); heard(); } else if (t.id === "photo") You.photo(t.files[0]); });
+document.addEventListener("submit", (e) => { e.preventDefault(); if (e.target.dataset.form === "write") Chat.write(e.target); else if (/^(shot|nick|poll)$/.test(e.target.dataset.form)) Chat.submit(e.target); else if (/^(new-group|rename|bring|code|g-about)$/.test(e.target.dataset.form)) Group.submit(e.target); else if (e.target.dataset.form) You.submit(e.target); });
 document.addEventListener("toggle", (e) => { if (e.target.dataset?.key && e.target.matches("details")) { choose.fold(e.target.dataset.key, e.target.open); drawn = ""; } }, true);
 
-document.addEventListener("click", (e) => { if (!e.target.closest("a[download]")) return; beat("file"); Nudge.got(); if (phoneOS === "android") setTimeout(() => open(Nudge.steps(), "phone"), 400); });
+document.addEventListener("click", (e) => { if (!e.target.closest("a[download]:not([href^=blob])")) return; beat("file"); Nudge.got(); if (phoneOS === "android" && key() !== "move") setTimeout(() => open(Nudge.steps(), "phone"), 400); });
 Climb.rope.me = () => You.me?.name; BASE.find((s) => s.id === "climb").load = () => Rope.load(); Rope.join({ draw: () => draw(true), here: () => key(), shut, badge, ask });
 You.join({ site: !inApp, draw: () => draw(true), load() { fill(); Rope.load().then(() => draw(true)).catch(() => {}); }, badge, sheet: open, ask, shut, welcome: () => setTimeout(() => ask(Nudge.welcome(install), "phone"), 900), board: () => board, here: () => key(), part(sel, html) { const e = $(sel); if (e) { e.innerHTML = html; drawn = ""; } } });
 let came = false; addEventListener("hashchange", () => { came = true; route(); });
@@ -212,7 +215,7 @@ document.addEventListener("click", (e) => { if (e.target.closest("a[href^='#']")
 addEventListener("look", () => { drawn = ""; draw(true); });
 addEventListener("scroll", () => document.body.classList.toggle("moved", scrollY > 8), { passive: true });
 addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); install = e; });
-document.addEventListener("visibilitychange", () => { if (document.hidden) return; opened(inApp); if (Year.due() && at === "today" && !sheet.open && !tour.open && !inside) Year.show(() => You.me?.name, undefined, calm); if (Date.now() - seen > 60e3) load(true); else watch(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden) return; opened(inApp); if (Phone.app) Phone.look(); if (Year.due() && at === "today" && !sheet.open && !tour.open && !inside) Year.show(() => You.me?.name, undefined, calm); if (Date.now() - seen > 60e3) load(true); else watch(); });
 setInterval(() => { if (!document.hidden && board) load(true); }, 5 * 60e3);
 if ("serviceWorker" in navigator) {
   // a new version arrived in the background: it is put on while nobody is looking, or at once if this was only just opened and nothing has been touched
@@ -220,8 +223,12 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.addEventListener("controllerchange", () => { if (!had) return; ready = true; if (!touched && Date.now() - born < 8e3) location.reload(); }); document.addEventListener("visibilitychange", () => { if (document.hidden && ready && !typing_()) location.reload(); });
   let looked = Date.now(); navigator.serviceWorker.register("/sw.js").then((r) => document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - looked > 18e5) { looked = Date.now(); r.update().catch(() => {}); } })).catch(() => {});
   // an alert while Nod is open, or a tap on one
-  navigator.serviceWorker.addEventListener("message", ({ data: d }) => { if (d.go) location.hash = new URL(d.go).hash || "#/today"; else if (d.alert) { const h = new URL(d.alert.url, location.origin).hash; if (h === location.hash && /^#\/(chat|group)\//.test(h)) return; if (d.alert.from) peek(true); else Island.drop({ ...d.alert, key: `${d.alert.title}${d.alert.body}`, url: h || "#/today" }); load(true); } });
+  navigator.serviceWorker.addEventListener("message", ({ data: d }) => { if (d.go) location.hash = new URL(d.go).hash || "#/today"; else if (d.alert) alerted(d.alert); });
 }
+// an alert while Nod is open in front of you. In the conversation it is about, there is nothing to say
+function alerted(a) { const h = new URL(a.url, location.origin).hash; if (h === location.hash && /^#\/(chat|group)\//.test(h)) return; if (a.from) peek(true); else Island.drop({ ...a, key: `${a.title}${a.body}`, url: h || "#/today" }); load(true); }
+// the app for Android: its back button, a tap on an alert, an alert that came in
+const phoned = { back() { if (sheet.open) return shut(), true; if (tour.open) return tour.close(), true; if (inside) return $("#back").click(), true; if (at !== "today") return location.hash = "#/today", true; return false; }, go(x) { location.hash = String(x).replace(/^#/, "") || "/today"; }, alert: alerted };
 /* ---------- what happens while Nod is open, and what happened since you were last here ---------- */
 // who wrote, looked up now and then while somebody is here. A message that hasn't been shown yet drops from the top.
 let last_ = Date.now(), peeking = false; for (const e of ["pointerdown", "keydown", "scroll"]) addEventListener(e, () => { last_ = Date.now(); }, { passive: true });
@@ -259,5 +266,5 @@ const linked = location.pathname.match(/^\/([sugc])\/([A-Za-z0-9_]+)$/); if (lin
 opened(inApp);
 // the first thing seen on new year's day, while the picks load behind it. Not in the way of somebody who came for one slip or one message
 const come = Year.due() && /^(#\/(today)?)?$/.test(location.hash) ? new Promise((r) => Year.show(() => You.me?.name, r, calm)) : null;
-await load(); await come;
+await Promise.race([Phone.begin(phoned).catch(() => {}), new Promise((r) => setTimeout(r, 1500))]); await load(); await come;
 if (!store.get("guided", 0) && !/^#\/(s|u|c|slip|match|join|group)\//.test(location.hash)) { Nudge.known(); DO.guide(); } else if (store.get("guided", 0)) { setTimeout(() => { ask(Nudge.news()); places(); }, 1200); setTimeout(hail, 2200); }

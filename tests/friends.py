@@ -42,7 +42,7 @@ def main():
         to(a, "#/circle"); a.wait_for_selector(".row"); snap(a, "circle"); assert BEN in a.inner_text("main")
         # they talk: a mark on the bubble, an answer that arrives by itself, Enter sends, nothing typed is code
         to(b, f"#/u/{ADA}"); b.click("[data-do=message]"); b.fill("#text", "<b>what do you like</b> tonight?"); b.press("#text", "Enter"); b.wait_for_selector("text=<b>what do you like</b> tonight?"); assert b.input_value("#text") == ""; to(a, "#/today"); a.reload(); a.wait_for_selector("nav a[data-place='3'][data-new]"); a.click("nav a[data-place='3']"); a.click(".orbit_ a[href='#/chats']"); a.wait_for_selector(".row .fresh"); snap(a, "chats"); a.click(".row"); a.fill("#text", "Celtic. Easy."); a.click(".compose [aria-label=Send]"); b.wait_for_selector("text=Celtic. Easy.", timeout=12000); snap(b, "chat"); assert not b.locator("nav").is_visible(); a.wait_for_timeout(300); assert not a.locator("nav a[data-place='3'][data-new]").count()
-        b.fill("#text", "half a thought"); b.wait_for_timeout(6000); assert b.input_value("#text") == "half a thought", "looking for answers never touches what is being typed"; b.click("#back"); b.wait_for_selector("nav a")
+        b.fill("#text", "half a thought"); b.wait_for_timeout(6000); assert b.input_value("#text") == "half a thought", "looking for answers never touches what is being typed"; b.click(".chat-top [data-back]"); b.wait_for_selector("nav a")
 
         # a stranger opens the link from a message, then signs in as Ada on a second phone: everything is there
         to(a, "#/history"); a.click("summary"); a.click("[data-do=share]"); said(a, "Copied"); link = a.evaluate("navigator.clipboard.readText()").split("\n")[-1]; assert re.search(r"/s/[0-9a-f]{10}$", link), link

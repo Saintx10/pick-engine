@@ -31,8 +31,10 @@ def main():
         a, b = phone(), phone((320, 640)); join(a, ADA); join(b, BEN)
 
         # a match: the score, the reasons in sentences, everything else on sale. Three things of it on one slip: only the last one stays, one bet a match
-        i = next(i for i, x in more.items() if x.get("p") and len(x["m"]) > 8 and soon(L[i])); x = more[i]; to(a, f"#/match/{i}"); expect(a.locator(".duel .mid b")).to_contain_text(L[i]["score"].split("-")[0]); a.wait_for_selector(".cast article"); tale = a.inner_text(".tale"); assert len(tale.split()) > 20, tale; snap(a, "match", True)
-        a.locator(".asks button.price").first.scroll_into_view_if_needed(); n = a.locator(".asks li").count(); a.click("[data-do=shelf-more]"); assert a.locator(".asks li").count() > n; a.click(".match .chips button >> nth=1") if a.locator(".match .chips button").count() > 1 else None; a.locator(".asks button.price").first.click(); expect(a.locator(".asks button.price[aria-pressed=true]")).to_have_count(1)
+        i = max((i for i, x in more.items() if x.get("p") and soon(L[i])), key=lambda i: len(more[i]["m"])); x = more[i]; to(a, f"#/match/{i}"); expect(a.locator(".duel .mid b")).to_contain_text(L[i]["score"].split("-")[0]); a.wait_for_selector(".cast article"); tale = a.inner_text(".tale"); assert len(tale.split()) > 20, tale; snap(a, "match", True)
+        a.locator(".asks button.price").first.scroll_into_view_if_needed(); k = 0
+        while not a.locator("[data-do=shelf-more]").count(): k += 1; a.click(f"[data-do=shelf] >> nth={k}")          # the first shelf that has more than it shows
+        n = a.locator(".asks li").count(); a.click("[data-do=shelf-more]"); assert a.locator(".asks li").count() > n; a.locator(".asks button.price").first.click(); expect(a.locator(".asks button.price[aria-pressed=true]")).to_have_count(1)
         a.locator(".cast button").first.click(); expect(a.locator(".cast button[aria-pressed=true]")).to_have_count(1); snap(a, "added"); to(b, f"#/match/{i}"); b.wait_for_selector(".cast article"); snap(b, "match-small", True)
 
         # one pick to a friend: what do you think? The answer is one tap

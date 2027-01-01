@@ -1,7 +1,7 @@
 // THE OWNER'S APP, its server. One owner, one password, and nothing here answers anybody else. It lives on an address of its own, apart from Nod,
 // so that nothing that could ever go wrong in Nod's pages can reach it. What it knows and does is people/desk.js.
 import { file, noted, ping } from "../../../people/alerts.js"; import { drain, identity, known, phone } from "../../../people/push.js";
-import { rating, talk, write } from "../../../people/folk.js"; import { everyone, mail, self, some, SOME } from "../../../people/nod.js"; import { forget, health, mark, setMark, today, wayBack } from "../../../people/desk.js";
+import { fetchOne } from "../../../people/chat.js"; import { rating, talk, write } from "../../../people/folk.js"; import { everyone, mail, self, some, SOME } from "../../../people/nod.js"; import { forget, health, mark, setMark, today, wayBack } from "../../../people/desk.js";
 const DAY = 864e5, now = () => Date.now(), KEY = /^[0-9a-f]{64}$/, LONG = 60 * DAY;
 class No extends Error { constructor(status, text) { super(text); this.status = status; } }
 const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join(""), random = (n) => hex(crypto.getRandomValues(new Uint8Array(n))), sha = async (s) => hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
@@ -61,10 +61,12 @@ const OWNER = {
   },
   // what people wrote to Nod, and answering as Nod. A message from Nod to everybody lands in each one's messages, with an alert
   "GET mail": async ({ env }) => ({ mail: await mail(env.DB) }),
-  "GET talk": async ({ env, arg }) => { const u = await find(env.DB, arg); return { with: u.name, said: await talk(env.DB, await self(env.DB), u.id) }; },
+  "GET talk": async ({ env, arg }) => { const u = await find(env.DB, arg); return { with: u.name, said: (await talk(env.DB, await self(env.DB), u.id)).said }; },
+  // a voice note or a photo somebody sent to Nod, and only to Nod
+  "GET media": async ({ env, arg }) => { const m = await fetchOne(env.DB, await self(env.DB), arg); if (!m?.data) throw new No(404, "It's gone"); return { type: m.type, data: m.data }; },
   "POST answer": async ({ env, body, soon }) => {
     const u = await find(env.DB, body.name), text = String(body.text ?? "").trim().slice(0, 500), id = await self(env.DB); if (!text) throw new No(400, "Write something first");
-    await write(env.DB, id, u.id, text); await ping(env, u.id, { title: "nod", body: text.length > 120 ? `${text.slice(0, 117)}...` : text, url: "/#/chat/nod", tag: "chat-nod", from: "nod" }); soon(drain(env, 10, true)); return { said: await talk(env.DB, id, u.id) };
+    await write(env.DB, id, u.id, text); await ping(env, u.id, { title: "nod", body: text.length > 120 ? `${text.slice(0, 117)}...` : text, url: "/#/chat/nod", tag: "chat-nod", from: "nod" }); soon(drain(env, 10, true)); return { said: (await talk(env.DB, id, u.id)).said };
   },
   "POST everyone": async ({ env, body, soon }) => {
     const text = String(body.text ?? "").replace(/\r/g, "").trim().slice(0, 500), at = now(); if (text.length < 2) throw new No(400, "Write something first"); await calm(env.DB, "desk everyone", 8, DAY, "Eight a day is plenty. Try again tomorrow.");

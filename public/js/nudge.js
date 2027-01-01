@@ -21,18 +21,18 @@ export function appHTML(install, asking) {
   const no = asking ? later : "", x = `${shut}<img class="app" src="/icon.svg" alt="">`;
   if (phoneOS === "ios") return `${x}<h1>Nod on your iPhone</h1>${asking ? `<p class="quiet">One tap to open, and it can tell you when your slip lands.</p>` : ""}<ol><li>Open this page in Safari</li><li>Tap Share</li><li>Tap Add to Home Screen</li></ol>${no}`;
   // inside WhatsApp, Instagram or TikTok nothing can be installed and no alert arrives: first out of there
-  if (phoneOS === "android") return `${x}<h1>Put Nod on your phone</h1><p class="quiet">Free, and smaller than a photo.</p>${why([["today", "Opens at once", "It lives on your phone, not in the browser"], ["bell", "Know when your slip lands", "Alerts as each match comes in"], ["people", "Climb with your friends", "See every step the moment it lands"]])}${boxed ? `<a class="btn" href="${chrome()}">Open in Chrome to install</a><a class="btn quiet" href="/nod.apk" download>Download the file</a>` : install ? `<button class="btn" data-do="install">Install</button><div class="links"><a class="link" href="/nod.apk" download>Download the file instead</a></div>` : `<a class="btn" href="/nod.apk" download>Download</a>`}${no}`;
+  if (phoneOS === "android") return `${x}<h1>Put Nod on your phone</h1><p class="quiet">Free, and smaller than a photo.</p>${why([["today", "Opens at once", "It lives on your phone, not in the browser"], ["bell", "Know when your slip lands", "Alerts from Nod itself. Answer a message without opening it"], ["people", "Climb with your friends", "See every step the moment it lands"]])}${boxed ? `<a class="btn" href="${chrome()}">Open in Chrome to install</a><a class="btn quiet" href="/nod.apk" download>Download the file</a>` : install ? `<button class="btn" data-do="install">Install</button><div class="links"><a class="link" href="/nod.apk" download>Download the file instead</a></div>` : `<a class="btn" href="/nod.apk" download>Download</a>`}${no}`;
   return `${shut}<img class="qr" src="/qr.svg" alt="A code for nodpicks.pages.dev"><h1>Scan with your phone</h1><p class="quiet">It opens Nod there, ready to download on Android.</p><a class="btn quiet" href="/nod.apk" download>Download the file here</a>`;
 }
 // the part where people get lost: the file is there, and now what
 export const steps = () => `${shut}<img class="app" src="/icon.svg" alt=""><h1>Now install it</h1><ol><li>Open Nod.apk when it's down, from your notifications or Downloads</li><li>If your phone asks, allow your browser to install apps</li><li>Tap Install, then Open</li></ol><p class="fine">Your phone may ask if you're sure. It does that for any app from outside the Play Store. Nothing downloading? Open nodpicks.pages.dev in Chrome and try there.</p><button class="btn quiet" data-do="shut">Got it</button>`;
 
 // what is new, said once to whoever knew Nod before it. Change NEWS and the words, and it is said again.
-const NEWS = 7; export const known = () => store.set("news", NEWS);
+const NEWS = 8; export const known = () => store.set("news", NEWS);
 export function news() {
   if (store.get("news", 0) >= NEWS) return ""; known(); spoke();
-  store.set("marks", ["build", "card"]);
-  return `${shut}<h1>New in Nod</h1>${why([["today", "You against Nod", "Call five scores a day. Beat it and tell everybody"], ["card", "Open any match", "The score Nod sees, why, the players and every market"], ["people", "Ask a friend", "Hold any pick and send it: what do you think about this?"], ["tailor", "Mix, and your own cut", "All sports at once. Or type 10 x 1.30 in the globe"]])}<button class="btn" data-do="shut">Let me see</button><div class="links"><button class="link" data-do="guide">Show me round</button></div>`;
+  store.set("marks", ["people"]);
+  return `${shut}<h1>New in Nod</h1>${why([["micOn", "Voice notes", "Tap the mic in any chat and talk. Photos, stickers and polls too"], ["palette", "Your chats, your way", "Colours, backgrounds, bubbles, even your own photo"], ["people", "Groups with a face", "A picture, helpers, call somebody by @name"], ["today", "Nothing leaves early", "Yesterday's picks stay until their matches end"]])}<a class="btn" href="#/chats">Open my chats</a><div class="links"><button class="link" data-do="guide">Show me round</button></div>`;
 }
 
 /* ---------- when ---------- */

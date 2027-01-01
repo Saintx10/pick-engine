@@ -3,7 +3,7 @@
 // which picks with what has just been learned (and waits for it if it must).
 // Every 15 minutes: a match about to start gets its final look. Every half hour while a match has just ended or is about to begin:
 // results and fresh prices. In the quiet hours, prices every two hours.
-// Every 5 minutes: a knock on the profile server (functions/api, "tick"), which marks slips and sends the alerts. If the owner asked
+// Every 2 minutes: a knock on the profile server (functions/api, "tick"), which marks slips and sends the alerts. If the owner asked
 // for prices and results to be read now (the owner's app, desk/), the answer says so.
 // Needs the secret GH_TOKEN (allowed to start this project's Actions), already set on this worker.
 const REPO = "Saintx10/pick-engine";
@@ -39,7 +39,7 @@ export default {
   async scheduled(event, env) {
     if (event.cron === "10 23 * * *") return start(env, "brain.yml");
     if (event.cron === "45 6 * * *") return start(env, "brain.yml");
-    if (event.cron === "*/5 * * * *") {
+    if (event.cron === "*/2 * * * *") {
       let wake = false;
       for (let i = 0, sent = 99; i < 10 && sent >= 30; i++) {           // a morning with many phones takes more than one knock
         const r = await fetch("https://nodpicks.pages.dev/api/tick"); if (!r.ok) throw new Error(`tick: ${r.status}`);

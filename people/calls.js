@@ -31,11 +31,12 @@ export async function page(env, me) {
     const g = await five(env, d), mine = me ? await all(env.DB, "SELECT game, h, a, pts FROM calls WHERE user = ? AND day = ?", me, d) : [], n = Object.fromEntries((await all(env.DB, "SELECT game, count(*) n FROM calls WHERE day = ? GROUP BY game", d)).map((r) => [r.game, r.n]));
     return g.map(({ nod, ...x }) => { const m = mine.find((c) => c.game === x.id), on = Date.parse(x.ko) <= t; return { ...x, n: n[x.id] || 0, ...(m ? { mine: [m.h, m.a], pts: m.pts } : {}), ...(m || on ? { nod, ...(x.final ? { nodPts: points(x.sport, nod, x.final) } : {}) } : {}) }; });
   };
-  return { day, games: await show(day), before: await show(was), table: await table(env, me, day) };
+  // the last day's five stay until the last of them has ended; only then are the new ones shown
+  const last = await show(was), left = last.some((g) => !g.final && !g.off && t - Date.parse(g.ko) < 6 * HOUR); return { day, ...(left ? { hold: 1, games: last, before: [] } : { games: await show(day), before: last }), table: await table(env, me, day) };
 }
 export async function call(env, me, game, h, a) {
-  const g = (await five(env)).find((x) => x.id === game), n = [h, a].map((x) => Math.trunc(+x)); if (!g) return "That match isn't one of today's five"; if (Date.parse(g.ko) <= now()) return "It has kicked off"; if (n.some((x) => !(x >= 0 && x <= 250))) return "That's not a score"; if (n[0] === n[1] && !["football", "rugby"].includes(g.sport)) return "This one can't end level";
-  await run(env.DB, "INSERT INTO calls (user, day, game, h, a, made) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (user, day, game) DO UPDATE SET h = excluded.h, a = excluded.a, made = excluded.made WHERE calls.pts IS NULL", me, lagos(), game, ...n, now()); return "";
+  const was = lagos(now() - DAY), old = (await five(env, was)).find((x) => x.id === game), g = old || (await five(env)).find((x) => x.id === game), n = [h, a].map((x) => Math.trunc(+x)); if (!g) return "That match isn't one of today's five"; if (Date.parse(g.ko) <= now()) return "It has kicked off"; if (n.some((x) => !(x >= 0 && x <= 250))) return "That's not a score"; if (n[0] === n[1] && !["football", "rugby"].includes(g.sport)) return "This one can't end level";
+  await run(env.DB, "INSERT INTO calls (user, day, game, h, a, made) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (user, day, game) DO UPDATE SET h = excluded.h, a = excluded.a, made = excluded.made WHERE calls.pts IS NULL", me, old ? was : lagos(), game, ...n, now()); return "";
 }
 // how they ended, and the points for it
 export async function settleCalls(env) {

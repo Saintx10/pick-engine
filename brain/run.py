@@ -16,7 +16,7 @@ import json
 import re
 import urllib.error
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 import numpy as np
@@ -457,11 +457,24 @@ def shown(r: dict) -> dict:
     return r
 
 
+def last_night(day: str, picks: list[dict]) -> tuple[dict, list[dict]]:
+    """Nothing of a day makes way for the next one before its own matches are over: yesterday's One Fifty and Six, and every match of yesterday that is still
+    to start or being played, stay on the card. The app changes them over by itself, each at its own time (public/js/screens.js, daily)"""
+    was = (pd.Timestamp(day) - pd.Timedelta(days=1)).date().isoformat()
+    f, rows, now = page(was).get("features") or {}, whole(was), datetime.now(TZ)
+    left = {r["id"] for r in rows if not r["final"] and r["result"] != "void" and datetime.fromisoformat(r["kickoff"]) > now - timedelta(hours=9)}
+    here, six, fifty = {r["id"] for r in picks}, f.get("six") or [], f.get("fifty")
+    keep = {"six": six if left & {z["id"] for z in six} else [], "fifty": fifty if fifty and left & {z["id"] for z in fifty["legs"]} else None}
+    need = left | {z["id"] for z in keep["six"] + ((keep["fifty"] or {}).get("legs") or [])}
+    return {"day": was, **keep}, [r for r in rows if r["id"] in need and r["id"] not in here]
+
+
 def publish(day: str) -> None:
     """What the app reads. board.json: today and tonight. results.json: every pick ever made, landed or not."""
     PUBLIC.mkdir(exist_ok=True)
     write = lambda name, x: (PUBLIC / name).write_text(json.dumps(x, ensure_ascii=False, separators=(",", ":")))
     doc, picks = page(day), whole(day)
+    before, still = last_night(day, picks); picks = sorted(picks + still, key=lambda r: (r["kickoff"], r["id"]))
     dark = json.loads(BADGES.read_text()) if BADGES.exists() else {}
     hide = ("club_h", "club_a", "standing", "usual", "chance", "chances", "learned", "agree", "own_eyes", "side_h", "side_a", "before", "picked_before")
     names = json.loads(K.CATALOGUE.read_text())["markets"]
@@ -469,7 +482,7 @@ def publish(day: str) -> None:
     said = {(r["sport"], z) for r in picks for z in [r["market"]["id"], *(c["market"][0] for c in r.get("claims") or [])]}
     other = {p.stem.split("_")[0]: json.loads(p.read_text())["markets"] for p in sorted(tonight.G.HOLD.glob("*_markets.json"))}
     write("board.json", {"day": day, "markets": {i: names[i]["name"] for i in sorted(used, key=int) if i in names} | {f"{s}:{i}": other[s][i]["name"] for s, i in sorted(said) if i in other.get(s, {})},
-                         "made": doc["made"], "priced": max([x for x in (doc.get("priced"), doc["made"], tonight.read(day).get("priced"), tonight.read(after(day)).get("priced")) if x], default=None), "features": doc.get("features") or {},
+                         "made": doc["made"], "priced": max([x for x in (doc.get("priced"), doc["made"], tonight.read(day).get("priced"), tonight.read(after(day)).get("priced")) if x], default=None), "features": doc.get("features") or {}, "before": before,
                          "picks": [{**shown({k: v for k, v in r.items() if k not in hide}), "logo_h": small(r.get("logo_h"), dark), "logo_a": small(r.get("logo_a"), dark)} for r in picks]})
     days, brief = [], lambda r: {"id": r["id"], "sport": r["sport"], "kickoff": r["kickoff"], "home": r["home"], "away": r["away"], "logo_h": small(r.get("logo_h"), dark), "logo_a": small(r.get("logo_a"), dark), "league": r["league"], **({"score": r["score"]} if r.get("score") else {}), "bet": r["bet"], "say": r["pick"], "odds": r.get("odds_made") or r["odds"], "final": r["final"], "result": r["result"]}
     held = sorted({p.stem for f in (PICKS, tonight.PICKS) for p in f.glob("20*.json")}, reverse=True)

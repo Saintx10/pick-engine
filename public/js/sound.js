@@ -4,13 +4,14 @@
 import { store } from "./ui.js";
 import { tune, moodOf, nameOf, MANY, MOODS } from "./tunes.js";
 
-const MUSIC = .14, TAPS = .16, RATE = 24000, LONG = 150;                                    // how loud; and how many seconds a piece stays, at least
+const MUSIC = .19, TAPS = .16, RATE = 24000, LONG = 150;                                    // how loud; and how many seconds a piece stays, at least
 export const sound = () => ({ music: true, taps: true, mood: "all", ...store.get("sound", {}) }), any = () => { const s = sound(); return s.music || s.taps; };
 export const loved = () => store.get("loved", []);
 let ctx = null, bed = null, touch = null, playing = null, turn = 0, ahead = null;
 
 /* ---------- the music ---------- */
 const rest = () => new Promise((r) => setTimeout(r, 12));
+let leaving = false; const stuck = []; addEventListener("pagehide", () => { leaving = true; }); addEventListener("pageshow", () => { leaving = false; for (const f of stuck.splice(0)) f(); });
 // one piece, from what is written to what is heard: eight chords of four bars that breathe, a bass, a voice, maybe a soft drum or the weather, all in one room
 async function make(n) {
   const { beat, chords, notes, bass, kick = [], brush = [], shake = [], voice, air: around, swing, cut, room: big, pad } = tune(n), bar = beat * 4, L = bar * 4 * chords.length, tail = 5, o = new OfflineAudioContext(2, Math.ceil((L + tail) * RATE), RATE);
@@ -38,6 +39,8 @@ async function make(n) {
     g.gain.setValueAtTime(0, 0); g.gain.linearRampToValueAtTime(v, tail - 1); if (around === "sea") for (let t = tail; t < L - 4; t += 9) { g.gain.linearRampToValueAtTime(v * 1.8, t + 3.5); g.gain.linearRampToValueAtTime(v * .6, Math.min(L - .1, t + 8.5)); } g.gain.linearRampToValueAtTime(v, L); g.gain.linearRampToValueAtTime(0, L + tail - 1);
     x.connect(f); f.connect(g); g.connect(dry); x.start(0); x.stop(end); if (around !== "sea") for (let t = .3; t < L; t += .11 + Math.random() * .5) dust(t, around === "rain" ? 2500 + Math.random() * 2500 : 1800, .004, .03 + Math.random() * .03, Math.random() * 1.6 - .8);
   }
+  // written in short stretches: a page that is being left doesn't have to wait for the whole piece
+  if (o.suspend) for (let t = 3; t < end; t += 3) o.suspend(t).then(() => (leaving ? stuck.push(() => o.resume()) : o.resume())).catch(() => {});
   await rest(); const all = await o.startRendering(), len = Math.round(L * RATE), out = ctx.createBuffer(2, len, RATE); let top = 0, sum = 0;
   for (let c = 0; c < 2; c++) { await rest(); const s = all.getChannelData(c), d = out.getChannelData(c); d.set(s.subarray(0, len)); for (let i = len; i < s.length; i++) d[i - len] += s[i]; for (let i = 0; i < len; i++) { const v = d[i] < 0 ? -d[i] : d[i]; if (v > top) top = v; sum += v * v; } }      // the end rings on into the beginning: no seam
   const g = Math.min(.95 / top, .13 / Math.sqrt(sum / (2 * len))); for (let c = 0; c < 2; c++) { const d = out.getChannelData(c); for (let i = 0; i < len; i++) d[i] *= g; } return out;      // all as loud as each other
@@ -56,9 +59,11 @@ const swap = async (n = ahead?.n ?? choose(), quick) => {
 };
 // it changes by itself: the next is written while this one still plays
 setInterval(() => { if (!playing || ctx?.state !== "running" || !sound().music) return; const left = playing.over - ctx.currentTime; if (left < 25 && !ahead) { const n = choose(); ahead = { n, b: make(n) }; ahead.b.catch(() => { ahead = null; }); } if (left <= 0) { playing.over = Infinity; swap(ahead?.n); } }, 1000);
+// a voice note is being recorded or listened to: the music waits
+let low = false; export const duck = (on) => { low = on; if (ctx) music(any()); };
 async function music(on) {
   if (!ctx) return; const up = on && sound().music; if (up && !playing) await swap(); if (up !== (any() && sound().music)) return;
-  fade(bed, up ? MUSIC : 0, up ? (bed.gain.value > .01 ? .4 : 3.5) : .4);
+  fade(bed, up && !low ? MUSIC : 0, up ? (bed.gain.value > .01 ? .4 : 3.5) : .4);
 }
 export const now = () => (playing ? { n: playing.n, name: nameOf(playing.n), mood: moodOf(playing.n), loved: loved().includes(playing.n) } : null);
 export async function next(n) { if (!sound().music) await set({ music: true }); if (await wake()) { await swap(n, true); music(true); } }

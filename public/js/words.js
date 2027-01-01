@@ -254,6 +254,7 @@ Climb like you have nothing to prove and a flask of tea.
 Goats do this with no thumbs.`,
 };
 const pack = Object.fromEntries(Object.entries(L).map(([k, t]) => [k, t.split("\n").map((x) => x.trim()).filter(Boolean)]));
+export const lines = (kind) => pack[kind];
 export const size = Object.values(pack).reduce((a, l) => a + l.length, 0);
 // the next line of a kind. What has been said is remembered on the phone, so the pack is dealt to the end before it is shuffled again
 export function word(kind) {

@@ -103,6 +103,7 @@ export const store = {
 };
 pics = store.get("pics", {});
 export async function share(title, text, url) {
+  if (window.NodApp) return window.NodApp.postMessage(JSON.stringify({ do: "share", text: `${text}\n${url}` }));
   if (navigator.share) { try { await navigator.share({ title, text, url }); return; } catch (e) { if (e.name === "AbortError") return; } }
   try { await navigator.clipboard.writeText(`${text}\n${url}`); toast("Copied"); } catch { toast("Can't copy here. Take a screenshot."); }
 }

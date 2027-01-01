@@ -1,15 +1,19 @@
 plugins { id "com.android.application" }
-def host = "nodpicks.pages.dev"
 android {
-  namespace "app.nod.picks"
+  namespace "app.nod"
   compileSdk 35
-  defaultConfig {
-    applicationId "app.nod.picks"; minSdk 23; targetSdk 35; versionCode 4; versionName "4.0"
-    manifestPlaceholders = [host: host]
-    resValue "string", "url", "https://$host/#/today"
-    resValue "string", "statements", '[{\\"relation\\": [\\"delegate_permission/common.handle_all_urls\\"], \\"target\\": {\\"namespace\\": \\"web\\", \\"site\\": \\"https://' + host + '\\"}}]'
-  }
+  defaultConfig { applicationId "app.nod"; minSdk 24; targetSdk 35; versionCode 10; versionName "5.0"; manifestPlaceholders = [host: "nodpicks.pages.dev"]; buildConfigField "String", "HOST", '"nodpicks.pages.dev"' }
+  buildFeatures { buildConfig true }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
   lint { checkReleaseBuilds false }
-  buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile("proguard-android-optimize.txt") } }
+  // the key and its word stay on the builder's machine: key.txt and nod.keystore are never committed
+  def word = file("../key.txt"); if (word.exists()) signingConfigs { ours { storeFile file("../nod.keystore"); storePassword word.text.trim(); keyAlias "nod"; keyPassword word.text.trim() } }
+  buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"); signingConfig word.exists() ? signingConfigs.ours : signingConfigs.debug } }
 }
-dependencies { implementation "com.google.androidbrowserhelper:androidbrowserhelper:2.5.0" }
+dependencies {
+  implementation "androidx.core:core:1.15.0"
+  implementation "androidx.core:core-splashscreen:1.0.1"
+  implementation "androidx.webkit:webkit:1.12.1"
+  // alerts straight from Google's service on the phone to this app, with the key the server already has: no browser in between, and no Firebase account
+  implementation "org.unifiedpush.android:embedded-fcm-distributor:3.1.0"
+}

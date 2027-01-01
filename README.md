@@ -67,8 +67,9 @@ Plain files in `public/`, nothing to build. Installs on a phone and opens from t
 | Tailor | say the odds you want, and one sport or a mix of them all (Climb asks too), and the surest slip that comes to it is cut from what the brain stands behind, on the phone. If you want a say in it: exactly so many matches, about these odds from each one, or both ("10 x 1.30" can be typed), the only way a match under 1.30 gets on (`public/js/tailor.js`) |
 | Climb | a plan for a stake: so much, at such odds, for so many steps. It makes each step's slip, follows it, and works the next one out from what really came back (`public/js/climb.js`) |
 | Climb together | any number of people on one climb, also one that is already on its way: they are asked, say yes or no (or come in by a link), see every step, and any of them can stake the next one (`public/js/rope.js`; the server's side is `people/climbs.js`; the sums both use are `public/js/ladder.js`) |
-| People | everybody's slips, who picks best, following, nods, ratings out of 10, messages to anybody, answered one by one and with a reaction (`public/js/people.js`; the server's side is `people/folk.js`) |
-| Groups | friends in one conversation, sharing slips and booking codes. Only people who follow you can be added; anyone else comes in by the link (`public/js/group.js`; the server's side is `people/group.js`) |
+| People | everybody's slips, who picks best, following, nods, ratings out of 10 (`public/js/people.js`; the server's side is `people/folk.js`) |
+| Chats | the list (find, pin, mute, put away, drafts) and a conversation: words, voice notes, photos, stickers, polls, slips, codes; answer, react, change, pass on, save, pin, fade; who is here and typing (`public/js/chat.js`, `voice.js`, `stickers.js`; the server's side is `people/chat.js`). How a chat looks is each person's own (`chatlook.js`). Voice notes and photos live in `media`, ninety days or until there is no more room |
+| Groups | friends in one conversation, sharing slips and booking codes. Only people who follow you can be added; anyone else comes in by the link. A picture, a few words on what it is, helpers, and a switch for who may write (`public/js/group.js`; the server's side is `people/group.js`) |
 | Sound | very quiet music that changes by itself (4,096 pieces, each written on the phone from its own number: `public/js/tunes.js`) and small sounds under the finger, made on the phone from sums, off with one button (`public/js/sound.js`) |
 | You | a profile (optional): your rating, what happened while you were away, alerts; light or dark, six themes; your picture (made small on the phone, kept in `pics`) and your name (once a week; the old one stays yours for sixty days, in `olds`); the tour of the real app (`public/js/me.js`, `look.js`, `guide.js`) |
 | What just happened | while Nod is open, a message or a result drops from the top and can be answered there (`public/js/island.js`) |
@@ -80,8 +81,13 @@ People: the server is `functions/api/[[path]].js` on Cloudflare Pages, the data 
 password, nothing else; the password is stretched on the phone and never sent. Slips are built from Nod's own card, so nobody can make up a price, and only
 those made before kick-off are shown or counted. Colours are tokens at the top of `public/app.css`: a theme may tint anything but green, red and grey.
 Icons are Phosphor's and the rolling number is NumberFlow (both MIT). Badges belong to their clubs and are shown straight from ESPN's pages, never kept here. To add a feature: one entry in the list at the bottom of `public/js/screens.js`.
-The Android app (`android/`, built as `public/nod.apk`) is a thin shell that opens the site full screen, so it is never out of date. It must be
-signed with the same key every time; the key is not in here. The site vouches for it in `public/.well-known/assetlinks.json`.
+The Android app (`android/`, built as `public/nod.apk`) shows the site on the whole screen without a browser, and does what only an app can: alerts that
+are Nod's own (Google's service on the phone hands them straight to it, closed with a key only that phone has; `Alerts.java`, `Box.java`), answered without
+opening it, the microphone, pictures, the back button. `public/js/phone.js` is the page's side of it. Until version 4 it was the browser in a frame (package
+`app.nod.picks`); `public/js/move.js` brings a profile over from there. It must be signed with the same key every time; the key is not in here. The site vouches for
+both in `public/.well-known/assetlinks.json`. `.github/workflows/app.yml` tries a build on a phone that isn't there.
+Whatever belongs to a day (One Fifty, The Six, the matches, You against Nod) stays until its own matches are over; only then the next day's takes its place (`before` in board.json).
+Every morning from eight Nod writes to everybody what is up (`letter` in `people/alerts.js`). The server looks at everything that waits every two minutes.
 Prices come from Football.com's public pages, which carry the same prices as SportyBet; each is matched by the exact market, line and side.
 
 ## Who is missing

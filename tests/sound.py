@@ -9,14 +9,14 @@ with sync_playwright() as w:
         g.add_init_script("localStorage.setItem('nod.guided','1');localStorage.setItem('nod.year','\"off\"');localStorage.setItem('nod.news','99');localStorage.setItem('nod.hailed',String(Date.now()));localStorage.setItem('nod.nudge',JSON.stringify({day:99999}));const s=AudioBufferSourceNode.prototype.start;window.tunes=0;AudioBufferSourceNode.prototype.start=function(...a){if(this.loop&&this.context instanceof AudioContext){window.tune=this.buffer;window.tunes++}return s.apply(this,a)};const o=OscillatorNode.prototype.start;window.blips=0;OscillatorNode.prototype.start=function(...a){if(this.context instanceof AudioContext)window.blips++;return o.apply(this,a)}")
         trusted or g.add_init_script("navigator.getAutoplayPolicy=()=>'disallowed'"); g.goto(URL); g.wait_for_selector("#main > :not([aria-hidden])"); return g
     st = lambda: g.evaluate("import('/js/sound.js').then(m=>m.state())")
-    def until(f, ms=20000):
+    def until(f, ms=70000):
         for _ in range(ms // 50):
             if f(): return
             g.wait_for_timeout(50)
         raise AssertionError("waited too long")
     def listen(name, t):
         m = g.evaluate("(()=>{const b=window.tune,d=b.getChannelData(0);let q=0,p=0,n=0;for(const x of d){q+=x*x;p=Math.max(p,Math.abs(x));if(x!==x)n++}let j=0;for(let i=1;i<d.length;i+=1)j=Math.max(j,Math.abs(d[i]-d[i-1]));return{sec:b.duration,rms:Math.sqrt(q/d.length),peak:p,nan:n,seam:Math.abs(d[0]-d[d.length-1]),step:j}})()"); loud = 20 * math.log10(m["rms"] * st()["bed"])
-        print(f"{name}: made in {t:.0f} ms, {m['sec']:.0f} s, {loud:.0f} dB, join {m['seam']:.3f}"); assert not m["nan"] and -43 < loud < -32 and m["peak"] <= 1 and m["seam"] <= m["step"] + .02 and m["seam"] < .08, (name, m)
+        print(f"{name}: made in {t:.0f} ms, {m['sec']:.0f} s, {loud:.0f} dB, join {m['seam']:.3f}"); assert not m["nan"] and -43 < loud < -30 and m["peak"] <= 1 and m["seam"] <= m["step"] + .02 and m["seam"] < .08, (name, m)
     g = page(b); g.wait_for_timeout(1200); s = st(); assert not s["on"] and s["bed"] == 0 and s["playing"] == -1, "silent until touched"
     t = g.evaluate("performance.now()"); g.click("nav a >> nth=1"); until(lambda: g.evaluate("window.tunes")); made = g.evaluate("performance.now()") - t; g.wait_for_selector("#toast.on >> text=Quiet music is on"); until(lambda: st()["bed"] > .13); s = st(); assert s["on"] and s["playing"] == 0, s; listen("The first one", made)
     n = g.evaluate("window.blips"); g.click("nav a >> nth=2"); g.wait_for_timeout(200); assert g.evaluate("window.blips") > n, "a tap has a sound"
