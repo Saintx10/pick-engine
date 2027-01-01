@@ -44,7 +44,12 @@ def main():
     p("location.hash='#/you'"); p.until("document.querySelector('[data-do=ask-join]')"); p("document.querySelector('.pitch [data-do=ask-join]').click()"); p(f"document.querySelector('#name').value={json.dumps(ANN)};document.querySelector('#pass').value={json.dumps(WORD)};document.querySelector('#sheet form .btn').click()"); p.until("document.querySelector('.who h1')"); time.sleep(2); p("document.querySelectorAll('dialog[open]').forEach((d) => d.close())"); snap("you")
     try:
         # alerts: the phone says yes, Google gives an address, the server keeps it
-        adb("shell", "pm", "grant", "app.nod", "android.permission.POST_NOTIFICATIONS"); adb("shell", "pm", "grant", "app.nod", "android.permission.RECORD_AUDIO"); p("import('/js/phone.js').then((m) => m.look())"); ok = p("import('/js/alerts.js').then((m) => m.turnOn())"); at = p("import('/js/phone.js').then((m) => m.state.sub?.endpoint || '')"); print("alerts", ok, at[:60]); snap("alerts")
+        adb("shell", "pm", "grant", "app.nod", "android.permission.POST_NOTIFICATIONS"); adb("shell", "pm", "grant", "app.nod", "android.permission.RECORD_AUDIO"); p("import('/js/phone.js').then((m) => m.look())"); ok = False
+        for _ in range(6):                                 # a phone that has only just been switched on needs a moment
+            ok = p("import('/js/alerts.js').then((m) => m.turnOn())")
+            if ok: break
+            print("not yet:", p("document.querySelector('#toast').innerText")); time.sleep(20)
+        at = p("import('/js/phone.js').then((m) => m.state.sub?.endpoint || '')"); print("alerts", ok, at[:60]); snap("alerts")
         # the microphone
         print("mic", p("navigator.mediaDevices.getUserMedia({audio:true}).then((s) => { s.getTracks().forEach((t) => t.stop()); return 'heard'; }, (e) => e.name)")); print("insets", p("JSON.stringify([innerWidth, innerHeight])"))
         # back closes a sheet, then a page, then steps aside
@@ -75,7 +80,7 @@ def main():
     finally:
         try: print("bye ann", p(f"fetch('/api/delete',{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify({{key:'{key(ANN)}'}})}}).then((r) => r.status)"))
         except Exception as e: print("ann stays:", e)
-        print("bye bob", say("delete", {"key": key(BOB)})[0]); (OUT / "log.txt").write_text(adb("logcat", "-d", "-t", "4000"))
+        print("bye bob", say("delete", {"key": key(BOB)})[0]); (OUT / "log.txt").write_text(adb("logcat", "-d", "-t", "20000"))
     print(adb("uninstall", "app.nod")); print(adb("install", "android/app/build/outputs/apk/release/app-release.apk")); adb("shell", "am", "start", "-W", "-n", "app.nod/.Main"); time.sleep(9); snap("release"); assert adb("shell", "pidof", "app.nod").strip(), "the small one fell over"; print("the app: everything works")
 
 
