@@ -138,7 +138,7 @@ export async function daily(env, t = now()) {
   }
   // five scores to call: before the first of them begins
   if (m.call !== day && h >= 11 && h < 19 && here) {
-    const g = (await Calls.five(env, day)).filter((x) => Date.parse(x.ko) > t + 25 * 6e4); if (g.length >= 2 && await once(env, "call", day)) return say(put(env, { tag: "call", title: "You against Nod", body: `Call the score of ${g[0].home} v ${g[0].away} and ${many(g.length - 1, "more")}. Nod has called them too.`, url: "/#/calls" }, N));
+    const g = (await Calls.five(env, day)).filter((x) => Date.parse(x.ko) > t + 25 * 6e4); if (g.length >= 2 && await once(env, "call", day)) return say(put(env, { tag: "call", title: "You against Nod", body: `Call the score of ${g[0].home} v ${g[0].away} and ${many(g.length - 1, "more", "more")}. Nod has called them too.`, url: "/#/calls" }, N));
   }
   // something to do, another one each day; every third day whoever has no profile is asked to make one instead
   if (m.idea !== day && h >= 13 && h < 16 && here && b.picks.length) {
