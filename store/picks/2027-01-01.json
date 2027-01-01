@@ -93,7 +93,8 @@
       "Under 2.5"
      ],
      "odds": 1.1,
-     "weight": 103
+     "weight": 103,
+     "result": "won"
     },
     {
      "bet": "cards_over25",
@@ -105,7 +106,8 @@
       "Over 2.5"
      ],
      "odds": 1.12,
-     "weight": 288
+     "weight": 288,
+     "result": "won"
     },
     {
      "bet": "h2_draw_away",
@@ -117,7 +119,8 @@
       "Draw or Away"
      ],
      "odds": 1.31,
-     "weight": 330
+     "weight": 330,
+     "result": "won"
     },
     {
      "bet": "away_corners_over35",
@@ -129,7 +132,8 @@
       "Over 3.5"
      ],
      "odds": 1.2,
-     "weight": 352
+     "weight": 352,
+     "result": "won"
     },
     {
      "bet": "home_under15",
@@ -141,7 +145,8 @@
       "Under 1.5"
      ],
      "odds": 1.43,
-     "weight": 421
+     "weight": 421,
+     "result": "lost"
     },
     {
      "bet": "draw_away",
@@ -153,7 +158,8 @@
       "Draw or Away"
      ],
      "odds": 1.33,
-     "weight": 421
+     "weight": 421,
+     "result": "lost"
     },
     {
      "bet": "h1_under15",
@@ -165,7 +171,8 @@
       "Under 1.5"
      ],
      "odds": 1.44,
-     "weight": 445
+     "weight": 445,
+     "result": "lost"
     },
     {
      "bet": "home_cards_over15",
@@ -177,7 +184,8 @@
       "Over 1.5"
      ],
      "odds": 1.32,
-     "weight": 470
+     "weight": 470,
+     "result": "won"
     },
     {
      "bet": "away_corners_over45",
@@ -189,7 +197,8 @@
       "Over 4.5"
      ],
      "odds": 1.42,
-     "weight": 516
+     "weight": 516,
+     "result": "won"
     },
     {
      "bet": "cards_over35",
@@ -201,7 +210,8 @@
       "Over 3.5"
      ],
      "odds": 1.35,
-     "weight": 521
+     "weight": 521,
+     "result": "won"
     },
     {
      "bet": "home_corners_under55",
@@ -213,7 +223,8 @@
       "Under 5.5"
      ],
      "odds": 1.45,
-     "weight": 604
+     "weight": 604,
+     "result": "won"
     },
     {
      "bet": "away_either",
@@ -225,7 +236,8 @@
       "Yes"
      ],
      "odds": 1.6,
-     "weight": 662
+     "weight": 662,
+     "result": "lost"
     }
    ],
    "clubs": {
@@ -307,8 +319,8 @@
     "h": "Jake Cooper",
     "a": "Mateus Mané"
    },
-   "result": null,
-   "final": null,
+   "result": "won",
+   "final": "2-0",
    "made": "2027-01-01T00:15+01:00",
    "late": {
     "stands": true,
@@ -409,7 +421,7 @@
     0,
     0
    ],
-   "odds": 1.36,
+   "odds": 1.34,
    "odds_made": 1.42,
    "why": [
     "It rates Portsmouth below the usual side in this competition (last 6 matches: won 1, drew 1, lost 4, scored 7, let in 12)",
@@ -496,7 +508,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.18,
+     "odds": 1.17,
      "weight": 309
     },
     {
@@ -508,7 +520,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.25,
+     "odds": 1.27,
      "weight": 352
     }
    ],
@@ -799,7 +811,7 @@
       "total=4.5",
       "Over 4.5"
      ],
-     "odds": 1.33,
+     "odds": 1.34,
      "weight": 470
     },
     {
@@ -871,7 +883,7 @@
       "total=4.5",
       "Under 4.5"
      ],
-     "odds": 1.57,
+     "odds": 1.6,
      "weight": 662
     }
    ],
@@ -1206,7 +1218,60 @@
    },
    "result": null,
    "final": null,
-   "made": "2027-01-01T00:15+01:00"
+   "made": "2027-01-01T00:15+01:00",
+   "late": {
+    "stands": true,
+    "now_says": "Under 3.5 goals",
+    "bet": "goals_under35",
+    "why": [
+     "The table: Derby County are 21st of 24 after 24 matches, 21 points; Blackburn Rovers are 14th of 24 after 24 matches, 32 points",
+     "It has seen many matches like this one before, and that is how they usually went"
+    ],
+    "against": [],
+    "missing": {
+     "h": [
+      {
+       "name": "Jack Robinson",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Ryan Nyambe",
+       "why": "on the bench"
+      },
+      {
+       "name": "David Ozoh",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Rhian Brewster",
+       "why": "on the bench"
+      },
+      {
+       "name": "Alex Mowatt",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Matthew Clarke",
+       "why": "not in the squad"
+      }
+     ],
+     "a": [
+      {
+       "name": "Hayden Carter",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Oladapo Afolayan",
+       "why": "on the bench"
+      },
+      {
+       "name": "Jayden Fevrier",
+       "why": "on the bench"
+      }
+     ]
+    },
+    "at": "2027-01-01T15:31+01:00"
+   }
   },
   {
    "id": "401879661",
@@ -1751,7 +1816,7 @@
     0,
     0
    ],
-   "odds": 1.3,
+   "odds": 1.27,
    "odds_made": 1.3,
    "why": [
     "Norwich City are at home",
@@ -1820,7 +1885,7 @@
       "total=2.5",
       "Under 2.5"
      ],
-     "odds": 1.06,
+     "odds": 1.05,
      "weight": 98
     },
     {
@@ -1832,7 +1897,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.21,
+     "odds": 1.19,
      "weight": 267
     },
     {
@@ -1844,7 +1909,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.3,
+     "odds": 1.27,
      "weight": 285
     },
     {
@@ -1856,7 +1921,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.18,
+     "odds": 1.17,
      "weight": 288
     },
     {
@@ -1868,7 +1933,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.19,
+     "odds": 1.18,
      "weight": 352
     },
     {
@@ -1904,7 +1969,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.36,
+     "odds": 1.33,
      "weight": 445
     },
     {
@@ -1916,7 +1981,7 @@
       "goalnr=1",
       "Home"
      ],
-     "odds": 1.55,
+     "odds": 1.52,
      "weight": 588
     }
    ],
@@ -2049,7 +2114,7 @@
     1,
     0
    ],
-   "odds": 1.33,
+   "odds": 1.31,
    "odds_made": 1.33,
    "why": [
     "It still rates Southampton above the usual side in this competition, whatever the recent results (last 6 matches: won 1, drew 1, lost 4, scored 7, let in 16)",
@@ -2113,7 +2178,7 @@
       "total=0.5",
       "Over 0.5"
      ],
-     "odds": 1.1,
+     "odds": 1.09,
      "weight": 208
     },
     {
@@ -2137,7 +2202,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.33,
+     "odds": 1.31,
      "weight": 359
     },
     {
@@ -2149,7 +2214,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.32,
+     "odds": 1.29,
      "weight": 375
     },
     {
@@ -2197,7 +2262,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.43,
+     "odds": 1.39,
      "weight": 548
     },
     {
@@ -2486,7 +2551,7 @@
       "total=5.5",
       "Under 5.5"
      ],
-     "odds": 1.16,
+     "odds": 1.17,
      "weight": 275
     },
     {
@@ -2546,7 +2611,7 @@
       "total=4.5",
       "Over 4.5"
      ],
-     "odds": 1.26,
+     "odds": 1.27,
      "weight": 382
     },
     {
@@ -2558,7 +2623,7 @@
       "total=5.5",
       "Over 5.5"
      ],
-     "odds": 1.48,
+     "odds": 1.5,
      "weight": 480
     },
     {
@@ -2570,7 +2635,7 @@
       "total=4.5",
       "Under 4.5"
      ],
-     "odds": 1.37,
+     "odds": 1.38,
      "weight": 480
     },
     {
@@ -3167,7 +3232,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.32,
+     "odds": 1.31,
      "weight": 334
     },
     {
@@ -3179,7 +3244,7 @@
       "total=5.5",
       "Under 5.5"
      ],
-     "odds": 1.25,
+     "odds": 1.26,
      "weight": 350
     },
     {
@@ -3191,7 +3256,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.34,
+     "odds": 1.33,
      "weight": 352
     },
     {
@@ -3203,7 +3268,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.36,
+     "odds": 1.37,
      "weight": 376
     },
     {
@@ -3328,7 +3393,52 @@
    },
    "result": null,
    "final": null,
-   "made": "2027-01-01T00:15+01:00"
+   "made": "2027-01-01T00:15+01:00",
+   "late": {
+    "stands": true,
+    "now_says": "West Bromwich Albion not to lose the second half",
+    "bet": "h2_home_draw",
+    "why": [
+     "West Bromwich Albion are at home",
+     "It rates West Bromwich Albion above the usual side in this competition (last 6 matches: won 2, drew 2, lost 2, scored 5, let in 8)",
+     "How West Bromwich Albion play: they allow very few shots (2nd in the league for it)",
+     "It has seen many matches like this one before, and that is how they usually went"
+    ],
+    "against": [
+     "The bookmakers are less convinced"
+    ],
+    "missing": {
+     "h": [
+      {
+       "name": "Brayann Pereira",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Jayson Molumby",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Aune Heggebo",
+       "why": "on the bench"
+      },
+      {
+       "name": "Harry Whitwell",
+       "why": "on the bench"
+      }
+     ],
+     "a": [
+      {
+       "name": "Jack McGlynn",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Luca Bombino",
+       "why": "on the bench"
+      }
+     ]
+    },
+    "at": "2027-01-01T15:31+01:00"
+   }
   },
   {
    "id": "401880564",
@@ -3810,7 +3920,7 @@
       "total=2.5",
       "Under 2.5"
      ],
-     "odds": 1.51,
+     "odds": 1.5,
      "weight": 414
     },
     {
@@ -4323,5 +4433,5 @@
    "odds": 1.53
   }
  },
- "priced": "2027-01-01T15:15+01:00"
+ "priced": "2027-01-01T15:30+01:00"
 }
