@@ -10,7 +10,7 @@ const STOPS = [
   ["today", [".hero"], "One Fifty", "The surest slip near 1.50, made fresh every day. Green is landing, red is not."],
   ["today", [".path_", ".list"], "The Six", "The six best picks of the day. Their rings light up as they land."],
   ["today", ["button.add"], "Tap a price", "It goes on your own slip at the bottom. Add more from any match, then save it."],
-  ["today", [".five_"], "You against Nod", "Five matches a day. Call the score, and see if you beat Nod's. There's a table every week."],
+  ["today", [".duel_"], "You against Nod", "Five matches a day. Call the score, and see if you beat Nod's. There's a table every week."],
   ["card", [".sports", ".search", ".list"], "Every match, one pick each", "Tap one for the score Nod sees, why, the players and every other market. Hold one to ask a friend about it."],
   ["tailor", [".ask"], "Say your odds", "Tap the globe and type any number: 3, 7.5, 120. Nod makes a slip that comes to it."],
   ["tailor", [".kinds"], "Choose the sports", "One, several, or Mix for all of them."],

@@ -1,6 +1,6 @@
-// THE ORB: the brain, as a small living light. In its world's own colours while it waits, green when the pick is good, red when it isn't, grey when it's off.
+// THE ORB: the brain, as a small living light. In its world's own colours while it waits, yellow while the match is on, green when the pick has landed, red when it missed, grey when it's off.
 // Every world has a shape for it. It nods when you touch it. Plain canvas; it stops when it's out of sight and never gets in the way of scrolling.
-const VAR = { good: "--good", bad: "--bad", off: "--off", wait: "--orb", two: "--orb2" }, pen = document.createElement("canvas").getContext("2d", { willReadFrequently: true }), GOLD = Math.PI * (3 - Math.sqrt(5)), TAU = Math.PI * 2;
+const VAR = { play: "--play", good: "--good", bad: "--bad", off: "--off", wait: "--orb", two: "--orb2" }, pen = document.createElement("canvas").getContext("2d", { willReadFrequently: true }), GOLD = Math.PI * (3 - Math.sqrt(5)), TAU = Math.PI * 2;
 
 // the world's own colours, as numbers
 const tones = () => { const c = getComputedStyle(document.documentElement); return Object.fromEntries(Object.entries(VAR).map(([k, v]) => { pen.fillStyle = "#888"; pen.fillStyle = c.getPropertyValue(v).trim(); pen.fillRect(0, 0, 1, 1); return [k, [...pen.getImageData(0, 0, 1, 1).data].slice(0, 3)]; })); };

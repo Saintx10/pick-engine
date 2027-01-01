@@ -27,7 +27,9 @@ const drafts = () => store.get("drafts", {}), draft = (key, text) => { const d =
 /* ---------- what a message says in one line ---------- */
 const WORD = { won: "Landed", lost: "Missed", void: "Void" }, TONE = { won: "good", lost: "bad", void: "off" }, SAYS = { made: "made the group", in: "joined", out: "left" };
 const event = (m) => { const who = m.mine ? "You" : esc(m.by); return m.kind === "name" ? `${who} named it ${esc(m.text)}` : m.kind === "pic" ? `${who} ${m.text ? "changed the picture" : "took the picture off"}` : m.kind === "hush" ? `${who} ${m.text ? "made it so that only those who run the group write" : "let everybody write again"}` : `${who} ${SAYS[m.kind] || ""}`; };
-const gist = (m) => (m.slip ? (m.one ? esc(m.one.say) : `a slip at ${odds(m.odds)}`) : m.voice ? `${icon.mic}Voice note, ${Voice.clock(m.voice.secs)}` : m.photo ? `${icon.image}${m.text ? esc(m.text) : "Photo"}` : m.sticker ? `Sticker: ${STICKERS[m.sticker]?.name || ""}` : m.poll ? `${icon.poll}${esc(m.poll.q)}` : m.lost ? "Something that has gone" : esc(m.text.replace(/\s+/g, " ")));
+// the same words without the stars and dashes that make them bold or slanted
+const bare = (t) => String(t ?? "").replace(/(^|[\s(])([*_~])(\S(?:[^*_~\n]*\S)?)\2(?=$|[\s).,!?])/g, "$1$3");
+const gist = (m) => (m.slip ? (m.one ? esc(m.one.say) : `a slip at ${odds(m.odds)}`) : m.voice ? `${icon.mic}Voice note, ${Voice.clock(m.voice.secs)}` : m.photo ? `${icon.image}${m.text ? esc(m.text) : "Photo"}` : m.sticker ? `Sticker: ${STICKERS[m.sticker]?.name || ""}` : m.poll ? `${icon.poll}${esc(m.poll.q)}` : m.lost ? "Something that has gone" : esc(bare(m.text).replace(/\s+/g, " ")));
 const ticks = (m) => (m.mine ? `<i class="tick__${m.seen ? " seen" : ""}" role="img" aria-label="${m.seen ? "Seen" : m.id ? "Sent" : "Sending"}">${m.id ? icon[m.seen ? "seen" : "sent"] : icon.timer}</i>` : "");
 export const line = (m) => (m.kind ? event(m) : `${m.by && !m.mine ? `${esc(m.by)}: ` : ""}${m.mine && !m.by ? ticks(m) : ""}${m.slip && m.mine ? "You sent " : ""}${gist(m)}`);
 
@@ -63,7 +65,7 @@ const about = (key) => { const c = C.list?.find((y) => keyOf(y) === key); if (!c
 // a photo: a few blurred colours until it is here
 const pic = (p) => (Voice.have(p.id) ? `<img alt="" class="here__" src="${Voice.have(p.id)}">` : `<img alt="" data-photo="${esc(p.id)}"${p.blur ? ` src="${esc(p.blur)}"` : ""}>`);
 let T = null;                                               // the conversation being drawn
-const quoted = (m) => (m.re ? `<span class="re"${m.re.gone ? "" : ` data-re="${m.re.id}"`}><b>${m.re.gone ? "" : m.re.mine ? "You" : esc(m.re.by || named(T))}</b><span>${m.re.gone ? "That message was deleted" : esc(m.re.text)}</span></span>` : "");
+const quoted = (m) => (m.re ? `<span class="re"${m.re.gone ? "" : ` data-re="${m.re.id}"`}><b>${m.re.gone ? "" : m.re.mine ? "You" : esc(m.re.by || named(T))}</b><span>${m.re.gone ? "That message was deleted" : esc(bare(m.re.text))}</span></span>` : "");
 const tag = (m) => (m.id ? ` data-m="${m.id}" tabindex="0"` : ""), foot = (m) => `<span class="at_">${m.star ? icon.saveOn : ""}${m.edited ? "changed " : ""}${m.till ? icon.timer : ""}${TIME(m.at)}${ticks(m)}</span>`, fwd = (m) => (m.fwd ? `<small class="fwd_">${icon.pass}Passed on</small>` : "");
 export const felt = (m) => (m.felt?.length ? `<span class="felt${m.mine ? " mine_" : ""}">${m.felt.map(([e, n]) => `<button data-do="feel" data-m="${m.id}" data-v="${esc(e)}" aria-pressed="${m.my === e}" aria-label="${esc(e)}, ${n}">${esc(e)}${n > 1 ? `<b>${n}</b>` : ""}</button>`).join("")}</span>` : "");
 // one pick somebody sent to ask about: the match, the pick, the price, and two quick answers

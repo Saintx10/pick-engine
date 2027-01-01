@@ -49,10 +49,13 @@ def main():
         a.click("text=Type any odds"); a.wait_for_timeout(200); z = a.locator("#dial input, .globe_ input, #odds").first; z.fill("10 x 1.30") if z.count() else None; a.keyboard.press("Enter"); a.wait_for_timeout(400); snap(a, "ten")
 
         # five scores a day: Nod's own is shown after yours
-        to(a, "#/calls"); a.wait_for_selector(".call__"); k = a.locator(".call__").count(); assert 3 <= k <= 5; assert "Nod says" not in a.inner_text("main"); c = a.locator(".call__").filter(has=a.locator("[data-do=call]")).first; f = c.locator("input")
+        to(a, "#/today"); a.click(".duel_"); a.wait_for_selector(".call__"); k = a.locator(".five_ button").count(); assert 3 <= k <= 5; assert "Nod says" not in a.inner_text("main")
+        # the last one of the five stays where it is while its score is being set
+        a.locator(".five_ button").last.click(); expect(a.locator(".five_ button").last).to_have_attribute("aria-pressed", "true"); f = a.locator(".call__ input")
         if f.count(): f.nth(0).fill("101"); f.nth(1).fill("99")
-        else: c.locator("[data-v='0+']").click()
-        a.locator("[data-do=call]").first.click(); expect(a.locator("main")).to_contain_text("Nod says"); snap(a, "called", True); a.locator("[data-do=call-again]").first.click(); expect(a.locator("[data-do=call-again]")).to_have_count(0); to(a, "#/today"); expect(a.locator("main")).to_contain_text("You against Nod"); snap(a, "today", True)
+        else: a.locator(".call__ [data-v='0+']").click(); a.locator(".call__ [data-v='0+']").click(); assert a.locator(".call__ output").first.inner_text() == "2"
+        expect(a.locator(".five_ button").last).to_have_attribute("aria-pressed", "true"); a.click("[data-do=call]"); expect(a.locator(".call__")).to_contain_text("Nod says"); snap(a, "called", True); a.click("[data-do=call-again]"); expect(a.locator("[data-do=call-again]")).to_have_count(0)
+        a.click("[data-do=call]"); a.click(".call__ [data-do=call-see]"); expect(a.locator("[data-do=call]")).to_have_count(1); to(a, "#/today"); expect(a.locator(".duel_")).to_contain_text("left to call"); snap(a, "today", True)
 
         # a word, and another one; pages turned with a finger's width of the switch
         t = a.inner_text(".word_"); a.click(".word_"); a.wait_for_timeout(400); assert a.inner_text(".word_") != t; to(a, "#/history"); a.click(".orbit_ [data-tab=nod]"); expect(a.locator(".orbit_ [aria-pressed=true]")).to_have_text("Nod's picks"); snap(a, "turned"); to(a, "#/people"); a.click(".orbit_ a[href='#/chats'], .orbit_ :text('Chats')"); a.wait_for_timeout(400); snap(a, "orbit"); chrome.close()

@@ -21,7 +21,7 @@ export const when = (p) => `${night(p) ? `${day(p.kickoff.slice(0, 10)).slice(0,
 export const night = (p) => !!today && p.kickoff.slice(0, 10) > today;      // after midnight: tonight, by the board's day
 
 // HOW A PICK STANDS. The only place colours come from.
-//   good: landed, or landing as it stands   bad: missed, or not landing   off: called off   wait: not started, or can't be said yet
+//   play: on now, nothing decided (yellow)   good: landed   bad: missed   off: called off   wait: not started, or can't be said yet
 export let live = {};
 export const setLive = (x) => { live = x; };
 export function stand(p, bet = p.bet, result = p.result, now = Date.now()) {
@@ -29,8 +29,8 @@ export function stand(p, bet = p.bet, result = p.result, now = Date.now()) {
   if (result === "void" || f?.off) return { tone: "off", word: "Void", over: true, score };
   if (result === "won" || result === "lost") return { tone: result === "won" ? "good" : "bad", word: result === "won" ? "Landed" : "Missed", over: true, score };
   if (now < Date.parse(p.kickoff) && f?.state !== "in") return { tone: "wait", word: time(p.kickoff), over: false, score: "" };
-  if (!f || f.state === "pre") return { tone: "wait", word: now - Date.parse(p.kickoff) < (p.sport && p.sport !== "football" ? 210 : 130) * 60e3 ? "Live" : "Marking", over: false, on: true, score };
-  const j = judge(bet, f), tone = j.good == null ? "wait" : j.good ? "good" : "bad";
+  if (!f || f.state === "pre") { const on = now - Date.parse(p.kickoff) < (p.sport && p.sport !== "football" ? 210 : 130) * 60e3; return { tone: on ? "play" : "wait", word: on ? "Live" : "Marking", over: false, on: true, score }; }
+  const j = judge(bet, f), tone = !j.done ? "play" : j.good == null ? "wait" : j.good ? "good" : "bad";
   return j.done ? { tone, word: j.good == null ? "Marking" : j.good ? "Landed" : "Missed", over: j.good != null, on: f.state === "in", score } : { tone, word: f.clock || "Live", over: false, on: true, score };
 }
 // THE SWITCH between the pages of one place: the words hang over an orbit, and a planet rolls along it to where you are. `items`: { name, on, href or does, badge }
@@ -43,13 +43,13 @@ export function roll_(calm) {
   for (const e of document.querySelectorAll(".orbit_")) { const k = e.dataset.orbit, n = +e.style.getPropertyValue("--n"), i = +e.style.getPropertyValue("--i"), p = e.querySelector(".planet"), at = (j) => { const x = (j + .5) * 100 / n; return { left: `${x}%`, top: `calc(100% - 1.25rem + ${(height(x) / 20 * 1.25).toFixed(3)}rem)` }; }, was = seat[k]; Object.assign(p.style, at(i)); seat[k] = i; if (was != null && was !== i && !calm) p.animate([0, .25, .5, .75, 1].map((t) => at(was + (i - was) * t)), { duration: 420, easing: "cubic-bezier(.3, 1.2, .4, 1)" }); }
 }
 
-// a slip is lost with its first miss, landed with its last hit, and until then as good as its worst match
+// a slip is lost with its first miss and landed with its last hit. In between it is still going
 export function slipStand(all) {
   const real = all.filter((s) => s.tone !== "off" || !s.over); if (!real.length) return { tone: "off", word: "Void", over: true };
   if (real.some((s) => s.over && s.tone === "bad")) return { tone: "bad", word: "Missed", over: true };
   if (real.every((s) => s.over)) return { tone: "good", word: "Landed", over: true };
   const on = real.filter((s) => s.on || s.over), n = real.filter((s) => s.over).length;
-  return { tone: !on.length ? "wait" : on.some((s) => s.tone === "bad") ? "bad" : on.some((s) => s.tone === "good") ? "good" : "wait", word: on.length ? `${n} of ${real.length}` : "Waiting", over: false, on: !!on.length };
+  return { tone: on.length ? "play" : "wait", word: on.length ? `${n} of ${real.length}` : "Waiting", over: false, on: !!on.length };
 }
 
 export const badge = (s, sport, late) => (s.over ? `<span class="badge ${s.tone}" role="img" aria-label="${s.word}">${icon[s.tone] || ""}</span>` : `<span class="clock ${s.tone}${s.on ? " on" : ""}${s.word.length > 6 ? " long" : ""}">${esc(s.word)}${late && !s.on ? `<small>${late}</small>` : ""}${sport && !s.on ? `<span role="img" aria-label="${SPORTS[sport]}">${icon[sport]}</span>` : ""}</span>`);

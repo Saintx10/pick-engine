@@ -32,6 +32,7 @@ const $ = (s, e = document) => e.querySelector(s), main = $("#main"), sheet = $(
 const SCREENS = [...BASE, ...Folk.SCREENS];
 // the five places. Two of them hold more than one screen: those get a switch at the top, and remember which side you were on
 const PLACES = [{ id: "today", name: "Today", also: "calls" }, { id: "card", name: "Matches" }, { id: "build", name: "Build", has: ["tailor", "climb"] }, { id: "people", name: "People", has: ["people", "chats", "best"] }, { id: "slips", name: "Slips", has: ["history"] }], place = () => PLACES.findIndex((x) => x.id === at || x.also === at || x.has?.includes(at)), last = {};
+let greeted = false;                                                        // whoever is signed in is known: a page that was waiting for that is asked for again
 let board = null, results = null, at = "today", inside = null, seen = 0, install = null, orb = null, drawn = "", tapped = false;
 const spots = {}, buzz = () => { try { navigator.vibrate?.(5); } catch { /* not every phone may */ } };
 // inside the app (installed, or the Android one) there is nothing to download
@@ -52,7 +53,7 @@ async function load(quiet) {
   try {
     const [b, r] = await Promise.all([get("/board.json"), get("/results.json")]); if (board && board.day !== b.day) tailorDoes.fresh();
     const first = !board; board = b; results = r; setDay(b.day); board.features ||= {}; seen = Date.now();
-    if (first) route(true); else draw(true); await markKept(); draw(true); watch(); cheer(); You.hello().then(() => Rope.load()).then(() => draw(true)).catch(() => {});
+    if (first) route(true); else draw(true); await markKept(); draw(true); watch(); cheer(); You.hello().then(() => { if (!greeted) { greeted = true; fill(); } return Rope.load(); }).then(() => draw(true)).catch(() => {});
   } catch (e) {
     if (!board) main.innerHTML = `<div class="nothing"><h1>No connection</h1><p><button class="btn" data-again>Try again</button></p></div>`; else if (!quiet) toast("No connection"); if (!(e instanceof TypeError) && !/json/.test(e.message)) console.error(e);
   }
@@ -96,13 +97,13 @@ const hush = () => { const e = $("#sound"), on = Sound.any(); e.innerHTML = icon
 
 // numbers roll from what they were to what they are
 const rolled = {};
-function roll() { const n = $("#total"); if (!n) return; const k = at + ("whole" in n.dataset), whole = "whole" in n.dataset; n.format = whole ? { maximumFractionDigits: 0 } : { minimumFractionDigits: 2, maximumFractionDigits: 2 }; n.locales = "en-NG"; if (n.animated != null) n.animated = !calm; const to = +n.dataset.value, was = rolled[k]; if (was && was !== to) { n.update(was); requestAnimationFrame(() => n.update(to)); } else n.update(to); rolled[k] = to; }
+function roll() { const n = $("#total"); if (!n) return; const k = at + ("whole" in n.dataset), whole = "whole" in n.dataset; n.format = whole ? { maximumFractionDigits: 0 } : { minimumFractionDigits: 2, maximumFractionDigits: 2 }; n.locales = "en-NG"; if (n.animated != null) n.animated = !calm; const to = +n.dataset.value, was = rolled[k]; if (was && was !== to) { n.update(was); requestAnimationFrame(() => n.isConnected && n.update(to)); } else n.update(to); rolled[k] = to; }
 // a badge that won't load: the one for light screens, then the club's first letter
 document.addEventListener("error", (e) => { const i = e.target; if (i.matches?.("img[data-face]")) { const x = document.createElement("template"); x.innerHTML = dots(i.dataset.face, i.className.replace("face", "").trim()); i.replaceWith(x.content); return; } if (!i.matches?.("img.crest")) return; if (i.src.includes("500-dark")) i.src = i.src.replace("500-dark", "500"); else { const x = document.createElement("i"); x.className = `${i.className} none`; x.textContent = i.dataset.initial; i.replaceWith(x); } }, true);
 
 /* ---------- the address: #/today, #/match/id/bet, #/s/slip, #/u/name, #/you ---------- */
 const key = () => (inside ? inside.join("/") : at);
-let lastKey = "today";
+let lastKey = "today", landed_ = 0;                                        // landed_: the page has arrived, so what is drawn again doesn't arrive twice
 function route(first) {
   if (!board) return; if (first !== true) spots[lastKey] = scrollY; if (sheet.open) shut();
   const [, a = "today", b, c] = location.hash.split("/").map((x) => { try { return decodeURIComponent(x); } catch { return x; } }), from = inside; inside = null;
@@ -111,7 +112,7 @@ function route(first) {
   else if (a === "match" || (PAGES[a] && (["you", "circle", "calls", "saved", "move"].includes(a) || b))) { inside = [a, b, c].filter((x) => x != null); if (/^(chat|group|with|about|saved|join)$/.test(a)) at = "chats"; } else at = SCREENS.some((s) => s.id === a) ? a : "today";
   const p = PLACES[place()]; if (!inside) { if (p.has) last[p.id] = at; if (news().includes(p.id)) store.set("marks", news().filter((k) => k !== p.id)); }
   lastKey = key(); const y = tapped ? 0 : spots[lastKey] || 0, go = () => { draw(); scrollTo(0, y); }, flat = !!inside === !!from; tapped = false;
-  if (flat && first !== true) { go(); main.classList.remove("enter"); void main.offsetWidth; main.classList.add("enter"); }
+  if (flat && first !== true) { go(); main.classList.remove("enter"); void main.offsetWidth; main.classList.add("enter"); clearTimeout(landed_); landed_ = setTimeout(() => main.classList.remove("enter"), 700); }
   else if (document.startViewTransition && !calm && first !== true) { document.documentElement.dataset.way = inside ? "in" : "out"; document.startViewTransition(go).ready.catch(() => { /* a quicker tap than the slide */ }); } else go();
   Island.about(location.hash); fill(); visited(inside ? { about: "group", join: "group", with: "chat", saved: "chat" }[inside[0]] || inside[0] : { chats: "chat", best: "people" }[at] || at);
 }
@@ -136,7 +137,7 @@ const ask = (html, cls) => { if (!html || sheet.open || tour.open) return; open(
 
 /* ---------- touch ---------- */
 // from side to side: the next page of the same place. Not where something else is already moving that way
-{ let x0 = 0, y0 = 0, on = false; const HELD = ".mail__, .rings, .chips, .plans, .mounts, .sports, .rail, .cast, .climbs, .five_, .crop, input, textarea, canvas, #said, .n5";
+{ let x0 = 0, y0 = 0, on = false; const HELD = ".mail__, .rings, .chips, .plans, .mounts, .sports, .rail, .cast, .climbs, .crop, input, textarea, canvas, #said, .n5";
   main.addEventListener("touchstart", (e) => { on = !inside && e.touches.length === 1 && !e.target.closest(HELD); x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
   main.addEventListener("touchend", (e) => { if (!on) return; on = false; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (Math.abs(dx) < 70 || Math.abs(dx) < 2.2 * Math.abs(dy)) return; const l = [...document.querySelectorAll(".orbit_ a, .orbit_ button")], i = l.findIndex((x) => x.matches("[aria-current], [aria-pressed=true]")), to = l[i + (dx < 0 ? 1 : -1)]; if (to) { tapped = true; to.click(); } }, { passive: true }); }
 // a pick held down, anywhere: what can be done with it

@@ -122,13 +122,13 @@ def main():
             for spot in spots:
                 g.goto(url + f"#/{tab}"); g.reload(); g.wait_for_selector(spot); g.wait_for_timeout(300); r = g.locator(spot).first.bounding_box(); x, y = min(r["x"] + r["width"] / 2, 380), min(r["y"] + r["height"] / 2, 700)
                 cdp.send("Input.synthesizeScrollGesture", {"x": x, "y": y, "yDistance": -300, "speed": 1500}); assert g.evaluate("scrollY") >= min(60, g.evaluate("document.documentElement.scrollHeight - innerHeight")) > 0, f"{spot} on {tab} won't scroll"
-        g.goto(url + "#/card"); g.reload(); g.wait_for_selector(".line.good"); g.wait_for_timeout(500); g.evaluate("scrollTo(0, 700)"); y = g.evaluate("scrollY"); g.context.unroute("https://site.api.espn.com/**"); g.context.route("https://site.api.espn.com/**", espn(BOARD, 44)); was = g.inner_text("main")
+        g.goto(url + "#/card"); g.reload(); g.wait_for_selector(".line.play"); g.wait_for_timeout(500); g.evaluate("scrollTo(0, 700)"); y = g.evaluate("scrollY"); g.context.unroute("https://site.api.espn.com/**"); g.context.route("https://site.api.espn.com/**", espn(BOARD, 44)); was = g.inner_text("main")
         g.wait_for_selector("main .clock:has-text(\"44'\")", timeout=40000); assert g.evaluate("scrollY") == y and g.inner_text("main") != was, "a live update moved the page"
 
-        # colours: a home win is green at 1-0, an away win red, an over that is already in is settled, a match called off is grey
+        # colours: whatever can still change is yellow, an over that is already in is settled, a match called off is grey
         g = phone(BOARD, "16:40"); tone = lambda id, bet: g.evaluate("([i, b]) => import('/js/ui.js').then((u) => { const s = u.stand({ id: i, kickoff: '" + DAY + "T16:00+01:00' }, b, null); return [s.tone, s.over]; })", [id, bet])
-        g.click("nav a[href='#/card']"); g.wait_for_selector(".line.good"); four = next(p["id"] for p in BOARD["picks"] if p["kickoff"][11:16] == "16:00")
-        assert tone(four, "home") == ["good", False] and tone(four, "away") == ["bad", False] and tone(four, "cards_over25") == ["good", True] and tone(four, "h2_home") == ["wait", False] and tone(four, "goals_under05") == ["bad", True]
+        g.click("nav a[href='#/card']"); g.wait_for_selector(".line.play"); four = next(p["id"] for p in BOARD["picks"] if p["kickoff"][11:16] == "16:00")
+        assert tone(four, "home") == ["play", False] and tone(four, "away") == ["play", False] and tone(four, "cards_over25") == ["good", True] and tone(four, "h2_home") == ["play", False] and tone(four, "goals_under05") == ["bad", True]
         v = played(BOARD); g = phone(v, "23:30"); g.click("nav a[href='#/card']"); g.wait_for_selector(".line.off .ring_ > i:not(.crest)"); assert g.evaluate("getComputedStyle(document.querySelector('.line.off .ring_ > i:not(.crest)')).backgroundColor") == "rgb(125, 135, 142)"
 
         g = phone(awkward(BOARD)); assert "Only 4 today" in g.inner_text("main") and "It was 1.90" in g.inner_text(".hero") and "1.77" in g.inner_text(".hero")

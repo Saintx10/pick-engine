@@ -79,7 +79,7 @@ reads the score from ESPN's free pages every half minute (tennis: every few minu
 word. Every screen is one page with one scroll.
 People: the server is `functions/api/[[path]].js` on Cloudflare Pages, the data is in the D1 database `nod` (`people/schema.sql`). A profile is a name and a
 password, nothing else; the password is stretched on the phone and never sent. Slips are built from Nod's own card, so nobody can make up a price, and only
-those made before kick-off are shown or counted. Colours are tokens at the top of `public/app.css`: a theme may tint anything but green, red and grey.
+those made before kick-off are shown or counted. Colours are tokens at the top of `public/app.css`: a theme may tint anything but yellow (still going), green (landed), red (missed) and grey (void).
 Icons are Phosphor's and the rolling number is NumberFlow (both MIT). Badges belong to their clubs and are shown straight from ESPN's pages, never kept here. To add a feature: one entry in the list at the bottom of `public/js/screens.js`.
 The Android app (`android/`, built as `public/nod.apk`) shows the site on the whole screen without a browser, and does what only an app can: alerts that
 are Nod's own (Google's service on the phone hands them straight to it, closed with a key only that phone has; `Alerts.java`, `Box.java`), answered without
