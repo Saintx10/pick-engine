@@ -35,7 +35,7 @@ let busy = null;
 export const sync = () => (busy ||= tidy().catch(() => {}).finally(() => { busy = null; }));
 async function tidy() {
   if (!me) return; const a = await api("slips"), there = new Map(a.slips.map((s) => [slipKey(s), s])), k = slips.get().filter((s) => !(s.mine && a.slips.length < 200 && !there.has(slipKey(s)))), here = new Set(k.map(slipKey)), old = [];
-  for (const s of k) { const t = there.get(slipKey(s)); if (t) { s.sid = t.sid; s.mine = true; s.legs.forEach((l) => { const z = t.legs.find((y) => y.id === l.id && y.bet === l.bet); if (z?.result) { l.result ||= z.result; l.final ||= z.final; } }); } }
+  for (const s of k) { const t = there.get(slipKey(s)); if (t) { s.sid = t.sid; s.mine = true; s.legs.forEach((l) => { const z = t.legs.find((y) => y.id === l.id && y.bet === l.bet); if (z) { l.say = z.say; if (z.ht) l.ht = z.ht; } if (z?.result) { l.result ||= z.result; l.final ||= z.final; } }); } }
   for (const [key, t] of there) if (!here.has(key) && !away.has(key)) k.push({ ...t, mine: true });
   k.sort((x, y) => (y.made || 0) - (x.made || 0) || y.day.localeCompare(x.day)); slips.set(k);
   for (const s of k) if (!s.mine) { if (fresh(s)) { try { const r = await api("slips", { legs: bets(s) }); mark(slipKey(s), { sid: r.slip.sid, mine: true, made: r.slip.made }); } catch (e) { if (e.status === 409) old.push(s); else throw e; } } else old.push(s); }

@@ -129,7 +129,7 @@ def main():
         g = phone(BOARD, "16:40"); tone = lambda id, bet: g.evaluate("([i, b]) => import('/js/ui.js').then((u) => { const s = u.stand({ id: i, kickoff: '" + DAY + "T16:00+01:00' }, b, null); return [s.tone, s.over]; })", [id, bet])
         g.click("nav a[href='#/card']"); g.wait_for_selector(".line.good"); four = next(p["id"] for p in BOARD["picks"] if p["kickoff"][11:16] == "16:00")
         assert tone(four, "home") == ["good", False] and tone(four, "away") == ["bad", False] and tone(four, "cards_over25") == ["good", True] and tone(four, "h2_home") == ["wait", False] and tone(four, "goals_under05") == ["bad", True]
-        v = played(BOARD); g = phone(v, "23:30"); g.click("nav a[href='#/card']"); g.wait_for_selector(".line.off .badge"); assert g.evaluate("getComputedStyle(document.querySelector('.line.off .badge')).backgroundColor") == "rgb(125, 135, 142)"
+        v = played(BOARD); g = phone(v, "23:30"); g.click("nav a[href='#/card']"); g.wait_for_selector(".line.off .ring_ > i:not(.crest)"); assert g.evaluate("getComputedStyle(document.querySelector('.line.off .ring_ > i:not(.crest)')).backgroundColor") == "rgb(125, 135, 142)"
 
         g = phone(awkward(BOARD)); assert "Only 4 today" in g.inner_text("main") and "It was 1.90" in g.inner_text(".hero") and "1.77" in g.inner_text(".hero")
         # one pick, one price: Today, the match and the Full Card agree
@@ -176,7 +176,7 @@ def main():
             assert len(names) >= 12 and len(set(names)) == len(names), names; g.click("[data-do=guide-join]"); g.wait_for_selector("#sheet[open] form")
 
         # what is new: once, to those who knew Nod before, never on top of the guide
-        g = phone(BOARD); g.evaluate("localStorage.setItem('nod.news', '0')"); g.add_init_script("window.old = 1"); g.reload(); g.wait_for_selector("#sheet[open] >> text=New in Nod"); snap(g, "news"); g.click("#sheet [data-do=shut]"); assert not g.locator("#sheet[open]").count(); g.wait_for_timeout(200); assert g.locator("nav a[data-new]").count() == 1; g.click("nav a[data-place='3']"); g.wait_for_timeout(300); assert not g.locator("nav a[data-new]").count(); g.reload(); g.wait_for_timeout(1800); assert not g.locator("#sheet[open]").count()
+        g = phone(BOARD); g.evaluate("localStorage.setItem('nod.news', '0')"); g.add_init_script("window.old = 1"); g.reload(); g.wait_for_selector("#sheet[open] >> text=New in Nod"); snap(g, "news"); g.click("#sheet [data-do=shut]"); assert not g.locator("#sheet[open]").count(); g.wait_for_timeout(200); assert g.locator("nav a[data-new]").count() == 1; g.click("nav a[data-place='1']"); g.wait_for_timeout(300); assert not g.locator("nav a[data-new]").count(); g.reload(); g.wait_for_timeout(1800); assert not g.locator("#sheet[open]").count()
 
         # the nudges. A profile: at the top, on a strip that can be put away, after a saved slip, and in a quiet moment, once a day. The app: only on the website, only on a phone, never again once downloaded
         droid, state = "Mozilla/5.0 (Linux; Android 14) Chrome/130 Mobile", lambda g: g.evaluate("JSON.parse(localStorage['nod.nudge'] || '{}')"); ago = lambda g, **k: (g.evaluate("(x) => localStorage.setItem('nod.nudge', JSON.stringify(x))", k), g.reload(), g.wait_for_selector(".hero"))

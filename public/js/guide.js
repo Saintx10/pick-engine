@@ -8,7 +8,7 @@ import * as Alerts from "./alerts.js";
 // where to go, what to light up (the first of these that is there), the name of it, and what it does
 const STOPS = [
   ["today", [".hero"], "One Fifty", "The surest slip near 1.50, made fresh every day. Green is landing, red is not."],
-  ["today", [".head:has(.pips)", ".list"], "The Six", "The six best picks of the day. The dots fill in as each one ends."],
+  ["today", [".path_", ".list"], "The Six", "The six best picks of the day. Their rings light up as they land."],
   ["today", ["button.add"], "Tap a price", "It goes on your own slip at the bottom. Add more from any match, then save it."],
   ["today", [".five_"], "You against Nod", "Five matches a day. Call the score, and see if you beat Nod's. There's a table every week."],
   ["card", [".sports", ".search", ".list"], "Every match, one pick each", "Tap one for the score Nod sees, why, the players and every other market. Hold one to ask a friend about it."],

@@ -113,7 +113,9 @@ Nod itself can be written to: `people/nod.js` greets every new profile from the 
 Alerts: `people/alerts.js` decides what to say and to whom (what happens to you; up to nine moments a day for everybody, never two within fifty minutes; and one word a day for you alone, such as a step that waits; never between ten at night and eight), `people/push.js` seals and sends it, `public/js/alerts.js` is the switches on the phone. Every five minutes
 the alarm knocks on `/api/tick`, which reads new results and sends what is waiting.
 
-Your own slip is `public/js/build.js`: tap a price anywhere. The worlds (themes) are at the top of `public/app.css`, their globes in `public/js/orb.js`.
+Your own slip is `public/js/build.js`: tap a price anywhere. The worlds (themes) are at the top of `public/app.css`, their globes in `public/js/orb.js`. The stars behind every page are `#sky`. A match is drawn by `ring` (both badges, lit when the pick lands) and `pair` (the teams and the score) in `public/js/ui.js`; The Six sit on `path` in `public/js/screens.js`.
+
+A bet is always said so that it stands alone: `told` in `public/js/names.js` adds the half and what is counted ("Derby County (+0.5) in the first half"). `ht` is the score at half-time, shown beside picks on a half.
 
 What goes out to phones is squeezed by `build.mjs` (Cloudflare runs it before each release); `public/board.json` carries only what the app shows. This project is public, so its robot is free; were it private, GitHub would allow
 2,000 minutes a month; `brain/clock.py` counts them and the owner's app shows them.

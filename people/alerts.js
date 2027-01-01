@@ -59,7 +59,7 @@ export async function settle(env, rows, quick = null) {
   const days = new Set(open.flatMap(({ legs }) => legs.filter((l) => !l.result && t - Date.parse(l.kickoff) > 90 * 60e3).map((l) => l.kickoff.slice(0, 10)))), files = Object.fromEntries(await Promise.all([...days].sort().slice(-6).map(async (d) => [d, await file(env, `claims/${d}.json`)]))), done = [];
   for (const { r, legs } of open) {
     const fresh = []; for (const l of legs) if (!l.result) {
-      const f = files[l.kickoff.slice(0, 10)]?.[l.id] || quick?.[l.id], got = f?.claims?.[l.bet] || quick?.[l.id]?.claims[l.bet] || (t - Date.parse(l.kickoff) > 9 * DAY ? "void" : null); if (got) { l.result = got; if (f?.final) l.final = f.final; fresh.push(l); }
+      const f = files[l.kickoff.slice(0, 10)]?.[l.id] || quick?.[l.id], got = f?.claims?.[l.bet] || quick?.[l.id]?.claims[l.bet] || (t - Date.parse(l.kickoff) > 9 * DAY ? "void" : null); if (got) { l.result = got; if (f?.final) l.final = f.final; if (f?.ht) l.ht = f.ht; fresh.push(l); }
     }
     if (!fresh.length) continue; const was = r.state, old = r.legs; r.legs = JSON.stringify(legs);
     r.state = verdict(legs); done.push({ r, legs, fresh, was, old });

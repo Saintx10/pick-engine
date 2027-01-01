@@ -329,6 +329,8 @@ def settle(day: str) -> int:
                         cap = K.CAP[k]; cell[k] = int(min(z[0], cap - 1) * cap + min(z[1], cap - 1))
                 marked += every.mark("football", beside[r["id"]], cell)
             r["final"] = f"{int(x['hg'])}-{int(x['ag'])}"
+            if x.get("hth") == x.get("hth") and x.get("hth") is not None and x.get("hta") is not None:
+                r["ht"] = f"{int(x['hth'])}-{int(x['hta'])}"                  # a pick on one half can only be understood with the score at the break
             for c in r.get("claims") or []:
                 c["result"] = c.get("result") or say(w[C.NAMES.index(c["bet"])])
             if r["result"] is None:
@@ -484,7 +486,7 @@ def publish(day: str) -> None:
     write("board.json", {"day": day, "markets": {i: names[i]["name"] for i in sorted(used, key=int) if i in names} | {f"{s}:{i}": other[s][i]["name"] for s, i in sorted(said) if i in other.get(s, {})},
                          "made": doc["made"], "priced": max([x for x in (doc.get("priced"), doc["made"], tonight.read(day).get("priced"), tonight.read(after(day)).get("priced")) if x], default=None), "features": doc.get("features") or {}, "before": before,
                          "picks": [{**shown({k: v for k, v in r.items() if k not in hide}), "logo_h": small(r.get("logo_h"), dark), "logo_a": small(r.get("logo_a"), dark)} for r in picks]})
-    days, brief = [], lambda r: {"id": r["id"], "sport": r["sport"], "kickoff": r["kickoff"], "home": r["home"], "away": r["away"], "logo_h": small(r.get("logo_h"), dark), "logo_a": small(r.get("logo_a"), dark), "league": r["league"], **({"score": r["score"]} if r.get("score") else {}), "bet": r["bet"], "say": r["pick"], "odds": r.get("odds_made") or r["odds"], "final": r["final"], "result": r["result"]}
+    days, brief = [], lambda r: {"id": r["id"], "sport": r["sport"], "kickoff": r["kickoff"], "home": r["home"], "away": r["away"], "logo_h": small(r.get("logo_h"), dark), "logo_a": small(r.get("logo_a"), dark), "league": r["league"], **({"score": r["score"]} if r.get("score") else {}), "bet": r["bet"], "say": r["pick"], "odds": r.get("odds_made") or r["odds"], "final": r["final"], **({"ht": r["ht"]} if r.get("ht") else {}), "result": r["result"]}
     held = sorted({p.stem for f in (PICKS, tonight.PICKS) for p in f.glob("20*.json")}, reverse=True)
     today = [x for x in held if x <= day]
     for x in today[:120]:
@@ -500,7 +502,7 @@ def publish(day: str) -> None:
     (PUBLIC / "claims").mkdir(exist_ok=True)                          # how every claim turned out, to mark the slips people kept
     for x in today[:30]:
         side = every.read(x)
-        write(f"claims/{x}.json", {r["id"]: {"final": r["final"], "claims": {**{i: q["r"] for i, q in every.everything(side.get(r["id"], {})) if q.get("r")}, **{c["bet"]: c["result"] for c in [{"bet": r["bet"], "result": r["result"]}, *(r.get("before") or []), *(r.get("claims") or [])] if c.get("result")}}} for r in everything(x) if r["final"] or r["result"] == "void"})
+        write(f"claims/{x}.json", {r["id"]: {"final": r["final"], **({"ht": r["ht"]} if r.get("ht") else {}), "claims": {**{i: q["r"] for i, q in every.everything(side.get(r["id"], {})) if q.get("r")}, **{c["bet"]: c["result"] for c in [{"bet": r["bet"], "result": r["result"]}, *(r.get("before") or []), *(r.get("claims") or [])] if c.get("result")}}} for r in everything(x) if r["final"] or r["result"] == "void"})
     write("results.json", {"days": [d for d in days if d["picks"]]})
     BADGES.write_text(json.dumps(dict(sorted(dark.items())), indent=0))
 

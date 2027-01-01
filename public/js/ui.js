@@ -55,8 +55,9 @@ export function slipStand(all) {
 export const badge = (s, sport, late) => (s.over ? `<span class="badge ${s.tone}" role="img" aria-label="${s.word}">${icon[s.tone] || ""}</span>` : `<span class="clock ${s.tone}${s.on ? " on" : ""}${s.word.length > 6 ? " long" : ""}">${esc(s.word)}${late && !s.on ? `<small>${late}</small>` : ""}${sport && !s.on ? `<span role="img" aria-label="${SPORTS[sport]}">${icon[sport]}</span>` : ""}</span>`);
 export const versus = (p, s) => { const [h, a] = names(p); return `<span class="vs"><span>${crest(p, "h")}${esc(h)}</span>${s.score ? `<b>${esc(s.score)}</b>` : `<i>v</i>`}<span>${crest(p, "a")}${esc(a)}</span></span>`; };
 
-// in a list each side has its own line, its score beside it
-const pair = (p, s) => { const n = names(p), g = s.score ? s.score.split("-") : []; return `<span class="pair">${["h", "a"].map((k, i) => `<span>${crest(p, k)}${esc(n[i])}</span><b>${esc(g[i] ?? "")}</b>`).join("")}</span>`; };
+// in a list: the two badges inside a ring that says how the pick stands, and under the pick who plays and the score. A pick on one half also says how it stood at the break
+const ring = (p, s) => `<span class="ring_${s.on && !s.over ? " on" : ""}" role="img" aria-label="${esc(s.word)}">${crest(p, "h")}${crest(p, "a")}${s.over ? `<i>${icon[s.tone] || ""}</i>` : ""}</span>`;
+const pair = (p, s, mixed, say = "", ht = "") => { const n = names(p), late = night(p) && `${day(p.kickoff.slice(0, 10)).slice(0, 3)} `; return `${s.over ? "" : `<span class="clock ${s.tone}${s.on ? " on" : ""}">${late && !s.on ? late : ""}${esc(s.word)}</span>`}${mixed ? `<span class="sort_" role="img" aria-label="${SPORTS[p.sport]}">${icon[p.sport]}</span>` : ""}${esc(n[0])} ${s.score ? `<b>${esc(s.score)}</b>` : "v"} ${esc(n[1])}${ht && s.over && /half|quarter/i.test(say) ? `, ${esc(ht)} at half-time` : ""}`; };
 
 // a price you can tap: it puts the pick on your own slip (js/build.js), or takes it off
 let on = new Set(); export const setOn = (l) => { on = new Set(l); };
@@ -68,7 +69,7 @@ export const canAdd = (p, s) => p.link !== false && s.tone === "wait" && !s.on &
 // `add`: the price can be tapped.
 export function line(p, c = {}, mixed = false, add = false) {
   const bet = c.bet || p.bet, s = stand(p, bet, c.result !== undefined ? c.result : p.result), n = c.odds ?? p.odds, tap = add && canAdd(p, s), changed = !c.say && p.late && !p.late.stands && !s.over;
-  return `<li><a class="line ${s.tone}" ${p.link === false ? "" : `href="#/match/${esc(p.id)}/${esc(bet)}"`}>${badge(s, mixed ? p.sport : "", night(p) && day(p.kickoff.slice(0, 10)).slice(0, 3))}<span class="what"><b>${esc(brief(p, c.say ?? p.pick))}</b><small>${changed ? `Line-ups say ${esc(brief(p, p.late.now_says))}` : pair(p, s)}</small></span><span class="price"${tap ? ' aria-hidden="true"' : ""}>${odds(n)}</span></a>${tap ? put(p, bet, c.say ?? p.pick, n) : ""}</li>`;
+  return `<li><a class="line ${s.tone}" ${p.link === false ? "" : `href="#/match/${esc(p.id)}/${esc(bet)}"`}>${ring(p, s)}<span class="what"><b>${esc(brief(p, c.say ?? p.pick))}</b><small>${changed ? `Line-ups say ${esc(brief(p, p.late.now_says))}` : pair(p, s, mixed, c.say ?? p.pick, c.ht || p.ht)}</small></span><span class="price"${tap ? ' aria-hidden="true"' : ""}>${odds(n)}</span></a>${tap ? put(p, bet, c.say ?? p.pick, n) : ""}</li>`;
 }
 export const mixed = (picks) => new Set(picks.map((p) => p.sport)).size > 1;
 
