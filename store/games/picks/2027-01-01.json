@@ -2333,7 +2333,8 @@
       "Home (+1.5)"
      ],
      "odds": 1.21,
-     "weight": 306
+     "weight": 306,
+     "result": "won"
     },
     {
      "bet": "sets.home.over.0.5",
@@ -2345,7 +2346,8 @@
       "Yes"
      ],
      "odds": 1.21,
-     "weight": 306
+     "weight": 306,
+     "result": "won"
     },
     {
      "bet": "set1.win.home",
@@ -2357,7 +2359,8 @@
       "Home"
      ],
      "odds": 1.57,
-     "weight": 581
+     "weight": 581,
+     "result": "won"
     },
     {
      "bet": "sets.win.home",
@@ -2369,7 +2372,8 @@
       "Home"
      ],
      "odds": 1.51,
-     "weight": 604
+     "weight": 604,
+     "result": "won"
     }
    ],
    "sides": [
@@ -2402,8 +2406,8 @@
     "h": [],
     "a": []
    },
-   "result": null,
-   "final": null,
+   "result": "won",
+   "final": "2-0",
    "made": "2026-12-31T15:01+01:00",
    "score": "2-0",
    "half": null,
@@ -3099,5 +3103,5 @@
   }
  ],
  "made": "2026-12-31T05:30+01:00",
- "priced": "2027-01-01T04:30+01:00"
+ "priced": "2027-01-01T05:01+01:00"
 }
