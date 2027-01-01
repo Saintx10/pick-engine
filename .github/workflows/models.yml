@@ -1,0 +1,11 @@
+name: Is there a free mind
+on: { push: { branches: [probe-models] } }
+permissions: { contents: read, models: read }
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    steps:
+      - env: { T: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          curl -s -H "Authorization: Bearer $T" https://models.github.ai/catalog/models | python3 -c "import json,sys; d=json.load(sys.stdin); [print(m['id'],m.get('rate_limit_tier'),m.get('limits')) for m in d]" || true
+          for m in openai/gpt-4.1 openai/gpt-5 openai/gpt-4o deepseek/deepseek-v3-0324; do echo "== $m"; curl -s -w "\n%{http_code}\n" -H "Authorization: Bearer $T" -H "Content-Type: application/json" https://models.github.ai/inference/chat/completions -d "{\"model\":\"$m\",\"messages\":[{\"role\":\"user\",\"content\":\"Say ok\"}]}" | tail -c 400; done
