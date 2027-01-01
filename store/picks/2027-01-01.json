@@ -4352,7 +4352,8 @@
       "Over 3.5"
      ],
      "odds": 1.2,
-     "weight": 227
+     "weight": 227,
+     "result": "won"
     },
     {
      "bet": "h1_home_draw",
@@ -4364,7 +4365,8 @@
       "Home or Draw"
      ],
      "odds": 1.17,
-     "weight": 247
+     "weight": 247,
+     "result": "won"
     },
     {
      "bet": "home_away",
@@ -4376,7 +4378,8 @@
       "Home or Away"
      ],
      "odds": 1.32,
-     "weight": 318
+     "weight": 318,
+     "result": "won"
     },
     {
      "bet": "home_draw",
@@ -4388,7 +4391,8 @@
       "Home or Draw"
      ],
      "odds": 1.2,
-     "weight": 330
+     "weight": 330,
+     "result": "won"
     },
     {
      "bet": "cards_under55",
@@ -4400,7 +4404,8 @@
       "Under 5.5"
      ],
      "odds": 1.23,
-     "weight": 330
+     "weight": 330,
+     "result": "won"
     },
     {
      "bet": "away_corners_under55",
@@ -4412,7 +4417,8 @@
       "Under 5.5"
      ],
      "odds": 1.23,
-     "weight": 352
+     "weight": 352,
+     "result": "won"
     },
     {
      "bet": "away_under15",
@@ -4424,7 +4430,8 @@
       "Under 1.5"
      ],
      "odds": 1.21,
-     "weight": 375
+     "weight": 375,
+     "result": "won"
     },
     {
      "bet": "home_corners_over45",
@@ -4436,7 +4443,8 @@
       "Over 4.5"
      ],
      "odds": 1.44,
-     "weight": 415
+     "weight": 415,
+     "result": "won"
     },
     {
      "bet": "home_either",
@@ -4448,7 +4456,8 @@
       "Yes"
      ],
      "odds": 1.46,
-     "weight": 445
+     "weight": 445,
+     "result": "won"
     },
     {
      "bet": "corners_home",
@@ -4460,7 +4469,8 @@
       "Home"
      ],
      "odds": 1.51,
-     "weight": 495
+     "weight": 495,
+     "result": "won"
     },
     {
      "bet": "away_corners_under45",
@@ -4472,7 +4482,8 @@
       "Under 4.5"
      ],
      "odds": 1.48,
-     "weight": 548
+     "weight": 548,
+     "result": "won"
     },
     {
      "bet": "home",
@@ -4484,7 +4495,8 @@
       "Home"
      ],
      "odds": 1.85,
-     "weight": 641
+     "weight": 641,
+     "result": "won"
     },
     {
      "bet": "first_home",
@@ -4496,7 +4508,8 @@
       "Home"
      ],
      "odds": 1.57,
-     "weight": 647
+     "weight": 647,
+     "result": "won"
     },
     {
      "bet": "home_corners_over55",
@@ -4508,7 +4521,8 @@
       "Over 5.5"
      ],
      "odds": 1.85,
-     "weight": 669
+     "weight": 669,
+     "result": "won"
     }
    ],
    "clubs": {
@@ -4553,8 +4567,8 @@
     "h": "Dominic Calvert-Lewin",
     "a": "Thierno Barry"
    },
-   "result": null,
-   "final": null,
+   "result": "won",
+   "final": "3-1",
    "made": "2027-01-01T00:15+01:00",
    "late": {
     "stands": true,
@@ -4594,7 +4608,8 @@
      ]
     },
     "at": "2027-01-01T20:16+01:00"
-   }
+   },
+   "ht": "3-0"
   }
  ],
  "features": {
