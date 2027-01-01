@@ -35,7 +35,7 @@ export async function drain(env, n = 35, newest = false) {        // `newest`: s
     const s = to.get(r.sub); if (!s) return; const origin = new URL(s.endpoint).origin;
     let shut; try { shut = await seal(r.say, s.p256dh, s.auth); } catch { gone.add(s.id); return; }        // a lock that can't be closed never will be
     try {
-      const x = JSON.parse(r.say), a = await (signed[origin] ||= signature(id, origin)), tag = String(x.tag || "").replace(/[^\w-]/g, "").slice(0, 32);
+      const x = JSON.parse(r.say), a = await (signed[origin] ||= signature(id, origin)), tag = x.from ? "" : String(x.tag || "").replace(/[^\w-]/g, "").slice(0, 32);                  // what may replace what, on its way: never a message from somebody, Google holds such back when there are many
       const q = await fetch(s.endpoint, { method: "POST", headers: { Authorization: a, "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream", TTL: "43200", Urgency: "high", ...(tag ? { Topic: tag } : {}) }, body: shut });
       if (q.ok) sent++; else if (q.status === 404 || q.status === 410) gone.add(s.id); else { console.warn("alert refused", q.status, origin, (await q.text()).slice(0, 160)); if (q.status === 429 || q.status >= 500) back.push(r); }
     } catch (e) { console.warn("alert failed", origin, e.message); back.push(r); }

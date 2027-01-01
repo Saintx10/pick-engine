@@ -76,11 +76,11 @@ def main():
         adb("shell", "cmd", "statusbar", "collapse"); adb("shell", "am", "start", "-W", "-a", "android.intent.action.VIEW", "-d", f"'{HOST}/#/chat/{BOB}'", "app.nod"); p = Page(); p.until("document.querySelector('#said .say')"); time.sleep(2); snap("chat"); print("opened", p("location.hash"))
         # the keyboard leaves the box where it can be seen
         b = json.loads(p("JSON.stringify(document.querySelector('#text').getBoundingClientRect())")); k = p("devicePixelRatio"); adb("shell", "input", "tap", str(int((b["x"] + 60) * k)), str(int((b["y"] + 15) * k + 130))); time.sleep(3); snap("keyboard"); print("height with the keyboard", p("innerHeight"))
-        # the real one, as people get it, opens too
+        # somebody moving in from the browser arrives signed in, with their things
+        s_, r = say("move", {"data": {"nod.moved": '"yes"'}, "endpoint": ""}); adb("shell", "input", "keyevent", "3"); adb("shell", "am", "start", "-W", "-a", "android.intent.action.VIEW", "-d", f"nod://arrive/{r['token']}", "app.nod"); time.sleep(8); p = Page(); p.until("document.querySelector('nav a')"); who = p("fetch('/api/me').then((r) => r.json()).then((r) => r.me?.name)"); print("moved in as", who, p("localStorage['nod.moved']")); assert who == BOB and p("localStorage['nod.moved']") == '"yes"'; time.sleep(2); snap("arrived")
     finally:
-        try: print("bye ann", p(f"fetch('/api/delete',{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify({{key:'{key(ANN)}'}})}}).then((r) => r.status)"))
-        except Exception as e: print("ann stays:", e)
-        print("bye bob", say("delete", {"key": key(BOB)})[0]); (OUT / "log.txt").write_text(adb("logcat", "-d", "-t", "20000"))
+        for n in (ANN, BOB): z = requests.Session(); z.headers["Content-Type"] = "application/json"; z.post(f"{HOST}/api/in", data=json.dumps({"name": n, "key": key(n)})); print("bye", n, z.post(f"{HOST}/api/delete", data=json.dumps({"key": key(n)})).status_code)
+        (OUT / "log.txt").write_text(adb("logcat", "-d", "-t", "20000"))
     print(adb("uninstall", "app.nod")); print(adb("install", "android/app/build/outputs/apk/release/app-release.apk")); adb("shell", "am", "start", "-W", "-n", "app.nod/.Main"); time.sleep(9); snap("release"); assert adb("shell", "pidof", "app.nod").strip(), "the small one fell over"; print("the app: everything works")
 
 
