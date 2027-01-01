@@ -521,7 +521,8 @@
       "Away"
      ],
      "odds": 1.07,
-     "weight": 377
+     "weight": 377,
+     "result": "lost"
     },
     {
      "bet": "sets.total.under.2.5",
@@ -533,7 +534,8 @@
       "Under 2.5"
      ],
      "odds": 1.21,
-     "weight": 398
+     "weight": 398,
+     "result": "won"
     },
     {
      "bet": "set1.win.away",
@@ -545,7 +547,8 @@
       "Away"
      ],
      "odds": 1.14,
-     "weight": 495
+     "weight": 495,
+     "result": "lost"
     }
    ],
    "sides": [
@@ -578,8 +581,8 @@
     "h": [],
     "a": []
    },
-   "result": null,
-   "final": null,
+   "result": "won",
+   "final": "2-0",
    "made": "2026-12-31T15:01+01:00",
    "score": "1-2",
    "half": null,
@@ -662,8 +665,8 @@
     "h": [],
     "a": []
    },
-   "result": null,
-   "final": null,
+   "result": "won",
+   "final": "0-2",
    "made": "2026-12-31T15:01+01:00",
    "score": "0-2",
    "half": null,
@@ -3073,5 +3076,5 @@
   }
  ],
  "made": "2026-12-31T05:30+01:00",
- "priced": "2027-01-01T02:30+01:00"
+ "priced": "2027-01-01T03:00+01:00"
 }
