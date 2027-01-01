@@ -49,7 +49,7 @@ public class Main extends Activity {
   static final String HOME = "https://" + BuildConfig.HOST + "/";
   static Main front;                                            // the window, while somebody is looking at it
   private static final int PHOTO = 1, MIC = 2, TELL = 3;
-  private FrameLayout frame; private WebView web; private boolean ready; private ValueCallback<Uri[]> chooser; private PermissionRequest wants; private Runnable told;
+  private FrameLayout frame; private WebView web; private boolean ready, up; private String later; private ValueCallback<Uri[]> chooser; private PermissionRequest wants; private Runnable told;
 
   @Override protected void onCreate(Bundle state) {
     SplashScreen splash = SplashScreen.installSplashScreen(this); super.onCreate(state);
@@ -61,13 +61,14 @@ public class Main extends Activity {
   }
 
   private void open() {
+    up = false;
     web = new WebView(this); web.setBackgroundColor(Color.TRANSPARENT); web.setOverScrollMode(View.OVER_SCROLL_NEVER); web.setVerticalScrollBarEnabled(false); frame.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
     WebSettings s = web.getSettings(); s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setMediaPlaybackRequiresUserGesture(false); s.setAllowFileAccess(false); s.setAllowContentAccess(false); s.setSupportMultipleWindows(false); s.setTextZoom(Math.min(130, Math.round(getResources().getConfiguration().fontScale * 100))); s.setUserAgentString(s.getUserAgentString().replace("; wv)", ")") + " NodApp/" + BuildConfig.VERSION_CODE);
     CookieManager.getInstance().setAcceptCookie(true); WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG);
     if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) WebViewCompat.addWebMessageListener(web, "NodApp", Collections.singleton("https://" + BuildConfig.HOST), (view, message, origin, main, reply) -> { if (main) asked(message.getData(), reply); });
     web.setWebViewClient(new WebViewClient() {
       @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest r) { Uri u = r.getUrl(); if (BuildConfig.HOST.equals(u.getHost()) && !String.valueOf(u.getPath()).endsWith(".apk")) return false; outside(u); return true; }
-      @Override public void onReceivedError(WebView view, WebResourceRequest r, WebResourceError e) { if (r.isForMainFrame()) { ready = true; view.loadUrl("file:///android_asset/away.html#" + Uri.encode(r.getUrl().toString())); } }
+      @Override public void onReceivedError(WebView view, WebResourceRequest r, WebResourceError e) { if (r.isForMainFrame()) { ready = true; up = false; view.loadUrl("file:///android_asset/away.html#" + Uri.encode(r.getUrl().toString())); } }
       // the page's own process can be ended by a phone that needs the room: then it is opened again where it was
       @Override public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail d) { if (view != web) return true; String at = view.getUrl(); frame.removeView(view); view.destroy(); open(); web.loadUrl(at != null && at.startsWith(HOME) ? at : HOME); return true; }
     });
@@ -85,7 +86,7 @@ public class Main extends Activity {
 
   /** A link, an alert that was tapped, or a profile on its way from the browser (nod://arrive/…). */
   private static String where(Intent i) { Uri u = i.getData(); if (u == null) return HOME; if ("nod".equals(u.getScheme())) return HOME + "#/" + (u.getHost() == null ? "" : u.getHost() + String.valueOf(u.getPath())); return BuildConfig.HOST.equals(u.getHost()) ? u.toString() : HOME; }
-  @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); if (i.getData() == null) return; String to = where(i); int h = to.indexOf('#'); if (h > 0 && to.startsWith(HOME + "#") && String.valueOf(web.getUrl()).startsWith(HOME)) say("go", to.substring(h)); else web.loadUrl(to); }
+  @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); if (i.getData() == null) return; String to = where(i); int h = to.indexOf('#'); if (h < 0 || !to.startsWith(HOME + "#")) web.loadUrl(to); else if (up) say("go", to.substring(h)); else later = to.substring(h); }          // a page that is still opening goes there as soon as it can
 
   /** Something for the page: window.nodPhone(what, data). */
   void say(String what, Object data) { if (web != null) web.evaluateJavascript("window.nodPhone&&nodPhone(" + JSONObject.quote(what) + "," + (data instanceof JSONObject ? data.toString() : JSONObject.quote(String.valueOf(data))) + ")", null); }
@@ -94,7 +95,7 @@ public class Main extends Activity {
     try {
       JSONObject x = new JSONObject(text == null ? "{}" : text); int id = x.optInt("id"); String what = x.optString("do");
       switch (what) {
-        case "ready": ready = true; answer(reply, id, Alerts.state(this)); break;
+        case "ready": ready = up = true; if (later != null) { say("go", later); later = null; } answer(reply, id, Alerts.state(this)); break;
         case "bars": { int c = Color.parseColor(x.getString("paper")); frame.setBackgroundColor(c); getPreferences(0).edit().putInt("paper", c).apply(); WindowInsetsControllerCompat w = WindowCompat.getInsetsController(getWindow(), frame); w.setAppearanceLightStatusBars(x.optBoolean("light")); w.setAppearanceLightNavigationBars(x.optBoolean("light")); break; }
         case "share": startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, x.optString("text")), null)); answer(reply, id, new JSONObject()); break;
         // turning alerts on: the phone is asked first, then Google's service for an address
