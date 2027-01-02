@@ -1493,7 +1493,8 @@
       "Over 1.5"
      ],
      "odds": 1.16,
-     "weight": 248
+     "weight": 248,
+     "result": "won"
     },
     {
      "bet": "away_over05",
@@ -1505,7 +1506,8 @@
       "Over 0.5"
      ],
      "odds": 1.15,
-     "weight": 288
+     "weight": 288,
+     "result": "won"
     },
     {
      "bet": "cards_over25",
@@ -1517,7 +1519,8 @@
       "Over 2.5"
      ],
      "odds": 1.12,
-     "weight": 305
+     "weight": 305,
+     "result": "won"
     },
     {
      "bet": "draw_away",
@@ -1529,7 +1532,8 @@
       "Draw or Away"
      ],
      "odds": 1.32,
-     "weight": 398
+     "weight": 398,
+     "result": "lost"
     },
     {
      "bet": "sot_over75",
@@ -1541,7 +1545,8 @@
       "Over 7.5"
      ],
      "odds": 1.24,
-     "weight": 445
+     "weight": 445,
+     "result": "won"
     },
     {
      "bet": "away_corners_over35",
@@ -1553,7 +1558,8 @@
       "Over 3.5"
      ],
      "odds": 1.31,
-     "weight": 470
+     "weight": 470,
+     "result": "won"
     },
     {
      "bet": "home_cards_over15",
@@ -1565,7 +1571,8 @@
       "Over 1.5"
      ],
      "odds": 1.29,
-     "weight": 496
+     "weight": 496,
+     "result": "won"
     },
     {
      "bet": "h1_corners_over35",
@@ -1577,7 +1584,8 @@
       "Over 3.5"
      ],
      "odds": 1.39,
-     "weight": 507
+     "weight": 507,
+     "result": "won"
     },
     {
      "bet": "corners_over85",
@@ -1589,7 +1597,8 @@
       "Over 8.5"
      ],
      "odds": 1.46,
-     "weight": 521
+     "weight": 521,
+     "result": "won"
     },
     {
      "bet": "away_either",
@@ -1601,7 +1610,8 @@
       "Yes"
      ],
      "odds": 1.48,
-     "weight": 548
+     "weight": 548,
+     "result": "lost"
     },
     {
      "bet": "goal_each_half",
@@ -1613,7 +1623,8 @@
       "Yes"
      ],
      "odds": 1.48,
-     "weight": 548
+     "weight": 548,
+     "result": "won"
     },
     {
      "bet": "cards_over35",
@@ -1625,7 +1636,8 @@
       "Over 3.5"
      ],
      "odds": 1.33,
-     "weight": 589
+     "weight": 589,
+     "result": "won"
     },
     {
      "bet": "both",
@@ -1637,7 +1649,8 @@
       "Yes"
      ],
      "odds": 1.5,
-     "weight": 633
+     "weight": 633,
+     "result": "won"
     },
     {
      "bet": "sot_over85",
@@ -1649,7 +1662,8 @@
       "Over 8.5"
      ],
      "odds": 1.43,
-     "weight": 633
+     "weight": 633,
+     "result": "won"
     }
    ],
    "clubs": {
@@ -1707,8 +1721,8 @@
     "h": "Mateo Pellegrino",
     "a": "Gustav Isaksen"
    },
-   "result": null,
-   "final": null,
+   "result": "lost",
+   "final": "5-2",
    "made": "2027-01-02T00:16+01:00",
    "late": {
     "stands": true,
@@ -1754,7 +1768,8 @@
      ]
     },
     "at": "2027-01-02T14:16+01:00"
-   }
+   },
+   "ht": "2-1"
   },
   {
    "id": "401875042",
@@ -1844,7 +1859,8 @@
       "Under 2.5"
      ],
      "odds": 1.1,
-     "weight": 137
+     "weight": 137,
+     "result": "won"
     },
     {
      "bet": "h2_home_draw",
@@ -1856,7 +1872,8 @@
       "Home or Draw"
      ],
      "odds": 1.32,
-     "weight": 341
+     "weight": 341,
+     "result": "won"
     },
     {
      "bet": "home_draw",
@@ -1868,7 +1885,8 @@
       "Home or Draw"
      ],
      "odds": 1.36,
-     "weight": 362
+     "weight": 362,
+     "result": "won"
     },
     {
      "bet": "corners_over75",
@@ -1880,7 +1898,8 @@
       "Over 7.5"
      ],
      "odds": 1.34,
-     "weight": 375
+     "weight": 375,
+     "result": "lost"
     },
     {
      "bet": "h1_cards_over05",
@@ -1892,7 +1911,8 @@
       "Over 0.5"
      ],
      "odds": 1.47,
-     "weight": 440
+     "weight": 440,
+     "result": "won"
     },
     {
      "bet": "away_under15",
@@ -1904,7 +1924,8 @@
       "Under 1.5"
      ],
      "odds": 1.44,
-     "weight": 450
+     "weight": 450,
+     "result": "won"
     },
     {
      "bet": "h1_corners_over35",
@@ -1916,7 +1937,8 @@
       "Over 3.5"
      ],
      "odds": 1.46,
-     "weight": 522
+     "weight": 522,
+     "result": "won"
     },
     {
      "bet": "corners_over85",
@@ -1928,7 +1950,8 @@
       "Over 8.5"
      ],
      "odds": 1.57,
-     "weight": 548
+     "weight": 548,
+     "result": "lost"
     },
     {
      "bet": "away_corners_over35",
@@ -1940,7 +1963,8 @@
       "Over 3.5"
      ],
      "odds": 1.65,
-     "weight": 560
+     "weight": 560,
+     "result": "lost"
     }
    ],
    "clubs": {
@@ -1993,8 +2017,8 @@
     "h": "Ché Adams",
     "a": "Akor Adams"
    },
-   "result": null,
-   "final": null,
+   "result": "won",
+   "final": "2-1",
    "made": "2027-01-02T00:16+01:00",
    "late": {
     "stands": true,
@@ -2051,7 +2075,8 @@
      ]
     },
     "at": "2027-01-02T14:16+01:00"
-   }
+   },
+   "ht": "1-1"
   },
   {
    "id": "401879185",
@@ -6192,7 +6217,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.17,
+     "odds": 1.18,
      "weight": 267
     },
     {
@@ -6252,7 +6277,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.22,
+     "odds": 1.23,
      "weight": 376
     },
     {
@@ -7121,7 +7146,7 @@
     0,
     0
    ],
-   "odds": 1.37,
+   "odds": 1.38,
    "odds_made": 1.37,
    "why": [
     "It rates AC Milan above the usual side in this competition (last 6 matches: won 4, drew 2, lost 0, scored 11, let in 4)",
@@ -7246,7 +7271,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.37,
+     "odds": 1.38,
      "weight": 375
     },
     {
@@ -7270,7 +7295,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.47,
+     "odds": 1.48,
      "weight": 433
     },
     {
@@ -7294,7 +7319,7 @@
       "total=7.5",
       "Over 7.5"
      ],
-     "odds": 1.33,
+     "odds": 1.41,
      "weight": 470
     },
     {
@@ -7306,7 +7331,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.8,
+     "odds": 1.75,
      "weight": 531
     },
     {
@@ -7510,7 +7535,7 @@
       "",
       "Draw or Away"
      ],
-     "odds": 1.1,
+     "odds": 1.09,
      "weight": 170
     },
     {
@@ -7606,7 +7631,7 @@
       "",
       "Away"
      ],
-     "odds": 1.22,
+     "odds": 1.21,
      "weight": 375
     },
     {
@@ -8008,7 +8033,7 @@
       "total=9.5",
       "Under 9.5"
      ],
-     "odds": 1.38,
+     "odds": 1.39,
      "weight": 533
     },
     {
@@ -9044,7 +9069,7 @@
       "",
       "Home"
      ],
-     "odds": 1.25,
+     "odds": 1.26,
      "weight": 268
     },
     {
@@ -9277,5 +9302,5 @@
    "odds": 1.54
   }
  },
- "priced": "2027-01-02T16:30+01:00"
+ "priced": "2027-01-02T17:00+01:00"
 }
