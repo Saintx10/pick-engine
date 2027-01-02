@@ -125,6 +125,12 @@ Twenty-nine ways of teaching it this were tried side by side. Raw style numbers 
 portrait of each club, weighed fresh before each match, made it better, most of all on shots, corners, bookings and goals.
 Sources: ESPN match pages, Wikipedia season pages (read slowly, one at a time), Wikidata, football-data.co.uk.
 
+## Knowing a stranger (`brain/tour.py`)
+Tennis is full of players seen once or twice. Each now comes with his world ranking and points of that week, age, height, hand, and a strength of his own, everywhere and on each ground. Sat side by side on the same 8,971 men's
+matches since July 2024: the winner named right 5,789 times before, 5,883 after; picks 6,267 landed and 2,704 missed before, 6,309 and 2,662 after. Tried for the other sports and left out, because the prices they hear already tell it:
+players missing in basketball, the goalkeeper and missing skaters in hockey, a change of quarterback, a rating of each side, earlier meetings. Rugby has neither old prices nor line-ups for free. Nod keeps the tennis and
+rugby prices it sees (`*_odds_new.csv`) and listens to them by itself after 1,500 matches (`DEAF` in `brain/sense.py`). A new tournament's ground is judged by its season until its number is written in `brain/tour.py`.
+
 ## The exam (`store/exam.json`)
 Studied up to 30 June 2024, then faced every league match to 23 December 2026: 9,439 picks at 1.30 or more landed, 4,146 missed. The Six: 2,601 landed, 1,060 missed.
 The One Fifty: 460 landed, 271 missed. Prices in the exam are worked out, because nobody keeps the old ones for most of these markets.

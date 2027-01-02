@@ -19,6 +19,7 @@ from datetime import date, datetime, timedelta, timezone
 import numpy as np
 import pandas as pd
 
+from . import tour
 from .collect import RAW, STORE, TROUBLE, get
 
 HOLD = STORE / "games"
@@ -285,12 +286,14 @@ def load(sport: str, fresh: bool = False) -> tuple[pd.DataFrame, dict]:
         new = new[~new.id.isin(d.id)].drop_duplicates("id", keep="last").sort_values(["ko", "id"])
         if len(new):
             new.to_csv(p, index=False, compression={"method": "gzip", "mtime": 0})
+        if sport == "tennis":
+            tour.fresh(set(new.home) | set(new.away) if len(new) else ())
     d = pd.concat([d, new[~new.id.isin(d.id)]], ignore_index=True).sort_values(["ko", "id"]).reset_index(drop=True) if len(new) else d
     o = [pd.read_csv(q, dtype={"id": str}) for q in (HOLD / f"{sport}_odds.csv.gz", HOLD / f"{sport}_odds_new.csv") if q.exists()]
     if fresh and sport != "tennis":
         held = pd.concat(o) if o else pd.DataFrame(columns=["id", "win", "hcp", "tot"])
         more = odds(sport, d[d.ko > last], held, limit=400)
-        more = more[more.id.isin(new.id)]
+        more = more[more.id.isin(new.id) | (more.win.notna() & (sport == "rugby"))]
         if len(more):
             more.round(4).to_csv(HOLD / f"{sport}_odds_new.csv", index=False)
         o = [held, more]

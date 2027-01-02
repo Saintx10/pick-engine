@@ -186,3 +186,29 @@ def test_an_exam_that_goes_badly_is_said(tmp_path):
         e.write_text(json.dumps(say(False))); assert clock.exams(tmp_path, f)["tennis"]["not"] == ["win"]; assert told[0][:2] == ("coach", "look") and "no longer pick from win" in told[0][2]; clock.exams(tmp_path, f); assert len(told) == 1
     finally:
         clock.did = was
+
+
+def test_a_ranking_is_never_read_before_it_was_published():
+    from brain import tour
+    k = tour.Known(); assert len(k.days) > 500 and (np.diff(k.days) > 0).all()
+    d = int(k.days[300]); best = next(i for i, (r, _) in k.weeks[300][0].items() if r == 1); assert k.rank(f"ATP:{best}", d) == 1
+    before = k.of(f"ATP:{best}", d - 1); k.weeks[300] = ({}, 300.); assert np.allclose(k.of(f"ATP:{best}", d - 1), before); assert k.rank(f"ATP:{best}", d) is None
+    x = k.of("ATP:nobody", d); assert np.isfinite(x).all() and abs(x).max() < 4
+
+
+def test_every_tournament_has_its_ground():
+    from brain import tour
+    assert not (tour.CLAY & tour.GRASS | tour.CLAY & tour.INDOOR | tour.GRASS & tour.INDOOR | tour.HARD & (tour.CLAY | tour.GRASS | tour.INDOOR))
+    for c, n in (("ATP 172", "clay"), ("ATP 188", "grass"), ("ATP 189", "hard"), ("ATP 13", "indoor")): assert tour.ground(c, 2026, 1) == n
+    assert tour.ground("ATP 49", 2014, 7) == "clay" and tour.ground("ATP 49", 2016, 6) == "grass"
+    known = tour.CLAY | tour.GRASS | tour.INDOOR | tour.HARD | set(tour.MOVED); d = pd.read_csv(G.HOLD / "tennis.csv.gz", usecols=["comp"]); left = d.comp[~d.comp.str.split(" ").str[-1].isin(known)]; assert len(left) < 60, left.value_counts().head()
+
+
+def test_prices_seen_are_kept_the_right_way_round(tmp_path, monkeypatch):
+    monkeypatch.setattr(G, "HOLD", tmp_path)
+    q = {("186", "", "Home"): (1.25, .77), ("187", "hcp=-3.5", "Home (-3.5)"): (1.9, .5), ("189", "total=21.5", "Over 21.5"): (1.9, .5)}
+    fx = [{"id": "1", "sport": "tennis", "home": "ATP:9", "away": "ATP:4", "prices": q}, {"id": "2", "sport": "tennis", "home": "ATP:4", "away": "ATP:9", "prices": q}, {"id": "3", "sport": "tennis", "home": "ATP:4", "away": "ATP:9", "prices": {}}]
+    N.remember("tennis", fx); N.remember("tennis", fx[:1]); d = pd.read_csv(tmp_path / "tennis_odds_new.csv").set_index("id"); assert len(d) == 2
+    assert d.win[1] == .23 and d.hcp[1] == 3.5 and d.win[2] == .77 and d.hcp[2] == -3.5 and d.tot[1] == 21.5
+    t = table("tennis", 60).assign(win=.9, hcp=-3., tot=20.); H = S.Past(t, "tennis"); assert not H.hears and not H.t_price.any()
+    monkeypatch.setattr(S, "ENOUGH", 50); H = S.Past(t, "tennis"); assert H.hears and sorted(set(H.d.win.round(1))) == [.1, .9]

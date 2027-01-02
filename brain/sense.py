@@ -24,6 +24,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
+from . import tour
 from .choose import decide, recall
 from .games import HOLD, SAW, load
 
@@ -138,6 +139,11 @@ def won(x: dict[str, np.ndarray], sport: str) -> np.ndarray:
 
 
 STATS = list(SAW.values())
+# Besides rest and form: what is known of a player whoever he has played (brain/tour.py), his strength, and his strength on this ground; and the ground itself.
+SIDE, AROUND = {"tennis": 10 + tour.SEEN + 2}, {"tennis": 6}
+GROUNDS = ("clay", "grass", "indoor", "hard")
+# No old prices can be had for these. Nod keeps the ones it sees from now on, and listens to them once there are enough to have learned what they are worth.
+DEAF, ENOUGH = ("tennis", "rugby"), 1500
 
 
 def kind(sport: str, comp: str, bo=3) -> str:
@@ -157,6 +163,11 @@ class Past:
             pairs = [("home", "away"), ("hs", "as")] + [(f"p{i}h", f"p{i}a") for i in range(1, 6)]
             for a, b in pairs:
                 d[a], d[b] = np.where(flip, d[b], d[a]), np.where(flip, d[a], d[b])
+            if "win" in d:
+                d["win"], d["hcp"] = np.where(flip, 1 - d.win, d.win), np.where(flip, -d.hcp, d.hcp)
+        self.hears = sport not in DEAF or ("win" in d and int(d.win.notna().sum()) >= ENOUGH)
+        if not self.hears:
+            d = d.assign(win=np.nan, hcp=np.nan, tot=np.nan)
         self.d, self.sport, n = d, sport, len(d)
         self.sides = sides or sorted(set(d.home) | set(d.away))
         self.comps = comps or sorted(set(d.comp))
@@ -219,11 +230,36 @@ class Past:
                 for q, sg, own, opp in ((self.h[i], 1, f[i], a[i]), (self.a[i], -1, a[i], f[i])):
                     v = np.array([mar[i] * sg, mar[i] * sg, tot[i], tot[i], own, opp]); r = np.maximum(np.array([.1, .03, .1, .03, .05, .05]), 1 / (cnt[q] + 1))
                     port[q] += (v - port[q]) * r; cnt[q] += 1; last[q] = self.day[i]; week[q] = [z for z in week[q] if self.day[i] - z <= 7] + [self.day[i]]
-        self.near, self.see_now = out, see
+        self.near, self.see_now = out, lambda q, d, where="": see(q, d)
+        if self.sport == "tennis":
+            self.strangers(see)
+
+    def strangers(self, see):
+        """Tennis: nobody is a stranger. Ranking, age, height and hand as they were known that day, and a strength of his own, everywhere and on each ground"""
+        n, S, K, G = len(self.d), len(self.sides), tour.Known(), {g: i for i, g in enumerate(GROUNDS)}
+        on = np.array([G[g] for g in self.grounds(self.d)]); s = self.x["sets"]; y = np.where(np.isnan(s[:, 0]), .5, (s[:, 0] > s[:, 1]) + .5 * (s[:, 0] == s[:, 1]))
+        E, where, cnt = np.zeros(S), np.zeros((S, len(G))), np.zeros(S); more = np.zeros((n, 2, tour.SEEN + 2), "float32")
+        for idx in np.split(np.arange(n), np.flatnonzero(np.diff(self.day)) + 1):
+            for i in idx:
+                for z, q in enumerate((self.h[i], self.a[i])):
+                    more[i, z] = np.r_[K.of(self.sides[q], self.day[i]), E[q] * 2, where[q, on[i]] * 2]
+            for i in idx:
+                h, a, g = self.h[i], self.a[i], on[i]
+                p, v = 1 / (1 + 10 ** (E[a] - E[h])), 1 / (1 + 10 ** (where[a, g] - where[h, g])); k = .08 * (1 + 15 / (5 + min(cnt[h], cnt[a])))
+                E[h] += k * (y[i] - p); E[a] -= k * (y[i] - p); where[h, g] += .096 * (y[i] - v); where[a, g] -= .096 * (y[i] - v); cnt[h] += 1; cnt[a] += 1
+        self.near = np.concatenate([self.near, more], 2); self.known, self.strength, self.there = K, E, where
+        self.see_now = lambda q, d, g="hard": np.r_[see(q, d), K.of(self.sides[q], d), E[q] * 2, where[q, G[g]] * 2]
+
+    def grounds(self, d: pd.DataFrame) -> list[str]:
+        t = d["ko"] if "ko" in d else d["day"]
+        return [tour.ground(c, x.year, x.month) for c, x in zip(d.comp, pd.to_datetime(t))]
 
     def facts(self, d: pd.DataFrame) -> np.ndarray:
         """What everybody can know beforehand besides the two sides"""
-        return np.stack([d.neutral.fillna(0).to_numpy(float), d.post.fillna(0).to_numpy(float), (d.bo.fillna(3) == 5).to_numpy(float)], 1).astype("float32")
+        out = [d.neutral.fillna(0).to_numpy(float), d.post.fillna(0).to_numpy(float), (d.bo.fillna(3) == 5).to_numpy(float)]
+        if self.sport == "tennis":
+            g = np.array(self.grounds(d)); out += [(g == k).astype(float) for k in GROUNDS[:3]]
+        return np.stack(out, 1).astype("float32")
 
     def price(self, d: pd.DataFrame, normal: np.ndarray) -> np.ndarray:
         w, h, t = (d[k].to_numpy(float) if k in d else np.full(len(d), np.nan) for k in ("win", "hcp", "tot"))
@@ -289,7 +325,7 @@ class Sense(nn.Module):
         self.born, self.place = nn.Parameter(torch.randn(k, comps, size) * .05), nn.Parameter(torch.randn(k, comps, 8) * .05)
         self.notice = Each(k, seen + size + 8, size)
         self.form, self.character = Cell(k, size, size - slow), Cell(k, size, slow, 3.)      # reluctant to change its mind about who a side is
-        self.v1, self.v2, self.deep = Each(k, size * 2 + 8 + 3 + 20 + len(PARTS[sport]), 96), Each(k, 96, 48), Each(k, 48, 48)
+        self.v1, self.v2, self.deep = Each(k, size * 2 + 8 + AROUND.get(sport, 3) + 2 * SIDE.get(sport, 10) + len(PARTS[sport]), 96), Each(k, 96, 48), Each(k, 48, 48)
         self.out, self.trust, self.own, self.table, self.kinds = nn.ModuleDict(), nn.ModuleDict(), nn.ParameterDict(), nn.ParameterDict(), PARTS[sport]
         self.register_buffer("sd", torch.tensor(sd, dtype=torch.float32))
         for p, (kind, top, _) in self.kinds.items():

@@ -21,6 +21,7 @@ from . import games as G
 from . import markets as K
 from . import players as P
 from . import sense as S
+from . import tour
 from .choose import decide
 from .collect import TROUBLE, get
 from .features import FLOOR
@@ -114,7 +115,7 @@ def put_on_sale(fx: list[dict], stall: list[dict]) -> None:
 def heard(r: dict) -> dict:
     """What the bookmaker expects, in the terms the brain studied: chance to win, handicap, total"""
     q, sport = r.get("prices") or {}, r["sport"]
-    ids = {"basketball": ("219", "223", "225"), "gridiron": ("219", "223", "225"), "hockey": ("406", "410", "412")}.get(sport)
+    ids = {"basketball": ("219", "223", "225"), "gridiron": ("219", "223", "225"), "hockey": ("406", "410", "412"), "tennis": ("186", "187", "189"), "rugby": ("11", "16", "18")}.get(sport)
     if not ids:
         return {"win": np.nan, "hcp": np.nan, "tot": np.nan}
     w = (q.get((ids[0], "", "Home")) or (0, 0))[1]
@@ -146,10 +147,23 @@ def night(ko: pd.Timestamp) -> pd.Timestamp:
     return (ko.tz_convert("UTC").tz_localize(None) - pd.Timedelta(hours=9)).normalize()
 
 
+def remember(sport: str, fx: list[dict]) -> None:
+    """Tennis and rugby: nobody gives away old prices, so Nod keeps the ones it sees, the way round its table has them (brain/sense.py, DEAF)"""
+    if sport not in S.DEAF:
+        return
+    p = G.HOLD / f"{sport}_odds_new.csv"; old, new = pd.read_csv(p, dtype={"id": str}) if p.exists() else pd.DataFrame(columns=["id", "win", "hcp", "tot"]), []
+    for r in fx:
+        x, back = heard(r), int(r["home"].split(":")[-1]) > int(r["away"].split(":")[-1]) if sport == "tennis" else bool(r.get("turned"))
+        if x["win"] == x["win"]:
+            new.append({"id": r["id"], "win": 1 - x["win"] if back else x["win"], "hcp": -x["hcp"] if back else x["hcp"], "tot": x["tot"]})
+    if new:
+        l = [x for x in (old, pd.DataFrame(new)) if len(x)]; pd.concat(l).drop_duplicates("id", keep="last").round(4).to_csv(p, index=False)
+
+
 def think(sport: str, fx: list[dict], d: pd.DataFrame, held: dict | None = None) -> list[dict]:
     """Every game through every mind, then one pick each, with the case for and against it. `held`: picks already made (game -> bet), which stay"""
     today = night(min(r["ko"] for r in fx))
-    f = pd.DataFrame([{**{k: r.get(k) for k in ("id", "comp", "season", "post", "neutral", "home", "away", "bo")}, **heard(r)} for r in fx])
+    f = pd.DataFrame([{**{k: r.get(k) for k in ("id", "comp", "season", "post", "neutral", "home", "away", "bo", "ko")}, **heard(r)} for r in fx])
     net, comps = S.minds(sport)
     d = d[d.day < today - pd.Timedelta(days=0)] if sport != "tennis" else d
     H = S.Past(d, sport, sides=sorted(set(d.home) | set(d.away) | set(f.home) | set(f.away)), comps=comps, sd=net.sd.numpy())
@@ -159,27 +173,29 @@ def think(sport: str, fx: list[dict], d: pd.DataFrame, held: dict | None = None)
     nor = np.stack([H.normal_now.get(k, H.normal[-1]) for k in kin])
     f["bo"] = pd.to_numeric(f.bo, errors="coerce")
     h, a, dn = f.home.map(si).to_numpy(), f.away.map(si).to_numpy(), (today - pd.Timestamp("2000-01-01")).days
-    near = torch.from_numpy(np.stack([np.stack([H.see_now(x, dn), H.see_now(y, dn)]) for x, y in zip(h, a)]).astype("float32"))
+    on = H.grounds(f) if sport == "tennis" else [""] * len(f)
+    near = torch.from_numpy(np.stack([np.stack([H.see_now(x, dn, g), H.see_now(y, dn, g)]) for x, y, g in zip(h, a, on)]).astype("float32"))
     c = torch.tensor([comps.index(z) if z in comps else 0 for z in f.comp])
-    facts, price, normal = torch.from_numpy(H.facts(f)), torch.from_numpy(H.price(f, nor)), torch.from_numpy(nor.astype("float32"))
+    facts, price, normal = torch.from_numpy(H.facts(f)), torch.from_numpy(H.price(f if H.hears else f[["home"]], nor)), torch.from_numpy(nor.astype("float32"))
     lib = int((H.day < S.num(S.LIBRARY)).sum())
     with torch.no_grad():
-        (mem, met), seen, _ = S.live(net, H, out=lib, looks=(0,) if sport == "tennis" else (0, 1), late=(year := int((H.day < dn - 365).sum())))
+        (mem, met), seen, _ = S.live(net, H, out=lib, looks=(0, 1) if H.hears else (0,), late=(year := int((H.day < dn - 365).sum())))
         side = lambda i: torch.where(torch.from_numpy(met[i])[None, :, None], mem[:, i], net.born[:, c])
         s1, s2 = side(h), side(a)
         ask = lambda s1=s1, s2=s2, n=near, q=facts, p=price: S.said(net, *net.judge(s1, s2, c, n, q, normal, p))
-        eyes, told = ask(p=price * 0), ask(); pic = net.judge(s1, s2, c, near, facts, normal, price * 0 if sport == "tennis" else price)[0]
+        eyes, told = ask(p=price * 0), ask(); pic = net.judge(s1, s2, c, near, facts, normal, price)[0]
         same_day = near.clone(); same_day[:, :, :3] = torch.tensor([np.log1p(3) / 3, 0., .5])
         plain = torch.stack([mem[:, torch.from_numpy(np.flatnonzero(met & (H_last(H, k, sport, dn))))].mean(1) if H_last(H, k, sport, dn).any() else mem.mean(1) for k in f.comp], 1)
         flat = near.clone(); flat[:, 0, 4:] = 0; flat2 = near.clone(); flat2[:, 1, 4:] = 0
-        what = {"home": ask(s1=plain, n=flat, p=price * 0), "away": ask(s2=plain, n=flat2, p=price * 0), "rest": ask(n=same_day, p=price * 0), "ground": ask(s1=s2, s2=s1, n=near.flip(1), p=price * 0)}
+        level = near.clone(); level[:, :, 10:12] = 0; level[:, :, 16:] = level[:, :, 16:].mean(1, keepdim=True); court = near.clone(); court[:, :, 17:] = court[:, :, 16:17] * .55
+        what = {"home": ask(s1=plain, n=flat, p=price * 0), "away": ask(s2=plain, n=flat2, p=price * 0), "rest": ask(n=same_day, p=price * 0), "ground": ask(s1=s2, s2=s1, n=near.flip(1), p=price * 0)} | ({"rank": ask(n=level, p=price * 0), "court": ask(n=court, p=price * 0)} if sport == "tennis" else {})
     n = len(claims)
     juries = np.stack([S.jury(sport, eyes[i][:, n:], seen[0][i][:, n:], W[lib:], kin, H.kin[lib:]) for i in range(net.k)])
     eyes, told, what = eyes[..., :n], told[..., :n].copy(), {k: v[..., :n].mean(0) for k, v in what.items()}; raw = eyes; eyes = eyes.copy()
     for k in set(kin):                                                       # each mind's own leaning of the last twelve months, taken out (sense.heal)
         at, was = np.flatnonzero(kin == k), np.flatnonzero((H.kin[lib:] == k) & (H.day[lib:] >= dn - 365))
-        eyes[:, at], told[:, at] = S.heal(sport, eyes[:, at], seen[0][:, was, :n], W[lib:][was]), S.heal(sport, told[:, at], seen[1][:, was + lib - year, :n], W[lib:][was]) if sport != "tennis" else told[:, at]
-    if sport == "tennis" or not price[:, 3:].any():
+        eyes[:, at], told[:, at] = S.heal(sport, eyes[:, at], seen[0][:, was, :n], W[lib:][was]), S.heal(sport, told[:, at], seen[1][:, was + lib - year, :n], W[lib:][was]) if H.hears else told[:, at]
+    if not price[:, 3:].any():
         told = eyes
     voices = np.concatenate([eyes, told])
     U = np.stack([S.usual(W, H.kin, H.day, k, dn) for k in kin])
@@ -309,6 +325,12 @@ def argue(sport, r, q, name, push, past, H, W, kin, b) -> dict:
                 return None, None
             t = [n for n, s in zip((name["h"], name["a"]), z) if s <= 1]
             return f"{t[0]} played last night" if len(t) == 1 and sport in ("basketball", "hockey") else f"{name['h']} rested {z[0]} days, {name['a']} {z[1]}" if max(z) < 40 else None, None
+        if k == "rank":
+            z = [H.known.rank(s, (night(r["ko"]) - pd.Timestamp("2000-01-01")).days) for s in (r["home"], r["away"])]; at = lambda x: f"number {x}" if x else "outside the top 150"
+            return (f"{name['h']} is {at(z[0])} in the world, {name['a']} {at(z[1])}".replace("top 150 in the world", "world's top 150"), None) if any(z) else (None, None)
+        if k == "court":
+            g, e = H.grounds(pd.DataFrame([{"comp": r["comp"], "ko": r["ko"]}]))[0], [H.there[H.sides.index(s), :] - .55 * H.strength[H.sides.index(s)] for s in (r["home"], r["away"])]; i = S.GROUNDS.index(g); best = name["h"] if e[0][i] > e[1][i] else name["a"]
+            return f"{best} likes it better {'indoors' if g == 'indoor' else f'on {g}' + (' courts' if g == 'hard' else '')}", None
         return "Bookmakers agree" if push["price"] > 0 else "Bookmakers doubt it", None
     for k in sorted(push, key=lambda k: -abs(push[k])):
         if abs(push[k]) >= .015:
@@ -360,6 +382,9 @@ def pick(day: str, fresh: bool = True, only: list | None = None) -> int:
                 catalogue(sport, sorted(fx, key=lambda r: -len(r["prices"]))[:2])      # a market never seen before joins the list
             for r in fx:
                 r["rows"] = K.event(r["site_id"])                              # everything on sale on it
+            remember(sport, fx)
+            if sport == "tennis" and fresh and fx:
+                tour.fresh({z for r in fx for z in (r["home"], r["away"])})
             MORE.clear(); new = think(sport, fx, G.load(sport, fresh=True)[0]) if fx else []
             injured(sport, new); beside(sport, fx, new)
             for r in new:
