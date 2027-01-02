@@ -948,7 +948,7 @@
     "pick": "Away"
    },
    "firm": true,
-   "odds": 1.44,
+   "odds": 1.43,
    "odds_made": 1.44,
    "why": [
     "Pelicans won none of the last 10",
@@ -968,7 +968,7 @@
       "",
       "Away"
      ],
-     "odds": 1.44,
+     "odds": 1.43,
      "weight": 372
     },
     {
@@ -980,7 +980,7 @@
       "hcp=-2.5",
       "Away (+2.5)"
      ],
-     "odds": 1.4,
+     "odds": 1.39,
      "weight": 393
     },
     {
@@ -1028,7 +1028,7 @@
       "hcp=-0.5",
       "Away (+0.5)"
      ],
-     "odds": 1.56,
+     "odds": 1.55,
      "weight": 548
     },
     {
@@ -1040,7 +1040,7 @@
       "",
       "Away"
      ],
-     "odds": 1.6,
+     "odds": 1.58,
      "weight": 560
     },
     {
@@ -1076,7 +1076,7 @@
       "hcp=1.5",
       "Away (-1.5)"
      ],
-     "odds": 1.78,
+     "odds": 1.76,
      "weight": 632
     }
    ],
@@ -2105,7 +2105,7 @@
     "pick": "Home"
    },
    "firm": true,
-   "odds": 1.31,
+   "odds": 1.3,
    "odds_made": 1.31,
    "why": [
     "Bookmakers agree",
@@ -2493,7 +2493,7 @@
     "pick": "Over 2.5"
    },
    "firm": true,
-   "odds": 1.31,
+   "odds": 1.28,
    "odds_made": 1.31,
    "why": [
     "Bookmakers agree",
@@ -2513,7 +2513,7 @@
       "total=4.5",
       "Under 4.5"
      ],
-     "odds": 1.08,
+     "odds": 1.05,
      "weight": 109
     },
     {
@@ -2537,7 +2537,7 @@
       "total=3.5",
       "Under 3.5"
      ],
-     "odds": 1.24,
+     "odds": 1.18,
      "weight": 270
     },
     {
@@ -2549,7 +2549,7 @@
       "total=2.5",
       "Over 2.5"
      ],
-     "odds": 1.31,
+     "odds": 1.28,
      "weight": 352
     },
     {
@@ -2561,7 +2561,7 @@
       "total=2.5",
       "Under 2.5"
      ],
-     "odds": 1.64,
+     "odds": 1.51,
      "weight": 598
     }
    ],
@@ -2895,6 +2895,214 @@
    "made": "2027-01-02T03:01+01:00"
   },
   {
+   "id": "401910250",
+   "sport": "basketball",
+   "kickoff": "2027-01-03T04:00+01:00",
+   "league": "NBA",
+   "slug": "basketball/nba",
+   "home": "Portland Trail Blazers",
+   "away": "Boston Celtics",
+   "side_h": "NBA:22",
+   "side_a": "NBA:2",
+   "short_h": "Trail Blazers",
+   "short_a": "Celtics",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
+   "bo": null,
+   "pick": "Celtics +3.5, second half",
+   "bet": "h2.spread.away.3.5",
+   "about": "second half",
+   "market": {
+    "id": "88",
+    "line": "hcp=-3.5",
+    "pick": "Away (+3.5)"
+   },
+   "firm": true,
+   "odds": 1.45,
+   "odds_made": 1.45,
+   "why": [
+    "Celtics won all of the last 10",
+    "44 of 64 similar games went this way"
+   ],
+   "against": [
+    "Celtics played last night"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:73720188",
+   "site_path": "USA/NBA/Portland_Trail_Blazers_vs_Boston_Celtics/sr:match:73720188",
+   "claims": [
+    {
+     "bet": "h2.spread.away.3.5",
+     "say": "Celtics +3.5, second half",
+     "about": "second half",
+     "market": [
+      "88",
+      "hcp=-3.5",
+      "Away (+3.5)"
+     ],
+     "odds": 1.45,
+     "weight": 445
+    },
+    {
+     "bet": "h2.spread.away.2.5",
+     "say": "Celtics +2.5, second half",
+     "about": "second half",
+     "market": [
+      "88",
+      "hcp=-2.5",
+      "Away (+2.5)"
+     ],
+     "odds": 1.53,
+     "weight": 470
+    },
+    {
+     "bet": "full.win.away",
+     "say": "Celtics to win",
+     "about": "win",
+     "market": [
+      "219",
+      "",
+      "Away"
+     ],
+     "odds": 1.72,
+     "weight": 506
+    },
+    {
+     "bet": "h1.spread.away.1.5",
+     "say": "Celtics +1.5, first half",
+     "about": "half handicap",
+     "market": [
+      "66",
+      "hcp=-1.5",
+      "Away (+1.5)"
+     ],
+     "odds": 1.61,
+     "weight": 521
+    },
+    {
+     "bet": "h2.spread.away.1.5",
+     "say": "Celtics +1.5, second half",
+     "about": "second half",
+     "market": [
+      "88",
+      "hcp=-1.5",
+      "Away (+1.5)"
+     ],
+     "odds": 1.61,
+     "weight": 548
+    },
+    {
+     "bet": "h2.spread.away.0.5",
+     "say": "Celtics +0.5, second half",
+     "about": "second half",
+     "market": [
+      "88",
+      "hcp=-0.5",
+      "Away (+0.5)"
+     ],
+     "odds": 1.72,
+     "weight": 575
+    },
+    {
+     "bet": "h2.win.away",
+     "say": "Celtics to win the second half, draw no bet",
+     "about": "second half",
+     "market": [
+      "86",
+      "",
+      "Away"
+     ],
+     "odds": 1.77,
+     "weight": 614
+    },
+    {
+     "bet": "h1.spread.away.0.5",
+     "say": "Celtics +0.5, first half",
+     "about": "half handicap",
+     "market": [
+      "66",
+      "hcp=-0.5",
+      "Away (+0.5)"
+     ],
+     "odds": 1.7,
+     "weight": 633
+    },
+    {
+     "bet": "h1.win.away",
+     "say": "Celtics to win the first half, draw no bet",
+     "about": "half handicap",
+     "market": [
+      "64",
+      "",
+      "Away"
+     ],
+     "odds": 1.75,
+     "weight": 661
+    },
+    {
+     "bet": "h2.spread.away.-0.5",
+     "say": "Celtics -0.5, second half",
+     "about": "second half",
+     "market": [
+      "88",
+      "hcp=0.5",
+      "Away (-0.5)"
+     ],
+     "odds": 1.84,
+     "weight": 662
+    }
+   ],
+   "score": "103-112",
+   "half": [
+    "half-time",
+    53,
+    55
+   ],
+   "sets": null,
+   "sides": [
+    {
+     "won": "18-15",
+     "home": "8-6",
+     "away": "10-9",
+     "last": [
+      "L",
+      "L",
+      "L",
+      "L",
+      "W"
+     ]
+    },
+    {
+     "won": "27-8",
+     "home": "15-2",
+     "away": "12-6",
+     "last": [
+      "W",
+      "W",
+      "W",
+      "W",
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Vit Krejci",
+      "why": "out"
+     },
+     {
+      "name": "Shaedon Sharpe",
+      "why": "out"
+     }
+    ],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-02T06:32+01:00"
+  },
+  {
    "id": "187778",
    "sport": "tennis",
    "kickoff": "2027-01-03T05:00+01:00",
@@ -3040,5 +3248,5 @@
   }
  ],
  "made": "2027-01-02T01:30+01:00",
- "priced": "2027-01-02T06:00+01:00"
+ "priced": "2027-01-02T06:30+01:00"
 }
