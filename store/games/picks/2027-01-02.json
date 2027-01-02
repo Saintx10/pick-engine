@@ -2713,7 +2713,8 @@
       "Yes"
      ],
      "odds": 1.17,
-     "weight": 189
+     "weight": 189,
+     "result": "won"
     },
     {
      "bet": "sets.spread.away.1.5",
@@ -2725,7 +2726,8 @@
       "Away (+1.5)"
      ],
      "odds": 1.17,
-     "weight": 189
+     "weight": 189,
+     "result": "won"
     },
     {
      "bet": "sets.win.away",
@@ -2737,7 +2739,8 @@
       "Away"
      ],
      "odds": 1.44,
-     "weight": 375
+     "weight": 375,
+     "result": "won"
     },
     {
      "bet": "set1.win.away",
@@ -2749,7 +2752,8 @@
       "Away"
      ],
      "odds": 1.53,
-     "weight": 470
+     "weight": 470,
+     "result": "won"
     }
    ],
    "score": "0-2",
@@ -2792,8 +2796,8 @@
     "h": [],
     "a": []
    },
-   "result": null,
-   "final": null,
+   "result": "won",
+   "final": "0-2",
    "made": "2027-01-01T12:02+01:00"
   },
   {
@@ -4634,7 +4638,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.1,
+     "odds": 1.09,
      "weight": 289
     },
     {
@@ -4646,7 +4650,7 @@
       "",
       "Home"
      ],
-     "odds": 1.15,
+     "odds": 1.14,
      "weight": 299
     },
     {
@@ -4670,7 +4674,7 @@
       "",
       "Home"
      ],
-     "odds": 1.18,
+     "odds": 1.17,
      "weight": 324
     },
     {
@@ -7138,5 +7142,5 @@
   }
  ],
  "made": "2027-01-01T06:00+01:00",
- "priced": "2027-01-02T07:30+01:00"
+ "priced": "2027-01-02T08:00+01:00"
 }
