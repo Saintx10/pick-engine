@@ -1,0 +1,23 @@
+name: Live
+# The brain watches the matches being played (brain/live.py), once a minute for as long as they last. Started by the alarm on Cloudflare when one is about to begin.
+on:
+  workflow_dispatch: {}
+permissions: {contents: write}
+concurrency: {group: live, cancel-in-progress: false}
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: ./.github/ready
+      - env: {GITHUB_TOKEN: "${{ github.token }}"}
+        run: python -u -W ignore -m brain.live
+      - if: always()
+        timeout-minutes: 8
+        run: |
+          git config user.name "the-brain"; git config user.email "the-brain@users.noreply.github.com"
+          git add store/live; git diff --cached --quiet && exit 0
+          git commit -qm "Live: $(TZ=Africa/Lagos date +'%F %H:%M')"
+          for i in 1 2 3 4; do git push -q origin HEAD:main && exit 0; sleep 10; git pull -q --rebase --autostash -X theirs origin main; done; exit 1

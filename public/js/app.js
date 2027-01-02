@@ -18,6 +18,7 @@ import { guide, step, over } from "./guide.js";
 import * as Island from "./island.js";
 import { sorts } from "./tailor.js";
 import { boom, boomDoes, lay } from "./boom.js";
+import * as Watch from "./watch.js";
 import * as Mine from "./build.js";
 import { ticket } from "./ticket.js";
 import { worth, could, question, unfollow, turnOn, sweep } from "./alerts.js";
@@ -44,7 +45,7 @@ const inApp = Phone.app || kept || matchMedia("(display-mode: standalone), (disp
 // the first app, or the site put on the Home Screen by Chrome: both still run on Chrome, alerts and all
 const old = phoneOS === "android" && inApp && !Phone.app;
 Object.assign(Nudge.who, { me: () => You.me, site: !inApp, bell: could, ask: question });
-around.on = Folk.onIt; Calls.join({ draw: () => draw(true), here: () => key() }); Object.assign(more, { calls: Calls.strip, word: remark, year: Year.season, today: (b) => Folk.around(b), climbs: Climb.riding, asks: Rope.invites, me: () => You.me?.name }); BASE.find((s) => s.id === "today").load = () => Promise.all([Folk.newest(), Calls.load().catch(() => {})]);
+around.on = Folk.onIt; Watch.join({ draw: () => draw(true), here: () => key() }); Calls.join({ draw: () => draw(true), here: () => key() }); Object.assign(more, { calls: Calls.strip, live: Watch.strip, word: remark, year: Year.season, today: (b) => Folk.around(b), climbs: Climb.riding, asks: Rope.invites, me: () => You.me?.name }); BASE.find((s) => s.id === "today").load = () => Promise.all([Folk.newest(), Calls.load().catch(() => {})]);
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
 async function get(name) { const r = await fetch(name, { cache: "no-cache" }); if (!r.ok) throw new Error(name); return r.json(); }
@@ -71,14 +72,14 @@ let timer = 0;
 async function watch() {
   clearTimeout(timer); if (!board || document.hidden) return;
   if (board.picks.some((p) => playing(p))) { setLive(await pull(board.picks, aboutHalfCorners)); draw(true); }
-  timer = setTimeout(watch, 30e3);
+  if (await Watch.glance(board)) draw(true); timer = setTimeout(watch, 30e3);
 }
 
 // a slip of yours that landed since you were last here
 function cheer() { const s = !sheet.open && !tour.open && !document.hidden && Party.landed(board); if (s) { ask(Party.html(board, s), "party"); Party.burst($("#party"), calm); Sound.play("win"); } }
 
 /* ---------- drawing ---------- */
-const screen = () => SCREENS.find((s) => s.id === at) || SCREENS[0], PAGES = { ...You.PAGES, ...Rope.PAGES, ...Calls.PAGES, ...Move.PAGES }, page = () => inside && PAGES[inside[0]];
+const screen = () => SCREENS.find((s) => s.id === at) || SCREENS[0], PAGES = { ...You.PAGES, ...Rope.PAGES, ...Calls.PAGES, ...Move.PAGES, ...Watch.PAGES }, page = () => inside && PAGES[inside[0]];
 const busy = () => { const e = document.activeElement; return e && main.contains(e) && /^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName) && e.type !== "checkbox"; };      // never pull the page from under someone who is typing
 function draw(quiet) {
   if (!board) return; const p = inside?.[0] === "match" && board.picks.find((x) => x.id === inside[1]), g = page(); if (inside && !p && !g) { inside = null; if (!quiet) toast("That match is no longer on the card"); }
@@ -116,7 +117,7 @@ function route(first) {
   const [, a = "today", b, c] = location.hash.split("/").map((x) => { try { return decodeURIComponent(x); } catch { return x; } }), from = inside; inside = null;
   if (a === "climb" && b) Climb.show(b); if (a === "u" && String(b).toLowerCase() === "nod") return location.replace("#/chat/nod");
   if (a === "slip") { if (tailorDoes.open(board, b, c || "")) at = "tailor"; }
-  else if (a === "match" || (PAGES[a] && (["you", "circle", "calls", "saved", "move"].includes(a) || b))) { inside = [a, b, c].filter((x) => x != null); if (/^(chat|group|with|about|saved|join)$/.test(a)) at = "chats"; } else at = SCREENS.some((s) => s.id === a) ? a : "today";
+  else if (a === "match" || (PAGES[a] && (["you", "circle", "calls", "saved", "move", "live"].includes(a) || b))) { inside = [a, b, c].filter((x) => x != null); if (/^(chat|group|with|about|saved|join)$/.test(a)) at = "chats"; } else at = SCREENS.some((s) => s.id === a) ? a : "today";
   const p = PLACES[place()]; if (!inside) { if (p.has) last[p.id] = at; if (news().includes(p.id)) store.set("marks", news().filter((k) => k !== p.id)); }
   lastKey = key(); const y = tapped ? 0 : spots[lastKey] || 0, go = () => { draw(); scrollTo(0, y); }, flat = !!inside === !!from; tapped = false;
   if (flat && first !== true) { go(); main.classList.remove("enter"); void main.offsetWidth; main.classList.add("enter"); clearTimeout(landed_); landed_ = setTimeout(() => main.classList.remove("enter"), 700); }

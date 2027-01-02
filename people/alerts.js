@@ -14,7 +14,7 @@ import { cheer, self } from "./nod.js";
 import { did } from "./helpers.js";
 
 const DAY = 864e5, HOUR = 36e5, now = () => Date.now(), lagos = (t = now()) => new Date(t + HOUR), odds = (n) => (n >= 1000 ? Math.round(n).toLocaleString("en-NG") : n.toFixed(2));
-export const KINDS = ["slips", "people", "fifty", "six", "news"];
+export const KINDS = ["slips", "people", "fifty", "six", "live", "news"];
 export const file = async (env, name) => { try { const r = await env.SITE.fetch(`https://nod/${name}`); if (r.ok) return await r.json(); } catch { /* then the copy that came with the app */ } try { const r = await env.ASSETS.fetch(`https://nod/${name}`); return r.ok ? await r.json() : null; } catch { return null; } };
 
 const wants = "instr(',' || s.prefs || ',', ',' || ? || ',') > 0";

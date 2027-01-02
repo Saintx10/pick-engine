@@ -10,7 +10,7 @@ const many = (n, a, b = `${a}s`) => `${n} ${n === 1 ? a : b}`, ago = (ms) => (ms
 
 /* ---------- counting: how many, never who ---------- */
 // Phones that opened Nod today, for the first time ever, as an app, and again the day (or the week) after their first; downloads; slips saved; climb steps staked.
-const COUNTED = ["open", "new", "app", "next", "week", "file", "slip", "climb"], SCREENS = ["today", "tailor", "climb", "boom", "card", "people", "history", "you", "chat", "group"], FROM = ["whatsapp", "instagram", "x", "facebook", "tiktok", "telegram", "snapchat", "search", "nod", "other"];
+const COUNTED = ["open", "new", "app", "next", "week", "file", "slip", "climb"], SCREENS = ["today", "tailor", "climb", "boom", "live", "card", "people", "history", "you", "chat", "group"], FROM = ["whatsapp", "instagram", "x", "facebook", "tiktok", "telegram", "snapchat", "search", "nod", "other"];
 const clean = (x, n = 40) => String(x ?? "").normalize("NFC").replace(/[^\p{L}\p{N} .,'()+/-]/gu, "").replace(/\s+/g, " ").trim().slice(0, n);
 // What a phone said, as names of totals to add one to. The first time a phone opens Nod each day it is also added to its town (as far as the network
 // shows: Cloudflare's guess, never the phone's own position), its make and its system. Each is a total for that day: nothing ties a town to a phone or a name.
