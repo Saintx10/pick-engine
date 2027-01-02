@@ -1413,6 +1413,227 @@
    "made": "2027-01-02T06:02+01:00"
   },
   {
+   "id": "189014",
+   "sport": "tennis",
+   "kickoff": "2027-01-03T02:00+01:00",
+   "league": "Brisbane International presented by ANZ",
+   "slug": "tennis/atp",
+   "home": "Stefano Travaglia",
+   "away": "Bu Yunchaokete",
+   "side_h": "ATP:2682",
+   "side_a": "ATP:11382",
+   "short_h": "Travaglia",
+   "short_a": "Yunchaokete",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/ita.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/chn.png",
+   "bo": 3,
+   "pick": "Yunchaokete to win",
+   "bet": "sets.win.away",
+   "about": "win",
+   "market": {
+    "id": "186",
+    "line": "",
+    "pick": "Away"
+   },
+   "firm": true,
+   "odds": 1.37,
+   "odds_made": 1.37,
+   "why": [
+    "Travaglia is outside the world's top 150, Yunchaokete number 94",
+    "Yunchaokete won 6 of the last 10",
+    "48 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:78371640",
+   "site_path": "ATP/ATP_Brisbane,_Australia_Men_Singles/Travaglia,_Stefano_vs_Bu,_Yunchaokete/sr:match:78371640",
+   "claims": [
+    {
+     "bet": "sets.away.over.0.5",
+     "say": "Yunchaokete to win a set",
+     "about": "sets",
+     "market": [
+      "193",
+      "",
+      "Yes"
+     ],
+     "odds": 1.14,
+     "weight": 189
+    },
+    {
+     "bet": "sets.spread.away.1.5",
+     "say": "Yunchaokete +1.5 sets",
+     "about": "sets",
+     "market": [
+      "188",
+      "hcp=-1.5",
+      "Away (+1.5)"
+     ],
+     "odds": 1.14,
+     "weight": 189
+    },
+    {
+     "bet": "sets.win.away",
+     "say": "Yunchaokete to win",
+     "about": "win",
+     "market": [
+      "186",
+      "",
+      "Away"
+     ],
+     "odds": 1.37,
+     "weight": 375
+    },
+    {
+     "bet": "set1.win.away",
+     "say": "Yunchaokete to win the first set",
+     "about": "first set",
+     "market": [
+      "202",
+      "setnr=1",
+      "Away"
+     ],
+     "odds": 1.47,
+     "weight": 442
+    }
+   ],
+   "score": "0-2",
+   "half": null,
+   "sets": [
+    [
+     4,
+     6
+    ],
+    [
+     1,
+     6
+    ]
+   ],
+   "sides": [
+    {
+     "won": "1-0",
+     "home": "1-0",
+     "away": "0-0",
+     "last": [
+      "W"
+     ]
+    },
+    {
+     "won": "1-0",
+     "home": "0-0",
+     "away": "1-0",
+     "last": [
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-02T09:01+01:00"
+  },
+  {
+   "id": "189015",
+   "sport": "tennis",
+   "kickoff": "2027-01-03T02:00+01:00",
+   "league": "Brisbane International presented by ANZ",
+   "slug": "tennis/atp",
+   "home": "Max Purcell",
+   "away": "Henrique Rocha",
+   "side_h": "ATP:2645",
+   "side_a": "ATP:10248",
+   "short_h": "Purcell",
+   "short_a": "Rocha",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/aus.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/por.png",
+   "bo": 3,
+   "pick": "Rocha +1.5 sets",
+   "bet": "sets.spread.away.1.5",
+   "about": "sets",
+   "market": {
+    "id": "188",
+    "line": "hcp=-1.5",
+    "pick": "Away (+1.5)"
+   },
+   "firm": true,
+   "odds": 1.5,
+   "odds_made": 1.5,
+   "why": [
+    "Rocha likes it better on hard courts",
+    "48 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:78371204",
+   "site_path": "ATP/ATP_Brisbane,_Australia_Men_Singles/Purcell,_Max_vs_Rocha,_Henrique/sr:match:78371204",
+   "claims": [
+    {
+     "bet": "sets.spread.away.1.5",
+     "say": "Rocha +1.5 sets",
+     "about": "sets",
+     "market": [
+      "188",
+      "hcp=-1.5",
+      "Away (+1.5)"
+     ],
+     "odds": 1.5,
+     "weight": 330
+    },
+    {
+     "bet": "sets.away.over.0.5",
+     "say": "Rocha to win a set",
+     "about": "sets",
+     "market": [
+      "193",
+      "",
+      "Yes"
+     ],
+     "odds": 1.5,
+     "weight": 330
+    }
+   ],
+   "score": "0-2",
+   "half": null,
+   "sets": [
+    [
+     4,
+     6
+    ],
+    [
+     5,
+     7
+    ]
+   ],
+   "sides": [
+    {
+     "won": "1-0",
+     "home": "1-0",
+     "away": "0-0",
+     "last": [
+      "W"
+     ]
+    },
+    {
+     "won": "1-0",
+     "home": "0-0",
+     "away": "1-0",
+     "last": [
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-02T09:01+01:00"
+  },
+  {
    "id": "401873158",
    "sport": "gridiron",
    "kickoff": "2027-01-03T02:00+01:00",
@@ -2493,7 +2714,7 @@
     "pick": "Over 2.5"
    },
    "firm": true,
-   "odds": 1.28,
+   "odds": 1.31,
    "odds_made": 1.31,
    "why": [
     "Bookmakers agree",
@@ -2513,7 +2734,7 @@
       "total=4.5",
       "Under 4.5"
      ],
-     "odds": 1.05,
+     "odds": 1.06,
      "weight": 109
     },
     {
@@ -2525,7 +2746,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.08,
+     "odds": 1.1,
      "weight": 134
     },
     {
@@ -2537,7 +2758,7 @@
       "total=3.5",
       "Under 3.5"
      ],
-     "odds": 1.17,
+     "odds": 1.2,
      "weight": 270
     },
     {
@@ -2549,7 +2770,7 @@
       "total=2.5",
       "Over 2.5"
      ],
-     "odds": 1.28,
+     "odds": 1.31,
      "weight": 352
     },
     {
@@ -2561,7 +2782,7 @@
       "total=2.5",
       "Under 2.5"
      ],
-     "odds": 1.5,
+     "odds": 1.57,
      "weight": 598
     }
    ],
@@ -3248,5 +3469,5 @@
   }
  ],
  "made": "2027-01-02T01:30+01:00",
- "priced": "2027-01-02T08:30+01:00"
+ "priced": "2027-01-02T09:01+01:00"
 }
