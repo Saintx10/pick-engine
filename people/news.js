@@ -1,7 +1,7 @@
 // WHAT IS NEW, told to everybody by Nod itself. The owner's rule: whenever Nod is improved, people get a message about it.
 // So: with every improvement people can see, give this the next id and say it in plain words. Ten minutes after it is live Postman sends it, once, never at night.
 export const NEWS = {
-  id: 2,
-  text: "Hey {name}, two more things you asked for.\n\nClimbing together is clearer now. Whoever started the climb picks the step, and everybody on it sees it at once, with the SportyBet code ready. Play it, tap \"I've played it\", and you all see who has played and who hasn't. Someone slow? Remind them with one tap.\n\nAnd alerts you have already seen now leave your phone when you open Nod. Only messages you haven't read stay.\n\nAnything else? Answer right here.",
-  go: [["Open Climb", "#/climb"]],
+  id: 3,
+  text: "Hey {name}, every theme in Nod now has a look of its own. Not just new colours.\n\nSpace is the one you know. Eclipse is a poster, with tall letters and no boxes. Saturn puts a ring round every match and The Six in orbit. Aurora is light behind glass. Deep takes you under water. Neon is an old arcade.\n\nThey all work in light and dark. Try them, and tell me which one is you.",
+  go: [["Choose a look", "#/look"]],
 };

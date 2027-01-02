@@ -5,7 +5,7 @@ on:
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ["public/js/**", "public/app.css", "public/index.html", "public/sw.js", "public/_headers", "functions/**", "people/**", "desk/public/**", "desk/functions/**", "build.mjs"]
+    paths: ["public/js/**", "public/app.css", "public/world/**", "public/index.html", "public/sw.js", "public/_headers", "functions/**", "people/**", "desk/public/**", "desk/functions/**", "build.mjs"]
 permissions: { contents: write }
 concurrency: { group: guard, cancel-in-progress: true }
 jobs:

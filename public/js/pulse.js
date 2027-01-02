@@ -22,7 +22,7 @@ export async function opened(app) {
 // which screens are used: each once a day from each phone
 export function visited(screen) { const day = new Date(Date.now() + 36e5).toISOString().slice(0, 10), l = (get("screens") || "").split(" "), seen = l[0] === day ? l.slice(1) : []; if (l[0] === "x" || seen.includes(screen)) return; set("screens", [day, ...seen, screen].join(" ")); post("hello", { screen }).catch(() => {}); }
 const told = new Set(), u = navigator.userAgent, phone = `${/iphone|ipad/i.test(u) ? "iPhone" : /android/i.test(u) ? "Android" : "Computer"}, ${/edg/i.test(u) ? "Edge" : /samsung/i.test(u) ? "Samsung" : /firefox|fxios/i.test(u) ? "Firefox" : /chrome|crios/i.test(u) ? "Chrome" : "Safari"}`;
-function oops(e, place = "") {
+export function oops(e, place = "") {
   const said = String(e?.message || e || ""), at = /\/js\/[\w/.-]+:\d+/.exec(e?.stack || "")?.[0] || place; if (!said || !at || told.size > 4 || told.has(said) || /^Script error|abort|failed to fetch|load failed|networkerror|no connection|importing a module|ResizeObserver/i.test(said)) return;      // a lost connection isn't a fault; neither is somebody's browser add-on
   told.add(said); post("oops", { said, place: at.replace("/js/", ""), phone, mark: getComputedStyle(document.documentElement).getPropertyValue("--mark").trim() }).catch(() => {});
 }

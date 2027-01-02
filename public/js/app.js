@@ -5,7 +5,7 @@ import { match, load as beside, around, open_ } from "./match.js";
 import * as Calls from "./calls.js";
 import { leg } from "./names.js";
 import { daily as remark } from "./words.js";
-import { beat, opened, visited } from "./pulse.js";
+import { beat, opened, oops, visited } from "./pulse.js";
 import * as You from "./me.js";
 import * as Folk from "./people.js";
 import * as Group from "./group.js";
@@ -114,7 +114,7 @@ function route(first) {
   const [, a = "today", b, c] = location.hash.split("/").map((x) => { try { return decodeURIComponent(x); } catch { return x; } }), from = inside; inside = null;
   if (a === "climb" && b) Climb.show(b); if (a === "u" && String(b).toLowerCase() === "nod") return location.replace("#/chat/nod");
   if (a === "slip") { if (tailorDoes.open(board, b, c || "")) at = "tailor"; }
-  else if (a === "match" || (PAGES[a] && (["you", "circle", "calls", "saved", "move"].includes(a) || b))) { inside = [a, b, c].filter((x) => x != null); if (/^(chat|group|with|about|saved|join)$/.test(a)) at = "chats"; } else at = SCREENS.some((s) => s.id === a) ? a : "today";
+  else if (a === "match" || (PAGES[a] && (["you", "circle", "calls", "saved", "move", "look"].includes(a) || b))) { inside = [a, b, c].filter((x) => x != null); if (/^(chat|group|with|about|saved|join)$/.test(a)) at = "chats"; } else at = SCREENS.some((s) => s.id === a) ? a : "today";
   const p = PLACES[place()]; if (!inside) { if (p.has) last[p.id] = at; if (news().includes(p.id)) store.set("marks", news().filter((k) => k !== p.id)); }
   lastKey = key(); const y = tapped ? 0 : spots[lastKey] || 0, go = () => { draw(); scrollTo(0, y); }, flat = !!inside === !!from; tapped = false;
   if (flat && first !== true) { go(); main.classList.remove("enter"); void main.offsetWidth; main.classList.add("enter"); clearTimeout(landed_); landed_ = setTimeout(() => main.classList.remove("enter"), 700); }
@@ -233,6 +233,7 @@ let came = false; addEventListener("hashchange", () => { came = true; route(); }
 const swept = () => setTimeout(sweep, 2000); swept(); addEventListener("hashchange", () => { if (/^#\/(chat|group)\//.test(location.hash)) swept(); }); document.addEventListener("visibilitychange", () => { if (!document.hidden) swept(); });
 document.addEventListener("click", (e) => { if (e.target.closest("a[href^='#']")) tapped = true; }, true);      // forward by a tap starts at the top; back returns to where you were
 addEventListener("look", () => { drawn = ""; draw(true); });
+if (window.look.fell) setTimeout(() => { toast("That look was too heavy for this phone. Back to Space"); oops(`The ${window.look.fell} look was too heavy, back to Space`, "look"); }, 1500);      // js/look.js
 addEventListener("scroll", () => document.body.classList.toggle("moved", scrollY > 8), { passive: true });
 addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); install = e; });
 document.addEventListener("visibilitychange", () => { if (document.hidden) return; opened(inApp); if (Phone.app) Phone.look(); if (Year.due() && at === "today" && !sheet.open && !tour.open && !inside) Year.show(() => You.me?.name, undefined, calm); if (Date.now() - seen > 60e3) load(true); else watch(); });

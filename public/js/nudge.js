@@ -28,11 +28,11 @@ export function appHTML(install, asking) {
 export const steps = () => `${shut}<img class="app" src="/icon.svg" alt=""><h1>Now install it</h1><ol><li>Open Nod.apk when it's down, from your notifications or Downloads</li><li>If your phone asks, allow your browser to install apps</li><li>Tap Install, then Open</li></ol><p class="fine">Your phone may ask if you're sure. It does that for any app from outside the Play Store. Nothing downloading? Open nodpicks.pages.dev in Chrome and try there.</p><button class="btn quiet" data-do="shut">Got it</button>`;
 
 // what is new, said once to whoever knew Nod before it. Change NEWS and the words, and it is said again.
-const NEWS = 11; export const known = () => store.set("news", NEWS);
+const NEWS = 12; export const known = () => store.set("news", NEWS);
 export function news() {
   if (store.get("news", 0) >= NEWS) return ""; known(); spoke();
   store.set("marks", ["build"]);
-  return `${shut}<h1>New in Nod</h1>${why([["today", "A new look", "The sun comes up wherever you are in Nod. The little moon reaches the front when the One Fifty starts"], ["slips", "A SportyBet code for any slip", "Tap it, and the whole slip opens on SportyBet"], ["climb", "Your climb, your way", "Choose how many matches and what each pays. Swap a pick, take one off, add your own"], ["people", "Climb with a whole group", "You pick each step, and you all see who has played it"], ["swap", "Refresh", "Pull any page down, or tap the two arrows at the top"]])}<button class="btn" data-do="shut">Let me see</button><div class="links"><button class="link" data-do="guide">Show me round</button></div>`;
+  return `${shut}<h1>New in Nod</h1>${why([["today", "Six looks, six different Nods", "Each theme now has its own letters, its own bar and its own shapes"], ["slips", "A SportyBet code for any slip", "Tap it, and the whole slip opens on SportyBet"], ["climb", "Your climb, your way", "Choose how many matches and what each pays. Swap a pick, take one off, add your own"], ["people", "Climb with a whole group", "You pick each step, and you all see who has played it"], ["swap", "Refresh", "Pull any page down, or tap the two arrows at the top"]])}<a class="btn" href="#/look" data-do="shut">Choose a look</a><div class="links"><button class="link" data-do="guide">Show me round</button></div>`;
 }
 
 /* ---------- when ---------- */
