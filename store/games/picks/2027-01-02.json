@@ -4307,7 +4307,8 @@
       "Home (-12.5)"
      ],
      "odds": 1.2,
-     "weight": 330
+     "weight": 330,
+     "result": "won"
     },
     {
      "bet": "full.spread.home.-13.5",
@@ -4319,7 +4320,8 @@
       "Home (-13.5)"
      ],
      "odds": 1.21,
-     "weight": 356
+     "weight": 356,
+     "result": "won"
     },
     {
      "bet": "full.spread.home.-14.5",
@@ -4331,7 +4333,8 @@
       "Home (-14.5)"
      ],
      "odds": 1.21,
-     "weight": 385
+     "weight": 385,
+     "result": "won"
     },
     {
      "bet": "full.spread.home.-15.5",
@@ -4343,7 +4346,8 @@
       "Home (-15.5)"
      ],
      "odds": 1.23,
-     "weight": 417
+     "weight": 417,
+     "result": "lost"
     },
     {
      "bet": "full.spread.home.-16.5",
@@ -4355,7 +4359,8 @@
       "Home (-16.5)"
      ],
      "odds": 1.36,
-     "weight": 448
+     "weight": 448,
+     "result": "lost"
     },
     {
      "bet": "full.spread.home.-18.5",
@@ -4367,7 +4372,8 @@
       "Home (-18.5)"
      ],
      "odds": 1.43,
-     "weight": 521
+     "weight": 521,
+     "result": "lost"
     }
    ],
    "score": "47-15",
@@ -4403,8 +4409,8 @@
     "h": [],
     "a": []
    },
-   "result": null,
-   "final": null,
+   "result": "lost",
+   "final": "40-25",
    "made": "2027-01-02T00:01+01:00"
   },
   {
@@ -7209,5 +7215,5 @@
   }
  ],
  "made": "2027-01-01T06:00+01:00",
- "priced": "2027-01-02T18:30+01:00"
+ "priced": "2027-01-02T18:31+01:00"
 }
