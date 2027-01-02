@@ -156,7 +156,7 @@ Nod runs by itself and its first maker may be gone. Everything needed is in this
 - **Before changing anything** run the tests below. After a push, Guard opens the real site and goes back a version if it is broken.
 - **People's things** are in the database only. `people/schema.sql` may be run again at any time: it only adds.
 - **The owner can't get in.** "Forgot password" at the door sends a link to phones that have the desk's alerts on. None left? Make 64 random letters a-f0-9, put `{"h":"<their sha-256>","until":<milliseconds, soon>}` in the mark `claim`, and give him `https://nod-desk.pages.dev/#claim=<the 64 letters>`.
-- **What can break from outside.** Football.com (prices, `brain/prices.py` and `brain/markets.py`), ESPN (fixtures, results, line-ups) or football-data.co.uk changing their pages; the free minds the helpers think with being replaced (`MINDS` in `people/helpers.js`).
+- **What can break from outside.** Football.com (prices, `brain/markets.py`), ESPN (fixtures, results, line-ups) or football-data.co.uk changing their pages; the free minds the helpers think with being replaced (`MINDS` in `people/helpers.js`).
 - **Growing.** The first limit is Cloudflare's free 5 million database rows read a day, somewhere past a hundred busy phones. Workers Paid lifts it.
 
 ## Run
