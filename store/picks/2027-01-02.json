@@ -1116,7 +1116,8 @@
       "Under 2.5"
      ],
      "odds": 1.07,
-     "weight": 134
+     "weight": 134,
+     "result": "won"
     },
     {
      "bet": "cards_over25",
@@ -1128,7 +1129,8 @@
       "Over 2.5"
      ],
      "odds": 1.17,
-     "weight": 134
+     "weight": 134,
+     "result": "won"
     },
     {
      "bet": "away_over05",
@@ -1140,7 +1142,8 @@
       "Over 0.5"
      ],
      "odds": 1.15,
-     "weight": 227
+     "weight": 227,
+     "result": "won"
     },
     {
      "bet": "h1_draw_away",
@@ -1152,7 +1155,8 @@
       "Draw or Away"
      ],
      "odds": 1.19,
-     "weight": 267
+     "weight": 267,
+     "result": "won"
     },
     {
      "bet": "home_cards_over15",
@@ -1164,7 +1168,8 @@
       "Over 1.5"
      ],
      "odds": 1.48,
-     "weight": 267
+     "weight": 267,
+     "result": "won"
     },
     {
      "bet": "cards_over35",
@@ -1176,7 +1181,8 @@
       "Over 3.5"
      ],
      "odds": 1.45,
-     "weight": 284
+     "weight": 284,
+     "result": "won"
     },
     {
      "bet": "draw_away",
@@ -1188,7 +1194,8 @@
       "Draw or Away"
      ],
      "odds": 1.2,
-     "weight": 291
+     "weight": 291,
+     "result": "won"
     },
     {
      "bet": "h2_draw_away",
@@ -1200,7 +1207,8 @@
       "Draw or Away"
      ],
      "odds": 1.22,
-     "weight": 398
+     "weight": 398,
+     "result": "won"
     },
     {
      "bet": "home_under15",
@@ -1212,7 +1220,8 @@
       "Under 1.5"
      ],
      "odds": 1.33,
-     "weight": 406
+     "weight": 406,
+     "result": "won"
     },
     {
      "bet": "away_either",
@@ -1224,7 +1233,8 @@
       "Yes"
      ],
      "odds": 1.36,
-     "weight": 462
+     "weight": 462,
+     "result": "won"
     },
     {
      "bet": "away_corners_over35",
@@ -1236,7 +1246,8 @@
       "Over 3.5"
      ],
      "odds": 1.2,
-     "weight": 480
+     "weight": 480,
+     "result": "won"
     },
     {
      "bet": "home_corners_under55",
@@ -1248,7 +1259,8 @@
       "Under 5.5"
      ],
      "odds": 1.48,
-     "weight": 521
+     "weight": 521,
+     "result": "lost"
     },
     {
      "bet": "cards_over45",
@@ -1260,7 +1272,8 @@
       "Over 4.5"
      ],
      "odds": 2.0,
-     "weight": 548
+     "weight": 548,
+     "result": "lost"
     },
     {
      "bet": "first_away",
@@ -1272,7 +1285,8 @@
       "Away"
      ],
      "odds": 1.5,
-     "weight": 596
+     "weight": 596,
+     "result": "won"
     }
    ],
    "clubs": {
@@ -1327,8 +1341,8 @@
     "h": "Jorge de Frutos",
     "a": "Alejandro Grimaldo"
    },
-   "result": null,
-   "final": null,
+   "result": "won",
+   "final": "1-2",
    "made": "2027-01-02T00:16+01:00",
    "late": {
     "stands": true,
@@ -1376,7 +1390,8 @@
      ]
     },
     "at": "2027-01-02T13:01+01:00"
-   }
+   },
+   "ht": "1-1"
   },
   {
    "id": "401875014",
@@ -5439,7 +5454,7 @@
       "total=4.5",
       "Under 4.5"
      ],
-     "odds": 1.09,
+     "odds": 1.08,
      "weight": 134
     },
     {
@@ -5463,7 +5478,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.18,
+     "odds": 1.16,
      "weight": 228
     },
     {
@@ -5511,7 +5526,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.36,
+     "odds": 1.34,
      "weight": 421
     },
     {
@@ -5559,7 +5574,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.44,
+     "odds": 1.43,
      "weight": 548
     },
     {
@@ -5571,7 +5586,7 @@
       "",
       "Draw or Away"
      ],
-     "odds": 1.44,
+     "odds": 1.45,
      "weight": 548
     },
     {
@@ -5583,7 +5598,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.58,
+     "odds": 1.55,
      "weight": 548
     },
     {
@@ -5595,7 +5610,7 @@
       "total=2.5",
       "Under 2.5"
      ],
-     "odds": 1.7,
+     "odds": 1.66,
      "weight": 604
     },
     {
@@ -5607,7 +5622,7 @@
       "total=2.5",
       "Over 2.5"
      ],
-     "odds": 1.6,
+     "odds": 1.55,
      "weight": 633
     },
     {
@@ -6027,7 +6042,7 @@
     2,
     0
    ],
-   "odds": 1.37,
+   "odds": 1.38,
    "odds_made": 1.4,
    "why": [
     "It still rates AS Roma above the usual side in this competition, whatever the recent results (last 6 matches: won 1, drew 2, lost 3, scored 7, let in 8)",
@@ -6112,7 +6127,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.14,
+     "odds": 1.15,
      "weight": 208
     },
     {
@@ -6136,7 +6151,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.18,
+     "odds": 1.19,
      "weight": 247
     },
     {
@@ -6160,7 +6175,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.18,
+     "odds": 1.19,
      "weight": 269
     },
     {
@@ -6208,7 +6223,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.22,
+     "odds": 1.23,
      "weight": 376
     },
     {
@@ -6220,7 +6235,7 @@
       "total=2.5",
       "Over 2.5"
      ],
-     "odds": 1.19,
+     "odds": 1.2,
      "weight": 399
     },
     {
@@ -6232,7 +6247,7 @@
       "goalnr=1",
       "Home"
      ],
-     "odds": 1.37,
+     "odds": 1.38,
      "weight": 447
     },
     {
@@ -6256,7 +6271,7 @@
       "",
       "Home"
      ],
-     "odds": 1.42,
+     "odds": 1.44,
      "weight": 474
     },
     {
@@ -6268,7 +6283,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.36,
+     "odds": 1.35,
      "weight": 505
     },
     {
@@ -6376,7 +6391,7 @@
       "",
       "Home"
      ],
-     "odds": 1.68,
+     "odds": 1.7,
      "weight": 652
     },
     {
@@ -6572,7 +6587,7 @@
       "total=3.5",
       "Over 3.5"
      ],
-     "odds": 1.18,
+     "odds": 1.19,
      "weight": 398
     },
     {
@@ -9233,5 +9248,5 @@
    "odds": 1.54
   }
  },
- "priced": "2027-01-02T15:47+01:00"
+ "priced": "2027-01-02T16:00+01:00"
 }
