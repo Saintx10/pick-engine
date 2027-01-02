@@ -136,7 +136,7 @@
     "pick": "Under 3.5"
    },
    "firm": true,
-   "odds": 1.41,
+   "odds": 1.4,
    "odds_made": 1.42,
    "why": [
     "Capitals let in 2.4 goals, fewer than most",
@@ -171,7 +171,7 @@
       "total=3.5",
       "Under 3.5"
      ],
-     "odds": 1.41,
+     "odds": 1.4,
      "weight": 421
     }
    ],
@@ -3682,7 +3682,7 @@
     "pick": "Yes"
    },
    "firm": true,
-   "odds": 1.47,
+   "odds": 1.48,
    "odds_made": 1.41,
    "why": [
     "Quinn won 7 of the last 10",
@@ -3703,7 +3703,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.47,
+     "odds": 1.48,
      "weight": 301
     },
     {
@@ -3715,7 +3715,7 @@
       "hcp=1.5",
       "Home (+1.5)"
      ],
-     "odds": 1.47,
+     "odds": 1.48,
      "weight": 303
     },
     {
@@ -3727,7 +3727,7 @@
       "",
       "Home"
      ],
-     "odds": 2.25,
+     "odds": 2.3,
      "weight": 605
     },
     {
@@ -3782,6 +3782,136 @@
    "made": "2027-01-02T14:32+01:00"
   },
   {
+   "id": "189044",
+   "sport": "tennis",
+   "kickoff": "2027-01-03T05:00+01:00",
+   "league": "Bank of China Hong Kong Tennis Open",
+   "slug": "tennis/atp",
+   "home": "Roman Andres Burruchaga",
+   "away": "Dylan Dietrich",
+   "side_h": "ATP:4011",
+   "side_a": "ATP:12453",
+   "short_h": "Andres Burruchaga",
+   "short_a": "Dietrich",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/arg.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/sui.png",
+   "bo": 3,
+   "pick": "Andres Burruchaga to win a set",
+   "bet": "sets.home.over.0.5",
+   "about": "sets",
+   "market": {
+    "id": "192",
+    "line": "",
+    "pick": "Yes"
+   },
+   "firm": true,
+   "odds": 1.61,
+   "odds_made": 1.61,
+   "why": [
+    "Andres Burruchaga is number 79 in the world, Dietrich outside the top 150",
+    "54 of 64 similar games went this way"
+   ],
+   "against": [
+    "Dietrich likes it better on hard courts"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:78387034",
+   "site_path": "ATP/ATP_Hong_Kong,_Hong_Kong_Men_Singles/Burruchaga,_Roman_Andres_vs_Dietrich,_Dylan/sr:match:78387034",
+   "claims": [
+    {
+     "bet": "sets.home.over.0.5",
+     "say": "Andres Burruchaga to win a set",
+     "about": "sets",
+     "market": [
+      "192",
+      "",
+      "Yes"
+     ],
+     "odds": 1.61,
+     "weight": 230
+    },
+    {
+     "bet": "sets.spread.home.1.5",
+     "say": "Andres Burruchaga +1.5 sets",
+     "about": "sets",
+     "market": [
+      "188",
+      "hcp=1.5",
+      "Home (+1.5)"
+     ],
+     "odds": 1.61,
+     "weight": 231
+    },
+    {
+     "bet": "set1.win.home",
+     "say": "Andres Burruchaga to win the first set",
+     "about": "first set",
+     "market": [
+      "202",
+      "setnr=1",
+      "Home"
+     ],
+     "odds": 2.4,
+     "weight": 521
+    },
+    {
+     "bet": "sets.win.home",
+     "say": "Andres Burruchaga to win",
+     "about": "win",
+     "market": [
+      "186",
+      "",
+      "Home"
+     ],
+     "odds": 2.7,
+     "weight": 575
+    }
+   ],
+   "score": "2-0",
+   "half": null,
+   "sets": [
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     2
+    ]
+   ],
+   "sides": [
+    {
+     "won": "13-17",
+     "home": "9-8",
+     "away": "4-9",
+     "last": [
+      "W",
+      "L",
+      "L",
+      "L",
+      "L"
+     ]
+    },
+    {
+     "won": "2-1",
+     "home": "1-0",
+     "away": "1-1",
+     "last": [
+      "W",
+      "W",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-02T15:49+01:00"
+  },
+  {
    "id": "189045",
    "sport": "tennis",
    "kickoff": "2027-01-03T05:00+01:00",
@@ -3805,7 +3935,7 @@
     "pick": "Home (+1.5)"
    },
    "firm": true,
-   "odds": 1.59,
+   "odds": 1.61,
    "odds_made": 1.59,
    "why": [
     "O'Connell is number 118 in the world, Chidekh number 114",
@@ -3827,7 +3957,7 @@
       "hcp=1.5",
       "Home (+1.5)"
      ],
-     "odds": 1.59,
+     "odds": 1.61,
      "weight": 330
     },
     {
@@ -3839,7 +3969,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.59,
+     "odds": 1.61,
      "weight": 330
     }
    ],
@@ -4066,7 +4196,7 @@
     "pick": "Yes"
    },
    "firm": true,
-   "odds": 1.29,
+   "odds": 1.28,
    "odds_made": 1.3,
    "why": [
     "Jacquet is number 86 in the world, Passaro number 125",
@@ -4268,7 +4398,7 @@
     "pick": "Home"
    },
    "firm": true,
-   "odds": 1.46,
+   "odds": 1.44,
    "odds_made": 1.46,
    "why": [
     "Kovacevic is number 84 in the world, Sakellaridis number 134",
@@ -4291,7 +4421,7 @@
       "hcp=1.5",
       "Home (+1.5)"
      ],
-     "odds": 1.18,
+     "odds": 1.17,
      "weight": 352
     },
     {
@@ -4303,7 +4433,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.18,
+     "odds": 1.17,
      "weight": 352
     },
     {
@@ -4315,7 +4445,7 @@
       "",
       "Home"
      ],
-     "odds": 1.46,
+     "odds": 1.44,
      "weight": 662
     }
    ],
@@ -4367,5 +4497,5 @@
   }
  ],
  "made": "2027-01-02T01:30+01:00",
- "priced": "2027-01-02T15:31+01:00"
+ "priced": "2027-01-02T15:47+01:00"
 }
