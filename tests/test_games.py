@@ -212,3 +212,11 @@ def test_prices_seen_are_kept_the_right_way_round(tmp_path, monkeypatch):
     assert d.win[1] == .23 and d.hcp[1] == 3.5 and d.win[2] == .77 and d.hcp[2] == -3.5 and d.tot[1] == 21.5
     t = table("tennis", 60).assign(win=.9, hcp=-3., tot=20.); H = S.Past(t, "tennis"); assert not H.hears and not H.t_price.any()
     monkeypatch.setattr(S, "ENOUGH", 50); H = S.Past(t, "tennis"); assert H.hears and sorted(set(H.d.win.round(1))) == [.1, .9]
+
+
+def test_a_booking_code_has_a_number_for_everything_nod_may_say():
+    from brain import codes, choose
+    assert [codes.bare(x) for x in ("Over 2.5", "Home (-1.5)", "Home or Draw", "2", "1:0", "Home by 6-10")] == ["Over", "Home", "Home or Draw", "2", "1:0", "Home by 6-10"]
+    for site in {*choose.SITE.values(), *(c["site"] for s in S.CLAIMS for c in S.CLAIMS[s])}: assert codes.number(list(site)), site
+    r = {"id": "1", "site_id": "sr:match:1", "kickoff": "x", "bet": "b", "market": {"id": "18", "line": "total=2.5", "pick": "Over 2.5"}, "claims": [{"bet": "c", "market": ["1", "", "Away"]}, {"bet": "d"}]}
+    assert codes.sheet([r, {**r, "id": "2", "final": "1-0"}, {**r, "id": "3", "site_id": None}], {"1": {"m": [{"key": ["900", "", "Somebody"], "o": "sr:player:7"}, {"key": ["901", "", "Nobody"]}]}}) == {"1": {"e": "sr:match:1", "k": "x", "b": {"b": ["18", "total=2.5", "12"], "c": ["1", "", "3"], "x0": ["900", "", "sr:player:7"]}}}

@@ -1,6 +1,6 @@
 // Nod. Reads what the brain wrote (board.json, results.json) and the live scores, draws the screen in the address, answers to touch.
 import { orbit, roll_, toast, stand, brief, icon, face, dots, newestPic, day, setLive, setDay, share, store, esc, phoneOS } from "./ui.js";
-import { SCREENS as BASE, more, fineHTML, daily, tailorDoes, markKept, choose, slips, slipKey, keepSlip, slipHTML, aboutHalfCorners } from "./screens.js";
+import { SCREENS as BASE, more, fineHTML, daily, tailorDoes, markKept, choose, slips, slipKey, keepSlip, slipHTML, aboutHalfCorners, ofDay } from "./screens.js";
 import { match, load as beside, around, open_ } from "./match.js";
 import * as Calls from "./calls.js";
 import { leg } from "./names.js";
@@ -18,6 +18,7 @@ import { guide, step, over } from "./guide.js";
 import * as Island from "./island.js";
 import { sorts } from "./tailor.js";
 import * as Mine from "./build.js";
+import { ticket } from "./ticket.js";
 import { worth, could, question, unfollow, turnOn } from "./alerts.js";
 import * as Nudge from "./nudge.js";
 import * as Party from "./party.js";
@@ -149,14 +150,15 @@ const ask = (html, cls) => { if (!html || sheet.open || tour.open) return; open(
 const put = (e, html) => { if (e && e.innerHTML !== html) { const x = document.createElement("template"); x.innerHTML = html; if (e.innerHTML !== x.innerHTML) e.innerHTML = html; } }, press = (sel, on) => document.querySelectorAll(sel).forEach((b) => b.setAttribute("aria-pressed", on(b)));
 const recut = (full) => { put($("#cut"), slipHTML(board)); put($("#fine"), fineHTML()); roll(); press("[data-odds]", (b) => +b.dataset.odds === tailorDoes.value()); press("[data-do=kind]", (b) => (b.dataset.v === "mix" ? sorts.all() : sorts.has(b.dataset.v))); if (full) $("#odds").value = tailorDoes.value() || ""; orb?.nod(); drawn = ""; };
 const plan = (from) => { put($("#c-plans"), Climb.plansHTML()); put($("#climb-out"), Climb.outHTML()); put($("#climb-rest"), Climb.restHTML()); const n = Climb.climbDoes.steps(), [less, more] = $("#c-steps").querySelectorAll("button"); $("#c-steps output").textContent = n || "–"; less.disabled = n <= 1; more.disabled = n >= Climb.MOST; press("[data-do=climb-odds]", (b) => +b.dataset.v === Climb.climbDoes.each()); for (const id of ["c-stake", "c-odds", "c-goal"]) if (id !== from) $(`#${id}`).value = Climb.climbDoes.shown(id); roll(); drawn = ""; };
+const step_ = (k, v) => { Climb.hand.turn(board, k, v); draw(true); again(`[data-do=step-${k}][data-v="${v}"]`); };
 const again = (sel) => $(sel)?.focus({ preventScroll: true });
-const chosen = (d) => (d.mine ? Mine.slip(board) : d.key ? slips.get().find((s) => slipKey(s) === d.key) : d.id ? You.slipAt(d.id) : tailorDoes.has() ? tailorDoes.slip(board) : null);
+const chosen = (d) => (d.climb ? Climb.climbDoes.now(board) : d.of ? ofDay(board, d.of) : d.mine ? Mine.slip(board) : d.key ? slips.get().find((s) => slipKey(s) === d.key) : d.id ? You.slipAt(d.id) : tailorDoes.has() ? tailorDoes.slip(board) : null);
 const heard = () => { for (const e of document.querySelectorAll(".sounds")) { const x = document.createElement("template"); x.innerHTML = You.soundHTML(); e.innerHTML = x.content.firstElementChild.innerHTML; } drawn = ""; };
 addEventListener("tune", () => { heard(); if (document.querySelector("#sheet[open] .sounds")) setTimeout(() => Sound.ready(), 1500); });
 const DO = {
   ...You.DOES, ...Rope.DOES, ...Calls.DOES, ...Move.DOES, shut, shelf(t) { open_.group(t.dataset.v); draw(true); again(`[data-do=shelf][data-v="${t.dataset.v}"]`); }, "shelf-more"() { open_.more(); draw(true); }, word() { const e = $(".word_ span"); remark(true); drawn = ""; if (e) { e.textContent = remark(); e.classList.remove("in_"); void e.offsetWidth; e.classList.add("in_"); } }, sound() { open(`<button class="round shut" data-do="shut" aria-label="Close">${icon.shut}</button><h1>Sound</h1>${You.soundHTML()}`); Sound.ready(); }, skip() { Sound.next().then(hush); }, love() { Sound.love(); again("[data-do=love]"); }, mood(t) { Sound.mood(t.dataset.v).then(hush); heard(); for (const e of document.querySelectorAll(".tune_ small")) e.textContent = "Another one is coming"; again(`[data-do=mood][data-v=${t.dataset.v}]`); }, get: getApp, "new-app"() { location.hash = "#/move"; }, install() { install?.prompt(); install = null; shut(); },
   send(t) { const s = chosen(t.dataset); if (s) You.send(s); }, share(t) { const s = chosen(t.dataset); if (!s) return; if (t.dataset.mine) { keepSlip(s); Mine.clear(); shut(); draw(true); } else if (!t.dataset.key && !t.dataset.id) { tailorDoes.keep(board); recut(); } You.shareSlip(s); }, forget(t) { You.forget(t.dataset.key); },
-  kind(t) { if (at === "tailor") { tailorDoes.kind(board, t.dataset.v); recut(); } else { sorts.flip(t.dataset.v); draw(true); } again(`[data-do=kind][data-v=${t.dataset.v}]`); },
+  kind(t) { if (at === "tailor") { tailorDoes.kind(board, t.dataset.v); recut(); } else { sorts.flip(t.dataset.v); Climb.hand.loose(); draw(true); } again(`[data-do=kind][data-v=${t.dataset.v}]`); },
   "add-shut"(t) { shut(); DO.add(t); }, add(t) { const w = Mine.tap(board, t.dataset.id, t.dataset.bet); if (w) toast(w); draw(true); }, "my-slip"() { open(Mine.sheetHTML(board), "own"); }, "mine-off"(t) { Mine.off(t.dataset.id); draw(true); open(Mine.sheetHTML(board), "own"); }, "mine-clear"() { Mine.clear(); shut(); draw(true); },
   "mine-save"() { const s = Mine.slip(board); if (!s) return; if (keepSlip(s)) { Mine.clear(); toast("Saved. Nod is following it.", ["See it", () => { choose.tab("mine"); location.hash = "#/history"; }]); } shut(); draw(true); },
   year() { Year.show(() => You.me?.name, undefined, calm); }, wish() { Year.wish(); },
@@ -167,6 +169,10 @@ const DO = {
   "climb-odds"(t) { Climb.climbDoes.odds(+t.dataset.v); plan(); again(`#c-quick [data-v="${t.dataset.v}"]`); }, "climb-more"() { Climb.climbDoes.step(1); plan(); again("[data-do=climb-more]"); }, "climb-less"() { Climb.climbDoes.step(-1); plan(); again("[data-do=climb-less]"); },
   "climb-show"(t) { Climb.show(t.dataset.v); draw(true); again(`[data-do=climb-show][data-v="${t.dataset.v}"]`); }, "climb-start"() { Climb.climbDoes.start(); draw(); scrollTo(0, 0); }, "climb-another"() { Climb.climbDoes.another(board); draw(true); }, "climb-stake"() { Climb.climbDoes.stake(board); draw(true); scrollTo({ top: 0, behavior: smooth }); watch(); }, "climb-undo"() { const sid = Climb.current()?.rungs.at(-1)?.sid; if (sid) unfollow(sid); Climb.climbDoes.undo(); draw(true); }, "climb-ask-leave"() { open(`<button class="round shut" data-do="shut" aria-label="Close">${icon.shut}</button><h1>Leave this climb?</h1><p class="quiet">The others climb on. You can come back by their link.</p><button class="btn" data-do="climb-leave">Leave</button>`); },
   "climb-stop"() { open(`<button class="round shut" data-do="shut" aria-label="Close">${icon.shut}</button><h1>Stop climbing?</h1><p class="quiet">You keep what you have, and this climb goes to your earlier ones.${Climb.current()?.shared ? " It stops for everybody on it." : ""}</p><button class="btn" data-do="climb-stop-now">Stop here</button>`); }, "climb-stop-now"() { Climb.climbDoes.stop(); shut(); draw(true); scrollTo(0, 0); toast("Well stopped"); }, "climb-end"() { Climb.climbDoes.stop(); draw(); scrollTo(0, 0); }, "climb-close"() { Climb.climbDoes.close(board); draw(); scrollTo(0, 0); },
+  // the step's slip, the way you want it: how many matches, what each pays, the odds; a match off, on, or its other picks
+  "step-legs"(t) { step_("legs", +t.dataset.v); }, "step-each"(t) { step_("each", +t.dataset.v); }, "step-odds"(t) { step_("odds", +t.dataset.v); }, "step-min"(t) { Climb.hand.min(+t.dataset.v); draw(true); again(`[data-do=step-min][data-v="${t.dataset.v}"]`); }, "step-more"() { Climb.hand.more(); draw(true); },
+  "step-add"(t) { const w = Climb.hand.add(board, t.dataset.id, t.dataset.bet); if (w) toast(w); draw(true); }, "step-off"(t) { Climb.hand.off(board, t.dataset.id); draw(true); }, "step-swap"(t) { if (!Climb.hand.swap(board, t.dataset.id)) toast("Nod has no other pick for that match"); draw(true); again(`[data-do=step-swap][data-id="${t.dataset.id}"]`); }, "step-mine"() { Climb.hand.take(board); draw(true); }, "step-nod"() { Climb.hand.back(); draw(true); },
+  ticket(t) { const s = chosen(t.dataset); if (!s?.legs.length) return; if (t.dataset.climb) Climb.hand.hold(board); ticket(s, open); },
   "climb-share"() { const s = Climb.climbDoes.slip(); if (s) You.shareSlip(s); },
 };
 // what is under the finger has a small sound of its own

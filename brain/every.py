@@ -221,8 +221,17 @@ def write(day: str, d: dict) -> None:
         p.unlink()
 
 
+def numbered(x: dict) -> dict:
+    """The answer's own number on the site, for a booking code (codes.py)"""
+    for _, q in everything(x):
+        if o := K.SEEN.get(tuple(q["key"])):
+            q["o"] = o
+    return x
+
+
 def keep(day: str, new: dict) -> None:
     if new:
+        new = {i: numbered(x) for i, x in new.items()}
         lean = lambda l: [{k: v for k, v in x.items() if k != "c"} for x in l]
         write(day, {**{i: {**x, "m": lean(x["m"]), **({"p": lean(x["p"])} if x.get("p") else {})} for i, x in new.items()}, **read(day)})      # what was said first stays
 
@@ -285,7 +294,7 @@ def reprice(day: str, near: list[tuple]) -> int:
         now = {(str(m["id"]), m.get("specifier") or "", o["desc"]): float(o["odds"]) for m in rows for o in m.get("outcomes") or [] if str(o.get("isActive")) == "1"}
         for _, q in everything(d[i]):
             q["odds"] = round(now.get(tuple(q["key"]), q["odds"]), 2)
-        n += 1
+        numbered(d[i]); n += 1
     if n:
         write(day, d)
     return n

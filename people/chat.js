@@ -29,11 +29,11 @@ export function extraOf(body) {
   return undefined;
 }
 // a few words for a line in a list, an alert, or a message being answered
-export const gist = (r) => { const x = typeof r.extra === "string" ? JSON.parse(r.extra) : r.extra || {}; return r.slip ? "A slip" : r.vk === "voice" ? `Voice note, ${clock(r.secs)}` : r.vk === "photo" ? `Photo${r.text ? `: ${r.text}` : ""}` : x.s ? "Sticker" : x.poll ? `Poll: ${x.poll.q}` : r.media ? "Something that has gone" : r.text; };
+export const gist = (r) => { const x = typeof r.extra === "string" ? JSON.parse(r.extra) : r.extra || {}; return r.slip ? "A slip" : r.vk === "voice" ? `Voice note, ${clock(r.secs)}` : r.vk === "photo" ? `Photo${r.text ? `: ${r.text}` : ""}` : x.s ? "Sticker" : x.poll ? `Poll: ${x.poll.q}` : x.climb ? "A climb" : r.media ? "Something that has gone" : r.text; };
 export const clock = (s) => `${Math.floor(Math.round(s || 0) / 60)}:${String(Math.round(s || 0) % 60).padStart(2, "0")}`;
 // columns and joins a message needs to be shown; `t`: its name in the query
 export const MORE = (t) => `${t}.extra, ${t}.media, ${t}.edited, ${t}.till, v.kind vk, v.secs, v.wave, v.w, v.h, v.data IS NULL lost`, JOIN = (t) => `LEFT JOIN media v ON v.id = ${t}.media`;
-export const shown = (r) => { const x = r.extra ? JSON.parse(r.extra) : {}; return { ...(r.edited ? { edited: 1 } : {}), ...(r.till ? { till: r.till } : {}), ...(x.f ? { fwd: 1 } : {}), ...(x.s ? { sticker: x.s } : {}), ...(x.poll ? { poll: { q: x.poll.q, o: x.poll.o.map((t) => [t, 0]) } } : {}), ...(x.go ? { go: x.go } : {}), ...(r.media ? (r.vk && !r.lost ? { [r.vk]: r.vk === "voice" ? { id: r.media, secs: r.secs, wave: r.wave } : { id: r.media, w: r.w, h: r.h, blur: r.wave } } : { lost: 1 }) : {}) }; };
+export const shown = (r) => { const x = r.extra ? JSON.parse(r.extra) : {}; return { ...(r.edited ? { edited: 1 } : {}), ...(r.till ? { till: r.till } : {}), ...(x.f ? { fwd: 1 } : {}), ...(x.s ? { sticker: x.s } : {}), ...(x.poll ? { poll: { q: x.poll.q, o: x.poll.o.map((t) => [t, 0]) } } : {}), ...(x.go ? { go: x.go } : {}), ...(x.climb ? { climb: x.climb } : {}), ...(r.media ? (r.vk && !r.lost ? { [r.vk]: r.vk === "voice" ? { id: r.media, secs: r.secs, wave: r.wave } : { id: r.media, w: r.w, h: r.h, blur: r.wave } } : { lost: 1 }) : {}) }; };
 // votes and saves, put on the messages shown
 export async function dress(db, k, list, me) {
   const polls = list.filter((m) => m.poll), ids = JSON.stringify(polls.map((m) => m.id)), by = new Map(list.map((m) => [m.id, m]));

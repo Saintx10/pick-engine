@@ -2,6 +2,7 @@
 import { esc, icon, face, setPics, ago, badge, odds, plural, day, slipStand, share, toast, store, time, names } from "./ui.js";
 import { leg } from "./names.js";
 import { slips, slipKey, legsOf, stripOf, linesOf, keepSlip, nothing } from "./screens.js";
+import { ticketHTML } from "./ticket.js";
 import { book } from "./climb.js";
 import * as Alerts from "./alerts.js";
 import { beat } from "./pulse.js";
@@ -165,7 +166,7 @@ export const PAGES = {
     draw(b, id) { const s = seen.get(`s${id}`); if (!s) return `<div class="page thin"><div class="bone" style="height:9rem"></div><div class="bone" style="height:14rem;margin-top:1rem"></div></div>`; if (s.wrong) return nothing(esc(s.wrong), s.wrong === "That slip is gone" ? "It was removed by the person who made it" : "");
       const legs = legsOf(b, s), t = slipStand(legs.map((x) => x.s)), kept = slips.get().some((x) => slipKey(x) === slipKey(s));
       return `<div class="page thin"><section class="panel pickbox ${t.tone}"><p class="top" style="display:flex;justify-content:space-between;gap:1rem"><span class="state ${t.tone}${t.on && !t.over ? " on" : ""}" style="padding:0">${esc(t.word === "Waiting" ? "Not started" : t.word)}</span><span class="quiet">${esc(day(s.day))}</span></p><p class="big" style="margin-top:1.5rem">${odds(s.odds)}</p>${s.by ? `<a class="by" href="#/u/${esc(s.by)}" style="margin-top:1.25rem">${face(s.by)}<span><b>${s.mine ? "You" : esc(s.by)}${s.rated ? rate({ rating: s.rated }) : ""}</b><small>${ago(s.made)}</small></span></a>` : ""}${s.by && !s.mine ? Folk.nodder(s) : ""}</section>
-        <h2 class="head">${plural(legs.length, "match", "matches")}</h2><div class="panel">${linesOf(legs)}</div><div class="acts three"><button class="btn" data-do="keep-this" data-id="${esc(id)}"${kept ? " disabled" : ""}>${kept ? "Saved" : "Save"}</button><button class="btn quiet" data-do="send" data-id="${esc(id)}">${icon.send}Send</button><button class="btn quiet" data-do="share" data-id="${esc(id)}">${icon.share}Share</button></div>${me ? "" : `${s.by ? `<section class="panel tip">${face(s.by)}<p><b>See what ${esc(s.by)} is on</b><small>Every slip, as it lands</small></p><button class="mini" data-do="follow" data-name="${esc(s.by)}" aria-pressed="false">Follow</button></section>` : ""}<p class="law">18+. No pick is certain.</p>`}</div>`; } },
+        <h2 class="head">${plural(legs.length, "match", "matches")}</h2><div class="panel">${linesOf(legs)}</div><div class="acts three"><button class="btn" data-do="keep-this" data-id="${esc(id)}"${kept ? " disabled" : ""}>${kept ? "Saved" : "Save"}</button><button class="btn quiet" data-do="send" data-id="${esc(id)}">${icon.send}Send</button><button class="btn quiet" data-do="share" data-id="${esc(id)}">${icon.share}Share</button></div>${ticketHTML(legs.map(({ p, s: z }) => (z.on || z.over ? { kickoff: 0 } : p)), `data-id="${esc(id)}"`)}${me ? "" : `${s.by ? `<section class="panel tip">${face(s.by)}<p><b>See what ${esc(s.by)} is on</b><small>Every slip, as it lands</small></p><button class="mini" data-do="follow" data-name="${esc(s.by)}" aria-pressed="false">Follow</button></section>` : ""}<p class="law">18+. No pick is certain.</p>`}</div>`; } },
 };
 Folk.also(() => [...seen.values()].flatMap((x) => (x?.slips ? x.slips : x?.sid ? [x] : [])));
 export const slipAt = (id) => seen.get(`s${id}`);

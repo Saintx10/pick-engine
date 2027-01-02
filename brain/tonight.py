@@ -448,7 +448,7 @@ def again(day: str) -> list[tuple]:
         for r in new:
             d, i = held[r["id"]]; old = docs[d]["picks"][i]; mine = {c["bet"] for c in r["claims"]}
             was = [*old["claims"], *([] if any(c["bet"] == old["bet"] for c in old["claims"]) else [{"bet": old["bet"], "say": old["pick"], "odds": old["odds"]}]), *old.get("before", [])]
-            r["before"], r["picked_before"] = [{"bet": c["bet"], "say": c["say"], "odds": c["odds"]} for c in was if c["bet"] not in mine], old["pick"]
+            r["before"], r["picked_before"] = [{"bet": c["bet"], "say": c["say"], "odds": c["odds"], **({"market": c["market"]} if c.get("market") else {})} for c in was if c["bet"] not in mine], old["pick"]
             docs[d]["picks"][i] = r; out.append((f"{r['home']} v {r['away']}", old["pick"], r["pick"]))
     for doc in docs.values():
         if doc["picks"]:

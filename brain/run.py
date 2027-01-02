@@ -25,7 +25,7 @@ import torch
 
 from . import choose as C
 from . import clubs as towns
-from . import collect, every, people, players, portrait, tonight
+from . import codes, collect, every, people, players, portrait, tonight
 from . import markets as K
 from .collect import ROOT, STORE
 from .features import FLOOR, set_day
@@ -486,6 +486,7 @@ def publish(day: str) -> None:
     write("board.json", {"day": day, "markets": {i: names[i]["name"] for i in sorted(used, key=int) if i in names} | {f"{s}:{i}": other[s][i]["name"] for s, i in sorted(said) if i in other.get(s, {})},
                          "made": doc["made"], "priced": max([x for x in (doc.get("priced"), doc["made"], tonight.read(day).get("priced"), tonight.read(after(day)).get("priced")) if x], default=None), "features": doc.get("features") or {}, "before": before,
                          "picks": [{**shown({k: v for k, v in r.items() if k not in hide}), "logo_h": small(r.get("logo_h"), dark), "logo_a": small(r.get("logo_a"), dark)} for r in picks]})
+    write("codes.json", codes.sheet(picks, {i: x for d in sorted({r["kickoff"][:10] for r in picks}) for i, x in every.read(d).items()}))
     recent = str((datetime.fromisoformat(day) - timedelta(days=10)).date())
     days, brief = [], lambda r: {"id": r["id"], "sport": r["sport"], "kickoff": r["kickoff"], "home": r["home"], "away": r["away"], "logo_h": small(r.get("logo_h"), dark), "logo_a": small(r.get("logo_a"), dark), "league": r["league"], **({"score": r["score"]} if r.get("score") else {}), "bet": r["bet"], "say": r["pick"], "odds": r.get("odds_made") or r["odds"], "final": r["final"], **({"ht": r["ht"]} if r.get("ht") else {}), "result": r["result"], **({"why": r.get("why") or [], "against": r.get("against") or []} if r["result"] == "lost" and r["kickoff"][:10] > recent else {})}          # why a miss was picked: the Coach in the owner's app is asked
     held = sorted({p.stem for f in (PICKS, tonight.PICKS) for p in f.glob("20*.json")}, reverse=True)

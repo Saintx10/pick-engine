@@ -23,10 +23,12 @@ setInterval(() => { if (!document.hidden && me && app.here() === "climb" && (get
 const with_ = (c) => c.people.filter((p) => p.name !== me?.name), list = (l) => l.map((p) => esc(p.name)).reduce((a, n, i) => (i ? `${a}${i === l.length - 1 ? " and " : ", "}${n}` : n), "");
 Climb.rope.crew = (c) => { const l = c.people.filter((p) => p.in); return l.length > 1 ? l.slice(0, 3).map((p) => face(p.name)).join("") : ""; };
 Climb.rope.strip = (c) => {
-  if (!c.shared) return `<button class="panel tip rope_" data-do="climb-with"><span class="faces">${me ? face(me.name) : face("tobi")}<i>${icon.plus}</i></span><p><b>Climb with someone</b><small>They see every step, and can stake the next one</small></p>${icon.next}</button>`;
+  if (!c.shared) return `<button class="panel tip rope_" data-do="climb-with"><span class="faces">${me ? face(me.name) : face("tobi")}<i>${icon.plus}</i></span><p><b>Climb with someone</b><small>A friend or a whole group. They see every step</small></p>${icon.next}</button>`;
   const l = with_(c), yes = l.filter((p) => p.in), wait = l.filter((p) => !p.in), one = yes.length === 1 ? yes[0].name : "";
   return `<section class="panel tip rope_"><span class="faces">${(l.length ? l : [{ name: me.name }]).slice(0, 3).map((p) => face(p.name, p.in ? "" : "faint")).join("")}</span><p><b>${yes.length ? `With ${list(yes)}` : wait.length ? "Asked" : "Shared"}</b><small>${wait.length ? `${list(wait)} ${wait.length === 1 ? "hasn't" : "haven't"} answered yet` : yes.length ? "You all see every step" : "Nobody else is on it yet"}</small></p>${one ? `<a class="round" href="#/chat/${esc(one)}" aria-label="Message ${esc(one)}">${icon.chat}</a>` : ""}${c.end ? "" : `<button class="round" data-do="climb-with" aria-label="Ask someone else">${icon.plus}</button>`}</section>`;
 };
+// a climb in a group's conversation, as it stood when it was sent: [link, stake, odds, steps, landed, safe]
+export const card = ([k, stake, o, steps, won, safe]) => `${Climb.stairs(steps, won, "", `Step ${won + 1} of ${steps}`)}<b>${facts({ stake, odds: o, steps, safe })}</b>${/^[0-9a-f]{16}$/.test(k) ? `<a class="go_" href="#/c/${k}">See the climb</a>` : ""}`;
 const facts = (c) => `${nairaHTML(c.stake)} to ${nairaHTML(goal(c))} in ${plural(c.steps, "step")}`, at = (c) => { const f = far(c); return f.state === "on" ? `Step ${f.won + 1} is playing now` : f.won ? `${plural(f.won, "step")} landed, step ${f.won + 1} is next` : "It starts with step 1"; };
 // somebody wants you on their climb: yes or no
 export const invites = () => asked().map((c) => `<section class="panel invite_"><a class="by" href="#/u/${esc(c.lead)}">${face(c.lead)}<span><b>${esc(c.lead)}</b><small>wants to climb with you</small></span></a>${Climb.stairs(c.steps, far(c).won, "", at(c))}<p><b>${facts(c)}</b><small>${at(c)}</small></p><div class="acts"><button class="btn" data-do="climb-yes" data-v="${esc(c.id)}">Accept</button><button class="btn quiet" data-do="climb-no" data-v="${esc(c.id)}">Decline</button></div></section>`).join("");
@@ -41,6 +43,9 @@ export const PAGES = {
 };
 
 /* ---------- what the buttons do ---------- */
+// one of your climbs, put into a conversation: a group sees it and comes along, a person is asked
+export const into = (id, kind, n) => once("into", async () => { const c = Climb.active().find((x) => x.id === id); if (!c) return; const r = await shared(c, kind === "group" ? [] : [n]); took(r.climb); if (kind === "group") await api("climb-room", { id: r.climb.id, rooms: [n] }); else toast(r.note || `Asked ${n}`); });
+
 const busy = new Set(), once = async (k, f) => { if (busy.has(k)) return; busy.add(k); try { return await f(); } catch (e) { toast(e.message); if (e.status === 409 || e.status === 404) load().then(() => app.draw()).catch(() => {}); } finally { busy.delete(k); } };
 const took = (c) => { last = ""; keep(c); app.badge(); app.draw(); };
 // a climb that is only on this phone goes to the server, with the steps it has taken, and leaves the phone's own list
@@ -55,8 +60,8 @@ Object.assign(Climb.rope, {
 export const DOES = {
   "climb-with"() {
     const c = Climb.current(); if (!c || !need(() => { location.hash = "#/climb"; DOES["climb-with"](); })) return; const on = new Set((c.people || []).map((p) => p.name));
-    whom({ title: "Climb with", note: "They get an invite and say yes or no. Then you both see every step, and either of you can stake the next one.", verb: "Ask", but: on, more: `<button class="btn quiet with" data-do="climb-link" style="margin-top:.5rem">${icon.share}Send a link instead</button>`,
-      async go(to) { const r = await shared(c, to); if (r.climb) took(r.climb); app.shut(); toast(r.note || (to.length === 1 ? `Asked ${to[0]}` : `Asked ${r.sent}`)); if (Alerts.could()) setTimeout(() => app.ask?.(Alerts.question()), 900); } });
+    whom({ title: "Climb with", note: "One person, a few, or a whole group. Whoever says yes sees every step, and can stake the next one.", verb: "Ask", but: on, rooms: true, more: `<button class="btn quiet with" data-do="climb-link" style="margin-top:.5rem">${icon.share}Send a link instead</button>`,
+      async go(all) { const rooms = all.filter((x) => x[0] === "#").map((x) => x.slice(1)), to = all.filter((x) => x[0] !== "#"); let r = await shared(c, to); if (rooms.length) { took(r.climb); r = { ...r, ...await api("climb-room", { id: r.climb.id, rooms }) }; if (!to.length) { took(r.climb); app.shut(); toast(rooms.length === 1 ? "It's in the group" : `It's in ${rooms.length} groups`); return; } r.sent = all.length; } if (r.climb) took(r.climb); app.shut(); toast(r.note || (all.length === 1 ? `Asked ${to[0]}` : `Asked ${r.sent}`)); if (Alerts.could()) setTimeout(() => app.ask?.(Alerts.question()), 900); } });
   },
   "climb-link": (e) => once("link", async () => { const c = Climb.current(); if (!c) return; e.disabled = true; try { const r = await shared(c); took(r.climb); app.shut(); await share("Climb with me on Nod", `Climb with me: ${naira_(c.stake)} to ${naira_(goal(c))}, step by step. We both see every step land.`, link(r.climb)); } finally { e.disabled = false; } }),
   "climb-yes": (e) => once("yes", async () => { const { climb } = await api("climb-in", { id: e.dataset.v, yes: true }); Climb.show(climb.id); took(climb); if (app.here() !== "climb") location.hash = "#/climb"; scrollTo(0, 0); toast(`You're climbing with ${climb.lead}`); if (Alerts.could()) setTimeout(() => app.ask?.(Alerts.question()), 900); }),

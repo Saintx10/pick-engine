@@ -5,6 +5,7 @@ import { nothing } from "./screens.js";
 import { api, me, need, pitch, wear, whom } from "./me.js";
 import { leg } from "./names.js";
 import * as Group from "./group.js";
+import { card } from "./rope.js";
 import * as Voice from "./voice.js";
 import * as Look from "./chatlook.js";
 import { STICKERS, sticker } from "./stickers.js";
@@ -29,7 +30,7 @@ const WORD = { won: "Landed", lost: "Missed", void: "Void" }, TONE = { won: "goo
 const event = (m) => { const who = m.mine ? "You" : esc(m.by); return m.kind === "name" ? `${who} named it ${esc(m.text)}` : m.kind === "pic" ? `${who} ${m.text ? "changed the picture" : "took the picture off"}` : m.kind === "hush" ? `${who} ${m.text ? "made it so that only those who run the group write" : "let everybody write again"}` : `${who} ${SAYS[m.kind] || ""}`; };
 // the same words without the stars and dashes that make them bold or slanted
 const bare = (t) => String(t ?? "").replace(/(^|[\s(])([*_~])(\S(?:[^*_~\n]*\S)?)\2(?=$|[\s).,!?])/g, "$1$3");
-const gist = (m) => (m.slip ? (m.one ? esc(m.one.say) : `a slip at ${odds(m.odds)}`) : m.voice ? `${icon.mic}Voice note, ${Voice.clock(m.voice.secs)}` : m.photo ? `${icon.image}${m.text ? esc(m.text) : "Photo"}` : m.sticker ? `Sticker: ${STICKERS[m.sticker]?.name || ""}` : m.poll ? `${icon.poll}${esc(m.poll.q)}` : m.lost ? "Something that has gone" : esc(bare(m.text).replace(/\s+/g, " ")));
+const gist = (m) => (m.slip ? (m.one ? esc(m.one.say) : `a slip at ${odds(m.odds)}`) : m.voice ? `${icon.mic}Voice note, ${Voice.clock(m.voice.secs)}` : m.photo ? `${icon.image}${m.text ? esc(m.text) : "Photo"}` : m.sticker ? `Sticker: ${STICKERS[m.sticker]?.name || ""}` : m.poll ? `${icon.poll}${esc(m.poll.q)}` : m.climb ? `${icon.climb}A climb` : m.lost ? "Something that has gone" : esc(bare(m.text).replace(/\s+/g, " ")));
 const ticks = (m) => (m.mine ? `<i class="tick__${m.seen ? " seen" : ""}" role="img" aria-label="${m.seen ? "Seen" : m.id ? "Sent" : "Sending"}">${m.id ? icon[m.seen ? "seen" : "sent"] : icon.timer}</i>` : "");
 export const line = (m) => (m.kind ? event(m) : `${m.by && !m.mine ? `${esc(m.by)}: ` : ""}${m.mine && !m.by ? ticks(m) : ""}${m.slip && m.mine ? "You sent " : ""}${gist(m)}`);
 
@@ -84,7 +85,7 @@ const pollSay = (m) => { const n = m.poll.o.reduce((a, x) => a + x[1], 0), top =
 function bubble(m, tail) {
   const me_ = m.mine ? " mine_" : "", end = tail ? " tail_" : "";
   if (m.one) return pickSay(m); if (m.slip) return m.legs ? `<a class="say slip-say${me_}"${tag(m)} href="#/s/${esc(m.slip)}">${m.text ? `<small>${esc(m.text)}</small>` : ""}<b>${odds(m.odds)}</b><span>${plural(m.legs, "match", "matches")}${WORD[m.state] ? `<em class="${TONE[m.state]}">${WORD[m.state]}</em>` : ""}</span>${foot(m)}</a>` : `<p class="say${me_}"${tag(m)}><em>A slip that was removed</em></p>`;
-  if (m.sticker) return `<div class="say stick-say${me_}"${tag(m)}>${quoted(m)}${sticker(m.sticker)}${foot(m)}</div>`; if (m.poll) return pollSay(m);
+  if (m.sticker) return `<div class="say stick-say${me_}"${tag(m)}>${quoted(m)}${sticker(m.sticker)}${foot(m)}</div>`; if (m.poll) return pollSay(m); if (m.climb) return `<div class="say climb-say${me_}"${tag(m)}>${fwd(m)}<small>Climb with me</small>${card(m.climb)}${foot(m)}</div>`;
   if (m.voice) return `<div class="say voice-say${me_}${end}"${tag(m)}>${fwd(m)}${quoted(m)}${Voice.html(m.voice, m.mine)}${foot(m)}</div>`;
   if (m.photo) return `<div class="say photo-say${me_}${end}${m.text ? " with_" : ""}"${tag(m)}>${fwd(m)}${quoted(m)}<button data-do="see" data-m="${m.id}" aria-label="Open the photo" style="--ar:${Math.min(1.9, Math.max(.6, (m.photo.w || 4) / (m.photo.h || 3)))}">${pic(m.photo)}</button>${m.text ? `<p>${words(m.text)}</p>` : ""}${foot(m)}</div>`;
   if (m.lost) return `<p class="say${me_}"${tag(m)}><em>Voice notes and photos are kept for 90 days. This one has gone.</em>${foot(m)}</p>`;

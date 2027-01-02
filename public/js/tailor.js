@@ -21,6 +21,13 @@ export const MOST = 40, about = (odds, each) => Math.max(1, Math.round(Math.log(
 // every claim still open to play, one match at a time: at most one from each may be used
 export const cloth = (matches, now, how, odds) => matches.filter((m) => Date.parse(m.kickoff) > now + 5 * 60e3).map((m) => ({ m, fit: (m.claims || []).filter((c) => c.odds >= range(how, odds)[0] && c.odds <= range(how, odds)[1] && !c.result) })).filter((u) => u.fit.length);
 
+// the dials that say so, and what a turn of one does. Both set: the odds follow from them. 0 hands one back to Nod
+export const dial = (act, name, v, none, less, more) => `<div class="dial_${v ? " on" : ""}"><span>${name}</span><div><button data-do="${act}" data-v="-1" aria-label="Less"${less ? "" : " disabled"}>${icon.less}</button><output>${v || none}</output><button data-do="${act}" data-v="1" aria-label="More"${more ? "" : " disabled"}>${icon.plus}</button></div>${v ? `<button class="any_" data-do="${act}" data-v="0">Let Nod choose</button>` : `<small>Nod chooses</small>`}</div>`;
+export function turn(T, k, d, top = 30, from = d > 0 ? 2 : 1) {
+  if (k === "legs") T.legs = d ? Math.min(top, Math.max(0, (T.legs || from) + d)) : 0; else T.each = d ? (T.each ? Math.round((T.each + d * (T.each + d * .01 > 2 ? .1 : .05)) * 100) / 100 : 1.3) : 0;
+  if (T.each && (T.each < 1.1 || T.each > 5)) T.each = T.each > 5 ? 5 : 0; if (T.legs && T.each) T.odds = Math.round(T.each ** T.legs * 100) / 100;
+}
+
 // The surest slip that comes to the odds asked for. Every way of combining the matches is weighed, not just a few.
 export function cut(matches, odds, now = Date.now(), how = {}) {
   let use = cloth(matches, now, how, odds);

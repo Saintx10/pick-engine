@@ -125,6 +125,10 @@ Twenty-nine ways of teaching it this were tried side by side. Raw style numbers 
 portrait of each club, weighed fresh before each match, made it better, most of all on shots, corners, bookings and goals.
 Sources: ESPN match pages, Wikipedia season pages (read slowly, one at a time), Wikidata, football-data.co.uk.
 
+## Booking codes (`brain/codes.py`, `people/codes.js`)
+"Get the SportyBet code" puts a whole slip on SportyBet's own page. The brain writes down what each match and answer is called there (`public/codes.json`, `store/outcomes.json`); when somebody taps, the app's server asks SportyBet
+for the code, the way their "Book bet" button does. No account, no money, nothing about who asked. If SportyBet closes that door, the button says so and everything else goes on.
+
 ## Knowing a stranger (`brain/tour.py`)
 Tennis is full of players seen once or twice. Each now comes with his world ranking and points of that week, age, height, hand, and a strength of his own, everywhere and on each ground. Sat side by side on the same 8,971 men's
 matches since July 2024: the winner named right 5,789 times before, 5,883 after; picks 6,267 landed and 2,704 missed before, 6,309 and 2,662 after. Tried for the other sports and left out, because the prices they hear already tell it:
@@ -183,6 +187,7 @@ Nod runs by itself and its first maker may be gone. Everything needed is in this
     python tests/alerts.py            # the alert switches, and an alert arriving
     node --test tests/desk.test.mjs   # the owner's app: breaking in, then using it
     node --test tests/helpers.test.mjs tests/talk.test.mjs   # the helpers, and talking to them
+    node --test tests/codes.test.mjs; tests/step.py            # booking codes, a climb's step made by hand, a climb in a group
     node --test tests/calls.test.mjs  # You against Nod; and python tests/extras.py for the match page, asking a friend, the dials
     python tests/desk.py              # the owner's app on real screens
     node tests/alerts.mjs             # a real alert, sent and received through Mozilla's own service

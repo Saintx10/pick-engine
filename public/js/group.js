@@ -1,8 +1,11 @@
 // GROUPS: a few friends in one conversation. Making one, coming in by a link, who is in it, and the "+" that shares a slip or a booking code, here and
 // in messages between two people. The conversation itself is drawn by chat.js; the server is functions/api/ and people/group.js.
-import { esc, icon, face, odds, plural, toast, share, stand } from "./ui.js";
+import { esc, icon, face, nairaHTML, odds, plural, toast, share, stand } from "./ui.js";
 import { slips, slipKey, nothing, daily } from "./screens.js";
 import { api, me, need, address, pitch, photo } from "./me.js";
+import { active } from "./climb.js";
+import { into } from "./rope.js";
+import { goal } from "./ladder.js";
 import { C, app, bone, open, show, shared, photos } from "./chat.js";
 
 const shut = `<button class="round shut" data-do="shut" aria-label="Close">${icon.shut}</button>`, asked = new Map();       // asked: what the server said about an invite
@@ -73,7 +76,9 @@ export const DOES = {
   "ask-end"(e) { const g = held(e.dataset.id); app.sheet(`${shut}<h1>Delete ${esc(g.name)}?</h1><p class="quiet">It goes for everybody, with everything that was said. This can't be undone.</p><button class="btn" data-do="end-now" data-id="${g.id}">Delete it for everybody</button>`); },
   "end-now"(e) { once(async () => { await api("manage", { id: e.dataset.id, end: true }); away(e.dataset.id, "The group is deleted"); }); },
   attach() { const l = slips.get().slice(0, 12), b = app.board(), best = b && daily(b).six.find(({ p, c }) => { const t = stand(p, c.bet, c.result); return t.tone === "wait" && !t.on; }), big = (i, n, does, more = "") => `<button type="button" data-do="${does}" ${more}>${icon[i]}<span>${n}</span></button>`;
-    app.sheet(`${shut}<h1>Share here</h1><div class="does__">${`<label>${icon.image}<span>Photo</span><input class="hide" id="shoot" type="file" accept="image/*"></label>`}${big("smile", "Sticker", "stickers")}${big("poll", "Poll", "poll")}${best ? big("today", "Today's pick", "send-pick", `data-id="${esc(best.p.id)}" data-bet="${esc(best.c.bet)}"`) : ""}</div><h2 class="lead_">A booking code</h2><form class="one" data-form="code"><label class="hide" for="ticket">Booking code</label><input id="ticket" name="ticket" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" placeholder="BC7K2F" required><button class="btn">Send</button><p class="wrong" role="alert"></p></form><h2 class="lead_">One of your slips</h2>${l.length ? `<ul class="panel rows">${l.map(slipRow).join("")}</ul>` : `<p class="quiet">No slips yet. Save one and it shows up here.</p>`}`, "calm_"); },
+    app.sheet(`${shut}<h1>Share here</h1><div class="does__">${`<label>${icon.image}<span>Photo</span><input class="hide" id="shoot" type="file" accept="image/*"></label>`}${big("smile", "Sticker", "stickers")}${big("poll", "Poll", "poll")}${active().length ? big("climb", "A climb", "climb-here") : ""}${best ? big("today", "Today's pick", "send-pick", `data-id="${esc(best.p.id)}" data-bet="${esc(best.c.bet)}"`) : ""}</div><h2 class="lead_">A booking code</h2><form class="one" data-form="code"><label class="hide" for="ticket">Booking code</label><input id="ticket" name="ticket" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" placeholder="BC7K2F" required><button class="btn">Send</button><p class="wrong" role="alert"></p></form><h2 class="lead_">One of your slips</h2>${l.length ? `<ul class="panel rows">${l.map(slipRow).join("")}</ul>` : `<p class="quiet">No slips yet. Save one and it shows up here.</p>`}`, "calm_"); },
+  "climb-here"() { app.sheet(`${shut}<h1>Which climb?</h1><p class="quiet">${open().kind === "group" ? "Everybody here sees it, and whoever wants to climbs with you." : "They say yes or no."}</p><ul class="panel rows">${active().map((c) => `<li><button class="row" data-do="climb-put" data-v="${esc(c.id)}">${icon.climb}<span class="grow"><b>${nairaHTML(c.stake)} to ${nairaHTML(goal(c))}</b><small>${plural(c.steps, "step")} at ${c.odds.toFixed(2)}</small></span>${icon.next}</button></li>`).join("")}</ul>`); },
+  "climb-put"(e) { const { kind, n } = open(), id = e.dataset.v; if (!kind) return; e.disabled = true; once(async () => { await into(id, kind, n); app.shut(); if (kind === "group") await show(kind, n, (await api(`group/${encodeURIComponent(n)}`)).group); }); },
   "attach-slip"(e) { const s = slips.get().find((x) => slipKey(x) === e.dataset.key); if (s) once(async () => { const sid = await address(s); if (!sid) throw new Error("That slip can't be sent any more"); await put({ sid }); app.shut(); }); },
 };
 const away = (id, words) => { C.talks.delete(`#${id}`); C.list = null; app.shut(); location.replace("#/chats"); toast(words); };

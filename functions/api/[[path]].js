@@ -6,6 +6,7 @@ import { drain, identity, known, phone } from "../../people/push.js";
 import { buzz, count, forget, heard, mark, problem, wayBack } from "../../people/desk.js";
 import * as G from "../../people/group.js";
 import * as C from "../../people/climbs.js";
+import { book, MOST as HOLDS } from "../../people/codes.js";
 import * as Calls from "../../people/calls.js";
 import { far } from "../../public/js/ladder.js";
 import { greet, NOD } from "../../people/nod.js";
@@ -69,6 +70,11 @@ async function mine(env, me) {
 
 const DO = {
   /* anyone */
+  // a slip's booking code for SportyBet
+  "POST ticket": async ({ env, body, ip }) => {
+    const l = (Array.isArray(body.legs) ? body.legs : []).slice(0, HOLDS).map((x) => [String(x?.[0] ?? ""), String(x?.[1] ?? "")]); if (!l.length) throw new No(400, "There is nothing on that slip"); await calm(env.DB, `ticket ${ip}`, 40, 36e5, "That's a lot of codes. Wait an hour.");
+    const { wrong, ...x } = await book(env, l); if (wrong) throw new No(409, wrong); return x;
+  },
   "GET tick": ({ env }) => tick(env),
   // how many, never who: a phone says "opened today", "a slip saved". Which town and what kind of phone are only added to that day's totals (people/desk.js).
   "POST hello": async ({ env, body, ip, at }) => { const w = heard(body, at); if (w.length) { await calm(env.DB, `hello ${ip}`, 1500, DAY, "Enough for today"); await count(env.DB, w); } return { ok: true }; },
@@ -205,6 +211,15 @@ const MINE = {
   "POST climb": async ({ env, me, body, soon }) => {
     const d = C.tidy(body.climb, legsOf); if (!d || JSON.stringify(d).length > 9e4) throw new No(400, "That climb can't be read"); if (/fell|top/.test(far(d).state)) throw new No(400, "That climb is over"); if ((await one(env.DB, "SELECT count(*) n FROM mates WHERE user = ? AND state = 'in' AND shut = 0", me.id)).n >= C.HAVE) throw new No(400, `${C.HAVE} shared climbs at most`);
     const to = Array.isArray(body.to) ? body.to : []; await calm(env.DB, `rope ${me.id}`, 20, DAY, "Enough new climbs for today"); const id = await C.begin(env, me.id, d); let sent = 0, note = ""; if (to.length) try { sent = await invite(env, me, await C.seat(env.DB, id, me.id), to); } catch (e) { if (!(e instanceof No)) throw e; note = e.message; } soon(drain(env, 25, true)); return { climb: await C.back(env, id, me.id), sent, note };
+  },
+  // to a whole group: the climb stands in their conversation, and whoever wants to gets on
+  "POST climb-room": async ({ env, me, body, soon }) => {
+    const c = await on(env, me, body.id); if (c.state !== "in") throw new No(403, "Say yes to it first"); const d = JSON.parse(c.data), f = far(d); if (d.end || /fell|top/.test(f.state)) throw new No(409, "That climb is over"); const l = [...new Set((Array.isArray(body.rooms) ? body.rooms : []).map(String))].slice(0, 10); let n = 0;
+    for (const id of l) {
+      const g = await G.seat(env.DB, id, me.id); if (!g || (g.hush && !G.runs(g, me.id))) continue; await calm(env.DB, `climb-room ${me.id}`, 20, DAY, "Enough groups for one day. Try again tomorrow.");
+      await spoke(env, me); await G.line(env.DB, g.id, me.id, `Climb with me: ${C.saying(d)}`, { extra: { climb: [c.link, d.stake, d.odds, d.steps, f.won, d.safe ? 1 : 0] } }); await G.ring(env, g, me, "climb with me", (await face(env.DB, me)).icon); n++;
+    }
+    if (!n) throw new No(403, l.length === 1 ? "Only whoever runs that group can write in it" : "Pick a group first"); soon(drain(env, 25, true)); return { sent: n, climb: await C.back(env, c.id, me.id) };
   },
   "POST climb-ask": async ({ env, me, body, soon }) => { const c = await on(env, me, body.id); if (c.state !== "in") throw new No(403, "Say yes to it first"); const sent = await invite(env, me, c, body.to); soon(drain(env, 25, true)); return { climb: await C.back(env, c.id, me.id), sent }; },
   // yes or no to an invite; or in by the link

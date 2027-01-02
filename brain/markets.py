@@ -255,6 +255,9 @@ def prices(ids: set, site: str = "Football.com", pages: int = 14) -> dict:
     return out
 
 
+SEEN: dict = {}                                                # every answer read today, and its number on the site: a booking code needs it (codes.py)
+
+
 def event(eid: str, site: str = "Football.com") -> list[dict]:
     """Every market of one match."""
     b = get(f"{SITES[site]}/event?eventId={eid.replace(':', '%3A')}&productId=3")
@@ -263,6 +266,7 @@ def event(eid: str, site: str = "Football.com") -> list[dict]:
     for m in d.get("markets") or []:
         for o in m.get("outcomes") or []:
             o["desc"] = o["desc"].replace(d["homeTeamName"], "Home").replace(d["awayTeamName"], "Away")
+            SEEN[str(m["id"]), m.get("specifier") or "", o["desc"]] = str(o.get("id") or "")
     return d.get("markets") or []
 
 
