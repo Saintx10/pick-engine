@@ -1,5 +1,5 @@
 // THE ORB: the brain, as a small living light. In its world's own colours while it waits, yellow while the match is on, green when the pick has landed, red when it missed, grey when it's off.
-// Every world has a shape for it. It nods when you touch it. Plain canvas; it stops when it's out of sight and never gets in the way of scrolling.
+// A moon goes round it and comes to the front at kickoff (data-kick). Every world has a shape for it. It nods when you touch it. Plain canvas; it stops when it's out of sight and never gets in the way of scrolling.
 const VAR = { play: "--play", good: "--good", bad: "--bad", off: "--off", wait: "--orb", two: "--orb2" }, pen = document.createElement("canvas").getContext("2d", { willReadFrequently: true }), GOLD = Math.PI * (3 - Math.sqrt(5)), TAU = Math.PI * 2;
 
 // the world's own colours, as numbers
@@ -39,8 +39,17 @@ export function Orb(canvas, tone = "wait", calm = false) {
       const [x, y, z] = shape.at(q, t), X = x * cy + z * sy, Z0 = z * cy - x * sy, Y = shape.flat ? y * cp : y * cp - Z0 * sp, Z = shape.flat ? z : Z0 * cp + y * sp, a = Math.min(.99, shape.light(X, Y, Z, q, t)); if (a <= .02) continue;
       const h = shape.hue ? shape.hue(X, Y, Z, q) : (Y + 1) / 2; by[(Math.min(2, Math.max(0, h * 3)) | 0) * 8 + ((a * 8) | 0)].push(c + X * R, c + Y * R, .8 + (Math.max(-1, Math.min(1, Z)) + 1) * .55);
     }
-    by.forEach((b, i) => { if (!b.length) return; const k = (i >> 3) / 2 * two; g.fillStyle = `rgb(${rgb.map((v, j) => Math.round(v + (TONE.two[j] - v) * k)).join()})`; g.globalAlpha = (i % 8 + .8) / 8; g.beginPath(); for (let j = 0; j < b.length; j += 3) g.rect(b[j], b[j + 1], b[j + 2], b[j + 2]); g.fill(); }); g.globalAlpha = 1;
+    by.forEach((b, i) => { if (!b.length) return; const k = (i >> 3) / 2 * two; g.fillStyle = `rgb(${rgb.map((v, j) => Math.round(v + (TONE.two[j] - v) * k)).join()})`; g.globalAlpha = (i % 8 + .8) / 8; g.beginPath(); for (let j = 0; j < b.length; j += 3) g.rect(b[j], b[j + 1], b[j + 2], b[j + 2]); g.fill(); }); g.globalAlpha = 1; if (kick) moon(t, col);
     if (!calm || p < 1) raf = requestAnimationFrame(frame);
+  }
+  // THE MOON: it comes in from the left over the last twelve hours and is at the front when the match starts; while it is played it goes round, and when it is over it rests there
+  const kick = +canvas.dataset.kick || 0;
+  function moon(t, col) {
+    const left = kick - Date.now(), on = now_ !== "wait", a = on ? (now_ === "play" ? t * .35 : 0) : -Math.max(0, Math.min(1, left / 432e5)) * 1.8, rx = W * .487, ry = W * .13, at = (b) => { const x = Math.sin(b) * rx, y = Math.cos(b) * ry; return [W / 2 + x * .97 + y * .24, W / 2 - x * .24 + y * .97, Math.cos(b)]; };
+    const sweep = (from, to, n, light) => { for (let i = 0; i < n; i++) { const b = from + (to - from) * i / n, p = at(b), q = at(b + (to - from) / n * 1.04), behind = p[2] < 0 && Math.hypot(p[0] - W / 2, p[1] - W / 2) < W * .385; g.strokeStyle = `rgba(${col},${light(i / n) * (behind ? .12 : .45 + .55 * (p[2] + 1) / 2)})`; g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke(); } };
+    g.lineWidth = 1; sweep(0, TAU, 72, () => .3); g.lineWidth = 1.75; sweep(a - 1.5, a, 26, (k) => k * k * .95);
+    const [x, y, z] = at(a), r = 4.2 + z * 1.3, hid = z < 0 && Math.hypot(x - W / 2, y - W / 2) < W * .385; if (hid) return;
+    const halo = g.createRadialGradient(x, y, 0, x, y, r * 4); halo.addColorStop(0, `rgba(${col},.5)`); halo.addColorStop(1, `rgba(${col},0)`); g.fillStyle = halo; g.beginPath(); g.arc(x, y, r * 4, 0, TAU); g.fill(); g.fillStyle = `rgb(${col})`; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
   }
   const ro = new ResizeObserver(size), io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }); ro.observe(canvas); io.observe(canvas); document.addEventListener("visibilitychange", wake);
   return { tone(x) { now_ = TONE[x] ? x : "wait"; want = TONE[now_]; wake(); }, nod() { at = performance.now() / 1000; wake(); } };

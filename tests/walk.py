@@ -164,7 +164,7 @@ def main():
         g = phone(BOARD, app=True); assert not g.locator("a[href='/nod.apk'], .getbox").count(); g.click("#you"); assert "Get the app" not in g.inner_text("main"); g.click("#getapp"); g.wait_for_timeout(200); assert "One pick for every match" in g.evaluate("navigator.clipboard.readText()")
 
         # the tour: offered once, skipped with one tap anywhere, there again when asked for; never in front of a slip someone sent. It lights up the real thing each time
-        g = phone(BOARD, new=True); g.wait_for_selector("#guide[open] >> text=Welcome to Nod"); g.click("#guide >> text=Skip"); assert not g.locator("#guide[open]").count(); g.reload(); g.wait_for_selector(".hero"); g.wait_for_timeout(300); assert not g.locator("#guide[open]").count()
+        g = phone(BOARD, new=True); g.wait_for_selector("#guide[open] >> text=Welcome to Nod"); g.click("#guide >> text=Skip"); assert not g.locator("#guide[open]").count(); g.wait_for_timeout(200); g.reload(); g.wait_for_selector(".hero"); g.wait_for_timeout(300); assert not g.locator("#guide[open]").count()
         g.click("#you"); g.click("[data-do=guide]"); g.click("[data-do=guide-next]"); g.wait_for_selector(".card_"); [g.click("[data-do=guide-next]") or g.wait_for_timeout(500) for _ in range(2)]; g.click("[data-do=guide-back]"); g.wait_for_timeout(400); assert g.inner_text(".far_ span").startswith("2 of"); g.click(".card_ [data-do=guide-end]"); assert not g.locator("#guide[open]").count(); g.wait_for_timeout(300); assert g.url.endswith("#/today")
         for size in ((390, 844), (320, 568), (844, 390), (1440, 900)):
             g = phone(BOARD, new=True, size=size); g.wait_for_selector("#guide[open]"); snap(g, f"tour-{size[0]}-0"); names = []
