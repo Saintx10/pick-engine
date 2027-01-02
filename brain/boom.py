@@ -81,7 +81,7 @@ def read(day: str) -> dict:
 def choose(day: str, matches: list[dict], side: dict, now: datetime) -> dict:
     """The best paid answers of the day, one from a match. What is chosen stays; empty places are filled as long as there is something to fill them with"""
     doc = read(day); have = {z["id"] for z in doc["five"]}
-    able = [(pays(q), r, i, q) for r in matches if r["id"] not in have and datetime.fromisoformat(r["kickoff"]) > now + timedelta(minutes=20)
+    able = [(pays(q), r, i, q) for r in matches if r["id"] not in have and r["kickoff"][:10] >= day and datetime.fromisoformat(r["kickoff"]) > now + timedelta(minutes=20)
             for i, q in enumerate(side.get(r["id"], {}).get("b") or []) if BAND[0] <= q["odds"] <= BAND[1] and not q.get("gone") and not q.get("r")]
     for _, r, i, q in sorted(able, key=lambda z: -z[0]):
         if len(doc["five"]) >= FIVE:
