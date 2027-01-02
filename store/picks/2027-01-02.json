@@ -392,7 +392,7 @@
       "total=2.5",
       "Under 2.5"
      ],
-     "odds": 1.13,
+     "odds": 1.1,
      "weight": 128
     },
     {
@@ -404,7 +404,7 @@
       "total=0.5",
       "Over 0.5"
      ],
-     "odds": 1.17,
+     "odds": 1.18,
      "weight": 227
     },
     {
@@ -416,7 +416,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.23,
+     "odds": 1.21,
      "weight": 247
     },
     {
@@ -428,7 +428,7 @@
       "total=3.5",
       "Over 3.5"
      ],
-     "odds": 1.2,
+     "odds": 1.21,
      "weight": 288
     },
     {
@@ -452,7 +452,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.26,
+     "odds": 1.23,
      "weight": 352
     },
     {
@@ -476,7 +476,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.4,
+     "odds": 1.37,
      "weight": 398
     },
     {
@@ -488,7 +488,7 @@
       "total=4.5",
       "Over 4.5"
      ],
-     "odds": 1.45,
+     "odds": 1.46,
      "weight": 410
     },
     {
@@ -500,7 +500,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.52,
+     "odds": 1.45,
      "weight": 411
     },
     {
@@ -524,7 +524,7 @@
       "goalnr=1",
       "Home"
      ],
-     "odds": 1.56,
+     "odds": 1.52,
      "weight": 521
     },
     {
@@ -560,7 +560,7 @@
       "total=5.5",
       "Over 5.5"
      ],
-     "odds": 1.89,
+     "odds": 1.91,
      "weight": 655
     },
     {
@@ -635,7 +635,50 @@
    },
    "result": null,
    "final": null,
-   "made": "2027-01-02T00:16+01:00"
+   "made": "2027-01-02T00:16+01:00",
+   "late": {
+    "stands": true,
+    "now_says": "Manchester United under 5.5 corners",
+    "bet": "away_corners_under55",
+    "why": [
+     "It rates Brighton & Hove Albion above the usual side in this competition (last 6 matches: won 3, drew 3, lost 0, scored 14, let in 5)",
+     "The table: Brighton & Hove Albion are 3rd of 20 after 18 matches, 34 points; Manchester United are 15th of 20 after 18 matches, 17 points",
+     "Brighton & Hove Albion are at home",
+     "How Brighton & Hove Albion play: they put a lot of balls into the box from wide (1st in the league for it), keep the ball (2nd in the league for it) and foul a lot (2nd in the league for it)",
+     "It has seen many matches like this one before, and that is how they usually went"
+    ],
+    "against": [
+     "It rates Manchester United above the usual side in this competition (last 6 matches: won 3, drew 1, lost 2, scored 11, let in 7)",
+     "The bookmakers are less convinced",
+     "How Manchester United play: they shoot a lot (2nd in the league for it) and build with short passes (3rd in the league for it)"
+    ],
+    "missing": {
+     "h": [],
+     "a": [
+      {
+       "name": "Leny Yoro",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Joshua Zirkzee",
+       "why": "on the bench"
+      },
+      {
+       "name": "Luke Shaw",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Andrey Santos",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Mason Mount",
+       "why": "not in the squad"
+      }
+     ]
+    },
+    "at": "2027-01-02T12:31+01:00"
+   }
   },
   {
    "id": "401878290",
@@ -663,7 +706,7 @@
     0,
     0
    ],
-   "odds": 1.28,
+   "odds": 1.29,
    "odds_made": 1.3,
    "why": [
     "It rates Dundee below the usual side in this competition (last 6 matches: won 2, drew 0, lost 4, scored 6, let in 13)",
@@ -741,7 +784,7 @@
       "",
       "Draw or Away"
      ],
-     "odds": 1.28,
+     "odds": 1.29,
      "weight": 352
     },
     {
@@ -753,7 +796,7 @@
       "",
       "Draw or Away"
      ],
-     "odds": 1.33,
+     "odds": 1.34,
      "weight": 375
     },
     {
@@ -777,7 +820,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.49,
+     "odds": 1.5,
      "weight": 480
     },
     {
@@ -789,7 +832,7 @@
       "",
       "Draw or Away"
      ],
-     "odds": 1.36,
+     "odds": 1.37,
      "weight": 495
     },
     {
@@ -1117,7 +1160,7 @@
       "total=3.5",
       "Over 3.5"
      ],
-     "odds": 1.19,
+     "odds": 1.2,
      "weight": 480
     },
     {
@@ -1129,7 +1172,7 @@
       "total=5.5",
       "Under 5.5"
      ],
-     "odds": 1.51,
+     "odds": 1.48,
      "weight": 521
     },
     {
@@ -1654,7 +1697,7 @@
       "total=7.5",
       "Over 7.5"
      ],
-     "odds": 1.32,
+     "odds": 1.34,
      "weight": 375
     },
     {
@@ -1690,7 +1733,7 @@
       "total=3.5",
       "Over 3.5"
      ],
-     "odds": 1.45,
+     "odds": 1.46,
      "weight": 522
     },
     {
@@ -1702,7 +1745,7 @@
       "total=8.5",
       "Over 8.5"
      ],
-     "odds": 1.55,
+     "odds": 1.57,
      "weight": 548
     },
     {
@@ -1870,7 +1913,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.06,
+     "odds": 1.05,
      "weight": 81
     },
     {
@@ -1942,7 +1985,7 @@
       "",
       "Home or Away"
      ],
-     "odds": 1.09,
+     "odds": 1.08,
      "weight": 189
     },
     {
@@ -2038,7 +2081,7 @@
       "total=2.5",
       "Under 2.5"
      ],
-     "odds": 1.08,
+     "odds": 1.09,
      "weight": 309
     },
     {
@@ -2062,7 +2105,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.29,
+     "odds": 1.28,
      "weight": 352
     },
     {
@@ -2134,7 +2177,7 @@
       "",
       "Home"
      ],
-     "odds": 1.5,
+     "odds": 1.49,
      "weight": 521
     },
     {
@@ -2146,7 +2189,7 @@
       "total=2.5",
       "Over 2.5"
      ],
-     "odds": 1.54,
+     "odds": 1.53,
      "weight": 548
     },
     {
@@ -2339,7 +2382,7 @@
       "total=2.5",
       "Under 2.5"
      ],
-     "odds": 1.05,
+     "odds": 1.06,
      "weight": 98
     },
     {
@@ -2459,7 +2502,7 @@
       "total=5.5",
       "Under 5.5"
      ],
-     "odds": 1.48,
+     "odds": 1.47,
      "weight": 410
     },
     {
@@ -2719,7 +2762,7 @@
       "total=5.5",
       "Under 5.5"
      ],
-     "odds": 1.55,
+     "odds": 1.53,
      "weight": 626
     },
     {
@@ -3236,7 +3279,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.07,
+     "odds": 1.08,
      "weight": 170
     },
     {
@@ -3272,7 +3315,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.1,
+     "odds": 1.11,
      "weight": 208
     },
     {
@@ -3320,7 +3363,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.25,
+     "odds": 1.27,
      "weight": 239
     },
     {
@@ -3356,7 +3399,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.12,
+     "odds": 1.13,
      "weight": 267
     },
     {
@@ -3428,7 +3471,7 @@
       "",
       "Home"
      ],
-     "odds": 1.26,
+     "odds": 1.27,
      "weight": 421
     },
     {
@@ -3452,7 +3495,7 @@
       "total=2.5",
       "Over 2.5"
      ],
-     "odds": 1.32,
+     "odds": 1.31,
      "weight": 470
     },
     {
@@ -3488,7 +3531,7 @@
       "goalnr=1",
       "Home"
      ],
-     "odds": 1.25,
+     "odds": 1.26,
      "weight": 480
     },
     {
@@ -3512,7 +3555,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.32,
+     "odds": 1.31,
      "weight": 521
     },
     {
@@ -3536,7 +3579,7 @@
       "",
       "Home"
      ],
-     "odds": 1.52,
+     "odds": 1.54,
      "weight": 575
     },
     {
@@ -3560,7 +3603,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.58,
+     "odds": 1.57,
      "weight": 662
     }
    ],
@@ -4582,7 +4625,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.46,
+     "odds": 1.47,
      "weight": 575
     },
     {
@@ -4744,7 +4787,7 @@
     0,
     0
    ],
-   "odds": 1.34,
+   "odds": 1.38,
    "odds_made": 1.48,
    "why": [
     "They are neighbours: a local derby",
@@ -4826,7 +4869,7 @@
       "total=2.5",
       "Under 2.5"
      ],
-     "odds": 1.11,
+     "odds": 1.12,
      "weight": 152
     },
     {
@@ -4850,7 +4893,7 @@
       "total=23.5",
       "Over 23.5"
      ],
-     "odds": 1.34,
+     "odds": 1.38,
      "weight": 288
     },
     {
@@ -4910,7 +4953,7 @@
       "total=9.5",
       "Under 9.5"
      ],
-     "odds": 1.49,
+     "odds": 1.5,
      "weight": 500
     },
     {
@@ -4922,7 +4965,7 @@
       "total=25.5",
       "Over 25.5"
      ],
-     "odds": 1.66,
+     "odds": 1.69,
      "weight": 521
     },
     {
@@ -4934,7 +4977,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.47,
+     "odds": 1.49,
      "weight": 548
     },
     {
@@ -4946,7 +4989,7 @@
       "",
       "Draw or Away"
      ],
-     "odds": 1.44,
+     "odds": 1.46,
      "weight": 548
     },
     {
@@ -4982,7 +5025,7 @@
       "total=2.5",
       "Over 2.5"
      ],
-     "odds": 1.57,
+     "odds": 1.58,
      "weight": 633
     },
     {
@@ -5223,7 +5266,7 @@
       "",
       "Draw or Away"
      ],
-     "odds": 1.44,
+     "odds": 1.43,
      "weight": 445
     },
     {
@@ -5283,7 +5326,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.67,
+     "odds": 1.66,
      "weight": 642
     }
    ],
@@ -5365,7 +5408,7 @@
     2,
     0
    ],
-   "odds": 1.38,
+   "odds": 1.37,
    "odds_made": 1.4,
    "why": [
     "It still rates AS Roma above the usual side in this competition, whatever the recent results (last 6 matches: won 1, drew 2, lost 3, scored 7, let in 8)",
@@ -5450,7 +5493,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.15,
+     "odds": 1.14,
      "weight": 208
     },
     {
@@ -5474,7 +5517,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.19,
+     "odds": 1.18,
      "weight": 247
     },
     {
@@ -5498,7 +5541,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.19,
+     "odds": 1.18,
      "weight": 269
     },
     {
@@ -5510,7 +5553,7 @@
       "total=0.5",
       "Over 0.5"
      ],
-     "odds": 1.13,
+     "odds": 1.14,
      "weight": 293
     },
     {
@@ -5534,7 +5577,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.19,
+     "odds": 1.21,
      "weight": 375
     },
     {
@@ -5558,7 +5601,7 @@
       "total=2.5",
       "Over 2.5"
      ],
-     "odds": 1.18,
+     "odds": 1.2,
      "weight": 399
     },
     {
@@ -5570,7 +5613,7 @@
       "goalnr=1",
       "Home"
      ],
-     "odds": 1.38,
+     "odds": 1.37,
      "weight": 447
     },
     {
@@ -5594,7 +5637,7 @@
       "",
       "Home"
      ],
-     "odds": 1.43,
+     "odds": 1.42,
      "weight": 474
     },
     {
@@ -5606,7 +5649,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.34,
+     "odds": 1.36,
      "weight": 505
     },
     {
@@ -5642,7 +5685,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.38,
+     "odds": 1.36,
      "weight": 526
     },
     {
@@ -5666,7 +5709,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.39,
+     "odds": 1.41,
      "weight": 553
     },
     {
@@ -5726,7 +5769,7 @@
       "total=3.5",
       "Over 3.5"
      ],
-     "odds": 1.55,
+     "odds": 1.46,
      "weight": 689
     }
    ],
@@ -6816,7 +6859,7 @@
       "",
       "Home or Away"
      ],
-     "odds": 1.1,
+     "odds": 1.09,
      "weight": 192
     },
     {
@@ -6864,7 +6907,7 @@
       "",
       "Draw or Away"
      ],
-     "odds": 1.1,
+     "odds": 1.09,
      "weight": 288
     },
     {
@@ -6888,7 +6931,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.27,
+     "odds": 1.26,
      "weight": 330
     },
     {
@@ -6900,7 +6943,7 @@
       "",
       "Away"
      ],
-     "odds": 1.23,
+     "odds": 1.22,
      "weight": 375
     },
     {
@@ -7095,7 +7138,7 @@
     0,
     0
    ],
-   "odds": 1.29,
+   "odds": 1.32,
    "odds_made": 1.32,
    "why": [
     "It has seen many matches like this one before, and that is how they usually went"
@@ -7158,7 +7201,7 @@
       "total=4.5",
       "Under 4.5"
      ],
-     "odds": 1.1,
+     "odds": 1.12,
      "weight": 134
     },
     {
@@ -7194,7 +7237,7 @@
       "total=3.5",
       "Over 3.5"
      ],
-     "odds": 1.23,
+     "odds": 1.24,
      "weight": 277
     },
     {
@@ -7206,7 +7249,7 @@
       "total=3.5",
       "Under 3.5"
      ],
-     "odds": 1.29,
+     "odds": 1.32,
      "weight": 309
     },
     {
@@ -7218,7 +7261,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.16,
+     "odds": 1.17,
      "weight": 309
     },
     {
@@ -7254,7 +7297,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.19,
+     "odds": 1.21,
      "weight": 375
     },
     {
@@ -7314,7 +7357,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.38,
+     "odds": 1.37,
      "weight": 588
     },
     {
@@ -7326,7 +7369,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.59,
+     "odds": 1.63,
      "weight": 601
     },
     {
@@ -7350,7 +7393,7 @@
       "total=2.5",
       "Under 2.5"
      ],
-     "odds": 1.76,
+     "odds": 1.83,
      "weight": 662
     }
    ],
@@ -7544,7 +7587,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.29,
+     "odds": 1.3,
      "weight": 296
     },
     {
@@ -7556,7 +7599,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.3,
+     "odds": 1.31,
      "weight": 297
     },
     {
@@ -7604,7 +7647,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.51,
+     "odds": 1.52,
      "weight": 448
     },
     {
@@ -7814,7 +7857,7 @@
       "",
       "Home or Away"
      ],
-     "odds": 1.2,
+     "odds": 1.21,
      "weight": 267
     },
     {
@@ -7826,7 +7869,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.14,
+     "odds": 1.15,
      "weight": 267
     },
     {
@@ -7850,7 +7893,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.27,
+     "odds": 1.28,
      "weight": 330
     },
     {
@@ -7874,7 +7917,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.26,
+     "odds": 1.27,
      "weight": 421
     },
     {
@@ -7898,7 +7941,7 @@
       "goalnr=1",
       "Home"
      ],
-     "odds": 1.39,
+     "odds": 1.4,
      "weight": 470
     },
     {
@@ -7922,7 +7965,7 @@
       "",
       "Home"
      ],
-     "odds": 1.52,
+     "odds": 1.54,
      "weight": 575
     },
     {
@@ -8571,5 +8614,5 @@
    "odds": 1.54
   }
  },
- "priced": "2027-01-02T12:08+01:00"
+ "priced": "2027-01-02T12:30+01:00"
 }
