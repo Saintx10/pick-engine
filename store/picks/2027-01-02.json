@@ -1366,7 +1366,7 @@
     0,
     1
    ],
-   "odds": 1.32,
+   "odds": 1.31,
    "odds_made": 1.33,
    "why": [
     "It rates Lazio above the usual side in this competition (last 6 matches: won 4, drew 2, lost 0, scored 16, let in 7)",
@@ -1439,7 +1439,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.15,
+     "odds": 1.16,
      "weight": 248
     },
     {
@@ -1463,7 +1463,7 @@
       "total=2.5",
       "Over 2.5"
      ],
-     "odds": 1.1,
+     "odds": 1.09,
      "weight": 305
     },
     {
@@ -1475,7 +1475,7 @@
       "",
       "Draw or Away"
      ],
-     "odds": 1.32,
+     "odds": 1.31,
      "weight": 398
     },
     {
@@ -1547,7 +1547,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.48,
+     "odds": 1.47,
      "weight": 548
     },
     {
@@ -1571,7 +1571,7 @@
       "total=3.5",
       "Over 3.5"
      ],
-     "odds": 1.24,
+     "odds": 1.26,
      "weight": 589
     },
     {
@@ -1583,7 +1583,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.5,
+     "odds": 1.51,
      "weight": 633
     },
     {
@@ -1656,7 +1656,52 @@
    },
    "result": null,
    "final": null,
-   "made": "2027-01-02T00:16+01:00"
+   "made": "2027-01-02T00:16+01:00",
+   "late": {
+    "stands": true,
+    "now_says": "Lazio or draw",
+    "bet": "draw_away",
+    "why": [
+     "It still rates Fiorentina above the usual side in this competition, whatever the recent results (last 6 matches: won 1, drew 1, lost 4, scored 5, let in 10)",
+     "Fiorentina are at home",
+     "How Fiorentina play: they collect many bookings (2nd in the league for it)",
+     "It has seen many matches like this one before, and that is how they usually went"
+    ],
+    "against": [
+     "It rates Lazio above the usual side in this competition (last 6 matches: won 4, drew 2, lost 0, scored 16, let in 7)"
+    ],
+    "missing": {
+     "h": [
+      {
+       "name": "Pedro Gonçalves",
+       "why": "on the bench"
+      },
+      {
+       "name": "Cher Ndour",
+       "why": "on the bench"
+      },
+      {
+       "name": "Franco Mastantuono",
+       "why": "on the bench"
+      },
+      {
+       "name": "Joao Victor",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Christ Inao Oulaï",
+       "why": "not in the squad"
+      }
+     ],
+     "a": [
+      {
+       "name": "Josip Sutalo",
+       "why": "not in the squad"
+      }
+     ]
+    },
+    "at": "2027-01-02T14:16+01:00"
+   }
   },
   {
    "id": "401875042",
@@ -1684,7 +1729,7 @@
     0,
     0
    ],
-   "odds": 1.33,
+   "odds": 1.32,
    "odds_made": 1.31,
    "why": [
     "Torino are at home",
@@ -1757,7 +1802,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.33,
+     "odds": 1.32,
      "weight": 341
     },
     {
@@ -1769,7 +1814,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.37,
+     "odds": 1.36,
      "weight": 362
     },
     {
@@ -1897,7 +1942,63 @@
    },
    "result": null,
    "final": null,
-   "made": "2027-01-02T00:16+01:00"
+   "made": "2027-01-02T00:16+01:00",
+   "late": {
+    "stands": true,
+    "now_says": "Torino not to lose the second half",
+    "bet": "h2_home_draw",
+    "why": [
+     "The table: Torino are 11th of 20 after 16 matches, 19 points; Venezia are 19th of 20 after 16 matches, 11 points",
+     "Torino are at home",
+     "It has seen many matches like this one before, and that is how they usually went"
+    ],
+    "against": [
+     "How Torino play: they win few corners (2nd in the league for it)"
+    ],
+    "missing": {
+     "h": [
+      {
+       "name": "Adrian Ismajli",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Nikola Vlasic",
+       "why": "on the bench"
+      },
+      {
+       "name": "Rolando Mandragora",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Rafik Belghali",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Giovanni Simeone",
+       "why": "on the bench"
+      }
+     ],
+     "a": [
+      {
+       "name": "Juan Jesus",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Simon Sohm",
+       "why": "not in the squad"
+      },
+      {
+       "name": "Ridgeciano Haps",
+       "why": "on the bench"
+      },
+      {
+       "name": "Gianluca Busio",
+       "why": "on the bench"
+      }
+     ]
+    },
+    "at": "2027-01-02T14:16+01:00"
+   }
   },
   {
    "id": "401879185",
@@ -2105,7 +2206,7 @@
       "goalnr=1",
       "Home"
      ],
-     "odds": 1.17,
+     "odds": 1.16,
      "weight": 210
     },
     {
@@ -2526,7 +2627,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.18,
+     "odds": 1.19,
      "weight": 267
     },
     {
@@ -2550,7 +2651,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.29,
+     "odds": 1.3,
      "weight": 375
     },
     {
@@ -3146,7 +3247,7 @@
       "total=4.5",
       "Under 4.5"
      ],
-     "odds": 1.34,
+     "odds": 1.35,
      "weight": 373
     },
     {
@@ -3447,7 +3548,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.29,
+     "odds": 1.28,
      "weight": 239
     },
     {
@@ -3555,7 +3656,7 @@
       "",
       "Home"
      ],
-     "odds": 1.29,
+     "odds": 1.28,
      "weight": 421
     },
     {
@@ -3615,7 +3716,7 @@
       "goalnr=1",
       "Home"
      ],
-     "odds": 1.27,
+     "odds": 1.26,
      "weight": 480
     },
     {
@@ -3663,7 +3764,7 @@
       "",
       "Home"
      ],
-     "odds": 1.55,
+     "odds": 1.54,
      "weight": 575
     },
     {
@@ -4031,7 +4132,7 @@
     0,
     0
    ],
-   "odds": 1.28,
+   "odds": 1.27,
    "odds_made": 1.3,
    "why": [
     "It rates Nottingham Forest above the usual side in this competition (last 6 matches: won 1, drew 4, lost 1, scored 7, let in 8)",
@@ -4172,7 +4273,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.28,
+     "odds": 1.27,
      "weight": 300
     },
     {
@@ -4196,7 +4297,7 @@
       "total=3.5",
       "Under 3.5"
      ],
-     "odds": 1.31,
+     "odds": 1.3,
      "weight": 352
     },
     {
@@ -4256,7 +4357,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.63,
+     "odds": 1.62,
      "weight": 576
     },
     {
@@ -4733,7 +4834,7 @@
       "goalnr=1",
       "Home"
      ],
-     "odds": 1.7,
+     "odds": 1.71,
      "weight": 612
     },
     {
@@ -5049,7 +5150,7 @@
       "total=25.5",
       "Over 25.5"
      ],
-     "odds": 1.69,
+     "odds": 1.58,
      "weight": 521
     },
     {
@@ -5121,7 +5222,7 @@
       "total=26.5",
       "Under 26.5"
      ],
-     "odds": 1.86,
+     "odds": 1.76,
      "weight": 646
     }
    ],
@@ -5338,7 +5439,7 @@
       "total=3.5",
       "Over 3.5"
      ],
-     "odds": 1.35,
+     "odds": 1.38,
      "weight": 445
     },
     {
@@ -5374,7 +5475,7 @@
       "total=5.5",
       "Under 5.5"
      ],
-     "odds": 1.33,
+     "odds": 1.37,
      "weight": 509
     },
     {
@@ -5721,7 +5822,7 @@
       "",
       "Home"
      ],
-     "odds": 1.39,
+     "odds": 1.4,
      "weight": 474
     },
     {
@@ -5841,7 +5942,7 @@
       "",
       "Home"
      ],
-     "odds": 1.65,
+     "odds": 1.66,
      "weight": 652
     },
     {
@@ -7087,7 +7188,7 @@
       "goalnr=1",
       "Away"
      ],
-     "odds": 1.22,
+     "odds": 1.23,
      "weight": 511
     },
     {
@@ -7357,7 +7458,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.4,
+     "odds": 1.39,
      "weight": 336
     },
     {
@@ -7953,7 +8054,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.15,
+     "odds": 1.16,
      "weight": 267
     },
     {
@@ -8001,7 +8102,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.27,
+     "odds": 1.28,
      "weight": 421
     },
     {
@@ -8025,7 +8126,7 @@
       "goalnr=1",
       "Home"
      ],
-     "odds": 1.4,
+     "odds": 1.41,
      "weight": 470
     },
     {
@@ -8049,7 +8150,7 @@
       "",
       "Home"
      ],
-     "odds": 1.54,
+     "odds": 1.55,
      "weight": 575
     },
     {
@@ -8061,7 +8162,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.53,
+     "odds": 1.54,
      "weight": 662
     }
    ],
@@ -8698,5 +8799,5 @@
    "odds": 1.54
   }
  },
- "priced": "2027-01-02T14:00+01:00"
+ "priced": "2027-01-02T14:15+01:00"
 }
