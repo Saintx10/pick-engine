@@ -2422,7 +2422,7 @@
     "pick": "Over 2.5"
    },
    "firm": true,
-   "odds": 1.57,
+   "odds": 1.58,
    "odds_made": 1.6,
    "why": [
     "38 of 64 similar games went this way"
@@ -3657,8 +3657,83 @@
    "result": null,
    "final": null,
    "made": "2027-01-02T03:02+01:00"
+  },
+  {
+   "id": "189016",
+   "sport": "tennis",
+   "kickoff": "2027-01-03T05:30+01:00",
+   "league": "Brisbane International presented by ANZ",
+   "slug": "tennis/atp",
+   "home": "Titouan Droguet",
+   "away": "Nishesh Basavareddy",
+   "side_h": "ATP:8136",
+   "side_a": "ATP:11083",
+   "short_h": "Droguet",
+   "short_a": "Basavareddy",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+   "bo": 3,
+   "pick": "Droguet to win a set",
+   "bet": "sets.home.over.0.5",
+   "about": "sets",
+   "market": {
+    "id": "192",
+    "line": "",
+    "pick": "Yes"
+   },
+   "firm": true,
+   "odds": 1.46,
+   "odds_made": 1.46,
+   "why": [
+    "41 of 64 similar games went this way"
+   ],
+   "against": [
+    "Basavareddy won 6 of the last 10",
+    "Basavareddy likes it better on hard courts"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:78386048",
+   "site_path": "ATP/ATP_Brisbane,_Australia_Men_Singles/Droguet,_Titouan_vs_Basavareddy,_Nishesh/sr:match:78386048",
+   "claims": [],
+   "score": "2-0",
+   "half": null,
+   "sets": [
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     5
+    ]
+   ],
+   "sides": [
+    {
+     "won": "1-0",
+     "home": "1-0",
+     "away": "0-0",
+     "last": [
+      "W"
+     ]
+    },
+    {
+     "won": "1-0",
+     "home": "1-0",
+     "away": "0-0",
+     "last": [
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-02T12:10+01:00"
   }
  ],
  "made": "2027-01-02T01:30+01:00",
- "priced": "2027-01-02T12:01+01:00"
+ "priced": "2027-01-02T12:08+01:00"
 }
