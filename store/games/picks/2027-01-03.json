@@ -250,7 +250,7 @@
     "pick": "Under 2.5"
    },
    "firm": true,
-   "odds": 1.62,
+   "odds": 1.61,
    "odds_made": 1.61,
    "why": [
     "Hurricanes let in 2.4 goals, fewer than most",
@@ -321,7 +321,7 @@
       "total=2.5",
       "Under 2.5"
      ],
-     "odds": 1.62,
+     "odds": 1.61,
      "weight": 604
     },
     {
@@ -333,7 +333,7 @@
       "total=3.5",
       "Over 3.5"
      ],
-     "odds": 1.62,
+     "odds": 1.61,
      "weight": 632
     }
    ],
@@ -596,7 +596,7 @@
     "pick": "Under 3.5"
    },
    "firm": true,
-   "odds": 1.38,
+   "odds": 1.37,
    "odds_made": 1.38,
    "why": [
     "Flames average 3.0 goals, fewer than most",
@@ -628,7 +628,7 @@
       "total=3.5",
       "Under 3.5"
      ],
-     "odds": 1.38,
+     "odds": 1.37,
      "weight": 421
     }
    ],
@@ -798,6 +798,326 @@
    "made": "2027-01-02T03:01+01:00"
   },
   {
+   "id": "401910243",
+   "sport": "basketball",
+   "kickoff": "2027-01-03T01:00+01:00",
+   "league": "NBA",
+   "slug": "basketball/nba",
+   "home": "Indiana Pacers",
+   "away": "Minnesota Timberwolves",
+   "side_h": "NBA:11",
+   "side_a": "NBA:16",
+   "short_h": "Pacers",
+   "short_a": "Timberwolves",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png",
+   "bo": null,
+   "pick": "Timberwolves +1.5, first half",
+   "bet": "h1.spread.away.1.5",
+   "about": "half handicap",
+   "market": {
+    "id": "66",
+    "line": "hcp=-1.5",
+    "pick": "Away (+1.5)"
+   },
+   "firm": true,
+   "odds": 1.58,
+   "odds_made": 1.58,
+   "why": [
+    "Bookmakers agree",
+    "37 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:73720174",
+   "site_path": "USA/NBA/Indiana_Pacers_vs_Minnesota_Timberwolves/sr:match:73720174",
+   "claims": [
+    {
+     "bet": "h1.spread.away.1.5",
+     "say": "Timberwolves +1.5, first half",
+     "about": "half handicap",
+     "market": [
+      "66",
+      "hcp=-1.5",
+      "Away (+1.5)"
+     ],
+     "odds": 1.58,
+     "weight": 633
+    }
+   ],
+   "score": "112-114",
+   "half": [
+    "half-time",
+    52,
+    61
+   ],
+   "sets": null,
+   "sides": [
+    {
+     "won": "15-19",
+     "home": "7-9",
+     "away": "8-10",
+     "last": [
+      "W",
+      "W",
+      "L",
+      "W",
+      "L"
+     ]
+    },
+    {
+     "won": "22-13",
+     "home": "10-9",
+     "away": "12-4",
+     "last": [
+      "W",
+      "L",
+      "L",
+      "W",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Quenton Jackson",
+      "why": "out"
+     },
+     {
+      "name": "Tyrese Haliburton",
+      "why": "out"
+     },
+     {
+      "name": "Ben Sheppard",
+      "why": "out"
+     }
+    ],
+    "a": [
+     {
+      "name": "Terrence Shannon Jr.",
+      "why": "out"
+     },
+     {
+      "name": "Bones Hyland",
+      "why": "out"
+     },
+     {
+      "name": "Jaylen Clark",
+      "why": "out"
+     },
+     {
+      "name": "Jonathan Kuminga",
+      "why": "out"
+     },
+     {
+      "name": "Joan Beringer",
+      "why": "out"
+     },
+     {
+      "name": "Anthony Edwards",
+      "why": "out"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-02T06:02+01:00"
+  },
+  {
+   "id": "401910244",
+   "sport": "basketball",
+   "kickoff": "2027-01-03T01:00+01:00",
+   "league": "NBA",
+   "slug": "basketball/nba",
+   "home": "New Orleans Pelicans",
+   "away": "Miami Heat",
+   "side_h": "NBA:3",
+   "side_a": "NBA:14",
+   "short_h": "Pelicans",
+   "short_a": "Heat",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
+   "bo": null,
+   "pick": "Heat to win",
+   "bet": "full.win.away",
+   "about": "win",
+   "market": {
+    "id": "219",
+    "line": "",
+    "pick": "Away"
+   },
+   "firm": true,
+   "odds": 1.44,
+   "odds_made": 1.44,
+   "why": [
+    "Pelicans won none of the last 10",
+    "45 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:73720176",
+   "site_path": "USA/NBA/New_Orleans_Pelicans_vs_Miami_Heat/sr:match:73720176",
+   "claims": [
+    {
+     "bet": "full.win.away",
+     "say": "Heat to win",
+     "about": "win",
+     "market": [
+      "219",
+      "",
+      "Away"
+     ],
+     "odds": 1.44,
+     "weight": 372
+    },
+    {
+     "bet": "h2.spread.away.2.5",
+     "say": "Heat +2.5, second half",
+     "about": "second half",
+     "market": [
+      "88",
+      "hcp=-2.5",
+      "Away (+2.5)"
+     ],
+     "odds": 1.4,
+     "weight": 393
+    },
+    {
+     "bet": "h2.spread.away.1.5",
+     "say": "Heat +1.5, second half",
+     "about": "second half",
+     "market": [
+      "88",
+      "hcp=-1.5",
+      "Away (+1.5)"
+     ],
+     "odds": 1.47,
+     "weight": 470
+    },
+    {
+     "bet": "h1.win.away",
+     "say": "Heat to win the first half, draw no bet",
+     "about": "half handicap",
+     "market": [
+      "64",
+      "",
+      "Away"
+     ],
+     "odds": 1.54,
+     "weight": 516
+    },
+    {
+     "bet": "h1.spread.away.-0.5",
+     "say": "Heat -0.5, first half",
+     "about": "half handicap",
+     "market": [
+      "66",
+      "hcp=0.5",
+      "Away (-0.5)"
+     ],
+     "odds": 1.6,
+     "weight": 548
+    },
+    {
+     "bet": "h2.spread.away.0.5",
+     "say": "Heat +0.5, second half",
+     "about": "second half",
+     "market": [
+      "88",
+      "hcp=-0.5",
+      "Away (+0.5)"
+     ],
+     "odds": 1.56,
+     "weight": 548
+    },
+    {
+     "bet": "h2.win.away",
+     "say": "Heat to win the second half, draw no bet",
+     "about": "second half",
+     "market": [
+      "86",
+      "",
+      "Away"
+     ],
+     "odds": 1.6,
+     "weight": 560
+    },
+    {
+     "bet": "h2.spread.away.-0.5",
+     "say": "Heat -0.5, second half",
+     "about": "second half",
+     "market": [
+      "88",
+      "hcp=0.5",
+      "Away (-0.5)"
+     ],
+     "odds": 1.65,
+     "weight": 575
+    },
+    {
+     "bet": "h1.spread.away.-1.5",
+     "say": "Heat -1.5, first half",
+     "about": "half handicap",
+     "market": [
+      "66",
+      "hcp=1.5",
+      "Away (-1.5)"
+     ],
+     "odds": 1.7,
+     "weight": 604
+    },
+    {
+     "bet": "h2.spread.away.-1.5",
+     "say": "Heat -1.5, second half",
+     "about": "second half",
+     "market": [
+      "88",
+      "hcp=1.5",
+      "Away (-1.5)"
+     ],
+     "odds": 1.78,
+     "weight": 632
+    }
+   ],
+   "score": "109-123",
+   "half": null,
+   "sets": null,
+   "sides": [
+    {
+     "won": "8-28",
+     "home": "4-16",
+     "away": "4-12",
+     "last": [
+      "L",
+      "L",
+      "L",
+      "L",
+      "L"
+     ]
+    },
+    {
+     "won": "20-14",
+     "home": "13-5",
+     "away": "7-9",
+     "last": [
+      "L",
+      "L",
+      "L",
+      "L",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-02T06:02+01:00"
+  },
+  {
    "id": "401874395",
    "sport": "gridiron",
    "kickoff": "2027-01-03T01:30+01:00",
@@ -928,6 +1248,169 @@
    "result": null,
    "final": null,
    "made": "2027-01-02T01:31+01:00"
+  },
+  {
+   "id": "401910245",
+   "sport": "basketball",
+   "kickoff": "2027-01-03T01:30+01:00",
+   "league": "NBA",
+   "slug": "basketball/nba",
+   "home": "Atlanta Hawks",
+   "away": "Dallas Mavericks",
+   "side_h": "NBA:1",
+   "side_a": "NBA:6",
+   "short_h": "Hawks",
+   "short_a": "Mavericks",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
+   "bo": null,
+   "pick": "Hawks to win",
+   "bet": "full.win.home",
+   "about": "win",
+   "market": {
+    "id": "219",
+    "line": "",
+    "pick": "Home"
+   },
+   "firm": true,
+   "odds": 1.43,
+   "odds_made": 1.43,
+   "why": [
+    "Bookmakers agree",
+    "Mavericks played last night",
+    "Hawks won 6 of the last 10",
+    "44 of 64 similar games went this way"
+   ],
+   "against": [
+    "Mavericks won 9 of the last 10"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:73720178",
+   "site_path": "USA/NBA/Atlanta_Hawks_vs_Dallas_Mavericks/sr:match:73720178",
+   "claims": [
+    {
+     "bet": "full.win.home",
+     "say": "Hawks to win",
+     "about": "win",
+     "market": [
+      "219",
+      "",
+      "Home"
+     ],
+     "odds": 1.43,
+     "weight": 549
+    },
+    {
+     "bet": "h1.win.home",
+     "say": "Hawks to win the first half, draw no bet",
+     "about": "half handicap",
+     "market": [
+      "64",
+      "",
+      "Home"
+     ],
+     "odds": 1.54,
+     "weight": 593
+    },
+    {
+     "bet": "h1.spread.home.-0.5",
+     "say": "Hawks -0.5, first half",
+     "about": "half handicap",
+     "market": [
+      "66",
+      "hcp=-0.5",
+      "Home (-0.5)"
+     ],
+     "odds": 1.6,
+     "weight": 631
+    }
+   ],
+   "score": "120-106",
+   "half": null,
+   "sets": null,
+   "sides": [
+    {
+     "won": "20-13",
+     "home": "10-7",
+     "away": "10-6",
+     "last": [
+      "W",
+      "L",
+      "L",
+      "W",
+      "W"
+     ]
+    },
+    {
+     "won": "21-11",
+     "home": "12-5",
+     "away": "9-6",
+     "last": [
+      "W",
+      "W",
+      "W",
+      "W",
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Jock Landale",
+      "why": "out"
+     },
+     {
+      "name": "Mouhamed Gueye",
+      "why": "out"
+     },
+     {
+      "name": "Aaron Wiggins",
+      "why": "out"
+     },
+     {
+      "name": "Jalen Johnson",
+      "why": "out"
+     },
+     {
+      "name": "Asa Newell",
+      "why": "out"
+     },
+     {
+      "name": "Henri Veesaar",
+      "why": "out"
+     }
+    ],
+    "a": [
+     {
+      "name": "Caleb Martin",
+      "why": "out"
+     },
+     {
+      "name": "Daniel Gafford",
+      "why": "out"
+     },
+     {
+      "name": "Cooper Flagg",
+      "why": "out"
+     },
+     {
+      "name": "Tobi Lawal",
+      "why": "out"
+     },
+     {
+      "name": "Kyrie Irving",
+      "why": "out"
+     },
+     {
+      "name": "Dereck Lively II",
+      "why": "out"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-02T06:02+01:00"
   },
   {
    "id": "401873158",
@@ -1290,6 +1773,411 @@
    "made": "2027-01-02T03:01+01:00"
   },
   {
+   "id": "401910246",
+   "sport": "basketball",
+   "kickoff": "2027-01-03T02:00+01:00",
+   "league": "NBA",
+   "slug": "basketball/nba",
+   "home": "Chicago Bulls",
+   "away": "Los Angeles Lakers",
+   "side_h": "NBA:4",
+   "side_a": "NBA:13",
+   "short_h": "Bulls",
+   "short_a": "Lakers",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
+   "bo": null,
+   "pick": "Lakers to win",
+   "bet": "full.win.away",
+   "about": "win",
+   "market": {
+    "id": "219",
+    "line": "",
+    "pick": "Away"
+   },
+   "firm": true,
+   "odds": 1.36,
+   "odds_made": 1.36,
+   "why": [
+    "Bulls won 4 of the last 10",
+    "Bookmakers agree",
+    "Lakers won 8 of the last 10",
+    "38 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:73720180",
+   "site_path": "USA/NBA/Chicago_Bulls_vs_Los_Angeles_Lakers/sr:match:73720180",
+   "claims": [
+    {
+     "bet": "full.win.away",
+     "say": "Lakers to win",
+     "about": "win",
+     "market": [
+      "219",
+      "",
+      "Away"
+     ],
+     "odds": 1.36,
+     "weight": 633
+    }
+   ],
+   "score": "109-123",
+   "half": null,
+   "sets": null,
+   "sides": [
+    {
+     "won": "13-20",
+     "home": "6-11",
+     "away": "7-9",
+     "last": [
+      "L",
+      "W",
+      "L",
+      "L",
+      "L"
+     ]
+    },
+    {
+     "won": "26-8",
+     "home": "12-5",
+     "away": "14-3",
+     "last": [
+      "L",
+      "L",
+      "W",
+      "W",
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Jalen Smith",
+      "why": "out"
+     }
+    ],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-02T06:02+01:00"
+  },
+  {
+   "id": "401910247",
+   "sport": "basketball",
+   "kickoff": "2027-01-03T02:00+01:00",
+   "league": "NBA",
+   "slug": "basketball/nba",
+   "home": "Oklahoma City Thunder",
+   "away": "Utah Jazz",
+   "side_h": "NBA:25",
+   "side_a": "NBA:26",
+   "short_h": "Thunder",
+   "short_a": "Jazz",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png",
+   "bo": null,
+   "pick": "Thunder to win the first half, draw no bet",
+   "bet": "h1.win.home",
+   "about": "half handicap",
+   "market": {
+    "id": "64",
+    "line": "",
+    "pick": "Home"
+   },
+   "firm": true,
+   "odds": 1.32,
+   "odds_made": 1.32,
+   "why": [
+    "Jazz won 2 of the last 10",
+    "Thunder won 8 of the last 10",
+    "Bookmakers agree",
+    "Jazz played last night"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:73720182",
+   "site_path": "USA/NBA/Oklahoma_City_Thunder_vs_Utah_Jazz/sr:match:73720182",
+   "claims": [
+    {
+     "bet": "full.win.home",
+     "say": "Thunder to win",
+     "about": "win",
+     "market": [
+      "219",
+      "",
+      "Home"
+     ],
+     "odds": 1.17,
+     "weight": 224
+    },
+    {
+     "bet": "h1.win.home",
+     "say": "Thunder to win the first half, draw no bet",
+     "about": "half handicap",
+     "market": [
+      "64",
+      "",
+      "Home"
+     ],
+     "odds": 1.32,
+     "weight": 397
+    },
+    {
+     "bet": "h2.win.home",
+     "say": "Thunder to win the second half, draw no bet",
+     "about": "second half",
+     "market": [
+      "86",
+      "",
+      "Home"
+     ],
+     "odds": 1.38,
+     "weight": 511
+    },
+    {
+     "bet": "h1.spread.home.-3.5",
+     "say": "Thunder -3.5, first half",
+     "about": "half handicap",
+     "market": [
+      "66",
+      "hcp=-3.5",
+      "Home (-3.5)"
+     ],
+     "odds": 1.58,
+     "weight": 523
+    },
+    {
+     "bet": "h2.spread.home.-0.5",
+     "say": "Thunder -0.5, second half",
+     "about": "second half",
+     "market": [
+      "88",
+      "hcp=-0.5",
+      "Home (-0.5)"
+     ],
+     "odds": 1.42,
+     "weight": 575
+    },
+    {
+     "bet": "h1.spread.home.-4.5",
+     "say": "Thunder -4.5, first half",
+     "about": "half handicap",
+     "market": [
+      "66",
+      "hcp=-4.5",
+      "Home (-4.5)"
+     ],
+     "odds": 1.67,
+     "weight": 584
+    },
+    {
+     "bet": "h2.spread.home.-1.5",
+     "say": "Thunder -1.5, second half",
+     "about": "second half",
+     "market": [
+      "88",
+      "hcp=-1.5",
+      "Home (-1.5)"
+     ],
+     "odds": 1.5,
+     "weight": 633
+    },
+    {
+     "bet": "h2.spread.home.-2.5",
+     "say": "Thunder -2.5, second half",
+     "about": "second half",
+     "market": [
+      "88",
+      "hcp=-2.5",
+      "Home (-2.5)"
+     ],
+     "odds": 1.6,
+     "weight": 633
+    }
+   ],
+   "score": "121-109",
+   "half": [
+    "half-time",
+    64,
+    52
+   ],
+   "sets": null,
+   "sides": [
+    {
+     "won": "20-14",
+     "home": "10-5",
+     "away": "10-9",
+     "last": [
+      "W",
+      "W",
+      "W",
+      "W",
+      "W"
+     ]
+    },
+    {
+     "won": "9-26",
+     "home": "3-15",
+     "away": "6-11",
+     "last": [
+      "W",
+      "L",
+      "W",
+      "L",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Chet Holmgren",
+      "why": "out"
+     },
+     {
+      "name": "Ajay Mitchell",
+      "why": "out"
+     },
+     {
+      "name": "Jalen Williams",
+      "why": "out"
+     },
+     {
+      "name": "Thomas Sorber",
+      "why": "out"
+     },
+     {
+      "name": "Cason Wallace",
+      "why": "out"
+     }
+    ],
+    "a": [
+     {
+      "name": "Josh Green",
+      "why": "out"
+     },
+     {
+      "name": "Ace Bailey",
+      "why": "out"
+     },
+     {
+      "name": "Jaxson Hayes",
+      "why": "out"
+     },
+     {
+      "name": "Jusuf Nurkic",
+      "why": "out"
+     },
+     {
+      "name": "Darryn Peterson",
+      "why": "out"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-02T06:02+01:00"
+  },
+  {
+   "id": "401910248",
+   "sport": "basketball",
+   "kickoff": "2027-01-03T02:30+01:00",
+   "league": "NBA",
+   "slug": "basketball/nba",
+   "home": "Golden State Warriors",
+   "away": "Brooklyn Nets",
+   "side_h": "NBA:9",
+   "side_a": "NBA:17",
+   "short_h": "Warriors",
+   "short_a": "Nets",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
+   "bo": null,
+   "pick": "Warriors to win",
+   "bet": "full.win.home",
+   "about": "win",
+   "market": {
+    "id": "219",
+    "line": "",
+    "pick": "Home"
+   },
+   "firm": true,
+   "odds": 1.31,
+   "odds_made": 1.31,
+   "why": [
+    "Bookmakers agree",
+    "37 of 64 similar games went this way"
+   ],
+   "against": [
+    "Warriors won 3 of the last 10"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:73720184",
+   "site_path": "USA/NBA/Golden_State_Warriors_vs_Brooklyn_Nets/sr:match:73720184",
+   "claims": [],
+   "score": "119-105",
+   "half": null,
+   "sets": null,
+   "sides": [
+    {
+     "won": "17-17",
+     "home": "12-4",
+     "away": "5-13",
+     "last": [
+      "L",
+      "L",
+      "W",
+      "L",
+      "W"
+     ]
+    },
+    {
+     "won": "13-21",
+     "home": "5-11",
+     "away": "8-10",
+     "last": [
+      "L",
+      "W",
+      "L",
+      "L",
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "De'Anthony Melton",
+      "why": "out"
+     },
+     {
+      "name": "Gary Payton II",
+      "why": "out"
+     },
+     {
+      "name": "Brandin Podziemski",
+      "why": "out"
+     },
+     {
+      "name": "Jimmy Butler III",
+      "why": "out"
+     }
+    ],
+    "a": [
+     {
+      "name": "Nolan Traore",
+      "why": "out"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-02T06:02+01:00"
+  },
+  {
    "id": "401893057",
    "sport": "hockey",
    "kickoff": "2027-01-03T03:00+01:00",
@@ -1404,6 +2292,182 @@
    "result": null,
    "final": null,
    "made": "2027-01-02T03:01+01:00"
+  },
+  {
+   "id": "401910249",
+   "sport": "basketball",
+   "kickoff": "2027-01-03T03:00+01:00",
+   "league": "NBA",
+   "slug": "basketball/nba",
+   "home": "Phoenix Suns",
+   "away": "Sacramento Kings",
+   "side_h": "NBA:21",
+   "side_a": "NBA:23",
+   "short_h": "Suns",
+   "short_a": "Kings",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sac.png",
+   "bo": null,
+   "pick": "Suns to win the second half, draw no bet",
+   "bet": "h2.win.home",
+   "about": "second half",
+   "market": {
+    "id": "86",
+    "line": "",
+    "pick": "Home"
+   },
+   "firm": true,
+   "odds": 1.35,
+   "odds_made": 1.35,
+   "why": [
+    "Kings won 2 of the last 10",
+    "Bookmakers agree",
+    "47 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:73720186",
+   "site_path": "USA/NBA/Phoenix_Suns_vs_Sacramento_Kings/sr:match:73720186",
+   "claims": [
+    {
+     "bet": "full.win.home",
+     "say": "Suns to win",
+     "about": "win",
+     "market": [
+      "219",
+      "",
+      "Home"
+     ],
+     "odds": 1.15,
+     "weight": 267
+    },
+    {
+     "bet": "h1.win.home",
+     "say": "Suns to win the first half, draw no bet",
+     "about": "half handicap",
+     "market": [
+      "64",
+      "",
+      "Home"
+     ],
+     "odds": 1.29,
+     "weight": 365
+    },
+    {
+     "bet": "h2.win.home",
+     "say": "Suns to win the second half, draw no bet",
+     "about": "second half",
+     "market": [
+      "86",
+      "",
+      "Home"
+     ],
+     "odds": 1.35,
+     "weight": 397
+    },
+    {
+     "bet": "h2.spread.home.-0.5",
+     "say": "Suns -0.5, second half",
+     "about": "second half",
+     "market": [
+      "88",
+      "hcp=-0.5",
+      "Home (-0.5)"
+     ],
+     "odds": 1.39,
+     "weight": 430
+    },
+    {
+     "bet": "h2.spread.home.-1.5",
+     "say": "Suns -1.5, second half",
+     "about": "second half",
+     "market": [
+      "88",
+      "hcp=-1.5",
+      "Home (-1.5)"
+     ],
+     "odds": 1.46,
+     "weight": 495
+    },
+    {
+     "bet": "h2.spread.home.-2.5",
+     "say": "Suns -2.5, second half",
+     "about": "second half",
+     "market": [
+      "88",
+      "hcp=-2.5",
+      "Home (-2.5)"
+     ],
+     "odds": 1.54,
+     "weight": 633
+    }
+   ],
+   "score": "121-103",
+   "half": [
+    "half-time",
+    60,
+    53
+   ],
+   "sets": null,
+   "sides": [
+    {
+     "won": "18-16",
+     "home": "10-9",
+     "away": "8-7",
+     "last": [
+      "L",
+      "L",
+      "W",
+      "W",
+      "W"
+     ]
+    },
+    {
+     "won": "4-28",
+     "home": "2-17",
+     "away": "2-11",
+     "last": [
+      "L",
+      "L",
+      "L",
+      "L",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Koa Peat",
+      "why": "out"
+     },
+     {
+      "name": "Dillon Brooks",
+      "why": "out"
+     },
+     {
+      "name": "Mark Williams",
+      "why": "out"
+     }
+    ],
+    "a": [
+     {
+      "name": "Leaky Black",
+      "why": "out"
+     },
+     {
+      "name": "Gabe Vincent",
+      "why": "out"
+     },
+     {
+      "name": "Ben Simmons",
+      "why": "out"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-02T06:02+01:00"
   },
   {
    "id": "401893058",
@@ -1976,5 +3040,5 @@
   }
  ],
  "made": "2027-01-02T01:30+01:00",
- "priced": "2027-01-02T05:30+01:00"
+ "priced": "2027-01-02T06:00+01:00"
 }

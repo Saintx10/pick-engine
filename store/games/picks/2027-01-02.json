@@ -2200,7 +2200,8 @@
       "Away (+6.5)"
      ],
      "odds": 1.14,
-     "weight": 165
+     "weight": 165,
+     "result": "won"
     },
     {
      "bet": "full.spread.away.5.5",
@@ -2212,7 +2213,8 @@
       "Away (+5.5)"
      ],
      "odds": 1.16,
-     "weight": 185
+     "weight": 185,
+     "result": "won"
     },
     {
      "bet": "full.spread.away.4.5",
@@ -2224,7 +2226,8 @@
       "Away (+4.5)"
      ],
      "odds": 1.18,
-     "weight": 208
+     "weight": 208,
+     "result": "won"
     },
     {
      "bet": "full.spread.away.3.5",
@@ -2236,7 +2239,8 @@
       "Away (+3.5)"
      ],
      "odds": 1.21,
-     "weight": 267
+     "weight": 267,
+     "result": "won"
     },
     {
      "bet": "full.spread.away.2.5",
@@ -2248,7 +2252,8 @@
       "Away (+2.5)"
      ],
      "odds": 1.24,
-     "weight": 267
+     "weight": 267,
+     "result": "won"
     },
     {
      "bet": "full.spread.away.1.5",
@@ -2260,7 +2265,8 @@
       "Away (+1.5)"
      ],
      "odds": 1.29,
-     "weight": 288
+     "weight": 288,
+     "result": "won"
     },
     {
      "bet": "h2.spread.away.1.5",
@@ -2272,7 +2278,8 @@
       "Away (+1.5)"
      ],
      "odds": 1.4,
-     "weight": 396
+     "weight": 396,
+     "result": "won"
     },
     {
      "bet": "h1.home.under.57.5",
@@ -2284,7 +2291,8 @@
       "Under 57.5"
      ],
      "odds": 1.55,
-     "weight": 422
+     "weight": 422,
+     "result": "lost"
     },
     {
      "bet": "h2.spread.away.0.5",
@@ -2296,7 +2304,8 @@
       "Away (+0.5)"
      ],
      "odds": 1.48,
-     "weight": 447
+     "weight": 447,
+     "result": "won"
     },
     {
      "bet": "h2.win.away",
@@ -2308,7 +2317,8 @@
       "Away"
      ],
      "odds": 1.51,
-     "weight": 467
+     "weight": 467,
+     "result": "won"
     },
     {
      "bet": "q1.spread.away.-0.5",
@@ -2320,7 +2330,8 @@
       "Away (-0.5)"
      ],
      "odds": 1.58,
-     "weight": 496
+     "weight": 496,
+     "result": "won"
     },
     {
      "bet": "h1.home.under.56.5",
@@ -2332,7 +2343,8 @@
       "Under 56.5"
      ],
      "odds": 1.68,
-     "weight": 498
+     "weight": 498,
+     "result": "lost"
     },
     {
      "bet": "h2.spread.away.-0.5",
@@ -2344,7 +2356,8 @@
       "Away (-0.5)"
      ],
      "odds": 1.56,
-     "weight": 504
+     "weight": 504,
+     "result": "won"
     },
     {
      "bet": "full.home.under.111.5",
@@ -2356,7 +2369,8 @@
       "Under 111.5"
      ],
      "odds": 1.67,
-     "weight": 554
+     "weight": 554,
+     "result": "won"
     },
     {
      "bet": "h2.spread.away.-1.5",
@@ -2368,7 +2382,8 @@
       "Away (-1.5)"
      ],
      "odds": 1.65,
-     "weight": 565
+     "weight": 565,
+     "result": "won"
     },
     {
      "bet": "h1.home.under.55.5",
@@ -2380,7 +2395,8 @@
       "Under 55.5"
      ],
      "odds": 1.83,
-     "weight": 584
+     "weight": 584,
+     "result": "lost"
     },
     {
      "bet": "full.home.under.110.5",
@@ -2392,7 +2408,8 @@
       "Under 110.5"
      ],
      "odds": 1.65,
-     "weight": 619
+     "weight": 619,
+     "result": "won"
     },
     {
      "bet": "q1.spread.away.-1.5",
@@ -2404,7 +2421,8 @@
       "Away (-1.5)"
      ],
      "odds": 1.72,
-     "weight": 633
+     "weight": 633,
+     "result": "won"
     },
     {
      "bet": "h2.spread.away.-2.5",
@@ -2416,7 +2434,8 @@
       "Away (-2.5)"
      ],
      "odds": 1.77,
-     "weight": 634
+     "weight": 634,
+     "result": "won"
     },
     {
      "bet": "h1.home.under.54.5",
@@ -2428,7 +2447,8 @@
       "Under 54.5"
      ],
      "odds": 2.0,
-     "weight": 679
+     "weight": 679,
+     "result": "lost"
     },
     {
      "bet": "full.home.under.109.5",
@@ -2440,7 +2460,8 @@
       "Under 109.5"
      ],
      "odds": 1.71,
-     "weight": 688
+     "weight": 688,
+     "result": "won"
     }
    ],
    "score": "105-120",
@@ -2497,8 +2518,8 @@
     ],
     "a": []
    },
-   "result": null,
-   "final": null,
+   "result": "won",
+   "final": "107-121",
    "made": "2027-01-01T06:01+01:00"
   },
   {
@@ -3827,7 +3848,7 @@
     "pick": "Under 66.5"
    },
    "firm": true,
-   "odds": 1.45,
+   "odds": 1.4,
    "odds_made": 1.45,
    "why": [
     "55 of 64 similar games went this way"
@@ -3870,7 +3891,7 @@
       "total=66.5",
       "Under 66.5"
      ],
-     "odds": 1.45,
+     "odds": 1.4,
      "weight": 259
     },
     {
@@ -3930,7 +3951,7 @@
       "total=33.5",
       "Under 33.5"
      ],
-     "odds": 1.82,
+     "odds": 1.78,
      "weight": 421
     },
     {
@@ -3954,7 +3975,7 @@
       "hcp=-11.5",
       "Away (+11.5)"
      ],
-     "odds": 1.52,
+     "odds": 1.55,
      "weight": 445
     },
     {
@@ -3978,7 +3999,7 @@
       "total=60.5",
       "Under 60.5"
      ],
-     "odds": 1.82,
+     "odds": 1.74,
      "weight": 457
     },
     {
@@ -4014,7 +4035,7 @@
       "total=25.5",
       "Under 25.5"
      ],
-     "odds": 1.9,
+     "odds": 1.96,
      "weight": 644
     }
    ],
@@ -5713,7 +5734,7 @@
       "total=61.5",
       "Under 61.5"
      ],
-     "odds": 1.47,
+     "odds": 1.48,
      "weight": 306
     },
     {
@@ -5809,7 +5830,7 @@
       "total=21.5",
       "Under 21.5"
      ],
-     "odds": 1.92,
+     "odds": 1.85,
      "weight": 666
     }
    ],
@@ -5968,7 +5989,7 @@
       "total=25.5",
       "Under 25.5"
      ],
-     "odds": 1.84,
+     "odds": 1.94,
      "weight": 606
     },
     {
@@ -6136,6 +6157,101 @@
    "result": null,
    "final": null,
    "made": "2027-01-02T03:01+01:00"
+  },
+  {
+   "id": "401910241",
+   "sport": "basketball",
+   "kickoff": "2027-01-02T19:00+01:00",
+   "league": "NBA",
+   "slug": "basketball/nba",
+   "home": "Charlotte Hornets",
+   "away": "Cleveland Cavaliers",
+   "side_h": "NBA:30",
+   "side_a": "NBA:5",
+   "short_h": "Hornets",
+   "short_a": "Cavaliers",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
+   "bo": null,
+   "pick": "Cavaliers +2.5, first half",
+   "bet": "h1.spread.away.2.5",
+   "about": "half handicap",
+   "market": {
+    "id": "66",
+    "line": "hcp=-2.5",
+    "pick": "Away (+2.5)"
+   },
+   "firm": true,
+   "odds": 1.53,
+   "odds_made": 1.53,
+   "why": [
+    "Bookmakers agree",
+    "Cavaliers won 6 of the last 10",
+    "36 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:73720170",
+   "site_path": "USA/NBA/Charlotte_Hornets_vs_Cleveland_Cavaliers/sr:match:73720170",
+   "claims": [],
+   "score": "108-109",
+   "half": [
+    "half-time",
+    50,
+    58
+   ],
+   "sets": null,
+   "sides": [
+    {
+     "won": "14-19",
+     "home": "9-10",
+     "away": "5-9",
+     "last": [
+      "W",
+      "W",
+      "W",
+      "W",
+      "L"
+     ]
+    },
+    {
+     "won": "16-18",
+     "home": "11-8",
+     "away": "5-10",
+     "last": [
+      "W",
+      "W",
+      "W",
+      "L",
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Kon Knueppel",
+      "why": "out"
+     },
+     {
+      "name": "Coby White",
+      "why": "out"
+     }
+    ],
+    "a": [
+     {
+      "name": "Jaylon Tyson",
+      "why": "out"
+     },
+     {
+      "name": "Nae'Qwan Tomlin",
+      "why": "out"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-02T06:02+01:00"
   },
   {
    "id": "604100",
@@ -6903,8 +7019,120 @@
    "result": null,
    "final": null,
    "made": "2027-01-02T01:31+01:00"
+  },
+  {
+   "id": "401910242",
+   "sport": "basketball",
+   "kickoff": "2027-01-02T23:00+01:00",
+   "league": "NBA",
+   "slug": "basketball/nba",
+   "home": "Denver Nuggets",
+   "away": "New York Knicks",
+   "side_h": "NBA:7",
+   "side_a": "NBA:18",
+   "short_h": "Nuggets",
+   "short_a": "Knicks",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+   "bo": null,
+   "pick": "Nuggets to win",
+   "bet": "full.win.home",
+   "about": "win",
+   "market": {
+    "id": "219",
+    "line": "",
+    "pick": "Home"
+   },
+   "firm": true,
+   "odds": 1.53,
+   "odds_made": 1.53,
+   "why": [
+    "Nuggets won 7 of the last 10",
+    "Bookmakers agree",
+    "40 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:73720172",
+   "site_path": "USA/NBA/Denver_Nuggets_vs_New_York_Knicks/sr:match:73720172",
+   "claims": [
+    {
+     "bet": "full.win.home",
+     "say": "Nuggets to win",
+     "about": "win",
+     "market": [
+      "219",
+      "",
+      "Home"
+     ],
+     "odds": 1.53,
+     "weight": 604
+    }
+   ],
+   "score": "119-106",
+   "half": null,
+   "sets": null,
+   "sides": [
+    {
+     "won": "19-13",
+     "home": "6-7",
+     "away": "13-6",
+     "last": [
+      "W",
+      "W",
+      "W",
+      "L",
+      "W"
+     ]
+    },
+    {
+     "won": "17-17",
+     "home": "8-8",
+     "away": "9-9",
+     "last": [
+      "L",
+      "L",
+      "W",
+      "W",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Derrick Jones Jr.",
+      "why": "out"
+     },
+     {
+      "name": "Rui Hachimura",
+      "why": "out"
+     },
+     {
+      "name": "Spencer Jones",
+      "why": "out"
+     }
+    ],
+    "a": [
+     {
+      "name": "Jordan Clarkson",
+      "why": "out"
+     },
+     {
+      "name": "Miles McBride",
+      "why": "out"
+     },
+     {
+      "name": "Mohamed Diawara",
+      "why": "out"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-02T06:02+01:00"
   }
  ],
  "made": "2027-01-01T06:00+01:00",
- "priced": "2027-01-02T05:30+01:00"
+ "priced": "2027-01-02T06:00+01:00"
 }
