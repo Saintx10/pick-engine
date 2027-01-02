@@ -6017,7 +6017,8 @@
       "Under 2.5"
      ],
      "odds": 1.17,
-     "weight": 159
+     "weight": 159,
+     "result": "won"
     },
     {
      "bet": "corners_over75",
@@ -6029,7 +6030,8 @@
       "Over 7.5"
      ],
      "odds": 1.42,
-     "weight": 352
+     "weight": 352,
+     "result": "lost"
     },
     {
      "bet": "goals_under35",
@@ -6041,7 +6043,8 @@
       "Under 3.5"
      ],
      "odds": 1.55,
-     "weight": 372
+     "weight": 372,
+     "result": "won"
     },
     {
      "bet": "h1_draw_away",
@@ -6053,7 +6056,8 @@
       "Draw or Away"
      ],
      "odds": 1.31,
-     "weight": 375
+     "weight": 375,
+     "result": "won"
     },
     {
      "bet": "h2_draw_away",
@@ -6065,7 +6069,8 @@
       "Draw or Away"
      ],
      "odds": 1.36,
-     "weight": 398
+     "weight": 398,
+     "result": "lost"
     },
     {
      "bet": "away_corners_over35",
@@ -6077,7 +6082,8 @@
       "Over 3.5"
      ],
      "odds": 1.4,
-     "weight": 445
+     "weight": 445,
+     "result": "lost"
     },
     {
      "bet": "draw_away",
@@ -6089,7 +6095,8 @@
       "Draw or Away"
      ],
      "odds": 1.4,
-     "weight": 445
+     "weight": 445,
+     "result": "lost"
     },
     {
      "bet": "home_under15",
@@ -6101,7 +6108,8 @@
       "Under 1.5"
      ],
      "odds": 1.64,
-     "weight": 495
+     "weight": 495,
+     "result": "lost"
     },
     {
      "bet": "home_corners_under55",
@@ -6113,7 +6121,8 @@
       "Under 5.5"
      ],
      "odds": 1.36,
-     "weight": 509
+     "weight": 509,
+     "result": "won"
     },
     {
      "bet": "home_cards_over15",
@@ -6125,7 +6134,8 @@
       "Over 1.5"
      ],
      "odds": 1.68,
-     "weight": 548
+     "weight": 548,
+     "result": "lost"
     },
     {
      "bet": "h2_under15",
@@ -6137,7 +6147,8 @@
       "Under 1.5"
      ],
      "odds": 1.95,
-     "weight": 635
+     "weight": 635,
+     "result": "lost"
     },
     {
      "bet": "away_either",
@@ -6149,7 +6160,8 @@
       "Yes"
      ],
      "odds": 1.62,
-     "weight": 642
+     "weight": 642,
+     "result": "lost"
     }
    ],
    "clubs": {
@@ -6200,8 +6212,8 @@
     "h": "Ludovic Ajorque",
     "a": "Amine Gouiri"
    },
-   "result": null,
-   "final": null,
+   "result": "lost",
+   "final": "2-1",
    "made": "2027-01-02T00:16+01:00",
    "late": {
     "stands": true,
@@ -6231,7 +6243,8 @@
      ]
     },
     "at": "2027-01-02T16:16+01:00"
-   }
+   },
+   "ht": "0-0"
   },
   {
    "id": "401875076",
@@ -7868,7 +7881,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.07,
+     "odds": 1.06,
      "weight": 227
     },
     {
@@ -7940,7 +7953,7 @@
       "",
       "Away"
      ],
-     "odds": 1.21,
+     "odds": 1.22,
      "weight": 375
     },
     {
@@ -8135,7 +8148,7 @@
     0,
     0
    ],
-   "odds": 1.32,
+   "odds": 1.33,
    "odds_made": 1.32,
    "why": [
     "It has seen many matches like this one before, and that is how they usually went"
@@ -8246,7 +8259,7 @@
       "total=3.5",
       "Under 3.5"
      ],
-     "odds": 1.32,
+     "odds": 1.33,
      "weight": 309
     },
     {
@@ -8366,7 +8379,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.64,
+     "odds": 1.65,
      "weight": 601
     },
     {
@@ -8390,7 +8403,7 @@
       "total=2.5",
       "Under 2.5"
      ],
-     "odds": 1.84,
+     "odds": 1.85,
      "weight": 662
     }
    ],
@@ -8596,7 +8609,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.3,
+     "odds": 1.29,
      "weight": 297
     },
     {
@@ -8620,7 +8633,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.46,
+     "odds": 1.45,
      "weight": 437
     },
     {
@@ -8644,7 +8657,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.51,
+     "odds": 1.5,
      "weight": 448
     },
     {
@@ -9611,5 +9624,5 @@
    "odds": 1.54
   }
  },
- "priced": "2027-01-02T18:53+01:00"
+ "priced": "2027-01-02T19:00+01:00"
 }
