@@ -2944,7 +2944,8 @@
       "Yes"
      ],
      "odds": 1.11,
-     "weight": 352
+     "weight": 352,
+     "result": "won"
     },
     {
      "bet": "sets.spread.away.1.5",
@@ -2956,7 +2957,8 @@
       "Away (+1.5)"
      ],
      "odds": 1.11,
-     "weight": 352
+     "weight": 352,
+     "result": "won"
     },
     {
      "bet": "set1.win.away",
@@ -2968,7 +2970,8 @@
       "Away"
      ],
      "odds": 1.39,
-     "weight": 581
+     "weight": 581,
+     "result": "won"
     },
     {
      "bet": "sets.win.away",
@@ -2980,7 +2983,8 @@
       "Away"
      ],
      "odds": 1.29,
-     "weight": 604
+     "weight": 604,
+     "result": "won"
     }
    ],
    "score": "0-2",
@@ -3025,8 +3029,8 @@
     "h": [],
     "a": []
    },
-   "result": null,
-   "final": null,
+   "result": "won",
+   "final": "0-2",
    "made": "2027-01-01T12:02+01:00"
   },
   {
@@ -3867,7 +3871,7 @@
     "pick": "Under 66.5"
    },
    "firm": true,
-   "odds": 1.39,
+   "odds": 1.38,
    "odds_made": 1.45,
    "why": [
     "55 of 64 similar games went this way"
@@ -3910,7 +3914,7 @@
       "total=66.5",
       "Under 66.5"
      ],
-     "odds": 1.39,
+     "odds": 1.38,
      "weight": 259
     },
     {
@@ -4018,7 +4022,7 @@
       "total=60.5",
       "Under 60.5"
      ],
-     "odds": 1.72,
+     "odds": 1.7,
      "weight": 457
     },
     {
@@ -4054,7 +4058,7 @@
       "total=25.5",
       "Under 25.5"
      ],
-     "odds": 1.94,
+     "odds": 1.93,
      "weight": 644
     }
    ],
@@ -6008,7 +6012,7 @@
       "total=25.5",
       "Under 25.5"
      ],
-     "odds": 1.94,
+     "odds": 1.95,
      "weight": 606
     },
     {
@@ -6786,7 +6790,7 @@
       "total=56.5",
       "Over 56.5"
      ],
-     "odds": 1.95,
+     "odds": 2.05,
      "weight": 671
     }
    ],
@@ -6884,7 +6888,7 @@
       "",
       "Home"
      ],
-     "odds": 1.44,
+     "odds": 1.43,
      "weight": 414
     }
    ],
@@ -7153,5 +7157,5 @@
   }
  ],
  "made": "2027-01-01T06:00+01:00",
- "priced": "2027-01-02T09:30+01:00"
+ "priced": "2027-01-02T10:00+01:00"
 }

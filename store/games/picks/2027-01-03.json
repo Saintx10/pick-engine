@@ -707,7 +707,7 @@
     "pick": "Over 2.5"
    },
    "firm": true,
-   "odds": 1.49,
+   "odds": 1.5,
    "odds_made": 1.49,
    "why": [
     "Sharks played last night",
@@ -730,7 +730,7 @@
       "total=2.5",
       "Over 2.5"
      ],
-     "odds": 1.49,
+     "odds": 1.5,
      "weight": 521
     }
    ],
@@ -1436,7 +1436,7 @@
     "pick": "Away"
    },
    "firm": true,
-   "odds": 1.44,
+   "odds": 1.47,
    "odds_made": 1.37,
    "why": [
     "Travaglia is outside the world's top 150, Yunchaokete number 94",
@@ -1457,7 +1457,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.17,
+     "odds": 1.18,
      "weight": 189
     },
     {
@@ -1469,7 +1469,7 @@
       "hcp=-1.5",
       "Away (+1.5)"
      ],
-     "odds": 1.17,
+     "odds": 1.18,
      "weight": 189
     },
     {
@@ -1481,7 +1481,7 @@
       "",
       "Away"
      ],
-     "odds": 1.44,
+     "odds": 1.47,
      "weight": 375
     },
     {
@@ -1493,7 +1493,7 @@
       "setnr=1",
       "Away"
      ],
-     "odds": 1.54,
+     "odds": 1.56,
      "weight": 442
     }
    ],
@@ -1878,7 +1878,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.12,
+     "odds": 1.13,
      "weight": 123
     },
     {
@@ -2691,6 +2691,197 @@
    "made": "2027-01-02T06:02+01:00"
   },
   {
+   "id": "189012",
+   "sport": "tennis",
+   "kickoff": "2027-01-03T03:30+01:00",
+   "league": "Brisbane International presented by ANZ",
+   "slug": "tennis/atp",
+   "home": "Jacob Fearnley",
+   "away": "Benjamin Bonzi",
+   "side_h": "ATP:11685",
+   "side_a": "ATP:2355",
+   "short_h": "Fearnley",
+   "short_a": "Bonzi",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/gbr.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
+   "bo": 3,
+   "pick": "Bonzi to win",
+   "bet": "sets.win.away",
+   "about": "win",
+   "market": {
+    "id": "186",
+    "line": "",
+    "pick": "Away"
+   },
+   "firm": true,
+   "odds": 2.6,
+   "odds_made": 2.6,
+   "why": [
+    "Bonzi won 6 of the last 10",
+    "Fearnley is number 90 in the world, Bonzi number 93",
+    "Bonzi likes it better on hard courts",
+    "39 of 64 similar games went this way"
+   ],
+   "against": [
+    "Fearnley won 6 of the last 10"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:78383166",
+   "site_path": "ATP/ATP_Brisbane,_Australia_Men_Singles/Fearnley,_Jacob_vs_Bonzi,_Benjamin/sr:match:78383166",
+   "claims": [
+    {
+     "bet": "sets.win.away",
+     "say": "Bonzi to win",
+     "about": "win",
+     "market": [
+      "186",
+      "",
+      "Away"
+     ],
+     "odds": 2.6,
+     "weight": 548
+    },
+    {
+     "bet": "set1.win.away",
+     "say": "Bonzi to win the first set",
+     "about": "first set",
+     "market": [
+      "202",
+      "setnr=1",
+      "Away"
+     ],
+     "odds": 2.35,
+     "weight": 662
+    }
+   ],
+   "score": "0-2",
+   "half": null,
+   "sets": [
+    [
+     4,
+     6
+    ],
+    [
+     5,
+     7
+    ]
+   ],
+   "sides": [
+    {
+     "won": "1-0",
+     "home": "0-0",
+     "away": "1-0",
+     "last": [
+      "W"
+     ]
+    },
+    {
+     "won": "1-0",
+     "home": "0-0",
+     "away": "1-0",
+     "last": [
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-02T10:01+01:00"
+  },
+  {
+   "id": "189013",
+   "sport": "tennis",
+   "kickoff": "2027-01-03T03:30+01:00",
+   "league": "Brisbane International presented by ANZ",
+   "slug": "tennis/atp",
+   "home": "Grigor Dimitrov",
+   "away": "Lloyd Harris",
+   "side_h": "ATP:1287",
+   "side_a": "ATP:2863",
+   "short_h": "Dimitrov",
+   "short_a": "Harris",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/bul.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/rsa.png",
+   "bo": 3,
+   "pick": "Harris to win the first set",
+   "bet": "set1.win.away",
+   "about": "first set",
+   "market": {
+    "id": "202",
+    "line": "setnr=1",
+    "pick": "Away"
+   },
+   "firm": true,
+   "odds": 2.25,
+   "odds_made": 2.25,
+   "why": [
+    "Harris won 7 of the last 10",
+    "36 of 64 similar games went this way"
+   ],
+   "against": [
+    "Dimitrov likes it better on hard courts",
+    "Dimitrov is number 137 in the world, Harris number 105"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:78383168",
+   "site_path": "ATP/ATP_Brisbane,_Australia_Men_Singles/Dimitrov,_Grigor_vs_Harris,_Lloyd/sr:match:78383168",
+   "claims": [
+    {
+     "bet": "set1.win.away",
+     "say": "Harris to win the first set",
+     "about": "first set",
+     "market": [
+      "202",
+      "setnr=1",
+      "Away"
+     ],
+     "odds": 2.25,
+     "weight": 633
+    }
+   ],
+   "score": "0-2",
+   "half": null,
+   "sets": [
+    [
+     6,
+     7
+    ],
+    [
+     3,
+     6
+    ]
+   ],
+   "sides": [
+    {
+     "won": "1-0",
+     "home": "1-0",
+     "away": "0-0",
+     "last": [
+      "W"
+     ]
+    },
+    {
+     "won": "1-0",
+     "home": "0-0",
+     "away": "1-0",
+     "last": [
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-02T10:01+01:00"
+  },
+  {
    "id": "401893058",
    "sport": "hockey",
    "kickoff": "2027-01-03T04:00+01:00",
@@ -3469,5 +3660,5 @@
   }
  ],
  "made": "2027-01-02T01:30+01:00",
- "priced": "2027-01-02T09:30+01:00"
+ "priced": "2027-01-02T10:00+01:00"
 }
