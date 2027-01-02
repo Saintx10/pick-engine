@@ -8,7 +8,7 @@
 //   Coach     every Wednesday each sport sits its exam again, and may only pick from what it still keeps its word on (.github/workflows/study.yml)
 // The owner can talk to each of them, and to Chief and Writer, who only talk (people/talk.js).
 // What they did is in the owner's app. Each may only do so much a day, and when that isn't enough the owner is told.
-import { health, mark, setMark, buzz, roots } from "./desk.js"; import { everyone } from "./nod.js";
+import { health, mark, setMark, buzz, roots } from "./desk.js"; import { NEWS } from "./news.js"; import { everyone } from "./nod.js";
 const MIN = 6e4, HOUR = 36e5, DAY = 864e5, day = (t) => new Date(t + HOUR).toISOString().slice(0, 10), run = (db, q, ...x) => db.prepare(q).bind(...x).run(), all = async (db, q, ...x) => (await db.prepare(q).bind(...x).all()).results;
 export const REPO = "Saintx10/pick-engine", RAW = `https://raw.githubusercontent.com/${REPO}/main/public/`;
 
@@ -34,7 +34,8 @@ export async function keeper(env, lines, start, t) {
 // alerts nobody could be given for three hours are old news: better none than a late one
 export async function postman(env, t) {
   // a message to everybody that waits for its hour: { at, text, go }
-  const w = await mark(env.DB, "later"); if (w && t >= w.at) { await run(env.DB, "DELETE FROM marks WHERE k = 'later'"); const n = await everyone(env.DB, w.text, false, "all", w.go); await run(env.DB, "INSERT INTO outbox (sub, say, made) SELECT id, ?, ? FROM subs WHERE instr(',' || prefs || ',', ',people,') > 0", JSON.stringify({ title: "A message from Nod", body: w.text.replaceAll("{name}", "you").replace(/\s+/g, " ").slice(0, 120), url: "/#/chat/nod", tag: "chat-nod", from: "nod" }), t); await did(env.DB, "postman", `Wrote to ${n} people: "${w.text.replace(/\s+/g, " ").slice(0, 80)}"`, "fine", t); }
+  const w = await mark(env.DB, "later"); if (w && t >= w.at) { await run(env.DB, "DELETE FROM marks WHERE k = 'later'"); await letter(env, w, t); }
+  await herald(env, t);
   const r = await run(env.DB, "DELETE FROM outbox WHERE made < ?", t - 3 * HOUR); if (r.meta.changes) await did(env.DB, "postman", `Threw away ${r.meta.changes} alerts that were too old to matter`, "look", t); }
 
 /* ---------- Doctor ---------- */
@@ -97,6 +98,13 @@ export async function round(env, start, t = Date.now()) {
   if (env.GH_TOKEN) await safe("steward", () => steward(env, t)); const sick = await safe("doctor", () => doctor(env, release, t)) || [];
   const ready = (robot?.fixes || []).find((f) => f.state === "ready"); if (ready && await mark(env.DB, "shown") !== ready.key) { await setMark(env.DB, "shown", ready.key); await buzz(env, { title: "Mender has a repair for you", body: `${ready.why} It passed every test. Say yes or no.`, url: "/#help", tag: "repair" }); }
   if (env.AI && sick.length) await safe("mender", async () => { const [ok, now] = may(await mark(env.DB, "mended"), "one", t, 4, 20 * MIN); if (ok) { await setMark(env.DB, "mended", now); await mender(env, sick[0], start, t); } });
+}
+// a message from Nod to everybody, and an alert for those who want them
+const letter = async (env, w, t) => { const n = await everyone(env.DB, w.text, false, "all", w.go); await run(env.DB, "INSERT INTO outbox (sub, say, made) SELECT id, ?, ? FROM subs WHERE instr(',' || prefs || ',', ',people,') > 0", JSON.stringify({ title: "A message from Nod", body: w.text.replaceAll("{name}", "you").replace(/\s+/g, " ").slice(0, 120), url: "/#/chat/nod", tag: "chat-nod", from: "nod" }), t); await did(env.DB, "postman", `Wrote to ${n} people: "${w.text.replace(/\s+/g, " ").slice(0, 80)}"`, "fine", t); };
+// what is new (people/news.js): ten minutes after it is live, once, and never between nine at night and eight
+export async function herald(env, t, news = NEWS) {
+  const was = await mark(env.DB, "herald"), h = new Date(t + 36e5).getUTCHours(); if (was?.id === news.id ? was.sent : news.id < (was?.id || 0)) return false;
+  if (was?.id !== news.id) { await setMark(env.DB, "herald", { id: news.id, at: t }); return false; } if (t - was.at < 6e5 || h < 8 || h >= 21) return false; await setMark(env.DB, "herald", { ...was, sent: t }); await letter(env, news, t); return true;
 }
 // what the owner asked for in the owner's app: a repair put live or thrown away, or a fault told in words
 export async function orders(env, start, t = Date.now()) {
