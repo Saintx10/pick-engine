@@ -25,7 +25,7 @@
     "pick": "Under 3.5"
    },
    "firm": true,
-   "odds": 1.52,
+   "odds": 1.51,
    "odds_made": 1.53,
    "why": [
     "42 of 64 similar games went this way"
@@ -948,7 +948,7 @@
     "pick": "Away"
    },
    "firm": true,
-   "odds": 1.39,
+   "odds": 1.4,
    "odds_made": 1.44,
    "why": [
     "Pelicans won none of the last 10",
@@ -968,7 +968,7 @@
       "",
       "Away"
      ],
-     "odds": 1.39,
+     "odds": 1.4,
      "weight": 372
     },
     {
@@ -980,7 +980,7 @@
       "hcp=-2.5",
       "Away (+2.5)"
      ],
-     "odds": 1.37,
+     "odds": 1.38,
      "weight": 393
     },
     {
@@ -992,7 +992,7 @@
       "hcp=-1.5",
       "Away (+1.5)"
      ],
-     "odds": 1.44,
+     "odds": 1.45,
      "weight": 470
     },
     {
@@ -1004,7 +1004,7 @@
       "",
       "Away"
      ],
-     "odds": 1.5,
+     "odds": 1.51,
      "weight": 516
     },
     {
@@ -1016,7 +1016,7 @@
       "hcp=0.5",
       "Away (-0.5)"
      ],
-     "odds": 1.55,
+     "odds": 1.57,
      "weight": 548
     },
     {
@@ -1028,7 +1028,7 @@
       "hcp=-0.5",
       "Away (+0.5)"
      ],
-     "odds": 1.52,
+     "odds": 1.53,
      "weight": 548
     },
     {
@@ -1040,7 +1040,7 @@
       "",
       "Away"
      ],
-     "odds": 1.55,
+     "odds": 1.57,
      "weight": 560
     },
     {
@@ -1052,7 +1052,7 @@
       "hcp=0.5",
       "Away (-0.5)"
      ],
-     "odds": 1.61,
+     "odds": 1.62,
      "weight": 575
     },
     {
@@ -1076,7 +1076,7 @@
       "hcp=1.5",
       "Away (-1.5)"
      ],
-     "odds": 1.72,
+     "odds": 1.73,
      "weight": 632
     }
    ],
@@ -1878,7 +1878,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.13,
+     "odds": 1.12,
      "weight": 123
     },
     {
@@ -1926,7 +1926,7 @@
       "total=2.5",
       "Under 2.5"
      ],
-     "odds": 1.58,
+     "odds": 1.57,
      "weight": 555
     }
    ],
@@ -2179,7 +2179,7 @@
       "hcp=-0.5",
       "Home (-0.5)"
      ],
-     "odds": 1.4,
+     "odds": 1.41,
      "weight": 575
     },
     {
@@ -2455,7 +2455,7 @@
       "total=4.5",
       "Under 4.5"
      ],
-     "odds": 1.24,
+     "odds": 1.25,
      "weight": 229
     }
    ],
@@ -2559,7 +2559,7 @@
       "",
       "Home"
      ],
-     "odds": 1.15,
+     "odds": 1.16,
      "weight": 267
     },
     {
@@ -3376,7 +3376,7 @@
       "",
       "Away"
      ],
-     "odds": 1.78,
+     "odds": 1.77,
      "weight": 506
     },
     {
@@ -3400,7 +3400,7 @@
       "hcp=-1.5",
       "Away (+1.5)"
      ],
-     "odds": 1.65,
+     "odds": 1.64,
      "weight": 548
     },
     {
@@ -3412,7 +3412,7 @@
       "hcp=-0.5",
       "Away (+0.5)"
      ],
-     "odds": 1.76,
+     "odds": 1.75,
      "weight": 575
     },
     {
@@ -3436,7 +3436,7 @@
       "hcp=-0.5",
       "Away (+0.5)"
      ],
-     "odds": 1.75,
+     "odds": 1.74,
      "weight": 633
     },
     {
@@ -3890,6 +3890,84 @@
    "made": "2027-01-02T15:03+01:00"
   },
   {
+   "id": "189049",
+   "sport": "tennis",
+   "kickoff": "2027-01-03T05:00+01:00",
+   "league": "Bank of China Hong Kong Tennis Open",
+   "slug": "tennis/atp",
+   "home": "Kai Thompson",
+   "away": "Michael Zheng",
+   "side_h": "ATP:17657",
+   "side_a": "ATP:12932",
+   "short_h": "Thompson",
+   "short_a": "Zheng",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/hkg.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+   "bo": 3,
+   "pick": "Thompson to win",
+   "bet": "sets.win.home",
+   "about": "win",
+   "market": {
+    "id": "186",
+    "line": "",
+    "pick": "Home"
+   },
+   "firm": false,
+   "odds": 19.5,
+   "odds_made": 19.5,
+   "why": [],
+   "against": [
+    "Thompson is outside the world's top 150, Zheng number 100",
+    "It hardly knows Thompson yet",
+    "12 of 64 similar games went this way"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:78387028",
+   "site_path": "ATP/ATP_Hong_Kong,_Hong_Kong_Men_Singles/Thompson,_Kai_vs_Zheng,_Michael/sr:match:78387028",
+   "claims": [],
+   "score": "2-0",
+   "half": null,
+   "sets": [
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     5
+    ]
+   ],
+   "sides": [
+    {
+     "won": "0-1",
+     "home": "0-0",
+     "away": "0-1",
+     "last": [
+      "L"
+     ]
+    },
+    {
+     "won": "20-11",
+     "home": "11-5",
+     "away": "9-6",
+     "last": [
+      "L",
+      "L",
+      "W",
+      "L",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-02T15:19+01:00"
+  },
+  {
    "id": "189016",
    "sport": "tennis",
    "kickoff": "2027-01-03T05:30+01:00",
@@ -4289,5 +4367,5 @@
   }
  ],
  "made": "2027-01-02T01:30+01:00",
- "priced": "2027-01-02T15:00+01:00"
+ "priced": "2027-01-02T15:15+01:00"
 }
