@@ -40,7 +40,7 @@ async function build(env, picks) {
   if (!Array.isArray(picks) || !picks.length || picks.length > 15) throw new No(400, "That slip can't be read");
   const board = await file(env, "board.json"); if (!board) throw new No(503, "Nod's card can't be read right now");
   const by = new Map(board.picks.map((p) => [p.id, p])), seen = new Set(), legs = [], files = {};
-  for (const x of picks) { const p = /^([xp]\d+|s)$/.test(String(x?.[1])) && by.get(String(x[0])), d = p && p.kickoff.slice(0, 10); if (d && !(d in files)) files[d] = await file(env, `more/${d}.json`); }
+  for (const x of picks) { const p = /^([xpb]\d+|s)$/.test(String(x?.[1])) && by.get(String(x[0])), d = p && p.kickoff.slice(0, 10); if (d && !(d in files)) files[d] = await file(env, `more/${d}.json`); }
   for (const x of picks) { const p = by.get(String(x?.[0])), l = p && leg(p, String(x[1]), files[p.kickoff.slice(0, 10)]?.[p.id]); if (!l || seen.has(p.id)) throw new No(409, "The card has changed. Make the slip again."); seen.add(p.id); legs.push(l); }
   legs.sort((a, b) => a.kickoff.localeCompare(b.kickoff) || a.id.localeCompare(b.id));
   return { day: board.day, legs, odds: legs.reduce((a, l) => a * l.odds, 1), proved: legs.every((l) => Date.parse(l.kickoff) > now()) };

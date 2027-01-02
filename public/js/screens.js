@@ -1,7 +1,7 @@
 // THE SCREENS. Each is a name, an icon and a function that draws it. To add a feature: write one, add it to the list at the bottom.
 import { orbit, esc, line, crest, odds, plural, day, stand, slipStand, badge, versus, store, toast, names, brief, icon, mixed, when, SPORTS, phoneOS } from "./ui.js";
 import { tailor as sew, total, sorts, kindHTML, none, about, dial, turn } from "./tailor.js";
-import { leg } from "./names.js";
+import { leg, offer } from "./names.js";
 import { ticketHTML } from "./ticket.js";
 import { climb } from "./climb.js";
 import { word } from "./words.js";
@@ -36,7 +36,7 @@ function today(b, r) {
 const code = (l, k) => ticketHTML(l.filter(({ p, c }) => !how({ p, c }).on && !how({ p, c }).over).map(({ p }) => p), `data-of="${k}"`);
 export const ofDay = (b, k) => { const l = daily(b)[k].map(({ p, c }) => ({ ...c, id: p.id, kickoff: p.kickoff })); return { day: b.day, legs: l, odds: l.reduce((a, x) => a * x.odds, 1) }; };
 // The Six on their way round: each at its place on the path, in kick-off order, its ring lit as it stands. The badge is of the side the pick is about
-const path = (six) => (six.length < 3 ? "" : `<div class="path_" style="--n:${six.length}"><svg viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18Q50 -14 100 18"/></svg>${six.map(({ p, c }, i) => { const s = how({ p, c }), t = (i + .5) / six.length, k = c.say.includes(p.away) ? "a" : "h"; return `<a href="#/match/${esc(p.id)}/${esc(c.bet)}" class="${s.tone}${s.on && !s.over ? " on" : ""}" style="--i:${i};--y:${(18 - 64 * t * (1 - t)).toFixed(2)}" aria-label="${esc(brief(p, c.say))}, ${esc(s.word)}"><span>${crest(p, k)}</span><small>${esc(s.over || s.on ? s.score.replace("-", " - ") || s.word : when(p))}</small></a>`; }).join("")}</div>`);
+const path = (six) => (six.length < 3 ? "" : `<div class="path_" style="--n:${six.length}"><svg viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18Q50 -14 100 18"/></svg>${six.map(({ p, c }, i) => { const s = how({ p, c }), t = (i + .5) / six.length, k = c.say.includes(p.away) ? "a" : "h"; return `<a href="#/match/${esc(p.id)}/${esc(c.bet)}" class="${s.tone}${s.on && !s.over ? " on" : ""}" style="--y:${(18 - 64 * t * (1 - t)).toFixed(2)}" aria-label="${esc(brief(p, c.say))}, ${esc(s.word)}"><span>${crest(p, k)}</span><small>${esc(s.over || s.on ? s.score.replace("-", " - ") || s.word : when(p))}</small></a>`; }).join("")}</div>`);
 // what the day is doing: playing now, or when it starts
 const pulse = (b) => { const on = b.picks.filter((p) => stand(p).on).length, next = b.picks.filter((p) => stand(p).tone === "wait" && !stand(p).on && Date.parse(p.kickoff) > Date.now()).sort((x, y) => Date.parse(x.kickoff) - Date.parse(y.kickoff))[0], n = plural(b.picks.length, "match", "matches"); return on ? `<i class="live_"></i>${on} playing now` : next ? `${n}, next at ${esc(when(next))}` : n; };
 // good morning, by name if there is one
@@ -93,6 +93,7 @@ function tailor(b) {
     <div class="quick" role="group" aria-label="Quick odds">${quickHTML()}</div>${kindHTML()}<section class="panel shape_" id="fine" aria-label="How many matches, and what each one pays">${fineHTML()}</section></div><div class="col" id="cut" aria-live="polite">${slipHTML(b)}</div></div>`;
 }
 export const tailorDoes = {
+  html: slipHTML, fineHTML,
   // a number, or a whole wish: "10 x 1.30", "10 games 1.30", "10 at 1.3"
   odds(b, v) { const w = typeof v === "string" && /^\s*(\d{1,2})\s*(?:x|\u00d7|\*|@|at|of|games?|match(?:es)?|picks?|legs?)+\s*(?:x|@|at|of|each)?\s*(\d+(?:[.,]\d+)?)/i.exec(v); if (w && +w[1] && parseFloat(w[2].replace(",", ".")) >= 1.05) { T.legs = Math.min(30, +w[1]); T.each = Math.min(5, parseFloat(w[2].replace(",", "."))); T.odds = Math.round(T.each ** T.legs * 100) / 100; T.shared = false; T.slip = made(b); return true; }
     const n = typeof v === "number" ? v : parseFloat(String(v).replace(/,/g, ".").replace(/[^\d.]/g, "")); if (!(n >= 1.3)) return false; T.odds = Math.min(n, 1e5); if (T.legs && T.each) T.legs = 0; T.shared = false; T.slip = made(b); return true; },         // new odds: as many matches as they take, each still paying what was asked
@@ -103,7 +104,7 @@ export const tailorDoes = {
   keep(b) { return keepSlip(asSlip(b)); },
   open(b, d, code) {                                       // a shared link
     if (d !== b.day) { toast("That slip was for another day"); return false; }
-    const l = code.split(",").map((x) => { const [id, ...z] = x.split("."), bet = z.join("."), m = by(b).get(id), c = m?.claims?.find((y) => y.bet === bet); return c && { m, c }; }).filter(Boolean); if (l.length) { T.slip = { legs: l, odds: total(l), far: false }; T.shared = true; T.odds = 0; }
+    const l = code.split(",").map((x) => { const [id, ...z] = x.split("."), bet = z.join("."), m = by(b).get(id), c = m && offer(m, bet); return c && { m, c }; }).filter(Boolean); if (l.length) { T.slip = { legs: l, odds: total(l), far: false }; T.shared = true; T.odds = 0; }
     return !!l.length;
   },
 };

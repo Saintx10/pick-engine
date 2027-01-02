@@ -15,7 +15,7 @@ export function tap(b, id, bet) {
   const p = at(b, id), was = S.find((x) => x[0] === id); if (!open(p) || !leg(p, bet)) return "That one has started";
   if (was?.[1] === bet) { S = S.filter((x) => x !== was); keep(); return ""; }
   if (!was && S.length >= MOST) return `${MOST} is the most a slip can hold`;
-  const side = /^([xp]\d+|s)$/.test(bet) && leg(p, bet); S = [...S.filter((x) => x !== was), side ? [id, bet, { say: side.say, odds: side.odds }] : [id, bet]]; keep();      // one of the other markets isn't on the card itself, so its words come along
+  const side = /^([xpb]\d+|s)$/.test(bet) && leg(p, bet); S = [...S.filter((x) => x !== was), side ? [id, bet, { say: side.say, odds: side.odds }] : [id, bet]]; keep();      // one of the other markets isn't on the card itself, so its words come along
   return was ? "Swapped. One pick from each match." : "";
 }
 export const off = (id) => { S = S.filter((x) => x[0] !== id); keep(); }, clear = () => { S = []; keep(); };

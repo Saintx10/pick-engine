@@ -43,7 +43,7 @@ export function news(slip, fresh, climb = false) {
 
 // A match that has just ended is read straight from the public score page, so that nobody waits for the robot's next round. Only what the score itself decides:
 // corners, cards and shots are still being counted then, and a tennis page is too heavy to read this often. Those wait for the robot, as does everything it can't be sure of.
-const SURE = (sport, bet) => (sport === "football" ? !/corners|cards|shots|sot|fouls|first_/.test(bet) : true) && !/^([xp]\d+|s)$/.test(bet);
+const SURE = (sport, bet) => (sport === "football" ? !/corners|cards|shots|sot|fouls|first_/.test(bet) : true) && !/^([xpb]\d+|s)$/.test(bet);
 export async function justOver(env, legs) {
   const t = now(), late = legs.filter((l) => !l.result && l.sport !== "tennis" && t - Date.parse(l.kickoff) > (l.sport === "football" ? 105 : 125) * 6e4 && t - Date.parse(l.kickoff) < 5 * HOUR); if (!late.length) return {};
   const b = await file(env, "board.json"), by = new Map((b?.picks || []).map((p) => [p.id, p])), ask = [...new Map(late.map((l) => [l.id, by.get(l.id)])).values()].filter((p) => p && !p.final), roads = [...new Set(ask.map((p) => p.slug))].slice(0, 6), f = await pull(ask.filter((p) => roads.includes(p.slug)), () => false), out = {};

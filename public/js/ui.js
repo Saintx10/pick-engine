@@ -62,14 +62,15 @@ const pair = (p, s, mixed, say = "", ht = "") => { const n = names(p), late = ni
 // a price you can tap: it puts the pick on your own slip (js/build.js), or takes it off
 let on = new Set(); export const setOn = (l) => { on = new Set(l); };
 export const tapped = (p, bet) => on.has(`${p.id}.${bet}`);
-const put = (p, bet, say, n) => { const y = tapped(p, bet); return `<button class="price add" data-do="add" data-id="${esc(p.id)}" data-v="${esc(`${p.id}.${bet}`)}" data-bet="${esc(bet)}" aria-pressed="${y}" aria-label="${esc(brief(p, say))}, ${odds(n)}: ${y ? "on your slip" : "put it on your slip"}">${odds(n)}</button>`; };
+const fairly = (f) => (f ? `<em>fair ${f.toFixed(2)}</em>` : "");               // what a pick of Boom's should pay
+const put = (p, bet, say, n, f) => { const y = tapped(p, bet); return `<button class="price add" data-do="add" data-id="${esc(p.id)}" data-v="${esc(`${p.id}.${bet}`)}" data-bet="${esc(bet)}" aria-pressed="${y}" aria-label="${esc(brief(p, say))}, ${odds(n)}: ${y ? "on your slip" : "put it on your slip"}">${odds(n)}${fairly(f)}</button>`; };
 export const canAdd = (p, s) => p.link !== false && s.tone === "wait" && !s.on && !s.over;
 
 // a pick in a list. The same line everywhere: how it stands, the pick, the match, the price in its colour. `mixed`: more than one sport in this list.
 // `add`: the price can be tapped.
 export function line(p, c = {}, mixed = false, add = false) {
   const bet = c.bet || p.bet, s = stand(p, bet, c.result !== undefined ? c.result : p.result), n = c.odds ?? p.odds, tap = add && canAdd(p, s), changed = !c.say && p.late && !p.late.stands && !s.over;
-  return `<li><a class="line ${s.tone}" ${p.link === false ? "" : `href="#/match/${esc(p.id)}/${esc(bet)}"`}>${ring(p, s)}<span class="what"><b>${esc(brief(p, c.say ?? p.pick))}</b><small>${changed ? `Line-ups say ${esc(brief(p, p.late.now_says))}` : pair(p, s, mixed, c.say ?? p.pick, c.ht || p.ht)}</small></span><span class="price"${tap ? ' aria-hidden="true"' : ""}>${odds(n)}</span></a>${tap ? put(p, bet, c.say ?? p.pick, n) : ""}</li>`;
+  return `<li><a class="line ${s.tone}" ${p.link === false ? "" : `href="#/match/${esc(p.id)}/${esc(bet)}"`}>${ring(p, s)}<span class="what"><b>${esc(brief(p, c.say ?? p.pick))}</b><small>${changed ? `Line-ups say ${esc(brief(p, p.late.now_says))}` : pair(p, s, mixed, c.say ?? p.pick, c.ht || p.ht)}</small></span><span class="price"${tap ? ' aria-hidden="true"' : ""}>${odds(n)}${fairly(c.fair)}</span></a>${tap ? put(p, bet, c.say ?? p.pick, n, c.fair) : ""}</li>`;
 }
 export const mixed = (picks) => new Set(picks.map((p) => p.sport)).size > 1;
 

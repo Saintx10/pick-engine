@@ -11,6 +11,8 @@ export const brief = (p, text) => { const [h, a] = names(p); return text.replace
 const PART = { half: "half", quarter: "quarter", period: "period", set: "set" }, NTH = { 1: "first", 2: "second", 3: "third", 4: "fourth" }, UNIT = { football: "goals", hockey: "goals", basketball: "points", gridiron: "points", rugby: "points", tennis: "games" };
 export function told(n, say, sport) {
   let w = "", r = n.replace(/^(\d)(?:st|nd|rd|th) (half|quarter|period|set)\b(?! score|\/)\s*-?\s*/i, (_, k, p) => { w = ` in the ${NTH[k]} ${PART[p.toLowerCase()]}`; return ""; }).replace(/,? normal time$/i, () => { w ||= " in normal time"; return ""; }).replace(/^\((.*)\)$/, "$1").trim(); const t = r.toLowerCase();
+  if (/^handicap$/.test(t) && / \([+-]?0(\.0)?\)$/.test(say)) return `${say.replace(/ \([^)]*\)$/, "")} to win${w}, draw no bet`;
+  const pair = /^(?:(.+) )?odd\/even$/i.exec(r); if (pair && /^(odd|even)$/i.test(say)) return `An ${say.toLowerCase()} number of ${UNIT[sport] || "goals"}${pair[1] ? ` for ${pair[1]}` : ""}${w}`;
   if (/^(game |set )?handicap( x:y)?$/.test(t)) return `${say}${t.startsWith("set") ? " in sets" : ""}${w}`;
   if (/^(result|winner)$/.test(t)) return /^draw$/i.test(say) ? `Draw${w}` : `${say} to win${w}`; if (/^draw no bet$/.test(t)) return `${say} to win${w}, draw no bet`; if (/^double chance$/.test(t)) return `${say}${w}`;
   // a total: of whom, of what
@@ -22,8 +24,8 @@ export function told(n, say, sport) {
 }
 // one line of a slip, as it is kept
 // `more`: what Nod says beside its pick (every other market, the players, the exact score), under short names: x3, p1, s
-const beside = (p, bet, more) => { const m = more || p.more, [, k, i] = /^([xp])(\d+)$/.exec(bet) || []; if (bet === "s") return m?.s && { bet, say: `${p.sport === "tennis" ? "Sets" : "Score"} ${m.s.key ? m.s.key[2].replace(":", "-") : p.score}${m.score?.ot ? " in normal time" : ""}`, odds: m.s.odds, result: m.s.r }; const q = k && m?.[k === "x" ? "m" : "p"]?.[+i]; return q && { bet, say: k === "p" ? q.say : told(q.n, q.say, p.sport), odds: q.odds, result: q.r }; };
-export const offer = (p, bet) => p.claims?.find((x) => x.bet === bet) || (/^([xp]\d+|s)$/.test(bet) ? beside(p, bet) : null);
+const beside = (p, bet, more) => { const m = more || p.more, [, k, i] = /^([xpb])(\d+)$/.exec(bet) || []; if (bet === "s") return m?.s && { bet, say: `${p.sport === "tennis" ? "Sets" : "Score"} ${m.s.key ? m.s.key[2].replace(":", "-") : p.score}${m.score?.ot ? " in normal time" : ""}`, odds: m.s.odds, result: m.s.r }; const q = k && (k === "b" ? m?.b || p.boom : m?.[k === "x" ? "m" : "p"])?.[+i]; return q && { bet, say: k === "p" ? q.say : told(q.n, q.say, p.sport), odds: q.odds, result: q.r }; };
+export const offer = (p, bet) => p.claims?.find((x) => x.bet === bet) || (/^([xpb]\d+|s)$/.test(bet) ? beside(p, bet) : null);
 export function leg(p, bet, more) {
   const c = p.claims?.find((x) => x.bet === bet) || (p.bet === bet ? { bet, say: p.pick, odds: p.odds } : beside(p, bet, more)), [home, away] = names(p);
   return c && { id: p.id, bet, say: brief(p, c.say), odds: c.odds, home, away, kickoff: p.kickoff, sport: p.sport, logo_h: p.logo_h, logo_a: p.logo_a };

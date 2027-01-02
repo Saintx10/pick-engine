@@ -1,6 +1,7 @@
 // ONE MATCH: how Nod sees it end, the pick, why, and everything else it has an answer for.
 import { esc, time, odds, stand, still, names, brief, icon, live, crest, when, canAdd, tapped, face, plural } from "./ui.js";
 import { alike, story } from "./story.js";
+import { offer } from "./names.js";
 
 const SITE = "https://www.sportybet.com/ng/sport/", WAY = { football: "football", basketball: "basketball", hockey: "iceHockey", gridiron: "americanFootball", tennis: "tennis", rugby: "rugby" }, won = (t) => t?.match(/won (\d+), drew (\d+), lost (\d+)/)?.slice(1).join("-") || "";
 // what Nod says beside its pick is asked for when a match is opened, and kept while the app is open
@@ -22,7 +23,7 @@ function score(p, s, c) {
 }
 
 export function match(p, bet, board) {
-  const extra = /^([xp]\d+|s)$/.test(bet || "") ? null : bet, c = (extra && extra !== p.bet && p.claims?.find((x) => x.bet === extra)) || null, b = c?.bet || p.bet, s = stand(p, b, c ? c.result : p.result), f = live[p.id], [H, A] = names(p), h = p.clubs?.h, a = p.clubs?.a, x = p.more || {};
+  const extra = /^([xp]\d+|s)$/.test(bet || "") ? null : bet, c = (/^b\d+$/.test(extra || "") ? offer(p, extra) : extra && extra !== p.bet && p.claims?.find((x) => x.bet === extra)) || null, b = c?.bet || p.bet, s = stand(p, b, c ? c.result : p.result), f = live[p.id], [H, A] = names(p), h = p.clubs?.h, a = p.clubs?.a, x = p.more || {};
   const out = (k) => (p.missing?.[k] || []).filter((m) => !/on the bench/.test(m.why)).slice(0, 5).map((m) => m.name.split(" ").at(-1)), place = (z) => z?.now?.match(/^\d+\w\w/)?.[0] || "";
   const now = f && f.state !== "pre" && f.cards ? [["Corners", f.corners], ["Bookings", f.cards], ["On target", f.sot]].filter((r) => r[1]).map(([n, z]) => [n, z[0], z[1]]) : [], other = p.sport && p.sport !== "football", [u, v] = p.sides || [];
   if (other && p.sport !== "rugby" && f && f.state !== "pre") f.per[0].forEach((z, i) => now.push([p.sport === "tennis" ? `Set ${i + 1}` : i >= (p.sport === "hockey" ? 3 : 4) ? "Overtime" : `${p.sport === "hockey" ? "Period" : "Quarter"} ${i + 1}`, z, f.per[1][i]]));
@@ -30,7 +31,7 @@ export function match(p, bet, board) {
   const tape = other ? [u?.won || v?.won ? versus("This season", u?.won, v?.won) : "", p.sport !== "tennis" && (u?.home || v?.away) ? versus("Home and away", u?.home, v?.away) : "", u?.last?.length ? `<div class="tug"><b>${five(u)}</b><span>Last five</span><b>${five(v)}</b></div>` : ""] : [place(h) || place(a) ? `<div class="tug"><b>${esc(place(h) || "–")}</b><span>In the table</span><b>${esc(place(a) || "–")}</b></div>` : "", h?.how_they_fare || a?.how_they_fare ? `<div class="tug"><b>${won(h?.how_they_fare?.at_home) || "–"}</b><span>Home and away</span><b>${won(a?.how_they_fare?.away) || "–"}</b></div>` : "", h?.manager || a?.manager ? `<div class="tug names_"><b>${esc(h?.manager || "–")}</b><span>Manager</span><b>${esc(a?.manager || "–")}</b></div>` : ""];
   const gone = ["h", "a"].map(out), off = new Set(["h", "a"].flatMap((k) => (p.missing?.[k] || []).filter((m) => !/on the bench/.test(m.why)).map((m) => m.name))), cast = (x.p || []).map((q, i) => [q, i]).filter(([q]) => q.r || !off.has(q.name)), others = (p.claims || []).filter((z) => z.bet !== b && z.odds >= 1.3).slice(0, 5), brave = (x.brave || []).map((i) => [x.m?.[i], `x${i}`]).filter((z) => z[0]), who = around.on(p.id), groups = [...new Set((x.m || []).map((q) => q.g))], g = groups.includes(shelf) ? shelf : groups[0], list = (x.m || []).map((q, i) => [q, `x${i}`]).filter(([q]) => q.g === g);
   return `<div class="page match"><div class="col">${score(p, s, c)}
-      <section class="panel pickbox ${s.tone}"><p class="state ${s.tone}${s.on && !s.over ? " on" : ""}">${s.over || s.on ? esc(s.word) : "Nod's pick"}</p><div class="call_"><h1 tabindex="-1">${esc(brief(p, c?.say ?? p.pick))}</h1><p class="big">${odds(c?.odds ?? p.odds)}</p></div>
+      <section class="panel pickbox ${s.tone}"><p class="state ${s.tone}${s.on && !s.over ? " on" : ""}">${s.over || s.on ? esc(s.word) : /^b\d/.test(b) ? "Boom's pick" : "Nod's pick"}</p><div class="call_"><h1 tabindex="-1">${esc(brief(p, c?.say ?? p.pick))}</h1><p class="big">${odds(c?.odds ?? p.odds)}</p></div>
       <div class="acts">${canAdd(p, s) ? `<button class="btn" data-do="add" data-id="${esc(p.id)}" data-bet="${esc(b)}" data-v="${esc(`${p.id}.${b}`)}" aria-pressed="${tapped(p, b)}">${tapped(p, b) ? "On your slip" : "Add to my slip"}</button>` : ""}<button class="btn quiet" data-do="ask-pick" data-id="${esc(p.id)}" data-bet="${esc(b)}">${icon.send}Ask a friend</button></div></section>
       ${who.length ? `<a class="panel tip on_" href="#/people"><span class="faces">${who.slice(0, 4).map((n) => face(n)).join("")}</span><p><b>${who.length === 1 ? `${esc(who[0])} has` : `${plural(who.length, "person has", "people have")}`} this match on a slip</b></p>${icon.next}</a>` : ""}
       ${now.length ? `<h3>${f.state === "in" ? "Right now" : "How it went"}</h3>${table(now)}` : ""}

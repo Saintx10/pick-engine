@@ -64,6 +64,7 @@ Plain files in `public/`, nothing to build. Installs on a phone and opens from t
 | You against Nod | five scores to call every day, football first. Nod's own is shown after yours; points and a table from Monday to Sunday (`public/js/calls.js`, `people/calls.js`) |
 | New year | on 1 and 2 January the dots write the old year, go up as fireworks and land as the new one, once a day (`public/js/newyear.js`). It comes back every year by itself |
 | A word | 249 lines to live by, dealt to the end before any comes back (`public/js/words.js`) |
+| Boom | any odds, from the prices closest to fair. A bookmaker's cut is small on some questions and a quarter of the price on others, and every match on a slip pays it again. The brain reads every question of every match, works out what each answer should pay, and keeps the best paid ones it agrees with itself; the phone puts together the way to the odds asked for that gives the least away. Five of its own a day, with their own record (`brain/boom.py`, `store/boom`, `public/js/boom.js`) |
 | Tailor | say the odds you want, and one sport or a mix of them all (Climb asks too), and the surest slip that comes to it is cut from what the brain stands behind, on the phone. If you want a say in it: exactly so many matches, about these odds from each one, or both ("10 x 1.30" can be typed), the only way a match under 1.30 gets on (`public/js/tailor.js`) |
 | Climb | a plan for a stake: so much, at such odds, for so many steps. It makes each step's slip, follows it, and works the next one out from what really came back (`public/js/climb.js`) |
 | Climb together | any number of people on one climb, also one that is already on its way: they are asked, say yes or no (or come in by a link), see every step. Whoever started it picks each one; everybody gets it with an alert, taps "I've played it", and all see who has and who hasn't yet (`public/js/rope.js`; the server's side is `people/climbs.js`; the sums both use are `public/js/ladder.js`) |
@@ -146,7 +147,7 @@ Nod itself can be written to: `people/nod.js` greets every new profile from the 
 Alerts: `people/alerts.js` decides what to say and to whom (what happens to you; up to nine moments a day for everybody, never two within fifty minutes; and one word a day for you alone, such as a step that waits; never between ten at night and eight), `people/push.js` seals and sends it, `public/js/alerts.js` is the switches on the phone. Every five minutes
 the alarm knocks on `/api/tick`, which reads new results and sends what is waiting.
 
-Your own slip is `public/js/build.js`: tap a price anywhere. The worlds (themes): colours and sky at the top of `public/app.css`, how each is built (letters, bar, panels, corners, the way The Six are laid out) in `public/world/<name>.css`, which is only asked for by a phone that wears it, and their globes in `public/js/orb.js`. Space is `app.css` as it is. A new one: its colours, its file, its name in `look.js` and `me.js`, and `tests/worlds.py` must pass. The stars behind every page are `#sky`. A match is drawn by `ring` (both badges, lit when the pick lands) and `pair` (the teams and the score) in `public/js/ui.js`; The Six sit on `path` in `public/js/screens.js`.
+Your own slip is `public/js/build.js`: tap a price anywhere. The worlds (themes) are at the top of `public/app.css`, their globes in `public/js/orb.js`. The stars behind every page are `#sky`. A match is drawn by `ring` (both badges, lit when the pick lands) and `pair` (the teams and the score) in `public/js/ui.js`; The Six sit on `path` in `public/js/screens.js`.
 
 A bet is always said so that it stands alone: `told` in `public/js/names.js` adds the half and what is counted ("Derby County (+0.5) in the first half"). `ht` is the score at half-time, shown beside picks on a half.
 
@@ -179,7 +180,6 @@ Nod runs by itself and its first maker may be gone. Everything needed is in this
     python -m pytest -q               # the brain
     node --test tests/tailor.test.mjs # Tailor, and the live colours
     python tests/walk.py              # opens the app and walks through every screen
-    python tests/worlds.py            # every theme, light and dark, on five sizes of screen
     tests/people.sh                   # a local copy with its own empty database, on port 8799; then, beside it:
     node --test tests/people.test.mjs # the profile server, tried like a stranger would
     node --test tests/groups.test.mjs # groups; and python tests/groups.py for the screens
