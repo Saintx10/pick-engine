@@ -72,13 +72,14 @@ export async function guard(env, start, t, get = fetch) {
 export async function round(env, start, t = Date.now()) {
   const w = await run(env.DB, "INSERT INTO marks (k, v) VALUES ('round', ?1) ON CONFLICT (k) DO UPDATE SET v = excluded.v WHERE CAST(marks.v AS INTEGER) < ?2", String(t), t - (env.TRY ? 0 : 9 * MIN)); if (!w.meta.changes) return;
   const off = await mark(env.DB, "resting") || [], on = (k) => !off.includes(k), safe = async (k, f) => { if (on(k)) try { return await f(); } catch (e) { console.error(k, e); await did(env.DB, k, `Something went wrong: ${String(e.message).slice(0, 120)}`, "wrong", t).catch(() => {}); } };
-  const { lines } = await health(env, t); await safe("keeper", () => keeper(env, lines, start, t)); await safe("postman", () => postman(env, t)); const release = await safe("guard", () => guard(env, start, t)) || ""; if (release) await setMark(env.DB, "release", release);
+  const { lines, robot } = await health(env, t); await safe("keeper", () => keeper(env, lines, start, t)); await safe("postman", () => postman(env, t)); const release = await safe("guard", () => guard(env, start, t)) || ""; if (release) await setMark(env.DB, "release", release);
   const sick = await safe("doctor", () => doctor(env, release, t)) || [];
+  const ready = (robot?.fixes || []).find((f) => f.state === "ready"); if (ready && await mark(env.DB, "shown") !== ready.key) { await setMark(env.DB, "shown", ready.key); await buzz(env, { title: "Mender has a repair for you", body: `${ready.why} It passed every test. Say yes or no.`, url: "/#help", tag: "repair" }); }
   if (env.AI && sick.length) await safe("mender", async () => { const [ok, now] = may(await mark(env.DB, "mended"), "one", t, 4, 20 * MIN); if (ok) { await setMark(env.DB, "mended", now); await mender(env, sick[0], start, t); } });
 }
 // what the owner asked for in the owner's app: a repair put live or thrown away, or a fault told in words
 export async function orders(env, start, t = Date.now()) {
   const o = await mark(env.DB, "order"); if (!o) return; await run(env.DB, "DELETE FROM marks WHERE k = 'order'");
   if (o.do === "say") return env.AI ? void await mender(env, { k: o.key, said: o.said, place: "the owner", phone: "" }, start, t) : undefined;
-  await start("mend.yml", { mode: o.do, key: o.key, said: o.said || "", why: "", edits: "[]" }); await did(env.DB, "mender", o.do === "live" ? `You said yes to "${(o.said || "a repair").slice(0, 90)}". Putting it live` : "You threw a repair away", "fine", t);
+  await run(env.DB, "DELETE FROM problems WHERE k = ?", o.key); await start("mend.yml", { mode: o.do, key: o.key, said: o.said || "", why: "", edits: "[]" }); await did(env.DB, "mender", o.do === "live" ? `You said yes to "${(o.said || "a repair").slice(0, 90)}". Putting it live` : "You threw a repair away", "fine", t);
 }

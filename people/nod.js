@@ -11,7 +11,7 @@ export const greet = async (db, u) => { const id = await self(db); await db.prep
 // SOMEBODY'S SLIP LANDED: Nod says so in their messages, every time. Two that land together are one message. An alert has already gone out (alerts.js), so this makes no noise.
 const two = (x) => (x >= 1000 ? Math.round(x).toLocaleString("en-NG") : x.toFixed(2)), list = (l) => (l.length < 2 ? l[0] : `${l.slice(0, -1).join(", ")} and ${l.at(-1)}`);
 export const YAY = (name, slips, n) => {
-  const s = slips[0], one = slips.length === 1, what = one ? (s.legs.length === 1 ? `${s.legs[0].say} landed at ${two(s.odds)}` : `all ${s.legs.length} on your slip landed, ${two(s.odds)}`) : `${slips.length} of your slips landed together: ${list(slips.map((x) => two(x.odds)))}`;
+  const s = slips[0], one = slips.length === 1, what = one ? (s.legs.length === 1 ? `${s.legs[0].say} landed at ${two(s.odds)}` : `${s.legs.length === 2 ? "both" : `all ${s.legs.length}`} on your slip landed, ${two(s.odds)}`) : `${slips.length} of your slips landed together: ${list(slips.map((x) => two(x.odds)))}`;
   const open = [`Well done, ${name}: ${what}.`, `${name}! ${what[0].toUpperCase()}${what.slice(1)}.`, `That's a win, ${name}: ${what}.`, `Nice one, ${name}: ${what}.`, `${name}, take a bow: ${what}.`][n % 5];
   const then = ["How did you know? Tell me here.", "Which one had you worried? I'm reading.", "What are you looking at next?", "Who are you telling first?", "Same again tomorrow?"][Math.floor(n / 5) % 5]; return `${open}\n\n${then}`;
 };
