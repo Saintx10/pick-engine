@@ -29,7 +29,7 @@ def main():
         def write(g, words): g.fill("#text", words); g.press("#text", "Enter")
         def toast(g, words): expect(g.locator("#toast")).to_contain_text(words)
         def say(g, words): return g.locator("#said .say", has_text=words).first
-        def told(g, words, does): say(g, words).click(position={"x": 12, "y": 12}); g.click(f"#sheet [data-do={does}]")
+        def told(g, words, does): say(g, words).click(position={"x": 12, "y": 12}); g.click(f"#sheet [data-do={does}]"); does in ("reply", "edit") and g.wait_for_selector("#re b")
 
         a, b, c = phone(A), phone(B, (320, 640)), phone(C); [g.evaluate("(n) => fetch('/api/follow', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: n, on: true }) }).then((r) => r.text())", A) for g in (b, c)]
         # a new chat is started from the list; the other one sees the typing, then the words, strong where they were meant so

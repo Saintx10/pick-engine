@@ -244,7 +244,7 @@ def main():
                     if theme == "space" and mode == "dark": small = g.evaluate("[...document.querySelectorAll('button, main a[href], input, select, summary, nav a')].filter((e) => { const r = (e.closest('label') || e).getBoundingClientRect(); return r.width && (r.height < 32 || r.width < 32); }).map((e) => e.outerHTML.slice(0, 90))"); small and bad.append((tab, small))
                     if SHOTS and tab in ("today", "tailor", "climb"): g.screenshot(path=str(SHOTS / f"theme-{theme}-{mode}-{tab}.png"))
                 g.context.close()
-        g = phone(BOARD, look={"mode": "auto", "theme": "space"}, color_scheme="light"); assert g.evaluate("getComputedStyle(document.body).colorScheme + document.documentElement.dataset.mode").endswith("light"); assert "500-dark" not in g.evaluate("[...document.images].map((i) => i.src).join()"); g.bring_to_front(); g.emulate_media(color_scheme="dark"); g.wait_for_function("document.documentElement.dataset.mode == 'dark'", timeout=8000)
+        g = phone(BOARD, look={"mode": "auto", "theme": "space"}, color_scheme="light"); assert g.evaluate("getComputedStyle(document.body).colorScheme + document.documentElement.dataset.mode").endswith("light"); assert "500-dark" not in g.evaluate("[...document.images].map((i) => i.src).join()"); g.bring_to_front(); g.emulate_media(color_scheme="dark"); g.wait_for_timeout(300); g.evaluate("document.dispatchEvent(new Event('visibilitychange'))"); assert g.evaluate("document.documentElement.dataset.mode") == "dark"
 
         # caught in the middle of an update: the first load gets an old file, the second is whole
         c = chrome.new_context(service_workers="block"); g = c.new_page(); hits = []

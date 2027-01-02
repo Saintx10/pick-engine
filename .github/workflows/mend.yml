@@ -42,7 +42,7 @@ jobs:
         run: |
           if [ "$MODE" = try ]; then python3 tests/mend.py /tmp/about.json > /tmp/why.txt 2>&1 || exit 1; git checkout -qb "fix-$KEY"; git add -A public; git commit -qm "Repair: $(echo "$WHY" | head -c 120)"; fi
           for f in public/js/*.js; do node --check "$f" > /tmp/why.txt 2>&1 || exit 1; done
-          npm ci --silent --no-audit --no-fund; npm i --silent --no-audit --no-fund --no-save wrangler; pip install -q playwright pillow
+          npm ci --silent --no-audit --no-fund; npm i --silent --no-audit --no-fund --no-save wrangler; pip install -q playwright pillow; sudo apt-get install -qqy fonts-noto-color-emoji > /dev/null
           export WRANGLER="$PWD/node_modules/.bin/wrangler"; (tests/people.sh > /tmp/srv.log 2>&1 &); for i in $(seq 90); do curl -s localhost:8799/api/pics > /dev/null && curl -s localhost:8798/ > /dev/null && break; sleep 1; done
           node --test --test-concurrency=1 tests/{people,chat,calls,tailor,climbs,groups,told}.test.mjs > /tmp/t.log 2>&1 || { grep -m1 '^not ok' /tmp/t.log > /tmp/why.txt; tail -40 /tmp/t.log; exit 1; }
           try() { for n in 1 2; do timeout 900 python3 "tests/$1.py" ${2:-} > /tmp/t.log 2>&1 && return 0; tail -30 /tmp/t.log; done; echo "$1: $(grep -v '^ *[~^]*$' /tmp/t.log | tail -1 | cut -c1-100)" > /tmp/why.txt; exit 1; }
