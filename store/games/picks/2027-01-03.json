@@ -2326,7 +2326,7 @@
     "pick": "Home"
    },
    "firm": true,
-   "odds": 1.29,
+   "odds": 1.3,
    "odds_made": 1.31,
    "why": [
     "Bookmakers agree",
@@ -3376,7 +3376,7 @@
       "",
       "Away"
      ],
-     "odds": 1.8,
+     "odds": 1.78,
      "weight": 506
     },
     {
@@ -3388,7 +3388,7 @@
       "hcp=-1.5",
       "Away (+1.5)"
      ],
-     "odds": 1.65,
+     "odds": 1.64,
      "weight": 521
     },
     {
@@ -3424,7 +3424,7 @@
       "",
       "Away"
      ],
-     "odds": 1.82,
+     "odds": 1.81,
      "weight": 614
     },
     {
@@ -3448,7 +3448,7 @@
       "",
       "Away"
      ],
-     "odds": 1.81,
+     "odds": 1.8,
      "weight": 661
     },
     {
@@ -3460,7 +3460,7 @@
       "hcp=0.5",
       "Away (-0.5)"
      ],
-     "odds": 1.9,
+     "odds": 1.87,
      "weight": 662
     }
    ],
@@ -3659,6 +3659,129 @@
    "made": "2027-01-02T03:02+01:00"
   },
   {
+   "id": "189017",
+   "sport": "tennis",
+   "kickoff": "2027-01-03T05:00+01:00",
+   "league": "Brisbane International presented by ANZ",
+   "slug": "tennis/atp",
+   "home": "Ethan Quinn",
+   "away": "Otto Virtanen",
+   "side_h": "ATP:11383",
+   "side_a": "ATP:4099",
+   "short_h": "Quinn",
+   "short_a": "Virtanen",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/fin.png",
+   "bo": 3,
+   "pick": "Quinn to win a set",
+   "bet": "sets.home.over.0.5",
+   "about": "sets",
+   "market": {
+    "id": "192",
+    "line": "",
+    "pick": "Yes"
+   },
+   "firm": true,
+   "odds": 1.41,
+   "odds_made": 1.41,
+   "why": [
+    "Quinn won 7 of the last 10",
+    "Quinn is number 67 in the world, Virtanen number 97",
+    "50 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:78386046",
+   "site_path": "ATP/ATP_Brisbane,_Australia_Men_Singles/Quinn,_Ethan_vs_Virtanen,_Otto/sr:match:78386046",
+   "claims": [
+    {
+     "bet": "sets.home.over.0.5",
+     "say": "Quinn to win a set",
+     "about": "sets",
+     "market": [
+      "192",
+      "",
+      "Yes"
+     ],
+     "odds": 1.41,
+     "weight": 301
+    },
+    {
+     "bet": "sets.spread.home.1.5",
+     "say": "Quinn +1.5 sets",
+     "about": "sets",
+     "market": [
+      "188",
+      "hcp=1.5",
+      "Home (+1.5)"
+     ],
+     "odds": 1.41,
+     "weight": 303
+    },
+    {
+     "bet": "sets.win.home",
+     "say": "Quinn to win",
+     "about": "win",
+     "market": [
+      "186",
+      "",
+      "Home"
+     ],
+     "odds": 2.1,
+     "weight": 605
+    },
+    {
+     "bet": "set1.win.home",
+     "say": "Quinn to win the first set",
+     "about": "first set",
+     "market": [
+      "202",
+      "setnr=1",
+      "Home"
+     ],
+     "odds": 2.0,
+     "weight": 629
+    }
+   ],
+   "score": "2-0",
+   "half": null,
+   "sets": [
+    [
+     7,
+     6
+    ],
+    [
+     6,
+     3
+    ]
+   ],
+   "sides": [
+    {
+     "won": "1-0",
+     "home": "0-0",
+     "away": "1-0",
+     "last": [
+      "W"
+     ]
+    },
+    {
+     "won": "1-0",
+     "home": "0-0",
+     "away": "1-0",
+     "last": [
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-02T14:32+01:00"
+  },
+  {
    "id": "189016",
    "sport": "tennis",
    "kickoff": "2027-01-03T05:30+01:00",
@@ -3682,7 +3805,7 @@
     "pick": "Yes"
    },
    "firm": true,
-   "odds": 1.46,
+   "odds": 1.55,
    "odds_made": 1.46,
    "why": [
     "41 of 64 similar games went this way"
@@ -3735,5 +3858,5 @@
   }
  ],
  "made": "2027-01-02T01:30+01:00",
- "priced": "2027-01-02T14:19+01:00"
+ "priced": "2027-01-02T14:31+01:00"
 }
