@@ -5,7 +5,7 @@ from datetime import datetime, timedelta
 from brain import boom as B
 TZ = B.TZ
 
-SALE = {("1", "", "Home"): (1.9, .515), ("1", "", "Draw"): (3.4, .28), ("18", "total=2.5", "Over 2.5"): (1.9, .48), ("18", "total=3.5", "Under 3.5"): (1.4, .7), ("29", "", "Yes"): (1.9, .53), ("10", "", "Home or Draw"): (1.2, .8), ("47", "", "Home/Home"): (3.5, .25)}
+SALE = {("1", "", "Home"): (1.9, .515), ("1", "", "Draw"): (3.4, .28), ("18", "total=2.5", "Over 2.5"): (1.9, .48), ("18", "total=3.5", "Under 3.5"): (1.4, .7), ("29", "", "Yes"): (1.9, .53), ("10", "", "Home or Draw"): (1.05, .93), ("47", "", "Home/Home"): (3.5, .25)}
 
 
 def test_keeps_what_pays_best_and_the_brain_agrees_with():

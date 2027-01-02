@@ -5,7 +5,7 @@ name: Learning
 on:
   workflow_dispatch:
     inputs:
-      sports: {description: "which, as a list", default: '["football","tennis","basketball","hockey","gridiron","rugby"]'}
+      sports: {description: "which, as a list", default: '["football","tennis","basketball","gridiron"]'}
       exam: {description: "sit the exam again too (by itself every Wednesday)", default: ""}
 permissions: {contents: write}
 concurrency: {group: learning, cancel-in-progress: false}

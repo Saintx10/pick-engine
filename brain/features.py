@@ -1,7 +1,7 @@
 """WHAT USERS GET, built only from what the brain stands behind. Add a feature here, then a screen for it in public/js/screens.js.
 
     Full Card     a pick for every match of the day, in every sport
-    The Six       the six picks that were hardest to break; fewer when fewer stand, and it says so
+    The Six       the six surest things to say today at 1.20 or more, no more than two of a kind; fewer when fewer stand, and it says so
     One Fifty     one bet a day at 1.50 or just above
     Tailor        a slip cut to what a user asks for: made on the phone (public/js/tailor.js) from each match's claims
 
@@ -12,7 +12,8 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta
 
-FLOOR = 1.30                                                  # no pick is offered at less than this
+FLOOR = 1.10                                                  # the brain may say anything that pays at least this
+SIX_PAYS, ALIKE = 1.20, 2                                     # The Six pay a little more, and no more than two of them are of one kind
 SIX, FIFTY = 6, (1.50, 1.65)
 
 
@@ -50,9 +51,11 @@ def set_day(doc: dict, now: datetime, picks: list[dict]) -> dict:
     f, everyone = doc.setdefault("features", {}), tray(picks, now, doc["day"])
     football = lambda r: r.get("sport", "football") == "football"
     six = f.setdefault("six", [])
-    used = {x["id"] for x in six}
-    mine = [(r, c) for r, c in everyone if c["bet"] == r["bet"] and c["odds"] >= FLOOR and r["id"] not in used]
-    six += [leg(r, c) for r, c in sorted(mine, key=lambda z: (not football(z[0]), z[1]["weight"]))[:SIX - len(six)]]
+    used, kinds = {x["id"] for x in six}, {}
+    for most in (ALIKE, SIX):                                                          # football fills it first, even if that takes a third of a kind
+        for r, c in sorted((z for z in everyone if z[1]["odds"] >= SIX_PAYS and (football(z[0]) or most == SIX)), key=lambda z: (not football(z[0]), z[1]["weight"])):
+            if len(six) < SIX and r["id"] not in used and kinds.get(k := c.get("about"), 0) < most:
+                used.add(r["id"]); kinds[k] = kinds.get(k, 0) + 1; six.append(leg(r, c))
     if not f.get("fifty") and (one := around([z for z in everyone if football(z[0])]) or around(everyone)):
         f["fifty"] = one
     return doc

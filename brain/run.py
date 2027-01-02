@@ -25,7 +25,7 @@ import torch
 
 from . import choose as C
 from . import clubs as towns
-from . import boom, codes, collect, every, people, players, portrait, tonight
+from . import boom, codes, collect, every, people, players, portrait, side, tonight, weak
 from . import markets as K
 from .collect import ROOT, STORE
 from .features import FLOOR, set_day
@@ -107,7 +107,7 @@ def think(fx: list[dict], m: pd.DataFrame, held: dict | None = None) -> list[dic
         b, s = int(j[i]), C.NAMES[j[i]]
         name = {"h": r["show_h"], "a": r["show_a"]}
         sc = every.football_score(cells[i], C.SITE[s])                   # the final score it pictures with the pick landing
-        MORE[r["id"]] = every.safely(lambda: more(r, sc, {k: v[i] for k, v in sheet.items()}, cat, name, team_.get(r["id"])), collect.TROUBLE)
+        MORE[r["id"]] = every.safely(lambda: more(r, sc, {k: v[i] for k, v in sheet.items()}, cat, name, team_.get(r["id"])), collect.TROUBLE); boom.fair(MORE[r["id"]], boom.prices(r.get("rows") or []))
         push = {k: float(whatif["own"][i, b] - whatif[k][i, b]) for k in ("home", "away", "ground", "rest", "missing", "table", "manager", "journey", "way_h", "way_a")}
         push["price"] = float(whatif["all"][i, b] - whatif["own"][i, b])
         out.append({"id": r["id"], "kickoff": r["ko"].isoformat(timespec="minutes"), "league": r["league"], "slug": r["slug"], "home": r["show_h"], "away": r["show_a"],
@@ -130,7 +130,7 @@ def more(r: dict, sc: dict, sheet: dict, cat: dict, name: dict, people_: list | 
     site, look_ = r.get("site") or {}, {}
     def chance(k):
         x = look_.setdefault(k, K.meaning(*k)); return None if x is None else float(sheet[x[0]] @ x[1]) / max(1e-6, 1 - float(sheet[x[0]] @ x[2]))
-    l = every.answers({k: v[0] for k, v in site.items()}, chance, lambda k: look_[k][0] != "goals" or look_[k][1][sc["cell"]] > .5, cat, (name["h"], name["a"]))
+    l = every.answers({k: v[0] for k, v in weak.good("football", site).items()}, chance, lambda k: look_[k][0] != "goals" or look_[k][1][sc["cell"]] > .5, cat, (name["h"], name["a"]))
     exact = site.get(("45", "", f"{sc['full'][0]}:{sc['full'][1]}"))
     return {"score": {k: v for k, v in sc.items() if k != "cell"}, **({"s": {"key": ["45", "", f"{sc['full'][0]}:{sc['full'][1]}"], "odds": exact[0]}} if exact else {}), "m": l, "brave": every.brave(l), "b": boom.find(site, lambda k: c if (c := chance(k)) is not None and look_[k][0] == "goals" else None, cat, (name["h"], name["a"])), **({"p": people_} if people_ else {})}
 
@@ -480,7 +480,8 @@ def publish(day: str) -> None:
     PUBLIC.mkdir(exist_ok=True)
     write = lambda name, x: (PUBLIC / name).write_text(json.dumps(x, ensure_ascii=False, separators=(",", ":")))
     doc, picks = page(day), whole(day)
-    before, still = last_night(day, picks); picks = sorted(picks + still, key=lambda r: (r["kickoff"], r["id"]))
+    before, still = last_night(day, picks); f = doc.get("features") or {}; chosen = {z["id"] for z in [*(f.get("six") or []), *((f.get("fifty") or {}).get("legs") or [])]}
+    picks = sorted((r for r in picks + still if r["sport"] in ("football", *tonight.G.ON) or r["id"] in chosen), key=lambda r: (r["kickoff"], r["id"]))      # a sport that was taken out leaves the card, and is still marked
     dark = json.loads(BADGES.read_text()) if BADGES.exists() else {}
     hide = ("club_h", "club_a", "standing", "usual", "chance", "chances", "learned", "agree", "own_eyes", "side_h", "side_a", "before", "picked_before")
     names = json.loads(K.CATALOGUE.read_text())["markets"]
@@ -492,8 +493,10 @@ def publish(day: str) -> None:
                          "picks": [{**shown({k: v for k, v in r.items() if k not in hide}), "logo_h": small(r.get("logo_h"), dark), "logo_a": small(r.get("logo_a"), dark)} for r in picks]})
     write("codes.json", codes.sheet(picks, {i: x for d in sorted({r["kickoff"][:10] for r in picks}) for i, x in every.read(d).items()}))
     boom.write(day, picks, (doc["made"] or "")[:10] >= day)
+    now, l = datetime.now(TZ), {d: every.read(d) for d in {r["kickoff"][:10] for r in picks}}
+    write("surprise.json", {"day": day, "m": {r["id"]: s for r in picks if datetime.fromisoformat(r["kickoff"]) > now and (s := side.pick(l[r["kickoff"][:10]].get(r["id"], {}), r))}})
     recent = str((datetime.fromisoformat(day) - timedelta(days=10)).date())
-    days, brief = [], lambda r: {"id": r["id"], "sport": r["sport"], "kickoff": r["kickoff"], "home": r["home"], "away": r["away"], "logo_h": small(r.get("logo_h"), dark), "logo_a": small(r.get("logo_a"), dark), "league": r["league"], **({"score": r["score"]} if r.get("score") else {}), "bet": r["bet"], "say": r["pick"], "odds": r.get("odds_made") or r["odds"], "final": r["final"], **({"ht": r["ht"]} if r.get("ht") else {}), "result": r["result"], **({"why": r.get("why") or [], "against": r.get("against") or []} if r["result"] == "lost" and r["kickoff"][:10] > recent else {})}          # why a miss was picked: the Coach in the owner's app is asked
+    days, brief = [], lambda r: {"id": r["id"], "sport": r["sport"], "kickoff": r["kickoff"], "home": r["home"], "away": r["away"], "logo_h": small(r.get("logo_h"), dark), "logo_a": small(r.get("logo_a"), dark), "league": r["league"], **({"score": r["score"]} if r.get("score") else {}), "bet": r["bet"], "say": r["pick"], "odds": r.get("odds_made") or r["odds"], "final": r["final"], **({"was_at": r["was_at"]} if r.get("was_at") else {}), **({"ht": r["ht"]} if r.get("ht") else {}), "result": r["result"], **({"why": r.get("why") or [], "against": r.get("against") or []} if r["result"] == "lost" and r["kickoff"][:10] > recent else {})}          # why a miss was picked: the Coach in the owner's app is asked
     held = sorted({p.stem for f in (PICKS, tonight.PICKS) for p in f.glob("20*.json")}, reverse=True)
     today = [x for x in held if x <= day]
     for x in today[:120]:
@@ -593,6 +596,7 @@ def main() -> None:
     before = (pd.Timestamp(a.day) - pd.Timedelta(days=1)).date().isoformat()
     print("other sports: settled", tonight.settle(before) + tonight.settle(a.day), "| picked", tonight.pick(a.day))
     features(a.day)
+    print("not said any more:", weak.count({r["id"]: r["sport"] for f in sorted(PICKS.glob("20*.json"))[-32:] for r in everything(f.stem)}))
     publish(a.day)
     H = History(m)
     print("portraits of", len(portrait.write(m, H.house, H.town)), "clubs")

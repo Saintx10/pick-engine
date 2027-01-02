@@ -34,6 +34,7 @@ SPORTS = {
     "rugby": {"name": "Rugby", "periods": 2, "site": 12, "leagues": {n: (f"rugby/{i}", "", y, 2099) for n, i, y in (("URC", 270557, 2008), ("Premiership", 267979, 2000), ("Top 14", 270559, 2008), ("Super Rugby", 242041, 2000),
               ("Champions Cup", 271937, 2008), ("Challenge Cup", 272073, 2008), ("Six Nations", 180659, 2000), ("Rugby Championship", 244293, 2012), ("World Cup", 164205, 2003), ("Test Match", 289234, 2012))}},
 }
+ON = ("basketball", "gridiron", "tennis")                      # what is picked. Hockey and rugby stay above only so that what was said about them can still be marked: they fell behind their prices and were taken out on 2 January 2027
 SITE_NAMES = {"basketball": r"^USA/NBA\b", "hockey": r"^USA/NHL\b", "gridiron": r"^USA/(NFL|NCAA Division I, FBS)", "tennis": r"^(ATP|United Cup|Australian Open|French Open|Wimbledon|US Open|Grand Slam)",
               "rugby": r"^Rugby Union/(?!.*(Women|U20|U21))(United Rugby Championship|English Premiership|Premiership|Top 14|Super Rugby|Six Nations|.*Champions Cup|.*Challenge Cup|.*Rugby Championship|.*World Cup|.*Nations Championship|.*International)"}
 SAW = {"rebounds": "reb", "assists": "ast", "fieldGoalsAttempted": "fga", "fieldGoalsMade": "fgm", "freeThrowsAttempted": "fta", "freeThrowsMade": "ftm", "threePointFieldGoalsAttempted": "tpa", "threePointFieldGoalsMade": "tpm", "saves": "sav"}

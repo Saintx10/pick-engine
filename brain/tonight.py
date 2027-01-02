@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 import torch
 
-from . import boom, every
+from . import boom, every, weak
 from . import games as G
 from . import markets as K
 from . import players as P
@@ -248,7 +248,7 @@ def more(sport: str, r: dict, pick: tuple, sheet: dict, known: dict, cat: dict, 
             return float(known[k])
         w, v = x[1](*sheet[x[0]][:-1]); return float(sheet[x[0]][-1] @ w) / max(1e-6, 1 - float(sheet[x[0]][-1] @ v))
     fits = lambda k: look[k][0] not in at or look[k][1](*[np.array([z]) for z in at[look[k][0]]])[0][0] > .5
-    l = every.answers({k: v for k, v in sale.items() if k[0] != "14"}, chance, fits, cat, (name["h"], name["a"]));
+    l = every.answers({k: v for k, v in weak.good(sport, sale).items() if k[0] != "14"}, chance, fits, cat, (name["h"], name["a"]));
     b = boom.find(back, lambda k: None if k[0] == "14" else chance(k), cat, (name["h"], name["a"]))
     for q in l + b:                                                            # the same question twice, with overtime and without it: say which
         if look[tuple(q["key"])][0] == "reg":
@@ -373,7 +373,7 @@ def pick(day: str, fresh: bool = True, only: list | None = None) -> int:
     now = pd.Timestamp.now(tz=TZ); end = pd.Timestamp(day, tz=TZ) + pd.Timedelta(days=1, hours=DAWN)
     docs, n = {}, 0
     doc = lambda k: docs.setdefault(k, read(k))
-    for sport in only or G.SPORTS:
+    for sport in only or G.ON:
         try:
             if not (G.HOLD / "minds" / f"{sport}.pt").exists():
                 continue
@@ -411,6 +411,9 @@ def beside(sport: str, fx: list[dict], new: list[dict]) -> None:
                 MORE[i]["p"] = l
         except Exception as e:                                               # the players are an extra: never at the cost of a pick
             TROUBLE.append(f"players {sport}: {type(e).__name__} {e}")
+    for r in fx:
+        if r["id"] in MORE:
+            boom.fair(MORE[r["id"]], boom.prices(r.get("rows") or []))
     for d in {r["kickoff"][:10] for r in new}:
         every.keep(d, {r["id"]: MORE[r["id"]] for r in new if r["kickoff"][:10] == d and r["id"] in MORE})
 
@@ -444,7 +447,7 @@ def again(day: str) -> list[tuple]:
     now = pd.Timestamp.now(tz=TZ); end = pd.Timestamp(day, tz=TZ) + pd.Timedelta(days=1, hours=DAWN)
     docs, out = {d: read(d) for d in (day, (pd.Timestamp(day) + pd.Timedelta(days=1)).date().isoformat())}, []
     held = {r["id"]: (d, i) for d, doc in docs.items() for i, r in enumerate(doc["picks"])}
-    for sport in G.SPORTS:
+    for sport in G.ON:
         fx = [r for r in fixtures(sport, now + pd.Timedelta(minutes=20), end) if r["id"] in held]
         if not fx:
             continue

@@ -1,5 +1,5 @@
 // THE ALARM: GitHub's own timers can be hours late, so Cloudflare wakes the brain on the minute. It does nothing else.
-// 23:30 Lagos: football, tennis and rugby have been played, so they study. 07:30: the same for America's sports. 00:10 and 07:45: the brain's run,
+// 23:30 Lagos: football and tennis have been played, so they study. 07:30: the same for America's sports. 00:10 and 07:45: the brain's run,
 // which picks with what has just been learned (and waits for it if it must).
 // Every 15 minutes: a match about to start gets its final look. Every half hour while a match has just ended or is about to begin:
 // results and fresh prices. In the quiet hours, prices every two hours.
@@ -36,7 +36,7 @@ export function open(board, now) {
   });
 }
 // whose day is over at this quarter of an hour (UTC), so that they can learn from it
-export const learns = (t) => ({ "22:30": ["football", "tennis", "rugby"], "06:30": ["basketball", "hockey", "gridiron"] })[new Date(t).toISOString().slice(11, 16)];
+export const learns = (t) => ({ "22:30": ["football", "tennis"], "06:30": ["basketball", "gridiron"] })[new Date(t).toISOString().slice(11, 16)];
 
 export default {
   fetch: (request, env) => env.ASSETS.fetch(request),

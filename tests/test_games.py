@@ -115,7 +115,7 @@ def test_football_first_then_the_others_and_tonight():
     p = lambda i, ko, s, w, o=1.4: {"id": str(i), "sport": s, "kickoff": f"{ko}+01:00", "bet": "b", "firm": True, "claims": [{"bet": "b", "say": "x", "odds": o, "weight": w}]}
     picks = [p(1, "2026-12-28T02:00", "football", 1), p(2, "2026-12-28T20:00", "football", 5), p(3, "2026-12-29T01:30", "hockey", 2), p(4, "2026-12-28T21:00", "football", 9)]
     doc = {"day": "2026-12-28"}; features.set_day(doc, at("00:30"), picks)
-    assert [x["id"] for x in doc["features"]["six"]] == ["2", "4", "3"]                                    # last night's small hours are over; football before a surer hockey pick
+    assert [x["id"] for x in doc["features"]["six"]] == ["2", "4", "3"]                                    # last night's small hours are over; football before a surer pick of another sport
     features.set_day(doc, at("09:30"), picks + [p(5, "2026-12-28T22:00", "tennis", 0)])
     assert [x["id"] for x in doc["features"]["six"]] == ["2", "4", "3", "5"]                               # what was chosen stays; empty places fill
     many = [p(i, "2026-12-28T20:00", "football", 50 + i) for i in range(10, 18)] + [p(i, "2026-12-28T20:00", "basketball", i) for i in range(8)]

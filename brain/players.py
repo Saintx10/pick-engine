@@ -21,6 +21,7 @@ import pandas as pd
 import torch
 import torch.nn as nn
 
+from . import weak
 from .collect import ROOT, STORE, TROUBLE, get
 
 HOLD = STORE / "players"
@@ -294,7 +295,7 @@ def today(sport: str, games: list[dict]) -> dict:
         both = {**squad.get(g["home"], {}), **squad.get(g["away"], {})}; side = {i: s for s in ("home", "away") for i in squad.get(g[s], {})}; found = {n: match(n, both) for n in {b[0] for b in sold[g["id"]]}}
         for name, k, line, up, key, price in sold[g["id"]]:
             i = found[name]
-            if i and i in K.who and price >= FLOOR:
+            if i and i in K.who and price >= FLOOR and f"p{k}{'+' if up else '-'}" not in weak.said(sport):
                 ask.append((K.ask(i, short.get(g["away" if side[i] == "home" else "home"]), float(side[i] == "home"), ko), K.k.index(k), line, up, i, k, key, price))
         if not ask:
             continue

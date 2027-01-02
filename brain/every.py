@@ -19,7 +19,7 @@ import numpy as np
 from . import markets as K
 from .collect import ROOT
 
-MORE, FLOOR = ROOT / "public" / "more", 1.30
+MORE, FLOOR = ROOT / "public" / "more", 1.10
 
 
 # ------------------------------------------------------------------ the pictures, as lists of scores with a chance each
@@ -293,7 +293,7 @@ def reprice(day: str, near: list[tuple]) -> int:
     for i, site in near:
         if i not in d or not (rows := K.event(site)):
             continue
-        now = boom.prices(rows); boom.again(d[i].get("b") or [], now)
+        now = boom.prices(rows); boom.again(d[i].get("b") or [], now); boom.fair(d[i], now)
         for _, q in everything(d[i]):
             q["odds"] = round(now.get(tuple(q["key"]), (q["odds"],))[0], 2)
         numbered(d[i]); n += 1

@@ -9,7 +9,7 @@ goals", "Leeds to score first"). Then it tries to break each claim:
                 how it mostly went. One jury that saw otherwise, and the claim falls.
 
 A claim must also be about THIS match: even its least convinced voice has to find it likelier here than in an ordinary match of
-the competition. "Over 0.5 goals" stands nearly every time, and says nothing. Of what is left, on sale at 1.30 or more, the pick
+the competition. "Over 0.5 goals" stands nearly every time, and says nothing. Of what is left, on sale at 1.10 or more, the pick
 is the claim that was hardest to break: the one whose least convinced voice is the most convinced. Where nothing is priced it falls back on the most telling claim: what sets this match apart most from an ordinary one. Where no claim survives
 everything, the match is called open, and it gives the claim that came closest.
 """

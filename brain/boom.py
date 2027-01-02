@@ -5,7 +5,7 @@ a quarter. Every match on a slip pays that cut once more, so two slips at the sa
 answer, before its cut, and from that comes the FAIR price. Boom reads every question of every match and keeps, for prices short and long, the answers that are sold
 closest to their fair price, and only those the brain finds at least as likely as the site does.
 
-  find      for one match: the best-paid answers, from 1.30 up to the longest price there is. Kept beside the day's picks (every.py) under b0, b1..., so a slip, a climb,
+  find      for one match: the best-paid answers, from 1.10 up to the longest price there is. Kept beside the day's picks (every.py) under b0, b1..., so a slip, a climb,
             a booking code and the marking all know them.
   choose    five a day, one from a match: the best paid of all. Boom's own picks, with a record of their own in store/boom.
   write     boom.json, what the app makes any odds from (public/js/boom.js).
@@ -25,7 +25,7 @@ from .collect import STORE
 TZ = ZoneInfo("Africa/Lagos")
 
 HOLD, PUBLIC = STORE / "boom", every.MORE.parent
-STEPS = (1.3, 1.45, 1.6, 1.8, 2, 2.3, 2.7, 3.3, 4.2, 6, 10, 20, 50, 1e9)               # a slip of any odds needs short prices and long ones
+STEPS = (1.1, 1.2, 1.3, 1.45, 1.6, 1.8, 2, 2.3, 2.7, 3.3, 4.2, 6, 10, 20, 50, 1e9)               # a slip of any odds needs short prices and long ones
 FIVE, BAND = 5, (1.5, 3.5)                                                            # Boom's own: prices a person would take one by one
 
 
@@ -60,6 +60,14 @@ def find(sale: dict, chance, cat: dict, names: tuple, each: int = 2) -> list[dic
 def prices(rows: list[dict]) -> dict:
     """Everything on sale on a match right now: (market, line, word) -> (price, the site's own chance)"""
     return {(str(m["id"]), m.get("specifier") or "", o["desc"]): (float(o["odds"]), float(o.get("probability") or 0)) for m in rows for o in m.get("outcomes") or [] if str(o.get("isActive")) == "1"}
+
+
+def fair(x: dict, now: dict) -> None:
+    """Beside everything else Nod says: what it should pay"""
+    for _, q in every.everything(x):
+        p = now.get(tuple(q["key"]), (0, 0))[1]
+        if 0 < p < 1:
+            q["fair"] = round(1 / p, 3)
 
 
 def again(l: list[dict], now: dict) -> None:
