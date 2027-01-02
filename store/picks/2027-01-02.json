@@ -5828,7 +5828,7 @@
       "total=2.5",
       "Under 2.5"
      ],
-     "odds": 1.18,
+     "odds": 1.17,
      "weight": 159
     },
     {
@@ -5864,7 +5864,7 @@
       "",
       "Draw or Away"
      ],
-     "odds": 1.33,
+     "odds": 1.32,
      "weight": 375
     },
     {
@@ -5876,7 +5876,7 @@
       "",
       "Draw or Away"
      ],
-     "odds": 1.38,
+     "odds": 1.37,
      "weight": 398
     },
     {
@@ -5888,7 +5888,7 @@
       "total=3.5",
       "Over 3.5"
      ],
-     "odds": 1.38,
+     "odds": 1.39,
      "weight": 445
     },
     {
@@ -5900,7 +5900,7 @@
       "",
       "Draw or Away"
      ],
-     "odds": 1.43,
+     "odds": 1.42,
      "weight": 445
     },
     {
@@ -5912,7 +5912,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.66,
+     "odds": 1.65,
      "weight": 495
     },
     {
@@ -5924,7 +5924,7 @@
       "total=5.5",
       "Under 5.5"
      ],
-     "odds": 1.37,
+     "odds": 1.36,
      "weight": 509
     },
     {
@@ -5948,7 +5948,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.95,
+     "odds": 1.94,
      "weight": 635
     },
     {
@@ -5960,7 +5960,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.65,
+     "odds": 1.64,
      "weight": 642
     }
    ],
@@ -6014,7 +6014,36 @@
    },
    "result": null,
    "final": null,
-   "made": "2027-01-02T00:16+01:00"
+   "made": "2027-01-02T00:16+01:00",
+   "late": {
+    "stands": true,
+    "now_says": "Over 7.5 corners",
+    "bet": "corners_over75",
+    "why": [
+     "It rates Marseille above the usual side in this competition (last 6 matches: won 5, drew 1, lost 0, scored 12, let in 2)",
+     "It has seen many matches like this one before, and that is how they usually went"
+    ],
+    "against": [
+     "The bookmakers are less convinced",
+     "It rates Brest above the usual side in this competition (last 6 matches: won 4, drew 0, lost 2, scored 8, let in 5)",
+     "Brest are at home"
+    ],
+    "missing": {
+     "h": [
+      {
+       "name": "Pathé Mboup",
+       "why": "not in the squad"
+      }
+     ],
+     "a": [
+      {
+       "name": "Ulisses Garcia",
+       "why": "not in the squad"
+      }
+     ]
+    },
+    "at": "2027-01-02T16:16+01:00"
+   }
   },
   {
    "id": "401875076",
@@ -6223,7 +6252,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.23,
+     "odds": 1.22,
      "weight": 376
     },
     {
@@ -6235,7 +6264,7 @@
       "total=2.5",
       "Over 2.5"
      ],
-     "odds": 1.2,
+     "odds": 1.19,
      "weight": 399
     },
     {
@@ -6403,7 +6432,7 @@
       "total=3.5",
       "Over 3.5"
      ],
-     "odds": 1.46,
+     "odds": 1.49,
      "weight": 689
     }
    ],
@@ -6623,7 +6652,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.32,
+     "odds": 1.33,
      "weight": 521
     },
     {
@@ -7277,7 +7306,7 @@
       "total=1.5",
       "Over 1.5"
      ],
-     "odds": 1.75,
+     "odds": 1.7,
      "weight": 531
     },
     {
@@ -7529,7 +7558,7 @@
       "",
       "Yes"
      ],
-     "odds": 1.1,
+     "odds": 1.09,
      "weight": 267
     },
     {
@@ -7565,7 +7594,7 @@
       "total=1.5",
       "Under 1.5"
      ],
-     "odds": 1.26,
+     "odds": 1.25,
      "weight": 330
     },
     {
@@ -7637,7 +7666,7 @@
       "goalnr=1",
       "Away"
      ],
-     "odds": 1.23,
+     "odds": 1.22,
      "weight": 511
     },
     {
@@ -7943,7 +7972,7 @@
       "",
       "Home"
      ],
-     "odds": 1.58,
+     "odds": 1.59,
      "weight": 490
     },
     {
@@ -9248,5 +9277,5 @@
    "odds": 1.54
   }
  },
- "priced": "2027-01-02T16:00+01:00"
+ "priced": "2027-01-02T16:15+01:00"
 }
