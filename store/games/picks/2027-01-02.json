@@ -388,7 +388,8 @@
       "Home (+5.5)"
      ],
      "odds": 1.36,
-     "weight": 134
+     "weight": 134,
+     "result": "lost"
     },
     {
      "bet": "set1.total.over.7.5",
@@ -400,7 +401,8 @@
       "Over 7.5"
      ],
      "odds": 1.13,
-     "weight": 189
+     "weight": 189,
+     "result": "won"
     },
     {
      "bet": "games.spread.home.4.5",
@@ -412,7 +414,8 @@
       "Home (+4.5)"
      ],
      "odds": 1.56,
-     "weight": 200
+     "weight": 200,
+     "result": "lost"
     },
     {
      "bet": "sets.spread.home.1.5",
@@ -424,7 +427,8 @@
       "Home (+1.5)"
      ],
      "odds": 1.59,
-     "weight": 243
+     "weight": 243,
+     "result": "lost"
     },
     {
      "bet": "sets.home.over.0.5",
@@ -436,7 +440,8 @@
       "Yes"
      ],
      "odds": 1.59,
-     "weight": 244
+     "weight": 244,
+     "result": "lost"
     },
     {
      "bet": "games.home.over.10.5",
@@ -448,7 +453,8 @@
       "Over 10.5"
      ],
      "odds": 1.66,
-     "weight": 265
+     "weight": 265,
+     "result": "lost"
     },
     {
      "bet": "games.spread.home.3.5",
@@ -460,7 +466,8 @@
       "Home (+3.5)"
      ],
      "odds": 1.81,
-     "weight": 278
+     "weight": 278,
+     "result": "lost"
     },
     {
      "bet": "set1.spread.home.2.5",
@@ -472,7 +479,8 @@
       "Home (+2.5)"
      ],
      "odds": 1.43,
-     "weight": 288
+     "weight": 288,
+     "result": "lost"
     },
     {
      "bet": "games.home.over.11.5",
@@ -484,7 +492,8 @@
       "Over 11.5"
      ],
      "odds": 1.76,
-     "weight": 296
+     "weight": 296,
+     "result": "lost"
     },
     {
      "bet": "games.spread.home.2.5",
@@ -496,7 +505,8 @@
       "Home (+2.5)"
      ],
      "odds": 2.05,
-     "weight": 352
+     "weight": 352,
+     "result": "lost"
     },
     {
      "bet": "games.total.over.18.5",
@@ -508,7 +518,8 @@
       "Over 18.5"
      ],
      "odds": 1.41,
-     "weight": 388
+     "weight": 388,
+     "result": "lost"
     },
     {
      "bet": "games.spread.home.1.5",
@@ -520,7 +531,8 @@
       "Home (+1.5)"
      ],
      "odds": 2.2,
-     "weight": 445
+     "weight": 445,
+     "result": "lost"
     },
     {
      "bet": "set1.spread.home.1.5",
@@ -532,7 +544,8 @@
       "Home (+1.5)"
      ],
      "odds": 1.95,
-     "weight": 445
+     "weight": 445,
+     "result": "lost"
     },
     {
      "bet": "games.spread.home.0.5",
@@ -544,7 +557,8 @@
       "Home (+0.5)"
      ],
      "odds": 2.35,
-     "weight": 495
+     "weight": 495,
+     "result": "lost"
     },
     {
      "bet": "sets.win.home",
@@ -556,7 +570,8 @@
       "Home"
      ],
      "odds": 2.45,
-     "weight": 521
+     "weight": 521,
+     "result": "lost"
     },
     {
      "bet": "set1.win.home",
@@ -568,7 +583,8 @@
       "Home"
      ],
      "odds": 2.3,
-     "weight": 575
+     "weight": 575,
+     "result": "lost"
     },
     {
      "bet": "games.total.over.19.5",
@@ -580,7 +596,8 @@
       "Over 19.5"
      ],
      "odds": 1.6,
-     "weight": 575
+     "weight": 575,
+     "result": "lost"
     }
    ],
    "score": "2-0",
@@ -625,8 +642,8 @@
     "h": [],
     "a": []
    },
-   "result": null,
-   "final": null,
+   "result": "lost",
+   "final": "0-2",
    "made": "2027-01-01T14:32+01:00"
   },
   {
