@@ -100,6 +100,13 @@ Five of them look after Nod when nobody is there (`people/helpers.js`, let in ev
 | Doctor | faults on people's phones: clears the cured, hands the rest to Mender |
 | Mender | writes a small repair with a free mind on Cloudflare; `mend.yml` tries it on a copy with every test; the owner says yes or no in the owner's app. `tests/mend.py` is what a repair may never touch |
 | Guard | `guard.yml` opens the real site after every release (`tests/live.py`). Broken twice: the code goes back to the tag `good` |
+| Steward | once a day: how long the robot's key lasts, room for data, runs that failed, how many phones the free plans still carry |
+| Coach | `study.yml` on Wednesdays: every sport sits its exam again on all games since, and may only pick from what it keeps its word on. The outcome is `public/exams.json` |
+| Chief, Writer | only talk |
+
+The owner talks to them in his app (`people/talk.js`): each has a handbook, sees the facts of its work fresh at every question, and answers from those alone. What a helper would like done is a button;
+nothing happens without his tap, and a repair never goes live without his yes. What he tells them to remember is the mark `house`. To try a changed handbook on the real facts: put `[["coach", "a question"]]` in the
+mark `lesson`; two minutes later the answers are in the table `words`, under `try-coach`.
 
 Everything they do is one line in the owner's app, under Helpers, where each can be told to rest.
 
@@ -142,6 +149,16 @@ counts per day (never who), whether everything is running, and what may be done.
 Cloudflare (`alarm/index.js`, `wrangler.jsonc`) starts the night run at 00:10 and 07:45 Lagos and the final looks on time. GitHub's own
 timers are only a backup: they can be hours late. `app/build.sh` must stay: Cloudflare runs it before every deploy.
 
+## If you are new here
+Nod runs by itself and its first maker may be gone. Everything needed is in this project; nothing depends on a person or a paid service.
+- **Where it lives.** GitHub Actions runs the brain. Cloudflare has the worker `the-machine` (the alarm and the helpers), the Pages projects `nodpicks` (the app) and `nod-desk` (the owner's app), and the database `nod`. Both accounts are the owner's. A push to `main` releases everything.
+- **Secrets.** One: `GH_TOKEN` on `the-machine`, a GitHub token that may start this project's Actions. When it ends no new picks are made; Steward warns a month ahead and knows the steps. The Android signing key is with the owner, never here.
+- **Before changing anything** run the tests below. After a push, Guard opens the real site and goes back a version if it is broken.
+- **People's things** are in the database only. `people/schema.sql` may be run again at any time: it only adds.
+- **The owner can't get in.** "Forgot password" at the door sends a link to phones that have the desk's alerts on. None left? Make 64 random letters a-f0-9, put `{"h":"<their sha-256>","until":<milliseconds, soon>}` in the mark `claim`, and give him `https://nod-desk.pages.dev/#claim=<the 64 letters>`.
+- **What can break from outside.** Football.com (prices, `brain/prices.py` and `brain/markets.py`), ESPN (fixtures, results, line-ups) or football-data.co.uk changing their pages; the free minds the helpers think with being replaced (`MINDS` in `people/helpers.js`).
+- **Growing.** The first limit is Cloudflare's free 5 million database rows read a day, somewhere past a hundred busy phones. Workers Paid lifts it.
+
 ## Run
     pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install -r brain/requirements.txt
     python -m brain.run               # today
@@ -159,6 +176,7 @@ timers are only a backup: they can be hours late. `app/build.sh` must stay: Clou
     python tests/friends.py           # two mates and a stranger, on real screens
     python tests/alerts.py            # the alert switches, and an alert arriving
     node --test tests/desk.test.mjs   # the owner's app: breaking in, then using it
+    node --test tests/helpers.test.mjs tests/talk.test.mjs   # the helpers, and talking to them
     node --test tests/calls.test.mjs  # You against Nod; and python tests/extras.py for the match page, asking a friend, the dials
     python tests/desk.py              # the owner's app on real screens
     node tests/alerts.mjs             # a real alert, sent and received through Mozilla's own service

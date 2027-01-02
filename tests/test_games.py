@@ -175,3 +175,14 @@ def test_mens_competitions_only():
     game = lambda i: {"id": str(i), "date": "2027-01-02T10:00Z", "status": {"type": {"state": "pre", "name": "STATUS_SCHEDULED"}}, "competitors": [side(str(i * 10), "home"), side(str(i * 10 + 1), "away")]}
     page = {"events": [{"id": "1-2027", "date": "2027-01-02T10:00Z", "name": "A tournament", "groupings": [{"grouping": {"slug": "mens-singles"}, "competitions": [game(1)]}, {"grouping": {"slug": "womens-singles"}, "competitions": [game(2)]}]}]}
     assert [r["id"] for r in G.rows(json.dumps(page).encode(), "tennis", "ATP")[0]] == ["1"]
+
+
+def test_an_exam_that_goes_badly_is_said(tmp_path):
+    from brain import clock
+    (tmp_path / "games").mkdir(); f, e = tmp_path / "exams.json", tmp_path / "games" / "tennis_exam.json"; say = lambda ok: {"firm": {"landed": 10, "missed": 2 if ok else 9}, "exam_to": "2027-01-02", "subjects": {"win": {"earned": ok}, "sets": {"earned": True}}}
+    (tmp_path / "exam.json").write_text(json.dumps({"leagues": {"landed": 5, "missed": 1}, "exam_to": "2027-01-02", "subjects": {"goals": {"earned": True}}})); e.write_text(json.dumps(say(True))); told = []; clock.did, was = lambda *x: told.append(x), clock.did
+    try:
+        assert clock.exams(tmp_path, f)["tennis"]["may"] == ["win", "sets"] and not told
+        e.write_text(json.dumps(say(False))); assert clock.exams(tmp_path, f)["tennis"]["not"] == ["win"]; assert told[0][:2] == ("coach", "look") and "no longer pick from win" in told[0][2]; clock.exams(tmp_path, f); assert len(told) == 1
+    finally:
+        clock.did = was

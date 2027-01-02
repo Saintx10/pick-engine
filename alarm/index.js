@@ -7,7 +7,7 @@
 // for prices and results to be read now (the owner's app, desk/), the answer says so.
 // Every 10 minutes: the helpers (people/helpers.js) look at everything and put right what they can. What the owner asked them goes at the next knock.
 // Needs the secret GH_TOKEN (allowed to start this project's Actions), already set on this worker.
-import { orders, round } from "../people/helpers.js";
+import { orders, round } from "../people/helpers.js"; import { rehearse } from "../people/talk.js";
 const REPO = "Saintx10/pick-engine";
 
 async function start(env, file, inputs = {}) {
@@ -48,7 +48,7 @@ export default {
         const x = await r.json(); sent = x.sent || 0; wake ||= x.wake;
       }
       if (wake) await start(env, "late.yml");
-      const go = (file, inputs) => start(env, file, inputs); await orders(env, go); return round(env, go);
+      const go = (file, inputs) => start(env, file, inputs); await orders(env, go); await round(env, go); return rehearse(env);
     }
     const who = learns(event.scheduledTime); if (who) await start(env, "study.yml", { sports: JSON.stringify(who) });
     const board = await (await env.ASSETS.fetch("https://alarm/board.json")).json();

@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       sports: {description: "which, as a list", default: '["football","tennis","basketball","hockey","gridiron","rugby"]'}
+      exam: {description: "sit the exam again too (by itself every Wednesday)", default: ""}
 permissions: {contents: write}
 concurrency: {group: learning, cancel-in-progress: false}
 jobs:
@@ -42,6 +43,13 @@ jobs:
         continue-on-error: true
         timeout-minutes: 25
         run: if [ "$(TZ=Africa/Lagos date +%u)" = 1 ]; then python -W ignore -m brain.players base ${{ matrix.sport }}; fi
+      # on Wednesdays its exam, marked again with every game since: a kind of bet that stopped keeping its word loses its place
+      - continue-on-error: true
+        timeout-minutes: 30
+        run: |
+          [ "$(TZ=Africa/Lagos date +%u)" = 3 ] || [ -n "${{ inputs.exam }}" ] || exit 0
+          if [ "${{ matrix.sport }}" = football ]; then python -W ignore -m brain.learn exam --mark-only > /dev/null && mkdir -p sat && cp store/exam.json sat/
+          else python -W ignore -m brain.sense exam ${{ matrix.sport }} --mark-only > /dev/null && mkdir -p sat/games && cp store/games/${{ matrix.sport }}_exam.json sat/games/; fi
       - uses: actions/upload-artifact@v4
         with:
           name: study-${{ matrix.sport }}
@@ -49,6 +57,7 @@ jobs:
             study
             store/minds
             store/games/minds
+            sat
             store/players/${{ matrix.sport }}*
           retention-days: 3
 
@@ -74,7 +83,9 @@ jobs:
             done
             git add store/minds store/games/minds store/players
           fi
-          git add public/learned.json
+          for d in /tmp/study/study-*/sat; do [ -d "$d" ] && cp -r "$d"/. store/; done
+          python3 -m brain.clock --exams
+          git add public/learned.json public/exams.json public/robot.json store/exam.json store/games/*_exam.json
           git diff --cached --quiet && exit 0
           git commit -qm "Learned: $(TZ=Africa/Lagos date +'%F %H:%M')"
           for i in 1 2 3 4 5; do

@@ -1,7 +1,7 @@
 // THE OWNER'S APP, its server. One owner, one password, and nothing here answers anybody else. It lives on an address of its own, apart from Nod,
 // so that nothing that could ever go wrong in Nod's pages can reach it. What it knows and does is people/desk.js.
 import { file, noted, ping } from "../../../people/alerts.js"; import { drain, identity, known, phone } from "../../../people/push.js";
-import { fetchOne } from "../../../people/chat.js"; import { rating, talk, write } from "../../../people/folk.js"; import { everyone, mail, self, some, SOME } from "../../../people/nod.js"; import { forget, health, mark, setMark, today, wayBack } from "../../../people/desk.js";
+import { fetchOne } from "../../../people/chat.js"; import { rating, talk, write } from "../../../people/folk.js"; import { everyone, mail, self, some, SOME } from "../../../people/nod.js"; import { buzz, forget, health, mark, setMark, today, wayBack } from "../../../people/desk.js"; import { ask, BOOK, forgetTalk, said, WORKS } from "../../../people/talk.js";
 const DAY = 864e5, now = () => Date.now(), KEY = /^[0-9a-f]{64}$/, LONG = 60 * DAY;
 class No extends Error { constructor(status, text) { super(text); this.status = status; } }
 const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join(""), random = (n) => hex(crypto.getRandomValues(new Uint8Array(n))), sha = async (s) => hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
@@ -13,6 +13,9 @@ async function right(env, ip, key) { await calm(env.DB, `desk ${ip}`, 8, 15 * 6e
 async function enter(env, from) { const t = random(32); await run(env.DB, "INSERT INTO desk (token, phone, made, seen) VALUES (?1, ?2, ?3, ?3)", await sha(t), String(from || "").replace(/[^\w ,]/g, "").slice(0, 40), now()); return cookie(t); }
 const find = async (db, name) => { const k = String(name || "").toLowerCase(), u = k !== "nod" && await one(db, "SELECT id, name, hidden, made FROM users WHERE key = ?", k); if (!u) throw new No(404, "Nobody has that name"); return u; };
 
+// on a practice copy there is no mind: it answers the same thing every time
+const TRIAL = { run: async () => ({ response: JSON.stringify({ say: "Two picks missed, **nine** landed.", offers: [{ do: "copy", text: "nine landed today" }, { do: "letter", to: "quiet", text: "Hey {name}, it's been a while" }, { do: "note", text: "Captions in small letters" }, { do: "ask", who: "coach" }, { do: "page", page: "picks" }, { do: "steal" }] }) }) };
+
 const DOOR = {
   "GET who": async ({ env, me }) => ({ in: !!me, set: !!(await mark(env.DB, "owner")) }),
   // the first time: a link that works once, until it is used or a week has passed. The password is chosen by the owner, on the owner's phone.
@@ -20,6 +23,11 @@ const DOOR = {
     await calm(env.DB, `claim ${ip}`, 10, 36e5, "Too many tries. Wait an hour."); const c = await mark(env.DB, "claim"); if (!c || c.until < now() || !KEY.test(body.token || "") || !same(await sha(body.token), c.h)) throw new No(403, "This link has been used or is too old");
     if (!KEY.test(body.key || "")) throw new No(400, "Something is off with that password"); if (!(await run(env.DB, "DELETE FROM marks WHERE k = 'claim' AND v = ?", JSON.stringify(c))).meta.changes) throw new No(403, "This link has been used or is too old");
     await setMark(env.DB, "owner", await lock(body.key)); await env.DB.batch([env.DB.prepare("DELETE FROM desk"), env.DB.prepare("DELETE FROM subs WHERE prefs = 'desk'")]); return { in: true, _cookie: await enter(env, body.phone) };
+  },
+  // forgotten: a link that works once, for half an hour, sent only to phones the owner has already turned the desk's alerts on with
+  "POST forgot": async ({ env, ip, soon }) => {
+    await calm(env.DB, `forgot ${ip}`, 3, 36e5, "Too many tries. Wait an hour."); await calm(env.DB, "forgot", 6, DAY, "Enough links for today. Try again tomorrow."); if (!await mark(env.DB, "owner")) throw new No(403, "This isn't set up yet");
+    const token = random(32); await setMark(env.DB, "claim", { h: await sha(token), until: now() + 18e5 }); await buzz(env, { title: "A new password for Nod desk", body: "Tap here to choose one. It works once, for half an hour. If this wasn't you, leave it.", url: `/#claim=${token}`, tag: "claim" }); soon(drain(env, 5, true)); return { ok: true };
   },
   "POST in": async ({ env, body, ip }) => { await right(env, ip, body.key); return { in: true, _cookie: await enter(env, body.phone) }; },
 };
@@ -85,12 +93,20 @@ const OWNER = {
   "POST wake": async ({ env }) => { const w = await mark(env.DB, "wake"); if (w && now() - w < 10 * 6e4) throw new No(409, "It's already on its way"); await setMark(env.DB, "wake", now()); return { ok: true }; },
   "POST clear": async ({ env, body }) => { await (body.k ? run(env.DB, "DELETE FROM problems WHERE k = ?", String(body.k)) : run(env.DB, "DELETE FROM problems")); return { ok: true }; },
   // the helpers (people/helpers.js): one of them rests or works again; a repair goes live or is thrown away; a fault is told in the owner's words
-  "POST rest": async ({ env, body }) => { const who = ["keeper", "postman", "doctor", "mender", "guard"].find((k) => k === body.who); if (!who) throw new No(400, "There is no such helper"); const resting = [...new Set([...(await mark(env.DB, "resting") || []).filter((k) => k !== who), ...(body.on ? [] : [who])])]; await setMark(env.DB, "resting", resting); return { resting }; },
+  "POST rest": async ({ env, body }) => { const who = WORKS.find((k) => k === body.who); if (!who) throw new No(400, "There is no such helper"); const resting = [...new Set([...(await mark(env.DB, "resting") || []).filter((k) => k !== who), ...(body.on ? [] : [who])])]; await setMark(env.DB, "resting", resting); return { resting }; },
   "POST order": async ({ env, body }) => {
     const what = ["live", "gone", "say"].find((k) => k === body.do), said = String(body.said ?? "").replace(/\s+/g, " ").trim().slice(0, 300); if (!what) throw new No(400, "Yes or no"); if (await mark(env.DB, "order")) throw new No(409, "One thing at a time. Try again in two minutes.");
     let key = String(body.key || ""); if (what === "say") { if (said.length < 8) throw new No(400, "A little more, so it knows where to look"); await calm(env.DB, "desk order", 6, DAY, "Six a day is what it can do for free. Try again tomorrow."); key = (await sha(said + now())).slice(0, 16); await run(env.DB, "INSERT INTO problems (k, said, place, phone, n, first, last, state) VALUES (?1, ?2, 'the owner', '', 1, ?3, ?3, 'asked')", key, said, now()); } else if (!/^[0-9a-f]{8,16}$/.test(key)) throw new No(400, "Which one?");
     await setMark(env.DB, "order", { do: what, key, said }); return { ok: true };
   },
+  // talking to a helper (people/talk.js): what was said, a question, starting over; and what all of them should remember
+  "GET said": async ({ env, arg }) => { if (!Object.hasOwn(BOOK, arg || "")) throw new No(404, "There is no such helper"); return { said: await said(env.DB, arg), house: await mark(env.DB, "house") || [] }; },
+  "POST ask": async ({ env, body }) => {
+    const text = String(body.text ?? "").replace(/\s+/g, " ").trim().slice(0, 1000), who = Object.hasOwn(BOOK, body.who || "") && body.who; if (!who) throw new No(400, "There is no such helper"); if (text.length < 2) throw new No(400, "Write something first"); const AI = env.AI || (env.TRY && TRIAL); if (!AI) throw new No(503, "The helpers can't talk right now");
+    await calm(env.DB, "desk ask", 50, DAY, "Fifty questions a day is what they can think about for free. Try again tomorrow."); try { return { said: await ask({ ...env, DB: env.DB, SITE: env.SITE, AI }, who, text) }; } catch (e) { console.error(e); throw new No(503, /free thinking|No mind/.test(e.message) ? e.message : "It didn't answer. Ask again."); }
+  },
+  "POST hush": async ({ env, body }) => { await forgetTalk(env.DB, String(body.who || "")); return { said: [] }; },
+  "POST note": async ({ env, body }) => { const old = await mark(env.DB, "house") || [], t = String(body.text ?? "").replace(/\s+/g, " ").trim().slice(0, 200), house = body.off ? old.filter((x) => x !== t) : t && !old.includes(t) ? [...old, t].slice(-25) : old; await setMark(env.DB, "house", house); return { house }; },
   "GET alertkey": async ({ env }) => ({ key: (await identity(env.DB)).pub }),
   "POST alerts": async ({ env, body, soon }) => { const { endpoint, keys } = body.sub || {}; if (!known(endpoint, env.TRY) || String(endpoint).length > 900 || !/^[\w-]{80,100}$/.test(keys?.p256dh || "") || !/^[\w-]{16,40}$/.test(keys?.auth || "")) throw new No(400, "This browser can't take alerts");
     const id = await phone(env.DB, body.sub, null, "desk"); if (body.hello) { await run(env.DB, "INSERT INTO outbox (sub, say, made) VALUES (?, ?, ?)", id, JSON.stringify({ title: "Alerts are on", body: "You'll hear if Nod needs you, and how the day went at ten at night.", url: "/#now", tag: "hello" }), now()); soon(drain(env, 5, true)); } return { ok: true }; },

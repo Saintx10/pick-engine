@@ -34,6 +34,9 @@ CREATE TABLE IF NOT EXISTS problems (k TEXT PRIMARY KEY, said TEXT NOT NULL, pla
 -- The helpers (people/helpers.js): what each of them did, one line a day for the same thing. On a problem, `mark` is the release it came from, `state` how far the repair is.
 CREATE TABLE IF NOT EXISTS chores (day TEXT NOT NULL, who TEXT NOT NULL, what TEXT NOT NULL, how TEXT NOT NULL, n INTEGER NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (day, who, what)) WITHOUT ROWID;
 CREATE INDEX IF NOT EXISTS chores_at ON chores (at);
+-- What the owner and the helpers said to each other in the owner's app (people/talk.js). offers: the buttons under an answer
+CREATE TABLE IF NOT EXISTS words (id INTEGER PRIMARY KEY, who TEXT NOT NULL, mine INTEGER NOT NULL, text TEXT NOT NULL, offers TEXT, at INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS words_who ON words (who, id);
 CREATE TABLE IF NOT EXISTS desk (token TEXT PRIMARY KEY, phone TEXT NOT NULL, made INTEGER NOT NULL, seen INTEGER NOT NULL) WITHOUT ROWID;
 -- Groups (people/group.js): the room, who sits in it (gone: they left, and can only come back by the link), what was said. `kind` marks what the app itself says: made, in, out, name.
 CREATE TABLE IF NOT EXISTS rooms (id TEXT PRIMARY KEY, name TEXT NOT NULL, owner INTEGER, link TEXT NOT NULL UNIQUE, made INTEGER NOT NULL, pic TEXT, picat INTEGER, about TEXT, hush INTEGER NOT NULL DEFAULT 0) WITHOUT ROWID;
@@ -76,3 +79,7 @@ CREATE TABLE IF NOT EXISTS stars (user INTEGER NOT NULL, k TEXT NOT NULL, msg IN
 CREATE TABLE IF NOT EXISTS holds (chat TEXT PRIMARY KEY, msg INTEGER NOT NULL) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS fades (chat TEXT PRIMARY KEY, ms INTEGER NOT NULL) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS moves (token TEXT PRIMARY KEY, user INTEGER, data TEXT NOT NULL, made INTEGER NOT NULL) WITHOUT ROWID;
+-- looked for at every knock: without these the whole table is read each time
+CREATE INDEX IF NOT EXISTS msgs_till ON msgs (till) WHERE till IS NOT NULL;
+CREATE INDEX IF NOT EXISTS msgs_made ON msgs (made);
+CREATE INDEX IF NOT EXISTS tries_at ON tries (at);
