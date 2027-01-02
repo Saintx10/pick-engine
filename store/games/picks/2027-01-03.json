@@ -1,0 +1,335 @@
+{
+ "day": "2027-01-03",
+ "picks": [
+  {
+   "id": "401874395",
+   "sport": "gridiron",
+   "kickoff": "2027-01-03T01:30+01:00",
+   "league": "College Football",
+   "slug": "football/college-football",
+   "home": "LSU Tigers",
+   "away": "Iowa State Cyclones",
+   "side_h": "College Football:99",
+   "side_a": "College Football:66",
+   "short_h": "LSU",
+   "short_a": "Iowa State",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/ncaa/500/99.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/ncaa/500/66.png",
+   "bo": null,
+   "pick": "LSU to win",
+   "bet": "full.win.home",
+   "about": "win",
+   "market": {
+    "id": "219",
+    "line": "",
+    "pick": "Home"
+   },
+   "firm": true,
+   "odds": 1.34,
+   "odds_made": 1.34,
+   "why": [
+    "50 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:76881390",
+   "site_path": "USA/NCAA_Division_I,_FBS_Post_Season/LSU_Tigers_vs_Iowa_State_Cyclones/sr:match:76881390",
+   "claims": [
+    {
+     "bet": "full.win.home",
+     "say": "LSU to win",
+     "about": "win",
+     "market": [
+      "219",
+      "",
+      "Home"
+     ],
+     "odds": 1.34,
+     "weight": 326
+    },
+    {
+     "bet": "h1.win.home",
+     "say": "LSU to win the first half, draw no bet",
+     "about": "half handicap",
+     "market": [
+      "64",
+      "",
+      "Home"
+     ],
+     "odds": 1.43,
+     "weight": 370
+    },
+    {
+     "bet": "full.spread.home.-5.5",
+     "say": "LSU -5.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-5.5",
+      "Home (-5.5)"
+     ],
+     "odds": 1.73,
+     "weight": 575
+    },
+    {
+     "bet": "full.spread.home.-6.5",
+     "say": "LSU -6.5",
+     "about": "handicap",
+     "market": [
+      "223",
+      "hcp=-6.5",
+      "Home (-6.5)"
+     ],
+     "odds": 1.78,
+     "weight": 633
+    },
+    {
+     "bet": "h1.spread.home.-3.5",
+     "say": "LSU -3.5, first half",
+     "about": "half handicap",
+     "market": [
+      "66",
+      "hcp=-3.5",
+      "Home (-3.5)"
+     ],
+     "odds": 1.8,
+     "weight": 633
+    }
+   ],
+   "score": "34-19",
+   "half": null,
+   "sets": null,
+   "sides": [
+    {
+     "won": "7-5",
+     "home": "5-2",
+     "away": "2-3",
+     "last": [
+      "W",
+      "L",
+      "L",
+      "L",
+      "W"
+     ]
+    },
+    {
+     "won": "6-6",
+     "home": "6-1",
+     "away": "0-5",
+     "last": [
+      "W",
+      "L",
+      "W",
+      "L",
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-02T01:31+01:00"
+  },
+  {
+   "id": "401873158",
+   "sport": "gridiron",
+   "kickoff": "2027-01-03T02:00+01:00",
+   "league": "NFL",
+   "slug": "football/nfl",
+   "home": "Los Angeles Chargers",
+   "away": "Kansas City Chiefs",
+   "side_h": "NFL:24",
+   "side_a": "NFL:12",
+   "short_h": "Chargers",
+   "short_a": "Chiefs",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lac.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/kc.png",
+   "bo": null,
+   "pick": "Under 46.5 points",
+   "bet": "full.total.under.46.5",
+   "about": "total",
+   "market": {
+    "id": "225",
+    "line": "total=46.5",
+    "pick": "Under 46.5"
+   },
+   "firm": true,
+   "odds": 1.82,
+   "odds_made": 1.82,
+   "why": [
+    "Chiefs games average 38 points, fewer than most",
+    "42 of 64 similar games went this way"
+   ],
+   "against": [
+    "Bookmakers doubt it"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:71516232",
+   "site_path": "USA/NFL/Los_Angeles_Chargers_vs_Kansas_City_Chiefs/sr:match:71516232",
+   "claims": [
+    {
+     "bet": "full.win.away",
+     "say": "Chiefs to win",
+     "about": "win",
+     "market": [
+      "219",
+      "",
+      "Away"
+     ],
+     "odds": 1.26,
+     "weight": 398
+    },
+    {
+     "bet": "full.total.under.46.5",
+     "say": "Under 46.5 points",
+     "about": "total",
+     "market": [
+      "225",
+      "total=46.5",
+      "Under 46.5"
+     ],
+     "odds": 1.82,
+     "weight": 505
+    },
+    {
+     "bet": "full.total.under.45.5",
+     "say": "Under 45.5 points",
+     "about": "total",
+     "market": [
+      "225",
+      "total=45.5",
+      "Under 45.5"
+     ],
+     "odds": 1.77,
+     "weight": 548
+    },
+    {
+     "bet": "full.total.under.44.5",
+     "say": "Under 44.5 points",
+     "about": "total",
+     "market": [
+      "225",
+      "total=44.5",
+      "Under 44.5"
+     ],
+     "odds": 1.85,
+     "weight": 606
+    },
+    {
+     "bet": "h1.win.away",
+     "say": "Chiefs to win the first half, draw no bet",
+     "about": "half handicap",
+     "market": [
+      "64",
+      "",
+      "Away"
+     ],
+     "odds": 1.37,
+     "weight": 631
+    },
+    {
+     "bet": "h1.total.under.21.5",
+     "say": "Under 21.5 points, first half",
+     "about": "half total",
+     "market": [
+      "68",
+      "total=21.5",
+      "Under 21.5"
+     ],
+     "odds": 1.9,
+     "weight": 633
+    }
+   ],
+   "score": "14-22",
+   "half": null,
+   "sets": null,
+   "sides": [
+    {
+     "won": "3-12",
+     "home": "0-7",
+     "away": "3-5",
+     "last": [
+      "L",
+      "L",
+      "W",
+      "L",
+      "W"
+     ]
+    },
+    {
+     "won": "10-5",
+     "home": "6-1",
+     "away": "4-4",
+     "last": [
+      "L",
+      "W",
+      "L",
+      "L",
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Isaiah World",
+      "why": "out"
+     },
+     {
+      "name": "Daiyan Henley",
+      "why": "out"
+     },
+     {
+      "name": "Alec Ingold",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Brenen Thompson",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Trey Lance",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Rashawn Slater",
+      "why": "injured reserve"
+     }
+    ],
+    "a": [
+     {
+      "name": "Harrison Butker",
+      "why": "out"
+     },
+     {
+      "name": "Xavier Worthy",
+      "why": "out"
+     },
+     {
+      "name": "Bryson Eason",
+      "why": "out"
+     },
+     {
+      "name": "Omarr Norman-Lott",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Jadon Canady",
+      "why": "out"
+     },
+     {
+      "name": "Felix Anudike-Uzomah",
+      "why": "out"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-02T01:31+01:00"
+  }
+ ],
+ "made": "2027-01-02T01:30+01:00"
+}

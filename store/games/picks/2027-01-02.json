@@ -2379,7 +2379,7 @@
     "pick": "Over 18.5"
    },
    "firm": true,
-   "odds": 1.45,
+   "odds": 1.43,
    "odds_made": 1.43,
    "why": [
     "46 of 64 similar games went this way"
@@ -2398,7 +2398,7 @@
       "total=17.5",
       "Over 17.5"
      ],
-     "odds": 1.28,
+     "odds": 1.26,
      "weight": 288
     },
     {
@@ -2434,7 +2434,7 @@
       "total=18.5",
       "Over 18.5"
      ],
-     "odds": 1.45,
+     "odds": 1.43,
      "weight": 398
     },
     {
@@ -2458,7 +2458,7 @@
       "setnr=1|total=8.5",
       "Over 8.5"
      ],
-     "odds": 1.4,
+     "odds": 1.38,
      "weight": 421
     },
     {
@@ -2482,7 +2482,7 @@
       "total=19.5",
       "Over 19.5"
      ],
-     "odds": 1.65,
+     "odds": 1.63,
      "weight": 575
     },
     {
@@ -2506,7 +2506,7 @@
       "setnr=1",
       "Home"
      ],
-     "odds": 1.41,
+     "odds": 1.42,
      "weight": 631
     }
    ],
@@ -3109,7 +3109,7 @@
     "pick": "Over 18.5"
    },
    "firm": true,
-   "odds": 1.44,
+   "odds": 1.43,
    "odds_made": 1.4,
    "why": [
     "46 of 64 similar games went this way"
@@ -3128,7 +3128,7 @@
       "total=18.5",
       "Over 18.5"
      ],
-     "odds": 1.44,
+     "odds": 1.43,
      "weight": 421
     }
    ],
@@ -5082,7 +5082,7 @@
     "pick": "Away"
    },
    "firm": true,
-   "odds": 1.42,
+   "odds": 1.44,
    "odds_made": 1.48,
    "why": [
     "Mayo won 3 of the last 10",
@@ -5127,7 +5127,7 @@
       "",
       "Away"
      ],
-     "odds": 1.42,
+     "odds": 1.44,
      "weight": 375
     },
     {
@@ -5139,7 +5139,7 @@
       "setnr=1",
       "Away"
      ],
-     "odds": 1.52,
+     "odds": 1.53,
      "weight": 470
     }
    ],
@@ -6538,7 +6538,7 @@
       "hcp=-37.5",
       "Away (+37.5)"
      ],
-     "odds": 1.21,
+     "odds": 1.22,
      "weight": 34
     },
     {
@@ -6650,7 +6650,7 @@
       "hcp=-13.5",
       "Home (-13.5)"
      ],
-     "odds": 1.22,
+     "odds": 1.21,
      "weight": 356
     },
     {
@@ -7258,6 +7258,82 @@
    "result": null,
    "final": null,
    "made": "2027-01-02T00:01+01:00"
+  },
+  {
+   "id": "401874432",
+   "sport": "gridiron",
+   "kickoff": "2027-01-02T18:00+01:00",
+   "league": "College Football",
+   "slug": "football/college-football",
+   "home": "Wisconsin Badgers",
+   "away": "Oklahoma Sooners",
+   "side_h": "College Football:275",
+   "side_a": "College Football:201",
+   "short_h": "Wisconsin",
+   "short_a": "Oklahoma",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/ncaa/500/275.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/ncaa/500/201.png",
+   "bo": null,
+   "pick": "Wisconsin +6.5",
+   "bet": "full.spread.home.6.5",
+   "about": "handicap",
+   "market": {
+    "id": "223",
+    "line": "hcp=6.5",
+    "pick": "Home (+6.5)"
+   },
+   "firm": true,
+   "odds": 1.81,
+   "odds_made": 1.81,
+   "why": [
+    "Wisconsin won 7 of the last 10",
+    "Wisconsin rested 36 days, Oklahoma 35",
+    "46 of 64 similar games went this way"
+   ],
+   "against": [
+    "Oklahoma won 7 of the last 10",
+    "Bookmakers doubt it"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:76881464",
+   "site_path": "USA/NCAA_Division_I,_FBS_Post_Season/Wisconsin_Badgers_vs_Oklahoma_Sooners/sr:match:76881464",
+   "claims": [],
+   "score": "22-17",
+   "half": null,
+   "sets": null,
+   "sides": [
+    {
+     "won": "8-4",
+     "home": "6-0",
+     "away": "2-4",
+     "last": [
+      "L",
+      "W",
+      "L",
+      "W",
+      "W"
+     ]
+    },
+    {
+     "won": "8-4",
+     "home": "5-2",
+     "away": "3-2",
+     "last": [
+      "L",
+      "W",
+      "W",
+      "W",
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-02T01:31+01:00"
   },
   {
    "id": "604097",
@@ -8663,8 +8739,344 @@
    "result": null,
    "final": null,
    "made": "2027-01-02T00:01+01:00"
+  },
+  {
+   "id": "401874433",
+   "sport": "gridiron",
+   "kickoff": "2027-01-02T22:00+01:00",
+   "league": "College Football",
+   "slug": "football/college-football",
+   "home": "Louisiana Tech Bulldogs",
+   "away": "Memphis Tigers",
+   "side_h": "College Football:2348",
+   "side_a": "College Football:235",
+   "short_h": "Louisiana Tech",
+   "short_a": "Memphis",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/ncaa/500/2348.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/ncaa/500/235.png",
+   "bo": null,
+   "pick": "Over 53.5 points",
+   "bet": "full.total.over.53.5",
+   "about": "total",
+   "market": {
+    "id": "225",
+    "line": "total=53.5",
+    "pick": "Over 53.5"
+   },
+   "firm": true,
+   "odds": 1.75,
+   "odds_made": 1.75,
+   "why": [
+    "Memphis games average 67 points, more than most",
+    "44 of 64 similar games went this way"
+   ],
+   "against": [
+    "Louisiana Tech rested 29 days, Memphis 36",
+    "Bookmakers doubt it"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:76881386",
+   "site_path": "USA/NCAA_Division_I,_FBS_Post_Season/Louisiana_Tech_Bulldogs_vs_Memphis_Tigers/sr:match:76881386",
+   "claims": [
+    {
+     "bet": "full.total.over.53.5",
+     "say": "Over 53.5 points",
+     "about": "total",
+     "market": [
+      "225",
+      "total=53.5",
+      "Over 53.5"
+     ],
+     "odds": 1.75,
+     "weight": 529
+    },
+    {
+     "bet": "full.total.over.54.5",
+     "say": "Over 54.5 points",
+     "about": "total",
+     "market": [
+      "225",
+      "total=54.5",
+      "Over 54.5"
+     ],
+     "odds": 1.82,
+     "weight": 567
+    },
+    {
+     "bet": "full.total.over.55.5",
+     "say": "Over 55.5 points",
+     "about": "total",
+     "market": [
+      "225",
+      "total=55.5",
+      "Over 55.5"
+     ],
+     "odds": 1.96,
+     "weight": 640
+    },
+    {
+     "bet": "full.total.over.56.5",
+     "say": "Over 56.5 points",
+     "about": "total",
+     "market": [
+      "225",
+      "total=56.5",
+      "Over 56.5"
+     ],
+     "odds": 1.95,
+     "weight": 671
+    }
+   ],
+   "score": "32-37",
+   "half": null,
+   "sets": null,
+   "sides": [
+    {
+     "won": "9-4",
+     "home": "6-0",
+     "away": "3-4",
+     "last": [
+      "W",
+      "W",
+      "W",
+      "L",
+      "L"
+     ]
+    },
+    {
+     "won": "8-4",
+     "home": "5-1",
+     "away": "3-3",
+     "last": [
+      "W",
+      "W",
+      "W",
+      "L",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-02T01:31+01:00"
+  },
+  {
+   "id": "401873160",
+   "sport": "gridiron",
+   "kickoff": "2027-01-02T22:30+01:00",
+   "league": "NFL",
+   "slug": "football/nfl",
+   "home": "Jacksonville Jaguars",
+   "away": "Washington Commanders",
+   "side_h": "NFL:30",
+   "side_a": "NFL:28",
+   "short_h": "Jaguars",
+   "short_a": "Commanders",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/jax.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/wsh.png",
+   "bo": null,
+   "pick": "Jaguars to win",
+   "bet": "full.win.home",
+   "about": "win",
+   "market": {
+    "id": "219",
+    "line": "",
+    "pick": "Home"
+   },
+   "firm": true,
+   "odds": 1.33,
+   "odds_made": 1.33,
+   "why": [
+    "Jaguars won 7 of the last 10",
+    "Bookmakers agree",
+    "48 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:71516230",
+   "site_path": "USA/NFL/Jacksonville_Jaguars_vs_Washington_Commanders/sr:match:71516230",
+   "claims": [
+    {
+     "bet": "full.win.home",
+     "say": "Jaguars to win",
+     "about": "win",
+     "market": [
+      "219",
+      "",
+      "Home"
+     ],
+     "odds": 1.33,
+     "weight": 397
+    },
+    {
+     "bet": "h1.win.home",
+     "say": "Jaguars to win the first half, draw no bet",
+     "about": "half handicap",
+     "market": [
+      "64",
+      "",
+      "Home"
+     ],
+     "odds": 1.43,
+     "weight": 414
+    }
+   ],
+   "score": "28-16",
+   "half": null,
+   "sets": null,
+   "sides": [
+    {
+     "won": "11-4",
+     "home": "6-1",
+     "away": "5-3",
+     "last": [
+      "W",
+      "L",
+      "W",
+      "W",
+      "W"
+     ]
+    },
+    {
+     "won": "7-8",
+     "home": "4-4",
+     "away": "3-4",
+     "last": [
+      "W",
+      "L",
+      "W",
+      "L",
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Zach Durfee",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Wyatt Milum",
+      "why": "out"
+     },
+     {
+      "name": "Brian Thomas Jr.",
+      "why": "out"
+     },
+     {
+      "name": "Dennis Gardeck",
+      "why": "injured reserve"
+     }
+    ],
+    "a": [
+     {
+      "name": "Treylon Burks",
+      "why": "out"
+     },
+     {
+      "name": "Quan Martin",
+      "why": "out"
+     },
+     {
+      "name": "Percy Butler",
+      "why": "out"
+     },
+     {
+      "name": "Deatrich Wise Jr.",
+      "why": "injured reserve"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-02T01:31+01:00"
+  },
+  {
+   "id": "401923399",
+   "sport": "gridiron",
+   "kickoff": "2027-01-02T22:30+01:00",
+   "league": "College Football",
+   "slug": "football/college-football",
+   "home": "North Dakota State Bison",
+   "away": "Ohio Bobcats",
+   "side_h": "College Football:2449",
+   "side_a": "College Football:195",
+   "short_h": "N Dakota St",
+   "short_a": "Ohio",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/ncaa/500/2449.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/ncaa/500/195.png",
+   "bo": null,
+   "pick": "N Dakota St to win the first half, draw no bet",
+   "bet": "h1.win.home",
+   "about": "half handicap",
+   "market": {
+    "id": "64",
+    "line": "",
+    "pick": "Home"
+   },
+   "firm": true,
+   "odds": 1.31,
+   "odds_made": 1.31,
+   "why": [
+    "N Dakota St won 7 of the last 10",
+    "Bookmakers agree",
+    "N Dakota St rested 29 days, Ohio 36",
+    "41 of 64 similar games went this way"
+   ],
+   "against": [
+    "Ohio won 7 of the last 10"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:76881388",
+   "site_path": "USA/NCAA_Division_I,_FBS_Post_Season/North_Dakota_State_Bison_vs_Ohio_Bobcats/sr:match:76881388",
+   "claims": [],
+   "score": "27-19",
+   "half": [
+    "half-time",
+    17,
+    8
+   ],
+   "sets": null,
+   "sides": [
+    {
+     "won": "10-3",
+     "home": "6-0",
+     "away": "4-3",
+     "last": [
+      "W",
+      "W",
+      "W",
+      "W",
+      "L"
+     ]
+    },
+    {
+     "won": "8-4",
+     "home": "5-1",
+     "away": "3-3",
+     "last": [
+      "W",
+      "W",
+      "L",
+      "W",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-02T01:31+01:00"
   }
  ],
  "made": "2027-01-01T06:00+01:00",
- "priced": "2027-01-02T01:00+01:00"
+ "priced": "2027-01-02T01:30+01:00"
 }
