@@ -16,6 +16,8 @@ import json
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
+import numpy as np
+
 from . import every
 from . import markets as K
 from .collect import STORE
@@ -27,6 +29,12 @@ STEPS = (1.3, 1.45, 1.6, 1.8, 2, 2.3, 2.7, 3.3, 4.2, 6, 10, 20, 50, 1e9)        
 FIVE, BAND = 5, (1.5, 3.5)                                                            # Boom's own: prices a person would take one by one
 
 
+def sure(fair: np.ndarray, trust: np.ndarray) -> np.ndarray:
+    """What puts the brain's own claims in order, the surest first, for everything that is made from them. The brain decides what may be said about a match; which of those
+    is likeliest to land, the price before its cut knows better: on 18,743 old picks and on the first 1,290 live ones the brain's own sureness added nothing to it."""
+    return np.where((fair > 0) & (fair < 1), fair, trust)
+
+
 def pays(q: dict) -> float:
     """What comes back of each naira in the long run, if the site is right about the match"""
     return q["odds"] / q["fair"]
@@ -36,7 +44,7 @@ def find(sale: dict, chance, cat: dict, names: tuple, each: int = 2) -> list[dic
     """`sale`: (market, line, word) -> (price, the site's own chance before its cut). `chance`: how likely the brain finds it, or None"""
     steps = [{} for _ in STEPS]
     for k, (price, p) in sale.items():
-        if k[0] in every.SHY or price < STEPS[0] or not 0 < p < 1 or price * p > 1.1 or (c := chance(k)) is None or c < p:       # far more than fair is a mistake on the page, not a gift
+        if k[0] in every.SHY | {"14"} or price < STEPS[0] or not 0 < p < 1 or not .7 < price * p < 1.1 or (c := chance(k)) is None or c < p:       # far more than fair is a mistake on the page, not a gift; far less is no use to anybody
             continue
         at = steps[sum(price >= s for s in STEPS) - 1]
         if k[0] not in at or price * p > at[k[0]][0]:                                 # one answer to a question is enough

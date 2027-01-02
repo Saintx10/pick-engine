@@ -165,7 +165,7 @@ SHY = {"820001", "820002", "900053", "60100", "60101", "60110", "60180", "60181"
 
 
 def tidy(name: str, h: str, a: str) -> str:
-    name = re.sub(r"\b1x2\b|(?<!Handicap )\b3 Way\b|\bDNB\b|Over/Under|\bO/U\b| ?& ?|\bGG/NG\b|\bDC\b|^HT\b|tot max cons|win marg\b|Half ?time/full ?time", lambda m: {"1x2": "Result", "3 way": "Result", "dnb": "Draw no bet", "over/under": "Total", "o/u": "total", "tot max cons": "most in a row,", "gg/ng": "Both teams to score", "dc": "Double chance", "ht": "1st half -", "win marg": "winning margin"}.get(m[0].lower(), " and " if "&" in m[0] else "Half-time and full time"), name or "", flags=re.I)
+    name = re.sub(r"^HT/FT\b", "Half-time and full time", name or "", flags=re.I); name = re.sub(r"\b1x2\b|(?<!Handicap )\b3 Way\b|\bDNB\b|Over/Under|\bO/U\b| ?& ?|\bGG/NG\b|\bDC\b|^HT\b|tot max cons|win marg\b|Half ?time/full ?time", lambda m: {"1x2": "Result", "3 way": "Result", "dnb": "Draw no bet", "over/under": "Total", "o/u": "total", "tot max cons": "most in a row,", "gg/ng": "Both teams to score", "dc": "Double chance", "ht": "1st half -", "win marg": "winning margin"}.get(m[0].lower(), " and " if "&" in m[0] else "Half-time and full time"), name or "", flags=re.I)
     n = re.sub(r"competitor ?1('s)?|\bHome Team\b|\bHome\b", h, re.sub(r"competitor ?2('s)?|\bAway Team\b|\bAway\b", a, name or "", flags=re.I), flags=re.I)
     n = re.sub(r"\s*\((incl|including)\.? ?(OT|overtime)[^)]*\)|\s*\(OT and P\)|\s*\(?[23] ?-?way\)?$", "", n, flags=re.I); n = re.sub(r"(?<=Handicap) 2$", "", n, flags=re.I)
     return re.sub(r"\bx?th (goal|quarter|period|set|corner|booking)\b", r"1st \1", n, flags=re.I).strip()

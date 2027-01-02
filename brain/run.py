@@ -87,6 +87,7 @@ def think(fx: list[dict], m: pd.DataFrame, held: dict | None = None) -> list[dic
     whatif = {k: np.mean(v, 0) for k, v in whatif.items()}
     can = np.tile(earned(), (len(fx), 1))                            # only subjects it has proved itself on...
     price = np.array([[((r.get("site") or {}).get(C.SITE[s]) or (0,))[0] for s in C.NAMES] for r in fx], float)
+    fair = np.array([[((r.get("site") or {}).get(C.SITE[s]) or (0, 0))[1] for s in C.NAMES] for r in fx], float)
     may = can & (price >= FLOOR)                                     # ...and only bets really on sale, at a price worth taking
     priced = may.any(1)
     may[~priced] = can[~priced]
@@ -114,7 +115,7 @@ def think(fx: list[dict], m: pd.DataFrame, held: dict | None = None) -> list[dic
                     "pick": C.SAY[s].format(**name), "bet": s, "about": str(C.FAMILY[b]), "market": dict(zip(("id", "line", "pick"), C.SITE[s])),
                     "firm": bool(firm[i]), "score": f"{sc['full'][0]}-{sc['full'][1]}", "half": sc["part"], "odds": (o := ((r.get("site") or {}).get(C.SITE[s]) or (None,))[0]), "odds_made": o,
                     **argue(r, name, b, push, juries[:, i, b], i, whatif, who[i], m, [known.get(r["home"]), known.get(r["away"])], rnd[i].numpy()), "standing": [n for n, z in zip(C.NAMES, stands[i]) if z], "site_id": r.get("site_id"), "site_path": r.get("site_path"),
-                    "claims": claims(i, name, price, trust, stands & can & (trust > np.nan_to_num(U, nan=9.))), "clubs": {z: {q: k[q] for q in ("now", "manager", "in_charge_since", "how_they_play", "how_they_fare")} if (k := known.get(r[y])) and k["league"] == r["league"] else None for z, y in (("h", "home"), ("a", "away"))},
+                    "claims": claims(i, name, price, boom.sure(fair, trust), stands & can & (trust > np.nan_to_num(U, nan=9.))), "clubs": {z: {q: k[q] for q in ("now", "manager", "in_charge_since", "how_they_play", "how_they_fare")} if (k := known.get(r[y])) and k["league"] == r["league"] else None for z, y in (("h", "home"), ("a", "away"))},
                     "missing": who[i]["names"], "watch": who[i]["watch"],
                     "result": None, "final": None, "made": datetime.now(TZ).isoformat(timespec="minutes")})
     return out
@@ -318,6 +319,9 @@ def settle(day: str) -> int:
                     if corners is not None and len(corners) == e.get("ch", -1) + e.get("ca", -1):
                         x["k1" + s] = sum(z[1] == s and z[2] for z in corners)
                 rows.append((r, x))
+    for r in wait.values():                                          # long gone and nowhere to be found: it may have been moved
+        if r["result"] is None and not r.get("final") and now - pd.Timestamp(r["kickoff"]) > pd.Timedelta(hours=4) and all(r is not q for q, _ in rows) and (b := collect.get(f"{collect.ESPN}/{r['slug']}/scoreboard/{r['id']}")):
+            e = json.loads(b); n += tonight.moved(r, e.get("date"), (((e.get("competitions") or [{}])[0].get("status") or {}).get("type") or {}).get("state"))
     if rows:
         seen_ = look(pd.DataFrame([x for _, x in rows])); W, beside, marked = C.won(seen_), every.read(day), 0
         say = lambda w: None if w != w else "won" if w else "lost"

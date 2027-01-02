@@ -29,3 +29,8 @@ def test_five_a_day_one_from_a_match_and_they_stay(tmp_path, monkeypatch):
     side["7"]["b"][0]["fair"] = 1.0; side["0"]["b"][0] |= {"odds": 1.8, "r": "won"}; B.write(day, m); doc = B.read(day)["five"]
     assert [z["id"] for z in doc] == list("01234") and doc[0]["odds"] == 2.0 and doc[0]["last"] == 1.8 and doc[0]["result"] == "won"
     x = json.loads((tmp_path / "boom.json").read_text()); assert x["done"][0]["result"] == "won" and len(x["m"]) == 8 and "key" not in x["m"]["0"][0]
+
+
+def test_the_fair_chance_puts_claims_in_order_where_there_is_one():
+    import numpy as np
+    assert B.sure(np.array([.7, 0, 1.2]), np.array([.6, .55, .5])).tolist() == [.7, .55, .5]

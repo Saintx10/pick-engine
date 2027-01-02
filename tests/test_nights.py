@@ -46,3 +46,11 @@ def test_thinking_again_keeps_what_people_saved(monkeypatch, tmp_path):
     assert T.again("2026-12-30") == [("A v B", "old", "new")]
     p = T.read("2026-12-31")["picks"][0]
     assert p["bet"] == "new" and [c["bet"] for c in p["before"]] == ["old"]
+
+
+def test_a_match_that_was_moved_is_waited_for_or_given_back():
+    from brain.tonight import moved
+    r = lambda: {"kickoff": "2027-01-02T02:00+01:00", "result": None, "claims": [{"result": None}]}
+    a = r(); assert moved(a, "2027-01-02T21:00Z", "pre") and a["kickoff"] == "2027-01-02T22:00+01:00" and a["was_at"] == "2027-01-02T02:00+01:00" and a["result"] is None
+    b = r(); assert moved(b, "2027-01-04T21:00Z", "pre") and b["result"] == "void" and b["claims"][0]["result"] == "void" and b["kickoff"] == "2027-01-02T02:00+01:00"
+    assert not moved(r(), "2027-01-02T01:00Z", "pre") and not moved(r(), "2027-01-02T21:00Z", "in")

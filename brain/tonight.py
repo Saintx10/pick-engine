@@ -203,6 +203,9 @@ def think(sport: str, fx: list[dict], d: pd.DataFrame, held: dict | None = None)
     can = np.tile(S.earned(sport), (len(fx), 1)); may = can & (cost >= FLOOR) & ~np.isnan(U)      # it speaks only where it has a recent record to go by
     j, firm, stands = decide(voices, juries, U, may, may.any(1))
     trust, out, cat = np.concatenate([voices, juries]).min(0), [], json.loads(p.read_text())["markets"] if (p := G.HOLD / f"{sport}_markets.json").exists() else {}
+    fair = np.array([[(r["prices"].get(q["site"]) or (0, 0))[1] for q in claims] for r in fx], float); order = boom.sure(fair, trust)
+    best = np.where(may & stands & (trust > np.nan_to_num(U, nan=9.)), order, 0); there = best.max(1) > 0      # of all it stands behind here, the one likeliest to land
+    j, firm = np.where(there, best.argmax(1), j), firm | there
     for i, r in enumerate(fx):
         if held and r["id"] in held:
             j[i] = next(z for z, q in enumerate(claims) if q["key"] == held[r["id"]])
@@ -217,8 +220,8 @@ def think(sport: str, fx: list[dict], d: pd.DataFrame, held: dict | None = None)
                     "home": r["h"]["name"], "away": r["a"]["name"], "side_h": r["home"], "side_a": r["away"], "short_h": name["h"], "short_a": name["a"], "logo_h": r["h"].get("logo"), "logo_a": r["a"].get("logo"), "bo": int(r.get("bo") or 0) or None,
                     "pick": say(q, name), "bet": q["key"], "about": q["family"], "market": dict(zip(("id", "line", "pick"), q["site"])), "firm": bool(firm[i]), "odds": round(cost[i, b], 2), "odds_made": round(cost[i, b], 2),
                     **argue(sport, r, q, name, push, juries[:, i, b], H, W, kin[i], b), "site_id": r["site_id"], "site_path": r["site_path"],
-                    "claims": [{"bet": claims[k]["key"], "say": say(claims[k], name), "about": claims[k]["family"], "market": list(claims[k]["site"]), "odds": round(cost[i, k], 2), "weight": int(round(-1000 * np.log(trust[i, k])))}
-                               for k in pickable(trust[i], stands[i] & can[i] & (cost[i] > 1.05) & (trust[i] > np.nan_to_num(U[i], nan=9.)), claims)],
+                    "claims": [{"bet": claims[k]["key"], "say": say(claims[k], name), "about": claims[k]["family"], "market": list(claims[k]["site"]), "odds": round(cost[i, k], 2), "weight": int(round(-1000 * np.log(order[i, k])))}
+                               for k in pickable(order[i], stands[i] & can[i] & (cost[i] > 1.05) & (trust[i] > np.nan_to_num(U[i], nan=9.)), claims)],
                     "score": "-".join(map(str, (sc := MORE[r["id"]]["score"])["full"])), "half": sc.get("part"), "sets": sc.get("sets"),
                     "sides": [record(H, r["home"], r["comp"]), record(H, r["away"], r["comp"])], "missing": {"h": [], "a": []},
                     "result": None, "final": None, "made": datetime.now(TZ).isoformat(timespec="minutes")})
@@ -459,6 +462,21 @@ def again(day: str) -> list[tuple]:
     return out
 
 
+def moved(r: dict, when: str | None, state: str | None) -> bool:
+    """A match that didn't start when it should have, and has a new time. The same day: it is waited for. Another day: the stakes come back"""
+    if state != "pre" or not when:
+        return False
+    ko = pd.Timestamp(when).tz_convert(TZ)
+    if ko <= pd.Timestamp(r["kickoff"]) + pd.Timedelta(minutes=30):
+        return False
+    if ko.date() == pd.Timestamp(r["kickoff"]).date():
+        r["was_at"], r["kickoff"] = r.get("was_at") or r["kickoff"], ko.isoformat(timespec="minutes")
+    else:
+        for z in (r, *(r.get("claims") or []), *(r.get("before") or [])):
+            z["result"] = "void"
+    return True
+
+
 def settle(day: str) -> int:
     """What has finished: every claim, not only the picks."""
     doc, now, n = read(day), pd.Timestamp.now(tz=TZ), 0
@@ -475,6 +493,11 @@ def settle(day: str) -> int:
         lg = next(k for k, v in G.SPORTS[sport]["leagues"].items() if v[0] == slug)
         rows, _ = G.rows(get(f"{G.ESPN}/{slug}/scoreboard?dates={d}&limit=400{G.SPORTS[sport]['leagues'][lg][1]}"), sport, lg)
         got |= {x["id"]: x for x in rows}
+    for i, r in wait.items():                                                # long gone and not on its day's page: asked for by itself, it may have been moved
+        if (i not in got or got[i]["state"] == "pre") and now - pd.Timestamp(r["kickoff"]) > pd.Timedelta(hours=4) and r["sport"] != "tennis" and (b := get(f"{G.ESPN}/{r['slug']}/scoreboard/{i}")):
+            lg = next(k for k, v in G.SPORTS[r["sport"]]["leagues"].items() if v[0] == r["slug"]); e = json.loads(b)
+            got |= {x["id"]: x for x in G.rows(json.dumps({"events": [e]}), r["sport"], lg)[0]}
+            n += moved(r, e.get("date"), (((e.get("status") or (e.get("competitions") or [{}])[0].get("status")) or {}).get("type") or {}).get("state"))
     beside_ = every.read(day); marked = 0
     for i, r in wait.items():
         x = got.get(i)
