@@ -19,7 +19,7 @@ import * as Island from "./island.js";
 import { sorts } from "./tailor.js";
 import * as Mine from "./build.js";
 import { ticket } from "./ticket.js";
-import { worth, could, question, unfollow, turnOn } from "./alerts.js";
+import { worth, could, question, unfollow, turnOn, sweep } from "./alerts.js";
 import * as Nudge from "./nudge.js";
 import * as Party from "./party.js";
 import * as Year from "./newyear.js";
@@ -90,7 +90,7 @@ function draw(quiet) {
 // the bar: five places, and a light that slides to where you are. A mark: a message is waiting, or something there is new since you last looked
 const news = () => store.get("marks", []), ICON = { build: "tailor" };
 function places() {
-  const n = place(), e = $("#nav"), html = PLACES.map((x, i) => { const on = i === n, k = ICON[x.id] || x.id, new_ = (x.id === "people" && You.me?.mail) || (x.id === "build" && Rope.asked().length) || news().includes(x.id); return `<a href="#/${last[x.id] || x.has?.[0] || x.id}" data-place="${i}"${on && !inside ? ' aria-current="page"' : ""}${on ? ' class="here"' : ""}${new_ ? " data-new" : ""}>${icon[k + (on ? "On" : "")]}<span>${x.name}</span></a>`; }).join("");
+  const n = place(), e = $("#nav"), html = PLACES.map((x, i) => { const on = i === n, k = ICON[x.id] || x.id, new_ = (x.id === "people" && You.me?.mail) || (x.id === "build" && (Rope.asked().length || Rope.due().length)) || news().includes(x.id); return `<a href="#/${last[x.id] || x.has?.[0] || x.id}" data-place="${i}"${on && !inside ? ' aria-current="page"' : ""}${on ? ' class="here"' : ""}${new_ ? " data-new" : ""}>${icon[k + (on ? "On" : "")]}<span>${x.name}</span></a>`; }).join("");
   e.style.setProperty("--at", n); if (e.innerHTML !== html) e.innerHTML = html;
 }
 // the switch at the top of a place that holds more than one screen
@@ -229,6 +229,8 @@ document.addEventListener("click", (e) => { if (!e.target.closest("a[download]:n
 Climb.rope.me = () => You.me?.name; BASE.find((s) => s.id === "climb").load = () => Rope.load(); Rope.join({ draw: () => draw(true), here: () => key(), shut, badge, ask });
 You.join({ site: !inApp, draw: () => draw(true), load() { fill(); Rope.load().then(() => draw(true)).catch(() => {}); }, badge, sheet: open, ask, shut, welcome: () => setTimeout(() => ask(Nudge.welcome(install), "phone"), 900), board: () => board, here: () => key(), part(sel, html) { const e = $(sel); if (e) { e.innerHTML = html; drawn = ""; } } });
 let came = false; addEventListener("hashchange", () => { came = true; route(); });
+// the alerts on the phone that have been seen leave it: on opening Nod, on coming back to it, and after reading a conversation
+const swept = () => setTimeout(sweep, 2000); swept(); addEventListener("hashchange", () => { if (/^#\/(chat|group)\//.test(location.hash)) swept(); }); document.addEventListener("visibilitychange", () => { if (!document.hidden) swept(); });
 document.addEventListener("click", (e) => { if (e.target.closest("a[href^='#']")) tapped = true; }, true);      // forward by a tap starts at the top; back returns to where you were
 addEventListener("look", () => { drawn = ""; draw(true); });
 addEventListener("scroll", () => document.body.classList.toggle("moved", scrollY > 8), { passive: true });

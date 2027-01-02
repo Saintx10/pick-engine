@@ -38,7 +38,16 @@ export async function choose(kind, yes) { put({ [kind]: yes }); if (on()) try { 
 let who; export const renew = async () => { if (!on() || who === (me?.name || "")) return; try { await register(); who = me?.name || ""; } catch { /* next time */ } };
 export const endpoint = async () => (on() ? (await mine().catch(() => null))?.endpoint : undefined);
 // a slip that belongs to no profile (or a step of a climb) is followed by this phone itself
-export async function follow(sid, label = "") { try { const e = await endpoint(); if (e && sid) await api("watch", { sid, endpoint: e, label }); } catch { /* then without alerts for this one */ } }
+export async function follow(sid, label = "") { try { const e = await endpoint(); if (e && sid) { await api("watch", { sid, endpoint: e, label }); store.set("watched", [sid, ...store.get("watched", [])].slice(0, 20)); } } catch { /* then without alerts for this one */ } }
+// the alerts on the phone that have done their work go from its list as soon as Nod is open. Messages nobody has read yet stay
+const DONE = ["today", "call", "idea", "look", "crowd", "done", "night", "mine"]; let sweeping = false;
+export async function sweep() {
+  if (!can || sweeping || document.hidden) return; sweeping = true;
+  try {
+    const there = Phone.app ? null : await (await navigator.serviceWorker.getRegistration())?.getNotifications() || []; if (there && !there.length) return; const { read, wait } = me ? await api("shown") : { read: [], wait: [] };
+    if (there) there.filter((n) => !wait.includes(n.tag)).forEach((n) => n.close()); else for (const tag of [...DONE, ...read, ...store.get("watched", []).map((s) => `slip-${s}`)]) Phone.tell("clear", { tag });
+  } catch { /* the next time Nod is opened */ } finally { sweeping = false; }
+}
 export async function unfollow(sid) { try { const e = await endpoint(); if (e && sid) await api("watch", { sid, endpoint: e, off: true }); } catch { /* nothing lost */ } }
 
 /* ---------- on screen ---------- */

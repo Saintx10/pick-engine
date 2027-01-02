@@ -30,6 +30,16 @@ Climb.rope.strip = (c) => {
 // a climb in a group's conversation, as it stood when it was sent: [link, stake, odds, steps, landed, safe]
 export const card = ([k, stake, o, steps, won, safe]) => `${Climb.stairs(steps, won, "", `Step ${won + 1} of ${steps}`)}<b>${facts({ stake, odds: o, steps, safe })}</b>${/^[0-9a-f]{16}$/.test(k) ? `<a class="go_" href="#/c/${k}">See the climb</a>` : ""}`;
 const facts = (c) => `${nairaHTML(c.stake)} to ${nairaHTML(goal(c))} in ${plural(c.steps, "step")}`, at = (c) => { const f = far(c); return f.state === "on" ? `Step ${f.won + 1} is playing now` : f.won ? `${plural(f.won, "step")} landed, step ${f.won + 1} is next` : "It starts with step 1"; };
+// who has played the step that is on. You say it for yourself; the others see it at once
+const inn = (c) => c.people.filter((p) => p.in), early = (c) => c.rungs.at(-1)?.legs.every((l) => Date.parse(l.kickoff) > Date.now()), hour = (t) => new Date(t).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+export const due = () => (me ? get().climbs.filter((c) => !c.end && far(c).state === "on" && early(c) && inn(c).some((p) => p.name === me.name && !p.played)) : []);
+Climb.rope.alone = (c) => inn(c).length < 2; Climb.rope.due = (c) => due().some((x) => x.id === c.id);
+Climb.rope.who = (c) => {
+  const l = inn(c).sort((a, b) => (b.name === me?.name) - (a.name === me?.name) || (b.played || 0) - (a.played || 0)), done = l.filter((p) => p.played), mine = l[0]?.name === me?.name && l[0], open_ = early(c), wait = l.filter((p) => !p.played && p !== mine);
+  return `${mine && !mine.played && far(c).state === "on" ? `<button class="btn" data-do="climb-played" style="margin-top:.5rem">I've played it</button>` : ""}<h2 class="head">${done.length === l.length ? "Everybody has played it" : "Who has played it"}${done.length === l.length ? "" : `<span class="quiet">${done.length} of ${l.length}</span>`}</h2><ul class="panel rows who_">${l.slice(0, 8).map((p) => `<li><div class="row${p.played ? "" : " not_"}">${face(p.name)}<span class="grow"><b>${p === mine ? "You" : esc(p.name)}</b><small>${p.played ? `Played it at ${hour(p.played)}` : open_ ? "Not yet" : "Didn't say"}</small></span>${p.played ? (p === mine && open_ ? `<button class="link" data-do="climb-played" data-v="off">Undo</button>` : `<i aria-hidden="true">${icon.good}</i>`) : ""}</div></li>`).join("")}</ul>${l.length > 8 ? `<p class="quiet note" style="margin-top:.75rem">And ${l.length - 8} more.</p>` : ""}${open_ && wait.length ? `<button class="btn quiet" data-do="climb-poke" style="margin-top:.5rem">Remind ${wait.length === 1 ? esc(wait[0].name) : `the ${wait.length} who haven't`}</button>` : ""}`;
+};
+// it is for whoever started the climb to pick: what the others see until then
+Climb.rope.wait = (c, n) => `<section class="panel row wait_">${face(c.lead)}<span class="grow"><b>${esc(c.lead)} picks step ${n}</b><small>You see it here at once, with an alert, and the SportyBet code is ready for you.</small></span></section><button class="btn quiet" data-do="climb-poke" style="margin-top:.5rem">Remind ${esc(c.lead)}</button>`;
 // somebody wants you on their climb: yes or no
 export const invites = () => asked().map((c) => `<section class="panel invite_"><a class="by" href="#/u/${esc(c.lead)}">${face(c.lead)}<span><b>${esc(c.lead)}</b><small>wants to climb with you</small></span></a>${Climb.stairs(c.steps, far(c).won, "", at(c))}<p><b>${facts(c)}</b><small>${at(c)}</small></p><div class="acts"><button class="btn" data-do="climb-yes" data-v="${esc(c.id)}">Accept</button><button class="btn quiet" data-do="climb-no" data-v="${esc(c.id)}">Decline</button></div></section>`).join("");
 Climb.rope.invites = invites;
@@ -55,13 +65,15 @@ async function shared(c, to = []) {
 }
 const act = (path, c, more = {}) => once(path, async () => { const r = await api(path, { id: c.id, ...more }); if (r.climb) took(r.climb); return r; });
 Object.assign(Climb.rope, {
-  stake: (c, legs) => act("climb-stake", c, { n: c.rungs.length, legs }).then((r) => { if (r) { beat("climb"); toast("Good luck"); } }), undo: (c) => act("climb-undo", c), end: (c) => act("climb-end", c),
+  stake: (c, legs) => act("climb-stake", c, { n: c.rungs.length, legs, played: Climb.rope.alone(c) }).then((r) => { if (r) { beat("climb"); toast(Climb.rope.alone(c) ? "Good luck" : "Everybody can see it now"); } }), undo: (c) => act("climb-undo", c), end: (c) => act("climb-end", c),
   gone: (c) => once("gone", async () => { await api("climb-gone", { id: c.id }); last = ""; put({ climbs: get().climbs.filter((x) => x.id !== c.id) }); app.badge(); app.draw(); toast("Deleted"); }),
 });
 export const DOES = {
+  "climb-played"(e) { const c = Climb.current(); if (!c?.shared) return; act("climb-played", c, { n: c.rungs.length - 1, off: e.dataset.v === "off" }).then((r) => { if (r && e.dataset.v !== "off") toast("They can all see it. Good luck"); }); },
+  "climb-poke"() { const c = Climb.current(); if (c?.shared) once("poke", async () => { const { sent } = await api("climb-poke", { id: c.id }); toast(sent === 1 ? "Reminded" : `Reminded ${sent} people`); }); },
   "climb-with"() {
     const c = Climb.current(); if (!c || !need(() => { location.hash = "#/climb"; DOES["climb-with"](); })) return; const on = new Set((c.people || []).map((p) => p.name));
-    whom({ title: "Climb with", note: "One person, a few, or a whole group. Whoever says yes sees every step, and can stake the next one.", verb: "Ask", but: on, rooms: true, more: `<button class="btn quiet with" data-do="climb-link" style="margin-top:.5rem">${icon.share}Send a link instead</button>`,
+    whom({ title: "Climb with", note: "One person, a few, or a whole group. Whoever says yes sees every step you pick, and you all see who has played it.", verb: "Ask", but: on, rooms: true, more: `<button class="btn quiet with" data-do="climb-link" style="margin-top:.5rem">${icon.share}Send a link instead</button>`,
       async go(all) { const rooms = all.filter((x) => x[0] === "#").map((x) => x.slice(1)), to = all.filter((x) => x[0] !== "#"); let r = await shared(c, to); if (rooms.length) { took(r.climb); r = { ...r, ...await api("climb-room", { id: r.climb.id, rooms }) }; if (!to.length) { took(r.climb); app.shut(); toast(rooms.length === 1 ? "It's in the group" : `It's in ${rooms.length} groups`); return; } r.sent = all.length; } if (r.climb) took(r.climb); app.shut(); toast(r.note || (all.length === 1 ? `Asked ${to[0]}` : `Asked ${r.sent}`)); if (Alerts.could()) setTimeout(() => app.ask?.(Alerts.question()), 900); } });
   },
   "climb-link": (e) => once("link", async () => { const c = Climb.current(); if (!c) return; e.disabled = true; try { const r = await shared(c); took(r.climb); app.shut(); await share("Climb with me on Nod", `Climb with me: ${naira_(c.stake)} to ${naira_(goal(c))}, step by step. We both see every step land.`, link(r.climb)); } finally { e.disabled = false; } }),

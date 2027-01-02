@@ -55,6 +55,8 @@ CREATE TABLE IF NOT EXISTS olds (key TEXT PRIMARY KEY, user INTEGER NOT NULL, ma
 CREATE TABLE IF NOT EXISTS climbs (id TEXT PRIMARY KEY, lead INTEGER NOT NULL, link TEXT NOT NULL UNIQUE, data TEXT NOT NULL, made INTEGER NOT NULL, changed INTEGER NOT NULL) WITHOUT ROWID;
 CREATE INDEX IF NOT EXISTS climbs_changed ON climbs (changed);
 CREATE TABLE IF NOT EXISTS mates (climb TEXT NOT NULL, user INTEGER NOT NULL, state TEXT NOT NULL, made INTEGER NOT NULL, shut INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (climb, user)) WITHOUT ROWID;
+-- Who has played which step (`n`: its place in the climb, from 0), and when they said so.
+CREATE TABLE IF NOT EXISTS plays (climb TEXT NOT NULL, n INTEGER NOT NULL, user INTEGER NOT NULL, made INTEGER NOT NULL, PRIMARY KEY (climb, n, user)) WITHOUT ROWID;
 CREATE INDEX IF NOT EXISTS mates_user ON mates (user);
 -- Call the score (people/calls.js): the day's five matches with Nod's own score and how they ended; what people said, and the points it brought.
 CREATE TABLE IF NOT EXISTS fives (day TEXT PRIMARY KEY, games TEXT NOT NULL) WITHOUT ROWID;

@@ -73,7 +73,7 @@ def main():
             if m: x = [int(v) for v in m.groups()]; adb("shell", "input", "tap", str((x[0] + x[2]) // 2), str((x[1] + x[3]) // 2)); time.sleep(4); print("answered:", bob.get(f"{HOST}/api/chat/{ANN}").json()["said"][-1]["text"])
         else: print("no Answer button seen")
         # a tap on an alert opens the conversation; a link of Nod's own opens it too
-        adb("shell", "cmd", "statusbar", "collapse"); adb("shell", "am", "start", "-W", "-a", "android.intent.action.VIEW", "-d", f"'{HOST}/#/chat/{BOB}'", "app.nod"); p = Page(); p.until("document.querySelector('#said .say')"); time.sleep(2); snap("chat"); print("opened", p("location.hash"))
+        adb("shell", "cmd", "statusbar", "collapse"); adb("shell", "am", "start", "-W", "-a", "android.intent.action.VIEW", "-d", f"'{HOST}/#/chat/{BOB}'", "app.nod"); p = Page(); p.until("document.querySelector('#said .say')"); time.sleep(2); snap("chat"); print("opened", p("location.hash")); time.sleep(5); left = adb("shell", "cmd", "notification", "list"); print("alerts left after reading:", [x for x in left.split() if "app.nod" in x]); assert "|app.nod|" not in left, "what was read is still on the phone"
         # the keyboard leaves the box where it can be seen
         b = json.loads(p("JSON.stringify(document.querySelector('#text').getBoundingClientRect())")); k = p("devicePixelRatio"); adb("shell", "input", "tap", str(int((b["x"] + 60) * k)), str(int((b["y"] + 15) * k + 130))); time.sleep(3); snap("keyboard"); print("height with the keyboard", p("innerHeight"))
         # somebody moving in from the browser arrives signed in, with their things

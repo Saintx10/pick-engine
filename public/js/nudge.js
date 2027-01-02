@@ -32,7 +32,7 @@ const NEWS = 11; export const known = () => store.set("news", NEWS);
 export function news() {
   if (store.get("news", 0) >= NEWS) return ""; known(); spoke();
   store.set("marks", ["build"]);
-  return `${shut}<h1>New in Nod</h1>${why([["today", "A new look", "The sun comes up wherever you are in Nod. The little moon reaches the front when the One Fifty starts"], ["slips", "A SportyBet code for any slip", "Tap it, and the whole slip opens on SportyBet"], ["climb", "Your climb, your way", "Choose how many matches and what each pays. Swap a pick, take one off, add your own"], ["people", "Climb with a whole group", "Send your climb to a group and whoever wants to gets on"], ["swap", "Refresh", "Pull any page down, or tap the two arrows at the top"]])}<button class="btn" data-do="shut">Let me see</button><div class="links"><button class="link" data-do="guide">Show me round</button></div>`;
+  return `${shut}<h1>New in Nod</h1>${why([["today", "A new look", "The sun comes up wherever you are in Nod. The little moon reaches the front when the One Fifty starts"], ["slips", "A SportyBet code for any slip", "Tap it, and the whole slip opens on SportyBet"], ["climb", "Your climb, your way", "Choose how many matches and what each pays. Swap a pick, take one off, add your own"], ["people", "Climb with a whole group", "You pick each step, and you all see who has played it"], ["swap", "Refresh", "Pull any page down, or tap the two arrows at the top"]])}<button class="btn" data-do="shut">Let me see</button><div class="links"><button class="link" data-do="guide">Show me round</button></div>`;
 }
 
 /* ---------- when ---------- */

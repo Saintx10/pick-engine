@@ -1,4 +1,4 @@
-// CLIMBS TOGETHER: one climb, any number of people, each of them seeing every step. Whoever started it leads; anyone who is in may stake the next step.
+// CLIMBS TOGETHER: one climb, any number of people, each of them seeing every step. Whoever started it picks each step; everybody on it sees it at once, plays it, and says so.
 // Nobody is in until they say yes. A step is always built from Nod's own card; steps taken before it was shared come from the phone, and their results are read again here.
 import { faded, far, goal, naira_, verdict } from "../public/js/ladder.js";
 import { file, news, tell } from "./alerts.js";
@@ -37,8 +37,8 @@ export const open = (db) => all(db, "SELECT id, lead, data FROM climbs WHERE cha
 
 /* ---------- as a phone sees it ---------- */
 async function shape(env, rows, me) {
-  if (!rows.length) return []; await settleClimbs(env, rows); const who = await all(env.DB, "SELECT m.climb, m.user, m.state, u.name FROM mates m JOIN users u ON u.id = m.user WHERE m.climb IN (SELECT value FROM json_each(?)) AND m.state IN ('in', 'asked') ORDER BY m.made", JSON.stringify(rows.map((r) => r.id))), names = new Map(who.map((x) => [x.user, x.name]));
-  return rows.map((r) => { const { end, ...d } = JSON.parse(r.data), l = who.filter((x) => x.climb === r.id); return { ...d, id: r.id, shared: 1, link: r.link, lead: names.get(r.lead) || "", own: r.lead === me, rungs: d.rungs.map((s) => ({ ...s, by: names.get(s.by) || "" })), people: l.map((x) => ({ name: x.name, in: x.state === "in" ? 1 : 0 })), ...(end === "stopped" || r.shut ? { end: end || ({ fell: "fell", top: "top" })[far(d).state] || "stopped" } : {}) }; });
+  if (!rows.length) return []; await settleClimbs(env, rows); const who = await all(env.DB, "SELECT m.climb, m.user, m.state, u.name, (SELECT p.made FROM plays p JOIN climbs c ON c.id = p.climb WHERE p.climb = m.climb AND p.user = m.user AND p.n = json_array_length(c.data, '$.rungs') - 1) played FROM mates m JOIN users u ON u.id = m.user WHERE m.climb IN (SELECT value FROM json_each(?)) AND m.state IN ('in', 'asked') ORDER BY m.made", JSON.stringify(rows.map((r) => r.id))), names = new Map(who.map((x) => [x.user, x.name]));
+  return rows.map((r) => { const { end, ...d } = JSON.parse(r.data), l = who.filter((x) => x.climb === r.id); return { ...d, id: r.id, shared: 1, link: r.link, lead: names.get(r.lead) || "", own: r.lead === me, rungs: d.rungs.map((s) => ({ ...s, by: names.get(s.by) || "" })), people: l.map((x) => ({ name: x.name, in: x.state === "in" ? 1 : 0, ...(x.played ? { played: x.played } : {}) })), ...(end === "stopped" || r.shut ? { end: end || ({ fell: "fell", top: "top" })[far(d).state] || "stopped" } : {}) }; });
 }
 const ROW = "c.id, c.lead, c.link, c.data, c.made, m.state, m.shut FROM climbs c JOIN mates m ON m.climb = c.id AND m.user = ?1";
 export const seat = (db, id, me) => (/^[0-9a-f]{10}$/.test(id || "") ? one(db, `SELECT ${ROW} WHERE c.id = ?2`, me, id) : null);
@@ -54,13 +54,16 @@ export async function look(env, r) { await settleClimbs(env, [r]); const { end, 
 export async function begin(env, me, d) {
   const was = d.rungs.map((r) => r.legs.map((l) => { const x = [l.result, l.final]; delete l.result; delete l.final; return x; })); await read(env, [d]);
   d.rungs.forEach((r, i) => { r.by = me; r.legs.forEach((l, j) => { if (!l.result && was[i][j][0]) { [l.result, l.final] = was[i][j]; } }); });
-  const id = hex(5), t = now(); await env.DB.batch([env.DB.prepare("INSERT INTO climbs (id, lead, link, data, made, changed) VALUES (?, ?, ?, ?, ?, ?)").bind(id, me, hex(8), JSON.stringify(d), t, t), env.DB.prepare("INSERT INTO mates (climb, user, state, made) VALUES (?, ?, 'in', ?)").bind(id, me, t)]); return id;
+  const id = hex(5), t = now(); await env.DB.batch([env.DB.prepare("INSERT INTO climbs (id, lead, link, data, made, changed) VALUES (?, ?, ?, ?, ?, ?)").bind(id, me, hex(8), JSON.stringify(d), t, t), env.DB.prepare("INSERT INTO mates (climb, user, state, made) VALUES (?, ?, 'in', ?)").bind(id, me, t), ...(d.rungs.length ? [played(env.DB, id, d.rungs.length - 1, me)] : [])]); return id;
 }
+// somebody has played step `n`, or hasn't after all
+export const played = (db, id, n, me) => db.prepare("INSERT INTO plays (climb, n, user, made) VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING").bind(id, n, me, now());
+export const crew = (db, id, n) => all(db, "SELECT m.user, p.made played FROM mates m LEFT JOIN plays p ON p.climb = m.climb AND p.n = ?2 AND p.user = m.user WHERE m.climb = ?1 AND m.state = 'in'", id, n);
 export const people = async (db, id) => (await one(db, "SELECT count(*) n FROM mates WHERE climb = ? AND state IN ('in', 'asked')", id)).n;
 export const saying = (d) => { const f = far(d); return `${naira_(d.stake)} to ${naira_(goal(d))} in ${d.steps} ${d.steps === 1 ? "step" : "steps"}, now on step ${Math.min(d.steps, f.won + 1)}.`; };
 export const put = (db, id, me, state) => run(db, "INSERT INTO mates (climb, user, state, made) VALUES (?, ?, ?, ?) ON CONFLICT (climb, user) DO UPDATE SET state = excluded.state, shut = 0", id, me, state, now());
 export async function others(env, id, me, say) { for (const m of await members(env.DB, id)) if (m.user !== me) await tell(env, m.user, "people", { ref: `climb-${id}`, url: `/#/climb/${id}`, ...say }); }
 // changed only if nobody else changed it in the meantime
 export const change = async (db, r, d) => !!(await run(db, "UPDATE climbs SET data = ?, changed = ? WHERE id = ? AND data = ?", JSON.stringify(d), now(), r.id, r.data)).meta.changes;
-export const FORGET = ["DELETE FROM mates WHERE user = ?1 OR climb IN (SELECT id FROM climbs WHERE lead = ?1)", "DELETE FROM climbs WHERE lead = ?1"];
-export const OLD = ["DELETE FROM climbs WHERE changed < ?1 - 7776000000", "DELETE FROM mates WHERE climb NOT IN (SELECT id FROM climbs) OR ?1 < 0"];
+export const FORGET = ["DELETE FROM plays WHERE user = ?1 OR climb IN (SELECT id FROM climbs WHERE lead = ?1)", "DELETE FROM mates WHERE user = ?1 OR climb IN (SELECT id FROM climbs WHERE lead = ?1)", "DELETE FROM climbs WHERE lead = ?1"];
+export const OLD = ["DELETE FROM climbs WHERE changed < ?1 - 7776000000", "DELETE FROM mates WHERE climb NOT IN (SELECT id FROM climbs) OR ?1 < 0", "DELETE FROM plays WHERE climb NOT IN (SELECT id FROM climbs) OR ?1 < 0"];
