@@ -53,7 +53,7 @@ export function judge(bet, f) {
 
 /* ---------- the other sports ---------- */
 // one game on ESPN's page -> the score of each part, how much of it has gone, and what the clock says. [home, away] as our pick names them.
-const LONG = { "basketball/nba": 12, "basketball/wnba": 10, "football/nfl": 15, "football/college-football": 15, "hockey/nhl": 20 }, PARTS = { basketball: 4, gridiron: 4, hockey: 3, tennis: 5 };
+const LONG = { "basketball/nba": 12, "football/nfl": 15, "football/college-football": 15, "hockey/nhl": 20 }, PARTS = { basketball: 4, gridiron: 4, hockey: 3, tennis: 5 };
 export function game(c, p, status) {
   const s = c.status || status, two = [...c.competitors].sort((a) => (a.homeAway === "home" ? -1 : 1)), id = (x) => String(x.team?.id || x.id); if (p.side_h && !p.side_h.endsWith(`:${id(two[0])}`)) two.reverse();
   const n = PARTS[p.sport], per = two.map((x) => (x.linescores || []).map((l) => +(l.value ?? l.displayValue) || 0)), sum = (x, k) => x.slice(0, k).reduce((a, b) => a + b, 0), at = s.period || 1, half = s.type.name === "STATUS_HALFTIME";

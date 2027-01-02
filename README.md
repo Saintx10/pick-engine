@@ -5,7 +5,7 @@ Live at https://nodpicks.pages.dev (Cloudflare Pages: `public/`, with `functions
 The app (`public/`) and the brain behind it (`brain/`). The brain picks; the app only shows and arranges what the brain said.
 
 Football: one pick for every match in the top 11 leagues, MLS, Argentina, Brazil, Mexico, the European cups and the national teams.
-And, thought about the same way: basketball (NBA, WNBA), hockey (NHL), American football (NFL, college), tennis (ATP, WTA) and rugby (URC, Premiership, Top 14, Super Rugby, the cups, Six Nations and tests).
+And, thought about the same way: basketball (NBA), hockey (NHL), American football (NFL, college), tennis (ATP) and rugby (URC, Premiership, Top 14, Super Rugby, the cups, Six Nations and tests). Men's competitions only, in every sport.
 Free data only. It runs by itself. It argues its way to a pick; it does not hand out percentages.
 
 | Step | File | What it does |

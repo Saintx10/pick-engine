@@ -23,16 +23,17 @@ from .collect import RAW, STORE, TROUBLE, get
 
 HOLD = STORE / "games"
 ESPN, CORE = "https://site.api.espn.com/apis/site/v2/sports", "https://sports.core.api.espn.com/v2/sports"
+# Men's competitions only, in every sport: that is what Nod is about.
 # sport -> how many periods, the site's number for it, and its leagues: name -> (address, extra, first season held, first season with prices)
 SPORTS = {
-    "basketball": {"name": "Basketball", "periods": 4, "site": 2, "leagues": {"NBA": ("basketball/nba", "", 2001, 2015), "WNBA": ("basketball/wnba", "", 2003, 2018)}},
+    "basketball": {"name": "Basketball", "periods": 4, "site": 2, "leagues": {"NBA": ("basketball/nba", "", 2001, 2015)}},
     "hockey": {"name": "Ice hockey", "periods": 3, "site": 4, "leagues": {"NHL": ("hockey/nhl", "", 2001, 2018)}},
     "gridiron": {"name": "American football", "periods": 4, "site": 16, "leagues": {"NFL": ("football/nfl", "", 2001, 2099), "College Football": ("football/college-football", "&groups=80", 2003, 2016)}},
-    "tennis": {"name": "Tennis", "periods": 5, "site": 5, "leagues": {"ATP": ("tennis/atp", "", 2009, 2099), "WTA": ("tennis/wta", "", 2009, 2099)}},
+    "tennis": {"name": "Tennis", "periods": 5, "site": 5, "leagues": {"ATP": ("tennis/atp", "", 2009, 2099)}},
     "rugby": {"name": "Rugby", "periods": 2, "site": 12, "leagues": {n: (f"rugby/{i}", "", y, 2099) for n, i, y in (("URC", 270557, 2008), ("Premiership", 267979, 2000), ("Top 14", 270559, 2008), ("Super Rugby", 242041, 2000),
               ("Champions Cup", 271937, 2008), ("Challenge Cup", 272073, 2008), ("Six Nations", 180659, 2000), ("Rugby Championship", 244293, 2012), ("World Cup", 164205, 2003), ("Test Match", 289234, 2012))}},
 }
-SITE_NAMES = {"basketball": r"^USA/(NBA|WNBA)\b", "hockey": r"^USA/NHL\b", "gridiron": r"^USA/(NFL|NCAA Division I, FBS)", "tennis": r"^(ATP|WTA|United Cup|Australian Open|French Open|Wimbledon|US Open|Grand Slam)",
+SITE_NAMES = {"basketball": r"^USA/NBA\b", "hockey": r"^USA/NHL\b", "gridiron": r"^USA/(NFL|NCAA Division I, FBS)", "tennis": r"^(ATP|United Cup|Australian Open|French Open|Wimbledon|US Open|Grand Slam)",
               "rugby": r"^Rugby Union/(?!.*(Women|U20|U21))(United Rugby Championship|English Premiership|Premiership|Top 14|Super Rugby|Six Nations|.*Champions Cup|.*Challenge Cup|.*Rugby Championship|.*World Cup|.*Nations Championship|.*International)"}
 SAW = {"rebounds": "reb", "assists": "ast", "fieldGoalsAttempted": "fga", "fieldGoalsMade": "fgm", "freeThrowsAttempted": "fta", "freeThrowsMade": "ftm", "threePointFieldGoalsAttempted": "tpa", "threePointFieldGoalsMade": "tpm", "saves": "sav"}
 COLS = ["id", "ko", "comp", "season", "post", "neutral", "home", "away", "hs", "as", "bo", "quit"] + [f"p{i}{s}" for i in range(1, 6) for s in "ha"] + [f"{k}{s}" for k in SAW.values() for s in "ha"]
@@ -63,8 +64,7 @@ def rows(b: bytes | None, sport: str, league: str) -> tuple[list[dict], dict]:
     out, who = [], {}
     for e in (json.loads(b) if b else {}).get("events") or []:
         if sport == "tennis":
-            tour = {"ATP": "mens", "WTA": "womens"}[league]
-            comps = [(c, g["grouping"]["slug"]) for g in e.get("groupings") or [] for c in g.get("competitions") or [] if g["grouping"]["slug"] == f"{tour}-singles"]
+            comps = [(c, g["grouping"]["slug"]) for g in e.get("groupings") or [] for c in g.get("competitions") or [] if g["grouping"]["slug"] == "mens-singles"]
         else:
             if sport != "rugby" and (e.get("season") or {}).get("type") not in (2, 3):         # warm-up games and all-star nights mean nothing
                 continue

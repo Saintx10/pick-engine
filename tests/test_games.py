@@ -161,3 +161,17 @@ def test_a_cup_keeps_company_with_cups_and_a_draw_loses_a_win():
     assert S.kind("rugby", "Six Nations") == S.kind("rugby", "Champions Cup") != S.kind("rugby", "URC") == "URC" and S.kind("tennis", "ATP 9", 5) == "ATP5" and S.kind("hockey", "NHL") == "NHL"
     w = dict(zip([c["key"] for c in S.CLAIMS["rugby"]], S.won({"full": np.array([[20., 20.]])}, "rugby")[0]))
     assert w["full.spread.home.-0.5"] == 0 and w["full.spread.away.0.5"] == 1 and np.isnan(w["full.win.home"]) and w["full.spread.home.7.5"] == 1
+
+
+def test_mens_competitions_only():
+    """Nod is about men's sport: no league, no name on the site and no tennis draw of the other kind ever comes in again."""
+    from brain import games as G
+    import json, re
+    for sport, s in G.SPORTS.items():
+        assert not [n for n, v in s["leagues"].items() if re.search(r"\bW(TA|NBA|SL)\b|women|nwsl", f"{n} {v[0]}", re.I)], sport
+    for name in ("WTA/Hobart, Singles", "USA/WNBA", "Rugby Union/Six Nations Women"):
+        assert not any(re.search(p, name) for p in G.SITE_NAMES.values()), name
+    def side(i, where): return {"homeAway": where, "id": i, "athlete": {"displayName": f"Player {i}"}, "linescores": [{"value": 6}]}
+    game = lambda i: {"id": str(i), "date": "2027-01-02T10:00Z", "status": {"type": {"state": "pre", "name": "STATUS_SCHEDULED"}}, "competitors": [side(str(i * 10), "home"), side(str(i * 10 + 1), "away")]}
+    page = {"events": [{"id": "1-2027", "date": "2027-01-02T10:00Z", "name": "A tournament", "groupings": [{"grouping": {"slug": "mens-singles"}, "competitions": [game(1)]}, {"grouping": {"slug": "womens-singles"}, "competitions": [game(2)]}]}]}
+    assert [r["id"] for r in G.rows(json.dumps(page).encode(), "tennis", "ATP")[0]] == ["1"]
