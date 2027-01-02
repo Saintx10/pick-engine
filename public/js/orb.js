@@ -39,7 +39,8 @@ export function Orb(canvas, tone = "wait", calm = false) {
       const [x, y, z] = shape.at(q, t), X = x * cy + z * sy, Z0 = z * cy - x * sy, Y = shape.flat ? y * cp : y * cp - Z0 * sp, Z = shape.flat ? z : Z0 * cp + y * sp, a = Math.min(.99, shape.light(X, Y, Z, q, t)); if (a <= .02) continue;
       const h = shape.hue ? shape.hue(X, Y, Z, q) : (Y + 1) / 2; by[(Math.min(2, Math.max(0, h * 3)) | 0) * 8 + ((a * 8) | 0)].push(c + X * R, c + Y * R, .8 + (Math.max(-1, Math.min(1, Z)) + 1) * .55);
     }
-    by.forEach((b, i) => { if (!b.length) return; const k = (i >> 3) / 2 * two; g.fillStyle = `rgb(${rgb.map((v, j) => Math.round(v + (TONE.two[j] - v) * k)).join()})`; g.globalAlpha = (i % 8 + .8) / 8; g.beginPath(); for (let j = 0; j < b.length; j += 3) g.rect(b[j], b[j + 1], b[j + 2], b[j + 2]); g.fill(); }); g.globalAlpha = 1; if (kick) moon(t, col);
+    by.forEach((b, i) => { if (!b.length) return; const k = (i >> 3) / 2 * two; g.fillStyle = `rgb(${rgb.map((v, j) => Math.round(v + (TONE.two[j] - v) * k)).join()})`; g.globalAlpha = (i % 8 + .8) / 8; for (let j = 0; j < b.length; j += 3) g.fillRect(b[j], b[j + 1], b[j + 2], b[j + 2]); });      // one by one: hundreds of them as one shape is heavy work for a phone's graphics
+    g.globalAlpha = 1; if (kick) moon(t, col);
     if (!calm || p < 1) raf = requestAnimationFrame(frame);
   }
   // THE MOON: it comes in from the left over the last twelve hours and is at the front when the match starts; while it is played it goes round, and when it is over it rests there
