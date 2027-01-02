@@ -39,7 +39,7 @@ export async function postman(env, t) {
 export async function doctor(env, release, t) {
   const l = await all(env.DB, "SELECT k, said, place, phone, n, last, mark, state FROM problems ORDER BY last DESC LIMIT 60"), cured = l.filter((p) => (p.mark && release && p.mark !== release && t - p.last > 2 * HOUR) || t - p.last > 2 * DAY);
   for (const p of cured) { await run(env.DB, "DELETE FROM problems WHERE k = ?", p.k); await did(env.DB, "doctor", `Cleared "${p.said.slice(0, 90)}". It hasn't come back`, "fine", t); }
-  return l.filter((p) => !cured.includes(p) && !p.state && p.place !== "the owner" && (!p.mark || p.mark === release));
+  return l.filter((p) => !cured.includes(p) && !p.state && p.place !== "the owner" && p.mark && p.mark === release);       // from a release nobody can name any more: it clears by itself or comes back
 }
 
 /* ---------- Mender ---------- */

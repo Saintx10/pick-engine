@@ -16,7 +16,7 @@ test("Postman: old alerts go, and a win is congratulated once, kindly", async ()
 });
 test("Doctor: a fault from an older release that stays away is cleared; a new one goes to Mender", async () => {
   const { m, DB } = fresh(), put = (k, mark, last, state = null) => m.prepare("INSERT INTO problems (k, said, place, phone, n, first, last, mark, state) VALUES (?, 'x is not defined', 'guide.js:1', 'Android', 1, 1, ?, ?, ?)").run(k, last, mark, state);
-  put("old", "n1", T - 3 * HOUR); put("just", "n1", T - HOUR); put("new", "n2", T - HOUR); put("asked", "n2", T - HOUR, "asked"); put("ancient", "n2", T - 50 * HOUR); const l = await doctor({ DB }, "n2", T); assert.deepEqual(l.map((p) => p.k), ["new"]); assert.deepEqual(m.prepare("SELECT k FROM problems ORDER BY k").all().map((x) => x.k), ["asked", "just", "new"]);
+  put("old", "n1", T - 3 * HOUR); put("just", "n1", T - HOUR); put("new", "n2", T - HOUR); put("asked", "n2", T - HOUR, "asked"); put("nameless", null, T - HOUR); put("ancient", "n2", T - 50 * HOUR); const l = await doctor({ DB }, "n2", T); assert.deepEqual(l.map((p) => p.k), ["new"]); assert.deepEqual(m.prepare("SELECT k FROM problems ORDER BY k").all().map((x) => x.k), ["asked", "just", "nameless", "new"]);
 });
 const answer = (x) => ({ choices: [{ message: { content: `Here you go:\n${JSON.stringify(x)}` } }] }), SRC = "const a = 1;\nconst bell = Notification.permission === 'default';\n", get = async () => new Response(SRC);
 test("Mender: what it writes has to fit the file; a second chance, then it says so", async () => {
