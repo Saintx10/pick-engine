@@ -240,7 +240,8 @@
       "Home (+1.5)"
      ],
      "odds": 1.12,
-     "weight": 309
+     "weight": 309,
+     "result": "won"
     },
     {
      "bet": "sets.home.over.0.5",
@@ -252,7 +253,8 @@
       "Yes"
      ],
      "odds": 1.12,
-     "weight": 309
+     "weight": 309,
+     "result": "won"
     },
     {
      "bet": "sets.win.home",
@@ -264,7 +266,8 @@
       "Home"
      ],
      "odds": 1.32,
-     "weight": 575
+     "weight": 575,
+     "result": "lost"
     },
     {
      "bet": "set1.win.home",
@@ -276,7 +279,8 @@
       "Home"
      ],
      "odds": 1.41,
-     "weight": 585
+     "weight": 585,
+     "result": "lost"
     }
    ],
    "score": "2-0",
@@ -321,8 +325,8 @@
     "h": [],
     "a": []
    },
-   "result": null,
-   "final": null,
+   "result": "lost",
+   "final": "1-2",
    "made": "2027-01-01T12:02+01:00"
   },
   {
@@ -484,8 +488,8 @@
     "h": [],
     "a": []
    },
-   "result": null,
-   "final": null,
+   "result": "won",
+   "final": "1-2",
    "made": "2027-01-01T12:02+01:00"
   },
   {
@@ -6776,7 +6780,7 @@
     "pick": "Home"
    },
    "firm": true,
-   "odds": 1.31,
+   "odds": 1.3,
    "odds_made": 1.31,
    "why": [
     "N Dakota St won 7 of the last 10",
@@ -6834,5 +6838,5 @@
   }
  ],
  "made": "2027-01-01T06:00+01:00",
- "priced": "2027-01-02T03:00+01:00"
+ "priced": "2027-01-02T03:31+01:00"
 }
