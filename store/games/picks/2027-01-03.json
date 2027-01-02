@@ -2,6 +2,802 @@
  "day": "2027-01-03",
  "picks": [
   {
+   "id": "401893049",
+   "sport": "hockey",
+   "kickoff": "2027-01-03T01:00+01:00",
+   "league": "NHL",
+   "slug": "hockey/nhl",
+   "home": "Tampa Bay Lightning",
+   "away": "Buffalo Sabres",
+   "side_h": "NHL:20",
+   "side_a": "NHL:2",
+   "short_h": "Lightning",
+   "short_a": "Sabres",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/tb.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/buf.png",
+   "bo": null,
+   "pick": "Lightning under 3.5 goals in normal time",
+   "bet": "reg.home.under.3.5",
+   "about": "side total",
+   "market": {
+    "id": "19",
+    "line": "total=3.5",
+    "pick": "Under 3.5"
+   },
+   "firm": true,
+   "odds": 1.53,
+   "odds_made": 1.53,
+   "why": [
+    "42 of 64 similar games went this way"
+   ],
+   "against": [
+    "Bookmakers doubt it"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:72910154",
+   "site_path": "USA/NHL/Tampa_Bay_Lightning_vs_Buffalo_Sabres/sr:match:72910154",
+   "claims": [],
+   "score": "2-4",
+   "half": null,
+   "sets": null,
+   "sides": [
+    {
+     "won": "20-21",
+     "home": "11-10",
+     "away": "9-11",
+     "last": [
+      "L",
+      "L",
+      "L",
+      "L",
+      "L"
+     ]
+    },
+    {
+     "won": "20-20",
+     "home": "10-9",
+     "away": "10-11",
+     "last": [
+      "W",
+      "W",
+      "W",
+      "L",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Brandon Hagel",
+      "why": "out"
+     },
+     {
+      "name": "Sam O'Reilly",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Yanni Gourde",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Emil Lilleberg",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Pontus Holmberg",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Conor Geekie",
+      "why": "injured reserve"
+     }
+    ],
+    "a": [
+     {
+      "name": "Josh Norris",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Mattias Samuelsson",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Noah Ostlund",
+      "why": "injured reserve"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-02T03:01+01:00"
+  },
+  {
+   "id": "401893050",
+   "sport": "hockey",
+   "kickoff": "2027-01-03T01:00+01:00",
+   "league": "NHL",
+   "slug": "hockey/nhl",
+   "home": "Washington Capitals",
+   "away": "Ottawa Senators",
+   "side_h": "NHL:23",
+   "side_a": "NHL:14",
+   "short_h": "Capitals",
+   "short_a": "Senators",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/wsh.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/ott.png",
+   "bo": null,
+   "pick": "Senators under 3.5 goals in normal time",
+   "bet": "reg.away.under.3.5",
+   "about": "side total",
+   "market": {
+    "id": "20",
+    "line": "total=3.5",
+    "pick": "Under 3.5"
+   },
+   "firm": true,
+   "odds": 1.42,
+   "odds_made": 1.42,
+   "why": [
+    "Capitals let in 2.4 goals, fewer than most",
+    "Bookmakers agree",
+    "46 of 64 similar games went this way"
+   ],
+   "against": [
+    "Senators average 3.4 goals, more than most"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:72910156",
+   "site_path": "USA/NHL/Washington_Capitals_vs_Ottawa_Senators/sr:match:72910156",
+   "claims": [
+    {
+     "bet": "reg.away.under.4.5",
+     "say": "Senators under 4.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "20",
+      "total=4.5",
+      "Under 4.5"
+     ],
+     "odds": 1.16,
+     "weight": 189
+    },
+    {
+     "bet": "reg.away.under.3.5",
+     "say": "Senators under 3.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "20",
+      "total=3.5",
+      "Under 3.5"
+     ],
+     "odds": 1.42,
+     "weight": 421
+    }
+   ],
+   "score": "4-1",
+   "half": null,
+   "sets": null,
+   "sides": [
+    {
+     "won": "23-15",
+     "home": "11-9",
+     "away": "12-6",
+     "last": [
+      "W",
+      "W",
+      "W",
+      "W",
+      "W"
+     ]
+    },
+    {
+     "won": "25-16",
+     "home": "14-8",
+     "away": "11-8",
+     "last": [
+      "L",
+      "W",
+      "L",
+      "W",
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Boone Jenner",
+      "why": "injured reserve"
+     }
+    ],
+    "a": [
+     {
+      "name": "William Eklund",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Warren Foegele",
+      "why": "injured reserve"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-02T03:01+01:00"
+  },
+  {
+   "id": "401893051",
+   "sport": "hockey",
+   "kickoff": "2027-01-03T01:00+01:00",
+   "league": "NHL",
+   "slug": "hockey/nhl",
+   "home": "Carolina Hurricanes",
+   "away": "Nashville Predators",
+   "side_h": "NHL:7",
+   "side_a": "NHL:27",
+   "short_h": "Hurricanes",
+   "short_a": "Predators",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/car.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nsh.png",
+   "bo": null,
+   "pick": "Predators under 2.5 goals in normal time",
+   "bet": "reg.away.under.2.5",
+   "about": "side total",
+   "market": {
+    "id": "20",
+    "line": "total=2.5",
+    "pick": "Under 2.5"
+   },
+   "firm": true,
+   "odds": 1.61,
+   "odds_made": 1.61,
+   "why": [
+    "Hurricanes let in 2.4 goals, fewer than most",
+    "Predators played last night",
+    "40 of 64 similar games went this way"
+   ],
+   "against": [
+    "Bookmakers doubt it"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:72910158",
+   "site_path": "USA/NHL/Carolina_Hurricanes_vs_Nashville_Predators/sr:match:72910158",
+   "claims": [
+    {
+     "bet": "reg.away.under.4.5",
+     "say": "Predators under 4.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "20",
+      "total=4.5",
+      "Under 4.5"
+     ],
+     "odds": 1.07,
+     "weight": 86
+    },
+    {
+     "bet": "reg.home.over.1.5",
+     "say": "Hurricanes over 1.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "19",
+      "total=1.5",
+      "Over 1.5"
+     ],
+     "odds": 1.08,
+     "weight": 152
+    },
+    {
+     "bet": "reg.away.under.3.5",
+     "say": "Predators under 3.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "20",
+      "total=3.5",
+      "Under 3.5"
+     ],
+     "odds": 1.22,
+     "weight": 227
+    },
+    {
+     "bet": "reg.home.over.2.5",
+     "say": "Hurricanes over 2.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "19",
+      "total=2.5",
+      "Over 2.5"
+     ],
+     "odds": 1.26,
+     "weight": 304
+    },
+    {
+     "bet": "reg.away.under.2.5",
+     "say": "Predators under 2.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "20",
+      "total=2.5",
+      "Under 2.5"
+     ],
+     "odds": 1.61,
+     "weight": 604
+    },
+    {
+     "bet": "reg.home.over.3.5",
+     "say": "Hurricanes over 3.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "19",
+      "total=3.5",
+      "Over 3.5"
+     ],
+     "odds": 1.62,
+     "weight": 632
+    }
+   ],
+   "score": "5-2",
+   "half": null,
+   "sets": null,
+   "sides": [
+    {
+     "won": "31-9",
+     "home": "15-4",
+     "away": "16-5",
+     "last": [
+      "L",
+      "W",
+      "W",
+      "W",
+      "W"
+     ]
+    },
+    {
+     "won": "22-19",
+     "home": "10-10",
+     "away": "12-9",
+     "last": [
+      "L",
+      "W",
+      "L",
+      "W",
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-02T03:01+01:00"
+  },
+  {
+   "id": "401893052",
+   "sport": "hockey",
+   "kickoff": "2027-01-03T01:00+01:00",
+   "league": "NHL",
+   "slug": "hockey/nhl",
+   "home": "Columbus Blue Jackets",
+   "away": "Boston Bruins",
+   "side_h": "NHL:29",
+   "side_a": "NHL:1",
+   "short_h": "Blue Jackets",
+   "short_a": "Bruins",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/cbj.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/bos.png",
+   "bo": null,
+   "pick": "Blue Jackets under 4.5 goals in normal time",
+   "bet": "reg.home.under.4.5",
+   "about": "side total",
+   "market": {
+    "id": "19",
+    "line": "total=4.5",
+    "pick": "Under 4.5"
+   },
+   "firm": true,
+   "odds": 1.32,
+   "odds_made": 1.32,
+   "why": [
+    "52 of 64 similar games went this way"
+   ],
+   "against": [
+    "Bookmakers doubt it",
+    "Bruins let in 3.6 goals, more than most",
+    "Bruins played last night"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:72910160",
+   "site_path": "USA/NHL/Columbus_Blue_Jackets_vs_Boston_Bruins/sr:match:72910160",
+   "claims": [],
+   "score": "2-4",
+   "half": null,
+   "sets": null,
+   "sides": [
+    {
+     "won": "19-21",
+     "home": "10-12",
+     "away": "9-9",
+     "last": [
+      "W",
+      "L",
+      "L",
+      "W",
+      "L"
+     ]
+    },
+    {
+     "won": "21-20",
+     "home": "13-11",
+     "away": "8-9",
+     "last": [
+      "L",
+      "W",
+      "W",
+      "L",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Dmitri Voronkov",
+      "why": "out"
+     }
+    ],
+    "a": [
+     {
+      "name": "Will Borgen",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Hampus Lindholm",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Nikita Zadorov",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Elias Lindholm",
+      "why": "injured reserve"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-02T03:01+01:00"
+  },
+  {
+   "id": "401893053",
+   "sport": "hockey",
+   "kickoff": "2027-01-03T01:00+01:00",
+   "league": "NHL",
+   "slug": "hockey/nhl",
+   "home": "Minnesota Wild",
+   "away": "St. Louis Blues",
+   "side_h": "NHL:30",
+   "side_a": "NHL:19",
+   "short_h": "Wild",
+   "short_a": "Blues",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/min.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/stl.png",
+   "bo": null,
+   "pick": "Wild over 2.5 goals in normal time",
+   "bet": "reg.home.over.2.5",
+   "about": "side total",
+   "market": {
+    "id": "19",
+    "line": "total=2.5",
+    "pick": "Over 2.5"
+   },
+   "firm": true,
+   "odds": 1.47,
+   "odds_made": 1.47,
+   "why": [
+    "Blues let in 3.9 goals, more than most",
+    "40 of 64 similar games went this way"
+   ],
+   "against": [
+    "Wild played last night"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:72910162",
+   "site_path": "USA/NHL/Minnesota_Wild_vs_St._Louis_Blues/sr:match:72910162",
+   "claims": [
+    {
+     "bet": "reg.home.over.2.5",
+     "say": "Wild over 2.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "19",
+      "total=2.5",
+      "Over 2.5"
+     ],
+     "odds": 1.47,
+     "weight": 495
+    }
+   ],
+   "score": "5-2",
+   "half": null,
+   "sets": null,
+   "sides": [
+    {
+     "won": "26-16",
+     "home": "11-8",
+     "away": "15-8",
+     "last": [
+      "L",
+      "L",
+      "L",
+      "W",
+      "W"
+     ]
+    },
+    {
+     "won": "22-20",
+     "home": "12-9",
+     "away": "10-11",
+     "last": [
+      "W",
+      "W",
+      "L",
+      "L",
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Zach Bogosian",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Yakov Trenin",
+      "why": "injured reserve"
+     }
+    ],
+    "a": [
+     {
+      "name": "Dillon Dube",
+      "why": "injured reserve"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-02T03:01+01:00"
+  },
+  {
+   "id": "401893054",
+   "sport": "hockey",
+   "kickoff": "2027-01-03T01:00+01:00",
+   "league": "NHL",
+   "slug": "hockey/nhl",
+   "home": "Winnipeg Jets",
+   "away": "Calgary Flames",
+   "side_h": "NHL:28",
+   "side_a": "NHL:3",
+   "short_h": "Jets",
+   "short_a": "Flames",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/wpg.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/cgy.png",
+   "bo": null,
+   "pick": "Flames under 3.5 goals in normal time",
+   "bet": "reg.away.under.3.5",
+   "about": "side total",
+   "market": {
+    "id": "20",
+    "line": "total=3.5",
+    "pick": "Under 3.5"
+   },
+   "firm": true,
+   "odds": 1.38,
+   "odds_made": 1.38,
+   "why": [
+    "Flames average 3.0 goals, fewer than most",
+    "43 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:72910164",
+   "site_path": "USA/NHL/Winnipeg_Jets_vs_Calgary_Flames/sr:match:72910164",
+   "claims": [
+    {
+     "bet": "reg.away.under.4.5",
+     "say": "Flames under 4.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "20",
+      "total=4.5",
+      "Under 4.5"
+     ],
+     "odds": 1.14,
+     "weight": 171
+    },
+    {
+     "bet": "reg.away.under.3.5",
+     "say": "Flames under 3.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "20",
+      "total=3.5",
+      "Under 3.5"
+     ],
+     "odds": 1.38,
+     "weight": 421
+    }
+   ],
+   "score": "5-2",
+   "half": null,
+   "sets": null,
+   "sides": [
+    {
+     "won": "20-22",
+     "home": "10-10",
+     "away": "10-12",
+     "last": [
+      "L",
+      "W",
+      "W",
+      "L",
+      "L"
+     ]
+    },
+    {
+     "won": "17-24",
+     "home": "10-9",
+     "away": "7-15",
+     "last": [
+      "L",
+      "L",
+      "W",
+      "W",
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Gabriel Vilardi",
+      "why": "injured reserve"
+     }
+    ],
+    "a": [
+     {
+      "name": "Adam Klapka",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Kevin Bahl",
+      "why": "injured reserve"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-02T03:01+01:00"
+  },
+  {
+   "id": "401893055",
+   "sport": "hockey",
+   "kickoff": "2027-01-03T01:00+01:00",
+   "league": "NHL",
+   "slug": "hockey/nhl",
+   "home": "San Jose Sharks",
+   "away": "Toronto Maple Leafs",
+   "side_h": "NHL:18",
+   "side_a": "NHL:21",
+   "short_h": "Sharks",
+   "short_a": "Maple Leafs",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/sj.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/tor.png",
+   "bo": null,
+   "pick": "Maple Leafs over 2.5 goals in normal time",
+   "bet": "reg.away.over.2.5",
+   "about": "side total",
+   "market": {
+    "id": "20",
+    "line": "total=2.5",
+    "pick": "Over 2.5"
+   },
+   "firm": true,
+   "odds": 1.49,
+   "odds_made": 1.49,
+   "why": [
+    "Sharks played last night",
+    "Bookmakers agree",
+    "42 of 64 similar games went this way"
+   ],
+   "against": [
+    "Maple Leafs average 2.3 goals, fewer than most"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:72910166",
+   "site_path": "USA/NHL/San_Jose_Sharks_vs_Toronto_Maple_Leafs/sr:match:72910166",
+   "claims": [
+    {
+     "bet": "reg.away.over.2.5",
+     "say": "Maple Leafs over 2.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "20",
+      "total=2.5",
+      "Over 2.5"
+     ],
+     "odds": 1.49,
+     "weight": 521
+    }
+   ],
+   "score": "2-4",
+   "half": null,
+   "sets": null,
+   "sides": [
+    {
+     "won": "21-23",
+     "home": "11-9",
+     "away": "10-14",
+     "last": [
+      "W",
+      "W",
+      "W",
+      "L",
+      "L"
+     ]
+    },
+    {
+     "won": "13-29",
+     "home": "6-16",
+     "away": "7-13",
+     "last": [
+      "L",
+      "L",
+      "L",
+      "W",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Zack Ostapchuk",
+      "why": "injured reserve"
+     }
+    ],
+    "a": [
+     {
+      "name": "Zack MacEwen",
+      "why": "out"
+     },
+     {
+      "name": "Nick Paul",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Marshall Rifai",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Elvis Merzlikins",
+      "why": "injured reserve"
+     },
+     {
+      "name": "William Villeneuve",
+      "why": "injured reserve"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-02T03:01+01:00"
+  },
+  {
    "id": "401874395",
    "sport": "gridiron",
    "kickoff": "2027-01-03T01:30+01:00",
@@ -25,7 +821,7 @@
     "pick": "Home"
    },
    "firm": true,
-   "odds": 1.34,
+   "odds": 1.36,
    "odds_made": 1.34,
    "why": [
     "50 of 64 similar games went this way"
@@ -44,7 +840,7 @@
       "",
       "Home"
      ],
-     "odds": 1.34,
+     "odds": 1.36,
      "weight": 326
     },
     {
@@ -56,7 +852,7 @@
       "",
       "Home"
      ],
-     "odds": 1.43,
+     "odds": 1.44,
      "weight": 370
     },
     {
@@ -68,7 +864,7 @@
       "hcp=-5.5",
       "Home (-5.5)"
      ],
-     "odds": 1.73,
+     "odds": 1.75,
      "weight": 575
     },
     {
@@ -80,7 +876,7 @@
       "hcp=-6.5",
       "Home (-6.5)"
      ],
-     "odds": 1.78,
+     "odds": 1.81,
      "weight": 633
     },
     {
@@ -92,7 +888,7 @@
       "hcp=-3.5",
       "Home (-3.5)"
      ],
-     "odds": 1.8,
+     "odds": 1.82,
      "weight": 633
     }
    ],
@@ -329,8 +1125,856 @@
    "result": null,
    "final": null,
    "made": "2027-01-02T01:31+01:00"
+  },
+  {
+   "id": "401893056",
+   "sport": "hockey",
+   "kickoff": "2027-01-03T02:00+01:00",
+   "league": "NHL",
+   "slug": "hockey/nhl",
+   "home": "Dallas Stars",
+   "away": "Chicago Blackhawks",
+   "side_h": "NHL:9",
+   "side_a": "NHL:4",
+   "short_h": "Stars",
+   "short_a": "Blackhawks",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/dal.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/chi.png",
+   "bo": null,
+   "pick": "Stars over 2.5 goals in normal time",
+   "bet": "reg.home.over.2.5",
+   "about": "side total",
+   "market": {
+    "id": "19",
+    "line": "total=2.5",
+    "pick": "Over 2.5"
+   },
+   "firm": true,
+   "odds": 1.37,
+   "odds_made": 1.37,
+   "why": [
+    "Blackhawks let in 3.8 goals, more than most",
+    "Stars average 3.3 goals, more than most",
+    "Blackhawks played last night",
+    "52 of 64 similar games went this way"
+   ],
+   "against": [
+    "Bookmakers doubt it"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:72910168",
+   "site_path": "USA/NHL/Dallas_Stars_vs_Chicago_Blackhawks/sr:match:72910168",
+   "claims": [
+    {
+     "bet": "reg.home.over.1.5",
+     "say": "Stars over 1.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "19",
+      "total=1.5",
+      "Over 1.5"
+     ],
+     "odds": 1.12,
+     "weight": 123
+    },
+    {
+     "bet": "reg.away.under.4.5",
+     "say": "Blackhawks under 4.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "20",
+      "total=4.5",
+      "Under 4.5"
+     ],
+     "odds": 1.06,
+     "weight": 152
+    },
+    {
+     "bet": "reg.away.under.3.5",
+     "say": "Blackhawks under 3.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "20",
+      "total=3.5",
+      "Under 3.5"
+     ],
+     "odds": 1.2,
+     "weight": 288
+    },
+    {
+     "bet": "reg.home.over.2.5",
+     "say": "Stars over 2.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "19",
+      "total=2.5",
+      "Over 2.5"
+     ],
+     "odds": 1.37,
+     "weight": 335
+    },
+    {
+     "bet": "reg.away.under.2.5",
+     "say": "Blackhawks under 2.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "20",
+      "total=2.5",
+      "Under 2.5"
+     ],
+     "odds": 1.55,
+     "weight": 555
+    }
+   ],
+   "score": "4-1",
+   "half": null,
+   "sets": null,
+   "sides": [
+    {
+     "won": "22-17",
+     "home": "13-8",
+     "away": "9-9",
+     "last": [
+      "W",
+      "W",
+      "L",
+      "L",
+      "L"
+     ]
+    },
+    {
+     "won": "15-24",
+     "home": "10-11",
+     "away": "5-13",
+     "last": [
+      "W",
+      "L",
+      "W",
+      "L",
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Mikko Rantanen",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Jason Robertson",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Matt Duchene",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Radek Faksa",
+      "why": "injured reserve"
+     }
+    ],
+    "a": [
+     {
+      "name": "Bowen Byram",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Connor Bedard",
+      "why": "injured reserve"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-02T03:01+01:00"
+  },
+  {
+   "id": "401893057",
+   "sport": "hockey",
+   "kickoff": "2027-01-03T03:00+01:00",
+   "league": "NHL",
+   "slug": "hockey/nhl",
+   "home": "Los Angeles Kings",
+   "away": "New Jersey Devils",
+   "side_h": "NHL:8",
+   "side_a": "NHL:11",
+   "short_h": "Kings",
+   "short_a": "Devils",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/la.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nj.png",
+   "bo": null,
+   "pick": "Devils over 2.5 goals in normal time",
+   "bet": "reg.away.over.2.5",
+   "about": "side total",
+   "market": {
+    "id": "20",
+    "line": "total=2.5",
+    "pick": "Over 2.5"
+   },
+   "firm": true,
+   "odds": 1.6,
+   "odds_made": 1.6,
+   "why": [
+    "38 of 64 similar games went this way"
+   ],
+   "against": [
+    "Devils played last night"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:72910170",
+   "site_path": "USA/NHL/Los_Angeles_Kings_vs_New_Jersey_Devils/sr:match:72910170",
+   "claims": [
+    {
+     "bet": "reg.home.under.5.5",
+     "say": "Kings under 5.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "19",
+      "total=5.5",
+      "Under 5.5"
+     ],
+     "odds": 1.09,
+     "weight": 99
+    },
+    {
+     "bet": "reg.home.under.4.5",
+     "say": "Kings under 4.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "19",
+      "total=4.5",
+      "Under 4.5"
+     ],
+     "odds": 1.24,
+     "weight": 229
+    }
+   ],
+   "score": "2-4",
+   "half": null,
+   "sets": null,
+   "sides": [
+    {
+     "won": "18-20",
+     "home": "8-10",
+     "away": "10-10",
+     "last": [
+      "L",
+      "W",
+      "W",
+      "W",
+      "W"
+     ]
+    },
+    {
+     "won": "27-15",
+     "home": "16-6",
+     "away": "11-9",
+     "last": [
+      "L",
+      "L",
+      "L",
+      "L",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Mikey Anderson",
+      "why": "injured reserve"
+     }
+    ],
+    "a": [
+     {
+      "name": "Anthony Mantha",
+      "why": "out"
+     },
+     {
+      "name": "Anton Silaev",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Brett Pesce",
+      "why": "injured reserve"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-02T03:01+01:00"
+  },
+  {
+   "id": "401893058",
+   "sport": "hockey",
+   "kickoff": "2027-01-03T04:00+01:00",
+   "league": "NHL",
+   "slug": "hockey/nhl",
+   "home": "Utah Mammoth",
+   "away": "Vancouver Canucks",
+   "side_h": "NHL:129764",
+   "side_a": "NHL:22",
+   "short_h": "Mammoth",
+   "short_a": "Canucks",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/uta.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/van.png",
+   "bo": null,
+   "pick": "Mammoth over 2.5 goals in normal time",
+   "bet": "reg.home.over.2.5",
+   "about": "side total",
+   "market": {
+    "id": "19",
+    "line": "total=2.5",
+    "pick": "Over 2.5"
+   },
+   "firm": true,
+   "odds": 1.31,
+   "odds_made": 1.31,
+   "why": [
+    "Bookmakers agree",
+    "48 of 64 similar games went this way"
+   ],
+   "against": [],
+   "changes_if": [],
+   "site_id": "sr:match:72998102",
+   "site_path": "USA/NHL/Utah_Mammoth_vs_Vancouver_Canucks/sr:match:72998102",
+   "claims": [
+    {
+     "bet": "reg.away.under.4.5",
+     "say": "Canucks under 4.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "20",
+      "total=4.5",
+      "Under 4.5"
+     ],
+     "odds": 1.08,
+     "weight": 109
+    },
+    {
+     "bet": "reg.home.over.1.5",
+     "say": "Mammoth over 1.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "19",
+      "total=1.5",
+      "Over 1.5"
+     ],
+     "odds": 1.09,
+     "weight": 134
+    },
+    {
+     "bet": "reg.away.under.3.5",
+     "say": "Canucks under 3.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "20",
+      "total=3.5",
+      "Under 3.5"
+     ],
+     "odds": 1.24,
+     "weight": 270
+    },
+    {
+     "bet": "reg.home.over.2.5",
+     "say": "Mammoth over 2.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "19",
+      "total=2.5",
+      "Over 2.5"
+     ],
+     "odds": 1.31,
+     "weight": 352
+    },
+    {
+     "bet": "reg.away.under.2.5",
+     "say": "Canucks under 2.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "20",
+      "total=2.5",
+      "Under 2.5"
+     ],
+     "odds": 1.64,
+     "weight": 598
+    }
+   ],
+   "score": "5-2",
+   "half": null,
+   "sets": null,
+   "sides": [
+    {
+     "won": "22-20",
+     "home": "12-6",
+     "away": "10-14",
+     "last": [
+      "L",
+      "L",
+      "L",
+      "W",
+      "W"
+     ]
+    },
+    {
+     "won": "9-33",
+     "home": "4-16",
+     "away": "5-17",
+     "last": [
+      "L",
+      "W",
+      "L",
+      "L",
+      "W"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Michael Carcone",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Maveric Lamoureux",
+      "why": "injured reserve"
+     }
+    ],
+    "a": [
+     {
+      "name": "Cole Reinhardt",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Elias Pettersson",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Jake DeBrusk",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Zeev Buium",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Filip Chytil",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Guillaume Brisebois",
+      "why": "injured reserve"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-02T03:01+01:00"
+  },
+  {
+   "id": "401893059",
+   "sport": "hockey",
+   "kickoff": "2027-01-03T04:00+01:00",
+   "league": "NHL",
+   "slug": "hockey/nhl",
+   "home": "Vegas Golden Knights",
+   "away": "Colorado Avalanche",
+   "side_h": "NHL:37",
+   "side_a": "NHL:17",
+   "short_h": "Golden Knights",
+   "short_a": "Avalanche",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/vgk.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/col.png",
+   "bo": null,
+   "pick": "Golden Knights under 3.5 goals in normal time",
+   "bet": "reg.home.under.3.5",
+   "about": "side total",
+   "market": {
+    "id": "19",
+    "line": "total=3.5",
+    "pick": "Under 3.5"
+   },
+   "firm": true,
+   "odds": 1.49,
+   "odds_made": 1.49,
+   "why": [
+    "Avalanche let in 3.1 goals, fewer than most",
+    "47 of 64 similar games went this way"
+   ],
+   "against": [
+    "Bookmakers doubt it"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:72910174",
+   "site_path": "USA/NHL/Vegas_Golden_Knights_vs_Colorado_Avalanche/sr:match:72910174",
+   "claims": [
+    {
+     "bet": "reg.home.under.4.5",
+     "say": "Golden Knights under 4.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "19",
+      "total=4.5",
+      "Under 4.5"
+     ],
+     "odds": 1.2,
+     "weight": 198
+    },
+    {
+     "bet": "reg.away.over.1.5",
+     "say": "Avalanche over 1.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "20",
+      "total=1.5",
+      "Over 1.5"
+     ],
+     "odds": 1.18,
+     "weight": 208
+    },
+    {
+     "bet": "reg.home.under.3.5",
+     "say": "Golden Knights under 3.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "19",
+      "total=3.5",
+      "Under 3.5"
+     ],
+     "odds": 1.49,
+     "weight": 414
+    },
+    {
+     "bet": "reg.away.over.2.5",
+     "say": "Avalanche over 2.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "20",
+      "total=2.5",
+      "Over 2.5"
+     ],
+     "odds": 1.55,
+     "weight": 548
+    }
+   ],
+   "score": "2-4",
+   "half": null,
+   "sets": null,
+   "sides": [
+    {
+     "won": "21-21",
+     "home": "11-10",
+     "away": "10-11",
+     "last": [
+      "L",
+      "L",
+      "L",
+      "W",
+      "L"
+     ]
+    },
+    {
+     "won": "23-16",
+     "home": "13-6",
+     "away": "10-10",
+     "last": [
+      "L",
+      "W",
+      "L",
+      "W",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Brett Howden",
+      "why": "injured reserve"
+     }
+    ],
+    "a": [
+     {
+      "name": "Mackenzie Blackwood",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Trent Miner",
+      "why": "out"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-02T03:01+01:00"
+  },
+  {
+   "id": "401893060",
+   "sport": "hockey",
+   "kickoff": "2027-01-03T04:00+01:00",
+   "league": "NHL",
+   "slug": "hockey/nhl",
+   "home": "Seattle Kraken",
+   "away": "New York Islanders",
+   "side_h": "NHL:124292",
+   "side_a": "NHL:12",
+   "short_h": "Kraken",
+   "short_a": "Islanders",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/sea.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nyi.png",
+   "bo": null,
+   "pick": "Islanders over 2.5 goals in normal time",
+   "bet": "reg.away.over.2.5",
+   "about": "side total",
+   "market": {
+    "id": "20",
+    "line": "total=2.5",
+    "pick": "Over 2.5"
+   },
+   "firm": true,
+   "odds": 1.6,
+   "odds_made": 1.6,
+   "why": [
+    "Kraken let in 3.9 goals, more than most",
+    "38 of 64 similar games went this way"
+   ],
+   "against": [
+    "Islanders average 2.8 goals, fewer than most"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:72910176",
+   "site_path": "USA/NHL/Seattle_Kraken_vs_New_York_Islanders/sr:match:72910176",
+   "claims": [
+    {
+     "bet": "reg.home.under.4.5",
+     "say": "Kraken under 4.5 goals in normal time",
+     "about": "side total",
+     "market": [
+      "19",
+      "total=4.5",
+      "Under 4.5"
+     ],
+     "odds": 1.18,
+     "weight": 236
+    }
+   ],
+   "score": "2-4",
+   "half": null,
+   "sets": null,
+   "sides": [
+    {
+     "won": "16-22",
+     "home": "10-10",
+     "away": "6-12",
+     "last": [
+      "L",
+      "L",
+      "L",
+      "W",
+      "L"
+     ]
+    },
+    {
+     "won": "19-21",
+     "home": "9-12",
+     "away": "10-9",
+     "last": [
+      "W",
+      "W",
+      "L",
+      "W",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [
+     {
+      "name": "Ryker Evans",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Berkly Catton",
+      "why": "injured reserve"
+     }
+    ],
+    "a": [
+     {
+      "name": "Ryan Pulock",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Ben Hutton",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Bo Horvat",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Mitchell Chaffee",
+      "why": "out"
+     },
+     {
+      "name": "Anthony Duclair",
+      "why": "injured reserve"
+     },
+     {
+      "name": "Kyle Palmieri",
+      "why": "injured reserve"
+     }
+    ]
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-02T03:01+01:00"
+  },
+  {
+   "id": "187778",
+   "sport": "tennis",
+   "kickoff": "2027-01-03T05:00+01:00",
+   "league": "Brisbane International presented by ANZ",
+   "slug": "tennis/atp",
+   "home": "Diego Dedura",
+   "away": "Jaime Faria",
+   "side_h": "ATP:14709",
+   "side_a": "ATP:10219",
+   "short_h": "Dedura",
+   "short_a": "Faria",
+   "logo_h": "https://a.espncdn.com/i/teamlogos/countries/500/ger.png",
+   "logo_a": "https://a.espncdn.com/i/teamlogos/countries/500/por.png",
+   "bo": 3,
+   "pick": "Faria to win",
+   "bet": "sets.win.away",
+   "about": "win",
+   "market": {
+    "id": "186",
+    "line": "",
+    "pick": "Away"
+   },
+   "firm": true,
+   "odds": 1.33,
+   "odds_made": 1.33,
+   "why": [
+    "Dedura won 2 of the last 10",
+    "40 of 64 similar games went this way"
+   ],
+   "against": [
+    "Faria won 3 of the last 10"
+   ],
+   "changes_if": [],
+   "site_id": "sr:match:78347526",
+   "site_path": "ATP/ATP_Brisbane,_Australia_Men_Singles/Dedura,_Diego_vs_Faria,_Jaime/sr:match:78347526",
+   "claims": [
+    {
+     "bet": "sets.away.over.0.5",
+     "say": "Faria to win a set",
+     "about": "sets",
+     "market": [
+      "193",
+      "",
+      "Yes"
+     ],
+     "odds": 1.13,
+     "weight": 247
+    },
+    {
+     "bet": "sets.spread.away.1.5",
+     "say": "Faria +1.5 sets",
+     "about": "sets",
+     "market": [
+      "188",
+      "hcp=-1.5",
+      "Away (+1.5)"
+     ],
+     "odds": 1.13,
+     "weight": 247
+    },
+    {
+     "bet": "games.away.over.11.5",
+     "say": "Faria over 11.5 games",
+     "about": "side total",
+     "market": [
+      "191",
+      "total=11.5",
+      "Over 11.5"
+     ],
+     "odds": 1.14,
+     "weight": 288
+    },
+    {
+     "bet": "sets.win.away",
+     "say": "Faria to win",
+     "about": "win",
+     "market": [
+      "186",
+      "",
+      "Away"
+     ],
+     "odds": 1.33,
+     "weight": 548
+    },
+    {
+     "bet": "set1.win.away",
+     "say": "Faria to win the first set",
+     "about": "first set",
+     "market": [
+      "202",
+      "setnr=1",
+      "Away"
+     ],
+     "odds": 1.43,
+     "weight": 633
+    }
+   ],
+   "score": "0-2",
+   "half": null,
+   "sets": [
+    [
+     3,
+     6
+    ],
+    [
+     2,
+     6
+    ]
+   ],
+   "sides": [
+    {
+     "won": "2-8",
+     "home": "1-3",
+     "away": "1-5",
+     "last": [
+      "L",
+      "L",
+      "L",
+      "L",
+      "L"
+     ]
+    },
+    {
+     "won": "29-20",
+     "home": "17-12",
+     "away": "12-8",
+     "last": [
+      "L",
+      "L",
+      "L",
+      "L",
+      "L"
+     ]
+    }
+   ],
+   "missing": {
+    "h": [],
+    "a": []
+   },
+   "result": null,
+   "final": null,
+   "made": "2027-01-02T03:02+01:00"
   }
  ],
  "made": "2027-01-02T01:30+01:00",
- "priced": "2027-01-02T02:30+01:00"
+ "priced": "2027-01-02T03:01+01:00"
 }
