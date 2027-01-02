@@ -1,4 +1,4 @@
-"""UNDERSTAND THE OTHER SPORTS, the way brain/mind.py understands football.
+"""UNDERSTAND THE OTHER SPORTS, the way brain/mind.py understands football. Men's games only: nothing else was ever shown to these minds.
 
 Every side (a team, a tennis player) has a living memory in two parts, its slow CHARACTER and its quick FORM. After each game both
 memories are rewritten from what happened, what was counted, what the bookmakers expected, and the memory of the opponent it happened
