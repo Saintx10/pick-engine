@@ -91,8 +91,8 @@ function places() {
 // the switch at the top of a place that holds more than one screen
 const sides = () => { const x = PLACES[place()]; return x?.has?.length > 1 ? orbit(x.has.map((k) => ({ name: SCREENS.find((s) => s.id === k).name, on: k === at, href: `#/${k}`, badge: k === "chats" && You.me?.mail ? (You.me.mail > 9 ? "9+" : You.me.mail) : "" })), x.name) : ""; };
 // your own slip, along the bottom, for as long as there is something on it
-function bar() { const e = $("#mine"), h = board && (inside ? inside[0] === "match" : at !== "climb") ? Mine.barHTML(board) : ""; e.hidden = !h; if (h && e.innerHTML !== h) e.innerHTML = h; document.body.classList.toggle("has-slip", !!h); }
-function badge() { const y = $("#you"), me = You.me; y.className = me ? "round" : "pill"; if (!inApp) $("#getapp").className = me ? "pill" : "pill ring"; y.innerHTML = me ? face(me.name) : `${icon.you}Join`; y.dataset.name = me ? me.name : ""; y.setAttribute("aria-label", me ? `Your profile${me.unread ? `, ${me.unread} new` : ""}` : "Join: your profile and settings"); y.toggleAttribute("data-new", !!me?.unread); places(); hush(); }
+function bar() { const e = $("#mine"), h = board && (inside ? inside[0] === "match" : at !== "climb") ? Mine.barHTML(board) : ""; e.hidden = !h; if (h && e.innerHTML !== h) e.innerHTML = h; document.body.classList.toggle("has-slip", !!h); const g = $("#getbar"), l = !h && board && !inside ? Nudge.line(old) : ""; g.hidden = !l; if (g.innerHTML !== l) g.innerHTML = l; document.body.classList.toggle("has-get", !!l); }
+function badge() { const y = $("#you"), me = You.me; y.className = me ? "round" : inApp ? "pill" : "pill ring"; if (!inApp) $("#getapp").className = "pill"; y.innerHTML = me ? face(me.name) : `${icon.you}Join`; y.dataset.name = me ? me.name : ""; y.setAttribute("aria-label", me ? `Your profile${me.unread ? `, ${me.unread} new` : ""}` : "Join: your profile and settings"); y.toggleAttribute("data-new", !!me?.unread); places(); hush(); }
 const hush = () => { const e = $("#sound"), on = Sound.any(); e.innerHTML = icon[on ? "sound" : "mute"]; e.setAttribute("aria-pressed", on); e.setAttribute("aria-label", on ? "Turn the sound off" : "Turn the sound on"); };
 
 // numbers roll from what they were to what they are
@@ -263,7 +263,7 @@ setInterval(() => {
 Climb.climbDoes.staked = async (r, id) => { beat("climb"); You.climbing(r).then((sid) => { if (sid) Climb.book.change(id, (x) => { x.rungs.at(-1).sid = sid; }); }); if (worth()) setTimeout(() => ask(question()), 350); };
 tour.addEventListener("close", () => { store.set("guided", 1); tour.innerHTML = ""; over(); });
 
-const g = $("#getapp"); if (old) { g.textContent = "New app"; g.dataset.do = "new-app"; g.className = "pill ring"; } else if (inApp) { g.innerHTML = icon.share; g.dataset.do = "share-nod"; g.setAttribute("aria-label", "Share Nod"); } else { g.textContent = "Get app"; g.dataset.do = "get"; } g.hidden = false; $("#sound").hidden = false; $("#sound").dataset.do = "sound"; Sound.begin(() => setTimeout(() => toast("Quiet music is on", ["Change it", () => DO.sound()]), 1500)); $("#back").innerHTML = icon.back; badge();
+const g = $("#getapp"); if (old) { g.textContent = "New app"; g.dataset.do = "new-app"; g.className = "pill"; } else if (inApp) { g.innerHTML = icon.share; g.dataset.do = "share-nod"; g.setAttribute("aria-label", "Share Nod"); } else { g.innerHTML = `${icon.get}Get app`; g.dataset.do = "get"; } g.hidden = false; $("#sound").hidden = false; $("#sound").dataset.do = "sound"; Sound.begin(() => setTimeout(() => toast("Quiet music is on", ["Change it", () => DO.sound()]), 1500)); $("#back").innerHTML = icon.back; badge();
 // a link someone sent: nodpicks.pages.dev/s/…, /u/… or, to a group, /g/…
 const linked = location.pathname.match(/^\/([sugc])\/([A-Za-z0-9_]+)$/); if (linked) history.replaceState(null, "", `/#/${linked[1] === "g" ? "join" : linked[1]}/${linked[2]}`);
 opened(inApp);

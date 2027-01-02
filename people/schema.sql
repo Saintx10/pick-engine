@@ -30,7 +30,10 @@ CREATE TABLE IF NOT EXISTS marks (k TEXT PRIMARY KEY, v TEXT NOT NULL) WITHOUT R
 CREATE INDEX IF NOT EXISTS slips_open ON slips (state, made);
 -- The owner's side (people/desk.js, desk/). Counts per day, with no names and no phones in them; what went wrong on somebody's phone; the owner's own sign-ins.
 CREATE TABLE IF NOT EXISTS counts (day TEXT NOT NULL, what TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (day, what)) WITHOUT ROWID;
-CREATE TABLE IF NOT EXISTS problems (k TEXT PRIMARY KEY, said TEXT NOT NULL, place TEXT NOT NULL, phone TEXT NOT NULL, n INTEGER NOT NULL, first INTEGER NOT NULL, last INTEGER NOT NULL) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS problems (k TEXT PRIMARY KEY, said TEXT NOT NULL, place TEXT NOT NULL, phone TEXT NOT NULL, n INTEGER NOT NULL, first INTEGER NOT NULL, last INTEGER NOT NULL, mark TEXT, state TEXT) WITHOUT ROWID;
+-- The helpers (people/helpers.js): what each of them did, one line a day for the same thing. On a problem, `mark` is the release it came from, `state` how far the repair is.
+CREATE TABLE IF NOT EXISTS chores (day TEXT NOT NULL, who TEXT NOT NULL, what TEXT NOT NULL, how TEXT NOT NULL, n INTEGER NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (day, who, what)) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS chores_at ON chores (at);
 CREATE TABLE IF NOT EXISTS desk (token TEXT PRIMARY KEY, phone TEXT NOT NULL, made INTEGER NOT NULL, seen INTEGER NOT NULL) WITHOUT ROWID;
 -- Groups (people/group.js): the room, who sits in it (gone: they left, and can only come back by the link), what was said. `kind` marks what the app itself says: made, in, out, name.
 CREATE TABLE IF NOT EXISTS rooms (id TEXT PRIMARY KEY, name TEXT NOT NULL, owner INTEGER, link TEXT NOT NULL UNIQUE, made INTEGER NOT NULL, pic TEXT, picat INTEGER, about TEXT, hush INTEGER NOT NULL DEFAULT 0) WITHOUT ROWID;

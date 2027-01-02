@@ -5,5 +5,7 @@
   "compatibility_date": "2026-11-01",
   "keep_vars": true,
   "triggers": { "crons": ["10 23 * * *", "45 6 * * *", "*/15 * * * *", "*/2 * * * *"] },
-  "assets": { "directory": "./public", "binding": "ASSETS" }
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "d1_databases": [{ "binding": "DB", "database_name": "nod", "database_id": "455cb027-49ca-48c2-b4ea-d3579916f3fc" }],
+  "ai": { "binding": "AI" }
 }

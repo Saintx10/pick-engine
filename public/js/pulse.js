@@ -24,6 +24,6 @@ export function visited(screen) { const day = new Date(Date.now() + 36e5).toISOS
 const told = new Set(), u = navigator.userAgent, phone = `${/iphone|ipad/i.test(u) ? "iPhone" : /android/i.test(u) ? "Android" : "Computer"}, ${/edg/i.test(u) ? "Edge" : /samsung/i.test(u) ? "Samsung" : /firefox|fxios/i.test(u) ? "Firefox" : /chrome|crios/i.test(u) ? "Chrome" : "Safari"}`;
 function oops(e, place = "") {
   const said = String(e?.message || e || ""), at = /\/js\/[\w/.-]+:\d+/.exec(e?.stack || "")?.[0] || place; if (!said || !at || told.size > 4 || told.has(said) || /^Script error|abort|failed to fetch|load failed|networkerror|no connection|importing a module|ResizeObserver/i.test(said)) return;      // a lost connection isn't a fault; neither is somebody's browser add-on
-  told.add(said); post("oops", { said, place: at.replace("/js/", ""), phone }).catch(() => {});
+  told.add(said); post("oops", { said, place: at.replace("/js/", ""), phone, mark: getComputedStyle(document.documentElement).getPropertyValue("--mark").trim() }).catch(() => {});
 }
 addEventListener("error", (e) => oops(e.error || e.message, e.filename?.startsWith(location.origin) ? `${new URL(e.filename).pathname}:${e.lineno}` : "")); addEventListener("unhandledrejection", (e) => oops(e.reason));

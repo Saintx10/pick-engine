@@ -10,7 +10,8 @@ import { far, verdict } from "../public/js/ladder.js";
 import { judge, pull } from "../public/js/live.js";
 import { lines } from "../public/js/words.js";
 import { tidy } from "./chat.js";
-import { self } from "./nod.js";
+import { cheer, self } from "./nod.js";
+import { did } from "./helpers.js";
 
 const DAY = 864e5, HOUR = 36e5, now = () => Date.now(), lagos = (t = now()) => new Date(t + HOUR), odds = (n) => (n >= 1000 ? Math.round(n).toLocaleString("en-NG") : n.toFixed(2));
 export const KINDS = ["slips", "people", "fifty", "six", "news"];
@@ -66,15 +67,17 @@ export async function settle(env, rows, quick = null) {
   }
   if (!done.length) return rows;
   const wrote = await env.DB.batch(done.map(({ r, old }) => env.DB.prepare("UPDATE slips SET legs = ?, state = ? WHERE id = ? AND legs = ?").bind(r.legs, r.state, r.id, old)));
-  for (const [i, { r, legs, fresh, was }] of done.entries()) {
+  const won = new Map(); for (const [i, { r, legs, fresh, was }] of done.entries()) {
     if (!wrote[i].meta.changes || was !== "open" || t - Date.parse(legs.at(-1).kickoff) > 2 * DAY) continue; const s = { ...r, legs }, url = `/#/s/${r.id}`, ref = `slip-${r.id}`;
     if (r.user != null) {
       await tell(env, r.user, "slips", { ref, url, ...news(s, fresh) }); const u = r.state === "won" && r.proved && await env.DB.prepare("SELECT name FROM users WHERE id = ? AND hidden = 0").bind(r.user).first();
+      if (r.state === "won" && r.proved) won.set(r.user, [...(won.get(r.user) || []), { id: r.id, odds: r.odds, legs }]);
       if (u) await tellAll(env, r.user, { ref: `landed-${r.id}`, url, title: `${u.name}'s slip landed`, body: `${legs.length === 1 ? legs[0].say : `${legs.length} matches`} at ${odds(r.odds)}. Give them a nod.` });
     }
     const w = (await env.DB.prepare(`SELECT w.sub, w.label FROM watch w JOIN subs s ON s.id = w.sub WHERE w.slip = ? AND ${wants}`).bind(r.id, "slips").all()).results;
     if (w.length) await env.DB.batch(w.map((x) => env.DB.prepare("INSERT INTO outbox (sub, say, made) VALUES (?, ?, ?)").bind(x.sub, JSON.stringify({ tag: ref, url: x.label === "climb" ? "/#/climb" : url, ...news(s, fresh, x.label === "climb") }), now())));
   }
+  if (won.size) { const n = await cheer(env.DB, won).catch((e) => (console.error(e), 0)); for (let i = 0; i < n; i++) await did(env.DB, "postman", "Congratulated somebody on a win").catch(() => {}); }
   return rows;
 }
 

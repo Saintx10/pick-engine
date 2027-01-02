@@ -1,5 +1,5 @@
 // NUDGES: how Nod says "make a profile" and "get the app" without becoming a pest. Everything about how often is in this file.
-// Always there: the two buttons at the top, and a strip on Today that is back the next day when put away. And a question that waits for a quiet moment: two a day at
+// Always there: the two buttons at the top, a line above the bottom bar that says to get the app, and a strip on Today. Put away, they are back the next day. And a question that waits for a quiet moment: two a day at
 // most, hours apart, never the same one twice in a day. Doing the thing ends it at once.
 import { icon, face, store, phoneOS, plural } from "./ui.js";
 
@@ -7,8 +7,8 @@ export const who = { me: () => null, site: false, bell: () => false, ask: () => 
 const WAIT = [0, 1, 1, 2], REST = 1, APART = 3 * 36e5, today = () => Math.floor((Date.now() + 36e5) / 864e5), get = () => store.get("nudge", {}), put = (x) => store.set("nudge", { ...get(), ...x });
 const times = (k) => get()[k] || { n: 0, at: 0 }, due = (k) => today() - times(k).at >= (WAIT[times(k).n] ?? 2), quiet = () => get().day !== today() || (get().two !== today() && Date.now() - (get().when || 0) > APART), spoke = () => put({ ...(get().day === today() ? { two: today() } : { day: today() }), when: Date.now() });
 export const asked = (k) => { if (times(k).at !== today()) put({ [k]: { n: times(k).n + 1, at: today() } }); };
-const wants = { bell: () => who.bell(), join: () => !who.me(), app: () => who.site && phoneOS !== "other" && !get().got };
-export const got = () => put({ got: 1 });                                                  // downloaded: enough about the app
+const wants = { bell: () => who.bell(), join: () => !who.me(), app: () => who.site && phoneOS !== "other" && today() - (get().got || 0) >= 2 };
+export const got = () => put({ got: today() });                                            // downloaded: enough about the app, unless they are still here in two days
 export const rest = (k) => put({ [`${k}Off`]: today() });                                  // the strip was put away
 
 /* ---------- the words ---------- */
@@ -48,7 +48,9 @@ export function welcome(install) { const k = ["bell", "app"].find((x) => wants[x
 
 const tip = (k, pic, name, say, go, does) => `<section class="panel tip">${pic}<p><b>${name}</b><small>${say}</small></p><button class="mini" data-do="${does}">${go}</button><button class="put" data-do="tip-off" data-k="${k}" aria-label="Not now">${icon.shut}</button></section>`;
 export function strip() {
-  const k = (phoneOS === "android" ? ["app", "join"] : ["join", "app"]).find((x) => wants[x]() && today() - (get()[`${x}Off`] || 0) >= REST); if (!k) return "";
-  return k === "join" ? tip(k, `<span class="faces">${["tobi", "kemi"].map((n) => face(n)).join("")}</span>`, "Make your profile", "Get a rating, follow people, ask for tips", "Join", "ask-join") : tip(k, `<img src="/icon.svg" alt="" width="40" height="40">`, "Put Nod on your phone", phoneOS === "ios" ? "On your Home Screen, in one tap" : "Opens at once, and tells you when you land", "Get it", "get");
+  const k = ["join"].find((x) => wants[x]() && today() - (get()[`${x}Off`] || 0) >= REST); if (!k) return "";
+  return tip(k, `<span class="faces">${["tobi", "kemi"].map((n) => face(n)).join("")}</span>`, "Make your profile", "Get a rating, follow people, ask for tips", "Join", "ask-join");
 }
+// the line above the bottom bar, on every page, for whoever is still on the website (or in the first app, which was the website in a frame: `old`)
+export const line = (old) => ((old || wants.app()) && today() - (get().appOff || 0) >= REST ? `<img src="/icon.svg" alt="" width="36" height="36"><p><b>${old ? "Nod has a new app" : phoneOS === "ios" ? "Put Nod on your iPhone" : "Get the Nod app"}</b><small>${old ? "Faster, with alerts of its own" : phoneOS === "ios" ? "On your Home Screen, free" : "Free, with alerts of its own"}</small></p><button class="mini" data-do="${old ? "new-app" : "get"}">Get it</button><button class="put" data-do="tip-off" data-k="app" aria-label="Not today">${icon.shut}</button>` : "");
 export const unsafe = (n) => (n && !who.me() ? `<section class="panel tip"><p><b>${n === 1 ? "This slip is" : `These ${plural(n, "slip")} are`} on this phone only</b><small>A profile keeps ${n === 1 ? "it" : "them"} safe</small></p><button class="mini" data-do="ask-join">Keep ${n === 1 ? "it" : "them"}</button></section>` : "");

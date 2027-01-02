@@ -24,13 +24,13 @@ export function heard(body, cf = {}) {
 }
 // no more than 600 different totals a day: somebody inventing towns and phones can't fill the book
 export const count = (db, what) => db.batch(what.map((w) => db.prepare("INSERT INTO counts (day, what, n) SELECT ?1, ?2, 1 WHERE (SELECT count(*) FROM counts WHERE day = ?1) < 600 OR EXISTS (SELECT 1 FROM counts WHERE day = ?1 AND what = ?2) ON CONFLICT (day, what) DO UPDATE SET n = n + 1").bind(today(), w)));
-export async function problem(db, k, { said, place, phone }) {
-  const t = now(); await run(db, "INSERT INTO problems (k, said, place, phone, n, first, last) SELECT ?1, ?2, ?3, ?4, 1, ?5, ?5 WHERE (SELECT count(*) FROM problems) < 200 OR EXISTS (SELECT 1 FROM problems WHERE k = ?1) ON CONFLICT (k) DO UPDATE SET n = n + 1, last = ?5, phone = ?4", k, said, place, phone, t);
+export async function problem(db, k, { said, place, phone, mark: from = "" }) {
+  const t = now(); await run(db, "INSERT INTO problems (k, said, place, phone, n, first, last, mark) SELECT ?1, ?2, ?3, ?4, 1, ?5, ?5, ?6 WHERE (SELECT count(*) FROM problems) < 200 OR EXISTS (SELECT 1 FROM problems WHERE k = ?1) ON CONFLICT (k) DO UPDATE SET n = n + 1, last = ?5, phone = ?4, state = CASE WHEN mark = ?6 THEN state ELSE NULL END, mark = ?6", k, said, place, phone, t, from);      // back in a newer release: whatever was tried didn't help
 }
 
 /* ---------- is everything well? each line: what, how it is ("fine", "look", "wrong"), and in words ---------- */
 export async function health(env, t = now()) {
-  const [board, past, robot, study, q, bad, tick] = await Promise.all([file(env, "board.json"), file(env, "results.json"), file(env, "robot.json"), file(env, "learned.json"), one(env.DB, "SELECT count(*) n, min(made) old FROM outbox"), one(env.DB, "SELECT count(*) n, sum(last > ?) fresh FROM problems", t - DAY), mark(env.DB, "tick")]), h = lagos(t).getUTCHours(), out = [], put = (k, name, how, say) => out.push({ k, name, how, say });
+  const [board, past, robot, study, q, bad, tick] = await Promise.all([file(env, "board.json"), file(env, "results.json"), file(env, "robot.json"), file(env, "learned.json"), one(env.DB, "SELECT count(*) n, min(made) old FROM outbox"), one(env.DB, "SELECT count(*) n, sum(last > ?) fresh FROM problems", t - DAY), mark(env.DB, "tick")]), h = lagos(t).getUTCHours(), out = [], put = (k, name, how, say, who) => out.push({ k, name, how, say, ...(who ? { who } : {}) });
   if (!board) put("card", "Today's card", "wrong", "It can't be read");
   else if (board.day === today(t) && (board.made || "").slice(0, 10) >= board.day) put("card", "Today's card", board.picks.length ? "fine" : "look", board.picks.length ? `${many(board.picks.length, "pick")}, made at ${board.made.slice(11, 16)}` : "No matches today");
   else put("card", "Today's card", h < 1 ? "fine" : "wrong", h < 1 ? "Being made now" : board.day === today(t) ? "The night's work hasn't finished" : `Still showing ${board.day}`);
@@ -39,7 +39,7 @@ export async function health(env, t = now()) {
   const gone = t - (+tick || 0), stuck = q.n && t - q.old > 25 * MIN; put("alerts", "Alerts", gone > 16 * MIN || stuck ? "wrong" : "fine", gone > 16 * MIN ? tick ? `The five-minute check last ran ${ago(gone)} ago` : "The five-minute check hasn't run yet" : stuck ? `${q.n} waiting, the oldest for ${ago(t - q.old)}` : q.n ? `${q.n} on their way` : "Nothing waiting");
   // every sport studies once its day is over; a sport out of season is still looked at
   const taught = Object.entries(study || {}), old = taught.filter(([, x]) => t - x.at > 1.6 * DAY).map(([k]) => k), kept = taught.filter(([, x]) => !x.took).map(([k]) => k);
-  if (taught.length) put("study", "Learning", old.length ? "look" : "fine", old.length ? `${old.join(", ")} missed a night's study` : `All ${taught.length} sports studied after their last day of play${kept.length ? `. ${kept.join(", ")} kept the old version, which read recent games better` : ""}`);
+  if (taught.length) put("study", "Learning", old.length ? "look" : "fine", old.length ? `${old.join(", ")} missed a night's study` : `All ${taught.length} sports studied after their last day of play${kept.length ? `. ${kept.join(", ")} kept the old version, which read recent games better` : ""}`, old);
   const used = robot?.months?.[new Date(t).toISOString().slice(0, 7)] || 0; if (robot) put("robot", "Robot time", "fine", `${used.toLocaleString("en")} minutes this month. No limit while the project is public`);
   put("phones", "On people's phones", bad.fresh ? "look" : "fine", bad.fresh ? `${many(bad.fresh, "problem")} in the last day` : "No problems in the last day"); return { lines: out, board, past, robot };
 }

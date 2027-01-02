@@ -1,0 +1,23 @@
+name: Guard
+# Opens the real site after every release. If it is broken, the code goes back to the last release that worked (the tag `good`); the picks and results stay as they are.
+# Also started by the alarm on Cloudflare when the site stops answering (people/helpers.js).
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ["public/js/**", "public/app.css", "public/index.html", "public/sw.js", "public/_headers", "functions/**", "people/**", "desk/public/**", "desk/functions/**", "build.mjs"]
+permissions: { contents: write }
+concurrency: { group: guard, cancel-in-progress: true }
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          npm ci --silent --no-audit --no-fund; pip install -q playwright
+          git config user.name "the-guard"; git config user.email "the-guard@users.noreply.github.com"
+      - run: bash tests/guard.sh

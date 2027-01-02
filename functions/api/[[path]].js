@@ -72,7 +72,7 @@ const DO = {
   "GET tick": ({ env }) => tick(env),
   // how many, never who: a phone says "opened today", "a slip saved". Which town and what kind of phone are only added to that day's totals (people/desk.js).
   "POST hello": async ({ env, body, ip, at }) => { const w = heard(body, at); if (w.length) { await calm(env.DB, `hello ${ip}`, 1500, DAY, "Enough for today"); await count(env.DB, w); } return { ok: true }; },
-  "POST oops": async ({ env, body, ip }) => { const t = (x, n) => String(x ?? "").replace(/\s+/g, " ").slice(0, n), said = t(body.said, 200), place = t(body.place, 80); if (said) { await calm(env.DB, `oops ${ip}`, 40, DAY, "Enough for today"); await problem(env.DB, (await sha(said + place)).slice(0, 16), { said, place, phone: t(body.phone, 40) }); } return { ok: true }; },
+  "POST oops": async ({ env, body, ip }) => { const t = (x, n) => String(x ?? "").replace(/\s+/g, " ").slice(0, n), said = t(body.said, 200), place = t(body.place, 80), mark = t(body.mark, 12).replace(/[^\w-]/g, ""); if (said) { await calm(env.DB, `oops ${ip}`, 40, DAY, "Enough for today"); await problem(env.DB, (await sha(said + place)).slice(0, 16), { said, place, phone: t(body.phone, 40), mark }); } return { ok: true }; },
   // how to reach whoever runs Nod: written in the owner's app, never in the code
   "GET contact": async ({ env }) => ({ email: "", phone: "", ...(await mark(env.DB, "contact")) }),
   // moving from the browser into the app: what this phone knows waits here ten minutes, under a key that works once. Signed in there, signed in here; and the old address for alerts ends

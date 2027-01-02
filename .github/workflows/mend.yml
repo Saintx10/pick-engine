@@ -1,0 +1,52 @@
+name: Mender
+# A repair written by the free mind on Cloudflare (people/helpers.js). try: on a copy, with every test. live: the owner said yes. gone: the owner said no.
+on:
+  workflow_dispatch:
+    inputs:
+      mode: { description: "try, live or gone", required: true }
+      key: { description: "which fault", required: true }
+      said: { description: "the fault", default: "" }
+      why: { description: "what was changed", default: "" }
+      edits: { description: "the changes", default: "[]" }
+permissions: { contents: write, actions: write }
+concurrency: { group: mend, cancel-in-progress: false }
+jobs:
+  mend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env: { MODE: "${{ inputs.mode }}", KEY: "${{ inputs.key }}", SAID: "${{ inputs.said }}", WHY: "${{ inputs.why }}", EDITS: "${{ inputs.edits }}", GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - run: '[[ "$KEY" =~ ^[0-9a-f]{8,16}$ && "$MODE" =~ ^(try|live|gone)$ ]]'
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 0 }
+      - run: |
+          git config user.name "the-mender"; git config user.email "the-mender@users.noreply.github.com"
+          cat > /tmp/say.sh <<'S'
+          git checkout -q main; git reset -q --hard; git pull -q --rebase origin main; python3 -m brain.clock --fix "$KEY" "$1" /tmp/about.json; python3 -m brain.clock --did mender "$2" "$3"
+          git add public/robot.json; git commit -qm "Mender: $1"; for i in 1 2 3 4; do git push -q origin HEAD:main && break; git pull -q --rebase origin main; done
+          S
+          python3 -c "import json,os; json.dump({k:v for k,v in {'said':os.environ['SAID'],'why':os.environ['WHY'],'edits':json.loads(os.environ['EDITS'])}.items() if v}, open('/tmp/about.json','w'))"
+      - if: inputs.mode == 'gone'
+        run: 'git push -q origin --delete "fix-$KEY" || true; bash /tmp/say.sh gone fine "Threw the repair away"'
+      - if: inputs.mode == 'live'
+        run: |
+          git fetch -q origin "fix-$KEY"; if git merge -q --no-edit FETCH_HEAD; then git push -q origin HEAD:main || { git pull -q --rebase origin main; git push -q origin HEAD:main; }; git push -q origin --delete "fix-$KEY" || true
+          bash /tmp/say.sh live fine "The repair is live. Guard is looking at it"; gh workflow run guard.yml --ref main; else git merge --abort; bash /tmp/say.sh failed look "The repair no longer fits: Nod has changed since"; fi
+      - if: inputs.mode == 'try'
+        uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - if: inputs.mode == 'try'
+        id: tried
+        continue-on-error: true
+        run: |
+          python3 tests/mend.py /tmp/about.json > /tmp/why.txt 2>&1 || exit 1; git checkout -qb "fix-$KEY"; git add -A public; git commit -qm "Repair: $(echo "$WHY" | head -c 120)"
+          for f in public/js/*.js; do node --check "$f" > /tmp/why.txt 2>&1 || exit 1; done
+          npm ci --silent --no-audit --no-fund; npm i --silent --no-audit --no-fund --no-save wrangler; pip install -q playwright pillow
+          export WRANGLER="$PWD/node_modules/.bin/wrangler"; (tests/people.sh > /tmp/srv.log 2>&1 &); for i in $(seq 90); do curl -s localhost:8799/api/pics > /dev/null && curl -s localhost:8798/ > /dev/null && break; sleep 1; done
+          node --test --test-concurrency=1 tests/{people,chat,calls,tailor,climbs,groups,told}.test.mjs > /tmp/t.log 2>&1 || { grep -m1 '^not ok' /tmp/t.log > /tmp/why.txt; tail -40 /tmp/t.log; exit 1; }
+          try() { timeout 900 python3 "tests/$1.py" ${2:-} > /tmp/t.log 2>&1 || { echo "$1: $(tail -1 /tmp/t.log)" > /tmp/why.txt; tail -40 /tmp/t.log; exit 1; }; }
+          for t in extras chats groups climbs; do try $t; done; try walk quick
+      - if: inputs.mode == 'try' && steps.tried.outcome == 'success'
+        run: 'git push -qf origin "fix-$KEY"; bash /tmp/say.sh ready fine "A repair passed every test and waits for your yes"'
+      - if: inputs.mode == 'try' && steps.tried.outcome != 'success'
+        run: 'bash /tmp/say.sh failed look "A repair was no good and was thrown away: $(tail -1 /tmp/why.txt | tr -d "\"" | cut -c1-120)"'

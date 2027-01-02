@@ -87,6 +87,22 @@ opening it, the microphone, pictures, the back button. `public/js/phone.js` is t
 `app.nod.picks`); `public/js/move.js` brings a profile over from there. It must be signed with the same key every time; the key is not in here. The site vouches for
 both in `public/.well-known/assetlinks.json`. `.github/workflows/app.yml` tries a build on a phone that isn't there.
 Whatever belongs to a day (One Fifty, The Six, the matches, You against Nod) stays until its own matches are over; only then the next day's takes its place (`before` in board.json).
+Nod also writes by itself when somebody joins (`greet`) and every time a slip of theirs lands (`cheer`), both in `people/nod.js`. What people answer is read in the owner's app.
+
+## The helpers
+
+Five of them look after Nod when nobody is there (`people/helpers.js`, let in every ten minutes by the alarm on Cloudflare):
+
+| | does |
+|---|---|
+| Keeper | starts again whatever is late: the card, prices, results, the night's study |
+| Postman | what Nod writes by itself, messages that wait for their hour (the mark `later`), alerts that got stuck |
+| Doctor | faults on people's phones: clears the cured, hands the rest to Mender |
+| Mender | writes a small repair with a free mind on Cloudflare; `mend.yml` tries it on a copy with every test; the owner says yes or no in the owner's app. `tests/mend.py` is what a repair may never touch |
+| Guard | `guard.yml` opens the real site after every release (`tests/live.py`). Broken twice: the code goes back to the tag `good` |
+
+Everything they do is one line in the owner's app, under Helpers, where each can be told to rest.
+
 Every morning from eight Nod writes to everybody what is up (`letter` in `people/alerts.js`). The server looks at everything that waits every two minutes.
 Prices come from Football.com's public pages, which carry the same prices as SportyBet; each is matched by the exact market, line and side.
 
