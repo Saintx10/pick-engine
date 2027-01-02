@@ -4610,7 +4610,8 @@
       "Away (+23.5)"
      ],
      "odds": 1.19,
-     "weight": 166
+     "weight": 166,
+     "result": "won"
     },
     {
      "bet": "full.spread.away.22.5",
@@ -4622,7 +4623,8 @@
       "Away (+22.5)"
      ],
      "odds": 1.16,
-     "weight": 186
+     "weight": 186,
+     "result": "won"
     },
     {
      "bet": "full.spread.away.21.5",
@@ -4634,7 +4636,8 @@
       "Away (+21.5)"
      ],
      "odds": 1.35,
-     "weight": 207
+     "weight": 207,
+     "result": "won"
     },
     {
      "bet": "full.spread.home.2.5",
@@ -4646,7 +4649,8 @@
       "Home (+2.5)"
      ],
      "odds": 1.15,
-     "weight": 227
+     "weight": 227,
+     "result": "lost"
     },
     {
      "bet": "full.spread.away.20.5",
@@ -4658,7 +4662,8 @@
       "Away (+20.5)"
      ],
      "odds": 1.17,
-     "weight": 231
+     "weight": 231,
+     "result": "won"
     },
     {
      "bet": "full.spread.away.19.5",
@@ -4670,7 +4675,8 @@
       "Away (+19.5)"
      ],
      "odds": 1.45,
-     "weight": 253
+     "weight": 253,
+     "result": "won"
     },
     {
      "bet": "full.spread.home.1.5",
@@ -4682,7 +4688,8 @@
       "Home (+1.5)"
      ],
      "odds": 1.17,
-     "weight": 267
+     "weight": 267,
+     "result": "lost"
     },
     {
      "bet": "full.spread.home.0.5",
@@ -4694,7 +4701,8 @@
       "Home or Draw"
      ],
      "odds": 1.09,
-     "weight": 289
+     "weight": 289,
+     "result": "lost"
     },
     {
      "bet": "full.win.home",
@@ -4706,7 +4714,8 @@
       "Home"
      ],
      "odds": 1.14,
-     "weight": 299
+     "weight": 299,
+     "result": "lost"
     },
     {
      "bet": "full.spread.away.17.5",
@@ -4718,7 +4727,8 @@
       "Away (+17.5)"
      ],
      "odds": 1.57,
-     "weight": 307
+     "weight": 307,
+     "result": "won"
     },
     {
      "bet": "full.spread.home.-0.5",
@@ -4730,7 +4740,8 @@
       "Home"
      ],
      "odds": 1.16,
-     "weight": 324
+     "weight": 324,
+     "result": "lost"
     },
     {
      "bet": "full.spread.home.-2.5",
@@ -4742,7 +4753,8 @@
       "Home (-2.5)"
      ],
      "odds": 1.39,
-     "weight": 445
+     "weight": 445,
+     "result": "lost"
     }
    ],
    "score": "29-27",
@@ -4778,8 +4790,8 @@
     "h": [],
     "a": []
    },
-   "result": null,
-   "final": null,
+   "result": "won",
+   "final": "16-20",
    "made": "2027-01-02T00:01+01:00"
   },
   {
@@ -5718,7 +5730,7 @@
     "pick": "Under 62.5"
    },
    "firm": true,
-   "odds": 1.45,
+   "odds": 1.38,
    "odds_made": 1.45,
    "why": [
     "55 of 64 similar games went this way"
@@ -5785,7 +5797,7 @@
       "total=62.5",
       "Under 62.5"
      ],
-     "odds": 1.45,
+     "odds": 1.38,
      "weight": 277
     },
     {
@@ -5809,7 +5821,7 @@
       "",
       "Home or Draw"
      ],
-     "odds": 1.21,
+     "odds": 1.15,
      "weight": 309
     },
     {
@@ -5821,7 +5833,7 @@
       "",
       "Home"
      ],
-     "odds": 1.28,
+     "odds": 1.21,
      "weight": 320
     },
     {
@@ -5833,7 +5845,7 @@
       "total=60.5",
       "Under 60.5"
      ],
-     "odds": 1.49,
+     "odds": 1.48,
      "weight": 337
     },
     {
@@ -5845,7 +5857,7 @@
       "",
       "Home"
      ],
-     "odds": 1.31,
+     "odds": 1.24,
      "weight": 352
     },
     {
@@ -5893,7 +5905,7 @@
       "total=21.5",
       "Under 21.5"
      ],
-     "odds": 1.9,
+     "odds": 1.81,
      "weight": 666
     }
    ],
@@ -6245,7 +6257,7 @@
     "pick": "Away (+2.5)"
    },
    "firm": true,
-   "odds": 1.57,
+   "odds": 1.58,
    "odds_made": 1.53,
    "why": [
     "Bookmakers agree",
@@ -6771,7 +6783,7 @@
     "pick": "Over 53.5"
    },
    "firm": true,
-   "odds": 1.86,
+   "odds": 1.9,
    "odds_made": 1.75,
    "why": [
     "Memphis games average 67 points, more than most",
@@ -6794,7 +6806,7 @@
       "total=53.5",
       "Over 53.5"
      ],
-     "odds": 1.86,
+     "odds": 1.9,
      "weight": 529
     },
     {
@@ -6806,7 +6818,7 @@
       "total=54.5",
       "Over 54.5"
      ],
-     "odds": 1.95,
+     "odds": 1.97,
      "weight": 567
     },
     {
@@ -7107,7 +7119,7 @@
     "pick": "Home"
    },
    "firm": true,
-   "odds": 1.62,
+   "odds": 1.64,
    "odds_made": 1.53,
    "why": [
     "Nuggets won 7 of the last 10",
@@ -7128,7 +7140,7 @@
       "",
       "Home"
      ],
-     "odds": 1.62,
+     "odds": 1.64,
      "weight": 604
     }
    ],
@@ -7197,5 +7209,5 @@
   }
  ],
  "made": "2027-01-01T06:00+01:00",
- "priced": "2027-01-02T18:00+01:00"
+ "priced": "2027-01-02T18:28+01:00"
 }
