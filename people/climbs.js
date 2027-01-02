@@ -1,6 +1,6 @@
 // CLIMBS TOGETHER: one climb, any number of people, each of them seeing every step. Whoever started it leads; anyone who is in may stake the next step.
 // Nobody is in until they say yes. A step is always built from Nod's own card; steps taken before it was shared come from the phone, and their results are read again here.
-import { far, goal, naira_, verdict } from "../public/js/ladder.js";
+import { faded, far, goal, naira_, verdict } from "../public/js/ladder.js";
 import { file, news, tell } from "./alerts.js";
 const DAY = 864e5, now = () => Date.now(), one = (db, q, ...x) => db.prepare(q).bind(...x).first(), all = async (db, q, ...x) => (await db.prepare(q).bind(...x).all()).results, run = (db, q, ...x) => db.prepare(q).bind(...x).run();
 export const MOST = 5000, HAVE = 100;                       // as many people as want to; climbs a person can be on at once
@@ -43,8 +43,8 @@ async function shape(env, rows, me) {
 const ROW = "c.id, c.lead, c.link, c.data, c.made, m.state, m.shut FROM climbs c JOIN mates m ON m.climb = c.id AND m.user = ?1";
 export const seat = (db, id, me) => (/^[0-9a-f]{10}$/.test(id || "") ? one(db, `SELECT ${ROW} WHERE c.id = ?2`, me, id) : null);
 export async function mine(env, me) {
-  const rows = await all(env.DB, `SELECT ${ROW} WHERE m.state IN ('in', 'asked') AND NOT EXISTS (SELECT 1 FROM blocks k WHERE m.state = 'asked' AND ((k.a = ?1 AND k.b = c.lead) OR (k.a = c.lead AND k.b = ?1))) ORDER BY c.changed DESC LIMIT 60`, me), l = await shape(env, rows, me);
-  return { climbs: l.filter((c, i) => rows[i].state === "in"), asked: l.filter((c, i) => rows[i].state === "asked" && !c.end && !/fell|top/.test(far(c).state)) };
+  const rows = await all(env.DB, `SELECT ${ROW} WHERE m.state IN ('in', 'asked') AND m.shut < 2 AND NOT EXISTS (SELECT 1 FROM blocks k WHERE m.state = 'asked' AND ((k.a = ?1 AND k.b = c.lead) OR (k.a = c.lead AND k.b = ?1))) ORDER BY c.changed DESC LIMIT 60`, me), l = await shape(env, rows, me);
+  return { climbs: l.filter((c, i) => rows[i].state === "in" && !faded(c)), asked: l.filter((c, i) => rows[i].state === "asked" && !c.end && !/fell|top/.test(far(c).state)) };
 }
 export const back = async (env, id, me) => (await shape(env, [await seat(env.DB, id, me)], me))[0];
 export const byLink = (db, k) => (/^[0-9a-f]{16}$/.test(k || "") ? one(db, "SELECT c.id, c.lead, c.link, c.data, u.name, (SELECT count(*) FROM mates m WHERE m.climb = c.id AND m.state = 'in') n FROM climbs c JOIN users u ON u.id = c.lead WHERE c.link = ?", k) : null);

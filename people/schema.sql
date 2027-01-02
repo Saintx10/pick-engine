@@ -51,7 +51,7 @@ CREATE TABLE IF NOT EXISTS feels (k TEXT NOT NULL, msg INTEGER NOT NULL, user IN
 -- A picture instead of the dots: small, made on the phone. And the names people had before: for sixty days nobody else can take one, and it still leads to them.
 CREATE TABLE IF NOT EXISTS pics (user INTEGER PRIMARY KEY, data TEXT NOT NULL, made INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS olds (key TEXT PRIMARY KEY, user INTEGER NOT NULL, made INTEGER NOT NULL) WITHOUT ROWID;
--- Climbs people are on together (people/climbs.js): the climb as it stands, and who is on it. asked, in, no, out; `shut`: they have finished looking at it.
+-- Climbs people are on together (people/climbs.js): the climb as it stands, and who is on it. asked, in, no, out; `shut`: 1 they have finished looking at it, 2 they deleted it from their own list.
 CREATE TABLE IF NOT EXISTS climbs (id TEXT PRIMARY KEY, lead INTEGER NOT NULL, link TEXT NOT NULL UNIQUE, data TEXT NOT NULL, made INTEGER NOT NULL, changed INTEGER NOT NULL) WITHOUT ROWID;
 CREATE INDEX IF NOT EXISTS climbs_changed ON climbs (changed);
 CREATE TABLE IF NOT EXISTS mates (climb TEXT NOT NULL, user INTEGER NOT NULL, state TEXT NOT NULL, made INTEGER NOT NULL, shut INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (climb, user)) WITHOUT ROWID;

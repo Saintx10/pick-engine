@@ -60,6 +60,10 @@ async function load(quiet) {
   }
 }
 
+// everything read again, because somebody asked: the picks, the scores, this page, and a newer Nod if there is one
+let renew = async () => false, asking_ = null; const turning = (on) => { $("#fresh").classList.toggle("on", on); $("#pull").classList.toggle("on", on); };
+const fresh = () => (asking_ ||= (async () => { turning(true); const t = Date.now(); try { if (await Promise.race([renew().catch(() => false), new Promise((r) => setTimeout(r, 2500, false))])) return location.reload(); await load(); if (board) { fill(); await Promise.race([watch(), new Promise((r) => setTimeout(r, 4000))]); } await new Promise((r) => setTimeout(r, Math.max(0, 700 - Date.now() + t))); if (navigator.onLine !== false && board) toast("Up to date"); } finally { asking_ = null; turning(false); $("#pull").style.setProperty("--d", 0); } })());
+
 // the live scores: every half minute, only while something is on and someone is looking
 let timer = 0;
 async function watch() {
@@ -137,6 +141,11 @@ const ask = (html, cls) => { if (!html || sheet.open || tour.open) return; open(
   sheet.addEventListener("touchend", end); sheet.addEventListener("touchcancel", end); }
 
 /* ---------- touch ---------- */
+// pulled down from the very top: the planet comes along, and past the line it goes round while everything is read again. Not in a conversation, where up is older messages
+{ let x0 = 0, y0 = 0, on = false, d = 0; const e = $("#pull"), LINE = 72, set = (v) => { d = v; e.style.setProperty("--d", v.toFixed(1)); e.classList.toggle("far", v >= LINE); };
+  addEventListener("touchstart", (v) => { on = v.touches.length === 1 && scrollY <= 0 && !asking_ && !document.querySelector("dialog[open]") && !document.body.classList.contains("chatting") && !v.target.closest("input, textarea, .crop, #island, #year, nav"); x0 = v.touches[0].clientX; y0 = v.touches[0].clientY; e.classList.remove("back"); }, { passive: true });
+  addEventListener("touchmove", (v) => { if (!on) return; const y = v.touches[0].clientY - y0, x = Math.abs(v.touches[0].clientX - x0); if (!d && (y < 0 || x > Math.max(10, y))) { on = false; return; } const was = d; if (y > 8 || d) set(Math.max(0, Math.min(110, (y - 8) * .55))); if (was < LINE && d >= LINE) buzz(); }, { passive: true });
+  const end = () => { if (!on) return; on = false; e.classList.add("back"); if (d >= LINE) { set(56); Sound.play("move", 2); fresh(); } else set(0); d = 0; }; addEventListener("touchend", end); addEventListener("touchcancel", end); }
 // from side to side: the next page of the same place. Not where something else is already moving that way
 { let x0 = 0, y0 = 0, on = false; const HELD = ".mail__, .rings, .chips, .plans, .mounts, .sports, .rail, .cast, .climbs, .crop, input, textarea, canvas, #said, .n5";
   main.addEventListener("touchstart", (e) => { on = !inside && e.touches.length === 1 && !e.target.closest(HELD); x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
@@ -173,7 +182,7 @@ const DO = {
   "step-legs"(t) { step_("legs", +t.dataset.v); }, "step-each"(t) { step_("each", +t.dataset.v); }, "step-odds"(t) { step_("odds", +t.dataset.v); }, "step-min"(t) { Climb.hand.min(+t.dataset.v); draw(true); again(`[data-do=step-min][data-v="${t.dataset.v}"]`); }, "step-more"() { Climb.hand.more(); draw(true); },
   "step-add"(t) { const w = Climb.hand.add(board, t.dataset.id, t.dataset.bet); if (w) toast(w); draw(true); }, "step-off"(t) { Climb.hand.off(board, t.dataset.id); draw(true); }, "step-swap"(t) { if (!Climb.hand.swap(board, t.dataset.id)) toast("Nod has no other pick for that match"); draw(true); again(`[data-do=step-swap][data-id="${t.dataset.id}"]`); }, "step-mine"() { Climb.hand.take(board); draw(true); }, "step-nod"() { Climb.hand.back(); draw(true); },
   ticket(t) { const s = chosen(t.dataset); if (!s?.legs.length) return; if (t.dataset.climb) Climb.hand.hold(board); ticket(s, open); },
-  "climb-share"() { const s = Climb.climbDoes.slip(); if (s) You.shareSlip(s); },
+  fresh, "climb-gone"(t) { Climb.climbDoes.gone(t.dataset.v, () => draw(true)); }, "climb-share"() { const s = Climb.climbDoes.slip(); if (s) You.shareSlip(s); },
 };
 // what is under the finger has a small sound of its own
 const GOOD = /^(mine-save|keep-this|climb-start|climb-stake|send-now|attach-slip|enter|climb-yes|climb-come|call)$/;
@@ -230,7 +239,7 @@ if ("serviceWorker" in navigator) {
   // a new version arrived in the background: it is put on while nobody is looking, or at once if this was only just opened and nothing has been touched
   let touched = false, ready = false; const had = !!navigator.serviceWorker.controller, born = Date.now(), typing_ = () => [...document.querySelectorAll("textarea, #sheet input")].some((x) => x.value && x.type !== "checkbox" && x.type !== "range"); addEventListener("pointerdown", () => { touched = true; }, { once: true, capture: true });
   navigator.serviceWorker.addEventListener("controllerchange", () => { if (!had) return; ready = true; if (!touched && Date.now() - born < 8e3) location.reload(); }); document.addEventListener("visibilitychange", () => { if (document.hidden && ready && !typing_()) location.reload(); });
-  let looked = Date.now(); navigator.serviceWorker.register("/sw.js").then((r) => document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - looked > 18e5) { looked = Date.now(); r.update().catch(() => {}); } })).catch(() => {});
+  let looked = Date.now(); navigator.serviceWorker.register("/sw.js").then((r) => { renew = async () => { if (!ready) { await r?.update().catch(() => {}); for (let i = 0; i < 20 && (r?.installing || r?.waiting) && !ready; i++) await new Promise((f) => setTimeout(f, 100)); } return had && ready && !typing_(); }; document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - looked > 18e5) { looked = Date.now(); r.update().catch(() => {}); } }); }).catch(() => {});
   // an alert while Nod is open, or a tap on one
   navigator.serviceWorker.addEventListener("message", ({ data: d }) => { if (d.go) location.hash = new URL(d.go).hash || "#/today"; else if (d.alert) alerted(d.alert); });
 }
@@ -269,7 +278,7 @@ setInterval(() => {
 Climb.climbDoes.staked = async (r, id) => { beat("climb"); You.climbing(r).then((sid) => { if (sid) Climb.book.change(id, (x) => { x.rungs.at(-1).sid = sid; }); }); if (worth()) setTimeout(() => ask(question()), 350); };
 tour.addEventListener("close", () => { store.set("guided", 1); tour.innerHTML = ""; over(); });
 
-const g = $("#getapp"); if (old) { g.textContent = "New app"; g.dataset.do = "new-app"; g.className = "pill"; } else if (inApp) { g.innerHTML = icon.share; g.dataset.do = "share-nod"; g.setAttribute("aria-label", "Share Nod"); } else { g.innerHTML = `${icon.get}Get app`; g.dataset.do = "get"; } g.hidden = false; $("#sound").hidden = false; $("#sound").dataset.do = "sound"; Sound.begin(() => setTimeout(() => toast("Quiet music is on", ["Change it", () => DO.sound()]), 1500)); $("#back").innerHTML = icon.back; badge();
+const g = $("#getapp"); if (old) { g.textContent = "New app"; g.dataset.do = "new-app"; g.className = "pill"; } else if (inApp) { g.innerHTML = icon.share; g.dataset.do = "share-nod"; g.setAttribute("aria-label", "Share Nod"); } else { g.innerHTML = `${icon.get}Get app`; g.dataset.do = "get"; } g.hidden = false; $("#sound").hidden = false; $("#fresh").innerHTML = $("#pull").innerHTML = icon.swap; $("#fresh").hidden = false; $("#sound").dataset.do = "sound"; Sound.begin(() => setTimeout(() => toast("Quiet music is on", ["Change it", () => DO.sound()]), 1500)); $("#back").innerHTML = icon.back; badge();
 // a link someone sent: nodpicks.pages.dev/s/…, /u/… or, to a group, /g/…
 const linked = location.pathname.match(/^\/([sugc])\/([A-Za-z0-9_]+)$/); if (linked) history.replaceState(null, "", `/#/${linked[1] === "g" ? "join" : linked[1]}/${linked[2]}`);
 opened(inApp);

@@ -56,6 +56,7 @@ async function shared(c, to = []) {
 const act = (path, c, more = {}) => once(path, async () => { const r = await api(path, { id: c.id, ...more }); if (r.climb) took(r.climb); return r; });
 Object.assign(Climb.rope, {
   stake: (c, legs) => act("climb-stake", c, { n: c.rungs.length, legs }).then((r) => { if (r) { beat("climb"); toast("Good luck"); } }), undo: (c) => act("climb-undo", c), end: (c) => act("climb-end", c),
+  gone: (c) => once("gone", async () => { await api("climb-gone", { id: c.id }); last = ""; put({ climbs: get().climbs.filter((x) => x.id !== c.id) }); app.badge(); app.draw(); toast("Deleted"); }),
 });
 export const DOES = {
   "climb-with"() {
