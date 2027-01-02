@@ -231,9 +231,9 @@ def numbered(x: dict) -> dict:
 
 def keep(day: str, new: dict) -> None:
     if new:
-        new = {i: numbered(x) for i, x in new.items()}
+        new, was = {i: numbered(x) for i, x in new.items()}, read(day)
         lean = lambda l: [{k: v for k, v in x.items() if k != "c"} for x in l]
-        write(day, {**{i: {**x, "m": lean(x["m"]), **({"p": lean(x["p"])} if x.get("p") else {})} for i, x in new.items()}, **read(day)})      # what was said first stays
+        write(day, {**was, **{i: {**x, "m": lean(x["m"]), **({"p": lean(x["p"])} if x.get("p") else {})} | was.get(i, {}) for i, x in new.items()}})      # what was said first stays
 
 
 def everything(x: dict):
@@ -242,6 +242,7 @@ def everything(x: dict):
         yield "s", x["s"]
     yield from ((f"x{i}", q) for i, q in enumerate(x.get("m") or []))
     yield from ((f"p{i}", q) for i, q in enumerate(x.get("p") or []))
+    yield from ((f"b{i}", q) for i, q in enumerate(x.get("b") or []))                # brain/boom.py
 
 
 def mark(sport: str, x: dict, sheet: dict) -> int:
@@ -286,14 +287,15 @@ def players_done(day: str, over: dict) -> int:
 
 
 def reprice(day: str, near: list[tuple]) -> int:
-    """near: (match, its number on the site), of those about to start"""
+    """near: (match, its number on the site), the next to start first"""
+    from . import boom
     d, n = read(day), 0
     for i, site in near:
         if i not in d or not (rows := K.event(site)):
             continue
-        now = {(str(m["id"]), m.get("specifier") or "", o["desc"]): float(o["odds"]) for m in rows for o in m.get("outcomes") or [] if str(o.get("isActive")) == "1"}
+        now = boom.prices(rows); boom.again(d[i].get("b") or [], now)
         for _, q in everything(d[i]):
-            q["odds"] = round(now.get(tuple(q["key"]), q["odds"]), 2)
+            q["odds"] = round(now.get(tuple(q["key"]), (q["odds"],))[0], 2)
         numbered(d[i]); n += 1
     if n:
         write(day, d)

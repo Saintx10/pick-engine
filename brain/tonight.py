@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 import torch
 
-from . import every
+from . import boom, every
 from . import games as G
 from . import markets as K
 from . import players as P
@@ -229,13 +229,13 @@ MORE: dict = {}                                                              # t
 
 
 def more(sport: str, r: dict, pick: tuple, sheet: dict, known: dict, cat: dict, name: dict) -> dict:
-    sc = every.score(sport, sheet, pick, int(r.get("bo") or 3)); sale, look = {}, {}
+    sc = every.score(sport, sheet, pick, int(r.get("bo") or 3)); sale, look, back = {}, {}, {}
     cat = {i: {k: v for k, v in x.items() if v} for i, x in cat.items()}
     for m in r.get("rows") or []:
         here = (m.get("name") or m.get("desc") or "").replace(r["site_names"][0], "Home").replace(r["site_names"][1], "Away"); cat[str(m["id"])] = {"name": here, "group": m.get("group") or "Main"} | cat.get(str(m["id"]), {})
         for o in m.get("outcomes") or []:
             if str(o.get("isActive")) == "1":
-                sale[str(m["id"]), m.get("specifier") or "", o["desc"].replace(r["site_names"][0], "Home").replace(r["site_names"][1], "Away")] = float(o["odds"])
+                k = (str(m["id"]), m.get("specifier") or "", o["desc"].replace(r["site_names"][0], "Home").replace(r["site_names"][1], "Away")); sale[k] = float(o["odds"]); back[k] = (sale[k], float(o.get("probability") or 0))
     at = {"full": sc["full"]} | ({"sets": sc["full"], "games": [sum(z[s] for z in sc["sets"]) for s in (0, 1)], "set1": sc["sets"][0]} if "sets" in sc else {}) | ({"h1": sc["part"][1:]} if (sc.get("part") or [""])[0] == "half-time" else {}) | {"reg": [min(sc["full"])] * 2 if sc.get("ot") else sc["full"]}
     def chance(k):
         x = look.setdefault(k, every.meaning(sport, k))
@@ -246,12 +246,13 @@ def more(sport: str, r: dict, pick: tuple, sheet: dict, known: dict, cat: dict, 
         w, v = x[1](*sheet[x[0]][:-1]); return float(sheet[x[0]][-1] @ w) / max(1e-6, 1 - float(sheet[x[0]][-1] @ v))
     fits = lambda k: look[k][0] not in at or look[k][1](*[np.array([z]) for z in at[look[k][0]]])[0][0] > .5
     l = every.answers({k: v for k, v in sale.items() if k[0] != "14"}, chance, fits, cat, (name["h"], name["a"]));
-    for q in l:                                                                # the same question twice, with overtime and without it: say which
+    b = boom.find(back, lambda k: None if k[0] == "14" else chance(k), cat, (name["h"], name["a"]))
+    for q in l + b:                                                            # the same question twice, with overtime and without it: say which
         if look[tuple(q["key"])][0] == "reg":
             q["n"] += ", normal time"
     f = at["reg"] if sport == "hockey" else sc["full"]
     exact = next(((k, v) for k, v in sale.items() if k[0] == "199" and k[2] == f"{f[0]}:{f[1]}"), None)
-    return {"score": sc, **({"s": {"key": list(exact[0]), "odds": exact[1]}} if exact else {}), "m": l, "brave": every.brave(l)}
+    return {"score": sc, **({"s": {"key": list(exact[0]), "odds": exact[1]}} if exact else {}), "m": l, "brave": every.brave(l), "b": b}
 
 
 def H_last(H, comp: str, sport: str, dn: int) -> np.ndarray:
@@ -415,7 +416,7 @@ def fill(day: str) -> int:
     """Picks already made that have nothing beside them yet: thought through again, the pick itself untouched"""
     now, n = pd.Timestamp.now(tz=TZ), 0; end = pd.Timestamp(day, tz=TZ) + pd.Timedelta(days=1, hours=DAWN)
     docs = {d: read(d) for d in (day, (pd.Timestamp(day) + pd.Timedelta(days=1)).date().isoformat())}; side = {d: every.read(d) for d in docs}
-    held = {r["id"]: r for d, doc in docs.items() for r in doc["picks"] if r["id"] not in side[d] and now + pd.Timedelta(minutes=10) < pd.Timestamp(r["kickoff"]) < end}
+    held = {r["id"]: r for d, doc in docs.items() for r in doc["picks"] if "b" not in side[d].get(r["id"], {}) and now + pd.Timedelta(minutes=10) < pd.Timestamp(r["kickoff"]) < end}
     for sport in dict.fromkeys(r["sport"] for r in held.values()):
         try:
             fx = [r for r in fixtures(sport, now + pd.Timedelta(minutes=10), end) if r["id"] in held]; put_on_sale(fx, shelf(sport)); fx = [r for r in fx if r.get("prices") and r["home"] == held[r["id"]]["side_h"]]
@@ -423,7 +424,9 @@ def fill(day: str) -> int:
                 r["rows"] = K.event(r["site_id"])
             MORE.clear(); new = think(sport, fx, G.load(sport, fresh=True)[0], {i: r["bet"] for i, r in held.items()}) if fx else []; beside(sport, fx, new)
             for r in new:
-                held[r["id"]] |= {k: r[k] for k in ("score", "half", "sets")}; n += 1
+                n += 1
+                if not any(r["id"] in x for x in side.values()):               # what was said first stays
+                    held[r["id"]] |= {k: r[k] for k in ("score", "half", "sets")}
         except Exception as e:
             TROUBLE.append(f"filling {sport}: {type(e).__name__} {e}")
     for doc in docs.values():

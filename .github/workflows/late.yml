@@ -35,7 +35,7 @@ jobs:
         run: |
           python3 -m brain.clock "Through the day" "$START"
           git config user.name "the-brain"; git config user.email "the-brain@users.noreply.github.com"
-          git add store/picks store/games store/badges.json public ':!store/games/minds'
+          git add store/picks store/games store/boom store/badges.json public ':!store/games/minds'
           git diff --cached --quiet && exit 0
           git commit -qm "Final look: $(TZ=Africa/Lagos date +'%F %H:%M')"
           for i in 1 2 3; do
